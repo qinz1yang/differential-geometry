@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticRequests
+import DifferentialGeometry.Geometry.Metric.StaticRequests
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WideModelChart
 import DifferentialGeometry.Geometry.Neck.Orientation
 

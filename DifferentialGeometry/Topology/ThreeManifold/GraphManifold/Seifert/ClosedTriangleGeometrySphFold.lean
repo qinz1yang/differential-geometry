@@ -365,7 +365,7 @@ theorem isLocalDiffeomorphAt_sphFoldMap {x : ModelCoordinates} (hx : planeOf x �
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (sphFoldMap L C hc h3) x := by
   let _ := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
   have hpre : ∀ {S : Set ℂ}, IsOpen S → planeOf x ∈ S → planeOf ⁻¹' S ∈ 𝓝 x :=
-    fun hS h => (hS.preimage contDiff_planeOf.continuous).mem_nhds h
+    fun hS h => (hS.preimage ScrewGroup.contDiff_planeOf.continuous).mem_nhds h
   have htube : ∀ (m : Fin d.fillingCount) {y : ℂ × Circle}, ‖y.1‖ < 1 →
       IsLocalDiffeomorphAt PlaneCircleModel (𝓡 3) ∞ (C.tubeMap m) y :=
     fun m y hy => C.isLocalDiffeomorphAt_tubeMap (hy.trans (lt_add_of_pos_right 1 C.ε_pos))

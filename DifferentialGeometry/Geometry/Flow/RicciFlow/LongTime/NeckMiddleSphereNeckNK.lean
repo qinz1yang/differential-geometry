@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckMiddleSphereNK
+import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimatesNK
 
 set_option autoImplicit false

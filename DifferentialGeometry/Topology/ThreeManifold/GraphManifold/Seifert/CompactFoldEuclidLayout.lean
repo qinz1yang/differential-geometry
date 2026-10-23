@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -298,23 +299,22 @@ def coreMargin : ℝ := σ.inradius / 128
 
 theorem norm_sq_sub_incenter (z : ℂ) : ‖z - σ.incenter‖ ^ 2 =
     ((σ.rotTwo z).re - σ.radTwo) ^ 2 + (σ.wallSide 2 z - σ.inradius) ^ 2 := by
-  rw [σ.norm_sub_eq_rotTwo, rotTwo_incenter, EuclidShape.normSq_eq_sq_norm]
+  rw [σ.norm_sub_eq_rotTwo, rotTwo_incenter, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.normSq_eq_sq_norm]
   simp only [sub_re, add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, sub_im, add_im, mul_im]
   change _ = _ + ((σ.rotTwo z).im - σ.inradius) ^ 2
   ring
 
 theorem norm_sq_sub_vertexTwo (z : ℂ) : ‖z - σ.vertexTwo‖ ^ 2 =
     (σ.rotTwo z).re ^ 2 + σ.wallSide 2 z ^ 2 := by
-  rw [← σ.norm_rotTwo, EuclidShape.normSq_eq_sq_norm]
+  rw [← σ.norm_rotTwo, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.normSq_eq_sq_norm]
   rfl
 
 theorem norm_sq_sub_vertexOne (z : ℂ) : ‖z - σ.vertexOne‖ ^ 2 =
     (Real.sin σ.θ₃ - (σ.rotTwo z).re) ^ 2 + σ.wallSide 2 z ^ 2 := by
-  rw [σ.norm_sub_vertexOne_eq_rotTwo, EuclidShape.normSq_eq_sq_norm]
+  rw [σ.norm_sub_vertexOne_eq_rotTwo, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.normSq_eq_sq_norm]
   simp only [sub_re, ofReal_re, sub_im, ofReal_im, zero_sub, neg_sq]
   rfl
 
-theorem radOne_add_radTwo' : σ.radOne + σ.radTwo = Real.sin σ.θ₃ := σ.radOne_add_radTwo
 
 theorem tangential_bound {z : ℂ} (hz : z ∈ σ.triangle) {y : ℝ} (hy : σ.wallSide 2 z = y)
     (h1 : σ.radOne - σ.cornerShrink ≤ ‖z - σ.vertexOne‖)

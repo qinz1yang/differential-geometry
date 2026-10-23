@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblySphereBundle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawConnectedSumConnector
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawUniverseLift
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereBundle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
 
 set_option autoImplicit false
 

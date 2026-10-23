@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusConvergencePortHGI2
+import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusConvergencePort
 import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction

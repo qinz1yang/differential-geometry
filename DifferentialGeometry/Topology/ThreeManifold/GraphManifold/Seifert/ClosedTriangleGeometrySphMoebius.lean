@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 
 set_option autoImplicit false
 
@@ -205,14 +206,10 @@ theorem s3Diffeo_recentreS3 (v : ℂ) (y : ModelCoordinates)
     mul_div_mul_left _ _ (ofReal_ne_zero.2 hc.ne'), add_zero]
   rfl
 
-theorem screwDiffeomorph_eq (θ s : ℝ) (x : ModelCoordinates) :
-    screwDiffeomorph θ s x = planeRotation θ x + DifferentialGeometry.Geometry.fibreShift s := by
-  change planeRotation (θ * ((1 : ℤ) : ℝ)) x + DifferentialGeometry.Geometry.fibreShift (s * ((1 : ℤ) : ℝ)) = _
-  simp only [Int.cast_one, mul_one]
 
 theorem planeOf_screwDiffeomorph (θ s : ℝ) (x : ModelCoordinates) :
     planeOf (screwDiffeomorph θ s x) = exp (θ * I) * planeOf x := by
-  rw [screwDiffeomorph_eq]
+  rw [screwDiffeomorph_apply']
   apply Complex.ext
   · simp [exp_ofReal_mul_I_re, exp_ofReal_mul_I_im]
   · simp [exp_ofReal_mul_I_re, exp_ofReal_mul_I_im]
@@ -220,7 +217,7 @@ theorem planeOf_screwDiffeomorph (θ s : ℝ) (x : ModelCoordinates) :
 
 theorem screwDiffeomorph_two (θ s : ℝ) (x : ModelCoordinates) :
     screwDiffeomorph θ s x 2 = x 2 + s := by
-  rw [screwDiffeomorph_eq]
+  rw [screwDiffeomorph_apply']
   simp
 
 def screwSph (v : ℂ) (θ s : ℝ) : S3Lift := recentreS3 v * screwLiftS3 0 θ s * recentreInvS3 v

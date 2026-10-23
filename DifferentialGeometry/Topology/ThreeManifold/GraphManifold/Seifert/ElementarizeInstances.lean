@@ -171,7 +171,7 @@ theorem fold_collar_outer (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   have hv := planarCollarMap_val.{u} (Or.inl rfl) (0 : Fin 2)
     (p := (t.1, halfSpacePoint s hs)) (by exact hs1)
   change (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfSpacePoint s hs)).val.down = _ at hv
-  simp only [halfPoint_val_zero] at hv
+  simp only [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero] at hv
   have hr : 0 < (3 : ℝ) - s / 4 := by linarith
   have hz : (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfSpacePoint s hs)).val.down =
       (3 - s / 4) • (t.1 : ℂ) := by
@@ -193,7 +193,7 @@ theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   have hv := planarCollarMap_val.{u} (Or.inl rfl) (1 : Fin 2)
     (p := (t.1⁻¹, halfSpacePoint s hs)) (by exact hs1)
   change (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfSpacePoint s hs)).val.down = _ at hv
-  simp only [halfPoint_val_zero] at hv
+  simp only [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero] at hv
   have hr : 0 < (1 / 2 : ℝ) + s / 4 := by linarith
   have hz : (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfSpacePoint s hs)).val.down =
       (1 / 2 + s / 4) • (t.1 : ℂ) := by
@@ -452,7 +452,7 @@ theorem exists_actualSeam : ∃ Φ : PartialDiffeomorph signedCollarModel carrie
       Φ.toFun = actualSeamMap := by
   apply IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (actualSeamMap_local.isLocalDiffeomorphOn signedCollarSource)
-    isOpen_signedCollarSource'
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
   · exact ⟨((1, 1), 0), by constructor <;> norm_num⟩
   · exact actualSeamMap_injOn
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow
@@ -183,17 +184,6 @@ theorem ricciRegularityOfSolution
       ricci_norm_space := hS.ricciNormSpace
       ricci_norm_grad := hS.ricciNormGrad }
 
-omit [SigmaCompactSpace M] in
-theorem invEvolutionOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (x0 : M) :
-    InverseMetricEvolutionEquationInFrame
-      (I := I) S (coordInv (I := I) S x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
-  exact coordInvEvolution (I := I) S hS x0
 
 omit [SigmaCompactSpace M] in
 theorem ricciEvolutionOfSolution
@@ -816,7 +806,7 @@ theorem smoothOfSolution
       scalarRegular := scalarRegularityOfSolution (I := I) S hS
       ricciRegular := ricciRegularityOfSolution (I := I) S hS
       scalarEvolution := scalarEvolution_of_isSolution (I := I) S hS
-      invEvolution := invEvolutionOfSolution (I := I) S hS
+      invEvolution := coordInvEvolution (I := I) S hS
       ricciEvolution := ricciEvolutionOfSolution (I := I) S hS
       invSymm := invSymmOfSolution (I := I) S
       ricciSymm := ricciSymmOfSolution (I := I) S

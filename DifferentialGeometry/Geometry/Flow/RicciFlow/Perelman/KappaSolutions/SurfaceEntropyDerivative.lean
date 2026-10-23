@@ -2,7 +2,7 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRicciAlgebra
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 
 set_option autoImplicit false

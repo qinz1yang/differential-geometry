@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstOBDe
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHprimLabelsOBDe
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCoreOBD
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimsOfPrimOBDe
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimsOfPrimOBDe
 
 set_option autoImplicit false
 

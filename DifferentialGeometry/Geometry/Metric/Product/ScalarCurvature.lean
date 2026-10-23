@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RiemannianProduct
+import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
 
 set_option autoImplicit false
 

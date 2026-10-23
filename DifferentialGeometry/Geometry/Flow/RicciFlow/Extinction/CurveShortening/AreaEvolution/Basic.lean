@@ -18,7 +18,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSup
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
@@ -28,10 +28,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionChartReading
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CalculusBackground
+import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
@@ -45,6 +45,7 @@ import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 import DifferentialGeometry.Topology.LoopSpace.RegularBounds
 import DifferentialGeometry.Topology.LoopSpace.RegularTopology
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 
 noncomputable section
 

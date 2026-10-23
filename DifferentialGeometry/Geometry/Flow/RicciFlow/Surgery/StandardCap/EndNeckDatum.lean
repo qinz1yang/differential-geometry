@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Polar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Scalar
+import DifferentialGeometry.Geometry.Metric.Polar
+import DifferentialGeometry.Geometry.Neck.Scalar
 import DifferentialGeometry.Geometry.Metric.CylinderAxial
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 

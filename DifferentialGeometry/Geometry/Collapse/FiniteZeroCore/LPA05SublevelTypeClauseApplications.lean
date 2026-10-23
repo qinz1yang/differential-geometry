@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 
 set_option autoImplicit false
 

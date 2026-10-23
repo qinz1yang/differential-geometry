@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleRaw
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
 
 set_option autoImplicit false
 

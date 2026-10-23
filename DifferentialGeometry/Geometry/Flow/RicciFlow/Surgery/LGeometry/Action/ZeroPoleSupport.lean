@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ZeroPoleComparison
 
 set_option autoImplicit false

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeCollarCircle
+import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
 
 set_option autoImplicit false
 

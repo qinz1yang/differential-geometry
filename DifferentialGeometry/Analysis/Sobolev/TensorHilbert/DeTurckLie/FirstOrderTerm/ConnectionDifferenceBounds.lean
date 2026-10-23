@@ -365,7 +365,7 @@ private theorem lieFirstOrder_normSq_iteratedCovGrad_reindex_eq (g : SmoothRiema
     (W : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g r s i (reindexCoefficientInputSlots (I := I) (M := M) g r s W ρ)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s i W‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g r s W ρ i x
 
@@ -374,7 +374,7 @@ private theorem lieFirstOrder_normSq_iteratedCovGrad_domDom_eq (g : SmoothRieman
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 s i (domDomCongrSection (I := I) g σ S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g 0 s i S‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g σ S i x
 
@@ -384,7 +384,7 @@ theorem lieFirstOrder_normSq_iteratedCovGrad_raise_eq (g : SmoothRiemannianMetri
     ‖iteratedCovGrad (I := I) g 1 (s + 1) i
         (cometricRaiseSlot0Field (I := I) (M := M) g s W)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g 0 (s + 2) i W‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g s W i x
 
@@ -873,7 +873,7 @@ theorem lieFirstOrder_connectionDifference_bounds (g₀ : SmoothRiemannianMetric
                     (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x))
       (hgi.const_mul (diagonalGridGrowthFactor (E := E) q))
       (fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ q 1 1 2 (raisedKoszul (I := I) g₀ g₁)
         (sharpFlatEndoCc (I := I) g₀ g₁) x)
     refine le_trans hkey ?_
@@ -1030,7 +1030,7 @@ theorem lieFirstOrder_normSq_iteratedCovGrad_sE2_le (g₀ : SmoothRiemannianMetr
     ‖iteratedCovGrad (I := I) g₀ 3 4 l
         (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2 Ψ))‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l Ψ‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   rw [← MeasureTheory.integral_const_mul]
   refine MeasureTheory.integral_mono ?_ ?_ (fun x => lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_sE2_le
     (I := I) (M := M) g₀ Ψ l x)
@@ -1137,7 +1137,7 @@ theorem lieFirstOrder_piece_normSq_le (g₀ g₁ : SmoothRiemannianMetric I M)
                     (slotExtend (I := I) (M := M) g₀ 1 2 Ψ))).toSection x))
     (hgi.const_mul (diagonalGridGrowthFactor (E := E) i))
     (fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 3 4 2 (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')
       (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2 Ψ)) x)
   refine le_trans hkey ?_
@@ -1269,7 +1269,7 @@ lemma lieFirstOrder_normSq_iteratedCovGrad_ccTensor02Symm_le (g₀ : SmoothRiema
     (T : SmoothCcTensor g₀ 0 2) (j : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2 ≤
       ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_mono ?_ ?_
     (fun x => lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T j x)
   · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ 0 (2 + j)
@@ -1290,7 +1290,7 @@ lemma lieFirstOrder_riemannianFiberNormSq_ccTensor02Symm_zero_le (g₀ : SmoothR
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hrepr, _hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 0 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 0 2 x
     ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) e bse hnE hbse horth]
   have hcof : coframeS (I := I) (M := M) g₀ x 0 e = fun _ : Fin 0 → Fin n =>
       unitTensor (I := I) (M := M) x := by

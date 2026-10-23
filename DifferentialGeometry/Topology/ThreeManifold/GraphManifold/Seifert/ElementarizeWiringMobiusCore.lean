@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 
 set_option autoImplicit false
 
@@ -92,12 +92,12 @@ theorem injective_ιM (m : Q.MI) : Injective (Q.ιM m) :=
 theorem isSmoothEmbedding_ιP (j : Q.PI) :
     Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.base j).surface.kind)
       (SurfaceModel.model B.kind) ∞ (Q.ιP j) :=
-  isSmoothEmbedding_core_val_comp D (Q.emb j)
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.emb j)
 
 theorem isSmoothEmbedding_ιM (m : Q.MI) :
     Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.mob m).surface.kind)
       (SurfaceModel.model B.kind) ∞ (Q.ιM m) :=
-  isSmoothEmbedding_core_val_comp D (Q.embM m)
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (Q.embM m)
 
 end CorePieces
 

@@ -82,7 +82,7 @@ theorem euclideanMetric_ricciTensor
     ricciTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x v w = 0 := by
   rw [Connection.ricciTensor_eq_chartRicciSwap_of_basis_identity
     (euclideanMetric (E := E)) x
-    (Connection.chartRiemannBasisIdentity_holds
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
       (euclideanMetric (E := E)) x)]
   simp only [chartRicciTensor_def, euclideanMetric_chartRiemannTensor]
   simp

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 
 set_option autoImplicit false
 
@@ -101,17 +102,17 @@ theorem exists_finite_model_compact_surface_factor
                  TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) := ⟨G.toRiemannianMetric⟩
                letI : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N := hRiem
                letI := splittingFactorChartedSpace (finiteMetricReindex K hK G)
-                 (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) e
+                 (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK) (finiteMetricReindex_enorm K hK G) e
                letI := splittingFactor_isManifold_one (finiteMetricReindex K hK G)
-                 (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) e
+                 (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK) (finiteMetricReindex_enorm K hK G) e
                (CompactSpace {x : N // (e x).fst = 0} ∧ ConnectedSpace {x : N // (e x).fst = 0} ∧
                 (∀ z z' : {x : N // (e x).fst = 0}, dist z z' ≤ D) ∧
                 IsManifold 𝓘(ℝ, P) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2) {x : N // (e x).fst = 0} ∧
                 (∀ (z : {x : N // (e x).fst = 0}) (v w : TangentSpace 𝓘(ℝ, P) z),
-                  0 ≤ (inducedMetric (finiteMetricReindex K hK G) (two_le_reindex K hK)
+                  0 ≤ (inducedMetric (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
                     (finiteMetricReindex_enorm K hK G) e).sectionalCurvature z v w) ∧
                 ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2)
-                  (splittingProductDiffeomorph (finiteMetricReindex K hK G) (two_le_reindex K hK)
+                  (splittingProductDiffeomorph (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
                     (finiteMetricReindex_enorm K hK G) e)) ∧
                (∃ (S : Type) (_ : MetricSpace S) (_ : ChartedSpace E2 S) (_ : IsManifold (𝓡 2) ∞ S)
                   (φ : S ≃ₜ {x : N // (e x).fst = 0}),
@@ -147,6 +148,6 @@ theorem exists_finite_model_compact_surface_factor
       ⟨G.toRiemannianMetric⟩
     let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
     exact surfaceFactor_oriented_smoothCarrier (k := K - 2) (finiteMetricReindex K hK G)
-      (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) oN e
+      (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK) (finiteMetricReindex_enorm K hK G) oN e
 
 end DifferentialGeometry.Geometry.Collapse

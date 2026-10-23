@@ -1,3 +1,6 @@
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRankRigidity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
+import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelPersistence
 
 set_option autoImplicit false

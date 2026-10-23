@@ -107,7 +107,7 @@ theorem oneMinusConnLapSmooth_toL2_inner_eq_h1_two
           (covGrad (I := I) (M := M) g 0 2 v).toFun =
         - tensorL2Inner (I := I) (M := M) g 0 2
             (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun :=
-    tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_two
+    green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
       (I := I) (M := M) g T v
   have h_lhs :
       ⟪((oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :

@@ -334,7 +334,7 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_
     have h := horth i i
     rw [ite_eq_left rfl] at h
     exact h
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg).toSection x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 2 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2

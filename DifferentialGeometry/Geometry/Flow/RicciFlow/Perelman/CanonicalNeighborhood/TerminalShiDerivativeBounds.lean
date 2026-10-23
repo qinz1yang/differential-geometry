@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -193,7 +194,7 @@ theorem standardRmNormSq3_roundSphere_le_twelve (l : ℝ)
 
 theorem standardRmNormSq3_roundSphere_scalar_one_le_twelve :
     standardRmNormSq3 (standardRmDiag3 (1 / 3) (1 / 3) (1 / 3)) ≤ 12 := by
-  rw [standardRmNormSq3_roundSphere_scalar_one]
+  rw [DifferentialGeometry.Geometry.Curvature.standardRmNormSq3_standardRmDiag3_roundSphere]
   norm_num
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

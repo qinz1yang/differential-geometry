@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ChartComponentIdentity
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Section
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -72,19 +73,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianFiberNormSq_neg_value
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-        (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private theorem rawTensorConnLapSmooth_fiberNormSq_le_secondCovGrad_jet
@@ -421,7 +409,7 @@ private theorem rawTensorConnLapSmooth_iteratedCovGrad_riemannianFiberNormSq_jet
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + a) x (Comm.toSection x) := by
       rw [SmoothCcTensor.toSection_neg]
       rw [show ((-Comm.toSection) x : TensorRSSpace 0 (2 + a) I x) = -(Comm.toSection x) from rfl]
-      exact riemannianFiberNormSq_neg_value (I := I) (M := M) g₀ 0 (2 + a) x (Comm.toSection x)
+      exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 (2 + a) x (Comm.toSection x)
     rw [hneg]
     have hC := hCfun 0 W x
     rw [iteratedCovGrad_zero] at hC

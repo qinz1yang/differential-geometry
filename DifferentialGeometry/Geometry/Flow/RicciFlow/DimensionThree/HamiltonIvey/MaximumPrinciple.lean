@@ -1048,7 +1048,7 @@ private theorem intrinsicUhlenbeckIota_spec :
         (metricCompInFrame (I := I) S (fun a x => basisAt x a))
         (ricciCompInFrame (I := I) S (fun a x => basisAt x a)) := by
       intro τ x i j
-      exact metricCompInFrame_timeDeriv (I := I) S hS (fun a x => basisAt x a) τ x i j
+      exact metricCompInFrame_hasDerivWithinAt (I := I) S hS (fun a x => basisAt x a) τ x i j
     have hgram_cont : ∀ x : M, ∀ a b : Fin 3,
         ContinuousOn (fun s : ℝ =>
           movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota s x a b)

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerZero
 
 set_option autoImplicit false
 
@@ -147,8 +148,6 @@ theorem eq_horoCurve {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
   have := (mul_eq_zero.1 this).resolve_left (by norm_num)
   linear_combination -this
 
-theorem cuspZeroHeight_horoCurve' {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    cuspZeroHeight (horoCurve z t) = cuspZeroHeight z := cuspZeroHeight_horoCurve hz t
 
 theorem circleCurve_add (v ω₀ : ℂ) (s u : ℝ) :
     circleCurve v (ω₀ * exp ((s : ℂ) * I)) u = circleCurve v ω₀ (s + u) := by

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageGeometryH74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RowsLinkOfStageSrc74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSrc74
 
 set_option autoImplicit false
 

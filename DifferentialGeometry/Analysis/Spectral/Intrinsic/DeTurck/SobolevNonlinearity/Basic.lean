@@ -1078,7 +1078,7 @@ theorem exists_norm_smoothCcToTensorHs_ccTensor02Symm_le (g₀ : SmoothRiemannia
   have hterm : ∑ j ∈ Finset.range (n + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ≤
       ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-    Finset.sum_le_sum fun j _ => norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g₀ T
+    Finset.sum_le_sum fun j _ => tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T
                                    j
   have h2 := hCb T
   calc ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) (ccTensor02Symm (I := I) (M := M) g₀ T)‖

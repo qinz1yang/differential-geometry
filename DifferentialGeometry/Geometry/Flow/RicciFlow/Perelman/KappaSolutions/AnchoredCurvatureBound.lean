@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredSpatialPointSelection
+import DifferentialGeometry.Geometry.Metric.Distance.PointSelection
 
 set_option autoImplicit false
 

@@ -425,7 +425,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
         CS l * Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
       rcases Nat.eq_zero_or_pos l with hl0 | hl1
       · subst hl0
-        have hzero := riemannianFiberNormSq_ccTensor02Symm_le_of_gFibreOpBound (I := I) (M := M) g₀ S hδ0
+        have hzero := riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ S hδ0
           hboundS x
         have hδsq : δ ^ 2 ≤ δ₀ ^ 2 := pow_le_pow_left₀ hδ0 hδ_le 2
         have hone : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (0 + 2) :=
@@ -443,7 +443,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
         have hcs_nn : (0 : ℝ) ≤ fr ^ 2 * δ₀ ^ 2 :=
           mul_nonneg (sq_nonneg _) (sq_nonneg _)
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hone hcs_nn
-      · have hsymm := palatiniRiemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ S l x
+      · have hsymm := riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ S l x
         have hsingle : b l ≤ Combinatorics.antidiagonalTupleGrid b l :=
           le_antidiagonalTupleGrid b hb l hl1
         have hgw : Combinatorics.antidiagonalTupleGrid b l ≤
@@ -473,7 +473,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
       (ccTensor02Symm (I := I) (M := M) g₀ S) σ]
   rw [hlift]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 4 6 2
     (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 4 6 (curvatureDecompositionSlotPerm σ)
@@ -650,7 +650,7 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) := by
       intro l x
-      rw [hcP, iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]

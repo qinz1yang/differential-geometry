@@ -63,7 +63,7 @@ theorem deriv_comp_eq_inner_grad_velocity
       exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).apply_symm_apply 1,
       fderiv_apply_one_eq_deriv]
   rw [hd, mvfderiv_comp_apply t hfmd hγmd e, he]
-  exact (gradFun_metricDual (I := I) g f (γ t)
+  exact (inner_gradFun (I := I) g f (γ t)
     ((mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] TangentSpace I (γ t)) 1)).symm
 
 omit [InnerProductSpace ℝ E] in

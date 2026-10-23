@@ -1,6 +1,10 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+import DifferentialGeometry.Geometry.Curvature.Product
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+import DifferentialGeometry.Geometry.Metric.AddCircle
+import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspMetric
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 
 set_option autoImplicit false
 

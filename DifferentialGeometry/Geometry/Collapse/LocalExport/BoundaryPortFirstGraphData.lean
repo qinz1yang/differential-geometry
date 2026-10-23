@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphData
+import DifferentialGeometry.Geometry.Fibration.FirstGraphData
 
 set_option autoImplicit false
 

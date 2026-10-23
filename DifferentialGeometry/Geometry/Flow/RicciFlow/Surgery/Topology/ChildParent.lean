@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Manifold.CountableAtlas

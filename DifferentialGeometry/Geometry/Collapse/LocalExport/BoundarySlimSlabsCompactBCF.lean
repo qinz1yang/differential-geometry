@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
+import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
 
 set_option autoImplicit false
 
@@ -24,13 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
-theorem ball_rescale_iff_BCF {Z : Type*} {m : MetricSpace Z} {r : Z → ℝ} {j x : Z}
-    (hj : 0 < r j) {k : ℝ} :
-    x ∈ @ball Z (m.rescale (r j)⁻¹ (inv_pos.mpr hj)).toPseudoMetricSpace j k ↔
-      x ∈ @ball Z m.toPseudoMetricSpace j (k * r j) := by
-  change (r j)⁻¹ * @dist Z m.toDist x j < k ↔ @dist Z m.toDist x j < k * r j
-  rw [inv_mul_lt_iff₀ hj]
-  constructor <;> intro h <;> linarith
 
 section Centre
 
@@ -47,7 +41,7 @@ theorem SlimCentreOn.isCompact_closedSlab_BCF (c : SlimCentreOn X g hmetric ρ h
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) ∧
         |c.coord_BCG2 x| ≤ a} := by
     ext x
-    exact and_congr_left' (ball_rescale_iff_BCF (m := mX) hr (k := (10 ^ 6 * Δ))).symm
+    exact and_congr_left' (DifferentialGeometry.Geometry.Collapse.mem_ball_rescale_iff_FPRE (m := mX) hr (k := (10 ^ 6 * Δ))).symm
   rw [hS]
   let Pk := c.packet
   let iZ := c.instZ

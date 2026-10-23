@@ -32,18 +32,18 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSup
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IntegralBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CalculusBackground
+import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskAreaMetricFirstVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
@@ -64,6 +64,7 @@ import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 
 noncomputable section
 

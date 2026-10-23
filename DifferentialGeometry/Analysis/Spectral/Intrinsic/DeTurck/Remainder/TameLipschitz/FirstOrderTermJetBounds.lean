@@ -487,7 +487,7 @@ private lemma pAO_riemannianFiberNormSq_lieFirstOrderKappa_eq (g₀ g₁ g_bg : 
       SmoothCcTensor.toSection_neg]
     rfl
   rw [hsec]
-  exact riemannianFiberNormSq_neg_value (I := I) (M := M) g₀ 0 3 x _
+  exact lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 3 x _
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (cometricRaiseSlot0Field riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq) in
 omit [SigmaCompactSpace M] in
@@ -513,7 +513,7 @@ private lemma pAO_normSq_iteratedCovGrad_raiseDomDom_eq (g₀ : SmoothRiemannian
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
           (domDomCongrSection (I := I) g₀ σ κ'))‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 0 3 n κ'‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
+  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact pAO_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ σ κ' n x
 
@@ -597,7 +597,7 @@ theorem pAO_sharpFlat_jetSum_tame (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
         2 * ‖iteratedCovGrad (I := I) g₀ 1 1 q DiffIns‖ ^ 2 +
           2 * ‖iteratedCovGrad (I := I) g₀ 1 1 q IdIns‖ ^ 2 := by
       rw [hdecomp]
-      exact lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 1 1 q DiffIns IdIns
+      exact lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 1 1 q DiffIns IdIns
     have hexp : (2 * (Cb q * Kt q) + 2 * ‖iteratedCovGrad (I := I) g₀ 1 1 q IdIns‖ ^ 2) * W =
         2 * (Cb q * Kt q * W) + 2 * ‖iteratedCovGrad (I := I) g₀ 1 1 q IdIns‖ ^ 2 * W := by
       ring
@@ -708,7 +708,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
             (ccTensor02Symm (I := I) (M := M) g₀ P))‖ ^ 2 ≤
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
       intro j _
-      rw [lieCorrectionZero_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P) j]
+      rw [lieFirstOrder_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P) j]
       exact lieCorrectionZero_normSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P j
     refine le_trans (Finset.sum_le_sum hstep) ?_
     rw [hW_def]
@@ -756,14 +756,14 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
             + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ g_bg)‖ ^ 2 := by
       rw [hκeq]
     rw [hnorm]
-    have k1 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+    have k1 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg
         + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ g_bg)
-    have k2 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+    have k2 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
-    have k3 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+    have k3 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg)
     exact weighted_four_term k1 k2 k3
   refine le_trans (Finset.sum_le_sum hstep) ?_

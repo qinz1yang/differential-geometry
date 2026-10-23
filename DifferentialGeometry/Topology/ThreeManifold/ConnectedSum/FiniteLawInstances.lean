@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 set_option autoImplicit false
 
@@ -21,20 +22,7 @@ theorem connectedSum_sphere_right (M : ConnectedClosedOrientedManifold.{u} 3) :
       M.toClosedOrientedManifold) :=
   connectedSum_sphere_right_of_binaryConnectedSumLaws binaryConnectedSumLaws_holds M
 
-theorem finiteConnectedSum_append (L K : List (ConnectedClosedOrientedManifold.{u} 3)) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum (L ++ K)).toClosedOrientedManifold
-      (connectedSum (finiteConnectedSum L) (finiteConnectedSum K)).toClosedOrientedManifold) :=
-  finiteConnectedSum_append_of_connectedSumLaws connectedSumLaws_holds L K
 
-theorem finiteConnectedSum_congr {L K : List (ConnectedClosedOrientedManifold.{u} 3)}
-    (hf : List.Forall₂ (fun (M N : ConnectedClosedOrientedManifold.{u} 3) =>
-      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-        M.toClosedOrientedManifold N.toClosedOrientedManifold)) L K) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum L).toClosedOrientedManifold
-      (finiteConnectedSum K).toClosedOrientedManifold) :=
-  finiteConnectedSum_congr_of_connectedSumLaws connectedSumLaws_holds hf
 
 theorem finiteConnectedSum_opposite (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph

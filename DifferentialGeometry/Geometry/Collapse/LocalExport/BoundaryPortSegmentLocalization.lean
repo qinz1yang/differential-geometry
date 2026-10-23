@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
+import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypes
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
 
 set_option autoImplicit false
 

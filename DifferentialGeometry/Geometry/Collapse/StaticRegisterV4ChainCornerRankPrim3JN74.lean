@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerDescentAt3JN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerRankPrimJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRankPrim
 
 set_option autoImplicit false
 

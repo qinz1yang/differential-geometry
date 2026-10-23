@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CompactDoublePatchCurvature
+import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
 
 set_option autoImplicit false
 noncomputable section

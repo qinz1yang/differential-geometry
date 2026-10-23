@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ScalarComparison
+import DifferentialGeometry.Analysis.ODE.ScalarComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
 
 noncomputable section

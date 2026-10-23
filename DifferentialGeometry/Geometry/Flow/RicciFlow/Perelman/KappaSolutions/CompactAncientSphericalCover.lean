@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveRicciCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Curvature.PositiveRicciCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientPositive
 
 set_option autoImplicit false

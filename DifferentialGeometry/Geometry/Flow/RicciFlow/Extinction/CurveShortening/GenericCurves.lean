@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecificLimits.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Convergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContractibleLoopPerturbation
+import DifferentialGeometry.Topology.LoopSpace.ContractibleLoopPerturbation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyExtension
 import DifferentialGeometry.Topology.LoopSpace.GenericApproximation

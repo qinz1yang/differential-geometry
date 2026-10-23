@@ -1,5 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
 set_option autoImplicit false
 
@@ -147,15 +151,11 @@ theorem modThree_mem {z : ℂ} (hz : ‖z‖ < 1) :
 omit h in
 theorem norm_lt_one_of_domZeroThree {z : ℂ} (hz : z ∈ domZeroThree σ) : ‖z‖ < 1 := hz.1
 
-omit h in
-theorem norm_exp_neg_mul (z : ℂ) : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
-  rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I, one_mul]
 
 omit h in
 theorem norm_lt_one_of_domOneThree {z : ℂ} (hz : z ∈ domOneThree σ) : ‖z‖ < 1 := by
   have := hz.1
-  rwa [norm_exp_neg_mul] at this
+  rwa [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_mul_sph] at this
 
 omit h in
 theorem norm_lt_one_of_domOneTwo {z : ℂ} (hz : z ∈ domOneTwo σ) : ‖z‖ < 1 := hz.1
@@ -347,18 +347,14 @@ theorem norm_bridgeZero_gt {z : ℂ} (hz : z ∈ domZeroThree σ) : 13 / 5 < ‖
   rw [(norm_bridgeZero h hz).1]
   exact (modThree_mem h (norm_lt_one_of_domZeroThree hz)).1
 
-omit h in
-theorem normSq_eq_sq_norm_aux (w : ℂ) : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
 
 theorem norm_bridgeTwo_lt {z : ℂ} (hz : z ∈ domOneTwo σ) : ‖bridgeTwo σ z‖ < 3 / 2 := by
   obtain ⟨e1, e2⟩ := norm_bridgeTwo h hz
   have hA := modOne_mem h (norm_lt_one_of_domOneTwo hz)
   have hB := modTwo_mem h (norm_lt_one_of_domOneTwo hz)
-  have q1 := normSq_eq_sq_norm_aux (bridgeTwo σ z - 3 / 2)
-  have q2 := normSq_eq_sq_norm_aux (bridgeTwo σ z + 3 / 2)
-  have q := normSq_eq_sq_norm_aux (bridgeTwo σ z)
+  have q1 := EuclidShape.normSq_eq_sq_norm (bridgeTwo σ z - 3 / 2)
+  have q2 := EuclidShape.normSq_eq_sq_norm (bridgeTwo σ z + 3 / 2)
+  have q := EuclidShape.normSq_eq_sq_norm (bridgeTwo σ z)
   rw [e1] at q1
   rw [e2] at q2
   simp only [sub_re, add_re, sub_im, add_im, div_ofNat_re, div_ofNat_im, Complex.re_ofNat,
@@ -397,20 +393,12 @@ theorem canon_eq_of_hd {j : Fin 3} {z w : ℂ} (e : hd σ j w = hd σ j z) :
     canon σ j w = canon σ j z := by
   rw [canon, canon, e]
 
-omit h in
-theorem exp_neg_mul_refl_one (z : ℂ) :
-    exp (-((σ.θ₃ : ℂ) * I)) * σ.refl 1 z = conj (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
-  change exp (-((σ.θ₃ : ℂ) * I)) * (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
-  rw [map_mul, ← Complex.exp_conj, ← mul_assoc, ← Complex.exp_add]
-  congr 2
-  simp only [map_neg, map_mul, Complex.conj_ofReal, Complex.conj_I]
-  ring
 
 theorem bridgeOne_refl_one (z : ℂ) : bridgeOne σ (σ.refl 1 z) = conj (bridgeOne σ z) := by
   have h0 := canon_eq_of_hd (hd_refl_one_zero h z)
   have h2 := canon_eq_of_hd (hd_refl_one_two h z)
   have hc : cofOneThree σ (σ.refl 1 z) = cofOneThree σ z := by
-    rw [cofOneThree, cofOneThree, exp_neg_mul_refl_one, pairCof_conj]
+    rw [cofOneThree, cofOneThree, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.exp_neg_mul_refl_one_sph, pairCof_conj]
   have hb : cofBridgeOne σ (σ.refl 1 z) = cofBridgeOne σ z := by
     rw [cofBridgeOne, cofBridgeOne, modThree, modThree, modOne, modOne, h0, h2, hc]
   rw [bridgeOne, bridgeOne, modThree, modThree, modOne, modOne, h0, h2, hb, wallSide_refl_one,
@@ -424,7 +412,7 @@ theorem bridgeZero_refl_zero (z : ℂ) : bridgeZero σ (σ.refl 0 z) = conj (bri
     exact pairCof_conj z
   have hb : cofBridgeZero σ (σ.refl 0 z) = cofBridgeZero σ z := by
     rw [cofBridgeZero, cofBridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hc]
-  rw [bridgeZero, bridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hb, wallSide_refl_zero,
+  rw [bridgeZero, bridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hb, CompactShape.wallSide_refl_zero_sph,
     twoCircle_neg]
 
 theorem sideTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : sideTwo σ (σ.refl 2 z) = -sideTwo σ z := by
@@ -490,7 +478,7 @@ theorem hd_ne_zero_of_domOneThree {z : ℂ} (hz : z ∈ domOneThree σ) :
   have b := mob_ne_zero_of_mem_pairDom (sideOneThree_pos h) (sideOneThree_lt_one h) hz
   refine ⟨?_, ?_⟩
   · change ‖z‖ ≠ 0
-    rw [← norm_exp_neg_mul]
+    rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_mul_sph]
     exact norm_ne_zero_iff.2 a
   · change ‖mob σ.vertexOne z‖ ≠ 0
     rw [norm_mob_vertexOne_eq]

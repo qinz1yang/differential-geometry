@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2bAssembly
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesV2b
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChartOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLayerConsumerOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart

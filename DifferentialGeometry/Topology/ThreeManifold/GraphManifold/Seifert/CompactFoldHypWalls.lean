@@ -1,6 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 
 set_option autoImplicit false
 
@@ -23,7 +26,7 @@ theorem discAngle_eq_of_ray {θ : ℝ} (hθ0 : -Real.pi < θ) (hθ1 : θ < Real.
     (hre : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re) : discAngle w = θ := by
   set u := exp (-((θ : ℂ) * I)) * w with hu
   have hu0 : u ≠ 0 := mul_ne_zero (Complex.exp_ne_zero _) hw
-  have hpos : 0 < ‖u‖ + u.re := norm_add_re_pos_of_re hu0 hre
+  have hpos : 0 < ‖u‖ + u.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hu0 hre
   have hw' : w = u * exp ((θ : ℂ) * I) := by
     rw [hu, mul_comm (exp _) w, mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero,
       mul_one]
@@ -34,11 +37,7 @@ theorem discAngle_eq_of_ray {θ : ℝ} (hθ0 : -Real.pi < θ) (hθ1 : θ < Real.
 
 variable {σ : CompactShape}
 
-theorem norm_refl_zero' (z : ℂ) : ‖σ.refl 0 z‖ = ‖z‖ := Complex.norm_conj z
 
-theorem norm_refl_one' (z : ℂ) : ‖σ.refl 1 z‖ = ‖z‖ := by
-  change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
-  rw [norm_mul, norm_exp_two, one_mul, Complex.norm_conj]
 
 theorem hypOuterGerm_refl_zero (z : ℂ) :
     compactOuterGerm σ.p₃ (σ.refl 0 z) = conj (compactOuterGerm σ.p₃ z) :=
@@ -46,7 +45,7 @@ theorem hypOuterGerm_refl_zero (z : ℂ) :
 
 theorem hypOuterGerm_refl_one (z : ℂ) :
     compactOuterGerm σ.p₃ (σ.refl 1 z) = conj (compactOuterGerm σ.p₃ z) := by
-  rw [← compactOuterGerm_conj, compactOuterGerm, compactOuterGerm, norm_refl_one',
+  rw [← compactOuterGerm_conj, compactOuterGerm, compactOuterGerm, CompactShape.norm_refl_one_sph,
     Complex.norm_conj, Complex.conj_conj]
   change -(((7 / 2 - ‖z‖ ^ σ.p₃ / 2 : ℝ) : ℂ) * (conj (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) /
     ‖z‖) ^ σ.p₃) = _
@@ -56,10 +55,10 @@ theorem hypOuterGerm_refl_one (z : ℂ) :
     simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
     push_cast
     ring
-  have hp : (-σ.θ₃) * (σ.p₃ : ℝ) = -Real.pi := by rw [neg_mul, θ₃_mul]
+  have hp : (-σ.θ₃) * (σ.p₃ : ℝ) = -Real.pi := by rw [neg_mul, CompactShape.θ₃_mul]
   have e1 : exp (2 * ((-σ.θ₃ : ℝ) : ℂ) * I) ^ σ.p₃ = 1 := by
     rw [← Complex.exp_nat_mul, show (σ.p₃ : ℂ) * (2 * ((-σ.θ₃ : ℝ) : ℂ) * I) =
-      -(2 * ((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, θ₃_mul, Complex.exp_neg,
+      -(2 * ((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, CompactShape.θ₃_mul, Complex.exp_neg,
       Complex.exp_two_pi_mul_I, inv_one]
   rw [e, mul_div_assoc, mul_pow, e1, one_mul]
 
@@ -74,7 +73,7 @@ theorem hypApexOne_refl_one (z : ℂ) :
 
 theorem hypApexOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 + σ.rotOne (σ.refl 2 z) ^ σ.p₁ / 2 = conj (3 / 2 + σ.rotOne z ^ σ.p₁ / 2) := by
-  simp only [rotOne_refl_two h hz, mul_pow, hypExp_two_pow_eq_one (θ₁_mul σ), one_mul, map_add,
+  simp only [rotOne_refl_two h hz, mul_pow, hypExp_two_pow_eq_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ), one_mul, map_add,
     map_div₀, map_pow, map_ofNat]
 
 theorem hypApexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
@@ -83,7 +82,7 @@ theorem hypApexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem hypApexTwo_refl_zero (z : ℂ) :
     -(3 / 2) + σ.rotTwo (σ.refl 0 z) ^ σ.p₂ / 2 = conj (-(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2) := by
-  simp only [rotTwo_refl_zero h, mul_pow, hypExp_two_pow_eq_one (θ₂_mul σ), one_mul, map_add,
+  simp only [rotTwo_refl_zero h, mul_pow, hypExp_two_pow_eq_one (CompactShape.θ₂_mul_sph σ), one_mul, map_add,
     map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem lensCoord_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
@@ -214,9 +213,9 @@ omit h in
 theorem discAngle_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : discAngle z = σ.θ₃ := by
   have hs := sector_three hz
-  refine discAngle_eq_of_ray (by linarith [θ₃_pos σ, Real.pi_pos])
-    (by linarith [θ₃_le σ, Real.pi_pos]) h0 ?_ (re_rot_nonneg (θ₃_pos σ) (θ₃_le σ) hs.1 hs.2)
-  have := wallSide_one_eq_neg_im (σ := σ) z
+  refine discAngle_eq_of_ray (by linarith [CompactShape.θ₃_pos σ, Real.pi_pos])
+    (by linarith [CompactShape.θ₃_le σ, Real.pi_pos]) h0 ?_ (re_rot_nonneg (CompactShape.θ₃_pos σ) (CompactShape.θ₃_le σ) hs.1 hs.2)
+  have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) z
   linarith
 
 theorem psiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo)
@@ -228,8 +227,8 @@ theorem psiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.ver
     intro h0
     rw [h0, norm_zero, zero_re, add_zero] at hv
     exact lt_irrefl 0 hv
-  refine discAngle_eq_of_ray (by linarith [θ₂_pos σ, Real.pi_pos])
-    (by linarith [θ₂_le σ, Real.pi_pos]) hne ?_ (re_rot_nonneg (θ₂_pos σ) (θ₂_le σ) hs.1 hs.2)
+  refine discAngle_eq_of_ray (by linarith [CompactShape.θ₂_pos σ, Real.pi_pos])
+    (by linarith [CompactShape.θ₂_le σ, Real.pi_pos]) hne ?_ (re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2)
   have e := rotTwo_rot_im_mul_normSq h z
   rw [hw, mul_zero, neg_zero] at e
   exact (mul_eq_zero.1 e).resolve_right
@@ -246,8 +245,8 @@ theorem psiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vert
   have hz1 := norm_lt_one_of_mem h hz
   obtain ⟨hv, -, hr⟩ := valid_one h hz h1
   have hne : σ.rotOne z ≠ 0 := rotOne_ne_zero h hz1 h1
-  refine discAngle_eq_of_ray (by linarith [θ₁_pos σ, Real.pi_pos])
-    (by linarith [θ₁_le σ, Real.pi_pos]) hne ?_ hr
+  refine discAngle_eq_of_ray (by linarith [CompactShape.θ₁_pos σ, Real.pi_pos])
+    (by linarith [CompactShape.θ₁_le σ, Real.pi_pos]) hne ?_ hr
   have e := rotOne_rot_im_mul_normSq h hz1
   rw [im_rotTwo_of_wallTwo h hz1 hw, mul_zero, neg_zero] at e
   have ht0 := sideOneTwo_pos h
@@ -272,7 +271,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     rw [hw, mul_zero, neg_zero] at e
     exact (mul_eq_zero.1 e).resolve_right
       (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
-  have hre : 0 ≤ u.re := re_rot_nonneg (θ₂_pos σ) (θ₂_le σ) hs.1 hs.2
+  have hre : 0 ≤ u.re := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
     rw [hu, ← mul_assoc, exp_mul_exp_neg, one_mul]
   have hn : ‖σ.rotTwo z‖ = u.re := by
@@ -296,7 +295,7 @@ theorem lensCoord_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     rw [hw, mul_zero] at e
     exact (mul_eq_zero.1 e).resolve_right
       (normSq_pos_of_ne (one_sub_conj_vertexOne_mul_ne_zero h hz1)).ne'
-  have hre : 0 ≤ (σ.rotOne z).re := re_nonneg_of_sector (θ₁_pos σ) (θ₁_le σ) hs.1 hs.2
+  have hre : 0 ≤ (σ.rotOne z).re := re_nonneg_of_sector (CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
     rw [eq_ofReal_of_im him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
   have hd0 : hd σ 0 z = (σ.rotOne z).re := by
@@ -334,7 +333,7 @@ theorem blendThree_lt_of_wallZero {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
     blendThree σ w δ z < -w := by
   have hc := canon_one_lt_of_wallZero h hz h0 hw0
   have hq : 0 < w / δ := div_pos hw hδ
-  rw [blendThree, discAngle_of_wallZero hw0, mul_zero, zero_div, zero_sub]
+  rw [blendThree, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.discAngle_of_wallZero hw0, mul_zero, zero_div, zero_sub]
   have := mul_pos hq (sub_pos.2 hc)
   nlinarith
 
@@ -343,7 +342,7 @@ theorem blendThree_gt_of_wallOne {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : �
     w < blendThree σ w δ z := by
   have hc := canon_zero_lt_of_wallOne h hz h0 hw1
   have hq : 0 < w / δ := div_pos hw hδ
-  rw [blendThree, discAngle_of_wallOne hz h0 hw1, mul_div_assoc, div_self (θ₃_pos σ).ne']
+  rw [blendThree, discAngle_of_wallOne hz h0 hw1, mul_div_assoc, div_self (CompactShape.θ₃_pos σ).ne']
   have := mul_pos hq (sub_pos.2 hc)
   nlinarith
 
@@ -506,7 +505,7 @@ theorem continuousAt_canon_of_disc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
 theorem continuousAt_blendThree_of_disc (w δ : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖z‖ + z.re) : ContinuousAt (blendThree σ w δ) z := by
   have hd : ContinuousAt (fun u : ℂ => discAngle u) z :=
-    (contDiffAt_discAngle_comp' contDiffAt_id hψ).continuousAt
+    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id hψ).continuousAt
   exact (continuousAt_const.mul (((continuousAt_const.mul hd).div_const _).sub
     continuousAt_const)).add (continuousAt_const.mul
       ((continuousAt_canon_of_disc h 1 hz).sub (continuousAt_canon_of_disc h 0 hz)))
@@ -564,7 +563,7 @@ theorem isOpen_hypWallSetOne (L : HypLayout) : IsOpen (hypWallSetOne σ L) := by
   have c2 : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
     (continuous_norm.add Complex.continuous_re).continuousAt
   have c8 : ContinuousAt (fun u : ℂ => 2 * σ.θ₃ - discAngle u) z :=
-    continuousAt_const.sub (contDiffAt_discAngle_comp' contDiffAt_id a2).continuousAt
+    continuousAt_const.sub (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiffAt_discAngle_comp contDiffAt_id a2).continuousAt
   filter_upwards [continuous_norm.continuousAt.eventually (gt_mem_nhds a1),
     c2.eventually (lt_mem_nhds a2), (continuousAt_hd_of_disc h 1 a1).eventually (lt_mem_nhds a3),
     (continuousAt_canon_of_disc h 1 a1).eventually (lt_mem_nhds a4), e5,
@@ -637,8 +636,8 @@ theorem wall_mem_hypWallSetZero {L : HypLayout} (hg0 : 0 < L.g) (hgb : L.g < L.b
       exact hg0
     · right
       rw [psiTwo_of_wallZero h hz h2 hw0]
-      exact ⟨(valid_two h hz h2).1, by linarith [θ₂_pos σ, Real.pi_pos],
-        by linarith [θ₂_le σ, Real.pi_pos]⟩
+      exact ⟨(valid_two h hz h2).1, by linarith [CompactShape.θ₂_pos σ, Real.pi_pos],
+        by linarith [CompactShape.θ₂_le σ, Real.pi_pos]⟩
 
 theorem wall_mem_hypWallSetOne {L : HypLayout} (hgb : L.g < L.b) (hb1 : L.b < 1)
     (he : 0 < L.e) (hc2 : canonForm (tauTwo σ) L.b < -L.e)
@@ -656,9 +655,9 @@ theorem wall_mem_hypWallSetOne {L : HypLayout} (hgb : L.g < L.b) (hb1 : L.b < 1)
       have := mul_le_mul_of_nonneg_left q (mul_nonneg zero_le_two σ.sin_θ₁_pos.le)
       linarith
   · rw [hd3]
-    linarith [θ₃_pos σ, Real.pi_pos]
+    linarith [CompactShape.θ₃_pos σ, Real.pi_pos]
   · rw [hd3]
-    linarith [θ₃_le σ, Real.pi_pos]
+    linarith [CompactShape.θ₃_le σ, Real.pi_pos]
 
 theorem wall_mem_hypWallSetTwo {L : HypLayout} (hg0 : 0 < L.g) (hβ0 : 0 < L.β)
     (hg₃ : L.g₃ < tauThree σ) {z : ℂ} (hz : z ∈ σ.triangle) (hw2 : σ.wallSide 2 z = 0) :
@@ -676,8 +675,8 @@ theorem wall_mem_hypWallSetTwo {L : HypLayout} (hg0 : 0 < L.g) (hβ0 : 0 < L.β)
     exact hg0
   · right
     rw [psiOne_of_wallTwo h hz h1 hw2]
-    exact ⟨(valid_one h hz h1).1, by linarith [θ₁_pos σ, Real.pi_pos],
-      by linarith [θ₁_le σ, Real.pi_pos]⟩
+    exact ⟨(valid_one h hz h1).1, by linarith [CompactShape.θ₁_pos σ, Real.pi_pos],
+      by linarith [CompactShape.θ₁_le σ, Real.pi_pos]⟩
 
 theorem foldWall_diff_subset_hypWallNbhd {L : HypLayout} (hg0 : 0 < L.g) (hga : L.g < L.a)
     (hab : L.a < L.b) (hb1 : L.b < 1) (he : 0 < L.e) (hc1 : canonForm (tauOne σ) L.b < -L.e)
@@ -704,7 +703,7 @@ theorem hypPreFold_refl_zero {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
   obtain ⟨⟨-, -, a3, a4, a5, a6, a7⟩, ⟨-, -, b3, b4, b5, b6, -⟩⟩ := hz
   have n1 : hd σ 1 (σ.refl 0 z) = hd σ 1 z := hd_refl_zero_one h z
   have c1 : canon σ 1 (σ.refl 0 z) = canon σ 1 z := canon_eq_of_hd n1
-  have n0 : ‖σ.refl 0 z‖ = ‖z‖ := norm_refl_zero' z
+  have n0 : ‖σ.refl 0 z‖ = ‖z‖ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_refl_zero_sph z
   rw [n1] at b5
   have g1 : ¬ hd σ 0 z < L.g := not_lt.2 a3.le
   have g1' : ¬ hd σ 0 (σ.refl 0 z) < L.g := not_lt.2 b3.le
@@ -744,7 +743,7 @@ theorem hypPreFold_refl_one {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
   obtain ⟨⟨-, a2, a3, a4, a5, a6, a7, a8⟩, ⟨-, -, b3, b4, b5, b6, -, -⟩⟩ := hz
   have n0 : hd σ 0 (σ.refl 1 z) = hd σ 0 z := hd_refl_one_zero h z
   have c0 : canon σ 0 (σ.refl 1 z) = canon σ 0 z := canon_eq_of_hd n0
-  have nn : ‖σ.refl 1 z‖ = ‖z‖ := norm_refl_one' z
+  have nn : ‖σ.refl 1 z‖ = ‖z‖ := CompactShape.norm_refl_one_sph z
   rw [n0] at b5
   have g2 : ¬ hd σ 1 z < L.g := not_lt.2 a3.le
   have g2' : ¬ hd σ 1 (σ.refl 1 z) < L.g := not_lt.2 b3.le
@@ -757,7 +756,7 @@ theorem hypPreFold_refl_one {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
   simp only [c1, ite_false]
   by_cases c3 : ‖z‖ < L.g₃
   · simp only [c3, ite_true]
-    exact hypOuterGerm_refl_one z
+    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.hypOuterGerm_refl_one z
   simp only [c3, ite_false]
   by_cases c4 : canon σ 0 z < -L.e
   · simp only [c4, ite_true]

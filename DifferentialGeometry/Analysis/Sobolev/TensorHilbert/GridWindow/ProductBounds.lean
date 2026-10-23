@@ -303,14 +303,14 @@ theorem gridIntGrad (g₀ : SmoothRiemannianMetric I M) :
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (1 + d)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (1 + d) P).toSection x) := by
       intro d x
-      rw [hv, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      rw [hv, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g₀ 0 (2 + 1) d (Λ⁻¹) u,
         SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
         DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 ((2 + 1) + d) x (Λ⁻¹) _, hu,
         riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 1 d P x]
       field_simp
     have htop : Λ ^ 2 * ‖iteratedCovGrad (I := I) g₀ 0 (2 + 1) m v‖ ^ 2 = Rtop ^ 2 := by
-      rw [hv, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      rw [hv, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g₀ 0 (2 + 1) m (Λ⁻¹) u,
         normSqSmul (I := I) (M := M) g₀ (Λ⁻¹) _, hu,
         iteratedCovGrad_norm_comp (I := I) (M := M) g₀ 0 2 1 m P, ← hRtop]

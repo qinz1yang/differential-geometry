@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.MultiNormHeat
+import DifferentialGeometry.Analysis.Heat.MultiNormHeat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
 
 open DifferentialGeometry.Geometry.Curvature

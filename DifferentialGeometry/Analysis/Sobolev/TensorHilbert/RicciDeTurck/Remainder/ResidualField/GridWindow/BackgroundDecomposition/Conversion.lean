@@ -68,7 +68,7 @@ lemma metricDifferenceCcTensor_eq_ccTensor02Symm (P : SmoothCcTensor g₀ 0 2)
     refine congrArg _ ?_
     funext k
     fin_cases k <;> rfl]
-  rw [unitModel_eq_ccTensorBilin_pt (I := I) (M := M) g₀ (ccTensor02Symm (I := I) g₀ P) x (m 0)
+  rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ (ccTensor02Symm (I := I) g₀ P) x (m 0)
     (m 1)]
   rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P x (m 0) (m 1)]
   rw [htie x (m 0) (m 1)]
@@ -284,7 +284,7 @@ private lemma ricciContractionWeights_unitModel_eq_kernel (S : SmoothCcTensor g�
       with_unfolding_all
         exact hr
     rw [h1, h2]
-    rw [unitModel_eq_ccTensorBilin_pt (I := I) (M := M) g₀ S x
+    rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ S x
       (smoothOrthoFrame (I := I) g₀ x e x) v1]
     ring
   have hB : unitModel (I := I) (M := M) g₀ 4 (ricciContractionWeightB (I := I) (M := M) g₀ S) x
@@ -367,7 +367,7 @@ private lemma ricciContractionWeights_unitModel_eq_kernel (S : SmoothCcTensor g�
     rw [show unitModel (I := I) (M := M) g₀ 2 S x
         ![(q : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] =
         smoothCcTensorBilinForm (I := I) g₀ S x q (smoothOrthoFrame (I := I) g₀ x e x) from
-      unitModel_eq_ccTensorBilin_pt (I := I) (M := M) g₀ S x q
+      unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ S x q
         (smoothOrthoFrame (I := I) g₀ x e x)]
     ring
   rw [hA, hB]
@@ -588,7 +588,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciContractionWeight_bounde
               refine mul_le_mul_of_nonneg_left hW_one ?_
               positivity
     | (k + 1), hw₄ =>
-        refine le_trans (riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P
+        refine le_trans (CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P
           (k + 1) x) ?_
         calc b (k + 1)
             ≤ Combinatorics.antidiagonalTupleGrid b (k + 1) :=
@@ -614,7 +614,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciContractionWeight_bounde
     rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 0 6 σ _
       w₂ x]
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I)
       (M := M) g₀ w₂ 0 2 6
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
@@ -654,7 +654,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciContractionWeight_bounde
           rw [Finset.sum_congr rfl fun w₃ _ => hstep w₃, ← Finset.sum_mul]
           ring
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I)
     (M := M) g₀ w 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
@@ -1443,7 +1443,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
         (koszulCovecCc (I := I) g₀ P) w₃ x) hfr_nn) hfr_nn) ?_
     refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left
-        (riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (I := I) (M := M) g₀ P w₃ x)
+        (DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (I := I) (M := M) g₀ P w₃ x)
         hfr_nn) hfr_nn) hfr_nn) ?_
     have hb1 : b (w₃ + 1) ≤ Combinatorics.boundedFactorGridWindow b K (w₃ + 2) := by
       refine le_trans (single_b_le_grid b hb_nn (w₃ + 1) (by omega)) ?_
@@ -1490,7 +1490,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
     rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 0 6 σ _
       w₂ x]
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I)
       (M := M) g₀ w₂ 0 3 6
       (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
@@ -1560,7 +1560,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
                   (CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
                   Combinatorics.boundedFactorGridWindow b K (w₂ + 3) := by ring
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I)
     (M := M) g₀ w 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ

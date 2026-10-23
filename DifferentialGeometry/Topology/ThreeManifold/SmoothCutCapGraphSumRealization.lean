@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCutSphericalGraphSumRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapEventSumRealizationAssembly
+import DifferentialGeometry.Topology.ThreeManifold.CutCapEventSumRealization
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
 import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 
@@ -138,7 +138,7 @@ theorem not_finiteConnectedSumSummandCountUniqueRaw
     ¬ finiteConnectedSumSummandCountUniqueRaw L := by
   intro h
   have hlen := h [] [standardThreeSphereLift.{u}] (by
-    simpa using (finiteConnectedSum_append_standardThreeSphereLift L).map fun ρ => ρ.symm)
+    simpa using (finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph L).map fun ρ => ρ.symm)
   simp at hlen
 
 end DifferentialGeometry.Topology

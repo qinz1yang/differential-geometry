@@ -1,9 +1,11 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCurvature
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform
 import DifferentialGeometry.Geometry.Metric.WarpedProduct.FiberVolume
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
 
 set_option autoImplicit false
 

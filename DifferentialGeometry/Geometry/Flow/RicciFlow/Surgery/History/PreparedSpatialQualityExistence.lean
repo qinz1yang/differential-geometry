@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.ClosedBirthConstantsStrongC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecursionPort
 
 set_option autoImplicit false
 noncomputable section

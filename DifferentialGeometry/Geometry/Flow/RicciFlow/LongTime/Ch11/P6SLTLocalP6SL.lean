@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KernelsNoJ10P6JG3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelsNoJ10P6JG3
 
 set_option autoImplicit false
 

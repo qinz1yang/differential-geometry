@@ -53,7 +53,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEst
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.SmoothIdentification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.MetricSmallness
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.MetricSmallness
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
 import DifferentialGeometry.Geometry.Metric.DeTurck.PullbackEvaluation
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness

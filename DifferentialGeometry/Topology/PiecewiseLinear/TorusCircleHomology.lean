@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
 
 open Set Topology

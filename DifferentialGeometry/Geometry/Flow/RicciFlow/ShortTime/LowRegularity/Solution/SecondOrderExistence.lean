@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.HighRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.MetricSmallness
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.MetricSmallness
 
 noncomputable section
 

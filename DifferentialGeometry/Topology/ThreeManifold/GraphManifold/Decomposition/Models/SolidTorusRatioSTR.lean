@@ -1,0 +1,95 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBallSTI
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusPlanarSTR
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR
+
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+
+local instance carrierCharts_RatioSTR : ChartedSpace (EuclideanHalfSpace 3) Wc.Carrier := by
+  change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
+  exact inferInstance
+
+local instance carrierSmooth_RatioSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
+  change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
+  exact inferInstance
+
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
+  DifferentialGeometry.Topology.Handle.closedCellIsManifold
+
+def ratioP_STR (q : ℂ) : ℝ := lamMix_STR q * (kap_STR - q.re)
+
+def ratioL_STR (p : Wc.Carrier) : ℝ := ratioP_STR (sphereSecond p.val)
+
+theorem contDiff_ratioP_STR : ContDiff ℝ ∞ ratioP_STR := by
+  unfold ratioP_STR
+  exact contDiff_lamMix_STR.mul (contDiff_const.sub Complex.reCLM.contDiff)
+
+theorem contMDiff_lamMixW_STR :
+    ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ (fun p : Wc.Carrier => lamMix_STR (sphereSecond p.val)) :=
+  (contDiff_lamMix_STR.contMDiff.comp contMDiff_sphereSecond).comp contMDiff_solidTorus_val
+
+theorem contMDiff_ratioL_STR : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ ratioL_STR :=
+  (contDiff_ratioP_STR.contMDiff.comp contMDiff_sphereSecond).comp contMDiff_solidTorus_val
+
+theorem ratioL_eq_mul_STR :
+    ratioL_STR = (fun p : Wc.Carrier => lamMix_STR (sphereSecond p.val)) * ratioBall_STI := by
+  funext p
+  rfl
+
+theorem ratioL_eq_zero_iff_STR {p : Wc.Carrier} : ratioL_STR p = 0 ↔ ratioBall_STI p = 0 := by
+  change lamMix_STR (sphereSecond p.val) * ratioBall_STI p = 0 ↔ _
+  exact ⟨fun h => (mul_eq_zero.mp h).resolve_left (lamMix_pos_STR _).ne',
+    fun h => mul_eq_zero_of_right _ h⟩
+
+theorem ratioL_le_zero_iff_STR {p : Wc.Carrier} : ratioL_STR p ≤ 0 ↔ ratioBall_STI p ≤ 0 := by
+  change lamMix_STR (sphereSecond p.val) * ratioBall_STI p ≤ 0 ↔ _
+  exact ⟨fun h => not_lt.mp fun hb => not_lt_of_ge h (mul_pos (lamMix_pos_STR _) hb),
+    fun h => mul_nonpos_of_nonneg_of_nonpos (lamMix_pos_STR _).le h⟩
+
+theorem ratioL_regular_STR (p : Wc.Carrier) (hp : ratioL_STR p = 0) :
+    mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) ratioL_STR p ≠ 0 := by
+  have hg : ratioBall_STI p = 0 := ratioL_eq_zero_iff_STR.1 hp
+  have hreg := ratioBall_regular_STI p hg
+  have hΛ := (contMDiff_lamMixW_STR p).mdifferentiableAt (by simp)
+  have hgm := (contMDiff_ratioBall_STI p).mdifferentiableAt (by simp)
+  have hd := hΛ.hasMFDerivAt.mul hgm.hasMFDerivAt
+  rw [ratioL_eq_mul_STR, hd.mfderiv]
+  intro h
+  apply hreg
+  have hpos : lamMix_STR (sphereSecond p.val) ≠ 0 := (lamMix_pos_STR _).ne'
+  ext v
+  have h1 := DFunLike.congr_fun h v
+  let a : ℝ := mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) ratioBall_STI p v
+  let b : ℝ := mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun p : Wc.Carrier => lamMix_STR (sphereSecond p.val)) p v
+  have h2 : lamMix_STR (sphereSecond p.val) * a + ratioBall_STI p * b = 0 := h1
+  rw [hg, zero_mul, add_zero] at h2
+  exact (mul_eq_zero.mp h2).resolve_left hpos
+
+def ballZeroDomainsL_STR : ZeroDomains Wc where
+  count := 1
+  piece _ := capPiece_STI
+  disjoint i j h := absurd (Subsingleton.elim i j) h
+  ratio _ := ratioL_STR
+  near _ := ballNear_STI
+  near_interior _ := ballNear_interior_STI
+  ratio_smooth _ := contMDiff_ratioL_STR
+  ratio_regular _ p hp := ratioL_regular_STR p hp
+  zero_subset_near _ _ hp :=
+    cliffordHeight_lt_of_ratio_STI ((ratioBall_eq_zero_iff_STI.1 (ratioL_eq_zero_iff_STR.1 hp)).ge)
+  boundary_eq _ := by
+    rw [pieceBoundary_capPiece_STI]
+    exact Set.ext fun _ => ratioL_eq_zero_iff_STR.symm
+  range_eq _ := by
+    rw [range_capPiece_STI]
+    exact Set.ext fun _ => ratioL_le_zero_iff_STR.symm
+  model _ := Sum.inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.SolidTorusSTR

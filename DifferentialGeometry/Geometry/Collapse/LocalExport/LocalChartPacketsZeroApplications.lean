@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZero
-import DifferentialGeometry.Geometry.Fibration.ActualZeroMeetingClausesApplications
+import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
 
 set_option autoImplicit false
 

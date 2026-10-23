@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointChartCurvature
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EndpointChartCurvature
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
 
 set_option autoImplicit false

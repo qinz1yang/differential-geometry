@@ -768,7 +768,7 @@ private theorem lieFirstOrder_WB_bounds (g₀ : SmoothRiemannianMetric I M) (a :
     have hδmax : δ ≤ max δ₀ 0 := le_trans hδ_le (le_max_left _ _)
     exact pow_le_pow_left₀ hδ0 hδmax 2
   · intro l hl
-    rw [lieFirstOrder_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P)
+    rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P)
       l]
     refine le_trans (lieFirstOrder_normSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P l) ?_
     have h1 := hPball l (by omega)
@@ -778,7 +778,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieFirstOrder_normSq_iteratedCovGrad_lowered_eq (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_lowered_eq_connectionDifference (I := I) (M := M) g₀ g₁ n x
 
@@ -792,7 +792,7 @@ private lemma lieFirstOrder_normSq_iteratedCovGrad_pbLow_eq (g₀ : SmoothRieman
         (ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2 Ψc
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
             (ccTensor02Symm (I := I) (M := M) g₀ P)))‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (I := I) (M := M) g₀ P gA gB Ψc hΨc n x
 
@@ -818,7 +818,7 @@ private lemma lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (g₀ : Smooth
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
           (domDomCongrSection (I := I) g₀ σ κ'))‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 0 3 n κ'‖ ^ 2 := by
-  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ σ κ' n x
 
@@ -877,7 +877,7 @@ private theorem lieFirstOrder_operatorFieldApplication12_normSq_le (g₀ : Smoot
                 ((iteratedCovGrad (I := I) g₀ 1 1 l W).toSection x))
     (hgi.const_mul (diagonalGridGrowthFactor (E := E) q))
     (fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ q 1 1 2 Φ W x)
   refine le_trans hkey ?_
   rw [MeasureTheory.integral_const_mul]
@@ -1025,15 +1025,15 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
           + lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg).toSection x) := by
       rw [hκeq, SmoothCcTensor.toSection_neg]
       rfl
-    rw [hsec, lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 3 x]
-    have h1 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
+    rw [hsec, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 3 x]
+    have h1 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg
         + lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀)
       (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg) x
-    have h2 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
+    have h2 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg)
       (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀) x
-    have h3 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
+    have h3 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg) x
     have hA0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x) ≤ Λcd := by
@@ -1074,14 +1074,14 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
               + lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg)‖ ^ 2 := by
         rw [hκeq, iteratedCovGrad_neg, norm_neg]
       rw [hnorm]
-      have k1 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+      have k1 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg
           + lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀)
         (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg)
-      have k2 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+      have k2 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg)
         (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀)
-      have k3 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+      have k3 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg)
       exact lieFirstOrder_fourTerm_le k1 k2 k3
     refine le_trans (Finset.sum_le_sum hstep) ?_
@@ -1173,7 +1173,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_jetL2_ballUniform
           -((deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg).toSection x) := by
       rw [hsign, SmoothCcTensor.toSection_neg]
       rfl
-    rw [hsec, lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 3 x]
+    rw [hsec, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 3 x]
     exact hker0 x
   · refine le_trans (le_of_eq (Finset.sum_congr rfl fun q _ => ?_)) (hkerL2 i hi)
     rw [hsign, iteratedCovGrad_neg, norm_neg]

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionLimitInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BufferedCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FlowConvergenceAssembly
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FlowConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointNeckArmFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitFrontierInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
@@ -133,13 +133,6 @@ theorem terminal_compactnessInput_of_terminalLimitFrontier {kappa sigma : ℝ} {
     hcap hpre hcd hnested hor hnc
   exact ⟨P, hcanon, hconn, hcap, hpre, hcd, hnested, hor, ⟨C, hC⟩, hnc⟩
 
-theorem terminal_compactnessInput_iff_terminalLimit_nonempty {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi) :
-    TerminalCompactnessInput.{u} kappa sigma Phi ↔
-      (∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-        ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
-          BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X)) :=
-  terminal_compactnessInput_iff_exists_terminalLimit hkappa hsigma hPhi
 
 def TerminalLimitSourceData (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

@@ -1081,7 +1081,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_deTurckPrincipalCometricCoef
     rw [diagonalGridGrowthFactor]; positivity
   rw [deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slotInsertEndo
     (I := I) (M := M) g₀ g₁]
-  refine (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+  refine (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 4 4 2 Φ S x).trans ?_
   exact real_parallel_diagonal_grid_le A B T i
     (diagonalGridGrowthFactor (E := E) i) K (n ^ 2)

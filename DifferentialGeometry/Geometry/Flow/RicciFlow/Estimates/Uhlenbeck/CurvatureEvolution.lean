@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Iterated
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
@@ -32,22 +33,6 @@ variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*}
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem metricCompInFrame_timeDeriv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-    (x : M) (i j : Idx) :
-    HasDerivWithinAt
-      (fun s : Real => metricCompInFrame (I := I) S frame s x i j)
-      ((-2 : Real) * ricciCompInFrame (I := I) S frame (t : Real) x i j)
-      D.carrier
-      (t : Real) := by
-  have h := hS.equation t x (frame i x) (frame j x)
-  simpa [metricCompInFrame, ricciCompInFrame, RicciAtFamily.toTensorField_apply] using h
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -185,7 +170,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
     have h1 := rm13Deriv_of_solution (I := I) S hS x₀ gInvDt hmetricFrame hSmooth hFdiff hFtdiff
       hmix
       t (m 0) (m 1) (m 2) p
-    have h2 := metricCompInFrame_timeDeriv (I := I) S hS (coordinateFrameAt (I := I) x₀) t x₀ (m 3)
+    have h2 := metricCompInFrame_hasDerivWithinAt (I := I) S hS (coordinateFrameAt (I := I) x₀) t x₀ (m 3)
       p
     exact h1.mul h2
   exact (HasDerivWithinAt.sum hterm).congr

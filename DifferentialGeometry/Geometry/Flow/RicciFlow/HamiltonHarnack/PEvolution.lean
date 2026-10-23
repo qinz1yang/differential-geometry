@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.HeatCommutator
+import DifferentialGeometry.Geometry.Connection.Laplacian.HeatCommutator
 
 set_option autoImplicit false
 

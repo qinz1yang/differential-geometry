@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractClosed
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitFixed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
 
 set_option autoImplicit false
 

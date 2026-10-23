@@ -3,9 +3,9 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ControlledGraphCore
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterTorusCarriers
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SourceRimTori
+import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphCore
+import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusCarriers
+import DifferentialGeometry.Topology.PiecewiseLinear.SourceRimTori
 
 open Set Topology
 

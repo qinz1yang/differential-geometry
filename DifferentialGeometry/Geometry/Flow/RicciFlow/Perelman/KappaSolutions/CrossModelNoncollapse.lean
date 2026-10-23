@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelBallTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelCurvatureTransport
+import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
 
 set_option autoImplicit false
 

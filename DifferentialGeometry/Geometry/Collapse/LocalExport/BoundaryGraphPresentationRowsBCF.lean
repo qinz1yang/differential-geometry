@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39GFinalClosed
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
 
 set_option autoImplicit false
 

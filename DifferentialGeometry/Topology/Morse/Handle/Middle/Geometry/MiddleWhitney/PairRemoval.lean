@@ -7,7 +7,7 @@ import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.TietzeExtension
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Chart
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CollarAssembly
+import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Collar
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerChart
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Embedding
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.WhitneyArcs

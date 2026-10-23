@@ -1,5 +1,5 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafDefsC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafDefs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
 
 set_option autoImplicit false

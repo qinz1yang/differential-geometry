@@ -314,7 +314,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
       (show Tensor0SBundle.TensorRSSpace 3 2 I x from
         linearizedRicciConnectionDifferenceOrder1CometricTracedCLM (I := I) g₀ g₁ x) ≤ nn ^ 3 * nn ^ 2 * Mc1 ^
           2 := by
-    rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 3 2 x
+    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 3 2 x
       (show Tensor0SBundle.TensorRSSpace 3 2 I x from
         linearizedRicciConnectionDifferenceOrder1CometricTracedCLM (I := I) g₀ g₁ x) e bse rfl hbse horth]
     have hcompb : ∀ (K : Fin 3 → Fin (Module.finrank ℝ E))
@@ -375,7 +375,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
       (show Tensor0SBundle.TensorRSSpace 2 2 I x from
         linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀ g₁ x) ≤ nn ^ 2 * nn ^ 2 * Mc0 ^
           2 := by
-    rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
       (show Tensor0SBundle.TensorRSSpace 2 2 I x from
         linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀ g₁ x) e bse rfl hbse horth]
     have hcompb : ∀ (K : Fin 2 → Fin (Module.finrank ℝ E))

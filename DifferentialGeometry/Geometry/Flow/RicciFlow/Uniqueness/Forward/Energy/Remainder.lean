@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Bounds
+import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm

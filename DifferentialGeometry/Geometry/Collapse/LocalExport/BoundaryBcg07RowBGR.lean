@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1Applications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovedRegionBufferBGR
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.BoundaryAssembly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.CurvatureAssembly
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Boundary
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundaryBD.Curvature
 
 set_option autoImplicit false
 noncomputable section

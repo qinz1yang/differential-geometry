@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedDataPV3
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmooth
 
 set_option autoImplicit false

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeBridges
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 
 set_option autoImplicit false
 
@@ -183,8 +184,6 @@ theorem contDiffAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.d
   exact contDiffAt_halfArg_comp hG ((reCLM.contDiff.contDiffAt.comp z hb).add contDiffAt_const)
     (imCLM.contDiff.contDiffAt.comp z hb) hp
 
-theorem contDiffAt_cofTwoC' (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC) :
-    ContDiffAt ℝ ∞ σ.cofTwoC z := σ.contDiffAt_cofTwoC hθ hz
 
 theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC) :
     ∃ D : ℝ, D < 0 ∧ HasDerivAt
@@ -289,7 +288,7 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
       rw [hc, Complex.norm_exp]
       simp
     have hre : 0 < (c * ω₀).re := by
-      apply re_pos_of_im_eq_zero
+      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [norm_mul, hnc, one_mul]
         exact hz.2.1
       · have := hwc 0

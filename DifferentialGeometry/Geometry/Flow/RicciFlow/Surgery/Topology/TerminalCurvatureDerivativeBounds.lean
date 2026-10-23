@@ -1,9 +1,11 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCapScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapBallCurvature
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCurvatureBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
 import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapBallCurvature
 
 noncomputable section
 open Set DifferentialGeometry

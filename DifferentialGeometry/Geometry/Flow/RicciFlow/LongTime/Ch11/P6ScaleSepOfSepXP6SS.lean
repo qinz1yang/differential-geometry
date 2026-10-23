@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CutTubeObstructionCXHB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HsepXParamCompatP6JG3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6OuterTwoLevelC11G7B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutTubeObstruction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibilitySeparation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
 set_option autoImplicit false
 

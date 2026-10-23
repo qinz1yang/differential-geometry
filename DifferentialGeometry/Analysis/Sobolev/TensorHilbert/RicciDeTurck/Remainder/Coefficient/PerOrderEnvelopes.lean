@@ -2174,7 +2174,7 @@ theorem cometricDoubleTraceField_order0sup_jetL2_ballUniform
                     ((iteratedCovGrad (I := I) g₀ 3 3 q W).toSection x)) := by
           intro x
           refine le_trans
-            (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+            (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
             (I := I) (M := M) g₀ l 3 3 1 Φ W x) ?_
           rw [mul_assoc]
           refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg _)
@@ -2329,7 +2329,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_ballUniform
                   (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x))
     (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) i))
     (fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀
       i 3 1 2 (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) x)
   refine le_trans key ?_

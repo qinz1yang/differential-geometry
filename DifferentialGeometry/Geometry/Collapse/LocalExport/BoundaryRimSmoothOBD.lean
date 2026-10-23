@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRimBaseJN74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
 
 set_option autoImplicit false
 

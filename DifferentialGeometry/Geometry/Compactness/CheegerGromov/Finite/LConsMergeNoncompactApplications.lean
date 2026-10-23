@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 
 set_option autoImplicit false
 
@@ -148,7 +149,7 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
       0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := hsecG
   obtain ⟨S, mS, cS, iS, hc, hrest6⟩ :=
     surfaceFactor_smoothCarrier_oriented_noncompact (finiteMetricReindex K hK G)
-      (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) hsec' oN e
+      (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK) (finiteMetricReindex_enorm K hK G) hsec' oN e
   obtain ⟨hconnS, ho, φS, -, -, hrest7⟩ := hrest6
   obtain ⟨-, ⟨ψ, -⟩, κ, -, hrest8⟩ := hrest7
   obtain ⟨hsecS, hR, -⟩ := hrest8

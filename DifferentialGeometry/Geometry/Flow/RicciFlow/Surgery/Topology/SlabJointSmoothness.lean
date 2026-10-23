@@ -1,7 +1,7 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabProducer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Topology.Manifold.CountableAtlas

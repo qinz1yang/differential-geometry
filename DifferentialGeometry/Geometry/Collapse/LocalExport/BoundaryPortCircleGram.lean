@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstComparisonList
-import DifferentialGeometry.Geometry.Fibration.ActualCircleGram
+import DifferentialGeometry.Geometry.Fibration.CircleGram
 
 set_option autoImplicit false
 

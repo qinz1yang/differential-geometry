@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
+import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductBridgeHB
 
 set_option autoImplicit false

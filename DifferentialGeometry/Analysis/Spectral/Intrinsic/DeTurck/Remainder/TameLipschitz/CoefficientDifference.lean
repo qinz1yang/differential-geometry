@@ -191,7 +191,7 @@ private theorem lieTerm_covariantJet_coeffFields_perOrder_data
       refine ⟨?_, ?_, ?_⟩
       · refine le_trans (symmAbsorbedCoeff_riemannianFiberNormSq_le (I := I) (M := M) g₀ 0 _ σ'₀ x)
           ?_
-        have hadd := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+        have hadd := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
           (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCoeffField (I := I)
             (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
@@ -236,7 +236,7 @@ private theorem lieTerm_covariantJet_coeffFields_perOrder_data
           have hk_le : k ≤ a := by
             have := Finset.mem_range.mp hk
             omega
-          have hsplit := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 k
+          have hsplit := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 k
             (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCoeffField (I := I)
               (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
@@ -1932,10 +1932,10 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
       gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T' hδ'
     have hTballS : ∀ j : ℕ, j ≤ a + 2 →
         ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) g₀ T)‖ ≤ R := fun j hj =>
-      (tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T j).trans (hTball j hj)
+      (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T j).trans (hTball j hj)
     have hT'ballS : ∀ j : ℕ, j ≤ a + 2 →
         ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) g₀ T')‖ ≤ R := fun j hj =>
-      (tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T' j).trans (hT'ball j hj)
+      (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ T' j).trans (hT'ball j hj)
     have hSle : ∑ i ∈ Finset.range (a + 2 + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 i
             (ccTensor02Symm (I := I) g₀ T - ccTensor02Symm (I := I) g₀ T')‖ ^ 2 ≤
@@ -1945,7 +1945,7 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
       have hsymeq : ccTensor02Symm (I := I) g₀ T - ccTensor02Symm (I := I) g₀ T' =
           ccTensor02Symm (I := I) g₀ (T - T') := (ccTensor02Symm_sub (I := I) g₀ T T').symm
       rw [hsymeq]
-      have hle := tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ (T - T') i
+      have hle := DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ (T - T') i
       have hnn : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 i (ccTensor02Symm (I := I) g₀ (T - T'))‖ :=
         norm_nonneg _
       exact pow_le_pow_left₀ hnn hle 2
@@ -2359,8 +2359,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_cru
   obtain ⟨C₀, C₁, C₂, hid, h0s, h1s, h2s, h0j, h1j, h2j⟩ :=
     hsymm (ccTensor02Symm (I := I) g₀ T) (ccTensor02Symm (I := I) g₀ T') hδ_le hδ_s hδ'_le hδ'_s
       (smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T) (smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T')
-      (fun j hj => le_trans (tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T j) (hTball j hj))
-      (fun j hj => le_trans (tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T' j) (hT'ball j hj))
+      (fun j hj => le_trans (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T j) (hTball j hj))
+      (fun j hj => le_trans (DifferentialGeometry.Analysis.Spectral.tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le g₀ T' j) (hT'ball j hj))
   obtain ⟨σ'₀, hσ'₀⟩ :=
     exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) (T - T') 0

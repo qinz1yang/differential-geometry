@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumLocalization
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
+import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
 
 noncomputable section
 
@@ -137,7 +138,7 @@ theorem exists_orientedDiffeomorph_finiteConnectedSum_replicate_standardThreeSph
   | zero => simpa using h
   | succ b ih =>
     obtain ⟨ρ⟩ := ih
-    obtain ⟨σ⟩ := finiteConnectedSum_append_standardThreeSphereLift
+    obtain ⟨σ⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph
       (E.canonicalEnumeration C ++ List.replicate b standardThreeSphereLift.{u})
     rw [List.append_assoc] at σ
     rw [List.replicate_succ']

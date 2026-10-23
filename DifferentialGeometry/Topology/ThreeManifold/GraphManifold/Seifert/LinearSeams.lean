@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
 set_option autoImplicit false
 
@@ -237,14 +238,6 @@ private theorem halfSpaceOneLift_val (h : EuclideanHalfSpace 1) : halfSpaceOneLi
   rw [he]
   exact halfSpaceOneHomeomorph.symm_apply_apply h
 
-theorem isCompact_halfCollar_half :
-    IsCompact {q : Torus × EuclideanHalfSpace 1 | q.2.1 0 ≤ 1 / 2} := by
-  have hc : IsCompact ((univ : Set Torus) ×ˢ (halfSpaceOneLift '' Icc 0 (1 / 2))) :=
-    isCompact_univ.prod (isCompact_Icc.image_of_continuousOn
-      (contMDiffOn_halfSpaceOneLift.continuousOn.mono Icc_subset_Ici_self))
-  exact hc.of_isClosed_subset (isClosed_le (contMDiff_halfSpaceOneCoordinate.continuous.comp
-    continuous_snd) continuous_const) fun q hq =>
-      ⟨mem_univ _, q.2.1 0, ⟨q.2.2, hq⟩, halfSpaceOneLift_val q.2⟩
 
 section Linearize
 
@@ -361,7 +354,7 @@ theorem exists_pieceTwist (T : TorusPresentation W) (i : Fin T.components.count)
     (fun m m' hm => Disjoint.mono (le_of_eq (T.pieceCollar_target i _))
       (le_of_eq (T.pieceCollar_target i _))
       ((T.sideCollar_disjoint fun h => hm (port.injective (Subtype.ext h))).preimage _))
-    (fun m => sideTwist hL T (port m).1) isCompact_halfCollar_half
+    (fun m => sideTwist hL T (port m).1) DifferentialGeometry.Topology.ThreeManifold.Seifert.isCompact_halfCollar_le
     (fun z hz => show z.2.1 0 < 1 from lt_of_le_of_lt hz (by norm_num))
     (fun m z hz => sideTwist_of_half_lt hL T _ z (lt_of_not_ge hz))
     (fun m z hz => by

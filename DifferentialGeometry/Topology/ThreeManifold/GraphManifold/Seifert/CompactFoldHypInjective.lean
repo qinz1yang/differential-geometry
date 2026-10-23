@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -126,15 +128,7 @@ theorem hyp_convex_angle {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - s) * x + s * y ∧ (1 - s) * x + s * y ≤ Real.pi := by
   constructor <;> nlinarith
 
-theorem hyp_convex_angle' {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
-    (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ s * x + (1 - s) * y ∧ s * x + (1 - s) * y ≤ Real.pi := by
-  constructor <;> nlinarith
 
-theorem hyp_three_le_norm_sub_add (u : ℂ) : 3 ≤ ‖u - 3 / 2‖ + ‖u + 3 / 2‖ := by
-  have h := norm_sub_le (u + 3 / 2) (u - 3 / 2)
-  rw [show u + 3 / 2 - (u - 3 / 2) = ((3 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3)] at h
-  linarith
 
 def hypArc (v u : ℂ) (ϖ φ : ℝ) : ℂ := mobInv v (u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)))
 
@@ -265,15 +259,15 @@ theorem mem_hypRegions {L : HypLayout} {z : ℂ} (hz : z ∈ σ.triangle) (h0 : 
 
 theorem hyp_im_bridgeOne_nonneg {z : ℂ} (hz : 0 ≤ σ.wallSide 1 z) :
     0 ≤ (bridgeOne σ z).im :=
-  im_twoCircle_nonneg hz
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hz
 
 theorem hyp_im_bridgeZero_nonneg {z : ℂ} (hz : 0 ≤ σ.wallSide 0 z) :
     0 ≤ (bridgeZero σ z).im :=
-  im_twoCircle_nonneg hz
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hz
 
 theorem hyp_im_bridgeTwo_nonneg {z : ℂ} (hz : 0 ≤ (σ.rotTwo z).im) :
     0 ≤ (bridgeTwo σ z).im :=
-  im_twoCircle_nonneg hz
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hz
 
 section Hyp
 
@@ -331,7 +325,7 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     norm_hypArc_lt_one (norm_vertexOne_lt_one h) (norm_neg_exp σ.θ₃) hϖ0.le hϖ1 φ
   have hr := rotOne_hypArc h (φ := φ) hϖ0.le hϖ1
   rw [← hy] at hr
-  obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hϖ0 hφ0 hφ1 (θ₁_le σ)
+  obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hϖ0 hφ0 hφ1 (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ)
   rw [← hr] at hs1 hs2
   have t13 := sideOneThree_pos h
   have t13' := sideOneThree_lt_one h
@@ -348,10 +342,10 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     have : 0 < (1 - sideOneTwo σ ^ 2) * (σ.rotTwo y).im := by first | nlinarith only [e, hN, hs2] | nlinarith
     exact pos_of_mul_pos_right this (by first | nlinarith only [this, t12, t12'] | nlinarith)
   have hne : (exp (-((σ.θ₃ : ℂ) * I)) * y).im ≠ 0 := by
-    have := wallSide_one_eq_neg_im (σ := σ) y
+    have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) y
     intro h'
     linarith
-  have d13 : y ∈ domOneThree σ := mem_pairDom t13 t13' (by rw [norm_exp_neg_mul]; exact hy1)
+  have d13 : y ∈ domOneThree σ := mem_pairDom t13 t13' (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_mul_sph]; exact hy1)
     (Or.inl hne) (Or.inl hne)
   have d12 : y ∈ domOneTwo σ := ⟨hy1, mem_pairDom t12 t12' (norm_rotTwo_lt_one h hy1)
     (Or.inl hs3.ne') (Or.inl hs3.ne')⟩
@@ -362,7 +356,7 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have hord := angleOneAtOne_le_angleTwoAtOne h d13 d12 hpos1 hpos2 hw1.le hs3.le
   exact ⟨(contDiffAt_angleCornerOne h a b β β' d13 d12 hψ hpos1 hpos2).continuousAt,
     exists_hasDerivAt_angleCornerOne h hβ d13 d12 hψ hψ' hpos1 hpos2 hord
-      (Or.inl (re_rot_nonneg (θ₁_pos σ) (θ₁_le σ) hs1.le hs2.le))⟩
+      (Or.inl (re_rot_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ) hs1.le hs2.le))⟩
 
 theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 : 0 < ϖ) (hϖ1 : ϖ < 1)
     (hφ0 : 0 < φ) (hφ1 : φ < σ.θ₂) :
@@ -375,7 +369,7 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     norm_hypArc_lt_one (norm_vertexTwo_lt_one h) (norm_neg_exp_neg σ.θ₂) hϖ0.le hϖ1 φ
   have hr := rotTwo_hypArc h (φ := φ) hϖ0.le hϖ1
   rw [← hy] at hr
-  obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hϖ0 hφ0 hφ1 (θ₂_le σ)
+  obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hϖ0 hφ0 hφ1 (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ)
   rw [← hr] at hs1 hs2
   have t23 := sideTwoThree_pos h
   have t23' := sideTwoThree_lt_one h
@@ -396,7 +390,7 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have hord := angleTwoAtTwo_le_angleZeroAtTwo h d12 d03 hpos2 hpos0 hs1.le hw0.le
   exact ⟨(contDiffAt_angleCornerTwo h a b β β' d12 d03 hpos2 hpos0).continuousAt,
     exists_hasDerivAt_angleCornerTwo h hβ d12 d03 hψ' hpos2 hpos0 hord
-      (Or.inl (re_nonneg_of_sector (θ₂_pos σ) (θ₂_le σ) hs1.le hs2.le))⟩
+      (Or.inl (re_nonneg_of_sector (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ) hs1.le hs2.le))⟩
 
 theorem hypArcThree_valid {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {r φ : ℝ} (hr0 : 0 < r)
     (hr1 : r < 1) (hφ0 : 0 < φ) (hφ1 : φ < σ.θ₃) :
@@ -409,14 +403,14 @@ theorem hypArcThree_valid {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {r φ : �
     rw [hy, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hr0]
     exact hr1
-  obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hr0 hφ0 hφ1 (θ₃_le σ)
+  obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hr0 hφ0 hφ1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
   rw [← hy] at hs1 hs2
   have hw1 : 0 < σ.wallSide 1 y := by
-    rw [wallSide_one_eq_neg_im]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
     linarith only [hs2]
   have hw0 : 0 < σ.wallSide 0 y := hs1
   have d13 : y ∈ domOneThree σ := mem_pairDom (sideOneThree_pos h) (sideOneThree_lt_one h)
-    (by rw [norm_exp_neg_mul]; exact hy1) (Or.inl hs2.ne) (Or.inl hs2.ne)
+    (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_mul_sph]; exact hy1) (Or.inl hs2.ne) (Or.inl hs2.ne)
   have d03 : y ∈ domZeroThree σ := mem_pairDom (sideTwoThree_pos h) (sideTwoThree_lt_one h) hy1
     (Or.inl hs1.ne') (Or.inl hs1.ne')
   have hψ := norm_add_re_pos (Or.inl hs1.ne')
@@ -454,35 +448,35 @@ theorem angleCornerOne_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     0 ≤ angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z ≤ Real.pi := by
   have d12 := mem_domOneTwo h hz h1 h2
-  have a1 := halfArg_mem_Ico' (hpos_one_at_one h (norm_lt_one_of_mem h hz))
+  have a1 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico (hpos_one_at_one h (norm_lt_one_of_mem h hz))
     (hyp_im_bridgeOne_nonneg (hz.2 1))
-  have a2 := negHalfArg_mem_Ioc' (hpos_two_at_one h d12)
+  have a2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc (hpos_two_at_one h d12)
     (hyp_im_bridgeTwo_nonneg (sector_two h hz).1)
   have hs := sector_one h hz
-  have hψ := discAngle_mem_sector (θ₁_pos σ) (θ₁_le σ)
+  have hψ := discAngle_mem_sector (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ)
     (rotOne_ne_zero h (norm_lt_one_of_mem h hz) h1) hs.1 hs.2
   have hp : (0 : ℝ) ≤ σ.p₁ := Nat.cast_nonneg _
   have hpψ : (σ.p₁ : ℝ) * psiOne σ z ≤ Real.pi := by
-    rw [← θ₁_mul σ, mul_comm σ.θ₁]
+    rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ, mul_comm σ.θ₁]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
   exact hyp_convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨mul_nonneg hp hψ.1, hpψ⟩ (hyp_convex_angle' (coneStep_nonneg _ _ _)
+    ⟨mul_nonneg hp hψ.1, hpψ⟩ (DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.convex_angle' (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem angleCornerTwo_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     0 ≤ angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z ≤ Real.pi := by
   have d12 := mem_domOneTwo h hz h1 h2
-  have a2 := halfArg_mem_Ico' (hpos_two_at_two h d12) (hyp_im_bridgeTwo_nonneg (sector_two h hz).1)
-  have a0 := negHalfArg_mem_Ioc' (hpos_zero_at_two h (norm_lt_one_of_mem h hz))
+  have a2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico (hpos_two_at_two h d12) (hyp_im_bridgeTwo_nonneg (sector_two h hz).1)
+  have a0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_two h (norm_lt_one_of_mem h hz))
     (hyp_im_bridgeZero_nonneg (hz.2 0))
   have hs := sector_two h hz
-  have hψ := discAngle_mem_sector (θ₂_pos σ) (θ₂_le σ)
+  have hψ := discAngle_mem_sector (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ)
     (fun e => h2 (rotTwo_injOn h (norm_lt_one_of_mem h hz) (norm_vertexTwo_lt_one h)
       (by rw [e, rotTwo_vertexTwo h]))) hs.1 hs.2
   have hp : (0 : ℝ) ≤ σ.p₂ := Nat.cast_nonneg _
   have hpψ : (σ.p₂ : ℝ) * psiTwo σ z ≤ Real.pi := by
-    rw [← θ₂_mul σ, mul_comm σ.θ₂]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ, mul_comm σ.θ₂]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
   exact hyp_convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     ⟨mul_nonneg hp hψ.1, hpψ⟩ (hyp_convex_angle (coneStep_nonneg _ _ _)
@@ -492,12 +486,12 @@ theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (h0 : z ≠ 0) :
     0 ≤ angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z ≤ Real.pi := by
   have hz1 := norm_lt_one_of_mem h hz
-  have a1 := halfArg_mem_Ico' (hpos_one_at_three h hz1) (hyp_im_bridgeOne_nonneg (hz.2 1))
-  have a0 := negHalfArg_mem_Ioc' (hpos_zero_at_three h hz1) (hyp_im_bridgeZero_nonneg (hz.2 0))
+  have a1 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico (hpos_one_at_three h hz1) (hyp_im_bridgeOne_nonneg (hz.2 1))
+  have a0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_three h hz1) (hyp_im_bridgeZero_nonneg (hz.2 0))
   have hψ := discAngle_mem hz h0
   have hp : (0 : ℝ) ≤ σ.p₃ := Nat.cast_nonneg _
   have hpψ : (σ.p₃ : ℝ) * discAngle z ≤ Real.pi := by
-    rw [← θ₃_mul σ, mul_comm σ.θ₃]
+    rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul σ, mul_comm σ.θ₃]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
   exact hyp_convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     ⟨(by linarith only [hpψ]),
@@ -552,8 +546,8 @@ theorem eq_of_cornerOne {a b β β' : ℝ} (hβ : β < β') {z w : ℂ} (hz : z 
   have hϖ1 := hd_lt_one h 0 hzn
   have sz := sector_one h hz
   have sw := sector_one h hw
-  have ψz := discAngle_mem_sector (θ₁_pos σ) (θ₁_le σ) (rotOne_ne_zero h hzn hz1) sz.1 sz.2
-  have ψw := discAngle_mem_sector (θ₁_pos σ) (θ₁_le σ) (rotOne_ne_zero h hwn hw1) sw.1 sw.2
+  have ψz := discAngle_mem_sector (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ) (rotOne_ne_zero h hzn hz1) sz.1 sz.2
+  have ψw := discAngle_mem_sector (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ) (rotOne_ne_zero h hwn hw1) sw.1 sw.2
   have hc := contAt_angleCornerOne_of_mem h a b β β' hz hz0 hz1 hz2
   have hc' := contAt_angleCornerOne_of_mem h a b β β' hw hw0 hw1 hw2
   have key := hypArc_eq_of_angle (Θ := angleCornerOne σ a b β β') hv hu hϖ0.le hϖ1 ψz.1 ψz.2
@@ -584,8 +578,8 @@ theorem eq_of_cornerTwo {a b β β' : ℝ} (hβ : β < β') {z w : ℂ} (hz : z 
   have hϖ1 := hd_lt_one h 1 hzn
   have sz := sector_two h hz
   have sw := sector_two h hw
-  have ψz := discAngle_mem_sector (θ₂_pos σ) (θ₂_le σ) (rotTwo_ne_zero_of_ne h hzn hz2) sz.1 sz.2
-  have ψw := discAngle_mem_sector (θ₂_pos σ) (θ₂_le σ) (rotTwo_ne_zero_of_ne h hwn hw2) sw.1 sw.2
+  have ψz := discAngle_mem_sector (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ) (rotTwo_ne_zero_of_ne h hzn hz2) sz.1 sz.2
+  have ψw := discAngle_mem_sector (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ) (rotTwo_ne_zero_of_ne h hwn hw2) sw.1 sw.2
   have hc := contAt_angleCornerTwo_of_mem h a b β β' hz hz0 hz1 hz2
   have hc' := contAt_angleCornerTwo_of_mem h a b β β' hw hw0 hw1 hw2
   have key := hypArc_eq_of_angle (Θ := angleCornerTwo σ a b β β') hv hu hϖ0.le hϖ1 ψz.1 ψz.2
@@ -833,9 +827,9 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
     have hpos1 := hpos_one_at_three h hz1
     have hpos0 := hpos_zero_at_three h hz1
     have a1 : 0 ≤ angleOneAtThree σ z ∧ angleOneAtThree σ z < Real.pi :=
-      halfArg_mem_Ico' hpos1 (hyp_im_bridgeOne_nonneg (hT.2 1))
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico hpos1 (hyp_im_bridgeOne_nonneg (hT.2 1))
     have a0 : 0 < angleZeroAtThree σ z ∧ angleZeroAtThree σ z ≤ Real.pi :=
-      negHalfArg_mem_Ioc' hpos0 (hyp_im_bridgeZero_nonneg (hT.2 0))
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc hpos0 (hyp_im_bridgeZero_nonneg (hT.2 0))
     have hord := angleOneAtThree_le_angleZeroAtThree h d13 d03 hpos1 hpos0 (hT.2 1) (hT.2 0)
     have hM : 0 < modThree σ z := by linarith only [(modThree_mem h hz1).1]
     set ν := nuThree σ 1 L.e z with hν
@@ -1016,8 +1010,8 @@ theorem injOn_hypRegionLens
   rw [n0] at qw
   have hm := norm_mob_ofReal_lt_one t0 t1 hWz
   have hm0 := norm_nonneg (mob (sideOneTwo σ : ℂ) (σ.rotTwo z))
-  have sz := normSq_eq_sq_norm_aux (σ.rotTwo z)
-  have sw := normSq_eq_sq_norm_aux (σ.rotTwo w)
+  have sz := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.normSq_eq_sq_norm (σ.rotTwo z)
+  have sw := DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.normSq_eq_sq_norm (σ.rotTwo w)
   rw [n1] at sz
   set m := ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo z)‖ with hmdef
   set t := sideOneTwo σ with ht
@@ -1048,7 +1042,7 @@ theorem injOn_hypPreFold_of
   intro z hz w hw hE
   have he0 := hp.2.2.2.2.1
   have hκ : 0 < compactProfileSlope * L.e := by unfold compactProfileSlope; positivity
-  have t := hyp_three_le_norm_sub_add (hypPreFold σ L w)
+  have t := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.three_le_norm_sub_add (hypPreFold σ L w)
   rcases mem_hypRegions (L := L) hz.1 hz.2 with a | a | a | a <;>
     rcases mem_hypRegions (L := L) hw.1 hw.2 with b | b | b | b
   · exact injOn_hypRegionOne h hp a b hE

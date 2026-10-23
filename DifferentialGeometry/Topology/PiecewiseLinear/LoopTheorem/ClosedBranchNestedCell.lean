@@ -8,7 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostCleanDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 
 open Set Topology

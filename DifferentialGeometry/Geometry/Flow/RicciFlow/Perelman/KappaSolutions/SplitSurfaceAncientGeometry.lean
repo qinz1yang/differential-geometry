@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelCurvatureTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceProductCurvature
+import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
+import DifferentialGeometry.Geometry.Curvature.ProductCurvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverCurvatureNorm
+import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
 
 set_option autoImplicit false
 
@@ -85,7 +85,7 @@ theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
   have hlift : metricAlgebraicCurvatureTensorAt (I := I)
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) (Phi (y, 0)) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) :=
-    (metricAlgebraicCurvatureTensorAt_lifted_mem_operatorNonnegativeCone_iff
+    (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegativeCone_iff
       (F.S.family.metric t) (Phi (y, 0))).mpr hbase
   have hcross : metricAlgebraicCurvatureTensorAt
       (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP (y, (0 : ℝ)) ∈

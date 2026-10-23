@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallHeightMove
+import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
 import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
 
 open Set Topology

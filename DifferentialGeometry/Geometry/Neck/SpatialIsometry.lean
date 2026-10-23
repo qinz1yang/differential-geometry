@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.E
 import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.KernelSecondDerivative
+import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TimePolynomialField
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck

@@ -7,6 +7,7 @@ import Mathlib.Analysis.Convex.Measure
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAffineCellsAREA
 import DifferentialGeometry.Geometry.Measure.Area.PiecewiseLipschitzAREA
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
 
 set_option autoImplicit false
 noncomputable section
@@ -286,10 +287,6 @@ end Caps
 
 section Flat
 
-theorem zero_notMem_triVerts_AREA : (0 : ℂ) ∉ triVerts_FIX := by
-  simp only [triVerts_FIX, Finset.mem_insert, Finset.mem_singleton, triV1_FIX, triV2_FIX,
-    triV3_FIX, Complex.ext_iff, Complex.zero_re, Complex.zero_im]
-  norm_num
 
 theorem triComplex_pure_AREA :
     ∀ s ∈ triComplex_FIX.faces, ∃ s' ∈ triComplex_FIX.faces, s'.card = 3 ∧ s ⊆ s' := by
@@ -306,7 +303,7 @@ theorem triComplex_pure_AREA :
       omega
     refine ⟨insert 0 u, (mem_coneComplex_faces_iff isConeBase_tri_FIX).mpr
       (Or.inr (Or.inr ⟨u, hu, rfl⟩)), ?_, Finset.insert_subset_insert _ hσu⟩
-    rw [Finset.card_insert_of_notMem (fun h0 => zero_notMem_triVerts_AREA (huT h0)), hu2]
+    rw [Finset.card_insert_of_notMem (fun h0 => zero_notMem_triVerts_R10 (huT h0)), hu2]
   have hcard : ∀ σ ∈ triBoundary_FIX.faces, σ.card ≤ 2 := by
     intro σ hσ
     have := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hσ.1, hσ.2.2⟩)

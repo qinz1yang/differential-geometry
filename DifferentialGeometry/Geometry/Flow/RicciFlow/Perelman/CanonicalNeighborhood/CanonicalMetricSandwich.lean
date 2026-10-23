@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
+import DifferentialGeometry.Geometry.Comparison.CrossModelBallCapture
 
 set_option autoImplicit false
 noncomputable section

@@ -8,7 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
 import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCellSheetLabels
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeAssembly
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTube
 
 open Set
 

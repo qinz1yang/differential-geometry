@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ActualEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
 set_option autoImplicit false
 

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorLimit
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5CommutatorTower
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5DecayOfIII
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricFinal
+import DifferentialGeometry.Geometry.Thurston.SurfaceUniformization
 
 set_option autoImplicit false
 

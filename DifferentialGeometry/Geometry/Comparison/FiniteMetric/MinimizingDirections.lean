@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 
 set_option autoImplicit false
 
@@ -185,7 +186,7 @@ theorem mem_finiteMinimizingDirectionsTo_of_tendsto [CompleteSpace M]
   have hend : Continuous (fun q : TangentBundle I M =>
       g.expMap (⟨q.proj, Metric.infDist q.proj S • q.snd⟩ : TangentBundle I M)) :=
     (continuous_expMap_of_completeSpace g hr hnorm).comp
-      (continuous_tangentBundle_smul (b := fun q : TangentBundle I M => q.proj)
+      (continuous_tangent_smul (b := fun q : TangentBundle I M => q.proj)
         (v := fun q => q.snd) continuous_id
         ((continuous_infDist_pt S).comp (FiberBundle.continuous_proj E (TangentSpace I))))
   exact ⟨(isClosed_eq hinner continuous_const).mem_of_tendsto hlim

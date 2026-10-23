@@ -3,7 +3,7 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.LinearAlgebra.Orientation
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
 set_option autoImplicit false

@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.GaussianTailRate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeHorizon
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalRayLocalization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeHorizon
 
 set_option autoImplicit false
 

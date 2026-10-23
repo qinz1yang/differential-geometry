@@ -265,30 +265,6 @@ private lemma chartTensorRSSlotCorrection_norm_sq_le
           mul_le_mul_of_nonneg_right h_s_le h_c_sum_nn
         nlinarith only [h1, h2]
 
-attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
-  Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [CompleteSpace E] in
-theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        eLpNorm (fun b : M => Real.sqrt
-            (g.inner b
-              (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx) b)
-              (gradFun (I := I) g
-                (tensorChartComponentScalar (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx) b))) 2
-            (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-          ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
-  simpa only using
-    Analysis.Parabolic.TensorSpectral.exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
-      (I := I) (M := M) g r s α
 
 end HebeyBlock
 end Sobolev

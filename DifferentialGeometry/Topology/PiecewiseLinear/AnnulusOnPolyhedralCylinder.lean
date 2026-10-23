@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
+import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 import DifferentialGeometry.Topology.Simplex.NormedBall
 
 open Set

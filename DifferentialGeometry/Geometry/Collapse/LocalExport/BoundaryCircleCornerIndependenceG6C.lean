@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 
 set_option autoImplicit false
 

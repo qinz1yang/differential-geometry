@@ -3,7 +3,7 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
+import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.Metric.RadialCurvature

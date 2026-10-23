@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.PairTrace
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.RaisedGrid
+import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleGridPartialSum
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -177,7 +178,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_bound
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg))))).toSection x) := by
     rw [deTurckLieConnectionDifferenceDerivCoeffField_eq_pairTrace (I := I) (M := M) g₀ g_bg g₁ T htie]
-    rw [iteratedCovGrad_smul]
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [show (((-1 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
@@ -190,11 +191,11 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_bound
                 (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg))))).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]
       rfl]
-    rw [riemannianFiberNormSq_smul_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 2 (2 + i) x]
+    rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_smul_pt (I := I) (M := M) g₀ 2 (2 + i) x]
     ring
   rw [hlift]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 6 2
     (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
@@ -341,7 +342,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_metricPerturbationPath_jet
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [hPc_def]
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul, iteratedCovGrad_smul]
+        iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [heq]
     calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -430,8 +431,6 @@ noncomputable abbrev deTurckLieConnectionDifferenceDerivativeSym := @deTurckLieC
 noncomputable abbrev deTurckLieConnectionDifferenceDerivativePairTrace := @deTurckLieConnectionDifferenceDerivativePairTraceOperator
 abbrev deTurckLieConnectionDifferenceDerivativeSigma := @deTurckLieConnectionDifferenceDerivativeInputPermutation
 
-theorem pair_nonneg (m1 m2 : ℕ) : 0 ≤ antidiagonalTuplePairCount m1 m2 :=
-  antidiagonalTuplePairCount_nonneg m1 m2
 
 theorem grid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3 : ℕ)
     (h3 : m1 + m2 ≤ m3 + 1) :

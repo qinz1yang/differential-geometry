@@ -8,9 +8,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ProductRankPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.ProductIsometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.TimeRestriction
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductQuotient
 
 noncomputable section
 

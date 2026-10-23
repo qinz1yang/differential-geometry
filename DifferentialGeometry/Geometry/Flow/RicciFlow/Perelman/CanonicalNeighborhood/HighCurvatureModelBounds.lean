@@ -8,6 +8,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessStrictStability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaSourceCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTimeDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeConsequences
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
 
 set_option autoImplicit false
 noncomputable section
@@ -81,12 +83,6 @@ theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
   rw [heq]
   exact hU.inter hbase
 
-theorem selected_countersequence_of_radius_failure {eps small kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (heps : 0 < eps) (heps1 : eps < 1) (hsmall : 0 < small) (hs : small ≤ eps)
-    (failure : ∀ r : ℝ, 0 < r → r ≤ Real.sqrt eps →
-      ¬ ModelRadiusWorksClosed.{u} eps kappa sigma Phi r) :
-    Nonempty (SelectedCountersequence.{u} small kappa sigma Phi) := by
-  exact selected_countersequence_of_radius_failure' heps heps1 hsmall hs failure
 
 theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1)
@@ -248,7 +244,7 @@ theorem abstract_model_theorem {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   obtain ⟨e, he, hno⟩ := no_selected_countersequence.{u} hkappa hsigma hPhi
   have hsmall : 0 < min eps e := lt_min heps he
   exact hno (min eps e) hsmall ((min_le_left _ _).trans_lt heps1) (min_le_right _ _)
-    (selected_countersequence_of_radius_failure heps heps1 hsmall (min_le_left _ _)
+    (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.selected_countersequence_of_radius_failure' heps heps1 hsmall (min_le_left _ _)
       failure)
 
 theorem closed_flow_models [CompactSpace M] [ConnectedSpace M]
@@ -570,12 +566,6 @@ theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
   exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_ancientKappa_fixed_kappa_compactness_captured
     hkappa X hX hbase
 
-theorem kappa_universal_derivatives (a b : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-        IsAncientKappaSolution kappa P → PointedFlowScalarAtBase P 1 →
-        ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C :=
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_kappa_universal_derivatives a b
 
 theorem high_curvature_derivatives (a b : ℕ) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧

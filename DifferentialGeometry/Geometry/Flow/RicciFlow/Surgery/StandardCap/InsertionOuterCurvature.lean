@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Closure
 import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CurvatureRounding
+import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionRoundingTie
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 

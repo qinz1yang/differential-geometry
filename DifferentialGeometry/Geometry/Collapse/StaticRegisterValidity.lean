@@ -1,8 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+import DifferentialGeometry.Geometry.Collapse.StaticRegister
+import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterFamilyAdapter
-import DifferentialGeometry.Geometry.Fibration.ActualAdjustmentChoice
 
 set_option autoImplicit false
 

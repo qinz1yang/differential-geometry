@@ -362,7 +362,7 @@ theorem tensorHsSmoothRepr_wtwokTwoNorm_le_uniform
     ?_
   have h_eigval_inv_one_le :
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s, (1 : ℝ) ≤ (i.fst.val)⁻¹ :=
-    fun i => sharpDiff_eigen_inv_one_le (I := I) (M := M) g r s i
+    fun i => eigen_inv_one_le (I := I) (M := M) g r s i
   have h_eigval_inv_nn :
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s, (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
     fun i => le_trans zero_le_one (h_eigval_inv_one_le i)

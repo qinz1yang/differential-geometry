@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
+import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 
 set_option autoImplicit false
 

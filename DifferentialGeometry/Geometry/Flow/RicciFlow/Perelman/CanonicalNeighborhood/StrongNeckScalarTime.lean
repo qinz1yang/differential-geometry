@@ -2,7 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.MetricTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TerminalSlope
+import DifferentialGeometry.Analysis.Calculus.TerminalSlope
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTimeRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ClosedWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback

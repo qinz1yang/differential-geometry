@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageClouds
-import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
+import DifferentialGeometry.Geometry.Fibration.StageTargets
 
 set_option autoImplicit false
 

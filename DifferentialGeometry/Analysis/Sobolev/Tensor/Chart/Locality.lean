@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Basic
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
 
 noncomputable section
 
@@ -131,28 +132,6 @@ theorem MemWtwokTwo.memWkp_chartComp
       (chartTargetEuclid (I := I) (M := M) α) :=
   hT α Idx Jdx
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem wtwokTwoNorm_eq_finset_sum
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    wtwokTwoNorm (I := I) (M := M) g k T =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-              (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-              (chartTargetEuclid (I := I) (M := M) α) := by
-  let chartTerm : M → ℝ≥0∞ := fun α =>
-    ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-      ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-          (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α)
-  have hzero : ∀ α ∉ chartAtlasPOUFinset (I := I) (M := M), chartTerm α = 0 :=
-    fun α hα => wtwokTwoNorm_chartTerm_eq_zero_of_notMem_finset
-      (I := I) (M := M) g k T hα
-  exact tsum_eq_sum (f := chartTerm)
-    (s := chartAtlasPOUFinset (I := I) (M := M)) hzero
 
 def wtwokTwoChartTerm
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
@@ -202,7 +181,7 @@ theorem wtwokTwoNorm_eq_finset_sum_chartTerm
     wtwokTwoNorm (I := I) (M := M) g k T =
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         wtwokTwoChartTerm (I := I) (M := M) g k T α := by
-  rw [wtwokTwoNorm_eq_finset_sum (I := I) (M := M) g k T]
+  rw [DifferentialGeometry.Analysis.Sobolev.Tensor.wtwokTwoNorm_eq_finsum_chartAtlasPOU (I := I) (M := M) g k T]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in

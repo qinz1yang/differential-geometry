@@ -102,7 +102,7 @@ theorem metricDifference_span
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     have hnorm :
         DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm (I := I) 0
           (g_fam ((T : ℝ) - s)) q q y ≤ 1 / 4 := by
@@ -161,7 +161,7 @@ theorem scalarFlux_span
       (g_fam ((T : ℝ) - s)).inner y v w =
         q.inner y v w + ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s)) y v w := by
     intro y v w
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     ring
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
@@ -421,7 +421,7 @@ theorem cc_lap_span
   have htie : ∀ y v w, g.inner y v w = q.inner y v w + k y v w := by
     intro y v w
     simp only [k, K]
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     ring
   have hsmall : metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
     simpa only [q, g, K, k] using (hm' s hs).2.1

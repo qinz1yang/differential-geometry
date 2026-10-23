@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
-import DifferentialGeometry.Geometry.Fibration.ActualStageTargets
+import DifferentialGeometry.Geometry.Fibration.StageTargets
 import DifferentialGeometry.Geometry.Metric.Cfs15StageOutputBlendBLOC
 
 set_option autoImplicit false

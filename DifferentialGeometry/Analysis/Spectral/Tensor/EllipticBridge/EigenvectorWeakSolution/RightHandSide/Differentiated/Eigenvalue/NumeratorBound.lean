@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrderSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.ArbitraryOrderChartSobolev
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -271,29 +272,6 @@ private lemma sharp_layerA_coeff_contDiffOn
     (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single b (1 : ℝ))).contDiff
   exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
 
-omit [CompleteSpace E] in
-lemma sharp_eigen_inv_one_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    1 ≤ (i.fst.val)⁻¹ := by
-  have h_norm :
-      ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ = 1 :=
-    (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-      (g := g) (r := r) (s := s)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        g r s)).norm_eq_one i
-  have hμ_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 :=
-    tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i)
-      (by
-        intro h_zero
-        rw [h_zero, norm_zero] at h_norm
-        exact one_ne_zero h_norm.symm)
-  exact (one_le_inv₀ hμ_unit.1).mpr hμ_unit.2
 
 omit [CompleteSpace E] in
 lemma sharp_ofReal_const_pow_eigen_inv_le
@@ -305,7 +283,7 @@ lemma sharp_ofReal_const_pow_eigen_inv_le
   refine ENNReal.ofReal_le_ofReal ?_
   refine mul_le_mul_of_nonneg_left ?_ hC_nn
   exact pow_le_pow_right₀
-    (sharp_eigen_inv_one_le (I := I) (M := M) g r s i) hke
+    (eigen_inv_one_le (I := I) (M := M) g r s i) hke
 
 omit [CompleteSpace E] in
 private lemma sharp_iter_memWkp
@@ -508,7 +486,7 @@ lemma sharp_invGramDerivCoeff_mul_iteratedPartial_wkpNorm_le
   refine le_trans (Finset.sum_le_sum (fun a _ =>
     (h_inner_tri a).trans (Finset.sum_le_sum (fun b _ => h_per_pair_bd a b)))) ?_
   have h1 : (0 : ℝ) ≤ (i.fst.val)⁻¹ := by
-    have := sharp_eigen_inv_one_le (I := I) (M := M) g r s i
+    have := eigen_inv_one_le (I := I) (M := M) g r s i
     linarith
   have h2 : 0 ≤ (i.fst.val)⁻¹ ^ eAtomA := pow_nonneg h1 _
   have hk_nn_full : ∀ a b : Fin n,
@@ -769,7 +747,7 @@ lemma sharp_invGramCoeff_mul_iteratedPartialWeakDeriv_wkpNorm_le
   refine le_trans (Finset.sum_le_sum (fun a _ =>
     (h_inner_tri a).trans (Finset.sum_le_sum (fun b _ => h_per_pair_bd a b)))) ?_
   have h1 : (0 : ℝ) ≤ (i.fst.val)⁻¹ := by
-    have := sharp_eigen_inv_one_le (I := I) (M := M) g r s i
+    have := eigen_inv_one_le (I := I) (M := M) g r s i
     linarith
   have h2 : 0 ≤ (i.fst.val)⁻¹ ^ eAtomB := pow_nonneg h1 _
   have hk_nn_full : ∀ a b : Fin n,
@@ -1347,7 +1325,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
   have hμi_nn : 0 ≤ μi := by
     rw [hμi_def]
     have h1 : 1 ≤ (i.fst.val)⁻¹ :=
-      sharp_eigen_inv_one_le (I := I) (M := M) g r s i
+      eigen_inv_one_le (I := I) (M := M) g r s i
     have : 0 ≤ (i.fst.val)⁻¹ := le_trans zero_le_one h1
     exact pow_nonneg this _
   have h_pull :

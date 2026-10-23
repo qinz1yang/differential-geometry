@@ -1,4 +1,4 @@
-import DifferentialGeometry.Compat.Ch567.Geometry.Thurston.NonnegativeClassificationImport
+import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
 import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree

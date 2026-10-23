@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
 
 set_option autoImplicit false
 
@@ -111,7 +113,7 @@ theorem sphFoldBlend_gt_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z 
       linarith [(sphCornerRad_bounds hs 0).2]
   obtain ⟨s1, s2⟩ := sector_three_sph hs hz
   have hψ := (discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph
-    (pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.1 him
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.1 him
   have hθ := σ.θ₃_pos_sph
   have hq : 2 ≤ (σ.sphCanon 1 z - σ.sphCanon 0 z) / σ.sphCornerShrink := by
     rw [le_div_iff₀ hδ]
@@ -127,14 +129,14 @@ theorem sphFoldBlend_lt_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z 
   have hsum := sphCanon_add_two_nonneg hs hz
   obtain ⟨s1, s2⟩ := sector_three_sph hs hz
   have hw : 0 < -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
-    rw [← wallSide_one_eq_neg_im_sph]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
     rcases (((mem_triangle_iff_sph hs).1 hz).2.1).lt_or_eq with h | h
     · exact h
     · exfalso
       have := tauOne_le_of_wallOne_sph hs hz h.symm
       linarith [(sphCornerRad_bounds hs 1).2]
   have hψ := (discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph
-    (pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.2.1 hw
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.2.1 hw
   have hθ := σ.θ₃_pos_sph
   have hq : (σ.sphCanon 1 z - σ.sphCanon 0 z) / σ.sphCornerShrink ≤ -2 := by
     rw [div_le_iff₀ hδ]
@@ -207,7 +209,7 @@ theorem mem_sphGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   have hy0 : 0 ≤ σ.sphSideTwo z := (sector_two_sph hs hz).1
   by_cases c1 : ‖σ.rotOne z‖ < σ.sphCornerRad 0
   · obtain ⟨q2, q3⟩ := sphDist_gt_of_cornerOne hs hz c1.le
-    have hψ := pos_norm_add_re_sph (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
+    have hψ := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
     exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr ⟨⟨by linarith, c1, by linarith,
       by linarith⟩, d1, d2, hψ, three_halves_lt_re_sphBridgeOne hs hz (by linarith), hB2u,
       Or.inl (sph_hlam_one hs hz h1)⟩)))))
@@ -234,7 +236,7 @@ theorem mem_sphGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   · obtain ⟨q2, q3⟩ := sphDist_gt_of_cornerOne hs hz j1.le
     exact Or.inl (Or.inr ⟨⟨by linarith, by linarith, hw, by linarith,
       sphFoldBlend_gt_of_cornerOne hs hz h0 j1.le⟩, d1,
-      pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz), hv2,
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz), hv2,
       three_halves_lt_re_sphBridgeOne hs hz (by linarith)⟩)
   by_cases j2 : ‖σ.rotTwo z‖ = σ.sphCornerRad 1
   · obtain ⟨q1, q3⟩ := sphDist_gt_of_cornerTwo hs hz j2.le

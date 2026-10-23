@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
 set_option autoImplicit false
 
@@ -534,18 +535,15 @@ end Hessian
 
 section Connected
 
-theorem norm_sq_eq_re_im (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
 
 theorem ospU_eq (z : ℂ) : ospU z = ‖z‖ ^ 2 - 1 := by
-  rw [norm_sq_eq_re_im]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]
   rfl
 
 theorem ospF_smul (c : ℝ) (y : ℂ) :
     ospF (c • y) = ‖y‖ ^ 2 * c ^ 2 - 14 / 5 * y.im * c + 48 / 25 := by
   unfold ospF
-  rw [norm_sq_eq_re_im]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph]
   simp only [Complex.real_smul, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
   ring
 
@@ -592,7 +590,7 @@ theorem ospSkeleton_subset : ospSkeleton ⊆ ospSlab := by
   · rw [mem_sphere_zero_iff_norm] at hz
     have hU : ospU z = 2 := by rw [ospU_eq, hz, sqrt_three_sq]; norm_num
     refine ⟨by rw [hU]; norm_num, hU.le, ?_⟩
-    have h2 : z.re ^ 2 + z.im ^ 2 = 3 := by rw [← norm_sq_eq_re_im, hz, sqrt_three_sq]
+    have h2 : z.re ^ 2 + z.im ^ 2 = 3 := by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph, hz, sqrt_three_sq]
     unfold ospF
     nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 123 / 70)]
   · obtain ⟨h1, h2⟩ := ht

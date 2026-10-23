@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCaps
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlots
-import DifferentialGeometry.Geometry.Fibration.ActualStageChain
-import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTestPP
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstScale
-import DifferentialGeometry.Geometry.Fibration.ActualStageNearApplications
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlots
+import DifferentialGeometry.Geometry.Fibration.StageChain
+import DifferentialGeometry.Geometry.Fibration.StageEdgeTestPP
+import DifferentialGeometry.Geometry.Fibration.StageFirstScale
+import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 
 set_option autoImplicit false
 

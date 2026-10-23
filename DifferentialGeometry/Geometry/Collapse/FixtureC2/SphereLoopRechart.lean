@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopGeom
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCircleFibredSurface
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurface
 
 set_option autoImplicit false
 noncomputable section

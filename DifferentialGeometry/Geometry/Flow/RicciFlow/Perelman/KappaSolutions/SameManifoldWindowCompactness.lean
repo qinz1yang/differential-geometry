@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
 
 set_option autoImplicit false
 
@@ -17,11 +18,6 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-theorem exhaustsByOpen_univ (M : Type u) [TopologicalSpace M] :
-    ExhaustsByOpen (fun _ : Nat => (Set.univ : Set M)) where
-  isOpen _ := isOpen_univ
-  mono_step _ := Set.subset_univ _
-  subset K _ := ⟨0, fun _ _ => Set.subset_univ K⟩
 
 theorem ExhaustsByOpen.iUnion_eq_univ {M : Type u} [TopologicalSpace M]
     {U : Nat -> Set M} (hU : ExhaustsByOpen U) :
@@ -72,7 +68,7 @@ noncomputable def PointedCGHMaps.ofDiffeomorphFamily
       funext k
       simp [psi, Diffeomorph.toPartialDiffeomorph]
     rw [hsrc]
-    exact exhaustsByOpen_univ P.M
+    exact _root_.DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ P.M
   · intro k
     have h : (psi k).source = (Set.univ : Set P.M) := by
       simp [psi, Diffeomorph.toPartialDiffeomorph]

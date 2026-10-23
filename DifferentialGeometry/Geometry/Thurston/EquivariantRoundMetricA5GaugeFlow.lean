@@ -24,14 +24,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.TwoPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.TimeParameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.VectorFieldFamily
@@ -51,6 +51,8 @@ import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 
 set_option autoImplicit false
 
@@ -95,7 +97,7 @@ theorem surfaceFlow_exists_gradient_flow_window_open
         ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ t x)))) ∧
       (∀ t ∈ Ico t₀ hi, ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x, d x = Φ t x) := by
   have hint := surfaceFlow_gradient_field_contMDiffOn S hS f hf
-  obtain ⟨Xt, δ, hδ, hXeq, hXsm, -⟩ := interior_field_global_cutoff_extension
+  obtain ⟨Xt, δ, hδ, hXeq, hXsm, -⟩ := DifferentialGeometry.Analysis.ODE.interior_field_global_cutoff_extension_local
     (fun s y => gradFun (S.family.metric s) (f s) y) T hint (a := t₀ / 2) (b := t₁)
     (by positivity) h1
   let Y : ℝ → ∀ x : M, TangentSpace I x := fun s y => Xt (s + t₀) y
@@ -174,7 +176,7 @@ theorem gradient_flow_window_eq
       ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ' t x)))) :
     ∀ t ∈ Ioo c d, ∀ x, Φ t x = Φ' t x := by
   have hint := surfaceFlow_gradient_field_contMDiffOn S hS f hf
-  obtain ⟨Xt, δ, hδ, hXeq, -, hXC1⟩ := interior_field_global_cutoff_extension
+  obtain ⟨Xt, δ, hδ, hXeq, -, hXC1⟩ := DifferentialGeometry.Analysis.ODE.interior_field_global_cutoff_extension_local
     (fun s y => gradFun (S.family.metric s) (f s) y) T hint (a := c) (b := d) hc hdT
   have hXt : ∀ t ∈ Ioo c d, ∀ y, Xt t y = gradFun (S.family.metric t) (f t) y := fun t ht y =>
     hXeq t ⟨by linarith [ht.1], by linarith [ht.2]⟩ y

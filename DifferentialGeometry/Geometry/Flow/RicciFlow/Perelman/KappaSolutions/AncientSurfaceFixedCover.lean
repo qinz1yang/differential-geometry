@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceRoundFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRoundCover
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalar
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ActualWidth
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparisonRecord
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
 
 noncomputable section
 
@@ -13,12 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
-theorem historyStageAt_eq_last (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
-    (ht : H.time (Fin.last H.eventCount) ≤ t.1) :
-    historyStageAt H t = Fin.last H.eventCount := by
-  apply le_antisymm (Fin.le_last _)
-  apply Finset.le_max'
-  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩
 
 theorem historyWidth_final (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
@@ -35,7 +30,7 @@ theorem historyWidth_final (H : ObservedHistory.{u})
       (historyStageMetric H (historyStageAt H t) t.1)
       ((finiteAncestorChain H terminal).component (historyStageAt H t))
       (rfs_simply_connected_history H h0 (historyStageAt H t) _) = _
-  rw [historyStageAt_eq_last H t ht]
+  rw [DifferentialGeometry.RicciFlow.Extinction.Width.historyStageAt_of_mem_final H t ht]
   simp only [historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
 
 end DifferentialGeometry.RicciFlow.Extinction.Width
@@ -123,7 +118,7 @@ theorem componentHalfScalar_le_of_scalarLowerBound_final {H : ObservedHistory.{u
         (le_trans (H.time_strictMono.monotone (Fin.zero_le _)) ht.1),
       ht.2⟩
   have hstage : historyStageAt H (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) =
-      Fin.last H.eventCount := historyStageAt_eq_last H ⟨t, htIcc⟩ ht.1
+      Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Extinction.Width.historyStageAt_of_mem_final H ⟨t, htIcc⟩ ht.1
   have h0 := componentHalfScalar_le_of_scalarLowerBound (H := H) (terminal := terminal) (c := c)
     hc hscalar (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) htE
   rw [hstage] at h0

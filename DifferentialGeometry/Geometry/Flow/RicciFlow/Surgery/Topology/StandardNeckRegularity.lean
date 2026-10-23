@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
 import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import DifferentialGeometry.Tensor.LinearAlgebra.Orientation

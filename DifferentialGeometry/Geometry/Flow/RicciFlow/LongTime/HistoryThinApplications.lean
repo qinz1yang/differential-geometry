@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixKappaEnvelope
+import DifferentialGeometry.Analysis.Calculus.PositiveEnvelope
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
 
 set_option autoImplicit false
 

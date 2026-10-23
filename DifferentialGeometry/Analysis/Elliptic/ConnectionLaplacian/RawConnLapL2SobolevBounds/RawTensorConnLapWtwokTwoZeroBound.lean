@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
 
 open DifferentialGeometry.Analysis.Elliptic
 
@@ -57,7 +58,7 @@ private lemma wtwokTwoNorm_zero_rawTensorConnLap_eq_finset_sum
                 (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx)
               (chartTargetEuclid (I := I) (M := M) α) := by
   simpa only [Nat.mul_zero] using
-    DifferentialGeometry.Analysis.Sobolev.Tensor.wtwokTwoNorm_eq_finset_sum
+    DifferentialGeometry.Analysis.Sobolev.Tensor.wtwokTwoNorm_eq_finsum_chartAtlasPOU
       (I := I) (M := M) (r := r) (s := s) g 0
       (rawTensorConnLapSmooth (I := I) g r s T)
 

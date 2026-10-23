@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerCounting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergeLedgerPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerPieces
 

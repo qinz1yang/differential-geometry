@@ -67,32 +67,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem termJet_norm_comp (g₀ : SmoothRiemannianMetric I M) (s j i : ℕ)
-    (S : SmoothCcTensor g₀ 0 s) :
-    ‖iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 s (j + i) S‖ := by
-  let A : SmoothCcTensor g₀ 0 ((s + j) + i) :=
-    iteratedCovGrad (I := I) g₀ 0 (s + j) i (iteratedCovGrad (I := I) g₀ 0 s j S)
-  let B : SmoothCcTensor g₀ 0 (s + (j + i)) := iteratedCovGrad (I := I) g₀ 0 s (j + i) S
-  have h1 : ‖A‖ = tensorL2Norm (I := I) (M := M) g₀ 0 ((s + j) + i) A.toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) A
-  have h2 : ‖B‖ = tensorL2Norm (I := I) (M := M) g₀ 0 (s + (j + i)) B.toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) B
-  have hsq : ‖A‖ ^ 2 = ‖B‖ ^ 2 := by
-    rw [h1, h2,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        ((s + j) + i) A,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-        (s + (j + i)) B]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 s j i S x
-  have ha : (0 : ℝ) ≤ ‖A‖ := norm_nonneg _
-  have hb : (0 : ℝ) ≤ ‖B‖ := norm_nonneg _
-  change ‖A‖ = ‖B‖
-  rw [← Real.sqrt_sq ha, ← Real.sqrt_sq hb, hsq]
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -265,7 +239,7 @@ private theorem termJet_lapGrad_commutator_le
       have hreindex : ∀ a, ‖iteratedCovGrad (I := I) g₀ 0 (s + m) a gradm‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ := by
         intro a
-        rw [hgradm, termJet_norm_comp (I := I) (M := M) g₀ s m a S]
+        rw [hgradm, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s m a S]
       rw [Finset.sum_congr rfl (fun a _ => hreindex a)] at hKb
       have hsub : ∑ a ∈ Finset.range (p + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 s (m + a) S‖ ≤ fullSum := by
@@ -297,7 +271,7 @@ private theorem termJet_lapGrad_commutator_le
           ‖iteratedCovGrad (I := I) g₀ 0 (s + (m + 1)) p
               (covGrad (I := I) (M := M) g₀ 0 (s + m) comm_m)‖ =
             ‖iteratedCovGrad (I := I) g₀ 0 (s + m) (p + 1) comm_m‖ := by
-        have h := termJet_norm_comp (I := I) (M := M) g₀ (s + m) 1 p comm_m
+        have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (s + m) 1 p comm_m
         rw [Nat.add_comm 1 p] at h
         exact h
       rw [hcomp]
@@ -343,7 +317,7 @@ private theorem termJet_iterGrad_rawConnLap_le
     rw [DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀ LA,
       DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀ D2] at hgen
     have hcomp : ‖D2‖ = ‖iteratedCovGrad (I := I) g₀ 0 s (a + 2) S‖ := by
-      have h := termJet_norm_comp (I := I) (M := M) g₀ s a 2 S
+      have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s a 2 S
       have heq :
           iteratedCovGrad (I := I) g₀ 0 (s + a) 2 (iteratedCovGrad (I := I) g₀ 0 s a S) =
             D2 :=
@@ -471,7 +445,7 @@ theorem termJet_jetSum_covGrad_le (g₀ : SmoothRiemannianMetric I M) (s m : ℕ
         ‖iteratedCovGrad (I := I) g₀ 0 s (q + 1) v‖ := by
     intro q
     have h0 : covGrad (I := I) (M := M) g₀ 0 s v = iteratedCovGrad (I := I) g₀ 0 s 1 v := rfl
-    rw [h0, termJet_norm_comp (I := I) (M := M) g₀ s 1 q v]
+    rw [h0, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s 1 q v]
     exact termJet_norm_order_congr (I := I) (M := M) g₀ s (by omega) v
   rw [Finset.sum_congr rfl (fun q _ => hterm q)]
   have h := Finset.sum_range_succ' (fun q => ‖iteratedCovGrad (I := I) g₀ 0 s q v‖) m

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Family.Pullback
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 noncomputable section
 open Bundle
@@ -32,8 +33,8 @@ private theorem lifted_ricci (g : SmoothRiemannianMetric I M) (x : UniversalCove
     (v w : E) : ricciTensor (I := I) (liftedMetric g) x v w =
       ricciTensor (I := I) g (proj x) v w :=
   ricciTensor_lifted_natural g x v w
-    (Geometry.Connection.chartRiemannBasisIdentity_holds (liftedMetric g) x)
-    (Geometry.Connection.chartRiemannBasisIdentity_holds g (proj x))
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (liftedMetric g) x)
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita g (proj x))
 
 private theorem lifted_metricRicci (g : SmoothRiemannianMetric I M) (x : UniversalCover M)
     (slots : Fin 2 → E) : metricRicciAt (I := I) (liftedMetric g) x slots =

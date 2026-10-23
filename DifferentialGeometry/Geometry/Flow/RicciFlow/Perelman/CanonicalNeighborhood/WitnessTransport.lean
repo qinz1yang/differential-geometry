@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.Supremum
+import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 
 open DifferentialGeometry.RicciFlow

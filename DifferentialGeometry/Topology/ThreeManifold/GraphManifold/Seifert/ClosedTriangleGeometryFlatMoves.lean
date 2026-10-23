@@ -462,7 +462,7 @@ theorem foldRel_deck (K : FlatDatum) (n : ℤ) {x : ModelCoordinates} (hx : x �
 theorem foldRel_screwOne (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) :
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwOne x) := by
   have hU : IsOpen (planeOf ⁻¹' discOne K.D) :=
-    (isOpen_discOne K.D).preimage contDiff_planeOf.continuous
+    (isOpen_discOne K.D).preimage ScrewGroup.contDiff_planeOf.continuous
   have hsub : planeOf ⁻¹' discOne K.D ⊆ flatDomain K := fun y hy => by
     change planeOf y ∈ flatBase K
     simp only [flatBase, mem_union]
@@ -475,7 +475,7 @@ theorem foldRel_screwOne (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x 
 theorem foldRel_screwTwo (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwTwo x) := by
   have hU : IsOpen (planeOf ⁻¹' discTwo K.D) :=
-    (isOpen_discTwo K.D).preimage contDiff_planeOf.continuous
+    (isOpen_discTwo K.D).preimage ScrewGroup.contDiff_planeOf.continuous
   have hsub : planeOf ⁻¹' discTwo K.D ⊆ flatDomain K := fun y hy => by
     change planeOf y ∈ flatBase K
     simp only [flatBase, mem_union]
@@ -489,7 +489,7 @@ theorem foldRel_screwThree (K : FlatDatum) {x : ModelCoordinates}
     (hd : planeOf x ∈ discThree K.D) :
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwThree x) := by
   have hU : IsOpen (planeOf ⁻¹' discThree K.D) :=
-    (isOpen_discThree K.D).preimage contDiff_planeOf.continuous
+    (isOpen_discThree K.D).preimage ScrewGroup.contDiff_planeOf.continuous
   have hsub : planeOf ⁻¹' discThree K.D ⊆ flatDomain K := fun y hy => by
     change planeOf y ∈ flatBase K
     simp only [flatBase, mem_union]
@@ -503,7 +503,7 @@ theorem foldRel_screwThree_discOne (K : FlatDatum) {x : ModelCoordinates}
     (hd : planeOf x ∈ discOne K.D) :
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x (K.screwThree x) := by
   have hU : IsOpen (planeOf ⁻¹' discOne K.D) :=
-    (isOpen_discOne K.D).preimage contDiff_planeOf.continuous
+    (isOpen_discOne K.D).preimage ScrewGroup.contDiff_planeOf.continuous
   refine ⟨K.screwThree, K.metric_screwThree, rfl, _, hU, hd, fun y hy => ?_, fun y hy => ?_,
     fun y hy => ?_⟩
   · change planeOf y ∈ flatBase K
@@ -540,7 +540,7 @@ theorem foldRel_screwThree_patchOne {x : ModelCoordinates} (hp : planeOf x ∈ p
     FoldRel (𝒦).m.coneProfile.metric (flatDomain (𝒦)) (flatMap C hc h3 (𝒦)) x
       ((𝒦).screwThree x) := by
   have hU : IsOpen (planeOf ⁻¹' patchOne (𝒦).D) :=
-    (isOpen_patchOne _).preimage contDiff_planeOf.continuous
+    (isOpen_patchOne _).preimage ScrewGroup.contDiff_planeOf.continuous
   have hmain : ∀ {z : ℂ}, z ∈ patchOne (𝒦).D → z ∈ mainSet (𝒦).D :=
     fun h => Or.inl (Or.inr h)
   have hconj : ∀ {y : ModelCoordinates}, planeOf y ∈ patchOne (𝒦).D →
@@ -557,7 +557,7 @@ theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : planeOf x ∈ 
     FoldRel (𝒦).m.coneProfile.metric (flatDomain (𝒦)) (flatMap C hc h3 (𝒦)) x
       ((𝒦).screwTwo.symm x) := by
   have hU : IsOpen (planeOf ⁻¹' patchTwo (𝒦).D) :=
-    (isOpen_patchTwo _).preimage contDiff_planeOf.continuous
+    (isOpen_patchTwo _).preimage ScrewGroup.contDiff_planeOf.continuous
   have hmain : ∀ {z : ℂ}, z ∈ patchTwo (𝒦).D → z ∈ mainSet (𝒦).D := fun h => Or.inr h
   have hconj : ∀ {y : ModelCoordinates}, planeOf y ∈ patchTwo (𝒦).D →
       conj (planeOf ((𝒦).screwTwo.symm y)) ∈ mainSet (𝒦).D := fun hy => by

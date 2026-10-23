@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
+import DifferentialGeometry.Geometry.Metric.Distance
 import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
 

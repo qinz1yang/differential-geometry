@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 
 set_option autoImplicit false
 
@@ -110,7 +111,7 @@ theorem angleZeroInfC_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
   have hw := σ.wallZeroC_nonneg hθ hz hx
   have hI : 0 ≤ (σ.bridgeZeroC z).im := by
     rw [bridgeZeroC, outerBridge]
-    exact twoCircle_im_nonneg hw
+    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw
   unfold angleZeroInfC halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith

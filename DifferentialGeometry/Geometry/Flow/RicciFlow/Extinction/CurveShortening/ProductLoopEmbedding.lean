@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
+import DifferentialGeometry.Topology.LoopSpace.Loops
 import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion

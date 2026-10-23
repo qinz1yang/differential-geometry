@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChar
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.UniformBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.CovL2BoundFromH1
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -88,13 +89,6 @@ lemma abs_sum_coeff_kronecker_le
     _ ≤ ∑ _i ∈ t, Cχ := Finset.sum_le_sum hbound
     _ = t.card * Cχ := by rw [Finset.sum_const, nsmul_eq_mul]
 
-lemma le_rpow_half_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
 
 lemma ofReal_rpow_half_eq_ofReal_sqrt {a : ℝ} (ha : 0 ≤ a) :
     (ENNReal.ofReal a) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt a) := by

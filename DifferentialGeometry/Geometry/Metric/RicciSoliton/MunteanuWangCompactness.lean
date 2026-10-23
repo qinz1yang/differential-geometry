@@ -43,7 +43,7 @@ theorem normalizedGradientRicciSoliton_compactSpace_of_sectionalNonnegative_ricc
   have hRicLower : Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g 0 := by
     intro x v
     simpa only [zero_mul] using
-      ricciTensor_nonneg_of_sectionalNonnegative (I := I) g x (hsec x) v
+      Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) g x (hsec x) v
   have hmu_top : mu Set.univ = ⊤ := by
     exact Riemannian.VolumeComparison.riemannianVolumeMeasure_univ_eq_top_of_complete_noncompact_ricci_nonnegative
       (I := I) g h.1 hRicLower

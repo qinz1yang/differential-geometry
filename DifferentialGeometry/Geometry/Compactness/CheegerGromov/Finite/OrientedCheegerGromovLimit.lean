@@ -2,7 +2,7 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ComparisonAssembly
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
 

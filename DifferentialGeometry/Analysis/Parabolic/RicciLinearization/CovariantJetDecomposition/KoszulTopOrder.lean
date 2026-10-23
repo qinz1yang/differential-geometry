@@ -136,7 +136,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
         (diagonalGridGrowthFactor (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i') *
           (fr ^ 2 * ∑ q ∈ Finset.range (l + 1), C q)) * BFGW := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ l 3 3 1 Φ W x) ?_
       rw [mul_assoc, mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) l)

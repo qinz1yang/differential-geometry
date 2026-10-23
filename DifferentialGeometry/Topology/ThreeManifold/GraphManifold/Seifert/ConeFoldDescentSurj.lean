@@ -86,7 +86,7 @@ theorem foldMap_surjective (hσ : σ.θ₂ = 0) : Function.Surjective (D.foldMap
     have hpN : p ∈ D.descentDomain c hθ :=
       D.mem_descentDomain_of_patches c hθ (D.triangle_subset_patches c hθ hσ hpT)
     refine ⟨⟨p, hpN⟩, c.descentIncl_injective ?_⟩
-    rw [descentIncl_foldMap, D.mirrorMap_of_nonneg c (by rw [← logPoint_re_eq']; exact hpT.2 0),
+    rw [descentIncl_foldMap, D.mirrorMap_of_nonneg c (by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hpT.2 0),
       hpx]
   · have hb : c.conePoint (conjMap x) ∈ σ.basePlus := by
       rw [conePoint_conjMap]
@@ -98,14 +98,14 @@ theorem foldMap_surjective (hσ : σ.θ₂ = 0) : Function.Surjective (D.foldMap
     have hpN : p ∈ D.descentDomain c hθ :=
       D.mem_descentDomain_of_patches c hθ (D.triangle_subset_patches c hθ hσ hpT)
     have hre : 0 < p 0 := by
-      rw [← logPoint_re_eq']
+      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
       rcases (hpT.2 0).lt_or_eq with h | h
       · exact h
       · exfalso
         have hw : (logPoint p : ℂ) ∈ σ.foldWall 0 := ⟨hpT, h.symm⟩
         have h1 := D.f_real_of_mem_foldWall hw
         have h2 := D.conePoint_mirrorMap_of_mem_triangle c hθ hpT
-        rw [D.mirrorMap_of_nonneg c (by rw [← logPoint_re_eq']; exact hpT.2 0), hpx,
+        rw [D.mirrorMap_of_nonneg c (by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hpT.2 0), hpx,
           conePoint_conjMap] at h2
         rw [← h2, Complex.conj_im] at h1
         linarith

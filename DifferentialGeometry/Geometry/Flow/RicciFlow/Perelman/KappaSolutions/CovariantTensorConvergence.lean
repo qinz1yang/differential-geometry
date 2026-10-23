@@ -1,7 +1,0 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
-
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-export DifferentialGeometry.CheegerGromovCompactness (iterCov_chart_components_mapCInf)
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

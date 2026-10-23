@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.InteriorImmersionHC_KP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
 
 set_option autoImplicit false

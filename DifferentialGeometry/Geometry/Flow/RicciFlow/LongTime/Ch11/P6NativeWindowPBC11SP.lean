@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeWindowC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowC11SP
 
 set_option autoImplicit false
 

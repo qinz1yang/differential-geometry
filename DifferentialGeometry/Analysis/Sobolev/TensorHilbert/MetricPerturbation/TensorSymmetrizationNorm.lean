@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -90,33 +91,7 @@ theorem norm_iteratedCovGrad_domDomCongrSection (g₀ : SmoothRiemannianMetric I
   have hnnB : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := norm_nonneg _
   exact (sq_eq_sq₀ hnnA hnnB).mp hsq
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_iteratedCovGrad_tensorSymmetrization_le (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := by
-  classical
-  set Tsw : SmoothCcTensor g₀ 0 2 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T with hTsw_def
-  have hiter_eq : iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) (M := M) g₀ T) =
-      (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 k T +
-        (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 k Tsw := by
-    rw [hTsw_def]; exact iteratedCovGrad_ccTensor02Symm_eq (I := I) g₀ T k
-  rw [hiter_eq]
-  refine le_trans (norm_add_le _ _) ?_
-  rw [norm_smul, norm_smul]
-  have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by rw [Real.norm_eq_abs]; norm_num
-  rw [habs, hTsw_def,
-    norm_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 2) 1) T k]
-  have hnn : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ := norm_nonneg _
-  linarith
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_iteratedCovGrad_ccTensor02Symm_le (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 2 k T‖ :=
-  norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g₀ T k
 
 end DifferentialGeometry.Analysis.Spectral
 

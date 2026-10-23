@@ -105,7 +105,7 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
     rw [← tubeMeridianParam_half]
     exact hGγ k i _ ⟨by norm_num, by norm_num⟩
   have hsegsub : ∀ i, segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ⊆ spliceSquare :=
-    segment_fourSpokeModelLeaf_subset_spliceSquare
+    segment_zero_fourSpokeModelLeaf_subset
   have hGarm : ∀ k i (a : ℝ), a ∈ Icc (0 : ℝ) 1 → G k '' (spliceSquare ×ˢ ({a} : Set ℝ)) ⊆
       (K k).space →
       G k '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({a} : Set ℝ)) =

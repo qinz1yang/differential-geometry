@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainE
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
 
 set_option autoImplicit false
 

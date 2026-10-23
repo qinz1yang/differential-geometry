@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 
 set_option autoImplicit false
 noncomputable section

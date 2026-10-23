@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomainsV2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedCoreOfCompactModel74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedCoreOfSublevel74
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfCompactModel74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfSublevel74
 
 set_option autoImplicit false
 

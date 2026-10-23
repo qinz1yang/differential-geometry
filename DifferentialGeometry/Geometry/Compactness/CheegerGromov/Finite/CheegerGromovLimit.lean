@@ -5,7 +5,7 @@ import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CompactLimit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ComparisonAssembly
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureSign
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartData
 

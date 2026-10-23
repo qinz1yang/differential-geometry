@@ -112,7 +112,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
                   (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)).toSection x))
     (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) i))
     (fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀
       i 3 4 2 (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
       (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁) x)
@@ -485,7 +485,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
   rw [linearizedRicciConnectionDifferenceOrder0CoeffField_eq_ricciCometricFourTrace_comp_kernelField (I := I)
     (M := M) g₀ g₁]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 4 2 (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
     (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁) x) ?_
   have hterm : ∀ n ∈ Finset.range (i + 1),
@@ -667,7 +667,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciConnectionDifferenceOrder0
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), CL i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * pJetGridWindow b i)) := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i 2 2 2
         (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)
         (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
@@ -1185,7 +1185,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
           ∑ l ∈ Finset.range (i + 1), csw l) *
         pJetGridWindow b i := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 2 2 2
       G
       S x) ?_

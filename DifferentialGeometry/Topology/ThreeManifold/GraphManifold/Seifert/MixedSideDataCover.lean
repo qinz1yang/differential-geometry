@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataSolid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
 
 set_option autoImplicit false
 
@@ -17,11 +18,11 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
-  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
-  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
-  sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
-  seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
-  abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs rank_lt_E3)
+ discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
+ sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
+ sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
+ seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
+ abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs )
 
 section
 
@@ -274,7 +275,7 @@ theorem exists_ball_eq_tube (z : S2) {r : ℝ} (h1 : 1 < r) (h2 : r < 5 / 2) :
     have hx1 : 1 < ‖x‖ := by linarith [hxA.1]
     exact ⟨hp1, hp2, x, hnorm x p hx1.le (by linarith [hxA.2]) hp1.le (by linarith) hxe, hxe⟩
   have hconn : IsPreconnected (univ ×ˢ Ioo (1 : ℝ) (5 / 2) : Set (S2 × ℝ)) := by
-    have hsp : IsConnected (sphere (0 : E3) 1) := isConnected_sphere rank_lt_E3 0 zero_le_one
+    have hsp : IsConnected (sphere (0 : E3) 1) := isConnected_sphere DifferentialGeometry.Geometry.HyperbolicPiece.one_lt_rank_euclideanSpace_three 0 zero_le_one
     have _ : ConnectedSpace S2 := isConnected_iff_connectedSpace.mp hsp
     exact isPreconnected_univ.prod isPreconnected_Ioo
   have hne : ((univ ×ˢ Ioo (1 : ℝ) (5 / 2)) ∩ B).Nonempty := by

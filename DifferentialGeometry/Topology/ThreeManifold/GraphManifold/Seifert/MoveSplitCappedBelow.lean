@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
 
 set_option autoImplicit false

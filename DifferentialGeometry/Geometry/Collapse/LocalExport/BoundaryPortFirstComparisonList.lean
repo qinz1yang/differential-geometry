@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Fibration.ActualFirstComparisonList
+import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 
 set_option autoImplicit false
 

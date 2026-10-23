@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Defs
+import DifferentialGeometry.Tensor.Alternating.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvolution
 
 set_option autoImplicit false

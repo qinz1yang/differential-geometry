@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryLift
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 
 set_option autoImplicit false
 
@@ -264,9 +266,6 @@ theorem phase_e : K.phase.e = -(K.k₁ + K.k₂ + K.k₃) := rfl
 theorem phase_closing : -K.phase.c * planeCrossC K.phase.v₁ K.phase.v₂ = K.phase.ℓ * K.phase.e :=
   K.closing
 
-theorem circle_exp_arg_zpow {w : ℂ} (hw : w ≠ 0) (n : ℤ) :
-    unitOf w ^ n = Circle.exp (n * arg w) := by
-  rw [unitOf_eq_exp_arg hw, Circle.exp_intCast_mul]
 
 theorem norm_rotOne_pow_le {z : ℂ} (hd : z ∈ discOne K.D) : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 := by
   rw [norm_rotOne]
@@ -314,7 +313,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : planeOf x ∈ disc
     push_cast
     ring
   have hapex : K.σ.apexOne z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
-  rw [psiC, hθ, hfz, circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₁_mul
   have hℓ := K.ℓ_ne
@@ -350,7 +349,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates} (hd : planeOf x ∈ disc
     push_cast
     ring
   have hapex : K.σ.apexTwo z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
-  rw [psiC, hθ, hfz, circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
@@ -391,7 +390,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : planeOf x ∈ d
   unfold liftP
   rw [← hz]
   congr 1
-  rw [psiC, hθ, hfz, hφ, circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add,
+  rw [psiC, hθ, hfz, hφ, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add,
     ← Circle.exp_add]
   congr 1
   have hk := K.k₃_mul
@@ -651,10 +650,6 @@ theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
     (hg := K.isLocalDiffeomorphAt_liftP hm')
   exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := conjPairDiffeo.isLocalDiffeomorph _)
 
-omit K in
-theorem contDiff_rotOne (σ : EuclidShape) : ContDiff ℝ ∞ σ.rotOne := by
-  unfold EuclidShape.rotOne
-  exact (contDiff_const.mul (contDiff_id.sub contDiff_const)).neg
 
 omit K in
 theorem contDiff_rotTwo (σ : EuclidShape) : ContDiff ℝ ∞ σ.rotTwo := by
@@ -664,7 +659,7 @@ theorem contDiff_rotTwo (σ : EuclidShape) : ContDiff ℝ ∞ σ.rotTwo := by
 omit K in
 theorem contDiff_apexOne (σ : EuclidShape) : ContDiff ℝ ∞ σ.apexOne := by
   unfold EuclidShape.apexOne
-  exact contDiff_const.add (((contDiff_rotOne σ).pow _).div_const _)
+  exact contDiff_const.add (((DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_rotOne σ).pow _).div_const _)
 
 omit K in
 theorem contDiff_apexTwo (σ : EuclidShape) : ContDiff ℝ ∞ σ.apexTwo := by

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02UniformWitnesses
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05ModelMetric
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5EvolutionAssembly
+import DifferentialGeometry.Geometry.Thurston.SurfaceScalarRate
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Limit
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA5Potential
 

@@ -852,7 +852,7 @@ private lemma metricComparisonEndomorphism_frame_sum (g₀ g₁ : SmoothRiemanni
         (g0FlatCLM (I := I) g₀ x z) u =
         cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x z) u from rfl]
     rw [cotangentToDual_g0FlatCLM]
-  have hrepr := tangent_eq_sum_inner_smoothOrthoFrame (I := I) (M := M) g₁ x
+  have hrepr := CurvatureCoefficientDifferenceJetTower.orthoFrame_center_repr (I := I) (M := M) g₁ x
     (metricComparisonEndomorphism (I := I) g₀ g₁ x z)
   conv_rhs => rw [hrepr]
   rw [map_sum]
@@ -1554,7 +1554,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
             (ccTensor02Symm (I := I) (M := M) g₀ P) x
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + i)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (2 + i) P).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + i) x
+          CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + i) x
       _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) :=
           riemannianFiberNormSq_iteratedCovGrad_order_congr_local (I := I) (M := M) g₀ 0 2
@@ -1688,7 +1688,7 @@ theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
       (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) k x]
     rw [riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 k
       (ccTensor02Symm (I := I) (M := M) g₀ P) x]
-    have hstep := riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + k) x
+    have hstep := CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + k) x
     calc fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + k)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (2 + k)
               (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x))

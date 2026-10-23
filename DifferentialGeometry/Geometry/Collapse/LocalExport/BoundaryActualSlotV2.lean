@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlot
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.TrimCollarHC_MR1
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransportR15T
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollarHC
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
 
 set_option autoImplicit false
 noncomputable section

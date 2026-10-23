@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTags
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
+import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 
 set_option autoImplicit false
 

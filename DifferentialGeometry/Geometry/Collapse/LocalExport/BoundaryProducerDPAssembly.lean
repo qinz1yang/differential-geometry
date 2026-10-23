@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTableFinal
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTable
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProducerDPAssemblyOfPort
 
 set_option autoImplicit false

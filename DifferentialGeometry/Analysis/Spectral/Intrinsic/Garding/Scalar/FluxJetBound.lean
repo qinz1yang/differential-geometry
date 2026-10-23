@@ -54,14 +54,6 @@ private local instance scalarFluxTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-theorem metricDifference_bilin (q h : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) q
-        (metricDifferenceCcTensor (I := I) (M := M) q h) x v w =
-      h.inner x v w - q.inner x v w :=
-  metricDifference_symVal (I := I) (M := M) q h x v w
 
 private lemma grid_mono {a b : ℕ → ℝ}
     (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
@@ -491,7 +483,7 @@ theorem metricDifference_slab
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     exact (hshort s hs).2 y v w
   refine ⟨(hshort s hs).1, hbound, ?_⟩
   intro i x
@@ -530,7 +522,7 @@ theorem scalarFlux_slab
       (g_fam ((T : ℝ) - s)).inner y v w =
         q.inner y v w + ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s)) y v w := by
     intro y v w
-    rw [metricDifference_bilin (I := I) (M := M), add_comm, sub_add_cancel]
+    rw [metricDifference_symVal (I := I) (M := M), add_comm, sub_add_cancel]
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     exact hsdata.2.1

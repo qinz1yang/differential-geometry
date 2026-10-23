@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34ControlledGraphNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34GraphCutFrame
+import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutFrame
 
 open Set Topology
 

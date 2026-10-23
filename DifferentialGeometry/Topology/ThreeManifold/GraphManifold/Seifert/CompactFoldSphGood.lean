@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 
 set_option autoImplicit false
 
@@ -35,7 +36,7 @@ theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : �
     (S := fun d : ℝ => 3 / 2 + compactProfileSlope * sphCanonF τ d)
     (ρ := fun u => ‖sphMoeb a u‖) (Θ := Θ) (N := sphRayDir a z) hSd hρ hΘ hγ (sphCirc_zero ha)
     (eventually_norm_sphMoeb_sphCirc ha) hΘγ (hasDerivAt_norm_sphMoeb_ray ha hne)
-    (EuclidShape.hasDerivAt_comp_ray hΘ)
+    (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘ)
   rw [EuclidShape.cross_mul_I] at key
   have hN : sphRayDir a z ≠ 0 := by
     intro h0
@@ -46,7 +47,7 @@ theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : �
   have hκ : (0 : ℝ) < compactProfileSlope := by unfold compactProfileSlope; norm_num
   have hS' : 0 < compactProfileSlope * ((1 + τ ^ 2) / (1 + ‖sphMoeb a z‖ * τ) ^ 2) :=
     mul_pos hκ (div_pos (by positivity) (by positivity))
-  exact EuclidShape.det_pos_of_polar (by positivity) key
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key
     (mul_pos (mul_pos (mul_pos hS hS') hD) hm)
 
 namespace CompactShape
@@ -529,9 +530,6 @@ theorem sphContAt_blend {z : ℂ} (hψ : 0 < ‖z‖ + z.re) (hv1 : 1 + conj σ.
     (hv2 : 1 + σ.vertexTwo * z ≠ 0) : ContinuousAt σ.sphFoldBlend z :=
   continuousAt_sphBlendThree_sph hs 1 σ.sphCornerShrink hψ hv1 hv2
 
-omit hs in
-theorem sphContAt_normAddRe (z : ℂ) : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
-  (continuous_norm.add Complex.continuous_re).continuousAt
 
 theorem isOpen_sphPieceApexOne : IsOpen σ.sphPieceApexOne := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
@@ -645,7 +643,7 @@ theorem isOpen_sphPieceJunctionOne : IsOpen σ.sphPieceJunctionOne := by
     EuclidShape.ev_lt (sphContAt_side hs hv2) a3,
     EuclidShape.ev_lt continuous_norm.continuousAt a4,
     EuclidShape.ev_lt (sphContAt_blend hs hψ hv1 hv2) a5, isOpen_sphDomOne.mem_nhds h1,
-    EuclidShape.ev_lt (sphContAt_normAddRe z) hψ, ev_chartTwo_sph hv2,
+    EuclidShape.ev_lt (EuclidShape.contAt_normAddRe z) hψ, ev_chartTwo_sph hv2,
     EuclidShape.ev_lt (sphContAt_reBridgeOne hs h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8, c9⟩
 

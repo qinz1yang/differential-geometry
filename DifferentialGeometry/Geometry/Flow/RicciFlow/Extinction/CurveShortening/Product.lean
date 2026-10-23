@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.E
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
 import DifferentialGeometry.Geometry.Connection.ProductAlongCurveInterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Geometry.Metric.Quotient
 import DifferentialGeometry.Topology.Covering.AddCircleLift
 import DifferentialGeometry.Topology.Manifold.AddCircle

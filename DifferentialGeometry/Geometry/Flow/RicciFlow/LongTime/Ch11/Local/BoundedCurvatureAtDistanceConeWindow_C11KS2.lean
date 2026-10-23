@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BackwardTraceChainCaptureLateRecords_P6N
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.HistoryTerminalVolumeWindow_P6WA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.ParabolicTerminalBallFlowWindow_P6WA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TracedTerminalCompactness_P6L
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTerminalVolumeWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 
 set_option autoImplicit false
 

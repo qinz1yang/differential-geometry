@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.CurvatureBlock
+import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureBlock
 
 set_option autoImplicit false
 

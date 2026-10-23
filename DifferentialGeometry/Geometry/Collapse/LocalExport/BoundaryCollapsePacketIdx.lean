@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducer
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsProducerIdx
 
 set_option autoImplicit false

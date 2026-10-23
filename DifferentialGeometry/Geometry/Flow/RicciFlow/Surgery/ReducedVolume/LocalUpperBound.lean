@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.MetricGaussianTail
+import DifferentialGeometry.Geometry.Metric.MetricGaussianTail
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.EventBase
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.CoreEstimate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.TailEstimate

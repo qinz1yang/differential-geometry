@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.LieDerivative.Pairing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -95,7 +96,7 @@ theorem abstractLieFrameComponent_eq_chartMatrix
           (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
             (smoothRiemannianMetricToInfty (I := I) g_bg)) α i j x := by
   intro x hx
-  exact (chartLieDerivMetricMatrix_eq_lieDerivMetric_chartFrame (I := I)
+  exact (chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis (I := I)
     (smoothRiemannianMetricToInfty (I := I) g)
     (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
       (smoothRiemannianMetricToInfty (I := I) g_bg)) α i j x hx).symm
@@ -145,7 +146,7 @@ theorem ricciTensor_eq_chartRicciSwap
               (extChartAt I x x) :=
   ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I)
     (smoothRiemannianMetricToInfty (I := I) g) x
-    (chartRiemannBasisIdentity_holds (I := I)
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I)
       (smoothRiemannianMetricToInfty (I := I) g) x) v w
 
 omit [CompactSpace M] in
@@ -158,7 +159,7 @@ theorem ricciFun_eq_ricciTensor_swap
       ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x w v :=
   ricciFun_eq_ricciTensor_swap_of_basis_identity (I := I)
     (smoothRiemannianMetricToInfty (I := I) g) x
-    (chartRiemannBasisIdentity_holds (I := I)
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I)
       (smoothRiemannianMetricToInfty (I := I) g) x) v w
 
 omit [CompactSpace M] in
@@ -171,7 +172,7 @@ theorem ricciFun_eq_ricciTensor
       ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x v w :=
   ricciFun_eq_ricciTensor_of_basis_identity (I := I)
     (smoothRiemannianMetricToInfty (I := I) g) x
-    (chartRiemannBasisIdentity_holds (I := I)
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I)
       (smoothRiemannianMetricToInfty (I := I) g) x) v w
 
 omit [CompactSpace M] in
@@ -190,7 +191,7 @@ theorem abstractRicciFrameComponent_eq_chartRicciSwap
           chartRicciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x p q
             (extChartAt I x x) :=
   abstractRicciFrameComponent_eq_chartRicciSwap_of_basisIdentity (I := I) g α x i j
-    (chartRiemannBasisIdentity_holds (I := I)
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I)
       (smoothRiemannianMetricToInfty (I := I) g) x)
 
 omit [CompactSpace M] in

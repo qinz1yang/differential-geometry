@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainEdgeRankTwoEFE
+import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRankTwoEFE
 
 set_option autoImplicit false
 

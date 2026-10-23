@@ -15,16 +15,18 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Comparison.Distance.LocalSegmentSmoothness
 import DifferentialGeometry.Geometry.Curvature.UniversalCover
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackConnectionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CoordinateJets
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CoordinateJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankOne
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianBoundScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveShortTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CalculusBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
+import DifferentialGeometry.Analysis.Calculus.CalculusBackground
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaModelCurvatureWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarLaplacianJet
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CoOrientedNeckChainReflection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarrierFrontierWeb
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameter
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersNeckEndScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointBufferedCanonical
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabClosedMetricEquation
@@ -38,15 +40,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNullPlane
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackSelectedInjectivity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalAncientFlowCompactnessLowDimension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OrdinaryMetricJetFormula
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeJetConvergence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedZeroComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiAE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckBusemannDiameter
+import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannDiameter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.JacobiMinimality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFirstTimeJet
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Local
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullbackCurvature
@@ -54,12 +58,17 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhoo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckContractReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PositiveComponentSpaceForm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.LocalRepresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndChart
+import DifferentialGeometry.Geometry.Metric.EndChart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricConclusions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Geometry.Euclidean.Inversion.Calculus
+import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import Mathlib.Order.Interval.Set.IsoIoo
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreHalfSpaceModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassReduction
+import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryContinuation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEventMetricAlignment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
@@ -106,27 +115,27 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarCoo
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBoundaryPush
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryHoledChart
 import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33Approximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34BandForbiddenBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredFillingIntersection
+import DifferentialGeometry.Topology.PiecewiseLinear.TubeApproximation
+import DifferentialGeometry.Topology.PiecewiseLinear.BandForbiddenBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingIntersection
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredSheetAnnuliActual
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleCore
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleLinks
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CrossingCircleSides
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CylindricalStripCrosscuts
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FillingFaceAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34LocalResidualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34NullMeridianReturningDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingConfiguration
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingDiskMotion
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamAnnulusExtensionChart
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamBaseArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCoordinateAlignment
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SecondMotionCarriers
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SmallRegularNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SphereDiskCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ThreeCrossingModel
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCells
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCore
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleLinks
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleSides
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalStripCrosscuts
+import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceAnnuli
+import DifferentialGeometry.Topology.PiecewiseLinear.LocalResidualCells
+import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianReturningDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConfiguration
+import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskMotion
+import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionChart
+import DifferentialGeometry.Topology.PiecewiseLinear.SeamBaseArcs
+import DifferentialGeometry.Topology.PiecewiseLinear.SeamCoordinateAlignment
+import DifferentialGeometry.Topology.PiecewiseLinear.SecondMotionCarriers
+import DifferentialGeometry.Topology.PiecewiseLinear.SmallRegularNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskCancellation
+import DifferentialGeometry.Topology.PiecewiseLinear.ThreeCrossingModel
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.Smoothing
 import DifferentialGeometry.Topology.PiecewiseLinear.TransitionSubdivisionOnOverlap
@@ -141,6 +150,10 @@ import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbi
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCutCapGeometry
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FullRetainedUnchangedLocus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 
@@ -287,20 +300,6 @@ theorem mobiusBandCover_eq_local (t₀ t : Circle) (y : ℝ) :
   rw [Circle.exp_add, Circle.exp_arg, Circle.exp_arg, Circle.exp_arg, mul_comm,
     inv_mul_cancel_right]
 
-theorem contMDiffAt_arg_mul_inv' (w : Circle) :
-    ContMDiffAt (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun z : Circle => Complex.arg ((z * w⁻¹ : Circle) : ℂ)) w := by
-  have hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => (z : ℂ)) := contMDiff_coe_sphere
-  have h1 : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => ((z * w⁻¹ : Circle) : ℂ)) w :=
-    (hc.comp (contMDiff_mul_right (a := w⁻¹))).contMDiffAt
-  have h2 : ContDiffAt ℝ ∞ (fun z : ℂ => Complex.arg z) ((w * w⁻¹ : Circle) : ℂ) := by
-    rw [mul_inv_cancel, Circle.coe_one]
-    have h3 : (fun z : ℂ => Complex.arg z) = fun z => (Complex.log z).im :=
-      funext fun z => (Complex.log_im z).symm
-    rw [h3]
-    exact Complex.imCLM.contDiff.contDiffAt.comp _
-      ((Complex.contDiffAt_log (by simp)).restrict_scalars ℝ)
-  exact ContDiffAt.comp_contMDiffAt (x := w) (f := fun z : Circle => ((z * w⁻¹ : Circle) : ℂ))
-    h2 h1
 
 theorem contMDiff_mobiusCover :
     ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞ mobiusBandCover := by
@@ -311,7 +310,7 @@ theorem contMDiff_mobiusCover :
       (fun q : Circle × ℝ =>
         (Complex.arg (p.1 : ℂ) + Complex.arg ((q.1 * p.1⁻¹ : Circle) : ℂ), q.2)) p := by
     refine ContMDiffAt.prodMk_space ?_ contMDiffAt_snd
-    exact contMDiffAt_const.add ((contMDiffAt_arg_mul_inv' p.1).comp p contMDiffAt_fst)
+    exact contMDiffAt_const.add ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiffAt_arg_mul_inv p.1).comp p contMDiffAt_fst)
   have h := hproj.contMDiffAt.comp p hin
   refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun q => ?_)
   exact mobiusBandCover_eq_local p.1 q.1 q.2
@@ -495,18 +494,8 @@ end Lift
 
 section Collar
 
-theorem halfSpaceOneLift_apply_zero (t : ℝ) :
-    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift t).val 0 = max t 0 := rfl
 
-theorem halfSpaceOneLift_val_zero' (h : EuclideanHalfSpace 1) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
 
-theorem halfPoint_apply_zero (s : ℝ) (hs : 0 ≤ s) : (halfSpacePoint s hs).val 0 = s := rfl
 
 def mobiusCollarFun (q : Circle × EuclideanHalfSpace 1) : mobiusSet.{u} :=
   ⟨ULift.up (mobiusBandCover (q.1, 1 - min (q.2.val 0) 1 / 8)), by
@@ -570,7 +559,7 @@ def mobiusCollar : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × E
     rw [mobiusCollarFun_val hq, mobiusVec_cover, unitOf_smul hy, norm_smul, Circle.norm_coe,
       mul_one, Real.norm_eq_abs, abs_of_pos hy]
     have he : 8 * (1 - (1 - q.2.val 0 / 8)) = q.2.val 0 := by ring
-    rw [he, halfSpaceOneLift_val_zero']
+    rw [he, DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
   right_inv' w hw := by
     have hn := seven_eighths_lt_norm hw
     have hle := norm_mobiusVec_le_one w
@@ -649,7 +638,7 @@ theorem mobiusCollar_zero (t : Circle) :
   change (mobiusCollarFun.{u} (t, halfZero)).val.down = _
   rw [mobiusCollarFun_val (show (t, halfZero) ∈ circleCollarSource from
     show (0 : ℝ) < 1 by norm_num)]
-  norm_num [halfZero, halfPoint_apply_zero]
+  norm_num [halfZero, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero]
 
 theorem mobiusSet_boundary_eq : (𝓡∂ 2).boundary mobiusSet.{u} =
     range fun t => mobiusCollar.{u} (t, halfZero) := by

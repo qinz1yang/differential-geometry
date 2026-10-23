@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarGradient
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TerminalSlope
+import DifferentialGeometry.Analysis.Calculus.TerminalSlope
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 
 noncomputable section

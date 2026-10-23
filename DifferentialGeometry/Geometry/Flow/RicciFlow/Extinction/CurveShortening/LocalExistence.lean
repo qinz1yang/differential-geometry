@@ -11,7 +11,7 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
+import DifferentialGeometry.Topology.LoopSpace.Loops
 
 noncomputable section
 open Bundle Manifold Set Filter

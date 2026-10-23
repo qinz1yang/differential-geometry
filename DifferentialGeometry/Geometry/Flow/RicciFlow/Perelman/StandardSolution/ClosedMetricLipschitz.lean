@@ -1,6 +1,6 @@
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMetricRegularity
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EndpointMetricRegularity
 
 set_option autoImplicit false
 noncomputable section

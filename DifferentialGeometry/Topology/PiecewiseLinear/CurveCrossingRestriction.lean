@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Free
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 open Set Topology
 

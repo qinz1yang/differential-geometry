@@ -957,7 +957,7 @@ theorem connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad
       connectionDifferenceFib (I := I) g₁ g₀ x :=
     connectionDifferenceSection_toSection (I := I) g₁ g₀ x
   rw [hconnectionDifferenceSec]
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 2 x
     (connectionDifferenceFib (I := I) g₁ g₀ x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 1 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 2
@@ -1042,7 +1042,7 @@ theorem connectionDifferenceSection_riemannianFiberNormSq_le_iteratedCovGrad_of_
       connectionDifferenceFib (I := I) g₁ g₀ x :=
     connectionDifferenceSection_toSection (I := I) g₁ g₀ x
   rw [hconnectionDifferenceSec]
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 2 x
     (connectionDifferenceFib (I := I) g₁ g₀ x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 1 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 2

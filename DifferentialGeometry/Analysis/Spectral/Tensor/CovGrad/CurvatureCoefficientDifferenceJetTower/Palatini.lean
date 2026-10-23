@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDiverg
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_zero_eq_unitZeroSec
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
@@ -320,7 +321,7 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
   have hpair (ww : TangentSpace I x) :
       g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) =
         cotangentToDual (I := I) (x := x) om ww :=
-    (cotangentToDual_eq_inner_sharp (I := I) (M := M) g₀ x om ww).symm
+    (DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om ww).symm
   have htor : (LeviCivita (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
   have hpal := riemannSec_difference (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
     (X := fun b => X0 b) (Y := fun b => X1 b) (Z := fun b => X2 b)
@@ -571,7 +572,7 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
         slotInsertEndoFib (I := I) (M := M) 1 0 x
           (perturbationSharpEndoField (I := I) (M := M) g₀ T x) om from rfl]
     rw [slotInsertEndoFib_apply_eval]
-    rw [toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om
+    rw [DifferentialGeometry.Analysis.Sobolev.toModel_om_single_eq_cotangentToDual_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x om
       (Function.update w 0
         (tangentLinearMapToModel
           (perturbationSharpEndoField (I := I) (M := M) g₀ T x) (w 0)))]
@@ -579,7 +580,7 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
       ContinuousLinearEquiv.symm_apply_apply]
     rw [show (perturbationSharpEndoField (I := I) (M := M) g₀ T x) =
         perturbationSharpEndoFib (I := I) (M := M) g₀ T x from rfl]
-    rw [cotangentToDual_eq_inner_sharp (I := I) (M := M) g₀ x om
+    rw [DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
       (perturbationSharpEndoFib (I := I) (M := M) g₀ T x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0)))]
     rw [inner_perturbationSharpEndoFib]
@@ -815,7 +816,7 @@ lemma riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt
   set bse := basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
   have hbse : ∀ i : Fin n, bse i = e i := by
     intro i; rw [hbse_def, coe_basisOfLinearIndependentOfCardEqFinrank]
-  exact riemannianFiberNormSq_eq_sum_componentSq_of_basis
+  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis
     (I := I) (M := M) g₀ r s x S e bse hn hbse horth
 
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

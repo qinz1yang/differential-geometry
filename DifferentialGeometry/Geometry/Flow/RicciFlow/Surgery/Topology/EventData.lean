@@ -3,9 +3,9 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Geometry.Manifold.SmoothEmbedding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ConformalCoordinate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
+import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
+import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 

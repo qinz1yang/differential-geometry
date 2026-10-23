@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedPolePhysicalSupportPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRecentNodePortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedPolePhysicalSupportPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRecentNodePort
 
 set_option autoImplicit false
 noncomputable section

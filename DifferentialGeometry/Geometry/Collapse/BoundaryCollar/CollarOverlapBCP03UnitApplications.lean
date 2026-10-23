@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBCP03Unit
+import DifferentialGeometry.Geometry.Collapse.GraphManifold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
 import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentationApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
 
 set_option autoImplicit false
 

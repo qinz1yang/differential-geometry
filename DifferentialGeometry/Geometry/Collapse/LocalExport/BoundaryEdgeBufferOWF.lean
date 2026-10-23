@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSmoothEFE
 
 set_option autoImplicit false

@@ -122,7 +122,7 @@ lemma deTurckLieConnectionDifferenceDerivativeQuad_tower_of_factors (g₀ ga gb 
   have hWnn : 0 ≤ antidiagonalTupleGridPartialSum b (j + 3) := antidiagonalTupleGridPartialSum_nonneg b hb (j + 3)
   have hfr_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ j 1 2 3
     (termSlotEndoPassZeroCc (I := I) (M := M) g₀ (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ ga))
     (connectionDifferenceSection (I := I) gb g₀) x) ?_
@@ -254,17 +254,17 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
     intro j
     refine mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) (Finset.sum_nonneg fun i' _ => ?_)
     refine mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hCA_nn i'))
-      (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (antidiagonalTuplePairCount_nonneg _ _))
+      (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (DifferentialGeometry.Combinatorics.antidiagonalTuplePairCount_nonneg _ _))
   have hCQ2_nn : ∀ j, 0 ≤ CQ2 j := by
     intro j
     refine mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) (Finset.sum_nonneg fun i' _ => ?_)
     refine mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hcc_nn i'))
-      (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (antidiagonalTuplePairCount_nonneg _ _))
+      (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (DifferentialGeometry.Combinatorics.antidiagonalTuplePairCount_nonneg _ _))
   have hCQ3_nn : ∀ j, 0 ≤ CQ3 j := by
     intro j
     refine mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) (Finset.sum_nonneg fun i' _ => ?_)
     refine mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hCA_nn i'))
-      (Finset.sum_nonneg fun l _ => mul_nonneg (hcc_nn l) (antidiagonalTuplePairCount_nonneg _ _))
+      (Finset.sum_nonneg fun l _ => mul_nonneg (hcc_nn l) (DifferentialGeometry.Combinatorics.antidiagonalTuplePairCount_nonneg _ _))
   refine ⟨fun i => 2 * (2 * (2 * (2 * (2 * (2 * (2 * CA (i + 1) + 2 * cbg i) + 2 * CQ1 i)
       + 2 * CQ2 i) + 2 * CQ1 i) + 2 * CQ3 i) + 2 * CQ1 i) + 2 * CQ3 i,
     fun i => by
@@ -438,7 +438,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnecti
     rfl
   rw [hsec]
   refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (2 + j) x _ _) ?_
-  rw [riemannianFiberNormSq_smul_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 (2 + j) x, riemannianFiberNormSq_smul_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 (2 + j)
+  rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_smul_pt (I := I) (M := M) g₀ 0 (2 + j) x, DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_smul_pt (I := I) (M := M) g₀ 0 (2 + j)
     x]
   have hperm := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
     (Equiv.swap (0 : Fin 2) 1) T j x
@@ -460,7 +460,7 @@ lemma riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenc
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hrepr, _hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 0 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 0 2 x
     ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) e bse hnE hbse horth]
   have hcof : coframeS (I := I) (M := M) g₀ x 0 e = fun _ : Fin 0 → Fin n =>
       unitTensor (I := I) (M := M) x := by
@@ -587,7 +587,7 @@ theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym
     intro i
     refine mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i) (Finset.sum_nonneg fun i' _ => ?_)
     exact mul_nonneg (hCP_nn i') (Finset.sum_nonneg fun l _ =>
-      mul_nonneg (hCL_nn l) (antidiagonalTuplePairCount_nonneg _ _))
+      mul_nonneg (hCL_nn l) (DifferentialGeometry.Combinatorics.antidiagonalTuplePairCount_nonneg _ _))
   refine ⟨fun i => 4 * (2 * CL i + 2 * CLT i),
     fun i => by have := hCL_nn i; have := hCLT_nn i; positivity, ?_⟩
   intro g₁ T htie δ hδ_le hδ0 hbound i x
@@ -636,7 +636,7 @@ theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym
         have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (m + 1)
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤ b (m + 1) :=
-          riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ T (m + 1) x
+          DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ T (m + 1) x
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGrid b (m + 1) :=
           single_le_antidiagonalTupleGridPartialSum b hb (m + 1) (by omega)
         have h3 : Combinatorics.antidiagonalTupleGrid b (m + 1) ≤
@@ -662,7 +662,7 @@ theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym
         (deTurckLieConnectionDifferenceDerivativeLoweredPerturbCc (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) ≤
       CLT i * W := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 0 4 4
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
         (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))

@@ -8,7 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
 import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
+import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
 open Set Topology
 open scoped ContinuousMap

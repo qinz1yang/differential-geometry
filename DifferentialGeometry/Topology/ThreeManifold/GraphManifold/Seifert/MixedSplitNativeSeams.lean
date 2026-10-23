@@ -54,7 +54,7 @@ theorem exists_capSeam (c : CapSeam σ j) :
       Φ.source = signedCollarSource ∧ Φ.target = capSeamFun D hC c '' signedCollarSource ∧
         (Φ : Torus × ℝ → N.Carrier) = capSeamFun D hC c :=
   (isLocalDiffeomorphOn_capSeamFun D hC c).exists_partialDiffeomorph_of_injOn
-    signedCollarSource_isOpen ⟨((1 : Torus), 0), by constructor <;> norm_num⟩
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource ⟨((1 : Torus), 0), by constructor <;> norm_num⟩
     (injOn_capSeamFun D hC c)
 
 def capSeam (c : CapSeam σ j) :

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeFrameOrientation
+import DifferentialGeometry.Bundle.Orientation.ThreeFrameOrientation
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 

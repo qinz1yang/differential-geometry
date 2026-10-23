@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBCF03RestNoG6cBC3d
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSourceBC2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 
 set_option autoImplicit false
 

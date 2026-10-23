@@ -1,7 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBoundaryBuffers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+import DifferentialGeometry.Geometry.Collapse.RankStrata
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
 
 set_option autoImplicit false
 

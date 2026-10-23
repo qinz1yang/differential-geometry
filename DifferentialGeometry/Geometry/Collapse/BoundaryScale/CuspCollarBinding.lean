@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarAssembly
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollar
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 
 set_option autoImplicit false

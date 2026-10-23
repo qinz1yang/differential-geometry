@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaBridge
+import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
 

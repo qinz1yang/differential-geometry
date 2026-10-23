@@ -2,7 +2,7 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
+import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinearOrientation
 
 noncomputable section

@@ -203,7 +203,7 @@ private theorem cometricCastG0_sup_and_jetL2_bound
                     ((iteratedCovGrad (I := I) g₀ 3 3 q W).toSection x)) := by
           intro x
           refine le_trans
-            (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+            (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
             (I := I) (M := M) g₀ l 3 3 1 Φ W x) ?_
           rw [mul_assoc]
           refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg _)
@@ -752,7 +752,7 @@ private theorem connectionDifferenceSection_lowOrder_jetL2_succ
   · intro n hn x
     rw [hid]
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ n 1 1 2 (raisedKoszul (I := I) g₀ g₁)
       (sharpFlatEndoCc (I := I) g₀ g₁) x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) n)
@@ -824,7 +824,7 @@ private theorem connectionDifferenceSection_lowOrder_jetL2_succ
                       (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x))
         (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) q))
         (fun x =>
-          riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+          DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
           (I := I) (M := M) g₀ q 1 1 2 (raisedKoszul (I := I) g₀ g₁)
           (sharpFlatEndoCc (I := I) g₀ g₁) x)
       refine le_trans hkey ?_
@@ -1183,7 +1183,7 @@ private theorem cometricCastG0_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothR
         ((∑ i' ∈ Finset.range (n + 1), SΦ i') *
           (∑ l ∈ Finset.range (n + 1), fr ^ 2 * (C_base l * Gw l))) := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ n 3 3 1 Φ W33 x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) n)
     have hkn : ∀ i' ∈ Finset.range (n + 1),
@@ -1766,7 +1766,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_metricPerturbati
         = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+        iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [heq]
     calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -1881,7 +1881,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
           = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
         rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-          iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+          iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [heq]
       calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
               + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -2738,7 +2738,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
           = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
         rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-          iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+          iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [heq]
       calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
               + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -2761,7 +2761,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
           = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
         rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-          iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+          iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       have hnorm_le : ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤
           (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
             + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by

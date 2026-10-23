@@ -12,7 +12,7 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
 import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WeakLength
+import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction

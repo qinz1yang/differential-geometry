@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
+import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Metric.Product.Completeness
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetricDescent

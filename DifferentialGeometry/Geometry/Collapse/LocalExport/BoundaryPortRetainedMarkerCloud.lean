@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
+import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
 
 set_option autoImplicit false
 

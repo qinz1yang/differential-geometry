@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryDomain
 
 set_option autoImplicit false
 
@@ -22,9 +23,6 @@ theorem im_nonpos_of_arg_nonpos {x : ℂ} (h : arg x ≤ 0) : x.im ≤ 0 := by
   · exact (arg_neg_iff.mp h).le
   · exact (arg_eq_zero_iff.mp h).2.le
 
-theorem arg_exp_mul' {θ : ℝ} {w : ℂ} (hw : w ≠ 0) (h1 : -Real.pi < θ + arg w)
-    (h2 : θ + arg w ≤ Real.pi) : arg (exp (θ * I) * w) = θ + arg w :=
-  arg_exp_mul_of_mem hw h1 h2
 
 theorem arg_real_mul_exp {r β : ℝ} (hr : 0 < r) (h1 : -Real.pi < β) (h2 : β ≤ Real.pi) :
     arg ((r : ℂ) * exp (β * I)) = β := by
@@ -87,7 +85,7 @@ theorem im_rot_nonpos_of_arg_le {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ �
     congr 1; push_cast; ring
   rw [hexp]
   apply im_nonpos_of_arg_nonpos
-  rw [arg_exp_mul' hw (by linarith only [hθ0, hθ, Real.pi_pos, h0])
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.arg_exp_mul_of_mem hw (by linarith only [hθ0, hθ, Real.pi_pos, h0])
     (by linarith only [h1, hθ, Real.pi_pos])]
   linarith only [h1]
 
@@ -163,7 +161,7 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
     push_cast
     ring
   have harg : arg (σ.rotTwo (conj z)) = 2 * σ.θ₂ - arg (σ.rotTwo z) := by
-    rw [hr, arg_exp_mul' hcw (by rw [hneg]; linarith only [h1, Real.pi_pos])
+    rw [hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.arg_exp_mul_of_mem hcw (by rw [hneg]; linarith only [h1, Real.pi_pos])
       (by rw [hneg]; linarith only [h0, hθ', Real.pi_pos]), hneg]
     ring
   apply mem_triangle_of_discTwo D (conj_mem_discTwo D hd)

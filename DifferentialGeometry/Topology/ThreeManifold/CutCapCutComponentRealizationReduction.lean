@@ -171,7 +171,7 @@ theorem not_cutCapSummandCountOfStandardFactors_of_noTubeRealization
     ¬ E.cutCapSummandCountOfStandardFactors := by
   intro h
   obtain ⟨ρ₀⟩ := E.noTubeRealization_iff_canonicalEnumeration.mp hr C hC
-  obtain ⟨σ⟩ := finiteConnectedSum_append_standardThreeSphereLift (E.canonicalEnumeration C)
+  obtain ⟨σ⟩ := finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph (E.canonicalEnumeration C)
   have hfac : ∀ F ∈ [standardThreeSphereLift.{u}], isStandardFactor F := by
     intro F hF
     rw [List.mem_singleton] at hF

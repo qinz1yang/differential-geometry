@@ -1,4 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.KoszulResidualSmoothness
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTermJetBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le)
@@ -59,88 +62,6 @@ private lemma real_quarter_ten_bound {S R2 : ℝ} (hS : S ≤ 10 * R2) (hS0 : 0 
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma palatiniRiemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (i : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 i (koszulCovecCc (I := I) g₀ T)).toSection x) ≤
-      10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) := by
-  classical
-  set W : SmoothCcTensor g₀ 0 3 := ccTensor02SymmCovGrad3 (I := I) g₀ T with hW
-  set DA : SmoothCcTensor g₀ 0 3 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2) W with hDA
-  set DB : SmoothCcTensor g₀ 0 3 := domDomCongrSection (I := I) g₀ (finRotate 3) W with hDB
-  set DC : SmoothCcTensor g₀ 0 3 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2) W with hDC
-  have hpermW : ∀ σ : Equiv.Perm (Fin 3),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 i
-          (domDomCongrSection (I := I) g₀ σ W)).toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) := by
-    intro σ
-    rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀ σ W i x]
-    rw [hW]
-    rw [show ccTensor02SymmCovGrad3 (I := I) g₀ T =
-        covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T) from rfl]
-    have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 2 i
-      (ccTensor02Symm (I := I) g₀ T) x
-    rw [hcomm]
-    exact palatiniRiemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T (i + 1) x
-  have hkos : koszulCovecCc (I := I) g₀ T = (1 / 2 : ℝ) • (DA + DB - DC) := by
-    rw [koszulCovecCc, hDA, hDB, hDC, hW]
-  have hsub : iteratedCovGrad (I := I) g₀ 0 3 i (DA + DB - DC) =
-      iteratedCovGrad (I := I) g₀ 0 3 i DA + iteratedCovGrad (I := I) g₀ 0 3 i DB -
-        iteratedCovGrad (I := I) g₀ 0 3 i DC := by
-    rw [sub_eq_add_neg, sub_eq_add_neg, iteratedCovGrad_add, iteratedCovGrad_add,
-      iteratedCovGrad_neg]
-  have htoSec : ((iteratedCovGrad (I := I) g₀ 0 3 i (koszulCovecCc (I := I) g₀ T)).toSection x :
-        TensorRSSpace 0 (3 + i) I x) =
-      (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x +
-        (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x -
-        (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) := by
-    rw [hkos, iteratedCovGrad_smul_real, hsub]
-    rw [show (((1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 3 i DA +
-          iteratedCovGrad (I := I) g₀ 0 3 i DB -
-          iteratedCovGrad (I := I) g₀ 0 3 i DC)).toSection x) =
-        (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 3 i DA +
-          iteratedCovGrad (I := I) g₀ 0 3 i DB -
-          iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) from by
-      rw [SmoothCcTensor.toSection_smul]; rfl]
-    rw [show ((iteratedCovGrad (I := I) g₀ 0 3 i DA +
-          iteratedCovGrad (I := I) g₀ 0 3 i DB -
-          iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) =
-        (iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x +
-          (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x -
-          (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x from by
-      rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add]; rfl]
-  set PA := (iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x with hPA
-  set PB := (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x with hPB
-  set PC := (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x with hPC
-  set R2 : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-    ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) with hR2
-  have hbA : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PA ≤ R2 :=
-    hpermW (Equiv.swap (0 : Fin 3) 2)
-  have hbB : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PB ≤ R2 :=
-    hpermW (finRotate 3)
-  have hbC : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PC ≤ R2 :=
-    hpermW (Equiv.swap (1 : Fin 3) 2)
-  rw [htoSec, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (3 + i) x]
-  have hnegC : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (-PC) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PC :=
-    palatiniRiemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 (3 + i) x PC
-  have hR2_nn : 0 ≤ R2 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 1)) x _
-  have hsum : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC) ≤
-      10 * R2 := by
-    have h1 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB) (-PC)
-    have h2 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (3 + i) x PA PB
-    rw [hnegC] at h1
-    rw [show PA + PB - PC = (PA + PB) + (-PC) from sub_eq_add_neg _ _]
-    exact real_ten_R2_bound h1 h2 hbA hbB hbC
-  exact real_quarter_ten_bound hsum
-    (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC))
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -182,7 +103,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
       (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x +
         (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x -
         (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) := by
-    rw [hkos, iteratedCovGrad_smul_real, hsub]
+    rw [hkos, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, hsub]
     rw [show (((1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 3 i DA +
           iteratedCovGrad (I := I) g₀ 0 3 i DB -
           iteratedCovGrad (I := I) g₀ 0 3 i DC)).toSection x) =
@@ -211,7 +132,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
   rw [htoSec, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (3 + i) x]
   have hnegC : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (-PC) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PC :=
-    palatiniRiemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 (3 + i) x PC
+    DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 (3 + i) x PC
   have hR2_nn : 0 ≤ R2 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 1)) x _
   have hsum : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC) ≤
       10 * R2 := by
@@ -245,7 +166,7 @@ theorem exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (g₀ : Smooth
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
     intro j hj
     rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
     exact hR
   have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
   have hterms : ∀ k ∈ Finset.range 3, 0 ≤
@@ -518,7 +439,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
   have hKcap : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
       ((koszulCovecCc (I := I) g₀ T).toSection x) ≤
       10 * (Csob1 * R) ^ 2 := by
-    have h := palatiniRiemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le (I := I) (M := M) g₀ T 0 x
+    have h := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (I := I) (M := M) g₀ T 0 x
     rw [iteratedCovGrad_zero] at h
     refine le_trans h ?_
     have h10 : (0 : ℝ) ≤ 10 := by norm_num
@@ -544,54 +465,6 @@ theorem koszul_residual_uniform_bound_on_metric_path
   exact mul_le_mul hsq1 hF
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _) (by norm_num)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
-theorem exists_sobolevConst_riemannianFiberNormSq_T_le_sq (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ Csob : ℝ, 0 ≤ Csob ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2) {R : ℝ} (_hR : 0 ≤ R),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (T.toSection x) ≤
-            (Csob * R) ^ 2 := by
-  classical
-  obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) (E := E) g₀ a ha_super
-  refine ⟨Csob, hCsob_nn, ?_⟩
-  intro T R hR hball x
-  have hball0 : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
-    intro j hj
-    rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
-    exact hR
-  have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
-  have hterms : ∀ k ∈ Finset.range 3, 0 ≤
-      (letI : Bundle.RiemannianBundle
-          (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-      ‖(iteratedCovGrad (I := I) g₀ 0 2 k
-          (convexPerturbation (I := I) g₀ T 0 1)).toSection x‖) := by
-    intro k _
-    let : Bundle.RiemannianBundle
-        (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-    exact norm_nonneg _
-  have h0 := le_trans (Finset.single_le_sum hterms
-    (show (0 : ℕ) ∈ Finset.range 3 from Finset.mem_range.mpr (by norm_num))) hsum
-  have hcp1 : convexPerturbation (I := I) g₀ T 0 1 = T := by
-    rw [convexPerturbation, smul_zero, zero_add, one_smul]
-  rw [hcp1, iteratedCovGrad_zero] at h0
-  let : Bundle.RiemannianBundle (fun b : M => Tensor0SBundle.TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
-  have h0' : ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ≤ Csob * R := h0
-  have hb : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (T.toSection x) =
-      ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 :=
-    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 2 x (T.toSection x)
-  have hnn : (0 : ℝ) ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ :=
-    norm_nonneg _
-  nlinarith only [h0', hb, hnn, mul_nonneg hCsob_nn hR]
 
 theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianFiberNormSq_uniformBound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -613,7 +486,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
   obtain ⟨Csob, hCsob_nn, hTcapAll⟩ :=
-    exists_sobolevConst_riemannianFiberNormSq_T_le_sq (I := I) (M := M) (E := E) g₀ a ha_super
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_sobolev_pointwise_bound_zero_order (I := I) (M := M) (E := E) g₀ a ha_super
   obtain ⟨KD4, hKD4_nn, hKD4⟩ :=
     exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 6 4
       (cometricDoubleTraceField (I := I) g₀ 4)

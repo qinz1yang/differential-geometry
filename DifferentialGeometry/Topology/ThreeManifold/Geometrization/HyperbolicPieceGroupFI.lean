@@ -153,7 +153,7 @@ theorem isClosed_collarChart_image_half (m : Fin (Fintype.card (G.OwnedSide i)))
     linarith
   have hK : IsCompact ((Subtype.val : G.components.piece i → G.cutCarrier.Carrier) ''
       (B.collar m '' S)) :=
-    (isCompact_halfCollar_half.image_of_continuousOn
+    (isCompact_halfCollar_le.image_of_continuousOn
       ((B.collar m).toOpenPartialHomeomorph.continuousOn.mono hS)).image continuous_subtype_val
   have heq : G.collarChart i m '' DifferentialGeometry.Geometry.HyperbolicPiece.collarHalf =
       Subtype.val ⁻¹' ((Subtype.val : G.components.piece i → G.cutCarrier.Carrier) ''

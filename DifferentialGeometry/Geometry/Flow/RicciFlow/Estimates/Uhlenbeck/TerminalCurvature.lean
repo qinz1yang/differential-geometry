@@ -102,7 +102,7 @@ theorem exists_uhlenbeckFrame_with_terminal_curvature_continuity
   have hmetric : MetricCompRicciFlowInFrameOn (D := RealTimeInterval.closed 0 T hT.le)
       (metricCompInFrame S frame) (ricciCompInFrame S frame) := by
     intro t x i j
-    exact metricCompInFrame_timeDeriv S hS frame t x i j
+    exact DifferentialGeometry.RicciFlow.metricCompInFrame_hasDerivWithinAt S hS frame t x i j
   refine ⟨iota, hzero, hcont, hODE, ?_, ?_⟩
   · intro t ht x a b
     exact movingFrameGramInFrame_eq_initial_of_ricci_flow

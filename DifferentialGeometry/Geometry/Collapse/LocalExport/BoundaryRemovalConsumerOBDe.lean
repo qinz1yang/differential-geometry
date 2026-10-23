@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalOBDe
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageFaceDisjointOBDe
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjointOBDe
 
 set_option autoImplicit false
 

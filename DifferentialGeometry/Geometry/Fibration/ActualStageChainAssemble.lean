@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainRow
+import DifferentialGeometry.Geometry.Fibration.StageChainRow
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximum
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 
 open DifferentialGeometry.SmoothRiemannianMetric

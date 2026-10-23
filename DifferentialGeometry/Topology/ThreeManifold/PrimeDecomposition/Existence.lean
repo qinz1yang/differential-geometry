@@ -22,7 +22,7 @@ private theorem nonempty_primeDecomposition_of_connectedSum
       (connectedSum A B).toClosedOrientedManifold M.toClosedOrientedManifold)
     (DA : DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition A) (DB : DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition B) :
     Nonempty (DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition M) := by
-  obtain ⟨f⟩ := finiteConnectedSum_append DA.factors DB.factors
+  obtain ⟨f⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph DA.factors DB.factors
   obtain ⟨g⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
     DA.reconstruction DB.reconstruction
   exact ⟨{ factors := DA.factors ++ DB.factors

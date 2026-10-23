@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSourceHeadline
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -697,7 +698,7 @@ private theorem smooth_cc_wkp2_wkpNorm_le
     rw [wkpNorm_zero, ← hs_eLp_sq]
   refine h_engine_le.trans ?_
   rw [ENNReal.ofReal_mul hC_nn,
-    (rpow_half_ofReal_eq_ofReal_sqrt hD_nn).symm]
+    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sqrt_ofReal_eq_ofReal_sqrt hD_nn).symm]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   have hD_split : ENNReal.ofReal D =
       ENNReal.ofReal

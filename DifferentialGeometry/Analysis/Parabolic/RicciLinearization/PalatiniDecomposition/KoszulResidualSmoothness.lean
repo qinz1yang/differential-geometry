@@ -699,7 +699,7 @@ private lemma palatiniSGKMvWeight_smul (g₀ g₁ : SmoothRiemannianMetric I M)
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  have hdecomp := tensor0S_zero_rank_eq_smul_unitTensor (I := I) (M := M) x t
+  have hdecomp := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
   rw [hdecomp, map_smul, map_smul]
   beta_reduce
   rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul,

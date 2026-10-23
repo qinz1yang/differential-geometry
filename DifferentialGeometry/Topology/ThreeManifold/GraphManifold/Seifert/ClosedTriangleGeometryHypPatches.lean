@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypDiscs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryDomain
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 
 set_option autoImplicit false
 
@@ -167,9 +169,6 @@ theorem isOpen_preimage_f (i : Fin 3) {S : Set ℂ} (hS : IsOpen S) :
     D.contDiffOn_f.continuousOn.mono (D.V_subset_U i)
   exact hc.isOpen_inter_preimage (D.isOpen_V i) hS
 
-omit D in
-theorem θ_div_two_le_pi (θ : ℝ) (h0 : 0 < θ) (h : θ ≤ Real.pi / 2) : θ / 2 ≤ Real.pi := by
-  linarith [Real.pi_pos]
 
 variable {D}
 variable (hσ : σ.curv = .hyperbolic)
@@ -246,9 +245,9 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
     IsOpen {u : ℂ | u.re < -(3 / 2)})
   have hd2 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z)
     (continuousOn_rotTwo hσ) (continuousOn_const.mul (continuousOn_rotTwo hσ)) (radTwo D) _
-    (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
   have hd3 := isOpen_wedge_cond (g := id) (g' := id) continuousOn_id continuousOn_id
-    (radThree D) _ (θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le)
+    (radThree D) _ (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le)
   have e : patchZero D = (D.V 0 ∩ {z | D.f z ∈ {u : ℂ | u.re < -(3 / 2)}}) ∩
       ({z | kap D < σ.wallSide 1 z} ∩ ({z | kap D < σ.wallSide 2 z} ∩
       ({z | kap D < σ.wallSide 1 (σ.refl 0 z)} ∩ ({z | kap D < σ.wallSide 2 (σ.refl 0 z)} ∩
@@ -268,10 +267,10 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
   have h0 := isOpen_preimage_f D 1 (isOpen_lt continuous_const continuous_re :
     IsOpen {u : ℂ | 3 / 2 < u.re})
   have hd1 := isOpen_wedge_cond (continuousOn_rotOne hσ) (continuousOn_rotOne hσ) (radOne D) _
-    (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
   have hd3 := isOpen_wedge_cond (g := id) (g' := fun z => exp (-((σ.θ₃ : ℂ) * I)) * id z)
     continuousOn_id (continuousOn_const.mul continuousOn_id) (radThree D) _
-    (θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le)
   have e : patchOne D = (D.V 1 ∩ {z | D.f z ∈ {u : ℂ | 3 / 2 < u.re}}) ∩
       ({z | kap D < σ.wallSide 0 z} ∩ ({z | kap D < σ.wallSide 2 z} ∩
       ({z | kap D < σ.wallSide 0 (σ.refl 1 z)} ∩ ({z | kap D < σ.wallSide 2 (σ.refl 1 z)} ∩
@@ -294,9 +293,9 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
     IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4})
   have hd1 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z)
     (continuousOn_rotOne hσ) (continuousOn_const.mul (continuousOn_rotOne hσ)) (radOne D) _
-    (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
   have hd2 := isOpen_wedge_cond (continuousOn_rotTwo hσ) (continuousOn_rotTwo hσ) (radTwo D) _
-    (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
   have e : patchTwo D = (D.V 2 ∩ {z | D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}}) ∩
       ({z | kap D < σ.wallSide 0 z} ∩ ({z | kap D < σ.wallSide 1 z} ∩
@@ -344,25 +343,8 @@ theorem mainSet_subset_U : mainSet D ⊆ D.U := by
   · exact D.V_subset_U 1 h.1
   · exact D.V_subset_U 2 h.1
 
-omit D in
-theorem arg_conj_of_abs_lt {w : ℂ} {a : ℝ} (ha : a ≤ Real.pi) (h : |arg w| < a) :
-    arg (conj w) = -arg w := by
-  rw [arg_conj, ite_eq_right]
-  intro hπ
-  rw [hπ, abs_of_pos Real.pi_pos] at h
-  linarith
 
-omit D in
-theorem conj_mem_wedgeSet {w : ℂ} {a : ℝ} (ha : a ≤ Real.pi) (h : w ∈ wedgeSet a) :
-    conj w ∈ wedgeSet a := by
-  refine ⟨(map_ne_zero _).mpr h.1, ?_⟩
-  rw [arg_conj_of_abs_lt ha h.2, abs_neg]
-  exact h.2
 
-omit D in
-theorem norm_exp_two_mul (x : ℝ) : ‖exp (2 * (x : ℂ) * I)‖ = 1 := by
-  rw [show 2 * (x : ℂ) * I = ((2 * x : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I]
 
 omit D in
 theorem exp_neg_mul_exp_two_conj (x : ℝ) (w : ℂ) :
@@ -440,17 +422,17 @@ theorem refl_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : σ.refl 0 z ∈ 
   · rw [D.f_refl 0 z hV, conj_re]; exact hf
   · rcases hw2 with h | h
     · left
-      rw [HypFold.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, norm_exp_two_mul, one_mul]
+      rw [HypFold.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
       exact h
     · right
       rw [HypFold.rotTwo_refl_zero hσ, exp_neg_mul_exp_two_conj]
-      exact conj_mem_wedgeSet (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
   · rcases hw3 with h | h
     · left
       change radThree D < ‖conj z‖
       rwa [Complex.norm_conj]
     · right
-      exact conj_mem_wedgeSet (θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ patchOne D := by
   obtain ⟨hV, h1, h2, h3, h4, hf, hw1, hw3⟩ := hz
@@ -462,16 +444,16 @@ theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ pa
       rwa [HypFold.rotOne_refl_one hσ, Complex.norm_conj]
     · right
       rw [HypFold.rotOne_refl_one hσ]
-      exact conj_mem_wedgeSet (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw3 with h | h
     · left
       change radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
-      rw [norm_mul, Complex.norm_conj, norm_exp_two_mul, one_mul]
+      rw [norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
       exact h
     · right
       change exp (-((σ.θ₃ : ℂ) * I)) * (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) ∈ _
       rw [exp_neg_mul_exp_two_conj]
-      exact conj_mem_wedgeSet (θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ patchTwo D := by
   obtain ⟨hV, h1, h2, h3, h4, hf1, hf2, hf3, hw1, hw2⟩ := hz
@@ -484,17 +466,17 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
   · rw [hfr, normSq_conj]; exact hf3
   · rcases hw1 with h | h
     · left
-      rw [HypFold.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, norm_exp_two_mul, one_mul]
+      rw [HypFold.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
       exact h
     · right
       rw [HypFold.rotOne_refl_two hσ hz1, exp_neg_mul_exp_two_conj]
-      exact conj_mem_wedgeSet (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw2 with h | h
     · left
       rwa [HypFold.rotTwo_refl_two hσ hz1, Complex.norm_conj]
     · right
       rw [HypFold.rotTwo_refl_two hσ hz1]
-      exact conj_mem_wedgeSet (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
 
 end Basic
 

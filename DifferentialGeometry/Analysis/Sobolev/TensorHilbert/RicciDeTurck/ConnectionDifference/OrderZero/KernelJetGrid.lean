@@ -689,7 +689,7 @@ private theorem quadTerm_riemannianFiberNormSq_windowGrid_le (g₀ : SmoothRiema
               Combinatorics.antidiagonalTupleGridWindowMulConst (n + 1) (m + 1)) *
         Combinatorics.antidiagonalTupleGridWindow b (l + 3) := by
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 2 3 4 core W23 x) ?_
   have hwin_nn : ∀ w : ℕ, 0 ≤ Combinatorics.antidiagonalTupleGridWindow b w :=
     fun w => Combinatorics.antidiagonalTupleGridWindow_nonneg b hb w
@@ -1222,7 +1222,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciCometricFourTraceCastG0_diago
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) ≤
       CD n * Combinatorics.antidiagonalTupleGridWindow b (n + 1) := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ n 4 4 2 (cometricDoubleTraceField (I := I) g₀ 2)
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) x) ?_

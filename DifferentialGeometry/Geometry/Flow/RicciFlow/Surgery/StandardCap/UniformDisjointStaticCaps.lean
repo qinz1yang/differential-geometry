@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricConclusions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.UniformFiniteGluing
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OrientedFiniteCutCapGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.UniformFiniteGluing
 
 set_option autoImplicit false
 noncomputable section

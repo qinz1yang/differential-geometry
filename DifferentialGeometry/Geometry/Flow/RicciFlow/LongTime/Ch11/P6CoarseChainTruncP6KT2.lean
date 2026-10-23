@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6CeilingC11GT6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6KdataRescaleTP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6LateTimeCoreP6TC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NormalizePrefixP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleTP6KT2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 
 set_option autoImplicit false
 

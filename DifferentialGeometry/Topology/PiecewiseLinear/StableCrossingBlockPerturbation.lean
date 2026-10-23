@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 import DifferentialGeometry.Topology.PiecewiseLinear.PlaneBoxGraphPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlockAssembly
+import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlock
 
 open Set Topology Metric
 

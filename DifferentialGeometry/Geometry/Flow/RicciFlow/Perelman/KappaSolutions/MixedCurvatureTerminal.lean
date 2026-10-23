@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CurvatureJetPolynomialContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CurvatureJetPolynomialContinuity
 import DifferentialGeometry.Geometry.Metric.Variation.TerminalTimeDerivative
 
 set_option autoImplicit false

@@ -190,7 +190,7 @@ theorem geometricDecomposition_of_finiteConnectedSum_of_isPrime
       obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
           (finiteConnectedSum (Q :: L)).toClosedOrientedManifold
           (connectedSum Q (finiteConnectedSum L)).toClosedOrientedManifold) :=
-        finiteConnectedSum_append [Q] L
+        DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [Q] L
       obtain ⟨c⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph s
         (ClosedOrientedManifold.OrientedDiffeomorph.refl
           (finiteConnectedSum L).toClosedOrientedManifold)

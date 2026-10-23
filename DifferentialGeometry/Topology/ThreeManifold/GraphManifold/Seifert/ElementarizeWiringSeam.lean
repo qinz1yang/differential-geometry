@@ -236,7 +236,7 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
   have hne : (signedCollarSource : Set (Torus × ℝ)).Nonempty :=
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩
   obtain ⟨S, hSs, hSt, hSf⟩ :=
-    hsweep.exists_partialDiffeomorph_of_injOn isOpen_signedCollarSource' hne hinj
+    hsweep.exists_partialDiffeomorph_of_injOn DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource hne hinj
   have hV : IsOpen {y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1} :=
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
   have hVne : ({y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1}).Nonempty :=

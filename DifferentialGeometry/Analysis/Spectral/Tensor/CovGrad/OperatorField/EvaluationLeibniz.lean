@@ -123,34 +123,6 @@ private lemma riemannianFiberNormSq_eq_bundle_norm_sq
     rw [← h_inner]; rfl
   rw [← hself, real_inner_self_eq_norm_sq]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [CompleteSpace E] in
-theorem riemannianFiberNormSq_clm_apply_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (φ : TensorRSSpace 0 r I x →L[ℝ] TensorRSSpace 0 s I x) :
-    ∃ Cφ : ℝ, 0 ≤ Cφ ∧ ∀ v : TensorRSSpace 0 r I x,
-      riemannianFiberNormSq (I := I) (M := M) g 0 s x (φ v) ≤
-        Cφ * riemannianFiberNormSq (I := I) (M := M) g 0 r x v := by
-  let instSource : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 r I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 r
-  let instTarget : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 s
-  let φg : TensorRSSpace 0 r I x →L[ℝ] TensorRSSpace 0 s I x :=
-    LinearMap.toContinuousLinearMap (φ.toLinearMap)
-  have hφg_apply : ∀ v, φg v = φ v := fun v => by
-    change (LinearMap.toContinuousLinearMap (φ.toLinearMap)) v = φ v
-    rw [LinearMap.coe_toContinuousLinearMap']; rfl
-  refine ⟨‖φg‖ ^ 2, sq_nonneg _, fun v => ?_⟩
-  rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g 0 s x (φ v),
-      riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g 0 r x v, ← hφg_apply v]
-  calc ‖φg v‖ ^ 2 ≤ (‖φg‖ * ‖v‖) ^ 2 := by
-          apply sq_le_sq'
-          · nlinarith [φg.le_opNorm v, norm_nonneg (φg v), norm_nonneg v, norm_nonneg φg]
-          · exact φg.le_opNorm v
-    _ = ‖φg‖ ^ 2 * ‖v‖ ^ 2 := by ring
 
 end Spectral
 end Analysis

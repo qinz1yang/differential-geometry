@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 
 set_option autoImplicit false
 
@@ -15,14 +16,14 @@ theorem conj_mul_re_eq_sph (a b : ℂ) : (conj a * b).re = a.re * b.re + a.im * 
 
 theorem sq_norm_sub_eq_sph (a b : ℂ) :
     ‖b - a‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 - 2 * (conj a * b).re := by
-  rw [CompactShape.sq_norm_eq_sph, CompactShape.sq_norm_eq_sph a, CompactShape.sq_norm_eq_sph b,
+  rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph a, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph b,
     conj_mul_re_eq_sph]
   simp only [sub_re, sub_im]
   ring
 
 theorem sq_norm_one_add_eq_sph (a b : ℂ) :
     ‖1 + conj a * b‖ ^ 2 = 1 + ‖a‖ ^ 2 * ‖b‖ ^ 2 + 2 * (conj a * b).re := by
-  rw [CompactShape.sq_norm_eq_sph, CompactShape.sq_norm_eq_sph a, CompactShape.sq_norm_eq_sph b,
+  rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph a, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph b,
     conj_mul_re_eq_sph]
   simp only [add_re, add_im, one_re, one_im, mul_re, mul_im, conj_re, conj_im]
   ring
@@ -121,7 +122,7 @@ theorem pair_identity_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h2 :
   set μ := ‖sphMoeb t ζ‖ with hμdef
   set X := ζ.re
   set Y := ζ.im
-  have hϖ : ϖ ^ 2 = X ^ 2 + Y ^ 2 := CompactShape.sq_norm_eq_sph ζ
+  have hϖ : ϖ ^ 2 = X ^ 2 + Y ^ 2 := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph ζ
   have hμ := sq_norm_sphMoeb_real t ζ h2
   rw [← hμdef] at hμ
   set D := (1 + t * X) ^ 2 + t ^ 2 * Y ^ 2 with hD
@@ -266,15 +267,9 @@ def sphCanon (σ : CompactShape) (j : Fin 3) (z : ℂ) : ℝ :=
 theorem sphDist_nonneg (j : Fin 3) (z : ℂ) : 0 ≤ σ.sphDist j z := by
   fin_cases j <;> exact norm_nonneg _
 
-theorem wallSide_one_eq_neg_im_sph (z : ℂ) :
-    σ.wallSide 1 z = -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
-  change (exp ((σ.θ₃ : ℂ) * I) * conj z).im = _
-  have : exp ((σ.θ₃ : ℂ) * I) * conj z = conj (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
-    rw [map_mul, conj_exp_neg_sph]
-  rw [this, Complex.conj_im]
 
 theorem norm_exp_neg_mul_sph (z : ℂ) : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
-  rw [norm_mul, exp_neg_ofReal_mul_I_sph, norm_exp_mul_I_sph', one_mul]
+  rw [norm_mul, exp_neg_ofReal_mul_I_sph, norm_exp_ofReal_mul_I, one_mul]
 
 theorem sphCanon_congr {j : Fin 3} {z w : ℂ} (h : σ.sphDist j w = σ.sphDist j z) :
     σ.sphCanon j w = σ.sphCanon j z := by
@@ -284,7 +279,7 @@ theorem sphCanon_refl_zero_two (z : ℂ) : σ.sphCanon 2 (σ.refl 0 z) = σ.sphC
   sphCanon_congr (norm_refl_zero_sph z)
 
 theorem sphCanon_refl_one_two (z : ℂ) : σ.sphCanon 2 (σ.refl 1 z) = σ.sphCanon 2 z :=
-  sphCanon_congr (norm_refl_one_sph z)
+  sphCanon_congr (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_refl_one_sph z)
 
 section Spherical
 
@@ -350,7 +345,7 @@ theorem tri_two_sph :
       hs)
     (tOneThree_le_one_sph hs) fun h => ?_
   have ha : ‖σ.rotTwo 0‖ = σ.sphTTwoThree := by
-    rw [rotTwo_zero_sph hs, norm_mul, norm_exp_mul_I_sph', mul_one, Complex.norm_real,
+    rw [rotTwo_zero_sph hs, norm_mul, norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
   have hb : ‖σ.rotTwo σ.vertexOne‖ = σ.sphTOneTwo := by
     rw [rotTwo_vertexOne_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneTwo_pos_sph
@@ -379,7 +374,7 @@ theorem tri_one_sph :
   have ha : ‖σ.rotOne 0‖ = σ.sphTOneThree := by
     rw [rotOne_zero_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneThree_pos_sph hs)]
   have hb : ‖σ.rotOne σ.vertexTwo‖ = σ.sphTOneTwo := by
-    rw [rotOne_vertexTwo_sph hs, norm_mul, norm_exp_mul_I_sph', mul_one, Complex.norm_real,
+    rw [rotOne_vertexTwo_sph hs, norm_mul, norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (tOneTwo_pos_sph hs)]
   have hre : (conj (σ.rotOne 0) * σ.rotOne σ.vertexTwo).re =
       σ.sphTOneThree * σ.sphTOneTwo * Real.cos σ.θ₁ := by
@@ -493,7 +488,7 @@ theorem sphCanon_add_one {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) 
     rw [rotOne_eq_neg_sphMoeb hs, norm_neg]
   have hd2 : σ.sphDist 2 z = ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ := (norm_exp_neg_mul_sph z).symm
   have hw : σ.wallSide 1 z ^ 2 = (exp (-((σ.θ₃ : ℂ) * I)) * z).im ^ 2 := by
-    rw [wallSide_one_eq_neg_im_sph]
+    rw [HypFold.wallSide_one_eq_neg_im]
     ring
   rw [← norm_exp_neg_mul_sph z] at h1
   rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sphTOneThree)
@@ -504,7 +499,7 @@ theorem sphCanon_add_one {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) 
 theorem norm_rotOne_eq_sphMoeb_rotTwo {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
     (h2 : 1 + conj σ.vertexTwo * z ≠ 0) :
     ‖σ.rotOne z‖ = ‖sphMoeb σ.sphTOneTwo (σ.rotTwo z)‖ := by
-  rw [rotOne_eq_rotTwo_sph hs h1 h2, norm_neg, norm_mul, norm_exp_mul_I_sph', one_mul]
+  rw [rotOne_eq_rotTwo_sph hs h1 h2, norm_neg, norm_mul, norm_exp_ofReal_mul_I, one_mul]
 
 theorem sphCanon_add_two {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
     (h2 : 1 + conj σ.vertexTwo * z ≠ 0) (h3 : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
@@ -659,7 +654,7 @@ theorem sphCanon_add_zero_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
 theorem sphCanon_add_one_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0) :
     σ.sphCanon 2 z + σ.sphCanon 0 z = 0 := by
   have hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0 := by
-    rw [wallSide_one_eq_neg_im_sph] at hw
+    rw [HypFold.wallSide_one_eq_neg_im] at hw
     linarith
   have hd0 : σ.sphDist 0 z = ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     change ‖σ.rotOne z‖ = _

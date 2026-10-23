@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentBasesOBDg
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestrictionBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
 
 set_option autoImplicit false
 

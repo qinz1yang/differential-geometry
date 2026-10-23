@@ -203,14 +203,6 @@ theorem curvatureRicciContractionAt_eq_neg_rm04RicciContractionAt
           ricciTensor (I := I) g x (basis k) (basis i) := by
       simp only [Finset.sum_neg_distrib]
 
-omit [SigmaCompactSpace M] in
-theorem ricciTensor_nonneg_of_sectionalNonnegative
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (hsec : metricRm04At (I := I) (M := M) g x ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M))
-    (v : TangentSpace I x) :
-    0 ≤ ricciTensor (I := I) g x v v :=
-  Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) (M := M) g x hsec v
 
 omit [SigmaCompactSpace M] in
 theorem curvatureRicciContractionAt_nonneg_of_sectionalNonnegative
@@ -256,7 +248,7 @@ theorem curvatureRicciContractionAt_nonneg_of_sectionalNonnegative
     change T (ob i) = rho i • ob i
     exact hT.apply_eigenvectorBasis hn i
   have hrho (i : Fin n) : 0 ≤ rho i := by
-    have hric := ricciTensor_nonneg_of_sectionalNonnegative
+    have hric := Riemannian.BonnetMyers.ricci_nonneg_of_sec
       (I := I) (M := M) g x hsec (basis i)
     rw [← inner_ricEndoRaisedFib (I := I) (M := M) g x,
       heigen i] at hric

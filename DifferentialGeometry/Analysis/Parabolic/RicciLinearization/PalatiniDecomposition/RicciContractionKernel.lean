@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomp
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LieCovariantDerivative
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.Tensor.Multilinear
@@ -92,13 +93,6 @@ theorem riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel
   rw [← h0, ← h1, ← h2, ← h3]
   module
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma ccTensorBilin_smul_local (g₀ : SmoothRiemannianMetric I M)
-    (c : ℝ) (S : SmoothCcTensor g₀ 0 2) (b : M) (u w : TangentSpace I b) :
-    smoothCcTensorBilinForm (I := I) g₀ (c • S) b u w =
-      c * smoothCcTensorBilinForm (I := I) g₀ S b u w := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorModel_smul,
-    smul_apply, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem covariantJetJointSmoothness_const_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
@@ -315,7 +309,7 @@ private theorem palatiniBackgroundRComm_eq_decomposition (g₀ g : SmoothRiemann
       (riemannOp (LeviCivita (I := I) g₀) x
         (smoothOrthoFrame (I := I) g x c x) v0 v1)]
   rw [hu_exp]
-  rw [palatiniToModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel D)
+  rw [CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel D)
     (Module.finrank ℝ E)
     (fun e => g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
         (smoothOrthoFrame (I := I) g x c x) v0 v1)
@@ -796,7 +790,7 @@ private lemma palatiniRicciContractionWeights_pair_smul (g₀ : SmoothRiemannian
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  have hdecomp := tensor0S_zero_rank_eq_smul_unitTensor (I := I) (M := M) x t
+  have hdecomp := CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
   rw [hdecomp, map_smul, map_smul]
   beta_reduce
   rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul,
@@ -830,7 +824,7 @@ private lemma palatiniRicciContractionWeights_pair_smul (g₀ : SmoothRiemannian
         palatiniRicciContractionWeightB (I := I) (M := M) g₀ T) x
       ![m 0, m 1, m 2, m 3] = _ at hfold
   rw [hfoldc, hfold]
-  rw [ccTensorBilin_smul_local, ccTensorBilin_smul_local]
+  rw [ccTensorBilin_smul, ccTensorBilin_smul]
   ring
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1078,7 +1072,7 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
               (extChartAt I α p.1) -
             chartChristoffel (I := I) g₀ α i j c (extChartAt I α p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := fun i j c =>
-    (metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α i j c).sub
+    (correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α i j c).sub
       (palatiniChartChristoffel_g0_jointContMDiffOn (I := I) g₀ α i j c)
   have hcomb : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>

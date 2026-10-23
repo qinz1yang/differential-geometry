@@ -1,0 +1,21 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortCertificateXPI
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI
+
+
+
+theorem extport_exists_adaptedEdgeRimDataV2_GRIM :
+    Nonempty (AdaptedEdgeRimDataV2 extportPrepared_XPI extportSafe_XPI) :=
+  exists_adaptedEdgeRimDataV2_GRIM extportPrepared_XPI extportSafe_XPI
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.ExtPortXPI

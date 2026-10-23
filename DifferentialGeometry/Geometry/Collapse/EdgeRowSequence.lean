@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
 import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
 import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
 import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssembly
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications

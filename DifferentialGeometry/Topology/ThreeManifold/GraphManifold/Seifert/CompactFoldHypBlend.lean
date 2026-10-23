@@ -27,7 +27,7 @@ theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 
     (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
     0 ≤ discAngle w ∧ discAngle w ≤ θ := by
   have hre : 0 ≤ w.re := re_nonneg_of_sector hθ hθ' h1 h2
-  have hpos : 0 < ‖w‖ + w.re := norm_add_re_pos_of_re hw hre
+  have hpos : 0 < ‖w‖ + w.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw hre
   have hm := halfArg_mem ‖w‖ w.re w.im
   have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
   have hp := halfArg_polar_self hw hpos
@@ -180,14 +180,14 @@ theorem canon_zero_add_one_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
 omit h in
 theorem discAngle_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ :=
-  discAngle_mem_sector (θ₃_pos σ) (θ₃_le σ) h0 (sector_three hz).1 (sector_three hz).2
+  discAngle_mem_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) h0 (sector_three hz).1 (sector_three hz).2
 
 theorem blendThree_ge_of_cornerOne {w δ e : ℝ} (hw : 0 < w) (hδ : 0 < δ) (he : δ ≤ e)
     {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (hc : canon σ 0 z ≤ -e) :
     w ≤ blendThree σ w δ z := by
   have hs := canon_zero_add_one_nonneg h hz
   have hd := discAngle_mem hz h0
-  have hθ := θ₃_pos σ
+  have hθ := CompactShape.θ₃_pos σ
   have h1 : -1 ≤ 2 * discAngle z / σ.θ₃ - 1 := by
     have : 0 ≤ 2 * discAngle z / σ.θ₃ := div_nonneg (by linarith [hd.1]) hθ.le
     linarith
@@ -202,7 +202,7 @@ theorem blendThree_le_of_cornerTwo {w δ e : ℝ} (hw : 0 < w) (hδ : 0 < δ) (h
     blendThree σ w δ z ≤ -w := by
   have hs := canon_zero_add_one_nonneg h hz
   have hd := discAngle_mem hz h0
-  have hθ := θ₃_pos σ
+  have hθ := CompactShape.θ₃_pos σ
   have h1 : 2 * discAngle z / σ.θ₃ - 1 ≤ 1 := by
     have : 2 * discAngle z / σ.θ₃ ≤ 2 := by
       rw [div_le_iff₀ hθ]

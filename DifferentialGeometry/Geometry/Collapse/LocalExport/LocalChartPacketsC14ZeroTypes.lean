@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypeClause
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Density
 
 set_option autoImplicit false

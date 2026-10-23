@@ -3,7 +3,7 @@ import Mathlib.Algebra.Homology.Augment
 import Mathlib.Algebra.Homology.EulerCharacteristic
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
+import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
 import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontier
 
 noncomputable section

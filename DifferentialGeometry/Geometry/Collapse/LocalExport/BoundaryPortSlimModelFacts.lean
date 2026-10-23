@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneFullMarker
+import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
 
 set_option autoImplicit false
 

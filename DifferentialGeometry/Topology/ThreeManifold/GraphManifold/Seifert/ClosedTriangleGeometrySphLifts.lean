@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 
 set_option autoImplicit false
 
@@ -244,7 +245,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
     push_cast
     ring
   have hapex : apexOneS K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
-  rw [psiC, hθ, hfz, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₁_mul
   have hℓ := K.ℓ_ne
@@ -280,7 +281,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates}
     push_cast
     ring
   have hapex : apexTwoS K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
-  rw [psiC, hθ, hfz, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
@@ -311,7 +312,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates}
   unfold liftP
   rw [← hz]
   congr 1
-  rw [psiC, hθ, hf, hφ, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add,
+  rw [psiC, hθ, hf, hφ, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add,
     ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₃_mul

@@ -24,7 +24,7 @@ theorem raw_or_closedGeometric_of_raw_or_aux_nonneg (W : CompactCarrier.{u})
   rcases h with h | ⟨hclosed, g', hsec⟩
   · exact Or.inl h
   · exact Or.inr ⟨hclosed,
-      DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_unconditional W g' hclosed hsec⟩
+      DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved W g' hclosed hsec⟩
 
 theorem finite_scales_disj_of_raw_or_aux_nonneg {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -55,7 +55,7 @@ theorem closed_threshold_disj_of_finite_scales_disj {K : ℕ} {A : ℝ → ℝ} 
         G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   by_cases hsec : Riemannian.SectionalBoundedBelow g 0
   · exact Or.inr
-      (DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_unconditional W g hcol.1 hsec)
+      (DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved W g hcol.1 hsec)
   · exact hfinite W g (fun p hp => hsec ((curvatureRadius_eq_top_iff p).mp hp)) hcol
 
 theorem exists_closed_graph_threshold_disj_of_finite_scales_disj {K : ℕ} {A : ℝ → ℝ}
@@ -132,7 +132,7 @@ theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric_disj
   | collapsed h _ hh =>
     exact (collapse (D.component i) h hh).imp (fun ⟨G⟩ => ⟨.graph G⟩) id
   | nonnegative h _ hclosed hcurvature =>
-    exact Or.inr ⟨hclosed, DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_unconditional
+    exact Or.inr ⟨hclosed, DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved
       (D.component i) h hclosed hcurvature⟩
 
 theorem geometrizes_of_closedGeometric_cut_piece (M : ConnectedClosedOrientedManifold.{u} 3)

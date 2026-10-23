@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFnDataBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPieceBGR
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryToriPiecesHCOL
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriPiecesHCOL
 
 set_option autoImplicit false
 

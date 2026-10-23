@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
+import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -239,25 +240,6 @@ lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
   refine h_ae.trans (Filter.EventuallyEq.of_eq ?_)
   funext y; rw [euclidPartial_def]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma coeFn_finsetSum_lp
-    (α : M) {ι : Type*} (s : Finset ι)
-    (G : ι → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    (((∑ a ∈ s, G a) : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-        EuclN → ℝ)
-      =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
-      fun y => ∑ a ∈ s, ((G a : EuclN → ℝ) y) := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact Lp.coeFn_zero _ _ _
-  | insert a t ha ih =>
-      rw [Finset.sum_insert ha]
-      refine (Lp.coeFn_add (G a) (∑ b ∈ t, G b)).trans ?_
-      filter_upwards [ih] with y hy
-      rw [Pi.add_apply, hy, Finset.sum_insert ha]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -270,7 +252,7 @@ lemma coeFn_finsetSum_toLp
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       fun y => ∑ a ∈ s, f a y := by
   classical
-  refine (coeFn_finsetSum_lp (I := I) (M := M) α s
+  refine (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coeFn_finsetSum_chartL2 (I := I) (M := M) α s
     (fun a => (hf a).toLp (f a))).trans ?_
   induction s using Finset.induction with
   | empty => simp

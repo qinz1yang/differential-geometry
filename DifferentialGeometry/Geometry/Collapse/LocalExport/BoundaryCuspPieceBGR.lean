@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceStandardParam
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Base
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 
 set_option autoImplicit false
 

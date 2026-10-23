@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstPruning
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
+import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 
 set_option autoImplicit false
 

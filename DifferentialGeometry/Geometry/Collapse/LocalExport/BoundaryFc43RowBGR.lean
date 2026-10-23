@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
 import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
 
 set_option autoImplicit false

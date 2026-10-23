@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonReflexive
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructureHonest
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
 
 set_option autoImplicit false
 noncomputable section
@@ -135,7 +136,7 @@ theorem exhaustsByOpen_diffeomorphFamily_sources {X : FlowSequence.{u}}
     funext i
     simp [Diffeomorph.toPartialDiffeomorph]
   rw [hsrc]
-  exact exhaustsByOpen_univ space
+  exact DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ space
 
 theorem nonempty_cheegerGromovLimit_of_diffeomorphFamily {X : FlowSequence.{u}}
     {space : Type u} [MetricSpace space] [ChartedSpace ThreeSpace space]
@@ -234,7 +235,7 @@ def cheegerGromovLimitEuclidean : CheegerGromovLimit euclideanFlowSequence where
   subseq := id
   strictMono := strictMono_id
   maps := fun _ => PartialDiffeomorph.refl (I := I3) ThreeSpace
-  exhaustion := exhaustsByOpen_univ ThreeSpace
+  exhaustion := DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ ThreeSpace
   convergence := by
     intro K _hK m eta heta
     filter_upwards with i

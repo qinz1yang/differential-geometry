@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -52,17 +53,6 @@ theorem isCompact_closedBall_scaleMetric
   rw [closedBall_scaleMetric_eq (I := I) g c hc p R]
   exact hball
 
-omit [SigmaCompactSpace M] in
-theorem metricRm04_scaleMetric_smul
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    metricRm04 (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
-      c • metricRm04 (I := I) (M := M) g x :=
-  parabolicSolution_rm04 (I := I) (M := M)
-    (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0)
-    (⟨⟨fun _ => g⟩⟩ :
-      SolutionOn (I := I) (M := M)
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0))
-    0 c hc (Set.mem_univ 0) 0 x
 
 omit [SigmaCompactSpace M] in
 theorem metricRm04StandardAt_scaleMetric
@@ -72,7 +62,7 @@ theorem metricRm04StandardAt_scaleMetric
       c * metricRm04StandardAt (I := I) (M := M) g x X Y Z W := by
   have h : metricRm04At (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
       c • metricRm04At (I := I) (M := M) g x := by
-    simpa using metricRm04_scaleMetric_smul (I := I) c hc g x
+    simpa using DifferentialGeometry.Geometry.Curvature.metricRm_scale (I := I) c hc g x
   simp [metricRm04StandardAt_apply, h]
 
 omit [SigmaCompactSpace M] in

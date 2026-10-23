@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmoothV2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomainsV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopyBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroIsolationChainBGR
 

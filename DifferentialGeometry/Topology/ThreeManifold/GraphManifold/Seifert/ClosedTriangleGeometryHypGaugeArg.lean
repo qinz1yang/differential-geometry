@@ -21,8 +21,6 @@ section Args
 theorem abs_arg_lt_of_re_pos {z : ℂ} (h : 0 < z.re) : |arg z| < Real.pi / 2 :=
   abs_arg_lt_pi_div_two_iff.mpr (Or.inl h)
 
-theorem ne_zero_of_re_pos {z : ℂ} (h : 0 < z.re) : z ≠ 0 := by
-  rintro rfl; simp at h
 
 theorem arg_eq_arctan_of_re_pos {z : ℂ} (h : 0 < z.re) : arg z = Real.arctan (z.im / z.re) := by
   have hb := abs_lt.mp (abs_arg_lt_of_re_pos h)
@@ -45,8 +43,8 @@ theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (h
   have a2 := abs_lt.mp (abs_arg_lt_of_re_pos hY)
   have a3 := abs_lt.mp (abs_arg_lt_of_re_pos hW)
   have a4 := abs_lt.mp (abs_arg_lt_of_re_pos hU)
-  have h1 := arg_mul_coe_angle (ne_zero_of_re_pos hX) (ne_zero_of_re_pos hY)
-  have h2 := arg_mul_coe_angle (ne_zero_of_re_pos hW) (ne_zero_of_re_pos hU)
+  have h1 := arg_mul_coe_angle (Complex.ne_zero_of_re_pos hX) (Complex.ne_zero_of_re_pos hY)
+  have h2 := arg_mul_coe_angle (Complex.ne_zero_of_re_pos hW) (Complex.ne_zero_of_re_pos hU)
   rw [h, arg_real_mul _ hr, h2] at h1
   apply eq_of_angle_eq
   · rw [Real.Angle.coe_add, Real.Angle.coe_add, h1]
@@ -121,7 +119,7 @@ theorem contDiffOn_hypGauge (c : ℂ) (hc : ‖c‖ < 1) :
   have hs : 1 - conj c * w ∈ slitPlane := Or.inl hre
   have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => 1 - conj c * u) w :=
     contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
-  exact (contDiffAt_const.mul ((contDiffAt_arg_slit hs).comp w h1)).contDiffWithinAt
+  exact (contDiffAt_const.mul ((DifferentialGeometry.Geometry.contDiffAt_arg hs).comp w h1)).contDiffWithinAt
 
 end GaugeD
 

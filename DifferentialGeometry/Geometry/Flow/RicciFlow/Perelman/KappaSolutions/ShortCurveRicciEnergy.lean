@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.IntegratedHarnackCalculus
+import DifferentialGeometry.Analysis.Calculus.IntegratedHarnackCalculus
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 set_option autoImplicit false

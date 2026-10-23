@@ -796,7 +796,7 @@ theorem exists_ricciOrderZeroBaseCoefficient_secondOrder_tame_bound
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
+      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     nlinarith only [hnorm, norm_nonneg (iteratedCovGrad (I := I) g 0 2 j
       (ccTensor02Symm (I := I) (M := M) g P)),
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 j P)]
@@ -914,7 +914,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
+      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     dsimp only [Ps]
     nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
@@ -1084,7 +1084,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
+      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     dsimp only [Ps]
     nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
@@ -1244,7 +1244,7 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
     intro j
     have hnorm :=
-      norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
+      tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g P j
     dsimp only [Ps]
     nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j

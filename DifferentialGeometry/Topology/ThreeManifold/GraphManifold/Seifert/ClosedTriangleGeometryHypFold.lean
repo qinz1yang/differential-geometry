@@ -266,7 +266,7 @@ theorem liftM_mem_closedDomain (K : HypDatum) {x : ModelCoordinates}
 section Map
 
 theorem continuous_hb : Continuous hb :=
-  contDiff_hypDisc.continuous.comp contDiff_planeOf.continuous
+  contDiff_hypDisc.continuous.comp ScrewGroup.contDiff_planeOf.continuous
 
 def hypBase (K : HypDatum) : Set ℂ :=
   mainSet K.D ∪ {z | conj z ∈ mainSet K.D} ∪ discOne K.D ∪ discOneMirror K.D ∪ discTwo K.D ∪

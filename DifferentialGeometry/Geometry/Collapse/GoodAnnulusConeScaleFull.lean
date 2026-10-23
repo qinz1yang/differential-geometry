@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScale
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
+import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScale
 
 set_option autoImplicit false
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbeddingOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEBGR
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCertificateParts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 
 set_option autoImplicit false
 

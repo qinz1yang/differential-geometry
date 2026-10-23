@@ -639,7 +639,7 @@ theorem uhlenbeckIota_isometry
   have hmetric : MetricCompRicciFlowInFrameOn (D := RealTimeInterval.closed 0 T hT.le)
       (metricCompInFrame (I := I) S frame) (ricciCompInFrame (I := I) S frame) := by
     intro τ x i j
-    exact metricCompInFrame_timeDeriv (I := I) S hS frame τ x i j
+    exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame τ x i j
   have hgram_cont : ∀ x : M, ∀ a b : Idx,
       ContinuousOn (fun s : ℝ =>
         movingFrameGramInFrame (metricCompInFrame (I := I) S frame) iota s x a b)

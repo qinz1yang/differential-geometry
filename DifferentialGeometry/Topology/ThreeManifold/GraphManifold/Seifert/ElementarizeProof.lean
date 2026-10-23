@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 
 set_option autoImplicit false
 
@@ -138,7 +138,7 @@ theorem exists_newSeam (z : Σ i, Fin (R.system i).seamCount) :
       ((R.system z.1).seam z.2 |>.map_source ((R.system z.1).seam_source z.2 ▸ hy))
     exact (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val
       (I := T.cutCarrier.model) (u := T.components.piece z.1)).mp h
-  refine IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn ?_ isOpen_signedCollarSource'
+  refine IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn ?_ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩ ?_
   · rintro ⟨y, hy⟩
     have hs := ((R.system z.1).seam z.2).isLocalDiffeomorphAt signedCollarModel

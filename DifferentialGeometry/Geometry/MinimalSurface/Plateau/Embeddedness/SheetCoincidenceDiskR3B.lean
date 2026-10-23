@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollarMR1
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 import DifferentialGeometry.Topology.Maps.SheetTransitionR3B
 
 set_option autoImplicit false

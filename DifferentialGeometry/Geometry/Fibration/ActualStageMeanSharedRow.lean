@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageMeanShared
+import DifferentialGeometry.Geometry.Fibration.StageMeanShared
 
 set_option autoImplicit false
 

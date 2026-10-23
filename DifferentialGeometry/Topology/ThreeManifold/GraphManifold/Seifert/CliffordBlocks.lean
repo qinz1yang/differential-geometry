@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 
 set_option autoImplicit false
 
@@ -256,8 +257,6 @@ def cliffordSolidTorusPiece : (i : Fin 2) → SolidTorusPiece cliffordTorusPrese
   | ⟨0, _⟩ => cliffordLeftSolidTorus
   | ⟨1, _⟩ => cliffordRightSolidTorus
 
-theorem isPrime_standardThreeSphereLift_of_twoSolidTori : IsPrime standardThreeSphereLift.{u} :=
-  isPrime_of_twoSolidTori cliffordTorusPresentation rfl cliffordSolidTorusPiece
 
 theorem isCyclic_fundamentalGroup_standardThreeSphereLift_of_twoSolidTori
     (p : standardThreeSphereLift.{u}.Carrier) :

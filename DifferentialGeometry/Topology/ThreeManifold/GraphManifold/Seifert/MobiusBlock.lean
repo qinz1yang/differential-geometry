@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
 
 set_option autoImplicit false
 
@@ -854,8 +855,6 @@ theorem planarCircleMap_hole (j : Fin 3) (hj : j.val ≠ 0) (t : Circle) :
   push_cast
   ring
 
-theorem planarCenter_three_one : planarCenter 3 1 = 3 / 2 := by
-  simp [planarCenter]
 
 theorem planarCenter_three_two : planarCenter 3 2 = -(3 / 2) := by
   simp [planarCenter]
@@ -912,7 +911,7 @@ theorem mobiusPantsFold_hole_one_eq (t : Torus) :
     have h' : (t.1 : ℂ) ^ 2 * ((t.2⁻¹ : Circle) : ℂ) / 2 = -3 := by linear_combination h
     rw [h', norm_neg] at hn
     norm_num at hn
-  · rw [hb, mobiusBundleBase_mobiusPantsFold_hole 1 (by decide), planarCenter_three_one]
+  · rw [hb, mobiusBundleBase_mobiusPantsFold_hole 1 (by decide), _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   · rw [mobiusBundleFibre_solidFoldPlus _ (solidCollar_zero_ne t),
@@ -1190,7 +1189,7 @@ theorem planarCenter_hole (j : Fin 3) (hj : j.val ≠ 0) :
     planarCenter 3 j = 3 / 2 ∨ planarCenter 3 j = -(3 / 2) := by
   fin_cases j
   · exact absurd rfl hj
-  · exact Or.inl planarCenter_three_one
+  · exact Or.inl _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one
   · exact Or.inr planarCenter_three_two
 
 theorem seamBasePoint_good (j : Fin 3) (hj : j.val ≠ 0) (t : Torus) {s : ℝ} (hs : -1 < s)
@@ -1317,7 +1316,7 @@ theorem solidFoldPlus_collar_eq_seam (t : Torus) {σ : ℝ} (hσ : 0 ≤ σ) (h�
     (solidFoldPlus (solidCollar.{u} 2 (t, halfSpacePoint σ hσ))).val = mobiusSeamPoint 1 t (-σ) := by
   refine eq_mobiusSeamPoint 1 (by decide) t (by linarith) (by linarith) _ ?_ ?_
   · rw [mobiusBundleBase_solidFoldPlus, solidCollar_val_height t hσ hσ1, seamBasePoint,
-      planarCenter_three_one]
+      _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   · rw [mobiusBundleFibre_solidFoldPlus _ (solidCollar_val_height_ne t hσ hσ1),

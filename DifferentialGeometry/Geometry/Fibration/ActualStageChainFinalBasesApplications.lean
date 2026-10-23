@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainFinalBases
+import DifferentialGeometry.Geometry.Fibration.BaseImages
 
 set_option autoImplicit false
 

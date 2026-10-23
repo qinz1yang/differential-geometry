@@ -23,14 +23,14 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
       (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
         eC (P * (x 2 / ℓ + β (planeOf x))))) p := by
   set U : Set ModelCoordinates := planeOf ⁻¹' O with hUdef
-  have hU : IsOpen U := hO.preimage contDiff_planeOf.continuous
+  have hU : IsOpen U := hO.preimage ScrewGroup.contDiff_planeOf.continuous
   have hmaps : MapsTo planeOf U O := fun x hx => hx
   have hproj : ContDiff ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ) :=
     ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ
   have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x)) U :=
-    hproj.contDiffOn.add (hβ.comp contDiff_planeOf.contDiffOn hmaps)
+    hproj.contDiffOn.add (hβ.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps)
   have hω : ContDiffOn ℝ ∞ (fun x => g (planeOf x)) U :=
-    hg.comp contDiff_planeOf.contDiffOn hmaps
+    hg.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps
   have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
       (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),

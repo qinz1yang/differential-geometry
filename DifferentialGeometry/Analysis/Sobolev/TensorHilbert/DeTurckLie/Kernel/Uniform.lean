@@ -76,19 +76,19 @@ private theorem kernel_grid_of_conn
     exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
       (Finset.sum_nonneg fun i' _ => mul_nonneg
         (mul_nonneg (Nat.cast_nonneg _) (hCA_nn i'))
-        (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (pair_nonneg _ _)))
+        (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (antidiagonalTuplePairCount_nonneg _ _)))
   have hCQ2_nn : ∀ j, 0 ≤ CQ2 j := by
     intro j
     exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
       (Finset.sum_nonneg fun i' _ => mul_nonneg
         (mul_nonneg (Nat.cast_nonneg _) (hF i'))
-        (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (pair_nonneg _ _)))
+        (Finset.sum_nonneg fun l _ => mul_nonneg (hCA_nn l) (antidiagonalTuplePairCount_nonneg _ _)))
   have hCQ3_nn : ∀ j, 0 ≤ CQ3 j := by
     intro j
     exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
       (Finset.sum_nonneg fun i' _ => mul_nonneg
         (mul_nonneg (Nat.cast_nonneg _) (hCA_nn i'))
-        (Finset.sum_nonneg fun l _ => mul_nonneg (hF l) (pair_nonneg _ _)))
+        (Finset.sum_nonneg fun l _ => mul_nonneg (hF l) (antidiagonalTuplePairCount_nonneg _ _)))
   refine ⟨fun i =>
       2 * (2 * (2 * (2 * (2 * (2 * (2 * CA (i + 1) + 2 * F (i + 1)) + 2 * CQ1 i)
         + 2 * CQ2 i) + 2 * CQ1 i) + 2 * CQ3 i) + 2 * CQ1 i) + 2 * CQ3 i,
@@ -341,7 +341,7 @@ private theorem sym_grid_of_conn
     intro i
     exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
       (Finset.sum_nonneg fun i' _ => mul_nonneg (hCP_nn i')
-        (Finset.sum_nonneg fun l _ => mul_nonneg (hCL_nn l) (pair_nonneg _ _)))
+        (Finset.sum_nonneg fun l _ => mul_nonneg (hCL_nn l) (antidiagonalTuplePairCount_nonneg _ _)))
   refine ⟨fun i => 4 * (2 * CL i + 2 * CLT i),
     fun i => by
       have htwo : (0 : ℝ) ≤ 2 := by norm_num
@@ -394,7 +394,7 @@ private theorem sym_grid_of_conn
         have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (m + 1)
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤ b (m + 1) :=
-          riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative
+          DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative
             (I := I) (M := M) g₀ T (m + 1) x
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGrid b (m + 1) :=
           single_le_antidiagonalTupleGridPartialSum b hb (m + 1) (by omega)
@@ -498,7 +498,7 @@ private theorem pair_trace_grid_uniform
         C4 l * antidiagonalTuplePairCount (i' + 1) (l + 1),
     fun j => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
       (Finset.sum_nonneg fun i' _ => mul_nonneg (hC2_nn i')
-        (Finset.sum_nonneg fun l _ => mul_nonneg (hC4_nn l) (pair_nonneg _ _))), ?_⟩
+        (Finset.sum_nonneg fun l _ => mul_nonneg (hC4_nn l) (antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
   intro g₀ g₁ T htie δ hδ_le hδ_nonneg hbound j _ x
   let b : ℕ → ℝ := fun l =>
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
@@ -582,7 +582,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeKernel_gridBound_of_conne
     fun i => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
       (Finset.sum_nonneg fun i' _ => mul_nonneg (hCPT_nn i')
         (Finset.sum_nonneg fun l _ => mul_nonneg
-          (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCX_nn l))) (pair_nonneg _ _))), ?_⟩
+          (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCX_nn l))) (antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
   intro g₀ g_bg hfix g₁ T htie δ hδ_le hδ_nonneg hbound i hi x
   let b : ℕ → ℝ := fun l =>
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
@@ -630,7 +630,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeKernel_gridBound_of_conne
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 PT WX)
     dsimp only [N]
     rw [deTurckLieConnectionDifferenceDerivativeCoefficient_eq_pairTrace (I := I) (M := M) g₀ g_bg g₁ T htie]
-    rw [iteratedCovGrad_smul]
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [SmoothCcTensor.toSection_smul]
     change riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((-1 : ℝ) • (Y.toSection x)) =

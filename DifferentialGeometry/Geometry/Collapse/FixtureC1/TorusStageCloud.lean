@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
+import DifferentialGeometry.Geometry.Fibration.StageClouds
 
 set_option autoImplicit false
 

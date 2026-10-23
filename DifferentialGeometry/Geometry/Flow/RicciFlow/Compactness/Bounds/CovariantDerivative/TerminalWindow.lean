@@ -2,10 +2,10 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Loc
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Terminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.MovingShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.TerminalWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CovariantContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CovariantEvolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CovariantContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeContinuity.CovariantEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedExtensionJetControl
+import DifferentialGeometry.Geometry.Metric.Convergence.PointedExtensionJetControl
 
 section
 

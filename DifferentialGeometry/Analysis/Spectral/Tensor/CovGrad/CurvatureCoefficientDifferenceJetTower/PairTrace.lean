@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Palatini
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.CometricTraceFrame
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg
@@ -588,16 +590,6 @@ theorem mixedCoeff_backgroundDifference_eq_pairTrace
   refine Finset.sum_congr rfl fun b _ => ?_
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-lemma iteratedCovGrad_smul_b (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_smul_b (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
@@ -647,7 +639,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannMixedCoeff_backgroundDiffer
       (2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (phiDtPair (I := I) (M := M) g₀)
           WB)).toSection x) := by
-    rw [iteratedCovGrad_smul_b]
+    rw [iteratedCovGrad_smul_pt]
     rw [SmoothCcTensor.toSection_smul]
     rfl
   rw [hsmul, riemannianFiberNormSq_smul_b]
@@ -1002,7 +994,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_diagon
               (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
               (Finset.mem_range.mpr (Nat.lt_succ_self _))
           refine le_trans
-            (riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise
+            (DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise
               (I := I) (M := M) g₀ T (i'' + 1) x) ?_
           refine le_trans (le_trans hb_le_grid hgrid_le_gsum) ?_
           simpa only [one_mul] using mul_le_mul_of_nonneg_right hfac hgsA_nn
@@ -1100,38 +1092,7 @@ lemma slotInsertEndoCc_add_endo_c (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
   rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
   rw [slotInsertEndoFib_add_left, add_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-lemma metricComparisonEndomorphismField_diff_split_c (g₀ g₁ : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ x from by
-    rw [ContMDiffSection.coe_add]; rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x) = metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x
-    from rfl]
-  rw [metricComparisonEndomorphismField_apply]
-  rw [metricComparisonEndomorphism_eq_diff_add_id (I := I) g₀ g₁ x v]
-  rw [show metricComparisonEndomorphism (I := I) g₀ g₀ x v = v from by
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma g1_inner_metricComparisonEndomorphism_left_c (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (v w : TangentSpace I x) :
-    g₁.inner x (metricComparisonEndomorphism (I := I) g₀ g₁ x v) w = g₀.inner x v w := by
-  rw [metricComparisonEndomorphism_apply]
-  rw [inverseMetricSharpFib_inner (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v) w]
-  rw [show cotangentToDualLinear (I := I) (x := x) (g0FlatCLM (I := I) g₀ x v) w =
-      cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x v) w from rfl]
-  rw [cotangentToDual_g0FlatCLM]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma operatorFieldComposition_sub_left_cc (g₀ : SmoothRiemannianMetric I M) (a b c : ℕ)
@@ -1285,40 +1246,6 @@ lemma toModel_cons_sum_smul {n : ℕ}
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← h1 (u c)]
 
-omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-lemma toModel_cons_cons_sum_smul {n : ℕ}
-    (Zm : Tensor0SModel (n + 2) ℝ E) (aa : E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons aa (Fin.cons (∑ c, t c • u c) rest)) =
-      ∑ c, t c * Zm (Fin.cons aa (Fin.cons (u c) rest)) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons aa (Fin.cons v rest) : Fin (n + 2) → E) =
-      Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 v := by
-    intro v
-    rw [show (1 : Fin (n + 2)) = Fin.succ 0 from rfl]
-    rw [← Fin.cons_update]
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c * Zm (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : ℝ) • (0 : E)) from (zero_smul ℝ (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma orthoFrame_center_repr (g : SmoothRiemannianMetric I M) (x : M)
@@ -1460,7 +1387,7 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
     congr 1
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x c x)
       (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))]
-    rw [g1_inner_metricComparisonEndomorphism_left_c (I := I) (M := M) g₀ g₁ x
+    rw [g1_inner_metricComparisonEndomorphism_left (I := I) (M := M) g₀ g₁ x
       (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)]
   symm
   calc (∑ a : Fin (Module.finrank ℝ E),
@@ -1480,7 +1407,7 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
                 (smoothOrthoFrame (I := I) g₀ x a x)) mm)) := by
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [hGrep a]
-        exact toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
+        exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           (Module.finrank ℝ E)
           (fun c => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
             (smoothOrthoFrame (I := I) g₁ x c x))
@@ -1504,7 +1431,7 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
               (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
         refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := toModel_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
+        have hsum := DifferentialGeometry.Analysis.Sobolev.toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E) (Tensor0SSpace.toModel Z)
           (tangentSpaceModelContinuousLinearEquiv (I := I) x
             (smoothOrthoFrame (I := I) g₁ x c x))
           (Module.finrank ℝ E)
@@ -1882,7 +1809,7 @@ lemma pureDoubleTraceField_cross_split (g₀ g₁ : SmoothRiemannianMetric I M) 
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) +
       cometricDoubleTraceField (I := I) g₀ s := by
   rw [pureDoubleTraceField_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s]
-  rw [metricComparisonEndomorphismField_diff_split_c (I := I) (M := M) g₀ g₁]
+  rw [metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁]
   rw [slotInsertEndoCc_add_endo_c (I := I) (M := M) g₀ (s + 1)]
   rw [operatorFieldComposition_add_right_cc (I := I) (M := M) g₀ (s + 2) (s + 2) s
     (cometricDoubleTraceField (I := I) g₀ s)]

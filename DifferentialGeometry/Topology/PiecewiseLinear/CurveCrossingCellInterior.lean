@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnLocalInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 open Set Topology Metric
 

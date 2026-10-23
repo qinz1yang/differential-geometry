@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
+import DifferentialGeometry.Analysis.Estimates.ProductBounds
 
 noncomputable section
 
@@ -83,15 +84,6 @@ theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
     _ ≤ ∑ j ∈ Finset.range (p + m + 1), f j :=
         Finset.sum_le_sum_of_subset_of_nonneg himg (fun _ _ _ => sq_nonneg _)
 
-theorem sqrtAdd2 (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    Real.sqrt (x + y) ≤ Real.sqrt x + Real.sqrt y := by
-  have hsq : x + y ≤ (Real.sqrt x + Real.sqrt y) ^ 2 := by
-    have hxx := Real.sq_sqrt hx
-    have hyy := Real.sq_sqrt hy
-    nlinarith [Real.sqrt_nonneg x, Real.sqrt_nonneg y]
-  calc Real.sqrt (x + y) ≤ Real.sqrt ((Real.sqrt x + Real.sqrt y) ^ 2) :=
-        Real.sqrt_le_sqrt hsq
-    _ = Real.sqrt x + Real.sqrt y := Real.sqrt_sq (by positivity)
 
 theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hf : ∀ i, 0 ≤ f i) :
@@ -101,7 +93,7 @@ theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
   | empty => simp
   | @insert a s ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha]
-      refine le_trans (sqrtAdd2 _ _ (hf a)
+      refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ (hf a)
         (Finset.sum_nonneg (fun i _ => hf i))) ?_
       exact add_le_add le_rfl ih
 
@@ -338,7 +330,7 @@ theorem secondOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3
     exact hs
   refine hroot.trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-  refine le_trans (sqrtAdd2 _ _ hbase_nn hsum_nn) ?_
+  refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hbase_nn hsum_nn) ?_
   have hbase : Real.sqrt (Cδ ^ 2 * J q) = Cδ * Real.sqrt (J q) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hCδ]
   rw [hbase]

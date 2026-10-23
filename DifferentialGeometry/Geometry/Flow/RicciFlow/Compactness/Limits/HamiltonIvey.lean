@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Curvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Parabolic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RescaledLimit
+import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 
 set_option autoImplicit false
 

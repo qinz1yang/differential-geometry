@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMetricRegularity
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EndpointMetricRegularity
 
 set_option autoImplicit false
 noncomputable section

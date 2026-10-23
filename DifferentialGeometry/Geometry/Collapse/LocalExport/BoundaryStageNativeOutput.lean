@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
-import DifferentialGeometry.Geometry.Fibration.ActualCfs15StageOutputMean
+import DifferentialGeometry.Geometry.Fibration.Cfs15StageOutputMean
 
 set_option autoImplicit false
 

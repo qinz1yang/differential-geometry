@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Basis.Fin
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 
 set_option autoImplicit false
 noncomputable section
@@ -38,10 +39,6 @@ theorem fillingLinearPlane_det (A : GL (Fin 2) ℤ) :
       push_cast
       rfl
 
-theorem fillingLinearTorus_fixed (A : GL (Fin 2) ℤ) :
-    linearTorusDiffeomorph A torusBase = torusBase := by
-  change Circle.matrixMap A.val (1, 1) = (1, 1)
-  simp [Circle.matrixMap]
 
 theorem fillingLinearTorus_derivative_det (A : GL (Fin 2) ℤ) :
     LinearMap.det (mfderiv torusModel torusModel (linearTorusDiffeomorph A)
@@ -188,7 +185,7 @@ theorem fillingLinearSolid_derivative_det (A : GL (Fin 2) ℤ)
   let J := (linearTorusDiffeomorph A).prodCongr
     (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
   have hp : p₀ ∈ c.source := zero_mem_halfCollarSource torusBase
-  have hJ : J p₀ = p₀ := Prod.ext (fillingLinearTorus_fixed A) rfl
+  have hJ : J p₀ = p₀ := Prod.ext (DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph_torusBase A) rfl
   have hcoord : Continuous fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0 :=
     ((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp continuous_snd
   have hEq : (F ∘ c) =ᶠ[𝓝 p₀] (c ∘ J) := by
@@ -211,7 +208,7 @@ theorem fillingLinearSolid_orientationSign (A : GL (Fin 2) ℤ)
   let x := solidTorusCollar.{u} (torusBase, halfZero)
   have hfix : F x = x := by
     have hh := hF (torusBase, halfZero) (zero_mem_halfCollarSource torusBase) hδ
-    rw [fillingLinearTorus_fixed] at hh
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph_torusBase] at hh
     exact hh
   let L := (F.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
   have hdet : LinearMap.det L.toLinearMap = ((Matrix.det A.val : ℤ) : ℝ) :=

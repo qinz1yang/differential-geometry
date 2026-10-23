@@ -1405,7 +1405,7 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
     unfold covariantJetNormSq
     have hz (q : ℕ) : iteratedCovGrad (I := I) g 1 2 q
         (0 : SmoothCcTensor g 1 2) = 0 := by
-      have h := DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      have h := DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g 1 2 q
         (0 : ℝ) (0 : SmoothCcTensor g 1 2)
       simpa only [zero_smul] using h

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidLayout
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
 
 set_option autoImplicit false
 
@@ -72,10 +73,10 @@ theorem det_polar_bridge {c : ℝ} {v z : ℂ} {r₀ : ℝ} {Θ : ℂ → ℝ} {
     Eventually.of_forall fun t => norm_circ_sub _ _ _
   have key := det_fderiv_polar (c := (c : ℂ)) (S := fun d : ℝ => 3 / 2 + profileSlope * (d - r₀))
     (ρ := fun u => ‖u - v‖) (Θ := Θ) (N := z - v) hSd hρ hΘ (hasDerivAt_circ v z)
-    (circ_zero _ _) hργ hΘγ (hasDerivAt_norm_ray z v) (hasDerivAt_comp_ray hΘ)
+    (circ_zero _ _) hργ hΘγ (hasDerivAt_norm_ray z v) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘ)
   rw [cross_mul_I] at key
   have hκ : (0 : ℝ) < profileSlope := by unfold profileSlope; norm_num
-  exact det_pos_of_polar (by positivity) key (by positivity)
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
 
 theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2)) :
@@ -270,7 +271,6 @@ theorem norm_ge_of_lens {z : ℂ} (h : |σ.wallSide 2 z| < σ.lensWidth) :
   unfold lensWidth at h
   linarith [hl.1]
 
-theorem radThree_add : σ.radTwo + σ.radThree = Real.sin σ.θ₁ := σ.radTwo_add_radThree
 
 theorem far_of_cornerOne {z : ℂ} (h : ‖z - σ.vertexOne‖ < σ.radOne - σ.cornerShrink) :
     σ.radTwo + σ.cornerShrink < ‖z - σ.vertexTwo‖ ∧ σ.radThree + σ.cornerShrink < ‖z‖ := by
@@ -568,7 +568,7 @@ theorem contAt_abs_wallSide (z : ℂ) : ContinuousAt (fun u => |σ.wallSide 2 u|
   ((σ.contDiff_wallSide 2).continuous.abs).continuousAt
 
 theorem contAt_re_rotTwo (z : ℂ) : ContinuousAt (fun u => (σ.rotTwo u).re) z :=
-  (contDiff_re_aux.comp σ.contDiff_rotTwo).continuous.continuousAt
+  (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_re_aux.comp σ.contDiff_rotTwo).continuous.continuousAt
 
 theorem contAt_reBridgeOne {z : ℂ} (hz : z ∈ σ.domOne) :
     ContinuousAt (fun u => (σ.bridgeOne u).re) z :=
@@ -668,7 +668,7 @@ theorem isOpen_pieceJunctionOne : IsOpen σ.pieceJunctionOne := by
   have hb := σ.contAt_foldBlend hψ (σ.ne_vertexOne_of_mem_domOne h1) h2
   filter_upwards [ev_lt (contAt_dist σ.vertexOne z) a1, ev_lt (contAt_dist σ.vertexTwo z) a2,
     ev_lt (σ.contAt_wallSide 2 z) a3, ev_lt (contAt_norm z) a4, ev_lt hb a5,
-    σ.isOpen_domOne.mem_nhds h1, ev_lt (contAt_normAddRe z) hψ,
+    σ.isOpen_domOne.mem_nhds h1, ev_lt (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contAt_normAddRe z) hψ,
     ev_lt (σ.contAt_reBridgeOne h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8⟩
 

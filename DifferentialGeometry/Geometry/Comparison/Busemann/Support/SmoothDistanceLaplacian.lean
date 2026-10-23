@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
 set_option autoImplicit false
 
@@ -37,36 +38,6 @@ private theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
     (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hf.of_le (by simp))
   exact h.mono fun _ hy => hy.mdifferentiableAt (by simp)
 
-theorem laplacian_sub_of_contMDiffAt
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
-    (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x) :
-    laplacian (I := I) cov g (fun y => f y - h y) x =
-      laplacian (I := I) cov g f x - laplacian (I := I) cov g h x := by
-  have hgradf := (gradientFun_contMDiffAt (I := I) g hf).mdifferentiableAt (by simp)
-  have hgradh := (gradientFun_contMDiffAt (I := I) g hh).mdifferentiableAt (by simp)
-  have hgradsub := (gradientFun_contMDiffAt (I := I) g (hf.sub hh)).mdifferentiableAt
-    (by simp)
-  have hdiff : MDiffAt (T% fun y => gradientFun (I := I) g f y -
-      gradientFun (I := I) g h y) x := by
-    simpa only [sub_eq_add_neg, Pi.add_apply, Pi.neg_apply] using
-      mdifferentiableAt_add_section hgradf (mdifferentiableAt_neg_section hgradh)
-  have heq : (fun y => gradientFun (I := I) g (fun z => f z - h z) y) =ᶠ[𝓝 x]
-      (fun y => gradientFun (I := I) g f y - gradientFun (I := I) g h y) := by
-    filter_upwards [eventually_mdifferentiable_of_smooth hf,
-      eventually_mdifferentiable_of_smooth hh] with y hyf hyh
-    exact gradientFun_sub (I := I) g hyf hyh
-  have hcov := cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-    hgradsub hdiff Filter.univ_mem heq
-  calc
-    laplacian (I := I) cov g (fun y => f y - h y) x =
-        divergence (I := I) cov
-          (fun y => gradientFun (I := I) g f y - gradientFun (I := I) g h y) x := by
-      unfold laplacian divergence
-      rw [hcov]
-    _ = laplacian (I := I) cov g f x - laplacian (I := I) cov g h x :=
-      divergence_sub (I := I) cov hgradf hgradh
 
 theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}
@@ -88,7 +59,7 @@ theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     ((hh.sub hf).mdifferentiableAt (by simp))
     (eventually_mdifferentiable_of_smooth (hh.sub hf))
     ((gradientFun_contMDiffAt (I := I) g (hh.sub hf)).mdifferentiableAt (by simp))
-  rw [laplacian_sub_of_contMDiffAt (I := I) _ g hh hf] at hnonneg
+  rw [laplacian_sub_at_of_contMDiffAt (I := I) _ g hh hf] at hnonneg
   exact sub_nonneg.mp hnonneg
 
 end LocalOperators
@@ -221,7 +192,7 @@ theorem intrinsic_ray_support_laplacian_ge
   have hcompare := laplacian_dist_le_of_ricci_nonneg (I := I) g hEnorm hRic hqp
     (by rw [hfun]; exact hd)
   rw [hfun, dist_comm (intrinsicGeodesic (I := I) g hEnorm p u s) p, hdist] at hcompare
-  rw [laplacian_sub_of_contMDiffAt (I := I) _ g contMDiffAt_const hd, laplacian_const]
+  rw [laplacian_sub_at_of_contMDiffAt (I := I) _ g contMDiffAt_const hd, laplacian_const]
   linarith
 
 theorem exists_busemann_support_laplacian_gt

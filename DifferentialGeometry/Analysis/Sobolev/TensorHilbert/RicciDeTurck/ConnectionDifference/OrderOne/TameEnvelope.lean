@@ -531,7 +531,7 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
                   ((iteratedCovGrad (I := I) g₀ 4 4 q W).toSection x)) := by
         intro x
         refine le_trans
-          (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+          (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
           (I := I) (M := M) g₀ l 4 4 2 Φ W x) ?_
         rw [mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg _)

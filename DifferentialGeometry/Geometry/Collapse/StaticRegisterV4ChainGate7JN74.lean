@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerRankPrim3JN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesAssembleJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaces
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesAssemble3JN74
 
 set_option autoImplicit false

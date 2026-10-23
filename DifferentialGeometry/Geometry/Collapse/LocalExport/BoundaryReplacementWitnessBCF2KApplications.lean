@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentreBCF2K
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitnessBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
 
 set_option autoImplicit false
 

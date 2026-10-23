@@ -71,7 +71,7 @@ private theorem palatiniMonoDecomposition_operatorFieldApplication_eq_pairTrace_
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [tensor0S_zero_rank_eq_smul_unitTensor (I := I) (M := M) x t]
+  rw [CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t]
   simp only [map_smul, Tensor0SSpace.toModel_smul, smul_apply,
     smul_eq_mul]
   congr 1

@@ -371,7 +371,7 @@ theorem selfLow_jet
         ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x) =
         s ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 (2 + 1) x
           ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x) := by
-      rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g 0 2 1 s T,
         SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
         DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + 1) x s _]
@@ -633,7 +633,7 @@ theorem lieBackgroundJet
   have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
       ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
     intro k
-    rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+    rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g 0 2 k s T, norm_smul,
       Real.norm_eq_abs, mul_pow, sq_abs]
     have hsq : s ^ 2 ≤ 1 := by nlinarith
@@ -810,7 +810,7 @@ theorem insBackgroundJet
   have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
       ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
     intro k
-    rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+    rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g 0 2 k s T,
       norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     have hsq : s ^ 2 ≤ 1 := by nlinarith
@@ -995,7 +995,7 @@ theorem selfLowJetQBackground
   have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
       ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
     intro k
-    rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+    rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g 0 2 k s T, norm_smul,
       Real.norm_eq_abs, mul_pow, sq_abs]
     have hsq : s ^ 2 ≤ 1 := by nlinarith only [hs0, hs1]

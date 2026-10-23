@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 
 set_option autoImplicit false
 

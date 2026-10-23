@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.IndexTrace
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
 
 set_option autoImplicit false
 
@@ -130,13 +131,13 @@ private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv
     exact Submodule.mem_top
   refine ch.toLWindowChain.trace_inv_gram_mul_boundaryForm_le_sum_historyLIndex ch.jacobiField Y
     isHistoryLJacobi_jacobiField (fun l k hk s _ => differentiableAt_chartRepAt_of_contMDiff_two
-      (I := ThreeModel) ((ch.contMDiff_scaled hP l hk v).of_le (natCast_le_infty 2)) s)
+      (I := ThreeModel) ((ch.contMDiff_scaled hP l hk v).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) s)
     (fun l => isGlued_scaled hP l v) ?_ ?_ (fun i => ch.jacobiField_zero hn i) (fun l => ?_) hspan
     (fun l l' => by rw [hYv, hYv]; exact hON l l')
   · intro X hX X' hX' k hk
     exact intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff (ch.W k).S (ch.W k).solution
-      T _ _ (ch.γ k) _ _ ((hsm X hX k hk).of_le (natCast_le_infty 2))
-      ((hsm X' hX' k hk).of_le (natCast_le_infty 2)) fun s hs => by
+      T _ _ (ch.γ k) _ _ ((hsm X hX k hk).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2))
+      ((hsm X' hX' k hk).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) fun s hs => by
         obtain ⟨a, b, ha, hb, hreg⟩ := ch.regular_of_mem_piece hk
         rw [uIcc_of_le (ch.lt k hk).le] at hs
         exact hreg s ⟨ha.trans_le hs.1, hs.2.trans_lt hb⟩
@@ -145,7 +146,7 @@ private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv
       rintro _ (⟨i, rfl⟩ | ⟨l, rfl⟩)
       · exact ch.isGlued_jacobiField i
       · exact isGlued_scaled hP l v
-    exact hnn X (fun k hk => (contMDiff_of_mem_span hsm hX k hk).of_le (natCast_le_infty 8))
+    exact hnn X (fun k hk => (contMDiff_of_mem_span hsm hX k hk).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 8))
       (ch.toLWindowChain.isGlued_of_mem_span hG hX) hX0 hXv
   · change (0 / v) • P l 0 0 = 0
     rw [zero_div, zero_smul]

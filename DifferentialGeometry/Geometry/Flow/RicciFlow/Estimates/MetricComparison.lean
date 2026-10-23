@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
 import DifferentialGeometry.Geometry.Metric.Family.Comparison
+import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -111,26 +112,6 @@ theorem metric_inner_antitoneOn_of_ricci_nonnegative
     have hnonneg := hRic t (interior_subset ht) x v
     nlinarith
 
-theorem exp_bounds_log
-    {fa fb R : Real} (hfa : 0 < fa) (hfb : 0 < fb)
-    (hlog : |Real.log fb - Real.log fa| ≤ R) :
-    Real.exp (-R) * fa ≤ fb ∧ fb ≤ Real.exp R * fa := by
-  have hlo : -R ≤ Real.log fb - Real.log fa := (abs_le.mp hlog).1
-  have hhi : Real.log fb - Real.log fa ≤ R := (abs_le.mp hlog).2
-  constructor
-  · have hratio : Real.exp (-R) ≤ fb / fa := by
-      apply (Real.le_log_iff_exp_le (div_pos hfb hfa)).mp
-      simpa [Real.log_div hfb.ne' hfa.ne'] using hlo
-    calc
-      Real.exp (-R) * fa ≤ (fb / fa) * fa :=
-        mul_le_mul_of_nonneg_right hratio hfa.le
-      _ = fb := by field_simp
-  · have hratio : fb / fa ≤ Real.exp R := by
-      apply (Real.log_le_iff_le_exp (div_pos hfb hfa)).mp
-      simpa [Real.log_div hfb.ne' hfa.ne'] using hhi
-    calc
-      fb = (fb / fa) * fa := by field_simp
-      _ ≤ Real.exp R * fa := mul_le_mul_of_nonneg_right hratio hfa.le
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [IsManifold I 1 M]
   [SigmaCompactSpace M] in
@@ -239,7 +220,7 @@ theorem metricEquiv_Icc_on
     rw [Real.norm_eq_abs, Real.norm_eq_abs,
       abs_of_nonneg (sub_nonneg.mpr hs.1)] at hmvt
     exact hmvt
-  exact exp_bounds_log (hpos a) (hpos s) hlog
+  exact CheegerGromovCompactness.exp_bounds_of_abs_log_sub_le (hpos a) (hpos s) hlog
 
 omit [NeZero (Module.finrank ℝ E)]
   [CompleteSpace E]

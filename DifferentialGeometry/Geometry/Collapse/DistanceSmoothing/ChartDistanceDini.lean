@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 
 set_option autoImplicit false
 
@@ -50,27 +51,6 @@ theorem infDist_upper_support_of_isClosed (g : SmoothRiemannianMetric I M)
     rw [this]
     exact hy₀
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] in
-theorem continuous_tangentBundle_smul
-    {P : Type*} [TopologicalSpace P] {b : P → M}
-    {v : (x : P) → TangentSpace I (b x)} {f : P → ℝ}
-    (hv : Continuous (fun x => (⟨b x, v x⟩ : TangentBundle I M)))
-    (hf : Continuous f) :
-    Continuous (fun x => (⟨b x, f x • v x⟩ : TangentBundle I M)) := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  have hvc := (FiberBundle.continuousAt_totalSpace E _).mp (hv.continuousAt (x := x))
-  rw [FiberBundle.continuousAt_totalSpace]
-  refine ⟨hvc.1, ?_⟩
-  let e := trivializationAt E (TangentSpace I) (b x)
-  have he : ∀ᶠ y in 𝓝 x, b y ∈ e.baseSet :=
-    hvc.1.preimage_mem_nhds (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E _ _))
-  apply (hf.continuousAt.smul hvc.2).congr_of_eventuallyEq
-  filter_upwards [he] with y hy
-  exact (e.linear ℝ hy).map_smul (f y) (v y)
 
 theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Set M} (hY : IsClosed Y) (b : M) {u₀ : TangentSpace I b}
@@ -107,7 +87,7 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
       ((hbase.comp continuous_fst).prodMk continuous_snd).continuousOn ?_
     intro x hx
     exact ⟨hKsrc hx.1, mem_univ _⟩
-  have hscale := continuous_tangentBundle_smul (I := I)
+  have hscale := continuous_tangent_smul (I := I)
     (f := fun p => Metric.infDist (base p) Y) hvec ((Metric.continuous_infDist_pt Y).comp hbase)
   have hend : Continuous (fun p => expMapIntrinsic g hEnorm (base p)
       (Metric.infDist (base p) Y • vec p)) :=

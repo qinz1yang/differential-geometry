@@ -1,7 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TerminalRegion
+import DifferentialGeometry.Geometry.Metric.TerminalRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.VolumeCollapse
 

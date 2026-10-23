@@ -1,11 +1,14 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.CompactDerivativeControl
+import DifferentialGeometry.Geometry.Collapse.CompactBounds
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCurvature
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspInterior
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 import DifferentialGeometry.Geometry.Metric.WarpedProduct.FiberVolume
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.CompactDerivativeControl
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGeometry
 
 set_option autoImplicit false
 

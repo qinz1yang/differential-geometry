@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
 import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCF
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0Junctions
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 
 set_option autoImplicit false
 

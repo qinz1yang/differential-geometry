@@ -9,7 +9,7 @@ import Mathlib.Geometry.Euclidean.Inversion.Basic
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Topology.ThreeManifold.CutCapDecompositionAssembly
+import DifferentialGeometry.Topology.ThreeManifold.CutCapDecomposition
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.SliceSeeds_CX2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeInjective
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
 
 set_option autoImplicit false
 
@@ -78,7 +79,7 @@ theorem foldE₂_mem_openTarget {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ 
     change 0 ≤ (g w).im
     rw [← hwe]
     exact (σ.foldE₂_mem_target hθ h₁ h₂ hp hq hpθ hqθ hwT).2
-  have := im_pos_of_nhds (Filter.mem_of_superset himg hsub)
+  have := DifferentialGeometry.Topology.ThreeManifold.Seifert.im_pos_of_mem_nhds (Filter.mem_of_superset himg hsub)
   rwa [← hEg.self_of_nhds] at this
 
 include hθ h₁ h₂ in
@@ -126,7 +127,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
     have hcomp : ContDiffAt ℝ ∞ Ew w := hc.comp w hcw
     refine ⟨hcomp, ?_⟩
     change (fderiv ℝ (E ∘ σ.coreInv) w).det ≠ 0
-    rw [det_fderiv_comp (hc.differentiableAt (by simp)) (hcw.differentiableAt (by simp))]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.det_fderiv_comp (hc.differentiableAt (by simp)) (hcw.differentiableAt (by simp))]
     exact mul_ne_zero (hd hzv hzv2) (σ.det_fderiv_coreInv_pos hw1).ne'
   have hE : ContDiffOn ℝ ∞ Ew {w | 87 / 1000 - 1 / 500 < ‖w - 0‖ ∧ ‖w - 0‖ < 87 / 1000 + 1 / 500} :=
     fun w hw => (hgoodE w hw.1 hw.2).1.contDiffWithinAt
@@ -279,7 +280,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
       exact hFQ v hv hvh
     have hc : ContDiffAt ℝ ∞ (Q ∘ σ.coreMap) w := hQs.contDiffAt.comp w (σ.contDiffAt_coreMap hw)
     refine ⟨hw, hc.congr_of_eventuallyEq hev, ?_⟩
-    rw [hev.fderiv_eq, det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
+    rw [hev.fderiv_eq, DifferentialGeometry.Topology.ThreeManifold.Seifert.det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
       ((σ.contDiffAt_coreMap hw).differentiableAt (by simp))]
     exact mul_ne_zero (hQd _) (σ.det_fderiv_coreMap_pos hw).ne'
   refine ⟨F, hF1, ?_, ?_, ?_⟩

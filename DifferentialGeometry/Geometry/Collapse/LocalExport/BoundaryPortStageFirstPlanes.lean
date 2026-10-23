@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstTest
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
-import DifferentialGeometry.Geometry.Fibration.ActualFirstCloud
+import DifferentialGeometry.Geometry.Fibration.FirstCloud
 
 set_option autoImplicit false
 

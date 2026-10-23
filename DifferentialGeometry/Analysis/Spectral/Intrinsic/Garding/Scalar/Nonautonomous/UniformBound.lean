@@ -61,7 +61,7 @@ private theorem appRS_jet_bdd
     (Finset.sum_nonneg fun i _ => mul_nonneg (hBPhi i)
       (Finset.sum_nonneg fun l _ => hBW l)), ?_⟩
   intro j t ht x
-  refine (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+  refine (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) q j p a b (Phi t) (W t) x).trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
   refine Finset.sum_le_sum (fun i _ => ?_)
@@ -407,7 +407,7 @@ theorem lapCoeff_slab
         ccTensorBilinSymm (I := I) q (P s) y v w := by
     intro s hs y v w
     simp only [P]
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     ring
   have hsmall : ∀ s, s ∈ A →
       metricCauchySchwarzBound (I := I) q
@@ -579,7 +579,7 @@ theorem cc_lap_uniform
   have htie : ∀ y v w, h.inner y v w = q.inner y v w + k y v w := by
     intro y v w
     simp only [k, K]
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     ring
   have hsmall : metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
     simpa only [q, h, K, k] using (hm s hsm).2.1

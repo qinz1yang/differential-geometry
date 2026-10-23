@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPacketsC14Z
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Complete
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusPackets
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 
 set_option autoImplicit false
 

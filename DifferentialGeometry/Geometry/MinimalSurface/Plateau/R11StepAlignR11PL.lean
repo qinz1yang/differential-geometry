@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhdR10
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhd
 import DifferentialGeometry.Topology.PiecewiseLinear.CollisionPairsDescentR11PL
 import DifferentialGeometry.Topology.PiecewiseLinear.RelRegularNbhdCoverR11PL
 

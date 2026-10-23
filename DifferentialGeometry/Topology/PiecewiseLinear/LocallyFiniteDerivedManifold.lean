@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteDerivedNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphDualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CutExhaustion
+import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 
 open Set Topology
 

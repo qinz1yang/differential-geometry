@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExitsBC7C
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFApplications
 

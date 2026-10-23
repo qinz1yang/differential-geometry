@@ -166,11 +166,11 @@ theorem wallTwo_angle {z : ℂ} (hz : ‖z‖ < 1) :
       arg (1 - conj σ.vertexOne * σ.refl 2 z) - arg (1 - σ.vertexTwo * σ.refl 2 z) : ℝ) :
         Real.Angle) = ((2 * arg (1 - conj σ.vertexOne * σ.vertexTwo) : ℝ) : Real.Angle) := by
   have hR := HypFold.norm_refl_lt_one h 2 hz
-  have hX := ne_zero_of_re_pos (re_vertexOne_pos h hz)
-  have hY := ne_zero_of_re_pos (re_vertexTwo_pos' h hz)
-  have hX' := ne_zero_of_re_pos (re_vertexOne_pos h hR)
-  have hY' := ne_zero_of_re_pos (re_vertexTwo_pos' h hR)
-  have ha := ne_zero_of_re_pos (re_a_pos h)
+  have hX := Complex.ne_zero_of_re_pos (re_vertexOne_pos h hz)
+  have hY := Complex.ne_zero_of_re_pos (re_vertexTwo_pos' h hz)
+  have hX' := Complex.ne_zero_of_re_pos (re_vertexOne_pos h hR)
+  have hY' := Complex.ne_zero_of_re_pos (re_vertexTwo_pos' h hR)
+  have ha := Complex.ne_zero_of_re_pos (re_a_pos h)
   have hP : (arg ((1 - conj σ.vertexOne * σ.refl 2 z) * conj (1 - σ.vertexTwo * z) *
       conj (1 - conj σ.vertexOne * σ.vertexTwo)) : Real.Angle) =
         arg ((1 - conj σ.vertexOne * σ.vertexTwo) * conj (1 - conj σ.vertexOne * z) *
@@ -271,7 +271,7 @@ theorem two_arg_vertex :
     have := CompactShape.θ₁_pos σ; have := CompactShape.θ₂_pos σ; have := CompactShape.θ₃_pos σ
     rw [hS]; linarith
   have hre := re_a_pos h
-  have ha0 := ne_zero_of_re_pos hre
+  have ha0 := Complex.ne_zero_of_re_pos hre
   have hca : conj a = -exp ((S : ℂ) * I) * a := by
     rw [ha, map_sub, map_one, map_mul, Complex.conj_conj, HypFold.conj_vertexTwo, mul_comm,
       HypFold.one_sub_mul_vertex_eq h, hS]

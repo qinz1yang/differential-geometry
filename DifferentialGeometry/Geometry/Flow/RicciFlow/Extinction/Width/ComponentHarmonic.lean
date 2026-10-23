@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.OpenConnection
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.OpenConnection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
 
 noncomputable section

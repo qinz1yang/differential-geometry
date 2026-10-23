@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 noncomputable section
 
@@ -224,7 +225,7 @@ theorem cutComponentPieceGluing_iff_of_orientedDiffeomorph
       E.cutComponentPieceGluing X → E.cutComponentPieceGluing Y := by
     intro X Y hXY hf C hC
     obtain ⟨b, ⟨ρ⟩⟩ := hf C hC
-    obtain ⟨σ⟩ := finiteConnectedSum_congr
+    obtain ⟨σ⟩ := DifferentialGeometry.Topology.finiteConnectedSum_orientedDiffeomorph_of_forall₂
       (List.rel_append (List.forall₂_same.mpr fun A _ =>
         ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩)
         (forall₂_replicate_orientedDiffeomorph hXY b))

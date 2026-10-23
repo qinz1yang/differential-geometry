@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckOutwardComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckOutwardSubsequence
+import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardComparison
+import DifferentialGeometry.Geometry.Neck.SpatialNeckOutwardSubsequence
 
 set_option autoImplicit false
 

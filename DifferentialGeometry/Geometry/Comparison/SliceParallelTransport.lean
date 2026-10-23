@@ -907,12 +907,12 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
     constructor
     · intro hv i
       have hv' : mfderiv I 𝓘(ℝ, E) c z v ∈ K := by rw [hst] at hv; exact hv
-      rw [gradFun_metricDual (I := I) g (F i) z v, hmfderivF z hz i v]
+      rw [inner_gradFun (I := I) g (F i) z v, hmfderivF z hz i v]
       exact (hker _).2 hv' i
     · intro h
       have hall : ∀ i : Fin m, μ i (mfderiv I 𝓘(ℝ, E) c z v) = 0 := by
         intro i
-        rw [← hmfderivF z hz i v, ← gradFun_metricDual (I := I) g (F i) z v]
+        rw [← hmfderivF z hz i v, ← inner_gradFun (I := I) g (F i) z v]
         exact h i
       rw [hst]
       exact (hker _).1 hall
@@ -926,7 +926,7 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
       rw [inner_sum_smul (I := I) g z cf _ v] at h1
       rw [← h1]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [g.symm z v, gradFun_metricDual (I := I) g (F i) z v, hmfderivF z hz i v]
+      rw [g.symm z v, inner_gradFun (I := I) g (F i) z v, hmfderivF z hz i v]
     have hsurj : Function.Surjective (mfderiv I 𝓘(ℝ, E) c z) := by
       have hinj : Function.Injective
           ((mfderiv I 𝓘(ℝ, E) c z).toLinearMap : TangentSpace I z →ₗ[ℝ] E) := by

@@ -2,6 +2,7 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Euclide
 import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
 
 noncomputable section
 
@@ -77,11 +78,6 @@ theorem
         x h,
     fun h => noncompactPoincareDualityTwoOne_of_subsingleton⟩
 
-theorem subsingleton_integralSingularHomology_two_sphereThree_of_noncompactPoincareDuality :
-    Subsingleton (integralSingularHomology 2 SphereThree) :=
-  subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured
-    (Classical.choice (inferInstance : Nonempty SphereThree))
-    (noncompactPoincareDualityTwoOne_sphereThree_compl_singleton _)
 
 theorem not_subsingleton_integralSingularHomology_two_sphereTwoTimesCircleModelCopy :
     ¬ Subsingleton (integralSingularHomology 2 sphereTwoTimesCircleModelCopy.Q) := by

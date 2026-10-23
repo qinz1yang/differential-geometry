@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 
 set_option autoImplicit false
 
@@ -208,7 +209,7 @@ theorem swap_vertexTwo_im : (σ.swap hθ).vertexTwo.im = σ.vertexOne.im := rfl
 
 theorem swap_discAngle (z : ℂ) :
     discAngle ((σ.swap hθ).discOne (σ.swapPt z)) = -discAngle (σ.discTwo z) := by
-  rw [σ.swap_discOne hθ, discAngle_conj]
+  rw [σ.swap_discOne hθ, DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
 
 theorem wallTwo_mul_normSq (z : ℂ) :
     σ.wallTwo z * normSq (z - conj σ.vertexOne) = Real.sin σ.θ₁ * σ.wallSide 2 z := by

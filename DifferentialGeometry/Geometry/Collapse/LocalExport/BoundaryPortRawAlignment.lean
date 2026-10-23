@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
-import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
+import DifferentialGeometry.Geometry.Fibration.RawAlignment
 
 set_option autoImplicit false
 

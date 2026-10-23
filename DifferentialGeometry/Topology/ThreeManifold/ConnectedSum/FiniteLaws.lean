@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
 
 set_option autoImplicit false
 noncomputable section
@@ -210,18 +211,6 @@ theorem finiteConnectedSum_opposite_of_binaryConnectedSumLaws (h : binaryConnect
     (connectedSumLaws_of_binaryConnectedSumLaws h) hopp
     standardThreeSphereLift_orientationReversing_diffeomorph L
 
-theorem finiteConnectedSum_congr_of_relativeConnectedSumTransport
-    (h : connectedSumTransport.{u, v, u, v})
-    {L : List (ConnectedClosedOrientedManifold.{u} 3)}
-    {K : List (ConnectedClosedOrientedManifold.{v} 3)}
-    (hf : List.Forall₂ (fun (M : ConnectedClosedOrientedManifold.{u} 3)
-      (N : ConnectedClosedOrientedManifold.{v} 3) =>
-        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          M.toClosedOrientedManifold N.toClosedOrientedManifold)) L K) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum L).toClosedOrientedManifold
-      (finiteConnectedSum K).toClosedOrientedManifold) :=
-  finiteConnectedSum_congr_of_connectedSumTransport h hf
 
 theorem finiteConnectedSum_laws_of_unit_assoc_comm_transport (hunit : sphereUnitLaws.{u})
     (hcomm : connectedSumCommutative.{u}) (hassoc : connectedSumAssociative.{u})

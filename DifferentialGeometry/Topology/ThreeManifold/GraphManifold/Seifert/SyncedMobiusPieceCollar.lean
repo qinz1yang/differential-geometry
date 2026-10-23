@@ -1,5 +1,6 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceMap
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 
 set_option autoImplicit false
 
@@ -178,7 +179,6 @@ theorem externalCollar_tc {x : mobiusBundleSet.{u}} (hx : x ∈ D.collarTarget L
   unfold tc
   rw [h1, ht]
 
-theorem halfSpaceOneLift_coord (t : ℝ) : (Manifold.halfSpaceOneLift t).1 0 = max t 0 := rfl
 
 theorem halfSpace_ext {a b : EuclideanHalfSpace 1} (h : a.1 0 = b.1 0) : a = b := by
   apply Subtype.ext

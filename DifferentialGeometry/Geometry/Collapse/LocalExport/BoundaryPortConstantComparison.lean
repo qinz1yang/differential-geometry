@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualConstantComparison
+import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 
 set_option autoImplicit false
 

@@ -1109,7 +1109,7 @@ theorem operator_field_composition_h2_h2_to_h2_bound
       (hgridInt'.const_mul (diagonalGridGrowthFactor (E := E) i))
       (fun x => by
         simpa only [grid] using
-          (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+          (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
             (I := I) (M := M) g i p r c Φ W x))
     calc
       _ ≤ ∫ x, diagonalGridGrowthFactor (E := E) i * grid x

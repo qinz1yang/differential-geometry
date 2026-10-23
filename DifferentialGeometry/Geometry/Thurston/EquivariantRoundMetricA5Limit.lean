@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.PoissonStability
 import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceShrinker
+import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
 import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback

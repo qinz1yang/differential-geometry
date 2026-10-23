@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyMinimum
+import DifferentialGeometry.Analysis.Integration.MulLogMinimum
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphEdgeGroup
+import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
 
 set_option autoImplicit false
 

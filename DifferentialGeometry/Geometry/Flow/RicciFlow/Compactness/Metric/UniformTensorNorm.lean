@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormChartConvergence
+import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm
 
 set_option autoImplicit false
 noncomputable section

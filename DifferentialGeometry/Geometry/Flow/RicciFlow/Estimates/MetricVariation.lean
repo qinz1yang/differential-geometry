@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Defs
+import DifferentialGeometry.Geometry.Metric.Family.Defs
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

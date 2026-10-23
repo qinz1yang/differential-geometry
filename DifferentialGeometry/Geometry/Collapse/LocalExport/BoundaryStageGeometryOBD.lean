@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjsOBD
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRestrictOCL
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRestrictOCL
 
 set_option autoImplicit false
 

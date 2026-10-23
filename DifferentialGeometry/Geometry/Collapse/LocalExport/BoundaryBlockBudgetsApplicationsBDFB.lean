@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockBudgetsBDFB
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgetsApplications
+import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
 
 set_option autoImplicit false
 

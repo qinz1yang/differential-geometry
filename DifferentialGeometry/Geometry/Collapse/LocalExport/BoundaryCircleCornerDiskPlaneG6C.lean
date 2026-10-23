@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
 import DifferentialGeometry.Topology.Ehresmann.SlicePlaneG6C
 

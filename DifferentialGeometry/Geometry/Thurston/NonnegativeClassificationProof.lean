@@ -30,17 +30,6 @@ local notation "CI" => SpatialNeckCylinderModel
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "MM3" => DifferentialGeometry.Topology.Morse.MorseModel 3
 
-theorem exists_isometryInvariant_roundMetric {N : Type*} [TopologicalSpace N]
-    [ChartedSpace MM2 N] [IsManifold 𝓘(ℝ, MM2) ∞ N] [T2Space N] [CompactSpace N]
-    [ConnectedSpace N] [SimplyConnectedSpace N]
-    (h : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) (hscal : ∀ y, 0 < metricScalarAt h y) :
-    ∃ h₁ : SmoothRiemannianMetric 𝓘(ℝ, MM2) N,
-      (∀ (y : N) (X Y : TangentSpace 𝓘(ℝ, MM2) y),
-        metricRm04StandardAt h₁ y X Y Y X =
-          1 * (h₁.inner y X X * h₁.inner y Y Y - h₁.inner y X Y * h₁.inner y X Y)) ∧
-      ∀ φ : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓘(ℝ, MM2)⟯ N,
-        Diffeomorph.pullbackMetric h φ = h → Diffeomorph.pullbackMetric h₁ φ = h₁ :=
-  exists_isometryInvariant_roundMetric_proved h hscal
 
 theorem metricFiberCompatible_proj_of_deck_invariant {E H : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -180,7 +169,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : NeZero (Module.finrank ℝ MM2) := ⟨by rw [hdim2]; norm_num⟩
   let : CompactSpace N := Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h
     hcompl (by rw [hdim2]) (by linarith only [hscal x₁]) hRic
-  obtain ⟨h₁, hsec₁, hinv₁⟩ := exists_isometryInvariant_roundMetric h hposN
+  obtain ⟨h₁, hsec₁, hinv₁⟩ := DifferentialGeometry.Geometry.exists_isometryInvariant_roundMetric_proved h hposN
   obtain ⟨Φ, hΦ⟩ := exists_isometry_round_sphere_of_constant_positive_sectional_curvature
     (I := 𝓘(ℝ, MM2)) (M := N) (n := 2) (by norm_num) hdim2 h₁ 1 one_pos hsec₁
   let Φ' : N ≃ₘ⟮𝓘(ℝ, MM2), 𝓡 2⟯ SpatialNeckSphere := Φ
@@ -380,7 +369,7 @@ theorem closed_nonnegative_sectional_classification_proved
     ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   have := ModelWithCorners.Boundaryless.of_boundary_eq_empty hboundary
-  exact exists_geometricStructure_of_boundaryless g hsec
+  exact DifferentialGeometry.Geometry.exists_geometricStructure_of_boundaryless g hsec
 
 theorem closedNonnegativeClassification : DifferentialGeometry.Topology.ThreeManifold.ClosedNonnegativeClassification.{u} :=
   fun W _ g hboundary hsec => closed_nonnegative_sectional_classification_proved W g hboundary hsec
@@ -389,7 +378,7 @@ theorem geometrizes_of_sectional_nonneg_proved
     (P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
     DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
-  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification closedNonnegativeClassification
+  DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification DifferentialGeometry.Geometry.closedNonnegativeClassification
     DifferentialGeometry.Topology.ThreeManifold.flatStructurePrime
     (sphericalProductStandardConnectedSum_of_universalCover_only sphericalProductUniversalCover)
     P g hsec

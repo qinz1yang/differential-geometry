@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataFill
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidLocal
 
 set_option autoImplicit false
 
@@ -16,11 +18,11 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
-  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
-  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
-  sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
-  seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
-  abs_sgnR_mul_of_pos sgnR_false sgnR_true)
+ discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
+ sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
+ sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
+ seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
+ abs_sgnR_mul_of_pos sgnR_false sgnR_true)
 
 section
 
@@ -63,8 +65,6 @@ theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
 
 def fakeMap (q : ℂ × Circle) : N.Carrier := S.Φ ((2 : ℝ) • S.G.symm (torusPD q))
 
-theorem norm_two_smul (x : E3) : ‖(2 : ℝ) • x‖ = 2 * ‖x‖ := by
-  rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
 
 theorem isLocalDiffeomorphAt_fakeMap {q : ℂ × Circle} (h4 : ‖q.1‖ < 4)
     (h5 : ‖(2 : ℝ) • S.G.symm (torusPD q)‖ < 5 / 2) :
@@ -101,7 +101,7 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
       (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>
         S.solMap_eq_fakeMap_of_mem hq'.1 hq'.2
-    · rw [norm_two_smul]
+    · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation.SideCap.norm_two_smul]
       linarith [(S.V_shell hV).2]
   · rcases lt_trichotomy (sgnR t * σ.sideLevel h t q) 2 with hlt | heq | hgt
     · refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap

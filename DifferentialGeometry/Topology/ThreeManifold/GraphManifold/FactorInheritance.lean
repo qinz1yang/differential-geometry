@@ -41,7 +41,7 @@ theorem graphPrimeStructure_of_factorInheritance
       obtain ⟨⟨GA⟩, ⟨GB⟩⟩ := hF N A B G ⟨e⟩ hA hB
       obtain ⟨LA, hLA, ⟨eA⟩⟩ := ih _ hlA A rfl GA
       obtain ⟨LB, hLB, ⟨eB⟩⟩ := ih _ hlB B rfl GB
-      obtain ⟨f⟩ := finiteConnectedSum_append LA LB
+      obtain ⟨f⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph LA LB
       obtain ⟨g⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph eA eB
       exact ⟨LA ++ LB, fun Q hQ => (List.mem_append.mp hQ).elim (hLA Q) (hLB Q),
         ⟨(f.trans g).trans e⟩⟩

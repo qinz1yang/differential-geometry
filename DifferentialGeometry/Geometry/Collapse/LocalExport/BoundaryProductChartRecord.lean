@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartKernel
 
 set_option autoImplicit false

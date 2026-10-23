@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ConcatenationHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
 
 set_option autoImplicit false
 noncomputable section
@@ -577,7 +577,7 @@ def AffineEventPrefix.translateBackwardNeck
       (congrArg (fun l : Fin J.eventCount => J.stage l.castSucc) heqn).symm.trans
         (A.stage_eq next₀.castSucc)
     have hev : HEq (J.coreEvent j) (translate_retained_event (K.coreEvent j₀) c) :=
-      (heq_apply_of_eq J.coreEvent heqj).symm.trans (A.event_heq j₀)
+      (congr_arg_heq J.coreEvent heqj).symm.trans (A.event_heq j₀)
     have hstart : J.time j.castSucc = K.time j₀.castSucc + c :=
       (congrArg (fun l : Fin J.eventCount => J.time l.castSucc) heqj).symm.trans
         (A.time_eq j₀.castSucc)
@@ -632,7 +632,7 @@ def AffineEventPrefix.translateBackwardNeck
         (A.time_eq j₀.castSucc)
     have hend : J.time j.succ = K.time j₀.succ + c := old_time j hj ha
     have hev : HEq (J.coreEvent j) (translate_retained_event (K.coreEvent j₀) c) :=
-      (heq_apply_of_eq J.coreEvent hindex).symm.trans (A.event_heq j₀)
+      (congr_arg_heq J.coreEvent hindex).symm.trans (A.event_heq j₀)
     have hlo₀ : K.time j₀.castSucc ≤ K.time i.succ + r ^ 2 * v := by
       change J.time j.castSucc ≤ J.time (A.eventIndex i).succ + r ^ 2 * v at hlo
       rw [hstart, htime] at hlo
@@ -943,7 +943,7 @@ open private CutoffFields CutoffFields.mk CutoffFields.ofRecord CutoffFields.toR
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
 
 open private transport_nominalRadius_heq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPortC11P
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
 
 private structure TerminalCutoffFields
     {P Q D₀ N₀ : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D₀ N₀)

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAxialNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricJetScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckMetric
+import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
+import DifferentialGeometry.Geometry.Neck.SpatialNeckMetric
 
 set_option autoImplicit false
 

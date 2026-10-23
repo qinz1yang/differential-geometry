@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Cycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyRoundedRegionAssemblyTorusApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Cycle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusApplications
 
 set_option autoImplicit false
 

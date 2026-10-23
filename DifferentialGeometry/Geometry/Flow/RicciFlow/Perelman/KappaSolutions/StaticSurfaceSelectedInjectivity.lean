@@ -1,11 +1,11 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CGTInjectivityRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RescaledPointedSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialPointSelection
+import DifferentialGeometry.Geometry.Comparison.Volume.CGTInjectivityRadius
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
+import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRmAlgebra
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 
 set_option autoImplicit false
 noncomputable section

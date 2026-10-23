@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageEdgeTest
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTest
-import DifferentialGeometry.Geometry.Fibration.ActualStageSlimTestApplications
+import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
+import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
 
 set_option autoImplicit false
 

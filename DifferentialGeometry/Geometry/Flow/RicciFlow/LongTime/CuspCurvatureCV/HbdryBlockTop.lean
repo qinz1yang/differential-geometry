@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.BoundaryFluxTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
 
 set_option autoImplicit false
 noncomputable section

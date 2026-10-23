@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationRowsBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfExitsLND
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageRows74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRows74
 
 set_option autoImplicit false
 

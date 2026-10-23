@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHprimLabelsOBDe
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHorizontalOBDe
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalOBDe
 
 set_option autoImplicit false
 

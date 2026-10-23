@@ -63,7 +63,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.Curvat
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderDivergenceForm
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.JetDifference
+import DifferentialGeometry.Geometry.Curvature.Bounds.JetDifference
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution

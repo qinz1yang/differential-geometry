@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexConsFIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCons
 
 set_option autoImplicit false
 noncomputable section

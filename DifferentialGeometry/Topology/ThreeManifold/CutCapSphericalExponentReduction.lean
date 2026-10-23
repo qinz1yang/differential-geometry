@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 set_option autoImplicit false
 
@@ -11,14 +13,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-theorem finiteConnectedSum_append_standardThreeSphereLift
-    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum (L ++ [standardThreeSphereLift.{u}])).toClosedOrientedManifold
-      (finiteConnectedSum L).toClosedOrientedManifold) := by
-  obtain ⟨e⟩ := finiteConnectedSum_append L [standardThreeSphereLift.{u}]
-  obtain ⟨u⟩ := connectedSum_sphere_right (finiteConnectedSum L)
-  exact ⟨e.trans u⟩
 
 theorem finiteConnectedSum_additiveInvariant
     (ι : ConnectedClosedOrientedManifold.{u} 3 → ℕ)
@@ -87,7 +81,7 @@ theorem not_sphericalSummandExponentUnique_standardThreeSphereLift
       (finiteConnectedSum (E.canonicalEnumeration C)).toClosedOrientedManifold)) :
     ¬ E.sphericalSummandExponentUnique standardThreeSphereLift.{u} := by
   intro huniq
-  obtain ⟨σ⟩ := finiteConnectedSum_append_standardThreeSphereLift (E.canonicalEnumeration C)
+  obtain ⟨σ⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph (E.canonicalEnumeration C)
   have hb0 : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (M.component C).toClosedOrientedManifold
       (finiteConnectedSum (E.canonicalEnumeration C ++

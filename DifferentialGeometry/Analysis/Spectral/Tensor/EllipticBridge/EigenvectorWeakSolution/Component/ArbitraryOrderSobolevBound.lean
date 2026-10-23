@@ -277,7 +277,7 @@ private lemma sharpDiff_eigen_inv_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
-  le_trans zero_le_one (sharpDiff_eigen_inv_one_le
+  le_trans zero_le_one (eigen_inv_one_le
     (I := I) (M := M) g r s i)
 
 omit [CompleteSpace E] in
@@ -286,7 +286,7 @@ private lemma sharpDiff_eigen_inv_pow_le_inv_pow_succ
     (i : TensorEigenIdx (I := I) (M := M) g r s) (e : ℕ) :
     (i.fst.val)⁻¹ ^ e ≤ (i.fst.val)⁻¹ ^ (e + 1) := by
   have h1 : (1 : ℝ) ≤ (i.fst.val)⁻¹ :=
-    sharpDiff_eigen_inv_one_le (I := I) (M := M) g r s i
+    eigen_inv_one_le (I := I) (M := M) g r s i
   exact pow_le_pow_right₀ h1 (by omega)
 
 omit [CompleteSpace E] in
@@ -422,7 +422,7 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
           Finset.single_le_sum (f := fun P' => C_cut_per P' K')
             (fun P' _ => h_per_nn P') (Finset.mem_univ P)
         have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
-          le_trans zero_le_one (sharpDiff_eigen_inv_one_le
+          le_trans zero_le_one (eigen_inv_one_le
             (I := I) (M := M) g r s i)
         have h_dom_pow : C_cut_per P K' * (i.fst.val)⁻¹ ^ (m + 1) ≤
             C_cut K' * (i.fst.val)⁻¹ ^ (m + 1) :=

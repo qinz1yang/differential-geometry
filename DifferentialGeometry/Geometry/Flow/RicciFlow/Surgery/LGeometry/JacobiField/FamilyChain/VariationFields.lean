@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedFi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.SectionOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
 
 set_option autoImplicit false
 
@@ -64,9 +65,6 @@ theorem exists_bump_eq_one {K : Set ℝ} (hK : IsOpen K) {a b : ℝ} (hab : a �
     change (b - a) / 2 + 2 * ε / 3 ≤ |r - m|
     linarith
 
-theorem natCast_le_infty (m : ℕ) : (m : WithTop ℕ∞) ≤ ∞ := by
-  change (↑(m : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-  exact WithTop.coe_le_coe.mpr le_top
 
 private theorem totalSpace_mk_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     {x y : X} (h : x = y) (v : ThreeSpace) :
@@ -280,7 +278,7 @@ private theorem mfderiv_covDerivAlong_jacobiField {k : ℕ} (hk : k < ch.n)
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (ch.γ k) r :=
     (ch.contMDiff k).mdifferentiableAt (by simp)
   have hV := differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-    ((ch.contMDiff_jacobiField i hk).of_le (natCast_le_infty 2)) r
+    ((ch.contMDiff_jacobiField i hk).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) r
   rw [mfderiv_covDerivAlong_of_isLocalDiffeomorph _ _ ((ch.W k).localDiffeomorph j) hmet (ch.γ k)
     (ch.jacobiField i k) hγ hV]
   have hU : ∀ᶠ s in 𝓝 r, s ∈ ch.K k ∧ 0 < s ∧ s ∈ Ioo (H.regularizedStageStart T (ch.W k).a j.val)

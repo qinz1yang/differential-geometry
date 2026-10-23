@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermAlgebra
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.CovariantDerivative
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_zero)
@@ -152,7 +153,7 @@ private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric
             (mul_nonneg (sq_nonneg fr) (hCD_nn l))
   have hB : c j ≤ (G * (cfix 0 * T)) * W := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ j 3 3 1 A S x) ?_
     change G * (∑ i' ∈ Finset.range (j + 1), a i' * ∑ l ∈ Finset.range (j + 1 - i'), d l) ≤ _
     rw [hsum]
@@ -255,33 +256,6 @@ private lemma palatiniConnectionDifferenceSection_eq_cometricRaise (g₀ g₁ : 
     Matrix.cons_val_two, Matrix.tail_cons, ContinuousLinearEquiv.symm_apply_apply]
   rw [g₀.symm x u (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma connection_difference_lowering_preserves_covariant_jet_norm_sq
-    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-  calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x)
-      = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-          ((iteratedCovGrad (I := I) g₀ 0 3 n
-            (domDomCongrSection (I := I) g₀ (finRotate 3)
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x) :=
-        (riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-          (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) n x).symm
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 n
-            (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-              (domDomCongrSection (I := I) g₀ (finRotate 3)
-                (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)))).toSection x) :=
-        (riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ (finRotate 3)
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) n x).symm
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-        rw [palatiniConnectionDifferenceSection_eq_cometricRaise]
 
 omit [SigmaCompactSpace M] in
 private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
@@ -327,7 +301,7 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
           (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) :=
     riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (1 : Fin 3) 2) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) j x
-  rw [h1, h2, connection_difference_lowering_preserves_covariant_jet_norm_sq (I := I) (M := M) g₀ g₁ j x]
+  rw [h1, h2, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ j x]
   refine le_trans (hCA g₁ P htie hδ_le hδ0 hbound j x) ?_
   rw [show Combinatorics.antidiagonalTupleGridWindow b (j + 2) =
       ∑ k ∈ Finset.range (j + 2), Combinatorics.antidiagonalTupleGrid b k from rfl]
@@ -366,7 +340,7 @@ private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M
     Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (l + 1)
   rw [palatiniOmega]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 0 3 1
     (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
     (palatiniXiFix (I := I) (M := M) g₀ g_bg) x) ?_
@@ -480,7 +454,7 @@ private theorem palatiniAlphaB_gridWindow (g₀ g_bg : SmoothRiemannianMetric I 
     Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
   rw [palatiniAlphaB]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 0 1 2
     (palatiniCA (I := I) (M := M) g₀ g₁)
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x) ?_

@@ -615,7 +615,7 @@ theorem ricciCovariantTermBaseFields_lichnerowicz_uniform_riemannianFiberNormSq_
         (1 / 2 : ℝ) ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
           ((traceHessianCoeff (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toSection x) :=
-      riemannianFiberNormSq_smul_value_operatorFieldApply (I := I) (M := M) g₀ 4 2 x (1 / 2 : ℝ) _
+      CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_smul_pt (I := I) (M := M) g₀ 4 2 x (1 / 2 : ℝ) _
     have hbound : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         (((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toSection x)

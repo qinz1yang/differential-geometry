@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularCollarExtensionSupport
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 
 open Set Topology
 

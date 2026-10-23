@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossVolumeNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenRestrictionVolume
+import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponentBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovedRegionBufferBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPiecesBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
 
 set_option autoImplicit false
 

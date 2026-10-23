@@ -13,9 +13,9 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
 import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseProfile
+import DifferentialGeometry.Geometry.Metric.CollapseProfile
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Polar
+import DifferentialGeometry.Geometry.Metric.Polar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
 import DifferentialGeometry.Geometry.Metric.Conformal.Basic

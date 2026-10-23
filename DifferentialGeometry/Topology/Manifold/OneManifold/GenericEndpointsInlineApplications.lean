@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
+import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverGenericBCFApplications
+import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCF
 
 set_option autoImplicit false
 
@@ -9,14 +11,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_halfChart_of_cover_old_of_inline_SCL {H : Type*} [NormedAddCommGroup H]
-    [NormedSpace ℝ H] {ι : Type*} {Bs : Set H} (At : GraphAtlas1_BCF ι Bs) {n : ℕ}
-    {c : Fin n → ι} {a b : Fin n → ℝ}
-    (hab : ∀ r, a r < b r ∧ Icc (a r) (b r) ⊆ At.dom (c r))
-    (hgen : At.GenericEndpoints_BCF c a b) {y : H}
-    (hy : y ∈ ⋃ r, At.param (c r) '' Icc (a r) (b r)) :
-    ∃ d : HalfChart_BCF Bs (⋃ r, At.param (c r) '' Icc (a r) (b r)), y ∈ d.O :=
-  At.exists_halfChart_of_cover_inline_SCL hab hgen.1 hgen.2 hy
 
 theorem lineGraphAtlas_cover_generic_inline_SCL :
     ∃ (n : ℕ) (c : Fin n → Unit) (a b : Fin n → ℝ), 0 < n ∧ (∀ r, a r < b r) ∧
@@ -42,14 +36,6 @@ theorem lineGraphAtlas_cover_generic_inline_SCL :
   obtain ⟨y, hy, -⟩ := hK (left_mem_Icc.mpr zero_le_one)
   simpa using interior_subset hy
 
-theorem lineGraphAtlas_cover_generic_of_inline_SCL :
-    ∃ (n : ℕ) (c : Fin n → Unit) (a b : Fin n → ℝ), 0 < n ∧
-      lineGraphAtlas_BCF.GenericEndpoints_BCF c a b ∧
-      (∀ r, a r ∉ ({0, 1} : Set ℝ) ∧ b r ∉ ({0, 1} : Set ℝ)) ∧
-      Icc (0 : ℝ) 1 ⊆ Subtype.val '' interior (Subtype.val ⁻¹'
-        (⋃ r, lineGraphAtlas_BCF.param (c r) '' Icc (a r) (b r)) : Set (univ : Set ℝ)) := by
-  obtain ⟨n, c, a, b, hn, -, hdist, hdisj, h1, h2⟩ := lineGraphAtlas_cover_generic_inline_SCL
-  exact ⟨n, c, a, b, hn, ⟨hdist, hdisj⟩, h1, h2⟩
 
 theorem lineGraphAtlas_halfChart_inline_SCL :
     ∃ (n : ℕ) (c : Fin n → Unit) (a b : Fin n → ℝ), 0 < n ∧

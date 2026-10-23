@@ -166,7 +166,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroBackgroundRCommCoeff
     rw [← bgRCommCoeffField_eq_decomposition (I := I) (M := M) g₀ g₀]
   rw [hdiff]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I)
     (M := M) g₀ i 2 4 2
     (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ 2 - cometricDoubleTraceField
@@ -555,7 +555,7 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
       (CW1 w) (CW2 w) (CW3 w) (CW4 w)
       (Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) hA1 hA2 hA3 hA4
   refine le_trans (mul_le_mul_of_nonneg_left
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 2 6 2 T X x)
     (by norm_num : (0 : ℝ) ≤ 4)) ?_
   have hq_nn : ∀ w, 0 ≤ q w := fun w =>
@@ -738,7 +738,7 @@ theorem
           simp only [hCX_def]
           ring
   refine le_trans (mul_le_mul_of_nonneg_left
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 2 6 2
       (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
       (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
@@ -1075,7 +1075,7 @@ theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), CB i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * W)) := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i 2 2 2 BD
         (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) i)
@@ -1554,7 +1554,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffFiel
           simp only [hCX_def]
           ring
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I)
     (M := M) g₀ i 2 6 2 (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
@@ -1744,7 +1744,7 @@ theorem ricciOrderZeroAACommCoeffField_input_symm_jet_norm_sq_le_gridWindow
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), Cq i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * W)) := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i 2 2 2
         (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀ g₁)
         (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
@@ -1889,7 +1889,7 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernel
   rw [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp (I := I) (M := M) g₀ g₁
     (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) σ]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 6 2 (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
@@ -1933,7 +1933,7 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernel
       (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) l x]
     rw [riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 l
       (ccTensor02Symm (I := I) (M := M) g₀ P) x]
-    have hsymm := riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + l) x
+    have hsymm := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + l) x
     have hstep : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + l)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (2 + l)
           (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x) ≤ b (2 + l) := hsymm
@@ -2227,7 +2227,7 @@ theorem decompositionKernelContractionField_input_symm_jet_norm_sq_le_gridWindow
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), Ck i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * W)) := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i 2 2 2 K (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) i)
       rw [Finset.sum_mul]

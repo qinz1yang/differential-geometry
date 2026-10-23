@@ -27,8 +27,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Curvatur
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalProductScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverCurvatureNorm
+import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
+import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
@@ -51,6 +51,7 @@ import DifferentialGeometry.Topology.Morse.CriticalPoint
 import DifferentialGeometry.Topology.Morse.HalfSpaceModel
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 
 set_option autoImplicit false
 
@@ -184,7 +185,7 @@ private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 
     rw [hpt i]
     exact hi
   have he0 : (e q).fst = 0 := by rw [he]; rfl
-  obtain ⟨V, hVdir, hdt, hev⟩ := eventually_slimChart_model_embedding (two_le_reindex K hK4)
+  obtain ⟨V, hVdir, hdt, hev⟩ := eventually_slimChart_model_embedding (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK4)
     (finiteMetricReindex K hK4 G) (finiteMetricReindex_enorm K hK4 G) (fun i => g (φ i))
     (fun i => hEnorm (φ i)) (fun i => hmetric (φ i)) (by omega : 2 ≤ K) q j hexh
     (fun x L hL hLt => (hconv x L hL hLt).mono_order (by omega)) hdist hcover e hΔ hσ hσ1 hDW

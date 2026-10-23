@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

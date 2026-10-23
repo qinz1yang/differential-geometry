@@ -1,7 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.CutoffExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Variation
+import DifferentialGeometry.Geometry.Comparison.Variation.Variation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -51,7 +52,7 @@ theorem conjugating_flow_jointContMDiffOn
       funext q; simp only [hY_def, neg_one_smul]
     rw [hYeq]
     intro q hq
-    exact CutoffExtension.smul_tangentMap_cmdwa
+    exact DifferentialGeometry.Analysis.ODE.smul_tangentBundleSection_contMDiffWithinAt
       (fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x)) (fun _ => (-1 : ℝ))
       contMDiffWithinAt_const (hfield_regularity q hq)
   intro q₀ hq₀
@@ -59,7 +60,7 @@ theorem conjugating_flow_jointContMDiffOn
   obtain ⟨a, ha0, hat₀⟩ := exists_between ht₀_lo
   obtain ⟨b, ht₀b, hbT⟩ := exists_between ht₀_hi
   obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, hXt_auto⟩ :=
-    interior_field_global_cutoff_extension Y T hint_Y ha0 hbT
+    DifferentialGeometry.Analysis.ODE.interior_field_global_cutoff_extension_local Y T hint_Y ha0 hbT
   obtain ⟨T', hT', Φ, hΦ_initial, hΦ_smooth, hΦ_bare⟩ :=
     global_flow_jointContMDiffOn_on_closed_manifold Xt hXt_cont q₀.1
   set c : ℝ := max (max (a - δ) (q₀.1 - T')) 0 with hc_def

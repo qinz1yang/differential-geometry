@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAbs_S105
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSBarrierEvent_S113
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TracedBallSeeds_S95
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TubeThread_S137
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSBarrierEvent
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 
 set_option autoImplicit false
 

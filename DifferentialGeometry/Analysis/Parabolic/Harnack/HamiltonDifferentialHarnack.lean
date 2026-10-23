@@ -967,7 +967,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     have hneg : F s x₀ - (2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 -
         2 * K * Real.exp (2 * K * s) * (n / 2) - eps < 0 := by
       have hGpos' : 0 < s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s := hmpos
-      have hNge : 0 ≤ N s x₀ := metric_inner_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
+      have hNge : 0 ≤ N s x₀ := SmoothRiemannianMetric_inner_self_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
       have hc2le : c2 * s ≤ 0 := by
         dsimp [c2]
         exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (mul_nonneg (by norm_num) hK))

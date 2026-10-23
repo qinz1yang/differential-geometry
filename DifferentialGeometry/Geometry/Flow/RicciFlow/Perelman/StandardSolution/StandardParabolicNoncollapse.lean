@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Injectivity
+import DifferentialGeometry.Geometry.Metric.InjectivityRadius
 
 set_option autoImplicit false
 

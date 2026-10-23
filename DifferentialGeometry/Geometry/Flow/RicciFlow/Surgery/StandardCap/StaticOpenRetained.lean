@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMap
 
 set_option autoImplicit false
 noncomputable section
@@ -16,12 +17,6 @@ private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpac
 private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-theorem insertionCylinder_subset_original {A B : ℝ} (hAB : 2 * A < B) :
-    insertionCylinder A B ≤ openCylinder B := by
-  intro q hq
-  change -2 * A < q.2 ∧ q.2 < B at hq
-  change -B < q.2 ∧ q.2 < B
-  exact ⟨by linarith [hq.1], hq.2⟩
 
 def insertionQuotientCollarMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hB : 0 < B) :
     insertionCylinder A B → InsertionQuotient hB :=
@@ -88,7 +83,7 @@ theorem insertedQuotientMetric_openRetained {A B η : ℝ} (hA : 0 < A) (hAB : 2
     (insertedQuotientMetric hA hAB hη h).inner (insertionQuotientCollarMap hA hAB hB q)
       (mfderiv OpenIC (𝓡 3) (insertionQuotientCollarMap hA hAB hB) q v)
       (mfderiv OpenIC (𝓡 3) (insertionQuotientCollarMap hA hAB hB) q w) =
-        h.inner (Opens.inclusion (insertionCylinder_subset_original hAB) q) v w := by
+        h.inner (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q) v w := by
   have hd := insertionQuotientCollarMap_radial_mfderiv hA hAB hB q
   have hv := congrArg (fun D => D v) hd
   have hw := congrArg (fun D => D w) hd
@@ -108,9 +103,9 @@ theorem physicalInsertionMetric_openRetained (d : normalizedDatum g x₀ δ k)
       (insertionQuotientCollarMap hA hAB (inv_pos.mpr d.precision_pos) q)
       (mfderiv OpenIC (𝓡 3) (insertionQuotientCollarMap hA hAB (inv_pos.mpr d.precision_pos)) q v)
       (mfderiv OpenIC (𝓡 3) (insertionQuotientCollarMap hA hAB (inv_pos.mpr d.precision_pos)) q w) =
-        g.inner (d.controlledMap (Opens.inclusion (insertionCylinder_subset_original hAB) q))
-          (mfderiv OpenIC I d.controlledMap (Opens.inclusion (insertionCylinder_subset_original hAB) q) v)
-          (mfderiv OpenIC I d.controlledMap (Opens.inclusion (insertionCylinder_subset_original hAB) q) w) := by
+        g.inner (d.controlledMap (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q))
+          (mfderiv OpenIC I d.controlledMap (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q) v)
+          (mfderiv OpenIC I d.controlledMap (Opens.inclusion (insertionCylinder_le_openCylinder hAB) q) w) := by
   simp only [normalizedDatum.positiveSideInsertionMetric, scaleMetric_inner]
   erw [insertedQuotientMetric_openRetained hA hAB (inv_pos.mpr d.precision_pos) _ _ q hq,
     normalizedDatum.controlledMetric_inner]
@@ -122,9 +117,9 @@ theorem staticWitness_openRetained (d : normalizedDatum g x₀ δ k)
     s.data.outMetric.inner (insertionQuotientCollarMap hA s.properties.cut_fit (inv_pos.mpr d.precision_pos) q)
       (mfderiv OpenIC (𝓡 3) (insertionQuotientCollarMap hA s.properties.cut_fit (inv_pos.mpr d.precision_pos)) q v)
       (mfderiv OpenIC (𝓡 3) (insertionQuotientCollarMap hA s.properties.cut_fit (inv_pos.mpr d.precision_pos)) q w) =
-        g.inner (d.oriented.controlledMap (Opens.inclusion (insertionCylinder_subset_original s.properties.cut_fit) q))
-          (mfderiv OpenIC I d.oriented.controlledMap (Opens.inclusion (insertionCylinder_subset_original s.properties.cut_fit) q) v)
-          (mfderiv OpenIC I d.oriented.controlledMap (Opens.inclusion (insertionCylinder_subset_original s.properties.cut_fit) q) w) := by
+        g.inner (d.oriented.controlledMap (Opens.inclusion (insertionCylinder_le_openCylinder s.properties.cut_fit) q))
+          (mfderiv OpenIC I d.oriented.controlledMap (Opens.inclusion (insertionCylinder_le_openCylinder s.properties.cut_fit) q) v)
+          (mfderiv OpenIC I d.oriented.controlledMap (Opens.inclusion (insertionCylinder_le_openCylinder s.properties.cut_fit) q) w) := by
   rw [s.properties.outMetric_eq]
   exact physicalInsertionMetric_openRetained d.oriented hA s.properties.cut_fit q hq v w
 end DifferentialGeometry.RicciFlow.StandardCap

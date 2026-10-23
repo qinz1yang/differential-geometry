@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 noncomputable section
@@ -41,7 +42,7 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
   have hsrc : IsOpen halfCollarSource := by
     rw [← hl]
     exact l.open_source
-  have hq0 : q0 ∈ halfCollarSource := halfZero_mem_halfCollarSource t
+  have hq0 : q0 ∈ halfCollarSource := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hq0l : q0 ∈ l.source := by
     rw [hl]
     exact hq0
@@ -49,7 +50,7 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     refine ⟨mem_univ _, ?_⟩
     change (m t, halfZero) ∈ r.source
     rw [hr]
-    exact halfZero_mem_halfCollarSource _
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _
   have hL := l.isLocalDiffeomorphAt halfCollarModel C.model ∞ hq0l
   have hR := r'.isLocalDiffeomorphAt halfCollarModel C.model ∞ hq0r
   let L := (hL.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv

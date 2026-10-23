@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 
 set_option autoImplicit false

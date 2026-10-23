@@ -397,7 +397,7 @@ private theorem controlled_of_regular {H : ObservedHistory.{u}}
         (metricRm04At (H.stageMetric i.succ v)
           (B.point i.succ (hf.trans i.castSucc_lt_succ.le) hl)) :=
     normSq_eq_of_metric_heq (congrArg H.stage hav)
-      (heq_apply_of_eq (fun j => H.stageMetric j (v : ℝ)) hav)
+      (congr_arg_heq (fun j => H.stageMetric j (v : ℝ)) hav)
       (trace_point_heq B hav _ _ _ _)
   rw [heq] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)

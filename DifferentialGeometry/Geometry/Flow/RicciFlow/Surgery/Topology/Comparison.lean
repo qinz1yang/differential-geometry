@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
+import DifferentialGeometry.Topology.ThreeManifold.Homology
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegion
 
 noncomputable section
 
@@ -11,10 +12,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sphereTwo_connectedSpace : ConnectedSpace (Sphere 2) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
-      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
 
 theorem riemannianCurveLength_eq_zero_of_apply_eq_const
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,10 +21,6 @@ theorem riemannianCurveLength_eq_zero_of_apply_eq_const
     (h : ∀ t ∈ Icc a b, γ t = q) : riemannianCurveLength g γ a b = 0 := by
   exact DifferentialGeometry.Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const g γ h
 
-theorem rfs_exterior_branches (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
-    [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) :
-    Nonempty (ExteriorRegions C) :=
-  exists_exteriorRegions P C
 
 namespace GeometricCutoffRecord
 
@@ -143,7 +136,7 @@ theorem connectedComponents_mk_eq_of_mem_preconnected {α : Type*} [TopologicalS
 
 theorem capCollapseMap_preconnected (b : G.ChildBoundary c) :
     IsPreconnected (Set.range (G.capCollapseMap c b)) := by
-  have : PreconnectedSpace (Sphere 2) := sphereTwo_connectedSpace.toPreconnectedSpace
+  have : PreconnectedSpace (Sphere 2) := sphere_connectedSpace.toPreconnectedSpace
   have : PreconnectedSpace ↑(Ioo (-(G.static b.1).delta⁻¹) (G.static b.1).delta⁻¹) :=
     G.capCentralDomain_preconnectedSpace c b
   exact isPreconnected_range (G.capCollapseMap_continuous c b)
@@ -256,7 +249,7 @@ theorem rfs_comparison_support_of_region_data
      support_terminal := G.support_terminal_of_region c S hregion
      boundaryLabel := hlabel
      boundary_eq := hboundary
-     exterior := Classical.choice (rfs_exterior_branches (G.Parent c) S)
+     exterior := Classical.choice (exists_exteriorRegions (G.Parent c) S)
      localCollapse := G.localCollapseMap c
      localCollapse_eq := fun _ _ => rfl
      tip := G.tipPoint c

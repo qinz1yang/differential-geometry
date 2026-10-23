@@ -21,27 +21,15 @@ inductive HyperbolicOrGraph (C : CompactCarrier.{u}) (D : C.Components)
       (model_eq : isHyperbolicInteriorGeometry geometry)
   | graph (presentation : RawGraphPresentation (componentCarrier C D i))
 
-theorem exists_prime_decomposition_of_rawGraphPresentation
-    (M : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
-    ∃ D : PrimeDecomposition M,
-      ∀ i : Fin D.factors.length,
-        Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) := by
-  exact exists_prime_decomposition_of_rawGraphPresentation_unconditional M G
 
-theorem exists_geometric_decomposition_of_prime_rawGraphPresentation
-    (P : ConnectedClosedOrientedManifold.{u} 3) (hP : IsPrime P)
-    (G : RawGraphPresentation (NoCuts.carrier P)) :
-    Nonempty (GeometricDecomposition P) := by
-  exact exists_geometric_decomposition_of_prime_rawGraphPresentation_unconditional P hP G
 
 theorem geometrizes_of_rawGraphPresentation
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (G : RawGraphPresentation (NoCuts.carrier M)) : Geometrizes M := by
-  obtain ⟨D, hD⟩ := exists_prime_decomposition_of_rawGraphPresentation M G
+  obtain ⟨D, hD⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.exists_prime_decomposition_of_rawGraphPresentation_unconditional M G
   refine ⟨{ primeData := D, geometricFactors := fun i => ?_ }⟩
   exact Classical.choice
-    (exists_geometric_decomposition_of_prime_rawGraphPresentation
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.exists_geometric_decomposition_of_prime_rawGraphPresentation_unconditional
       (D.factors.get i) (D.prime _ (List.get_mem _ _)) (Classical.choice (hD i)))
 
 theorem exists_prime_geometric_decomposition_of_hyperbolicOrGraph

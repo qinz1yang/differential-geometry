@@ -145,7 +145,7 @@ theorem twoHolePhase_collar_one (n₁ n₂ : ℤ) (t : Circle) {m : ℝ}
     twoHolePhase n₁ n₂ (planarCollarFormula 3 1 ((t : ℂ), m)) = t ^ (-n₁) := by
   have he : planarCollarFormula 3 1 ((t : ℂ), m) - 3 / 2 =
       ((1 / 2 + m / 4 : ℝ) : ℂ) * ((t⁻¹ : Circle) : ℂ) := by
-    rw [planarCollarFormula_hole 1 (by decide), planarCenter_three_one]
+    rw [planarCollarFormula_hole 1 (by decide), DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.planarCenter_one]
     push_cast
     ring
   have hpos : (0 : ℝ) < 1 / 2 + m / 4 := by linarith

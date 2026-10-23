@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarPacket
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 
 set_option autoImplicit false
 

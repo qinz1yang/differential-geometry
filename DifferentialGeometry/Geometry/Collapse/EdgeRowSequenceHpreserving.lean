@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabAssemblyHpreserving
+import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
 
 set_option autoImplicit false
 

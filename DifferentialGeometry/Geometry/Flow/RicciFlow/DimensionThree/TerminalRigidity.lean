@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOper
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRankOne
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
+import DifferentialGeometry.Geometry.Curvature.AffinePullback
 import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
 
 set_option autoImplicit false

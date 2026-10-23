@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
+import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
 
 set_option autoImplicit false
 
@@ -189,9 +190,6 @@ theorem coreMap_boundarySphere_eq_cap (c : (E.splitSeamTube j b h hlin).Boundary
     coreMap_of_mem K ((E.splitSeamTube j b h hlin).boundarySphere_mem_core c p)]
   rfl
 
-theorem rank_lt_E3 : 1 < Module.rank ℝ E3 := by
-  rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
-  exact_mod_cast (by norm_num : (1 : ℕ) < 3)
 
 namespace SideCap
 
@@ -271,7 +269,7 @@ theorem exists_ball_eq_tube (z : S2) {r : ℝ} (h1 : 1 < r) (h2 : r < 5 / 2) :
     have hx1 : 1 < ‖x‖ := by linarith [hxA.1]
     exact ⟨hp1, hp2, x, hnorm x p hx1.le (by linarith [hxA.2]) hp1.le (by linarith) hxe, hxe⟩
   have hconn : IsPreconnected (univ ×ˢ Ioo (1 : ℝ) (5 / 2) : Set (S2 × ℝ)) := by
-    have hsp : IsConnected (sphere (0 : E3) 1) := isConnected_sphere rank_lt_E3 0 zero_le_one
+    have hsp : IsConnected (sphere (0 : E3) 1) := isConnected_sphere DifferentialGeometry.Geometry.HyperbolicPiece.one_lt_rank_euclideanSpace_three 0 zero_le_one
     have _ : ConnectedSpace S2 := isConnected_iff_connectedSpace.mp hsp
     exact isPreconnected_univ.prod isPreconnected_Ioo
   have hne : ((univ ×ˢ Ioo (1 : ℝ) (5 / 2)) ∩ B).Nonempty := by

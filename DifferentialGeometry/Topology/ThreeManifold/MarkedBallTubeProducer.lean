@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepAssembly
+import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStep
 
 noncomputable section
 

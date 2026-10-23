@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricc
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
@@ -1683,9 +1684,9 @@ theorem ricciSub_le_dNorm
     refine (hCR u u' h1 h2 h3 h4 i k).trans ?_
     exact mul_le_mul_of_nonneg_left hjet hCR0.le
   have hbru := ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) u x
-    (chartRiemannBasisIdentity_holds (I := I) u x) v w
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) u x) v w
   have hbru' := ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) u' x
-    (chartRiemannBasisIdentity_holds (I := I) u' x) v w
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) u' x) v w
   rw [hbru, hbru']
   have hdiff : (∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *

@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionAssembly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalClassRealizationTransport
+import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
 import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
 
 noncomputable section

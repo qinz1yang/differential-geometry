@@ -56,9 +56,6 @@ theorem projectiveThreeSpaceLensRawGraphPresentation_matching_eq :
       linearTorusDiffeomorph (lensMatrixUnit 2 1 isCoprime_one_right) := by
   rfl
 
-theorem nonempty_rawGraphPresentation_projectiveThreeSpaceLift_lens :
-    Nonempty (RawGraphPresentation (NoCuts.carrier projectiveThreeSpaceLift.{u})) := by
-  exact ⟨projectiveThreeSpaceLensRawGraphPresentation.{u}⟩
 
 theorem exists_rawGraphPresentation_of_projectiveThreeSpaceLift_diffeomorph
     {W : CompactCarrier.{u}}

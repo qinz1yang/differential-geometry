@@ -14,6 +14,6 @@ theorem closed_nonnegative_sectional_classification
     (hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :
     ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean :=
-  closed_nonnegative_sectional_classification_unconditional W g hboundary hsec
+  DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved W g hboundary hsec
 
 end DifferentialGeometry.Geometry

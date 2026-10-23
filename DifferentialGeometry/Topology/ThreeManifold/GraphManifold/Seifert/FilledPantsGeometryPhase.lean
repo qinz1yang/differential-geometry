@@ -1,5 +1,6 @@
 import Mathlib
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
+import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 
 set_option autoImplicit false
 
@@ -10,12 +11,6 @@ open scoped Manifold ContDiff Topology ComplexConjugate
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem contDiffAt_arg_slit {z : ℂ} (hz : z ∈ slitPlane) : ContDiffAt ℝ ∞ arg z := by
-  have hlog : ContDiffAt ℝ ∞ log z := (contDiffAt_log hz).restrict_scalars ℝ
-  have him : ContDiffAt ℝ ∞ (fun w : ℂ => (log w).im) z :=
-    (Complex.imCLM.contDiff.contDiffAt).comp z hlog
-  refine him.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => ?_)
-  exact (log_im w).symm
 
 def phaseArg (c : ℝ) (u : ℂ) : ℝ := arg (-I * (u - c)) + Real.pi / 2
 
@@ -44,7 +39,7 @@ theorem contDiffAt_phaseArg {c : ℝ} {u : ℂ} (hu : u ∈ phaseDomain c) :
     ContDiffAt ℝ ∞ (phaseArg c) u := by
   have h1 : ContDiffAt ℝ ∞ (fun v : ℂ => -I * (v - c)) u :=
     (contDiff_const.mul (contDiff_id.sub contDiff_const)).contDiffAt
-  exact ((contDiffAt_arg_slit hu).comp u h1).add contDiffAt_const
+  exact ((DifferentialGeometry.Geometry.contDiffAt_arg hu).comp u h1).add contDiffAt_const
 
 theorem phaseArg_conj_of_lt {c : ℝ} {u : ℂ} (h : c < u.re) :
     phaseArg c (conj u) = -phaseArg c u := by

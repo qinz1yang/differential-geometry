@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexBipyramidFIX
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFIX
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 
 set_option autoImplicit false
 noncomputable section
@@ -11,8 +12,6 @@ open scoped Topology ContDiff NNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 
-theorem norm_diskBoundary_FIX (θ : loopCircle) : ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 :=
-  Circle.norm_coe (AddCircle.toCircle θ)
 theorem flatDisk_prepared_FIX :
     IsPreparedSheetComplex_FIX (E := E3_FIX) flatDisk_FIX (⇑flatCLM_FIX) triComplex_FIX
       radialGrid_FIX 3 bipyramid_FIX (⇑flatAffine_FIX) bipyramidRealization_FIX where
@@ -45,7 +44,7 @@ theorem flatDisk_prepared_FIX :
     rw [bipyramidRealization_FIX, proj12_flat_FIX, pz_flat_FIX, zero_smul, add_zero]
   bdry_frontier := fun θ => by
     rw [realization_image_FIX]
-    exact flat_mem_frontier_FIX (norm_diskBoundary_FIX θ)
+    exact flat_mem_frontier_FIX (DifferentialGeometry.Geometry.norm_diskBoundary_R5 θ)
   int_interior := fun z hz => by
     rw [realization_image_FIX]
     exact flat_mem_interior_FIX hz

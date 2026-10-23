@@ -205,7 +205,7 @@ private lemma movingMetricDoubleTraceField_eq_trace_fullRaised (s : ℕ) :
           (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)) •
             (smoothOrthoFrame (I := I) g₁ x c x : E) := by
     intro a
-    have h1 := tangent_eq_sum_inner_smoothOrthoFrame (I := I) (M := M) g₁ x
+    have h1 := CurvatureCoefficientDifferenceJetTower.orthoFrame_center_repr (I := I) (M := M) g₁ x
       (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))
     rw [show (show E from metricComparisonEndomorphism (I := I) g₀ g₁ x
         (smoothOrthoFrame (I := I) g₀ x a x)) =
@@ -269,7 +269,7 @@ private lemma movingMetricDoubleTraceField_eq_trace_fullRaised (s : ℕ) :
             (smoothOrthoFrame (I := I) g₁ x c x))
           (fun a => (smoothOrthoFrame (I := I) g₀ x a x : E)) mm
         rw [← hsum]
-        have hrep0 := tangent_eq_sum_inner_smoothOrthoFrame (I := I) (M := M) g₀ x
+        have hrep0 := CurvatureCoefficientDifferenceJetTower.orthoFrame_center_repr (I := I) (M := M) g₀ x
           (smoothOrthoFrame (I := I) g₁ x c x)
         with_unfolding_all exact
           (congrArg (fun u : TangentSpace I x =>
@@ -581,7 +581,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricDoubleTraceField_
           ∑ u₂ ∈ Finset.range (u + 1 - u₁),
             (Module.finrank ℝ E : ℝ) ^ (s + 1) * CΛ u₂) * W := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I)
       (M := M) g₀ u (s + 2) (s + 2) s (cometricDoubleTraceField (I := I) g₀ s)
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
@@ -687,7 +687,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator
   have hb_nn : ∀ l, 0 ≤ b l :=
     fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I)
     (M := M) g₀ u 6 4 2 (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ 2)
     (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ 4) x) ?_

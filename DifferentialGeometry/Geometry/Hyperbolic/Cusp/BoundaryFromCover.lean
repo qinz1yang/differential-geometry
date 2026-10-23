@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverAssembly
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Cover
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
 
 set_option autoImplicit false

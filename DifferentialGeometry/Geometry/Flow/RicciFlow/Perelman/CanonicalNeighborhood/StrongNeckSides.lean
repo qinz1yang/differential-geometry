@@ -2,8 +2,8 @@ import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannDiameter
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckWitnessConversion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckBusemannLevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckBusemannProper
+import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannLevel
+import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannProper
 
 set_option autoImplicit false
 
@@ -66,7 +66,7 @@ open Set Bundle
 open scoped Manifold ContDiff Topology NNReal
 
 open private side_data_of_oriented
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckOrderedSides
+  from DifferentialGeometry.Geometry.Neck.SpatialNeckOrderedSides
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

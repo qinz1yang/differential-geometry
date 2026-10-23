@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SphereChordConnector
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereChordConnector
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 

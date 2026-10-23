@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Product
 import DifferentialGeometry.Geometry.Connection.Realization.Basic
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderMetric
+import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData

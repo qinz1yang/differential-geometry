@@ -12,8 +12,8 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegionMargin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Polar
+import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+import DifferentialGeometry.Geometry.Metric.Polar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Metric.CompactSourceCurves

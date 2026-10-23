@@ -68,7 +68,7 @@ theorem one_lt_blendThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) {e :
     (hc0 : canon σ 0 z ≤ -e) (hs : 0 < canon σ 0 z + canon σ 1 z) :
     1 < blendThree σ 1 e z := by
   have hd := discAngle_mem hz h0
-  have hθ := θ₃_pos σ
+  have hθ := CompactShape.θ₃_pos σ
   have h1 : -1 ≤ 2 * discAngle z / σ.θ₃ - 1 := by
     have : 0 ≤ 2 * discAngle z / σ.θ₃ := div_nonneg (by linarith [hd.1]) hθ.le
     linarith
@@ -83,7 +83,7 @@ theorem blendThree_lt_neg_one {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) 
     (hc1 : canon σ 1 z ≤ -e) (hs : 0 < canon σ 0 z + canon σ 1 z) :
     blendThree σ 1 e z < -1 := by
   have hd := discAngle_mem hz h0
-  have hθ := θ₃_pos σ
+  have hθ := CompactShape.θ₃_pos σ
   have h1 : 2 * discAngle z / σ.θ₃ - 1 ≤ 1 := by
     have : 2 * discAngle z / σ.θ₃ ≤ 2 := by
       rw [div_le_iff₀ hθ]

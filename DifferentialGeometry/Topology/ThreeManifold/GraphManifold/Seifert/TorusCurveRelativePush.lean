@@ -842,7 +842,7 @@ theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) 
   · rintro _ ⟨z, rfl⟩
     refine ⟨hαU ⟨z, rfl⟩, ?_⟩
     have hz : alphaCircle z = torusCover (rep z, 0) := by
-      rw [← alphaCircle_cexp', cexp_rep]
+      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, cexp_rep]
     rw [hz]
     exact hCα _
   · rintro p ⟨hpU, hpC⟩

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFluxST2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
 
 set_option autoImplicit false
 noncomputable section

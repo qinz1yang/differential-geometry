@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassDegreeReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalOrientationClassDegreeReduction
+import DifferentialGeometry.Topology.Homology.FundamentalClassDegreeReduction
+import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
 
 noncomputable section
 

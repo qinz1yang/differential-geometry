@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 
 set_option autoImplicit false
 
@@ -118,7 +119,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz1 hm0
   have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ)) hS hρ hΘd
-    (hasDerivAt_hcirc hv1 hz1) (hcirc_zero hv1 hz1) hργ hΘγ hρN (hasDerivAt_comp_ray' hΘd)
+    (hasDerivAt_hcirc hv1 hz1) (hcirc_zero hv1 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz1 hm0)
@@ -131,7 +132,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
     have : 0 < 1 - tauOne σ ^ 2 := by nlinarith
     unfold compactProfileSlope
     positivity
-  exact det_pos_of_polar' hN key (by positivity)
+  exact EuclidShape.det_pos_of_polar hN key (by positivity)
 
 theorem bridgeOne_polar {z : ℂ} (hz : z ∈ domOneThree σ) :
     bridgeOne σ z = ((0 : ℝ) : ℂ) + (modThree σ z : ℂ) * exp ((angleOneAtThree σ z : ℂ) * I) := by
@@ -175,7 +176,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     simp only [mob_zero_left] at this
     exact this
   have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
-    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (hasDerivAt_comp_ray' hΘd)
+    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz1 hm0)
@@ -193,7 +194,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     have := mul_pos_of_neg_of_neg (neg_neg_of_pos hS') hD0
     have := mul_pos hS0 this
     nlinarith
-  exact det_pos_of_polar' hN key hpos
+  exact EuclidShape.det_pos_of_polar hN key hpos
 
 theorem bridgeZero_polar {z : ℂ} (hz : z ∈ domZeroThree σ) :
     bridgeZero σ z = ((0 : ℝ) : ℂ) + (modThree σ z : ℂ) * exp ((angleZeroAtThree σ z : ℂ) * I) := by
@@ -237,7 +238,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     simp only [mob_zero_left] at this
     exact this
   have key := det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
-    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (hasDerivAt_comp_ray' hΘd)
+    (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz1 hm0)
@@ -255,7 +256,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     have := mul_pos_of_neg_of_neg (neg_neg_of_pos hS') hD0
     have := mul_pos hS0 this
     nlinarith
-  exact det_pos_of_polar' hN key hpos
+  exact EuclidShape.det_pos_of_polar hN key hpos
 
 theorem rotOne_ne_zero {z : ℂ} (hz : ‖z‖ < 1) (h1 : z ≠ σ.vertexOne) : σ.rotOne z ≠ 0 := by
   intro h0
@@ -273,9 +274,9 @@ theorem valid_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
   have hz1 := norm_lt_one_of_mem h hz
   have hs := sector_one h hz
   have hne := rotOne_ne_zero h hz1 h1
-  have hr := re_nonneg_of_sector (θ₁_pos σ) (θ₁_le σ) hs.1 hs.2
-  have hr' := re_rot_nonneg (θ₁_pos σ) (θ₁_le σ) hs.1 hs.2
-  refine ⟨norm_add_re_pos_of_re hne hr, norm_add_re_pos_of_re ?_ hr', hr'⟩
+  have hr := re_nonneg_of_sector (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  have hr' := re_rot_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr'⟩
   exact mul_ne_zero (Complex.exp_ne_zero _) hne
 
 theorem valid_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
@@ -287,14 +288,14 @@ theorem valid_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
   have hne : σ.rotTwo z ≠ 0 := by
     intro h0
     exact h2 (rotTwo_injOn h hz1 (norm_vertexTwo_lt_one h) (by rw [h0, rotTwo_vertexTwo h]))
-  have hr := re_nonneg_of_sector (θ₂_pos σ) (θ₂_le σ) hs.1 hs.2
-  have hr' := re_rot_nonneg (θ₂_pos σ) (θ₂_le σ) hs.1 hs.2
-  refine ⟨norm_add_re_pos_of_re hne hr, norm_add_re_pos_of_re ?_ hr', hr⟩
+  have hr := re_nonneg_of_sector (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  have hr' := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr⟩
   exact mul_ne_zero (Complex.exp_ne_zero _) hne
 
 omit h in
 theorem valid_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) : 0 < ‖z‖ + z.re :=
-  norm_add_re_pos_of_re h0 (re_nonneg_of_mem hz)
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem hz)
 
 theorem det_fderiv_cornerOne_pos_of_mem {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
     (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :

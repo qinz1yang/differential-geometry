@@ -42,7 +42,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRaisingBilinearGrid
 import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Polar
+import DifferentialGeometry.Geometry.Metric.Polar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Geometry.Metric.Conformal.Basic

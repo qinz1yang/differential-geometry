@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BlockCoordinateAlgebra
 import DifferentialGeometry.Topology.PiecewiseLinear.GenericDoublePointSheets
-import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlockAssembly
+import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlock
 import DifferentialGeometry.Topology.PiecewiseLinear.WallChartLocalPicture
 
 open Set Topology Metric

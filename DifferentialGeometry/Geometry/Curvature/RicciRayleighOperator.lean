@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicciReaction
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoCone
 
 set_option autoImplicit false
 

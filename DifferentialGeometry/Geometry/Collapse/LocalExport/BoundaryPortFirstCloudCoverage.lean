@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
-import DifferentialGeometry.Geometry.Fibration.ActualFirstCloudCoverage
+import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
 
 set_option autoImplicit false
 

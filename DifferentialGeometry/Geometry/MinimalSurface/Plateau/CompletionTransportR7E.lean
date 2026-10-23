@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality_GB
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
 
 set_option autoImplicit false
 noncomputable section

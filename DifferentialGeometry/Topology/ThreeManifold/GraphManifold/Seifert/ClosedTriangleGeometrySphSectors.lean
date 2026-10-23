@@ -86,7 +86,7 @@ section Windows
 theorem normSq_vertexTwo_pos {z : ℂ} (h : 0 < (1 + conj K.σ.vertexTwo * z).re) :
     0 < normSq (1 + K.σ.vertexTwo * z) := by
   rw [conj_vertexTwo_sph K.σ] at h
-  exact normSq_pos.mpr (ne_of_re_pos h)
+  exact normSq_pos.mpr (Complex.ne_zero_of_re_pos h)
 
 theorem im_rotOne_pos {z : ℂ} (hd : 1 + conj K.σ.vertexOne * z ≠ 0)
     (h : 0 < K.σ.wallSide 1 z) : 0 < (K.σ.rotOne z).im := by
@@ -113,7 +113,7 @@ theorem im_rotTwo_pos {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
 theorem im_rot_rotOne_neg {z : ℂ} (hd1 : 1 + conj K.σ.vertexOne * z ≠ 0)
     (hd2 : 0 < (1 + conj K.σ.vertexTwo * z).re) (h : 0 < K.σ.wallSide 2 z) :
     (exp (-((K.σ.θ₁ : ℂ) * I)) * K.σ.rotOne z).im < 0 := by
-  have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ hd1 (ne_of_re_pos hd2)
+  have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ hd1 (Complex.ne_zero_of_re_pos hd2)
   have h2 := im_rotTwo_pos K hd2 h
   have ht : 0 < 1 + K.σ.sphTOneTwo ^ 2 :=
     add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sphTOneTwo)

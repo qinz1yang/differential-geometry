@@ -13,8 +13,8 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Chart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.CovariantDerivativeCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Difference
+import DifferentialGeometry.Geometry.Connection.ChartBridge.CovariantDerivativeCoordinates
+import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator

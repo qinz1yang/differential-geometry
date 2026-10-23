@@ -54,11 +54,11 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
   obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (P :: K)).toClosedOrientedManifold
       (connectedSum P (finiteConnectedSum K)).toClosedOrientedManifold) :=
-    finiteConnectedSum_append [P] K
+    DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [P] K
   obtain ⟨b⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (P :: R)).toClosedOrientedManifold
       (connectedSum P (finiteConnectedSum R)).toClosedOrientedManifold) :=
-    finiteConnectedSum_append [P] R
+    DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [P] R
   obtain ⟨c⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
     (ClosedOrientedManifold.OrientedDiffeomorph.refl P.toClosedOrientedManifold)
     (fK.trans D.reconstruction)

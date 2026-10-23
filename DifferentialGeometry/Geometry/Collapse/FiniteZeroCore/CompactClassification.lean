@@ -54,7 +54,7 @@ theorem isCompactNonnegativeType_of_euclidean (P : ConnectedClosedOrientedManifo
 theorem isCompactNonnegativeType_of_sectional_nonneg (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
     IsCompactNonnegativeType P := by
-  exact (DifferentialGeometry.Geometry.exists_geometricStructure_of_boundaryless_unconditional g hsec).elim
+  exact (DifferentialGeometry.Geometry.exists_geometricStructure_of_boundaryless g hsec).elim
     (fun G hG => hG.elim
       (isCompactNonnegativeType_of_spherical P G)
       (fun hG => hG.elim

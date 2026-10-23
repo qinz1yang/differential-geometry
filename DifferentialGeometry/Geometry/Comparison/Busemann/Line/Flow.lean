@@ -285,7 +285,7 @@ theorem busemannFlow_neg_apply_line
       dsimp only [q]
       change mfderiv I 𝓘(ℝ, ℝ) b (γ s)
         (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) = _
-      exact (Geometry.Connection.gradFun_metricDual (I := I) g b (γ s)
+      exact (Geometry.Operator.inner_gradFun (I := I) g b (γ s)
         (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))).symm
     have hgrad_vel :
         g.inner (γ s) (X (γ s)) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) = -1 := by

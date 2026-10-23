@@ -139,7 +139,5 @@ theorem interval_base_components :
         Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ Manifold.OneManifold.componentOpens x) :=
   Manifold.OneManifold.fdc02_base_components
 
-theorem circle_base_classified : Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) :=
-  Manifold.OneManifold.nonempty_diffeomorph_circle_self
 
 end DifferentialGeometry.Topology.Surface

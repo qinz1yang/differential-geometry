@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbation
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantOrderFibreNormBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.JetTower
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -37,16 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
 
 section RaisedKoszulSuccHelpers
 
@@ -156,7 +147,7 @@ private lemma raisedKoszul_norm_iteratedCovGrad_koszul_le
     rw [norm_neg]
     exact add_le_add (norm_add_le _ _) le_rfl
   rw [hDAeq, hDBeq, hDCeq] at htri
-  rw [hkos, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs,
+  rw [hkos, iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs,
     show |(1 / 2 : ℝ)| = 1 / 2 from by norm_num]
   linarith [htri, hWbound]
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Fibration.ActualHeightComparison
+import DifferentialGeometry.Geometry.Fibration.HeightComparison
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
 
 set_option autoImplicit false
 
@@ -38,7 +39,6 @@ theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖σ.discOne z‖ := by
 theorem rotOne_im (z : ℂ) : (σ.rotOne z).im = -σ.wallTwo z := by
   rw [wallTwo, rotOne, neg_neg]
 
-theorem vertexTwo_im_pos' (hθ : 0 < σ.θ₂) : 0 < σ.vertexTwo.im := σ.vertexTwo_im_pos hθ
 
 theorem norm_discTwo_lt_one (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) : ‖σ.discTwo z‖ < 1 :=
   norm_coneDisc_lt_one (σ.vertexTwo_im_pos hθ) hz

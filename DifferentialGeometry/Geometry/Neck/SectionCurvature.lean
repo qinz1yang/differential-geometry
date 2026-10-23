@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EqualDimensionImmersion
+import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 import DifferentialGeometry.Geometry.Neck.SpatialChart
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype

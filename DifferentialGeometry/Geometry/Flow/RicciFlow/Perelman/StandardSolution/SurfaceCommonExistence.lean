@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRmAlgebra
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceSectionalLowerBound
 import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtension

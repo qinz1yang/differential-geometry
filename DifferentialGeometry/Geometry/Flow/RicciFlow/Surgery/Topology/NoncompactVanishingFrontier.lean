@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassInputReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassNoncompactDuality
+import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
 import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 
 noncomputable section

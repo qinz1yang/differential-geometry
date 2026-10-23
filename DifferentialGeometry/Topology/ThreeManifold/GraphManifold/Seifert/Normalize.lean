@@ -206,7 +206,7 @@ theorem seifertRefinement_of_elementarizeClosed_of_progress (hE : ElementarizeCl
     · exact ih _ hE' Q E' rfl
     · obtain ⟨LA, hLA, ⟨eA⟩⟩ := exists_factors_of_elementaryBelow ih hA
       obtain ⟨LB, hLB, ⟨eB⟩⟩ := exists_factors_of_elementaryBelow ih hB
-      obtain ⟨f⟩ := finiteConnectedSum_append LA LB
+      obtain ⟨f⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph LA LB
       obtain ⟨g⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph eA eB
       exact ⟨LA ++ LB, fun R hR => (List.mem_append.mp hR).elim (hLA R) (hLB R),
         ⟨(f.trans g).trans e⟩⟩

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFunBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemovalOBDe
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentJN74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageHprimOBDe
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHprimOBDe
 
 set_option autoImplicit false
 

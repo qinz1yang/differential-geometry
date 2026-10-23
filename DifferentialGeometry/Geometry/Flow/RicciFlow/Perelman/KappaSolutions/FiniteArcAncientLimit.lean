@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
+import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diagonal
 
 set_option autoImplicit false
 
@@ -116,16 +117,6 @@ theorem exists_strictMono_forall_shift_of_forall_exists_subseq
   rw [htail]
   exact hsub n (F n).1 τ ((F n).2.2 n le_rfl) hτmono
 
-theorem exists_diag_subseq_of_tail
-    (P : ℕ → (ℕ → ℕ) → Prop)
-    (hstep : ∀ n (φ : ℕ → ℕ), StrictMono φ →
-      ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ P n (φ ∘ ψ))
-    (hsub : ∀ n (φ ψ : ℕ → ℕ), StrictMono ψ → P n φ → P n (φ ∘ ψ))
-    (hextend : ∀ n (φ : ℕ → ℕ) (m : ℕ), P n (fun k => φ (k + m)) → P n φ) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n : ℕ, P n φ := by
-  obtain ⟨φ, hφ, htail⟩ := exists_strictMono_forall_shift_of_forall_exists_subseq P
-    (fun n φ ψ h hψ => hsub n φ ψ hψ h) hstep
-  exact ⟨φ, hφ, fun n => hextend n φ n (by simpa [Nat.add_comm] using htail n)⟩
 
 theorem exists_strictMono_forall_shift_ne :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by

@@ -88,8 +88,8 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
       riemannOp (LeviCivita (I := I) gtilde) x X Y Z = 0 := by
     intro x X Y Z
     rw [riemannOp_lifted_natural (I := I) (M := M) g x X Y Z
-      (chartRiemannBasisIdentity_holds (I := I) gtilde x)
-      (chartRiemannBasisIdentity_holds (I := I) g (proj x))]
+      (chartRiemannBasisIdentity_LeviCivita (I := I) gtilde x)
+      (chartRiemannBasisIdentity_LeviCivita (I := I) g (proj x))]
     exact hR (proj x) X Y Z
   let p : UniversalCover M :=
     Classical.choice (inferInstance : Nonempty (UniversalCover M))

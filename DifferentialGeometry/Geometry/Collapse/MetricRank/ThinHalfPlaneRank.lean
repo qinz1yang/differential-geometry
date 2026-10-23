@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
-import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneNested
+import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneObstruction
+import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
 import DifferentialGeometry.Geometry.Collapse.MetricRank.SplittingOfThinProduct
+import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneNested
 
 set_option autoImplicit false
 

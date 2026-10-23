@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierM1BGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageJunctions74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageJunctions74
 
 set_option autoImplicit false
 

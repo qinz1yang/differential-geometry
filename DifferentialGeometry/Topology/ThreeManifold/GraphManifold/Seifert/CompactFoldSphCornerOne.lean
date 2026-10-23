@@ -281,7 +281,7 @@ theorem exists_hasDerivAt_sphAngleCornerOne_circ {a b β β' : ℝ} (hβ : β < 
       simp only [sphCirc_zero hv1, Pi.sub_apply, zero_mul, zero_add]
     refine h'.congr_of_eventuallyEq ?_
     filter_upwards [eventually_rotOne_sphCirc hs hv1] with t ht
-    rw [sphAngleCornerOne, ht, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+    rw [sphAngleCornerOne, ht, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hpR : (0 : ℝ) < σ.p₁ := by exact_mod_cast le_trans (by norm_num) σ.two_le_p₁
   have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
   have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
@@ -324,7 +324,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     (contDiffAt_sphAngleCornerOne hs a b β β' hz1 hz2 hψ hpos1 hpos2).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖σ.rotOne (sphCirc σ.vertexOne z t)‖ = ‖σ.rotOne z‖ := by
     filter_upwards [eventually_rotOne_sphCirc hs hv1] with t ht
-    rw [ht, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+    rw [ht, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hγ : HasDerivAt (sphCirc σ.vertexOne z) (sphRayDir σ.vertexOne z * I) 0 := by
     have := hasDerivAt_sphCirc hv1
     rwa [sphCirc_deriv_eq] at this
@@ -335,7 +335,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
   have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
     (S := sphInnerRadial σ.p₁ a b (σ.sphTau 0)) (ρ := fun u => ‖σ.rotOne u‖)
     (Θ := σ.sphAngleCornerOne a b β β') (N := sphRayDir σ.vertexOne z) hSd hρ hΘd hγ
-    (sphCirc_zero hv1) hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (sphCirc_zero hv1) hργ hΘγ hρN (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [EuclidShape.cross_mul_I] at key
   have hN : sphRayDir σ.vertexOne z ≠ 0 := by
     intro h0
@@ -345,7 +345,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
   have hS0 := sphInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (sphTau_pos hs 0).le
     (sphTau_lt_one hs 0) hϖ
   have hm := norm_pos_iff.2 hne'
-  exact EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
 
 omit hs in
 theorem sphCornerOne_eq_apex {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
@@ -403,7 +403,7 @@ theorem sphPsiOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) (hv1 : 1 + conj
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.sphPsiOne z) (h2 : 2 * σ.θ₁ - σ.sphPsiOne z < Real.pi) :
     σ.sphPsiOne (σ.refl 2 z) = 2 * σ.θ₁ - σ.sphPsiOne z := by
   rw [sphPsiOne, rotOne_refl_two_sph hs hz hv1, EuclidShape.two_mul_ofReal_mul_I]
-  exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -413,7 +413,7 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
     σ.sphCornerOne a b β β' (σ.refl 2 z) = conj (σ.sphCornerOne a b β β' z) := by
   have hn : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
     rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-      norm_exp_mul_I_sph', one_mul, one_mul]
+      norm_exp_ofReal_mul_I, one_mul, one_mul]
   have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact σ.θ₁_mul_sph
   have hΘ : σ.sphAngleCornerOne a b β β' (σ.refl 2 z) =
       2 * Real.pi - σ.sphAngleCornerOne a b β β' z := by
@@ -424,7 +424,7 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - coneStep a b ‖σ.rotOne z‖) * hp
-  rw [sphCornerOne, sphCornerOne, hn, hΘ, EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
+  rw [sphCornerOne, sphCornerOne, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
 
 end Spherical
 

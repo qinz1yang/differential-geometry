@@ -1512,7 +1512,7 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
     rw [hPc_def]
     rw [show convexPerturbation (I := I) g₀ T 0 s =
         (1 - s) • (0 : SmoothCcTensor g₀ 0 2) + s • T from rfl,
-      iteratedCovGrad_add, lieCorrectionZero_iteratedCovGrad_smul, lieCorrectionZero_iteratedCovGrad_smul, hzgrad, smul_zero, zero_add]
+      iteratedCovGrad_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, hzgrad, smul_zero, zero_add]
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j Pc‖ ≤ R := by
     intro j hj
@@ -1551,16 +1551,16 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
   set IS : SmoothCcTensor g₀ 2 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1) IΔ)
     (Equiv.swap (0 : Fin 2) 1) with hIS_def
-  have k1 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+  have k1 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
     (IΔ + IS + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁
       + lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)
     (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁)
-  have k2 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+  have k2 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
     (IΔ + IS + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)
     (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)
-  have k3 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+  have k3 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
     (IΔ + IS) (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)
-  have k4 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i IΔ IS
+  have k4 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i IΔ IS
   have hIΔ_le : ‖iteratedCovGrad (I := I) g₀ 2 2 i IΔ‖ ^ 2 ≤
       fr * ‖iteratedCovGrad (I := I) g₀ 1 1 i
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
@@ -1752,7 +1752,7 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
       rw [hEndoEq s]
       exact hsupz T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
-    refine le_trans (lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+    refine le_trans (DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroField (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
       (deTurckLieEndoTermField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) x) ?_
@@ -2129,7 +2129,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     abel
   · intro s hs x
     try dsimp only
-    have hadd := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
+    have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
     have h1 := hsupC0ra s hs x
     have h2 := hsupC0lc s hs x
     have h3 := sq_nonneg Λra
@@ -2143,7 +2143,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     linarith
   · intro s hs x
     try dsimp only
-    have hadd := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
+    have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
     have h8 := hsupC2ra s hs x
     have h10 := hsupC2lc s hs x
     rcases le_or_gt 0 (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) with hu | hu
@@ -2173,7 +2173,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
       nlinarith [hadd, h8, h10]
   · intro i s hs
     try dsimp only
-    have hadd := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) g₀ 2 2 i (C0ra s) (C0lc s)
+    have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 2 2 i (C0ra s) (C0lc s)
     have h1 := henvC0ra i s hs
     have h2 := henvC0lc i s hs
     have hexp : (2 * Kra i + 2 * Klc i) * (1 + ∑ j ∈ Finset.range (i + 2),
@@ -2186,7 +2186,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     linarith
   · intro i s hs
     try dsimp only
-    have hadd := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) g₀ 4 2 i (C2ra s) (C2lc s)
+    have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 4 2 i (C2ra s) (C2lc s)
     have h1 := henvC2ra i s hs
     have h2 := henvC2lc i s hs
     have hexp : (2 * Kra i + 2 * Klc i) * (1 + ∑ j ∈ Finset.range (i + 2),
@@ -2546,7 +2546,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       have hΛrl_sq : (0 : ℝ) ≤ Λrl ^ 2 := sq_nonneg _
-      have hadd1 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+      have hadd1 := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
         ((-2 : ℝ) • (linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
             hδT hδZ t
           + (3 / 2 : ℝ) •
@@ -2652,7 +2652,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                 (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
                   hδT hδZ t)).toSection x) := by
         rw [hcombo_eq]
-        exact lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 _ _ x
+        exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 _ _ x
       have hsm2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           (((1 / 2 : ℝ) •
             DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
@@ -2777,7 +2777,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                     (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s)))‖ ^ 2 +
             2 * ‖iteratedCovGrad (I := I) g₀ 2 2 q (C0f s)‖ ^ 2 := by
           simp only [hΦ₀def]
-          exact lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) g₀ 2 2 q _ _
+          exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 2 2 q _ _
         have h2 : ‖iteratedCovGrad (I := I) g₀ 2 2 q
             ((-2 : ℝ) • (linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀
                 (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s
@@ -3038,7 +3038,7 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       simp only [hΨ₁def]
-      have hadd := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 3 2
+      have hadd := DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 3 2
         ((-2 : ℝ) • linearizedRicciFirstOrderField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
           hδT hδZ t)
         (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
@@ -3134,7 +3134,7 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
                 (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s)
                 g_bg)‖ ^ 2 := by
           simp only [hΨ₁def]
-          exact lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) g₀ 3 2 q _ _
+          exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 3 2 q _ _
         have h2 : ‖iteratedCovGrad (I := I) g₀ 3 2 q
             ((-2 : ℝ) • linearizedRicciFirstOrderField (I := I) g₀ T₀
               (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s)‖ ^ 2 =
@@ -3159,7 +3159,7 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
                 (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s +
               linearizedRicciFirstOrderCorrectionField (I := I) g₀ T₀
                 (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s from rfl]
-          exact lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) g₀ 3 2 q _ _
+          exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) g₀ 3 2 q _ _
         have hexp : (16 * KB q + 16 * KC q + 2 * KL q) *
             (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) =

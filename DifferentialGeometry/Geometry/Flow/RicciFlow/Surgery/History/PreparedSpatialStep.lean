@@ -1,15 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.DeepJoinC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.RadialWindowTransportC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongChainJoinC12X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongStepC11SG
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineEventDistanceScalarPortC11P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepJoin
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialWindowTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainJoin
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineEventDistanceScalarPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialDistanceData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialReserveQualityData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepRetention
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedOverlapClosedSeam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadiusPortC11P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransportC11SL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordDelayedRadiusPort
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +35,7 @@ open private overlap_scalar_eq from
 open private overlap_spatialWitness_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 open private affine_future_neckRadius_budget from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPortC11P
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
 
 private theorem exists_prepared_spatial_step_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve)

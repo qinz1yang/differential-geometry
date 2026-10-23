@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 
 set_option autoImplicit false
 
@@ -330,9 +331,6 @@ theorem sqShiftInv_injOn {b c : ℝ} {y y' : ℝ} (hy : y ∈ Ioo b (b + 1)) (hy
   have := congrArg (sqShift b c) h
   rwa [sqShift_sqShiftInv hy, sqShift_sqShiftInv hy'] at this
 
-theorem alphaCircle_cexp' (t : ℝ) : alphaCircle (cexp t) = torusCover (t, 0) := by
-  rw [torusCover_eq]
-  exact Prod.ext rfl cexp_zero.symm
 
 def crossChart (X c : ℝ → ℝ) (b : ℝ) (z : ℂ) : ℝ × ℝ := (X z.im, sqShift b (c z.im) z.re)
 
@@ -627,7 +625,7 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     intro t ht
     have h1 := hQt t ht
     rw [hML, hγc t (Ioo_subset_Icc_self ht), hMN _ (hcurveB t ht)] at h1
-    rw [h1, alphaCircle_cexp', hlift]
+    rw [h1, DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, hlift]
   have hnotC : ∀ y : ℝ, torusCover (θ', y) ∉ C := by
     intro y hy
     obtain ⟨q, hq, hqp⟩ := hCB hy
@@ -654,7 +652,7 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     intro v hv
     change Q.symm (φ (alphaCircle (cexp (t₀ + v)))) = _
     rcases eq_or_lt_of_le hv.1 with h0 | h0
-    · rw [← h0, add_zero, alphaCircle_cexp', hlift, hX0]
+    · rw [← h0, add_zero, DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, hlift, hX0]
       have he : Φ (t₀, 0) = (θ', c 0) := by
         refine Prod.ext rfl ?_
         change (Φ (t₀, 0)).2 = ζ (t₀ + 0)
@@ -698,7 +696,7 @@ theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h : torus
   have hξ : ContDiff ℝ ∞ ξ := hγd.fst
   have hζ : ContDiff ℝ ∞ ζ := hγd.snd
   have hfg (t : ℝ) : (φ (alphaCircle (cexp t))).1 = cexp (ξ t) := by
-    rw [alphaCircle_cexp', hlift, torusCover_eq]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.alphaCircle_cexp, hlift, torusCover_eq]
   obtain ⟨hh, hcross, hreg, hno'⟩ :=
     cross_hypotheses (contMDiff_alphaWidth φ) hξ hfg (cexp_rep θ) hθ hno
   have hper' : ∀ t, (fun x => ξ x - rep θ) (t + 1) = (fun x => ξ x - rep θ) t + 1 := by

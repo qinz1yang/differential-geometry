@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KL
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
-import DifferentialGeometry.Geometry.Fibration.ActualRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
+import DifferentialGeometry.Geometry.Fibration.RawAlignment
+import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
 
 set_option autoImplicit false

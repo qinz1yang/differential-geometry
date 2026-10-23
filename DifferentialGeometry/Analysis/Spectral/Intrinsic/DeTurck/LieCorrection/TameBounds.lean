@@ -2,6 +2,11 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrder
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.L2Jet.Bound
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LiePathDerivative
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LieTermChartValue
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermAlgebra
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -120,16 +125,6 @@ private theorem lieCorrectionZero_fn_of_bounded (N : ℕ) (Q : ℕ → ℝ → P
       · rw [Function.update_of_ne hkN]
         exact hf k (by omega)
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem lieCorrectionZero_iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -141,42 +136,8 @@ theorem lieCorrectionZero_covGrad_zero (g : SmoothRiemannianMetric I M) (r s : �
   rw [zero_smul, zero_smul] at h
   exact h
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem lieCorrectionZero_normSq_iteratedCovGrad_add_le (g : SmoothRiemannianMetric I M) (r s q : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r s q (A + B)‖ ^ 2 ≤
-      2 * ‖iteratedCovGrad (I := I) g r s q A‖ ^ 2 +
-        2 * ‖iteratedCovGrad (I := I) g r s q B‖ ^ 2 := by
-  have htri : ‖iteratedCovGrad (I := I) g r s q (A + B)‖ ≤
-      ‖iteratedCovGrad (I := I) g r s q A‖ + ‖iteratedCovGrad (I := I) g r s q B‖ := by
-    rw [iteratedCovGrad_add]
-    exact norm_add_le _ _
-  nlinarith [htri, norm_nonneg (iteratedCovGrad (I := I) g r s q (A + B)),
-    norm_nonneg (iteratedCovGrad (I := I) g r s q A),
-    norm_nonneg (iteratedCovGrad (I := I) g r s q B),
-    sq_nonneg (‖iteratedCovGrad (I := I) g r s q A‖ - ‖iteratedCovGrad (I := I) g r s q B‖)]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (A B : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x ((A + B).toSection x) ≤
-      2 * riemannianFiberNormSq (I := I) (M := M) g r s x (A.toSection x) +
-        2 * riemannianFiberNormSq (I := I) (M := M) g r s x (B.toSection x) := by
-  rw [show (A + B).toSection x = A.toSection x + B.toSection x from by
-    rw [SmoothCcTensor.toSection_add]; rfl]
-  exact riemannianFiberNormSq_add_le (I := I) (M := M) g r s x _ _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem lieCorrectionZero_normSq_eq_integral (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : SmoothCcTensor g r s) :
-    ‖W‖ ^ 2 = ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [SmoothCcTensor.norm_def]
-  exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s W
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -203,7 +164,7 @@ private theorem lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_ccTensor
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) := by
     rw [show ccTensor02Symm (I := I) (M := M) g T = (1 / 2 : ℝ) •
         (T + domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) from rfl]
-    rw [lieCorrectionZero_iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
+    rw [iteratedCovGrad_smul_real, iteratedCovGrad_add, smul_add]
   rw [hsymm]
   have hadd : riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
       (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T +
@@ -214,7 +175,7 @@ private theorem lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_ccTensor
         2 * riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
           (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j
             (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x) :=
-    lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g 0 (2 + j) _ _ x
+    lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g 0 (2 + j) _ _ x
   refine le_trans hadd ?_
   have h1 : riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
       (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T).toSection x) =
@@ -245,7 +206,7 @@ lemma lieCorrectionZero_normSq_iteratedCovGrad_ccTensor02Symm_le (g : SmoothRiem
     (T : SmoothCcTensor g 0 2) (j : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 2 j (ccTensor02Symm (I := I) (M := M) g T)‖ ^ 2 ≤
       ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
+  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_mono ?_ ?_
     (fun x => lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g T j x)
   · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (2 + j)
@@ -253,15 +214,6 @@ lemma lieCorrectionZero_normSq_iteratedCovGrad_ccTensor02Symm_le (g : SmoothRiem
   · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (2 + j)
       (iteratedCovGrad (I := I) g 0 2 j T)
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem lieCorrectionZero_normSq_iteratedCovGrad_raise_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (W : SmoothCcTensor g 0 (s + 2)) (i : ℕ) :
-    ‖iteratedCovGrad (I := I) g 1 (s + 1) i
-        (cometricRaiseSlot0Field (I := I) (M := M) g s W)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g 0 (s + 2) i W‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g s W i x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -276,7 +228,7 @@ private lemma lieCorrectionZero_riemannianFiberNormSq_ccTensor02Symm_zero_le (g 
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hrepr, _hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g 0 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 0 2 x
     ((ccTensor02Symm (I := I) (M := M) g T).toSection x) e bse hnE hbse horth]
   have hcof : coframeS (I := I) (M := M) g x 0 e = fun _ : Fin 0 → Fin n =>
       unitTensor (I := I) (M := M) x := by
@@ -375,7 +327,7 @@ theorem lieCorrectionZero_WB_bounds (g₀ : SmoothRiemannianMetric I M) (a : ℕ
     have hδmax : δ ≤ max δ₀ 0 := le_trans hδ_le (le_max_left _ _)
     exact pow_le_pow_left₀ hδ0 hδmax 2
   · intro l hl
-    rw [lieCorrectionZero_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P) l]
+    rw [lieFirstOrder_normSq_iteratedCovGrad_raise_eq (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ P) l]
     refine le_trans (lieCorrectionZero_normSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P l) ?_
     have h1 := hPball l (by omega)
     exact pow_le_pow_left₀ (norm_nonneg _) h1 2
@@ -492,7 +444,7 @@ theorem lieCorrectionZero_operatorFieldComposition_normSq_le (g₀ : SmoothRiema
                 ((iteratedCovGrad (I := I) g₀ p a l W).toSection x))
     (hgi.const_mul (diagonalGridGrowthFactor (E := E) q))
     (fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ q p a b Φ W x)
   refine le_trans hkey ?_
   rw [MeasureTheory.integral_const_mul]
@@ -977,41 +929,14 @@ private lemma lieCorrectionZero_connectionDifferenceSection_eq_raise_lowered (g�
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1))]
     _ = _ := hRHS.symm
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_lowered_eq_connectionDifference (g₀ g₁ : SmoothRiemannianMetric I M)
-    (n : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-  calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x)
-      = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-          ((iteratedCovGrad (I := I) g₀ 0 3 n
-            (domDomCongrSection (I := I) g₀ (finRotate 3)
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x) :=
-        (riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-          (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) n x).symm
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 n
-            (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-              (domDomCongrSection (I := I) g₀ (finRotate 3)
-                (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)))).toSection x) :=
-        (riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ (finRotate 3)
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) n x).symm
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-        rw [lieCorrectionZero_connectionDifferenceSection_eq_raise_lowered (I := I) (M := M) g₀ g₁]
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma lieCorrectionZero_normSq_iteratedCovGrad_lowered_eq (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
+  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  exact lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_lowered_eq_connectionDifference (I := I) (M := M) g₀ g₁ n x
+  exact metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ n x
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -1215,7 +1140,7 @@ lemma lieCorrectionZero_normSq_iteratedCovGrad_pbLow_eq (g₀ : SmoothRiemannian
         (ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2 Ψc
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
             (ccTensor02Symm (I := I) (M := M) g₀ P)))‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
+  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (I := I) (M := M) g₀ P gA gB Ψc hΨc n x
 
@@ -1451,7 +1376,7 @@ theorem lieCorrectionZero_sharpFlat_bounds (g₀ : SmoothRiemannianMetric I M) (
         2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x (DiffIns.toSection x) +
           2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x (IdIns.toSection x) := by
       rw [hdecomp]
-      exact lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 1 _ _ x
+      exact lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 1 _ _ x
     have hD0 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
         (DiffIns.toSection x) ≤ Cb 0 := by
       have h2 := hCb g₁ P htie hδ_le hδ0 hδ 0 x
@@ -1651,18 +1576,18 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
   refine ⟨?_, ?_⟩
   · intro x
     rw [hκeq]
-    have h1 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
+    have h1 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
         + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB) x
-    have h2 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
+    have h2 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀) x
-    have h3 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
+    have h3 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB) x
     have hA0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x) ≤ Λcd := by
-      have h := lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_lowered_eq_connectionDifference (I := I) (M := M) g₀ g₁ 0 x
+      have h := metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ 0 x
       simp only [iteratedCovGrad_zero] at h
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
             ((metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x)
@@ -1711,14 +1636,14 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2 := by
       intro q _
       rw [hκeq]
-      have k1 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+      have k1 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
           + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
         (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)
-      have k2 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+      have k2 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB)
         (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
-      have k3 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
+      have k3 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB)
       exact lieCorrectionZero_kappa_four_sum_le k1 k2 k3
     refine le_trans (Finset.sum_le_sum hstep) ?_
@@ -1870,7 +1795,7 @@ theorem lieCorrectionZero_normSq_le_scaled_of_pointwise (g₀ : SmoothRiemannian
     (hpt : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r₁ s₁ x (X.toSection x) ≤
       c * riemannianFiberNormSq (I := I) (M := M) g₀ r₂ s₂ x (Y.toSection x)) :
     ‖X‖ ^ 2 ≤ c * ‖Y‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
+  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
   rw [← MeasureTheory.integral_const_mul]
   refine MeasureTheory.integral_mono ?_ ?_ hpt
   · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r₁ s₁ X
@@ -1887,39 +1812,6 @@ private lemma lieCorrectionZero_iteratedCovGrad_succ_cometricDT_zero (g₀ : Smo
   | succ m' ih =>
       rw [iteratedCovGrad_succ, ih, lieCorrectionZero_covGrad_zero]
 
-omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma lieCorrectionZero_toModel_cons_sum_smul {n : ℕ}
-    (Zm : Tensor0SModel (n + 1) ℝ E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons (∑ c, t c • u c) rest) =
-      ∑ c, t c * Zm (Fin.cons (u c) rest) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons v rest : Fin (n + 1) → E) =
-      Function.update (Fin.cons (0 : E) rest) 0 v := by
-    intro v
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons (0 : E) rest) 0 (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c * Zm (Function.update (Fin.cons (0 : E) rest) 0 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : ℝ) • (0 : E)) from (zero_smul ℝ (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
 
 omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -1957,60 +1849,6 @@ private lemma lieCorrectionZero_toModel_cons_cons_sum_smul (_x : M) {n : ℕ}
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← h1 (u c)]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma lieCorrectionZero_orthoFrame_center_repr (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    v = ∑ i : Fin (Module.finrank ℝ E),
-      g.inner x (smoothOrthoFrame (I := I) g x i x) v • smoothOrthoFrame (I := I) g x i x := by
-  classical
-  have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : Nonempty (Fin (Module.finrank ℝ E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g x i x with hB_def
-  have horth : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have hlin : LinearIndependent ℝ B := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc j
-    have hpair : g.inner x (∑ i, c i • B i) (B j) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    have hsimp : ∀ i, g.inner x (c i • B i) (B j) = c i * (if i = j then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)] at hpair
-    have hcol : (∑ i, c i * (if i = j then (1 : ℝ) else 0)) = c j := by simp
-    rw [hcol] at hpair
-    exact hpair
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  set bB : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hlin hcard with hbB_def
-  have hbB_coe : ∀ i, bB i = B i := by
-    intro i
-    rw [hbB_def]
-    change (basisOfLinearIndependentOfCardEqFinrank hlin hcard :
-        Fin (Module.finrank ℝ E) → TangentSpace I x) i = B i
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  have hrepr : ∀ (w : TangentSpace I x) (j : Fin (Module.finrank ℝ E)),
-      bB.repr w j = g.inner x (B j) w := by
-    intro w j
-    conv_rhs => rw [← bB.sum_repr w]
-    rw [map_sum]
-    have hsimp : ∀ i, g.inner x (B j) (bB.repr w i • bB i) =
-        bB.repr w i * (if j = i then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_eq_mul, hbB_coe i, horth j i]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)]
-    simp
-  conv_lhs => rw [← bB.sum_repr v]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hrepr v i, hbB_coe i]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -2104,7 +1942,7 @@ lemma lieCorrectionZeroPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianM
           (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)) •
             (smoothOrthoFrame (I := I) g₁ x c x : E) := by
     intro a
-    have h1 := lieCorrectionZero_orthoFrame_center_repr (I := I) (M := M) g₁ x
+    have h1 := palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x
       (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))
     rw [show (show E from metricComparisonEndomorphism (I := I) g₀ g₁ x
         (smoothOrthoFrame (I := I) g₀ x a x)) =
@@ -2130,7 +1968,7 @@ lemma lieCorrectionZeroPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianM
               (Fin.cons ((smoothOrthoFrame (I := I) g₀ x a x : TangentSpace I x) : E) mm)) := by
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [hGrep a]
-        exact lieCorrectionZero_toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
+        exact CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           (Module.finrank ℝ E)
           (fun c => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
             (smoothOrthoFrame (I := I) g₁ x c x))
@@ -2156,7 +1994,7 @@ lemma lieCorrectionZeroPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianM
           (fun a => (smoothOrthoFrame (I := I) g₀ x a x : E)) mm
         rw [← hsum]
         congr 2
-        have hrep0 := lieCorrectionZero_orthoFrame_center_repr (I := I) (M := M) g₀ x
+        have hrep0 := palatiniOrthoFrame_center_repr (I := I) (M := M) g₀ x
           (smoothOrthoFrame (I := I) g₁ x c x)
         have hrepModel := congrArg
           (tangentSpaceModelContinuousLinearEquiv (I := I) x) hrep0.symm
@@ -2257,7 +2095,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
     intro q x
     rw [hid]
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ q (s + 2) (s + 2) s
       (cometricDoubleTraceField (I := I) g₀ s) W x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) q)
@@ -2361,7 +2199,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
           ((iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l W).toSection x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) =
           ‖iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l W‖ ^ 2 :=
-        (lieCorrectionZero_normSq_eq_integral (I := I) (M := M) g₀ (s + 2) ((s + 2) + l)
+        (lieFirstOrder_normSq_eq_integral (I := I) (M := M) g₀ (s + 2) ((s + 2) + l)
           (iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l W)).symm
       rw [hleq]
       exact hWsum i hi l (le_trans (by have := Finset.mem_range.mp hl; omega) hq_le)
@@ -3049,14 +2887,14 @@ lemma lieCorrectionZero_iV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x 
       Tensor0SSpace.toModel B (Fin.cons (show E from V) (fun k => (show E from w k))) :=
     lieCorrectionZero_interior_product_toModel_eval (I := I) (M := M) 1 x V B w
   rw [hRHS]
-  have hrepr := lieCorrectionZero_orthoFrame_center_repr (I := I) (M := M) g₁ x V
+  have hrepr := palatiniOrthoFrame_center_repr (I := I) (M := M) g₁ x V
   have hexp : Tensor0SSpace.toModel B (Fin.cons (show E from V) (fun k => (show E from w k))) =
       ∑ c : Fin (Module.finrank ℝ E),
         (g₁.inner x (smoothOrthoFrame (I := I) g₁ x c x) V) *
           Tensor0SSpace.toModel B
             (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
               (fun k => (show E from w k))) := by
-    have hsum := lieCorrectionZero_toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel B)
+    have hsum := CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel B)
       (Module.finrank ℝ E)
       (fun c => g₁.inner x (smoothOrthoFrame (I := I) g₁ x c x) V)
       (fun c => ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E))
@@ -4480,7 +4318,7 @@ lemma lieCorrectionZero_normSq_iteratedCovGrad_sub_le (g : SmoothRiemannianMetri
     ‖iteratedCovGrad (I := I) g r s q (A - B)‖ ^ 2 ≤
       2 * ‖iteratedCovGrad (I := I) g r s q A‖ ^ 2 +
         2 * ‖iteratedCovGrad (I := I) g r s q B‖ ^ 2 := by
-  have h := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g r s q A (-B)
+  have h := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g r s q A (-B)
   rw [show A + -B = A - B from (sub_eq_add_neg A B).symm] at h
   rw [iteratedCovGrad_neg, norm_neg] at h
   exact h
@@ -4995,7 +4833,7 @@ lemma lieCorrectionZero_smul_bounds (g₀ : SmoothRiemannianMetric I M) (r s : �
         ‖iteratedCovGrad (I := I) g₀ r s q (c • F)‖ ^ 2 =
         c ^ 2 * ‖iteratedCovGrad (I := I) g₀ r s q F‖ ^ 2 := by
       intro q _
-      rw [lieCorrectionZero_iteratedCovGrad_smul (I := I) (M := M) g₀ r s q c F, norm_smul, Real.norm_eq_abs,
+      rw [iteratedCovGrad_smul_real (I := I) (M := M) g₀ r s q c F, norm_smul, Real.norm_eq_abs,
         mul_pow, sq_abs]
     rw [Finset.sum_congr rfl hstep, ← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left (hF i hi) hc2
@@ -5018,7 +4856,7 @@ lemma lieCorrectionZero_add_bounds (g₀ : SmoothRiemannianMetric I M) (r s : �
       2 * FA i + 2 * FB i) := by
   constructor
   · intro x
-    refine le_trans (lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ r s A B x) ?_
+    refine le_trans (lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ r s A B x) ?_
     have h1 := hA0 x
     have h2 := hB0 x
     linarith
@@ -5027,7 +4865,7 @@ lemma lieCorrectionZero_add_bounds (g₀ : SmoothRiemannianMetric I M) (r s : �
         ‖iteratedCovGrad (I := I) g₀ r s q (A + B)‖ ^ 2 ≤
         2 * ‖iteratedCovGrad (I := I) g₀ r s q A‖ ^ 2 +
           2 * ‖iteratedCovGrad (I := I) g₀ r s q B‖ ^ 2 :=
-      fun q _ => lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ r s q A B
+      fun q _ => lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ r s q A B
     refine le_trans (Finset.sum_le_sum hstep) ?_
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
     have h1 := mul_le_mul_of_nonneg_left (hFA i hi) (by norm_num : (0:ℝ) ≤ 2)
@@ -5389,7 +5227,7 @@ lemma lieCorrectionZero_normSq_iteratedCovGrad_bothCongr_eq (g₀ : SmoothRieman
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ r s
           (rsDomDomCongrSection (I := I) (M := M) g₀ r s σ R) σ')‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ r s q R‖ ^ 2 := by
-  rw [lieCorrectionZero_normSq_eq_integral, lieCorrectionZero_normSq_eq_integral]
+  rw [lieFirstOrder_normSq_eq_integral, lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq (I := I) (M := M) g₀ r s σ' σ R q x
 
@@ -5490,7 +5328,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [hPc_def]
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, lieCorrectionZero_iteratedCovGrad_smul, lieCorrectionZero_iteratedCovGrad_smul]
+        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
     rw [heq]
     calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -5524,14 +5362,14 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
         (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2 +
       2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁)‖ ^ 2 := by
     rw [hdecomp]
-    have k1 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+    have k1 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁
         + lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)
       (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁)
-    have k2 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+    have k2 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)
       (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)
-    have k3 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+    have k3 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg) (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)
     linarith [k1, k2, k3]
   have hIns : ‖iteratedCovGrad (I := I) g₀ 2 2 i
@@ -5550,7 +5388,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
         (Equiv.swap (0 : Fin 2) 1) (Equiv.swap (0 : Fin 2) 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
           (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg)) i
-    have hsplitI := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
+    have hsplitI := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 2 2 i
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg))
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)
@@ -5730,7 +5568,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [hPc_def]
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, lieCorrectionZero_iteratedCovGrad_smul, lieCorrectionZero_iteratedCovGrad_smul]
+        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
     rw [heq]
     calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
@@ -5766,20 +5604,20 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
       2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁).toSection x) := by
     rw [hdecomp]
-    have k1 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+    have k1 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁
         + lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)
       (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁) x
-    have k2 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+    have k2 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)
       (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg) x
-    have k3 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+    have k3 := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg) (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁) x
     linarith [k1, k2, k3]
   have hIns : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg).toSection x) ≤
       4 * (fr * (4 * Λc0 + 4 * Λcb + 2 * ΛW)) := by
-    have hsplitI := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
+    have hsplitI := lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg))
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)

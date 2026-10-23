@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Back
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.SmoothIdentification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.FixedPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.Symmetry
 
 noncomputable section
 
@@ -71,14 +72,6 @@ theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
   cases hab
   rfl
 
-theorem deTurckSmoothN_eq (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) :=
-  rfl
 
 omit [SigmaCompactSpace M] in
 theorem deTurckSmoothRem_congr (g₀ g_bg : SmoothRiemannianMetric I M)
@@ -356,7 +349,7 @@ theorem deTurckRemainderOnLowerState_affine
             (deTurckSmoothRemainder (I := I) g₀ g₀
               (ccTensor02Symm (I := I) (M := M) g₀ S) hδ
               (hreal _ (symm_h2_of_state (I := I) (M := M) g₀ S hball))) := by
-      exact deTurckSmoothN_eq (I := I) (M := M) g₀ g₀ 1
+      exact DifferentialGeometry.RicciFlow.IntrinsicSpectral.smoothN_eq_embed (I := I) (M := M) g₀ g₀ 1
         (ccTensor02Symm (I := I) (M := M) g₀ S) hδ
         (hreal _ (symm_h2_of_state (I := I) (M := M) g₀ S hball))
     have hLHS : tensorHsCongr (I := I) (M := M) g₀ 0 2

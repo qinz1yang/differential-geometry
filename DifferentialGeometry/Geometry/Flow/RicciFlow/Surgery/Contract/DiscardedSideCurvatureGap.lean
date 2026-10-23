@@ -124,12 +124,6 @@ theorem SphericalCutCapTransition.poincareControlled_of_discardedComponentsRound
     (componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor E.discarded
       (componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct E.discarded h))
 
-theorem RetainedCoreObservationTower.hasPoincareStandardDiscarded_of_componentwiseDiscardedGeometry
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
-    (h : T.discardedSideGeometry) : T.hasPoincareStandardDiscarded :=
-  fun n j =>
-    MetricCutCapEvent.poincareStandardDiscarded_of_discardedComponentsRoundOrSphereProduct
-      _ (h n j)
 
 theorem ClosedOrientedManifold.disjoint_componentSet_of_ne (D : ClosedOrientedManifold.{u} 3)
     {C C' : ConnectedComponents D.Carrier} (h : C ≠ C') :

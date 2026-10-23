@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 
 set_option autoImplicit false
 
@@ -133,7 +134,7 @@ theorem surfaceFactor_of_finite_limit_noncompact [properN : ProperSpace N]
     letI _ambientMetric :
       RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
     let G' := finiteMetricReindex K hK G
-    let hr' := two_le_reindex K hK
+    let hr' := DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK
     let hnorm' := finiteMetricReindex_enorm K hK G
     letI _factorCharts := splittingFactorChartedSpace G' hr' hnorm' e
     letI _factorManifold := splittingFactor_isManifold_one G' hr' hnorm' e
@@ -163,7 +164,7 @@ theorem surfaceFactor_of_finite_limit_noncompact [properN : ProperSpace N]
     ⟨G.toRiemannianMetric⟩
   let ambientRiemannian : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   exact surfaceFactor_of_exactSplitting_noncompact (finiteMetricReindex K hK G)
-    (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) (fun x v w => hsec x v w) e
+    (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK) (finiteMetricReindex_enorm K hK G) (fun x v w => hsec x v w) e
 
 end FiniteLimit
 

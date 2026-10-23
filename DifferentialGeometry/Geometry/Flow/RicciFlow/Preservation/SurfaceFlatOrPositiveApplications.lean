@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositive
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
 
 set_option autoImplicit false
 
@@ -20,12 +21,6 @@ theorem flat_or_exists_scalar_pos_of_sectional_nonneg_euclidean_two
       ∃ h : SmoothRiemannianMetric (𝓡 2) M, ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
   flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two finrank_euclideanSpace_fin g hg
 
-theorem connectedSpace_sphere_euclideanSpace_three :
-    ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-    rw [← Module.finrank_eq_rank]
-    norm_num
-  exact isConnected_iff_connectedSpace.mp (isConnected_sphere hrank _ zero_le_one)
 
 theorem roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero :
     SectionalBoundedBelow (I := 𝓡 2) roundTwoSphereShrinkerMetric 0 :=
@@ -38,7 +33,7 @@ theorem roundTwoSphereShrinkerMetric_not_flat :
         (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
         roundTwoSphereShrinkerMetric x v w z u = 0 := by
   intro hflat
-  have := connectedSpace_sphere_euclideanSpace_three
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
   have : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     ConnectedSpace.toNonempty
   let x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := Classical.arbitrary _
@@ -56,7 +51,7 @@ theorem roundTwoSphereShrinkerMetric_not_flat :
 theorem exists_scalar_pos_roundTwoSphere_of_flat_or_positive :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
-  have := connectedSpace_sphere_euclideanSpace_three
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
   (flat_or_exists_scalar_pos_of_sectional_nonneg_euclidean_two roundTwoSphereShrinkerMetric
     roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero).resolve_left
     roundTwoSphereShrinkerMetric_not_flat

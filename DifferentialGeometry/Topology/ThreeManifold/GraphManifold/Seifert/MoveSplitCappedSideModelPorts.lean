@@ -120,7 +120,6 @@ theorem normSq_sub_real (z : ℂ) (c : ℝ) :
   rw [Complex.normSq_apply]
   simp
 
-theorem norm_sq_eq_normSq (z : ℂ) : ‖z‖ ^ 2 = Complex.normSq z := Complex.sq_norm z
 
 theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     (hz : z ∈ outerCollarRegion (sidePort l t)) :
@@ -129,11 +128,11 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
       (‖z - planarCenter 3 (sidePort l t)‖ - planarRadius (sidePort l t)) ≤ 1 / 8 := hz
   have hsq : ∀ a : ℂ, ∀ r : ℝ, 0 ≤ r → ‖a‖ ≤ r → Complex.normSq a ≤ r ^ 2 := by
     intro a r hr ha
-    rw [← norm_sq_eq_normSq]
+    rw [← Complex.sq_norm]
     exact pow_le_pow_left₀ (norm_nonneg a) ha 2
   have hsq' : ∀ a : ℂ, ∀ r : ℝ, 0 ≤ r → r ≤ ‖a‖ → r ^ 2 ≤ Complex.normSq a := by
     intro a r hr ha
-    rw [← norm_sq_eq_normSq]
+    rw [← Complex.sq_norm]
     exact pow_le_pow_left₀ hr ha 2
   fin_cases l <;> cases t
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'

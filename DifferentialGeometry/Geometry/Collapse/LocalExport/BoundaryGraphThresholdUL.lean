@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModelV2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdFinalRM1
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawLiftAlongUL
+import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawLiftAlongUL
 
 set_option autoImplicit false
 

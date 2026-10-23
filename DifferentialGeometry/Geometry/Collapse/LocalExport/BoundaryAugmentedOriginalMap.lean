@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
 
 set_option autoImplicit false

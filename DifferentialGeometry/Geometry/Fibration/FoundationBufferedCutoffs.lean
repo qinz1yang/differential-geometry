@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
-import DifferentialGeometry.Geometry.Fibration.ActualStageCutoffs
+import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 
 set_option autoImplicit false
 

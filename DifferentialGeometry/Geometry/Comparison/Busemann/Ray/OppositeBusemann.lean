@@ -74,7 +74,7 @@ private theorem laplacian_add_at_smooth (g : SmoothRiemannianMetric I M)
     funext y
     simp only [Pi.smul_apply, smul_eq_mul, neg_one_mul]
   rw [heq, neg_one_mul] at hneg
-  have hsub := laplacian_sub_of_contMDiffAt (I := I) (LeviCivita (I := I) g) g hf hh.neg
+  have hsub := laplacian_sub_at_of_contMDiffAt (I := I) (LeviCivita (I := I) g) g hf hh.neg
   rw [hneg] at hsub
   simpa only [sub_neg_eq_add] using hsub
 

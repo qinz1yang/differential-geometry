@@ -75,7 +75,7 @@ theorem smooth_retained_freeFactor {P Q D N : OrientedThreeStage.{u}}
   let c := ConnectedComponents.mk q
   let H := E.trace.tubes.puncturedCoreComponentHomotopyEquivCoreComponent
     E.tube_smooth (E.childCoreComponent c)
-  let : PathConnectedSpace (E.ChildCore c) := childCore_pathConnected E c
+  let : PathConnectedSpace (E.ChildCore c) := SmoothCutCapTransition.pathConnectedSpace_childCore E c
   let x : E.ChildCore c := Classical.choice inferInstance
   let z := H.invFun x
   let y : E.ChildCarrier c := ⟨q, rfl⟩

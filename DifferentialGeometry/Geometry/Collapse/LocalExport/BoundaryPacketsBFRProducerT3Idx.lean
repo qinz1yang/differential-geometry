@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KLProduct
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerV2Idx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerIdx
 
 set_option autoImplicit false
 

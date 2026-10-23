@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesCoreJN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesCore
 
 set_option autoImplicit false
 

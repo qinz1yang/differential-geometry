@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 noncomputable section
@@ -151,7 +152,7 @@ def seam : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) W ∞ wh
   map_target' _ hw := hw
   left_inv' _ hy := T.seamInv_seamMap hy
   right_inv' _ hw := T.seamMap_seamInv hw
-  open_source := isOpen_signedCollarSource
+  open_source := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
   open_target := T.isOpen_seamTarget
   contMDiffOn_toFun y hy :=
     (T.contMDiffAt_cover_root (f := fun y : Torus × ℝ => y.1.2)
@@ -222,7 +223,7 @@ def collar :
   right_inv' w hw := by
     apply Subtype.ext
     change T.seamMap ((T.seamInv w.val).1, -(halfSpacePoint (-T.height w.val) _).val 0) = w.val
-    rw [halfPoint_val_zero, neg_neg]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero, neg_neg]
     have hw' : -1 < T.height w.val := hw
     exact T.seamMap_seamInv ⟨hw', by linarith [show T.height w.val ≤ 0 from w.2]⟩
   open_source := isOpen_lt
@@ -277,13 +278,13 @@ theorem height_torusPoint (t : Torus) : T.height (T.torusPoint t).val = 0 := by
 theorem continuous_torusPoint : Continuous T.torusPoint := by
   have hs : ContMDiff torusModel (𝓡∂ 3) ∞ (fun t : Torus => T.collar (t, halfZero)) :=
     T.collar.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const)
-      halfZero_mem_halfCollarSource
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource
   exact hs.continuous
 
 theorem torusPoint_injective : Injective T.torusPoint := by
   intro t s h
   exact congrArg Prod.fst (T.collar.toOpenPartialHomeomorph.injOn
-    (halfZero_mem_halfCollarSource t) (halfZero_mem_halfCollarSource s) h)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t) (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource s) h)
 
 theorem exists_torusPoint_eq {w : T.pieceSet} (hw : T.height w.val = 0) :
     ∃ t, T.torusPoint t = w := by

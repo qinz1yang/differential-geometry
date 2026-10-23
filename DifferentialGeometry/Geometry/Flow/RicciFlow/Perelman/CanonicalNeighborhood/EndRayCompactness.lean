@@ -1,6 +1,8 @@
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Algebra.Order.Field
 import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+import DifferentialGeometry.Geometry.Metric.Segment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayFromSegment
 
 open Filter Set

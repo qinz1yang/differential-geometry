@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodalFIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodal
 
 set_option autoImplicit false
 noncomputable section

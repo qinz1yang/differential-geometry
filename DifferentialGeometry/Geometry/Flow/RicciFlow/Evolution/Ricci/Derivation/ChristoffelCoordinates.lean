@@ -496,7 +496,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
           nablaRic (t : Real) y b a c)
         (g := fun y : M => nablaRic (t : Real) y c a b)
         ((hN_mdiff a b c).neg.sub (hN_mdiff b a c)) (hN_mdiff c a b)]
-      rw [ricci_mvfderiv_sub (I := I) (v := frame d x₀)
+      rw [Tensor.RicciIdentity.mvfderiv_sub_at (I := I) (v := frame d x₀)
         (f := fun y : M => -nablaRic (t : Real) y a b c)
         (g := fun y : M => nablaRic (t : Real) y b a c)
         (hN_mdiff a b c).neg (hN_mdiff b a c)]
@@ -531,14 +531,14 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
         ext y
         simp
       rw [hsumfun]
-      rw [ricci_mvfderiv_finset_sum (I := I)
+      rw [metric_mvfderiv_finset_sum (I := I)
         (t := (Finset.univ : Finset (CoordinateIdx (𝕜 := Real) E)))
         (f := fun l y =>
           gInv (t : Real) y k l *
             christoffelVariationLoweredRHSInFrame nablaRic (t : Real) y i j l)
         (x := x₀) (v := frame d x₀)]
       · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x₀)
+        rw [mvfderiv_mul_real (I := I) (v := frame d x₀)
           (f := fun y : M => gInv (t : Real) y k l)
           (g := fun y : M =>
             christoffelVariationLoweredRHSInFrame nablaRic (t : Real) y i j l)

@@ -261,7 +261,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
       push_cast
       ring
     have harg : arg ((𝒦).σ.rotTwo (conj z)) = 2 * (𝒦).σ.θ₂ - arg ((𝒦).σ.rotTwo z) := by
-      rw [hr', arg_exp_mul' hcw (by rw [hneg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])
+      rw [hr', DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.arg_exp_mul_of_mem hcw (by rw [hneg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])
         (by rw [hneg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos]), hneg]
       ring
     have hd'' := L.conj_mem_discTwo hd'

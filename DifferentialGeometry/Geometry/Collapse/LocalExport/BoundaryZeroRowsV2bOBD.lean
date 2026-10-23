@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomainsV2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SelectedSmoothCoreViaOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCoreViaOBD
 
 set_option autoImplicit false
 

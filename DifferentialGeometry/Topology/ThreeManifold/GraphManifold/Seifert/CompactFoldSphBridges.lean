@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
 
 set_option autoImplicit false
 
@@ -17,9 +18,7 @@ theorem contDiffAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     contDiffAt_const.add (contDiffAt_const.mul contDiffAt_id)
   exact (h1.div h2 h).restrict_scalars ℝ
 
-theorem contDiff_re_sph' : ContDiff ℝ ∞ (fun z : ℂ => z.re) := reCLM.contDiff
 
-theorem contDiff_im_sph' : ContDiff ℝ ∞ (fun z : ℂ => z.im) := imCLM.contDiff
 
 theorem one_add_real_mul_ne_sph {t : ℝ} {ζ : ℂ} (h : 0 < 1 + t * ζ.re) : (1 : ℂ) + t * ζ ≠ 0 := by
   intro h0
@@ -57,15 +56,15 @@ theorem contDiffAt_norm_sphMoeb_real {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.r
 
 theorem contDiffAt_pairNum_sph {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re) (hne : sphMoeb t ζ ≠ 0) :
     ContDiffAt ℝ ∞ (sphPairNum t) ζ := by
-  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := contDiff_re_sph'.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := EuclidShape.contDiff_re_aux.contDiffAt
   exact ((contDiffAt_const.add (contDiffAt_const.mul hr)).mul
     (contDiffAt_norm_sphMoeb_real h2 hne)).add contDiffAt_const |>.sub hr
 
 theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h2 : 0 < 1 + t * ζ.re)
     (h3 : 0 < sphPairNum t ζ) : ContDiffAt ℝ ∞ (sphPairQ t) ζ := by
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
-  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := contDiff_re_sph'.contDiffAt
-  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := contDiff_im_sph'.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := EuclidShape.contDiff_re_aux.contDiffAt
+  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
     contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
   have hm := contDiffAt_norm_sphMoeb_real h2 hne
@@ -500,14 +499,14 @@ theorem contDiffAt_exp_neg_mul (z : ℂ) :
   (contDiff_const.mul contDiff_id).contDiffAt
 
 theorem contDiffAt_wallSide_zero_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 0) z :=
-  contDiff_im_sph'.contDiffAt
+  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt
 
 theorem contDiffAt_wallSide_one_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 1) z := by
   have h : σ.wallSide 1 = fun w => Real.sin σ.θ₃ * w.re - Real.cos σ.θ₃ * w.im :=
     funext wallSide_one_apply_sph
   rw [h]
-  exact (contDiffAt_const.mul contDiff_re_sph'.contDiffAt).sub
-    (contDiffAt_const.mul contDiff_im_sph'.contDiffAt)
+  exact (contDiffAt_const.mul EuclidShape.contDiff_re_aux.contDiffAt).sub
+    (contDiffAt_const.mul _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt)
 
 section Spherical
 
@@ -533,7 +532,7 @@ theorem sphBridgeZero_refl_zero (z : ℂ) :
   apply twoCircle_congr
   · rw [sphModThree, sphModThree, h2]
   · rw [sphModTwo, sphModTwo, h1]
-  · exact wallSide_refl_zero_sph z
+  · exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_refl_zero_sph z
   · rw [sphCofBridgeZero, sphCofBridgeZero, sphModThree, sphModThree, sphModTwo, sphModTwo, h1,
       h2, sphCofZero_refl_zero]
 
@@ -572,7 +571,7 @@ theorem contDiffAt_sphCanon_of {j : Fin 3} {z : ℂ} {d : ℂ → ℝ} (hd : Con
 
 theorem contDiffAt_sphSideTwo {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.sphSideTwo z :=
-  contDiff_im_sph'.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
+  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.contDiff_im_aux.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
 
 theorem contDiffAt_sphBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     ContDiffAt ℝ ∞ σ.sphBridgeZero z := by
@@ -722,9 +721,9 @@ theorem norm_sphBridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   obtain ⟨e1, e2⟩ := norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)
   have hA := sphModOne_mem hs hz
   have hB := sphModTwo_mem hs hz
-  have q1 := sq_norm_eq_sph (σ.sphBridgeTwo z - 3 / 2)
-  have q2 := sq_norm_eq_sph (σ.sphBridgeTwo z + 3 / 2)
-  have q := sq_norm_eq_sph (σ.sphBridgeTwo z)
+  have q1 := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph (σ.sphBridgeTwo z - 3 / 2)
+  have q2 := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph (σ.sphBridgeTwo z + 3 / 2)
+  have q := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.sq_norm_eq_sph (σ.sphBridgeTwo z)
   rw [e1] at q1
   rw [e2] at q2
   simp only [sub_re, add_re, sub_im, add_im, div_ofNat_re, div_ofNat_im, Complex.re_ofNat,

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BallEmbeddingFamilyStraightening
+import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
 
 set_option autoImplicit false
 

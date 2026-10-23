@@ -5,8 +5,8 @@ Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartRelativeGeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingIntersectionConfinement
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercingSurfacePatches
+import DifferentialGeometry.Topology.PiecewiseLinear.PiercingIntersectionConfinement
+import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSurfacePatches
 
 open Set Topology
 

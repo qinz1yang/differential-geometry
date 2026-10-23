@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 
 set_option autoImplicit false
 
@@ -456,7 +457,7 @@ theorem canon_add_canon_one_three {z : ℂ} (hz : z ∈ domOneThree σ) :
     rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
       Complex.norm_exp_ofReal_mul_I, one_mul]
   rw [hn, ← norm_mob_vertexOne_eq] at e
-  rw [add_comm, wallSide_one_eq_neg_im, neg_sq]
+  rw [add_comm, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_sq]
   exact e
 
 theorem canon_add_canon_one_two {z : ℂ} (hz : z ∈ domOneTwo σ) :
@@ -491,7 +492,7 @@ theorem cofOneTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ) : 0 < cofOneTwo σ z :
 
 omit h in
 theorem re_nonneg_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re :=
-  re_nonneg_of_sector (θ₃_pos σ) (θ₃_le σ) (sector_three hz).1 (sector_three hz).2
+  re_nonneg_of_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (sector_three hz).1 (sector_three hz).2
 
 omit h in
 theorem eq_ofReal_of_im {z : ℂ} (hz : z.im = 0) : z = (z.re : ℂ) :=
@@ -520,7 +521,7 @@ theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 :
         rw [hx, wallSide_two_ofReal h] at hw
         have hr1 : z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm z) hz1
         have : 0 < 1 - sideTwoThree σ * z.re := by nlinarith
-        have := mul_pos (mul_pos (sin_pos_of_le (θ₂_pos σ) (θ₂_le σ))
+        have := mul_pos (mul_pos (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
           (show 0 < z.re - sideTwoThree σ by linarith)) this
         nlinarith
       · exact h2 (by rw [hx, vertexTwo_eq, hc])
@@ -536,7 +537,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * W := by
     rw [hW, ← mul_assoc, exp_mul_exp_neg, one_mul]
   have hWi : W.im = -σ.wallSide 1 z := by
-    rw [wallSide_one_eq_neg_im, neg_neg]
+    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
   have hre : 0 ≤ W.re := by
     have e1 : (conj W).im = σ.wallSide 1 z := by rw [Complex.conj_im, hWi, neg_neg]
     have e2 : (exp (-((σ.θ₃ : ℂ) * I)) * conj W).im = -z.im := by
@@ -546,7 +547,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         ring_nf
         rw [Complex.exp_zero, one_mul]
       rw [this, Complex.conj_im]
-    have := re_nonneg_of_sector (θ₃_pos σ) (θ₃_le σ) (W := conj W) (by rw [e1]; exact hz.2 1)
+    have := re_nonneg_of_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (W := conj W) (by rw [e1]; exact hz.2 1)
       (by rw [e2]; have h00 : 0 ≤ z.im := hz.2 0; linarith)
     rwa [Complex.conj_re] at this
   have t0 := sideOneThree_pos h
@@ -572,7 +573,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) (by rw [hn]; exact hz1)
         have a1 : 0 < 1 - sideOneThree σ * W.re := by nlinarith
         have a2 := mul_pos (mul_pos (mul_pos (sideTwoThree_pos h)
-          (sin_pos_of_le (θ₂_pos σ) (θ₂_le σ))) (show 0 < W.re - sideOneThree σ by linarith)) a1
+          (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - sideOneThree σ by linarith)) a1
         nlinarith
       · exact h1 (by rw [ez, hx, vertexOne_eq, hc, mul_comm])
     · exact Or.inl hi
@@ -595,7 +596,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
   set W := σ.rotTwo z with hW
   have hW1 : ‖W‖ < 1 := norm_rotTwo_lt_one h hz1
   have hs := sector_two h hz
-  have hre : 0 ≤ W.re := re_nonneg_of_sector (θ₂_pos σ) (θ₂_le σ) hs.1 hs.2
+  have hre : 0 ≤ W.re := re_nonneg_of_sector (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have t0 := sideOneTwo_pos h
   have t1 := sideOneTwo_lt_one h
   refine ⟨hz1, mem_pairDom t0 t1 hW1 ?_ ?_⟩
@@ -622,7 +623,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
         have a1 : 0 < 1 - sideOneTwo σ * W.re := by nlinarith
         have a2 : 0 < (W.re - sideOneTwo σ) / (1 - sideOneTwo σ * W.re) :=
           div_pos (by linarith) a1
-        have a3 := sin_pos_of_le (θ₁_pos σ) (θ₁_le σ)
+        have a3 := sin_pos_of_le (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
         nlinarith
       · refine absurd (rotTwo_injOn h hz1 (norm_vertexOne_lt_one h) ?_) h1
         rw [← hW, hx, rotTwo_vertexOne h, hW, ← hc]

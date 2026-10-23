@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSegmentLocalization
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
-import DifferentialGeometry.Geometry.Fibration.ActualStageFirstPruning
+import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
 
 set_option autoImplicit false
 

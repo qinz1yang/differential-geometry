@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShiftedJacobiIndexV2
+import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShiftedJacobiIndex
 
 set_option autoImplicit false
 

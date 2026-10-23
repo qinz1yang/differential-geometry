@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureNonneg
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusFinal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranch
 
 set_option autoImplicit false
 

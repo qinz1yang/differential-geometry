@@ -225,7 +225,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       _ = 0 := by
         apply Finset.sum_eq_zero
         intro j hj
-        have hz := DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+        have hz := DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
           (I := I) (M := M) g₀ 0 2 j
           (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2)
         have hzero : iteratedCovGrad (I := I) g₀ 0 2 j
@@ -300,7 +300,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
-    rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real,
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
       norm_smul, Real.norm_eq_abs]
     rw [mul_pow]
     norm_num

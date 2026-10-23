@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPoints
+import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFaceBIF
 
 set_option autoImplicit false
 
@@ -47,7 +48,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
         push_cast at h ⊢; linarith) using 4
       ring
     have hn : Complex.normSq (w - ((-(4 / 27) * A : ℝ) : ℂ)) ≤ (4 / 9) ^ 2 := by
-      rw [← Complex.sq_norm]; exact pow_le_pow_left₀ (norm_nonneg _) hR 2
+      rw [← _root_.Complex.sq_norm]; exact pow_le_pow_left₀ (norm_nonneg _) hR 2
     rw [normSq_sub_ofReal] at hn
     have e : circleSign (sidePort l t) (hostChart l w) =
         3 - ‖((planarCenter 3 l : ℝ) : ℂ) + w⁻¹‖ := by
@@ -77,7 +78,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
         push_cast at h ⊢; linarith) using 4
       ring
     have hn : Complex.normSq (w - (((4 / 35) * A : ℝ) : ℂ)) ≤ (2 / 35) ^ 2 := by
-      rw [← Complex.sq_norm]; exact pow_le_pow_left₀ (norm_nonneg _) hR 2
+      rw [← _root_.Complex.sq_norm]; exact pow_le_pow_left₀ (norm_nonneg _) hR 2
     rw [normSq_sub_ofReal] at hn
     have e : circleSign (sidePort l t) (hostChart l w) =
         ‖((-A : ℝ) : ℂ) + w⁻¹‖ - 1 / 2 := by
@@ -146,7 +147,7 @@ theorem one_le_abs_im_of_level {l : Fin 3} {w : ℂ} (hw : 2 ≤ ‖w‖)
   push Not at hc
   have hX := abs_re_le_of_level hc.le hlev
   have h4 : 4 ≤ ‖w‖ ^ 2 := by nlinarith
-  rw [Complex.sq_norm, Complex.normSq_apply] at h4
+  rw [_root_.Complex.sq_norm, Complex.normSq_apply] at h4
   have h1 := abs_lt.mp hc
   have h2 := abs_le.mp hX
   nlinarith
@@ -280,7 +281,7 @@ theorem norm_eq_of_one_le_im (l : Fin 3) {w : ℂ} (hY : 1 ≤ |w.im|) :
   have hA := angleScale_pos (stripLevel l w)
   have hA2 := angleScale_sq (stripLevel l w)
   have e : ‖w‖ ^ 2 = (|w.im| * angleScale (stripLevel l w)) ^ 2 := by
-    rw [Complex.sq_norm, Complex.normSq_apply, mul_pow, hA2, hre]
+    rw [_root_.Complex.sq_norm, Complex.normSq_apply, mul_pow, hA2, hre]
     have h2 := sq_abs w.im
     linear_combination -h2
   exact (pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero).mp e
@@ -299,7 +300,7 @@ theorem norm_lt_of_level {l : Fin 3} {w : ℂ} (hlev : |stripLevel l w| < 3)
     have hX := abs_re_le_of_level h1.le hlev
     have h2 := two_le_hostRadius l.val
     have hn : ‖w‖ ^ 2 < 2 ^ 2 := by
-      rw [Complex.sq_norm, Complex.normSq_apply]
+      rw [_root_.Complex.sq_norm, Complex.normSq_apply]
       have a1 := abs_lt.mp h1
       have a2 := abs_le.mp hX
       nlinarith
@@ -365,17 +366,14 @@ theorem sgnR_mul_lt_three {t : Bool} {x : ℝ} (hx : |x| < 3) : sgnR t * x < 3 :
   have := abs_lt.mp hx
   rcases sgnR_eq t with e | e <;> rw [e] <;> linarith
 
-theorem sqrt_three_half_sq : (Real.sqrt 3 / 2) ^ 2 = 3 / 4 := by
-  rw [div_pow, Real.sq_sqrt (by norm_num)]
-  norm_num
 
 theorem sqrt_three_half_lt_one : Real.sqrt 3 / 2 < 1 := by
-  have h := sqrt_three_half_sq
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
   have h0 : 0 ≤ Real.sqrt 3 / 2 := by positivity
   nlinarith
 
 theorem seamHeight_pos_of_lt {x : ℝ} (hx : |x| < Real.sqrt 3 / 2) : 0 < seamHeight x := by
-  have h := sqrt_three_half_sq
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
   have hx2 : x ^ 2 < 3 / 4 := by
     rw [← h, ← sq_abs x]
     exact pow_lt_pow_left₀ hx (abs_nonneg x) two_ne_zero
@@ -386,14 +384,14 @@ theorem seamHeight_pos_of_lt {x : ℝ} (hx : |x| < Real.sqrt 3 / 2) : 0 < seamHe
   linarith
 
 theorem seamHeight_sqrt_three_half : seamHeight (Real.sqrt 3 / 2) = 0 := by
-  have h := sqrt_three_half_sq
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
   have hl : latRadius (Real.sqrt 3 / 2) = 1 / 2 := by
     rw [latRadius, h, show (1 : ℝ) - 3 / 4 = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [seamHeight, hl]
   norm_num
 
 theorem seamHeight_neg_sqrt_three_half : seamHeight (-(Real.sqrt 3 / 2)) = 0 := by
-  have h := sqrt_three_half_sq
+  have h := DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF
   have hl : latRadius (-(Real.sqrt 3 / 2)) = 1 / 2 := by
     rw [latRadius, neg_sq, h, show (1 : ℝ) - 3 / 4 = (1 / 2) ^ 2 by norm_num,
       Real.sqrt_sq (by norm_num)]
@@ -409,10 +407,10 @@ theorem exists_bandHeight_eq (l : ℕ) {y : ℝ} (hy : |y| < hostRadius l 0) :
     (contDiffAt_bandHeight l (abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩ |>.trans_lt
       hr1)).continuousAt.continuousWithinAt
   have hlo : bandHeight l (-r) = -hostRadius l 0 := by
-    rw [bandHeight_of_le l (by linarith [show (1 / 2 : ℝ) < r by nlinarith [sqrt_three_half_sq]]),
+    rw [bandHeight_of_le l (by linarith [show (1 / 2 : ℝ) < r by nlinarith [DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF]]),
       seamHeight_neg_sqrt_three_half]
   have hhi : bandHeight l r = hostRadius l 0 := by
-    rw [bandHeight_of_ge l (by nlinarith [sqrt_three_half_sq]), seamHeight_sqrt_three_half]
+    rw [bandHeight_of_ge l (by nlinarith [DifferentialGeometry.Topology.Surface.sqrt_three_half_sq_BIF]), seamHeight_sqrt_three_half]
   have hmem : y ∈ Ioo (bandHeight l (-r)) (bandHeight l r) := by
     rw [hlo, hhi]
     exact ⟨by linarith [(abs_lt.mp hy).1], (abs_lt.mp hy).2⟩

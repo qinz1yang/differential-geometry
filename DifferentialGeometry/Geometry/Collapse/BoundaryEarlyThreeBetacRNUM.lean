@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoiceBSTD2
+import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
 
 set_option autoImplicit false
 

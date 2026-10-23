@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimDerivative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualSlimZeroComparison
+import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
 
 set_option autoImplicit false
 

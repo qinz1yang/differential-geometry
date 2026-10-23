@@ -14,10 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem heq_apply_of_eq {α : Sort*} {β : α → Sort*} (f : (a : α) → β a) {a b : α}
-    (h : a = b) : HEq (f a) (f b) := by
-  cases h
-  exact HEq.rfl
 
 namespace MetricCutCapEvent
 
@@ -577,7 +573,7 @@ theorem appendEvent_isPrefixOf (H : ObservedHistory.{u}) {Q : OrientedThreeStage
   have htime (j : Fin ((K.restrict b).eventCount + 1)) :
       (K.restrict b).time j = H.time (Fin.cast (congrArg (· + 1) hc) j) :=
     (restrict_time_apply K b j).trans
-      ((eq_of_heq (heq_apply_of_eq K.time (hidxT j))).trans
+      ((eq_of_heq (congr_arg_heq K.time (hidxT j))).trans
         ((appendEvent_time_apply H hs E hinit _).trans
           (extendTime_castSucc H s (Fin.cast (congrArg (· + 1) hc) j))))
   have hlast : (K.restrict b).time (Fin.last (K.restrict b).eventCount) =
@@ -586,14 +582,14 @@ theorem appendEvent_isPrefixOf (H : ObservedHistory.{u}) {Q : OrientedThreeStage
   have hstage (j : Fin ((K.restrict b).eventCount + 1)) :
       (K.restrict b).stage j = H.stage (Fin.cast (congrArg (· + 1) hc) j) :=
     (restrict_stage_apply K b j).trans
-      ((eq_of_heq (heq_apply_of_eq K.stage (hidxT j))).trans
+      ((eq_of_heq (congr_arg_heq K.stage (hidxT j))).trans
         ((appendEvent_stage_apply H hs E hinit _).trans
           (extendStage_castSucc H Q E.outputMetric (Fin.cast (congrArg (· + 1) hc) j))))
   have hinitm (j : Fin ((K.restrict b).eventCount + 1)) :
       HEq ((K.restrict b).initialMetric j)
         (H.initialMetric (Fin.cast (congrArg (· + 1) hc) j)) :=
     (restrict_initialMetric_heq K b j).trans
-      ((heq_apply_of_eq K.initialMetric (hidxT j)).trans
+      ((congr_arg_heq K.initialMetric (hidxT j)).trans
         (appendEvent_initialMetric_castSucc_heq H hs E hinit
           (Fin.cast (congrArg (· + 1) hc) j)))
   have hevent (i : Fin ((K.restrict b).eventCount)) :
@@ -603,7 +599,7 @@ theorem appendEvent_isPrefixOf (H : ObservedHistory.{u}) {Q : OrientedThreeStage
       ((restrict_event K b i).trans
         ((heq_of_eq (appendEvent_event_apply H hs E hinit
             (Fin.castLE (Nat.le_of_lt_succ (K.activeStage b).isLt) i))).trans
-          ((heq_apply_of_eq (H.extendEventFamily E) (hidxE i)).trans
+          ((congr_arg_heq (H.extendEventFamily E) (hidxE i)).trans
             ((heq_of_eq (extendEventFamily_castSucc H E (Fin.cast hc i))).trans
               (MetricCutCapEvent.heq_transport _ _ _ _
                 (H.event (Fin.cast hc i)))))))
@@ -612,7 +608,7 @@ theorem appendEvent_isPrefixOf (H : ObservedHistory.{u}) {Q : OrientedThreeStage
       HEq ((K.restrict b).stageMetric j τ)
         (H.stageMetric (Fin.cast (congrArg (· + 1) hc) j) τ) := by
     refine (K.restrict_stageMetric b j τ hτ).trans ?_
-    refine (heq_apply_of_eq (fun x => K.stageMetric x τ) (hidxT j)).trans ?_
+    refine (congr_arg_heq (fun x => K.stageMetric x τ) (hidxT j)).trans ?_
     generalize hk : Fin.cast (congrArg (· + 1) hc) j = k
     cases k using Fin.lastCases with
     | cast i =>
@@ -692,7 +688,7 @@ theorem appendEvent_toHistory_samePresentation (H : RetainedCoreHistory.{u})
         (K.initialMetric (Fin.cast (congrArg (· + 1) hcnt) j)) := by
     rw [show (H.appendEvent hs E hinit).toHistory.initialMetric =
         (H.toHistory).extendMetric Q E.outputMetric from rfl, hKinitial]
-    exact heq_apply_of_eq (fun x => (H.toHistory).extendMetric Q E.outputMetric x)
+    exact congr_arg_heq (fun x => (H.toHistory).extendMetric Q E.outputMetric x)
       (Fin.ext (by simp))
   have hevHeq (i : Fin ((H.appendEvent hs E hinit).toHistory.eventCount)) :
       HEq ((H.appendEvent hs E hinit).toHistory.event i) (K.event (Fin.cast hcnt i)) := by
@@ -700,7 +696,7 @@ theorem appendEvent_toHistory_samePresentation (H : RetainedCoreHistory.{u})
     refine (heq_of_eq (show (H.appendEvent hs E hinit).toHistory.event i =
       (H.extendCoreEventFamily E i).toMetricCutCapEvent from rfl)).trans ?_
     refine (heq_of_eq (extendCoreEventFamily_toMetricCutCapEvent H E i)).trans ?_
-    refine (heq_apply_of_eq
+    refine (congr_arg_heq
       (fun x => (H.toHistory).extendEventFamily E.toMetricCutCapEvent x) hidx).trans ?_
     exact (heq_of_eq (congrArg
       (fun g => g (Fin.cast hcnt i)) hKevent)).symm
@@ -753,7 +749,7 @@ theorem appendEvent_toHistory_samePresentation (H : RetainedCoreHistory.{u})
       rw [hidxlast', hL, hR, hKinitial,
         show (H.appendEvent hs E hinit).toHistory.initialMetric =
           (H.toHistory).extendMetric Q E.outputMetric from rfl]
-      exact heq_apply_of_eq (fun x => (H.toHistory).extendMetric Q E.outputMetric x)
+      exact congr_arg_heq (fun x => (H.toHistory).extendMetric Q E.outputMetric x)
         hidxlast
   exact
     { horizon_eq := (appendEvent_horizon H hs E hinit).trans

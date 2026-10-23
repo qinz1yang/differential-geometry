@@ -906,7 +906,7 @@ private theorem operatorFieldComposition_capped_grid_bound (g₀ : SmoothRiemann
               Combinatorics.windowPairCellCount (n + 2) (m + 2)) *
         Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 2 3 4 core W23 x) ?_
   have hwin_nn : ∀ K W : ℕ, 0 ≤ Combinatorics.boundedFactorGridWindow b K W :=
     fun K W => Combinatorics.boundedFactorGridWindow_nonneg b hb K W
@@ -1269,9 +1269,9 @@ theorem riemannianFiberNormSq_operatorFieldComposition_sharpFlatEndoCc_contravar
           rw [mul_pow, hsqu]
   rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 1 1 c D
     (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sharpFlatEndoCc (I := I) g₀ g₁) x]
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 c x _ e bse hnE hbse
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 c x _ e bse hnE hbse
     horth]
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 c x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 c x
     (D.toSection x) e bse hnE hbse horth]
   have hcomp : ∀ (K : Fin 1 → Fin n) (J : Fin c → Fin n),
       fiberNormSqComponent (I := I) (M := M) g₀ x 1 c
@@ -2308,9 +2308,9 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_operator_le (g : Sm
       κ * riemannianFiberNormSq (I := I) (M := M) g p (b + w) x
         (show TensorRSSpace p (b + w) I x from U) := by
   classical
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g p (c + w) x _ e bse hn
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g p (c + w) x _ e bse hn
     hbse horth]
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g p (b + w) x _ e bse hn
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g p (b + w) x _ e bse hn
     hbse horth]
   have hcomp : ∀ (K : Fin p → Fin n) (J : Fin (c + w) → Fin n),
       fiberNormSqComponent (I := I) (M := M) g x p (c + w)

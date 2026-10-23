@@ -14,8 +14,8 @@ import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Curvature.RicciPullbackDerivative
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PIdentities
+import DifferentialGeometry.Tensor.Alternating.Defs
+import DifferentialGeometry.Geometry.Curvature.PIdentities
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import DifferentialGeometry.Tensor.Alternating.Wedge
 

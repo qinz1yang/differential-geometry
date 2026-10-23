@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
 import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 
 noncomputable section
 
@@ -400,21 +401,13 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci
     (fun τ hτ x => hpos τ x)
     ha hab (by intro τ hτ; trivial) (by intro τ hτ; trivial) (by intro τ hτ; trivial) x
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-theorem metric_inner_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · rw [hv]
-    simp
-  · exact le_of_lt (g.pos x v hv)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem metric_inner_add_inner_ge_neg_quarter
     (g : SmoothRiemannianMetric I M) (x : M) (p v : TangentSpace I x) :
     -(1 / 4) * g.inner x v v ≤ g.inner x p p + g.inner x p v := by
   let w : TangentSpace I x := p + ((1 / 2 : ℝ)) • v
-  have hnonneg : 0 ≤ g.inner x w w := metric_inner_nonneg g x w
+  have hnonneg : 0 ≤ g.inner x w w := Laplacian.SmoothRiemannianMetric_inner_self_nonneg g x w
   have hsq : g.inner x w w = g.inner x p p + g.inner x p v + (1 / 4) * g.inner x v v := by
     have hlin1 : g.inner x (p + ((1 / 2 : ℝ)) • v) = g.inner x p + ((1 / 2 : ℝ)) • g.inner x v := by
       rw [(g.inner x).map_add]
@@ -497,7 +490,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     obtain ⟨v, hv_exp, hv_len⟩ :=
       hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm x y
     let uvec : TangentSpace I x := d⁻¹ • v
-    have hvv_nn : 0 ≤ g.inner x v v := metric_inner_nonneg g x v
+    have hvv_nn : 0 ≤ g.inner x v v := Laplacian.SmoothRiemannianMetric_inner_self_nonneg g x v
     have hvv_sq : g.inner x v v = d ^ 2 := by
       have := congrArg (· ^ 2) hv_len
       simpa [Real.sq_sqrt hvv_nn] using this

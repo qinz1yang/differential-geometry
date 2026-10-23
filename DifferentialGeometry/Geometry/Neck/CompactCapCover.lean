@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapConnectedInterior
+import DifferentialGeometry.Topology.Manifold.SpatialCapConnectedInterior
 import DifferentialGeometry.Geometry.Neck.CompactCapGrowth
 import DifferentialGeometry.Geometry.Neck.QuarterBandPacking
 import DifferentialGeometry.Geometry.Neck.SpatialFrontierRecentering

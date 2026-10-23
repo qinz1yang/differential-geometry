@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Geometry.Euclidean.Inversion.Basic
 import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
+import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 
 open Set Topology
 

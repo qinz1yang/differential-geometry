@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainLocalFacesHorizJN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimEndFreeOCLConsumer
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimEndFreeOCLConsumer
 
 set_option autoImplicit false
 

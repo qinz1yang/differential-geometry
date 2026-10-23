@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelTypes
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 
 set_option autoImplicit false
 

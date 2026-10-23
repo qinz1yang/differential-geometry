@@ -74,6 +74,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.ChainRule
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -1397,7 +1398,7 @@ theorem ricci_continuous_in_metric_time
               chartRicciTensor (I := I) (g_DT t) x i k (extChartAt I x x) := by
     intro t
     exact ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) (g_DT t) x
-      (chartRiemannBasisIdentity_holds (I := I) (g_DT t) x) v w
+      (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) (g_DT t) x) v w
   rw [show (fun s : ℝ => ricciTensor (I := I) (g_DT s) x v w)
         = fun s : ℝ => ∑ i : Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E),

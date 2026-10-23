@@ -3,9 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Co
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteReferenceLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedMetricBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CompactDoublePatchCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MetricTruncationNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ReferenceCurvatureBounds
+import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
+import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
+import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
 
 set_option autoImplicit false
 noncomputable section

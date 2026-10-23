@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducer
 
 set_option autoImplicit false
 

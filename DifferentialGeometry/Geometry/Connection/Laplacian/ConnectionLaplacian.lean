@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -237,29 +239,7 @@ theorem connLaplacian_grad_hessian_symm [I.Boundaryless]
                   (fun b => gradFun (I := I) g f b) x (Y x)) (X x) :=
   inner_cov_gradFun_symm (I := I) g hf hX hY
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem connLaplacian_grad_curvature_term [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {B w : Π b : M, TangentSpace I b} {x : M}
-    (hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B))
-    (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% w)) :
-    g.inner x (riemannSec (LeviCivita (I := I) g) B w
-                (fun b => gradFun (I := I) g f b) x) (B x) =
-      - g.inner x (gradFun (I := I) g f x)
-          (riemannSec (LeviCivita (I := I) g) B w B x) :=
-  inner_riemannSec_gradFun_skew_symm (I := I) g hf hB hw
 
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem smoothOrthoFrame_orthonormal_center
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    g.inner x
-        (smoothOrthoFrame (I := I) g x i x)
-        (smoothOrthoFrame (I := I) g x j x) =
-      if i = j then 1 else 0 :=
-  smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem smoothOrthoFrame_isSmooth

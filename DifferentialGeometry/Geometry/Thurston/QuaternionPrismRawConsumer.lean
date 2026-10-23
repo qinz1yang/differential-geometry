@@ -1,0 +1,56 @@
+import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw
+import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.QuaternionPrismX127R3
+open DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRawX127
+open DifferentialGeometry.Geometry.QuaternionPrismRawRecognitionX127
+open DifferentialGeometry.Geometry.QuaternionPrismConjugateRawX127
+open DifferentialGeometry.Geometry.QuaternionPrismSpaceFormFaithfulX127
+open scoped Manifold ContDiff
+
+universe u
+
+namespace DifferentialGeometry.Geometry.QuaternionPrismRawConsumerX127
+
+theorem order_eight_raw_X127 :
+    Nat.card (spaceForm_X127 2).group = 8 ∧
+      (∃ a b : (spaceForm_X127 2).group, a * b ≠ b * a) ∧
+      Nonempty (RawGraphPresentation (NoCuts.carrier
+        ((spaceForm_X127 2).manifold.ulift.{0, u}))) :=
+  noncyclic_prismRaw_X127 2 le_rfl
+
+theorem order_twelve_raw_X127 :
+    Nat.card (spaceForm_X127 3).group = 12 ∧
+      (∃ a b : (spaceForm_X127 3).group, a * b ≠ b * a) ∧
+      Nonempty (RawGraphPresentation (NoCuts.carrier
+        ((spaceForm_X127 3).manifold.ulift.{0, u}))) :=
+  noncyclic_prismRaw_X127 3 (by decide)
+
+theorem prismRaw_one_component_X127 (n : ℕ) [NeZero n] :
+    (prismHopfRawPresentation_X127 n).components.count = 1 :=
+  RawGraphPresentation.ofClosedCircleFibration_components_count
+    (spaceForm_X127 n).manifold (prismHopfCircleFibration_X127 n)
+
+theorem prismRaw_no_pairing_X127 (n : ℕ) [NeZero n] :
+    (prismHopfRawPresentation_X127 n).pairing.count = 0 :=
+  RawGraphPresentation.ofClosedCircleFibration_pairing_count
+    (spaceForm_X127 n).manifold (prismHopfCircleFibration_X127 n)
+
+theorem prismProjectedHopf_proper_submersion_X127 (n : ℕ) [NeZero n]
+    (x : (spaceForm_X127 n).Orbit) :
+    IsProperMap (prismProjectedHopf_X127 n) ∧
+      Function.Surjective (mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf_X127 n) x) :=
+  ⟨prismProjectedHopf_isProper_X127 n, prismProjectedHopf_mfderiv_surjective_X127 n x⟩
+
+theorem prismRaw_identity_conjugate_X127 (n : ℕ) [NeZero n] :
+    Nonempty (RawGraphPresentation (NoCuts.carrier
+      (conjSphericalSpaceFormGroup (spaceForm_X127 n)
+        (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 4)))).manifold.ulift.{0, u})) :=
+  nonempty_rawGraphPresentation_conjugatePrism_X127 n _
+
+end DifferentialGeometry.Geometry.QuaternionPrismRawConsumerX127

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOverXBABSTD2
+import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
 
 set_option autoImplicit false
 

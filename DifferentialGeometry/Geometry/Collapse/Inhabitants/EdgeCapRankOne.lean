@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
+import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainZeroExit74
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ZeroDomainsOfExits74Consumer
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroExit74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits74Consumer
 
 set_option autoImplicit false
 

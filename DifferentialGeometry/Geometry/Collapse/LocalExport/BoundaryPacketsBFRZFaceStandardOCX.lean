@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SublevelFaceStandardParam
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 
 set_option autoImplicit false

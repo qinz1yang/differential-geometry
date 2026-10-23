@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFamily
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCentres
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRank
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimCentre
+import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ZeroTypes
+import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopFamily
 
 set_option autoImplicit false
 noncomputable section

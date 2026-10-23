@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.WeightedCalculus
+import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
 
 open DifferentialGeometry.Geometry.Curvature
 

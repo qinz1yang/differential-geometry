@@ -280,29 +280,6 @@ theorem exists_canonicalWitness_of_constantCurvature
     rw [h]
     simp
 
-theorem exists_canonicalWitness_roundSphereThree_via_constantCurvature
-    (x : RoundSphereThree) {eps : ℝ} (heps : 0 < eps) (heps_one : eps < 1) :
-    ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-      Nonempty (CanonicalWitness (roundSphereThreeSolution (RealTimeInterval.univ 0))
-        eps C1 C2 x 0) := by
-  let : ConnectedSpace RoundSphereThree := by
-    refine isConnected_iff_connectedSpace.mp ?_
-    refine isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 (r := 1) (by norm_num)
-    rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
-    norm_num
-  have hcurv : ∀ (z : RoundSphereThree) (v w : TangentSpace I3 z),
-      metricRm04At roundSphereThreeMetric z (vec4 v w w v) =
-        (1 / 6 : ℝ) * (roundSphereThreeMetric.inner z v v *
-          roundSphereThreeMetric.inner z w w -
-          (roundSphereThreeMetric.inner z v w) ^ 2) := by
-    intro z v w
-    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
-      funext i
-      fin_cases i <;> simp [vec4]
-    rw [← hvec]
-    exact roundSphereThree_constant_curvature z v w
-  exact exists_canonicalWitness_of_constantCurvature roundSphereThreeMetric hcurv
-    roundSphereThree_scalar_one x heps heps_one
 
 noncomputable def roundSphereQuotientUnitMetric
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :

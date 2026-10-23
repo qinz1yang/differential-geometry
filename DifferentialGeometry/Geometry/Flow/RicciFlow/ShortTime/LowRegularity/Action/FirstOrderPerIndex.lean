@@ -813,10 +813,10 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
     exact hs
   refine hroot.trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-  refine le_trans (sqrtAdd2 _ _ hA0_nn hA1_nn) ?_
+  refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hA0_nn hA1_nn) ?_
   refine add_le_add ?_ ?_
-  · refine le_trans (sqrtAdd2 _ _ hSM0_nn htop0) ?_
-    refine add_le_add (le_trans (sqrtAdd2 _ _ hS0_nn hmid0) ?_) ?_
+  · refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hSM0_nn htop0) ?_
+    refine add_le_add (le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hS0_nn hmid0) ?_) ?_
     · refine add_le_add ?_ ?_
       · refine le_trans (sqrtFinSum (Finset.range (q - 1)) _ hterm0) ?_
         refine Finset.sum_le_sum (fun i _ => ?_)
@@ -871,7 +871,7 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
           (Real.sqrt_nonneg _)
       · exact mul_nonneg (Real.sqrt_nonneg _)
           (by linarith only [Real.sqrt_nonneg (J 4)])
-  · refine le_trans (sqrtAdd2 _ _ hS1_nn htop1) ?_
+  · refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hS1_nn htop1) ?_
     refine add_le_add ?_ ?_
     · refine le_trans (sqrtFinSum (Finset.range q) _ hterm1) ?_
       refine Finset.sum_le_sum (fun i _ => ?_)

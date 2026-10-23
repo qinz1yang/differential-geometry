@@ -55,7 +55,7 @@ theorem riemannianFiberNormSq_comp_clm_le
         map_add' := fun W₁ W₂ => ContinuousLinearMap.comp_add φ _ _
         map_smul' := fun c W => ContinuousLinearMap.comp_smul φ c _ }
   obtain ⟨Cφ, hCφ_nn, hCφ⟩ :=
-    riemannianFiberNormSq_clm_apply_le (I := I) (M := M) g r s x appOp
+    DifferentialGeometry.Integral.Connection.riemannianFiberNormSq_clm_apply_le (I := I) (M := M) g r s x appOp
   refine ⟨Cφ, hCφ_nn, fun W => ?_⟩
   have happ : appOp W = (show TensorRSSpace 0 s I x from
       φ.comp (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W)) := rfl

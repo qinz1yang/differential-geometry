@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCarrierWitnessesBFZD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerV2Idx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducerIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroSublevelTypesCarrierBFZD
 
 set_option autoImplicit false

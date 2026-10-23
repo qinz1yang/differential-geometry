@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRmAlgebra
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 
 set_option autoImplicit false
 

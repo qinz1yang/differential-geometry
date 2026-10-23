@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusData
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusSystem
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 
 set_option autoImplicit false
 
@@ -159,12 +160,6 @@ theorem flow_add (c : Fin P.cutCount ⊕ T.OwnedSide i) (a b : ℝ) (x : T.compo
   · exact (MobiusCore.cutLift F P c).flow_add a b x
   · exact (MobiusCore.bottomLift F P _ _).flow_add a b x
 
-theorem halfSpace_ext {h h' : EuclideanHalfSpace 1} (e : h.val 0 = h'.val 0) : h = h' := by
-  rw [← halfPoint_eq_self h h.2 rfl, ← halfPoint_eq_self h' h'.2 rfl]
-  have key : ∀ (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b), a = b → halfSpacePoint a ha = halfSpacePoint b hb := by
-    rintro a _ ha hb rfl
-    rfl
-  exact key _ _ _ _ e
 
 include hSc in
 theorem mob_collar (m : P.pieces.MI) (t v : Circle) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
@@ -285,7 +280,7 @@ theorem exists_gseam (a : P.pieces.MI × Fin S.seamCount) :
   have hne : (signedCollarSource : Set (Torus × ℝ)).Nonempty :=
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩
   obtain ⟨G, hGs, hGt, hGf⟩ :=
-    hloc.exists_partialDiffeomorph_of_injOn isOpen_signedCollarSource' hne hinj
+    hloc.exists_partialDiffeomorph_of_injOn DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource hne hinj
   refine ⟨G, hGs, fun y => congrFun hGf y, ?_⟩
   intro y hy
   rw [hGt] at hy

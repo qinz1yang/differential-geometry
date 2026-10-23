@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR51
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
 
 set_option autoImplicit false
 
@@ -26,9 +27,6 @@ variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-theorem connectedSpace_sphereTwo : ConnectedSpace S2 :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 zero_le_one)
 
 theorem lfr52_lc77_surface_soul_twisted [CompactSpace B] [ConnectedSpace B] [T2Space B]
     (hd : finrank ℝ (E2 × F) = 2 + 1)
@@ -54,7 +52,7 @@ theorem lfr52_lc77_surface_soul_twisted [CompactSpace B] [ConnectedSpace B] [T2S
       IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p => (ν p).proj)) := by
   let contMetric_LFR54ROW : IsContinuousRiemannianBundle F V :=
     RankOneQuotient.isContinuousRiemannianBundle_of_contMDiff (EB := E2)
-  have sphereConnected_LFR54ROW : ConnectedSpace S2 := connectedSpace_sphereTwo
+  have sphereConnected_LFR54ROW : ConnectedSpace S2 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
   obtain ⟨-, -, hS⟩ := lfr51_oriented_finite_soul_bundle_types.{0, 0, 0, uB, uF, uV}
   obtain ⟨-, -, -, -, h5⟩ := lfr52_twisted_core_identifications_and_ends.{0, uB, uF, uV, uN, 0}
   rcases hS hd oN hn k hK with ⟨-, Ψ, hΨ, -⟩ | ⟨-, -, Ψ, hΨ, -⟩ |

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeChartTests
+import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
 
 set_option autoImplicit false
 

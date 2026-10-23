@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestrictionBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresConsumerZQ
 
 set_option autoImplicit false

@@ -12,7 +12,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
 import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepAssembly
+import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStep
 
 noncomputable section
 

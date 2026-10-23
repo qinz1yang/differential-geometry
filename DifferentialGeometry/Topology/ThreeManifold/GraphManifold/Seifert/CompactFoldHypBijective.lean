@@ -36,7 +36,7 @@ theorem hypGerm_wallOne (σ : CompactShape) {a : ℝ} (ha : 0 < a) :
       one_mul]
   have hp : exp (-((σ.θ₃ : ℂ) * I)) ^ σ.p₃ = -1 := by
     rw [← Complex.exp_nat_mul, show (σ.p₃ : ℂ) * -((σ.θ₃ : ℂ) * I) =
-      -(((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, θ₃_mul, Complex.exp_neg,
+      -(((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul, Complex.exp_neg,
       Complex.exp_pi_mul_I]
     norm_num
   rw [compactOuterGerm, hn, hq, hp]

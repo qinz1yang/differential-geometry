@@ -5,10 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.NoHandleLoopTheoremDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.NotLoopTheoremDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33BoundaryMatch
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33Extension
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33FundamentalGroupBijective
-import DifferentialGeometry.Topology.PiecewiseLinear.Section33TubeFrame
+import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatch
+import DifferentialGeometry.Topology.PiecewiseLinear.Extension
+import DifferentialGeometry.Topology.PiecewiseLinear.FundamentalGroupBijective
+import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrame
 
 open Set Topology
 

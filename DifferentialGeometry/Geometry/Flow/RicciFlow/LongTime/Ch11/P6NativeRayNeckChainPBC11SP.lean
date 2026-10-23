@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNeckWireC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckWireC11SP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeScalarAnchorPBC11SP
 
 set_option autoImplicit false

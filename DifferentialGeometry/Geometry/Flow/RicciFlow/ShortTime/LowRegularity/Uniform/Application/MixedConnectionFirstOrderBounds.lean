@@ -47,7 +47,7 @@ private theorem amix_jet_two
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real,
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     norm_smul, Real.norm_eq_abs]
   norm_num
   ring

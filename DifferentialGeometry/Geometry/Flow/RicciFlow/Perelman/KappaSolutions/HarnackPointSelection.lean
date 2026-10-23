@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RescaledPointedSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRmAlgebra
+import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
+import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
+import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 
 set_option autoImplicit false
 

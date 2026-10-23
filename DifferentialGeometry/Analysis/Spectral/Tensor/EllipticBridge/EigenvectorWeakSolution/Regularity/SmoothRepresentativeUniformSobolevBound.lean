@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.ArbitraryOrderSobolevBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SmoothRepresentativeSecondOrderSobolev
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -173,7 +174,7 @@ private lemma chartTerm_eigenvectorSmooth_le
   classical
   have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
     le_trans zero_le_one
-      (sharpDiff_eigen_inv_one_le (I := I) (M := M) g r s i)
+      (eigen_inv_one_le (I := I) (M := M) g r s i)
   have hμ_pow_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ ^ (2 * k + 1) :=
     pow_nonneg hμ_inv_nn _
   have h_double_le :
@@ -261,10 +262,10 @@ theorem eigenvectorSmooth_wtwokTwoNorm_le_uniform
     fun i => ?_⟩
   have hμ_inv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ :=
     le_trans zero_le_one
-      (sharpDiff_eigen_inv_one_le (I := I) (M := M) g r s i)
+      (eigen_inv_one_le (I := I) (M := M) g r s i)
   have hμ_pow_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ ^ (2 * k + 1) :=
     pow_nonneg hμ_inv_nn _
-  rw [wtwokTwoNorm_eq_finset_sum (I := I) (M := M) g k
+  rw [DifferentialGeometry.Analysis.Sobolev.Tensor.wtwokTwoNorm_eq_finsum_chartAtlasPOU (I := I) (M := M) g k
     (eigenvectorSmooth (I := I) (M := M) g r s i)]
   refine le_trans (Finset.sum_le_sum
     (fun α _hα => chartTerm_eigenvectorSmooth_le

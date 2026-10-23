@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicStepV4_O24
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicWindowLift_O24
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindowLift
 
 set_option autoImplicit false
 

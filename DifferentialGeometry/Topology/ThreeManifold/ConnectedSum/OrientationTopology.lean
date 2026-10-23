@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssemblyReduction
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Reduction
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientationPrelude
 
 set_option autoImplicit false

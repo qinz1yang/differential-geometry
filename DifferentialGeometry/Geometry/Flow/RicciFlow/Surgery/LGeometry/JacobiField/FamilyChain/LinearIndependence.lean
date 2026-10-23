@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
+import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3CInduction
 
 set_option autoImplicit false
 
@@ -176,7 +177,7 @@ private theorem covDerivField_jacobiFieldOf_sum (a : Fin (Module.finrank ℝ Thr
   rw [hfun, covDerivAlong_sum (I := ThreeModel) _ _ Finset.univ
     (fun i u => a i • ch.jacobiField i k u) s (fun i _ =>
       differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hsm i).of_le (natCast_le_infty 2)) s)]
+        ((hsm i).of_le (DifferentialGeometry.Analysis.Elliptic.HarmonicMap.natCast_le_infty_F3C 2)) s)]
   refine Finset.sum_congr rfl fun i _ => ?_
   exact covDerivAlong_smul (I := ThreeModel) _ _ (a i) _ s
 
@@ -225,8 +226,8 @@ theorem linearIndependent_historyLJacobiField {B₀ : ℝ}
         (ch.γ k₀ (ch.c (k₀ + 1))) (ch.jacobiFieldOf B k₀ (ch.c (k₀ + 1)))) =
         mfderiv ThreeModel ThreeModel ((ch.W k₀).f (ch.bottom hk'))
           (ch.γ k₀ (ch.c (k₀ + 1))) 0 := hFd.trans (map_zero _).symm
-    rw [← hF.mfderivToContinuousLinearEquiv_coe infty_ne_zero] at h2
-    exact (hF.mfderivToContinuousLinearEquiv infty_ne_zero _).injective h2
+    rw [← hF.mfderivToContinuousLinearEquiv_coe DifferentialGeometry.infty_ne_zero] at h2
+    exact (hF.mfderivToContinuousLinearEquiv DifferentialGeometry.infty_ne_zero _).injective h2
   have hG : ∀ Y ∈ range ch.jacobiField, ch.toLWindowChain.IsGlued Y := by
     rintro _ ⟨i, rfl⟩
     exact ch.isGlued_jacobiField i

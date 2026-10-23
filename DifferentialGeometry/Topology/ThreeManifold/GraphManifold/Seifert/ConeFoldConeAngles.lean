@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerZero
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 
 set_option autoImplicit false
 
@@ -192,14 +193,6 @@ theorem hasDerivAt_circle_velocity {z : ℂ} (hz : 0 < z.im) :
   have h := hasDerivAt_circleCurve (v := σ.vertexOne) (norm_coneDisc_lt_one hv hz)
   rwa [circle_velocity hv hz] at h
 
-theorem re_pos_of_im_eq_zero {w : ℂ} (h : 0 < ‖w‖ + w.re) (hi : w.im = 0) : 0 < w.re := by
-  have hn : ‖w‖ = |w.re| := by
-    rw [← Complex.abs_re_eq_norm.2 hi]
-  rw [hn] at h
-  rcases le_or_gt w.re 0 with h' | h'
-  · rw [abs_of_nonpos h'] at h
-    linarith
-  · exact h'
 
 theorem bridgeOne_cone_pos {z : ℂ} (hz : z ∈ σ.domOne) :
     0 < coneProfile σ.constK (σ.etaOne z) - ((σ.bridgeOne z).re - -(3 / 2)) := by
@@ -320,7 +313,7 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
   have hsq := Real.sqrt_pos.2 (hP0.self_of_nhds)
   split_ifs with hw0
   · rw [h0] at hw0
-    have hre : 0 < ω₀.re := re_pos_of_im_eq_zero hz.2 (by simpa [wallOne, discOne] using hw0)
+    have hre : 0 < ω₀.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.2 (by simpa [wallOne, discOne] using hw0)
     have h3 : (0 : ℝ) < 2 * |0 - -(3 / 2)| * A₀ := by positivity
     have : 0 < ω₀.re * Real.sqrt (outerCofactor K (-(3 / 2)) (y 0) η₁ (σ.cofOne (γ 0))) /
         (2 * |0 - -(3 / 2)| * A₀) := by positivity
@@ -505,7 +498,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
       rw [hc, Complex.norm_exp]
       simp
     have hre : 0 < (c * ω₀).re := by
-      apply re_pos_of_im_eq_zero
+      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [norm_mul, hnc, one_mul]
         exact hz.2
       · have := hwc 0

@@ -171,41 +171,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem local_entropy_volume_closed [I.Boundaryless]
-    (hdim : 2 ≤ Module.finrank ℝ E) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ∃ C : ℝ, ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
-      [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ), 0 < r →
-      (∀ y ∈ riemannianBallOf (I := I) g x r, ∀ v : TangentSpace I y,
-        -a * r⁻¹ ^ 2 * g.inner y v v ≤ metricRicciAt g y (fun _ => v)) →
-      (∀ y ∈ riemannianBallOf (I := I) g x r, metricScalarAt g y ≤ b * r⁻¹ ^ 2) →
-      muSobolev g (r ^ 2) ≤
-        ((Real.log ((riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal /
-          r ^ Module.finrank ℝ E) + C : ℝ) : EReal) := by
-  refine ⟨cutoffEntropyConstant (Module.finrank ℝ E)
-    (doublingConstant (Module.finrank ℝ E) a) b, ?_⟩
-  intro M _ _ _ _ _ _ g x r hr hRic hscalar
-  have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
-    (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let : T3Space M := inferInstance
-  let : Bundle.RiemannianBundle (fun x : M => TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let : PseudoEMetricSpace M := inferInstance
-  let : IsRiemannianManifold I M := ⟨fun _ _ => rfl⟩
-  let : CompleteSpace M := (RiemannianMetricComplete.of_compact (I := I) (M := M) g).complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g :=
-    fun y v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (M := M) g y v
-  refine cutoff_entropy_doubling (I := I) (M := M) g hdim x hr
-    (one_le_doublingConstant (Module.finrank ℝ E) a hdim ha) hb ?_ hscalar
-  rw [doublingConstant_eq_localDoublingFactor (Module.finrank ℝ E) a hdim ha]
-  exact local_volume_doubling_of_localDoubling (I := I) (M := M) g hEnorm x hdim ha hr hRic
 
 end StrongContext
 

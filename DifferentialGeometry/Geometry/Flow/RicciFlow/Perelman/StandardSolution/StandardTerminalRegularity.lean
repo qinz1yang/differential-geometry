@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Distance
+import DifferentialGeometry.Geometry.Metric.Distance
 import DifferentialGeometry.Geometry.Metric.TerminalFamily
 
 set_option autoImplicit false

@@ -120,8 +120,8 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   have hdz : 0 < 1 + normSq z :=
     add_pos_of_pos_of_nonneg zero_lt_one (Complex.normSq_nonneg z)
   have hk : 0 ≤ 2 / (1 + normSq z) := (div_pos zero_lt_two hdz).le
-  have hs := sin_pos_of_le (θ₃_pos σ) (θ₃_le σ)
-  have hs2 := sin_pos_of_le (θ₂_pos σ) (θ₂_le σ)
+  have hs := sin_pos_of_le (CompactShape.θ₃_pos σ) (CompactShape.θ₃_le σ)
+  have hs2 := sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have hw2 := hz.2 2
   rw [wallSide_two_klein h] at hw2

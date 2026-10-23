@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeConstantComparison
+import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 
 set_option autoImplicit false
 

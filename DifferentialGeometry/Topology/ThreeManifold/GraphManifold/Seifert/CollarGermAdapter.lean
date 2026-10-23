@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 
 set_option autoImplicit false
 
@@ -177,13 +178,11 @@ variable {δ : ℝ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {G : 
 def signedShrink (hδ : 0 < δ) : (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) :=
   (Diffeomorph.refl torusModel Torus ∞).prodCongr (realScale hδ)
 
-theorem signedCollarSource_isOpen : IsOpen signedCollarSource :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 def shrinkSignedCollar (hδ : 0 < δ) (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) :
     PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    ((signedShrink hδ).toPartialDiffeomorph.trans c) signedCollarSource signedCollarSource_isOpen
+    ((signedShrink hδ).toPartialDiffeomorph.trans c) signedCollarSource DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
 
 theorem shrinkSignedCollar_apply (hδ : 0 < δ)
     (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) (p : Torus × ℝ) :

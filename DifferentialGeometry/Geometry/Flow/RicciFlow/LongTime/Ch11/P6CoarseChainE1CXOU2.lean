@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6JointFinalP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6JointFinalP6CK
 
 set_option autoImplicit false
 

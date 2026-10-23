@@ -1,5 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermBounds
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.RaisedGrid
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
@@ -79,22 +82,6 @@ def termPairTraceSlotPerm6 : Equiv.Perm (Fin 6) :=
 abbrev deTurckLieCovariantDerivativePairTracePermutation : Equiv.Perm (Fin 6) :=
   termPairTraceSlotPerm6
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma tensor0S_zero_rank_eq_smul_unitTensor (x : M) (t : Tensor0SSpace 0 I x) :
-    t = (Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0)) • unitTensor (I := I) (M := M) x := by
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  beta_reduce
-  rw [show m = (fun i : Fin 0 => i.elim0 : Fin 0 → E) from by
-    funext k
-    exact k.elim0]
-  rw [Tensor0SSpace.toModel_smul, smul_apply]
-  rw [show Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x)
-      (fun i : Fin 0 => i.elim0) = 1 from by
-    rw [unitTensor, Tensor0SSpace.toModel_ofModel]
-    rfl]
-  rw [smul_eq_mul, mul_one]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -202,7 +189,7 @@ lemma palatiniSlotExtendIter_two_toModel (g₀ : SmoothRiemannianMetric I M)
     funext k
     refine Fin.cases rfl (fun i => ?_) k
     refine Fin.cases rfl (fun i2 => i2.elim0) i
-  have hdecomp := tensor0S_zero_rank_eq_smul_unitTensor (I := I) (M := M) x t
+  have hdecomp := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul]
@@ -216,39 +203,6 @@ def cometricDoubleTraceCc (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
       contMDiff_toFun := cometricDoubleTraceFib_contMDiff (I := I) g₁ s }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma palatiniToModel_cons_sum_smul {n : ℕ}
-    (Zm : Tensor0SModel (n + 1) ℝ E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons (∑ c, t c • u c) rest) =
-      ∑ c, t c * Zm (Fin.cons (u c) rest) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons v rest : Fin (n + 1) → E) =
-      Function.update (Fin.cons (0 : E) rest) 0 v := by
-    intro v
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons (0 : E) rest) 0 (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c * Zm (Function.update (Fin.cons (0 : E) rest) 0 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : ℝ) • (0 : E)) from (zero_smul ℝ (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
 
 omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -465,7 +419,7 @@ private lemma palatiniPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMe
                 (smoothOrthoFrame (I := I) g₀ x a x)) mm)) := by
         refine Finset.sum_congr rfl fun a _ => ?_
         rw [hGrep a]
-        exact palatiniToModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
+        exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           (Module.finrank ℝ E)
           (fun c => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
             (smoothOrthoFrame (I := I) g₁ x c x))
@@ -1022,122 +976,7 @@ theorem omRecover_add
           (ccTensor02Symm (I := I) (M := M) g₀ T) := by
   exact palatiniOmRecover_eq_idEndo_add_raise (I := I) (M := M) g₀ g₁ T htie
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma palatiniRiemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (j : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x) := by
-  have hsec : (iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection
-    x =
-      (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x +
-        (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 2 j
-          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T)).toSection x := by
-    rw [iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g₀ T j, SmoothCcTensor.toSection_add]
-    rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 j T).toSection +
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 j
-          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T)).toSection) x =
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x +
-          ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 j
-            (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T)).toSection x from rfl]
-    rw [SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_smul]
-    rfl
-  rw [hsec]
-  refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (2 + j) x _ _) ?_
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (2 + j) x,
-    DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (2 + j) x]
-  have hperm := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-    (Equiv.swap (0 : Fin 2) 1) T j x
-  rw [hperm]
-  ring_nf
-  nlinarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x
-    ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma riemannianFiberNormSq_ccTensor02Symm_le_of_gFibreOpBound (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ0 : 0 ≤ δ)
-    (hbound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) ≤
-      (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2 := by
-  classical
-  obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hrepr, _hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
-  have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 0 2 x
-    ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) e bse hnE hbse horth]
-  have hcof : coframeS (I := I) (M := M) g₀ x 0 e = fun _ : Fin 0 → Fin n =>
-      unitTensor (I := I) (M := M) x := by
-    funext K
-    apply Tensor0SSpace.toModel_injective
-    apply ContinuousMultilinearMap.ext
-    intro v
-    rw [show Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 0 e K) v =
-        coframeS (I := I) (M := M) g₀ x 0 e K v from rfl]
-    rw [coframeS_apply (I := I) (M := M) g₀ x 0 e K v]
-    rw [show Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) v =
-        unitTensor (I := I) (M := M) x v from rfl]
-    rw [Fin.prod_univ_zero]
-    rw [unitTensor, Tensor0SSpace.ofModel]
-    rfl
-  have hcomp : ∀ (K : Fin 0 → Fin n) (J : Fin 2 → Fin n),
-      (fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J) ^ 2 ≤ δ ^ 2 := by
-    intro K J
-    have hval : fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J =
-        ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)) := by
-      rw [show fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-          ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J =
-          Tensor0SSpace.toModel
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-              (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-              (coframeS (I := I) (M := M) g₀ x 0 e K))
-            (fun i : Fin 2 => (e (J i) : E)) from rfl]
-      rw [hcof]
-      rw [show Tensor0SSpace.toModel
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-            (unitTensor (I := I) (M := M) x))
-          (fun i : Fin 2 => (e (J i) : E)) =
-          unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ T) x
-            ![e (J 0), e (J 1)] from by
-        rw [unitModel]
-        refine congrArg _ ?_
-        funext k
-        fin_cases k <;> rfl]
-      rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀
-        (ccTensor02Symm (I := I) (M := M) g₀ T) x (e (J 0)) (e (J 1))]
-      rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ T x (e (J 0)) (e (J 1))]
-    rw [hval]
-    have habs := hbound x (e (J 0)) (e (J 1))
-    have h00 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by
-      rw [horth (J 0) (J 0), ite_eq_left rfl]
-    have h11 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by
-      rw [horth (J 1) (J 1), ite_eq_left rfl]
-    rw [h00, h11, Real.sqrt_one, mul_one, mul_one] at habs
-    have := abs_nonneg (ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)))
-    nlinarith [habs, sq_abs (ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)))]
-  calc (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-          ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J) ^ 2)
-      ≤ ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n, δ ^ 2 :=
-        Finset.sum_le_sum fun K _ => Finset.sum_le_sum fun J _ => hcomp K J
-    _ = (Fintype.card (Fin 0 → Fin n) : ℝ) * ((Fintype.card (Fin 2 → Fin n) : ℝ) * δ ^ 2) := by
-        rw [Finset.sum_const, Finset.sum_const]
-        simp only [Finset.card_univ, nsmul_eq_mul]
-    _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2 := by
-        have hc0 : (Fintype.card (Fin 0 → Fin n) : ℝ) = 1 := by
-          simp
-        have hc2 : (Fintype.card (Fin 2 → Fin n) : ℝ) = (n : ℝ) ^ 2 := by
-          simp only [Fintype.card_fun, Fintype.card_fin]
-          push_cast
-          ring
-        rw [hc0, hc2, one_mul, hnE]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
@@ -1194,7 +1033,7 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
       (ccTensor02Symm (I := I) (M := M) g₀ T) l x]
     match l with
     | 0 =>
-        have h1 := riemannianFiberNormSq_ccTensor02Symm_le_of_gFibreOpBound (I := I) (M := M) g₀ T hδ0 hbound
+        have h1 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ T hδ0 hbound
           x
         have hδle : δ ^ 2 ≤ (max δ₀ 0) ^ 2 := by
           have h2 : δ ≤ max δ₀ 0 := le_trans hδ_le (le_max_left _ _)
@@ -1209,7 +1048,7 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
           nlinarith [hδle, hfr]
         linarith [h3, hW_nn]
     | (m + 1) =>
-        have h1 := palatiniRiemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T (m + 1) x
+        have h1 := DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ T (m + 1) x
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := by
           have h3 : b (m + 1) * Combinatorics.antidiagonalTupleGrid b 0 ≤
               Combinatorics.antidiagonalTupleGrid b (0 + (m + 1)) :=
@@ -2632,15 +2471,6 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
     exact palatiniCovDerivTerm_mul_sub_swap_scalar _ _ _
   rw [hS]
   exact palatiniCovDerivTerm_neg_sub_scalar _ _
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma palatiniRiemannianFiberNormSq_neg (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [show (-v) = (-1 : ℝ) • v from by rw [neg_one_smul]]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-  norm_num
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -2665,7 +2495,7 @@ lemma palatiniRiemannianFiberNormSq_iteratedCovGrad_sub_le (g : SmoothRiemannian
     rfl
   rw [hsec]
   refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g r (s + j) x _ _) ?_
-  rw [palatiniRiemannianFiberNormSq_neg (I := I) (M := M) g r (s + j) x]
+  rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g r (s + j) x]
 
 theorem palatiniPureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -2729,7 +2559,7 @@ theorem palatiniPureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
           ring
   rw [palatiniPureDT_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ j (s + 2) (s + 2) s
     (cometricDoubleTraceField (I := I) g₀ s)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
@@ -2834,7 +2664,7 @@ theorem palatiniPairTraceOp_tgrid (g₀ : SmoothRiemannianMetric I M)
   have hW_nn : 0 ≤ W := Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (j + 1)
   rw [cometricDoublePairTraceCoefficient]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ j 6 4 2
     (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 2)
     (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4) x) ?_
@@ -2953,7 +2783,7 @@ private theorem palatiniQuadLow_movingOuter_gridWindow (g₀ g_bg : SmoothRieman
     Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (l + 2)
   rw [connectionDifferenceQuadraticLoweredCc]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 0 3 4
     (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g_bg))
     (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x) ?_
@@ -2983,7 +2813,7 @@ private theorem palatiniQuadLow_movingOuter_gridWindow (g₀ g_bg : SmoothRieman
       rw [Finset.sum_mul]
       refine Finset.sum_le_sum fun l' hl' => ?_
       rw [Finset.mem_range] at hl'
-      rw [connection_difference_lowering_preserves_covariant_jet_norm_sq (I := I) (M := M) g₀ g₁ l' x]
+      rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ l' x]
       refine le_trans (hCA g₁ P htie hδ_le hδ0 hbound l' x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCA_nn l')
       rw [show (∑ k ∈ Finset.range (l' + 2), Combinatorics.antidiagonalTupleGrid b k) =
@@ -3051,7 +2881,7 @@ private theorem palatiniQuadLow_movingTerm_gridWindow (g₀ g_bg : SmoothRiemann
     Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (l + 2)
   rw [connectionDifferenceQuadraticLoweredCc]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 0 3 4
     (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁))
     (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg) x) ?_
@@ -3128,13 +2958,13 @@ private lemma palatiniCovDerivTerm_neg_one_normSq
         ((iteratedCovGrad (I := I) g r s j ((-1 : ℝ) • A)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
         ((iteratedCovGrad (I := I) g r s j A).toSection x) := by
-  rw [iteratedCovGrad_smul_real]
+  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
   have hsec : (((-1 : ℝ) • iteratedCovGrad (I := I) g r s j A).toSection x) =
       (-1 : ℝ) • (iteratedCovGrad (I := I) g r s j A).toSection x := by
     rw [SmoothCcTensor.toSection_smul]
     rfl
   rw [hsec, neg_one_smul]
-  exact palatiniRiemannianFiberNormSq_neg (I := I) (M := M) g r (s + j) x _
+  exact DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_riemannianFiberNormSq_neg (I := I) (M := M) g r (s + j) x _
 
 private lemma palatiniCovDerivTerm_fourfold_scalar {z c w : ℝ}
     (h : z ≤ c * w) : 2 * z + 2 * z ≤ (4 * c) * w := by
@@ -3298,7 +3128,7 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
           CL l' * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l' + 1)) * W := by
     rw [deTurckTermCoeffDiffHalfCc]
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ l 0 4 4
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
         (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
@@ -3550,7 +3380,7 @@ theorem palatiniCovDerivTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemann
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A T) x
   rw [hlift]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 2 6 2 A T x) ?_
   have hgrid := palatiniCovDerivTerm_scalarGrid_le b
     (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + l) x
@@ -3667,7 +3497,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindo
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T 0 s)‖ ≤ R := by
     intro j hj
-    rw [hcP, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs]
+    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs]
     calc |s| * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤
         1 * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
           mul_le_mul_of_nonneg_right habs (norm_nonneg _)
@@ -3678,7 +3508,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindo
   refine mul_le_mul_of_nonneg_left ?_ (hK_nn i)
   refine add_le_add le_rfl ?_
   refine Finset.sum_le_sum (fun j _ => ?_)
-  rw [hcP, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+  rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
   have h1 : |s| ^ 2 ≤ 1 := by nlinarith [abs_nonneg s]
   nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖, h1,
     norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j T)]

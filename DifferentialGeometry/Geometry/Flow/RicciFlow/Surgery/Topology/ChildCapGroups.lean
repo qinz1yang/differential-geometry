@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
 import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
 
 set_option autoImplicit false
 noncomputable section
@@ -21,13 +22,6 @@ theorem componentCarrier_pathConnected {X : Type u} [TopologicalSpace X]
   rw [hs, ← pathComponent_eq_connectedComponent x]
   exact isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_pathComponent (x := x))
 
-theorem childCore_pathConnected {P Q D N : OrientedThreeStage.{u}}
-    (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier) :
-    PathConnectedSpace (E.ChildCore c) := by
-  let := E.coreCharts
-  let : LocallyPathConnectedSpace E.trace.tubes.core :=
-    ChartedSpace.locallyPathConnectedSpace (EuclideanHalfSpace 3) E.trace.tubes.core
-  exact componentCarrier_pathConnected (E.childCoreComponent c)
 
 theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
@@ -37,7 +31,7 @@ theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
   have hr : 0 ≤ r := by norm_num [r]
   have hr1 : r < 1 := by norm_num [r]
   let H := E.childCoreNeighborhoodHomotopyEquiv c hr hr1
-  let : PathConnectedSpace (E.ChildCore c) := childCore_pathConnected E c
+  let : PathConnectedSpace (E.ChildCore c) := SmoothCutCapTransition.pathConnectedSpace_childCore E c
   let : PathConnectedSpace (E.childCoreNeighborhood c r) :=
     ThreeManifold.pathConnectedSpace_of_homotopyEquiv H
   let : ∀ b : E.ChildCapBoundary c, SimplyConnectedSpace (E.childCapInterior c b) :=

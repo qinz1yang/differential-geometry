@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFreeEndOBDd
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.SlimPieceExit74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit74
 
 set_option autoImplicit false
 

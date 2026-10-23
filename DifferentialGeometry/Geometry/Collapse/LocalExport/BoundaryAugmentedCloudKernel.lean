@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
-import DifferentialGeometry.Geometry.Fibration.ActualSlimCloud
+import DifferentialGeometry.Geometry.Fibration.SlimCloud
 
 set_option autoImplicit false
 

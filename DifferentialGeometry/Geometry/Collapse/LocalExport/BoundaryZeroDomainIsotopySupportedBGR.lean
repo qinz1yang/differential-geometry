@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopyBGR
-import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainIsotopySupported
+import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
 
 set_option autoImplicit false
 

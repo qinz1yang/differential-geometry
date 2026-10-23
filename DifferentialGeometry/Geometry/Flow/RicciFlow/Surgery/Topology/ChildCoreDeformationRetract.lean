@@ -36,7 +36,7 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import Mathlib.Topology.Subpath
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
+import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 import DifferentialGeometry.Topology.Manifold.InteriorImage
 

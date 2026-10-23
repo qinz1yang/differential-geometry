@@ -7,7 +7,7 @@ import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleH
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
 import DifferentialGeometry.Topology.Homology.HurewiczOne
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 open Set CategoryTheory
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProduct
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductSplitting
 import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 import DifferentialGeometry.Geometry.Metric.Pullback.Product
 import DifferentialGeometry.Topology.Manifold.SmoothModelTransport

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ActualEventGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature

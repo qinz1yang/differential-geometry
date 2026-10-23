@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BallEmbeddingFamilyStraightening
+import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
 
 set_option autoImplicit false
 

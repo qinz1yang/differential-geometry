@@ -146,7 +146,7 @@ private lemma pureDeTurckTrace_eq_metricComparisonTrace (g₀ g₁ : SmoothRiema
     congr 1
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x c x)
       (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))]
-    rw [g1_inner_metricComparisonEndomorphism_left_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁ x
+    rw [CurvatureCoefficientDifferenceJetTower.g1_inner_metricComparisonEndomorphism_left (I := I) (M := M) g₀ g₁ x
       (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)]
   symm
   calc (∑ a : Fin (Module.finrank ℝ E),
@@ -434,7 +434,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
       _ = (fr ^ (s + 1) * S l) * Combinatorics.antidiagonalTupleGrid b l := by ring
   rw [pureDeTurckTrace_eq_metricComparisonTrace (I := I) (M := M) g₀ g₁ s]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ j (s + 2) (s + 2) s
     (cometricDoubleTraceField (I := I) g₀ s)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
@@ -533,7 +533,7 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
       C2 i' * ∑ l ∈ Finset.range (j + 1 - i'), C4 l * antidiagonalTuplePairCount (i' + 1) (l + 1),
     fun j => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
       (Finset.sum_nonneg fun i' _ => mul_nonneg (hC2_nn i')
-        (Finset.sum_nonneg fun l _ => mul_nonneg (hC4_nn l) (antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
+        (Finset.sum_nonneg fun l _ => mul_nonneg (hC4_nn l) (DifferentialGeometry.Combinatorics.antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
   intro g₁ T htie δ hδ_le hδ0 hbound j x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) with hb_def
@@ -542,7 +542,7 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
   set W : ℝ := antidiagonalTupleGridPartialSum b (j + 1) with hW_def
   have hW_nn : 0 ≤ W := antidiagonalTupleGridPartialSum_nonneg b hb (j + 1)
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ j 6 4 2
     (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2)
     (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4) x) ?_

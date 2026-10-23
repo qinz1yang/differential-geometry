@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainPiecesFD4
+import DifferentialGeometry.Geometry.Fibration.StageChainPieces
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRayleigh
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RicciRayleigh
+import DifferentialGeometry.Geometry.Neck.RicciRayleigh
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SurfaceCommonExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositiveApplications
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
 
 set_option autoImplicit false
 
@@ -100,7 +101,7 @@ theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
 theorem exists_smooth_curvature_nonneg_roundTwoSphere_via_metric2 :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       SectionalBoundedBelow h 0 :=
-  have := connectedSpace_sphere_euclideanSpace_three
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
   exists_smooth_curvature_nonneg_of_metric2_dim_two finrank_euclideanSpace_fin
     (SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric) fun x v w =>
       (sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric x v w).symm ▸

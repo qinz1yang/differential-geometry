@@ -129,12 +129,10 @@ theorem totalMap_congr {p p' : ModelCoordinates} (h1 : (logPoint p : ℂ) = logP
       rw [mul_comm, Circle.exp_int_mul_two_pi]
     rw [this, mul_one]
 
-theorem logPoint_re_eq' (p : ModelCoordinates) : (logPoint p : ℂ).re = p 0 := by
-  rw [coe_logPoint']
 
 theorem mirrorMap_congr {p p' : ModelCoordinates} (h1 : (logPoint p : ℂ) = logPoint p') (n : ℤ)
     (h2 : p' 2 = p 2 + n) : D.mirrorMap.{u} c p' = D.mirrorMap c p := by
-  have h0 : p' 0 = p 0 := by rw [← logPoint_re_eq', ← logPoint_re_eq', h1]
+  have h0 : p' 0 = p 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, ← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, h1]
   by_cases h : p 0 < 0
   · rw [D.mirrorMap_of_neg c h, D.mirrorMap_of_neg c (p := p') (by rwa [h0])]
     congr 1
@@ -165,7 +163,7 @@ theorem mirrorMap_flip {p : ModelCoordinates} (hp : p ∈ D.descentDomain c hθ)
     rw [D.mirrorMap_of_neg c h, conjMap_conjMap, D.mirrorMap_of_nonneg c h']
   · have hz : (logPoint p : ℂ) ∈ D.patchZero :=
       D.mem_patchZero_of_re_nonpos c hθ (D.mem_patches_of_mem_descentBase c hθ hp
-        (by rw [logPoint_re_eq', h])) (by rw [logPoint_re_eq', h])
+        (by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, h])) (by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, h])
     have h' : 0 ≤ flipMap p 0 := by rw [flipMap_zero, h, neg_zero]
     rw [D.mirrorMap_of_nonneg c h', D.mirrorMap_of_nonneg c h.ge, D.totalMap_eq_mirror c hz,
       conjMap_conjMap]
@@ -208,12 +206,12 @@ theorem mirrorMap_wallOneLift {p : ModelCoordinates}
     D.mirrorMap.{u} c (σ.wallOneLift p) = conjMap (D.mirrorMap c p) := by
   have hb := σ.coe_logPoint_wallOneLift p
   have hre : 0 ≤ p 0 := by
-    rw [← logPoint_re_eq']
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
     rcases hp with h | h
     · exact h.2.1.le
     · exact (D.re_pos_of_mem_patchDisc c hθ h).le
   have hre' : 0 ≤ σ.wallOneLift p 0 := by
-    rw [← logPoint_re_eq', hb]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, hb]
     rcases hp with h | h
     · exact (D.refl_one_mem_patchOne h).2.1.le
     · exact (D.re_pos_of_mem_patchDisc c hθ (D.refl_one_mem_patchDisc c hθ h)).le
@@ -274,9 +272,9 @@ theorem mirrorMap_wallTwoLift (hθ : σ.θ₁ * c.p = Real.pi) (hσ : σ.θ₂ =
     (hp : (logPoint p : ℂ) ∈ D.patchTwo) :
     D.mirrorMap.{u} c (ConeShape.wallTwoLift (c.q / c.p) p) = conjMap (D.mirrorMap c p) := by
   have hb := σ.coe_logPoint_wallTwoLift hσ (c.q / c.p) p
-  have hre : 0 ≤ p 0 := by rw [← logPoint_re_eq']; exact hp.2.1.le
+  have hre : 0 ≤ p 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hp.2.1.le
   have hre' : 0 ≤ ConeShape.wallTwoLift (c.q / c.p) p 0 := by
-    rw [← logPoint_re_eq', hb]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, hb]
     exact hp.2.2.2.1.le
   rw [D.mirrorMap_of_nonneg c hre, D.mirrorMap_of_nonneg c hre']
   have hv := D.ne_vertexOne_of_mem_patchTwo hp
@@ -335,11 +333,11 @@ theorem mirrorMap_screw (k n : ℤ) {p : ModelCoordinates}
       (k * c.q / c.p + n) p) = D.mirrorMap c p := by
   have hp' := D.screw_mem_patchDisc c hθ k (k * c.q / c.p + n) hp
   have h1 : 0 ≤ p 0 := by
-    rw [← logPoint_re_eq']
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
     exact (D.re_pos_of_mem_patchDisc c hθ hp).le
   have h2 : 0 ≤ screwLift σ.vertexOne σ.vertexOne_im_pos (Real.pi * k / c.p)
       (k * c.q / c.p + n) p 0 := by
-    rw [← logPoint_re_eq']
+    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
     exact (D.re_pos_of_mem_patchDisc c hθ hp').le
   rw [D.mirrorMap_of_nonneg c h1, D.mirrorMap_of_nonneg c h2,
     D.totalMap_eq_tubeMap_of_mem_patchDisc c hθ hp, D.totalMap_eq_tubeMap_of_mem_patchDisc c hθ hp',

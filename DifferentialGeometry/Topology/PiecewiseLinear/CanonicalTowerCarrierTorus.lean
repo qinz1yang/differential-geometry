@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
 import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChainUnion
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34OuterTorusTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.OuterTorusTransport
 
 open Set
 

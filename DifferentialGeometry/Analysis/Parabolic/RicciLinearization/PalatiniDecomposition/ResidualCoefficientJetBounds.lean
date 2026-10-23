@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomp
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.ResidualCoefficientUniformBounds
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.Window
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTermJetBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
@@ -141,7 +142,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_fiberNormSq
   have hb1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
       ((iteratedCovGrad (I := I) g₀ 0 2 1
         (convexPerturbation (I := I) g₀ T 0 s)).toSection x) ≤ (Csob * R) ^ 2 := by
-    rw [hcP, iteratedCovGrad_smul_real]
+    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
     rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) =
         s • ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]
@@ -233,7 +234,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_l2JetWindow
       refine Finset.prod_le_prod₀
         (fun m _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + e m) x _)
         (fun m _ => ?_)
-      rw [hcP, iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -336,7 +337,7 @@ theorem ricci_background_curvature_difference_l2_jet_bound_on_metric_path
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) := by
       intro l x
-      rw [hcP, iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -469,7 +470,7 @@ private lemma sharpGradKoszulRaw_gridWindow (g₀ : SmoothRiemannianMetric I M) 
         rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) w x
   rw [hperm]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ w 0 3 6
     (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
     (koszulCovecCc (I := I) g₀ T) x) ?_
@@ -495,7 +496,7 @@ private lemma sharpGradKoszulRaw_gridWindow (g₀ : SmoothRiemannianMetric I M) 
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + w₂) x
         ((iteratedCovGrad (I := I) g₀ 0 3 w₂ (koszulCovecCc (I := I) g₀ T)).toSection x) ≤
       10 * b (w₂ + 1) :=
-    fun w₂ => palatiniRiemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le (I := I) (M := M) g₀ T w₂ x
+    fun w₂ => CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (I := I) (M := M) g₀ T w₂ x
   have hcell : ∀ w₁ ∈ Finset.range (w + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (6 + w₁) x
           ((iteratedCovGrad (I := I) g₀ 3 6 w₁
@@ -608,7 +609,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
           (koszulCovecCc (I := I) g₀ T))) from rfl]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 0 6 4
     (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
@@ -761,7 +762,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
   have hWT_nn : 0 ≤ WT :=
     Combinatorics.boundedFactorGridWindow_nonneg b hb (i + 1) (i + 3)
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 6 2
     (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
@@ -1064,7 +1065,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
           sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))]
       rw [smul_smul]
-    rw [hfield, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+    rw [hfield, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
     have hss : 0 ≤ s * s := mul_nonneg hs0 hs0
     have hs2 : s * s ≤ 1 := by nlinarith only [hs0, hs1]
     have habs2 : |(2 : ℝ) * (s * s)| ^ 2 ≤ 4 := by
@@ -1095,7 +1096,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
       refine hpt (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (convexPerturbation (I := I) g₀ T 0 s) T
         htie0 hδ_le' hδ0 hδP i x
         (fun l' => ?_)
-      rw [hcP, iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -1290,7 +1291,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
         C6 m * Combinatorics.antidiagonalTupleGridWindow b (m + 2) := by
     intro m
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ m 0 2 6
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) T x) ?_
@@ -1362,7 +1363,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
         C7 l * Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
     intro σw l
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ l 0 6 4
       (cometricDoubleTraceField (I := I) g₀ 4)
       (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σw
@@ -1536,7 +1537,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
             Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
           simp only [mul_assoc]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 6 2
     (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
@@ -1657,7 +1658,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨Csob, hCsob_nn, hTcapAll⟩ :=
-    exists_sobolevConst_riemannianFiberNormSq_T_le_sq (I := I) (M := M) g₀ a ha_super
+    exists_sobolev_pointwise_bound_zero_order (I := I) (M := M) g₀ a ha_super
   obtain ⟨C, hC_nn, hpt⟩ := ricciContractionWeightComposite_pointwise_gridWindow (I := I) (M := M)
     g₀ hδ₁_lt ((Csob * R) ^ 2) (sq_nonneg _)
   obtain ⟨Kg, hKg_nn, hKg⟩ :=
@@ -1697,7 +1698,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) := by
       intro l x
-      rw [hcP, iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -1725,7 +1726,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))]
       rw [smul_smul]
-    rw [hfield, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+    rw [hfield, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
     have habs2 : |(-(1 / 2) : ℝ) * s| ^ 2 ≤ 1 := by
       rw [abs_mul]
       have h1 : |(-(1 / 2) : ℝ)| = 1 / 2 := by norm_num

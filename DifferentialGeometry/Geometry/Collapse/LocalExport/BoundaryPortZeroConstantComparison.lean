@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroAdaptedPhysicalTest
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
-import DifferentialGeometry.Geometry.Fibration.ActualZeroConstantComparison
+import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 
 set_option autoImplicit false
 

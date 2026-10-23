@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphM
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimQ3
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphApprox
+import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
 
 set_option autoImplicit false
 

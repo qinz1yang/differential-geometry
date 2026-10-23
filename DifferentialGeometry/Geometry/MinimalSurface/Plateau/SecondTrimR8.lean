@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransportR15T
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
 
 set_option autoImplicit false
 noncomputable section

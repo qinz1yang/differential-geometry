@@ -913,7 +913,7 @@ theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
     intro k
     have hcomp : term k ≤ diagonalGridGrowthFactor (E := E) k *
         ∑ u ∈ Finset.range (k + 1), d₂ u * ∑ w ∈ Finset.range (k + 1 - u), sel w :=
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ k 1 4 2 (cometricDoubleTraceField (I := I) g₀ 2)
         (slotExtend (I := I) (M := M) g₀ 0 3
           (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) x
@@ -946,7 +946,7 @@ theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
     intro l
     have hcomp : weight l ≤ diagonalGridGrowthFactor (E := E) l *
         ∑ u ∈ Finset.range (l + 1), d₁ u * ∑ w ∈ Finset.range (l + 1 - u), core w :=
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ l 2 3 1 (cometricDoubleTraceField (I := I) g₀ 1)
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
           (slotExtend (I := I) (M := M) g₀ 1 2
@@ -974,7 +974,7 @@ theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
       _ = C2 l * ∑ w ∈ Finset.range (l + 1), a w := by
         simp only [hC2_def, mul_assoc]
   rw [gInvDiffQuadResidualField_eq_decomposition (I := I) (M := M) g₀ g₁]
-  have hcomp := riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+  have hcomp := riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 1 2 (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁)
     (gInvQuadDecompositionWeight (I := I) (M := M) g₀ g₁) x
   refine le_trans hcomp ?_
@@ -1171,7 +1171,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_grid
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), Cq i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * W)) := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i 2 2 2
         (gInvDiffQuadResidualField (I := I) (M := M) g₀ g₁)
         (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_

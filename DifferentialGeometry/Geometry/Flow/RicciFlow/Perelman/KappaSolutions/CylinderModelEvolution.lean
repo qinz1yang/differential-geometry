@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
+import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
+import DifferentialGeometry.Geometry.Curvature.AffinePullback
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
 import DifferentialGeometry.Geometry.Metric.RoundCylinder
 

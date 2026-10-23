@@ -2488,7 +2488,7 @@ private theorem exists_lieCorrectionZeroPbLow_covariantJetNormSq_two_bound
           (I := I) (M := M) g 0
           (ccTensor02Symm (I := I) (M := M) g P) j)
     rw [hraise]
-    have hs := norm_iteratedCovGrad_ccTensor02Symm_le
+    have hs := tensorL2Norm_iteratedCovGrad_ccTensor02Symm_le
       (I := I) (M := M) g P j
     nlinarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 j
       (ccTensor02Symm (I := I) (M := M) g P)),

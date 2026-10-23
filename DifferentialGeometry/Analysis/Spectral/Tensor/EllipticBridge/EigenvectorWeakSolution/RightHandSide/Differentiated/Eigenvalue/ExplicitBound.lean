@@ -172,7 +172,7 @@ private lemma rhsZeroAggregate_le_at_target
     exact H.eigenvectorConstant_nonneg K
   refine ⟨Cagg, hCagg_nn, fun i => ?_⟩
   have hμ_inv_ge_one : (1 : ℝ) ≤ (i.fst.val)⁻¹ :=
-    sharpDiff_eigen_inv_one_le (I := I) (M := M) g r s i
+    eigen_inv_one_le (I := I) (M := M) g r s i
   have hpow_dom : ∀ a, a ≤ target → (i.fst.val)⁻¹ ^ a ≤ (i.fst.val)⁻¹ ^ target :=
     fun _a ha => pow_le_pow_right₀ hμ_inv_ge_one ha
   set Rhs : ℝ≥0∞ := ENNReal.ofReal
@@ -809,7 +809,7 @@ private lemma eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_at_target
   have hμi_nn : 0 ≤ μi := by
     rw [hμi_def]
     have h1 : 1 ≤ (i.fst.val)⁻¹ :=
-      sharpDiff_eigen_inv_one_le (I := I) (M := M) g r s i
+      eigen_inv_one_le (I := I) (M := M) g r s i
     have : 0 ≤ (i.fst.val)⁻¹ := le_trans zero_le_one h1
     exact pow_nonneg this _
   have h_pull :
@@ -965,7 +965,7 @@ private lemma sharpDiffBdd_recursion_at_target
         rw [h_arith]
         refine le_trans h_eig ?_
         refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-        exact sharpDiff_ofReal_const_pow_eigen_inv_le
+        exact sharp_ofReal_const_pow_eigen_inv_le
           (I := I) (M := M) g r s i (H.eigenvectorConstant_nonneg _)
           (le_trans (h_atom_bd (K + (m + 1)) (by omega)).1 (Nat.le_succ _))
       have hAtomB_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -1008,7 +1008,7 @@ private lemma sharpDiffBdd_recursion_at_target
         rw [h_arith]
         refine le_trans h_eig ?_
         refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-        exact sharpDiff_ofReal_const_pow_eigen_inv_le
+        exact sharp_ofReal_const_pow_eigen_inv_le
           (I := I) (M := M) g r s i (H.eigenvectorConstant_nonneg _)
           (le_trans (h_atom_bd ((K + 1) + (m + 1)) (by omega)).1 (Nat.le_succ _))
       have hAtomC_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
@@ -1039,7 +1039,7 @@ private lemma sharpDiffBdd_recursion_at_target
         refine le_trans h_bridge ?_
         refine le_trans (H.eigenvector_bound i (K + m) (by omega)) ?_
         refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-        exact sharpDiff_ofReal_const_pow_eigen_inv_le
+        exact sharp_ofReal_const_pow_eigen_inv_le
           (I := I) (M := M) g r s i (H.eigenvectorConstant_nonneg _)
           (le_trans (h_atom_bd (K + m) (by omega)).1 (Nat.le_succ _))
       have hAtomD_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
 
 set_option autoImplicit false
 
@@ -13,32 +14,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalizat
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem twoSolid_components_in_pair (T : TorusPresentation (NoCuts.carrier Q))
-    (j : Fin T.pairing.count) (PL : SolidTorusPiece T (T.leftPiece j))
-    (PR : SolidTorusPiece T (T.rightPiece j)) (i : Fin T.components.count) :
-    i ∈ T.seamPair j := by
-  have hL : Subsingleton (T.OwnedSide (T.leftPiece j)) :=
-    Fintype.card_le_one_iff_subsingleton.mp PL.card_ownedSide.le
-  have hR : Subsingleton (T.OwnedSide (T.rightPiece j)) :=
-    Fintype.card_le_one_iff_subsingleton.mp PR.card_ownedSide.le
-  refine T.mem_of_not_isCrossing (T.seamPair j) ⟨_, T.left_mem_seamPair j⟩ (fun k hk => ?_) i
-  rcases hk with ⟨hl, hr⟩ | ⟨hr, hl⟩
-  · rcases T.eq_or_eq_of_mem_seamPair hl with he | he
-    · have hs := congrArg Subtype.val
-        (hL.elim (⟨.inl k, he⟩ : T.OwnedSide _) ⟨.inl j, rfl⟩)
-      obtain rfl : k = j := Sum.inl_injective hs
-      exact hr (T.right_mem_seamPair k)
-    · have hs := congrArg Subtype.val
-        (hR.elim (⟨.inl k, he⟩ : T.OwnedSide _) ⟨.inr (.inl j), rfl⟩)
-      exact absurd hs (by simp)
-  · rcases T.eq_or_eq_of_mem_seamPair hr with he | he
-    · have hs := congrArg Subtype.val
-        (hL.elim (⟨.inr (.inl k), he⟩ : T.OwnedSide _) ⟨.inl j, rfl⟩)
-      exact absurd hs (by simp)
-    · have hs := congrArg Subtype.val
-        (hR.elim (⟨.inr (.inl k), he⟩ : T.OwnedSide _) ⟨.inr (.inl j), rfl⟩)
-      obtain rfl : k = j := Sum.inl_injective (Sum.inr_injective hs)
-      exact hl (T.left_mem_seamPair k)
 
 variable (σ : MixedStage Q)
   (hInc : ∀ k : σ.ProtSeam, ∀ t₀,
@@ -65,7 +40,7 @@ theorem inner_solid_host_not_one {j : Fin σ.toTorus.pairing.count} (b : Bool)
     rw [hr] at P
     exact P
   obtain ⟨k, hkP⟩ := hp
-  have hi := twoSolid_components_in_pair σ.toTorus j PL PR (σ.toTorus.leftPiece k)
+  have hi := DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.mem_seamPair_of_solidSides σ.toTorus j PL PR (σ.toTorus.leftPiece k)
   rcases σ.toTorus.eq_or_eq_of_mem_seamPair hi with he | he
   · have hk1 : σ.kind (σ.toTorus.leftPiece k) = 1 := by rw [he]; exact hl
     have hf : σ.toTorus.leftPiece k ∉ σ.frozen := by

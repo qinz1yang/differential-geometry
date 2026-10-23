@@ -212,7 +212,7 @@ theorem capSmul (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2
         ((iteratedCovGrad (I := I) g₀ r c i (t • X)).toSection x) =
       t ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ r (c + i) x
         ((iteratedCovGrad (I := I) g₀ r c i X).toSection x) := by
-    rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g₀ r c i t X,
       SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
       DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ r (c + i) x t _]

@@ -192,7 +192,7 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
     change g₀.inner x (e j) (e j) = 1
     rw [horth j j]
     simp
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
       (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x))
     e bse hnE hbse horth]
@@ -814,7 +814,7 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
         mul_le_mul_of_nonneg_right (by linarith) hff_nn
       nlinarith [hmono, hkey]
     rw [le_div_iff₀ h1mδ₀]; exact hkey₀
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
       (backgroundRiemannBiContrFib (I := I) g₀ g₁ x))
     e bse hnE hbse horth]

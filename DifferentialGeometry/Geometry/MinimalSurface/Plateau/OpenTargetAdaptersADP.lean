@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexContainerR6A
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransportR15T
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
 import DifferentialGeometry.Geometry.Operator.Restriction
 

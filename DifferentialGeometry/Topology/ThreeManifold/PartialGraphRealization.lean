@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentPieceGluing
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 noncomputable section
 
@@ -404,7 +405,7 @@ theorem cutComponentPieceDistinctGluing_of_componentPresentationData
     (h : E.ComponentPresentationData S) : E.cutComponentPieceDistinctGluing S := by
   intro C hC
   obtain ⟨L, b, hL, ⟨ρ⟩⟩ := h C hC
-  obtain ⟨σ⟩ := finiteConnectedSum_congr
+  obtain ⟨σ⟩ := DifferentialGeometry.Topology.finiteConnectedSum_orientedDiffeomorph_of_forall₂
     (List.rel_append hL (List.forall₂_same.mpr fun A _ =>
       ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl A.toClosedOrientedManifold⟩))
   exact ⟨b, ⟨ρ.trans σ⟩⟩

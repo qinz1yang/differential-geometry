@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainSlimZeroEndFace74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimZeroEndFace74
 
 set_option autoImplicit false
 

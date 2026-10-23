@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypMoves
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -62,7 +63,7 @@ theorem wallSide_two_nonneg_of_rotOne {z : ℂ} (hz : ‖z‖ < 1)
 omit hσ in
 theorem wallSide_one_nonneg_of_three {z : ℂ} (h : (exp (-((σ.θ₃ : ℂ) * I)) * z).im ≤ 0) :
     0 ≤ σ.wallSide 1 z := by
-  rw [HypFold.wallSide_one_eq_neg_im (σ := σ) z]
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) z]
   exact neg_nonneg.mpr h
 
 theorem mem_plane_of_norm {z : ℂ} (hz : ‖z‖ < 1) : z ∈ σ.plane := by
@@ -135,7 +136,7 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
     push_cast
     ring
   have harg : arg (σ.rotTwo (conj z)) = 2 * σ.θ₂ - arg (σ.rotTwo z) := by
-    rw [hr, arg_exp_mul' hcw (by rw [hneg]; linarith) (by rw [hneg]; linarith), hneg]
+    rw [hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.arg_exp_mul_of_mem hcw (by rw [hneg]; linarith) (by rw [hneg]; linarith), hneg]
     ring
   apply mem_triangle_of_discTwo hσ (conj_mem_discTwo hσ hd)
   · rw [harg]; linarith only [h1]
@@ -279,7 +280,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
     exact rotOne_ne_zero K.hσ hd.1 hne h
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos (HypFold.θ₁_mul K.σ)
+  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ)
     (by linarith only [hθ', Real.pi_pos]) (by linarith only [hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 K hd k
   rw [← hrot] at hk1 hk2
@@ -314,7 +315,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
     exact rotTwo_ne_zero K.hσ hd.1 hne h
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos (HypFold.θ₂_mul K.σ)
+  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)
     (by linarith only [Real.pi_pos]) (by linarith only [hθ']) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 K hd k
   rw [← hrot] at hk1 hk2
@@ -347,7 +348,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree
       Or.inr (Or.inr (Or.inl h))⟩
   have hθ := K.σ.θ₃_pos
   have hθ' := K.σ.θ₃_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₃) K.p₃_pos (HypFold.θ₃_mul K.σ)
+  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₃) K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)
     (by linarith only [hθ', Real.pi_pos]) (by linarith only [hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 K hd k
   rw [← hrot] at hk1 hk2

@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Sectio
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.ParametricSmoothness
 import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
 import DifferentialGeometry.Tensor.RSTensor.Smoothness.Parametric
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Analysis.Spectral.DeTurck
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -762,7 +763,7 @@ theorem realizedRicciPathValue_eq_chartSum_on_Icc (g₀ : SmoothRiemannianMetric
   rw [realizedRicciChartSum]
   exact ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-    (chartRiemannBasisIdentity_holds (I := I) _ x) v w
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) _ x) v w
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

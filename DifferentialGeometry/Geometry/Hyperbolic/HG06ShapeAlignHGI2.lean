@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationStability
+import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
 
 set_option autoImplicit false
 noncomputable section
@@ -18,35 +19,7 @@ private theorem curvature_identity_HGI2 (H : FiniteVolumeHyperbolicModel)
     Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
       H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
-theorem hg06_count_le_iff_endCount_le_HGI2 {H : FiniteVolumeHyperbolicModel.{u}}
-    {H' : FiniteVolumeHyperbolicModel.{v}} (Tr : HyperbolicTruncation H)
-    (Tr' : HyperbolicTruncation H') :
-    Tr.count ≤ Tr'.count ↔
-      Geometry.Topology.endCount H.Carrier ≤ Geometry.Topology.endCount H'.Carrier := by
-  rw [Tr.endCount_eq_count, Tr'.endCount_eq_count]
-  exact ENat.natCast_le_natCast.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem hg06_truncation_form_HGI2
-    (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) {η : ℝ} (hη : 0 < η) :
-    letI : TopologicalSpace.MetrizableSpace H.Carrier := Manifold.metrizableSpace (𝓡 3) H.Carrier
-    letI : PseudoMetricSpace H.Carrier := H.metric.toPseudoMetricSpace
-    letI : MetricSpace H.Carrier := MetricSpace.ofT0PseudoMetricSpace H.Carrier
-    ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
-      ∀ (H' : FiniteVolumeHyperbolicModel.{v})
-        (Tr : HyperbolicTruncation H) (Tr' : HyperbolicTruncation H'),
-        Tr.count ≤ Tr'.count →
-        ∀ (Ω : Set H.Carrier) (f : Ω → H'.Carrier),
-          isMetricApproximationOnBall f H.metric H'.metric o ξ⁻¹ (n + 1) ξ →
-          letI : TopologicalSpace.MetrizableSpace H'.Carrier :=
-            Manifold.metrizableSpace (𝓡 3) H'.Carrier
-          letI : PseudoMetricSpace H'.Carrier := H'.metric.toPseudoMetricSpace
-          letI : MetricSpace H'.Carrier := MetricSpace.ofT0PseudoMetricSpace H'.Carrier
-          ∃ e : H.Carrier ≃ᵢ H'.Carrier,
-            sSup ((fun p : Ω => dist (e p) (f p)) ''
-              (Subtype.val ⁻¹' Metric.closedBall o η⁻¹)) < η :=
-  exists_isometry_close_of_truncation_count_le.{u, v} H o hη
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

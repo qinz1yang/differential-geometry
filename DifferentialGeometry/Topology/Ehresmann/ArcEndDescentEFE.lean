@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunctionZSP35
+import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
 
 set_option autoImplicit false
 

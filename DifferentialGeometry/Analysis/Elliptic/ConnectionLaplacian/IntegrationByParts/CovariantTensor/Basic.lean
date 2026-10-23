@@ -684,15 +684,6 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_three
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap
     (I := I) (M := M) g 3 (loweringIntertwiner_three (I := I) (M := M) g) T v
 
-theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_two
-    (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) :
-    tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
-        (covGrad (I := I) (M := M) g 0 2 T).toFun
-        (covGrad (I := I) (M := M) g 0 2 v).toFun =
-      - tensorL2Inner (I := I) (M := M) g 0 2
-          (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun :=
-  tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap
-    (I := I) (M := M) g 2 (loweringIntertwiner_two (I := I) (M := M) g) T v
 
 end Elliptic
 end Analysis

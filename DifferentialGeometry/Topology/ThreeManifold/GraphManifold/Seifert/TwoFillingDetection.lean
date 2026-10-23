@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
+import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
 
 set_option autoImplicit false
 
@@ -548,9 +549,6 @@ theorem re_mul_exp_mul_I (c : ℂ) (θ : ℝ) :
   rw [Complex.exp_mul_I]
   simp [Complex.mul_re, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
 
-theorem sin_pi_mul_nonneg (s : I) : 0 ≤ Real.sin (Real.pi * s) :=
-  Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le s.2.1)
-    (mul_le_of_le_one_right Real.pi_pos.le s.2.2)
 
 def pantsArcValue (c : ℂ) (s : I) : ℂ := c * Complex.exp ((Real.pi * s : ℝ) * Complex.I)
 
@@ -563,14 +561,14 @@ theorem norm_pantsArcValue (c : ℂ) (s : I) : ‖pantsArcValue c s‖ = ‖c‖
 
 theorem re_pantsArcValue_top (s : I) : (pantsArcValue (3 * Complex.I) s).re < 1 / 2 := by
   rw [pantsArcValue, re_mul_exp_mul_I]
-  have := sin_pi_mul_nonneg s
+  have := DifferentialGeometry.Topology.sin_mul_pi_nonneg s
   simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im]
   norm_num
   linarith
 
 theorem re_pantsArcValue_bot (s : I) : -(1 / 2) < (pantsArcValue (-(3 * Complex.I)) s).re := by
   rw [pantsArcValue, re_mul_exp_mul_I]
-  have := sin_pi_mul_nonneg s
+  have := DifferentialGeometry.Topology.sin_mul_pi_nonneg s
   simp only [Complex.neg_re, Complex.neg_im, Complex.mul_re, Complex.mul_im, Complex.I_re,
     Complex.I_im]
   norm_num

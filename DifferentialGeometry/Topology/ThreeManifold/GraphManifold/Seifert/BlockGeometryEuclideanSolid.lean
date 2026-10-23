@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiring
 
 set_option autoImplicit false
 
@@ -1500,10 +1501,6 @@ def retainedOuterAngleDiffeomorph : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle whe
   contMDiff_toFun := retainedOuterAngle_smooth
   contMDiff_invFun := retainedOuterAngleInverse_smooth
 
-theorem annulusPoint_ne (x : planarSet.{u} 2) : x.val.down ≠ 0 := by
-  have hx := ((mem_planarModel_two x.val.down).mp
-    ((mem_planarSet_iff (Or.inl rfl) x.val).mp x.property)).2
-  exact norm_pos_iff.mp (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 2) hx)
 
 def annulusAngularMap (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (x : planarSet.{u} 2) : planarSet.{u} 2 :=
@@ -1522,7 +1519,7 @@ theorem annulusAngularMap_norm (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
 theorem annulusAngularMap_unitOf (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (x : planarSet.{u} 2) : unitOf (annulusAngularMap ψ x).val.down =
       ψ (unitOf x.val.down) :=
-  unitOf_smul (norm_pos_iff.mpr (annulusPoint_ne x)) _
+  unitOf_smul (norm_pos_iff.mpr (DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.planarSet_two_down_ne_zero x)) _
 
 theorem annulusAngularMap_inverse (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (x : planarSet.{u} 2) : annulusAngularMap ψ.symm (annulusAngularMap ψ x) = x := by
@@ -1539,8 +1536,8 @@ theorem annulusAngularMap_smooth (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
   intro x
   have hd := (contMDiff_planarSet_down 2).contMDiffAt (x := x)
   have hu := (contMDiffOn_unitOf.contMDiffAt
-    (isOpen_ne.mem_nhds (annulusPoint_ne x))).comp x hd
-  have hn := (contDiffAt_norm ℝ (annulusPoint_ne x)).contMDiffAt.comp x hd
+    (isOpen_ne.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.planarSet_two_down_ne_zero x))).comp x hd
+  have hn := (contDiffAt_norm ℝ (DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.planarSet_two_down_ne_zero x)).contMDiffAt.comp x hd
   exact contMDiff_planeLift_up.contMDiffAt.comp x
     (hn.smul (contMDiff_circle_coe.contMDiffAt.comp x (ψ.contMDiffAt.comp x hu)))
 
@@ -1597,7 +1594,7 @@ def annulusOuterPhase (q : ℤ) (x : planarSet.{u} 2) : Circle :=
 theorem annulusOuterPhase_smooth (q : ℤ) :
     ContMDiff (𝓡∂ 2) (𝓡 1) ∞ (annulusOuterPhase.{u} q) :=
   (retainedOuterFibrePhase_smooth q).comp
-    (contMDiffOn_unitOf.comp_contMDiff (contMDiff_planarSet_down 2) annulusPoint_ne)
+    (contMDiffOn_unitOf.comp_contMDiff (contMDiff_planarSet_down 2) DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.planarSet_two_down_ne_zero)
 
 def annulusOuterUntwist (q : ℤ) :
     (planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), (𝓡∂ 2).prod (𝓡 1)⟯

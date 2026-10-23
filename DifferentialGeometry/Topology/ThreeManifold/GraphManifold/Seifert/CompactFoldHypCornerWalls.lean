@@ -1,4 +1,9 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCorners
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 
 set_option autoImplicit false
 
@@ -11,58 +16,18 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-theorem discAngle_conj' (w : ℂ) : discAngle (conj w) = -discAngle w := by
-  simp only [discAngle, Complex.norm_conj, conj_re, conj_im, halfArg_neg]
 
-theorem discAngle_exp_mul_conj' {w : ℂ} (h : 0 < ‖w‖ + w.re) {θ : ℝ}
-    (h1 : -Real.pi < θ - discAngle w) (h2 : θ - discAngle w < Real.pi) :
-    discAngle (exp ((θ : ℂ) * I) * conj w) = θ - discAngle w := by
-  have hc : 0 < ‖conj w‖ + (conj w).re := by rwa [Complex.norm_conj, conj_re]
-  have hc0 : conj w ≠ 0 := by
-    intro h0
-    rw [h0] at hc
-    simp at hc
-  rw [mul_comm, discAngle_mul_exp hc0 hc
-    (by rw [discAngle_conj']; linarith) (by rw [discAngle_conj']; linarith), discAngle_conj']
-  ring
 
-theorem two_mul_ofReal_mul_I' (θ : ℝ) : 2 * (θ : ℂ) * I = ((2 * θ : ℝ) : ℂ) * I := by
-  push_cast
-  ring
 
-theorem conj_polar' (c S Θ : ℝ) :
-    conj ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)) =
-      (c : ℂ) + (S : ℂ) * exp (((-Θ : ℝ) : ℂ) * I) := by
-  rw [map_add, map_mul, Complex.conj_ofReal, Complex.conj_ofReal, ← Complex.exp_conj]
-  congr 3
-  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
-  push_cast
-  ring
 
-theorem exp_two_pi_sub' (Θ : ℝ) :
-    exp (((2 * Real.pi - Θ : ℝ) : ℂ) * I) = exp (((-Θ : ℝ) : ℂ) * I) := by
-  rw [show ((2 * Real.pi - Θ : ℝ) : ℂ) * I = ((-Θ : ℝ) : ℂ) * I + 2 * Real.pi * I by
-    push_cast; ring, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
 
-theorem halfArg_mem_Ico' {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 ≤ J) :
-    0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
-  unfold halfArg
-  have h1 := Real.arctan_lt_pi_div_two (J / (S + R))
-  have h2 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR.le)
-  constructor <;> linarith
 
-theorem negHalfArg_mem_Ioc' {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 ≤ J) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
-  have h1 := Real.arctan_lt_pi_div_two (J / (S - R))
-  have h2 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR.le)
-  constructor <;> linarith
 
 theorem halfArg_le_negHalfArg' {S R J R' J' : ℝ} (hS : 0 < S) (hSR : 0 < S + R)
     (hSR' : 0 < S - R') (hh : R ^ 2 + J ^ 2 = S ^ 2) (hh' : R' ^ 2 + J' ^ 2 = S ^ 2)
     (hJ : 0 ≤ J) (hJ' : 0 ≤ J') (hRR : R' ≤ R) : halfArg S R J ≤ negHalfArg S R' J' := by
-  obtain ⟨a0, a1⟩ := halfArg_mem_Ico' hSR hJ
-  obtain ⟨b0, b1⟩ := negHalfArg_mem_Ioc' hSR' hJ'
+  obtain ⟨a0, a1⟩ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.halfArg_mem_Ico hSR hJ
+  obtain ⟨b0, b1⟩ := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.negHalfArg_mem_Ioc hSR' hJ'
   by_contra hc
   have hlt : negHalfArg S R' J' < halfArg S R J := not_le.1 hc
   have := Real.cos_lt_cos_of_nonneg_of_le_pi b0.le a1.le hlt
@@ -137,34 +102,31 @@ theorem rotOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
   ring_nf
 
 theorem psiOne_refl_one (z : ℂ) : psiOne σ (σ.refl 1 z) = -psiOne σ z := by
-  rw [psiOne, rotOne_refl_one h, discAngle_conj', psiOne]
+  rw [psiOne, rotOne_refl_one h, EuclidShape.discAngle_conj, psiOne]
 
 theorem psiOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - psiOne σ z) (h2 : 2 * σ.θ₁ - psiOne σ z < Real.pi) :
     psiOne σ (σ.refl 2 z) = 2 * σ.θ₁ - psiOne σ z := by
-  rw [psiOne, rotOne_refl_two h hz, two_mul_ofReal_mul_I']
-  exact discAngle_exp_mul_conj' hψ h1 h2
+  rw [psiOne, rotOne_refl_two h hz, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.two_mul_ofReal_mul_I]
+  exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem psiTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : psiTwo σ (σ.refl 2 z) = -psiTwo σ z := by
-  rw [psiTwo, rotTwo_refl_two h hz, discAngle_conj', psiTwo]
+  rw [psiTwo, rotTwo_refl_two h hz, EuclidShape.discAngle_conj, psiTwo]
 
 theorem psiTwo_refl_zero {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - psiTwo σ z) (h2 : 2 * σ.θ₂ - psiTwo σ z < Real.pi) :
     psiTwo σ (σ.refl 0 z) = 2 * σ.θ₂ - psiTwo σ z := by
-  rw [psiTwo, rotTwo_refl_zero h, two_mul_ofReal_mul_I']
-  exact discAngle_exp_mul_conj' hψ h1 h2
+  rw [psiTwo, rotTwo_refl_zero h, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.two_mul_ofReal_mul_I]
+  exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
-omit h in
-theorem psiThree_refl_zero (z : ℂ) : discAngle (σ.refl 0 z) = -discAngle z :=
-  discAngle_conj' z
 
 omit h in
 theorem psiThree_refl_one {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi) :
     discAngle (σ.refl 1 z) = 2 * σ.θ₃ - discAngle z := by
   change discAngle (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
-  rw [two_mul_ofReal_mul_I']
-  exact discAngle_exp_mul_conj' hψ h1 h2
+  rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.two_mul_ofReal_mul_I]
+  exact EuclidShape.discAngle_exp_mul_conj hψ h1 h2
 
 theorem modOne_refl_one (z : ℂ) : modOne σ (σ.refl 1 z) = modOne σ z := by
   rw [modOne, modOne, canon_eq_of_hd (hd_refl_one_zero h z)]
@@ -226,7 +188,7 @@ theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [cornerOne, cornerOne, hn, hΘ, conj_polar']
+  rw [cornerOne, cornerOne, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -235,7 +197,7 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       (lensSwitch σ β β' z = 0 ∧ lensSwitch σ β β' (σ.refl 2 z) = 0)) :
     cornerOne σ a b β β' (σ.refl 2 z) = conj (cornerOne σ a b β β' z) := by
   have hn : hd σ 0 (σ.refl 2 z) = hd σ 0 z := hd_refl_two_zero h hz
-  have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact θ₁_mul σ
+  have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ
   have hΘ : angleCornerOne σ a b β β' (σ.refl 2 z) =
       2 * Real.pi - angleCornerOne σ a b β β' z := by
     rw [angleCornerOne, angleCornerOne, hn, psiOne_refl_two h hz hψ h1 h2,
@@ -245,7 +207,7 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - coneStep a b (hd σ 0 z)) * hp
-  rw [cornerOne, cornerOne, hn, hΘ, exp_two_pi_sub', conj_polar']
+  rw [cornerOne, cornerOne, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hc : coneStep a b (hd σ 1 z) = 0 ∨
@@ -259,7 +221,7 @@ theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       ring
     · rw [h1, h2]
       ring
-  rw [cornerTwo, cornerTwo, hn, hΘ, conj_polar']
+  rw [cornerTwo, cornerTwo, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
@@ -268,7 +230,7 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' (σ.refl 0 z) = 1)) :
     cornerTwo σ a b β β' (σ.refl 0 z) = conj (cornerTwo σ a b β β' z) := by
   have hn : hd σ 1 (σ.refl 0 z) = hd σ 1 z := hd_refl_zero_one h z
-  have hp : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact θ₂_mul σ
+  have hp : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact CompactShape.θ₂_mul_sph σ
   have hΘ : angleCornerTwo σ a b β β' (σ.refl 0 z) =
       2 * Real.pi - angleCornerTwo σ a b β β' z := by
     rw [angleCornerTwo, angleCornerTwo, hn, psiTwo_refl_zero h hψ h1 h2,
@@ -278,7 +240,7 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - coneStep a b (hd σ 1 z)) * hp
-  rw [cornerTwo, cornerTwo, hn, hΘ, exp_two_pi_sub', conj_polar']
+  rw [cornerTwo, cornerTwo, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
     (hc : coneStep a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 0 ∧ nuThree σ w δ (σ.refl 0 z) = 0)) :
@@ -286,14 +248,14 @@ theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
   have hn : ‖σ.refl 0 z‖ = ‖z‖ := Complex.norm_conj z
   have hΘ : angleCornerThree σ a b w δ (σ.refl 0 z) =
       2 * Real.pi - angleCornerThree σ a b w δ z := by
-    rw [angleCornerThree, angleCornerThree, hn, psiThree_refl_zero,
+    rw [angleCornerThree, angleCornerThree, hn, CompactShape.sphPsiThree_refl_zero,
       angleZeroAtThree_refl_zero h]
     rcases hc with hc | ⟨h1, h2⟩
     · rw [hc]
       ring
     · rw [h1, h2]
       ring
-  rw [cornerThree, cornerThree, hn, hΘ, exp_two_pi_sub', conj_polar']
+  rw [cornerThree, cornerThree, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
@@ -301,8 +263,8 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
     cornerThree σ a b w δ (σ.refl 1 z) = conj (cornerThree σ a b w δ z) := by
   have hn : ‖σ.refl 1 z‖ = ‖z‖ := by
     change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
-    rw [norm_mul, norm_exp_two, one_mul, Complex.norm_conj]
-  have hp : (σ.p₃ : ℝ) * σ.θ₃ = Real.pi := by rw [mul_comm]; exact θ₃_mul σ
+    rw [norm_mul, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul, Complex.norm_conj]
+  have hp : (σ.p₃ : ℝ) * σ.θ₃ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul σ
   have hΘ : angleCornerThree σ a b w δ (σ.refl 1 z) = -angleCornerThree σ a b w δ z := by
     rw [angleCornerThree, angleCornerThree, hn, psiThree_refl_one hψ h1 h2,
       angleOneAtThree_refl_one h]
@@ -311,7 +273,7 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
       linear_combination (-2) * hp
     · rw [h3, h4]
       linear_combination (-2) * (1 - coneStep a b ‖z‖) * hp
-  rw [cornerThree, cornerThree, hn, hΘ, conj_polar']
+  rw [cornerThree, cornerThree, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 < (bridgeOne σ z).re := by
@@ -352,8 +314,8 @@ theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ domOneThree σ)
   have hr1 := three_halves_lt_re_bridgeOne h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
   exact halfArg_le_negHalfArg' (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
-    (sq_of_norm_sub hn1) (sq_of_norm_sub hn2) (im_twoCircle_nonneg hw1)
-    (im_twoCircle_nonneg hw2) (by linarith)
+    (sq_of_norm_sub hn1) (sq_of_norm_sub hn2) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2) (by linarith)
 
 theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
     (hz0 : z ∈ domZeroThree σ) (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
@@ -371,8 +333,8 @@ theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
   have := halfArg_le_negHalfArg' (by linarith [(modTwo_mem h hz).1])
     (by rw [sub_neg_eq_add]; exact hpos2) (by rw [sub_neg_eq_add]; exact hpos0)
-    (sq_of_norm_sub hn2) (sq_of_norm_sub hn0) (im_twoCircle_nonneg hw2)
-    (im_twoCircle_nonneg hw0) (by linarith)
+    (sq_of_norm_sub hn2) (sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)
   rw [sub_neg_eq_add, sub_neg_eq_add] at this
   exact this
 
@@ -390,8 +352,8 @@ theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ domOneThree �
   have hr0 := re_bridgeZero_neg h hz
   have := halfArg_le_negHalfArg' (by linarith [(modThree_mem h hz).1])
     (by rw [sub_zero]; exact hpos1) (by rw [sub_zero]; exact hpos0)
-    (sq_of_norm_sub hn1) (sq_of_norm_sub hn0) (im_twoCircle_nonneg hw1)
-    (im_twoCircle_nonneg hw0) (by linarith)
+    (sq_of_norm_sub hn1) (sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)
   rw [sub_zero, sub_zero] at this
   exact this
 

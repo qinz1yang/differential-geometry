@@ -1,0 +1,191 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+theorem diagonalAccuracy_eq_C11RA (δ : ℝ → ℝ) (A t : ℝ) :
+    diagonalAccuracy_C11S δ A t = 2 * δ (max 0 (A / 4)) := rfl
+
+theorem largerBallAccuracy_of_chain_C11RA (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n + 1))
+    (hEge : ∀ n : ℕ, (n : ℝ) ≤ E (n + 1)) (L : ℕ → CutoffParameters)
+    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ E n →
+      (L (n + 1)).delta t = (L n).delta t ∧
+      (L (n + 1)).neckRadius t = (L n).neckRadius t ∧
+      (L (n + 1)).protectedRadius t = (L n).protectedRadius t)
+    (hanti : ∀ n : ℕ, AntitoneOn (L n).delta (Ici 0))
+    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, E n < t → (L (n + 1)).delta t = a n)
+    (ha : ∀ n : ℕ, a n ≤ 1 / ((n : ℝ) + 2))
+    (q : CutoffParameters)
+    (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.delta t = (L (n + 1)).delta t) :
+    LargerBallAccuracySupply_C11S q.delta (diagonalAccuracy_C11S q.delta) :=
+  largerBallAccuracySupply_diagonal_C11S q
+    (accuracyDecay_of_chain_C11RA E hElt hEge L hpast hanti a hafter ha q hq).1
+
+theorem eligibility_of_quarterLag_C11RA {δ : ℝ → ℝ} (hpos : ∀ t, 0 ≤ t → 0 < δ t)
+    (hanti : AntitoneOn δ (Ici 0)) (hlag : ∀ s : ℝ, 0 ≤ s → δ (3 * max 1 s) ≤ δ s / 4)
+    (A s : ℝ) (hs : 0 ≤ s) (hsmall : δ s < diagonalAccuracy_C11S δ A s) :
+    A < 12 * max 1 s := by
+  by_contra hcon
+  have hlarge : 12 * max 1 s ≤ A := le_of_not_gt hcon
+  have hm1 : 1 ≤ max 1 s := le_max_left 1 s
+  have harg : 3 * max 1 s ≤ max 0 (A / 4) := by
+    have hmax := le_max_right 0 (A / 4)
+    linarith
+  have hmono := hanti (mem_Ici.2 (by linarith : (0 : ℝ) ≤ 3 * max 1 s))
+    (mem_Ici.2 (le_max_left 0 (A / 4))) harg
+  have hlag' := hlag s hs
+  have hpos' := hpos s hs
+  change δ s < 2 * δ (max 0 (A / 4)) at hsmall
+  linarith
+
+def clock3_C11RA : ℕ → ℝ
+  | 0 => 0
+  | n + 1 => (3 : ℝ) ^ n
+
+
+theorem clock3_lt_C11RA (n : ℕ) : clock3_C11RA n < clock3_C11RA (n + 1) := by
+  cases n with
+  | zero => norm_num [clock3_C11RA]
+  | succ k =>
+    change (3 : ℝ) ^ k < (3 : ℝ) ^ (k + 1)
+    exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
+
+theorem clock3_ge_C11RA (n : ℕ) : (n : ℝ) ≤ clock3_C11RA (n + 1) :=
+  (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow n).le
+
+theorem chain_diagonal_delta_block_C11RA (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n + 1))
+    (hEge : ∀ n : ℕ, (n : ℝ) ≤ E (n + 1)) (L : ℕ → CutoffParameters)
+    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ E n →
+      (L (n + 1)).delta t = (L n).delta t ∧
+      (L (n + 1)).neckRadius t = (L n).neckRadius t ∧
+      (L (n + 1)).protectedRadius t = (L n).protectedRadius t)
+    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, E n < t → (L (n + 1)).delta t = a n)
+    (n : ℕ) {s : ℝ} (hs1 : E n < s) (hs2 : s ≤ E (n + 1)) :
+    (CutoffParameters.diagonal fun k => L (k + 1)).delta s = a n := by
+  have hsm : s ≤ E (Nat.ceil s + 1) := (Nat.le_ceil s).trans (hEge (Nat.ceil s))
+  have h1 := chain_compat_C11RA E hElt L hpast (Nat.ceil s + 1) (max (n + 1) (Nat.ceil s + 1))
+    (le_max_right _ _) s hsm
+  have h2 := chain_compat_C11RA E hElt L hpast (n + 1) (max (n + 1) (Nat.ceil s + 1))
+    (le_max_left _ _) s hs2
+  change (L (Nat.ceil s + 1)).delta s = a n
+  rw [← h1.1, h2.1]
+  exact hafter n s hs1
+
+theorem chain_quarter_lag_C11RA (L : ℕ → CutoffParameters)
+    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ clock3_C11RA n →
+      (L (n + 1)).delta t = (L n).delta t ∧
+      (L (n + 1)).neckRadius t = (L n).neckRadius t ∧
+      (L (n + 1)).protectedRadius t = (L n).protectedRadius t)
+    (hanti : ∀ n : ℕ, AntitoneOn (L n).delta (Ici 0))
+    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, clock3_C11RA n < t → (L (n + 1)).delta t = a n)
+    (hdrop : ∀ n : ℕ, a (n + 1) ≤ a n / 4) (s : ℝ) (hs : 0 ≤ s) :
+    (CutoffParameters.diagonal fun k => L (k + 1)).delta (3 * max 1 s) ≤
+      (CutoffParameters.diagonal fun k => L (k + 1)).delta s / 4 := by
+  have hD := chain_diagonal_delta_antitone_C11RA clock3_C11RA clock3_lt_C11RA clock3_ge_C11RA L
+    hpast hanti
+  have hblock := fun (n : ℕ) (s : ℝ) (h1 : clock3_C11RA n < s) (h2 : s ≤ clock3_C11RA (n + 1)) =>
+    chain_diagonal_delta_block_C11RA clock3_C11RA clock3_lt_C11RA clock3_ge_C11RA L hpast a
+      hafter n h1 h2
+  by_cases hs1 : s ≤ 1
+  · have hmax : max 1 s = 1 := max_eq_left hs1
+    have h3 := hblock 1 3 (by norm_num [clock3_C11RA]) (by norm_num [clock3_C11RA])
+    have h1' := hblock 0 1 (by norm_num [clock3_C11RA]) (by norm_num [clock3_C11RA])
+    have hle := hD (mem_Ici.2 hs) (mem_Ici.2 (zero_le_one)) hs1
+    have hd := hdrop 0
+    rw [hmax, mul_one, h3]
+    linarith
+  · have hs1' : 1 < s := lt_of_not_ge hs1
+    have hex : ∃ n : ℕ, s ≤ (3 : ℝ) ^ n :=
+      ⟨Nat.ceil s, (Nat.le_ceil s).trans (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow _).le⟩
+    obtain ⟨n, hn, hmin⟩ : ∃ n : ℕ, s ≤ (3 : ℝ) ^ n ∧ ∀ m : ℕ, m < n → ¬ s ≤ (3 : ℝ) ^ m :=
+      ⟨Nat.find hex, Nat.find_spec hex, fun m hm => Nat.find_min hex hm⟩
+    cases n with
+    | zero =>
+      rw [pow_zero] at hn
+      exact absurd hs1' (not_lt.2 hn)
+    | succ k =>
+      have hlow : (3 : ℝ) ^ k < s := lt_of_not_ge (hmin k (Nat.lt_succ_self k))
+      have hmax : max 1 s = s := max_eq_right hs1'.le
+      have hsrc := hblock (k + 1) s (by simpa only [clock3_C11RA] using hlow)
+        (by simpa only [clock3_C11RA] using hn)
+      have htgt := hblock (k + 2) (3 * s)
+        (by
+          change (3 : ℝ) ^ (k + 1) < 3 * s
+          rw [pow_succ]
+          linarith)
+        (by
+          change 3 * s ≤ (3 : ℝ) ^ (k + 1 + 1)
+          rw [pow_succ _ (k + 1)]
+          linarith)
+      have hd := hdrop (k + 1)
+      rw [hmax, htgt, hsrc]
+      linarith
+
+theorem chain_eligibility_C11RA (L : ℕ → CutoffParameters)
+    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ clock3_C11RA n →
+      (L (n + 1)).delta t = (L n).delta t ∧
+      (L (n + 1)).neckRadius t = (L n).neckRadius t ∧
+      (L (n + 1)).protectedRadius t = (L n).protectedRadius t)
+    (hanti : ∀ n : ℕ, AntitoneOn (L n).delta (Ici 0))
+    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, clock3_C11RA n < t → (L (n + 1)).delta t = a n)
+    (hdrop : ∀ n : ℕ, a (n + 1) ≤ a n / 4)
+    (q : CutoffParameters)
+    (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.delta t = (L (n + 1)).delta t)
+    (A s : ℝ) (hs : 0 ≤ s) (hsmall : q.delta s < diagonalAccuracy_C11S q.delta A s) :
+    A < 12 * max 1 s := by
+  have hD := chain_diagonal_delta_antitone_C11RA clock3_C11RA clock3_lt_C11RA clock3_ge_C11RA L
+    hpast hanti
+  have hqeq := fun (t : ℝ) (ht : 0 ≤ t) => chain_q_eq_diagonal_C11RA L q hq ht
+  have hqanti : AntitoneOn q.delta (Ici 0) := by
+    intro s' hs' t' ht' hst'
+    rw [hqeq t' ht', hqeq s' hs']
+    exact hD hs' ht' hst'
+  refine eligibility_of_quarterLag_C11RA q.delta_pos hqanti (fun s' hs' => ?_) A s hs hsmall
+  have hnn : 0 ≤ 3 * max 1 s' := by
+    have : (1 : ℝ) ≤ max 1 s' := le_max_left 1 s'
+    linarith
+  rw [hqeq _ hnn, hqeq _ hs']
+  exact chain_quarter_lag_C11RA L hpast hanti a hafter hdrop s' hs'
+
+theorem stepChain_S7_C11RA :
+    LargerBallAccuracySupply_C11S
+      (CutoffParameters.diagonal fun n => stepChain_C11RA (n + 1)).delta
+      (diagonalAccuracy_C11S (CutoffParameters.diagonal fun n => stepChain_C11RA (n + 1)).delta) :=
+  largerBallAccuracySupply_diagonal_C11S _ stepChain_accuracyDecay_C11RA.1
+
+def quadParameters_C11RA : CutoffParameters :=
+  { sampleParameters_C11S with
+    delta := fun t => 1 / (2 * (t + 1) ^ 2)
+    delta_pos := fun t ht => by positivity
+    delta_lt_one := fun t ht => by
+      rw [div_lt_one (by positivity)]
+      nlinarith }
+
+theorem quadParameters_antitone_C11RA : AntitoneOn quadParameters_C11RA.delta (Ici 0) := by
+  intro s hs t _ hst
+  simp only [mem_Ici] at hs
+  change 1 / (2 * (t + 1) ^ 2) ≤ 1 / (2 * (s + 1) ^ 2)
+  exact one_div_le_one_div_of_le (by positivity) (by nlinarith)
+
+theorem quadParameters_quarterLag_C11RA (s : ℝ) (hs : 0 ≤ s) :
+    quadParameters_C11RA.delta (3 * max 1 s) ≤ quadParameters_C11RA.delta s / 4 := by
+  have hm1 : 1 ≤ max 1 s := le_max_left 1 s
+  have hms : s ≤ max 1 s := le_max_right 1 s
+  change 1 / (2 * (3 * max 1 s + 1) ^ 2) ≤ 1 / (2 * (s + 1) ^ 2) / 4
+  rw [div_div, one_div_le_one_div (by positivity) (by positivity)]
+  nlinarith
+
+theorem quadParameters_eligibility_C11RA (A s : ℝ) (hs : 0 ≤ s)
+    (hsmall : quadParameters_C11RA.delta s <
+      diagonalAccuracy_C11S quadParameters_C11RA.delta A s) :
+    A < 12 * max 1 s :=
+  eligibility_of_quarterLag_C11RA quadParameters_C11RA.delta_pos quadParameters_antitone_C11RA
+    quadParameters_quarterLag_C11RA A s hs hsmall
+
+end DifferentialGeometry.RicciFlow.LongTime

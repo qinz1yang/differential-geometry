@@ -700,7 +700,7 @@ private theorem rm04Var_of_solution
           christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
             (I := I) S rhs x₀ hvar hmix t
             (m 0) (m 1) (m 2) p
-        have hmetricDt := metricCompInFrame_timeDeriv
+        have hmetricDt := metricCompInFrame_hasDerivWithinAt
           (I := I) S hS frame t x₀ (m 3) p
         exact hcurv.mul hmetricDt
       exact (HasDerivWithinAt.sum hterm).congr

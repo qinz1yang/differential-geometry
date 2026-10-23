@@ -44,13 +44,13 @@ theorem eq_zero_of_walls {z : ℂ} (h0 : K.σ.wallSide 0 z = 0) (h1 : K.σ.wallS
 theorem pos_of_ne {x : ℝ} (h : 0 ≤ x) (hne : x ≠ 0) : 0 < x := lt_of_le_of_ne h (Ne.symm hne)
 
 theorem mem_discOne_vertexOne : K.σ.vertexOne ∈ discOneR K (radOne K) := by
-  refine ⟨ne_of_re_pos
+  refine ⟨Complex.ne_zero_of_re_pos
     (re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).1, ?_⟩
   rw [CompactShape.rotOne_vertexOne_sph K.hσ, norm_zero]
   exact radOne_pos K
 
 theorem mem_discTwo_vertexTwo : K.σ.vertexTwo ∈ discTwoR K (radTwo K) := by
-  refine ⟨ne_of_re_pos
+  refine ⟨Complex.ne_zero_of_re_pos
     (re_pos_of_triangle K (CompactShape.vertexTwo_mem_triangle_sph K.hσ)).2, ?_⟩
   rw [CompactShape.rotTwo_vertexTwo_sph K.hσ, norm_zero]
   exact radTwo_pos K
@@ -74,7 +74,7 @@ theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSid
     Or.inr ?_⟩
   · rw [show z.im = 0 from hw, abs_zero]
     exact half_pos hμ
-  · have hne := rotTwo_ne_zero K (ne_of_re_pos hre.2) h2
+  · have hne := rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2
     refine mem_wedge_of_real (half_pos K.σ.θ₂_pos)
       (mul_ne_zero (Complex.exp_ne_zero _) hne) ?_ ?_
     · rw [re_exp_neg_mul]
@@ -97,9 +97,9 @@ theorem goodOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     pos_of_ne (hz.2 2) fun e => h1 (K.σ.eq_vertexOne_of_wallOne hz hw e)
   refine ⟨hw0, hw2, hre.1, hre.2, (K.D.re_f_wallOne ⟨hz, hw⟩ h0 h1).1, Or.inr ?_, Or.inr ?_⟩
   · refine mem_wedge_of_real (half_pos K.σ.θ₁_pos)
-      (rotOne_ne_zero K (ne_of_re_pos hre.1) h1) (CompactShape.re_rotOne_nonneg_sph K.hσ hz) ?_
+      (rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1) (CompactShape.re_rotOne_nonneg_sph K.hσ hz) ?_
     have e := CompactShape.wallSide_one_eq_rotOne_sph K.hσ z
-    have hp : 0 < normSq (1 + conj K.σ.vertexOne * z) := normSq_pos.mpr (ne_of_re_pos hre.1)
+    have hp : 0 < normSq (1 + conj K.σ.vertexOne * z) := normSq_pos.mpr (Complex.ne_zero_of_re_pos hre.1)
     rw [hw, zero_mul] at e
     exact (mul_eq_zero.mp e.symm).resolve_right hp.ne'
   · refine mem_wedge_of_real (half_pos K.σ.θ₃_pos)
@@ -137,19 +137,19 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     have h8 : 0 < 9 / 4 - (K.D.f z).re * (K.D.f z).re := by rw [← h7]; exact h6
     exact lt_trans (sub_pos.mp h8) (by norm_num)
   · refine mem_wedge_of_real (half_pos K.σ.θ₁_pos)
-      (mul_ne_zero (Complex.exp_ne_zero _) (rotOne_ne_zero K (ne_of_re_pos hre.1) h1)) ?_ ?_
+      (mul_ne_zero (Complex.exp_ne_zero _) (rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1)) ?_ ?_
     · rw [re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₁_nonneg (CompactShape.re_rotOne_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₁_pos.le (CompactShape.sector_one_sph K.hσ hz).1)
     · rw [im_exp_neg_mul]
-      have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ (ne_of_re_pos hre.1)
-        (ne_of_re_pos hre.2)
+      have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ (Complex.ne_zero_of_re_pos hre.1)
+        (Complex.ne_zero_of_re_pos hre.2)
       have hp : 0 < normSq (1 + (K.σ.sphTOneTwo : ℂ) * K.σ.rotTwo z) :=
-        normSq_pos.mpr (ne_of_re_pos (one_add_mul_rotTwo_pos K hz))
+        normSq_pos.mpr (Complex.ne_zero_of_re_pos (one_add_mul_rotTwo_pos K hz))
       rw [him, mul_zero] at e
       rw [(mul_eq_zero.mp e).resolve_right hp.ne', neg_zero]
   · exact mem_wedge_of_real (half_pos K.σ.θ₂_pos)
-      (rotTwo_ne_zero K (ne_of_re_pos hre.2) h2) (CompactShape.re_rotTwo_nonneg_sph K.hσ hz) him
+      (rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2) (CompactShape.re_rotTwo_nonneg_sph K.hσ hz) him
 
 theorem discA_eq (w : ℂ) : discA K.σ.sphTTwoThree w = discV K.σ.vertexTwo w := by
   unfold discA discV
@@ -215,7 +215,7 @@ theorem mem_patchTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wal
     (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) (h2 : z ≠ K.σ.vertexTwo) : z ∈ patchTwo K := by
   have hg := goodTwo_of_wall K hz hw h0 h1 h2
   have hd : 1 + K.σ.vertexTwo * z ≠ 0 := by
-    have := ne_of_re_pos (re_pos_of_triangle K hz).2
+    have := Complex.ne_zero_of_re_pos (re_pos_of_triangle K hz).2
     rwa [conj_vertexTwo_sph K.σ] at this
   have hr : K.σ.refl 2 z = z := CompactShape.refl_two_eq_self_sph K.hσ hw hd
   refine ⟨K.D.foldWall_diff_subset_V 2 ⟨⟨hz, hw⟩, h0⟩, hg, by rw [hr]; exact hg, ?_⟩

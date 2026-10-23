@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableFinalApplications
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableApplications
 
 set_option autoImplicit false
 

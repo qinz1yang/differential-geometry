@@ -271,7 +271,7 @@ private theorem abs_tensor12_flat_eval_le_fibreNorm_mul_sqrt_local
     rw [hKsum, hJsum]
   have hcompsq : (∑ p : (Fin 1 → Fin n) × (Fin 2 → Fin n), comp p ^ 2) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W := by
-    rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 2 x W e bse hnE
+    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 1 2 x W e bse hnE
       hbse horth]
     rw [Fintype.sum_prod_type]
   have hnorm_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x W :=

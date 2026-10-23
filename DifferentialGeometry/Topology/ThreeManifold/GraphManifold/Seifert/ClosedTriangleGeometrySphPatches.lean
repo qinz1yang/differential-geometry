@@ -56,9 +56,6 @@ def mainSet : Set ℂ := K.σ.openTriangle ∪ patchZero K ∪ patchOne K ∪ pa
 
 section Continuity
 
-theorem ne_of_re_pos {w : ℂ} (h : 0 < w.re) : w ≠ 0 := fun h0 => by
-  rw [h0, zero_re] at h
-  exact lt_irrefl _ h
 
 theorem continuousAt_rotOne {z : ℂ} (h : 1 + conj K.σ.vertexOne * z ≠ 0) :
     ContinuousAt K.σ.rotOne z := by
@@ -129,7 +126,7 @@ theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hi : ContinuousAt (fun y : ℂ => |y.im|) z := Complex.continuous_im.abs.continuousAt
-  have hr := continuousAt_rotTwo K (ne_of_re_pos h4)
+  have hr := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
   exact (ev_lt (continuousAt_wall K 1) h1).and
     ((ev_lt (continuousAt_wall K 2) h2).and
       ((ev_lt (continuousAt_reOne K) h3).and
@@ -146,7 +143,7 @@ theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
     continuous_re.continuousAt.comp (continuousAt_f K hU)
-  have hr := continuousAt_rotOne K (ne_of_re_pos h3)
+  have hr := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
   exact (ev_lt (continuousAt_wall K 0) h1).and
     ((ev_lt (continuousAt_wall K 2) h2).and
       ((ev_lt (continuousAt_reOne K) h3).and
@@ -163,8 +160,8 @@ theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hn : ContinuousAt (fun y => normSq (K.D.f y)) z :=
     Complex.continuous_normSq.continuousAt.comp (continuousAt_f K hU)
-  have hr1 := continuousAt_rotOne K (ne_of_re_pos h3)
-  have hr2 := continuousAt_rotTwo K (ne_of_re_pos h4)
+  have hr1 := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
+  have hr2 := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
   exact (ev_lt (continuousAt_wall K 0) h1).and
     ((ev_lt (continuousAt_wall K 1) h2).and
       ((ev_lt (continuousAt_reOne K) h3).and

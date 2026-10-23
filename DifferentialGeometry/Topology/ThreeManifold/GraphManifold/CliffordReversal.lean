@@ -1,5 +1,6 @@
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 noncomputable section
@@ -166,7 +167,7 @@ theorem cliffordFold_cliffordRightCollarSwapped_eventuallyEq (t : Torus) :
   have hopen : IsOpen halfCollarSource := by
     rw [← cliffordLeftCollar_source.{u}]
     exact cliffordLeftCollar.open_source
-  filter_upwards [hopen.mem_nhds (halfZero_mem_halfCollarSource t)] with q hq
+  filter_upwards [hopen.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
   have hq' : q.2.val 0 < 1 := hq
   have h0 : 0 ≤ q.2.val 0 := q.2.2
   change sphereSwap (cliffordSeamMap ((cliffordMatching q.1), -q.2.val 0)) =
@@ -207,7 +208,7 @@ theorem mfderiv_cliffordFold_leftCollar_apply (t : Torus)
           (mfderiv halfCollarModel signedCollarModel halfCollarHeight (t, halfZero) v)) := by
   have hq0 : ((t, halfZero) : Torus × EuclideanHalfSpace 1) ∈ cliffordLeftCollar.{u}.source := by
     rw [cliffordLeftCollar_source]
-    exact halfZero_mem_halfCollarSource t
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hy0 := halfCollarHeight_mem_cliffordSeam_source.{u} t
   have hfold : MDifferentiableAt (𝓡∂ 3) (𝓡 3) cliffordFold (cliffordLeftCollar.{u} (t, halfZero)) :=
     contMDiff_cliffordFold.mdifferentiableAt (by simp)
@@ -241,7 +242,7 @@ theorem mfderiv_cliffordFold_rightCollar_apply (t : Torus)
     refine ⟨mem_univ _, ?_⟩
     change (cliffordMatching t, halfZero) ∈ cliffordRightCollar.{u}.source
     rw [cliffordRightCollar_source]
-    exact halfZero_mem_halfCollarSource _
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _
   have hy0 := halfCollarHeight_mem_cliffordSeam_source.{u} t
   have hfold : MDifferentiableAt (𝓡∂ 3) (𝓡 3) cliffordFold
       (cliffordRightCollarSwapped.{u} (t, halfZero)) :=
@@ -308,12 +309,12 @@ theorem cliffordReversing :
     let q0 : Torus × EuclideanHalfSpace 1 := (t, halfZero)
     have hq0l : q0 ∈ cliffordLeftCollar.{u}.source := by
       rw [cliffordLeftCollar_source]
-      exact halfZero_mem_halfCollarSource t
+      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
     have hq0r : q0 ∈ cliffordRightCollarSwapped.{u}.source := by
       refine ⟨mem_univ _, ?_⟩
       change (cliffordMatching t, halfZero) ∈ cliffordRightCollar.{u}.source
       rw [cliffordRightCollar_source]
-      exact halfZero_mem_halfCollarSource _
+      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _
     have hl := cliffordLeftCollar.{u}.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hq0l
     have hr := cliffordRightCollarSwapped.{u}.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hq0r
     let L : TangentSpace halfCollarModel q0 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=

@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.Regularity
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.ScalarBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.CovL2BoundFromH1
+import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -569,7 +570,7 @@ private lemma exists_const_eLpNorm_rawComponentCutoffM_le
     with hStotal_def
   have hStotal_nn : 0 ≤ Stotal := mul_nonneg hC_nn h_inner_nn
   have h_eLp_le : eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt Stotal) := by
-    have h_pow := le_rpow_half_of_sq_le h_sq
+    have h_pow := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.le_sqrt_of_sq_le h_sq
     rw [ofReal_rpow_half_eq_ofReal_sqrt hStotal_nn] at h_pow
     exact h_pow
   have h_sqrt_factor : Real.sqrt Stotal = Real.sqrt C * ‖S‖ := by

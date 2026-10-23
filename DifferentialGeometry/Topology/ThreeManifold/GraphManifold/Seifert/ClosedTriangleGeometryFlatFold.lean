@@ -304,7 +304,7 @@ theorem isOpen_flatBase (K : FlatDatum) : IsOpen (flatBase K) := by
   exact (isOpen_mainSet K.D).preimage Complex.continuous_conj
 
 def flatDomain (K : FlatDatum) : TopologicalSpace.Opens ModelCoordinates :=
-  ⟨planeOf ⁻¹' flatBase K, (isOpen_flatBase K).preimage contDiff_planeOf.continuous⟩
+  ⟨planeOf ⁻¹' flatBase K, (isOpen_flatBase K).preimage ScrewGroup.contDiff_planeOf.continuous⟩
 
 variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
@@ -524,7 +524,7 @@ theorem isLocalDiffeomorphAt_flatMap {x : ModelCoordinates} (hx : x ∈ flatDoma
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (flatMap C hc h3 (𝒦)) x := by
   let _ := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
   have hpre : ∀ {S : Set ℂ}, IsOpen S → planeOf x ∈ S → planeOf ⁻¹' S ∈ 𝓝 x :=
-    fun hS h => (hS.preimage contDiff_planeOf.continuous).mem_nhds h
+    fun hS h => (hS.preimage ScrewGroup.contDiff_planeOf.continuous).mem_nhds h
   have htube : ∀ (m : Fin d.fillingCount) {y : ℂ × Circle}, ‖y.1‖ < 1 →
       IsLocalDiffeomorphAt PlaneCircleModel (𝓡 3) ∞ (C.tubeMap m) y :=
     fun m y hy => C.isLocalDiffeomorphAt_tubeMap (by linarith only [hy, C.ε_pos])

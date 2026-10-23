@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentGluingReduction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCutSphericalGraphSumRealization
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 noncomputable section
 
@@ -119,7 +120,7 @@ theorem exists_orientedDiffeomorph_finiteConnectedSum_cappedCutPieceSummands
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (E.cappedCutPieceSummands C ++ K)).toClosedOrientedManifold
       (finiteConnectedSum (E.cappedCutPieceFactors C ++ K)).toClosedOrientedManifold) :=
-  finiteConnectedSum_congr
+  DifferentialGeometry.Topology.finiteConnectedSum_orientedDiffeomorph_of_forall₂
     (forall₂_append (E.forall₂_cappedCutPieceSummands_cappedCutPieceFactors C)
       (forall₂_self (fun A =>
         ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl A.toClosedOrientedManifold⟩) K))

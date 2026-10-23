@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypFold
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 set_option autoImplicit false
 
@@ -162,7 +163,7 @@ theorem conj_hb_screwThree (x : ModelCoordinates) :
     conj (hb (K.screwThree x)) = K.σ.refl 1 (hb x) := by
   rw [K.hb_screwThree, map_mul, ← Circle.coe_inv_eq_conj, ← Circle.exp_neg]
   change _ = exp (2 * (K.σ.θ₃ : ℂ) * I) * conj (hb x)
-  rw [Circle.coe_exp, FlatDatum.p_inv_eq K.p₃_pos (HypFold.θ₃_mul K.σ)]
+  rw [Circle.coe_exp, FlatDatum.p_inv_eq K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)]
   congr 2
   push_cast
   ring
@@ -218,7 +219,7 @@ theorem rotTwo_conj_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
       exp (2 * (K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo (K.σ.refl 2 z)) :=
     HypFold.rotTwo_refl_zero K.hσ _
   rw [h0, HypFold.rotTwo_refl_two K.hσ hz, Complex.conj_conj, Circle.coe_exp,
-    FlatDatum.p_inv_eq K.p₂_pos (HypFold.θ₂_mul K.σ)]
+    FlatDatum.p_inv_eq K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)]
   congr 2
   push_cast
   ring

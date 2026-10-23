@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassInputReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassMinimalHypotheses
+import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
 import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
 
 noncomputable section

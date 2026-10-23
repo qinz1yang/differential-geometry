@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSmoothOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZeroOBD
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39StageCornerDescentLocOBDe
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescentLocOBDe
 
 set_option autoImplicit false
 

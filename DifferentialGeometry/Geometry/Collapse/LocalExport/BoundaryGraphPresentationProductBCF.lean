@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.FC39P0WholeProduct
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProduct
 
 set_option autoImplicit false
 

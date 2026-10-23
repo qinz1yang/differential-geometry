@@ -11,15 +11,16 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FullyPulledDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.AncientLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.CurvatureBlock
+import DifferentialGeometry.Analysis.Calculus.AncientLimit
+import DifferentialGeometry.Analysis.Spectral.BlockReaction
+import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureBlock
 import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnackAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 import DifferentialGeometry.Tensor.Alternating.Wedge
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 
 set_option autoImplicit false
 
@@ -374,12 +375,6 @@ theorem hamiltonShiftedBlockPSD_of_origin
   exact hamiltonShiftedBlockQuadratic_nonneg_of_origin clock K P M Ric U W
     (hPSD U W) (hRic W)
 
-theorem hamiltonBlockQuadratic_nonneg_of_all_shifted
-    {q c t : Real}
-    (hshift : ∀ α : Real, α < t → 0 ≤ q + c / (2 * (t - α)))
-    (hc : 0 ≤ c) :
-    0 ≤ q := by
-  exact hamilton_ancient_matrix_limit hshift hc
 
 theorem hamiltonBlockQuadratic_nonneg_of_shifted_family
     (t : Real)

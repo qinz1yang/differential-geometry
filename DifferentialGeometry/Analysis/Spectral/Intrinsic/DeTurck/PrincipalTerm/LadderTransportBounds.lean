@@ -363,7 +363,7 @@ private theorem termAsm_shifted_jetSum_le (g₀ : SmoothRiemannianMetric I M) (b
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + base) a
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀)‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (base + a) u₀‖ :=
-    fun a _ => termJet_norm_comp (I := I) (M := M) g₀ 2 base a u₀
+    fun a _ => iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 base a u₀
   rw [Finset.sum_congr rfl hterm]
   have hIco : ∑ a ∈ Finset.range c, ‖iteratedCovGrad (I := I) g₀ 0 2 (base + a) u₀‖ =
       ∑ b ∈ Finset.Ico base (base + c), ‖iteratedCovGrad (I := I) g₀ 0 2 b u₀‖ := by
@@ -460,7 +460,7 @@ theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : SmoothRieman
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + base) (1 + p)
         (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
           (iteratedCovGrad (I := I) g₀ 0 2 base u₀))‖ :=
-    termJet_norm_comp (I := I) (M := M) g₀ (2 + base) 1 p
+    iteratedCovGrad_comp_norm (I := I) (M := M) g₀ (2 + base) 1 p
       (operatorFieldApply (I := I) (M := M) g₀ (2 + base) (2 + base) Φ
         (iteratedCovGrad (I := I) g₀ 0 2 base u₀))
   rw [hnc]

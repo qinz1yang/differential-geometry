@@ -164,7 +164,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
             (ccOperatorFieldComp (I := I) (M := M) g₀ (p + 2) (p + 2) p Φ W)).toSection x) ≤
         CQ i * G := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
         (I := I) (M := M) g₀ i (p + 2) (p + 2) p Φ W x) ?_
     calc
       diagonalGridGrowthFactor (E := E) i * ∑ m ∈ Finset.range (i + 1),

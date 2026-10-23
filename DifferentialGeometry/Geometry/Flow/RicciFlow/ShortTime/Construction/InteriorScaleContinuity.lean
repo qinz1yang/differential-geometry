@@ -68,16 +68,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem heatTraceWeighted_summable_of_tailSummable
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (htail : EigenvalueTailSummable (I := I) (M := M) g r s)
-    (σ : ℝ) (hσ : 0 ≤ σ) {ε : ℝ} (hε : 0 < ε) :
-    Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        Real.exp (-(2 * (TensorEigenIdx.lambda (I := I) (M := M) i) * ε))) := by
-  exact Analysis.Spectral.summable_weighted_heat_trace htail σ hσ hε
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -220,7 +210,7 @@ private theorem hom_majorant_summable
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
         * Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i|) := by
-  have hheat := heatTraceWeighted_summable_of_tailSummable (I := I) (M := M) htail σ hσ hε
+  have hheat := summable_weighted_heat_trace (I := I) (M := M) htail σ hσ hε
   have hu0 := u0_coeff_sq_summable (I := I) (M := M) ha2 u₀
   have hmaj : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
       (1/2 : ℝ) * (tensorSobolevWeight (I := I) (M := M) i σ

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Terminal
+import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
 
 open Set Topology
 

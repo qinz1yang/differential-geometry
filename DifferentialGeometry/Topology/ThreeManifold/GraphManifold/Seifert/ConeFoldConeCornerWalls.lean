@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 
 set_option autoImplicit false
 
@@ -9,8 +10,6 @@ open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem discAngle_conj (w : ℂ) : discAngle (conj w) = -discAngle w := by
-  rw [discAngle, discAngle, Complex.norm_conj, conj_re, conj_im, halfArg_neg]
 
 theorem discAngle_zero : discAngle 0 = 0 := by
   simp [discAngle, halfArg]
@@ -50,7 +49,7 @@ theorem etaOne_refl_two {z : ℂ} (hz : 0 < z.im) : σ.etaOne (σ.refl 2 z) = σ
 
 theorem discAngle_discOne_refl_one (z : ℂ) :
     discAngle (σ.discOne (σ.refl 1 z)) = -discAngle (σ.discOne z) := by
-  rw [discOne_refl_one, discAngle_conj]
+  rw [discOne_refl_one, DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
 
 theorem discAngle_discOne_refl_two {z : ℂ} (hz : z ∈ σ.domOne)
     (hφ : 2 * σ.θ₁ - Real.pi < discAngle (σ.discOne z)) :
@@ -64,11 +63,11 @@ theorem discAngle_discOne_refl_two {z : ℂ} (hz : z ∈ σ.domOne)
   have hpos : 0 < ‖conj (σ.discOne z)‖ + (conj (σ.discOne z)).re := by
     rw [Complex.norm_conj, conj_re]
     exact hz.2
-  rw [σ.discOne_refl_two hz.1, discAngle_mul_exp h0 hpos, discAngle_conj]
+  rw [σ.discOne_refl_two hz.1, discAngle_mul_exp h0 hpos, DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
   · ring
-  · rw [discAngle_conj]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
     linarith [hm.2]
-  · rw [discAngle_conj]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
     linarith
 
 theorem angleOneCone_refl_one (z : ℂ) :

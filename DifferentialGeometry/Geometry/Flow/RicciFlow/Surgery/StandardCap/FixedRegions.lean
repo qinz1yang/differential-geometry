@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PositiveCurvature
+import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 
 set_option autoImplicit false
 noncomputable section

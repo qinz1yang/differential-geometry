@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.GraphManifold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.CarrierDiffeomorphTransport
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 
 set_option autoImplicit false
 

@@ -65,7 +65,7 @@ private lemma metricComparisonEndomorphism_gradFun
   intro v
   rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner,
     cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  exact gradFun_metricDual q f x v
+  exact inner_gradFun q f x v
 
 omit [T2Space M] [CompactSpace M] in
 private lemma dirichletCometricDifferenceForm_integrand

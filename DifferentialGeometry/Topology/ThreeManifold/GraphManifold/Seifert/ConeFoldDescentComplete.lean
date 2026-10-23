@@ -109,9 +109,9 @@ theorem exists_exhaustFn_eq (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
   by_cases h : p 0 < 0
   · have hz : (logPoint (flipMap p) : ℂ) ∈ D.patches c hθ := by
       rw [coe_logPoint_flipMap]
-      exact D.refl_mem_patches_of_mem_descentBase c hθ hp' (by rw [logPoint_re_eq']; exact h.le)
+      exact D.refl_mem_patches_of_mem_descentBase c hθ hp' (by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact h.le)
     have hre : 0 ≤ (logPoint (flipMap p) : ℂ).re := by
-      rw [logPoint_re_eq', flipMap_zero]
+      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, flipMap_zero]
       linarith
     obtain ⟨hU, hf⟩ := D.conePoint_totalMap_eq_f c hθ hσ hz hre
     refine ⟨_, hU, ?_, ?_, ?_⟩
@@ -120,7 +120,7 @@ theorem exists_exhaustFn_eq (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
       congr 1
       simp [ConeShape.refl, Complex.normSq_neg, Complex.normSq_conj]
     · rw [exhaustFn, D.mirrorMap_of_neg c h, conePoint_conjMap, hf, D.exhaust_conj]
-  · have hre : 0 ≤ (logPoint p : ℂ).re := by rw [logPoint_re_eq']; exact not_lt.1 h
+  · have hre : 0 ≤ (logPoint p : ℂ).re := by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact not_lt.1 h
     obtain ⟨hU, hf⟩ := D.conePoint_totalMap_eq_f c hθ hσ
       (D.mem_patches_of_mem_descentBase c hθ hp' hre) hre
     exact ⟨_, hU, him, rfl, by rw [exhaustFn, D.mirrorMap_of_nonneg c (not_lt.1 h), hf]⟩

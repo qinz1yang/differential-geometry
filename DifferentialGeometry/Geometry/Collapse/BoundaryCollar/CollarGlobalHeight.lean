@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 

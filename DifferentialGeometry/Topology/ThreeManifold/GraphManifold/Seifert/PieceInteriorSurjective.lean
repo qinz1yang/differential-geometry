@@ -1,6 +1,7 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 
 set_option autoImplicit false
 
@@ -95,7 +96,7 @@ private theorem continuous_collarPush {C : CompactCarrier.{u}} {n : ℕ}
   have hK : IsClosed K := by
     apply isClosed_iUnion_of_finite
     intro j
-    exact (isCompact_halfCollar_half.image_of_continuousOn
+    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.isCompact_halfCollar_le.image_of_continuousOn
       ((T.collar j).toOpenPartialHomeomorph.continuousOn.mono (hs j))).isClosed
   have hfix (t : unitInterval) (x : C.Carrier) (hx : x ∉ K) : collarPush T t x = x := by
     by_cases hex : ∃ j, x ∈ (T.collar j).target

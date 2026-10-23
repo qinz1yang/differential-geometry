@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
 import DifferentialGeometry.Topology.Manifold.ClosedOriented
 import DifferentialGeometry.Topology.Manifold.SphereOrientation
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
 
 set_option autoImplicit false
 
@@ -65,7 +66,7 @@ theorem roundTwoSphere_sectionalCurvature_pos (x : S2) {v w : TangentSpace (𝓡
   exact div_pos (mul_pos (by norm_num) hden) hden
 
 theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) := by
-  have := connectedSpace_sphere_euclideanSpace_three
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
   have : Nonempty S2 := ConnectedSpace.toNonempty
   let x : S2 := Classical.arbitrary _
   obtain ⟨v, w, hvw⟩ :=
@@ -80,7 +81,7 @@ theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡
 theorem not_nonempty_diffeomorph_torus_sphere :
     ¬ Nonempty (T2 ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), 𝓡 2⟯ S2) := by
   rintro ⟨Φ⟩
-  have := connectedSpace_sphere_euclideanSpace_three
+  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0.connectedSpace_sphereThree_GSF
   have : Nonempty S2 := ConnectedSpace.toNonempty
   let x : S2 := Classical.arbitrary _
   obtain ⟨v, w, hvw⟩ :=

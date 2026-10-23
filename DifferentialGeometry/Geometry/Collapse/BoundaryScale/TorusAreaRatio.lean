@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductRatio
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
 import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
 
 set_option autoImplicit false
 
@@ -14,16 +15,13 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem finrank_torusModelSpace :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2 := by
-  rw [Module.finrank_prod, finrank_euclideanSpace_fin]
 
 theorem torus_ricciBoundedBelow_zero (Hc : HyperbolicCusp) :
     Riemannian.BonnetMyers.RicciBoundedBelow Hc.torusMetric 0 := by
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
-    ⟨by rw [finrank_torusModelSpace]; norm_num⟩
+    ⟨by rw [finrank_torusModelSpace']; norm_num⟩
   have h := ricciBoundedBelow_of_orthonormal_sectional_bound Hc.torusMetric
-    finrank_torusModelSpace.ge (k := 0) fun x v w _ _ _ => (Hc.torus_flat x v w).ge
+    finrank_torusModelSpace'.ge (k := 0) fun x v w _ _ _ => (Hc.torus_flat x v w).ge
   rw [mul_zero] at h
   exact h
 
@@ -32,17 +30,17 @@ theorem torus_ballVolume_cross (Hc : HyperbolicCusp) (x : Topology.Torus) {s b :
     ballVolume Hc.torusMetric x b * ENNReal.ofReal (Real.pi * s ^ 2) ≤
       ENNReal.ofReal (Real.pi * b ^ 2) * ballVolume Hc.torusMetric x s := by
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
-    ⟨by rw [finrank_torusModelSpace]; norm_num⟩
+    ⟨by rw [finrank_torusModelSpace']; norm_num⟩
   have hRic : Riemannian.BonnetMyers.RicciBoundedBelow Hc.torusMetric
       (((Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) - 1 : ℕ) : ℝ) *
         0) := by
     rw [mul_zero]
     exact torus_ricciBoundedBelow_zero Hc
   have h := (bishopGromov_of_continuousLinearEquiv
-    (ContinuousLinearEquiv.ofFinrankEq (finrank_torusModelSpace.trans
+    (ContinuousLinearEquiv.ofFinrankEq (finrank_torusModelSpace'.trans
       (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2)).symm)) Hc.torusMetric hRic x).1 hs hsb
     (by simp)
-  simpa only [finrank_torusModelSpace, modelVolume_zero 2 _ (by norm_num),
+  simpa only [finrank_torusModelSpace', modelVolume_zero 2 _ (by norm_num),
     euclideanUnitBallVolume_two] using h
 
 theorem torus_ballVolume_le_pi_mul_sq (Hc : HyperbolicCusp) (x : Topology.Torus) (r : ℝ) :
@@ -54,17 +52,17 @@ theorem torus_ballVolume_le_pi_mul_sq (Hc : HyperbolicCusp) (x : Topology.Torus)
         mem_empty_iff_false]
     simp only [ballVolume, hempty, measure_empty, zero_le]
   · let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
-      ⟨by rw [finrank_torusModelSpace]; norm_num⟩
+      ⟨by rw [finrank_torusModelSpace']; norm_num⟩
     have hRic : Riemannian.BonnetMyers.RicciBoundedBelow Hc.torusMetric
         (((Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) - 1 : ℕ) : ℝ) *
           0) := by
       rw [mul_zero]
       exact torus_ricciBoundedBelow_zero Hc
     have h := (bishopGromov_of_continuousLinearEquiv
-      (ContinuousLinearEquiv.ofFinrankEq (finrank_torusModelSpace.trans
+      (ContinuousLinearEquiv.ofFinrankEq (finrank_torusModelSpace'.trans
         (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2)).symm)) Hc.torusMetric hRic x).2 hr
       (by simp)
-    simpa only [finrank_torusModelSpace, modelVolume_zero 2 _ (by norm_num),
+    simpa only [finrank_torusModelSpace', modelVolume_zero 2 _ (by norm_num),
       euclideanUnitBallVolume_two] using h
 
 theorem torus_ballVolume_ne_top (Hc : HyperbolicCusp) (x : Topology.Torus) (r : ℝ) :

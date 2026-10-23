@@ -333,8 +333,8 @@ local notation "ℛ" => FoldRel sphericalModelMetric (sphDomain (sphBase L) (isO
 theorem map_eq_of_foldRel {x x₁ : ModelCoordinates} (hr : ℛ (hopfParam x) (hopfParam x₁)) :
     (𝒢) x₁ = (𝒢) x := by
   have := hr.map_eq
-  rwa [sphMap_hopfParam (hper_sph C hc h3 hχ D L),
-    sphMap_hopfParam (hper_sph C hc h3 hχ D L)] at this
+  rwa [sphMap_hopfParam (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L),
+    sphMap_hopfParam (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L)] at this
 
 theorem foldRel_TT {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
     (h0' : planeOf x ≠ 0) (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.Order.LocalExtr
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 open Set Topology Metric
 

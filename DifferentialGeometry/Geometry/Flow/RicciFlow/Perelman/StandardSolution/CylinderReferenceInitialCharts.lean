@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.GrowingInitialCylinderCharts
+import DifferentialGeometry.Geometry.Metric.GrowingInitialCylinderCharts
 import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
 import DifferentialGeometry.Topology.Exhaustion
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas

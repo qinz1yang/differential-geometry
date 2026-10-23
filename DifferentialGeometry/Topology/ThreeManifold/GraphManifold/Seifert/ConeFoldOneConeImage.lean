@@ -1,4 +1,5 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 
 set_option autoImplicit false
 
@@ -25,11 +26,6 @@ theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
   have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
   constructor <;> linarith
 
-theorem twoCircle_im_nonneg {a b A B w P : ℝ} (hw : 0 ≤ w) : 0 ≤ (twoCircle a b A B w P).im := by
-  simp only [twoCircle, add_im, ofReal_im, mul_im, ofReal_re, I_re, I_im, mul_zero, mul_one,
-    zero_add]
-  have := Real.sqrt_nonneg P
-  positivity
 
 theorem norm_ofReal_mul_exp (S θ : ℝ) (hS : 0 ≤ S) : ‖(S : ℂ) * exp ((θ : ℂ) * I)‖ = S := by
   rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
@@ -53,13 +49,13 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 theorem bridgeZero_im_nonneg {z : ℂ} (hx : 0 ≤ z.re) : 0 ≤ (σ.bridgeZero z).im :=
-  twoCircle_im_nonneg hx
+  HypFold.im_twoCircle_nonneg hx
 
 theorem bridgeOne_im_nonneg {z : ℂ} (hw : 0 ≤ σ.wallOne z) : 0 ≤ (σ.bridgeOne z).im :=
-  twoCircle_im_nonneg hw
+  HypFold.im_twoCircle_nonneg hw
 
 theorem bridgeTwo_im_nonneg {z : ℂ} (hw : 0 ≤ σ.wallTwo z) : 0 ≤ (σ.bridgeTwo z).im :=
-  twoCircle_im_nonneg hw
+  HypFold.im_twoCircle_nonneg hw
 
 theorem angleZeroHole_mem {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     0 ≤ σ.angleZeroHole z ∧ σ.angleZeroHole z < Real.pi :=

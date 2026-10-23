@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
+import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
 import DifferentialGeometry.Topology.Homology.TwoSetCoverSubdivision
 
 noncomputable section

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 
 set_option autoImplicit false
 
@@ -306,7 +307,7 @@ theorem one_add_vertexTwo_ne_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
 omit hs in
 theorem im_conj_vertexOne_mul (z : ℂ) :
     (conj σ.vertexOne * z).im = -(σ.sphTOneThree * σ.wallSide 1 z) := by
-  rw [wallSide_one_eq_neg_im_sph, conj_vertexOne_sph, mul_assoc, Complex.im_ofReal_mul]
+  rw [HypFold.wallSide_one_eq_neg_im, conj_vertexOne_sph, mul_assoc, Complex.im_ofReal_mul]
   ring
 
 omit hs in
@@ -356,8 +357,8 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hζ : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-      refine re_pos_of_im_eq_zero_sph hz.1 ?_
-      rw [wallSide_one_eq_neg_im_sph] at hw
+      refine DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 ?_
+      rw [HypFold.wallSide_one_eq_neg_im] at hw
       linarith
     have hw' : Real.sin σ.θ₃ * (z * I).re - Real.cos σ.θ₃ * (z * I).im =
         -(exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
@@ -374,7 +375,7 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
   · have h2 : 0 < compactProfileSlope * σ.sphTOneThree * K / (3 / 2 - 0) :=
       div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num) (tOneThree_pos_sph hs)) hK)
         (by norm_num)
-    refine twoCircle_div_sqrt_neg_sph (d := 3 / 2 - 0) (by norm_num) hB0 hP0 ?_
+    refine DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (d := 3 / 2 - 0) (by norm_num) hB0 hP0 ?_
     rw [neg_div]
     linarith only [h2]
 
@@ -420,14 +421,14 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
-  · have hr : 0 < z.re := re_pos_of_im_eq_zero_sph hz.1 hw
+  · have hr : 0 < z.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hw
     have hw' : (z * I).im = z.re := by simp
     rw [hw']
     have hpos' : 0 < z.re * Real.sqrt (σ.sphCofBridgeZero z) / (2 * |-(3 / 2 : ℝ) - 0| *
       σ.sphModThree z) :=
       div_pos (mul_pos hr (Real.sqrt_pos.2 hP0)) (mul_pos (by norm_num) hA0)
     linarith only [hpos']
-  · exact twoCircle_div_sqrt_neg_sph (d := -(3 / 2 : ℝ) - 0) (by norm_num) hB0 hP0
+  · exact DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (d := -(3 / 2 : ℝ) - 0) (by norm_num) hB0 hP0
       (div_neg_of_pos_of_neg (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num)
         (tTwoThree_pos_sph hs)) hK) (by norm_num))
 
@@ -537,7 +538,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
-  · have hr : 0 < (σ.rotTwo z).re := re_pos_of_im_eq_zero_sph hz.2.2.1 hw
+  · have hr : 0 < (σ.rotTwo z).re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.2.2.1 hw
     exact div_pos (mul_pos hr (Real.sqrt_pos.2 hP0)) (mul_pos (by norm_num) hA0)
   · exact twoCircle_div_sqrt_pos_sph (d := 3 / 2 - -(3 / 2)) (by norm_num) hB0 hP0
       (div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num)
@@ -750,9 +751,9 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
       exact (mul_eq_zero.1 key.symm).resolve_right hN.ne'
     have hre : 0 < (σ.rotOne z).re := by
       have hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0 := by
-        rw [wallSide_one_eq_neg_im_sph] at hw
+        rw [HypFold.wallSide_one_eq_neg_im] at hw
         linarith
-      have hX0 := re_pos_of_im_eq_zero_sph hz.1 hY
+      have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz hY
       rw [rotOne_eq_neg_sphMoeb hs, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_re, ofReal_re]
       have h2' : 0 < 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := hz.2.1
@@ -890,7 +891,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
       Complex.conj_im, him, neg_zero, add_zero, Complex.mul_I_im, Complex.conj_re] at hu
     have hre : 0 < c.re := by
       have hY : (σ.rotTwo z).im = 0 := hw
-      have hX0 := re_pos_of_im_eq_zero_sph hz.2.2.1 hY
+      have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.2.2.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz.2.2 hY
       have h2' : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := hz.2.2.2.1
       rw [hcdef, rotOne_eq_rotTwo_sph hs hv1 hv2, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal,

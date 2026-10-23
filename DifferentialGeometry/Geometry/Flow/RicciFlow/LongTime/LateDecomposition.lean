@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisjUL
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.EnhancedProfileFullC11F
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspIncompressibility
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
+import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
 
@@ -134,7 +134,7 @@ theorem components_geometrize_of_late_sequence_tests
         ¬ ComponentsGeometrize s.stage.toClosedOrientedManifold := fun j => h (j : ℝ)
   choose slices htimes hnonempty hbad using bad
   obtain ⟨A, hA, tests⟩ := hregions slices htimes hnonempty
-  obtain ⟨w₀, hw₀, hwupper, collapse⟩ := exists_graph_threshold_disj_univ_UL K hK A hA
+  obtain ⟨w₀, hw₀, hwupper, collapse⟩ := DifferentialGeometry.Geometry.Collapse.exists_graph_threshold_disj K hK A hA
   obtain ⟨N, hN⟩ := tests w₀ hw₀ hwupper
   apply hbad N
   intro C

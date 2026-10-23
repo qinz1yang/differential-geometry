@@ -74,7 +74,7 @@ private theorem h2Jet_smul
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real,
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
@@ -148,7 +148,7 @@ private theorem h2Jet_two
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real,
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     norm_smul, Real.norm_eq_abs]
   norm_num
   ring

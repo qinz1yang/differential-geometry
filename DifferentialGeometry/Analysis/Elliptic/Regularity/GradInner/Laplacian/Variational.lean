@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
+import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.LpIdentity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -113,16 +114,6 @@ theorem gradInnerLaplacianRhs_explicit
   rw [gradInnerLapU_eq_sub]
   abel
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInnerCLM_mem_image_laplacianDomain_smooth
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
-  gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain
-    (I := I) (M := M) g φ v
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

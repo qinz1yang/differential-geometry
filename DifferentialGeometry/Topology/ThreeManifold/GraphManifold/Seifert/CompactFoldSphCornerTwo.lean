@@ -123,7 +123,7 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
       simp only [sphCirc_zero hv2', Pi.sub_apply, zero_mul, zero_add]
     refine h'.congr_of_eventuallyEq ?_
     filter_upwards [eventually_rotTwo_sphCirc hs hv2] with t ht
-    rw [sphAngleCornerTwo, ht, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+    rw [sphAngleCornerTwo, ht, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hpR : (0 : ℝ) < σ.p₂ := by exact_mod_cast le_trans (by norm_num) σ.two_le_p₂
   have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
   have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
@@ -164,7 +164,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     (contDiffAt_sphAngleCornerTwo hs a b β β' hz2 hz0 hpos2 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖σ.rotTwo (sphCirc σ.vertexTwo z t)‖ = ‖σ.rotTwo z‖ := by
     filter_upwards [eventually_rotTwo_sphCirc hs hv2] with t ht
-    rw [ht, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+    rw [ht, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hγ : HasDerivAt (sphCirc σ.vertexTwo z) (sphRayDir σ.vertexTwo z * I) 0 := by
     have := hasDerivAt_sphCirc hv2'
     rwa [sphCirc_deriv_eq] at this
@@ -175,7 +175,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
   have key := det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
     (S := sphInnerRadial σ.p₂ a b (σ.sphTau 1)) (ρ := fun u => ‖σ.rotTwo u‖)
     (Θ := σ.sphAngleCornerTwo a b β β') (N := sphRayDir σ.vertexTwo z) hSd hρ hΘd hγ
-    (sphCirc_zero hv2') hργ hΘγ hρN (EuclidShape.hasDerivAt_comp_ray hΘd)
+    (sphCirc_zero hv2') hργ hΘγ hρN (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [EuclidShape.cross_mul_I] at key
   have hN : sphRayDir σ.vertexTwo z ≠ 0 := by
     intro h0
@@ -185,7 +185,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
   have hS0 := sphInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (sphTau_pos hs 1).le
     (sphTau_lt_one hs 1) hϖ
   have hm := norm_pos_iff.2 hne'
-  exact EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
 
 theorem sphCornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
     (hz2 : z ∈ σ.sphDomTwo) (hpos2 : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2))
@@ -232,7 +232,7 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     σ.sphCornerTwo a b β β' (σ.refl 0 z) = conj (σ.sphCornerTwo a b β β' z) := by
   have hn : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
     rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-      norm_exp_mul_I_sph', one_mul, one_mul]
+      norm_exp_ofReal_mul_I, one_mul, one_mul]
   have hp : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact σ.θ₂_mul_sph
   have hΘ : σ.sphAngleCornerTwo a b β β' (σ.refl 0 z) =
       2 * Real.pi - σ.sphAngleCornerTwo a b β β' z := by
@@ -243,7 +243,7 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - coneStep a b ‖σ.rotTwo z‖) * hp
-  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
+  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
 
 end Spherical
 

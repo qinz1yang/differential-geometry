@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricJetScaling
+import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
@@ -205,7 +205,7 @@ theorem IncomingSlab.TerminalLimitMetric.rescale_converges {a b : ℝ}
   have ht' : μ * t ∈ Ioo d b := by
     rwa [preimage_Ioo_scale d b μ hμ] at ht
   rw [IncomingSlab.rescale_metric, restrictOpen_scaleMetric,
-    Perelman.KappaSolutions.metricDerivNorm_scale_all, inv_inv]
+    DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_scale_all, inv_inv]
   exact (mul_lt_mul_of_pos_left (hbound (μ * t) ht' x hx) hw).trans_eq
     (by field_simp [hw.ne'])
 

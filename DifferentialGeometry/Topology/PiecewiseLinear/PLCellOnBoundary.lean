@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellAssemblyFixture
+import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellFixture
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
 open Set

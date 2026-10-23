@@ -2,6 +2,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedT
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPhase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 
 set_option autoImplicit false
 
@@ -29,9 +31,9 @@ private theorem contMDiffOn_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ}
     ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ
   have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x))
       (planeOf ⁻¹' O) :=
-    hproj.contDiffOn.add (hβ.comp contDiff_planeOf.contDiffOn hmaps)
+    hproj.contDiffOn.add (hβ.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps)
   have hω : ContDiffOn ℝ ∞ (fun x => g (planeOf x)) (planeOf ⁻¹' O) :=
-    hg.comp contDiff_planeOf.contDiffOn hmaps
+    hg.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps
   have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   refine ContMDiffOn.prodMk ?_ ?_
   · have h2 : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℂ) ∞
@@ -49,7 +51,7 @@ theorem isLocalDiffeomorphAt_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ} (hO : I
       (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
         eC (P * (x 2 / ℓ + β (planeOf x))))) p := by
   set U : Set ModelCoordinates := planeOf ⁻¹' O with hUdef
-  have hU : IsOpen U := hO.preimage contDiff_planeOf.continuous
+  have hU : IsOpen U := hO.preimage ScrewGroup.contDiff_planeOf.continuous
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
       (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
         eC (P * (x 2 / ℓ + β (planeOf x))))) U := contMDiffOn_hypTubeLift hg a P ℓ hβ
@@ -250,7 +252,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discOne K
       arg (K.σ.rotOne (hb x)) < 3 * K.σ.θ₁ / 2) :
     K.liftP x = seamFwd ((3 / 2 : ℝ) : ℂ) K.σ.p₁ K.σ.p₁ K.q₁ K.a₁ K.b₁ (K.tubeOne x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (HypFold.θ₁_mul K.σ) h1 h2
+  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ) h1 h2
   set z := hb x with hz
   set η := K.σ.rotOne z with hη
   have hap := seamFwd_apex (c := ((3 / 2 : ℝ) : ℂ)) (P := K.σ.p₁) (p := K.σ.p₁) (q := K.q₁)
@@ -269,7 +271,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discOne K
     push_cast
     ring
   have hapex : hypApexOne K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
-  rw [psiC, hθ, hfz, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₁_mul
   have hℓ := K.ℓ_ne
@@ -284,7 +286,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K
       arg (K.σ.rotTwo (hb x)) < 3 * K.σ.θ₂ / 2) :
     K.liftP x = seamFwd ((-(3 / 2) : ℝ) : ℂ) K.σ.p₂ K.σ.p₂ K.q₂ K.a₂ K.b₂ (K.tubeTwo x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (HypFold.θ₂_mul K.σ) h1 h2
+  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ) h1 h2
   set z := hb x with hz
   set η := K.σ.rotTwo z with hη
   have hap := seamFwd_apex (c := ((-(3 / 2) : ℝ) : ℂ)) (P := K.σ.p₂) (p := K.σ.p₂) (q := K.q₂)
@@ -303,7 +305,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K
     push_cast
     ring
   have hapex : hypApexTwo K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
-  rw [psiC, hθ, hfz, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
@@ -323,7 +325,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : hb x ∈ discTh
     (hs : hb x ≠ 0 ∧ -(K.σ.θ₃ / 2) < arg (hb x) ∧ arg (hb x) < 3 * K.σ.θ₃ / 2) :
     K.liftP x = outerFwd K.σ.p₃ K.σ.p₃ K.q₃ K.a₃ K.b₃ (K.tubeThree x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (HypFold.θ₃_mul K.σ) h1 h2
+  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ) h1 h2
   set z := hb x with hz
   have hap := outerFwd_apex (P := K.σ.p₃) (p := K.σ.p₃) (q := K.q₃) (a := K.a₃) (b := K.b₃)
     K.bez₃ K.p₃_pos.ne' rfl z hne (K.sThree x)
@@ -344,7 +346,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : hb x ∈ discTh
   unfold liftP
   rw [← hz]
   congr 1
-  rw [psiC, hθ, hfz, hφ, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add,
+  rw [psiC, hθ, hfz, hφ, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add,
     ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₃_mul
@@ -379,7 +381,7 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : hb x ∈ K.D.V 0)
 theorem apexTwo_conj (z : ℂ) : hypApexTwo K.σ (conj z) = conj (hypApexTwo K.σ z) := by
   have hr : K.σ.rotTwo (conj z) = exp (2 * (K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z) :=
     HypFold.rotTwo_refl_zero K.hσ z
-  simp only [hypApexTwo, hr, mul_pow, EuclidShape.exp_pow_eq_one (HypFold.θ₂_mul K.σ), one_mul,
+  simp only [hypApexTwo, hr, mul_pow, EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
     map_add, map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem apexOne_refl_one (z : ℂ) :
@@ -420,7 +422,7 @@ theorem conjPair_tubeTwo_reflect {x : ModelCoordinates} (hd : hb x ∈ discTwo K
   have hβ := K.betaTwo_conj hd
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
-  have hθp := FlatDatum.p_inv_eq K.p₂_pos (HypFold.θ₂_mul K.σ)
+  have hθp := FlatDatum.p_inv_eq K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)
   have hsum : K.sTwo (reflectMap K.c₀ x) = -K.sTwo x + K.k₂ := by
     simp only [sTwo, hb_reflectMap, reflectMap_two, ← hz, hβ, c₀]
     field_simp
@@ -862,11 +864,11 @@ theorem hb_screwThree (x : ModelCoordinates) :
 
 theorem planeOf_screwThree (x : ModelCoordinates) :
     planeOf (K.screwThree x) = (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) * planeOf x := by
-  rw [K.screwThree_apply, screwDiffeomorph_apply', planeOf_add_fibreShift, planeOf_planeRotation,
+  rw [K.screwThree_apply, DifferentialGeometry.Geometry.screwDiffeomorph_apply', planeOf_add_fibreShift, planeOf_planeRotation,
     coe_pThree]
 
 theorem two_screwThree (x : ModelCoordinates) : K.screwThree x 2 = x 2 - K.ℓ * K.k₃ := by
-  rw [K.screwThree_apply, screwDiffeomorph_apply']
+  rw [K.screwThree_apply, DifferentialGeometry.Geometry.screwDiffeomorph_apply']
   simp only [PiLp.add_apply, planeRotation_apply_two, fibreShift_apply_two, coe_pThree, k₃]
   ring
 
@@ -874,7 +876,7 @@ theorem screwThree_rotThreeInv (x : ModelCoordinates) : K.screwThree (K.rotThree
   apply modelCoordinates_ext
   · rw [planeOf_screwThree, rotThreeInv, planeOf_ofPlane, ← mul_assoc, ← Circle.coe_mul,
       ← Circle.exp_add]
-    have hθ := FlatDatum.p_inv_eq K.p₃_pos (HypFold.θ₃_mul K.σ)
+    have hθ := FlatDatum.p_inv_eq K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)
     rw [show -2 * Real.pi / K.σ.p₃ + 2 * K.σ.θ₃ = 0 by rw [hθ]; ring, Circle.exp_zero,
       Circle.coe_one, one_mul]
   · rw [two_screwThree, rotThreeInv, ofPlane_apply_two]

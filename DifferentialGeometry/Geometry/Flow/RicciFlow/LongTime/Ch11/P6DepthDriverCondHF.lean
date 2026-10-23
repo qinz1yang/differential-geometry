@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6DriverReindexDrvW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6HbcadCFinalCondHF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DriverReindexDrvW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCFinalCondHF
 
 set_option autoImplicit false
 

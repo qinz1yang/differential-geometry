@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA02SequenceBinding
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 
 set_option autoImplicit false

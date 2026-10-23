@@ -114,10 +114,10 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       refine ⟨logPoint_im_pos p, fun i => ?_⟩
       fin_cases i
       · change 0 ≤ (logPoint p : ℂ).re
-        rw [logPoint_re_eq']
+        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
         exact h0
       · change 0 ≤ σ.width - (logPoint p : ℂ).re
-        rw [logPoint_re_eq']
+        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
         linarith
       · exact h2
     exact D.mem_descentDomain_of_patches c hθ (D.triangle_subset_patches c hθ hσ hT)
@@ -172,12 +172,12 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       have hmem : p₀ ∈ Kmid := by
         refine ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, hT.2 2⟩, ?_⟩, ?_⟩, hb⟩, h0⟩, h1⟩
         · change 0 ≤ p₀ 0
-          rw [← logPoint_re_eq']
+          rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
           exact hT.2 0
         · change p₀ 0 ≤ σ.width
           have := hT.2 1
           change 0 ≤ σ.width - (logPoint p₀ : ℂ).re at this
-          rw [logPoint_re_eq'] at this
+          rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq] at this
           linarith
         · change Real.log yL ≤ p₀ 1
           rw [← Real.log_exp (p₀ 1)]

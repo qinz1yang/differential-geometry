@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -144,21 +145,6 @@ theorem metric_mvfderiv_finset_sum
               rw [ih hft]
               simp [Finset.sum_insert, hit]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem metric_mvfderiv_mul
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y * g y) x v =
-      f x * mvfderiv (I := I) g x v +
-        mvfderiv (I := I) f x v * g x := by
-  change mvfderiv (I := I) (f * g) x v =
-      f x * mvfderiv (I := I) g x v +
-        mvfderiv (I := I) f x v * g x
-  have hprod := congr($(mvfderiv_mul (I := I) hf hg) v)
-  simpa only [Pi.mul_apply, _root_.add_apply, _root_.smul_apply, smul_eq_mul,
-    mul_comm] using hprod
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
@@ -420,14 +406,14 @@ theorem inverseMetricCovDerivCompInFrame_eq_zero
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-      simpa using metric_mvfderiv_finset_sum
+      simpa using DifferentialGeometry.RicciFlow.metric_mvfderiv_finset_sum
         (I := I) (t := (Finset.univ : Finset Idx)) F (frame d x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (frame d x) =
           gInv t x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        metric_mvfderiv_mul (I := I) (x := x) (frame d x)
+        DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real (I := I) (x := x) (frame d x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hconst :
         (fun y : M => ∑ a : Idx,
@@ -721,14 +707,14 @@ theorem invCovZeroLocal
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-      simpa using metric_mvfderiv_finset_sum
+      simpa using DifferentialGeometry.RicciFlow.metric_mvfderiv_finset_sum
         (I := I) (t := (Finset.univ : Finset Idx)) F (frame d x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (frame d x) =
           gInv t x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        metric_mvfderiv_mul (I := I) (x := x) (frame d x)
+        DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real (I := I) (x := x) (frame d x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hconst :
         (fun y : M => ∑ a : Idx,

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
+import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 
 set_option autoImplicit false
 
@@ -23,10 +24,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-theorem two_le_coe_add_one_of_one_le (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : ((1 : ℕ∞) : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := by norm_num
-    _ ≤ (r : ℕ∞ω) + 1 := by gcongr; simpa using h1
 
 theorem sq_dist_le_point_on_side_ball_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -40,7 +37,7 @@ theorem sq_dist_le_point_on_side_ball_finite
     (haz : dist a z = t * dist a b) (hzb : dist z b = (1 - t) * dist a b) :
     (1 - t) * dist v a ^ 2 + t * dist v b ^ 2 - t * (1 - t) * dist a b ^ 2 ≤ dist v z ^ 2 :=
   quadratic_side_comparison_of_fourPointComparison
-    (fourPointComparison_zero_ball_finite g (two_le_coe_add_one_of_one_le hr) hnorm o R hsec)
+    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
     ha hb hz hv ht haz hzb
 
 theorem convexOn_sq_sub_sq_dist_ball_finite
@@ -55,7 +52,7 @@ theorem convexOn_sq_sub_sq_dist_ball_finite
     {q : M} (hq : q ∈ Metric.ball o R) :
     ConvexOn ℝ J (fun t => t ^ 2 - dist q (σ t) ^ 2) :=
   convexOn_sq_sub_sq_dist_of_fourPointComparison
-    (fourPointComparison_zero_ball_finite g (two_le_coe_add_one_of_one_le hr) hnorm o R hsec)
+    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
     hJ hσ hmem hq
 
 theorem comparisonAngle_expMap_antitone_ball_finite
@@ -75,7 +72,7 @@ theorem comparisonAngle_expMap_antitone_ball_finite
   obtain ⟨hγrad, hγmin⟩ := g.dist_expMap_smul_eq_of_dist_eq hr hnorm hu hminA
   obtain ⟨hβrad, hβmin⟩ := g.dist_expMap_smul_eq_of_dist_eq hr hnorm hv hminB
   have h := comparisonAngleNegCurvature_antitone_on_segments le_rfl
-    (fourPointComparison_zero_ball_finite g (two_le_coe_add_one_of_one_le hr) hnorm o R hsec)
+    (fourPointComparison_zero_ball_finite g (DifferentialGeometry.Geometry.FiniteSoul.two_le_coe_add_one hr) hnorm o R hsec)
     (Metric.mem_ball_self hR)
     (γ := fun s => g.expMap (⟨o, s • u⟩ : TangentBundle I M))
     (β := fun t => g.expMap (⟨o, t • v⟩ : TangentBundle I M))

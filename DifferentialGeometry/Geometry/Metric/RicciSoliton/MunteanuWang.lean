@@ -290,7 +290,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
       change f x ^ (-1 : Real) + n * f x ^ (-2 : Real) ≤ _
       exact add_le_add hp1 (mul_le_mul_of_nonneg_left hp2 hn)
     have hRicnonneg : 0 ≤ ricciTensor (I := I) g x v v :=
-      ricciTensor_nonneg_of_sectionalNonnegative (I := I) g x (hsec x) v
+      Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) g x (hsec x) v
     have hunit : g.inner x v v = 1 :=
       MetricUnitTangent.unit (I := I) (M := M) z
     have hcB : c * B x ≤ c *
@@ -511,7 +511,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_min_rank_potential
   have hRicNonneg : ∀ (y : M) (v : TangentSpace I y),
       0 ≤ ricciTensor (I := I) g y v v := by
     intro y v
-    exact ricciTensor_nonneg_of_sectionalNonnegative (I := I) g y (hsec y) v
+    exact Riemannian.BonnetMyers.ricci_nonneg_of_sec (I := I) g y (hsec y) v
   have hRmono : Monotone R := by
     simpa [R] using
       gradientRicciSoliton_scalar_comp_integralCurve_monotone_of_ricci_nonneg

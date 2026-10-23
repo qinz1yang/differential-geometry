@@ -24,8 +24,6 @@ theorem cylinderAxialShift_fiberPreserving (c : ℝ) :
     CylinderFiberPreserving (cylinderAxialShift c) :=
   (cylinderAxialShift_cooriented c).1
 
-theorem cylinderAxialReflection_isometry_fiberPreserving :
-    CylinderFiberPreserving cylinderAxialReflection := cylinderAxialReflection_fiberPreserving
 
 theorem CylinderFiberPreserving.trans (hΦ : CylinderFiberPreserving Φ)
     (hΨ : CylinderFiberPreserving Ψ) : CylinderFiberPreserving (Φ.trans Ψ) := by

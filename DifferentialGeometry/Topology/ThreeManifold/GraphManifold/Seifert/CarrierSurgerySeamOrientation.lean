@@ -209,15 +209,15 @@ theorem surgeryHalfCollarOrientation_reversing (P : TorusPairing C) (j : Fin P.c
           (show p.val ∈ halfCollarSource from p.property)))
       (OR.orientation p) = C.orientation.orientation (P.surgeryMatchedRightCollar j p.val))
     (t : Torus) :
-    OL.orientation ⟨(t, halfZero), halfZero_mem_halfCollarSource t⟩ =
-      -OR.orientation ⟨(t, halfZero), halfZero_mem_halfCollarSource t⟩ := by
-  let p : surgeryHalfDomain := ⟨(t, halfZero), halfZero_mem_halfCollarSource t⟩
+    OL.orientation ⟨(t, halfZero), DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t⟩ =
+      -OR.orientation ⟨(t, halfZero), DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t⟩ := by
+  let p : surgeryHalfDomain := ⟨(t, halfZero), DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t⟩
   obtain ⟨L, R, hl, hr, ho⟩ := P.reversing j t
   have hle : L = carrierSurgeryPatchTangentEquiv (P.leftCollar j)
-      ((P.left_source j).symm ▸ halfZero_mem_halfCollarSource t) :=
+      ((P.left_source j).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t) :=
     LinearEquiv.ext hl
   have hre : R = carrierSurgeryPatchTangentEquiv (P.surgeryMatchedRightCollar j)
-      ((P.surgeryMatchedRightCollar_source j).symm ▸ halfZero_mem_halfCollarSource t) :=
+      ((P.surgeryMatchedRightCollar_source j).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t) :=
     LinearEquiv.ext hr
   rw [hle, hre] at ho
   change Orientation.map (Fin 3) _ (C.orientation.orientation (P.leftCollar j p.val)) =
@@ -226,10 +226,10 @@ theorem surgeryHalfCollarOrientation_reversing (P : TorusPairing C) (j : Fin P.c
   rw [← hL p, ← hR p] at ho
   have hlc := Equiv.symm_apply_apply
     (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv (P.leftCollar j)
-      ((P.left_source j).symm ▸ halfZero_mem_halfCollarSource t))) (OL.orientation p)
+      ((P.left_source j).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t))) (OL.orientation p)
   have hrc := Equiv.symm_apply_apply
     (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv (P.surgeryMatchedRightCollar j)
-      ((P.surgeryMatchedRightCollar_source j).symm ▸ halfZero_mem_halfCollarSource t)))
+      ((P.surgeryMatchedRightCollar_source j).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)))
     (OR.orientation p)
   exact hlc.symm.trans (ho.trans (congrArg Neg.neg hrc))
 
@@ -254,7 +254,7 @@ theorem exists_surgerySignedOrientation_halves (P : TorusPairing C) (j : Fin P.c
   obtain ⟨OL, hL⟩ := exists_surgeryHalfCollarOrientation (P.leftCollar j) (P.left_source j)
   obtain ⟨OR, hR⟩ := exists_surgeryHalfCollarOrientation
     (P.surgeryMatchedRightCollar j) (P.surgeryMatchedRightCollar_source j)
-  let p0 : surgeryHalfDomain := ⟨(1, halfZero), halfZero_mem_halfCollarSource 1⟩
+  let p0 : surgeryHalfDomain := ⟨(1, halfZero), DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource 1⟩
   obtain ⟨OS, hS⟩ := exists_surgeryHalfSignedOrientation (-1) (by norm_num)
     surgerySignedReferenceOrientation
   have hc : Fintype.card (Fin 3) = Module.finrank ℝ (TangentSpace halfCollarModel p0) := by

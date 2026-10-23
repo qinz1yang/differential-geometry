@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFunBG4
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 
 set_option autoImplicit false

@@ -125,7 +125,7 @@ private theorem laplacian_add_of_contMDiffAt
     laplacian (I := I) (LeviCivita (I := I) g) g (fun y => f y + h y) x =
       laplacian (I := I) (LeviCivita (I := I) g) g f x +
         laplacian (I := I) (LeviCivita (I := I) g) g h x := by
-  have hsub := laplacian_sub_of_contMDiffAt (I := I)
+  have hsub := laplacian_sub_at_of_contMDiffAt (I := I)
     (LeviCivita (I := I) g) g hf hh.neg
   rw [laplacian_neg_of_contMDiffAt (I := I) g hh] at hsub
   simpa only [sub_neg_eq_add] using hsub

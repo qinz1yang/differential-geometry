@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
 import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 set_option autoImplicit false
 
@@ -31,7 +32,7 @@ theorem finiteConnectedSum_map_flatten (Ls : List (List (ConnectedClosedOriented
   | cons l Ls ih =>
     have h₁ : OIso (finiteConnectedSum ((l :: Ls).map finiteConnectedSum))
         (connectedSum (finiteConnectedSum l) (finiteConnectedSum (Ls.map finiteConnectedSum))) :=
-      finiteConnectedSum_append [finiteConnectedSum l] (Ls.map finiteConnectedSum)
+      finiteConnectedSum_append_orientedDiffeomorph [finiteConnectedSum l] (Ls.map finiteConnectedSum)
     have h₂ : OIso
         (connectedSum (finiteConnectedSum l) (finiteConnectedSum (Ls.map finiteConnectedSum)))
         (connectedSum (finiteConnectedSum l) (finiteConnectedSum Ls.flatten)) :=
@@ -39,7 +40,7 @@ theorem finiteConnectedSum_map_flatten (Ls : List (List (ConnectedClosedOriented
         (ClosedOrientedManifold.OrientedDiffeomorph.refl _) g
     have h₃ : OIso (finiteConnectedSum (l ++ Ls.flatten))
         (connectedSum (finiteConnectedSum l) (finiteConnectedSum Ls.flatten)) :=
-      finiteConnectedSum_append l Ls.flatten
+      finiteConnectedSum_append_orientedDiffeomorph l Ls.flatten
     exact oIso_trans (oIso_trans h₁ h₂) (oIso_symm h₃)
 
 theorem finiteConnectedSum_map_flatten_append
@@ -47,8 +48,8 @@ theorem finiteConnectedSum_map_flatten_append
     (K : List (ConnectedClosedOrientedManifold.{u} 3)) :
     OIso (finiteConnectedSum (Ls.map finiteConnectedSum ++ K))
       (finiteConnectedSum (Ls.flatten ++ K)) := by
-  have h₁ := finiteConnectedSum_append (Ls.map finiteConnectedSum) K
-  have h₂ := finiteConnectedSum_append Ls.flatten K
+  have h₁ := finiteConnectedSum_append_orientedDiffeomorph (Ls.map finiteConnectedSum) K
+  have h₂ := finiteConnectedSum_append_orientedDiffeomorph Ls.flatten K
   have h₃ : OIso
       (connectedSum (finiteConnectedSum (Ls.map finiteConnectedSum)) (finiteConnectedSum K))
       (connectedSum (finiteConnectedSum Ls.flatten) (finiteConnectedSum K)) :=
@@ -141,7 +142,7 @@ def bind {G G' : S → Prop} {s : S} (E : Expansion carrier X prot pred G s)
     have h₁ : OIso (finiteConnectedSum (E.enum.map (fun i => finiteConnectedSum (A i)) ++
         List.replicate E.count X))
         (finiteConnectedSum (E.enum.map (carrier ∘ E.stage) ++ List.replicate E.count X)) := by
-      refine finiteConnectedSum_congr (List.rel_append ?_ (List.forall₂_same.mpr fun _ _ =>
+      refine DifferentialGeometry.Topology.finiteConnectedSum_orientedDiffeomorph_of_forall₂ (List.rel_append ?_ (List.forall₂_same.mpr fun _ _ =>
         ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩))
       rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
       exact List.forall₂_same.mpr fun i _ => (F i).reconstruction

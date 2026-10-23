@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudBudgetInterior
-import DifferentialGeometry.Geometry.Fibration.ActualStageMeanShared
+import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
+import DifferentialGeometry.Geometry.Fibration.StageMeanShared
 
 set_option autoImplicit false
 

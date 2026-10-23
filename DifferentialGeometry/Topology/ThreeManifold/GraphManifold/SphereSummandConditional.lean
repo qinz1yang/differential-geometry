@@ -24,7 +24,7 @@ theorem exists_nonsphere_finiteConnectedSum (L : List (ConnectedClosedOrientedMa
     obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (finiteConnectedSum (P :: L)).toClosedOrientedManifold
         (connectedSum P (finiteConnectedSum L)).toClosedOrientedManifold) :=
-      finiteConnectedSum_append [P] L
+      DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [P] L
     by_cases hP :
         Nonempty (P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)
     · refine ⟨K, fun Q hQ => ⟨List.mem_cons_of_mem P (hK Q hQ).1, (hK Q hQ).2⟩, ?_⟩
@@ -38,7 +38,7 @@ theorem exists_nonsphere_finiteConnectedSum (L : List (ConnectedClosedOrientedMa
     · obtain ⟨b⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
           (finiteConnectedSum (P :: K)).toClosedOrientedManifold
           (connectedSum P (finiteConnectedSum K)).toClosedOrientedManifold) :=
-        finiteConnectedSum_append [P] K
+        DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [P] K
       obtain ⟨c⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
         (ClosedOrientedManifold.OrientedDiffeomorph.refl P.toClosedOrientedManifold) e
       refine ⟨P :: K, fun Q hQ => ?_, ⟨b.trans (c.trans a.symm)⟩⟩
@@ -98,11 +98,11 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_unique
   obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (P :: K)).toClosedOrientedManifold
       (connectedSum P (finiteConnectedSum K)).toClosedOrientedManifold) :=
-    finiteConnectedSum_append [P] K
+    DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [P] K
   obtain ⟨b⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (finiteConnectedSum (P :: R)).toClosedOrientedManifold
       (connectedSum P (finiteConnectedSum R)).toClosedOrientedManifold) :=
-    finiteConnectedSum_append [P] R
+    DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph [P] R
   obtain ⟨c⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph
     (ClosedOrientedManifold.OrientedDiffeomorph.refl P.toClosedOrientedManifold)
     (fK.trans D.reconstruction)

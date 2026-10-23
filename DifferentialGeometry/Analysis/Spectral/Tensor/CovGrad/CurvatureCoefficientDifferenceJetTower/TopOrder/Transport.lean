@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Palatini
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le riemannianFiberNormSq_sum_le_card_mul)
@@ -392,19 +393,6 @@ lemma lowerContravariantSlot_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
     funext k
     simp only [Function.comp_apply, Fin.cons_succ]]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma interiorProduct_toModel_apply (s : ℕ) (x : M) (vv : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x vv) w) := by
-  have h1 : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x vv) (Tensor0SSpace.toModel D) := rfl
-  rw [h1]
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -425,7 +413,7 @@ theorem lowerContravariantSlot_cometricRaiseSlot0Field (g₀ : SmoothRiemannianM
       (unitTensor (I := I) (M := M) x))
     (g0FlatCLM (I := I) g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)))]
-  rw [interiorProduct_toModel_apply (I := I) (M := M) (s + 1) x
+  rw [interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) (s + 1) x
     (inverseMetricSharpFib (I := I) g₀ x
       (g0FlatCLM (I := I) g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))))

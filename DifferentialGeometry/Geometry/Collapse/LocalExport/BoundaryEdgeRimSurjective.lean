@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarConormOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentAssembly
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
 

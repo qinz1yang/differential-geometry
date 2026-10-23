@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockBudgetsApplicationsBDFB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalDerivative
+import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
 
 set_option autoImplicit false
 

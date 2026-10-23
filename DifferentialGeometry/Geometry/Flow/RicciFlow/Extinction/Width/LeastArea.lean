@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ShortFamilyContraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SpanningArea
+import DifferentialGeometry.Topology.Homotopy.ShortFamilyContraction
+import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 import DifferentialGeometry.Geometry.Measure.Area.LeastAreaHomeomorphism
 import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
 import DifferentialGeometry.Geometry.Metric.DistancePullback

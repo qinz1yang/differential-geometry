@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NonnegativeCurvatureScalarNorm
+import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
 
 set_option autoImplicit false
 noncomputable section
@@ -46,14 +47,11 @@ theorem terminalTime_not_mem_regular
   rw [hcarrier] at hmem
   exact absurd (Set.mem_Iic.mp hmem) (not_le.mpr hpos)
 
-theorem ancientTimeInterval_terminal_not_regular :
-    (0 : ℝ) ∉ ancientTimeInterval.regular :=
-  terminalTime_not_mem_regular ancientTimeInterval rfl
 
 theorem ancientTimeInterval_slab_not_regular {tau : ℝ} (htau : 0 < tau) :
     ¬ (Set.Icc (0 - tau) 0 ⊆ ancientTimeInterval.regular) := by
   intro hslab
-  exact ancientTimeInterval_terminal_not_regular (hslab ⟨by linarith, le_rfl⟩)
+  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.not_ancientTimeInterval_zero_mem_regular (hslab ⟨by linarith, le_rfl⟩)
 
 theorem ancientTimeInterval_slab_not_regular_of_carrier
     (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) {tau : ℝ}

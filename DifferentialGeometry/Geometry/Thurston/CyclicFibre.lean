@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Thurston.PlaneFibre
 import DifferentialGeometry.Geometry.Thurston.PlaneLattice
 import DifferentialGeometry.Geometry.Thurston.PrimitiveDeck
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyTorusBundleRaw
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRaw
 
 set_option autoImplicit false
 

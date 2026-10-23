@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapConnectedInterior
+import DifferentialGeometry.Topology.Manifold.SpatialCapConnectedInterior
 import DifferentialGeometry.Topology.Connected.ComponentFilling
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 

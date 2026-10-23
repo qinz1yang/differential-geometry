@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 
 set_option autoImplicit false
 
@@ -343,34 +344,8 @@ theorem contDiffAt_cofBridgeTwo {z : ℂ} (hz : z ∈ σ.domTwo) :
   exact (((hA.add hB).add contDiffAt_const).mul (contDiffAt_const.sub ((hA.sub hB).pow 2))).mul
     (contDiffAt_const.mul (σ.contDiffAt_cofOneTwo hz))
 
-theorem re_pos_of_im_eq_zero {w : ℂ} (h : 0 < ‖w‖ + w.re) (hi : w.im = 0) : 0 < w.re := by
-  have hn : ‖w‖ = |w.re| := by
-    rw [← Complex.re_add_im w, hi]
-    simp
-  rw [hn] at h
-  rcases le_or_gt 0 w.re with h' | h'
-  · rcases h'.lt_or_eq with h'' | h''
-    · exact h''
-    · rw [← h''] at h
-      simp at h
-  · rw [abs_of_neg h'] at h
-    linarith
 
-theorem twoCircle_div_sqrt_pos {d B κ P : ℝ} (hd : d ≠ 0) (hB : 0 < B) (hP : 0 < P)
-    (hκ : 0 < κ / d) : 0 < 2 * |d| * B * κ / (d * Real.sqrt P) := by
-  have hs := Real.sqrt_pos.2 hP
-  have e : 2 * |d| * B * κ / (d * Real.sqrt P) = 2 * |d| * B * (κ / d) / Real.sqrt P := by
-    field_simp
-  rw [e]
-  have := abs_pos.2 hd
-  positivity
 
-theorem twoCircle_div_sqrt_neg {d B κ P : ℝ} (hd : d ≠ 0) (hB : 0 < B) (hP : 0 < P)
-    (hκ : κ / d < 0) : 2 * |d| * B * κ / (d * Real.sqrt P) < 0 := by
-  have h := twoCircle_div_sqrt_pos hd hB hP (κ := -κ) (by rw [neg_div]; linarith)
-  have e : 2 * |d| * B * -κ / (d * Real.sqrt P) = -(2 * |d| * B * κ / (d * Real.sqrt P)) := by
-    ring
-  linarith
 
 theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ σ.domOne)
     (hpos : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2))
@@ -407,10 +382,10 @@ theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ σ.domOne)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (σ.rotOne z).re :=
-      re_pos_of_im_eq_zero hψ (by rw [← wallSide_one_eq_im_rotOne]; exact hw)
+      DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hψ (by rw [← wallSide_one_eq_im_rotOne]; exact hw)
     have := Real.sqrt_pos.2 hP0
     positivity
-  · apply twoCircle_div_sqrt_pos (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
     have hn : 0 < ‖z‖ := norm_pos_iff.2 h0
     have : 0 < profileSlope * Real.sin σ.θ₂ / ‖z‖ := by
       have := σ.sin_θ₂_pos
@@ -454,7 +429,7 @@ theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ σ.domTwo)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < ((Real.sin σ.θ₃ : ℂ) - σ.rotTwo z).re := by
-      apply re_pos_of_im_eq_zero
+      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [← σ.norm_sub_vertexOne_eq_rotTwo, sub_re, ofReal_re]
         exact hz.2.1
       · rw [sub_im, ofReal_im, zero_sub, neg_eq_zero]
@@ -467,7 +442,7 @@ theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ σ.domTwo)
         Real.sqrt (σ.cofBridgeTwo z) / (2 * |-(3 / 2) - 3 / 2| * σ.modOne z) := by ring
     rw [e]
     positivity
-  · apply twoCircle_div_sqrt_pos (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexTwo‖ := norm_pos_iff.2 (sub_ne_zero.2 h2)
     have : 0 < profileSlope * Real.sin σ.θ₃ / ‖z - σ.vertexTwo‖ := by
       have := σ.sin_θ₃_pos
@@ -511,10 +486,10 @@ theorem exists_hasDerivAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ σ.domTwo)
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
-  · have hr : 0 < (σ.rotTwo z).re := re_pos_of_im_eq_zero hψ hw
+  · have hr : 0 < (σ.rotTwo z).re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hψ hw
     have := Real.sqrt_pos.2 hP0
     positivity
-  · apply twoCircle_div_sqrt_pos (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexOne‖ := norm_pos_iff.2 (sub_ne_zero.2 h1)
     have : 0 < profileSlope * Real.sin σ.θ₃ / ‖z - σ.vertexOne‖ := by
       have := σ.sin_θ₃_pos
@@ -557,7 +532,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ σ.domZero)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (σ.vertexTwo - z).re := by
-      apply re_pos_of_im_eq_zero
+      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [← norm_neg, neg_sub, sub_re, σ.vertexTwo_re']
         exact hz.2.1
       · rw [sub_im, σ.vertexTwo_im', zero_sub, neg_eq_zero]
@@ -574,7 +549,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ σ.domZero)
     rw [e]
     have : 0 < -((z - σ.vertexTwo) * I).im := by linarith
     positivity
-  · apply twoCircle_div_sqrt_pos (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
     have hn : 0 < ‖z‖ := norm_pos_iff.2 h0
     have : 0 < profileSlope * Real.sin σ.θ₁ / ‖z‖ := by
       have := σ.sin_θ₁_pos
@@ -615,7 +590,7 @@ theorem exists_hasDerivAt_angleZeroAtThree {z : ℂ} (hz : z ∈ σ.domZero)
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
-  · have hr : 0 < z.re := re_pos_of_im_eq_zero hz.1 hw
+  · have hr : 0 < z.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hw
     have hr' : 0 < (z * I).im := by
       simp only [mul_im, I_re, I_im, mul_zero, mul_one, add_zero]
       exact hr
@@ -623,7 +598,7 @@ theorem exists_hasDerivAt_angleZeroAtThree {z : ℂ} (hz : z ∈ σ.domZero)
     have : 0 < (z * I).im * Real.sqrt (σ.cofBridgeZero z) /
         (2 * |-(3 / 2) - 0| * σ.modThree z) := by positivity
     linarith
-  · apply twoCircle_div_sqrt_neg (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexTwo‖ := norm_pos_iff.2 (sub_ne_zero.2 h2)
     have : 0 < profileSlope * Real.sin σ.θ₁ / ‖z - σ.vertexTwo‖ := by
       have := σ.sin_θ₁_pos
@@ -666,7 +641,7 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ σ.domOne)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-      apply re_pos_of_im_eq_zero
+      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
       · rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
           norm_exp_mul_I, one_mul, ← show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by
             push_cast; ring]
@@ -682,7 +657,7 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ σ.domOne)
         Real.sqrt (σ.cofBridgeOne z) / (2 * |3 / 2 - 0| * σ.modThree z)) := by ring
     rw [e]
     linarith
-  · apply twoCircle_div_sqrt_neg (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexOne‖ := norm_pos_iff.2 (sub_ne_zero.2 h1)
     have : 0 < profileSlope * Real.sin σ.θ₂ / ‖z - σ.vertexOne‖ := by
       have := σ.sin_θ₂_pos
@@ -993,7 +968,7 @@ theorem hasDerivAt_psiOne_circ {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne
     funext t
     rw [psiOne, rotOne_circ]
   rw [e]
-  exact hasDerivAt_discAngle_mul_exp h
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_discAngle_mul_exp h
 
 theorem hasDerivAt_psiTwo_circ {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     HasDerivAt (fun t => σ.psiTwo (circ σ.vertexTwo z t)) 1 0 := by
@@ -1002,7 +977,7 @@ theorem hasDerivAt_psiTwo_circ {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo
     funext t
     rw [psiTwo, rotTwo_circ]
   rw [e]
-  exact hasDerivAt_discAngle_mul_exp h
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_discAngle_mul_exp h
 
 theorem hasDerivAt_psiThree_circ {z : ℂ} (h : 0 < ‖z‖ + z.re) :
     HasDerivAt (fun t => discAngle (circ 0 z t)) 1 0 := by
@@ -1011,7 +986,7 @@ theorem hasDerivAt_psiThree_circ {z : ℂ} (h : 0 < ‖z‖ + z.re) :
     funext t
     rw [circ_zero_eq]
   rw [e]
-  exact hasDerivAt_discAngle_mul_exp h
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.hasDerivAt_discAngle_mul_exp h
 
 theorem discAngle_conj (w : ℂ) : discAngle (conj w) = -discAngle w := by
   simp only [discAngle, Complex.norm_conj, conj_re, conj_im, halfArg_neg]
@@ -1021,7 +996,7 @@ theorem discAngle_exp_mul_conj {w : ℂ} (h : 0 < ‖w‖ + w.re) {θ : ℝ}
     discAngle (exp ((θ : ℂ) * I) * conj w) = θ - discAngle w := by
   have hc : 0 < ‖conj w‖ + (conj w).re := by rwa [Complex.norm_conj, conj_re]
   rw [mul_comm, discAngle_mul_exp (ne_zero_of_norm_add_re_pos hc) hc
-    (by rw [discAngle_conj]; linarith) (by rw [discAngle_conj]; linarith), discAngle_conj]
+    (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]; linarith) (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]; linarith), _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj]
   ring
 
 theorem two_mul_ofReal_mul_I (θ : ℝ) : 2 * (θ : ℂ) * I = ((2 * θ : ℝ) : ℂ) * I := by
@@ -1029,32 +1004,32 @@ theorem two_mul_ofReal_mul_I (θ : ℝ) : 2 * (θ : ℂ) * I = ((2 * θ : ℝ) :
   ring
 
 theorem psiOne_refl_one (z : ℂ) : σ.psiOne (σ.refl 1 z) = -σ.psiOne z := by
-  rw [psiOne, rotOne_refl_one, discAngle_conj, psiOne]
+  rw [psiOne, rotOne_refl_one, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj, psiOne]
 
 theorem psiOne_refl_two {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.psiOne z) (h2 : 2 * σ.θ₁ - σ.psiOne z < Real.pi) :
     σ.psiOne (σ.refl 2 z) = 2 * σ.θ₁ - σ.psiOne z := by
   rw [psiOne, rotOne_refl_two, two_mul_ofReal_mul_I]
-  exact discAngle_exp_mul_conj h h1 h2
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem psiTwo_refl_two (z : ℂ) : σ.psiTwo (σ.refl 2 z) = -σ.psiTwo z := by
-  rw [psiTwo, rotTwo_refl_two, discAngle_conj, psiTwo]
+  rw [psiTwo, rotTwo_refl_two, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj, psiTwo]
 
 theorem psiTwo_refl_zero {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - σ.psiTwo z) (h2 : 2 * σ.θ₂ - σ.psiTwo z < Real.pi) :
     σ.psiTwo (σ.refl 0 z) = 2 * σ.θ₂ - σ.psiTwo z := by
   rw [psiTwo, rotTwo_refl_zero, two_mul_ofReal_mul_I]
-  exact discAngle_exp_mul_conj h h1 h2
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem psiThree_refl_zero (z : ℂ) : discAngle (σ.refl 0 z) = -discAngle z :=
-  discAngle_conj z
+  _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_conj z
 
 theorem psiThree_refl_one {z : ℂ} (h : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi) :
     discAngle (σ.refl 1 z) = 2 * σ.θ₃ - discAngle z := by
   change discAngle (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
   rw [two_mul_ofReal_mul_I]
-  exact discAngle_exp_mul_conj h h1 h2
+  exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.discAngle_exp_mul_conj h h1 h2
 
 theorem angleOneAtOne_refl_one (z : ℂ) :
     σ.angleOneAtOne (σ.refl 1 z) = -σ.angleOneAtOne z := by

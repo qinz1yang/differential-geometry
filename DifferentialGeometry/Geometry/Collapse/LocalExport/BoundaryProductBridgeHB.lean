@@ -58,13 +58,6 @@ theorem labels_exhaust_of_product_HB (S : BoundarySupply K A β βd εN Λ w Δ 
   have h2 : (k : ℕ) ≠ j := fun he => hcon'.2 (Fin.ext he)
   omega
 
-theorem labelledCertificate_of_product_packet_HB (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
-    b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    (h : S.LabelledWholeProduct_BIF) :
-    ∃ Et : BoundaryTori W S.packet.cusp.count,
-      Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = S.packet.cusp.component i :=
-  boundary_graphPresentation_of_product_BCF04 S h
 
 theorem labelledCertificate_of_product_HB (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
@@ -73,7 +66,7 @@ theorem labelledCertificate_of_product_HB (S : BoundarySupply K A β βd εN Λ 
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = B.component i := by
   rw [← S.cusp_eq]
-  exact labelledCertificate_of_product_packet_HB S h
+  exact DifferentialGeometry.Geometry.Collapse.boundary_graphPresentation_of_product_BCF04 S h
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 

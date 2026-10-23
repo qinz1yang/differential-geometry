@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualZeroDomainsBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbeddingOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionV2bOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibreOF1Applications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompactBCF
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BoundaryToriHCOL
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriHCOL
 
 set_option autoImplicit false
 

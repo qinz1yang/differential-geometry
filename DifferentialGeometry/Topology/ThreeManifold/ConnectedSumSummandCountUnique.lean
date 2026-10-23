@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
 import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
 import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 noncomputable section
 
@@ -107,7 +108,7 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_append
         Abelianization
           (FundamentalGroup (finiteConnectedSum K).Carrier
             (chosenPoint (finiteConnectedSum K)))) := by
-  obtain ⟨e⟩ := finiteConnectedSum_append L K
+  obtain ⟨e⟩ := finiteConnectedSum_append_orientedDiffeomorph L K
   let q := chosenPoint (connectedSum (finiteConnectedSum L) (finiteConnectedSum K))
   obtain ⟨e'⟩ := abelianization_fundamentalGroup_connectedSum
     (finiteConnectedSum L) (finiteConnectedSum K)

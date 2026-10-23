@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CubeTetrahedralChainBridge
+import DifferentialGeometry.Topology.Homology.CubeTetrahedralChainBridge
 import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 
 noncomputable section

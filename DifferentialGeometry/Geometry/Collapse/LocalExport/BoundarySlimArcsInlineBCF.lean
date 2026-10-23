@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCFApplications
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsBCF
 
 set_option autoImplicit false
 
@@ -90,27 +91,5 @@ theorem exists_arcs_inline_BCF (WF : BoundaryWholeFiberSpecV2 C Bs) :
 
 end BoundarySlimChartIntervals_BIFc
 
-theorem exists_compactSlimChoiceV2_of_intervals_inline_BCF01 {Bs : BoundaryGaf02BasesV2 C}
-    (WF : BoundaryWholeFiberSpecV2 C Bs) {ι : Type*} {At : GraphAtlas1_BCF ι (Bs.base 2)}
-    (Ki : BoundarySlimChartIntervals_BIFc Bs At) :
-    ∃ Kc : BoundaryCompactSlimChoiceV2 Bs,
-      Kc.K₃ = Ki.K₃ ∧ Kc.piece = Bs.slimPieceOf_BIFc Ki.K₃ := by
-  obtain ⟨Dm, hDm, -, hU⟩ := Ki.exists_arcs_inline_BCF WF
-  refine ⟨{
-    arcCount := Dm.m
-    arc := Dm.arc
-    arc_smooth := Dm.arc_smooth
-    arc_injOn := Dm.arc_injOn
-    arc_deriv := Dm.arc_deriv
-    arc_disjoint := Dm.arc_disjoint
-    arc_subset_base := fun k y hy =>
-      Dm.subset_base (Dm.carrier_eq ▸ Or.inl (mem_iUnion.mpr ⟨k, hy⟩))
-    slabs_subset := hU ▸ Ki.slabs_subset
-    faces_subset := hU ▸ Ki.faces_subset
-    piece_regular := hU ▸ Ki.piece_regular }, hU, ?_⟩
-  change Bs.source 2 ∩ C.stageMap 2 ⁻¹' ((⋃ k, Dm.arc k '' Icc 0 1) ∩ Bs.slimBaseDomain_BIFc) =
-    Bs.slimPieceOf_BIFc Ki.K₃
-  rw [hU]
-  rfl
 
 end DifferentialGeometry.Geometry.Collapse

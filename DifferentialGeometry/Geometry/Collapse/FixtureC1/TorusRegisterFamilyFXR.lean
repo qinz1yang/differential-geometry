@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedModelFXR
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusWindowRHB
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedModelFXR
 
 set_option autoImplicit false
 

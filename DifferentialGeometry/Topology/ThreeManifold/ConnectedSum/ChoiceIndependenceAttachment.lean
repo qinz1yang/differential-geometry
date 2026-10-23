@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AttachmentIndependence
 
 set_option autoImplicit false
 noncomputable section
@@ -17,14 +18,6 @@ def SmoothConnectedSumDataUniqueness {M : ClosedOrientedManifold.{u} 3}
       s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
       s'.toConnectedClosedOrientedManifold.toClosedOrientedManifold)
 
-theorem nonempty_orientedDiffeomorph_self_smoothConnectedSum
-    {M : ClosedOrientedManifold.{u} 3} {N : ClosedOrientedManifold.{v} 3}
-    (c : OrientedBallChart M) (d : OrientedBallChart N) (a : BoundaryAttachment)
-    (s : SmoothConnectedSum c d a) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
-      s.toConnectedClosedOrientedManifold.toClosedOrientedManifold) :=
-  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩
 
 theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts_and_attachment
     {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}

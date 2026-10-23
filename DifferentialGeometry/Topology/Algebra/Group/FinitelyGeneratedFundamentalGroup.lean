@@ -5,7 +5,7 @@ import Mathlib.Analysis.Convex.Cone.InnerDual
 import Mathlib.Analysis.Convex.Exposed
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopologicalAssembly
+import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopological
 
 set_option autoImplicit false
 

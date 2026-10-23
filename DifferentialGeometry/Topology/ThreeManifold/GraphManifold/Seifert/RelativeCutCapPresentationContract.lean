@@ -36,8 +36,6 @@ theorem contractAlong_retained_matching (a : T.AlongUnpairedSeam K) :
     ((Fintype.equivFin (T.AlongUnpairedSeam K)) a)).val = T.pairing.matching a.val
   rw [Equiv.symm_apply_apply]
 
-theorem contractAlong_retained_externalCount :
-    (T.contractAlong S K hK hext hk hconn).externalCount = T.externalCount := rfl
 
 theorem contractAlong_retained_external_collar (r : Fin T.externalCount)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :

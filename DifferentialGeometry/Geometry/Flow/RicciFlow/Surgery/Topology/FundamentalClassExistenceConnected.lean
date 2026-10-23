@@ -1,7 +1,7 @@
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassDisconnectedObstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassInputReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedVanishingHypotheses
+import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
+import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
 
 noncomputable section

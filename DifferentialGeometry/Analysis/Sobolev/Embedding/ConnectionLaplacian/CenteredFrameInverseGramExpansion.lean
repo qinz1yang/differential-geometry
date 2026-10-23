@@ -176,7 +176,7 @@ private lemma centredCoordMatrix_orthonormal_form
   ext i j
   have horth : g.inner b (smoothOrthoFrame (I := I) g b i b)
       (smoothOrthoFrame (I := I) g b j b) = if i = j then (1 : ℝ) else 0 :=
-    smoothOrthoFrame_orthonormal_center (I := I) g b i j
+    smoothOrthoFrame_orthonormal_at_center (I := I) g b i j
   have hexp := centredFrame_gram_expand (I := I) (M := M) g α b hb i j
   rw [horth] at hexp
   rw [Matrix.mul_apply]

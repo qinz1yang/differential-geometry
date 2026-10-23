@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Lfr29
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterLfr29
 
 set_option autoImplicit false
 

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1Standard
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 
 set_option autoImplicit false
 

@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
-import DifferentialGeometry.Geometry.Fibration.ActualCloudPackets
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
+import DifferentialGeometry.Geometry.Fibration.CloudPackets
 
 set_option autoImplicit false
 

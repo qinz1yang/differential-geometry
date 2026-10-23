@@ -1,5 +1,5 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredSheetAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredSheetAnnuliRibbons
+import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuli
+import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliRibbons
 
 open Set
 

@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Algebra.Order.Floor.Ring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CoverBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossVolumeNaturality
+import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 import DifferentialGeometry.Geometry.Measure.Product
 import DifferentialGeometry.Topology.Covering.DeckAction
 

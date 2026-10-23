@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 noncomputable section
@@ -121,21 +122,18 @@ theorem cliffordTorusPoint_val (t : Torus) :
   change cliffordSeamMap (t, -halfZero.val 0) = cliffordSeamMap (t, 0)
   rw [show halfZero.val 0 = 0 from rfl, neg_zero]
 
-theorem halfZero_mem_halfCollarSource (t : Torus) : (t, halfZero) ∈ halfCollarSource := by
-  change (0 : ℝ) < 1
-  norm_num
 
 theorem continuous_cliffordTorusPoint : Continuous cliffordTorusPoint.{u} := by
   have hs : ContMDiff torusModel (𝓡∂ 3) ∞
       (fun t : Torus => solidTorusCollar.{u} (t, halfZero)) :=
     solidTorusCollar.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const)
-      halfZero_mem_halfCollarSource
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource
   exact hs.continuous
 
 theorem cliffordTorusPoint_injective : Injective cliffordTorusPoint.{u} := by
   intro t s h
   exact congrArg Prod.fst (solidTorusCollar.{u}.toOpenPartialHomeomorph.injOn
-    (halfZero_mem_halfCollarSource t) (halfZero_mem_halfCollarSource s) h)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t) (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource s) h)
 
 theorem cliffordHeight_cliffordTorusPoint (t : Torus) :
     cliffordHeight (cliffordTorusPoint.{u} t).val = 0 :=

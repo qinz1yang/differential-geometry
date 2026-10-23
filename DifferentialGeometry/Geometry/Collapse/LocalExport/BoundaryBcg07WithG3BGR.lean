@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsFinalA4WholeBGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsA4WholeBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspConsumerOBD
 
 set_option autoImplicit false

@@ -57,19 +57,16 @@ local notation "𝒦" => sphDatum C hc h3 hχ D
 set_option hygiene false in
 local notation "𝒢" => sphFoldMap L C hc h3
 
-theorem hper_sph : ∀ (x : ModelCoordinates) (m : ℤ),
-    (𝒢) (x + DifferentialGeometry.Geometry.fibreShift (2 * Real.pi * m)) = (𝒢) x :=
-  sphFoldMap_period C hc h3 hχ D L
 
 theorem isOpen_preimage_planeOf {S : Set ℂ} (hS : IsOpen S) : IsOpen (planeOf ⁻¹' S) :=
-  hS.preimage contDiff_planeOf.continuous
+  hS.preimage ScrewGroup.contDiff_planeOf.continuous
 
 theorem foldRel_deck (n : ℤ) {x : ModelCoordinates} (hx : planeOf x ∈ sphBase L) :
     FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (x + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ))) := by
   have hpl : ∀ y : ModelCoordinates, planeOf (y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ)) =
       planeOf y := fun y => SphDatum.planeOf_add_fibreShift' y _
-  refine foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L) (fibreLiftS3 (n * (𝒦).ℓ))
+  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L) (fibreLiftS3 (n * (𝒦).ℓ))
     (fun y => y + DifferentialGeometry.Geometry.fibreShift (n * (𝒦).ℓ))
     (isOpen_preimage_planeOf (isOpen_sphBase L)) hx (fun y hy => hy)
     (fun y hy => by rw [hpl]; exact hy) (fun y _ => (hopfParam_add_fibreShift y _).symm)
@@ -122,7 +119,7 @@ theorem foldRel_screwOne {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
     FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
         (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) x)) := by
-  refine foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L)
+  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwSph (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁) (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))
     _ (isOpen_preimage_planeOf L.isOpen_discOne) hd
     (fun y hy => disc_mem_base_one C hc h3 hχ D L hy)
@@ -156,7 +153,7 @@ theorem foldRel_screwTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.discTwo) :
     FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
         (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) := by
-  refine foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L)
+  refine foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwSph (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂) (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂))
     _ (isOpen_preimage_planeOf L.isOpen_discTwo) hd
     (fun y hy => disc_mem_base_two C hc h3 hχ D L hy)
@@ -186,7 +183,7 @@ theorem screwZero_mem_discThree {y : ModelCoordinates} (hy : planeOf y ∈ L.dis
 theorem foldRel_screwThree {x : ModelCoordinates} (hd : planeOf x ∈ L.discThree) :
     FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) :=
-  foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L)
+  foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
     (isOpen_preimage_planeOf L.isOpen_discThree) hd
     (fun y hy => disc_mem_base_three C hc h3 hχ D L hy)
@@ -213,7 +210,7 @@ theorem screwZero_mem_discOneMirror {y : ModelCoordinates} (hy : planeOf y ∈ L
 theorem foldRel_screwThree_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
     FoldRel sphericalModelMetric (sphDomain (sphBase L) (isOpen_sphBase L)) (sphMap (𝒢))
       (hopfParam x) (hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) :=
-  foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L)
+  foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
     (isOpen_preimage_planeOf L.isOpen_discOne) hd
     (fun y hy => disc_mem_base_one C hc h3 hχ D L hy)
@@ -232,7 +229,7 @@ theorem foldRel_screwThree_patchOne {x : ModelCoordinates} (hp : planeOf x ∈ L
         L.mainSet := fun hy => by
     rw [(𝒦).conj_planeOf_screwZero]
     exact hmain (L.patchOne_spec _ hy).2.2
-  exact foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L)
+  exact foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
     (isOpen_preimage_planeOf L.isOpen_patchOne) hp
     (fun y hy => main_mem_base C hc h3 hχ D L (hmain hy))
@@ -357,7 +354,7 @@ theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : planeOf x ∈ 
         ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) (centred (𝒦).σ.vertexTwo y)) ≠ 0 := fun hy => by
     rw [planeOf_screwDiffeomorph, planeOf_centred]
     exact den_patchTwo C hc h3 hχ D L hy
-  exact foldRel_sphMap (hper_sph C hc h3 hχ D L) (isOpen_sphBase L)
+  exact foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwSph (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂) ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂)) _
     (isOpen_preimage_planeOf L.isOpen_patchTwo) hp
     (fun y hy => main_mem_base C hc h3 hχ D L (hmain hy))

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Fibration.ActualSlimGraphModel
+import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 
 set_option autoImplicit false
 

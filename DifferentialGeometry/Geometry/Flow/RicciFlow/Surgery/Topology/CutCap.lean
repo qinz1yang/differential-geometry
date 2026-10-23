@@ -3,7 +3,7 @@ import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
+import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 noncomputable section
 

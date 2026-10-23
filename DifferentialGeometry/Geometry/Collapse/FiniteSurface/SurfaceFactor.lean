@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
+import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 
 set_option autoImplicit false
 
@@ -102,8 +103,6 @@ theorem finiteMetricReindex_inner (K : ℕ) (hK : 4 ≤ K)
       (TangentSpace 𝓘(ℝ, E3) : N → Type _)) (x : N) :
     (finiteMetricReindex K hK G).inner x = G.inner x := rfl
 
-theorem two_le_reindex (K : ℕ) (hK : 4 ≤ K) : (2 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by
-  exact_mod_cast (show 2 ≤ K - 2 by omega)
 
 theorem finiteMetricReindex_enorm (K : ℕ) (hK : 4 ≤ K)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((K - 1 : ℕ) : ℕ∞ω) E3
@@ -126,29 +125,29 @@ theorem surfaceFactor_of_finite_limit [ProperSpace N] [ConnectedSpace N] [Compac
     (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
     {D : ℝ} (hD : ∀ a b : W, dist a b ≤ D) (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
     letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
-    letI := splittingFactorChartedSpace (finiteMetricReindex K hK G) (two_le_reindex K hK)
+    letI := splittingFactorChartedSpace (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
       (finiteMetricReindex_enorm K hK G) e
-    letI := splittingFactor_isManifold_one (finiteMetricReindex K hK G) (two_le_reindex K hK)
+    letI := splittingFactor_isManifold_one (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
       (finiteMetricReindex_enorm K hK G) e
     CompactSpace {x : N // (e x).fst = 0} ∧ ConnectedSpace {x : N // (e x).fst = 0} ∧
     (∀ z z' : {x : N // (e x).fst = 0}, dist z z' ≤ D) ∧
     IsManifold 𝓘(ℝ, P) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2) {x : N // (e x).fst = 0} ∧
     (∀ (z : {x : N // (e x).fst = 0}) (v w : TangentSpace 𝓘(ℝ, P) z),
-      0 ≤ (inducedMetric (finiteMetricReindex K hK G) (two_le_reindex K hK)
+      0 ≤ (inducedMetric (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
         (finiteMetricReindex_enorm K hK G) e).sectionalCurvature z v w) ∧
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2)
-      (splittingProductDiffeomorph (finiteMetricReindex K hK G) (two_le_reindex K hK)
+      (splittingProductDiffeomorph (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
         (finiteMetricReindex_enorm K hK G) e) := by
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
-  let _ := splittingFactorChartedSpace (finiteMetricReindex K hK G) (two_le_reindex K hK)
+  let _ := splittingFactorChartedSpace (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
     (finiteMetricReindex_enorm K hK G) e
-  let _ := splittingFactor_isManifold_one (finiteMetricReindex K hK G) (two_le_reindex K hK)
+  let _ := splittingFactor_isManifold_one (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
     (finiteMetricReindex_enorm K hK G) e
   have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
       0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨-, hc, hconn, hdiam, -, hZm, -, hnn, hΨ, -, -⟩ :=
-    surfaceFactor_of_exactSplitting (finiteMetricReindex K hK G) (two_le_reindex K hK)
+    surfaceFactor_of_exactSplitting (finiteMetricReindex K hK G) (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK)
       (finiteMetricReindex_enorm K hK G) hsec' hD e
   exact ⟨hc, hconn, hdiam, hZm, hnn, hΨ⟩
 

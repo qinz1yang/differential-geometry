@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
+import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
 
 set_option autoImplicit false
 noncomputable section
@@ -21,14 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem loopBeta2_FXC2 {σ η₂ : ℝ} (hσ : 0 < σ) (hη₂ : 0 < η₂) :
-    ∃ β₂ : ℝ, 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 3 * β₂ ≤ σ ∧ β₂ ≤ η₂ := by
-  have h1 : (0 : ℝ) < σ / 3 := by positivity
-  refine ⟨min (1 / 2000000) (min (σ / 3) η₂), lt_min (by norm_num) (lt_min h1 hη₂), ?_, ?_, ?_⟩
-  · exact (min_le_left _ _).trans_lt (by norm_num)
-  · have := (min_le_right (1 / 2000000 : ℝ) (min (σ / 3) η₂)).trans (min_le_left _ _)
-    linarith
-  · exact (min_le_right _ _).trans (min_le_right _ _)
 
 theorem loopSmall_FXC2 {θt θs c₁ Δ : ℝ} (hθt : 0 < θt) (hθs : 0 < θs) (hc₁ : 0 < c₁)
     (hΔ : 0 < Δ) :

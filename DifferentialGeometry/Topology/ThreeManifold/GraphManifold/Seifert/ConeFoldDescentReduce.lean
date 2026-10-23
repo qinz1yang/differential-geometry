@@ -215,13 +215,13 @@ theorem exists_foldRel_triangle (hσ : σ.θ₂ = 0) {y : ModelCoordinates}
     · have hz : (logPoint (flipMap y) : ℂ) ∈ D.patches c hθ := by
         rw [coe_logPoint_flipMap]
         exact D.refl_mem_patches_of_mem_descentBase c hθ hy'
-          (by rw [logPoint_re_eq']; exact h.le)
+          (by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact h.le)
       have hre : 0 ≤ (logPoint (flipMap y) : ℂ).re := by
-        rw [logPoint_re_eq', flipMap_zero]
+        rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, flipMap_zero]
         linarith
       obtain ⟨b, y₁, hT, h₁⟩ := D.exists_foldRel_triangle_of_patches c hθ hσ hz hre
       exact ⟨xor true b, y₁, hT, D.foldRel_trans c hθ (D.foldRel_flip c hθ hy) h₁⟩
-    · have hre : 0 ≤ (logPoint y : ℂ).re := by rw [logPoint_re_eq']; exact not_lt.1 h
+    · have hre : 0 ≤ (logPoint y : ℂ).re := by rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact not_lt.1 h
       exact D.exists_foldRel_triangle_of_patches c hθ hσ
         (D.mem_patches_of_mem_descentBase c hθ hy' hre) hre
   set n : ℤ := ⌊y₁ 2⌋
@@ -240,7 +240,7 @@ theorem exists_foldRel_triangle (hσ : σ.θ₂ = 0) {y : ModelCoordinates}
 theorem conePoint_mirrorMap_of_mem_triangle (hθ : σ.θ₁ * c.p = Real.pi) {p : ModelCoordinates}
     (hp : (logPoint p : ℂ) ∈ σ.triangle) :
     c.conePoint (D.mirrorMap.{u} c p) = D.f (logPoint p) := by
-  have hre : 0 ≤ p 0 := by rw [← logPoint_re_eq']; exact hp.2 0
+  have hre : 0 ≤ p 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hp.2 0
   rw [D.mirrorMap_of_nonneg c hre]
   by_cases hv : (logPoint p : ℂ) = σ.vertexOne
   · rw [totalMap, ite_eq_left hv, conePoint_tubeMap, hv,
@@ -291,8 +291,8 @@ theorem foldRel_of_mirrorMap_eq_false (hσ : σ.θ₂ = 0) {y y' : ModelCoordina
     rw [← D.conePoint_mirrorMap_of_mem_triangle c hθ hy,
       ← D.conePoint_mirrorMap_of_mem_triangle c hθ hy', h]
   have hz : (logPoint y' : ℂ) = logPoint y := D.bijOn_f.injOn hy' hy hf
-  have hre : 0 ≤ y 0 := by rw [← logPoint_re_eq']; exact hy.2 0
-  have hre' : 0 ≤ y' 0 := by rw [← logPoint_re_eq']; exact hy'.2 0
+  have hre : 0 ≤ y 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hy.2 0
+  have hre' : 0 ≤ y' 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hy'.2 0
   rw [D.mirrorMap_of_nonneg c hre, D.mirrorMap_of_nonneg c hre'] at h
   by_cases hv : (logPoint y : ℂ) = σ.vertexOne
   · have hv' : (logPoint y' : ℂ) = σ.vertexOne := hz.trans hv

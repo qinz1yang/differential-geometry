@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystem
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutSystem
 
 set_option autoImplicit false
 

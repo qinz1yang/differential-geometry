@@ -228,12 +228,6 @@ theorem chartSmoothExt_chartAtlasPOU_contDiff (α : M) :
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
   contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem chartSmoothExt_chartAtlasPOU_hasCompactSupport (α : M) :
-    HasCompactSupport
-      (chartSmoothExt (I := I) (M := M) α
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
@@ -247,7 +241,7 @@ theorem exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
   exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
     (d := Module.finrank ℝ E)
     (chartSmoothExt_chartAtlasPOU_contDiff (I := I) (M := M) α)
-    (chartSmoothExt_chartAtlasPOU_hasCompactSupport (I := I) (M := M) α) m
+    (hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α) m
 
 theorem exists_per_chart_leibniz_multiplier_bound
     (α : M) (k : ℕ) :
@@ -270,7 +264,7 @@ theorem exists_per_chart_leibniz_multiplier_bound
   have hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η :=
     chartSmoothExt_chartAtlasPOU_contDiff (I := I) (M := M) α
   have hη_compact : HasCompactSupport η :=
-    chartSmoothExt_chartAtlasPOU_hasCompactSupport (I := I) (M := M) α
+    hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   obtain ⟨C, hC_nn, hC_bound⟩ :=
     exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
       (I := I) (M := M) α (2 * k)

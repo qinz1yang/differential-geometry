@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAxialNormalization
+import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
 
 set_option autoImplicit false

@@ -15,13 +15,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem isSmoothEmbedding_core_val_comp {B : CompactSurface.{u}} (D : BaseMorseData B)
-    {k : SurfaceModel} {X : Type u} [TopologicalSpace X] [ChartedSpace (SurfaceModel.Space k) X]
-    [IsManifold (SurfaceModel.model k) ∞ X] {g : X → D.core.Carrier}
-    (hg : Manifold.IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model D.core.kind) ∞ g) :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model B.kind) ∞
-      (fun x => (g x).val) :=
-  isSmoothEmbedding_val_comp_of_core D hg
 
 namespace PlanarCore
 
@@ -43,7 +36,7 @@ theorem injective_ι (j : Fin P.pieceCount) : Injective (P.ι j) :=
 theorem isSmoothEmbedding_ι (j : Fin P.pieceCount) :
     Manifold.IsSmoothEmbedding (SurfaceModel.model (P.base j).surface.kind)
       (SurfaceModel.model B.kind) ∞ (P.ι j) :=
-  isSmoothEmbedding_core_val_comp D (P.isSmoothEmbedding j)
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.isSmoothEmbedding_val_comp_of_core D (P.isSmoothEmbedding j)
 
 theorem iUnion_range_ι : ⋃ j, range (P.ι j) = {x | D.level 0 ≤ D.f x} := by
   ext x

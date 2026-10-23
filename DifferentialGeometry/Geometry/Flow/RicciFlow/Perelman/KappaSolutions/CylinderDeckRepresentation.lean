@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Group.Prod
 import Mathlib.Algebra.Group.Subgroup.Ker
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderNoTranslation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckProductForm
+import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckProductForm
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
 

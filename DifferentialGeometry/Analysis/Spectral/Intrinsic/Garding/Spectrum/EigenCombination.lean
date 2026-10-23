@@ -156,7 +156,7 @@ theorem finiteEigenCombo_weakSolution
   set u : SmoothCcTensor g 0 2 := finiteEigenCombo (I := I) (M := M) g F c with hu
   rw [(tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
         (I := I) (M := M) g 0 2 u v).symm]
-  rw [tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_two
+  rw [green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
     (I := I) (M := M) g u v]
   rw [show (- rawTensorConnLapSmooth (I := I) g 0 2 u).toFun =
         (-1 : ℝ) • (rawTensorConnLapSmooth (I := I) g 0 2 u).toFun by

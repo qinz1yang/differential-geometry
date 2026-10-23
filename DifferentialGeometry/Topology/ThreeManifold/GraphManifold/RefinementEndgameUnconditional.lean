@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgame
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySph
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplit
 
 set_option autoImplicit false
 

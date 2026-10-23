@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdUL
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdUL
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThresholdUL
 
 set_option autoImplicit false
 

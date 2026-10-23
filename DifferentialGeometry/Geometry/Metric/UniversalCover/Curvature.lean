@@ -10,6 +10,7 @@ import Mathlib.Basic.Finite.Defs
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -521,9 +522,9 @@ theorem metricScalarAt_lifted (g : SmoothRiemannianMetric I M)
     simpa [b1, e, ex, eb, tangentSpaceModelContinuousLinearEquiv_apply] using
       ricciTensor_lifted_natural (I := I) (M := M) g x'
         (bb i) (bb i)
-        (chartRiemannBasisIdentity_holds (I := I)
+        (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I)
           (liftedMetric (I := I) g) x')
-        (chartRiemannBasisIdentity_holds (I := I) g (proj x'))
+        (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) g (proj x'))
   simp only [identityInvMetric, diagonalInvMetric]
   rw [Finset.sum_eq_single i]
   · simp [hric]

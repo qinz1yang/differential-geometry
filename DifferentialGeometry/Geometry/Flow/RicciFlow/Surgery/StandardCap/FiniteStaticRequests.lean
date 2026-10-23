@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticRequests
+import DifferentialGeometry.Geometry.Metric.StaticRequests
 
 set_option autoImplicit false
 noncomputable section

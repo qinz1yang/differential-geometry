@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Defs
+import DifferentialGeometry.Tensor.Alternating.Defs
 
 set_option autoImplicit false
 

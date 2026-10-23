@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
 import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
 import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricSeparatedSubsequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckCoreSize
+import DifferentialGeometry.Topology.MetricSpace.MetricSeparatedSubsequence
+import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckEscapingContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialPointSelection
+import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
 import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 
 set_option autoImplicit false
@@ -61,7 +61,7 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
   have hends : ¬ HasAtLeastEnds N 2 := by
     intro htwo
     obtain ⟨C, hC⟩ := exists_metricScalarAt_le_of_nonnegative_ricci_of_two_ends h (W 0).complete
-      (fun x v => ricciTensor_nonneg_of_sectionalNonnegative h x (hsec x) v) htwo
+      (fun x v => BonnetMyers.ricci_nonneg_of_sec h x (hsec x) v) htwo
     apply not_bddAbove_of_tendsto_atTop hscalar
     exact ⟨C, by rintro _ ⟨i, rfl⟩; exact hC (centers i)⟩
   obtain ⟨S, _hSne, hScompact, _hconv, _hboundary, r, hrange, hr, _hfix⟩ :=

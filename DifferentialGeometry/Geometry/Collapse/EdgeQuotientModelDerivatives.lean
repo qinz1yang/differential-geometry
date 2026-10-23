@@ -32,7 +32,7 @@ theorem abs_mvfderiv_quotient_add_inner_le (g : SmoothRiemannianMetric I M') {F 
     (w : TangentSpace I y) :
     |mvfderiv I η y w + g.inner y v w| ≤ (ε + lam) * Real.sqrt (g.inner y w w) := by
   have hd : mvfderiv I η y w = g.inner y (gradFun g η y) w :=
-    (DifferentialGeometry.Geometry.Connection.gradFun_metricDual g η y w).symm
+    (DifferentialGeometry.Geometry.Operator.inner_gradFun g η y w).symm
   have hsplit : mvfderiv I η y w + g.inner y v w =
       g.inner y (gradFun g η y - gradFun g F y) w + g.inner y (gradFun g F y + v) w := by
     rw [hd]

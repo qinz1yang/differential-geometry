@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
+import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.ChartFrame
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
@@ -22,19 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem chartLieDerivMetricMatrix_eq_lieDerivMetric_chartFrame
-    (g : SmoothRiemannianMetric I M)
-    (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ∀ x ∈ chartLeviCivitaGoodSet (I := I) α,
-      chartLieDerivMetricMatrix (I := I) g W α i j x =
-        lieDerivMetric (I := I) g W x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) :=
-  DifferentialGeometry.RicciFlow.DeTurck.chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
-    (I := I) g W α i j
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

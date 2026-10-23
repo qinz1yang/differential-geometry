@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2BranchOuts
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RowOuts
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Validity
-import DifferentialGeometry.Geometry.Fibration.ActualStageClouds
+import DifferentialGeometry.Geometry.Fibration.StageClouds
 
 set_option autoImplicit false
 

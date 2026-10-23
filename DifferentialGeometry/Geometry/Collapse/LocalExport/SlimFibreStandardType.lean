@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
 import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.MixedBoundary
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 
 set_option autoImplicit false
 

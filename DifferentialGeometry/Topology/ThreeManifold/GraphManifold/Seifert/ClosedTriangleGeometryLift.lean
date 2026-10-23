@@ -26,10 +26,6 @@ theorem hasFDerivAt_planeOf (p : ModelCoordinates) : HasFDerivAt planeOf planeOf
   rw [this]
   exact planeOfL.hasFDerivAt
 
-theorem contDiff_planeOf : ContDiff ℝ ∞ planeOf := by
-  have : (planeOf : ModelCoordinates → ℂ) = planeOfL := funext fun v => (planeOfL_apply v).symm
-  rw [this]
-  exact planeOfL.contDiff
 
 theorem planeOf_eq_zero {v : ModelCoordinates} (h : planeOf v = 0) : v 0 = 0 ∧ v 1 = 0 := by
   constructor
@@ -51,7 +47,7 @@ theorem isLocalDiffeomorphAt_flatBaseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞
       (fun x => (f (planeOf x), eC (x 2 / ℓ) * Ψ (planeOf x))) p := by
   set U : Set ModelCoordinates := planeOf ⁻¹' O with hUdef
-  have hU : IsOpen U := hO.preimage contDiff_planeOf.continuous
+  have hU : IsOpen U := hO.preimage ScrewGroup.contDiff_planeOf.continuous
   have hmaps : MapsTo planeOf U O := fun x hx => hx
   have hproj : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun x : ModelCoordinates => x 2 / ℓ) :=
     (((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ).contMDiff
@@ -60,8 +56,8 @@ theorem isLocalDiffeomorphAt_flatBaseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
       (fun x => (f (planeOf x), eC (x 2 / ℓ) * Ψ (planeOf x))) U := by
     refine ContMDiffOn.prodMk ?_ ?_
-    · exact (hf.comp contDiff_planeOf.contDiffOn hmaps).contMDiffOn
-    · exact hs2.contMDiffOn.mul (hΨ.comp contDiff_planeOf.contMDiff.contMDiffOn hmaps)
+    · exact (hf.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps).contMDiffOn
+    · exact hs2.contMDiffOn.mul (hΨ.comp ScrewGroup.contDiff_planeOf.contMDiff.contMDiffOn hmaps)
   have hfz : HasFDerivAt f (fderiv ℝ f (planeOf p)) (planeOf p) :=
     ((hf.contDiffAt (hO.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
   have hΨc : ContDiffAt ℝ ∞ (fun z => (Ψ z : ℂ)) (planeOf p) := by
@@ -110,14 +106,14 @@ theorem isLocalDiffeomorphAt_flatTubeLift {μ : ℂ} (hμ : μ ≠ 0) (v : ℂ) 
       (fun x => (μ * (planeOf x - v) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
         eC (P * (x 2 / ℓ + β (planeOf x))))) p := by
   set U : Set ModelCoordinates := planeOf ⁻¹' O with hUdef
-  have hU : IsOpen U := hO.preimage contDiff_planeOf.continuous
+  have hU : IsOpen U := hO.preimage ScrewGroup.contDiff_planeOf.continuous
   have hmaps : MapsTo planeOf U O := fun x hx => hx
   have hproj : ContDiff ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ) :=
     ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ
   have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x)) U :=
-    hproj.contDiffOn.add (hβ.comp contDiff_planeOf.contDiffOn hmaps)
+    hproj.contDiffOn.add (hβ.comp ScrewGroup.contDiff_planeOf.contDiffOn hmaps)
   have hω : ContDiff ℝ ∞ (fun x => μ * (planeOf x - v)) :=
-    contDiff_const.mul (contDiff_planeOf.sub contDiff_const)
+    contDiff_const.mul (ScrewGroup.contDiff_planeOf.sub contDiff_const)
   have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
       (fun x => (μ * (planeOf x - v) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),

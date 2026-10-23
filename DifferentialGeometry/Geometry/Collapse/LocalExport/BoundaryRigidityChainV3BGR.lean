@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedDataPV3
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainBGR
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityContributorV3BGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
 
 set_option autoImplicit false
 

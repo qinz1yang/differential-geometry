@@ -104,7 +104,7 @@ theorem exists_terminals_of_elementary (hM2 : MoveSplitTerminalRaw.{u})
     · obtain ⟨A, B, ⟨e⟩, hA, hB⟩ := hM2 Q E j b h2
       obtain ⟨LA, hLA, ⟨eA⟩⟩ := exists_terminals_of_terminalBelow ih hA
       obtain ⟨LB, hLB, ⟨eB⟩⟩ := exists_terminals_of_terminalBelow ih hB
-      obtain ⟨f⟩ := finiteConnectedSum_append LA LB
+      obtain ⟨f⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_orientedDiffeomorph LA LB
       obtain ⟨g⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph eA eB
       exact ⟨LA ++ LB, fun R hR => (List.mem_append.mp hR).elim (hLA R) (hLB R),
         ⟨(f.trans g).trans e⟩⟩

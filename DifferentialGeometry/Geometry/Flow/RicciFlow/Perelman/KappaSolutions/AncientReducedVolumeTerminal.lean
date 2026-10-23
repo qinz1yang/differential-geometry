@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
 
 set_option autoImplicit false
 
@@ -53,26 +54,7 @@ theorem zero_mem_lRegularizedDomain_iff_mem_regular
   ⟨fun h => mem_regular_of_mem_lRegularizedDomain S T x Z h,
     fun h => zero_mem_lRegularizedDomain S hS T x Z h⟩
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem lExpPosDom_eq_empty_of_not_mem_regular
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hT : T ∉ D.regular) : lExpPosDom S T x = ∅ := by
-  ext p
-  simp only [Set.mem_empty_iff_false, iff_false]
-  intro hp
-  exact hT (mem_regular_of_mem_lRegularizedDomain S T x p.1
-    ((mem_lExpPosDom S T x p.1 p.2).1 hp).2.2)
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem lMinDomain_eq_empty_of_not_mem_regular
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hT : T ∉ D.regular) : lMinDomain S T x = ∅ := by
-  ext p
-  simp only [Set.mem_empty_iff_false, iff_false]
-  intro hp
-  exact hT (mem_regular_of_mem_lRegularizedDomain S T x p.1
-    ((mem_lExpPosDom S T x p.1 p.2).1
-      ((mem_lMinDomain S T x p.1 p.2).1 hp).1).2.2)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lInjDomain_eq_empty_of_not_mem_regular
@@ -83,7 +65,7 @@ theorem lInjDomain_eq_empty_of_not_mem_regular
   intro hZ
   obtain ⟨sigma, _hsigma, hmin⟩ := hZ
   have hmem : (Z, sigma) ∈ lMinDomain S T x := hmin
-  rw [lMinDomain_eq_empty_of_not_mem_regular S T x hT] at hmem
+  rw [DifferentialGeometry.RicciFlow.Perelman.lMinDomain_eq_empty_of_notMem_regular S T x hT] at hmem
   exact Set.notMem_empty _ hmem
 
 end Obstruction

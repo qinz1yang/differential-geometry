@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
-import DifferentialGeometry.Geometry.Fibration.ActualZeroDomainEstimates
+import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 
 set_option autoImplicit false
 

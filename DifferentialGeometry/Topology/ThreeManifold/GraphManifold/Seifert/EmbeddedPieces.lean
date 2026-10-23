@@ -1,6 +1,10 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 set_option autoImplicit false
 
@@ -167,17 +171,6 @@ theorem exists_sigmaMkPD [Nonempty ι] [∀ i, Nonempty (X i)] (i : ι) :
 
 end SigmaSmooth
 
-theorem halfCollarModel_isInteriorPoint' {p : Torus × EuclideanHalfSpace 1}
-    (hp : 0 < p.2.val 0) : halfCollarModel.IsInteriorPoint p := by
-  have h1 : (𝓡∂ 1).IsInteriorPoint p.2 := by
-    rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
-    change 0 < ((𝓡∂ 1) p.2) 0
-    exact hp
-  have h2 : torusModel.IsInteriorPoint p.1 := BoundarylessManifold.isInteriorPoint
-  have h3 : p ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) := by
-    rw [ModelWithCorners.interior_prod]
-    exact ⟨h2, h1⟩
-  exact h3
 
 def clampHalf (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
 
@@ -190,12 +183,7 @@ theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : clampHalf s = halfSpacePo
 
 theorem clampHalf_zero : clampHalf 0 = halfZero := clampHalf_of_nonneg le_rfl
 
-theorem isOpen_halfCollarSource' : IsOpen halfCollarSource :=
-  isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
-    continuous_const
 
-theorem isOpen_signedCollarSource' : IsOpen signedCollarSource :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 instance (k : CarrierModel) : Nonempty k.Space := by
   cases k
@@ -367,24 +355,21 @@ theorem sideCollar_inj {σ σ' : S.Side} {p p' : Torus × EuclideanHalfSpace 1}
   exact (S.collar j l).toOpenPartialHomeomorph.injOn ((S.collar_source j l).symm ▸ hp)
     ((S.collar_source j l).symm ▸ hp') hq'
 
-theorem zero_mem_halfCollarSource' (t : Torus) : (t, halfZero) ∈ halfCollarSource := by
-  change (0 : ℝ) < 1
-  norm_num
 
 def sideTorus (σ : S.Side) (t : Torus) : S.Cut := S.sideCollar σ (t, halfZero)
 
 theorem continuous_sideTorus (σ : S.Side) : Continuous (S.sideTorus σ) :=
   (S.sideCollar σ).contMDiffOn.continuousOn.comp_continuous (continuous_id.prodMk continuous_const)
-    fun t => (S.sideCollar_source σ).symm ▸ zero_mem_halfCollarSource' t
+    fun t => (S.sideCollar_source σ).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
 
 theorem injective_sideTorus (σ : S.Side) : Injective (S.sideTorus σ) := fun t t' h =>
-  congrArg Prod.fst (S.sideCollar_inj (zero_mem_halfCollarSource' t)
-    (zero_mem_halfCollarSource' t') h).2
+  congrArg Prod.fst (S.sideCollar_inj (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t') h).2
 
 theorem sideTorus_eq_sideTorus {σ σ' : S.Side} {t t' : Torus}
     (h : S.sideTorus σ t = S.sideTorus σ' t') : σ = σ' ∧ t = t' := by
-  obtain ⟨h1, h2⟩ := S.sideCollar_inj (zero_mem_halfCollarSource' t)
-    (zero_mem_halfCollarSource' t') h
+  obtain ⟨h1, h2⟩ := S.sideCollar_inj (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t') h
   exact ⟨h1, congrArg Prod.fst h2⟩
 
 theorem side_injective : Injective (Function.uncurry S.side) :=
@@ -430,13 +415,13 @@ theorem fold_rightCollar (c : Fin S.seamCount) {p : Torus × EuclideanHalfSpace 
 
 theorem fold_leftPt (c : Fin S.seamCount) (t : Torus) :
     S.fold (S.leftPt c t) = S.seam c (t, 0) := by
-  have h := S.fold_leftCollar c (zero_mem_halfCollarSource' t)
+  have h := S.fold_leftCollar c (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)
   rw [show -(halfZero.val 0) = (0 : ℝ) from neg_zero] at h
   exact h
 
 theorem fold_rightPt (c : Fin S.seamCount) (t : Torus) :
     S.fold (S.rightPt c t) = S.seam c (t, 0) :=
-  S.fold_rightCollar c (zero_mem_halfCollarSource' t)
+  S.fold_rightCollar c (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)
 
 def leftSweep (c : Fin S.seamCount) (p : Torus × ℝ) : S.Cut :=
   S.sideCollar (S.side c true) (p.1, clampHalf (-p.2))
@@ -453,7 +438,7 @@ theorem continuousAt_leftSweep (c : Fin S.seamCount) (t : Torus) :
   refine ContinuousAt.comp_of_eq ?_ hin.continuousAt hpt
   exact (S.sideCollar _).contMDiffOn.continuousOn.continuousAt
     ((S.sideCollar _).open_source.mem_nhds
-      ((S.sideCollar_source _).symm ▸ zero_mem_halfCollarSource' t))
+      ((S.sideCollar_source _).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t))
 
 theorem continuousAt_rightSweep (c : Fin S.seamCount) (t : Torus) :
     ContinuousAt (S.rightSweep c) (t, 0) := by
@@ -466,7 +451,7 @@ theorem continuousAt_rightSweep (c : Fin S.seamCount) (t : Torus) :
   refine ContinuousAt.comp_of_eq ?_ hin.continuousAt hpt
   exact (S.sideCollar _).contMDiffOn.continuousOn.continuousAt
     ((S.sideCollar _).open_source.mem_nhds
-      ((S.sideCollar_source _).symm ▸ zero_mem_halfCollarSource' _))
+      ((S.sideCollar_source _).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _))
 
 theorem leftSweep_zero (c : Fin S.seamCount) (t : Torus) : S.leftSweep c (t, 0) = S.leftPt c t := by
   change S.sideCollar _ (t, clampHalf (-0)) = S.sideCollar _ (t, halfZero)
@@ -569,7 +554,7 @@ theorem eq_leftPt_or_eq_rightPt {x : S.Cut} {c : Fin S.seamCount} {t : Torus}
     (S.continuousAt_rightSweep c t).preimage_mem_nhds
       (hV₂.mem_nhds ((S.rightSweep_zero c t).symm ▸ hRV₂))
   obtain ⟨V, hVsub, hVo, htV⟩ := mem_nhds_iff.mp
-    (inter_mem (inter_mem hn1 hn2) (isOpen_signedCollarSource'.mem_nhds h0))
+    (inter_mem (inter_mem hn1 hn2) (isOpen_signedCollarSource.mem_nhds h0))
   have hVsrc : V ⊆ (S.seam c).source := fun p hp => (S.seam_source c).symm ▸ (hVsub hp).2
   have hO : IsOpen (S.seam c '' V) :=
     (S.seam c).toOpenPartialHomeomorph.isOpen_image_of_subset_source hVo hVsrc
@@ -657,7 +642,7 @@ theorem sideCollar_isInteriorPoint (σ : S.Side) {p : Torus × EuclideanHalfSpac
     k.model.IsInteriorPoint (S.sideCollar σ p) := by
   have hloc := (S.sideCollar σ).isLocalDiffeomorphAt halfCollarModel k.model ∞
     ((S.sideCollar_source σ).symm ▸ hp)
-  exact (hloc.isInteriorPoint_iff (by simp)).mp (halfCollarModel_isInteriorPoint' h0)
+  exact (hloc.isInteriorPoint_iff (by simp)).mp (DifferentialGeometry.Topology.ThreeManifold.Seifert.halfCollarModel_isInteriorPoint h0)
 
 theorem eq_halfZero_of_isBoundaryPoint (σ : S.Side) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) (hb : k.model.IsBoundaryPoint (S.sideCollar σ p)) :
@@ -802,12 +787,12 @@ theorem halfCollarHeight_mem_seam_source (c : Fin S.seamCount) (t : Torus) :
 theorem fold_leftCollar_eventuallyEq (c : Fin S.seamCount) (t : Torus) :
     S.fold ∘ S.sideCollar (S.side c true) =ᶠ[𝓝 (t, halfZero)]
       S.seam c ∘ seamReflection ∘ halfCollarHeight := by
-  filter_upwards [isOpen_halfCollarSource'.mem_nhds (zero_mem_halfCollarSource' t)] with q hq
+  filter_upwards [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
   exact S.fold_leftCollar c hq
 
 theorem fold_rightMatched_eventuallyEq (c : Fin S.seamCount) (t : Torus) :
     S.fold ∘ S.rightMatched c =ᶠ[𝓝 (t, halfZero)] S.seam c ∘ halfCollarHeight := by
-  filter_upwards [isOpen_halfCollarSource'.mem_nhds (zero_mem_halfCollarSource' t)] with q hq
+  filter_upwards [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
   exact S.fold_rightCollar c hq
 
 theorem mfderiv_seam_congr (c : Fin S.seamCount) (y₁ y₂ : Torus × ℝ) (h : y₁ = y₂)
@@ -828,7 +813,7 @@ theorem mfderiv_fold_leftCollar_apply (c : Fin S.seamCount) (t : Torus)
   have hq0 : ((t, halfZero) : Torus × EuclideanHalfSpace 1) ∈
       (S.sideCollar (S.side c true)).source := by
     rw [S.sideCollar_source]
-    exact zero_mem_halfCollarSource' t
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hy0 := S.halfCollarHeight_mem_seam_source c t
   have hfold : MDifferentiableAt k.model W.model S.fold
       (S.sideCollar (S.side c true) (t, halfZero)) :=
@@ -864,7 +849,7 @@ theorem mfderiv_fold_rightMatched_apply (c : Fin S.seamCount) (t : Torus)
     refine ⟨mem_univ _, ?_⟩
     change (S.matching c t, halfZero) ∈ (S.sideCollar (S.side c false)).source
     rw [S.sideCollar_source]
-    exact zero_mem_halfCollarSource' _
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _
   have hy0 := S.halfCollarHeight_mem_seam_source c t
   have hfold : MDifferentiableAt k.model W.model S.fold (S.rightMatched c (t, halfZero)) :=
     S.contMDiff_fold.mdifferentiableAt (by simp)
@@ -888,12 +873,12 @@ theorem reversing (c : Fin S.seamCount) :
   let q0 : Torus × EuclideanHalfSpace 1 := (t, halfZero)
   have hq0l : q0 ∈ (S.sideCollar (S.side c true)).source := by
     rw [S.sideCollar_source]
-    exact zero_mem_halfCollarSource' t
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hq0r : q0 ∈ (S.rightMatched c).source := by
     refine ⟨mem_univ _, ?_⟩
     change (S.matching c t, halfZero) ∈ (S.sideCollar (S.side c false)).source
     rw [S.sideCollar_source]
-    exact zero_mem_halfCollarSource' _
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _
   have hl := (S.sideCollar (S.side c true)).isLocalDiffeomorphAt halfCollarModel k.model ∞ hq0l
   have hr := (S.rightMatched c).isLocalDiffeomorphAt halfCollarModel k.model ∞ hq0r
   let L := (hl.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
@@ -1030,8 +1015,8 @@ theorem exists_externalCollar (i : Fin S.externalCount) :
         Φ.toPartialEquiv.target = (S.fold ∘ S.sideCollar (S.externalSide i)) '' halfCollarSource ∧
           Φ.toFun = S.fold ∘ S.sideCollar (S.externalSide i) :=
   IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    (fun p => S.isLocalDiffeomorphAt_externalMap i p.property) isOpen_halfCollarSource'
-    ⟨_, zero_mem_halfCollarSource' 1⟩ (S.injOn_externalMap i)
+    (fun p => S.isLocalDiffeomorphAt_externalMap i p.property) DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource
+    ⟨_, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource 1⟩ (S.injOn_externalMap i)
 
 def externalCollar (i : Fin S.externalCount) :
     PartialDiffeomorph halfCollarModel W.model (Torus × EuclideanHalfSpace 1) W.Carrier ∞ :=
@@ -1860,10 +1845,10 @@ theorem isLocalDiffeomorphAt_cutMap_external (i : Fin T.externalCount) (t : Toru
       (T.cutExternal.collar i (t, halfZero)) := by
   have h0 : ((t, halfZero) : Torus × EuclideanHalfSpace 1) ∈ (T.cutExternal.collar i).source := by
     rw [T.cutExternal.source_eq]
-    exact zero_mem_halfCollarSource t
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have h0' : ((t, halfZero) : Torus × EuclideanHalfSpace 1) ∈ (T.external.collar i).source := by
     rw [T.external.source_eq]
-    exact zero_mem_halfCollarSource t
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hx : T.cutExternal.collar i (t, halfZero) ∈ (T.cutExternal.collar i).target :=
     (T.cutExternal.collar i).map_source h0
   have hinv := (T.cutExternal.collar i).symm.isLocalDiffeomorphAt T.cutCarrier.model
@@ -1918,7 +1903,7 @@ def cutSystem : EmbeddedCutSystem W T.cutCarrier.kind where
     have hc : IsLocalDiffeomorphAt T.cutCarrier.model W.model ∞ T.cutMap
         (Subtype.val ((T.pieceBoundaryTori (T.sideEquiv (.inr (.inr i))).1).collar
           (T.sideEquiv (.inr (.inr i))).2 (t, halfZero))) := by
-      rw [T.pieceCollar_sideEquiv (.inr (.inr i)) (zero_mem_halfCollarSource t)]
+      rw [T.pieceCollar_sideEquiv (.inr (.inr i)) (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)]
       exact T.isLocalDiffeomorphAt_cutMap_external i t
     exact hv.comp W.model W.Carrier hc
   overlap j j' q q' h := by
@@ -2068,7 +2053,7 @@ theorem isLocalDiffeomorphAt_pieceMap_external (m : Fin E.toTorus.externalCount)
       ((E.piece _).base.collar (E.portSide (.inr (.inr m))).2 (t.1, halfZero), t.2)).val =
       E.toTorus.cutExternal.collar m (t, halfZero) :=
     E.trivialization_collar_side (.inr (.inr m)) (p := (t, halfZero))
-      (zero_mem_halfCollarSource t)
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)
   have hc := E.toTorus.isLocalDiffeomorphAt_cutMap_external m t
   rw [← e] at hc
   exact hθ.comp W.model W.Carrier (hv.comp W.model W.Carrier hc)

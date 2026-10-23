@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphTriangle
 
 set_option autoImplicit false
 
@@ -52,7 +54,7 @@ theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i
   · change ‖conj z‖ < 1
     rwa [Complex.norm_conj]
   · change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ < 1
-    rwa [norm_mul, norm_exp_two, one_mul, Complex.norm_conj]
+    rwa [norm_mul, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul, Complex.norm_conj]
   · change ‖σ.refl 2 z‖ < 1
     rw [refl_two_eq h]
     apply norm_mobInv_lt_one (norm_vertexTwo_lt_one h)
@@ -101,10 +103,6 @@ theorem refl_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : σ.refl i (σ.refl 
     rw [Complex.exp_zero, one_mul, mobInv_mob (normSq_vertexTwo_ne_one h)
       (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)]
 
-omit h in
-theorem wallSide_refl_zero (z : ℂ) : σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z := by
-  change (conj z).im = -z.im
-  rw [Complex.conj_im]
 
 omit h in
 theorem wallSide_refl_one (z : ℂ) : σ.wallSide 1 (σ.refl 1 z) = -σ.wallSide 1 z := by
@@ -115,7 +113,7 @@ theorem wallSide_refl_one (z : ℂ) : σ.wallSide 1 (σ.refl 1 z) = -σ.wallSide
     congr 2
     simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
     ring
-  rw [e, wallSide_one_eq_neg_im, neg_neg]
+  rw [e, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
 
 theorem wallSide_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     σ.wallSide 2 (σ.refl 2 z) = -(normSq (1 - σ.vertexTwo * σ.refl 2 z) /
@@ -129,7 +127,7 @@ theorem wallSide_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
   fin_cases i
   · refine ⟨1, one_pos, ?_⟩
     change σ.wallSide 0 (σ.refl 0 z) = -1 * σ.wallSide 0 z
-    rw [wallSide_refl_zero]
+    rw [CompactShape.wallSide_refl_zero_sph]
     ring
   · refine ⟨1, one_pos, ?_⟩
     change σ.wallSide 1 (σ.refl 1 z) = -1 * σ.wallSide 1 z
@@ -146,7 +144,7 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
     exact Complex.conj_eq_iff_im.2 hw
   · change exp (2 * (σ.θ₃ : ℂ) * I) * conj z = z
     have hw' : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0 := by
-      have := wallSide_one_eq_neg_im (σ := σ) z
+      have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) z
       change σ.wallSide 1 z = 0 at hw
       linarith
     have hc : conj (exp (-((σ.θ₃ : ℂ) * I)) * z) = exp (-((σ.θ₃ : ℂ) * I)) * z :=
@@ -195,7 +193,7 @@ theorem norm_disc_refl_zero_two (z : ℂ) :
 theorem norm_disc_refl_one_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 1 z)‖ = ‖σ.disc 0 z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left, mob_zero_left]
   change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
-  rw [norm_mul, norm_exp_two, one_mul, Complex.norm_conj]
+  rw [norm_mul, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul, Complex.norm_conj]
 
 theorem norm_disc_refl_one_one (z : ℂ) :
     ‖σ.disc σ.vertexOne (σ.refl 1 z)‖ = ‖σ.disc σ.vertexOne z‖ := by
@@ -272,7 +270,7 @@ theorem zero_mem_triangle : (0 : ℂ) ∈ σ.triangle := by
     · exact (wallSide_one_zero (σ := σ)).ge
     · change 0 ≤ σ.wallSide 2 0
       rw [wallSide_two_zero h]
-      exact mul_nonneg (sideTwoThree_pos h).le (sin_pos_of_le (θ₂_pos σ) (θ₂_le σ)).le
+      exact mul_nonneg (sideTwoThree_pos h).le (sin_pos_of_le (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)).le
 
 theorem vertexTwo_mem_triangle : σ.vertexTwo ∈ σ.triangle := by
   refine ⟨?_, ?_⟩
@@ -283,7 +281,7 @@ theorem vertexTwo_mem_triangle : σ.vertexTwo ∈ σ.triangle := by
     · exact (wallSide_zero_vertexTwo (σ := σ)).ge
     · change 0 ≤ σ.wallSide 1 σ.vertexTwo
       rw [wallSide_one_apply, vertexTwo_eq, ofReal_re, ofReal_im, mul_zero, sub_zero]
-      exact mul_nonneg (sin_pos_of_le (θ₃_pos σ) (θ₃_le σ)).le (sideTwoThree_pos h).le
+      exact mul_nonneg (sin_pos_of_le (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)).le (sideTwoThree_pos h).le
     · exact (wallSide_two_vertexTwo h).ge
 
 theorem vertexOne_mem_triangle : σ.vertexOne ∈ σ.triangle := by
@@ -295,7 +293,7 @@ theorem vertexOne_mem_triangle : σ.vertexOne ∈ σ.triangle := by
     · change 0 ≤ σ.vertexOne.im
       rw [vertexOne_eq, exp_ofReal_mul_I_eq]
       simp only [mul_im, add_re, add_im, ofReal_re, ofReal_im, mul_re, I_re, I_im]
-      have := mul_nonneg (sideOneThree_pos h).le (sin_pos_of_le (θ₃_pos σ) (θ₃_le σ)).le
+      have := mul_nonneg (sideOneThree_pos h).le (sin_pos_of_le (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)).le
       linarith
     · exact (wallSide_one_vertexOne (σ := σ)).ge
     · exact (wallSide_two_vertexOne h).ge

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
-import DifferentialGeometry.Geometry.Fibration.ActualSlimRawAlignment
+import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 
 set_option autoImplicit false
 

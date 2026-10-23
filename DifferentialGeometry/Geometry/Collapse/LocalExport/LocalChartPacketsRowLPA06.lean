@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsRowLPA04
+import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsRow
 
 set_option autoImplicit false
 

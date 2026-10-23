@@ -1,6 +1,6 @@
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Background
+import DifferentialGeometry.Topology.Manifold.Background
 
 set_option autoImplicit false
 

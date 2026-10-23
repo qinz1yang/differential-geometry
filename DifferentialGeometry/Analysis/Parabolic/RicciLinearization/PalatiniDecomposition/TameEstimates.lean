@@ -248,8 +248,8 @@ private lemma palatini_iterated_jet_combination_le (g₀ : SmoothRiemannianMetri
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (c + (2 : ℝ) • (q + ((d + (1 / 2 : ℝ) • t) - f)))‖ ^ 2 ≤
       (2 * C + 8 * (2 * Q + 2 * (2 * (2 * D + 2 * S) + 2 * F))) * W := by
-  rw [iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_add,
-    iteratedCovGrad_sub, iteratedCovGrad_add, iteratedCovGrad_smul_real]
+  rw [iteratedCovGrad_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, iteratedCovGrad_add,
+    iteratedCovGrad_sub, iteratedCovGrad_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
   exact palatini_jet_combination_le g₀ _ _ _ _ _ hq hd ht hf hc
 
 private lemma palatini_operator_identity_of_half_sub (g₀ : SmoothRiemannianMetric I M)
@@ -402,7 +402,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
         smoothCcTensorBilinForm (I := I) g₀ (s • T) x v w =
           smoothCcTensorBilinForm (I := I) g₀ (s • T) x w v := by
       intro x v w
-      rw [ccTensorBilin_smul_local, ccTensorBilin_smul_local, hTsymm x v w]
+      rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensorBilin_smul, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensorBilin_smul, hTsymm x v w]
     have hsymmT : ccTensor02Symm (I := I) (M := M) g₀ T = T :=
       ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm
     beta_reduce
@@ -430,7 +430,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
         (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T) htie hPsymm T
     rw [operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_add_left,
       coeffOpApply_slotSwapField_eq_apply_of_symm (I := I) (M := M) g₀ _ T hTsymm,
-      iteratedCovGrad_smul_real] at hprim
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real] at hprim
     rw [operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_add_left]
     exact hprim
   · intro s hs x
@@ -656,8 +656,8 @@ theorem exists_riemannPalatiniDecompositionC2Family_l2JetWindow
   obtain ⟨hs0, hs1⟩ := hs
   rw [riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel (I := I) (M := M) g₀ T hδ hδZ
     qA qB hq s]
-  rw [curvatureActionKernelCoeffField, iteratedCovGrad_smul_real,
-    iteratedCovGrad_smul_real, iteratedCovGrad_smul_real,
+  rw [curvatureActionKernelCoeffField, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
     iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add]
   set G0 := iteratedCovGrad (I := I) g₀ 4 2 i
     (curvatureActionMonomialCoeffField (I := I) (M := M) g₀
@@ -944,10 +944,10 @@ theorem exists_deTurckLieCovariantDerivativeDecompositionC2Family_cap_l2JetWindo
       sq_nonneg (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ) ^ 2))]
   · intro i s hs
     rw [deTurckLieCovariantDerivativeDecompositionC2Family_eq_ccTensor02Symm_weight (I := I) (M := M) g₀ T hδ hδZ q ε s,
-      iteratedCovGrad_smul_real]
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
     simp only [Fin.sum_univ_three]
-    rw [iteratedCovGrad_add, iteratedCovGrad_add, iteratedCovGrad_smul_real,
-      iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+    rw [iteratedCovGrad_add, iteratedCovGrad_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
     have hG0 := hK0 T hδ_le hδ hδZ hball i s hs
     have hG1 := hK1 T hδ_le hδ hδZ hball i s hs
     have hG2 := hK2 T hδ_le hδ hδZ hball i s hs
@@ -1186,7 +1186,7 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_l2JetWindow
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T 0 s)‖ ≤ R := by
     intro j hj
-    rw [hcP, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs]
+    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs]
     calc |s| * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤
         1 * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
           mul_le_mul_of_nonneg_right habs (norm_nonneg _)
@@ -1197,7 +1197,7 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_l2JetWindow
   refine mul_le_mul_of_nonneg_left ?_ (hK_nn i)
   refine add_le_add le_rfl ?_
   refine Finset.sum_le_sum (fun j _ => ?_)
-  rw [hcP, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+  rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
   have h1 : |s| ^ 2 ≤ 1 := by nlinarith only [abs_nonneg s, habs]
   nlinarith only [sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖, h1,
     norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j T)]

@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.BridgeTrace_S138
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CentreTrace_S138
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HAbs_S105
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroWholeBallShi_O13
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CentreTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 
 set_option autoImplicit false
 

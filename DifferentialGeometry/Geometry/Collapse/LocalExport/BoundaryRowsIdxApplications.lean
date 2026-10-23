@@ -1,5 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniformWitnessesIdx
+import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
 
 set_option autoImplicit false
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.ReferenceChange
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
 import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation

@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeQ2
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Fibration.ActualEdgeGraphModelApplications
-import DifferentialGeometry.Geometry.Fibration.ActualModelMarkerPlanes
+import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
+import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 
 set_option autoImplicit false
 

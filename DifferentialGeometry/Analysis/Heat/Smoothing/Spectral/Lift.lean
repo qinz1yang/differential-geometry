@@ -26,20 +26,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-theorem heatSemigroup_in_laplacianDomainPow
-    (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 < t)
-    (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (k : ℕ) :
-    ∃ u_h : H1Compl (I := I) (M := M) g,
-      u_h ∈ laplacianDomainPow (I := I) (M := M) g k ∧
-        H1ComplToLp (I := I) (M := M) g u_h =
-          heatSemigroup (I := I) (M := M) g t u_0 :=
-  heatSemigroup_mem_laplacianDomainPow_all (I := I) (M := M) g ht u_0 k
 
 noncomputable def heatSemigroupSpectralLift
     (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 < t)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (k : ℕ) :
     H1Compl (I := I) (M := M) g :=
-  (heatSemigroup_in_laplacianDomainPow
+  (heatSemigroup_mem_laplacianDomainPow_all
     (I := I) (M := M) g ht u_0 k).choose
 
 theorem heatSemigroupSpectralLift_mem
@@ -47,7 +39,7 @@ theorem heatSemigroupSpectralLift_mem
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (k : ℕ) :
     heatSemigroupSpectralLift (I := I) (M := M) g ht u_0 k ∈
       laplacianDomainPow (I := I) (M := M) g k :=
-  (heatSemigroup_in_laplacianDomainPow
+  (heatSemigroup_mem_laplacianDomainPow_all
     (I := I) (M := M) g ht u_0 k).choose_spec.1
 
 theorem H1ComplToLp_heatSemigroupSpectralLift
@@ -56,7 +48,7 @@ theorem H1ComplToLp_heatSemigroupSpectralLift
     H1ComplToLp (I := I) (M := M) g
         (heatSemigroupSpectralLift (I := I) (M := M) g ht u_0 k) =
       heatSemigroup (I := I) (M := M) g t u_0 :=
-  (heatSemigroup_in_laplacianDomainPow
+  (heatSemigroup_mem_laplacianDomainPow_all
     (I := I) (M := M) g ht u_0 k).choose_spec.2
 
 noncomputable def heatSemigroupExplicitLift

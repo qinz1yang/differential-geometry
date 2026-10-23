@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualGlobalBlockMap
+import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SphereDiskNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskNeighborhood
 
 open Set Topology
 

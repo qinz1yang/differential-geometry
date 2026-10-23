@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMor
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 import DifferentialGeometry.Topology.VectorField.Pushforward
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
 
 set_option autoImplicit false
 
@@ -78,61 +79,6 @@ theorem LiftedBicollar.f_projection_flow {F : CircleFibration C U} (D : BaseMors
     hf θ _ h1.1 h1.2]
   ring
 
-theorem CircleFibration.surjective_mfderiv_projection' (F : CircleFibration C U) (x : U) :
-    Function.Surjective (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x) := by
-  let N := F.neighborhood (F.projection x)
-  let W := TopologicalSpace.Opens.comap F.projection N
-  let x' : W := ⟨x, F.mem_neighborhood _⟩
-  let τ := F.trivialization (F.projection x)
-  have hτd : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ x' :=
-    τ.contMDiff.mdifferentiableAt (by simp)
-  have hp : (fun y : W => F.projection y.val) = fun y : W => ((τ y).1 : F.base.Carrier) := by
-    funext y
-    exact (F.projection_trivialization _ y).symm
-  have hc1 : mfderiv C.model (SurfaceModel.model F.base.kind) (fun y : W => F.projection y.val) x' =
-      (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x).comp
-        (mfderiv C.model C.model (Subtype.val : W → U) x') := by
-    have h1 : MDifferentiableAt C.model (SurfaceModel.model F.base.kind) F.projection x :=
-      F.smooth.mdifferentiableAt (by simp)
-    have h2 : MDifferentiableAt C.model C.model (Subtype.val : W → U) x' :=
-      (contMDiff_subtype_val (I := C.model) (n := ∞)).mdifferentiableAt (by simp)
-    exact mfderiv_comp x' h1 h2
-  have hc2 : mfderiv C.model (SurfaceModel.model F.base.kind)
-      (fun y : W => ((τ y).1 : F.base.Carrier)) x' =
-      mfderiv C.model (SurfaceModel.model F.base.kind) (fun y : W => (τ y).1) x' :=
-    DifferentialGeometry.mfderiv_subtypeVal_comp (fun y : W => (τ y).1) x'
-  have hc3 : mfderiv C.model (SurfaceModel.model F.base.kind) (fun y : W => (τ y).1) x' =
-      (mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1)) (SurfaceModel.model F.base.kind)
-        Prod.fst (τ x')).comp
-        (mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ x') :=
-    mfderiv_comp x' mdifferentiableAt_fst hτd
-  have hval : mfderiv C.model C.model (Subtype.val : W → U) x' = ContinuousLinearMap.id ℝ _ :=
-    mfderiv_subtype_val (I := C.model) W x'
-  intro v
-  have hτs : Function.Surjective
-      (mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ x') :=
-    (τ.mfderivToContinuousLinearEquiv (by simp) x').surjective
-  obtain ⟨w, hw⟩ := hτs (v, 0)
-  refine ⟨w, ?_⟩
-  have hpm : mfderiv C.model (SurfaceModel.model F.base.kind)
-      (fun y : W => F.projection y.val) x' =
-      mfderiv C.model (SurfaceModel.model F.base.kind)
-        (fun y : W => ((τ y).1 : F.base.Carrier)) x' := by
-    rw [hp]
-  have h := congrArg (fun L => L w) (hc1.symm.trans (hpm.trans (hc2.trans hc3)))
-  have h2 : (mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (SurfaceModel.model F.base.kind) Prod.fst (τ x')).comp
-      (mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ x') w = v := by
-    change mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (SurfaceModel.model F.base.kind) Prod.fst (τ x')
-      (mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ x' w) = v
-    rw [hw, mfderiv_fst]
-    rfl
-  have h3 : mfderiv C.model C.model (Subtype.val : W → U) x' w = w := by
-    rw [hval]
-    rfl
-  exact (congrArg (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x)
-    h3.symm).trans (h.trans h2)
 
 theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : CircleFibration C U)
     (D : BaseMorseData F.base) {x : U} (hx : D.f (F.projection x) ≤ D.level 0) :
@@ -144,7 +90,7 @@ theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : CircleFibration C U)
     mfderiv_comp x (D.smooth.mdifferentiableAt (by simp)) (F.smooth.mdifferentiableAt (by simp))
   apply D.mfderiv_ne_zero_of_le hx
   ext v
-  obtain ⟨w, rfl⟩ := CircleFibration.surjective_mfderiv_projection' F x v
+  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.CircleFibration.surjective_mfderiv_projection F x v
   have h1 := congrArg (fun L => L w) (hc.symm.trans h)
   simpa using h1
 
@@ -387,7 +333,7 @@ theorem mfderiv_portHeight_ne_zero_of {x : U}
     mfderiv_comp x (D.smooth.mdifferentiableAt (by simp)) (F.smooth.mdifferentiableAt (by simp))
   apply hx
   ext v
-  obtain ⟨w, rfl⟩ := CircleFibration.surjective_mfderiv_projection' F x v
+  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.CircleFibration.surjective_mfderiv_projection F x v
   exact congrArg (fun L => L w) (hc.symm.trans h)
 
 theorem mfderiv_portHeight_ne_zero {x : U} (hx : portHeight F D x < D.level 0 + 2 * D.κ) :

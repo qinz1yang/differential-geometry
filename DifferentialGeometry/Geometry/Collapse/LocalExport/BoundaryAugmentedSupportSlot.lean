@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFR
-import DifferentialGeometry.Geometry.Fibration.ActualWholeSupportCount
+import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
 
 set_option autoImplicit false
 

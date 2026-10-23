@@ -123,7 +123,7 @@ theorem exists_smooth_long_reference_parameters {b ρ ε R : ℝ}
     change gradFun g (fun y => D j o - D j y) x = _
     rw [DifferentialGeometry.Geometry.Connection.gradFun_sub g
       mdifferentiableAt_const (hdiffD j x hx),
-      DifferentialGeometry.Geometry.Connection.gradFun_const, zero_sub]
+      DifferentialGeometry.Geometry.Operator.gradFun_const, zero_sub]
   have hfgrad (j : Fin 2) (x : M) (hx : x ∈ Metric.ball o b)
       (v : TangentSpace I x) (hv : v ∈ minimizingDirectionsTo g hEnorm {A j} x) :
       ‖gradFun g (f j) x - v‖ < ε := by

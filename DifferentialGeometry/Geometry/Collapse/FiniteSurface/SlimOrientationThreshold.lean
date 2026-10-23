@@ -1,6 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorProducer
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorph
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
 
 set_option autoImplicit false
 
