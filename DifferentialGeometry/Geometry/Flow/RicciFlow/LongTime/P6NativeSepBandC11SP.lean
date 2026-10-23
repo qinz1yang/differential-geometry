@@ -19,6 +19,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
 import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal_P6L
 
 set_option autoImplicit false
 

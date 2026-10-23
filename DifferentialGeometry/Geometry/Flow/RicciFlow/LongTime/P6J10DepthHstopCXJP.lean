@@ -437,7 +437,7 @@ theorem hgoodV_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         Cg * R ≤ metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v) z →
         KH.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hQb : max Cg 1 ≤ Qb)
-    (haS : aSeed ≤ a) (haσ : a ≤ σ) 
+    (haS : aSeed ≤ a) (haσ : a ≤ σ)
     (hUSCtop : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),

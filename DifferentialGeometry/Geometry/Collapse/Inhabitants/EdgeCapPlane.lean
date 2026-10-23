@@ -72,6 +72,7 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.Morse.Strip.Defs
 import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 
 set_option autoImplicit false
 noncomputable section

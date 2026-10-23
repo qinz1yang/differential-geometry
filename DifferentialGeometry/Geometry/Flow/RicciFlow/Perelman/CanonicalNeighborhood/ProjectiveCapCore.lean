@@ -45,6 +45,7 @@ import DifferentialGeometry.Topology.ProjectiveSpace.AffineThreeBall
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 
 section
 noncomputable section

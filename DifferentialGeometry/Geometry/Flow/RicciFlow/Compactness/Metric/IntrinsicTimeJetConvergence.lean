@@ -24,6 +24,7 @@ import DifferentialGeometry.Topology.LocallyUniformConvergence
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Manifold.Paths
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureJets
 
 set_option autoImplicit false
 noncomputable section

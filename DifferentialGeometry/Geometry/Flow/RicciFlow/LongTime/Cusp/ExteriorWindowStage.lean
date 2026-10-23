@@ -21,6 +21,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ExteriorWindowDom
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.GluingInjectionTheorem
 
 set_option autoImplicit false
 noncomputable section

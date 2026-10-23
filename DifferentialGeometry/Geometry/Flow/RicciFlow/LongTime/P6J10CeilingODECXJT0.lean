@@ -44,6 +44,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
 
 set_option autoImplicit false
 

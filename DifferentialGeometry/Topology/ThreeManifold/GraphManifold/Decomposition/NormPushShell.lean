@@ -29,6 +29,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Relativ
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycleApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCyclePartitionApplications
 
 set_option autoImplicit false
 

@@ -21,6 +21,7 @@ import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 
 noncomputable section
 

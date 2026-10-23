@@ -46,6 +46,7 @@ import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
 import DifferentialGeometry.Tensor.Alternating.Wedge
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 
 noncomputable section
 

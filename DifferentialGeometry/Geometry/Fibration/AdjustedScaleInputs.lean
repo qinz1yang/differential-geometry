@@ -77,6 +77,8 @@ import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
 import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
 
 set_option autoImplicit false
 

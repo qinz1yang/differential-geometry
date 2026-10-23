@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart_O43
 import DifferentialGeometry.Analysis.Calculus.HadamardJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaModel
 import DifferentialGeometry.Geometry.Exponential.TransferField
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
 
 set_option autoImplicit false
 

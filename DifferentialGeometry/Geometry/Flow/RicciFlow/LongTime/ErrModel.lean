@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart_O43
 import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
 import DifferentialGeometry.Geometry.Exponential.ChartJetBound
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
 
 set_option autoImplicit false
 

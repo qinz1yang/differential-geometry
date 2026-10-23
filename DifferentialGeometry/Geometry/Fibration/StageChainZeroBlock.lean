@@ -409,7 +409,7 @@ theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   have hδ : 0 < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := by
     have : 0 < c 2 := by linarith only [hc0, hc1, hc2]
     positivity
-  obtain ⟨k4, k5, k6⟩ := C.stage_error_lt           
+  obtain ⟨k4, k5, k6⟩ := C.stage_error_lt
   have hbound : ∀ (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (cf : ℝ),
       cf ≤ c 2 →
       (∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ < cf * ρ q) →

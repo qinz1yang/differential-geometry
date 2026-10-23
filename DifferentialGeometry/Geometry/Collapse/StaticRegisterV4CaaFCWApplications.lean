@@ -1,0 +1,58 @@
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4CaaFCW
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FC39P0
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+theorem pbr03_closed_geometric_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+    (hA : ∀ x, 0 < x → 0 < A x)
+    (hrows : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
+      (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) (V : CompactCarrier.{u})
+      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
+      (∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource_RGC K R M δ εr Λz, S.chain.x₀ = x₀) →
+        Nonempty (FC39RowsV2 V (BoundaryTori.empty V))) :
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+      ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+        (g : SmoothRiemannianMetric W.model W.Carrier),
+        closedCollapseHypotheses W g K A w₀ →
+          Nonempty (RawGraphPresentation W) ∨
+            ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
+              G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
+  obtain ⟨w₀, hw₀, hwu, hDI⟩ := pbr03_threshold_FCW K hK A hA hrows
+  exact exists_closed_graph_threshold_disj_of_finite_scales_disj
+    ⟨w₀, hw₀, hwu, fun W _ g hfin hcol => finite_scales_disj_of_raw_or_aux_nonneg hDI W g hfin hcol⟩
+
+theorem caa02_static_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
+    (hrows : ∀ (T : ClosedThresholdsV4 (earlyDataSharedV4 K))
+      (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) (V : CompactCarrier.{u})
+      (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
+      (∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource_RGC K R M δ εr Λz, S.chain.x₀ = x₀) →
+        Nonempty (FC39RowsV2 V (BoundaryTori.empty V)))
+    (hbseq : ∃ δStar : ℝ, 0 < δStar ∧
+      ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
+        (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
+        (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1))),
+        (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δStar (n + 1)) ∧
+          curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δStar (n + 1))) →
+        ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ E : BoundaryTori (W n) (B n).count,
+          (∃ Dc : DecompositionCertificate (W n) E, Dc.RimProduct) ∧
+          ∀ i, Set.range (E.torusMap i) = (B n).component i) :
+    ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+      ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+        (g : SmoothRiemannianMetric W.model W.Carrier),
+        staticCollapseHypotheses W g K A w₀ →
+          Nonempty (RawGraphPresentation W) ∨
+            (W.model.boundary W.Carrier = ∅ ∧
+              ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
+                G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
+  (caa02_row_FCW K hK A hA hrows hbseq).2.2
+
+end DifferentialGeometry.Geometry.Collapse

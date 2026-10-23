@@ -63,6 +63,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Filling
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
+import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDataReordered
+import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPacketsReordered
 
 set_option autoImplicit false
 

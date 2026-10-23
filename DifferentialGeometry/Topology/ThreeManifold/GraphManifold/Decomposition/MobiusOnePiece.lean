@@ -426,7 +426,7 @@ theorem mobiusSphereParam_derivative_injective (p : ℂ × Circle) :
       (fun q : ℂ × Circle => mobiusSphereParam q.1 q.2) p v) at h
   change w = mfderiv (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) mobiusSphereInverse
     (mobiusSphereParam p.1 p.2) (mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
-      (fun q : ℂ × Circle => mobiusSphereParam q.1 q.2) p w) at h' 
+      (fun q : ℂ × Circle => mobiusSphereParam q.1 q.2) p w) at h'
   simpa only [ContinuousLinearMap.id_apply] using h.trans ((congrArg _ hvw).trans h'.symm)
 
 theorem isLocalDiffeomorph_mobiusSphereParam :

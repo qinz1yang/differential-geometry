@@ -31,6 +31,8 @@ import DifferentialGeometry.Topology.VectorBundle.LineOrientedSurfaceRows
 import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycleApplications
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModelApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
 
 set_option autoImplicit false
 

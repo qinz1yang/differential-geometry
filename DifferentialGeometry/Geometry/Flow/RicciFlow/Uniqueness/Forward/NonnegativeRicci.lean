@@ -38,6 +38,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricS
 import DifferentialGeometry.Topology.LocallyLipschitzOperations
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 
 noncomputable section
 

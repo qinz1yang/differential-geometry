@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.CompBridge_S60
 
 set_option autoImplicit false
 

@@ -28,6 +28,9 @@ import DifferentialGeometry.Topology.VectorBundle.FrameTrivializationApplication
 import DifferentialGeometry.Topology.VectorBundle.LineOrientedSurfaceRows
 import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorAnalytic
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModelApplications
+import DifferentialGeometry.Geometry.Fibration.ActualStageFirstTestPP
 
 set_option autoImplicit false
 

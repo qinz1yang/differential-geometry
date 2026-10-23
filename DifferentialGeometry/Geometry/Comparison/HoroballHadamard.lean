@@ -30,7 +30,7 @@ theorem geodesic_loop_const_of_nullhomotopic_CPF3 [ConnectedSpace M]
       g.inner x (riemannOp (LeviCivita (I := I) g) x v Y Y) v ≤ 0)
     {a : ℝ} (ha : 0 < a) {c : ℝ → M}
     (hgeo : Geodesic.IsGeodesicOn (I := I) g c (Ioo (-a) a))
-    (hcont : ContinuousOn c (Icc (-a) a)) 
+    (hcont : ContinuousOn c (Icc (-a) a))
     (P : C(unitInterval, M)) (hP : ∀ s : unitInterval, P s = c (-a + 2 * a * s))
     (hnull : P.HomotopicRel (ContinuousMap.const unitInterval (c (-a))) {0, 1}) :
     ∀ τ ∈ Icc (-a) a, c τ = c 0 := by

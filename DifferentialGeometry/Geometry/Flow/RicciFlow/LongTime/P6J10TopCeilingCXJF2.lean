@@ -184,7 +184,7 @@ theorem hstop_top_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         Cg * R ≤ metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v) z →
         KH.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hQb : max (max Cball Cg) 1 ≤ Qb) (hstep : 2 * Ctime' * Qb * T ≤ 1)
-    (haS : aSeed ≤ a) (haσ : a ≤ σ) 
+    (haS : aSeed ≤ a) (haσ : a ≤ σ)
     (hUSCtop : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),
@@ -320,7 +320,7 @@ theorem scalar_le_two_mul_top_ceiling_CXJF2 {eps C1' C2' : ℝ} {Ctime' : ℝ≥
         Cg * R ≤ metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v) z →
         KH.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (hQb : max (max Cball Cg) 1 ≤ Qb) (hstep : 2 * Ctime' * Qb * T ≤ 1)
-    (haS : aSeed ≤ a) (haσ : a ≤ σ) 
+    (haS : aSeed ≤ a) (haσ : a ≤ σ)
     (hUSCtop : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),
@@ -413,7 +413,7 @@ theorem exists_top_ceiling_CXJF2 :
         Cg * R ≤ metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage v) v) z →
         KH.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
     (_ : max (max Cball Cg) 1 ≤ Qb) (_ : 2 * Ctime' * Qb * T ≤ 1) (_ : aSeed ≤ a)
-    (haσ : a ≤ σ) 
+    (haσ : a ≤ σ)
     (_ : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),

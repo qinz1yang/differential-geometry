@@ -514,7 +514,7 @@ theorem contMDiff_of_cutMap_seams (T : TorusPresentation W) (f : W.Carrier → W
       (fun y => f (T.interiorDiffeomorph (T.interiorDiffeomorph.symm y)).val) _ at hs
     rw [he] at hs
     have hs' := contMDiffAt_subtype_iff.mp hs
-    simpa [xi, T.interior_map, TorusPresentation.cutMap] using hs' 
+    simpa [xi, T.interior_map, TorusPresentation.cutMap] using hs'
   · have hb : x ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier :=
       (ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint x).mpr hx
     rw [T.cut_boundary_exhausted] at hb
@@ -2050,7 +2050,7 @@ theorem contMDiff_of_cutMap_seams_half (T : TorusPresentation W) (f : W.Carrier 
       (fun y => f (T.interiorDiffeomorph (T.interiorDiffeomorph.symm y)).val) _ at hs
     rw [he] at hs
     have hs' := contMDiffAt_subtype_iff.mp hs
-    simpa [xi, T.interior_map, TorusPresentation.cutMap] using hs' 
+    simpa [xi, T.interior_map, TorusPresentation.cutMap] using hs'
   · have hb : x ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier :=
       (ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint x).mpr hx
     rw [T.cut_boundary_exhausted] at hb

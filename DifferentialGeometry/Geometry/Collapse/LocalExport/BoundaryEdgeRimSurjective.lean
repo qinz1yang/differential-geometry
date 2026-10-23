@@ -533,7 +533,7 @@ theorem rim_surjective_BAUGD (hc : c 2 < 1 / 100000)
     (mfderiv (𝓡 3) W.model Subtype.val q u)
   have e2 := mvfderiv_comp_val_BCG7 W C.toChain.heightRatio q hTd u
   beta_reduce at hu ⊢
-  rw [e1'] 
+  rw [e1']
   rw [← e1, ← e2]
   exact hu
 
