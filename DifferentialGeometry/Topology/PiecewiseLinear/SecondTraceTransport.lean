@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModif
 import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
+import DifferentialGeometry.Topology.PiecewiseLinear.EmbeddedBallTransport
 
 open Set Topology
 
@@ -20,30 +21,7 @@ theorem IsPLHomeomorphInto.invFunOn_second_trace_family
         (Function.invFunOn u P '' Γ j)) ∧
       (P ∩ u ⁻¹' B) ∩ (Function.invFunOn u P '' A) =
         ⋃ i, Function.invFunOn u P '' Γ i := by
-  let τ := Function.invFunOn u P
-  have hright : RightInvOn τ u (u '' P) := hu.injOn.bijOn_image.invOn_invFunOn.2
-  have hτmap : MapsTo τ (u '' P) P := hu.injOn.bijOn_image.surjOn.mapsTo_invFunOn
-  have hΓP (i : ι) : Γ i ⊆ u '' P :=
-    (subset_iUnion Γ i).trans (hfull.symm.subset.trans (inter_subset_left.trans hAP))
-  refine ⟨fun i => hu.isPLSphere_invFunOn_image (hΓ i) (hΓP i), ?_, ?_⟩
-  · intro i j hij
-    refine disjoint_left.mpr ?_
-    rintro z ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
-    have heq : y = x := (hright (hΓP j hy)).symm.trans
-      ((congrArg u hyx).trans (hright (hΓP i hx)))
-    exact disjoint_left.mp (hdis hij) hx (heq ▸ hy)
-  · change (P ∩ u ⁻¹' B) ∩ (τ '' A) = ⋃ i, τ '' Γ i
-    rw [← image_iUnion, ← hfull]
-    ext x
-    constructor
-    · rintro ⟨⟨hxP, hxB⟩, a, ha, hax⟩
-      have hxa : u x = a := hax ▸ hright (hAP ha)
-      exact ⟨a, ⟨ha, hxa ▸ hxB⟩, hax⟩
-    · rintro ⟨a, ⟨ha, hb⟩, rfl⟩
-      refine ⟨⟨hτmap (hAP ha), ?_⟩, a, ha, rfl⟩
-      change u (τ a) ∈ B
-      rw [hright (hAP ha)]
-      exact hb
+  exact invFunOn_image_polyhedralSpheres hu hAP hΓ hdis hfull
 
 theorem IsPLHomeomorphInto.exists_second_trace_motion_of_model_motion
     {M ι : Type*} [TopologicalSpace M] [T2Space M]

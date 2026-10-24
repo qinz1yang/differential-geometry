@@ -9,7 +9,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open scoped _root_.Manifold ContDiff

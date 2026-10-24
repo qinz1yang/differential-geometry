@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+import DifferentialGeometry.Geometry.Connection.TensorNabla.SlotExtension
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -25,124 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem core_curry_reading (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : Integral.L2.SmoothCcTensor g₀ r s) (x : M) (v : E)
-    (D : Tensor0SBundle.Tensor0SSpace (r + 1) I x) (v0 : E) :
-    (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        ((show Tensor0SBundle.Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace (s + 1) I
-          x from
-          Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ (r + 1) (s + 1)
-            (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I)
-              (M := M) g₀ r s Φ) x v) D))
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) =
-      (show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x from
-        Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ r s Φ x v)
-        ((Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) D
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0)) := by
-  classical
-  obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at (I := I)
-    (F := Tensor0SModel (r + 1) ℝ E) (V := fun y : M => Tensor0SSpace (r + 1) I y)
-    (n := (⊤ : ℕ∞)) x D
-  obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I)
-    (F := E) (V := fun y : M => TangentSpace I y) (n := (⊤ : ℕ∞)) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0)
-  have hwcurry_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
-        (E := fun z : M => Tensor0SSpace r I z) y
-        ((Tensor0SNabla.curriedSection (I := I) (M := M) (fun z : M => w z) y) (Y y))) := by
-    have hcurried : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel r ℝ E)) ∞
-        (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel r ℝ E)
-          (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace r I z) y
-          (Tensor0SNabla.curriedSection (I := I) (M := M) (fun z : M => w z) y)) :=
-      fun y => TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section (I := I) (M := M)
-        (fun z : M => w z) y (w.contMDiff y)
-    exact ContMDiff.clm_bundle_apply (b := id) hcurried Y.contMDiff
-  let wcurry : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun y : M => Tensor0SSpace r I y)⟯ :=
-    ⟨fun y : M => (Tensor0SNabla.curriedSection (I := I) (M := M) (fun z : M => w z) y) (Y y),
-      hwcurry_smooth⟩
-  set SEΦ := DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g₀ r s Φ with hSEΦ
-  have hU_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
-        (E := fun z : M => Tensor0SSpace (s + 1) I z) y
-        ((show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from SEΦ.toSection y)
-          (w y))) :=
-    ContMDiff.clm_bundle_apply (b := id) SEΦ.toSection.contMDiff w.contMDiff
-  have hU_at : TensorSectionMDiffAt (I := I) (s + 1)
-      (fun y : M => (show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-        SEΦ.toSection y) (w y)) x :=
-    (hU_smooth x).mdifferentiableAt (by norm_num)
-  have hw_at : TensorSectionMDiffAt (I := I) (r + 1) (fun y : M => w y) x :=
-    (w.contMDiff x).mdifferentiableAt (by norm_num)
-  have hCL_U :=
-    DifferentialGeometry.Geometry.Connection.tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I)
-    (M := M) g₀ s
-    (fun y : M => (show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from SEΦ.toSection
-      y) (w y))
-    (x := x) hU_at Y ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
-  have hCL_w :=
-    DifferentialGeometry.Geometry.Connection.tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I)
-    (M := M) g₀ r
-    (fun y : M => w y) (x := x) hw_at Y
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
-  have hHL_Φ := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) r s
-    (LeviCivita (I := I) g₀)
-    Φ.toSection wcurry x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
-  have hHL_SE := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (r + 1) (s + 1)
-    (LeviCivita (I := I) g₀)
-    SEΦ.toSection w x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
-  have hfun : (fun y : M =>
-        (Tensor0SNabla.curriedSection I M
-            (fun y : M => (show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-              SEΦ.toSection y) (w y)) y) (Y y)) =
-      (fun y : M => (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from Φ.toSection y)
-        (wcurry y)) := by
-    funext y
-    change (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-        ((show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from SEΦ.toSection y)
-          (w y))) (Y y) =
-      (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from Φ.toSection y)
-        ((Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r y (w y)) (Y y))
-    rw [hSEΦ, DifferentialGeometry.Analysis.Spectral.slotExtend_toSection,
-      DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.comp_apply]
-  rw [← hw, ← hY,
-    Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def (I := I) (M := M) g₀ (r + 1) (s + 1) SEΦ
-      x v,
-    Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def (I := I) (M := M) g₀ r s Φ x v]
-  rw [show ((Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) (w x)) (Y x) = wcurry x
-    from rfl]
-  rw [hHL_Φ]
-  rw [hHL_SE, map_sub, sub_apply]
-  rw [eq_sub_of_add_eq hCL_U.symm]
-  rw [hfun]
-  rw [hSEΦ, DifferentialGeometry.Analysis.Spectral.slotExtend_toSection,
-    DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-    ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.comp_apply]
-  have hcurU_op : (Tensor0SNabla.curriedSection I M
-        (fun y : M => (show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-          SEΦ.toSection y) (w y)) x) =
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x).comp
-        (Tensor0SNabla.curriedSection I M (fun y : M => w y) x) := by
-    apply ContinuousLinearMap.ext
-    intro t
-    change (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from SEΦ.toSection x)
-          (w x))) t =
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
-        ((Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x (w x)) t)
-    rw [hSEΦ, DifferentialGeometry.Analysis.Spectral.slotExtend_toSection,
-      DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply,
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.comp_apply]
-  rw [show (⇑wcurry) = (fun y : M => (Tensor0SNabla.curriedSection I M (fun z : M => w z) y) (Y y))
-    from rfl,
-    hCL_w, ContinuousLinearMap.map_add]
-  rw [hcurU_op, ContinuousLinearMap.comp_apply]
-  rw [sub_sub]
-  congr 1
-  exact add_comm _ _
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem tensorCovDerivAt_slotExtend_eq (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : Integral.L2.SmoothCcTensor g₀ r s) (x : M) (v : E) :
     Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ (r + 1) (s + 1)
@@ -153,24 +36,24 @@ theorem tensorCovDerivAt_slotExtend_eq (g₀ : SmoothRiemannianMetric I M) (r s 
           (show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x from
             Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ r s Φ x
               v)) := by
-  apply ContinuousLinearMap.ext
-  intro D
-  apply Tensor0SBundle.Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  rw [show m = Fin.cons (m 0) (Matrix.vecTail m) from (Fin.cons_self_tail m).symm]
-  rw [DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply_eval (I := I) (M := M) r s x
-    (show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x from
-      Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ r s Φ x v)
-    D (m 0) (Matrix.vecTail m)]
-  rw [← TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-    (T := (show Tensor0SBundle.Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace (s + 1)
-      I x from
-      Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ (r + 1) (s + 1)
-        (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g₀ r s Φ) x v) D)
-          (v0 := m 0)
-          (vs := Matrix.vecTail m)]
-  congr 1
-  exact core_curry_reading (I := I) (M := M) g₀ r s Φ x v D (m 0)
+  rw [Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def (I := I) (M := M) g₀ (r + 1) (s + 1)
+    (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g₀ r s Φ)]
+  rw [Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def (I := I) (M := M) g₀ r s Φ]
+  change DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative I M (r + 1) (s + 1)
+      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₀)
+      (fun y => DifferentialGeometry.Geometry.Connection.tensorRSSlotExtend r s y (Φ.toSection y))
+      x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) =
+    DifferentialGeometry.Geometry.Connection.tensorRSSlotExtend r s x
+      (DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₀)
+        (fun y => Φ.toSection y) x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v))
+  exact DifferentialGeometry.Geometry.Connection.covariantDerivative_slotExtend
+    (I := I) (M := M) (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g₀)
+    r s (fun y => Φ.toSection y) (x := x)
+    (v := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
+    ((Φ.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt)
+    ((DifferentialGeometry.Analysis.Spectral.slotExtendFib_contMDiff (I := I) (M := M)
+      g₀ r s Φ).mdifferentiableAt (by norm_num))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

@@ -333,7 +333,7 @@ theorem exists_flow_on
           ((hετ p hp).trans (min_le_left _ _ |>.trans (half_le_self (hδ p).le)))
     exact hLΩ (interior_subset (hball p hpair))
 
-theorem flow_slice_right_on
+private theorem flow_slice_right_on_core
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -465,7 +465,7 @@ theorem flow_slice_right_on
   rw [hgrid_N] at htargetSmooth
   exact htargetSmooth.contDiffWithinAt
 
-theorem flow_joint_right_on
+private theorem flow_joint_right_on_core
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -502,7 +502,7 @@ theorem flow_joint_right_on
   have hp_mem : (γ x s₀, t - s₀) ∈ U ×ˢ Ioo (-ε) ε := ⟨hyU, htτ⟩
   have hΨat : ContDiffAt ℝ ∞ Ψ (γ x s₀, t - s₀) :=
     (hΨsm _ hp_mem).contDiffAt ((hU.prod isOpen_Ioo).mem_nhds hp_mem)
-  have hslice := flow_slice_right_on hΩ hv hA ha₀ hγ hstay s₀ hs₀
+  have hslice := flow_slice_right_on_core hΩ hv hA ha₀ hγ hstay s₀ hs₀
   have hsliceAt : ContDiffAt ℝ ∞ (fun p => γ p s₀) x :=
     hslice.contDiffAt (hA.mem_nhds hx)
   have hpair : ContDiffAt ℝ ∞
@@ -560,61 +560,6 @@ theorem flow_joint_right_on
       ⟨hs₀s, le_rfl⟩
   exact hcand.contDiffWithinAt.congr_of_eventuallyEq_of_mem heq.symm ⟨hx, ht⟩
 
-theorem flow_slice_right
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {v : E → E} (hv : ContDiff ℝ ∞ v)
-    {A : Set P} (hA : IsOpen A)
-    {a b : ℝ}
-    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
-    {γ : P → ℝ → E}
-    (hγ : ∀ p ∈ A,
-      γ p a = a₀ p ∧
-      IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b)) :
-    ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
-  exact flow_slice_right_on isOpen_univ hv.contDiffOn hA ha₀ hγ
-    (fun _ _ _ _ => mem_univ _)
-
-theorem ode_slice_right_on
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {J : Set ℝ} (hJ : IsOpen J)
-    {V : Set E} (hV : IsOpen V)
-    {v : ℝ → E → E}
-    (hv : ContDiffOn ℝ ∞ (uncurry v) (J ×ˢ V))
-    {A : Set P} (hA : IsOpen A)
-    {a b : ℝ}
-    (hI : Icc a b ⊆ J)
-    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
-    {γ : P → ℝ → E}
-    (hγ : ∀ p ∈ A,
-      γ p a = a₀ p ∧
-      IsIntegralCurveOn (γ p) v (Icc a b))
-    (hstay : ∀ p ∈ A, MapsTo (γ p) (Icc a b) V) :
-    ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
-  let w : ℝ × E → ℝ × E := fun q => (1, v q.1 q.2)
-  have hw : ContDiffOn ℝ ∞ w (J ×ˢ V) :=
-    contDiffOn_const.prodMk hv
-  let aAug : P → ℝ × E := fun p => (a, a₀ p)
-  have haAug : ContDiffOn ℝ ∞ aAug A :=
-    contDiffOn_const.prodMk ha₀
-  let γAug : P → ℝ → ℝ × E := fun p t => (t, γ p t)
-  have hγAug : ∀ p ∈ A,
-      γAug p a = aAug p ∧
-      IsIntegralCurveOn (γAug p) (fun _ => w) (Icc a b) := by
-    intro p hp
-    constructor
-    · simp only [γAug, aAug, (hγ p hp).1]
-    · intro t ht
-      have htime : HasDerivWithinAt (fun s : ℝ => s) 1 (Icc a b) t :=
-        hasDerivAt_id t |>.hasDerivWithinAt
-      have hstate := (hγ p hp).2 t ht
-      simpa only [γAug, w] using htime.prodMk hstate
-  have hstayAug : ∀ p ∈ A, MapsTo (γAug p) (Icc a b) (J ×ˢ V) := by
-    intro p hp t ht
-    exact ⟨hI ht, hstay p hp ht⟩
-  intro t ht
-  exact (flow_slice_right_on (E := ℝ × E) (hJ.prod hV) hw hA haAug hγAug
-    hstayAug t ht).snd
-
 theorem contDiffOn_solutionFamily_of_stays
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {J : Set ℝ} (hJ : IsOpen J)
@@ -650,10 +595,90 @@ theorem contDiffOn_solutionFamily_of_stays
   have hstayAug : ∀ p ∈ A, MapsTo (γAug p) (Icc a b) (J ×ˢ V) := by
     intro p hp t ht
     exact ⟨hI ht, hstay p hp ht⟩
-  have haug := flow_joint_right_on (E := ℝ × E) (hJ.prod hV) hw hA haAug
+  have haug := flow_joint_right_on_core (E := ℝ × E) (hJ.prod hV) hw hA haAug
     hγAug hstayAug
   let h : ContDiffOn ℝ ∞ (uncurry γ) (A ×ˢ Icc a b) := haug.snd
   exact h
+
+theorem flow_joint_right_on
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {Ω : Set E} (hΩ : IsOpen Ω)
+    {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
+    {A : Set P} (hA : IsOpen A)
+    {a b : ℝ}
+    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
+    {γ : P → ℝ → E}
+    (hγ : ∀ p ∈ A,
+      γ p a = a₀ p ∧
+      IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b))
+    (hstay : ∀ p ∈ A, MapsTo (γ p) (Icc a b) Ω) :
+    ContDiffOn ℝ ∞ (uncurry γ) (A ×ˢ Icc a b) := by
+  have hvtd : ContDiffOn ℝ ∞ (Function.uncurry (fun _ : ℝ => v))
+      ((univ : Set ℝ) ×ˢ Ω) := by
+    change ContDiffOn ℝ ∞ (fun p : ℝ × E => v p.2) ((univ : Set ℝ) ×ˢ Ω)
+    exact hv.comp contDiffOn_snd (fun p hp => hp.2)
+  exact contDiffOn_solutionFamily_of_stays isOpen_univ hΩ hvtd hA
+    (subset_univ _) ha₀ hγ hstay
+
+theorem flow_slice_right_on
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {Ω : Set E} (hΩ : IsOpen Ω)
+    {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
+    {A : Set P} (hA : IsOpen A)
+    {a b : ℝ}
+    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
+    {γ : P → ℝ → E}
+    (hγ : ∀ p ∈ A,
+      γ p a = a₀ p ∧
+      IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b))
+    (hstay : ∀ p ∈ A, MapsTo (γ p) (Icc a b) Ω) :
+    ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
+  have hvtd : ContDiffOn ℝ ∞ (Function.uncurry (fun _ : ℝ => v))
+      ((univ : Set ℝ) ×ˢ Ω) := by
+    change ContDiffOn ℝ ∞ (fun p : ℝ × E => v p.2) ((univ : Set ℝ) ×ˢ Ω)
+    exact hv.comp contDiffOn_snd (fun p hp => hp.2)
+  have hjoint := contDiffOn_solutionFamily_of_stays isOpen_univ hΩ hvtd hA
+    (subset_univ _) ha₀ hγ hstay
+  intro t ht
+  have hpair : ContDiffOn ℝ ∞ (fun p : P => (p, t)) A :=
+    contDiffOn_id.prodMk contDiffOn_const
+  exact hjoint.comp hpair (fun p hp => ⟨hp, ht⟩)
+
+theorem flow_slice_right
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {v : E → E} (hv : ContDiff ℝ ∞ v)
+    {A : Set P} (hA : IsOpen A)
+    {a b : ℝ}
+    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
+    {γ : P → ℝ → E}
+    (hγ : ∀ p ∈ A,
+      γ p a = a₀ p ∧
+      IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b)) :
+    ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
+  exact flow_slice_right_on isOpen_univ hv.contDiffOn hA ha₀ hγ
+    (fun _ _ _ _ => mem_univ _)
+
+theorem ode_slice_right_on
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {J : Set ℝ} (hJ : IsOpen J)
+    {V : Set E} (hV : IsOpen V)
+    {v : ℝ → E → E}
+    (hv : ContDiffOn ℝ ∞ (uncurry v) (J ×ˢ V))
+    {A : Set P} (hA : IsOpen A)
+    {a b : ℝ}
+    (hI : Icc a b ⊆ J)
+    {a₀ : P → E} (ha₀ : ContDiffOn ℝ ∞ a₀ A)
+    {γ : P → ℝ → E}
+    (hγ : ∀ p ∈ A,
+      γ p a = a₀ p ∧
+      IsIntegralCurveOn (γ p) v (Icc a b))
+    (hstay : ∀ p ∈ A, MapsTo (γ p) (Icc a b) V) :
+    ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
+  have hjoint := contDiffOn_solutionFamily_of_stays hJ hV hv hA hI ha₀ hγ hstay
+  intro t ht
+  have hpair : ContDiffOn ℝ ∞ (fun p : P => (p, t)) A :=
+    contDiffOn_id.prodMk contDiffOn_const
+  exact hjoint.comp hpair (fun p hp => ⟨hp, ht⟩)
 
 theorem ode_slice_right
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -678,98 +703,48 @@ theorem flow_slice_smooth
     (hcont : ∀ x ∈ D, ContinuousOn (F x) (Icc a b))
     (hderiv : ∀ x ∈ D, ∀ t ∈ Ioo a b, HasDerivAt (F x) (v (F x t)) t) :
     ∀ t ∈ Ioo a b, ContDiffOn ℝ ∞ (fun x ↦ F x t) D := by
+  have hcontD : ∀ x ∈ D, ContinuousOn (F x) (Icc a b) := hcont
+  clear hcontD
   intro target htarget x hx
-  let K : Set E := F x '' Icc a b
-  have hK : IsCompact K := isCompact_Icc.image_of_continuousOn (hcont x hx)
-  obtain ⟨ε, hε, hlocal⟩ := exists_uniform_flow hv hK
-  have hstep : ∀ s₀ ∈ Ioo a b,
-      ContDiffAt ℝ ∞ (fun y ↦ F y s₀) x →
-      ∀ s ∈ Ioo a b, |s - s₀| < ε →
-        ContDiffAt ℝ ∞ (fun y ↦ F y s) x := by
-    intro s₀ hs₀ hsmooth s hs hss₀
-    have hyK : F x s₀ ∈ K :=
-      ⟨s₀, ⟨le_of_lt hs₀.1, le_of_lt hs₀.2⟩, rfl⟩
-    obtain ⟨U, hU, hyU, Ψ, hΨ0, hΨsm, hΨderiv⟩ := hlocal (F x s₀) hyK
-    have hτ : s - s₀ ∈ Ioo (-ε) ε := by
-      rw [mem_Ioo, ← abs_lt]
-      exact hss₀
-    have hp_mem : (F x s₀, s - s₀) ∈ U ×ˢ Ioo (-ε) ε := ⟨hyU, hτ⟩
-    have hΨat : ContDiffAt ℝ ∞ Ψ (F x s₀, s - s₀) :=
-      (hΨsm _ hp_mem).contDiffAt ((hU.prod isOpen_Ioo).mem_nhds hp_mem)
-    have hpair : ContDiffAt ℝ ∞ (fun y ↦ (F y s₀, s - s₀)) x :=
-      hsmooth.prodMk contDiffAt_const
-    have hcand : ContDiffAt ℝ ∞ (fun y ↦ Ψ (F y s₀, s - s₀)) x :=
-      hΨat.comp x hpair
-    have hstate : (fun y ↦ F y s₀) ⁻¹' U ∈ nhds x :=
-      hsmooth.continuousAt.preimage_mem_nhds (hU.mem_nhds hyU)
-    have heq : (fun y ↦ Ψ (F y s₀, s - s₀)) =ᶠ[nhds x] (fun y ↦ F y s) := by
-      filter_upwards [hD.mem_nhds hx, hstate] with y hyD hyState
-      let left : ℝ → E := fun t ↦ Ψ (F y s₀, t - s₀)
-      let lo : ℝ := max a (s₀ - ε)
-      let hi : ℝ := min b (s₀ + ε)
-      have hs₀J : s₀ ∈ Ioo lo hi := by
-        dsimp only [lo, hi]
-        exact ⟨max_lt hs₀.1 (sub_lt_self _ hε),
-          lt_min hs₀.2 (lt_add_of_pos_right _ hε)⟩
-      have hsJ : s ∈ Ioo lo hi := by
-        rw [abs_lt] at hss₀
-        dsimp only [lo, hi]
-        exact ⟨max_lt hs.1 (by linarith [hss₀.1]),
-          lt_min hs.2 (by linarith [hss₀.2])⟩
-      have hleft : ∀ t ∈ Ioo lo hi, HasDerivAt left (v (left t)) t := by
-        intro t ht
-        have htτ : t - s₀ ∈ Ioo (-ε) ε := by
-          have htleft : s₀ - ε < t :=
-            lt_of_le_of_lt (le_max_right a (s₀ - ε)) ht.1
-          have htright : t < s₀ + ε :=
-            lt_of_lt_of_le ht.2 (min_le_right b (s₀ + ε))
-          constructor <;> linarith
-        have houter := hΨderiv (F y s₀) hyState (t - s₀) htτ
-        simpa only [left] using houter.comp_sub_const t s₀
-      have hright : ∀ t ∈ Ioo lo hi, HasDerivAt (F y) (v (F y t)) t := by
-        intro t ht
-        exact hderiv y hyD t ⟨lt_of_le_of_lt (le_max_left _ _) ht.1,
-          lt_of_lt_of_le ht.2 (min_le_left _ _)⟩
-      have hstart : left s₀ = F y s₀ := by
-        simpa only [left, sub_self] using hΨ0 (F y s₀) hyState
-      exact orbit_unique_smooth (hv.of_le (by simp)) hs₀J hleft hright hstart hsJ
-    exact hcand.congr_of_eventuallyEq heq.symm
-  let good : Set ℝ :=
-    {s | ContDiffAt ℝ ∞ (fun y ↦ F y s) x} ∩ Ioo a b
-  have hgood_open : IsOpen good := by
-    rw [isOpen_iff_mem_nhds]
-    rintro s₀ ⟨hsmooth, hs₀⟩
-    change ContDiffAt ℝ ∞ (fun y ↦ F y s₀) x at hsmooth
-    have hwin : Ioo (s₀ - ε) (s₀ + ε) ∩ Ioo a b ∈ nhds s₀ :=
-      inter_mem (Ioo_mem_nhds (sub_lt_self _ hε) (lt_add_of_pos_right _ hε))
-        (Ioo_mem_nhds hs₀.1 hs₀.2)
-    apply mem_of_superset hwin
-    rintro s ⟨hswin, hs⟩
-    refine ⟨hstep s₀ hs₀ hsmooth s hs ?_, hs⟩
-    rw [abs_lt]
-    constructor <;> linarith [hswin.1, hswin.2]
-  have ht₀_smooth : ContDiffAt ℝ ∞ (fun y ↦ F y t₀) x := by
-    apply contDiffAt_id.congr_of_eventuallyEq
-    filter_upwards [hD.mem_nhds hx] with y hy
-    exact hinit y hy
-  have ht₀_good : t₀ ∈ good := ⟨ht₀_smooth, ht₀⟩
-  have hgood_closed : closure good ∩ Ioo a b ⊆ good := by
-    rintro sstar ⟨hsstar_cl, hsstar⟩
-    have hnhd : Ioo (sstar - ε) (sstar + ε) ∩ Ioo a b ∈ nhds sstar :=
-      inter_mem (Ioo_mem_nhds (sub_lt_self _ hε) (lt_add_of_pos_right _ hε))
-        (Ioo_mem_nhds hsstar.1 hsstar.2)
-    obtain ⟨sn, ⟨hsn_ball, _⟩, hsn_smooth, hsn⟩ :=
-      mem_closure_iff_nhds.mp hsstar_cl _ hnhd
-    change ContDiffAt ℝ ∞ (fun y ↦ F y sn) x at hsn_smooth
-    have hdist : |sstar - sn| < ε := by
-      rw [abs_lt]
-      constructor <;> linarith [hsn_ball.1, hsn_ball.2]
-    exact ⟨hstep sn hsn hsn_smooth sstar hsstar hdist, hsstar⟩
-  have hsub : Ioo a b ⊆ good :=
-    isPreconnected_Ioo.subset_of_closure_inter_subset hgood_open
-      ⟨t₀, ht₀, ht₀_good⟩ hgood_closed
-  exact (show ContDiffAt ℝ ∞ (fun y ↦ F y target) x from
-    (hsub htarget).1).contDiffWithinAt
+  by_cases htarget₀ : target = t₀
+  · subst target
+    exact (contDiffWithinAt_id (𝕜 := ℝ) (E := E) (s := D) (x := x)).congr
+      (fun y hy => hinit y hy) (hinit x hx)
+  rcases lt_or_gt_of_ne htarget₀ with hlt | hgt
+  · let sEnd : ℝ := t₀ - target
+    have hsEnd : 0 < sEnd := by
+      dsimp only [sEnd]
+      linarith
+    let G : E → ℝ → E := fun x s => F x (t₀ - s)
+    have hGsmooth : ContDiffOn ℝ ∞ (fun x => G x sEnd) D :=
+      flow_slice_right_on (Ω := univ) (v := fun y => -v y)
+        isOpen_univ hv.neg.contDiffOn hD (a := 0) (b := sEnd)
+        (a₀ := fun x => x) contDiffOn_id
+        (by
+          intro y hy
+          constructor
+          · simpa only [G, sub_zero] using hinit y hy
+          · intro s hs
+            have ht : t₀ - s ∈ Ioo a b := by
+              constructor <;> dsimp only [sEnd] at hs <;>
+                linarith [ht₀.1, ht₀.2, htarget.1, htarget.2, hs.1, hs.2]
+            exact (hderiv y hy (t₀ - s) ht).comp_const_sub t₀ s |>.hasDerivWithinAt)
+        (fun y hy s hs => mem_univ _) sEnd ⟨hsEnd.le, le_rfl⟩
+    simpa only [G, sEnd, sub_sub_cancel] using hGsmooth x hx
+  · have hFsmooth : ContDiffOn ℝ ∞ (fun x => F x target) D :=
+      flow_slice_right_on (Ω := univ) (v := v)
+        isOpen_univ hv.contDiffOn hD (a := t₀) (b := target)
+        (a₀ := fun x => x) contDiffOn_id
+        (by
+          intro y hy
+          constructor
+          · simpa only using hinit y hy
+          · intro s hs
+            have ht : s ∈ Ioo a b := by
+              constructor <;> linarith [ht₀.1, htarget.1, hs.1, hs.2, htarget.2]
+            exact (hderiv y hy s ht).hasDerivWithinAt)
+        (fun y hy s hs => mem_univ _) target ⟨le_of_lt hgt, le_rfl⟩
+    exact hFsmooth x hx
 
 end UniformRestart
 

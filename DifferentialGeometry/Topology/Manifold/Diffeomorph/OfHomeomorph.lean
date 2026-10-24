@@ -4,6 +4,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Analysis.Calculus.Inverse.WithinInverse
+import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
 
 set_option autoImplicit false
 
@@ -24,34 +26,8 @@ theorem contDiffOn_one_of_leftInverse_of_isInvertible {S : Set E} {T : Set F}
     (hf : ContDiffOn ℝ 1 f S) (hg : ContinuousOn g T) (hgT : MapsTo g T S)
     (hfg : ∀ y ∈ T, f (g y) = y) (hinv : ∀ y ∈ T, (fderivWithin ℝ f S (g y)).IsInvertible) :
     ContDiffOn ℝ 1 g T := by
-  have hd : ∀ y ∈ T, HasFDerivWithinAt g
-      (ContinuousLinearMap.inverse (fderivWithin ℝ f S (g y))) T y := by
-    intro y hy
-    obtain ⟨e, he⟩ := hinv y hy
-    have hf' : HasFDerivWithinAt f (e : E →L[ℝ] F) S (g y) := by
-      rw [he]
-      exact ((hf.differentiableOn one_ne_zero) (g y) (hgT hy)).hasFDerivWithinAt
-    have h := hf'.of_local_left_inverse ((hg y hy).tendsto_nhdsWithin hgT) hy
-      (eventually_nhdsWithin_of_forall hfg)
-    rw [← he, ContinuousLinearMap.inverse_equiv]
-    exact h
-  have hfd : ∀ y ∈ T, fderivWithin ℝ g T y =
-      ContinuousLinearMap.inverse (fderivWithin ℝ f S (g y)) :=
-    fun y hy => (hd y hy).fderivWithin (hT y hy)
-  have h1 : ContDiffOn ℝ ((0 : ℕ∞ω) + 1) g T := by
-    rw [contDiffOn_succ_iff_fderivWithin hT]
-    refine ⟨fun y hy => (hd y hy).differentiableWithinAt, by simp, ?_⟩
-    rw [contDiffOn_zero]
-    have hcf : ContinuousOn (fun y => fderivWithin ℝ f S (g y)) T :=
-      (hf.continuousOn_fderivWithin hS le_rfl).comp hg hgT
-    intro y hy
-    have hic : ContinuousAt ContinuousLinearMap.inverse (fderivWithin ℝ f S (g y)) :=
-      ((hinv y hy).contDiffAt_map_inverse (n := 0)).continuousAt
-    have hc : ContinuousWithinAt
-        (fun y => ContinuousLinearMap.inverse (fderivWithin ℝ f S (g y))) T y :=
-      ContinuousAt.comp_continuousWithinAt (f := fun y => fderivWithin ℝ f S (g y)) hic (hcf y hy)
-    exact hc.congr (fun y' hy' => hfd y' hy') (hfd y hy)
-  simpa using h1
+  simpa using DifferentialGeometry.Analysis.contDiffOn_rightInverse_of_invertible_fderivWithin
+    1 hS hT hf hg hgT hfg hinv
 
 end Euclidean
 
@@ -106,82 +82,19 @@ theorem isInvertible_fderivWithin_extChartAt_comp {f : M → N} (hf : ContMDiff 
 
 theorem contMDiff_symm_of_isInvertible_mfderiv (f : M ≃ₜ N) (hf : ContMDiff I J 1 f)
     (hinv : ∀ x, (mfderiv I J f x).IsInvertible) : ContMDiff J I 1 f.symm := by
-  intro y₀
-  set x₀ := f.symm y₀ with hx₀
-  set φ := extChartAt I x₀ with hφ
-  set ψ := extChartAt J y₀ with hψ
-  rw [contMDiffAt_iff]
-  refine ⟨f.symm.continuous.continuousAt, ?_⟩
-  set S : Set E := φ.target ∩ φ.symm ⁻¹' (f ⁻¹' ψ.source) with hSdef
-  set T : Set E' := ψ.target ∩ ψ.symm ⁻¹' (f.symm ⁻¹' φ.source) with hTdef
-  obtain ⟨VS, hVS, hVSe⟩ := (continuousOn_iff'.mp (continuousOn_extChartAt_symm (I := I) x₀))
-    (f ⁻¹' ψ.source) ((isOpen_extChartAt_source y₀).preimage f.continuous)
-  have hSV : φ.target ∩ φ.symm ⁻¹' (f ⁻¹' ψ.source) = φ.target ∩ VS := by
-    rw [inter_comm, hVSe, inter_comm]
-  obtain ⟨VT, hVT, hVTe⟩ := (continuousOn_iff'.mp (continuousOn_extChartAt_symm (I := J) y₀))
-    (f.symm ⁻¹' φ.source) ((isOpen_extChartAt_source x₀).preimage f.symm.continuous)
-  have hTV : ψ.target ∩ ψ.symm ⁻¹' (f.symm ⁻¹' φ.source) = ψ.target ∩ VT := by
-    rw [inter_comm, hVTe, inter_comm]
-  have hS : UniqueDiffOn ℝ S := by
-    rw [hSdef, hSV]
-    exact (uniqueDiffOn_extChartAt_target x₀).inter hVS
-  have hT : UniqueDiffOn ℝ T := by
-    rw [hTdef, hTV]
-    exact (uniqueDiffOn_extChartAt_target y₀).inter hVT
-  have hRf : ContDiffOn ℝ 1 (ψ ∘ f ∘ φ.symm) S := by
-    have h1 : ContMDiffOn 𝓘(ℝ, E) J 1 (f ∘ φ.symm) S :=
-      (hf.comp_contMDiffOn (contMDiffOn_extChartAt_symm x₀)).mono inter_subset_left
-    have h : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E') 1 (ψ ∘ (f ∘ φ.symm)) S :=
-      (contMDiffOn_extChartAt (n := 1) (x := y₀)).comp h1 (fun y hy => by
-        have h' : f (φ.symm y) ∈ ψ.source := hy.2
-        rw [hψ, extChartAt_source] at h'
-        exact h')
-    exact contMDiffOn_iff_contDiffOn.mp h
-  have hRg : ContinuousOn (φ ∘ f.symm ∘ ψ.symm) T := by
-    refine (continuousOn_extChartAt x₀).comp ?_ ?_
-    · exact f.symm.continuous.comp_continuousOn
-        ((continuousOn_extChartAt_symm y₀).mono inter_subset_left)
-    · intro y hy
-      exact hy.2
-  have hmaps : MapsTo (φ ∘ f.symm ∘ ψ.symm) T S := by
-    intro y hy
-    have hsrc : f.symm (ψ.symm y) ∈ φ.source := hy.2
-    refine ⟨φ.map_source hsrc, ?_⟩
-    simp only [mem_preimage, comp_apply, φ.left_inv hsrc, f.apply_symm_apply]
-    exact ψ.map_target hy.1
-  have hfg : ∀ y ∈ T, (ψ ∘ f ∘ φ.symm) ((φ ∘ f.symm ∘ ψ.symm) y) = y := by
-    intro y hy
-    have hsrc : f.symm (ψ.symm y) ∈ φ.source := hy.2
-    simp only [comp_apply, φ.left_inv hsrc, f.apply_symm_apply]
-    exact ψ.right_inv hy.1
-  have hinv' : ∀ y ∈ T,
-      (fderivWithin ℝ (ψ ∘ f ∘ φ.symm) S ((φ ∘ f.symm ∘ ψ.symm) y)).IsInvertible := by
-    intro y hy
-    have hz := hmaps hy
-    have hS' : S = range I ∩ (I.symm ⁻¹' (chartAt H x₀).target ∩ VS) := by
-      rw [hSdef, hSV, hφ, extChartAt_target]
-      ext w
-      simp only [mem_inter_iff, mem_preimage]
-      tauto
-    have hO : I.symm ⁻¹' (chartAt H x₀).target ∩ VS ∈ 𝓝 ((φ ∘ f.symm ∘ ψ.symm) y) := by
-      refine (((chartAt H x₀).open_target.preimage I.continuous_symm).inter hVS).mem_nhds ?_
-      rw [hS'] at hz
-      exact hz.2
-    rw [hS', fderivWithin_inter hO]
-    exact isInvertible_fderivWithin_extChartAt_comp hf hz.1 hz.2 (hinv _)
-  have hg1 := contDiffOn_one_of_leftInverse_of_isInvertible hS hT hRf hRg hmaps hfg hinv'
-  have hy₀T : ψ y₀ ∈ T := by
-    refine ⟨mem_extChartAt_target y₀, ?_⟩
-    simp only [mem_preimage, hψ, extChartAt_to_inv]
-    exact mem_extChartAt_source _
-  have hTnhds : T ∈ 𝓝[range J] (ψ y₀) := by
-    refine inter_mem (extChartAt_target_mem_nhdsWithin y₀) ?_
-    have h := extChartAt_preimage_mem_nhdsWithin (I := J) (x := y₀) (s := univ)
-      (t := f.symm ⁻¹' φ.source)
-      (mem_nhdsWithin_of_mem_nhds (((isOpen_extChartAt_source x₀).preimage
-        f.symm.continuous).mem_nhds (mem_extChartAt_source _)))
-    simpa only [preimage_univ, univ_inter] using h
-  exact (hg1 _ hy₀T).mono_of_mem_nhdsWithin hTnhds
+  let d : OpenPartialHomeomorph M N := f.toOpenPartialHomeomorph
+  let : IsManifold I ((1 : ℕ) : ℕ∞ω) M := ‹IsManifold I 1 M›
+  let : IsManifold J ((1 : ℕ) : ℕ∞ω) N := ‹IsManifold J 1 N›
+  have hd : ContMDiffOn I J 1 d d.source := by
+    simpa [d] using hf.contMDiffOn
+  have hinvd : ∀ x ∈ d.source, (mfderiv I J d x).IsInvertible := by
+    intro x hx
+    change (mfderiv I J (f : M → N) x).IsInvertible
+    exact hinv x
+  have hsymm :=
+    _root_.DifferentialGeometry.Topology.OpenPartialHomeomorph.contMDiffOn_symm_of_isInvertible_mfderiv
+      1 le_rfl d hd hinvd
+  exact contMDiffOn_univ.mp (by simpa [d] using hsymm)
 
 def _root_.Homeomorph.toDiffeomorphOfIsInvertibleMFDeriv (f : M ≃ₜ N) (hf : ContMDiff I J 1 f)
     (hinv : ∀ x, (mfderiv I J f x).IsInvertible) : M ≃ₘ^1⟮I, J⟯ N where

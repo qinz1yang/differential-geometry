@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
 
 noncomputable section
 
@@ -61,6 +62,42 @@ private theorem incl32_core
   refine TensorHs.ext ?_
   funext i
   simp only [incl32, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
+
+private theorem firstOrderAction_difference_bounds_from_analysis
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (A B : LowerScaleActionCoefficients g) (R : ℝ), 0 ≤ R →
+        covariantJetNormSq (I := I) (M := M) g 2 (A.zeroOrderCoefficient - B.zeroOrderCoefficient) +
+            covariantJetNormSq (I := I) (M := M) g 2 (A.firstOrderCoefficient - B.firstOrderCoefficient) ≤ R ^ 2 →
+        ‖A.firstOrderActionThirdToSecondOrder (I := I) (M := M) -
+            B.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤ C * R ∧
+        ‖A.firstOrderActionSecondToFirstOrder (I := I) (M := M) -
+            B.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤ C * R := by
+  obtain ⟨C, hC, h⟩ :=
+    DifferentialGeometry.Analysis.Spectral.firstOrderAction_continuous_extension_and_lipschitz
+      (I := I) (M := M) hDim g
+  refine ⟨C, hC, ?_⟩
+  intro A B R hR hcoeff
+  have h' := h A.zeroOrderCoefficient B.zeroOrderCoefficient
+    A.firstOrderCoefficient B.firstOrderCoefficient R hR hcoeff
+  have hAhi :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
+          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
+        A.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
+  have hBhi :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
+          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
+        B.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
+  have hAlo :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
+          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
+        A.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
+  have hBlo :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
+          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
+        B.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
+  simpa only [hAhi, hBhi, hAlo, hBlo] using h'
 
 private noncomputable def c1Part
     {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g) :
@@ -226,7 +263,7 @@ private theorem firstOrderCoefficient_core_pairing
               ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
   obtain ⟨ρ0, B0, B1, hρ0, hB0, hB1, hcoeff⟩ :=
     firstOrderBackgroundCoefficient_pairing_h2_bound (I := I) (M := M) hDim g gB
-  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
   obtain ⟨C3, hC3, hjet3⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 3
   refine ⟨ρ0, hρ0, ?_⟩
   intro ρ δ hρ hρρ0 hδ0 hδ_le hreal r
@@ -505,7 +542,7 @@ private theorem firstOrderCoefficient_core_affine
   obtain ⟨B0, B1, hB0, hB1, hcoeff⟩ :=
     firstOrderBackgroundCoefficient_affine_bound (I := I) (M := M) hDim g gB hδ0
       (lt_of_le_of_lt hδ_le (by norm_num))
-  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
   let Z : ℝ := Ca * B0 ρ
   let L : ℝ := Ca * B1 ρ
   have hZ : 0 ≤ Z := mul_nonneg hCa (hB0 ρ hρ.le)

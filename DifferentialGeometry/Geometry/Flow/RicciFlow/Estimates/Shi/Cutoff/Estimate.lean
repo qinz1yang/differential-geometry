@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff BigOperators Bundle Topology
+open scoped Manifold ContDiff BigOperators Bundle _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -127,8 +127,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.c
   exact h
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
-  [T2Space M] [I.Boundaryless]
-  [VectorBundle Real E (TangentSpace I : M → Type _)] in
+  [T2Space M] [I.Boundaryless] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_parabolic_le
     {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
     (cut : ParabolicCutoffSequence (I := I) G T) (n p : Nat)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Bernstein
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.HigherDerivativeReaction
+import DifferentialGeometry.Analysis.Estimates.Bernstein
 
 noncomputable section
 open Bundle Manifold Set
@@ -45,45 +46,6 @@ private theorem bernstein_scaled_coefficient_step
     rw [hfirst, hsecond]
     have hp : 0 ≤ ρ ^ (2 * m + 4) := pow_nonneg hρ.le _
     nlinarith only [hA, hα, hp]
-
-private theorem exists_bernstein_subinterval {s u α : ℝ} (hsu : s < u) (hlen : u - s ≤ 1)
-    (hα : 0 ≤ α) :
-    ∃ ρ v : ℝ, 1 ≤ ρ ∧ s < v ∧ v < u ∧
-      u - v = ((1 + α) * ρ ^ 2)⁻¹ ∧
-      ρ ^ 2 = 2 / (u - s) ∧
-      ∀ t ∈ Set.Icc v u, (u - s) / 2 ≤ t - s := by
-  let τ := u - s
-  let ρ := Real.sqrt (2 / τ)
-  let v := u - ((1 + α) * ρ ^ 2)⁻¹
-  have hτ : 0 < τ := sub_pos.mpr hsu
-  have hρsq : ρ ^ 2 = 2 / τ := Real.sq_sqrt (by positivity)
-  have hρ : 1 ≤ ρ := by
-    apply (Real.le_sqrt (by norm_num) (by positivity)).mpr
-    dsimp only [τ]
-    apply (le_div_iff₀ (sub_pos.mpr hsu)).mpr
-    norm_num
-    linarith only [hlen]
-  have hq : 0 < 1 + α := by linarith only [hα]
-  have hρsq0 : 0 < ρ ^ 2 := by rw [hρsq]; positivity
-  have hstep0 : 0 < ((1 + α) * ρ ^ 2)⁻¹ := inv_pos.mpr (mul_pos hq hρsq0)
-  have hstep : ((1 + α) * ρ ^ 2)⁻¹ ≤ τ / 2 := by
-    apply (inv_le_iff_one_le_mul₀ (mul_pos hq hρsq0)).mpr
-    rw [hρsq]
-    have heq : (τ / 2) * ((1 + α) * (2 / τ)) = 1 + α := by field_simp
-    rw [heq]
-    linarith only [hα]
-  refine ⟨ρ, v, hρ, ?_, ?_, ?_, hρsq, ?_⟩
-  · dsimp only [v]
-    dsimp only [τ] at hstep
-    linarith only [hstep, hsu]
-  · dsimp only [v]
-    linarith only [hstep0]
-  · dsimp only [v]
-    ring
-  · intro t ht
-    dsimp only [v] at ht
-    dsimp only [τ] at hstep
-    linarith only [ht.1, hstep]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

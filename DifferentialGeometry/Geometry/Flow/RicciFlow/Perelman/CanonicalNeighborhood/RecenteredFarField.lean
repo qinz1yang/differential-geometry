@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u

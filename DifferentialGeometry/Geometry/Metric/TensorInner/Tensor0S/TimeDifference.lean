@@ -12,36 +12,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem sqrt_sum_sq_sub_le_of_hasDerivWithinAt {ι : Type*} [Fintype ι]
-    {a b L : ℝ} (c c' : ι → ℝ → ℝ)
-    (hc : ∀ i t, t ∈ Icc a b → HasDerivWithinAt (c i) (c' i t) (Icc a b) t)
-    (hbound : ∀ t ∈ Icc a b, Real.sqrt (∑ i, (c' i t) ^ 2) ≤ L)
-    {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    Real.sqrt (∑ i, (c i s - c i t) ^ 2) ≤ L * |s - t| := by
-  classical
-  let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)
-  let f : ℝ → EuclideanSpace ℝ ι := fun r => e.symm (fun i => c i r)
-  let f' : ℝ → EuclideanSpace ℝ ι := fun r => e.symm (fun i => c' i r)
-  have hn (d : ι → ℝ) : ‖(e.symm d : EuclideanSpace ℝ ι)‖ = Real.sqrt (∑ i, (d i) ^ 2) := by
-    rw [EuclideanSpace.norm_eq]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [PiLp.continuousLinearEquiv_symm_apply, Real.norm_eq_abs, sq_abs]
-  have hd (r : ℝ) (hr : r ∈ Icc a b) : HasDerivWithinAt f (f' r) (Icc a b) r := by
-    have hh : HasDerivWithinAt (fun r : ℝ => (fun i => c i r : ι → ℝ))
-        (fun i => c' i r) (Icc a b) r := by
-      rw [hasDerivWithinAt_pi]
-      exact fun i => hc i r hr
-    exact e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt r hh
-  have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hd
-    (fun r hr => (hn _).trans_le (hbound r hr)) (convex_Icc a b) ht hs
-  have hsub : f s - f t = e.symm (fun i => c i s - c i t) := by
-    simp only [f, ← map_sub]
-    rfl
-  rw [hsub, hn, Real.norm_eq_abs] at hm
-  exact hm
-
 theorem sqrt_normSq0S_sub_le_of_hasDerivWithinAt
     (g : SmoothRiemannianMetric I M) (x : M) (q : ℕ)
     (A B : ℝ → Tensor0SSpace q I x) {a b L : ℝ}
@@ -61,8 +31,38 @@ theorem sqrt_normSq0S_sub_le_of_hasDerivWithinAt
   have hb (r : ℝ) (hr : r ∈ Icc a b) : Real.sqrt (∑ slots, (c' slots r) ^ 2) ≤ L := by
     rw [← normSq0S_identity_eq_sum_sq g x q basis hinv]
     exact hbound r hr
-  have h := sqrt_sum_sq_sub_le_of_hasDerivWithinAt c c' hc hb hs ht
+  let e := PiLp.continuousLinearEquiv 2 ℝ
+    (fun _ : (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))) => ℝ)
+  let F : ℝ → EuclideanSpace ℝ
+      (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))) :=
+    fun r => e.symm (fun slots => c slots r)
+  let F' : ℝ → EuclideanSpace ℝ
+      (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))) :=
+    fun r => e.symm (fun slots => c' slots r)
+  have hn (d : (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))) → ℝ) :
+      ‖(e.symm d : EuclideanSpace ℝ
+        (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))))‖ =
+        Real.sqrt (∑ slots, (d slots) ^ 2) := by
+    rw [EuclideanSpace.norm_eq]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro slots _
+    rw [PiLp.continuousLinearEquiv_symm_apply, Real.norm_eq_abs, sq_abs]
+  have hd (r : ℝ) (hr : r ∈ Icc a b) : HasDerivWithinAt F (F' r) (Icc a b) r := by
+    have hh : HasDerivWithinAt
+        (fun r : ℝ => (fun slots => c slots r :
+          (Fin q → Fin (Module.finrank ℝ (TangentSpace I x))) → ℝ))
+        (fun slots => c' slots r) (Icc a b) r := by
+      rw [hasDerivWithinAt_pi]
+      exact fun slots => hc slots r hr
+    exact e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt r hh
+  have hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hd
+    (fun r hr => (hn _).trans_le (hb r hr)) (convex_Icc a b) ht hs
+  have hsub : F s - F t = e.symm (fun slots => c slots s - c slots t) := by
+    simp only [F, ← map_sub]
+    rfl
+  rw [hsub, hn, Real.norm_eq_abs] at hm
   rw [normSq0S_identity_eq_sum_sq g x q basis hinv]
-  exact h
+  exact hm
 
 end DifferentialGeometry.Tensor0SBundle

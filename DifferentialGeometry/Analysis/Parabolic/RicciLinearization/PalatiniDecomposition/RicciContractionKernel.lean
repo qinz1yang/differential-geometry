@@ -4,6 +4,9 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomp
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
+import DifferentialGeometry.Geometry.Operator.RicciLinearization
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.Conversion
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.Tensor.Multilinear
@@ -80,19 +83,8 @@ theorem riemannPalatiniDecompositionC2Family_eq_ccTensor02Symm_kernel
         (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ T))
         (qA 0) (qA 1) (qA 2) (qA 3) := by
-  have h0 := curvatureDecompositionMonomialCoeffField_unitValue_pair_eq_ccTensor02Symm (I := I) (M := M) g₀
-    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T (qA 0)
-  have h1 := curvatureDecompositionMonomialCoeffField_unitValue_pair_eq_ccTensor02Symm (I := I) (M := M) g₀
-    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T (qA 1)
-  have h2 := curvatureDecompositionMonomialCoeffField_unitValue_pair_eq_ccTensor02Symm (I := I) (M := M) g₀
-    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T (qA 2)
-  have h3 := curvatureDecompositionMonomialCoeffField_unitValue_pair_eq_ccTensor02Symm (I := I) (M := M) g₀
-    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T (qA 3)
-  rw [riemannPalatiniDecompositionC2Family, hq 0, hq 1, hq 2, hq 3]
-  simp only [Equiv.Perm.mul_def, curvatureActionKernelCoeffField]
-  rw [← h0, ← h1, ← h2, ← h3]
-  module
-
+  exact DifferentialGeometry.Geometry.Operator.riemannPalatiniDecomposition_eq_curvatureActionKernel_symm
+    (I := I) (M := M) g₀ T hδ hδZ qA qB hq s
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem covariantJetJointSmoothness_const_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
@@ -132,6 +124,16 @@ private def backgroundRiemannCommWeightKernel (g₀ : SmoothRiemannianMetric I M
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)))
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+private lemma cometricDoubleTraceCc_eq_secondMetric (g₀ g₁ : SmoothRiemannianMetric I M) (s : ℕ) :
+    cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ s =
+      secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ s := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private lemma backgroundRiemannCommWeightKernel_eq (g₀ : SmoothRiemannianMetric I M) :
+    backgroundRiemannCommWeightKernel (I := I) (M := M) g₀ =
+      riemannCometricDoubleTraceContraction (I := I) (M := M) g₀ := rfl
+
 set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -149,69 +151,10 @@ private lemma palatiniBackgroundRTermWeight_toModel (g₀ : SmoothRiemannianMetr
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 3)))
             (smoothOrthoFrame (I := I) g₀ x e x) := by
-  classical
-  set Y : Tensor0SSpace 6 I x :=
-    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 (Equiv.swap (1 : Fin 6) 3)
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀))).toSection x) D with hY_def
-  have hYval : ∀ w : Fin 6 → E,
-      Tensor0SSpace.toModel Y w =
-        Tensor0SSpace.toModel D ![w 0, w 3] *
-          unitModel (I := I) (M := M) g₀ 4
-            (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x ![w 2, w 1, w 4, w 5] := by
-    intro w
-    rw [hY_def]
-    rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 (Equiv.swap (1 : Fin 6) 3)
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀))).toSection x) D) =
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr (Equiv.swap (1 : Fin 6) 3)
-            ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x)) D) from by
-      rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) (Equiv.swap (1 : Fin 6) 3)
-      ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x) D]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀
-      (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x D
-      (fun i => w ((Equiv.swap (1 : Fin 6) 3) i))]
-    refine congrArg₂ (· * ·) ?_ ?_
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> simp [Equiv.swap_apply_def]
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> simp [Equiv.swap_apply_def]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-      (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀).toSection x) D) =
-      cometricDoubleTraceFib (I := I) g₀ 4 x Y from by
-    rw [hY_def, backgroundRiemannCommWeightKernel]
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [cometricDoubleTraceFib_toModel (I := I) g₀ 4 x Y]
-  rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₀ x)]
-  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₀ x
-    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-    (Tensor0SSpace.toModel Y) m]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [hYval]
-  change Tensor0SSpace.toModel D
-      ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₀ x e x), m 1] *
-      unitModel (I := I) (M := M) g₀ 4
-        (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-        ![m 0, tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₀ x e x), m 2, m 3] = _
-  have hr := riemannLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₀ g₀ x
-    ![m 0, tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (smoothOrthoFrame (I := I) g₀ x e x), m 2, m 3]
-  rw [hr]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three,
-    ContinuousLinearEquiv.symm_apply_apply]
+  rw [backgroundRiemannCommWeightKernel_eq]
+  simpa only [tangentSpaceModelContinuousLinearEquiv_apply,
+    tangentSpaceModelContinuousLinearEquiv_symm_apply] using
+    bgRTermWeight_toModel (I := I) (M := M) g₀ x D m
 
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -220,202 +163,13 @@ private theorem palatiniBackgroundRComm_eq_decomposition (g₀ g : SmoothRiemann
       ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
         (cometricDoubleTraceCc (I := I) (M := M) g₀ g 2)
         (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀) := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g).toSection x) D) =
-      backgroundRiemannBiContrFib (I := I) g₀ g x D from rfl]
-  rw [show backgroundRiemannBiContrFib (I := I) g₀ g x =
-      backgroundRiemannBiContrFibFixedFrame (I := I) g₀ (smoothOrthoFrame (I := I) g x) x from rfl]
-  rw [backgroundRiemannBiContrFibFixedFrame_toModel (I := I) g₀ (smoothOrthoFrame (I := I) g x) x D
-    (fun j => (v j : E))]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g 2)
-        (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀)).toSection x) D) =
-      cometricDoubleTraceFib (I := I) g 2 x
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀).toSection x) D) from by
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  beta_reduce
-  rw [cometricDoubleTraceFib_toModel (I := I) g 2 x]
-  rw [modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g x)]
-  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g x
-    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-    (Tensor0SSpace.toModel
-      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (backgroundRiemannCommWeightKernel (I := I) (M := M) g₀).toSection x) D))
-    (fun j => (v j : E))]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  let v0 : TangentSpace I x :=
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)
-  let v1 : TangentSpace I x :=
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)
-  rw [palatiniBackgroundRTermWeight_toModel g₀ x D]
-  change Tensor0SSpace.toModel D
-      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (riemannOp (LeviCivita (I := I) g₀) x
-            (smoothOrthoFrame (I := I) g x c x) v0 v1))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g x c x))
-          (fun i : Fin 0 => i.elim0))) =
-    ∑ e : Fin (Module.finrank ℝ E),
-      Tensor0SSpace.toModel D
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x e x))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g x c x))
-              (fun i : Fin 0 => i.elim0))) *
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
-            (smoothOrthoFrame (I := I) g x c x) v0 v1)
-          (smoothOrthoFrame (I := I) g₀ x e x)
-  have hu_exp : tangentSpaceModelContinuousLinearEquiv (I := I) x
-      (riemannOp (LeviCivita (I := I) g₀) x
-        (smoothOrthoFrame (I := I) g x c x) v0 v1) =
-      ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
-            (smoothOrthoFrame (I := I) g x c x) v0 v1)
-          (smoothOrthoFrame (I := I) g₀ x e x) •
-        tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₀ x e x) := by
-    rw [show (∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
-            (smoothOrthoFrame (I := I) g x c x) v0 v1)
-          (smoothOrthoFrame (I := I) g₀ x e x) •
-        tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₀ x e x)) =
-        tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (∑ e : Fin (Module.finrank ℝ E),
-          g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
-              (smoothOrthoFrame (I := I) g x c x) v0 v1)
-            (smoothOrthoFrame (I := I) g₀ x e x) •
-          smoothOrthoFrame (I := I) g₀ x e x) from by
-      rw [map_sum]
-      refine Finset.sum_congr rfl fun e _ => ?_
-      rw [map_smul]]
-    have hrep := palatiniOrthoFrame_center_repr (I := I) (M := M) g₀ x
-      (riemannOp (LeviCivita (I := I) g₀) x (smoothOrthoFrame (I := I) g x c x) v0 v1)
-    conv_lhs => rw [hrep]
-    refine congrArg _ (Finset.sum_congr rfl fun e _ => ?_)
-    rw [g₀.symm x (smoothOrthoFrame (I := I) g₀ x e x)
-      (riemannOp (LeviCivita (I := I) g₀) x
-        (smoothOrthoFrame (I := I) g x c x) v0 v1)]
-  rw [hu_exp]
-  rw [CurvatureCoefficientDifferenceJetTower.toModel_cons_sum_smul (E := E) (Tensor0SSpace.toModel D)
-    (Module.finrank ℝ E)
-    (fun e => g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
-        (smoothOrthoFrame (I := I) g x c x) v0 v1)
-      (smoothOrthoFrame (I := I) g₀ x e x))
-    (fun e => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      (smoothOrthoFrame (I := I) g₀ x e x))
-    (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (smoothOrthoFrame (I := I) g x c x))
-      (fun i : Fin 0 => i.elim0))]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [mul_comm]
+  rw [cometricDoubleTraceCc_eq_secondMetric, backgroundRiemannCommWeightKernel_eq]
+  exact bgRCommCoeffField_eq_decomposition (I := I) (M := M) g₀ g
 
 def palatiniRicciContractionWeightBPerm : Equiv.Perm (Fin 6) :=
   ⟨fun i => (![5, 0, 2, 1, 4, 3] : Fin 6 → Fin 6) i,
    fun i => (![1, 3, 2, 5, 4, 0] : Fin 6 → Fin 6) i,
    by decide, by decide⟩
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem palatiniOrthoFrameBasis_at_center (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    ∃ bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
-      ∀ i, bse i = smoothOrthoFrame (I := I) g₀ x i x := by
-  classical
-  have horth : ∀ a b : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-        (smoothOrthoFrame (I := I) g₀ x b x) = if a = b then 1 else 0 :=
-    fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x a b
-  have he_li : LinearIndependent ℝ
-      (fun i => smoothOrthoFrame (I := I) g₀ x i x) := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g₀.inner x (smoothOrthoFrame (I := I) g₀ x k x)
-        (∑ j ∈ fs, c j • smoothOrthoFrame (I := I) g₀ x j x) = 0 := by
-      rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g₀.inner x (smoothOrthoFrame (I := I) g₀ x k x)
-        (c j • smoothOrthoFrame (I := I) g₀ x j x) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g₀.inner x (smoothOrthoFrame (I := I) g₀ x k x)).map_smul (c j),
-        smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ E :=
-    Fintype.card_fin _
-  exact ⟨basisOfLinearIndependentOfCardEqFinrank he_li hcard,
-    fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i⟩
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem palatiniOrthoFrame_expansion_at_center (g₀ : SmoothRiemannianMetric I M)
-    (x : M) (u : TangentSpace I x) :
-    u = ∑ i : Fin (Module.finrank ℝ E),
-      g₀.inner x u (smoothOrthoFrame (I := I) g₀ x i x) •
-        smoothOrthoFrame (I := I) g₀ x i x := by
-  classical
-  obtain ⟨bse, hbse⟩ := palatiniOrthoFrameBasis_at_center (I := I) (M := M) g₀ x
-  have horth : ∀ a b : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-        (smoothOrthoFrame (I := I) g₀ x b x) = if a = b then 1 else 0 :=
-    fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x a b
-  have hcoeff : ∀ j : Fin (Module.finrank ℝ E),
-      g₀.inner x u (smoothOrthoFrame (I := I) g₀ x j x) = bse.repr u j := by
-    intro j
-    rw [g₀.symm x u (smoothOrthoFrame (I := I) g₀ x j x)]
-    conv_lhs => rw [← bse.sum_repr u]
-    rw [map_sum]
-    rw [Finset.sum_congr rfl (fun i (_ : i ∈ Finset.univ) => by
-      rw [(g₀.inner x (smoothOrthoFrame (I := I) g₀ x j x)).map_smul (bse.repr u i),
-        smul_eq_mul, hbse i, horth j i])]
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [ite_eq_left rfl, mul_one]
-    · intro i _ hij
-      rw [ite_eq_right (fun h => hij h.symm), mul_zero]
-  calc u = ∑ i : Fin (Module.finrank ℝ E), bse.repr u i • bse i := (bse.sum_repr u).symm
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner x u (smoothOrthoFrame (I := I) g₀ x i x) •
-          smoothOrthoFrame (I := I) g₀ x i x := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [hcoeff i, hbse i]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatiniCcTensorBilin_expand_left (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) (x : M) (u w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ S x u w =
-      ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x u (smoothOrthoFrame (I := I) g₀ x e x) *
-          smoothCcTensorBilinForm (I := I) g₀ S x (smoothOrthoFrame (I := I) g₀ x e x) w := by
-  conv_lhs => rw [palatiniOrthoFrame_expansion_at_center (I := I) (M := M) g₀ x u]
-  rw [map_sum (smoothCcTensorBilinForm (I := I) g₀ S x) _ Finset.univ,
-    sum_apply]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [map_smul (smoothCcTensorBilinForm (I := I) g₀ S x), smul_apply,
-    smul_eq_mul]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatiniCcTensorBilin_expand_right (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) (x : M) (u w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ S x u w =
-      ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) *
-          smoothCcTensorBilinForm (I := I) g₀ S x u (smoothOrthoFrame (I := I) g₀ x e x) := by
-  conv_lhs => rw [palatiniOrthoFrame_expansion_at_center (I := I) (M := M) g₀ x w]
-  rw [map_sum (smoothCcTensorBilinForm (I := I) g₀ S x u) _ Finset.univ]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [map_smul (smoothCcTensorBilinForm (I := I) g₀ S x u), smul_eq_mul]
 
 def palatiniRicciContractionWeightA (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 4 :=
@@ -433,114 +187,19 @@ def palatiniRicciContractionWeightB (g₀ : SmoothRiemannianMetric I M)
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S))
 
-set_option backward.isDefEq.respectTransparency false in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma palatiniRicciContractionWeight_unitModel_gen (g₀ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 6)) (S : SmoothCcTensor g₀ 0 2) (x : M) (m : Fin 4 → E) :
-    unitModel (I := I) (M := M) g₀ 4
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S))) x m =
-      ∑ e : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 2 S x
-            ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 0)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 1))] *
-          unitModel (I := I) (M := M) g₀ 4
-            (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-            ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 2)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 3)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 4)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 5))] := by
-  classical
-  set R4 : SmoothCcTensor g₀ 0 4 := riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀ with hR4_def
-  set Sval : Tensor0SSpace 2 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
-      (unitTensor (I := I) (M := M) x) with hSval_def
-  set Y : Tensor0SSpace 6 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S)).toSection x)
-      (unitTensor (I := I) (M := M) x) with hY_def
-  have hYval : ∀ w : Fin 6 → E,
-      Tensor0SSpace.toModel Y w =
-        Tensor0SSpace.toModel Sval ![(w (σ 0) : E), (w (σ 1) : E)] *
-          unitModel (I := I) (M := M) g₀ 4 R4 x
-            ![(w (σ 2) : E), (w (σ 3) : E), (w (σ 4) : E), (w (σ 5) : E)] := by
-    intro w
-    rw [hY_def]
-    rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S)).toSection x)
-        (unitTensor (I := I) (M := M) x)) =
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr σ
-            ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S).toSection x))
-          (unitTensor (I := I) (M := M) x)) from by
-      rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) σ
-      ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S).toSection x)
-      (unitTensor (I := I) (M := M) x)]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S).toSection x)
-        (unitTensor (I := I) (M := M) x)) =
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4).toSection x) Sval) from by
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀ R4 x Sval (fun i => w (σ i))]
-    refine congrArg₂ (· * ·) ?_ ?_
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    · rw [show unitModel (I := I) (M := M) g₀ 4 R4 x
-          (fun k : Fin 4 => ((fun i => w (σ i)) (Fin.natAdd 2 k) : E)) =
-          unitModel (I := I) (M := M) g₀ 4 R4 x
-            ![(w (σ 2) : E), (w (σ 3) : E), (w (σ 4) : E), (w (σ 5) : E)] from by
-        refine congrArg _ ?_
-        funext k
-        fin_cases k <;> rfl]
-  rw [show unitModel (I := I) (M := M) g₀ 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S))) x =
-      Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₀ 4 x Y) from by
-    rw [unitModel, hY_def]
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [cometricDoubleTraceFib_toModel (I := I) g₀ 4 x Y]
-  rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₀ x)]
-  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₀ x
-    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-    (Tensor0SSpace.toModel Y) m]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [hYval]
-  rfl
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private lemma palatiniRicciContractionWeightA_eq (g₀ : SmoothRiemannianMetric I M)
+    (S : SmoothCcTensor g₀ 0 2) :
+    palatiniRicciContractionWeightA (I := I) (M := M) g₀ S =
+      ricciContractionWeightA (I := I) (M := M) g₀ S := rfl
 
-set_option backward.isDefEq.respectTransparency false in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private lemma palatiniRicciContractionWeightB_eq (g₀ : SmoothRiemannianMetric I M)
+    (S : SmoothCcTensor g₀ 0 2) :
+    palatiniRicciContractionWeightB (I := I) (M := M) g₀ S =
+      ricciContractionWeightB (I := I) (M := M) g₀ S := rfl
+
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma palatiniRicciContractionWeights_unitModel_eq_kernel (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (p q v0 v1 : TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 4
@@ -550,106 +209,9 @@ private lemma palatiniRicciContractionWeights_unitModel_eq_kernel (g₀ : Smooth
       smoothCcTensorBilinForm (I := I) g₀ S x (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1 +
         smoothCcTensorBilinForm (I := I) g₀ S x q
           (riemannOp (LeviCivita (I := I) g₀) x v0 p v1) := by
-  classical
-  rw [palatiniUnitModel_add (I := I) (M := M) g₀ 4
-    (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S)
-      (palatiniRicciContractionWeightB (I := I) (M := M) g₀ S) x,
-    add_apply]
-  have hA : unitModel (I := I) (M := M) g₀ 4 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S) x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)] =
-      smoothCcTensorBilinForm (I := I) g₀ S x (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1 := by
-    rw [show palatiniRicciContractionWeightA (I := I) (M := M) g₀ S =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 (Equiv.swap (1 : Fin 6) 3)
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S)) from rfl]
-    rw [palatiniRicciContractionWeight_unitModel_gen (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 6) 3) S x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)]]
-    rw [palatiniCcTensorBilin_expand_left (I := I) (M := M) g₀ S x
-      (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1]
-    refine Finset.sum_congr rfl fun e _ => ?_
-    change unitModel (I := I) (M := M) g₀ 2 S x
-        ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E), (v1 : E)] *
-      unitModel (I := I) (M := M) g₀ 4
-        (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-        ![(v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-          (p : E), (q : E)] = _
-    have hr : unitModel (I := I) (M := M) g₀ 4
-        (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-        ![(v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-          (p : E), (q : E)] =
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x v0 p q)
-          (smoothOrthoFrame (I := I) g₀ x e x) := by
-      rw [show (![(v0 : E),
-          ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-          (p : E), (q : E)] : Fin 4 → E) =
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x v0,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x e x),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x p,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x q] from by
-        funext k
-        fin_cases k <;> rfl]
-      simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three,
-        ContinuousLinearEquiv.symm_apply_apply] using
-        (riemannLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₀ g₀ x
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x v0,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x e x),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x p,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x q])
-    rw [hr, unitModel_eq_ccTensorBilin_local]
-    exact mul_comm _ _
-  have hB : unitModel (I := I) (M := M) g₀ 4 (palatiniRicciContractionWeightB (I := I) (M := M) g₀ S) x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)] =
-      smoothCcTensorBilinForm (I := I) g₀ S x q (riemannOp (LeviCivita (I := I) g₀) x v0 p v1) := by
-    rw [show palatiniRicciContractionWeightB (I := I) (M := M) g₀ S =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 palatiniRicciContractionWeightBPerm
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S)) from rfl]
-    rw [palatiniRicciContractionWeight_unitModel_gen (I := I) (M := M) g₀ palatiniRicciContractionWeightBPerm S x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)]]
-    rw [palatiniCcTensorBilin_expand_right (I := I) (M := M) g₀ S x q
-      (riemannOp (LeviCivita (I := I) g₀) x v0 p v1)]
-    refine Finset.sum_congr rfl fun e _ => ?_
-    change unitModel (I := I) (M := M) g₀ 2 S x
-        ![(q : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] *
-      unitModel (I := I) (M := M) g₀ 4
-        (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-        ![(v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-          (p : E), (v1 : E)] = _
-    have hr : unitModel (I := I) (M := M) g₀ 4
-        (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-        ![(v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-          (p : E), (v1 : E)] =
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x v0 p v1)
-          (smoothOrthoFrame (I := I) g₀ x e x) := by
-      rw [show (![(v0 : E),
-          ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-          (p : E), (v1 : E)] : Fin 4 → E) =
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x v0,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x e x),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x p,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x v1] from by
-        funext k
-        fin_cases k <;> rfl]
-      simpa only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three,
-        ContinuousLinearEquiv.symm_apply_apply] using
-        (riemannLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₀ g₀ x
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x v0,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x e x),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x p,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x v1])
-    rw [hr, unitModel_eq_ccTensorBilin_local]
-    exact mul_comm _ _
-  rw [hA, hB]
+  rw [palatiniRicciContractionWeightA_eq, palatiniRicciContractionWeightB_eq]
+  exact DifferentialGeometry.Geometry.Operator.ricciContractionWeights_unitModel_eq_riemannKernel
+    (I := I) (M := M) g₀ S x p q v0 v1
 
 set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in

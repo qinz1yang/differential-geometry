@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.Alternating.Curry
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FinCases
+import DifferentialGeometry.Tensor.LinearAlgebra.Orientation.Split
+import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
 
 set_option autoImplicit false
 noncomputable section
@@ -70,12 +72,64 @@ theorem normalFirstOrientation_basis_independent (e : (ℝ × F) ≃ₗ[ℝ] E)
     (b b' : Basis (Fin 2) ℝ F) (o : Orientation ℝ E (Fin 3)) :
     normalFirstOrientation e b o = normalFirstOrientation e b' o := rfl
 
-theorem normalFirstOrientation_neg (e : (ℝ × F) ≃ₗ[ℝ] E) (b : Basis (Fin 2) ℝ F)
-    (o : Orientation ℝ E (Fin 3)) : normalFirstOrientation e b (-o) = -normalFirstOrientation e b o := by
+theorem normalFirstOrientation_eq_splitInducedOrientation (e : (ℝ × F) ≃ₗ[ℝ] E)
+    (b : Basis (Fin 2) ℝ F) (o : Orientation ℝ E (Fin 3)) :
+    normalFirstOrientation e b o =
+      splitInducedOrientation (Basis.singleton (Fin 1) ℝ) b finSumFinEquiv e o := by
   induction o using Module.Ray.ind with
   | h ω hω =>
-    rw [neg_rayOfNeZero, normalFirstOrientation_apply, normalFirstOrientation_apply, neg_rayOfNeZero]
-    congr 1
+    rw [normalFirstOrientation_apply]
+    unfold splitInducedOrientation
+    let frame := normalFirstBasis e b
+    have hframeB : splitFrameBasis (Basis.singleton (Fin 1) ℝ) b finSumFinEquiv e = frame := rfl
+    have hfb : normalFirstContraction e ω b = ω frame := by
+      rw [normalFirstContraction_apply]
+      congr 1
+      funext i
+      cases i using Fin.cases with
+      | zero => exact (normalFirstBasis_zero e b).symm
+      | succ i => exact (normalFirstBasis_succ e b i).symm
+    have hsign : frame.orientation = rayOfNeZero ℝ ω hω ↔ 0 < ω frame := by
+      rw [Basis.orientation, ray_eq_iff]
+      have hωframe : ω frame ≠ 0 := (ω.map_basis_ne_zero_iff frame).mpr hω
+      conv_lhs => rw [ω.eq_smul_basis_det frame]
+      exact sameRay_smul_right_iff_of_ne frame.det_ne_zero hωframe
+    by_cases hframe : frame.orientation = rayOfNeZero ℝ ω hω
+    · rw [hframeB, ite_eq_left hframe]
+      have hpos : 0 < normalFirstContraction e ω b := by
+        rw [hfb]
+        exact hsign.mp hframe
+      apply (ray_eq_iff _ _).mpr
+      rw [(normalFirstContraction e ω).eq_smul_basis_det b]
+      exact (sameRay_smul_left_iff_of_ne b.det_ne_zero hpos.ne').mpr hpos
+    · rw [hframeB, ite_eq_right hframe]
+      have hne : rayOfNeZero ℝ (normalFirstContraction e ω)
+          (normalFirstContraction_ne_zero e b ω hω) ≠ b.orientation := by
+        intro heq
+        have hfne : normalFirstContraction e ω ≠ 0 :=
+          normalFirstContraction_ne_zero e b ω hω
+        have hfbne : normalFirstContraction e ω b ≠ 0 :=
+          ((normalFirstContraction e ω).map_basis_ne_zero_iff b).mpr hfne
+        have hsr : SameRay ℝ (normalFirstContraction e ω) b.det := by
+          rw [Basis.orientation] at heq
+          exact (ray_eq_iff _ _).mp heq
+        rw [(normalFirstContraction e ω).eq_smul_basis_det b] at hsr
+        have hposf : 0 < normalFirstContraction e ω b :=
+          (sameRay_smul_left_iff_of_ne b.det_ne_zero hfbne).mp hsr
+        have hpos : 0 < ω frame := by
+          rw [← hfb]
+          exact hposf
+        exact hframe (hsign.mpr hpos)
+      let : FiniteDimensional ℝ F := b.finiteDimensional_of_finite
+      have hcard : Fintype.card (Fin 2) = Module.finrank ℝ F :=
+        (Module.finrank_eq_card_basis b).symm
+      exact (Orientation.ne_iff_eq_neg _ _ hcard).mp hne
+
+theorem normalFirstOrientation_neg (e : (ℝ × F) ≃ₗ[ℝ] E) (b : Basis (Fin 2) ℝ F)
+    (o : Orientation ℝ E (Fin 3)) : normalFirstOrientation e b (-o) = -normalFirstOrientation e b o := by
+  rw [normalFirstOrientation_eq_splitInducedOrientation,
+    normalFirstOrientation_eq_splitInducedOrientation,
+    splitInducedOrientation_neg]
 
 def normalFirstReflection : (ℝ × F) ≃ₗ[ℝ] (ℝ × F) :=
   (LinearEquiv.neg ℝ : ℝ ≃ₗ[ℝ] ℝ).prodCongr (LinearEquiv.refl ℝ F)
@@ -107,13 +161,7 @@ theorem normalFirstOrientation_reflect_normal (e : (ℝ × F) ≃ₗ[ℝ] E)
 theorem normalFirstOrientation_map (e : (ℝ × F) ≃ₗ[ℝ] E) (g : E ≃ₗ[ℝ] G)
     (b : Basis (Fin 2) ℝ F) (o : Orientation ℝ E (Fin 3)) :
     normalFirstOrientation (e.trans g) b (Orientation.map (Fin 3) g o) = normalFirstOrientation e b o := by
-  induction o using Module.Ray.ind with
-  | h ω hω =>
-    rw [Orientation.map_apply, normalFirstOrientation_apply, normalFirstOrientation_apply]
-    congr 1
-    ext v
-    simp only [normalFirstContraction_apply, AlternatingMap.compLinearMap_apply]
-    congr 1
-    funext i
-    cases i using Fin.cases <;> simp
+  rw [normalFirstOrientation_eq_splitInducedOrientation,
+    normalFirstOrientation_eq_splitInducedOrientation,
+    splitInducedOrientation_map]
 end DifferentialGeometry.Topology.Manifold

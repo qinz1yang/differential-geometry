@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckNormalization
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.UniformConvergenceRatio
 
 noncomputable section
 
@@ -23,19 +24,35 @@ theorem TerminalLimitMetric.eventually_scalar_range_on_canonical_domains
       ∀ v ∈ W.domain.carrier,
         metricScalarAt L.metric x / (2 * C2) ≤ G.flow.scalar t v ∧
           G.flow.scalar t v ≤ C2 * (metricScalarAt L.metric x + 1) := by
-  have hlow := (L.tendsto_metricScalarAt x).eventually (Ioi_mem_nhds (half_lt_self hx))
-  have hhigh := (L.tendsto_metricScalarAt x).eventually_lt_const (lt_add_one _)
-  filter_upwards [hlow, hhigh] with t htlo hthi
-  intro W v hv
-  have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
-  have hs := W.scalar_bounds v hv
-  constructor
-  · have hmul := mul_le_mul_of_nonneg_left htlo.le (inv_pos.mpr hC2).le
-    have heq : C2⁻¹ * (metricScalarAt L.metric x / 2) =
-        metricScalarAt L.metric x / (2 * C2) := by field_simp
-    rw [heq] at hmul
-    exact hmul.trans hs.1
-  · exact hs.2.trans (mul_le_mul_of_nonneg_left hthi.le hC2.le)
+  by_cases hC2 : 1 ≤ C2
+  · let F : P.Carrier → ℝ := fun _ => metricScalarAt L.metric x
+    let D : ℝ → Set P.Carrier := fun t =>
+      {v | ∃ W : CanonicalWitness G.flow eps C1 C2 x.val t, v ∈ W.domain.carrier}
+    have hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝[<] s,
+        |G.flow.scalar t x.val - F x.val| < ε := by
+      intro ε hε
+      have h := (Metric.tendsto_nhds.mp (L.tendsto_metricScalarAt x)) ε hε
+      change ∀ᶠ t in 𝓝[<] s,
+        |metricScalarAt (G.flow.base.metric t) x - metricScalarAt L.metric x| < ε
+      simpa only [Real.dist_eq] using h
+    have hratio : ∀ᶠ t in 𝓝[<] s, ∀ v ∈ D t,
+        G.flow.scalar t x.val ≤ C2 * G.flow.scalar t v ∧
+          G.flow.scalar t v ≤ C2 * G.flow.scalar t x.val := by
+      filter_upwards with t v hv
+      obtain ⟨W, hvW⟩ := hv
+      have hs := W.scalar_bounds v hvW
+      refine ⟨?_, hs.2⟩
+      have hm := mul_le_mul_of_nonneg_left hs.1 (zero_le_one.trans hC2)
+      simpa only [← mul_assoc, mul_inv_cancel₀ (zero_lt_one.trans_le hC2).ne',
+        one_mul] using hm
+    have hbounds := DifferentialGeometry.Analysis.eventually_bounds_of_ratio_and_tendsto_at_center
+      (l := 𝓝[<] s) (F := F) (f := fun t v => G.flow.scalar t v)
+      (x := x.val) (C := C2) (by dsimp only [F]; exact hx) hC2 hconv hratio
+    filter_upwards [hbounds] with t ht W v hv
+    exact ⟨le_of_lt (ht v ⟨W, hv⟩).1, le_of_lt (ht v ⟨W, hv⟩).2⟩
+  · filter_upwards with t W
+    exact absurd W.one_le_comparison_constant hC2
+
 
 theorem TerminalLimitMetric.eventually_cap_neck_compact_capture
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))

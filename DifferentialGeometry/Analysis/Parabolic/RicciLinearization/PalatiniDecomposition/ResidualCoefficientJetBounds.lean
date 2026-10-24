@@ -387,14 +387,11 @@ theorem ricci_background_curvature_difference_l2_jet_bound_on_metric_path
     have hK_nn : 0 ≤ C i * Kflat i := mul_nonneg (hC_nn i) (hKflat_nn i)
     nlinarith only [hwin_nn, hK_nn]
 
-private lemma palatiniTupleWindow_le_boundedWindow (b : ℕ → ℝ) (_hb : ∀ j, 0 ≤ b j)
+private lemma palatiniTupleWindow_le_boundedWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {K W : ℕ} (hW : W ≤ K + 1) :
     Combinatorics.antidiagonalTupleGridWindow b W ≤
-      Combinatorics.boundedFactorGridWindow b K W := by
-  rw [Combinatorics.antidiagonalTupleGridWindow, Combinatorics.boundedFactorGridWindow]
-  refine Finset.sum_le_sum fun k hk => ?_
-  rw [Finset.mem_range] at hk
-  exact le_of_eq (Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b (by omega))
+      Combinatorics.boundedFactorGridWindow b K W :=
+  Combinatorics.antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ b hb hW
 
 private lemma palatiniSingleCell_le_boundedGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {K q : ℕ} (hq : 1 ≤ q) (hqK : q ≤ K) :

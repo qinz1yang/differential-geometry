@@ -1,10 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
 
 noncomputable section
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+  DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman
@@ -33,41 +35,19 @@ theorem lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds
         gRef.inner (alpha s) (lVelocity (I := I) alpha s)
           (lVelocity (I := I) alpha s)) +
       C * (b - a) ≤ lRegularizedAction S T alpha a b := by
-  have href' : IntervalIntegrable
-      (fun s => (c / 2) *
-        gRef.inner (alpha s) (lVelocity (I := I) alpha s)
-          (lVelocity (I := I) alpha s)) volume a b :=
-    href.const_mul (c / 2)
-  have hmono :
-      (∫ s in a..b, (c / 2) *
-          gRef.inner (alpha s) (lVelocity (I := I) alpha s)
-            (lVelocity (I := I) alpha s) + C) ≤
-        ∫ s in a..b, lRegularizedLagrangian S T alpha s := by
-    refine intervalIntegral.integral_mono_on_of_le_Ioo hab
-      (href'.add intervalIntegrable_const) hLag ?_
-    intro s hs
-    change
-      (c / 2) * gRef.inner (alpha s) (lVelocity (I := I) alpha s)
-          (lVelocity (I := I) alpha s) + C ≤
-        (1 / 2 : Real) *
-            (S.base.metric (T - s ^ 2)).inner (alpha s)
-              (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
-          2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)
-    calc
-      (c / 2) * gRef.inner (alpha s) (lVelocity (I := I) alpha s)
-            (lVelocity (I := I) alpha s) + C =
-          (1 / 2 : Real) *
-              (c * gRef.inner (alpha s) (lVelocity (I := I) alpha s)
-                (lVelocity (I := I) alpha s)) + C := by ring
-      _ ≤ (1 / 2 : Real) *
-              (S.base.metric (T - s ^ 2)).inner (alpha s)
-                (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
-            2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s) :=
-        add_le_add (mul_le_mul_of_nonneg_left (hg s hs) (by norm_num))
-          (hpot s hs)
-  rw [intervalIntegral.integral_add href' intervalIntegrable_const,
-    intervalIntegral.integral_const] at hmono
-  simpa [lRegularizedAction, smul_eq_mul, mul_comm] using hmono
+  have hLag' : IntervalIntegrable
+      (fun s : ℝ => (1 / 2 : ℝ) *
+          (S.base.metric (T - s ^ 2)).inner (alpha s)
+            (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
+        2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) volume a b := by
+    change IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b
+    exact hLag
+  have h := action_ge_reference_energy_add_constant
+    (g := fun s : ℝ => S.base.metric (T - s ^ 2)) (gRef := gRef)
+    (V := fun s : ℝ => S.scalar (T - s ^ 2))
+    (γ := alpha) (v := fun s : ℝ => lVelocity (I := I) alpha s)
+    (a := a) (b := b) (c := c) (C := C) hab hg hpot href hLag'
+  simpa [lRegularizedAction, lRegularizedLagrangian] using h
 
 end DifferentialGeometry.RicciFlow.Perelman
 

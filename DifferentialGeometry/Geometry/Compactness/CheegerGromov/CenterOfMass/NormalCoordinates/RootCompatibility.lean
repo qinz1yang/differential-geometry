@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
 import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
+import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedSum
 
 noncomputable section
 open scoped BigOperators ContDiff Manifold
@@ -18,16 +19,10 @@ theorem invVelocitySum_eq_zero_of_linearMap_eq
       L (e.symm (z, ξ i)).2 = L' (e'.symm (z', ξ' i)).2)
     (hroot : invVelocitySum e' μ ξ' z' = 0) :
     invVelocitySum e μ ξ z = 0 := by
-  apply hL
-  rw [map_zero]
-  have hsum : L (invVelocitySum e μ ξ z) = L' (invVelocitySum e' μ ξ' z') := by
-    simp only [invVelocitySum, map_sum, map_smul]
-    apply Finset.sum_congr rfl
-    intro i _
-    by_cases hi : μ i = 0
-    · simp only [hi, zero_smul]
-    · rw [htransport i hi]
-  rw [hsum, hroot, map_zero]
+  apply DifferentialGeometry.Analysis.weightedSum_eq_zero_of_injective_linearMap
+    L L' hL μ (fun i => (e.symm (z, ξ i)).2) (fun i => (e'.symm (z', ξ' i)).2)
+  · exact htransport
+  · simpa only [invVelocitySum] using hroot
 
 end DifferentialGeometry.CheegerGromovCompactness
 end
@@ -81,12 +76,14 @@ theorem invVelocitySum_eq_zero_of_fiber_ball_subset
       B₂.inv (y, points i) = (⟨y, L₂ (e₂.symm (z₂, ξ₂ i)).2⟩ : TangentBundle I M))
     (hroot : CheegerGromovCompactness.invVelocitySum e₂ μ ξ₂ z₂ = 0) :
     CheegerGromovCompactness.invVelocitySum e₁ μ ξ₁ z₁ = 0 := by
-  apply CheegerGromovCompactness.invVelocitySum_eq_zero_of_linearMap_eq
-    e₁ e₂ μ ξ₁ ξ₂ z₁ z₂ L₁ L₂ hL₁ _ hroot
-  intro i hi
-  have heq := B₁.inv_eq_of_fiber_ball_subset B₂ (hd i hi) hsource₁ hsource₂
-  rw [hcoords₁ i hi, hcoords₂ i hi] at heq
-  exact congrArg (fun t : TangentBundle I M => (t.snd : E)) heq
+  apply DifferentialGeometry.Analysis.weightedSum_eq_zero_of_injective_linearMap
+    L₁ L₂ hL₁ μ (fun i => (e₁.symm (z₁, ξ₁ i)).2)
+      (fun i => (e₂.symm (z₂, ξ₂ i)).2)
+  · intro i hi
+    have heq := B₁.inv_eq_of_fiber_ball_subset B₂ (hd i hi) hsource₁ hsource₂
+    rw [hcoords₁ i hi, hcoords₂ i hi] at heq
+    exact congrArg (fun t : TangentBundle I M => (t.snd : E)) heq
+  · simpa only [CheegerGromovCompactness.invVelocitySum] using hroot
 
 end Exponential
 end Riemannian

@@ -74,3 +74,90 @@ theorem subsingleton_zero_supports_meeting_ball {ι : Type*} {ρ : X → ℝ} {�
   exact Set.disjoint_left.mp (hdisjoint hij) (hsub i hi hp) (hsub j hj hp)
 
 end DifferentialGeometry.MetricGeometry
+
+
+namespace DifferentialGeometry.Geometry.Metric
+
+variable {X : Type*} [PseudoMetricSpace X]
+
+theorem subsingleton_annular_supports_meeting_ball {ι : Type*} {ρ : X → ℝ} {Λ : NNReal}
+    (hρ : LipschitzWith Λ ρ) (hpos : ∀ x, 0 < ρ x)
+    (z : ι → X) (R : ι → ℝ) (S : ι → Set X) {p : X} {ℓ T : ℝ}
+    (hℓ : 0 < ℓ) (hT : 0 < T)
+    (hR : ∀ i, T * ρ (z i) ≤ R i)
+    (hsmall : 2 * (ℓ / T) + 2 * (ℓ * (Λ : ℝ)) ≤ 1 / 40)
+    (hsupport : ∀ i, S i ⊆ {x | 7 * R i / 40 < dist (z i) x ∧ dist (z i) x < 37 * R i / 40})
+    (hdisjoint : Pairwise fun i j => Disjoint (ball (z i) (R i)) (ball (z j) (R j))) :
+    {i | (S i ∩ ball p (ℓ * ρ p)).Nonempty}.Subsingleton ∧
+      ∀ i, (S i ∩ ball p (ℓ * ρ p)).Nonempty →
+        ∀ x ∈ ball p (ℓ * ρ p), 3 * R i / 20 < dist (z i) x ∧ dist (z i) x < 19 * R i / 20 := by
+  have hΛ0 : (0 : ℝ) ≤ Λ := NNReal.coe_nonneg Λ
+  have hℓT : 0 < ℓ / T := div_pos hℓ hT
+  have hsmall80 : 80 * (ℓ / T) + 80 * (ℓ * (Λ : ℝ)) ≤ 1 := by linarith
+  have hden : 0 < 1 - ℓ * (Λ : ℝ) := by nlinarith
+  have hshell : ∀ i, (S i ∩ ball p (ℓ * ρ p)).Nonempty →
+      ∀ x ∈ ball p (ℓ * ρ p), 3 * R i / 20 < dist (z i) x ∧ dist (z i) x < 19 * R i / 20 := by
+    intro i hmeet x hx
+    change dist x p < ℓ * ρ p at hx
+    obtain ⟨q, hqS, hqp⟩ := hmeet
+    change dist q p < ℓ * ρ p at hqp
+    have hRpos : 0 < R i := (mul_pos hT (hpos (z i))).trans_le (hR i)
+    have hqz : dist (z i) q < 37 * R i / 40 := (hsupport i hqS).2
+    have hdist : dist (z i) p < 37 * R i / 40 + ℓ * ρ p := by
+      have ht := dist_triangle (z i) q p
+      linarith
+    have hlip : ρ p ≤ ρ (z i) + (Λ : ℝ) * dist (z i) p := by
+      have hh := hρ.dist_le_mul p (z i)
+      rw [Real.dist_eq, dist_comm p (z i)] at hh
+      linarith [(abs_le.mp hh).2]
+    have hmul : (1 - ℓ * (Λ : ℝ)) * ρ p ≤ ρ (z i) + 37 * (Λ : ℝ) * R i / 40 := by
+      have hΛd : (Λ : ℝ) * dist (z i) p ≤
+          (Λ : ℝ) * (37 * R i / 40 + ℓ * ρ p) :=
+        mul_le_mul_of_nonneg_left hdist.le hΛ0
+      nlinarith
+    have hzle : 80 * ℓ * ρ (z i) ≤ 80 * (ℓ / T) * R i := by
+      calc
+        80 * ℓ * ρ (z i) = 80 * (ℓ / T) * (T * ρ (z i)) := by
+          field_simp [hT.ne']
+        _ ≤ 80 * (ℓ / T) * R i := mul_le_mul_of_nonneg_left (hR i) (by positivity)
+    have hmain : 80 * ℓ * (1 - ℓ * (Λ : ℝ)) * ρ p ≤
+        (80 * (ℓ / T) + 74 * (ℓ * (Λ : ℝ))) * R i := by
+      have h2 := mul_le_mul_of_nonneg_left hmul (by positivity : (0 : ℝ) ≤ 80 * ℓ)
+      nlinarith
+    have hcoef : 80 * (ℓ / T) + 74 * (ℓ * (Λ : ℝ)) ≤ 1 - ℓ * (Λ : ℝ) := by
+      nlinarith
+    have hfac : (80 * ℓ * ρ p) * (1 - ℓ * (Λ : ℝ)) ≤
+        R i * (1 - ℓ * (Λ : ℝ)) := by
+      calc
+        (80 * ℓ * ρ p) * (1 - ℓ * (Λ : ℝ)) =
+            80 * ℓ * (1 - ℓ * (Λ : ℝ)) * ρ p := by ring
+        _ ≤ (80 * (ℓ / T) + 74 * (ℓ * (Λ : ℝ))) * R i := hmain
+        _ ≤ (1 - ℓ * (Λ : ℝ)) * R i := mul_le_mul_of_nonneg_right hcoef hRpos.le
+        _ = R i * (1 - ℓ * (Λ : ℝ)) := by ring
+    have hbound : 80 * ℓ * ρ p ≤ R i := (mul_le_mul_iff_of_pos_right hden).mp hfac
+    have hqx : dist q x < 2 * (ℓ * ρ p) := by
+      have ht := dist_triangle q p x
+      rw [dist_comm p x] at ht
+      linarith
+    constructor
+    · have ht := dist_triangle (z i) x q
+      rw [dist_comm x q] at ht
+      linarith [(hsupport i hqS).1, hqx]
+    · have ht := dist_triangle (z i) q x
+      nlinarith [(hsupport i hqS).2, hqx, hbound]
+  refine ⟨?_, hshell⟩
+  intro i hi j hj
+  by_contra hne
+  have hpi : p ∈ ball (z i) (R i) := by
+    have hlt := (hshell i hi p (mem_ball_self (mul_pos hℓ (hpos p)))).2
+    rw [mem_ball, dist_comm]
+    have hRpos : 0 < R i := (mul_pos hT (hpos (z i))).trans_le (hR i)
+    linarith
+  have hpj : p ∈ ball (z j) (R j) := by
+    have hlt := (hshell j hj p (mem_ball_self (mul_pos hℓ (hpos p)))).2
+    rw [mem_ball, dist_comm]
+    have hRpos : 0 < R j := (mul_pos hT (hpos (z j))).trans_le (hR j)
+    linarith
+  exact (Set.disjoint_left.mp (hdisjoint hne)) hpi hpj
+
+end DifferentialGeometry.Geometry.Metric

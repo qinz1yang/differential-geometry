@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaRescaleP6CK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
+import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
 set_option autoImplicit false
 

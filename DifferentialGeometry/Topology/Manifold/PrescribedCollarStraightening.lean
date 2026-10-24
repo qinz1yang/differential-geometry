@@ -563,11 +563,8 @@ theorem exists_prescribedSupport_straightening_model_width (ε : ℝ) (hε : 0 <
         (∀ (p : SphereTwo) (t : EuclideanHalfSpace 1), t.1 0 < δ →
           Φ (modelIdentity (p, t)) = c (p, t)) ∧
         Set.EqOn Φ id (modelIdentity '' {q : ModelSpace | q.2.1 0 < ε})ᶜ := by
-  obtain ⟨s, _⟩ := exists_prescribedFlow_ne_refl ε hε
-  exact ⟨ε, hε, le_rfl, prescribedSupportCollar ε hε s,
-    modelStraighteningDiffeomorph ε hε s,
-    fun p t _ => by
-      rw [modelIdentity_apply, modelStraighteningDiffeomorph_apply, prescribedSupportCollar_apply],
-    modelStraighteningDiffeomorph_eqOn ε hε s⟩
+  obtain ⟨c, Φ, -, -, -, -, -, hΦc, hsupp⟩ :=
+    exists_prescribedSupport_straightening_model ε hε
+  exact ⟨ε, hε, le_rfl, c, Φ, fun p t _ => hΦc p t, hsupp⟩
 
 end DifferentialGeometry.Topology.Collar

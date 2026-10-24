@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRow
 import DifferentialGeometry.Geometry.Fibration.HeightComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+import DifferentialGeometry.Geometry.Comparison.MeanValue
 
 set_option autoImplicit false
 
@@ -413,7 +414,8 @@ theorem height_value_KA5_BAUGP
     calc |mvfderiv 𝓘(ℝ, E3) t z w - L (mvfderiv 𝓘(ℝ, E3) η z w)| ≤
         θ / 20 * ((ρ i)⁻¹ * Real.sqrt (g.inner z w w)) := h
       _ = θ / 20 * (ρ i)⁻¹ * Real.sqrt (g.inner z w w) := by ring
-  have hmv := abs_sub_le_of_mvfderiv_le_ball g hmetric (by positivity) hfd hfb hx
+  have hmv := DifferentialGeometry.Geometry.Comparison.abs_sub_le_of_mvfderiv_le_ball
+    (I := 𝓘(ℝ, E3)) g hmetric (by positivity) hfd hfb hx
   rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub, PiLp.sub_apply]
   have hxi : dist i x < 10 * ρ i := by rw [dist_comm]; exact mem_ball.mp hx
   have hL : ∀ v, L v = (A v) 0 := fun v => rfl

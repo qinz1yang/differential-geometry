@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonFlow
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonGerm
+import DifferentialGeometry.Topology.MetricSpace.Annulus
 
 set_option autoImplicit false
 
@@ -161,25 +162,7 @@ theorem isConnected_annulus {a b : ℝ} (ha : 0 < a) (hab : a < b) :
   have hrank : 1 < Module.rank ℝ (ℝ × ℝ) := by
     rw [rank_prod', Module.rank_self]
     norm_num
-  have hS := isConnected_sphere hrank (0 : ℝ × ℝ) zero_le_one
-  have hI : IsConnected (Ioo a b) := isConnected_Ioo hab
-  have himg : {p : ℝ × ℝ | a < ‖p‖ ∧ ‖p‖ < b} =
-      (fun q : (ℝ × ℝ) × ℝ => q.2 • q.1) '' (sphere 0 1 ×ˢ Ioo a b) := by
-    ext p
-    constructor
-    · rintro ⟨h1, h2⟩
-      have hp : ‖p‖ ≠ 0 := by linarith
-      refine ⟨(‖p‖⁻¹ • p, ‖p‖), ⟨?_, h1, h2⟩, ?_⟩
-      · rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hp]
-      · simp only
-        rw [smul_smul, mul_inv_cancel₀ hp, one_smul]
-    · rintro ⟨⟨u, s⟩, ⟨hu, hs⟩, rfl⟩
-      rw [mem_sphere_zero_iff_norm] at hu
-      simp only [mem_ofPred_eq, norm_smul, hu, mul_one, Real.norm_eq_abs,
-        abs_of_pos (ha.trans hs.1)]
-      exact hs
-  rw [himg]
-  exact (hS.prod hI).image _ (by fun_prop)
+  exact DifferentialGeometry.Topology.isConnected_annulus hrank ha hab
 
 theorem exists_collar_of_convex {X W : Set (ℝ × ℝ)} (hc : Convex ℝ X)
     (hne : (interior X).Nonempty) (hb : Bornology.IsBounded X) (hX : IsClosed X)

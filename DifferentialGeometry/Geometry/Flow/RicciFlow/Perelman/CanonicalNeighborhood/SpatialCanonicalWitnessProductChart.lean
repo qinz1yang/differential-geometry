@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Compactness.ProdReal
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +24,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
 
 omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
-  [J.Boundaryless] [IsManifold J ∞ N] [SigmaCompactSpace N] in
+  [J.Boundaryless] [T2Space N] [ConnectedSpace N] [IsManifold J ∞ N] [SigmaCompactSpace N] in
 private theorem false_of_isOpen_isCompact_subset_product_chart
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
     (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ V) {C : Set M} (hCo : IsOpen C) (hCc : IsCompact C)
@@ -57,11 +58,7 @@ private theorem false_of_isOpen_isCompact_subset_product_chart
     change (Φ (Φ.symm ⟨c, hCV hc⟩)).val ∈ C
     rw [Φ.apply_symm_apply]
     exact hc
-  have hQuniv : Q = univ := (IsClopen.eq_univ ⟨hQc.isClosed, hQo⟩ hQne)
-  have hR : IsCompact (univ : Set ℝ) := by
-    have himage := (hQuniv ▸ hQc).image (continuous_snd : Continuous (Prod.snd : N × ℝ → ℝ))
-    rwa [image_univ_of_surjective (Prod.snd_surjective)] at himage
-  exact noncompact_univ ℝ hR
+  exact hQne.ne_empty (_root_.Topology.eq_empty_of_isOpen_isCompact hQo hQc)
 
 theorem SpatialCanonicalWitness.exists_localNeck_of_product_chart
     (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
+import DifferentialGeometry.Tensor.Alternating.ExteriorPower.Simple
 
 set_option autoImplicit false
 
@@ -11,22 +13,6 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff BigOperators
-
-private theorem exists_wedge_coordinates (z : Fin 3 → ℝ) :
-    ∃ a b : Fin 3 → ℝ, ∀ i : Fin 3,
-      a (bivectorIndex3 i).1 * b (bivectorIndex3 i).2 -
-        a (bivectorIndex3 i).2 * b (bivectorIndex3 i).1 = z i := by
-  by_cases h₀ : z 0 = 0
-  · by_cases h₁ : z 1 = 0
-    · refine ⟨![0, 1, 0], ![0, 0, z 2], ?_⟩
-      intro i
-      fin_cases i <;> simp [bivectorIndex3, h₀, h₁]
-    · refine ⟨![1, z 2 / z 1, 0], ![0, 0, z 1], ?_⟩
-      intro i
-      fin_cases i <;> simp [bivectorIndex3, h₀, h₁]
-  · refine ⟨![1, 0, -(z 2 / z 0)], ![0, z 0, z 1], ?_⟩
-    intro i
-    fin_cases i <;> simp [bivectorIndex3, h₀]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -55,17 +41,19 @@ theorem three_bivector_quadratic_realized (g : SmoothRiemannianMetric I M) (x : 
   let z : Fin 3 → ℝ := fun i => ∑ k : Fin n, c k *
     (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
       basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1)
-  obtain ⟨a₀, b₀, hab⟩ := exists_wedge_coordinates z
+  obtain ⟨a₀, b₀, hab⟩ := exteriorPower.exists_wedge_coordinates z
   let a : TangentSpace I x := basis.equivFun.symm a₀
   let b : TangentSpace I x := basis.equivFun.symm b₀
   have ha (i : Fin 3) : basis.repr a i = a₀ i :=
     congrFun (basis.equivFun.apply_symm_apply a₀) i
   have hb (i : Fin 3) : basis.repr b i = b₀ i :=
     congrFun (basis.equivFun.apply_symm_apply b₀) i
+  have hpair (i : Fin 3) : exteriorPower.pairIndex i = bivectorIndex3 i := by
+    fin_cases i <;> simp [exteriorPower.pairIndex, bivectorIndex3]
   have hcoord (i : Fin 3) :
       basis.repr a (bivectorIndex3 i).1 * basis.repr b (bivectorIndex3 i).2 -
         basis.repr a (bivectorIndex3 i).2 * basis.repr b (bivectorIndex3 i).1 = z i := by
-    simpa only [ha, hb] using hab i
+    simpa only [ha, hb, hpair i] using hab i
   have hnorm : algebraicCurvatureIdentityQuadraticEval g
       (fun _ : Fin 1 => 1) (fun _ => a) (fun _ => b) =
         algebraicCurvatureIdentityQuadraticEval g c v w := by
@@ -136,5 +124,41 @@ theorem curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
   exact lt_of_lt_of_le (mul_pos hleast hnorm) (by linarith [hquad])
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open scoped Manifold ContDiff
+
+theorem curvatureOperatorPositiveAt_or_exists_nullPlane
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
+    [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank Real E = 3)
+    (hR : metricAlgebraicCurvatureTensorAt g x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
+    CurvatureOperatorPositiveAt g x ∨
+      ∃ a b : TangentSpace I x,
+        0 < g.inner x a a * g.inner x b b - (g.inner x a b) ^ 2 ∧
+          metricRm04At g x (vec4 (I := I) a b b a) = 0 := by
+  by_cases hpos : CurvatureOperatorPositiveAt g x
+  · exact Or.inl hpos
+  · right
+    have hplanes :=
+      (not_congr (curvatureOperatorPositiveAt_iff_sectional
+        (I := I) (M := M) g x hdim)).mp hpos
+    push Not at hplanes
+    obtain ⟨a, b, hgram, hnonpos⟩ := hplanes
+    refine ⟨a, b, hgram, ?_⟩
+    have hnonneg : 0 ≤ metricRm04StandardAt (I := I) (M := M) g x a b b a :=
+      (mem_algebraicCurvatureOperatorNonnegativeCone_iff_forall_sectionalNonnegative
+        (I := I) (M := M) hdim (metricAlgebraicCurvatureTensorAt g x)).mp hR a b
+    have hzero : metricRm04StandardAt (I := I) (M := M) g x a b b a = 0 :=
+      le_antisymm hnonpos hnonneg
+    simpa only [metricRm04StandardAt_apply] using hzero
+
+end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 end

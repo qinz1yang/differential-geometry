@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireCeilP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireStayP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.GridBootstrap
 
 set_option autoImplicit false
 

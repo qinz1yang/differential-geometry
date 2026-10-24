@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Measure.Area.LeastAreaHomeomorphism
 import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
 
 noncomputable section
 
@@ -583,30 +584,80 @@ theorem leastArea_metric_comparison (g h : SmoothRiemannianMetric I Q)
     (hlipg : IsLipschitzLoop g γ) (hliph : IsLipschitzLoop h γ) :
     a ^ 2 * leastArea g γ hctr hlipg ≤ leastArea h γ hctr hliph ∧
       leastArea h γ hctr hliph ≤ b ^ 2 * leastArea g γ hctr hlipg := by
-  have ha2 : 0 < a ^ 2 := sq_pos_of_pos ha
-  have hb2 : 0 < b ^ 2 := sq_pos_of_pos (ha.trans_le hab)
-  have hback : ∀ q (v : TangentSpace I q),
-      g.inner q v v ≤ (a ^ 2)⁻¹ * h.inner q v v := by
+  classical
+  let c : Geometry.Topology.StandardModelCopy I Q E :=
+    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+      (e := ContinuousLinearEquiv.refl ℝ E)
+  let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
+  have _ : T3Space c.Q := inferInstance
+  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
+    Diffeomorph.pullbackMetricCross g c.equiv.symm
+  let h' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
+    Diffeomorph.pullbackMetricCross h c.equiv.symm
+  let γg : Geometry.lipschitzContractibleLoop g' :=
+    standardModelLoop c g γ hctr hlipg
+  let γh : Geometry.lipschitzContractibleLoop h' :=
+    standardModelLoop c h γ hctr hliph
+  have htrace : γg.val = γh.val := rfl
+  have htrace' : γg.val.val = γh.val.val := congrArg Subtype.val htrace
+  have hmetric' : ∀ q (v : TangentSpace 𝓘(ℝ, E) q),
+      a ^ 2 * g'.inner q v v ≤ h'.inner q v v ∧
+        h'.inner q v v ≤ b ^ 2 * g'.inner q v v := by
     intro q v
-    exact (le_inv_mul_iff₀ ha2).mpr (hmetric q v).1
-  have hlower : a ^ 2 * leastArea g γ hctr hlipg ≤ leastArea h γ hctr hliph := by
-    apply le_csInf (competitorAreas_nonempty h γ hctr hliph)
-    rintro _ ⟨u, rfl⟩
-    let v : DiskCompetitor g γ :=
-      ⟨u.1.changeMetric h g (inv_pos.mpr ha2) hback, u.2⟩
-    exact (mul_le_mul_of_nonneg_left (leastArea_le_competitor g γ hctr hlipg v)
-      ha2.le).trans (diskArea_metric_comparison g h ha hab hmetric v.1).1
-  have hupperDiv : leastArea h γ hctr hliph / b ^ 2 ≤ leastArea g γ hctr hlipg := by
-    apply le_csInf (competitorAreas_nonempty g γ hctr hlipg)
-    rintro _ ⟨u, rfl⟩
-    let v : DiskCompetitor h γ :=
-      ⟨u.1.changeMetric g h hb2 (fun q w => (hmetric q w).2), u.2⟩
-    apply (div_le_iff₀ hb2).mpr
-    have hv := (leastArea_le_competitor h γ hctr hliph v).trans
-      (diskArea_metric_comparison g h ha hab hmetric u.1).2
-    simpa only [mul_comm] using hv
-  refine ⟨hlower, ?_⟩
-  simpa only [mul_comm] using (div_le_iff₀ hb2).mp hupperDiv
+    change a ^ 2 * (Diffeomorph.pullbackMetricCross g c.equiv.symm).inner q v v ≤
+        (Diffeomorph.pullbackMetricCross h c.equiv.symm).inner q v v ∧
+      (Diffeomorph.pullbackMetricCross h c.equiv.symm).inner q v v ≤
+        b ^ 2 * (Diffeomorph.pullbackMetricCross g c.equiv.symm).inner q v v
+    rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner]
+    exact hmetric (c.equiv.symm q)
+      ((mfderiv 𝓘(ℝ, E) I (c.equiv.symm : c.Q → Q) q) v)
+  rw [leastArea_eq_leastSpanningArea_standardModelCopy c g γ hctr hlipg,
+    leastArea_eq_leastSpanningArea_standardModelCopy c h γ hctr hliph]
+  let U : TopologicalSpace.Opens c.Q :=
+    DifferentialGeometry.Topology.loopComponentOpen E γg.val.val
+  have hUclosed : IsClosed (U : Set c.Q) :=
+    DifferentialGeometry.Topology.isClosed_loopComponentOpen E γg.val.val
+  let _ : ConnectedSpace U :=
+    DifferentialGeometry.Topology.loopComponentOpen_connectedSpace E γg.val.val
+  let _ : CompactSpace U :=
+    DifferentialGeometry.Topology.loopComponentOpen_compactSpace E γg.val.val
+  have _ : T3Space U := inferInstance
+  have hsubg : ∀ θ, γg.val.val θ ∈ U := by
+    intro θ
+    change γg.val.val θ ∈
+      (DifferentialGeometry.Topology.loopComponentOpen E γg.val.val : Set c.Q)
+    rw [DifferentialGeometry.Topology.loopComponentOpen_coe]
+    exact DifferentialGeometry.Topology.loop_mem_component γg.val.val θ
+  have hsubh : ∀ θ, γh.val.val θ ∈ U := by
+    intro θ
+    rw [← congrArg (fun η : DifferentialGeometry.Topology.freeLoop c.Q => η θ) htrace']
+    exact hsubg θ
+  let γU : Geometry.lipschitzContractibleLoop (g'.restrictOpen U) :=
+    Geometry.lipschitzContractibleLoopInOpen g' U hUclosed γg.val.val γg.val.property
+      hsubg γg.property.choose_spec
+  let γV : Geometry.lipschitzContractibleLoop (h'.restrictOpen U) :=
+    Geometry.lipschitzContractibleLoopInOpen h' U hUclosed γh.val.val γh.val.property
+      hsubh γh.property.choose_spec
+  have htraceU : γU.val = γV.val := by
+    apply Subtype.ext
+    apply ContinuousMap.ext
+    intro θ
+    exact Subtype.ext (congrArg
+      (fun η : DifferentialGeometry.Topology.freeLoop c.Q => η θ) htrace')
+  have hmetricU : ∀ q (v : TangentSpace 𝓘(ℝ, E) q),
+      a ^ 2 * (g'.restrictOpen U).inner q v v ≤ (h'.restrictOpen U).inner q v v ∧
+        (h'.restrictOpen U).inner q v v ≤ b ^ 2 * (g'.restrictOpen U).inner q v v := by
+    intro q v
+    rw [SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
+    exact hmetric' q v
+  have hgU := Geometry.leastSpanningArea_eq_restrictOpen_of_isClosed g' hUclosed
+    γg.val.val γg.val.property hsubg γg.property.choose_spec
+  have hhU := Geometry.leastSpanningArea_eq_restrictOpen_of_isClosed h' hUclosed
+    γh.val.val γh.val.property hsubh γh.property.choose_spec
+  rw [hgU, hhU]
+  exact Geometry.leastSpanningArea_metric_bounds (g'.restrictOpen U) (h'.restrictOpen U)
+    ha (ha.trans_le hab) (fun q v => (hmetricU q v).1) (fun q v => (hmetricU q v).2)
+    γU γV htraceU
 
 omit connectedQ in
 theorem regularLeastArea_metric_comparison (g h : SmoothRiemannianMetric I Q)

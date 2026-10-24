@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+import DifferentialGeometry.Topology.Embedding.LocalRetraction
 
 set_option autoImplicit false
 
@@ -37,44 +38,26 @@ theorem contMDiffAt_sphereImmersionLocalRetraction
     ContMDiffAt (modelWithCornersSelf ℝ EuclideanThree)
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) ∞
       (sphereImmersionLocalRetraction h) (e x) := by
-  have hxTarget : h.domChart x ∈ h.domChart.target :=
-    h.domChart.map_source h.mem_domChart_source
-  have hcoord :
-      (h.equiv.symm (h.codChart (e x))).1 = h.domChart x := by
-    rw [immersion_normal_form_at_base h, h.equiv.symm_apply_apply]
-  have hcod : ContMDiffAt (modelWithCornersSelf ℝ EuclideanThree)
-      (modelWithCornersSelf ℝ EuclideanThree) ∞ h.codChart (e x) :=
-    contMDiffAt_of_mem_maximalAtlas
-      h.codChart_mem_maximalAtlas h.mem_codChart_source
-  have hlinear : ContMDiffAt (modelWithCornersSelf ℝ EuclideanThree)
-      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))) ∞
-      (fun y : EuclideanThree ↦ (h.equiv.symm y).1) (h.codChart (e x)) := by
-    exact ContDiffAt.contMDiffAt
-      (ContDiff.contDiffAt (contDiff_fst.comp h.equiv.symm.contDiff))
-  have hdom : ContMDiffAt
-      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
-        (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) ∞
-      h.domChart.symm ((h.equiv.symm (h.codChart (e x))).1) := by
-    rw [hcoord]
-    exact contMDiffAt_symm_of_mem_maximalAtlas
-      h.domChart_mem_maximalAtlas hxTarget
-  exact hdom.comp (e x) (hlinear.comp (e x) hcod)
+  have hfun : sphereImmersionLocalRetraction h =
+      Manifold.IsImmersionAtOfComplement.localRetraction h := by
+    funext y
+    simp [sphereImmersionLocalRetraction,
+      Manifold.IsImmersionAtOfComplement.localRetraction]
+  rw [hfun]
+  exact h.contMDiffAt_localRetraction
 
 theorem sphereImmersionLocalRetraction_comp_eventuallyEq
     (h : Manifold.IsImmersionAtOfComplement ℝ
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
       (modelWithCornersSelf ℝ EuclideanThree) ∞ e x) :
     sphereImmersionLocalRetraction h ∘ e =ᶠ[nhds x] id := by
-  filter_upwards [h.domChart.open_source.mem_nhds h.mem_domChart_source] with y hy
-  have hyTarget : h.domChart y ∈ h.domChart.target :=
-    h.domChart.map_source hy
-  have hyNormal := writtenInCharts_sphereTwo h hyTarget
-  change h.domChart.symm ((h.equiv.symm (h.codChart (e y))).1) = y
-  have hyNormal' :
-      h.codChart (e y) = h.equiv (h.domChart y, 0) := by
-    simpa [Function.comp_apply, h.domChart.left_inv hy] using hyNormal
-  rw [hyNormal', h.equiv.symm_apply_apply]
-  exact h.domChart.left_inv hy
+  have hfun : sphereImmersionLocalRetraction h =
+      Manifold.IsImmersionAtOfComplement.localRetraction h := by
+    funext y
+    simp [sphereImmersionLocalRetraction,
+      Manifold.IsImmersionAtOfComplement.localRetraction]
+  rw [hfun]
+  exact h.localRetraction_comp_eventuallyEq
 
 theorem injective_mfderiv_of_isImmersionAtOfComplement_real
     (h : Manifold.IsImmersionAtOfComplement ℝ
@@ -82,49 +65,8 @@ theorem injective_mfderiv_of_isImmersionAtOfComplement_real
       (modelWithCornersSelf ℝ EuclideanThree) ∞ e x) :
     Function.Injective
       (mfderiv (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
-        (modelWithCornersSelf ℝ EuclideanThree) e x) := by
-  let r := sphereImmersionLocalRetraction h
-  have hr : MDifferentiableAt
-      (modelWithCornersSelf ℝ EuclideanThree)
-        (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) r (e x) :=
-    (contMDiffAt_sphereImmersionLocalRetraction h).mdifferentiableAt (by simp)
-  have he : MDifferentiableAt (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
-      (modelWithCornersSelf ℝ EuclideanThree) e x :=
-    h.contMDiffAt.mdifferentiableAt (by simp)
-  have hcomp :
-      mfderiv (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
-          (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (r ∘ e) x =
-        (mfderiv (modelWithCornersSelf ℝ EuclideanThree)
-          (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) r (e x)).comp
-          (mfderiv (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
-            (modelWithCornersSelf ℝ EuclideanThree) e x) :=
-    mfderiv_comp x hr he
-  have hid :
-      mfderiv (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
-          (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (r ∘ e) x =
-        ContinuousLinearMap.id ℝ
-          (TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) x) := by
-    rw [(sphereImmersionLocalRetraction_comp_eventuallyEq h).mfderiv_eq]
-    exact mfderiv_id
-  have hleftInverse :
-      (mfderiv (modelWithCornersSelf ℝ EuclideanThree)
-          (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) r (e x)).comp
-          (mfderiv (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
-            (modelWithCornersSelf ℝ EuclideanThree) e x) =
-        ContinuousLinearMap.id ℝ
-          (TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) x) :=
-    hcomp.symm.trans hid
-  intro v w hvw
-  have hv := congrArg
-    (fun L : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) x →L[ℝ]
-        TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) x ↦ L v)
-    hleftInverse
-  have hw := congrArg
-    (fun L : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) x →L[ℝ]
-        TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) x ↦ L w)
-    hleftInverse
-  simp only [ContinuousLinearMap.id_apply] at hv hw
-  exact hv.symm.trans ((congrArg _ hvw).trans hw)
+        (modelWithCornersSelf ℝ EuclideanThree) e x) :=
+  h.injective_mfderiv_localRetraction
 
 theorem injective_mvfderiv_of_isImmersionAtOfComplement_real
     (h : Manifold.IsImmersionAtOfComplement ℝ
@@ -132,8 +74,7 @@ theorem injective_mvfderiv_of_isImmersionAtOfComplement_real
       (modelWithCornersSelf ℝ EuclideanThree) ∞ e x) :
     Function.Injective (mvfderiv
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) e x) :=
-  (NormedSpace.fromTangentSpace (e x)).injective.comp
-    (injective_mfderiv_of_isImmersionAtOfComplement_real h)
+  h.injective_mvfderiv_localRetraction
 
 noncomputable def embeddedSphereTangentPlane
     (e : SphereTwo → EuclideanThree) (x : SphereTwo) :
@@ -152,10 +93,7 @@ theorem finrank_embeddedSphereTangentPlane
       (modelWithCornersSelf ℝ EuclideanThree) ∞ e) :
     Module.finrank ℝ (embeddedSphereTangentPlane e x) = 2 := by
   rw [embeddedSphereTangentPlane,
-    LinearMap.finrank_range_of_inj
-      (injective_mvfderiv_of_isImmersionAtOfComplement_real
-        (isImmersionAtOfComplement_real_of_isSmoothEmbedding he x))]
-  change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2
+    (isImmersionAtOfComplement_real_of_isSmoothEmbedding he x).finrank_range_mvfderiv_localRetraction]
   norm_num [Module.finrank_fin_fun]
 
 theorem finrank_embeddedSphereNormalLine
@@ -163,12 +101,10 @@ theorem finrank_embeddedSphereNormalLine
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
       (modelWithCornersSelf ℝ EuclideanThree) ∞ e) :
     Module.finrank ℝ (embeddedSphereNormalLine e x) = 1 := by
-  have hsum :=
-    (embeddedSphereTangentPlane e x).finrank_add_finrank_orthogonal
-  rw [finrank_embeddedSphereTangentPlane he] at hsum
-  norm_num [EuclideanThree, Module.finrank_fin_fun] at hsum
-  change Module.finrank ℝ ((embeddedSphereTangentPlane e x)ᗮ) = 1
-  omega
+  rw [embeddedSphereNormalLine, embeddedSphereTangentPlane,
+    Manifold.finrank_orthogonal_range_mvfderiv_of_injective
+      (isImmersionAtOfComplement_real_of_isSmoothEmbedding he x).injective_mvfderiv_localRetraction]
+  norm_num [EuclideanThree, Module.finrank_fin_fun]
 
 theorem isCompl_embeddedSphereTangentPlane_normalLine
     (e : SphereTwo → EuclideanThree) (x : SphereTwo) :

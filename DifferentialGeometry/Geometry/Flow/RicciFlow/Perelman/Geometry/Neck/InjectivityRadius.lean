@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
 import DifferentialGeometry.Geometry.Neck.BallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Comparison.InjectivityRadiusExtension
 
 noncomputable section
 open Set Filter
@@ -43,52 +44,34 @@ theorem exists_complete_metric_extension_with_injectivity_of_normalizedNeck
             ∀ x ∈ riemannianClosedBallOf g' N.center a,
               Set.InjOn (fun v : TangentSpace I3 x => Geometry.Riemannian.Exponential.expMap g' x v)
                 {v | Real.sqrt (g'.inner x v v) < η} := by
-  obtain ⟨v,hv,hvolume⟩ := exists_pos_le_normalizedNeck_ball_volume.{u} hρ
-  let κ := v / ρ ^ 3
-  have hκ : 0 < κ := by dsimp only [κ]; positivity
+  obtain ⟨v, hv, hvolume⟩ := exists_pos_le_normalizedNeck_ball_volume.{u} hρ
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  obtain ⟨ι,hι,hinj⟩ := local_metric_injectivity (I := I3) hκ
-  refine ⟨ι*ρ, mul_pos hι hρ, ?_⟩
-  intro M _ _ _ _ _ g δ eps k N hδ heps hk a R ha hfit hR hcompact hcurv
+  let κ := v / ρ ^ 3
+  have hκ : 0 < κ := by positivity
+  obtain ⟨ι, hι, hgen⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.exists_complete_metric_extension_with_injectivity
+      (I := I3) hκ
+  refine ⟨ι * ρ, mul_pos hι hρ, ?_⟩
+  intro M _ _ _ _ _ g δ eps k N hδ heps hk a R ha hfit hR hcompact hcurvN
   let gn := scaleMetric N.scale N.scale_pos g
-  obtain ⟨g',U,hcomplete,hU,hballU,heq,hle,_,_,hclosed,_⟩ :=
-    Geometry.exists_complete_metric_extension_of_riemannianClosedBall gn N.center hcompact
-  have hloc (z : M) (hz : z ∈ U) : ∀ᶠ y in 𝓝 z, ∀ v w : TangentSpace I3 y,
-      g'.inner y v w = gn.inner y v w := by
-    filter_upwards [hU.mem_nhds hz] with y hy
-    intro v w
-    exact congrArg (fun A => A v w) (heq y hy)
-  refine ⟨g',U,hcomplete,hU,hballU,heq,hle,?_,hclosed,?_⟩
-  · intro m z hz
-    exact curvDerivNorm_eq_of_metric_eventuallyEq g' gn z (hloc z hz) m
-  · intro x hx
-    have haR : a < R := by linarith
-    rw [hclosed a ha.le haR] at hx
-    have hvol := hvolume N hδ heps hk ha (by linarith) x hx
-    have hvoleq := Geometry.Measure.riemannianVolumeMeasure_ball_eq_of_eqOn_outer_closedBall
-      gn g' ha.le hρ.le (by linarith : a+ρ ≤ R) hx
-      (fun z hz => heq z (hballU hz)) hle
-    have hvol' : ENNReal.ofReal (κ * ρ ^ Module.finrank ℝ ThreeSpace) ≤
-        riemannianVolumeMeasure I3 M g' (riemannianBallOf g' x ρ) := by
-      rw [hvoleq]
-      have he : κ * ρ ^ Module.finrank ℝ ThreeSpace = v := by
-        simp only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], κ]
-        field_simp
-      rwa [he]
-    have hcontrol : ∀ y ∈ riemannianBallOf g' x ρ,
-        ρ^4 * Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y) ≤ 1 := by
-      intro y hy
-      rw [riemannianBallOf_eq_of_eqOn_outer_closedBall gn g' ha.le hρ.le
-        (by linarith : a+ρ ≤ R) hx (fun z hz => heq z (hballU hz)) hle] at hy
-      have hyR : y ∈ riemannianClosedBallOf gn N.center R :=
-        riemannianClosedBallOf_subset_of_add_radius_le gn ha.le hρ.le
-          hR hx (show riemannianEDistOf gn x y ≤ ENNReal.ofReal ρ from le_of_lt hy)
-      have hnorm := curvDerivNormSq_eq_of_metric_eventuallyEq g' gn y (hloc y (hballU hyR)) 0
-      have hh : Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y) ≤ K := by
-        change curvDerivNormSq 0 g' y ≤ K
-        rw [hnorm]
-        exact hcurv y hyR
-      exact (mul_le_mul_of_nonneg_left hh (by positivity : 0 ≤ ρ^4)).trans hρpow
-    exact hinj M g' hcomplete x ρ hρ hcontrol hvol'
+  have hcurv : ∀ y ∈ riemannianClosedBallOf gn N.center R,
+      ρ ^ 4 * Tensor0SBundle.normSq0S gn y 4 (metricRm04At gn y) ≤ 1 := by
+    intro y hy
+    have hKy : Tensor0SBundle.normSq0S gn y 4 (metricRm04At gn y) ≤ K := by
+      change curvDerivNormSq 0 gn y ≤ K
+      exact hcurvN y hy
+    exact (mul_le_mul_of_nonneg_left hKy (by positivity : 0 ≤ ρ ^ 4)).trans hρpow
+  have hvol : ∀ y ∈ riemannianClosedBallOf gn N.center a,
+      ENNReal.ofReal (κ * ρ ^ Module.finrank ℝ ThreeSpace) ≤
+        riemannianVolumeMeasure I3 M gn (riemannianBallOf gn y ρ) := by
+    intro y hy
+    have hvY := hvolume N hδ heps hk ha (by linarith) y hy
+    have he : κ * ρ ^ Module.finrank ℝ ThreeSpace = v := by
+      simp only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], κ]
+      field_simp
+    rwa [he]
+  obtain ⟨g', U, hcomplete, hU, hballU, heq, hle, hcurvEq, hclosed, hinj⟩ :=
+    hgen gn N.center ha hρ hR hcompact hcurv hvol
+  exact ⟨g', U, hcomplete, hU, hballU, heq, hle, hcurvEq, hclosed, hinj⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

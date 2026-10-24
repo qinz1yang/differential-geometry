@@ -6,45 +6,6 @@ section
 set_option autoImplicit false
 noncomputable section
 
-open Set Metric
-
-namespace DifferentialGeometry.Topology.PlanarJordan
-
-local notation "Plane" => Schoenflies.Plane
-
-theorem not_alternating_cross_of_disk_maximum_minimum_principle
-    {R : ℝ} (hR : 0 < R) {u : Plane → ℝ}
-    (hu : ContinuousOn u (closedBall (0 : Plane) R))
-    (hboundary : ∀ x ∈ sphere (0 : Plane) R, u x = x 0)
-    (hmax : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
-      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
-        (∀ x ∈ frontier Ω, u x ≤ c) → ∀ x ∈ Ω, u x ≤ c)
-    (hmin : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
-      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
-        (∀ x ∈ frontier Ω, c ≤ u x) → ∀ x ∈ Ω, c ≤ u x)
-    (e : OpenPartialHomeomorph (ℝ × ℝ) Plane) {ε : ℝ} (hε : 0 < ε)
-    (hsource : Icc (-ε) ε ×ˢ Icc (-ε) ε ⊆ e.source)
-    (himage : MapsTo e (Icc (-ε) ε ×ˢ Icc (-ε) ε) (ball (0 : Plane) R))
-    (hpositive : ∀ t ∈ Icc (-ε) ε, t ≠ 0 → u (e (0, 0)) < u (e (t, 0)))
-    (hnegative : ∀ t ∈ Icc (-ε) ε, t ≠ 0 → u (e (0, t)) < u (e (0, 0))) : False := by
-  have hpos := DifferentialGeometry.Topology.isPreconnected_ball_superlevel_of_maximum_principle
-    hR hu hboundary hmax (u (e (0, 0)))
-  have hneg := DifferentialGeometry.Topology.isPreconnected_ball_sublevel_of_minimum_principle
-    hR hu hboundary hmin (u (e (0, 0)))
-  exact not_alternating_cross_of_preconnected_strict_levels isOpen_ball
-    (hu.mono ball_subset_closedBall) hpos hneg e hε hsource himage rfl hpositive hnegative
-
-end DifferentialGeometry.Topology.PlanarJordan
-
-end
-
-end
-
-section
-
-set_option autoImplicit false
-noncomputable section
-
 open Set Metric Filter
 open scoped Topology
 
@@ -89,14 +50,48 @@ theorem not_local_alternating_cross_of_disk_maximum_minimum_principle
     {η : ℝ} (hη : 0 < η)
     (hpositive : ∀ t : ℝ, 0 < |t| → |t| < η → u (e (0, 0)) < u (e (t, 0)))
     (hnegative : ∀ t : ℝ, 0 < |t| → |t| < η → u (e (0, t)) < u (e (0, 0))) : False := by
+  have hpos := DifferentialGeometry.Topology.isPreconnected_ball_superlevel_of_maximum_principle
+    hR hu hboundary hmax (u (e (0, 0)))
+  have hneg := DifferentialGeometry.Topology.isPreconnected_ball_sublevel_of_minimum_principle
+    hR hu hboundary hmin (u (e (0, 0)))
   obtain ⟨ε, hε, hεη, hbox, hmap⟩ := exists_closed_cross_box_in_source_and_open_image
     e hsource isOpen_ball hcenter (half_pos hη)
-  apply not_alternating_cross_of_disk_maximum_minimum_principle hR hu hboundary hmax hmin
-    e hε hbox hmap
+  refine not_alternating_cross_of_preconnected_strict_levels isOpen_ball
+    (hu.mono ball_subset_closedBall) hpos hneg e hε hbox hmap rfl ?_ ?_
   · intro t ht ht0
     exact hpositive t (abs_pos.mpr ht0) ((abs_le.mpr ht).trans_lt (hεη.trans_lt (half_lt_self hη)))
   · intro t ht ht0
     exact hnegative t (abs_pos.mpr ht0) ((abs_le.mpr ht).trans_lt (hεη.trans_lt (half_lt_self hη)))
+
+theorem not_alternating_cross_of_disk_maximum_minimum_principle
+    {R : ℝ} (hR : 0 < R) {u : Plane → ℝ}
+    (hu : ContinuousOn u (closedBall (0 : Plane) R))
+    (hboundary : ∀ x ∈ sphere (0 : Plane) R, u x = x 0)
+    (hmax : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
+      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
+        (∀ x ∈ frontier Ω, u x ≤ c) → ∀ x ∈ Ω, u x ≤ c)
+    (hmin : ∀ Ω : Set (closedBall (0 : Plane) R), IsOpen Ω → IsCompact (closure Ω) →
+      Ω ⊆ {x | ‖(x : Plane)‖ = R}ᶜ → ∀ c : ℝ,
+        (∀ x ∈ frontier Ω, c ≤ u x) → ∀ x ∈ Ω, c ≤ u x)
+    (e : OpenPartialHomeomorph (ℝ × ℝ) Plane) {ε : ℝ} (hε : 0 < ε)
+    (hsource : Icc (-ε) ε ×ˢ Icc (-ε) ε ⊆ e.source)
+    (himage : MapsTo e (Icc (-ε) ε ×ˢ Icc (-ε) ε) (ball (0 : Plane) R))
+    (hpositive : ∀ t ∈ Icc (-ε) ε, t ≠ 0 → u (e (0, 0)) < u (e (t, 0)))
+    (hnegative : ∀ t ∈ Icc (-ε) ε, t ≠ 0 → u (e (0, t)) < u (e (0, 0))) : False := by
+  refine not_local_alternating_cross_of_disk_maximum_minimum_principle hR hu hboundary hmax hmin
+    e ?_ ?_ hε ?_ ?_
+  · exact hsource (by simp [hε.le])
+  · exact himage (by simp [hε.le])
+  · intro t htpos hlt
+    have ht : t ∈ Icc (-ε) ε := by
+      rw [abs_lt] at hlt
+      exact ⟨hlt.1.le, hlt.2.le⟩
+    exact hpositive t ht (abs_pos.mp htpos)
+  · intro t htpos hlt
+    have ht : t ∈ Icc (-ε) ε := by
+      rw [abs_lt] at hlt
+      exact ⟨hlt.1.le, hlt.2.le⟩
+    exact hnegative t ht (abs_pos.mp htpos)
 
 end DifferentialGeometry.Topology.PlanarJordan
 

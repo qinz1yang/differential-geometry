@@ -6,6 +6,8 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfSpaceNormalForm
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
+import DifferentialGeometry.Analysis.FiniteDimensional.LinearFunctional
+import Mathlib.LinearAlgebra.Pi
 
 open Set Topology Metric Filter
 
@@ -262,32 +264,14 @@ theorem exists_boundaryCrossing_straighteningChart (L : Geometry.SimplicialCompl
 theorem exists_linearEquiv_snd_eq_of_ne_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] (hF : Module.finrank ℝ F = 3) {ℓ : F →ₗ[ℝ] ℝ}
     (hℓ : ℓ ≠ 0) : ∃ M : F ≃ₗ[ℝ] (ℝ × ℝ) × ℝ, ∀ v, (M v).2 = ℓ v := by
-  obtain ⟨v, hv⟩ : ∃ v, ℓ v ≠ 0 := by
-    by_contra h
-    apply hℓ
-    ext w
-    by_contra hw
-    exact h ⟨w, hw⟩
-  have hv₀ : ℓ ((ℓ v)⁻¹ • v) = 1 := by rw [map_smul, smul_eq_mul, inv_mul_cancel₀ hv]
-  have hK : Module.finrank ℝ (LinearMap.ker ℓ) = 2 := by
-    have h := Module.Dual.finrank_ker_add_one_of_ne_zero hℓ
-    omega
-  let ι : LinearMap.ker ℓ ≃ₗ[ℝ] ℝ × ℝ := LinearEquiv.ofFinrankEq _ _ (by rw [hK]; simp)
-  let π : F →ₗ[ℝ] LinearMap.ker ℓ :=
-    LinearMap.codRestrict (LinearMap.ker ℓ) (LinearMap.id - ℓ.smulRight ((ℓ v)⁻¹ • v))
-      (fun w => by simp [LinearMap.mem_ker, hv₀])
-  let Mlin : F →ₗ[ℝ] (ℝ × ℝ) × ℝ := LinearMap.prod (ι.toLinearMap.comp π) ℓ
-  have hinj : Function.Injective Mlin := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro w hw
-    have h1 : ℓ w = 0 := congrArg Prod.snd hw
-    have h2 : ι (π w) = 0 := congrArg Prod.fst hw
-    have h3 : π w = 0 := by rwa [LinearEquiv.map_eq_zero_iff] at h2
-    have h4 : w - ℓ w • ((ℓ v)⁻¹ • v) = 0 := congrArg Subtype.val h3
-    rwa [h1, zero_smul, sub_zero] at h4
-  have hsurj : Function.Surjective Mlin :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rw [hF]; simp)).mp hinj
-  exact ⟨LinearEquiv.ofBijective Mlin ⟨hinj, hsurj⟩, fun w => rfl⟩
+  obtain ⟨M, hM⟩ :=
+    DifferentialGeometry.Analysis.exists_linear_equiv_snd_eq_of_ne_zero 2 (by omega) hℓ
+  let e : ((Fin 2 → ℝ) × ℝ) ≃ₗ[ℝ] ((ℝ × ℝ) × ℝ) :=
+    (LinearEquiv.finTwoArrow (R := ℝ) (M := ℝ)).prodCongr (LinearEquiv.refl ℝ ℝ)
+  refine ⟨M.trans e, fun v => ?_⟩
+  rw [LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply, LinearEquiv.finTwoArrow_apply,
+    hM v]
+  rfl
 
 theorem isPLHomeomorphOn_of_openPartialHomeomorph {F G : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]

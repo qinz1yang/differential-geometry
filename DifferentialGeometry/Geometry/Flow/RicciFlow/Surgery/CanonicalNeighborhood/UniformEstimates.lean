@@ -247,12 +247,54 @@ theorem CutoffParameters.recenterConstant_mul_le_half {p₀ : CutoffParameters} 
       _ ≤ Λ * (2 * Λ)⁻¹ := mul_le_mul_of_nonneg_left hδ hΛ.le
       _ = 1 / 2 := by field_simp
 
-theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
+theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
     (hcont : CanonicalNeighborhoodContinuation P₀ g₀)
     (hspat : SpatialCanonicalContinuation P₀ g₀) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀ := by
+  ∃ εbar : ℝ, 0 < εbar ∧
+  ∀ (B ε Λ : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar → 0 < Λ →
+  ∃ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Ctime Cgrad : ℝ≥0)
+    (κ a₀ : ℝ),
+    1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < qcan ∧ 0 < τmin ∧ 0 < δmax ∧ 0 < ρmax ∧
+    0 < εcap ∧ 0 < Dcap ∧ 0 < κ ∧ 0 < a₀ ∧
+    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+      p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
+      δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant ≤ Λ →
+    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+      ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
+      H.hasCanonicalCutoffRecords p₀ δbound ρbound →
+      (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
+        t ∈ Ioo (H.time j.castSucc) (H.time j.succ) →
+        qcan < (H.toHistory.event j).incoming.flow.scalar t y →
+        |derivWithin (fun v => (H.toHistory.event j).incoming.flow.scalar v y) (Iic t) t| ≤
+          Ctime * (H.toHistory.event j).incoming.flow.scalar t y ^ 2) ∧
+      (∀ j : Fin H.eventCount,
+        (H.toHistory.event j).incoming.GradientBoundBefore Cgrad qcan (H.time j.succ)) ∧
+      (∀ j : Fin H.eventCount,
+        (H.toHistory.event j).incoming.CanonicalBefore ε C1 C2 qcan τmin (H.time j.succ)) ∧
+      (∀ j : Fin H.eventCount,
+        (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
+          (H.time j.succ)) ∧
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) ∧
+      H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) ∧
+      ∀ (s : ℝ)
+        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
+        s ≤ B →
+        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          H.initialMetric (Fin.last H.eventCount),
+        (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t y →
+          |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤
+            Ctime * G.flow.scalar t y ^ 2) ∧
+        G.GradientBoundBefore Cgrad qcan s ∧
+        (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
+          τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
+          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
+        G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
+        ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
+          H.TerminalNoncollapsedBefore hend G hG κ ε t₀ := by
   obtain ⟨εbar, hεbar, hcont⟩ := hcont
   obtain ⟨εs, hεs, hspat⟩ := hspat
   refine ⟨min εbar εs, lt_min hεbar hεs, ?_⟩
@@ -336,7 +378,7 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
     fun j => (H.toHistory.event j).incoming.canonicalBefore_of_threshold_le hqs
       (hcanL j (Fin.castSucc_lt_last j)),
     fun j => hspatL j (Fin.castSucc_lt_last j), (hfix H.toHistory hinit).1, hncL, ?_⟩
-  intro s G hs hinitG _
+  intro s G hs hinitG
   have hG : H.IsContinuationSlab B (Fin.last H.eventCount) G := ⟨hs, hinitG⟩
   have hpinchG := hP' (Fin.last H.eventCount) s G hG
   have hcl := G.canonicalBefore_end_of_continuation_spatial
@@ -356,6 +398,28 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
     (G.canonicalBefore_mono ht₀.2.le hcl.1) (G.derivativeBoundBefore_mono ht₀.2.le hcl.2.1)
     (G.gradientBoundBefore_mono ht₀.2.le hcl.2.2.1)
     (G.spatiallyCanonicalBefore_mono ht₀.2.le hcl.2.2.2)
+
+theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
+    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
+    (hcont : CanonicalNeighborhoodContinuation P₀ g₀)
+    (hspat : SpatialCanonicalContinuation P₀ g₀) :
+    CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀ := by
+  obtain ⟨εbar, hεbar, hreg⟩ :=
+    canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular P₀ g₀ hpinch hnon hcont hspat
+  refine ⟨εbar, hεbar, ?_⟩
+  intro B ε Λ hB hε hε' hεbar' hΛ
+  obtain ⟨C1, C2, C1s, C2s, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap, Ctime, Cgrad,
+    κ, a₀, hC1, hC2, hC1s, hC2s, hqcan, hτ, hδ, hρ, hεcap, hDcap, hκ, ha₀, hrest⟩ :=
+    hreg B ε Λ hB hε hε' hεbar' hΛ
+  refine ⟨C1, C2, C1s, C2s, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap, Ctime, Cgrad,
+    κ, a₀, hC1, hC2, hC1s, hC2s, hqcan, hτ, hδ, hρ, hεcap, hDcap, hκ, ha₀, ?_⟩
+  intro p₀ δbound ρbound hacc hD hm hδb hρb hΛp H hinit hend hhor hclass
+  obtain ⟨hder, hgrad, hcan, hspat, hfix, hnc, hslab⟩ :=
+    hrest p₀ δbound ρbound hacc hD hm hδb hρb hΛp H hinit hend hhor hclass
+  refine ⟨hder, hgrad, hcan, hspat, hfix, hnc, ?_⟩
+  intro s G hs hinitG hsing
+  exact hslab s G hs hinitG
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

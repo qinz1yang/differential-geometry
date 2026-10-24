@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
 
 noncomputable section
 
@@ -79,35 +80,7 @@ theorem bilinear_weighted_boundOn
     (hK0 : 0 ≤ K) (hA₁ : 0 ≤ A₁)
     (h₁ : GradientWeightedBound T A₁ d₁) (h₂ : GradientWeightedBound T A₂ d₂) :
     SourceWeightedBound T (K * A₁ * A₂) (fun z ↦ B z (d₁ z) (d₂ z)) := by
-  intro t x ht hT
-  have hd₁ := h₁ t x ht hT
-  have hd₂ := h₂ t x ht hT
-  have hb : ‖B (t, x) (d₁ (t, x)) (d₂ (t, x))‖ ≤
-      (K * ‖d₁ (t, x)‖) * ‖d₂ (t, x)‖ := by
-    calc
-      ‖B (t, x) (d₁ (t, x)) (d₂ (t, x))‖
-          ≤ ‖B (t, x) (d₁ (t, x))‖ * ‖d₂ (t, x)‖ :=
-        (B (t, x) (d₁ (t, x))).le_opNorm _
-      _ ≤ (‖B (t, x)‖ * ‖d₁ (t, x)‖) * ‖d₂ (t, x)‖ :=
-        mul_le_mul_of_nonneg_right
-          ((B (t, x)).le_opNorm _) (norm_nonneg _)
-      _ ≤ (K * ‖d₁ (t, x)‖) * ‖d₂ (t, x)‖ := by
-        gcongr
-        exact hK t x ht hT
-  calc
-    t * ‖B (t, x) (d₁ (t, x)) (d₂ (t, x))‖
-        ≤ t * ((K * ‖d₁ (t, x)‖) * ‖d₂ (t, x)‖) :=
-      mul_le_mul_of_nonneg_left hb ht.le
-    _ = K * (Real.sqrt t * ‖d₁ (t, x)‖) *
-          (Real.sqrt t * ‖d₂ (t, x)‖) := by
-      nth_rewrite 1 [← Real.sq_sqrt ht.le]
-      ring
-    _ ≤ K * A₁ * (Real.sqrt t * ‖d₂ (t, x)‖) := by
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left hd₁ hK0)
-        (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
-    _ ≤ K * A₁ * A₂ :=
-      mul_le_mul_of_nonneg_left hd₂ (mul_nonneg hK0 hA₁)
+  exact bilinear_weighted_bound_on B hK hK0 hA₁ h₁ h₂
 
 theorem bilinear_carleson_boundOn
     (B : ℝ × V → G →L[ℝ] G →L[ℝ] F)
@@ -119,60 +92,7 @@ theorem bilinear_carleson_boundOn
     (h₁ : GradientCarlesonBound T C₁ d₁) (h₂ : GradientCarlesonBound T C₂ d₂) :
     SourceCarlesonBound T (ENNReal.ofReal K * (C₁ + C₂))
       (fun z ↦ B z (d₁ z) (d₂ z)) := by
-  refine ⟨hae, ?_⟩
-  intro x R hR hRT
-  let μ : Measure (ℝ × V) :=
-    (spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)
-  have hm₁ : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d₁ z‖ ^ 2)) μ :=
-    ((h₁.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
-      Measure.restrict_le_self
-  have hm₂ : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d₂ z‖ ^ 2)) μ :=
-    ((h₂.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
-      Measure.restrict_le_self
-  have hmadd : AEMeasurable
-      (fun z ↦ ENNReal.ofReal (‖d₁ z‖ ^ 2) +
-        ENNReal.ofReal (‖d₂ z‖ ^ 2)) μ := hm₁.add hm₂
-  have hpoint : ∀ᵐ z ∂μ,
-      ENNReal.ofReal ‖B z (d₁ z) (d₂ z)‖ ≤
-        ENNReal.ofReal K *
-          (ENNReal.ofReal (‖d₁ z‖ ^ 2) +
-            ENNReal.ofReal (‖d₂ z‖ ^ 2)) := by
-    filter_upwards [ae_restrict_mem
-      (measurableSet_Ioc.prod measurableSet_ball)] with z hz
-    have hzT : z.1 ≤ T := hz.1.2.trans hRT
-    have hreal : ‖B z (d₁ z) (d₂ z)‖ ≤
-        K * (‖d₁ z‖ ^ 2 + ‖d₂ z‖ ^ 2) :=
-      (norm_bilinear_apply_le_norm_mul_add_sq (B z) (d₁ z) (d₂ z)).trans
-        (mul_le_mul_of_nonneg_right (hK z.1 z.2 hz.1.1 hzT)
-          (add_nonneg (sq_nonneg _) (sq_nonneg _)))
-    calc
-      ENNReal.ofReal ‖B z (d₁ z) (d₂ z)‖
-          ≤ ENNReal.ofReal (K * (‖d₁ z‖ ^ 2 + ‖d₂ z‖ ^ 2)) :=
-        ENNReal.ofReal_le_ofReal hreal
-      _ = ENNReal.ofReal K *
-          (ENNReal.ofReal (‖d₁ z‖ ^ 2) +
-            ENNReal.ofReal (‖d₂ z‖ ^ 2)) := by
-        rw [ENNReal.ofReal_mul hK0,
-          ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _)]
-  change (∫⁻ z, ENNReal.ofReal ‖B z (d₁ z) (d₂ z)‖ ∂μ) ≤
-    (ENNReal.ofReal K * (C₁ + C₂)) *
-      ENNReal.ofReal (R ^ Module.finrank ℝ V)
-  calc
-    (∫⁻ z, ENNReal.ofReal ‖B z (d₁ z) (d₂ z)‖ ∂μ)
-        ≤ ∫⁻ z, ENNReal.ofReal K *
-            (ENNReal.ofReal (‖d₁ z‖ ^ 2) +
-              ENNReal.ofReal (‖d₂ z‖ ^ 2)) ∂μ := lintegral_mono_ae hpoint
-    _ = ENNReal.ofReal K * (gradientCarlesonMass d₁ x R + gradientCarlesonMass d₂ x R) := by
-      rw [lintegral_const_mul'' _ hmadd, lintegral_add_left' hm₁]
-      rfl
-    _ ≤ ENNReal.ofReal K *
-        ((C₁ * ENNReal.ofReal (R ^ Module.finrank ℝ V)) +
-          C₂ * ENNReal.ofReal (R ^ Module.finrank ℝ V)) := by
-      gcongr
-      · exact h₁.bound x R hR hRT
-      · exact h₂.bound x R hR hRT
-    _ = (ENNReal.ofReal K * (C₁ + C₂)) *
-        ENNReal.ofReal (R ^ Module.finrank ℝ V) := by ring
+  exact bilinear_carleson_bound_on B hK hK0 hae h₁ h₂
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedSpace ℝ Y] in
@@ -194,13 +114,13 @@ theorem harmonicMapFlowStateQuadraticSourceWeightedBound
   have hcoef : 0 ≤ K + L * R :=
     add_nonneg h.K0 (mul_nonneg h.L0 hR)
   have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
-  have h₁ := bilinear_weighted_boundOn (fun z ↦ Q z (p₁ z))
+  have h₁ := bilinear_weighted_bound_on (fun z ↦ Q z (p₁ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.norm_le h (hp₁ t x ht hT))
     hcoef hDg hdΔ hd₁
-  have h₂ := bilinear_weighted_boundOn (fun z ↦ Q z (p₁ z))
+  have h₂ := bilinear_weighted_bound_on (fun z ↦ Q z (p₁ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.norm_le h (hp₁ t x ht hT))
     hcoef hRg hd₂ hdΔ
-  have h₃ := bilinear_weighted_boundOn (fun z ↦ Q z (p₁ z) - Q z (p₂ z))
+  have h₃ := bilinear_weighted_bound_on (fun z ↦ Q z (p₁ z) - Q z (p₂ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.dist_le h (hpΔ t x ht hT))
     hcoefD hRg hd₂ hd₂
   rw [show (fun z ↦ harmonicMapFlowStateQuadraticSource Q p₁ d₁ z -
@@ -237,13 +157,13 @@ theorem harmonicMapFlowStateQuadraticSourceCarlesonBound
   have hcoef : 0 ≤ K + L * R :=
     add_nonneg h.K0 (mul_nonneg h.L0 hR)
   have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
-  have h₁ := bilinear_carleson_boundOn (fun z ↦ Q z (p₁ z))
+  have h₁ := bilinear_carleson_bound_on (fun z ↦ Q z (p₁ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.norm_le h (hp₁ t x ht hT))
     hcoef hae₁ hdΔ hd₁
-  have h₂ := bilinear_carleson_boundOn (fun z ↦ Q z (p₁ z))
+  have h₂ := bilinear_carleson_bound_on (fun z ↦ Q z (p₁ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.norm_le h (hp₁ t x ht hT))
     hcoef hae₂ hd₂ hdΔ
-  have h₃ := bilinear_carleson_boundOn (fun z ↦ Q z (p₁ z) - Q z (p₂ z))
+  have h₃ := bilinear_carleson_bound_on (fun z ↦ Q z (p₁ z) - Q z (p₂ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.dist_le h (hpΔ t x ht hT))
     hcoefD hae₃ hd₂ hd₂
   rw [show (fun z ↦ harmonicMapFlowStateQuadraticSource Q p₁ d₁ z -

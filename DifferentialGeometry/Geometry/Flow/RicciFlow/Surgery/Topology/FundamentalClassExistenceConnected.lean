@@ -3,6 +3,8 @@ import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedO
 import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
 import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
+import DifferentialGeometry.Topology.Homology.DisjointUnion
+import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
 
 noncomputable section
 
@@ -97,29 +99,20 @@ private theorem not_subsingleton_integralSingularHomology_three_compl_singleton_
     (x : SphereThree) :
     ¬ Subsingleton
       (integralSingularHomology 3 ({Sum.inr x}ᶜ : Set (SphereThree ⊕ SphereThree))) := by
-  intro hsub
-  obtain ⟨α, hα⟩ := exists_ne_zero_integralSingularHomology_three_sphereThree
-  let i : C(SphereThree, ↥({Sum.inr x}ᶜ : Set (SphereThree ⊕ SphereThree))) :=
-    ⟨fun y => ⟨Sum.inl y, Sum.inl_ne_inr⟩, continuous_inl.subtype_mk _⟩
-  let r : C(↥({Sum.inr x}ᶜ : Set (SphereThree ⊕ SphereThree)), SphereThree) :=
-    ⟨fun z => Sum.elim (fun y => y) (fun _ => x) z.1,
-      (continuous_id.sumElim continuous_const).comp continuous_subtype_val⟩
-  have hri : r.comp i = ContinuousMap.id SphereThree := by
-    ext y
-    rfl
-  have hid : (integralSingularHomologyMap 3 r).comp (integralSingularHomologyMap 3 i)
-      = LinearMap.id := by
-    rw [← integralSingularHomologyMap_comp 3 i r, hri, integralSingularHomologyMap_id]
-  have hinj : Function.Injective (integralSingularHomologyMap 3 i) := by
-    intro a b hab
-    have ha : integralSingularHomologyMap 3 r (integralSingularHomologyMap 3 i a) = a := by
-      simpa only [LinearMap.comp_apply, LinearMap.id_apply] using congrArg (fun f => f a) hid
-    have hb : integralSingularHomologyMap 3 r (integralSingularHomologyMap 3 i b) = b := by
-      simpa only [LinearMap.comp_apply, LinearMap.id_apply] using congrArg (fun f => f b) hid
-    rw [hab] at ha
-    exact ha.symm.trans hb
-  have hzero : integralSingularHomologyMap 3 i α = 0 := hsub.allEq _ _
-  exact hα (hinj (by rw [hzero, map_zero]))
+  have hY : ¬ Subsingleton (integralSingularHomology 3 SphereThree) := by
+    intro hsub
+    obtain ⟨z, hz⟩ := exists_ne_zero_integralSingularHomology_three_sphereThree
+    exact hz (hsub.allEq z 0)
+  have hleft : ¬ Subsingleton
+      (integralSingularHomology 3 ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree))) :=
+    not_subsingleton_homology_compl_singleton_sum 3 x hY
+  intro hright
+  have himage : (Homeomorph.sumComm SphereThree SphereThree) ''
+      ({Sum.inl x} : Set (SphereThree ⊕ SphereThree)) = {Sum.inr x} := by
+    simp [Homeomorph.coe_sumComm]
+  exact hleft ((subsingleton_integralComplementHomology_iff 3
+    (Homeomorph.sumComm SphereThree SphereThree) ({Sum.inl x})).mpr
+      (by rwa [himage]))
 
 theorem not_subsingleton_integralHomology_three_compl_singleton_sum_inr
     (x : SphereThree) :

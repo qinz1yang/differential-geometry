@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Order.Filter.AtTopBot.Finset
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
+import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidtLift
 
 noncomputable section
 
@@ -116,20 +117,11 @@ theorem smoothToLpDirichlet_smoothDirichletL2GramSchmidt
     (φ : ι → SmoothScalarDirichlet g) (i : ι) :
     smoothToLpDirichlet g (smoothDirichletL2GramSchmidt φ i) =
       InnerProductSpace.gramSchmidt ℝ
-        (fun k => smoothToLpDirichlet g (φ k)) i := by
-  apply wellFounded_lt.induction i
-  intro i ih
-  rw [smoothDirichletL2GramSchmidt]
-  rw [map_sub, map_sum]
-  have h := InnerProductSpace.gramSchmidt_def'' ℝ
-    (fun k => smoothToLpDirichlet g (φ k)) i
-  rw [← Finset.sum_attach, Finset.attach_eq_univ] at h
-  rw [eq_sub_of_add_eq h.symm]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [map_smul, ih j (Finset.mem_Iio.mp j.2)]
-  rfl
+        (fun k => smoothToLpDirichlet g (φ k)) i :=
+  DifferentialGeometry.Analysis.InnerProductSpace.map_eq_gramSchmidt_of_gramSchmidt_recurrence
+    (smoothToLpDirichlet g).toLinearMap φ
+    (smoothDirichletL2GramSchmidt φ)
+    (fun i => by rw [smoothDirichletL2GramSchmidt]; rfl) i
 
 noncomputable def smoothDirichletL2GramSchmidtNormed
     {g : SmoothRiemannianMetric (I_half n) M}

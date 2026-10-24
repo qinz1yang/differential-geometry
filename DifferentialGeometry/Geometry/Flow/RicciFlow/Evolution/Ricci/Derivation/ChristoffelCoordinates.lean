@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evoluti
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
+import DifferentialGeometry.Geometry.Connection.Variation.Coordinates
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -79,65 +80,6 @@ private theorem christoffelCoordAt_symm_of_isSolutionOn
   exact sub_eq_zero.mp hskew.symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem christoffelCoordDerivAt_hasDerivWithinAt_of_christoffelVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (rhs :
-      Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
-        CoordinateIdx (𝕜 := Real) E -> Real)
-    (x₀ : M)
-    (hmix : ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S
-      (coordinateFrameAt (I := I) x₀)
-      (coordinateFrameAt_isLocalFrame_one (I := I) x₀) rhs)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-    (dir i j k : CoordinateIdx (𝕜 := Real) E) :
-    HasDerivWithinAt
-      (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordDerivAt (I := I)
-          (S.family.connection s)
-          x₀ dir i j k)
-      (mvfderiv (I := I) (fun y : M => rhs (t : Real) y i j k) x₀
-        (coordinateFrameAt (I := I) x₀ dir x₀))
-      D.carrier
-      (t : Real) := by
-  have hx₀ : x₀ ∈ coordinateFrameSet (I := I) x₀ :=
-    coordinateFrameAt_mem (I := I) x₀
-  have h := fixedBaseExtDerivTimeDerivativeOnRegular_apply (I := I) (h := hmix i j k)
-      (t := (t : Real)) t.2 (x := x₀) hx₀
-      (coordinateFrameAt (I := I) x₀ dir x₀)
-  change HasDerivWithinAt
-    (fun s : Real =>
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordDerivAt (I := I)
-        (S.family.connection s) x₀ dir i j k)
-    (mvfderiv (I := I) (fun y : M => rhs (t : Real) y i j k) x₀
-      (coordinateFrameAt (I := I) x₀ dir x₀)) D.carrier (t : Real) at h
-  exact h
-
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem christoffelCoordAt_hasDerivWithinAt_of_christoffelVariation
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (rhs :
-      Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
-        CoordinateIdx (𝕜 := Real) E -> Real)
-    (x₀ : M)
-    (hvar : ChristoffelVariationEquationInFrameOn (I := I) S
-      (coordinateFrameAt (I := I) x₀)
-      (coordinateFrameAt_isLocalFrame_one (I := I) x₀) rhs)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-    (i j k : CoordinateIdx (𝕜 := Real) E) :
-    HasDerivWithinAt
-      (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) (S.family.connection s)
-          x₀ i j k)
-      (rhs (t : Real) x₀ i j k)
-      D.carrier
-      (t : Real) := by
-  have hx₀ : x₀ ∈ coordinateFrameSet (I := I) x₀ :=
-    coordinateFrameAt_mem (I := I) x₀
-  simpa [DifferentialGeometry.Geometry.Curvature.christoffelCoordAt] using hvar t x₀ hx₀ i j k
-
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -165,129 +107,39 @@ theorem christoffelCurvCoeffAt_hasDerivWithinAt_of_christoffelVariation
       D.carrier
       (t : Real) := by
   classical
-  have hD_i := christoffelCoordDerivAt_hasDerivWithinAt_of_christoffelVariation
-    (I := I) S rhs x₀ hmix t i k j m
-  have hD_k := christoffelCoordDerivAt_hasDerivWithinAt_of_christoffelVariation
-    (I := I) S rhs x₀ hmix t k i j m
-  have hΓ :
-      ∀ a b c : CoordinateIdx (𝕜 := Real) E,
-        HasDerivWithinAt
-          (fun s : Real =>
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection s)
-              x₀ a b c)
-          (rhs (t : Real) x₀ a b c) D.carrier (t : Real) := by
-    intro a b c
-    exact christoffelCoordAt_hasDerivWithinAt_of_christoffelVariation
-      (I := I) S rhs x₀ hvar t a b c
-  have hprod_left :
+  have hx₀ : x₀ ∈ coordinateFrameSet (I := I) x₀ :=
+    coordinateFrameAt_mem (I := I) x₀
+  have hΓ : ∀ a b c : CoordinateIdx (𝕜 := Real) E,
       HasDerivWithinAt
-        (fun s : Real =>
-          ∑ a : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection s)
-              x₀ k j a *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection s)
-              x₀ i a m)
-        (∑ a : CoordinateIdx (𝕜 := Real) E,
-          (rhs (t : Real) x₀ k j a *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection (t : Real))
-              x₀ i a m +
-          DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-            (S.family.connection (t : Real))
-              x₀ k j a *
-            rhs (t : Real) x₀ i a m))
-        D.carrier
-        (t : Real) := by
-    simpa [Finset.sum_add_distrib] using
-      (HasDerivWithinAt.fun_sum
-        (fun a _ => (hΓ k j a).mul (hΓ i a m)))
-  have hprod_right :
-      HasDerivWithinAt
-        (fun s : Real =>
-          ∑ a : CoordinateIdx (𝕜 := Real) E,
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection s)
-              x₀ i j a *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection s)
-              x₀ k a m)
-        (∑ a : CoordinateIdx (𝕜 := Real) E,
-          (rhs (t : Real) x₀ i j a *
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-              (S.family.connection (t : Real))
-              x₀ k a m +
-          DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-            (S.family.connection (t : Real))
-              x₀ i j a *
-            rhs (t : Real) x₀ k a m))
-        D.carrier
-        (t : Real) := by
-    simpa [Finset.sum_add_distrib] using
-      (HasDerivWithinAt.fun_sum
-        (fun a _ => (hΓ i j a).mul (hΓ k a m)))
-  have hraw :
-      HasDerivWithinAt
-        (fun s : Real =>
-          DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
-            (S.family.connection s)
-            x₀ i k j m)
-        ((mvfderiv (I := I) (fun y : M => rhs (t : Real) y k j m) x₀
-            (coordinateFrameAt (I := I) x₀ i x₀) -
-          mvfderiv (I := I) (fun y : M => rhs (t : Real) y i j m) x₀
-            (coordinateFrameAt (I := I) x₀ k x₀)) +
-          (∑ a : CoordinateIdx (𝕜 := Real) E,
-            (rhs (t : Real) x₀ k j a *
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-                (S.family.connection (t : Real)) x₀ i a m +
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-                (S.family.connection (t : Real)) x₀ k j a *
-              rhs (t : Real) x₀ i a m)) -
-          (∑ a : CoordinateIdx (𝕜 := Real) E,
-            (rhs (t : Real) x₀ i j a *
-              DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-                (S.family.connection (t : Real)) x₀ k a m +
-            DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-                (S.family.connection (t : Real)) x₀ i j a *
-              rhs (t : Real) x₀ k a m)))
-        D.carrier
-        (t : Real) := by
-    have h := ((hD_i.sub hD_k).add hprod_left).sub hprod_right
-    change HasDerivWithinAt
-      (fun s : Real =>
-        DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
-          (S.family.connection s) x₀ i k j m) _ D.carrier (t : Real) at h
-    exact h.congr_deriv (by simp only [Finset.sum_add_distrib])
-  refine hraw.congr_deriv ?_
-  have hsymm :
-      ∀ a b c : CoordinateIdx (𝕜 := Real) E,
-        DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-          (S.family.connection (t : Real)) x₀ a b c =
-          DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-            (S.family.connection (t : Real)) x₀ b a c := by
+        (fun s : Real => christoffelCoordAt (I := I) (S.family.connection s) x₀ a b c)
+        (rhs (t : Real) x₀ a b c) D.carrier (t : Real) := by
     intro a b c
-    exact christoffelCoordAt_symm_of_isSolutionOn (I := I) S t x₀ a b c
-  let Γ : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
-      CoordinateIdx (𝕜 := Real) E -> Real :=
-    fun a b c =>
-      DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I)
-        (S.family.connection (t : Real)) x₀ a b c
-  let A : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
-      CoordinateIdx (𝕜 := Real) E -> Real :=
-    fun a b c => rhs (t : Real) x₀ a b c
-  let dA : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
-      CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
-    fun dir a b c =>
-      mvfderiv (I := I) (fun y : M => rhs (t : Real) y a b c) x₀
-        (coordinateFrameAt (I := I) x₀ dir x₀)
-  have hΓsymm : ∀ a b c : CoordinateIdx (𝕜 := Real) E, Γ a b c = Γ b a c := by
-    intro a b c
-    exact hsymm a b c
-  simpa [Γ, A, dA, christoffelVariationCovDerivCoordAt,
-    covDChristoffelVariation] using
-    (christoffel_curv_variation_algebra Γ A dA hΓsymm i k j m)
+    exact hvar t x₀ hx₀ a b c
+  have hDΓ : ∀ dir a b c : CoordinateIdx (𝕜 := Real) E,
+      HasDerivWithinAt
+        (fun s : Real => christoffelCoordDerivAt (I := I)
+          (S.family.connection s) x₀ dir a b c)
+        (mvfderiv (I := I) (fun y : M => rhs (t : Real) y a b c) x₀
+          (coordinateFrameAt (I := I) x₀ dir x₀)) D.carrier (t : Real) := by
+    intro dir a b c
+    have h := fixedBaseExtDerivTimeDerivativeOnRegular_apply (I := I)
+      (h := hmix a b c) (t := (t : Real)) t.2 (x := x₀) hx₀
+      (coordinateFrameAt (I := I) x₀ dir x₀)
+    convert h using 1
+    ext s
+    unfold christoffelCoordDerivAt christoffelCoordFun
+    simp [christoffelSymbolInFrame]
+  have hSymm : ∀ a b c : CoordinateIdx (𝕜 := Real) E,
+      christoffelCoordAt (I := I) (S.family.connection (t : Real)) x₀ a b c =
+        christoffelCoordAt (I := I) (S.family.connection (t : Real)) x₀ b a c :=
+    christoffelCoordAt_symm_of_isSolutionOn (I := I) S t x₀
+  simpa [DifferentialGeometry.Geometry.Connection.christoffelVariationCovDerivCoordAt,
+    christoffelVariationCovDerivCoordAt] using
+    (DifferentialGeometry.Geometry.Connection.hasDerivWithinAt_christoffelCurvCoeff_of_connectionVariation
+      (I := I) (M := M) (cov := fun s => S.family.connection s)
+      (A := fun s y a b c => rhs s y a b c)
+      (J := D.carrier) (t := (t : Real)) (x := x₀) (i := i) (k := k) (j := j) (m := m)
+      hΓ hDΓ hSymm)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelRicciCoeffAt_hasDerivWithinAt_of_christoffelVariation

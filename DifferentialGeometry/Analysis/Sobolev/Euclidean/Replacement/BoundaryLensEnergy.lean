@@ -70,93 +70,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem exists_retracted_periodicLoopCone_boundaryLens_filling
-    {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
-    {K U : Set F} (p : F) (hp : p ∈ K) {ε : ℝ}
-    (hεU : closedBall p ε ⊆ U) {a : ℝ → F} {La : ℝ≥0}
-    (ha : Function.Periodic a 1) (hLip : LipschitzWith La a)
-    (haK : ∀ t, a t ∈ K) (haε : ∀ t, ‖a t - p‖ ≤ ε)
-    (T : F → F) (hT : Differentiable ℝ T) {LT : ℝ≥0}
-    (hLT : ∀ y, ‖fderiv ℝ T y‖ ≤ LT) (hmap : MapsTo T U K)
-    (hfix : ∀ y ∈ K, T y = y) :
-    ∃ e : ℂ ≃ₜ ℂ,
-      (∀ z, e z = boundaryLensCenter ρ +
-        ρ • gaugeRescale (ball (0 : ℂ) 1) (normalizedBoundaryLens ρ) z) ∧
-      LipschitzWith (Real.toNNReal (12 * ρ)) e ∧
-      LipschitzWith (Real.toNNReal (12 / ρ)) e.symm ∧
-      e '' closedBall (0 : ℂ) 1 = boundaryLens ρ ∧
-      e '' sphere (0 : ℂ) 1 = frontier (boundaryLens ρ) ∧
-      let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
-      LipschitzWith (LT * (2 * La + Real.toNNReal ε) * Real.toNNReal (12 / ρ)) q ∧
-      MapsTo q (boundaryLens ρ) K ∧ q (e 0) = p ∧
-      (∀ t, q (e (circleMap 0 1 (2 * Real.pi * t - Real.pi))) = a t) ∧
-      (∫ z in boundaryLens ρ, (‖fderiv ℝ q z 1‖ ^ 2 +
-        ‖fderiv ℝ q z Complex.I‖ ^ 2) / 2) ≤
-        2 * (12 : ℝ) ^ 4 * (LT : ℝ) ^ 2 *
-          ((Real.pi / 2) * (∫ t in Icc (0 : ℝ) 1, ‖a t - p‖ ^ 2) +
-            (1 / (8 * Real.pi)) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖ ^ 2)) := by
-  have hε : 0 ≤ ε := (norm_nonneg (a 0 - p)).trans (haε 0)
-  have hcircle (z : Circle) : periodicCircleMap ha z ∈ K ∧
-      ‖periodicCircleMap ha z - p‖ ≤ ε := by
-    let ξ : loopCircle := (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm z +
-      ((1 / 2 : ℝ) : loopCircle)
-    obtain ⟨t, ht⟩ := QuotientAddGroup.mk_surjective ξ
-    change ha.lift ξ ∈ K ∧ ‖ha.lift ξ - p‖ ≤ ε
-    rw [← ht, Function.Periodic.lift_coe]
-    exact ⟨haK t, haε t⟩
-  have hcone : LipschitzWith (2 * La + Real.toNNReal ε) (periodicLoopCone p ha) :=
-    radialCone_lipschitz (periodicCircleMap_lipschitz ha hLip)
-      (fun z => (hcircle z).2.trans (Real.le_coe_toNNReal ε))
-  have hconeU : MapsTo (periodicLoopCone p ha) (closedBall (0 : ℂ) 1) U := by
-    intro z hz
-    apply hεU
-    rw [mem_closedBall, dist_eq_norm]
-    change ‖(p + ‖z‖ • (periodicCircleMap ha (radialDirection z) - p)) - p‖ ≤ ε
-    rw [add_sub_cancel_left, norm_smul, norm_norm]
-    have hz1 : ‖z‖ ≤ 1 := by simpa only [mem_closedBall, dist_zero_right] using hz
-    exact (mul_le_mul_of_nonneg_left (hcircle _).2 (norm_nonneg _)).trans
-      (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hz1 hε)
-  have hTLip : LipschitzWith LT T :=
-    lipschitzWith_of_nnnorm_fderiv_le hT hLT
-  obtain ⟨e, heq, he, hei, himage, hboundary, henergy⟩ :=
-    exists_boundaryLens_homeomorph_energy_bound hρ hρ1
-  let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
-  refine ⟨e, heq, he, hei, himage, hboundary, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (hTLip.comp hcone).comp hei
-  · intro z hz
-    obtain ⟨y, hy, rfl⟩ := (himage.symm ▸ hz)
-    exact hmap (by simpa only [Function.comp_apply, e.symm_apply_apply] using hconeU hy)
-  · change T (periodicLoopCone p ha (e.symm (e 0))) = p
-    rw [e.symm_apply_apply]
-    exact (congrArg T (radialCone_zero p (periodicCircleMap ha))).trans (hfix p hp)
-  · intro t
-    change T (periodicLoopCone p ha (e.symm (e _))) = a t
-    rw [e.symm_apply_apply, periodicLoopCone_boundary]
-    exact hfix _ (haK t)
-  · have htrans := (henergy F (T ∘ periodicLoopCone p ha) _ (hTLip.comp hcone)).2
-    have hpost := hT.integral_plane_dirichlet_energy_comp_le hLT hcone
-      (isCompact_closedBall (0 : ℂ) 1).measure_ne_top
-    have hbase := integral_energy_periodicLoopCone_le p ha hLip
-    have h := htrans.trans ((mul_le_mul_of_nonneg_left
-      (hpost.trans (mul_le_mul_of_nonneg_left hbase (sq_nonneg (LT : ℝ))))) (by positivity))
-    change (∫ z in boundaryLens ρ, (‖fderiv ℝ q z 1‖ ^ 2 +
-      ‖fderiv ℝ q z Complex.I‖ ^ 2) / 2) ≤ _
-    simpa only [q, Function.comp_assoc, mul_assoc] using h
-
-end DifferentialGeometry.Analysis
-
-end
-
-noncomputable section
-
-open Set MeasureTheory Filter Metric
-open DifferentialGeometry.Topology
-open scoped NNReal ENNReal Topology
-
-namespace DifferentialGeometry.Analysis
-
-variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-
 theorem retracted_periodicLoopCone_homeomorph_filling
     (e : ℂ ≃ₜ ℂ) {A B : ℝ≥0} (he : LipschitzWith A e) (hei : LipschitzWith B e.symm)
     {K U : Set F} (p : F) (hp : p ∈ K) {ε : ℝ}
@@ -225,6 +138,63 @@ theorem retracted_periodicLoopCone_homeomorph_filling
     change (∫ z in e '' closedBall (0 : ℂ) 1,
       (‖fderiv ℝ q z 1‖ ^ 2 + ‖fderiv ℝ q z Complex.I‖ ^ 2) / 2) ≤ _
     simpa only [q, Function.comp_assoc, mul_assoc, mul_left_comm, mul_comm] using h
+
+end DifferentialGeometry.Analysis
+
+end
+
+noncomputable section
+
+open Set MeasureTheory Filter Metric
+open DifferentialGeometry.Topology
+open scoped NNReal ENNReal Topology
+
+namespace DifferentialGeometry.Analysis
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+theorem exists_retracted_periodicLoopCone_boundaryLens_filling
+    {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
+    {K U : Set F} (p : F) (hp : p ∈ K) {ε : ℝ}
+    (hεU : closedBall p ε ⊆ U) {a : ℝ → F} {La : ℝ≥0}
+    (ha : Function.Periodic a 1) (hLip : LipschitzWith La a)
+    (haK : ∀ t, a t ∈ K) (haε : ∀ t, ‖a t - p‖ ≤ ε)
+    (T : F → F) (hT : Differentiable ℝ T) {LT : ℝ≥0}
+    (hLT : ∀ y, ‖fderiv ℝ T y‖ ≤ LT) (hmap : MapsTo T U K)
+    (hfix : ∀ y ∈ K, T y = y) :
+    ∃ e : ℂ ≃ₜ ℂ,
+      (∀ z, e z = boundaryLensCenter ρ +
+        ρ • gaugeRescale (ball (0 : ℂ) 1) (normalizedBoundaryLens ρ) z) ∧
+      LipschitzWith (Real.toNNReal (12 * ρ)) e ∧
+      LipschitzWith (Real.toNNReal (12 / ρ)) e.symm ∧
+      e '' closedBall (0 : ℂ) 1 = boundaryLens ρ ∧
+      e '' sphere (0 : ℂ) 1 = frontier (boundaryLens ρ) ∧
+      let q : ℂ → F := T ∘ periodicLoopCone p ha ∘ e.symm
+      LipschitzWith (LT * (2 * La + Real.toNNReal ε) * Real.toNNReal (12 / ρ)) q ∧
+      MapsTo q (boundaryLens ρ) K ∧ q (e 0) = p ∧
+      (∀ t, q (e (circleMap 0 1 (2 * Real.pi * t - Real.pi))) = a t) ∧
+      (∫ z in boundaryLens ρ, (‖fderiv ℝ q z 1‖ ^ 2 +
+        ‖fderiv ℝ q z Complex.I‖ ^ 2) / 2) ≤
+        2 * (12 : ℝ) ^ 4 * (LT : ℝ) ^ 2 *
+          ((Real.pi / 2) * (∫ t in Icc (0 : ℝ) 1, ‖a t - p‖ ^ 2) +
+            (1 / (8 * Real.pi)) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖ ^ 2)) := by
+  obtain ⟨e, heq, he, hei, himage, hboundary⟩ :=
+    exists_boundaryLens_bilipschitz_homeomorph hρ hρ1
+  obtain ⟨hqLip, hqK, hq0, hqtrace, hqEnergy⟩ :=
+    retracted_periodicLoopCone_homeomorph_filling e he hei p hp hεU ha hLip haK haε
+      T hT hLT hmap hfix
+  refine ⟨e, heq, he, hei, himage, hboundary, ?_⟩
+  dsimp only
+  refine ⟨hqLip, ?_, hq0, hqtrace, ?_⟩
+  · simpa only [himage] using hqK
+  · have henergy := hqEnergy
+    rw [himage] at henergy
+    have hcoef : 2 * (Real.toNNReal (12 * ρ) : ℝ) ^ 2 *
+        (Real.toNNReal (12 / ρ) : ℝ) ^ 2 = 2 * (12 : ℝ) ^ 4 := by
+      rw [Real.coe_toNNReal _ (by positivity), Real.coe_toNNReal _ (by positivity)]
+      field_simp
+    rw [hcoef] at henergy
+    exact henergy
 
 end DifferentialGeometry.Analysis
 

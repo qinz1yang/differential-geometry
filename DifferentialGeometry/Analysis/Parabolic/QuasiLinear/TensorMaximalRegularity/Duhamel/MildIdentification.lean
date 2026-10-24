@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
 import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
+import DifferentialGeometry.Analysis.Parabolic.Heat.SpectralFormula
 
 noncomputable section
 
@@ -33,20 +34,64 @@ private theorem tensorHeatMildSolutionHs_coeff
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * u₀.coeff i +
         perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun q => (F q).coeff i) t := by
-  rw [tensorHeatMildSolutionHs_apply, TensorHs.add_coeff]
-  dsimp only
-  rw [tensorHeatSemigroupHsExt_coeff ht]
-  congr 1
-  change (QuasiLinear.coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
-    (∫ q in (0 : ℝ)..t, tensorHeatSemigroupHsExt (I := I) (M := M) g r s a (t - q) (F q)) = _
-  rw [← (QuasiLinear.coeffCLM (I := I) (M := M)
-    (g := g) (r := r) (s := s) (σ := a) i).intervalIntegral_comp_comm
-    (tensorHeatMildSolutionHs_integrable (I := I) (M := M) g r s a hF ht)]
+  classical
+  have hS : ∀ (t : ℝ), 0 ≤ t → ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      (tensorHsBoundedC0Semigroup (I := I) (M := M) g r s a).toFun t
+          (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := r) (s := s) a i) =
+        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
+          tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := r) (s := s) a i := by
+    intro t ht i
+    apply TensorHs.ext
+    funext j
+    by_cases hji : j = i
+    · subst j
+      rw [TensorHs.smul_coeff, tensorHsBoundedC0Semigroup_apply,
+        tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht]
+    · have hrepr : (((tensorHsHilbertBasis (I := I) (M := M)
+          (g := g) (r := r) (s := s) a).repr
+            (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := r) (s := s) a i)) : _ → ℝ) j = 0 := by
+        rw [HilbertBasis.repr_self]
+        simp [hji]
+      rw [tensorHsHilbertBasis_repr_apply_apply] at hrepr
+      have hw : Real.sqrt (tensorSobolevWeight (I := I) (M := M) j a) ≠ 0 :=
+        (Real.sqrt_pos.mpr (tensorSobolevWeight_pos (I := I) (M := M) j a)).ne'
+      have hcoeff : (tensorHsHilbertBasis (I := I) (M := M)
+          (g := g) (r := r) (s := s) a i).coeff j = 0 :=
+        (mul_eq_zero.mp hrepr).resolve_left hw
+      rw [TensorHs.smul_coeff, tensorHsBoundedC0Semigroup_apply,
+        tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht]
+      simp only [hcoeff, mul_zero]
+  have hmain := DifferentialGeometry.Analysis.Parabolic.Heat.heatMildSolution_coeff
+    (tensorHsBoundedC0Semigroup (I := I) (M := M) g r s a)
+    (tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := r) (s := s) a)
+    (fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (tensor_lambda_nonneg (I := I) (M := M)) hS u₀ hF i ht
+  have hmain' : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) *
+      (tensorHeatMildSolutionHs (I := I) (M := M) g r s a u₀ F t).coeff i =
+      Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
+        (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) * u₀.coeff i) +
+        ∫ τ in (0 : ℝ)..t,
+          Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * (t - τ)) *
+            (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) * (F τ).coeff i) := by
+    simpa only [DifferentialGeometry.Analysis.Parabolic.Heat.heatMildSolution,
+      tensorHeatMildSolutionHs, tensorHsHilbertBasis_repr_apply_apply] using hmain
+  rw [show (∫ τ in (0 : ℝ)..t,
+        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * (t - τ)) *
+          (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) * (F τ).coeff i)) =
+      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) *
+        ∫ τ in (0 : ℝ)..t,
+          Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * (t - τ)) *
+            (F τ).coeff i by
+    rw [← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr
+    intro τ hτ
+    ring] at hmain'
+  have hwpos : 0 < Real.sqrt (tensorSobolevWeight (I := I) (M := M) i a) :=
+    Real.sqrt_pos.mpr (tensorSobolevWeight_pos (I := I) (M := M) i a)
+  refine mul_left_cancel₀ hwpos.ne' ?_
+  rw [mul_add, hmain']
   unfold perModeConvolution
-  refine intervalIntegral.integral_congr fun q hq => ?_
-  rw [Set.uIcc_of_le ht] at hq
-  change (tensorHeatSemigroupHsExt (I := I) (M := M) g r s a (t - q) (F q)).coeff i = _
-  rw [tensorHeatSemigroupHsExt_coeff (sub_nonneg.mpr hq.2), neg_mul]
+  ring_nf
 
 private theorem tensorHeatMildSolutionHs_coeff_of_continuousOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)

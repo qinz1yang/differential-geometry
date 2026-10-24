@@ -46,25 +46,8 @@ private theorem lorentzPair_projections (a b : V₄) :
   unfold lorentzPair
   ring
 
-private theorem metric_inner_time_space (p : Hyperboloid E₃)
-    (v w : TangentSpace 𝓘(ℝ, E₃) p) :
-    Hyperboloid.riemannianMetric.inner p v w =
-      -(mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time p v *
-        mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time p w) +
-      inner ℝ (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p v)
-        (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p w) := by
-  have ht (u : TangentSpace 𝓘(ℝ, E₃) p) :
-      mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time p u =
-        inner ℝ p.space
-          (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p u) / p.time :=
-    Hyperboloid.mfderiv_time_apply p u
-  rw [Hyperboloid.riemannianMetric_inner, ht v, ht w, ← p.time_sq]
-  change inner ℝ (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p v)
-      (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p w) -
-    inner ℝ p.space (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p v) *
-      inner ℝ p.space (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p w) / p.time^2 = _
-  field_simp [p.time_pos.ne']
-  ring
+private theorem fromTangentSpace_apply_eq {x : E₃} (v : TangentSpace 𝓘(ℝ, E₃) x) :
+    NormedSpace.fromTangentSpace (𝕜 := ℝ) x v = v := rfl
 
 theorem metric_inner_comp (P : V₃ → Hyperboloid E₃) (x u v : V₃)
     (hP : MDifferentiableAt 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x) :
@@ -75,30 +58,42 @@ theorem metric_inner_comp (P : V₃ → Hyperboloid E₃) (x u v : V₃)
         fderiv ℝ (Hyperboloid.time ∘ P) x v) +
       inner ℝ (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x u)
         (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x v) := by
-  have ht := (Hyperboloid.contMDiff_time (E := E₃) (n := ∞)).mdifferentiableAt
-    (x := P x) (by simp)
-  have hs := (Hyperboloid.contMDiff_space (E := E₃) (n := ∞)).mdifferentiableAt
-    (x := P x) (by simp)
-  have htime (z : TangentSpace 𝓘(ℝ, V₃) x) :
-      mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time (P x)
-        (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x z) =
-          fderiv ℝ (Hyperboloid.time ∘ P) x z := by
-    exact (mvfderiv_comp_apply x ht hP z).symm.trans
-      (congrArg (fun L : TangentSpace 𝓘(ℝ, V₃) x →L[ℝ] ℝ => L z)
-        (mvfderiv_eq_fderiv (f := Hyperboloid.time ∘ P) (x := x)))
-  have hspace (z : TangentSpace 𝓘(ℝ, V₃) x) :
+  have hspace (z : V₃) :
       mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph (P x)
         (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x z) =
           fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x z := by
-    exact (mvfderiv_comp_apply x hs hP z).symm.trans
+    exact (mvfderiv_comp_apply x
+      ((Hyperboloid.contMDiff_space (E := E₃) (n := ∞)).mdifferentiableAt
+        (x := P x) (by simp)) hP z).symm.trans
       (congrArg (fun L : TangentSpace 𝓘(ℝ, V₃) x →L[ℝ] E₃ => L z)
         (mvfderiv_eq_fderiv (f := Hyperboloid.spaceDiffeomorph ∘ P) (x := x)))
-  exact (metric_inner_time_space (P x)
-    (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x u)
-    (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x v)).trans
-      (congrArg₂ (fun a b : ℝ => a + b)
-        (congrArg Neg.neg (congrArg₂ (fun a b : ℝ => a * b) (htime u) (htime v)))
-        (congrArg₂ (inner ℝ) (hspace u) (hspace v)))
+  have htime (z : V₃) :
+      mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time (P x)
+        (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x z) =
+          fderiv ℝ (Hyperboloid.time ∘ P) x z := by
+    exact (mvfderiv_comp_apply x
+      ((Hyperboloid.contMDiff_time (E := E₃) (n := ∞)).mdifferentiableAt
+        (x := P x) (by simp)) hP z).symm.trans
+      (congrArg (fun L : TangentSpace 𝓘(ℝ, V₃) x →L[ℝ] ℝ => L z)
+        (mvfderiv_eq_fderiv (f := Hyperboloid.time ∘ P) (x := x)))
+  rw [Hyperboloid.riemannianMetric_inner]
+  erw [hspace u, hspace v]
+  have htu : fderiv ℝ (Hyperboloid.time ∘ P) x u =
+      inner ℝ (P x).space (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x u) /
+        (P x).time := by
+    erw [← htime u, Hyperboloid.mfderiv_time_apply]
+    congr 1
+    erw [fromTangentSpace_apply_eq, hspace u]
+  have htv : fderiv ℝ (Hyperboloid.time ∘ P) x v =
+      inner ℝ (P x).space (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x v) /
+        (P x).time := by
+    erw [← htime v, Hyperboloid.mfderiv_time_apply]
+    congr 1
+    erw [fromTangentSpace_apply_eq, hspace v]
+  have hptime : 1 + ‖(P x).space‖ ^ 2 = (P x).time ^ 2 := (P x).time_sq.symm
+  rw [htu, htv, hptime]
+  field_simp [(P x).time_pos.ne']
+  ring
 
 theorem metric_inner_of_warped_coordinates
     (P : V₃ → Hyperboloid E₃)

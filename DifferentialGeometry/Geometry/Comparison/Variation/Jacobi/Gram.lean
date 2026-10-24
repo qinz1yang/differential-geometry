@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.GramDensity
+import Mathlib.Analysis.InnerProductSpace.NormDet
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -350,11 +352,67 @@ theorem curveDensity_recomb
     (V V' : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ) (C : Matrix ι ι ℝ)
     (h : ∀ i, V' i t = ∑ k, C k i • V k t) :
     curveDensity (I := I) g γ V' t = |C.det| * curveDensity (I := I) g γ V t := by
-  rw [curveDensity, curveDensity, curveGram_recomb (I := I) g γ V V' t C h,
-    Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose,
-    show C.det * (curveGram (I := I) g γ V t).det * C.det
-        = C.det ^ 2 * (curveGram (I := I) g γ V t).det from by ring,
-    Real.sqrt_mul (sq_nonneg C.det), Real.sqrt_sq_eq_abs]
+  let K : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) :=
+    g.toRiemannianMetric.toCore (γ t)
+  have hKcont : ContinuousAt (fun v : TangentSpace I (γ t) => K.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt (γ t)
+  have hKbounded : Bornology.IsVonNBounded ℝ
+      {v : TangentSpace I (γ t) | RCLike.re (K.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded (γ t)
+  let : NormedAddCommGroup (TangentSpace I (γ t)) :=
+    K.toNormedAddCommGroupOfTopology hKcont hKbounded
+  let : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+    InnerProductSpace.ofCoreOfTopology K hKcont hKbounded
+  have hinner (v w : TangentSpace I (γ t)) : inner ℝ v w = g.inner (γ t) v w := rfl
+  let b := EuclideanSpace.basisFun ι ℝ
+  let f : EuclideanSpace ℝ ι →ₗ[ℝ] TangentSpace I (γ t) :=
+    b.toBasis.constr ℝ (fun i => V i t)
+  let Cmap : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι :=
+    Matrix.toLin b.toBasis b.toBasis C
+  have hdensity (W : ι → TangentSpace I (γ t)) :
+      curveDensity (I := I) g γ (fun i _ => W i) t =
+        (b.toBasis.constr ℝ W).normDet := by
+    have hgram : curveGram (I := I) g γ (fun i _ => W i) t =
+        Matrix.gram ℝ W := by
+      ext i j
+      simp [curveGram, Matrix.gram, hinner]
+    have hdet : (curveGram (I := I) g γ (fun i _ => W i) t).det =
+        (b.toBasis.constr ℝ W).normDet ^ 2 := by
+      rw [hgram]
+      have hb : (fun i => (b.toBasis.constr ℝ W) (b i)) = W := by
+        funext i
+        exact b.toBasis.constr_basis ℝ W i
+      conv_lhs => rw [← hb]
+      exact (LinearMap.normDet_sq_eq_det_gram (b.toBasis.constr ℝ W) b).symm
+    change Real.sqrt ((curveGram (I := I) g γ (fun i _ => W i) t).det) =
+      (b.toBasis.constr ℝ W).normDet
+    rw [hdet, Real.sqrt_sq (LinearMap.normDet_nonneg _)]
+  have hV : curveDensity (I := I) g γ V t =
+      (b.toBasis.constr ℝ (fun i => V i t)).normDet := by
+    change curveDensity (I := I) g γ (fun i _ => V i t) t = _
+    exact hdensity (fun i => V i t)
+  have hV' : curveDensity (I := I) g γ V' t =
+      (b.toBasis.constr ℝ (fun i => V' i t)).normDet := by
+    change curveDensity (I := I) g γ (fun i _ => V' i t) t = _
+    exact hdensity (fun i => V' i t)
+  have hcomp : (b.toBasis.constr ℝ (fun i => V' i t)) = f.comp Cmap := by
+    apply b.toBasis.ext
+    intro i
+    change (b.toBasis.constr ℝ (fun i => V' i t)) (b.toBasis i) =
+      f (Cmap (b.toBasis i))
+    rw [b.toBasis.constr_basis ℝ (fun i => V' i t) i]
+    rw [show Cmap (b.toBasis i) = ∑ j, C j i • b.toBasis j from
+      Matrix.toLin_self (v₁ := b.toBasis) (v₂ := b.toBasis) C i]
+    simpa only [f, map_sum, map_smul, b.toBasis.constr_basis] using h i
+  have hCdet : Cmap.normDet = |C.det| := by
+    rw [LinearMap.normDet_eq_abs_det, LinearMap.det_toLin]
+  have hcompnd : (b.toBasis.constr ℝ (fun i => V' i t)).normDet =
+      (b.toBasis.constr ℝ (fun i => V i t)).normDet * |C.det| := by
+    rw [hcomp]
+    rw [LinearMap.normDet_comp_of_finrank_eq Cmap f (by simp)]
+    rw [hCdet]
+  rw [hV, hV', hcompnd]
+  ring
 
 theorem curveGram_det_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -364,28 +422,34 @@ theorem curveGram_det_option
     (curveGram (I := I) g γ V t).det =
       g.inner (γ t) (V none t) (V none t) *
         (curveGram (I := I) g γ (fun i => V (some i)) t).det := by
-  let e : Option ι ≃ ι ⊕ PUnit.{1} := Equiv.optionEquivSumPUnit ι
-  let T := curveGram (I := I) g γ (fun i => V (some i)) t
-  let D : Matrix PUnit.{1} PUnit.{1} ℝ :=
-    Matrix.of fun _ _ => g.inner (γ t) (V none t) (V none t)
-  have hblock : Matrix.reindex e e (curveGram (I := I) g γ V t) =
-      Matrix.fromBlocks T 0 0 D := by
-    ext a b
-    rcases a with i | a
-    · rcases b with j | b
-      · rfl
-      · cases b
-        change g.inner (γ t) (V (some i) t) (V none t) = 0
-        rw [g.symm]
-        exact hperp i
-    · cases a
-      rcases b with j | b
-      · exact hperp j
-      · cases b
-        rfl
-  rw [← Matrix.det_reindex_self e, hblock, Matrix.det_fromBlocks_zero₂₁,
-    Matrix.det_unique D]
-  exact mul_comm _ _
+  let K : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) :=
+    g.toRiemannianMetric.toCore (γ t)
+  have hKcont : ContinuousAt (fun v : TangentSpace I (γ t) => K.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt (γ t)
+  have hKbounded : Bornology.IsVonNBounded ℝ
+      {v : TangentSpace I (γ t) | RCLike.re (K.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded (γ t)
+  let : NormedAddCommGroup (TangentSpace I (γ t)) :=
+    K.toNormedAddCommGroupOfTopology hKcont hKbounded
+  let : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+    InnerProductSpace.ofCoreOfTopology K hKcont hKbounded
+  have hinner (v w : TangentSpace I (γ t)) : inner ℝ v w = g.inner (γ t) v w := rfl
+  have hnorm : ‖V none t‖ ^ 2 = g.inner (γ t) (V none t) (V none t) := by
+    rw [← real_inner_self_eq_norm_sq]
+    exact hinner _ _
+  have hperp' : ∀ i, inner ℝ (V none t) (V (some i) t) = 0 := by
+    intro i
+    rw [hinner]
+    exact hperp i
+  have h := DifferentialGeometry.Analysis.gramDet_orthogonal_decomposition
+    (F := TangentSpace I (γ t))
+    (v0 := V none t) (v := fun i => V (some i) t) hperp'
+  have hoption : (fun o : Option ι => o.elim (V none t) (fun i => V (some i) t)) =
+      fun o => V o t := by
+    funext o
+    cases o <;> rfl
+  rw [hoption] at h
+  simpa [curveDensity, curveGram, Matrix.gram, hinner, hnorm] using h
 
 theorem curveDensity_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -395,8 +459,34 @@ theorem curveDensity_option
     curveDensity (I := I) g γ V t =
       Real.sqrt (g.inner (γ t) (V none t) (V none t)) *
         curveDensity (I := I) g γ (fun i => V (some i)) t := by
-  rw [curveDensity, curveDensity, curveGram_det_option (I := I) g γ V t hperp,
-    Real.sqrt_mul (metric_inner_self_nonneg (I := I) g (γ t) (V none t))]
+  let K : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) :=
+    g.toRiemannianMetric.toCore (γ t)
+  have hKcont : ContinuousAt (fun v : TangentSpace I (γ t) => K.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt (γ t)
+  have hKbounded : Bornology.IsVonNBounded ℝ
+      {v : TangentSpace I (γ t) | RCLike.re (K.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded (γ t)
+  let : NormedAddCommGroup (TangentSpace I (γ t)) :=
+    K.toNormedAddCommGroupOfTopology hKcont hKbounded
+  let : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+    InnerProductSpace.ofCoreOfTopology K hKcont hKbounded
+  have hinner (v w : TangentSpace I (γ t)) : inner ℝ v w = g.inner (γ t) v w := rfl
+  have hnorm : ‖V none t‖ =
+      Real.sqrt (g.inner (γ t) (V none t) (V none t)) := by
+    rw [norm_eq_sqrt_real_inner, hinner]
+  have hperp' : ∀ i, inner ℝ (V none t) (V (some i) t) = 0 := by
+    intro i
+    rw [hinner]
+    exact hperp i
+  have h := DifferentialGeometry.Analysis.gramDensity_orthogonal_decomposition
+    (F := TangentSpace I (γ t))
+    (v0 := V none t) (v := fun i => V (some i) t) hperp'
+  have hoption : (fun o : Option ι => o.elim (V none t) (fun i => V (some i) t)) =
+      fun o => V o t := by
+    funext o
+    cases o <;> rfl
+  rw [hoption] at h
+  simpa [curveDensity, curveGram, Matrix.gram, hinner, hnorm] using h
 
 theorem curveDensity_smul
     {ι : Type*} [Fintype ι] [DecidableEq ι]

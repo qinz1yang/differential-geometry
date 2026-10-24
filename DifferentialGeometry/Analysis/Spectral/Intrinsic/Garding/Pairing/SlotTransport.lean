@@ -779,207 +779,6 @@ private theorem slot_main_bdd (g : SmoothRiemannianMetric I M)
   exact slot_main_uniform (I := I) (M := M) g sigma n C A cC cD cE
     hcC_nn hcD_nn hcE_nn hcC hcD hcE
 
-private theorem slot_main_bound (g : SmoothRiemannianMetric I M)
-    (σ n : ℕ) (C : SmoothCcTensor g σ σ) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ V : SmoothCcTensor g 0 σ,
-      |slotStage (I := I) (M := M) g σ 0 n C V -
-        slotStage (I := I) (M := M) g σ n 0 C V| ≤
-      K * ((∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
-        (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g 0 σ j V‖)) := by
-  classical
-  have hKEx : ∀ m : ℕ, ∃ Km : ℝ, 0 ≤ Km ∧
-      ∀ (V : SmoothCcTensor g 0 σ), m < n →
-        |slotStage (I := I) (M := M) g σ m (n - m) C V -
-          slotStage (I := I) (M := M) g σ (m + 1) (n - (m + 1)) C V| ≤
-        Km * ((∑ j ∈ Finset.range n,
-            ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
-          (∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g 0 σ j V‖)) := by
-    intro m
-    by_cases hm : m < n
-    · obtain ⟨Km, hKm_nn, hKm⟩ :=
-        slot_stage_bound (I := I) (M := M) g σ m (n - 1 - m) C
-      refine ⟨Km, hKm_nn, fun V _ => ?_⟩
-      have h := hKm V
-      simpa only [show n - m = n - 1 - m + 1 from by omega,
-        show n - (m + 1) = n - 1 - m from by omega,
-        show m + (n - 1 - m) + 1 = n from by omega,
-        show m + (n - 1 - m) + 2 = n + 1 from by omega] using h
-    · exact ⟨0, le_rfl, fun _ hm' => absurd hm' hm⟩
-  choose K hK_nn hK using hKEx
-  refine ⟨∑ m ∈ Finset.range n, K m,
-    Finset.sum_nonneg (fun m _ => hK_nn m), fun V => ?_⟩
-  let H : ℕ → ℝ := fun m =>
-    slotStage (I := I) (M := M) g σ m (n - m) C V
-  have htele := sum_telescope H n
-  have hH0 : H 0 = slotStage (I := I) (M := M) g σ 0 n C V := by
-    simp only [H, Nat.sub_zero]
-  have hHn : H n = slotStage (I := I) (M := M) g σ n 0 C V := by
-    simp only [H, Nat.sub_self]
-  have hstep : ∀ m ∈ Finset.range n,
-      |H m - H (m + 1)| ≤
-        K m * ((∑ j ∈ Finset.range n,
-            ‖iteratedCovGrad (I := I) g 0 σ j V‖) *
-          (∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g 0 σ j V‖)) := by
-    intro m hm
-    exact hK m V (Finset.mem_range.mp hm)
-  rw [← hH0, ← hHn, ← htele]
-  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-  refine le_trans (Finset.sum_le_sum hstep) ?_
-  rw [← Finset.sum_mul]
-
-theorem slot_iterL_pair (g : SmoothRiemannianMetric I M) (s n : ℕ)
-    (C₀ : SmoothCcTensor g (s + 1) (s + 1)) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ U : SmoothCcTensor g 0 s,
-      |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-          (covGrad (I := I) (M := M) g 0 s
-            (oneMinusConnLapSmoothIter (I := I) g 0 s n U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
-            (covGrad (I := I) (M := M) g 0 s U)).toFun -
-        tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
-          (iteratedCovGrad (I := I) g 0 (s + 1) n
-            (covGrad (I := I) (M := M) g 0 s U)).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
-            (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n C₀)
-            (iteratedCovGrad (I := I) g 0 (s + 1) n
-              (covGrad (I := I) (M := M) g 0 s U))).toFun| ≤
-        K * ((∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g 0 s j U‖) *
-          (∑ j ∈ Finset.range (n + 2),
-            ‖iteratedCovGrad (I := I) g 0 s j U‖)) := by
-  classical
-  obtain ⟨Km, hKm_nn, hKm⟩ :=
-    slot_main_bound (I := I) (M := M) g (s + 1) n C₀
-  obtain ⟨cZ, hcZ_nn, hcZ⟩ :=
-    app_shift_win (I := I) (M := M) g s 1 (s + 1) C₀
-  have hKEx : ∀ i : ℕ, ∃ Ki : ℝ, 0 ≤ Ki ∧
-      ∀ (U : SmoothCcTensor g 0 s), i < n →
-        |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-          (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-            (pointwiseTensorCurv (I := I) (M := M) g s
-              (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-          (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
-            (covGrad (I := I) (M := M) g 0 s U)).toFun| ≤
-          Ki * ((∑ j ∈ Finset.range (n + 1),
-              ‖iteratedCovGrad (I := I) g 0 s j U‖) *
-            (∑ j ∈ Finset.range (n + 2),
-              ‖iteratedCovGrad (I := I) g 0 s j U‖)) := by
-    intro i
-    by_cases hi : i < n
-    · obtain ⟨Ki, hKi_nn, hKi⟩ :=
-        curv_iterL_pair_le (I := I) (M := M) g s s i (n - 1 - i)
-          0 1 (n + 1) n (by omega) (by omega)
-          (fun _ => 1) cZ (fun _ => zero_le_one) hcZ_nn
-      refine ⟨Ki, hKi_nn, fun U _ => ?_⟩
-      have hZwin : ∀ p,
-          ‖iteratedCovGrad (I := I) g 0 (s + 1) p
-            (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
-              (covGrad (I := I) (M := M) g 0 s U))‖ ≤
-            cZ p * ∑ j ∈ Finset.range (p + 1 + 1),
-              ‖iteratedCovGrad (I := I) g 0 s j U‖ := by
-        intro p
-        simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using hcZ U p
-      have h := hKi U U
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
-          (covGrad (I := I) (M := M) g 0 s U))
-        (fun p => jet_one_win (I := I) (M := M) g s 0 U p)
-        hZwin
-      rw [show n + 1 + 1 = n + 2 from by omega] at h
-      exact le_trans h (le_of_eq (by ring))
-    · exact ⟨0, le_rfl, fun _ hi' => absurd hi' hi⟩
-  choose Ki hKi_nn hKi using hKEx
-  refine ⟨Km + ∑ i ∈ Finset.range n, Ki i,
-    add_nonneg hKm_nn (Finset.sum_nonneg fun i _ => hKi_nn i), fun U => ?_⟩
-  let W : SmoothCcTensor g 0 (s + 1) :=
-    covGrad (I := I) (M := M) g 0 s U
-  let P : ℝ :=
-    (∑ j ∈ Finset.range (n + 1),
-        ‖iteratedCovGrad (I := I) g 0 s j U‖) *
-      (∑ j ∈ Finset.range (n + 2),
-        ‖iteratedCovGrad (I := I) g 0 s j U‖)
-  have hsmall : ∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g 0 (s + 1) j W‖ ≤
-      ∑ j ∈ Finset.range (n + 1),
-        ‖iteratedCovGrad (I := I) g 0 s j U‖ := by
-    change ∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g 0 (s + 1) j
-        (iteratedCovGrad (I := I) g 0 s 1 U)‖ ≤ _
-    simpa only [show n + 1 = n + 1 from rfl] using
-      jet_shift_le (I := I) (M := M) g s 1 n U
-  have hlarge : ∑ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) g 0 (s + 1) j W‖ ≤
-      ∑ j ∈ Finset.range (n + 2),
-        ‖iteratedCovGrad (I := I) g 0 s j U‖ := by
-    change ∑ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) g 0 (s + 1) j
-        (iteratedCovGrad (I := I) g 0 s 1 U)‖ ≤ _
-    simpa only [show n + 1 + 1 = n + 2 by omega] using
-      jet_shift_le (I := I) (M := M) g s 1 (n + 1) U
-  have hmain : |slotStage (I := I) (M := M) g (s + 1) 0 n C₀ W -
-      slotStage (I := I) (M := M) g (s + 1) n 0 C₀ W| ≤ Km * P := by
-    refine le_trans (hKm W) ?_
-    refine mul_le_mul_of_nonneg_left ?_ hKm_nn
-    exact mul_le_mul hsmall hlarge
-      (Finset.sum_nonneg fun j _ => norm_nonneg _)
-      (Finset.sum_nonneg fun j _ => norm_nonneg _)
-  have hcurv : |∑ i ∈ Finset.range n,
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-        (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-          (pointwiseTensorCurv (I := I) (M := M) g s
-            (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀ W).toFun| ≤
-      (∑ i ∈ Finset.range n, Ki i) * P := by
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    refine le_trans (Finset.sum_le_sum (fun i hi => hKi i U (Finset.mem_range.mp hi))) ?_
-    rw [← Finset.sum_mul]
-  have hbase : tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-      (covGrad (I := I) (M := M) g 0 s
-        (oneMinusConnLapSmoothIter (I := I) g 0 s n U)).toFun
-      (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀ W).toFun =
-      slotStage (I := I) (M := M) g (s + 1) 0 n C₀ W +
-        ∑ i ∈ Finset.range n,
-          tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-            (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-              (pointwiseTensorCurv (I := I) (M := M) g s
-                (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-            (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀ W).toFun := by
-    rw [covGrad_iterL (I := I) (M := M) g s n U,
-      l2_add_left (I := I) (M := M) g (s + 1),
-      l2_sum_left (I := I) (M := M) g (s + 1)]
-    rfl
-  have htop : slotStage (I := I) (M := M) g (s + 1) n 0 C₀ W =
-      tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
-        (iteratedCovGrad (I := I) g 0 (s + 1) n W).toFun
-        (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
-          (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n C₀)
-          (iteratedCovGrad (I := I) g 0 (s + 1) n W)).toFun := by
-    simp only [slotStage, slotEnergy, oneMinusConnLapSmoothIter_zero]
-  rw [show covGrad (I := I) (M := M) g 0 s U = W from rfl, hbase, ← htop]
-  have hsplit :
-      slotStage (I := I) (M := M) g (s + 1) 0 n C₀ W +
-          (∑ i ∈ Finset.range n,
-            tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-              (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-                (pointwiseTensorCurv (I := I) (M := M) g s
-                  (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-              (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀ W).toFun) -
-          slotStage (I := I) (M := M) g (s + 1) n 0 C₀ W =
-        (slotStage (I := I) (M := M) g (s + 1) 0 n C₀ W -
-          slotStage (I := I) (M := M) g (s + 1) n 0 C₀ W) +
-          ∑ i ∈ Finset.range n,
-            tensorL2Inner (I := I) (M := M) g 0 (s + 1)
-              (oneMinusConnLapSmoothIter (I := I) g 0 (s + 1) i
-                (pointwiseTensorCurv (I := I) (M := M) g s
-                  (oneMinusConnLapSmoothIter (I := I) g 0 s (n - 1 - i) U))).toFun
-              (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀ W).toFun := by
-    ring
-  rw [hsplit]
-  refine le_trans (abs_add_le _ _) ?_
-  exact le_trans (add_le_add hmain hcurv) (le_of_eq (by ring))
-
 theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
     {α : Type*} (C : α → SmoothCcTensor g (s + 1) (s + 1)) (A : Set α)
     (B : ℕ → ℝ) (hB_nn : ∀ i, 0 ≤ B i)
@@ -1133,6 +932,36 @@ theorem slot_iterL_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
   rw [hsplit]
   refine le_trans (abs_add_le _ _) ?_
   exact le_trans (add_le_add hmain hcurv) (le_of_eq (by ring))
+
+theorem slot_iterL_pair (g : SmoothRiemannianMetric I M) (s n : ℕ)
+    (C₀ : SmoothCcTensor g (s + 1) (s + 1)) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ U : SmoothCcTensor g 0 s,
+      |tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+          (covGrad (I := I) (M := M) g 0 s
+            (oneMinusConnLapSmoothIter (I := I) g 0 s n U)).toFun
+          (ccOperatorFieldComp (I := I) (M := M) g 0 (s + 1) (s + 1) C₀
+            (covGrad (I := I) (M := M) g 0 s U)).toFun -
+        tensorL2Inner (I := I) (M := M) g 0 ((s + 1) + n)
+          (iteratedCovGrad (I := I) g 0 (s + 1) n
+            (covGrad (I := I) (M := M) g 0 s U)).toFun
+          (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + n) ((s + 1) + n)
+            (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) n C₀)
+            (iteratedCovGrad (I := I) g 0 (s + 1) n
+              (covGrad (I := I) (M := M) g 0 s U))).toFun| ≤
+        K * ((∑ j ∈ Finset.range (n + 1),
+            ‖iteratedCovGrad (I := I) g 0 s j U‖) *
+          (∑ j ∈ Finset.range (n + 2),
+            ‖iteratedCovGrad (I := I) g 0 s j U‖)) := by
+  classical
+  have hex : ∀ i : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g (s + 1) ((s + 1) + i) x
+        ((iteratedCovGrad (I := I) g (s + 1) (s + 1) i C₀).toSection x) ≤ K :=
+    fun i => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g (s + 1)
+      ((s + 1) + i) (iteratedCovGrad (I := I) g (s + 1) (s + 1) i C₀)
+  choose B hB_nn hB using hex
+  obtain ⟨K, hK_nn, hK⟩ := slot_iterL_uniform (I := I) (M := M) g s n (fun _ : Unit => C₀)
+    Set.univ B hB_nn (fun i _ _ x => hB i x)
+  exact ⟨K, hK_nn, fun U => hK () (Set.mem_univ ()) U⟩
 
 end Spectral
 end Analysis

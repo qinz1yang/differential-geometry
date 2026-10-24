@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
 import DifferentialGeometry.Analysis.Calculus.Potential
 import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
+import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
+import DifferentialGeometry.Topology.Uniform.Periodic
 
 set_option autoImplicit false
 
@@ -242,66 +244,31 @@ theorem exists_pos_mul_sq_le_of_periodic (hE : Module.finrank ℝ E = 2)
     (hli : LinearIndependent ℝ ![v₁, v₂])
     (hper₁ : ∀ y, b (y + v₁) = b y) (hper₂ : ∀ y, b (y + v₂) = b y) :
     ∃ m : ℝ, 0 < m ∧ ∀ y u, m * ‖u‖ ^ 2 ≤ b y u u := by
-  have hlat : ∀ n₁ n₂ : ℤ, ∀ y, b (y + (n₁ • v₁ + n₂ • v₂)) = b y := fun n₁ n₂ =>
-    ((show Function.Periodic b v₁ from hper₁).zsmul n₁).add_period
-      ((show Function.Periodic b v₂ from hper₂).zsmul n₂)
-  set R := ‖v₁‖ + ‖v₂‖
-  have hv₁ : v₁ ≠ 0 := by simpa using hli.ne_zero 0
-  have hS : IsCompact (closedBall (0 : E) R ×ˢ sphere (0 : E) 1) :=
-    (isCompact_closedBall 0 R).prod (isCompact_sphere 0 1)
-  have hne : (closedBall (0 : E) R ×ˢ sphere (0 : E) 1).Nonempty :=
-    ⟨(0, ‖v₁‖⁻¹ • v₁), by simp [R, add_nonneg], by
-      simp [norm_smul, norm_ne_zero_iff.mpr hv₁]⟩
-  have hg : Continuous fun p : E × E => b p.1 p.2 p.2 :=
+  let e : Module.Basis (Fin 2) ℝ E :=
+    basisOfLinearIndependentOfCardEqFinrank hli (by simp [hE])
+  have he₀ : e 0 = v₁ := by simp [e]
+  have he₁ : e 1 = v₂ := by simp [e]
+  have hper : ∀ i : Fin 2, ∀ y, b (y + e i) = b y := by
+    intro i y
+    fin_cases i
+    · simpa [he₀] using hper₁ y
+    · simpa [he₁] using hper₂ y
+  have hb' : Continuous fun p : E × E => b p.1 p.2 p.2 :=
     ((hb.comp continuous_fst).clm_apply continuous_snd).clm_apply continuous_snd
-  obtain ⟨p₀, hp₀, hmin⟩ := hS.exists_isMinOn hne hg.continuousOn
-  have hp₀ne : p₀.2 ≠ 0 := by
-    intro h
-    have := hp₀.2
-    rw [h, mem_sphere_zero_iff_norm, norm_zero] at this
-    exact zero_ne_one this
-  refine ⟨b p₀.1 p₀.2 p₀.2, hpos _ _ hp₀ne, fun y u => ?_⟩
-  rcases eq_or_ne u 0 with rfl | hu
-  · simp
-  obtain ⟨n₁, n₂, hn⟩ := exists_lattice_near hE hli y
-  set y' := y - (n₁ • v₁ + n₂ • v₂)
-  have hby : b y = b y' := by
-    have := hlat n₁ n₂ y'
-    rwa [sub_add_cancel] at this
-  have hu0 : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
-  have hmem : (y', ‖u‖⁻¹ • u) ∈ closedBall (0 : E) R ×ˢ sphere (0 : E) 1 :=
-    ⟨by simpa [y'] using hn, by simp [norm_smul, hu0]⟩
-  have hle : b p₀.1 p₀.2 p₀.2 ≤ b y' (‖u‖⁻¹ • u) (‖u‖⁻¹ • u) := hmin hmem
-  have hscale : b y u u = ‖u‖ ^ 2 * b y' (‖u‖⁻¹ • u) (‖u‖⁻¹ • u) := by
-    rw [hby]
-    simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
-    field_simp
-  rw [hscale]
-  nlinarith [sq_nonneg ‖u‖]
+  exact exists_pos_mul_norm_sq_le_of_periodic b e hb' hpos hper
 
 private theorem uniform_of_translation_invariant {X : Type*} [NormedAddCommGroup X] {D : E → X}
     (hD : Continuous D) {R : ℝ} {Λ : Set E} (hred : ∀ y, ∃ w ∈ Λ, ‖y - w‖ ≤ R)
     (hinv : ∀ w ∈ Λ, ∀ z z', ‖D (z + w) - D (z' + w)‖ = ‖D z - D z'‖) :
     ∀ ε > 0, ∃ δ > 0, ∀ z z', dist z z' < δ → ‖D z - D z'‖ < ε := by
-  intro ε hε
-  have hK : IsCompact (closedBall (0 : E) (R + 1)) := isCompact_closedBall 0 _
-  obtain ⟨δ, hδ, h⟩ := Metric.uniformContinuousOn_iff.mp
-    (hK.uniformContinuousOn_of_continuous hD.continuousOn) ε hε
-  refine ⟨min δ 1, by positivity, fun z z' hzz' => ?_⟩
-  obtain ⟨w, hw, hzw⟩ := hred z
-  have heq := hinv w hw (z - w) (z' - w)
-  simp only [sub_add_cancel] at heq
-  rw [heq, ← dist_eq_norm]
-  have hd : dist (z - w) (z' - w) = dist z z' := dist_sub_right _ _ _
-  refine h _ ?_ _ ?_ (by rw [hd]; exact lt_of_lt_of_le hzz' (min_le_left _ _))
-  · rw [mem_closedBall_zero_iff]; linarith
-  · rw [mem_closedBall_zero_iff]
-    have h1 : ‖z' - w‖ ≤ ‖z - w‖ + dist z z' := by
-      rw [dist_comm, dist_eq_norm]
-      calc ‖z' - w‖ = ‖(z - w) + (z' - z)‖ := by congr 1; abel
-        _ ≤ _ := norm_add_le _ _
-    have h2 : dist z z' < 1 := lt_of_lt_of_le hzz' (min_le_right _ _)
-    linarith
+  have hinv' : ∀ w ∈ Λ, ∀ z z',
+      dist (D (z + w)) (D (z' + w)) = dist (D z) (D z') := by
+    intro w hw z z'
+    simpa only [dist_eq_norm] using hinv w hw z z'
+  simpa only [dist_eq_norm] using
+    Metric.uniformContinuous_iff.mp
+      (DifferentialGeometry.Topology.UniformContinuous.of_translation_invariant
+        (V := E) (X := X) hD hred hinv')
 
 omit [FiniteDimensional ℝ E] in
 private theorem exists_translation_of_equivariant {φ : E → ℂ} {D : E → E →L[ℝ] ℂ}

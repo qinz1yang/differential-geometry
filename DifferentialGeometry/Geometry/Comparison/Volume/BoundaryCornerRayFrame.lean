@@ -104,44 +104,7 @@ theorem exists_pole_parallel_normal_frame_of_basis
         G.inner (τ t) (Z i t) (Z j t) = if i = j then 1 else 0) ∧
       (∀ t, t ∈ Icc (0 : ℝ) L → ∀ i,
         G.inner (τ t) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ t 1) (Z i t) = 0) := by
-  have hfields : ∀ i : ι,
-      ∃ d : ℝ, ∃ V : ∀ t, TangentSpace 𝓘(ℝ, E) (τ t),
-        0 < d ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
-          (fun t => (⟨τ t, V t⟩ : TangentBundle 𝓘(ℝ, E) E))
-          (Ioo (-d) (L + d)) ∧
-        V 0 = e i ∧
-        (∀ t, t ∈ Icc (0 : ℝ) L → covDerivAlong G τ V t = 0) ∧
-        (∀ t, t ∈ Icc (0 : ℝ) L →
-          G.inner (τ t) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ t 1) (V t) = 0) := by
-    intro i
-    obtain ⟨d, V, hd, hVsm, hV0, hVpar, _hVunit, hVperp, _hVpt⟩ :=
-      exists_smooth_parallel_unit_normal_field G τ hτ hL hgeo (e i)
-        (by simpa using heON i i) (heperp i)
-    exact ⟨d, V, hd, hVsm, hV0, hVpar, hVperp⟩
-  classical
-  choose d V hd hVsm hV0 hVpar hVperp using hfields
-  have hIcc (i : ι) : Icc (0 : ℝ) L ⊆ Ioo (-d i) (L + d i) := by
-    intro t ht
-    exact ⟨by linarith [hd i, ht.1], by linarith [hd i, ht.2]⟩
-  have hZbundle (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
-      ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
-        (fun s => (⟨τ s, V i s⟩ : TangentBundle 𝓘(ℝ, E) E)) t :=
-    (hVsm i).contMDiffAt (isOpen_Ioo.mem_nhds (hIcc i ht))
-  have hZdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
-      DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) τ (V i) t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt
-      ((hZbundle i t ht).of_le (by norm_num))
-  have hZON : ∀ t, t ∈ Icc (0 : ℝ) L → ∀ i j,
-      G.inner (τ t) (V i t) (V j t) = if i = j then 1 else 0 := by
-    intro t ht i j
-    have hconst := parallel_transport_preserves_inner_product (I := 𝓘(ℝ, E)) G τ
-      (N := 2) le_rfl (hτ.of_le (by norm_num)) (V i) (V j)
-      (fun s hs => hZdiff i s hs) (fun s hs => hZdiff j s hs)
-      (fun s hs => hVpar i s hs) (fun s hs => hVpar j s hs)
-    rw [hV0 i, hV0 j, heON i j] at hconst
-    exact hconst t ht
-  exact ⟨V, hV0, hZbundle, hVpar, hZON, fun t ht i => hVperp i t ht⟩
+  exact exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) G τ hL hτ hgeo e heON heperp
 
 end Frame
 

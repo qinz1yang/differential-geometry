@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Ze
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+import DifferentialGeometry.Topology.Compactness.LevelSet
 
 set_option autoImplicit false
 
@@ -82,7 +83,6 @@ theorem trace_compact
     obtain ⟨h1, h2, -⟩ := htr θ hθ p hp.1 hp.2.1 hp.2.2 a ha hfib hH
     exact hQi ⟨hp.1, by linarith, by linarith⟩
   refine ⟨Q, hQc, hQY, fun a ha => ⟨hint a ha, ?_⟩⟩
-  have hQI : IsCompact (Q ×ˢ Icc (0 : ℝ) 1) := hQc.prod isCompact_Icc
   have hfst : ∀ (f : X → ℝ), ContinuousOn f Y →
       ContinuousOn (fun q : X × ℝ => f q.1) (Q ×ˢ Icc (0 : ℝ) 1) := fun f hf =>
     (hf.mono hQY).comp continuous_fst.continuousOn (fun q hq => hq.1)
@@ -98,16 +98,21 @@ theorem trace_compact
     (isClosed_singleton (x := a))
   have hcl2 := (hG.mono inter_subset_left).preimage_isClosed_of_isClosed hcl1
     (isClosed_Iic (a := 4 * Δ))
-  refine hQI.of_isClosed_subset ?_ (fun q hq =>
-    ⟨interior_subset (hint a ha q.2 hq.2.1 q.1 hq.1 hq.2.2.1 hq.2.2.2), hq.2.1⟩)
-  convert hcl2 using 1
-  ext q
-  simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_singleton_iff, mem_Iic, mem_prod]
-  constructor
-  · rintro ⟨hqY, hqI, hfib, hH⟩
-    exact ⟨⟨⟨interior_subset (hint a ha q.2 hqI q.1 hqY hfib hH), hqI⟩, hfib⟩, hH⟩
-  · rintro ⟨⟨⟨hqQ, hqI⟩, hfib⟩, hH⟩
-    exact ⟨hQY hqQ, hqI, hfib, hH⟩
+  have hlev : IsCompact {q : X × ℝ | q ∈ Q ×ˢ Icc (0 : ℝ) 1 ∧
+      (1 - q.2) * η q.1 + q.2 * gq q.1 = a ∧
+      (1 - q.2) * H₀ q.1 + q.2 * Tq q.1 ≤ 4 * Δ} :=
+    DifferentialGeometry.Topology.is_compact_level_set hQc hF hG a (4 * Δ)
+  refine hlev.of_isClosed_subset ?_ (fun q hq => ?_)
+  · convert hcl2 using 1
+    ext q
+    simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_singleton_iff, mem_Iic, mem_prod]
+    constructor
+    · rintro ⟨hqY, hqI, hfib, hH⟩
+      exact ⟨⟨⟨interior_subset (hint a ha q.2 hqI q.1 hqY hfib hH), hqI⟩, hfib⟩, hH⟩
+    · rintro ⟨⟨⟨hqQ, hqI⟩, hfib⟩, hH⟩
+      exact ⟨hQY hqQ, hqI, hfib, hH⟩
+  · exact ⟨⟨interior_subset (hint a ha q.2 hq.2.1 q.1 hq.1 hq.2.2.1 hq.2.2.2), hq.2.1⟩,
+      hq.2.2.1, hq.2.2.2⟩
 
 theorem edge_vertical_rank {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {L : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e

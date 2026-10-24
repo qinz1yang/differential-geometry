@@ -16,7 +16,7 @@ noncomputable section
 namespace DifferentialGeometry
 
 open Bundle Set Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

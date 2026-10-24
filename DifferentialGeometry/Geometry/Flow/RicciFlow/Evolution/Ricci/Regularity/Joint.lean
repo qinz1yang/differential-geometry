@@ -29,7 +29,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem

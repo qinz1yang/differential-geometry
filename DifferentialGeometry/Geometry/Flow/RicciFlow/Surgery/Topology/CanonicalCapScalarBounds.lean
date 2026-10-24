@@ -157,28 +157,31 @@ private theorem backwardSurvivorIncoming_ambient_localPullMetric
         localPullMetric (scaleMetric q hq (A.flow.base.metric s)) Φ hΦ := by
   let G := A.restrictIncoming le_rfl A.lt le_rfl
   let V := H.backwardSurvivorIncomingDomain first last hle G
-  let f : V → (H.stage last).Carrier := fun y => y.val.val
+  let f : V → (H.stage last).Carrier :=
+    (Subtype.val : G.terminalRegularOpen → (H.stage last).Carrier) ∘
+      H.backwardSurvivorIncomingMap first last hle G
   have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
     isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_subtype_val (H.backwardSurvivorDomain first last hle))
-      (isLocalDiffeomorph_subtype_val V)
+      (isLocalDiffeomorph_subtype_val G.terminalRegularOpen)
+      (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G)
   have hΦ : IsLocalDiffeomorph I ThreeModel ∞ (f ∘ Ψ) :=
     isLocalDiffeomorph_comp hf hΨ
   refine ⟨hΦ, Subtype.val_injective.comp (Subtype.val_injective.comp hΨinj), ?_⟩
   have hmetric : H.backwardSurvivorIncomingMetric first last hle G
       (A.endpointTerminalLimitMetric (H.stage last)) s =
       localPullMetric (A.flow.base.metric s) f hf := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro y v w
-    rw [backwardSurvivorIncomingMetric, localPullMetric_inner,
-      A.endpointTerminalLimitMetric_extendedMetric_of_le le_rfl,
-      SmoothRiemannianMetric.restrictOpen_inner, H.backwardSurvivorIncomingMap_mfderiv,
-      localPullMetric_inner]
-    have hd : mfderiv ThreeModel ThreeModel f y = ContinuousLinearMap.id ℝ ThreeSpace := by
-      change mfderiv ThreeModel ThreeModel (fun z : V => z.val.val) y = _
-      rw [mfderiv_subtypeVal_comp, mfderiv_subtype_val]
-    rw [hd]
-    rfl
+    rw [backwardSurvivorIncomingMetric,
+      A.endpointTerminalLimitMetric_extendedMetric_of_le le_rfl]
+    change localPullMetric ((A.flow.base.metric s).restrictOpen G.terminalRegularOpen)
+      (H.backwardSurvivorIncomingMap first last hle G)
+      (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) =
+        localPullMetric (A.flow.base.metric s) f hf
+    rw [← localPullMetric_subtype_val (A.flow.base.metric s) G.terminalRegularOpen]
+    exact localPullMetric_comp (A.flow.base.metric s)
+      (Subtype.val : G.terminalRegularOpen → (H.stage last).Carrier)
+      (H.backwardSurvivorIncomingMap first last hle G)
+      (isLocalDiffeomorph_subtype_val G.terminalRegularOpen)
+      (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) hf
   change localPullMetric (scaleMetric q hq
     (H.backwardSurvivorIncomingMetric first last hle G
       (A.endpointTerminalLimitMetric (H.stage last)) s)) Ψ hΨ = _

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCoveringMap
+import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 
@@ -68,29 +69,11 @@ theorem contDiffOn_of_contMDiffOn_addCircle_lift {U : Set (ℝ × ℝ)}
     (hf : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ f U)
     (hy : ∀ p, (y p : AddCircle (1 : ℝ)) = f p)
     (hyc : ContinuousOn y U) : ContDiffOn ℝ ∞ y U := by
-  intro q hq
-  obtain ⟨Φ, hqΦ, hEqΦ⟩ := isLocalDiffeomorphAt_addCircle_coe (y q)
-  have hΦ : Φ (y q) = f q := (hEqΦ hqΦ).symm.trans (hy q)
-  have hfq : f q ∈ Φ.target := by
-    rw [← hΦ]
-    exact Φ.toPartialEquiv.map_source hqΦ
-  have hsymm : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (Φ.symm : AddCircle (1 : ℝ) → ℝ)
-      (f q) :=
-    Φ.symm.contMDiffOn_toFun.contMDiffAt (Φ.open_target.mem_nhds hfq)
-  have hcomp : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞
-      ((Φ.symm : AddCircle (1 : ℝ) → ℝ) ∘ f) U q :=
-    ContMDiffWithinAt.comp q hsymm.contMDiffWithinAt (hf q hq) (fun _ _ => mem_univ _)
-  have hpt : y q = Φ.symm (f q) := by
-    rw [← Φ.toPartialEquiv.left_inv hqΦ, hΦ]
-    rfl
-  have heq : y =ᶠ[𝓝[U] q] (Φ.symm : AddCircle (1 : ℝ) → ℝ) ∘ f := by
-    filter_upwards [(hyc q hq).preimage_mem_nhdsWithin (Φ.open_source.mem_nhds hqΦ),
-      (hf q hq).continuousWithinAt.preimage_mem_nhdsWithin (Φ.open_target.mem_nhds hfq)]
-      with p hyp hfp
-    have hp : Φ (y p) = f p := (hEqΦ hyp).symm.trans (hy p)
-    rw [← Φ.toPartialEquiv.left_inv hyp, hp]
-    rfl
-  exact (contMDiffWithinAt_iff_contDiffWithinAt.mp hcomp).congr_of_eventuallyEq heq hpt
+  refine (contMDiffOn_of_contMDiffOn_comp_isLocalDiffeomorph
+    (p := fun s : ℝ => (s : AddCircle (1 : ℝ))) (s := y) (U := U)
+    (fun t => isLocalDiffeomorphAt_addCircle_coe t) hyc ?_).contDiffOn
+  show ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ (fun p => (y p : AddCircle (1 : ℝ))) U
+  simpa only [hy] using hf
 
 omit [CompleteSpace E] in
 private theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :

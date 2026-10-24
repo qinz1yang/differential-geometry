@@ -45,18 +45,6 @@ theorem chartOrientationParity_eq_of_isPreconnected
     (hA.image c (c.continuousOn.mono hAc)) hsource
     (mem_image_of_mem c hx) (mem_image_of_mem c hy)
 
-theorem chartOrientationParity_self (c : OpenPartialHomeomorph M E)
-    (x : M) (hx : x ∈ c.source) : chartOrientationParity c c x hx hx = 0 := by
-  have hpoint := mem_chart_transition_source c c hx hx
-  have heq : (c.symm ≫ₕ c) =ᶠ[𝓝 (c x)] (id : E → E) := by
-    filter_upwards [c.open_target.mem_nhds (c.map_source hx)] with z hz
-    exact c.right_inv hz
-  have h := embeddingOrientationParity_congr
-    (c.symm ≫ₕ c).open_source c.open_target
-    (c.symm ≫ₕ c).continuousOn (c.symm ≫ₕ c).injOn
-    continuousOn_id (injOn_id c.target) hpoint (c.map_source hx) heq
-  exact h.trans (embeddingOrientationParity_id c.open_target ⟨c x, c.map_source hx⟩)
-
 theorem chartOrientationParity_add
     (a b c : OpenPartialHomeomorph M E) (x : M)
     (ha : x ∈ a.source) (hb : x ∈ b.source) (hc : x ∈ c.source) :
@@ -97,6 +85,11 @@ theorem chartOrientationParity_add
   have hp : (⟨f (a x), hWg hxW⟩ : g.source) = ⟨b x, hbx⟩ := Subtype.ext hfax
   rw [hp] at hcomp
   exact hcomp.symm
+
+theorem chartOrientationParity_self (c : OpenPartialHomeomorph M E)
+    (x : M) (hx : x ∈ c.source) : chartOrientationParity c c x hx hx = 0 := by
+  have h := chartOrientationParity_add c c c x hx hx hx
+  exact add_left_cancel (h.trans (add_zero _).symm)
 
 theorem chartOrientationParity_symm
     (a b : OpenPartialHomeomorph M E) (x : M)

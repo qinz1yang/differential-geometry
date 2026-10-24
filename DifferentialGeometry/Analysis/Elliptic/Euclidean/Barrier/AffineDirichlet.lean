@@ -39,22 +39,24 @@ private theorem flux_affine_add_barrier
     PiLp.smul_apply, smul_eq_mul, mul_add, Finset.sum_add_distrib]
   simp [PiLp.single_apply, Finset.mul_sum, mul_left_comm, mul_comm]
 
-theorem exists_affine_exponential_supersolutions
-    (B : SmoothEllipticBilinearForm d (univ : Set V)) {R : ℝ} (hR : 0 < R)
-    (A : DeGiorgi.EllipticCoeff d (Metric.ball (0 : V) R))
-    (hAB : EqOn A.a B.a (Metric.ball (0 : V) R)) (j : Fin d) :
-    ∃ k C : ℝ, 0 < k ∧ 0 < C ∧
+theorem exists_affine_exponential_supersolutions_on_subballs
+    (B : SmoothEllipticBilinearForm d (univ : Set V)) (R₀ : ℝ) (j : Fin d) :
+    ∃ k C : ℝ, 0 < k ∧ 0 < C ∧ ∀ R : ℝ, 0 < R → R ≤ R₀ →
+      ∀ (A : DeGiorgi.EllipticCoeff d (Metric.ball (0 : V) R)),
+      EqOn A.a B.a (Metric.ball (0 : V) R) →
       DeGiorgi.MemW01p 2 (exponentialBallBarrier (d := d) R k) (Metric.ball (0 : V) R) ∧
       ∀ σ : ℝ, |σ| ≤ 1 → DeGiorgi.IsSupersolution A
         (fun x => σ * x j + C * exponentialBallBarrier R k x) := by
-  obtain ⟨k, hk, hbar⟩ := exists_exponentialBallBarrier_divergence_le_neg_one B R
+  obtain ⟨k, hk, hbar⟩ := exists_exponentialBallBarrier_divergence_le_neg_one B R₀
   let D (x : V) := ∑ i, fderiv ℝ (fun y => B.a y i j) x (EuclideanSpace.single i 1)
   have hDc : Continuous D := continuous_finsetSum _ (fun i _ =>
     ((B.smooth_a i j).continuous_fderiv (by simp)).clm_apply continuous_const)
-  obtain ⟨M, hM⟩ := (isCompact_closedBall (0 : V) R).exists_bound_of_continuousOn hDc.continuousOn
+  obtain ⟨M, hM⟩ := (isCompact_closedBall (0 : V) R₀).exists_bound_of_continuousOn hDc.continuousOn
   let C := max M 0 + 1
   have hC : 0 < C := by dsimp [C]; positivity
-  refine ⟨k, C, hk, hC, memW01p_exponentialBallBarrier hR hk.le, ?_⟩
+  refine ⟨k, C, hk, hC, ?_⟩
+  intro R hR hRR A hAB
+  refine ⟨memW01p_exponentialBallBarrier hR hk.le, ?_⟩
   intro σ hσ
   have hj : ContDiff ℝ ∞ (fun y : V => y j) := contDiff_piLp_apply 2
   have hU : ContDiff ℝ ∞ (fun x : V => σ * x j + C * exponentialBallBarrier R k x) :=
@@ -85,24 +87,46 @@ theorem exists_affine_exponential_supersolutions
           (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x
           (EuclideanSpace.single i 1) := by
     rw [hflux i]
-    have hh := (((B.smooth_a i j).differentiable (by simp) x).hasFDerivAt.const_mul σ).add
-      ((hFG i).hasFDerivAt.const_mul C)
-    have he := hh.fderiv
-    change fderiv ℝ (fun y : V => σ * B.a y i j + C *
-      DeGiorgi.matMulE (B.a y)
-        (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x = _ at he
-    rw [he]
-    simp only [add_apply, smul_apply, smul_eq_mul]
+    exact congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single i 1))
+      ((((B.smooth_a i j).differentiable (by simp) x).hasFDerivAt.const_mul σ).add
+        ((hFG i).hasFDerivAt.const_mul C)).fderiv
   simp_rw [hder, Finset.sum_add_distrib, ← Finset.mul_sum]
-  have hDx : |D x| ≤ max M 0 := (hM x (Metric.ball_subset_closedBall hx)).trans (le_max_left _ _)
+  have hxR₀ : x ∈ Metric.closedBall (0 : V) R₀ :=
+    Metric.closedBall_subset_closedBall hRR (Metric.ball_subset_closedBall hx)
+  have hDx : |D x| ≤ max M 0 := (hM x hxR₀).trans (le_max_left _ _)
   have hsD : σ * D x ≤ max M 0 :=
     (le_abs_self _).trans ((abs_mul _ _).trans_le
       ((mul_le_mul hσ hDx (abs_nonneg _) (by positivity)).trans_eq (one_mul _)))
-  have hb := hbar x (Metric.ball_subset_closedBall hx)
+  have hb := hbar x hxR₀
+  have hderRadius :
+      (∑ i, fderiv ℝ (fun y => DeGiorgi.matMulE (B.a y)
+          (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x
+        (EuclideanSpace.single i 1)) =
+      (∑ i, fderiv ℝ (fun y => DeGiorgi.matMulE (B.a y)
+          (DeGiorgi.smoothGradField (exponentialBallBarrier R₀ k) y) i) x
+        (EuclideanSpace.single i 1)) := by
+    rw [divergence_exponentialBallBarrier R k B.a x
+      (fun i l => (B.smooth_a i l).differentiable (by simp) x),
+      divergence_exponentialBallBarrier R₀ k B.a x
+        (fun i l => (B.smooth_a i l).differentiable (by simp) x)]
+  rw [← hderRadius] at hb
   have hCb := mul_le_mul_of_nonneg_left hb hC.le
-  change σ * D x + _ ≤ 0
-  dsimp only [C] at hCb
-  linarith
+  change σ * D x + C * _ ≤ 0
+  calc
+    _ ≤ max M 0 + C * (-1) := add_le_add hsD hCb
+    _ = -1 := by dsimp only [C]; ring
+    _ ≤ 0 := neg_nonpos.mpr zero_le_one
+
+theorem exists_affine_exponential_supersolutions
+    (B : SmoothEllipticBilinearForm d (univ : Set V)) {R : ℝ} (hR : 0 < R)
+    (A : DeGiorgi.EllipticCoeff d (Metric.ball (0 : V) R))
+    (hAB : EqOn A.a B.a (Metric.ball (0 : V) R)) (j : Fin d) :
+    ∃ k C : ℝ, 0 < k ∧ 0 < C ∧
+      DeGiorgi.MemW01p 2 (exponentialBallBarrier (d := d) R k) (Metric.ball (0 : V) R) ∧
+      ∀ σ : ℝ, |σ| ≤ 1 → DeGiorgi.IsSupersolution A
+        (fun x => σ * x j + C * exponentialBallBarrier R k x) := by
+  obtain ⟨k, C, hk, hC, h⟩ := exists_affine_exponential_supersolutions_on_subballs B R j
+  exact ⟨k, C, hk, hC, h R hR le_rfl A hAB⟩
 
 end DifferentialGeometry.Analysis
 
@@ -200,84 +224,6 @@ open Sobolev.NirenbergEuclidean
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
-
-theorem exists_affine_exponential_supersolutions_on_subballs
-    (B : SmoothEllipticBilinearForm d (univ : Set V)) (R₀ : ℝ) (j : Fin d) :
-    ∃ k C : ℝ, 0 < k ∧ 0 < C ∧ ∀ R : ℝ, 0 < R → R ≤ R₀ →
-      ∀ (A : DeGiorgi.EllipticCoeff d (Metric.ball (0 : V) R)),
-      EqOn A.a B.a (Metric.ball (0 : V) R) →
-      DeGiorgi.MemW01p 2 (exponentialBallBarrier (d := d) R k) (Metric.ball (0 : V) R) ∧
-      ∀ σ : ℝ, |σ| ≤ 1 → DeGiorgi.IsSupersolution A
-        (fun x => σ * x j + C * exponentialBallBarrier R k x) := by
-  obtain ⟨k, hk, hbar⟩ := exists_exponentialBallBarrier_divergence_le_neg_one B R₀
-  let D (x : V) := ∑ i, fderiv ℝ (fun y => B.a y i j) x (EuclideanSpace.single i 1)
-  have hDc : Continuous D := continuous_finsetSum _ (fun i _ =>
-    ((B.smooth_a i j).continuous_fderiv (by simp)).clm_apply continuous_const)
-  obtain ⟨M, hM⟩ := (isCompact_closedBall (0 : V) R₀).exists_bound_of_continuousOn hDc.continuousOn
-  let C := max M 0 + 1
-  have hC : 0 < C := by dsimp [C]; positivity
-  refine ⟨k, C, hk, hC, ?_⟩
-  intro R hR hRR A hAB
-  refine ⟨memW01p_exponentialBallBarrier hR hk.le, ?_⟩
-  intro σ hσ
-  have hj : ContDiff ℝ ∞ (fun y : V => y j) := contDiff_piLp_apply 2
-  have hU : ContDiff ℝ ∞ (fun x : V => σ * x j + C * exponentialBallBarrier R k x) :=
-    (contDiff_const.mul hj).add
-      (contDiff_const.mul (contDiff_exponentialBallBarrier (d := d) R k))
-  apply DeGiorgi.isSupersolution_on_ball_of_divergence_nonpos isOpen_univ
-    (subset_univ _) A B.a (fun i l => (B.smooth_a i l).contDiffOn.of_le (by norm_cast)) hAB
-    (hU.contDiffOn.of_le (by norm_cast))
-  intro x hx
-  have hflux (i : Fin d) := funext (fun y => flux_affine_add_barrier B.a R k σ C j y i)
-  have hFG (i : Fin d) : DifferentiableAt ℝ
-      (fun y => DeGiorgi.matMulE (B.a y)
-        (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x := by
-    have hgc (l : Fin d) : ContDiff ℝ 1
-        (fun y => DeGiorgi.smoothGradField (exponentialBallBarrier R k) y l) := by
-      exact ((contDiff_exponentialBallBarrier R k).fderiv_right
-        (by norm_cast)).clm_apply contDiff_const
-    have hfc : ContDiff ℝ 1 (fun y => ∑ l, B.a y i l *
-        DeGiorgi.smoothGradField (exponentialBallBarrier R k) y l) :=
-      ContDiff.sum (fun l _ => ((B.smooth_a i l).of_le (by norm_cast)).mul (hgc l))
-    exact hfc.differentiable one_ne_zero x
-  have hder (i : Fin d) :
-      fderiv ℝ (fun y => DeGiorgi.matMulE (B.a y) (DeGiorgi.smoothGradField
-        (fun z => σ * z j + C * exponentialBallBarrier R k z) y) i) x
-        (EuclideanSpace.single i 1) =
-      σ * fderiv ℝ (fun y => B.a y i j) x (EuclideanSpace.single i 1) +
-        C * fderiv ℝ (fun y => DeGiorgi.matMulE (B.a y)
-          (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x
-          (EuclideanSpace.single i 1) := by
-    rw [hflux i]
-    exact congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single i 1))
-      ((((B.smooth_a i j).differentiable (by simp) x).hasFDerivAt.const_mul σ).add
-        ((hFG i).hasFDerivAt.const_mul C)).fderiv
-  simp_rw [hder, Finset.sum_add_distrib, ← Finset.mul_sum]
-  have hxR₀ : x ∈ Metric.closedBall (0 : V) R₀ :=
-    Metric.closedBall_subset_closedBall hRR (Metric.ball_subset_closedBall hx)
-  have hDx : |D x| ≤ max M 0 := (hM x hxR₀).trans (le_max_left _ _)
-  have hsD : σ * D x ≤ max M 0 :=
-    (le_abs_self _).trans ((abs_mul _ _).trans_le
-      ((mul_le_mul hσ hDx (abs_nonneg _) (by positivity)).trans_eq (one_mul _)))
-  have hb := hbar x hxR₀
-  have hderRadius :
-      (∑ i, fderiv ℝ (fun y => DeGiorgi.matMulE (B.a y)
-          (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x
-        (EuclideanSpace.single i 1)) =
-      (∑ i, fderiv ℝ (fun y => DeGiorgi.matMulE (B.a y)
-          (DeGiorgi.smoothGradField (exponentialBallBarrier R₀ k) y) i) x
-        (EuclideanSpace.single i 1)) := by
-    rw [divergence_exponentialBallBarrier R k B.a x
-      (fun i l => (B.smooth_a i l).differentiable (by simp) x),
-      divergence_exponentialBallBarrier R₀ k B.a x
-        (fun i l => (B.smooth_a i l).differentiable (by simp) x)]
-  rw [← hderRadius] at hb
-  have hCb := mul_le_mul_of_nonneg_left hb hC.le
-  change σ * D x + C * _ ≤ 0
-  calc
-    _ ≤ max M 0 + C * (-1) := add_le_add hsD hCb
-    _ = -1 := by dsimp only [C]; ring
-    _ ≤ 0 := neg_nonpos.mpr zero_le_one
 
 omit [NeZero d] in
 theorem exponentialBallBarrier_le_mul_radius_sq

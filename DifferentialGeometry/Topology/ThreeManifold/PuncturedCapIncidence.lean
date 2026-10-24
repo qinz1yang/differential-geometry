@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFron
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.LocallyFinite.Frontier
+import DifferentialGeometry.Topology.Manifold.BallCharts.Frontier
 
 noncomputable section
 
@@ -18,22 +19,8 @@ private theorem frontier_punctured_subset {Ω : Set M}
     (s : Finset T.Boundary) (B : T.Boundary → PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M ∞)
     (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source) :
     frontier (Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1) ⊆
-      frontier Ω ∪ ⋃ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 := by
-  have hfr : frontier (⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1) ⊆
-      ⋃ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 := by
-    have hh := (locallyFinite_of_finite
-      (fun b : {b // b ∈ s} => B b.val '' ball (0 : ThreeSpace) 1)).frontier_iUnion_subset
-    intro y hy
-    have hy' : y ∈ frontier (⋃ b : {b // b ∈ s}, B b.val '' ball (0 : ThreeSpace) 1) := by
-      simpa only [iUnion_subtype] using hy
-    obtain ⟨b,hb⟩ := mem_iUnion.mp (hh hy')
-    refine mem_iUnion₂.mpr ⟨b.val,b.property,?_⟩
-    rw [DifferentialGeometry.Topology.Manifold.frontier_image_ball_of_partialDiffeomorph
-      (B b.val) (hB b.val b.property)] at hb
-    exact hb
-  intro x hx
-  have hh := frontier_inter_subset Ω (⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1)ᶜ hx
-  exact hh.elim (fun h => Or.inl h.1) (fun h => Or.inr (hfr ((frontier_compl (⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1)) ▸ h.2)))
+      frontier Ω ∪ ⋃ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 :=
+  DifferentialGeometry.Topology.frontier_sdiff_iUnion_image_ball_subset Ω B s hB
 
 theorem boundary_incidence_of_finite_ball_complement_component
     {Ω : Set M} (hΩ : IsClosed Ω) (outer : T.Boundary)

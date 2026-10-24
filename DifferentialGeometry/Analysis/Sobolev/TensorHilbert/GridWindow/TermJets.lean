@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Marked
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GrowthBounds
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le)
@@ -235,7 +236,7 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_covariantJetNormSq_bound (
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
   obtain ⟨KA, hKA_nn, hAA⟩ := exists_ricciConnectionDifferenceQuadraticTerm_markWindow (I := I) (M := M) g₀ hδ₀
-  obtain ⟨K0', hK0'_nn, hjet⟩ := markedGridWindow_jet_bound (I := I) (M := M) g₀
+  obtain ⟨K0', hK0'_nn, hjet⟩ := iteratedCovGrad_norm_sq_le_of_jetGrowthBound (I := I) (M := M) g₀
   obtain ⟨cg, hcg_nn, hcg⟩ := gradCapLin (I := I) (M := M) hDim g₀
   refine ⟨fun i => KA i * K0' i, fun i => KA i * K0' i * cg,
     fun i => mul_nonneg (hKA_nn i) (hK0'_nn i),

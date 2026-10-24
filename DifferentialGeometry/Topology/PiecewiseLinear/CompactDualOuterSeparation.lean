@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTopInteriors
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterRecognition
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.GraphDualCellDecomposition
 
 open Set Topology
 
@@ -32,17 +33,14 @@ theorem compactDualVertexBall_inter_subset_splitDisks
     apply Subtype.ext
     rw [← singleton_centroid_eq_compactVertexIndex w,
       ← singleton_centroid_eq_compactVertexIndex v, h]
-  intro x hx
-  by_cases he : {w.1.centroid ℝ id, v.1.centroid ℝ id} ∈ L.faces
-  · let e : CompactEdgeIndex K K :=
-      ⟨{w.1.centroid ℝ id, v.1.centroid ℝ id}, he.1, Finset.card_pair hne, he.2⟩
-    refine mem_iUnion.mpr ⟨e, ?_⟩
-    change x ∈ (splittingDisk M {w.1.centroid ℝ id, v.1.centroid ℝ id} (hLM he)).space
-    rw [← graphDualCell_space_inter M L hLM hcard hne he]
-    exact hx
-  · have hzero := graphDualCell_space_inter_eq_empty M L hLM hcard
-      (hvertex w) (hvertex v) hne he
-    exact ((eq_empty_iff_forall_notMem.mp hzero) x hx).elim
+  change (graphDualCell M L (w.1.centroid ℝ id)).space ∩
+      (graphDualCell M L (v.1.centroid ℝ id)).space ⊆
+    ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e
+  rw [graphDualCell_inter_eq_iUnion_splittingDisk M L hLM hcard (hvertex w) (hvertex v) hne]
+  refine iUnion_subset fun e => ?_
+  let e' : CompactEdgeIndex K K :=
+    ⟨e.1, e.2.1.1, e.2.2.1, e.2.1.2⟩
+  exact subset_iUnion (fun e' => compactDualSplitDisk M K hKM e') e'
 
 open Classical in
 theorem disjoint_compactDualSplitDisk (M K : Geometry.SimplicialComplex ℝ E3)

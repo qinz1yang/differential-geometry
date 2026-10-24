@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopFwd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateSupplyP6LT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
 
 set_option autoImplicit false
 
@@ -154,34 +155,6 @@ theorem exists_early_output_volume_bound {P : OrientedThreeStage.{u}} {g : P.Met
   rw [hv]
   exact hbound N le_rfl j'
 
-private theorem scale_lower_of_volume_P6EV {κ r V S : ℝ}
-    (hκ : 0 < κ) (hr : 0 < r) (hV : 0 < V) (hS : 0 < S)
-    (hv : κ * (r / Real.sqrt S) ^ 3 ≤ V) :
-    (min 1 (κ * r ^ 3 / V)) ^ 2 ≤ S := by
-  let a : ℝ := min 1 (κ * r ^ 3 / V)
-  have ha : 0 < a := lt_min zero_lt_one (div_pos (mul_pos hκ (pow_pos hr 3)) hV)
-  have ha1 : a ≤ 1 := min_le_left _ _
-  have haV : V * a ≤ κ * r ^ 3 := by
-    have hh := (le_div_iff₀ hV).mp (min_le_right 1 (κ * r ^ 3 / V))
-    simpa only [mul_comm] using hh
-  have hz : 0 < Real.sqrt S := Real.sqrt_pos.mpr hS
-  have hzsq : Real.sqrt S ^ 2 = S := Real.sq_sqrt hS.le
-  have hmul : κ * r ^ 3 ≤ V * Real.sqrt S ^ 3 := by
-    rw [div_pow, ← mul_div_assoc] at hv
-    exact (div_le_iff₀ (pow_pos hz 3)).mp hv
-  by_contra hh
-  have hsmall : S < a ^ 2 := lt_of_not_ge hh
-  have hza : Real.sqrt S < a := by nlinarith only [hsmall, hzsq, hz, ha]
-  have hz1 : Real.sqrt S ≤ 1 := hza.le.trans ha1
-  have hcube : Real.sqrt S ^ 3 ≤ Real.sqrt S := by
-    calc Real.sqrt S ^ 3 = Real.sqrt S * Real.sqrt S ^ 2 := by ring
-      _ ≤ Real.sqrt S * 1 :=
-        mul_le_mul_of_nonneg_left (pow_le_one₀ hz.le hz1) hz.le
-      _ = Real.sqrt S := mul_one _
-  have hcubeV := mul_le_mul_of_nonneg_left hcube hV.le
-  have hstrict := (mul_lt_mul_of_pos_left hza hV).trans_le haV
-  linarith only [hmul, hcubeV, hstrict]
-
 theorem exists_uniform_static_scale_lower {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)
     (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
@@ -207,8 +180,29 @@ theorem exists_uniform_static_scale_lower {P : OrientedThreeStage.{u}} {g : P.Me
   by_cases hi : (F.tower.history n).time i.succ ≤ B
   · have hv := (hwindow (F.tower.history n).toHistory i (records n i) b (hcan n i b)).trans
       (hvol n i hi)
-    exact (min_le_left sE sL).trans
-      (scale_lower_of_volume_P6EV hκ hr hV ((records n i).static b).neck.scale_pos hv)
+    have hscale : sE ≤ ((records n i).static b).neck.scale := by
+      let S : ℝ := ((records n i).static b).neck.scale
+      change sE ≤ S
+      have hSpos : 0 < S := ((records n i).static b).neck.scale_pos
+      have hvS : κ * (r / Real.sqrt S) ^ 3 ≤ V := hv
+      have ha : 0 < min 1 (κ * r ^ 3 / V) :=
+        lt_min zero_lt_one (div_pos (mul_pos hκ (pow_pos hr 3)) hV)
+      have ha1 : min 1 (κ * r ^ 3 / V) ≤ 1 := min_le_left _ _
+      have h1 : V * min 1 (κ * r ^ 3 / V) ≤ κ * r ^ 3 := by
+        have hh := (le_div_iff₀ hV).mp (min_le_right 1 (κ * r ^ 3 / V))
+        simpa only [mul_comm] using hh
+      have hz : 0 < Real.sqrt S := Real.sqrt_pos.mpr hSpos
+      have hzsq : Real.sqrt S ^ 2 = S := Real.sq_sqrt hSpos.le
+      have hmul : κ * r ^ 3 ≤ V * Real.sqrt S ^ 3 := by
+        rw [div_pow, ← mul_div_assoc] at hvS
+        exact (div_le_iff₀ (pow_pos hz 3)).mp hvS
+      have h2 : κ * r ^ 3 ≤ V * (S * Real.sqrt S) := by
+        have hsqrt : Real.sqrt S ^ 3 = S * Real.sqrt S := by
+          calc Real.sqrt S ^ 3 = Real.sqrt S ^ 2 * Real.sqrt S := by ring
+            _ = S * Real.sqrt S := by rw [hzsq]
+        rwa [hsqrt] at hmul
+      exact DifferentialGeometry.sq_le_of_mul_le_of_le_mul_sqrt hV ha ha1 h1 h2
+    exact (min_le_left sE sL).trans hscale
   · have hd := (hB _ (le_of_not_ge hi)).le
     have hΛδ : q.recenterConstant * q.delta ((F.tower.history n).time i.succ) ≤ 1 / 2 := by
       have hh := (le_div_iff₀ hΛ).mp hd

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.TranslatedCutoffDiffQuot
+import DifferentialGeometry.Analysis.Integration.WeightedL2
 
 noncomputable section
 
@@ -15,26 +16,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private lemma two_abs_mul_le_eps_sq_add' (a b ε : ℝ) (hε : 0 < ε) :
-    2 * |a| * |b| ≤ ε * a^2 + (1/ε) * b^2 := by
-  have hsqrt_pos : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
-  have hsqrt_ne : Real.sqrt ε ≠ 0 := ne_of_gt hsqrt_pos
-  set u : ℝ := Real.sqrt ε * |a|
-  set v : ℝ := |b| / Real.sqrt ε
-  have huv : 2 * u * v = 2 * |a| * |b| := by
-    change 2 * (Real.sqrt ε * |a|) * (|b| / Real.sqrt ε) = 2 * |a| * |b|
-    field_simp
-  have hu_sq : u^2 = ε * a^2 := by
-    change (Real.sqrt ε * |a|)^2 = ε * a^2
-    rw [mul_pow, Real.sq_sqrt hε.le, sq_abs]
-  have hv_sq : v^2 = (1/ε) * b^2 := by
-    change (|b| / Real.sqrt ε)^2 = (1/ε) * b^2
-    rw [div_pow, Real.sq_sqrt hε.le, sq_abs]
-    field_simp
-  calc 2 * |a| * |b| = 2 * u * v := huv.symm
-    _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
-    _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
 
 private theorem cross_1_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -56,140 +37,88 @@ private theorem cross_1_pointwise_bound_nonsmooth
         (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
         (diffQuot k h u x)^2 := by
   classical
+  let w : E → ℝ := Set.indicator (tsupport η) (fun _ : E => (1 : ℝ))
+  let A : E → ℝ := fun y => w y *
+    (translate k h (fun z => B.a z i j) y *
+      ((fderiv ℝ η y) (EuclideanSpace.single j 1)))
+  let P : E → ℝ := fun y => η y * diffQuot k h (g i) y
+  let Q : E → ℝ := diffQuot k h u
+  have hw : ∀ y, 0 ≤ w y := by
+    intro y
+    dsimp only [w]
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy]
+      norm_num
+    · rw [Set.indicator_of_notMem hy]
+  have hN_nn : 0 ≤ N := le_trans (norm_nonneg _) (h_fderiv_eta x)
+  let L : ℝ := max Λ 0
+  have hL_nn : 0 ≤ L := le_max_right _ _
+  have hΛ_nn_of_mem : ∀ y, y ∈ tsupport η → 0 ≤ Λ := by
+    intro y hy
+    have hy_in_Ω' : y ∈ Ω' := hh_support_in_Ω' (self_subset_cthickening _ hy)
+    exact le_trans (abs_nonneg _) (h_Λ i j y (subset_closure hy_in_Ω'))
+  have hL_eq_of_mem : ∀ y, y ∈ tsupport η → L = Λ := by
+    intro y hy
+    exact max_eq_left (hΛ_nn_of_mem y hy)
+  have hA : ∀ y, |A y| ≤ L * N := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · have h_shift_in : y + h • EuclideanSpace.single k 1 ∈ closure Ω' := by
+        have h_shift_in_Ω' : y + h • EuclideanSpace.single k 1 ∈ Ω' := by
+          refine hh_support_in_Ω' ?_
+          refine Metric.mem_cthickening_of_dist_le _ y |h| (tsupport η) hy ?_
+          have hsing_norm : ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 := by simp
+          have hdist_eq : dist (y + h • EuclideanSpace.single k 1) y = |h| := by
+            rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hsing_norm, mul_one,
+              Real.norm_eq_abs]
+          rw [hdist_eq]
+        exact subset_closure h_shift_in_Ω'
+      have hτ : |translate k h (fun z => B.a z i j) y| ≤ Λ := by
+        unfold translate
+        exact h_Λ i j _ h_shift_in
+      have hDη : |(fderiv ℝ η y) (EuclideanSpace.single j 1)| ≤ N := by
+        have hsing_norm : ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ = 1 := by simp
+        have h_apply : ‖(fderiv ℝ η y) (EuclideanSpace.single j 1)‖ ≤
+            ‖fderiv ℝ η y‖ * ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ :=
+          (fderiv ℝ η y).le_opNorm _
+        rw [hsing_norm, mul_one] at h_apply
+        have h2 := h_apply.trans (h_fderiv_eta y)
+        rwa [Real.norm_eq_abs] at h2
+      dsimp only [A]
+      rw [show w y = 1 by
+        dsimp only [w]
+        rw [Set.indicator_of_mem hy]]
+      rw [one_mul, abs_mul, hL_eq_of_mem y hy]
+      exact mul_le_mul hτ hDη (abs_nonneg _) (hΛ_nn_of_mem y hy)
+    · dsimp only [A]
+      rw [show w y = 0 by
+        dsimp only [w]
+        rw [Set.indicator_of_notMem hy]]
+      rw [zero_mul, abs_zero]
+      exact mul_nonneg hL_nn hN_nn
+  have hmain := DifferentialGeometry.Analysis.Integration.abs_mul_weight_sq_le (A := A) (w := w) (P := P) (Q := Q)
+    (mul_nonneg hL_nn hN_nn) hε hw hA x
   by_cases hx : x ∈ tsupport η
-  · have h_shift_in : x + h • EuclideanSpace.single k 1 ∈ closure Ω' := by
-      have h_shift_in_Ω' : x + h • EuclideanSpace.single k 1 ∈ Ω' := by
-        refine hh_support_in_Ω' ?_
-        refine Metric.mem_cthickening_of_dist_le _ x |h| (tsupport η) hx ?_
-        have hsing_norm : ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 := by simp
-        have hdist_eq :
-            dist (x + h • EuclideanSpace.single k 1) x = |h| := by
-          rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hsing_norm, mul_one,
-            Real.norm_eq_abs]
-        rw [hdist_eq]
-      exact subset_closure h_shift_in_Ω'
-    have h_τa_bound : |translate k h (fun y => B.a y i j) x| ≤ Λ := by
-      unfold translate
-      exact h_Λ i j _ h_shift_in
-    have h_dη_bound : |(fderiv ℝ η x) (EuclideanSpace.single j 1)| ≤ N := by
-      have hsing_norm :
-          ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ = 1 := by simp
-      have h_apply :
-          ‖(fderiv ℝ η x) (EuclideanSpace.single j 1)‖ ≤
-            ‖fderiv ℝ η x‖ * ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ :=
-        (fderiv ℝ η x).le_opNorm _
-      rw [hsing_norm, mul_one] at h_apply
-      have h2 : ‖(fderiv ℝ η x) (EuclideanSpace.single j 1)‖ ≤ N :=
-        h_apply.trans (h_fderiv_eta x)
-      rw [Real.norm_eq_abs] at h2
-      exact h2
-    have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
-    have h_η_nn : 0 ≤ η x := h_η_in.1
-    set A : ℝ := η x * diffQuot k h (g i) x with hA_def
-    set B' : ℝ := translate k h (fun y => B.a y i j) x *
-      ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-      diffQuot k h u x with hB'_def
-    have h_eq_lhs :
-        |2 * translate k h (fun y => B.a y i j) x * (η x) *
-            ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-            diffQuot k h (g i) x *
-            diffQuot k h u x| =
-        2 * |A| * |B'| := by
-      have h_AB'_eq : 2 * A * B' =
-          2 * translate k h (fun y => B.a y i j) x * (η x) *
-            ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-            diffQuot k h (g i) x *
-            diffQuot k h u x := by
-        change 2 * (η x * diffQuot k h (g i) x) *
-            (translate k h (fun y => B.a y i j) x *
-              ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-              diffQuot k h u x) = _
-        ring
-      rw [← h_AB'_eq]
-      rw [show (2 * A * B') = 2 * (A * B') by ring]
-      rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_mul]
-      ring
-    rw [h_eq_lhs]
-    have h_young := two_abs_mul_le_eps_sq_add' A B' ε hε
-    refine h_young.trans ?_
-    have hA_sq : A^2 = (η x)^2 * (diffQuot k h (g i) x)^2 := by
-      change ((η x) * diffQuot k h (g i) x)^2 = _
-      ring
-    have hB'_sq_le : B'^2 ≤ Λ^2 * N^2 *
-        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        (diffQuot k h u x)^2 := by
-      have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 := by
-        rw [Set.indicator_of_mem hx]
-      rw [h_indicator]
-      change (translate k h (fun y => B.a y i j) x *
-          ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-          diffQuot k h u x)^2 ≤ _
-      have h_τa_sq_le : (translate k h (fun y => B.a y i j) x)^2 ≤ Λ^2 := by
-        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h_τa_bound 2
-      have h_dη_sq_le : ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 ≤ N^2 := by
-        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h_dη_bound 2
-      have hΛ_nn : 0 ≤ Λ := by
-        have h_x_in_Ω' : x ∈ Ω' :=
-          hh_support_in_Ω' (self_subset_cthickening _ hx)
-        have h_x_in : x ∈ closure Ω' := subset_closure h_x_in_Ω'
-        exact le_trans (abs_nonneg _) (h_Λ i j x h_x_in)
-      have hN_nn : 0 ≤ N := le_trans (norm_nonneg _) (h_fderiv_eta x)
-      have hΛ_sq_nn : 0 ≤ Λ^2 := sq_nonneg _
-      have hN_sq_nn : 0 ≤ N^2 := sq_nonneg _
-      have h_dq_sq_nn : 0 ≤ (diffQuot k h u x)^2 := sq_nonneg _
-      have h_τa_sq_nn : 0 ≤ (translate k h (fun y => B.a y i j) x)^2 := sq_nonneg _
-      have h_dη_sq_nn : 0 ≤ ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 := sq_nonneg _
-      have h_step1 : (translate k h (fun y => B.a y i j) x)^2 *
-            ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 *
-            (diffQuot k h u x)^2 ≤
-          Λ^2 * N^2 * (diffQuot k h u x)^2 := by
-        have h_first :
-            (translate k h (fun y => B.a y i j) x)^2 *
-              ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 ≤ Λ^2 * N^2 :=
-          mul_le_mul h_τa_sq_le h_dη_sq_le h_dη_sq_nn hΛ_sq_nn
-        exact mul_le_mul_of_nonneg_right h_first h_dq_sq_nn
-      calc (translate k h (fun y => B.a y i j) x *
-              ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-              diffQuot k h u x)^2
-          = (translate k h (fun y => B.a y i j) x)^2 *
-              ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 *
-              (diffQuot k h u x)^2 := by ring
-        _ ≤ Λ^2 * N^2 * (diffQuot k h u x)^2 := h_step1
-        _ = Λ^2 * N^2 * 1 * (diffQuot k h u x)^2 := by rw [mul_one]
-    have hε_pos : 0 < (1 : ℝ) / ε := one_div_pos.mpr hε
-    have h_step :
-        (1/ε) * B'^2 ≤ (1/ε) * (Λ^2 * N^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            (diffQuot k h u x)^2) :=
-      mul_le_mul_of_nonneg_left hB'_sq_le hε_pos.le
-    calc ε * A^2 + (1/ε) * B'^2
-        ≤ ε * A^2 + (1/ε) * (Λ^2 * N^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            (diffQuot k h u x)^2) := by linarith
-      _ = ε * (η x)^2 * (diffQuot k h (g i) x)^2 +
-          (1/ε) * Λ^2 * N^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            (diffQuot k h u x)^2 := by
-            rw [hA_sq]; ring
-  · have h_η_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-    have h_LHS_zero : 2 * translate k h (fun y => B.a y i j) x * (η x) *
-        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-        diffQuot k h (g i) x *
-        diffQuot k h u x = 0 := by
-      rw [h_η_zero]; ring
-    rw [h_LHS_zero, abs_zero]
-    have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 0 :=
+  · have hw1 : w x = 1 := by
+      dsimp only [w]
+      rw [Set.indicator_of_mem hx]
+    have hind1 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 :=
+      Set.indicator_of_mem hx _
+    have hη_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
+    dsimp only [A, P, Q] at hmain
+    rw [hw1, hL_eq_of_mem x hx] at hmain
+    rw [hind1]
+    convert hmain using 1 <;> ring_nf
+  · have hη0 : η x = 0 := image_eq_zero_of_notMem_tsupport hx
+    have hw0 : w x = 0 := by
+      dsimp only [w]
+      rw [Set.indicator_of_notMem hx]
+    have hind0 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 0 :=
       Set.indicator_of_notMem hx _
-    have h_t1_nn : 0 ≤ ε * (η x)^2 *
-        (diffQuot k h (g i) x)^2 := by
-      apply mul_nonneg
-      · exact mul_nonneg hε.le (sq_nonneg _)
-      · exact sq_nonneg _
-    have h_t2_zero : (1/ε) * Λ^2 * N^2 *
-        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        (diffQuot k h u x)^2 = 0 := by
-      rw [h_indicator]; ring
-    linarith
+    dsimp only [A, P, Q] at hmain
+    rw [hw0] at hmain
+    rw [hind0, hη0]
+    simp
 
 omit [NeZero d] in
 lemma memLp_diffQuot_two
@@ -202,16 +131,11 @@ omit [NeZero d] in
 lemma exists_bound_of_continuous_compactSupport
     {f : E → ℝ} (hf_cont : Continuous f) (hf_support : HasCompactSupport f) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ x, |f x| ≤ M := by
-  have h_abs_cont : Continuous (fun x : E => |f x|) :=
-    hf_cont.abs
-  have h_abs_support : HasCompactSupport (fun x : E => |f x|) := by
-    have heq : (fun x : E => |f x|) = (fun y : ℝ => |y|) ∘ f := rfl
-    rw [heq]
-    exact hf_support.comp_left abs_zero
-  obtain ⟨M, hM⟩ := h_abs_cont.bddAbove_range_of_hasCompactSupport h_abs_support
-  refine ⟨max M 0, le_max_right _ _, fun x => ?_⟩
-  have h : |f x| ≤ M := hM ⟨x, rfl⟩
-  exact h.trans (le_max_left _ _)
+  obtain ⟨C, hC⟩ := hf_cont.bounded_above_of_compact_support hf_support
+  refine ⟨max C 0, le_max_right _ _, fun x => ?_⟩
+  have hx : |f x| ≤ C := by
+    simpa only [Real.norm_eq_abs] using hC x
+  exact hx.trans (le_max_left _ _)
 
 omit [NeZero d] in
 lemma memLp_bounded_mul

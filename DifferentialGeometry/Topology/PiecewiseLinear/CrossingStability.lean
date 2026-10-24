@@ -132,4 +132,86 @@ theorem eventually_hasPLCrossingAt_of_height_preserving_chart
   rw [heP, he0] at htransport
   exact htransport.congr (hS.mono fun _ hy => hy.symm) hplane
 
+
+open Classical in
+theorem hasPLCrossingAt_of_small_plHomeomorph
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (P : Submodule ℝ E) (ℓ : E →L[ℝ] ℝ)
+    (hP : Module.finrank ℝ P = 2) (hdim : Module.finrank ℝ E = 3) {d : E}
+    (hd : d ∈ P) (hℓd : ℓ d = 1)
+    {a : E → E} (ha : IsPiecewiseAffineOn a univ) {k : NNReal}
+    (halip : LipschitzWith k a) (hk : (‖ℓ‖₊ * k) * ‖d‖₊ < 1)
+    (h : E ≃ₜ E) (hh : IsPLHomeomorphOn h univ univ)
+    (hformula : ∀ x, h x = x + a x) :
+    ∀ y ∈ h '' (P : Set E) ∩ (LinearMap.ker ℓ.toLinearMap : Set E),
+      HasPLCrossingAt (h '' (P : Set E)) (LinearMap.ker ℓ.toLinearMap) y := by
+  let b : E → E := fun x => ℓ (a x) • d
+  have hb : IsPiecewiseAffineOn b univ :=
+    (ha.affine_comp ℓ.toLinearMap.toAffineMap).affine_comp
+      (LinearMap.toSpanSingleton ℝ E d).toAffineMap
+  have hblip : LipschitzWith ((‖ℓ‖₊ * k) * ‖d‖₊) b := by
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    change dist (ℓ (a x) • d) (ℓ (a y) • d) ≤ _
+    rw [dist_eq_norm, ← sub_smul, norm_smul]
+    have hbound := (ℓ.lipschitzWith.comp halip).dist_le_mul x y
+    rw [dist_eq_norm] at hbound
+    calc ‖ℓ (a x) - ℓ (a y)‖ * ‖d‖ ≤
+          ((‖ℓ‖₊ * k : NNReal) * dist x y) * ‖d‖ :=
+        mul_le_mul_of_nonneg_right hbound (norm_nonneg _)
+      _ = _ := by simp only [NNReal.coe_mul, coe_nnnorm]; ring
+  have hF := isPLHomeomorphOn_id_add_of_lipschitz hb hblip hk
+  let F : E ≃ₜ E :=
+    (Homeomorph.Set.univ E).symm.trans (hF.homeomorph.trans (Homeomorph.Set.univ E))
+  have hFP (x : E) : F x ∈ P ↔ x ∈ P :=
+    P.add_mem_iff_left (P.smul_mem (ℓ (a x)) hd)
+  have hFℓ (x : E) : ℓ (F x) = ℓ (h x) := by
+    change ℓ (x + ℓ (a x) • d) = ℓ (h x)
+    rw [hformula, map_add, map_smul, hℓd, smul_eq_mul, mul_one, map_add]
+  let H : E ≃ₜ E := F.symm.trans h
+  have hH : IsPLHomeomorphOn H univ univ := hF.homeomorph_symm.trans hh
+  have hFinvP : F.symm '' (P : Set E) = P := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact (hFP _).mp (by rwa [F.apply_symm_apply])
+    · intro hx
+      exact ⟨F x, (hFP x).mpr hx, F.symm_apply_apply x⟩
+  have hHP : H '' (P : Set E) = h '' P := by
+    change (h ∘ F.symm) '' (P : Set E) = h '' P
+    rw [image_comp, hFinvP]
+  have hHℓ (x : E) : ℓ (H x) = ℓ x := by
+    change ℓ (h (F.symm x)) = ℓ x
+    rw [← hFℓ, F.apply_symm_apply]
+  have hHQ : H '' (LinearMap.ker ℓ.toLinearMap : Set E) =
+      LinearMap.ker ℓ.toLinearMap := by
+    ext x
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      change ℓ (H z) = 0
+      rw [hHℓ]
+      exact hz
+    · intro hx
+      refine ⟨H.symm x, ?_, H.apply_symm_apply x⟩
+      change ℓ (H.symm x) = 0
+      rw [← hHℓ, H.apply_symm_apply]
+      exact hx
+  intro y hy
+  have hxP : H.symm y ∈ P := by
+    obtain ⟨z, hz, heq⟩ := hHP.symm ▸ hy.1
+    rwa [← heq, H.symm_apply_apply]
+  have hxQ : ℓ (H.symm y) = 0 := by
+    rw [← hHℓ, H.apply_symm_apply]
+    exact hy.2
+  have hc : HasPLCrossingAt (P : Set E) (LinearMap.ker ℓ.toLinearMap) (H.symm y) := by
+    have hℓdne : ℓ d ≠ 0 := by rw [hℓd]; exact one_ne_zero
+    apply (hasPLCrossingAt_affineSubspace_fiber P hP hdim ℓ.toLinearMap hd hℓdne
+      (H.symm y)).congr
+    · exact Filter.Eventually.of_forall fun z => P.sub_mem_iff_left hxP
+    · exact Filter.Eventually.of_forall fun z => by
+        change ℓ z = ℓ (H.symm y) ↔ ℓ z = 0
+        rw [hxQ]
+  have hc' := hc.image_homeomorph H hH
+  rwa [hHP, hHQ, H.apply_symm_apply] at hc'
+
 end DifferentialGeometry.Topology.PiecewiseLinear

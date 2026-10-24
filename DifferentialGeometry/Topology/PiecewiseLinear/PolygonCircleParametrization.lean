@@ -111,23 +111,25 @@ theorem exists_homotopic_loopZPow_walkPath [FiniteDimensional ℝ E] [Finite K.f
   exact ⟨k, hk.trans (loopZPow_homotopic (homotopic_walkPath_arcPath γ).symm k)⟩
 
 open Classical in
-theorem exists_spanning_cycle_of_isCombinatorialManifold_one [FiniteDimensional ℝ E]
-    [Finite K.faces] (hK : IsCombinatorialManifold 1 K) (hconn : IsConnected K.space) :
-    ∃ (v₀ : K.vertices) (γ : (SimplicialComplex.edgeGraph K).Walk v₀ v₀),
-      γ.IsCycle ∧ γ.toSubgraph.verts = Set.univ := by
-  have _ : Finite K.vertices := (SimplicialComplex.finite_vertices K)
-  exact (SimplicialComplex.edgeGraph K).exists_spanning_cycle_of_connected_degree_two
-    (edgeGraph_connected_of_isConnected_space K hconn)
-    (ncard_neighborSet_edgeGraph_eq_two hK)
-
-open Classical in
 theorem exists_cycle_generating_loops [FiniteDimensional ℝ E] [Finite K.faces]
     (hK : IsCombinatorialManifold 1 K) (hconn : IsConnected K.space) :
     ∃ (v₀ : K.vertices) (γ : (SimplicialComplex.edgeGraph K).Walk v₀ v₀),
       γ.IsCycle ∧ γ.toSubgraph.verts = Set.univ ∧
         ∀ ℓ : Path (vertexPoint K v₀) (vertexPoint K v₀),
           ∃ k : ℤ, ℓ.Homotopic (loopZPow (walkPath γ) k) := by
-  obtain ⟨v₀, γ, hcyc, hspan⟩ := exists_spanning_cycle_of_isCombinatorialManifold_one hK hconn
+  have _ : Finite K.vertices := (SimplicialComplex.finite_vertices K)
+  obtain ⟨v₀, γ, hcyc, hspan⟩ :=
+    (SimplicialComplex.edgeGraph K).exists_spanning_cycle_of_connected_degree_two
+      (edgeGraph_connected_of_isConnected_space K hconn)
+      (ncard_neighborSet_edgeGraph_eq_two hK)
   exact ⟨v₀, γ, hcyc, hspan, exists_homotopic_loopZPow_walkPath hK γ hcyc hspan⟩
+
+open Classical in
+theorem exists_spanning_cycle_of_isCombinatorialManifold_one [FiniteDimensional ℝ E]
+    [Finite K.faces] (hK : IsCombinatorialManifold 1 K) (hconn : IsConnected K.space) :
+    ∃ (v₀ : K.vertices) (γ : (SimplicialComplex.edgeGraph K).Walk v₀ v₀),
+      γ.IsCycle ∧ γ.toSubgraph.verts = Set.univ := by
+  obtain ⟨v₀, γ, hcyc, hspan, -⟩ := exists_cycle_generating_loops hK hconn
+  exact ⟨v₀, γ, hcyc, hspan⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

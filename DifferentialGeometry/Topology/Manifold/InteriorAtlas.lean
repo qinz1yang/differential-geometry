@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.InteriorChart
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 open Set
@@ -104,3 +105,27 @@ theorem contMDiff_intrinsicInterior_val (hn : n ≠ 0) :
     (contMDiff_interiorAtlas_id I n (M := U))
 
 end DifferentialGeometry.Manifold
+
+namespace DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Manifold
+
+theorem exists_partialDiffeomorph_pieceInterior
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+    (I : ModelWithCorners ℝ E H) [IsManifold I (∞ : ℕ∞ω) M]
+    (U : TopologicalSpace.Opens M) [Nonempty U] [BoundarylessManifold I U] :
+    let _ := interiorChartedSpace I (∞ : ℕ∞ω) (M := U)
+    ∃ ι : PartialDiffeomorph 𝓘(ℝ, E) I U M ∞,
+      ι.source = univ ∧ ∀ y, (ι y : M) = y := by
+  let _ := interiorChartedSpace I (∞ : ℕ∞ω) (M := U)
+  have _ : IsManifold 𝓘(ℝ, E) (∞ : ℕ∞ω) U := interiorIsManifold I ∞
+  let Ψ := (interiorAtlasDiffeomorph I (∞ : ℕ∞ω) (M := U)).symm
+  refine ⟨PartialDiffeomorph.liftTargetOpen (I := 𝓘(ℝ, E)) (J := I) (M := U)
+    (N := M) (U := U) Ψ.toPartialDiffeomorph ?_, ?_, ?_⟩
+  · rfl
+  · rfl
+  · intro y
+    rfl
+
+end DifferentialGeometry.Topology.Manifold

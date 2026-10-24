@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptBudgetKerP6HA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapQsProducersV11
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.PositiveShrink
 
 set_option autoImplicit false
 
@@ -344,14 +345,21 @@ theorem kernelDelta_shrink_all {Cb δ₀ : ℝ≥0 → ℕ → ℝ}
     (hδ₀ : ∀ (C : ℝ≥0) (n : ℕ), 0 < δ₀ C n ∧ δ₀ C n ≤ 1 / ((n : ℝ) + 1)) :
     ∃ d : ℝ≥0 → ℕ → ℝ, (∀ (C : ℝ≥0) (n : ℕ), 0 < d C n ∧ d C n ≤ 1 / ((n : ℝ) + 1)) ∧
       (∀ C n, d C n ≤ δ₀ C n) ∧ (∀ (C : ℝ≥0) (n : ℕ), 2 * d C n ^ 2 ≤ Cb C n) := by
-  refine ⟨fun C n => min (δ₀ C n) (min (1 / (2 * 1)) (Real.sqrt (Cb C n / 2))), ?_, ?_, ?_⟩
+  let δ : ℝ≥0 × ℕ → ℝ := fun p => min (δ₀ p.1 p.2) (1 / ((p.2 : ℝ) + 1))
+  have hδ : ∀ p, 0 < δ p := by
+    intro p
+    exact lt_min ((hδ₀ p.1 p.2).1) (one_div_pos.mpr (Nat.cast_add_one_pos p.2))
+  obtain ⟨d, hd, -, hdsq⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_le_of_mul_le_half_and_sq_le
+      (ι := ℝ≥0 × ℕ) (Λ := 1) (δ := δ) (Cb := fun p => Cb p.1 p.2)
+      one_pos hδ (fun p => (hCb p.1 p.2).1)
+  refine ⟨fun C n => d (C, n), ?_, ?_, ?_⟩
   · intro C n
-    have h := kernelDelta_shrink one_pos (fun n => (hδ₀ C n).1) (fun n => (hCb C n).1) n
-    exact ⟨h.1, h.2.1.trans (hδ₀ C n).2⟩
+    exact ⟨(hd (C, n)).1, (hd (C, n)).2.trans (min_le_right _ _)⟩
   · intro C n
-    exact (kernelDelta_shrink one_pos (fun n => (hδ₀ C n).1) (fun n => (hCb C n).1) n).2.1
+    exact (hd (C, n)).2.trans (min_le_left _ _)
   · intro C n
-    exact (kernelDelta_shrink one_pos (fun n => (hδ₀ C n).1) (fun n => (hCb C n).1) n).2.2.2
+    exact hdsq (C, n)
 
 end ObservedHistory
 

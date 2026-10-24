@@ -72,7 +72,7 @@ private theorem mfderiv_eq_fderivWithin_chart_comp
   rw [mfderivWithin_eq_fderivWithin] at hchain
   exact hchain
 
-theorem vderiv_mlieBracket
+theorem mvfderiv_apply_mlieBracket
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -82,9 +82,11 @@ theorem vderiv_mlieBracket
     (hX : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% X) x)
     (hY : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% Y) x)
     (hf : ContMDiffAt I 𝓘(Real, Real) (minSmoothness Real 2) f x) :
-    vderiv (I := I) f (VectorField.mlieBracket I X Y) x =
-      vderiv (I := I) (vderiv (I := I) f Y) X x -
-        vderiv (I := I) (vderiv (I := I) f X) Y x := by
+    mvfderiv (I := I) f x (VectorField.mlieBracket I X Y x) =
+      mvfderiv (I := I)
+          (fun y : M => mvfderiv (I := I) f y (Y y)) x (X x) -
+        mvfderiv (I := I)
+          (fun y : M => mvfderiv (I := I) f y (X y)) x (Y x) := by
   change
     mvfderiv (I := I) f x (VectorField.mlieBracket I X Y x) =
       mvfderiv (I := I) (vderiv (I := I) f Y) x (X x) -
@@ -314,7 +316,7 @@ theorem vderiv_mlieBracket
   rw [hYf_fd, hXf_fd]
   exact hmain
 
-theorem mvfderiv_apply_mlieBracket
+theorem vderiv_mlieBracket
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -324,12 +326,10 @@ theorem mvfderiv_apply_mlieBracket
     (hX : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% X) x)
     (hY : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% Y) x)
     (hf : ContMDiffAt I 𝓘(Real, Real) (minSmoothness Real 2) f x) :
-    mvfderiv (I := I) f x (VectorField.mlieBracket I X Y x) =
-      mvfderiv (I := I)
-          (fun y : M => mvfderiv (I := I) f y (Y y)) x (X x) -
-        mvfderiv (I := I)
-          (fun y : M => mvfderiv (I := I) f y (X y)) x (Y x) := by
-  exact vderiv_mlieBracket (I := I) X Y f x hX hY hf
+    vderiv (I := I) f (VectorField.mlieBracket I X Y) x =
+      vderiv (I := I) (vderiv (I := I) f Y) X x -
+        vderiv (I := I) (vderiv (I := I) f X) Y x := by
+  exact mvfderiv_apply_mlieBracket (I := I) X Y f x hX hY hf
 
 theorem contMDiff_partial_deriv_fst
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.BallBoundary
 import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 import DifferentialGeometry.Geometry.Measure.Area.Euclidean
 import DifferentialGeometry.Geometry.Metric.ConvexProjection
+import DifferentialGeometry.Topology.EMetricSpace.Retraction
 
 noncomputable section
 
@@ -29,7 +30,10 @@ def diskExtension {Q : Type*} (u : closedDisk → Q) : ℂ → Q := u ∘ diskRe
 
 theorem diskExtension_lipschitz {Q : Type*} [PseudoMetricSpace Q]
     {u : closedDisk → Q} {C : ℝ≥0} (hu : LipschitzWith C u) : LipschitzWith C (diskExtension u) := by
-  simpa [diskExtension] using hu.comp diskRetraction_lipschitz
+  simpa [diskExtension] using
+    DifferentialGeometry.Topology.lipschitzWith_comp_of_lipschitzOn_range
+      (r := diskRetraction) (s := Set.univ) (L := 1) diskRetraction_lipschitz
+      (fun x _ => Set.mem_univ x) (fun x _ y _ => hu x y)
 
 theorem ae_disk_interior : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) 1),
     z ∈ Metric.ball (0 : ℂ) 1 :=

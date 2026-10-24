@@ -1,6 +1,7 @@
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Basic
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
 
 set_option autoImplicit false
 noncomputable section
@@ -77,39 +78,46 @@ theorem isPreconnected_compl_iUnion_of_collar {X : Type*} [TopologicalSpace X]
 theorem isConnected_shell {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hrank : 1 < Module.rank ℝ E) :
     IsConnected (Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1) := by
-  have hsphere : IsConnected (Metric.sphere (0 : E) 1) :=
-    (isPathConnected_sphere hrank 0 zero_le_one).isConnected
-  have hIoo : IsConnected (Set.Ioo (1 : ℝ) 2) := isConnected_Ioo (by norm_num)
-  have heq : (fun p : E × ℝ => p.2 • p.1) '' (Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 : ℝ) 2)
-      = Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1 := by
-    ext y
-    constructor
-    · rintro ⟨⟨v, t⟩, ⟨hv, ht⟩, rfl⟩
-      have hv1 : ‖v‖ = 1 := by simpa [mem_sphere_iff_norm] using hv
-      have ht0 : 0 < t := lt_trans zero_lt_one ht.1
-      refine ⟨?_, ?_⟩
-      · rw [mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos ht0, hv1, mul_one]
-        exact ht.2
-      · rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos ht0, hv1,
-          mul_one]
-        exact not_le.mpr ht.1
-    · intro hy
-      have hy1 : y ∈ Metric.ball (0 : E) 2 := hy.1
-      have hy2 : y ∉ Metric.closedBall (0 : E) 1 := hy.2
-      have hd1 : dist y 0 < 2 := Metric.mem_ball.mp hy1
-      have hd2 : 1 < dist y 0 := by
-        rw [Metric.mem_closedBall] at hy2
-        exact not_le.mp hy2
-      rw [dist_zero_right] at hd1 hd2
-      have hpos : 0 < ‖y‖ := lt_trans zero_lt_one hd2
-      refine ⟨(‖y‖⁻¹ • y, ‖y‖), ⟨?_, ⟨?_, hd1⟩⟩, ?_⟩
-      · rw [mem_sphere_iff_norm]
-        simp only [sub_zero, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos),
-          inv_mul_cancel₀ hpos.ne']
-      · exact hd2
-      · simp only [smul_smul, mul_inv_cancel₀ hpos.ne', one_smul]
-  rw [← heq]
-  exact (hsphere.prod hIoo).image _ (by fun_prop)
+  let S : Set E := {x | (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1}
+  have hsphere : IsPathConnected (Metric.sphere (0 : E) 1) :=
+    isPathConnected_sphere hrank 0 zero_le_one
+  have hinterval : IsPathConnected (Set.Ioo (1 / 2 : ℝ) 1) :=
+    (convex_Ioo (1 / 2 : ℝ) 1).isPathConnected
+      ⟨3 / 4, by norm_num, by norm_num⟩
+  have hprod : IsPathConnected
+      ((Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 / 2 : ℝ) 1) : Set (E × ℝ)) :=
+    hsphere.prod hinterval
+  have hprodSub : IsPathConnected
+      (univ : Set (Metric.sphere (0 : E) 1 × Set.Ioo (1 / 2 : ℝ) 1)) := by
+    have hpre : IsPathConnected
+        (univ : Set ↥((Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 / 2 : ℝ) 1) : Set (E × ℝ))) := by
+      simpa only [Subtype.coe_preimage_self] using hprod.preimage_coe
+        (subset_refl ((Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 / 2 : ℝ) 1) : Set (E × ℝ)))
+    simpa using (Homeomorph.Set.prod (Metric.sphere (0 : E) 1)
+      (Set.Ioo (1 / 2 : ℝ) 1)).isPathConnected_image.mpr hpre
+  let e := annulusSphereProductHomeomorph (E := E) (a := (1 / 2 : ℝ)) (by norm_num)
+  have hSsub : IsPathConnected
+      (univ : Set {x : E // (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1}) := by
+    simpa using (e.symm.isPathConnected_image).mpr hprodSub
+  have hS : IsPathConnected S := by
+    have himg := hSsub.image (continuous_subtype_val :
+      Continuous (Subtype.val : {x : E // (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1} → E))
+    rw [image_univ] at himg
+    have hrange : Set.range
+        (Subtype.val : {x : E // (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1} → E) = S := by
+      ext x
+      simp [S]
+    simpa [hrange] using himg
+  let f : E ≃ₜ E := Homeomorph.smulOfNeZero (1 / 2 : ℝ) (by norm_num : (1 / 2 : ℝ) ≠ 0)
+  have hpre : f ⁻¹' S = Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1 := by
+    ext x
+    change (1 / 2 < ‖(1 / 2 : ℝ) • x‖ ∧ ‖(1 / 2 : ℝ) • x‖ < 1) ↔
+      x ∈ Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1
+    rw [Set.mem_sdiff, mem_ball, mem_closedBall, dist_zero_right, not_le,
+      norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+    constructor <;> intro hx <;> constructor <;> linarith [hx.1, hx.2]
+  rw [← hpre]
+  exact (f.isPathConnected_preimage.mpr hS).isConnected
 
 structure BallMarking (M : ClosedOrientedManifold.{u} 3) (I : Type v) [Fintype I] where
   ball : I → OrientedBallChart M

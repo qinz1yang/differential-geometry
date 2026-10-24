@@ -10,9 +10,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
-open Bundle Manifold
+open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff InnerProductSpace
+open scoped _root_.Manifold ContDiff InnerProductSpace
 
 variable {ι : Type*}
 variable {H : Type*} [TopologicalSpace H]

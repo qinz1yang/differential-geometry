@@ -66,6 +66,8 @@ theorem laplacian_gradient_norm_sq_eq
   change laplacian (metricCov g) g (normGradSqFun g f) x = _ at hLap
   rw [hLap]
   rw [hHess, hRic, gradient_eq_gradFun, gradient_eq_gradFun]
-  exact bochner_pointwise_concrete_metric g hf x
+  have h := bochner_identity (I := I) g hf x
+  rw [frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x] at h
+  linarith [h]
 
 end DifferentialGeometry.Geometry.Curvature

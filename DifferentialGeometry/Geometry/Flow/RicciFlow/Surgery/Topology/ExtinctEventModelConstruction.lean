@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Family.ChartSmoothness
 
 set_option autoImplicit false
 noncomputable section
@@ -136,73 +137,24 @@ theorem OrientedThreeStage.MetricSmoothUpTo.of_jointSmoothOn {P : OrientedThreeS
   obtain ⟨V, hV, htV, hsm⟩ := h t ht
   let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
   let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  have hframe : ∀ i : Fin 3, ContMDiffOn ThreeModel ThreeModel.tangent ∞
-      (fun x : P.Carrier =>
-        (⟨x, e.localFrame b i x⟩ : TangentBundle ThreeModel P.Carrier)) e.baseSet :=
-    fun i => (e.isLocalFrameOn_localFrame_baseSet ThreeModel ∞ b).contMDiffOn i
   refine ⟨e.baseSet, e.open_baseSet, FiberBundle.mem_baseSet_trivializationAt' p, subset_rfl,
     V, hV, htV,
     (fun z i j => (g z.1).inner z.2 (e.localFrame b i z.2) (e.localFrame b j z.2)), ?_, ?_⟩
   · intro i j
-    have hv : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel.tangent ∞
-        (fun q : ℝ × P.Carrier =>
-          (⟨q.2, e.localFrame b i q.2⟩ : TangentBundle ThreeModel P.Carrier))
-        (V ×ˢ e.baseSet) :=
-      ContMDiffOn.comp (I := 𝓘(ℝ, ℝ).prod ThreeModel) (I' := ThreeModel)
-        (s := V ×ˢ e.baseSet) (hframe i) contMDiff_snd.contMDiffOn (fun _ hz => hz.2)
-    have hw : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) ThreeModel.tangent ∞
-        (fun q : ℝ × P.Carrier =>
-          (⟨q.2, e.localFrame b j q.2⟩ : TangentBundle ThreeModel P.Carrier))
-        (V ×ˢ e.baseSet) :=
-      ContMDiffOn.comp (I := 𝓘(ℝ, ℝ).prod ThreeModel) (I' := ThreeModel)
-        (s := V ×ˢ e.baseSet) (hframe j) contMDiff_snd.contMDiffOn (fun _ hz => hz.2)
-    have hsec := ContMDiffOn.clm_bundle_apply₂
-      (F₁ := ThreeSpace) (F₂ := ThreeSpace) (F₃ := ℝ)
-      (E₁ := TangentSpace ThreeModel) (E₂ := TangentSpace ThreeModel)
-      (E₃ := fun _ : P.Carrier => ℝ) (b := Prod.snd)
-      (ψ := fun q : ℝ × P.Carrier => (g q.1).inner q.2) (v := fun q => e.localFrame b i q.2)
-      (w := fun q => e.localFrame b j q.2)
-      (hsm.mono (fun q hq => ⟨hq.1, mem_univ q.2⟩)) hv hw
-    intro z hz
-    exact (contMDiffWithinAt_totalSpace.mp (hsec z hz)).2
+    exact DifferentialGeometry.contMDiffOn_inner_localFrame_of_contMDiffOn_inner
+      (b := b) g hsm p i j
   · intro s _ x hx i j
-    have h1 : e.localFrame b i x = P.chartVector p x i := localFrame_eq_chartVector P p x hx i
-    have h2 : e.localFrame b j x = P.chartVector p x j := localFrame_eq_chartVector P p x hx j
     change (g s).inner x (e.localFrame b i x) (e.localFrame b j x) =
       (g s).inner x (P.chartVector p x i) (P.chartVector p x j)
-    rw [h1, h2]
+    rw [localFrame_eq_chartVector P p x hx i, localFrame_eq_chartVector P p x hx j]
 
 theorem OrientedThreeStage.MetricSmoothUpTo.const (P : OrientedThreeStage.{u}) (g : P.Metric)
     (J : Set ℝ) : P.MetricSmoothUpTo (fun _ => g) J := by
-  intro p t _
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  let b := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  have hframe : ∀ i : Fin 3, ContMDiffOn ThreeModel ThreeModel.tangent ∞
-      (fun x : P.Carrier =>
-        (⟨x, e.localFrame b i x⟩ : TangentBundle ThreeModel P.Carrier)) e.baseSet :=
-    fun i => (e.isLocalFrameOn_localFrame_baseSet ThreeModel ∞ b).contMDiffOn i
-  refine ⟨e.baseSet, e.open_baseSet, FiberBundle.mem_baseSet_trivializationAt' p, subset_rfl,
-    univ, isOpen_univ, mem_univ t,
-    (fun z i j => g.inner z.2 (e.localFrame b i z.2) (e.localFrame b j z.2)), ?_, ?_⟩
-  · intro i j
-    have hsec := ContMDiffOn.clm_bundle_apply₂
-      (F₁ := ThreeSpace) (F₂ := ThreeSpace) (F₃ := ℝ)
-      (E₁ := TangentSpace ThreeModel) (E₂ := TangentSpace ThreeModel)
-      (E₃ := fun _ : P.Carrier => ℝ) (b := id) (ψ := g.inner)
-      (v := fun x : P.Carrier => e.localFrame b i x)
-      (w := fun x : P.Carrier => e.localFrame b j x)
-      (g.contMDiff.contMDiffOn (s := e.baseSet)) (hframe i) (hframe j)
-    have hcomp := ContMDiffOn.comp (I := 𝓘(ℝ, ℝ).prod ThreeModel) (I' := ThreeModel)
-      (s := (univ : Set ℝ) ×ˢ e.baseSet)
-      hsec contMDiff_snd.contMDiffOn (fun _ hz => hz.2)
-    intro z hz
-    exact (contMDiffWithinAt_totalSpace.mp (hcomp z hz)).2
-  · intro s _ x hx i j
-    have h1 : e.localFrame b i x = P.chartVector p x i := localFrame_eq_chartVector P p x hx i
-    have h2 : e.localFrame b j x = P.chartVector p x j := localFrame_eq_chartVector P p x hx j
-    change g.inner x (e.localFrame b i x) (e.localFrame b j x) =
-      g.inner x (P.chartVector p x i) (P.chartVector p x j)
-    rw [h1, h2]
+  apply MetricSmoothUpTo.of_jointSmoothOn (P := P) (g := fun _ => g) (J := J)
+  intro t ht
+  refine ⟨univ, isOpen_univ, mem_univ t, ?_⟩
+  simpa only [Function.comp_def] using
+    (g.contMDiff.comp contMDiff_snd).contMDiffOn
 
 namespace OrientedThreeStage
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+import DifferentialGeometry.Topology.Order.LocalBounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -88,23 +89,12 @@ private theorem normal_dens_lower
   have hzero_pos : 0 < normalChartDensity (I := I) g p 0 := by
     simpa only [normalChartDensity, Ψ] using
       paramDensity_pos (I := I) g Ψ hzero_source
-  let c : ℝ := normalChartDensity (I := I) g p 0 / 2
-  have hc : 0 < c := half_pos hzero_pos
-  have hc_lt : c < normalChartDensity (I := I) g p 0 := by
-    dsimp only [c]
-    linarith
   have hcontAt : ContinuousAt (normalChartDensity (I := I) g p) 0 :=
     hcont.continuousAt (hUopen.mem_nhds hzeroU)
-  have hdens_nhds :
-      {w : E | c < normalChartDensity (I := I) g p w} ∈ 𝓝 (0 : E) :=
-    (tendsto_order.1 hcontAt).1 c hc_lt
-  have hsafe : U ∩ {w : E | c < normalChartDensity (I := I) g p w} ∈
-      𝓝 (0 : E) :=
-    Filter.inter_mem (hUopen.mem_nhds hzeroU) hdens_nhds
-  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp hsafe
-  refine ⟨c, δ, hc, hδ, ?_⟩
-  intro w hw
-  exact (hδsub hw).2.le
+  obtain ⟨c, hc, hc_le⟩ :=
+    DifferentialGeometry.Topology.exists_pos_eventually_le_of_continuousAt hcontAt hzero_pos
+  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp hc_le
+  exact ⟨c, δ, hc, hδ, hδsub⟩
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]

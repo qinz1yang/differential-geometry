@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPullbackTimeTower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Calculus.RescaledTimeTower
 
 set_option autoImplicit false
 noncomputable section
@@ -24,13 +25,13 @@ theorem hasDerivWithinAt_rescaled_time_tower
     (q : ℕ) (s : ℝ) (hs : s ∈ J) :
     HasDerivWithinAt (fun r => (Q * Q⁻¹ ^ q) • A q (parabolicTime t Q r))
       ((Q * Q⁻¹ ^ (q + 1)) • A (q + 1) (parabolicTime t Q s)) J s := by
-  have htime : HasDerivAt (parabolicTime t Q) Q⁻¹ s := by
-    have hd := ((hasDerivAt_id s).div_const Q).const_add t
-    simp only [one_div] at hd
-    exact hd
-  have hd := ((hA q (parabolicTime t Q s) (hmap hs)).scomp s
-    htime.hasDerivWithinAt hmap).const_smul (Q * Q⁻¹ ^ q)
-  simpa only [Function.comp_def, Pi.smul_def, smul_smul, pow_succ, mul_assoc] using hd
+  exact DifferentialGeometry.Analysis.hasDerivWithinAt_rescaled_time_tower
+    A Q (parabolicTime t Q) q s (by
+      have hd := ((hasDerivAt_id s).div_const Q).const_add t
+      convert hd using 1
+      · ext x
+        simp [parabolicTime]
+      · simp [one_div]) hmap hA hs
 
 end ChainRule
 

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamil
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 import DifferentialGeometry.Geometry.Fibration.CloudPackets
+import DifferentialGeometry.Geometry.Metric.ProjectedMarkerCloud
 
 set_option autoImplicit false
 
@@ -140,7 +141,8 @@ theorem marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       dist (projectedGlobalMap L Z t q) (projectedGlobalMap L Z t p) ≤ L' * max (sg * ρ q) (sg * ρ p) →
       (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
-  have hD : ∀ i, cgpMarkerDomain_BAUGP L (ι i) = 200 ∨ cgpMarkerDomain_BAUGP L (ι i) = 100 * Δ ∨
+  have hD : ∀ i, cgpMarkerDomain_BAUGP L (ι i) = 200 ∨
+      cgpMarkerDomain_BAUGP L (ι i) = 100 * Δ ∨
       cgpMarkerDomain_BAUGP L (ι i) = 1000000 * Δ := by
     intro i
     rcases ι i with j | j | j
@@ -157,28 +159,13 @@ theorem marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
           (fun z => cgpMarkerCutoff_BAUGP L (ι i) z.1) 0 p := by
     intro i p
     rw [marker_projectedGlobalMap L Z (ht i), cgpMarker_globalMap_BAUGP L Z hΔ0]
-  obtain ⟨hs, hf, -⟩ := original_packet_marker_scale_binding (projectedGlobalMap L Z t) ρ
-    L.lipschitz_scale (fun i => cgpMarkerCentre_BAUGP L (ι i)) (fun i => cgpMarkerDomain_BAUGP L (ι
-        i)) Δ hΔ
-    hD hsmall' (fun i => hρ _) (fun i z => cgpMarkerCutoff_BAUGP L (ι i) z.1)
-    (fun i => cgpMarker_BAUGP L Z (ι i)) hmk core hcore (fun i p hp => hplateau i p hp) cloud hcover
-  have hfull : ∀ x ∈ projectedGlobalMap L Z t '' cloud, ∃ i,
-      cgpMarker_BAUGP L Z (ι i) x = ρ (cgpMarkerCentre_BAUGP L (ι i)) := by
-    rintro x ⟨p, hp, rfl⟩
-    exact hf p hp
-  refine ⟨hs, hfull, fun sg hsg hsg1 p q hp hq => ?_, fun sg L' hsg hL' hLsg p q hp hq hd => ?_⟩
-  · exact radius_control_of_retained_markers
-      (P := {z : X // projectedGlobalMap L Z t z ∈ projectedGlobalMap L Z t '' cloud})
-      (fun z => projectedGlobalMap L Z t z.1) (fun z => ρ z.1) (fun i => cgpMarker_BAUGP L Z (ι i))
-      (fun i => ρ (cgpMarkerCentre_BAUGP L (ι i))) (fun i => hρ _)
-      (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) (fun z => hfull _ z.2)
-      (fun i z hz => hs i z.1 hz) hsg hsg1 ⟨p, hp⟩ ⟨q, hq⟩
-  · obtain ⟨i, hi⟩ := hfull _ hp
-    obtain ⟨j, hj⟩ := hfull _ hq
-    exact scale_ratio_of_any_preimages (projectedGlobalMap L Z t) ρ (fun i => cgpMarker_BAUGP L Z
-        (ι i))
-      (fun i => ρ (cgpMarkerCentre_BAUGP L (ι i))) (fun i => hρ _)
-      (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) hs hsg hL' hLsg hi hj hd
+  simpa only [dist_comm] using
+    _root_.DifferentialGeometry.MetricGeometry.marker_scale_on_projected_cloud (f := projectedGlobalMap L Z t) (ρ := ρ) (Λ := Real.toNNReal Λ)
+      (hρ := L.lipschitz_scale) (center := fun i => cgpMarkerCentre_BAUGP L (ι i))
+      (D := fun i => cgpMarkerDomain_BAUGP L (ι i)) (Δ := Δ) hΔ hD hsmall'
+      (hpos := fun i => hρ _) (ζ := fun i z => cgpMarkerCutoff_BAUGP L (ι i) z.1)
+      (marker := fun i => cgpMarker_BAUGP L Z (ι i)) hmk core hcore hplateau cloud hcover
+      (hlip := fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i))
 
 theorem edge_marker_scale_on_projected_cloud (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ (j : L.edgeB.finite_centres.toFinset) p,

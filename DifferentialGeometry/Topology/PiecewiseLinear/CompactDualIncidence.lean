@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.GraphDualCellDecomposition
 
 open Set Topology
 

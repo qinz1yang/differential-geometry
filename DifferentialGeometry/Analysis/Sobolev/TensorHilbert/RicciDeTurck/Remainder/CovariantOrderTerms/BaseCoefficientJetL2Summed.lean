@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
+import DifferentialGeometry.Analysis.Sobolev.JetSummation
 
 open DifferentialGeometry.Analysis.Sobolev
 
@@ -29,63 +30,6 @@ private lemma norm_sq_le_two_sub {X : Type*} [SeminormedAddCommGroup X] (x y : X
     linarith
   nlinarith [h, norm_nonneg x, norm_nonneg (x - y), norm_nonneg y,
     sq_nonneg (‖x - y‖ - ‖y‖)]
-
-private lemma sum_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
-    ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
-  classical
-  have hsub :
-      (Finset.range m).map ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩ ⊆
-        Finset.range (m + c) := by
-    intro j hj
-    rw [Finset.mem_map] at hj
-    obtain ⟨i, hi, rfl⟩ := hj
-    rw [Finset.mem_range] at hi ⊢
-    change i + c < m + c
-    omega
-  calc ∑ i ∈ Finset.range m, g (i + c)
-      = ∑ j ∈ (Finset.range m).map
-          ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩, g j := by
-        rw [Finset.sum_map]; rfl
-    _ ≤ ∑ j ∈ Finset.range (m + c), g j :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hg j)
-
-private lemma jetL2_sum_of_perOrder
-    (a p : ℕ) (Ktop : ℝ) (hKtop : 0 ≤ Ktop) (Kc : ℕ → ℝ) (hKc : ∀ i, 0 ≤ Kc i)
-    (f w : ℕ → ℝ) (hw : ∀ j, 0 ≤ w j)
-    (hper : ∀ i, i ≤ a →
-        f i ≤ 2 * (Kc i * (1 + ∑ j ∈ Finset.range (i + p), w j)) + 2 * (Ktop * w (i + p))) :
-    ∑ i ∈ Finset.range (a + 1), f i ≤
-      2 * Ktop * (∑ j ∈ Finset.range (a + 1 + p), w j) +
-      2 * (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + p), w j) := by
-  refine le_trans (Finset.sum_le_sum (fun i hi =>
-    hper i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)))) ?_
-  rw [Finset.sum_add_distrib]
-  have hB : (∑ i ∈ Finset.range (a + 1), 2 * (Ktop * w (i + p))) ≤
-      2 * Ktop * ∑ j ∈ Finset.range (a + 1 + p), w j := by
-    have hrw : (∑ i ∈ Finset.range (a + 1), 2 * (Ktop * w (i + p)))
-        = 2 * Ktop * ∑ i ∈ Finset.range (a + 1), w (i + p) := by
-      rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun i _ => by ring)
-    rw [hrw]
-    exact mul_le_mul_of_nonneg_left (sum_shift_le w hw (a + 1) p) (by linarith)
-  have hA : (∑ i ∈ Finset.range (a + 1), 2 * (Kc i * (1 + ∑ j ∈ Finset.range (i + p), w j))) ≤
-      2 * (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + p), w j) := by
-    have hmono : ∀ i ∈ Finset.range (a + 1),
-        2 * (Kc i * (1 + ∑ j ∈ Finset.range (i + p), w j)) ≤
-          2 * (Kc i * (1 + ∑ j ∈ Finset.range (a + p), w j)) := by
-      intro i hi
-      have hi' : i ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-      have hsub : Finset.range (i + p) ⊆ Finset.range (a + p) := by
-        intro x hx
-        rw [Finset.mem_range] at hx ⊢
-        omega
-      have hss : ∑ j ∈ Finset.range (i + p), w j ≤ ∑ j ∈ Finset.range (a + p), w j :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
-      exact mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left (add_le_add (le_refl 1) hss) (hKc i)) (by norm_num : (0 : ℝ) ≤ 2)
-    refine le_trans (Finset.sum_le_sum hmono) (le_of_eq ?_)
-    rw [Finset.mul_sum, Finset.sum_mul]
-    exact Finset.sum_congr rfl (fun i _ => by ring)
-  linarith [hA, hB]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -141,12 +85,29 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_summed_to
         (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)) Hd
     exact le_trans hsplit (add_le_add (mul_le_mul_of_nonneg_left hres (by norm_num : (0 : ℝ) ≤ 2))
       (mul_le_mul_of_nonneg_left hL2h (by norm_num : (0 : ℝ) ≤ 2)))
-  exact jetL2_sum_of_perOrder a 2 Ktop hKtop_nn Kc hKc_nn
+  refine le_trans (sum_range_le_of_perOrder_bound a 2 2 (2 * Ktop) (by linarith)
+    (fun i => 2 * Kc i) (fun i => mul_nonneg (by norm_num) (hKc_nn i))
     (fun i => ‖iteratedCovGrad (I := I) g₀ 2 2 i
       (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2)
     (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
       ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)
-    (fun j => add_nonneg (sq_nonneg _) (sq_nonneg _)) hper
+    (fun j => add_nonneg (sq_nonneg _) (sq_nonneg _)) (fun i hi => ?_)) ?_
+  · calc ‖iteratedCovGrad (I := I) g₀ 2 2 i
+          (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2
+        ≤ 2 * (Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
+              (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+                ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) +
+          2 * (Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T‖ ^ 2 +
+              ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2)) := hper i hi
+      _ = (2 * Ktop) * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T‖ ^ 2 +
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) +
+          (2 * Kc i) * (1 + ∑ j ∈ Finset.range (i + 2),
+            (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by ring
+  · have hcoef : (∑ i ∈ Finset.range (a + 1), 2 * Kc i) =
+        2 * ∑ i ∈ Finset.range (a + 1), Kc i := by
+      rw [Finset.mul_sum]
+    rw [hcoef]
 
 theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_summed_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -194,11 +155,28 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_summed_t
         (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)) Hd
     exact le_trans hsplit (add_le_add (mul_le_mul_of_nonneg_left hres (by norm_num : (0 : ℝ) ≤ 2))
       (mul_le_mul_of_nonneg_left hL2h (by norm_num : (0 : ℝ) ≤ 2)))
-  exact jetL2_sum_of_perOrder a 1 Ktop hKtop_nn Kc hKc_nn
+  refine le_trans (sum_range_le_of_perOrder_bound a 1 1 (2 * Ktop) (by linarith)
+    (fun i => 2 * Kc i) (fun i => mul_nonneg (by norm_num) (hKc_nn i))
     (fun i => ‖iteratedCovGrad (I := I) g₀ 3 2 i
       (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2)
     (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
       ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)
-    (fun j => add_nonneg (sq_nonneg _) (sq_nonneg _)) hper
+    (fun j => add_nonneg (sq_nonneg _) (sq_nonneg _)) (fun i hi => ?_)) ?_
+  · calc ‖iteratedCovGrad (I := I) g₀ 3 2 i
+          (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2
+        ≤ 2 * (Kc i * (1 + ∑ j ∈ Finset.range (i + 1),
+              (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+                ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) +
+          2 * (Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
+              ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2)) := hper i hi
+      _ = (2 * Ktop) * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) +
+          (2 * Kc i) * (1 + ∑ j ∈ Finset.range (i + 1),
+            (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by ring
+  · have hcoef : (∑ i ∈ Finset.range (a + 1), 2 * Kc i) =
+        2 * ∑ i ∈ Finset.range (a + 1), Kc i := by
+      rw [Finset.mul_sum]
+    rw [hcoef]
 
 end DifferentialGeometry.Analysis.Sobolev

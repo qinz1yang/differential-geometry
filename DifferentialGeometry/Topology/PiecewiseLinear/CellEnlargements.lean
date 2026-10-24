@@ -6,6 +6,7 @@ Authors: Bennett Chow
 import Mathlib.Topology.Instances.Real.Lemmas
 import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.CellEnlargement
 
 open Set Topology
 
@@ -102,34 +103,6 @@ theorem bicollar_sides_of_regular_closed {X : Type*} [TopologicalSpace X]
     have hy : y ∈ P ∪ Q := hcover.symm.subset ⟨hyW, fun hy => hy.2 hyC⟩
     exact (hy.elim (fun hp => hP hp) (fun hq => hQ hq) (interior_subset hyC)).elim
 
-theorem subset_interior_image_of_bicollar_shift {X : Type*} [TopologicalSpace X]
-    {C W : Set X} {ρ : X × ℝ → X} {β : ℝ → ℝ} (f : X ≃ₜ X)
-    (hW : frontier C ⊆ W) (hbij : BijOn ρ (frontier C ×ˢ Icc (-1 : ℝ) 1) W)
-    (hnegative : ρ '' (frontier C ×ˢ Ico (-1 : ℝ) 0) ⊆ interior C)
-    (hpositive : ρ '' (frontier C ×ˢ Ioc (0 : ℝ) 1) ⊆ Cᶜ)
-    (hβ : StrictMono β) (hβzero : 0 < β 0)
-    (hβsurj : SurjOn β (Icc (-1 : ℝ) 1) (Icc (-1 : ℝ) 1))
-    (hmove : ∀ x ∈ frontier C, ∀ t ∈ Icc (-1 : ℝ) 1, f (ρ (x, t)) = ρ (x, β t))
-    (hfix : EqOn f id Wᶜ) : C ⊆ interior (f '' C) := by
-  have himage : f '' interior C ⊆ interior (f '' C) :=
-    interior_maximal (image_mono interior_subset) (f.isOpenMap _ isOpen_interior)
-  intro y hy
-  apply himage
-  by_cases hyW : y ∈ W
-  · obtain ⟨⟨x, t⟩, ⟨hx, ht⟩, rfl⟩ := hbij.surjOn hyW
-    have ht0 : t ≤ 0 := le_of_not_gt fun h =>
-      hpositive ⟨(x, t), ⟨hx, h, ht.2⟩, rfl⟩ hy
-    obtain ⟨s, hs, hst⟩ := hβsurj ht
-    have hs0 : s < 0 := by
-      by_contra hnot
-      have hle := hβ.monotone (le_of_not_gt hnot)
-      linarith
-    refine ⟨ρ (x, s), hnegative ⟨(x, s), ⟨hx, hs.1, hs0⟩, rfl⟩, ?_⟩
-    rw [hmove x hx s hs, hst]
-  · refine ⟨y, ?_, hfix hyW⟩
-    by_contra hyI
-    exact hyW (hW ⟨subset_closure hy, hyI⟩)
-
 theorem IsPLCellOn.enlargement_of_bicollar_shift
     {X : Type*} [MetricSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
@@ -144,21 +117,9 @@ theorem IsPLCellOn.enlargement_of_bicollar_shift
     (hmove : ∀ x ∈ frontier C, ∀ t ∈ Icc (-1 : ℝ) 1, f (ρ (x, t)) = ρ (x, β t))
     (hfix : EqOn f id Wᶜ) :
     IsPLCellOn 3 (f '' C) (frontier (f '' C)) ∧ C ⊆ interior (f '' C) ∧ f '' C ⊆ O := by
-  have hfu : IsPLHomeomorphInto 3 f univ := by
-    refine ⟨fun x _ => hf x, f.injective.injOn, fun y _ => ⟨f.symm, ?_, ?_⟩⟩
-    · rw [image_univ, f.surjective.range_eq]
-      exact hfi y
-    · exact fun x _ => f.symm_apply_apply x
-  have hcell := hC.image (hfu.mono_of_isPLCellOn hC (subset_univ _))
-  refine ⟨hcell.boundary_eq_frontier ▸ hcell,
-    subset_interior_image_of_bicollar_shift f hW hbij hnegative hpositive hβ hβzero
-      hβsurj hmove hfix, ?_⟩
-  rintro y ⟨x, hx, rfl⟩
-  by_cases hxW : x ∈ W
-  · apply hWO
-    by_contra hnot
-    have heq : f x = x := f.injective (hfix hnot)
-    exact hnot (heq.symm ▸ hxW)
-  · simpa only [hfix hxW, id_eq] using hCO hx
+  have hcell : IsPLCell 3 C B := isPLCell_iff_isPLCellOn.mpr hC
+  have h := IsPLCellOn.isPLCellOn_image_of_bicollar_shift (n := 3) hcell f hf hfi
+    hCO hWO hW hbij hnegative hpositive hβ hβzero hβsurj hmove hfix
+  exact ⟨isPLCell_iff_isPLCellOn.mp h.1, h.2⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

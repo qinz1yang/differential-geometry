@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalBasis
 
 noncomputable section
 
@@ -24,34 +25,27 @@ theorem exists_perp_basis
   let _ : FiniteDimensional ℝ (TangentSpace I p) := by
     change FiniteDimensional ℝ E
     infer_instance
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I p) := g.toRiemannianMetric.toCore p
+  have hc : ContinuousAt (fun z : TangentSpace I p => cd.inner z z) 0 :=
+    g.toRiemannianMetric.continuousAt p
+  have hbnd : Bornology.IsVonNBounded ℝ {z : TangentSpace I p |
+      RCLike.re (cd.inner z z) < 1} :=
+    g.toRiemannianMetric.isVonNBounded p
+  let nag : NormedAddCommGroup (TangentSpace I p) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  let ips : InnerProductSpace ℝ (TangentSpace I p) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
   have hu_ne : u ≠ 0 := by
-    intro h; rw [h] at hu; simp at hu
-  let φ : TangentSpace I p →ₗ[Real] Real := (g.inner p u).toLinearMap
-  have hVker : Set.range v ⊆ LinearMap.ker φ := by
-    rintro y ⟨i, rfl⟩
+    intro h
+    rw [h] at hu
+    simp at hu
+  have hperp' : ∀ i, inner ℝ u (v i) = 0 := by
+    intro i
     change g.inner p u (v i) = 0
     exact hperp i
-  have hZspan : u ∉ Submodule.span Real (Set.range v) := by
-    intro hmem
-    have hker : u ∈ LinearMap.ker φ := (Submodule.span_le.2 hVker) hmem
-    have hzero : g.inner p u u = 0 := hker
-    exact hu.ne' hzero
-  have hWLI : LinearIndependent Real
-      (fun o : Option (Fin (Module.finrank Real E - 1)) =>
-        Option.casesOn' o u v) := hv.option hZspan
-  have hdim : 0 < Module.finrank Real (TangentSpace I p) :=
-    Module.finrank_pos_iff.mpr ⟨u, 0, hu_ne⟩
-  have hcardW : Fintype.card (Option (Fin (Module.finrank Real E - 1))) =
-      Module.finrank Real (TangentSpace I p) := by
-    rw [Fintype.card_option, Fintype.card_fin]
-    exact Nat.sub_add_cancel hdim
-  let b : Module.Basis (Option (Fin (Module.finrank Real E - 1))) Real
-      (TangentSpace I p) :=
-    basisOfLinearIndependentOfCardEqFinrank hWLI hcardW
-  have hb : ∀ o, b o = Option.casesOn' o u v :=
-    congrFun (coe_basisOfLinearIndependentOfCardEqFinrank hWLI hcardW)
-  refine ⟨b, ?_, ?_⟩
-  · exact hb none
-  · intro i; exact hb (some i)
+  obtain ⟨B, hB, hBv⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_perp_basis
+      (E := TangentSpace I p) u v hu_ne hv hperp'
+  exact ⟨B, hB, hBv⟩
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

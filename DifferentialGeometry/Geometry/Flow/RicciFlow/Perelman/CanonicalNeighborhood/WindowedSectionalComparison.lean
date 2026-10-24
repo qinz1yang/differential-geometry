@@ -83,15 +83,51 @@ private theorem windowed_metric_inner_sub_le
         (Real.sqrt_nonneg ((W.model.S.base.metric s).inner (y : W.model.M) w w))))
 
 omit [SigmaCompactSpace M] in
-theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
+theorem secLower_of_metricCovDerivClose
+    {g ĝ : SmoothRiemannianMetric I3 M} {U : Set M} {δ R K c c' L : ℝ}
+    (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
+    (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace I3 y,
+      |ĝ.inner y u v - g.inner y u v| ≤
+        δ * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v))
+    (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace I3 y,
+      let d := riemannOp (LeviCivita ĝ) y u v w -
+        riemannOp (LeviCivita g) y u v w
+      Real.sqrt (g.inner y d d) ≤
+        R * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
+          Real.sqrt (g.inner y w w))
+    (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace I3 y,
+      let r := riemannOp (LeviCivita g) y u v w
+      Real.sqrt (g.inner y r r) ≤
+        K * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
+          Real.sqrt (g.inner y w w))
+    (hupper : ∀ y ∈ U, ∀ u : TangentSpace I3 y,
+      ĝ.inner y u u ≤ L * g.inner y u u)
+    (hsec : SecLower g c U)
+    (hsmall : ((1 + δ) * R + δ * K) + c' * L ^ 2 ≤ c) :
+    SecLower ĝ c' U := by
+  change ∀ y ∈ U, ∀ u v : TangentSpace I3 y,
+    c' * (ĝ.inner y u u * ĝ.inner y v v - (ĝ.inner y u v) ^ 2) ≤
+      metricRm04StandardAt ĝ y u v v u
+  refine metricRm04StandardAt_lower_bound_on_of_metric_and_riemannOp_bounds
+    ĝ g hδ hc' hL hmetric hdiff hmodel hupper ?_ hsmall
+  intro y hy u v
+  have hvec : vec4 (I := I3) (x := y) u v v u =
+      (fun i : Fin 4 => ![u, v, v, u] i) := by
+    funext i
+    fin_cases i <;> rfl
+  simpa only [metricRm04StandardAt_apply, hvec] using hsec y hy u v
+
+omit [SigmaCompactSpace M] in
+theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
     (hsmall : (1 + delta) * witnessRiemannC delta + delta * C2 ≤ C2⁻¹ / 2) :
-    SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x)
-      (W.embedding '' K.domain.carrier) := by
+    SecLower (witnessPullbackMetric W.embedding
+      (rescaledMetric S t (S.scalar t x) W.scalar_pos) 0) ((8 * C2)⁻¹)
+      (Subtype.val ⁻¹' K.domain.carrier) := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   let F := W.embedding
   let h := W.model.S.base.metric
@@ -108,10 +144,35 @@ theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
     omega
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-  have hpull : SecLower (witnessPullbackMetric F ghat 0) ((8 * C2)⁻¹)
-      (Subtype.val ⁻¹' K.domain.carrier) := by
+  have hmetric : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
+      ∀ u v : TangentSpace I3 y,
+      |(witnessPullbackMetric F ghat 0).inner y u v -
+        (witnessModelMetric F h 0).inner y u v| ≤
+        delta * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
+          Real.sqrt ((witnessModelMetric F h 0).inner y v v) := by
     intro y hy u v
-    have hyball := W.canonical_domain_subset_comparison_ball K hbuffer hy
+    exact windowed_metric_inner_sub_le W ht0
+      (W.canonical_domain_subset_comparison_ball K hbuffer hy) u v
+  have hdiff : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
+      ∀ u v w : TangentSpace I3 y,
+      let d := riemannOp (LeviCivita (witnessPullbackMetric F ghat 0)) y u v w -
+        riemannOp (LeviCivita (witnessModelMetric F h 0)) y u v w
+      Real.sqrt ((witnessModelMetric F h 0).inner y d d) ≤
+        witnessRiemannC delta * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
+          Real.sqrt ((witnessModelMetric F h 0).inner y v v) *
+          Real.sqrt ((witnessModelMetric F h 0).inner y w w) := by
+    intro y hy u v w
+    exact W.comparison.riemannOp_sub_norm_le (h 0) hcomplete W.model.basepoint hR
+      W.eps_pos.le W.eps_lt_one horder ht0 (y := y)
+      (W.canonical_domain_subset_comparison_ball K hbuffer hy) u v w
+  have hmodel : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
+      ∀ u v w : TangentSpace I3 y,
+      let r := riemannOp (LeviCivita (witnessModelMetric F h 0)) y u v w
+      Real.sqrt ((witnessModelMetric F h 0).inner y r r) ≤
+        C2 * Real.sqrt ((witnessModelMetric F h 0).inner y u u) *
+          Real.sqrt ((witnessModelMetric F h 0).inner y v v) *
+          Real.sqrt ((witnessModelMetric F h 0).inner y w w) := by
+    intro y hy u v w
     have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
     have hrm : W.model.rmNormSq 0 (y : W.model.M) ≤ C2 ^ 2 := by
       have hb := K.rm_bound (y : W.model.M) hy
@@ -123,45 +184,63 @@ theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
         (metricRm04At (witnessModelMetric F h 0) y) ≤ C2 ^ 2 := by
       rw [witnessModelMetric, rmNormSq_restrictOpen (h 0) (sourceOpen F) y]
       exact hrm
-    have hmodel := riemannOp_norm_le_of_rmNormSq_le
-      (witnessModelMetric F h 0) y hC2.le hmodelnorm
-    have hdiff := W.comparison.riemannOp_sub_norm_le (h 0) hcomplete W.model.basepoint hR
-      W.eps_pos.le W.eps_lt_one horder ht0 (y := y) hyball
-    have hmet := windowed_metric_inner_sub_le W ht0 hyball
-    have hupper : ∀ a : TangentSpace I3 y,
-        (witnessPullbackMetric F ghat 0).inner y a a ≤
-          2 * (witnessModelMetric F h 0).inner y a a := by
-      intro a
-      have hb := (W.comparison.equivalence 0 ht0 (y : W.model.M) hyball a).2
-      rw [W.comparison.pullback_eq 0 (y : W.model.M) hyball (fun _ => a)] at hb
-      rw [witnessPullbackMetric, openPullbackMetric_inner]
-      exact hb.trans (mul_le_mul_of_nonneg_right (by linarith : 1 + delta ≤ 2)
-        (metric_inner_self_nonneg (witnessModelMetric F h 0) y a))
-    have hlower : ∀ a b : TangentSpace I3 y,
-        C2⁻¹ * ((witnessModelMetric F h 0).inner y a a *
-          (witnessModelMetric F h 0).inner y b b -
-          ((witnessModelMetric F h 0).inner y a b) ^ 2) ≤
-          metricRm04StandardAt (witnessModelMetric F h 0) y a b b a := by
-      intro a b
-      rw [witnessModelMetric, metricRm04StandardAt_restrictOpen]
-      simp only [mfderiv_subtype_val_apply, SmoothRiemannianMetric.restrictOpen_inner]
-      have hvec : vec4 (I := I3) (x := (y : W.model.M)) a b b a =
-          (fun i : Fin 4 => ![a, b, b, a] i) := by
-        funext i
-        fin_cases i <;> rfl
-      erw [metricRm04StandardAt_apply, hvec]
-      exact hsec (y : W.model.M) hy a b
-    have hsmall' : ((1 + delta) * witnessRiemannC delta + delta * C2) +
-        (8 * C2)⁻¹ * (2 : ℝ) ^ 2 ≤ C2⁻¹ := by
-      have heq : (8 * C2)⁻¹ * (2 : ℝ) ^ 2 = C2⁻¹ / 2 := by
-        field_simp
-        ring
-      rw [heq]
-      linarith
-    exact metricRm04StandardAt_lower_bound_of_riemannOp_sub_le
-      (witnessPullbackMetric F ghat 0) (witnessModelMetric F h 0) y W.eps_pos.le
-      (inv_nonneg.mpr (mul_nonneg (by norm_num) hC2.le)) (by norm_num : (0 : ℝ) ≤ 2)
-      hmet hdiff hmodel hupper hlower hsmall' u v
+    exact riemannOp_norm_le_of_rmNormSq_le (witnessModelMetric F h 0) y hC2.le
+      hmodelnorm u v w
+  have hupper : ∀ y ∈ (Subtype.val ⁻¹' K.domain.carrier : Set (sourceOpen F)),
+      ∀ u : TangentSpace I3 y,
+      (witnessPullbackMetric F ghat 0).inner y u u ≤
+        2 * (witnessModelMetric F h 0).inner y u u := by
+    intro y hy u
+    have hyball := W.canonical_domain_subset_comparison_ball K hbuffer hy
+    have hb := (W.comparison.equivalence 0 ht0 (y : W.model.M) hyball u).2
+    rw [W.comparison.pullback_eq 0 (y : W.model.M) hyball (fun _ => u)] at hb
+    rw [witnessPullbackMetric, openPullbackMetric_inner]
+    exact hb.trans (mul_le_mul_of_nonneg_right (by linarith : 1 + delta ≤ 2)
+      (metric_inner_self_nonneg (witnessModelMetric F h 0) y u))
+  have hsecU : SecLower (witnessModelMetric F h 0) C2⁻¹
+      (Subtype.val ⁻¹' K.domain.carrier) := by
+    intro y hy v w
+    change C2⁻¹ *
+        ((witnessModelMetric F h 0).inner y v v * (witnessModelMetric F h 0).inner y w w -
+          (witnessModelMetric F h 0).inner y v w ^ 2) ≤
+      metricRm04StandardAt (witnessModelMetric F h 0) y v w w v
+    rw [witnessModelMetric, metricRm04StandardAt_restrictOpen]
+    simp only [mfderiv_subtype_val_apply, SmoothRiemannianMetric.restrictOpen_inner]
+    have hvec : vec4 (I := I3) (x := (y : W.model.M)) v w w v =
+        (fun i : Fin 4 => ![v, w, w, v] i) := by
+      funext i
+      fin_cases i <;> rfl
+    erw [metricRm04StandardAt_apply, hvec]
+    exact hsec (y : W.model.M) hy v w
+  have hsmall' : ((1 + delta) * witnessRiemannC delta + delta * C2) +
+      (8 * C2)⁻¹ * (2 : ℝ) ^ 2 ≤ C2⁻¹ := by
+    have heq : (8 * C2)⁻¹ * (2 : ℝ) ^ 2 = C2⁻¹ / 2 := by
+      field_simp
+      ring
+    rw [heq]
+    linarith
+  exact secLower_of_metricCovDerivClose (g := witnessModelMetric F h 0)
+    (ĝ := witnessPullbackMetric F ghat 0)
+    (U := Subtype.val ⁻¹' K.domain.carrier) (R := witnessRiemannC delta)
+    (K := C2) (c := C2⁻¹) (c' := (8 * C2)⁻¹) (L := 2)
+    W.eps_pos.le (inv_nonneg.mpr (mul_nonneg (by norm_num) hC2.le)) (by norm_num)
+    hmetric hdiff hmodel hupper hsecU hsmall'
+
+omit [SigmaCompactSpace M] in
+theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
+    {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S x t)
+    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
+    (hsmall : (1 + delta) * witnessRiemannC delta + delta * C2 ≤ C2⁻¹ / 2) :
+    SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x)
+      (W.embedding '' K.domain.carrier) := by
+  let F := W.embedding
+  let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos
+  have hpull : SecLower (witnessPullbackMetric F ghat 0) ((8 * C2)⁻¹)
+      (Subtype.val ⁻¹' K.domain.carrier) :=
+    W.pullback_secLower_on_canonical_domain K hdelta hbuffer hsec hsmall
   have hsource := W.canonical_domain_subset_source K hbuffer
   have htarget : SecLower (ghat 0) ((8 * C2)⁻¹) (F '' K.domain.carrier) :=
     secLower_image_of_openPullbackMetric F hsource (ghat 0) hpull

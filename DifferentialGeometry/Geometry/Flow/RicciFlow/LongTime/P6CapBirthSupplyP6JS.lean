@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryParamCompatP6PC
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+import DifferentialGeometry.Analysis.Real.PowBandIndex
 
 set_option autoImplicit false
 
@@ -74,19 +76,33 @@ theorem qcanSup_natCast_le_of_le_ceil (S : PreparedSpatialChain pBase C P g) {N 
 end Chain
 
 theorem exists_three_pow_gt (v : ℝ) : ∃ m : ℕ, v < (3 : ℝ) ^ m :=
-  ⟨⌈v⌉₊, (Nat.le_ceil v).trans_lt (nat_lt_three_pow _)⟩
+  ⟨DifferentialGeometry.Analysis.Real.powBandIndex 3 (by norm_num) v,
+    DifferentialGeometry.Analysis.Real.powBandIndex_spec (by norm_num) v⟩
 
 def bandIdx (v : ℝ) : ℕ :=
   Nat.find (exists_three_pow_gt v)
 
-theorem bandIdx_spec (v : ℝ) : v < (3 : ℝ) ^ bandIdx v :=
-  Nat.find_spec (exists_three_pow_gt v)
+private theorem bandIdx_P6JS_eq_powBandIndex (v : ℝ) :
+    bandIdx v = DifferentialGeometry.Analysis.Real.powBandIndex 3 (by norm_num) v := by
+  apply le_antisymm
+  · exact Nat.find_min' (exists_three_pow_gt v)
+      (DifferentialGeometry.Analysis.Real.powBandIndex_spec (by norm_num) v)
+  · exact DifferentialGeometry.Analysis.Real.powBandIndex_min (by norm_num)
+      (Nat.find_spec (exists_three_pow_gt v))
 
-theorem bandIdx_min {v : ℝ} {m : ℕ} (h : v < (3 : ℝ) ^ m) : bandIdx v ≤ m :=
-  Nat.find_min' (exists_three_pow_gt v) h
+theorem bandIdx_spec (v : ℝ) : v < (3 : ℝ) ^ bandIdx v := by
+  rw [bandIdx_P6JS_eq_powBandIndex v]
+  exact DifferentialGeometry.Analysis.Real.powBandIndex_spec (by norm_num) v
 
-theorem le_of_lt_bandIdx {v : ℝ} {k : ℕ} (hk : k < bandIdx v) : (3 : ℝ) ^ k ≤ v :=
-  not_lt.mp (Nat.find_min (exists_three_pow_gt v) hk)
+theorem bandIdx_min {v : ℝ} {m : ℕ} (h : v < (3 : ℝ) ^ m) : bandIdx v ≤ m := by
+  rw [bandIdx_P6JS_eq_powBandIndex v]
+  exact DifferentialGeometry.Analysis.Real.powBandIndex_min (by norm_num) h
+
+theorem le_of_lt_bandIdx {v : ℝ} {k : ℕ} (hk : k < bandIdx v) : (3 : ℝ) ^ k ≤ v := by
+  by_contra hlt
+  have hvk : v < (3 : ℝ) ^ k := lt_of_not_ge hlt
+  have hle : bandIdx v ≤ k := bandIdx_min hvk
+  omega
 
 theorem horizon_le_of_bandIdx {v : ℝ} (hv : 0 ≤ v) :
     preparedSpatialHorizon (bandIdx v) ≤ v := by
@@ -95,11 +111,14 @@ theorem horizon_le_of_bandIdx {v : ℝ} (hv : 0 ≤ v) :
   · change (3 : ℝ) ^ k ≤ v
     exact le_of_lt_bandIdx (by omega)
 
-theorem bandIdx_mono {v w : ℝ} (h : v ≤ w) : bandIdx v ≤ bandIdx w :=
-  bandIdx_min (h.trans_lt (bandIdx_spec w))
+theorem bandIdx_mono {v w : ℝ} (h : v ≤ w) : bandIdx v ≤ bandIdx w := by
+  rw [bandIdx_P6JS_eq_powBandIndex v, bandIdx_P6JS_eq_powBandIndex w]
+  exact DifferentialGeometry.Analysis.Real.powBandIndex_mono (by norm_num) h
 
-theorem bandIdx_le_ceil (v : ℝ) : bandIdx v ≤ ⌈v⌉₊ :=
-  bandIdx_min ((Nat.le_ceil v).trans_lt (nat_lt_three_pow _))
+theorem bandIdx_le_ceil (v : ℝ) : bandIdx v ≤ ⌈v⌉₊ := by
+  rw [bandIdx_P6JS_eq_powBandIndex v]
+  exact DifferentialGeometry.Analysis.Real.powBandIndex_min (by norm_num)
+    ((Nat.le_ceil v).trans_lt (nat_lt_three_pow _))
 
 section Band
 
@@ -209,27 +228,9 @@ theorem scale_gt_of_params {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
 
 theorem birth_arith {Q r δ ρ Cb s : ℝ} (hr : 0 < r) (hδ : 0 < δ) (hρ : 0 < ρ)
     (hQ : Q ≤ (r ^ 2)⁻¹) (hδρ : δ * ρ ≤ r) (hCb : 2 * δ ^ 2 ≤ Cb)
-    (hs : (2 * (δ ^ 2 * ρ) ^ 2)⁻¹ < s) : Q ≤ Cb * s := by
-  have hpos : 0 < 2 * (δ ^ 2 * ρ) ^ 2 := by positivity
-  have h1 : 1 ≤ s * (2 * (δ ^ 2 * ρ) ^ 2) := by
-    have h := mul_lt_mul_of_pos_right hs hpos
-    rw [inv_mul_cancel₀ hpos.ne'] at h
-    linarith
-  have hs0 : 0 < s := by
-    by_contra hneg
-    have hneg' := not_lt.mp hneg
-    nlinarith
-  have hδρ2 : (δ * ρ) ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ (by positivity) hδρ 2
-  have hA : 2 * δ ^ 2 * (s * r ^ 2) ≤ Cb * (s * r ^ 2) :=
-    mul_le_mul_of_nonneg_right hCb (by positivity)
-  have hB : 2 * δ ^ 2 * s * (δ * ρ) ^ 2 ≤ 2 * δ ^ 2 * s * r ^ 2 :=
-    mul_le_mul_of_nonneg_left hδρ2 (by positivity)
-  have hr2 : 0 < r ^ 2 := by positivity
-  have hmain : 1 / r ^ 2 ≤ Cb * s := by
-    rw [div_le_iff₀ hr2]
-    nlinarith
-  rw [one_div] at hmain
-  exact hQ.trans hmain
+    (hs : (2 * (δ ^ 2 * ρ) ^ 2)⁻¹ < s) : Q ≤ Cb * s :=
+  DifferentialGeometry.Analysis.Estimates.le_mul_of_inv_sq_and_two_mul_sq_le
+    hr hδ hρ hQ hδρ hCb hs
 
 def CapBirthSupply (Ho : ℕ → RetainedCoreHistory.{u}) (thr : ℕ → ℝ)
     (p : ℕ → CutoffParameters) (ρt Cb : ℕ → ℝ) : Prop :=
@@ -354,9 +355,8 @@ theorem exists_farRadius_violates {s Cb rprev : ℝ} (hs : 0 < s) (hCb : 0 < Cb)
   linarith
 
 theorem two_step_core {δ ρ₀ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hρ : 0 < ρ₀) :
-    ∃ ρ₁ ρ₂ : ℝ, 0 < ρ₂ ∧ ρ₂ ≤ ρ₁ ∧ ρ₁ ≤ ρ₀ ∧ δ * ρ₀ ≤ ρ₁ ∧ δ * ρ₁ ≤ ρ₂ ∧ ρ₂ < δ * ρ₀ := by
-  have h := mul_pos hδ0 hρ
-  refine ⟨δ * ρ₀, δ * (δ * ρ₀), mul_pos hδ0 h, ?_, ?_, le_rfl, le_rfl, ?_⟩ <;> nlinarith
+    ∃ ρ₁ ρ₂ : ℝ, 0 < ρ₂ ∧ ρ₂ ≤ ρ₁ ∧ ρ₁ ≤ ρ₀ ∧ δ * ρ₀ ≤ ρ₁ ∧ δ * ρ₁ ≤ ρ₂ ∧ ρ₂ < δ * ρ₀ :=
+  DifferentialGeometry.Analysis.Estimates.exists_two_step_contraction_undershoot hδ0 hδ1 hρ
 
 theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
     σ - L ^ 2 / R ≤ σ - L / R := by
@@ -365,12 +365,9 @@ theorem sub_sq_div_le_sub_div {σ L R : ℝ} (hL : 1 ≤ L) (hR : 0 < R) :
 
 theorem window_le_three_of_normalized {h Tno c Tn σ L R τ : ℝ} (hc : 0 < c)
     (hcT : c * Tn = Tno) (h2c : 2 * c < Tno) (hT1 : 1 ≤ Tno) (hσ : Tn - 1 / 2 ≤ σ - L / R)
-    (hh : h ≤ Tno + 1) (hτ : c * (σ - L / R) ≤ τ) : h ≤ 3 * τ := by
-  have h1 : c * (Tn - 1 / 2) ≤ c * (σ - L / R) := mul_le_mul_of_nonneg_left hσ hc.le
-  have h2 : c * (Tn - 1 / 2) = Tno - c / 2 := by
-    rw [mul_sub, hcT]
-    ring
-  linarith
+    (hh : h ≤ Tno + 1) (hτ : c * (σ - L / R) ≤ τ) : h ≤ 3 * τ :=
+  DifferentialGeometry.Analysis.Estimates.le_three_mul_of_normalized_window
+    hc hcT h2c hT1 hσ hh hτ
 
 theorem hbirth_horizon_of_supply {pBase : CutoffParameters}
     {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}

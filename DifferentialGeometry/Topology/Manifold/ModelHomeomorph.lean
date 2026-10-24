@@ -18,20 +18,28 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E H'}
   {n : WithTop ℕ∞}
 
+private theorem range_eq_of_compat (e : H ≃ₜ H')
+    (h : ∀ x : H, J (e x) = I x) :
+    Set.range J = Set.range I := by
+  ext y
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact ⟨e.symm x, by simpa only [e.apply_symm_apply] using (h (e.symm x)).symm⟩
+  · rintro ⟨x, rfl⟩
+    exact ⟨e x, h x⟩
+
+private theorem symm_apply_eq_of_compat (e : H ≃ₜ H')
+    (h : ∀ x : H, J (e x) = I x) (y : E) (hy : y ∈ Set.range J) :
+    e.symm (J.symm y) = I.symm y := by
+  apply I.injective
+  rw [← h, e.apply_symm_apply, J.right_inv hy,
+    I.right_inv (range_eq_of_compat (I := I) (J := J) e h ▸ hy)]
+
 theorem isManifold_transHomeomorph [IsManifold I n M] (e : H ≃ₜ H')
     (h : ∀ x : H, J (e x) = I x) :
     letI := transHomeomorph (M := M) e
     IsManifold J n M := by
-  have hrange : Set.range J = Set.range I := by
-    ext y
-    constructor
-    · rintro ⟨x, rfl⟩
-      exact ⟨e.symm x, by simpa only [e.apply_symm_apply] using (h (e.symm x)).symm⟩
-    · rintro ⟨x, rfl⟩
-      exact ⟨e x, h x⟩
-  have hsymm (y : E) (hy : y ∈ Set.range J) : e.symm (J.symm y) = I.symm y := by
-    apply I.injective
-    rw [← h, e.apply_symm_apply, J.right_inv hy, I.right_inv (hrange ▸ hy)]
+  have hrange := range_eq_of_compat (I := I) (J := J) e h
   let := transHomeomorph (M := M) e
   apply isManifold_of_contDiffOn J n M
   rintro _ _ ⟨c, hc, rfl⟩ ⟨c', hc', rfl⟩
@@ -39,7 +47,7 @@ theorem isManifold_transHomeomorph [IsManifold I n M] (e : H ≃ₜ H')
   apply hd.congr_mono
   · intro y hy
     change J (e (c' (c.symm (e.symm (J.symm y))))) = I (c' (c.symm (I.symm y)))
-    rw [h, hsymm y hy.2]
+    rw [h, symm_apply_eq_of_compat (I := I) (J := J) e h y hy.2]
   · intro y hy
     change I.symm y ∈ (c.symm ≫ₕ c').source ∧ y ∈ Set.range I
     refine ⟨?_, hrange ▸ hy.2⟩
@@ -47,7 +55,7 @@ theorem isManifold_transHomeomorph [IsManifold I n M] (e : H ≃ₜ H')
     have hys := hy.1
     change e.symm (J.symm y) ∈ c.target ∧
       c.symm (e.symm (J.symm y)) ∈ c'.source at hys
-    rw [hsymm y hyr] at hys
+    rw [symm_apply_eq_of_compat (I := I) (J := J) e h y hyr] at hys
     exact hys
 
 end ChartedSpace
@@ -65,22 +73,13 @@ theorem contMDiffAt_transHomeomorph_left (e : H ≃ₜ H')
     (h : ∀ x : H, J (e x) = I x) {f : M → N} {x : M} :
     letI := transHomeomorph (M := M) e
     ContMDiffAt J K n f x ↔ ContMDiffAt I K n f x := by
-  have hrange : Set.range J = Set.range I := by
-    ext y
-    constructor
-    · rintro ⟨x, rfl⟩
-      exact ⟨e.symm x, by simpa only [e.apply_symm_apply] using (h (e.symm x)).symm⟩
-    · rintro ⟨x, rfl⟩
-      exact ⟨e x, h x⟩
-  have hsymm (y : E) (hy : y ∈ Set.range J) : e.symm (J.symm y) = I.symm y := by
-    apply I.injective
-    rw [← h, e.apply_symm_apply, J.right_inv hy, I.right_inv (hrange ▸ hy)]
+  have hrange := range_eq_of_compat (I := I) (J := J) e h
   let := transHomeomorph (M := M) e
   have hext : extChartAt J x x = extChartAt I x x := h _
   have hchart (y : E) (hy : y ∈ Set.range I) :
       (extChartAt J x).symm y = (extChartAt I x).symm y := by
     change (chartAt H x).symm (e.symm (J.symm y)) = (chartAt H x).symm (I.symm y)
-    rw [hsymm y (hrange.symm ▸ hy)]
+    rw [symm_apply_eq_of_compat (I := I) (J := J) e h y (hrange.symm ▸ hy)]
   simp only [contMDiffAt_iff, hrange, hext]
   apply and_congr_right
   intro _

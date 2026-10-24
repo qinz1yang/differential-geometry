@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.Tactic.Module
+import DifferentialGeometry.Topology.Algebra.Group.LinearRelations
 
 set_option autoImplicit false
 
@@ -7,21 +8,18 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private theorem closedTriangleEuler_smul_eq_zero
-    {A : Type u} [AddCommGroup A] (x : Fin 3 → A) (z : A)
-    (p : Fin 3 → ℕ) (q : Fin 3 → ℤ)
-    (hboundary : x 0 + x 2 + x 1 = 0)
-    (hfill : ∀ i, (p i : ℤ) • x i + q i • z = 0) :
-    (q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
-      q 2 * (p 0 : ℤ) * p 1) • z = 0 := by
-  calc
-    (q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
-        q 2 * (p 0 : ℤ) * p 1) • z =
-        ((p 1 : ℤ) * p 2) • ((p 0 : ℤ) • x 0 + q 0 • z) +
-          ((p 0 : ℤ) * p 2) • ((p 1 : ℤ) • x 1 + q 1 • z) +
-          ((p 0 : ℤ) * p 1) • ((p 2 : ℤ) • x 2 + q 2 • z) -
-          ((p 0 : ℤ) * p 1 * p 2) • (x 0 + x 2 + x 1) := by module
-    _ = 0 := by rw [hfill, hfill, hfill, hboundary]; simp
+private theorem closedTriangleCoefficient_eq (p : Fin 3 → ℕ) (q : Fin 3 → ℤ) :
+    (∑ i : Fin 3, q i * (∏ j ∈ Finset.univ.erase i, (p j : ℤ))) =
+      q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
+        q 2 * (p 0 : ℤ) * p 1 := by
+  have h0 : Finset.univ.erase (0 : Fin 3) = ({1, 2} : Finset (Fin 3)) := by
+    decide
+  have h1 : Finset.univ.erase (1 : Fin 3) = ({0, 2} : Finset (Fin 3)) := by
+    decide
+  have h2 : Finset.univ.erase (2 : Fin 3) = ({0, 1} : Finset (Fin 3)) := by
+    decide
+  simp [Fin.sum_univ_succ, h0, h1, h2]
+  ring
 
 theorem closedTriangleFibre_zpow_euler_eq_one
     {G : Type u} [CommGroup G] (x : Fin 3 → G) (z : G)
@@ -30,16 +28,20 @@ theorem closedTriangleFibre_zpow_euler_eq_one
     (hfill : ∀ i, x i ^ p i * z ^ q i = 1) :
     z ^ (q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
       q 2 * (p 0 : ℤ) * p 1) = 1 := by
-  have hb : Additive.ofMul (x 0) + Additive.ofMul (x 2) +
-      Additive.ofMul (x 1) = 0 := by
-    exact congrArg Additive.ofMul hboundary
-  have hf : ∀ i, (p i : ℤ) • Additive.ofMul (x i) + q i • Additive.ofMul z = 0 := by
-    intro i
-    rw [natCast_zsmul]
-    exact congrArg Additive.ofMul (hfill i)
-  exact congrArg Additive.toMul
-    (closedTriangleEuler_smul_eq_zero (fun i => Additive.ofMul (x i))
-      (Additive.ofMul z) p q hb hf)
+  have h := DifferentialGeometry.Topology.Algebra.Group.zpow_euler_eq_one_of_linear_relations
+    x z p q 0 (by
+      simpa [Fin.prod_univ_three, mul_assoc, mul_comm, mul_left_comm] using hboundary) hfill
+  have hcoef : (0 * (∏ i, (p i : ℤ)) -
+      ∑ i, q i * (∏ j ∈ Finset.univ.erase i, (p j : ℤ))) =
+      -(q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
+        q 2 * (p 0 : ℤ) * p 1) := by
+    rw [closedTriangleCoefficient_eq]
+    ring
+  rw [hcoef] at h
+  have hneg : z ^ (-(q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
+      q 2 * (p 0 : ℤ) * p 1)) = 1 := h
+  rw [zpow_neg] at hneg
+  simpa using congrArg (fun w : G => w⁻¹) hneg
 
 theorem finite_closedTriangleAbelianGroup
     (G : Type u) [CommGroup G] (x : Fin 3 → G) (z : G)
@@ -49,33 +51,13 @@ theorem finite_closedTriangleAbelianGroup
     (hfill : ∀ i, x i ^ p i * z ^ q i = 1)
     (heuler : q 0 * (p 1 : ℤ) * p 2 + q 1 * (p 0 : ℤ) * p 2 +
       q 2 * (p 0 : ℤ) * p 1 ≠ 0) : Finite G := by
-  have hz : IsOfFinOrder z := isOfFinOrder_iff_zpow_eq_one.mpr
-    ⟨_, heuler, closedTriangleFibre_zpow_euler_eq_one x z p q hboundary hfill⟩
-  have hx : ∀ i, IsOfFinOrder (x i) := by
-    intro i
-    obtain ⟨n, hn, hzn⟩ := hz.exists_pow_eq_one
-    apply isOfFinOrder_iff_pow_eq_one.mpr
-    refine ⟨p i * n, Nat.mul_pos (hp i) hn, ?_⟩
-    have hznq : (z ^ q i) ^ n = 1 := by
-      calc
-        (z ^ q i) ^ n = (z ^ q i) ^ (n : ℤ) := (zpow_natCast (z ^ q i) n).symm
-        _ = (z ^ (n : ℤ)) ^ q i := zpow_comm z (q i) n
-        _ = 1 := by rw [zpow_natCast, hzn, one_zpow]
-    have h := congrArg (fun a : G => a ^ n) (hfill i)
-    simpa only [mul_pow, hznq, mul_one, ← pow_mul, one_pow] using h
-  have htorsion : IsMulTorsion G := by
-    have hle : Subgroup.closure (Set.range x ∪ {z}) ≤ CommGroup.torsion G := by
-      apply (Subgroup.closure_le (CommGroup.torsion G)).mpr
-      intro g hg
-      rcases hg with hg | hg
-      · obtain ⟨i, rfl⟩ := hg
-        exact hx i
-      · obtain rfl := hg
-        exact hz
-    rw [hgen] at hle
-    exact CommGroup.torsion_eq_top_iff.mp (top_le_iff.mp hle)
-  let : Group.FG G := Group.fg_iff.mpr
-    ⟨Set.range x ∪ {z}, hgen, (Set.finite_range x).union (Set.finite_singleton z)⟩
-  exact CommGroup.finite_of_fg_isMulTorsion G htorsion
+  refine DifferentialGeometry.Topology.Algebra.Group.finite_commutative_group_of_linear_relations
+    x z p q 0 hp hgen ?_ hfill ?_
+  · simpa [Fin.prod_univ_three, mul_assoc, mul_comm, mul_left_comm] using hboundary
+  · intro hzero
+    apply heuler
+    have hQ : (∑ i, q i * (∏ j ∈ Finset.univ.erase i, (p j : ℤ))) = 0 := by
+      simpa using hzero
+    rwa [closedTriangleCoefficient_eq] at hQ
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.PlaneScaling
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
+import DifferentialGeometry.Analysis.Integration.AffineEnergy
 
 section
 
@@ -29,14 +30,14 @@ theorem sum_integral_weak_metric_compAddSmul
   apply Finset.sum_congr rfl
   intro j hj
   simp_rw [DeGiorgi.weakGrad_column_compAddSmul]
-  convert integral_sq_mul_comp_add_smul_plane (fun x => A (w x)
-    (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))
-    (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))) b ha S using 1
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall fun x => by
-    dsimp only
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    ring
+  let B : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι →ₗ[ℝ] ℝ :=
+    fun x => LinearMap.mk₂ ℝ (fun u v => A (w x) u v) (by simp) (by simp) (by simp) (by simp)
+  let G : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ ι :=
+    fun x => WithLp.toLp 2 (fun i => (hw i).weakGrad x j)
+  have h_exp : (2 - (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) : ℝ)) = 0 := by
+    simp [finrank_euclideanSpace, Fintype.card_fin]
+  simpa only [h_exp, Real.rpow_zero, one_mul, B, G, LinearMap.mk₂_apply] using
+    integral_dirichletEnergy_comp_add_smul (A := B) (G := G) b ha S
 
 omit [Fintype ι] in
 theorem integral_sum_weak_metric_compAddSmul
@@ -54,9 +55,13 @@ theorem integral_sum_weak_metric_compAddSmul
       (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))
       (WithLp.toLp 2 (fun i => (hw i).weakGrad x j)) := by
   simp_rw [DeGiorgi.weakGrad_column_compAddSmul]
-  convert integral_sq_mul_comp_add_smul_plane (fun x => ∑ j : Fin 2, A (w x)
+  have h_exp : (2 - (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) : ℝ)) = 0 := by
+    simp [finrank_euclideanSpace, Fintype.card_fin]
+  have h := integral_sq_mul_comp_add_smul (f := fun x => ∑ j : Fin 2, A (w x)
     (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))
-    (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))) b ha S using 1
+    (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))) b ha S
+  rw [h_exp, Real.rpow_zero, one_mul] at h
+  rw [← h]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
     dsimp only
@@ -198,10 +203,15 @@ theorem integral_quadratic_weakGrad_compAddSmul_ball
       ∫ x in ball b r,
         A x (WithLp.toLp 2 (fun i => (hw i).weakGrad x j))
           (WithLp.toLp 2 (fun i => (hw i).weakGrad x j)) := by
-  have h := integral_quadratic_comp_add_smul_plane A
+  let B : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m) →ₗ[ℝ]
+      EuclideanSpace ℝ (Fin m) →ₗ[ℝ] ℝ :=
+    fun x => LinearMap.mk₂ ℝ (fun u v => A x u v) (by simp) (by simp) (by simp) (by simp)
+  have h := integral_dirichletEnergy_comp_add_smul B
     (fun x => WithLp.toLp 2 (fun i => (hw i).weakGrad x j)) b hr.ne' (ball b r)
   rw [preimage_affine_ball_self b hr] at h
-  simpa only [DeGiorgi.weakGrad_column_compAddSmul] using h
+  rw [show (2 - (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) : ℝ)) = 0 by
+    simp [finrank_euclideanSpace, Fintype.card_fin], Real.rpow_zero, one_mul] at h
+  simpa only [B, LinearMap.mk₂_apply, DeGiorgi.weakGrad_column_compAddSmul] using h
 
 end DifferentialGeometry.Analysis
 

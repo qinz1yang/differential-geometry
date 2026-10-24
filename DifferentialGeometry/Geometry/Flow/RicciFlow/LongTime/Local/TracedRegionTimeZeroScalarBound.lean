@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 
 set_option autoImplicit false
 
@@ -28,16 +29,14 @@ private theorem closedBall_one_subset_of_ball_eq_P6L {M : Type*} [TopologicalSpa
     riemannianClosedBallOf g z 1 ⊆ W := by
   intro w hw
   rw [hW]
-  have hz' : riemannianEDistOf g b z ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) := hz
-  have hw' : riemannianEDistOf g z w ≤ ENNReal.ofReal 1 := hw
-  change riemannianEDistOf g b w < ENNReal.ofReal ((k + 3 : ℕ) : ℝ)
-  calc riemannianEDistOf g b w ≤ riemannianEDistOf g b z + riemannianEDistOf g z w :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) + ENNReal.ofReal 1 := add_le_add hz' hw'
-    _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
-        (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
-    _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
+  have hw' : w ∈ riemannianClosedBallOf g b ((k + 2 : ℕ) : ℝ) :=
+    riemannianClosedBallOf_subset_of_add_radius_le (I := ThreeModel) g
+      (p := b) (x := z) (r := ((k + 1 : ℕ) : ℝ)) (ρ := 1)
+      (R := ((k + 2 : ℕ) : ℝ)) (by positivity) (by norm_num)
+      (by push_cast; linarith) hz hw
+  change riemannianEDistOf g b w ≤ ENNReal.ofReal ((k + 2 : ℕ) : ℝ) at hw'
+  exact lt_of_le_of_lt hw'
+    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith))
 
 section LimitPullback
 

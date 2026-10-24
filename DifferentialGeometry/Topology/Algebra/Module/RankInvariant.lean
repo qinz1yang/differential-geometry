@@ -13,6 +13,23 @@ open scoped TensorProduct
 
 noncomputable section
 
+theorem LinearMap.injective_of_surjective_zsmul_of_injective_zsmul
+    {A B : Type*} [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B]
+    (f : A →ₗ[ℤ] B) {z : A} {c : B} (hz : f z = c)
+    (hgen : Function.Surjective fun k : ℤ => k • z)
+    (htors : Function.Injective fun k : ℤ => k • c) : Function.Injective f := by
+  intro x y hxy
+  obtain ⟨p, rfl⟩ := hgen x
+  obtain ⟨q, rfl⟩ := hgen y
+  have hpq : (p - q) • c = 0 := by
+    simp only [map_zsmul, hz] at hxy
+    rw [sub_zsmul]
+    simpa only [sub_eq_add_neg] using (sub_eq_zero.mpr hxy : p • c - q • c = 0)
+  have hpq' : p = q := by
+    have h0 : (p - q) • c = (0 : ℤ) • c := by simpa using hpq
+    exact sub_eq_zero.mp (htors h0)
+  rw [hpq']
+
 namespace DifferentialGeometry.Algebra.Module
 
 open TensorProduct

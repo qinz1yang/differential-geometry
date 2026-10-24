@@ -1392,7 +1392,7 @@ theorem SeifertBlockCharts.exists_solidInnerAbsorbedCharts
 
 section SolidOuterGerm
 
-open Set Metric
+open Set _root_.Metric
 
 open ElementaryPresentation
 

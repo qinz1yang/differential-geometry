@@ -1,7 +1,11 @@
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.Compact
+import Mathlib.Basic.Real.Basic
+import Mathlib.Topology.Order.Real
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 open Set
+open scoped Topology
 
 theorem ContinuousOn.exists_eq_and_forall_gt
     {α β : Type*} [ConditionallyCompleteLinearOrder α] [DenselyOrdered α]
@@ -69,3 +73,44 @@ theorem ContinuousOn.exists_first_level_of_compact
   have hsK : (s, y) ∈ K :=
     ⟨⟨⟨hs.1, hs.2.le.trans hp.1.1.2⟩, mem_univ y⟩, le_of_not_gt h⟩
   exact (not_lt_of_ge (hmin hsK)) hs.2
+
+theorem IsPreconnected.exists_eq_of_mem_closure
+    {X α : Type*} [TopologicalSpace X] [ConditionallyCompleteLinearOrder α] [DenselyOrdered α]
+    [TopologicalSpace α] [OrderTopology α] {U : Set X} (hU : IsPreconnected U) {f : X → α}
+    (hf : ContinuousOn f (closure U)) {a b : X} (ha : a ∈ closure U) (hb : b ∈ U)
+    {c : α} (hac : f a < c) (hbc : c ≤ f b) : ∃ z ∈ U, f z = c := by
+  have hpre : f ⁻¹' Iio c ∈ 𝓝[closure U] a :=
+    (hf.continuousWithinAt ha).preimage_mem_nhdsWithin (isOpen_Iio.mem_nhds hac)
+  have hpreU : f ⁻¹' Iio c ∈ 𝓝[U] a := nhdsWithin_mono a subset_closure hpre
+  have hpreUU : f ⁻¹' Iio c ∩ U ∈ 𝓝[U] a := Filter.inter_mem hpreU self_mem_nhdsWithin
+  obtain ⟨a', ha'c, ha'U⟩ :=
+    (mem_closure_iff_nhdsWithin_neBot.mp ha).nonempty_of_mem hpreUU
+  obtain ⟨z, hzU, hzc⟩ := hU.intermediate_value ha'U hb (hf.mono subset_closure)
+    ⟨le_of_lt ha'c, hbc⟩
+  exact ⟨z, hzU, hzc⟩
+
+theorem ContinuousOn.exists_interval_between_levels
+    {f : ℝ → ℝ} {ell A B : ℝ} (hell : 0 < ell)
+    (hf : ContinuousOn f (Icc 0 ell)) (h0 : f 0 < A) (hAB : A < B) (hB : B < f ell) :
+    ∃ a b : ℝ, 0 < a ∧ a < b ∧ b < ell ∧ f a = A ∧ f b = B ∧
+      ∀ t ∈ Icc a b, A ≤ f t ∧ f t ≤ B := by
+  let h : ℝ × Unit → ℝ := fun p => f p.1
+  have hh : ContinuousOn h (Icc 0 ell ×ˢ univ) := hf.comp continuous_fst.continuousOn (fun _ ht => ht.1)
+  obtain ⟨b, hb, _, hfb, hbefore, hball⟩ :=
+    hh.exists_first_level_of_compact hell.le (by intro _; exact h0.trans hAB)
+      ⟨(), hB.le⟩
+  have hbend : b < ell := lt_of_le_of_ne hb.2 (fun heq => hB.ne' (heq ▸ hfb))
+  have hfb' : f b = B := hfb
+  obtain ⟨a, ha, hfa, hafter⟩ :=
+    (hf.mono (Icc_subset_Icc le_rfl hb.2)).exists_eq_and_forall_gt hb.1.le h0.le
+      (hAB.trans_eq hfb'.symm)
+  have hapos : 0 < a := lt_of_le_of_ne ha.1 (fun heq => h0.ne (heq ▸ hfa))
+  refine ⟨a, b, hapos, ha.2, hbend, hfa, hfb', ?_⟩
+  intro t ht
+  constructor
+  · rcases lt_or_eq_of_le ht.1 with hat | rfl
+    · exact (hafter t ⟨hat, ht.2⟩).le
+    · exact hfa.ge
+  · rcases lt_or_eq_of_le ht.2 with htb | rfl
+    · exact (hbefore t ⟨ha.1.trans ht.1, htb⟩ ()).le
+    · exact hfb'.le

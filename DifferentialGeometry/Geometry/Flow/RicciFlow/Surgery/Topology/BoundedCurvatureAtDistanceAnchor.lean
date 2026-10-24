@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeWin
 import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ScalarBoundPropagation
 
 set_option autoImplicit false
 
@@ -52,111 +53,35 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     (z x : M) (hz : metricScalarAt g z ≤ A * Rn)
     (hzx : riemannianEDistOf g z x < ENNReal.ofReal (D / Real.sqrt Rn)) :
     metricScalarAt g x ≤ A * (QB + 2 * Cup + 1) * Rn := by
-  set R := metricScalarAt g with hRdef
-  have hA0 : 0 < A := zero_lt_one.trans_le hA
-  have hRAn : Rn ≤ A * Rn := by
-    simpa only [one_mul] using mul_le_mul_of_nonneg_right hA hRn.le
-  have hbound : A * Rn ≤ A * (QB + 2 * Cup + 1) * Rn := by
-    have : A * 1 * Rn ≤ A * (QB + 2 * Cup + 1) * Rn :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith only [hQB, hCup]) hA0.le) hRn.le
-    simpa using this
-  by_cases hx : R x ≤ A * Rn
-  · exact hx.trans hbound
-  push Not at hx
-  have hsRn : 0 < Real.sqrt Rn := Real.sqrt_pos.mpr hRn
-  obtain ⟨w, hRw, hzw⟩ : ∃ w, R w = max Rn (R z) ∧
-      riemannianEDistOf g z w ≤ riemannianEDistOf g z x := by
-    by_cases hzR : Rn ≤ R z
-    · refine ⟨z, by rw [max_eq_right hzR], ?_⟩
-      rw [riemannianEDistOf_self]
-      exact bot_le
-    · push Not at hzR
-      have hcont : Continuous R := (metricScalar_smooth g).continuous
-      have hK : IsCompact {w | R w ≤ Rn} := (isClosed_le hcont continuous_const).isCompact
-      have hRxn : Rn ≤ R x := hRAn.trans hx.le
-      obtain ⟨w, -, hw, -, hwz, -⟩ :=
-        Geometry.exists_minimizing_segment_to_level_of_isCompact_sublevel g R hcont hK z x hzR
-          hRxn (ne_top_of_lt hzx)
-      exact ⟨w, by rw [hw, max_eq_left hzR.le], hwz⟩
-  set L := R w with hLdef
-  have hLn : Rn ≤ L := by rw [hRw]; exact le_max_left _ _
-  have hLA : L ≤ A * Rn := by
-    rw [hRw]
-    exact max_le hRAn hz
-  have hL : 0 < L := hRn.trans_le hLn
-  have hsL : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL
-  have hwx : riemannianEDistOf g w x < ENNReal.ofReal (2 * D / Real.sqrt Rn) := by
-    have h1 := riemannianEDistOf_triangle g w z x
-    rw [riemannianEDistOf_comm g w z] at h1
-    have h2 : riemannianEDistOf g z w + riemannianEDistOf g z x <
-        ENNReal.ofReal (D / Real.sqrt Rn) + ENNReal.ofReal (D / Real.sqrt Rn) :=
-      ENNReal.add_lt_add (hzw.trans_lt hzx) hzx
-    rw [← ENNReal.ofReal_add (by positivity) (by positivity)] at h2
-    refine h1.trans_lt (h2.trans_le (le_of_eq ?_))
-    congr 1
-    ring
-  have hsqL : Real.sqrt L ≤ Real.sqrt A * Real.sqrt Rn := by
-    rw [← Real.sqrt_mul hA0.le]
-    exact Real.sqrt_le_sqrt hLA
-  by_cases hcw : CWP w
-  · obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hnorm, lam, hlam, Q, τw, hτw, hclose⟩ := hP1 w hcw
-    set gt := localPullMetric (scaleMetric lam hlam g) Ξ hΞ with hgt
-    have hP3u := fun u : standardCapWindow D₂ =>
-      hP3 Q (standardCapWindow D₂) gt τw hτw u fun m hm => (hclose u m hm).le
-    have hRz₀ : metricScalarAt gt z₀ = lam⁻¹ * L := by
-      rw [hgt, metricScalarAt_localPullMetric_scaleMetric, hz₀]
-    have hlamL : lam ≤ 2 * L := by
-      have h := (hP3u z₀).1
-      rw [hRz₀] at h
-      have h' : lam * (1 / 2) ≤ lam * (lam⁻¹ * L) := mul_le_mul_of_nonneg_left h hlam.le
-      rw [← mul_assoc, mul_inv_cancel₀ hlam.ne', one_mul] at h'
-      linarith only [h']
-    have hlamA : lam ≤ 2 * A * Rn := by linarith only [hlamL, hLA]
-    have hroom : ‖z₀.val‖ + r < D₂ + 1 := by linarith only [hnorm, hD₂]
-    have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
-    have hcap := ball_subset_image_capWindow_of_scaled_lower g Ξ hΞ hinj z₀ hr0 hlam hLc hroom
-      fun u v => (hP3u u).2.2 v
-    have hslam : Real.sqrt lam ≤ Real.sqrt (2 * A) * Real.sqrt Rn := by
-      rw [← Real.sqrt_mul (by positivity)]
-      exact Real.sqrt_le_sqrt hlamA
-    have hsl : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
-    have hxball : x ∈ riemannianBallOf g (Ξ z₀) (r / (Lc * Real.sqrt lam)) := by
-      change riemannianEDistOf g (Ξ z₀) x < ENNReal.ofReal (r / (Lc * Real.sqrt lam))
-      rw [hz₀]
-      refine hwx.trans_le (ENNReal.ofReal_le_ofReal ?_)
-      rw [div_le_div_iff₀ hsRn (mul_pos hLc hsl)]
-      have h1 : 2 * D * (Lc * Real.sqrt lam) ≤ 2 * D * Lc * Real.sqrt (2 * A) * Real.sqrt Rn := by
-        have := mul_le_mul_of_nonneg_left hslam (by positivity : (0 : ℝ) ≤ 2 * D * Lc)
-        linarith only [this]
-      have h2 := mul_le_mul_of_nonneg_right hr.le hsRn.le
-      linarith only [h1, h2]
-    obtain ⟨u, -, rfl⟩ := hcap hxball
-    have hRu : metricScalarAt gt u = lam⁻¹ * R (Ξ u) := by
-      rw [hgt, metricScalarAt_localPullMetric_scaleMetric]
-    have hup := (hP3u u).2.1
-    rw [hRu] at hup
-    have hRx : R (Ξ u) ≤ lam * Cup := by
-      have h' := mul_le_mul_of_nonneg_left hup hlam.le
-      rwa [← mul_assoc, mul_inv_cancel₀ hlam.ne', one_mul] at h'
-    have hlamCup : lam * Cup ≤ 2 * A * Cup * Rn := by
-      have h := mul_le_mul_of_nonneg_right hlamA hCup.le
-      linarith only [h]
-    have hcoef : 2 * Cup ≤ QB + 2 * Cup + 1 := by linarith only [hQB]
-    have hupper := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hcoef hA0.le) hRn.le
-    linarith only [hRx, hlamCup, hupper]
-  · have hxw : riemannianEDistOf g w x < ENNReal.ofReal (AB / Real.sqrt L) := by
-      refine hwx.trans_le (ENNReal.ofReal_le_ofReal ?_)
-      rw [div_le_div_iff₀ hsRn hsL]
-      have h1 := mul_le_mul_of_nonneg_left hsqL (by positivity : (0 : ℝ) ≤ 2 * D)
-      have h2 := mul_le_mul_of_nonneg_right hAB hsRn.le
-      linarith only [h1, h2]
-    have h := hB3e w hcw hLn x hxw
-    have hQL : QB * L ≤ QB * (A * Rn) := mul_le_mul_of_nonneg_left hLA hQB
-    have hcoef : QB ≤ QB + 2 * Cup + 1 := by linarith only [hCup]
-    have hupper := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left hcoef hA0.le) hRn.le
-    linarith only [h, hQL, hupper]
+  let U : TopologicalSpace.Opens ThreeSpace := standardCapWindow D₂
+  have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
+  refine DifferentialGeometry.PDE.RicciFlow.scalar_le_of_capWindow_dichotomy
+    g CWP U StandardCap.metric (Rn := Rn) (A := A) (D := D) (QB := QB) (AB := AB)
+    (D1 := D₁) (r := r) (eta3 := η₃) (Cup := Cup) (Lc := Lc)
+    hRn hA hD hQB hCup hLc hAB hr ?_ ?_ z x hz hzx
+  · exact hB3e
+  · intro w hcw
+    obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hnorm, lam, hlam, Q, τw, hτw, hcl⟩ := hP1 w hcw
+    refine ⟨(Q.val.metric τw).restrictOpen U, Ξ, hΞ, z₀, hinj, hz₀, hnorm, ?_, ?_, ?_,
+      lam, hlam, ?_⟩
+    · have h := StandardCap.isCompact_metric_closedBall z₀.val r.toNNReal
+      simpa only [riemannianClosedBallOf, ENNReal.ofReal,
+        Real.toNNReal_of_nonneg hr0.le] using h
+    · intro y hy
+      have hd := (StandardCap.radial_difference_le_edist z₀.val y).trans hy
+      have hab : |‖y‖ - ‖z₀.val‖| ≤ r :=
+        (ENNReal.ofReal_le_ofReal_iff hr0.le).mp hd
+      change ‖y‖ < D₂ + 1
+      have hroom : ‖z₀.val‖ + r < D₂ + 1 := by linarith [hnorm, hD₂]
+      calc
+        ‖y‖ = (‖y‖ - ‖z₀.val‖) + ‖z₀.val‖ := (sub_add_cancel _ _).symm
+        _ ≤ r + ‖z₀.val‖ := add_le_add ((le_abs_self _).trans hab) le_rfl
+        _ = ‖z₀.val‖ + r := add_comm _ _
+        _ < D₂ + 1 := hroom
+    · intro h u hclose
+      exact hP3 Q U h τw hτw u hclose
+    · intro u m hm
+      exact hcl u m hm
 
 variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {B ε C1 C2 τmin θ κ C1s C2s Cs : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
@@ -353,43 +278,36 @@ private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ
     S.flow.scalar v x ≤ (C₁ + 1) * Rn := by
   set ζ : ℝ := min 1 (1 / Dd) with hζdef
   have hζ : 0 < ζ := lt_min one_pos (by positivity)
-  have hζ1 : ζ ≤ 1 := min_le_left _ _
-  obtain ⟨δ, hδ, hδb, hclose⟩ := S.exists_forall_Icc_scalar_riemannNorm_metric_close hv hζ
-  have hm : 0 < min δ e := lt_min hδ he
-  set τ : ℝ := v + min δ e / 2 with hτdef
-  have hvτ : v < τ := by linarith
-  have hτe : τ < v + e := by linarith [min_le_right δ e]
-  have hτδ : τ ≤ v + δ := by linarith [min_le_left δ e]
-  have hτb : τ < b := by linarith
-  have hvmem : v ∈ Icc (max a (v - δ)) (v + δ) := ⟨max_le hv.1 (by linarith), by linarith⟩
-  have hτmem : τ ∈ Icc (max a (v - δ)) (v + δ) :=
-    ⟨(max_le hv.1 (by linarith)).trans hvτ.le, hτδ⟩
-  have hz' : S.flow.scalar τ z ≤ A' * Rn := by
-    have h := (hclose τ hτmem v hvmem z).1
-    rw [abs_le] at h
-    nlinarith
-  have hball := DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul
-    (S.flow.base.metric v) (S.flow.base.metric τ) z (r := Dd / Real.sqrt Rn)
-    (by linarith : (0 : ℝ) < 1 + ζ) (fun q _ w => (hclose τ hτmem v hvmem q).2.2 w)
-  have hx : x ∈ riemannianBallOf (S.flow.base.metric τ) z
-      (Real.sqrt (1 + ζ) * (Dd / Real.sqrt Rn)) := hball hzx
-  have hrad : Real.sqrt (1 + ζ) * (Dd / Real.sqrt Rn) ≤ D' / Real.sqrt Rn := by
-    rw [← mul_div_assoc]
-    apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
+  have hζD : ζ * Dd ≤ 1 := by
+    calc ζ * Dd ≤ 1 / Dd * Dd := mul_le_mul_of_nonneg_right (min_le_right _ _) hD.le
+      _ = 1 := by field_simp
+  have hQ : 0 < 1 + ζ := by positivity
+  have hDq : Real.sqrt (1 + ζ) * Dd ≤ Dd + 1 := by
     have h1 : Real.sqrt (1 + ζ) * Dd = Real.sqrt ((1 + ζ) * Dd ^ 2) := by
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hD.le]
-    have hζD : ζ * Dd ≤ 1 := by
-      calc ζ * Dd ≤ 1 / Dd * Dd := mul_le_mul_of_nonneg_right (min_le_right _ _) hD.le
-        _ = 1 := by field_simp
     have h2 : (1 + ζ) * Dd ^ 2 ≤ (Dd + 1) ^ 2 := by nlinarith
-    rw [h1]
-    calc Real.sqrt ((1 + ζ) * Dd ^ 2) ≤ Real.sqrt ((Dd + 1) ^ 2) := Real.sqrt_le_sqrt h2
+    calc Real.sqrt (1 + ζ) * Dd = Real.sqrt ((1 + ζ) * Dd ^ 2) := h1
+      _ ≤ Real.sqrt ((Dd + 1) ^ 2) := Real.sqrt_le_sqrt h2
       _ = Dd + 1 := Real.sqrt_sq (by linarith)
-      _ ≤ D' := hD'
-  have hxτ := hbound τ hvτ hτe hτb z x hz' (lt_of_lt_of_le hx (ENNReal.ofReal_le_ofReal hrad))
-  have h := (hclose v hvmem τ hτmem x).1
-  rw [abs_le] at h
-  nlinarith
+  obtain ⟨δ, hδ, hδb, hclose⟩ := S.exists_forall_Icc_scalar_riemannNorm_metric_close hv hζ
+  set e' : ℝ := min e δ with he'def
+  have he' : 0 < e' := lt_min he hδ
+  have he'e : e' ≤ e := min_le_left _ _
+  have he'δ : e' ≤ δ := min_le_right _ _
+  have hvbig : v ∈ Icc (max a (v - δ)) (v + δ) := ⟨max_le hv.1 (by linarith), by linarith⟩
+  have hsmall : ∀ t ∈ Icc v (v + e'), t ∈ Icc (max a (v - δ)) (v + δ) := by
+    intro t ht
+    exact ⟨max_le (hv.1.trans ht.1) (by linarith [ht.1]), by linarith [ht.2, he'δ]⟩
+  refine DifferentialGeometry.PDE.RicciFlow.scalar_le_of_forward_ball_bound
+    (S.flow.base.metric) (S.flow.scalar) (v := v) (b := b) (e := e') (Rn := Rn)
+    (A := A) (A' := A') (Dd := Dd) (D' := D') (C1 := C₁) (Q := 1 + ζ) (η := ζ)
+    hRn hA hQ (hDq.trans hD') he' (by linarith) ?_ (le_trans (min_le_left _ _) hRn) ?_ ?_ z x hz hzx
+  · intro t ht x
+    exact (hclose t (hsmall t ht) v hvbig x).1
+  · intro t ht x w
+    exact (hclose t (hsmall t ht) v hvbig x).2.2 w
+  · intro τ hvτ hτe hτb z' x' hz' hzx'
+    exact hbound τ hvτ (hτe.trans_le (by linarith : v + e' ≤ v + e)) hτb z' x' hz' hzx'
 
 theorem eventually_scalar_le_at_normalized_distance_of_anchor
     (hε : 0 < ε) (hεcone : ε ≤ coneAccuracy) (hκ : 0 < κ)

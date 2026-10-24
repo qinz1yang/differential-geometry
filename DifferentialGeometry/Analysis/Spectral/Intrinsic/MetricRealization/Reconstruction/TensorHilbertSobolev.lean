@@ -17,6 +17,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Covarian
 import DifferentialGeometry.Geometry.TensorField.Mixed.Field
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
+import DifferentialGeometry.Tensor.Multilinear.BilinearForm
 
 open DifferentialGeometry.TensorMetric (fiberNormSqComponent fiberNormSqSummand fiberNormSqSummand_eq_component_sq)
 open DifferentialGeometry.RicciFlow
@@ -111,23 +112,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
   with_unfolding_all
     rfl
 
-private theorem bilin_apply_sum_smul
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ}
-    (B : V →L[ℝ] V →L[ℝ] ℝ) (e : Fin n → V) (a b : Fin n → ℝ) :
-    B (∑ i : Fin n, a i • e i) (∑ j : Fin n, b j • e j) =
-      ∑ p : Fin n × Fin n, (a p.1 * b p.2) * B (e p.1) (e p.2) := by
-  classical
-  have hBsum : B (∑ i : Fin n, a i • e i) =
-      ∑ i : Fin n, a i • B (e i) := by
-    rw [map_sum]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [map_smul]
-  rw [hBsum, sum_apply, Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [smul_apply, map_sum, Finset.smul_sum]
-  refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [map_smul, smul_smul, smul_eq_mul]
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -145,117 +129,110 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
   let instTens : Bundle.RiemannianBundle
       (fun b : M => Tensor0SBundle.TensorRSSpace 0 2 I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
-  obtain ⟨n, e, _hn, horth, hpars, hexpand, hriemannianFiberNormSq⟩ :=
+  obtain ⟨n, e, hn, horth, hpars, hexpand, hriemannianFiberNormSq⟩ :=
     tangent_frame_expansion (I := I) (M := M) g₀ x
   set B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
     smoothCcTensorBilinForm (I := I) g₀ T x with hB_def
-  set coef : Fin n × Fin n → ℝ :=
-    fun p => g₀.inner x (e p.1) v * g₀.inner x (e p.2) w with hcoef_def
-  set comp : Fin n × Fin n → ℝ := fun p => B (e p.1) (e p.2) with hcomp_def
-  have hexpV : v = ∑ i : Fin n, g₀.inner x (e i) v • e i := hexpand v
-  have hexpW : w = ∑ j : Fin n, g₀.inner x (e j) w • e j := hexpand w
-  have hvalue : B v w = ∑ p : Fin n × Fin n, coef p * comp p := by
-    calc B v w =
-        B (∑ i : Fin n, g₀.inner x (e i) v • e i)
-          (∑ j : Fin n, g₀.inner x (e j) w • e j) :=
-        congrArg₂ (fun v' w' => B v' w') hexpV hexpW
-      _ = ∑ p : Fin n × Fin n, coef p * comp p :=
-        bilin_apply_sum_smul B e
-          (fun i => g₀.inner x (e i) v) (fun j => g₀.inner x (e j) w)
-  have hCS : (∑ p : Fin n × Fin n, coef p * comp p) ^ 2 ≤
-      (∑ p : Fin n × Fin n, coef p ^ 2) * ∑ p : Fin n × Fin n, comp p ^ 2 :=
-    Finset.sum_mul_sq_le_sq_mul_sq Finset.univ coef comp
-  have hcoefsq : (∑ p : Fin n × Fin n, coef p ^ 2) =
-      g₀.inner x v v * g₀.inner x w w := by
-    rw [Fintype.sum_prod_type (f := fun p : Fin n × Fin n => coef p ^ 2)]
-    rw [show (∑ i : Fin n, ∑ j : Fin n, coef (i, j) ^ 2) =
-          (∑ i : Fin n, g₀.inner x (e i) v ^ 2) *
-            ∑ j : Fin n, g₀.inner x (e j) w ^ 2 from ?_]
-    · rw [hpars v, hpars w]
-    · rw [Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      rw [hcoef_def]
-      ring
-  have hcomp_fiber : ∀ (K : Fin 0 → Fin n) (i j : Fin n),
-      comp (i, j) = fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-        (T.toSection x) n e K (![i, j] : Fin 2 → Fin n) := by
-    intro K i j
-    have hconst : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-          (fun k : Fin 0 => g₀.inner x (e (K k))) :
-          Tensor0SBundle.Tensor0SSpace 0 I x) =
-        ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ) := by
-      apply Tensor0SBundle.tensor0SSpace_ext
-      intro u
-      change ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-          (fun k : Fin 0 => g₀.inner x (e (K k)))) u =
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) u
-      rw [show ((ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) u : ℝ) = 1 from rfl]
-      change (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ)
-          (fun k => g₀.inner x (e (K k)) (u k)) = 1
-      rw [ContinuousMultilinearMap.mkPiAlgebra_apply]
-      exact Finset.prod_of_isEmpty _
-    have hcompij : comp (i, j) = ccTensorModel (I := I) g₀ T x ![e i, e j] := by
-      rw [hcomp_def, hB_def]
-      exact ccTensorBilin_apply (I := I) g₀ T x (e i) (e j)
-    rw [hcompij]
-    unfold fiberNormSqComponent
-    rw [hconst]
-    have htuple : (fun k => e ((![i, j] : Fin 2 → Fin n) k)) =
-        (![e i, e j] : Fin 2 → TangentSpace I x) := by
-      funext k; fin_cases k <;> rfl
-    rw [htuple]
-    change ccTensorModel (I := I) g₀ T x ![e i, e j] =
-      ((T.toSection x
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)))
-        ![e i, e j] : ℝ)
-    unfold ccTensorModel
-    rw [ccTensorMultilinear_apply]
-    rfl
-  have hcompsq : (∑ p : Fin n × Fin n, comp p ^ 2) =
-      ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 := by
-    rw [← riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 2 x
-      (T.toSection x)]
-    rw [hriemannianFiberNormSq (T.toSection x)]
-    rw [Fintype.sum_unique (fun K : Fin 0 → Fin n =>
-      ∑ J : Fin 2 → Fin n,
-        fiberNormSqSummand (I := I) (M := M) g₀ x 0 2 (T.toSection x) n e K J)]
-    refine (Fintype.sum_equiv (finTwoArrowEquiv (Fin n))
-      (fun J : Fin 2 → Fin n =>
-        fiberNormSqSummand (I := I) (M := M) g₀ x 0 2 (T.toSection x) n e
-          (default : Fin 0 → Fin n) J)
-      (fun p : Fin n × Fin n => comp p ^ 2) ?_).symm
-    intro J
-    have hJ : (![J 0, J 1] : Fin 2 → Fin n) = J := by
-      funext k; fin_cases k <;> rfl
-    simp only [finTwoArrowEquiv_apply, Equiv.toFun_as_coe, piFinTwoEquiv_apply]
-    rw [fiberNormSqSummand_eq_component_sq,
-      hcomp_fiber (default : Fin 0 → Fin n) (J 0) (J 1), hJ]
-  have hnorm_nn : 0 ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ := norm_nonneg _
-  have hvv_nn : 0 ≤ g₀.inner x v v :=
-    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x v
-  have habs_sq : |B v w| ^ 2 ≤
-      ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 *
-        (g₀.inner x v v * g₀.inner x w w) := by
-    rw [sq_abs, hvalue]
-    calc (∑ p : Fin n × Fin n, coef p * comp p) ^ 2
-        ≤ (∑ p : Fin n × Fin n, coef p ^ 2) * ∑ p : Fin n × Fin n, comp p ^ 2 := hCS
-      _ = (g₀.inner x v v * g₀.inner x w w) *
-            ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 := by
-            rw [hcoefsq, hcompsq]
-      _ = ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 *
-            (g₀.inner x v v * g₀.inner x w w) := by ring
-  rw [← Real.sqrt_sq (abs_nonneg (B v w))]
-  rw [show ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ *
-        Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) =
-      Real.sqrt (‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 *
-        (g₀.inner x v v * g₀.inner x w w)) from ?_]
-  · exact Real.sqrt_le_sqrt habs_sq
-  · rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hnorm_nn,
-      Real.sqrt_mul hvv_nn, mul_assoc]
+  let C := g₀.toRiemannianMetric.toCore x
+  exact
+    letI : NormedAddCommGroup (TangentSpace I x) :=
+      C.toNormedAddCommGroupOfTopology
+        (g₀.toRiemannianMetric.continuousAt x)
+        (g₀.toRiemannianMetric.isVonNBounded x)
+    letI : InnerProductSpace ℝ (TangentSpace I x) :=
+      InnerProductSpace.ofCoreOfTopology C
+        (g₀.toRiemannianMetric.continuousAt x)
+        (g₀.toRiemannianMetric.isVonNBounded x)
+    show |B v w| ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ *
+      Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) by
+      have hnorm : ∀ u : TangentSpace I x,
+          ‖u‖ = Real.sqrt (g₀.inner x u u) := by
+        intro u
+        rw [norm_eq_sqrt_real_inner]
+        rfl
+      have horth' : Orthonormal ℝ e := by
+        rw [orthonormal_iff_ite]
+        intro i j
+        rw [show inner ℝ (e i) (e j) = g₀.inner x (e i) (e j) by rfl]
+        exact horth i j
+      let hbasis : Module.Basis (Fin n) ℝ (TangentSpace I x) :=
+        basisOfLinearIndependentOfCardEqFinrank' e horth'.linearIndependent (by simpa using hn)
+      let eb : OrthonormalBasis (Fin n) ℝ (TangentSpace I x) :=
+        hbasis.toOrthonormalBasis (by simpa [hbasis] using horth')
+      have hgen :=
+        DifferentialGeometry.Tensor.Multilinear.abs_bilinForm_le_sum_sq_mul_norm eb B v w
+      have hgen' : |B v w| ≤
+          Real.sqrt (∑ i : Fin n, ∑ j : Fin n, (B (e i) (e j)) ^ 2) * ‖v‖ * ‖w‖ := by
+        simpa [eb, hbasis] using hgen
+      set comp : Fin n × Fin n → ℝ := fun p => B (e p.1) (e p.2) with hcomp_def
+      have hcomp_fiber : ∀ (K : Fin 0 → Fin n) (i j : Fin n),
+          comp (i, j) = fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
+            (T.toSection x) n e K (![i, j] : Fin 2 → Fin n) := by
+        intro K i j
+        have hconst : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+              (fun k : Fin 0 => g₀.inner x (e (K k))) :
+              Tensor0SBundle.Tensor0SSpace 0 I x) =
+            ContinuousMultilinearMap.constOfIsEmpty ℝ
+              (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ) := by
+          apply Tensor0SBundle.tensor0SSpace_ext
+          intro u
+          change ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+              (fun k : Fin 0 => g₀.inner x (e (K k)))) u =
+            (ContinuousMultilinearMap.constOfIsEmpty ℝ
+              (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) u
+          rw [show ((ContinuousMultilinearMap.constOfIsEmpty ℝ
+                (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) u : ℝ) = 1 from rfl]
+          change (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ)
+              (fun k => g₀.inner x (e (K k)) (u k)) = 1
+          rw [ContinuousMultilinearMap.mkPiAlgebra_apply]
+          exact Finset.prod_of_isEmpty _
+        have hcompij : comp (i, j) = ccTensorModel (I := I) g₀ T x ![e i, e j] := by
+          rw [hcomp_def, hB_def]
+          exact ccTensorBilin_apply (I := I) g₀ T x (e i) (e j)
+        rw [hcompij]
+        unfold fiberNormSqComponent
+        rw [hconst]
+        have htuple : (fun k => e ((![i, j] : Fin 2 → Fin n) k)) =
+            (![e i, e j] : Fin 2 → TangentSpace I x) := by
+          funext k; fin_cases k <;> rfl
+        rw [htuple]
+        change ccTensorModel (I := I) g₀ T x ![e i, e j] =
+          ((T.toSection x
+              (ContinuousMultilinearMap.constOfIsEmpty ℝ
+                (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)))
+            ![e i, e j] : ℝ)
+        unfold ccTensorModel
+        rw [ccTensorMultilinear_apply]
+        rfl
+      have hcompsq : (∑ p : Fin n × Fin n, comp p ^ 2) =
+          ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 := by
+        rw [← riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 2 x
+          (T.toSection x)]
+        rw [hriemannianFiberNormSq (T.toSection x)]
+        rw [Fintype.sum_unique (fun K : Fin 0 → Fin n =>
+          ∑ J : Fin 2 → Fin n,
+            fiberNormSqSummand (I := I) (M := M) g₀ x 0 2 (T.toSection x) n e K J)]
+        refine (Fintype.sum_equiv (finTwoArrowEquiv (Fin n))
+          (fun J : Fin 2 → Fin n =>
+            fiberNormSqSummand (I := I) (M := M) g₀ x 0 2 (T.toSection x) n e
+              (default : Fin 0 → Fin n) J)
+          (fun p : Fin n × Fin n => comp p ^ 2) ?_).symm
+        intro J
+        have hJ : (![J 0, J 1] : Fin 2 → Fin n) = J := by
+          funext k; fin_cases k <;> rfl
+        simp only [finTwoArrowEquiv_apply, Equiv.toFun_as_coe, piFinTwoEquiv_apply]
+        rw [fiberNormSqSummand_eq_component_sq,
+          hcomp_fiber (default : Fin 0 → Fin n) (J 0) (J 1), hJ]
+      have hsum_eq : (∑ i : Fin n, ∑ j : Fin n, (B (e i) (e j)) ^ 2) =
+          ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 := by
+        rw [← Fintype.sum_prod_type (f := fun p : Fin n × Fin n =>
+          (B (e p.1) (e p.2)) ^ 2)]
+        exact hcompsq
+      have hsqrt_eq : Real.sqrt (∑ i : Fin n, ∑ j : Fin n, (B (e i) (e j)) ^ 2) =
+          ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ := by
+        rw [hsum_eq, Real.sqrt_sq (norm_nonneg _)]
+      rw [hsqrt_eq, hnorm v, hnorm w] at hgen'
+      simpa only [mul_assoc] using hgen'
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

@@ -81,13 +81,13 @@ theorem IsCylindricalDiagram.frontier_subset_image_side_union_bottom
   exact hz.2 (interior_mono hCS hintC)
 
 open Classical in
-theorem IsCylindricalDiagram.image_side_eq_boundaryComplex
+theorem IsCylindricalDiagram.frontier_eq_image_side
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
     (hdim : Module.finrank ℝ F = 3) :
-    f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) = (boundaryComplex 3 M).space := by
+    frontier M.space = f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) := by
   let _ : Finite (boundaryComplex 3 M).faces := (boundaryComplex_faces_finite 3 M).to_subtype
   have hL := isCombinatorialManifold_boundaryComplex M hM
   have hJ := isPLSphere_boundaryComplex_space_of_isPLBall D hD
@@ -126,23 +126,27 @@ theorem IsCylindricalDiagram.image_side_eq_boundaryComplex
     apply eq_empty_iff_forall_notMem.mpr
     intro x hx
     exact hRclosed.not_subset_of_isPLBall R ⟨x, hx⟩ hbottom hRbottom
-  apply Subset.antisymm (hf.image_side_subset_boundaryComplex D M hD hM)
-  intro x hx
-  by_contra hxnot
-  have hxR : x ∈ R.space := hRsp.symm ▸ subset_closure ⟨hx, fun hxK => hxnot (hKsp.subset hxK)⟩
-  rw [hRempty] at hxR
-  exact hxR
+  apply Subset.antisymm
+  · intro x hx
+    have hxbd : x ∈ (boundaryComplex 3 M).space := by
+      rwa [frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM] at hx
+    by_contra hxnot
+    have hxR : x ∈ R.space := hRsp.symm ▸ subset_closure ⟨hxbd, fun hxK => hxnot (hKsp.subset hxK)⟩
+    rw [hRempty] at hxR
+    exact hxR
+  · intro x hx
+    rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM]
+    exact hf.image_side_subset_boundaryComplex D M hD hM hx
 
 open Classical in
-theorem IsCylindricalDiagram.frontier_eq_image_side
+theorem IsCylindricalDiagram.image_side_eq_boundaryComplex
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
     (hdim : Module.finrank ℝ F = 3) :
-    frontier M.space = f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) := by
-  classical
-  rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM]
-  exact (hf.image_side_eq_boundaryComplex D M hD hM hdim).symm
+    f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) = (boundaryComplex 3 M).space := by
+  rw [← frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM]
+  exact (hf.frontier_eq_image_side D M hD hM hdim).symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

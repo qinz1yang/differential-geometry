@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Rank
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+import DifferentialGeometry.Analysis.Matrix.Rank
 
 set_option autoImplicit false
 
@@ -9,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -143,24 +144,8 @@ noncomputable def metricCurvatureOperatorRankAt
 
 private theorem matrix_fin3_rank_eq_zero_iff
     (A : Matrix (Fin 3) (Fin 3) Real) :
-    A.rank = 0 ↔ A = 0 := by
-  constructor
-  · intro h
-    have hfin : Module.finrank Real (LinearMap.range A.mulVecLin) = 0 := by
-      simpa only [Matrix.rank] using h
-    have hrange : LinearMap.range A.mulVecLin = ⊥ :=
-      (Submodule.finrank_eq_zero (R := Real)).mp hfin
-    have hlin : A.mulVecLin = 0 := LinearMap.range_eq_bot.mp hrange
-    ext i j
-    have hcol : A.col j = 0 := by
-      have hmul : A.mulVec (Pi.single j (1 : Real)) = 0 := by
-        rw [← Matrix.mulVecLin_apply]
-        exact congrArg (fun L => L (Pi.single j (1 : Real))) hlin
-      simpa only [Matrix.mulVec_single_one] using hmul
-    exact congrFun hcol i
-  · intro h
-    rw [h]
-    exact Matrix.rank_zero
+    A.rank = 0 ↔ A = 0 :=
+  Matrix.rank_eq_zero_iff
 
 omit [SigmaCompactSpace M] in
 theorem metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal

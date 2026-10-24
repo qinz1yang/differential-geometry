@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
 
 set_option autoImplicit false
 
@@ -255,35 +256,10 @@ theorem twoTensorLeftKernel_map_parallelTransportBetween [I.Boundaryless]
         (parallelTransportLinearEquivBetween (I := I) g γ hγ hab).toLinearMap =
       twoTensorLeftKernel (I := I) (M := M)
         (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A) := by
-  let e := parallelTransportLinearEquivBetween (I := I) g γ hγ hab
-  change (twoTensorLeftKernel (I := I) (M := M) A).map e.toLinearMap = _
-  apply Submodule.ext
-  intro w
-  rw [Submodule.mem_map_equiv]
-  rw [mem_twoTensorLeftKernel_iff, mem_twoTensorLeftKernel_iff]
-  constructor
-  · intro hw z
-    have h := hw (e.symm z)
-    have heval : eval02 (I := I) (M := M)
-        (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
-          (e (e.symm w)) (e (e.symm z)) =
-        eval02 (I := I) (M := M) A (e.symm w) (e.symm z) :=
-      parallelTransportTensor02CLEBetween_eval
-        (I := I) g γ hγ hab A (e.symm w) (e.symm z)
-    simpa only [e.apply_symm_apply] using heval.trans h
-  · intro hw z
-    have h := hw (e z)
-    have heval : eval02 (I := I) (M := M)
-        (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A)
-          (e (e.symm w)) (e z) =
-        eval02 (I := I) (M := M) A (e.symm w) z :=
-      parallelTransportTensor02CLEBetween_eval
-        (I := I) g γ hγ hab A (e.symm w) z
-    have heval' : eval02 (I := I) (M := M)
-        (parallelTransportTensor02CLEBetween (I := I) g γ hγ hab A) w (e z) =
-        eval02 (I := I) (M := M) A (e.symm w) z := by
-      simpa only [e.apply_symm_apply] using heval
-    exact heval'.symm.trans h
+  convert DifferentialGeometry.Geometry.Metric.twoTensorLeftKernel_map_linearEquiv
+      (I := I) (M := M) A
+      (parallelTransportLinearEquivBetween (I := I) g γ hγ hab) using 2
+  all_goals rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem twoTensorNullSpace_finrank_eq_parallelTransportBetween [I.Boundaryless]

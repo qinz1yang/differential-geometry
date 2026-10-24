@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearIn
 noncomputable section
 
 open Set Metric
+open DifferentialGeometry.Analysis.Calculus
 open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis.ODE
@@ -88,7 +89,7 @@ theorem coerciveMassODE_exists
         rw [show (cinv : ℝ) = c⁻¹ from rfl, mul_add, mul_assoc]
   have hA' : 0 ≤ c⁻¹ * A := mul_nonneg (inv_nonneg.mpr hc.le) hA
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound
+    forward_solution_of_lipschitzWith_affine_bound
       (E := V) (f := f) hT hA' hlip_f hcont_f haff_f v₀
   refine ⟨γ, hγ0, hγcont, ?_⟩
   intro t ht
@@ -193,11 +194,15 @@ theorem exists_state_mass_solution
   let hco : ∀ t ∈ Icc (0 : ℝ) T,
       ∀ u ∈ closedBall (0 : V) R, IsCoercive (mass t u) :=
     fun t ht u hu ↦ ⟨c, hc, hcoer t ht u hu⟩
+  let r : V → V := ballRetraction (X := V) R
+  have hrmem : ∀ u : V, r u ∈ closedBall (0 : V) R :=
+    fun u => by simpa only [mem_closedBall, dist_zero_right, r] using
+      ballRetraction_mem_closedBall hR.le u
+  have hrlip : LipschitzWith 1 r := by
+    simpa only [r] using lipschitzWith_one_ballRetraction (X := V) hR.le
   let f : ℝ → V → V := fun t u ↦
     if ht : t ∈ Icc (0 : ℝ) T then
-      if hu : u ∈ closedBall (0 : V) R then
-        (hco t ht u hu).sharpCLM (resid t u)
-      else 0
+      (hco t ht (r u) (hrmem u)).sharpCLM (resid t (r u))
     else 0
   have htime_sub : Icc (0 : ℝ) τ ⊆ Icc (0 : ℝ) T := by
     intro t ht
@@ -205,91 +210,119 @@ theorem exists_state_mass_solution
   have hfnorm : ∀ t u, ‖f t u‖ ≤ (Lf : ℝ) := by
     intro t u
     by_cases ht : t ∈ Icc (0 : ℝ) T
-    · by_cases hu : u ∈ closedBall (0 : V) R
-      · have hsharp : ‖(hco t ht u hu).sharpCLM‖ ≤ c⁻¹ :=
-          (hco t ht u hu).sharpCLM_norm_le hc (hcoer t ht u hu)
-        calc
-          ‖f t u‖ = ‖(hco t ht u hu).sharpCLM (resid t u)‖ := by
-            simp only [f, dite_eq_left ht, dite_eq_left hu]
-          _ ≤ ‖(hco t ht u hu).sharpCLM‖ * ‖resid t u‖ :=
-            ContinuousLinearMap.le_opNorm _ _
-          _ ≤ c⁻¹ * A := by
-            exact mul_le_mul hsharp (hres_bound t ht u hu)
-              (norm_nonneg _) (inv_nonneg.mpr hc.le)
-          _ = (Lf : ℝ) := by rfl
-      · simp only [f, dite_eq_left ht, dite_eq_right hu, norm_zero]
-        exact Lf.coe_nonneg
+    · have hu : r u ∈ closedBall (0 : V) R := hrmem u
+      have hsharp : ‖(hco t ht (r u) hu).sharpCLM‖ ≤ c⁻¹ :=
+        (hco t ht (r u) hu).sharpCLM_norm_le hc (hcoer t ht (r u) hu)
+      calc
+        ‖f t u‖ = ‖(hco t ht (r u) hu).sharpCLM (resid t (r u))‖ := by
+          simp only [f, dite_eq_left ht]
+        _ ≤ ‖(hco t ht (r u) hu).sharpCLM‖ * ‖resid t (r u)‖ :=
+          ContinuousLinearMap.le_opNorm _ _
+        _ ≤ c⁻¹ * A := by
+          exact mul_le_mul hsharp (hres_bound t ht (r u) hu)
+            (norm_nonneg _) (inv_nonneg.mpr hc.le)
+        _ = (Lf : ℝ) := by rfl
     · simp only [f, dite_eq_right ht, norm_zero]
       exact Lf.coe_nonneg
-  have hflip : ∀ t ∈ Icc (0 : ℝ) τ,
-      LipschitzOnWith Kf (f t) (closedBall (0 : V) R) := by
+  have hflip : ∀ t ∈ Icc (0 : ℝ) τ, LipschitzWith Kf (f t) := by
     intro t ht
     have htT : t ∈ Icc (0 : ℝ) T := htime_sub ht
-    refine LipschitzOnWith.of_dist_le_mul ?_
-    intro u hu v hv
-    have hm : ‖mass t v - mass t u‖ ≤ (Km : ℝ) * ‖u - v‖ := by
-      have h := (hmass_lip t htT).dist_le_mul v hv u hu
+    refine LipschitzWith.of_dist_le_mul ?_
+    intro u v
+    have hu : r u ∈ closedBall (0 : V) R := hrmem u
+    have hv : r v ∈ closedBall (0 : V) R := hrmem v
+    have hruv : ‖r u - r v‖ ≤ ‖u - v‖ := by
+      simpa only [NNReal.coe_one, one_mul, dist_eq_norm] using hrlip.dist_le_mul u v
+    have hm : ‖mass t (r v) - mass t (r u)‖ ≤ (Km : ℝ) * ‖u - v‖ := by
+      have h := (hmass_lip t htT).dist_le_mul (r v) hv (r u) hu
+      rw [dist_eq_norm, dist_eq_norm, norm_sub_rev (r v) (r u)] at h
+      exact h.trans (mul_le_mul_of_nonneg_left hruv Km.coe_nonneg)
+    have hr : ‖resid t (r u) - resid t (r v)‖ ≤ (Kr : ℝ) * ‖u - v‖ := by
+      have h := (hres_lip t htT).dist_le_mul (r u) hu (r v) hv
       rw [dist_eq_norm, dist_eq_norm] at h
-      calc
-        ‖mass t v - mass t u‖ ≤ (Km : ℝ) * ‖v - u‖ := h
-        _ = (Km : ℝ) * ‖u - v‖ := by rw [norm_sub_rev]
-    have hr : ‖resid t u - resid t v‖ ≤ (Kr : ℝ) * ‖u - v‖ := by
-      simpa only [dist_eq_norm] using
-        (hres_lip t htT).dist_le_mul u hu v hv
-    have hs := (hco t htT u hu).sharp_var_le (hco t htT v hv)
-      hc hc (hcoer t htT u hu) (hcoer t htT v hv)
-      (resid t u) (resid t v)
+      exact h.trans (mul_le_mul_of_nonneg_left hruv Kr.coe_nonneg)
+    have hs := (hco t htT (r u) hu).sharp_var_le (hco t htT (r v) hv)
+      hc hc (hcoer t htT (r u) hu) (hcoer t htT (r v) hv)
+      (resid t (r u)) (resid t (r v))
     rw [dist_eq_norm]
-    simp only [f, dite_eq_left htT, dite_eq_left hu, dite_eq_left hv]
+    simp only [f, dite_eq_left htT]
     calc
-      ‖(hco t htT u hu).sharpCLM (resid t u) -
-          (hco t htT v hv).sharpCLM (resid t v)‖
-          ≤ c⁻¹ * ‖resid t u - resid t v‖ +
-            c⁻¹ * (‖mass t v - mass t u‖ *
-              (c⁻¹ * ‖resid t v‖)) := by
+      ‖(hco t htT (r u) hu).sharpCLM (resid t (r u)) -
+          (hco t htT (r v) hv).sharpCLM (resid t (r v))‖
+          ≤ c⁻¹ * ‖resid t (r u) - resid t (r v)‖ +
+            c⁻¹ * (‖mass t (r v) - mass t (r u)‖ *
+              (c⁻¹ * ‖resid t (r v)‖)) := by
             simpa only [IsCoercive.sharpCLM_apply] using hs
       _ ≤ c⁻¹ * ((Kr : ℝ) * ‖u - v‖) +
             c⁻¹ * (((Km : ℝ) * ‖u - v‖) * (c⁻¹ * A)) := by
             gcongr
-            exact hres_bound t htT v hv
+            exact hres_bound t htT (r v) hv
       _ = (Kf : ℝ) * dist u v := by
             rw [dist_eq_norm]
             rw [hKfcoe]
             ring
-  have hftime : ∀ u ∈ closedBall (0 : V) R,
-      ContinuousOn (fun t ↦ f t u) (Icc (0 : ℝ) τ) := by
-    intro u hu
-    have hm : ContinuousOn (fun t ↦ mass t u) (Icc (0 : ℝ) τ) :=
-      (hmass_time u hu).mono htime_sub
-    let hcsub : ∀ t ∈ Icc (0 : ℝ) τ, IsCoercive (mass t u) :=
-      fun t ht ↦ hco t (htime_sub ht) u hu
+  have hftime : ∀ u : V, ContinuousOn (fun t ↦ f t u) (Icc (0 : ℝ) τ) := by
+    intro u
+    have hu : r u ∈ closedBall (0 : V) R := hrmem u
+    have hm : ContinuousOn (fun t ↦ mass t (r u)) (Icc (0 : ℝ) τ) :=
+      (hmass_time (r u) hu).mono htime_sub
+    let hcsub : ∀ t ∈ Icc (0 : ℝ) τ, IsCoercive (mass t (r u)) :=
+      fun t ht ↦ hco t (htime_sub ht) (r u) hu
     have hsharp : Continuous
         (fun t : Icc (0 : ℝ) τ ↦ (hcsub t t.2).sharpCLM) :=
-      IsCoercive.sharpCLM_cont_sub (fun t ↦ mass t u) hm hcsub
-    have hr : Continuous (fun t : Icc (0 : ℝ) τ ↦ resid t u) :=
-      ((hres_time u hu).mono htime_sub).domRestrict
+      IsCoercive.sharpCLM_cont_sub (fun t ↦ mass t (r u)) hm hcsub
+    have hr : Continuous (fun t : Icc (0 : ℝ) τ ↦ resid t (r u)) :=
+      ((hres_time (r u) hu).mono htime_sub).domRestrict
     rw [continuousOn_iff_continuous_domRestrict]
     have happ := hsharp.clm_apply hr
     convert happ using 1
     funext t
-    simp only [f, Set.domRestrict_apply, dite_eq_left (htime_sub t.2), dite_eq_left hu]
-  let tzero : Icc (0 : ℝ) τ := ⟨0, by exact ⟨le_rfl, hτ.le⟩⟩
-  let aN : ℝ≥0 := ⟨R, hR.le⟩
-  have hPL : IsPicardLindelof f tzero (0 : V) aN 0 Lf Kf :=
-    { lipschitzOnWith := hflip
-      continuousOn := hftime
-      norm_le := fun t _ u _ ↦ hfnorm t u
-      mul_max_le := by
-        change (Lf : ℝ) * max (τ - 0) (0 - 0) ≤ R - 0
-        simpa only [sub_zero, max_eq_left hτ.le] using hLfR }
-  obtain ⟨γ, hγ0, hγderiv⟩ :=
-    hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
-  have hγcont : ContinuousOn γ (Icc (0 : ℝ) τ) :=
-    fun t ht ↦ (hγderiv t ht).continuousWithinAt
+    simp only [f, Set.domRestrict_apply, dite_eq_left (htime_sub t.2)]
+  have haff : ∀ t ∈ Icc (0 : ℝ) τ, ∀ u : V,
+      ‖f t u‖ ≤ (Lf : ℝ) + (Kf : ℝ) * ‖u‖ := by
+    intro t ht u
+    have h := hfnorm t u
+    have hK : 0 ≤ (Kf : ℝ) * ‖u‖ :=
+      mul_nonneg Kf.coe_nonneg (norm_nonneg u)
+    linarith
+  obtain ⟨γ, hγ0, hγcont, hγderivIci⟩ :=
+    forward_solution_of_lipschitzWith_affine_bound (E := V) (f := f) (K := Kf)
+      (C := (Lf : ℝ)) hτ Lf.coe_nonneg hflip hftime haff 0
+  have hfjoint : ContinuousOn (fun q : ℝ × V ↦ f q.1 q.2)
+      (Icc (0 : ℝ) τ ×ˢ univ) := by
+    apply continuousOn_prod_of_continuousOn_lipschitzOnWith' _ Kf
+    · intro t ht
+      exact (hflip t ht).lipschitzOnWith (s := univ)
+    · intro u _
+      exact hftime u
+  have hfγcont : ContinuousOn (fun r ↦ f r (γ r)) (Icc (0 : ℝ) τ) := by
+    have hpair : ContinuousOn (fun r : ℝ ↦ (r, γ r)) (Icc (0 : ℝ) τ) :=
+      continuous_id.continuousOn.prodMk hγcont
+    exact hfjoint.comp hpair (fun r hr => ⟨hr, mem_univ _⟩)
+  have hftc := forward_field_ftc_from_zero (f := f) (γ := γ) (δ := τ)
+    hγcont hγderivIci hfγcont
+  have hγderivIcc : ∀ t ∈ Icc (0 : ℝ) τ,
+      HasDerivWithinAt γ (f t (γ t)) (Icc (0 : ℝ) τ) t := by
+    intro t ht
+    have : Fact (t ∈ Icc (0 : ℝ) τ) := ⟨ht⟩
+    have hsub : uIcc (0 : ℝ) t ⊆ Icc (0 : ℝ) τ := by
+      rw [uIcc_of_le ht.1]
+      exact fun s hs => ⟨hs.1, hs.2.trans ht.2⟩
+    have hInt : HasDerivWithinAt (fun s : ℝ ↦ ∫ r in (0 : ℝ)..s, f r (γ r))
+        (f t (γ t)) (Icc (0 : ℝ) τ) t := by
+      apply intervalIntegral.integral_hasDerivWithinAt_right
+      · exact (hfγcont.mono hsub).intervalIntegrable
+      · exact hfγcont.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t
+      · exact hfγcont.continuousWithinAt ht
+    have heq : γ =ᶠ[𝓝[Icc (0 : ℝ) τ] t]
+        (fun s : ℝ ↦ γ 0 + ∫ r in (0 : ℝ)..s, f r (γ r)) := by
+      filter_upwards [self_mem_nhdsWithin] with s hs
+      exact hftc s hs
+    exact (hInt.const_add (γ 0)).congr_of_eventuallyEq heq (hftc t ht)
   have hγball : ∀ t ∈ Icc (0 : ℝ) τ,
       γ t ∈ closedBall (0 : V) R := by
     have hmove := norm_image_sub_le_of_norm_deriv_le_segment'
-      hγderiv (fun t ht ↦ hfnorm t (γ t))
+      (f := γ) (a := (0 : ℝ)) (b := τ) hγderivIcc (fun t ht ↦ hfnorm t (γ t))
     intro t ht
     rw [mem_closedBall, dist_zero_right]
     calc
@@ -302,14 +335,16 @@ theorem exists_state_mass_solution
   let velocity : ℝ → V := fun t ↦ f t (γ t)
   refine ⟨τ, hτ, hτT, γ, hγ0, hγcont, hγball, velocity, ?_, ?_⟩
   · intro t ht
-    exact hγderiv t ht
+    exact hγderivIcc t ht
   · intro t ht
     have htT : t ∈ Icc (0 : ℝ) T := htime_sub ht
     have hu : γ t ∈ closedBall (0 : V) R := hγball t ht
+    have hrt : r (γ t) = γ t :=
+      ballRetraction_eq_self_of_mem (by simpa only [mem_closedBall, dist_zero_right] using hu)
     change mass t (γ t) (f t (γ t)) = resid t (γ t)
     rw [show f t (γ t) =
         (hco t htT (γ t) hu).sharpCLM (resid t (γ t)) by
-      simp only [f, dite_eq_left htT, dite_eq_left hu]]
+      simp only [f, dite_eq_left htT, hrt]]
     simpa only [IsCoercive.sharpCLM_apply] using
       (hco t htT (γ t) hu).apply_sharp (resid t (γ t))
 

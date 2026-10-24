@@ -168,10 +168,10 @@ theorem injective_fderiv_modelGraphMap {φ : ModelSpace → ℝ} {φ' : ModelSpa
   · exact absurd h hφ0
 
 theorem isInvertible_of_injective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {A : E →L[ℝ] E} (hA : Injective A) : A.IsInvertible := by
-  have hAs : Surjective A := LinearMap.surjective_of_injective (f := (A : E →ₗ[ℝ] E)) hA
-  exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
-    (LinearMap.range_eq_top.mpr hAs), rfl⟩
+    [FiniteDimensional ℝ E] {A : E →L[ℝ] E} (hA : Injective A) : A.IsInvertible :=
+  ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
+    (LinearMap.range_eq_top.mpr
+      (LinearMap.surjective_of_injective (f := (A : E →ₗ[ℝ] E)) hA)), rfl⟩
 
 theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : E → E} {S : Set E} (hS : IsOpen S)

@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 
 set_option autoImplicit false
 
@@ -139,31 +140,10 @@ theorem inner_toEuclideanCLM_self_eq_sum (A : Matrix (Fin n) (Fin n) ℝ)
 theorem norm_le_of_inner_self_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [CompleteSpace F] {T : F →L[ℝ] F} {Λ : ℝ} (hΛ : 0 ≤ Λ) (hT : IsSelfAdjoint T)
     (hpos : ∀ a : F, 0 ≤ ⟪T a, a⟫_ℝ) (hle : ∀ a : F, ⟪T a, a⟫_ℝ ≤ Λ * ‖a‖ ^ 2) : ‖T‖ ≤ Λ := by
-  refine ContinuousLinearMap.opNorm_le_bound _ hΛ fun a => ?_
-  have hsym : ∀ x y : F, ⟪T x, y⟫_ℝ = ⟪T y, x⟫_ℝ := fun x y => by
-    have h1 : ⟪T x, y⟫_ℝ = ⟪x, T y⟫_ℝ := hT.isSymmetric x y
-    rw [h1, real_inner_comm]
-  have hcs : ⟪T a, T a⟫_ℝ ^ 2 ≤ ⟪T a, a⟫_ℝ * ⟪T (T a), T a⟫_ℝ := by
-    have h := DifferentialGeometry.Analysis.bilin_gram_nonneg (B := (innerSL ℝ).comp T)
-      (fun u v => hsym u v) (fun w => hpos w) a (T a)
-    simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply] at h
-    linarith
-  have h1 : ⟪T a, a⟫_ℝ ≤ Λ * ‖a‖ ^ 2 := hle a
-  have h2 : ⟪T (T a), T a⟫_ℝ ≤ Λ * ‖T a‖ ^ 2 := hle (T a)
-  have hTa : ⟪T a, T a⟫_ℝ = ‖T a‖ ^ 2 := real_inner_self_eq_norm_sq _
-  rw [hTa] at hcs
-  have hn0 : 0 ≤ ‖T a‖ := norm_nonneg _
-  have ha0 : 0 ≤ ‖a‖ := norm_nonneg _
-  have h3 : ‖T a‖ ^ 4 ≤ (Λ * ‖a‖ ^ 2) * (Λ * ‖T a‖ ^ 2) := by
-    have := mul_le_mul h1 h2 (hpos (T a)) (by positivity)
-    nlinarith [hpos a]
-  by_cases hz : ‖T a‖ = 0
-  · rw [hz]; positivity
-  · have hpos' : 0 < ‖T a‖ := lt_of_le_of_ne hn0 (Ne.symm hz)
-    have h4 : ‖T a‖ ^ 2 ≤ (Λ * ‖a‖) ^ 2 := by
-      have h5 : ‖T a‖ ^ 2 * ‖T a‖ ^ 2 ≤ (Λ * ‖a‖) ^ 2 * ‖T a‖ ^ 2 := by nlinarith
-      exact le_of_mul_le_mul_right h5 (by positivity)
-    exact (pow_le_pow_iff_left₀ hn0 (by positivity) two_ne_zero).mp h4
+  refine DifferentialGeometry.Analysis.opNorm_le_of_abs_inner_self_le T hT.isSymmetric Λ hΛ ?_
+  intro a
+  rw [abs_of_nonneg (hpos a)]
+  exact hle a
 
 end Operator
 

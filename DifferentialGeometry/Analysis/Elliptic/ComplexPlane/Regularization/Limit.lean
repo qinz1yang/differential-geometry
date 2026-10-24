@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
+import DifferentialGeometry.Analysis.Integration.DominatedConvergenceWeight
 
 noncomputable section
 
@@ -39,23 +40,14 @@ theorem tendsto_integral_regularizedConformalWeight_comp
     (hb : Integrable b μ) :
     Tendsto (fun ε : ℝ => ∫ z, regularizedConformalWeight a f ε (c z) * b z ∂μ) (𝓝 0)
       (𝓝 (∫ z, if a (c z) = 0 then 0 else b z ∂μ)) := by
-  apply tendsto_integral_filter_of_dominated_convergence (fun z => ‖b z‖)
-  · apply Eventually.of_forall
-    intro ε
-    have hw : Measurable (regularizedConformalWeight a f ε) :=
-      ha.div (ha.add (measurable_const.mul ((measurable_const.mul hf).exp)))
-    exact (hw.comp hc).aestronglyMeasurable.mul hb.aestronglyMeasurable
-  · apply Eventually.of_forall
-    intro ε
-    filter_upwards [han] with z hz
-    have hw := regularizedConformalWeight_mem_Icc_all (f := f) hz ε
-    rw [norm_mul, Real.norm_of_nonneg hw.1]
-    exact mul_le_of_le_one_left (norm_nonneg _) hw.2
-  · exact hb.norm
-  · apply Eventually.of_forall
-    intro z
-    simpa only [ite_mul, zero_mul, one_mul] using
-      (tendsto_regularizedConformalWeight a f (c z)).mul_const (b z)
+  have hw (ε : ℝ) : Measurable (fun z => regularizedConformalWeight a f ε (c z)) :=
+    (ha.div (ha.add (measurable_const.mul ((measurable_const.mul hf).exp)))).comp hc
+  exact tendsto_integral_mul_of_bounded_tendsto_ae
+    (w := fun ε z => regularizedConformalWeight a f ε (c z)) hw
+    (fun ε => by
+      filter_upwards [han] with z hz
+      exact regularizedConformalWeight_mem_Icc_all (f := f) hz ε)
+    (Eventually.of_forall fun z => tendsto_regularizedConformalWeight a f (c z)) hb
 
 theorem tendsto_integral_regularizedConformalWeight
     {μ : Measure ℂ} {a f b : ℂ → ℝ}

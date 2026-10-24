@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Manifold Filter
+open _root_.Bundle Manifold Filter
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness

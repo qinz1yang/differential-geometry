@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.TimeContinuity
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.Infimum
 
 noncomputable section
 
@@ -211,44 +212,43 @@ theorem tendsto_sInf_regularizedCost_after_event_of_minimum
     refine ⟨((-(2 * B / 3) * (v ^ 3 - u ^ 3) : ℝ) : WithTop ℝ), ?_⟩
     rintro c ⟨y, rfl⟩
     exact H.regularizedCost_ge i.castSucc last (i.castSucc_le_succ.trans hl) T B u v p y
-  have hvalue_lower {v : ℝ} (hv : v ∈ Ioo w b) :
-      ((A - (2 * B / 3) * (v ^ 3 - w ^ 3) : ℝ) : WithTop ℝ) ≤ value v := by
-    apply le_csInf ⟨_, mem_range_self z.val.val⟩
-    rintro c ⟨q, rfl⟩
+  let lower : ℝ → WithTop ℝ := fun v =>
+    ((A - (2 * B / 3) * (v ^ 3 - w ^ 3) : ℝ) : WithTop ℝ)
+  have hcost_lower {v : ℝ} (hv : v ∈ Ioo w b)
+      (q : (H.stage i.castSucc).Carrier) :
+      lower v ≤ H.regularizedCost i.castSucc last
+        (i.castSucc_le_succ.trans hl) T B u v p q := by
+    dsimp only [lower]
     apply H.regularizedCost_ge_of_prefix_lower_bound i.castSucc last
       (i.castSucc_le_succ.trans hl) hupper ?_ p q
       ⟨i.succ, i.castSucc_le_succ, hl⟩ ⟨huw, hv.1.le⟩ hkw hmin
     intro j t ht x
     exact hscalar j t ⟨ht.1, ht.2.trans_le
       (H.regularizedStageEnd_monotoneOn T j.val (hw.trans hv.1.le) hb hv.2.le)⟩ x
-  change Tendsto value (𝓝[>] w) (𝓝 (A : WithTop ℝ))
-  apply tendsto_order.2
-  constructor
-  · intro C hC
-    cases C using WithTop.recTopCoe with
-    | top => exact False.elim (not_lt_of_ge le_top hC)
-    | coe C =>
-      have hCA : C < A := WithTop.coe_lt_coe.mp hC
-      have hc : ContinuousAt (fun v : ℝ => A - (2 * B / 3) * (v ^ 3 - w ^ 3)) w := by fun_prop
-      have heventually : ∀ᶠ v in 𝓝[>] w, C < A - (2 * B / 3) * (v ^ 3 - w ^ 3) := by
-        apply (hc.eventually (Ioi_mem_nhds (by simpa only [sub_self, mul_zero, sub_zero] using hCA))).filter_mono
-        exact nhdsWithin_le_nhds
-      filter_upwards [heventually, Ioo_mem_nhdsGT hwb] with v hv hvb
-      exact (WithTop.coe_lt_coe.mpr hv).trans_le (hvalue_lower hvb)
-  · intro C hC
-    obtain ⟨r, hrA, hrC⟩ : ∃ r : ℝ, A < r ∧ (r : WithTop ℝ) < C := by
-      cases C using WithTop.recTopCoe with
-      | top => exact ⟨A + 1, by linarith, WithTop.coe_lt_top _⟩
-      | coe C =>
-        obtain ⟨r, hrA, hrC⟩ := exists_between (WithTop.coe_lt_coe.mp hC)
-        exact ⟨r, hrA, WithTop.coe_lt_coe.mpr hrC⟩
+  have hlower : Tendsto lower (𝓝[>] w) (𝓝 (A : WithTop ℝ)) := by
+    have hcont : ContinuousAt
+        (fun v : ℝ => ((A - (2 * B / 3) * (v ^ 3 - w ^ 3) : ℝ) : WithTop ℝ)) w := by
+      fun_prop
+    have hwval : A - (2 * B / 3) * (w ^ 3 - w ^ 3) = A := by ring
+    simpa only [lower, hwval] using hcont.tendsto.mono_left nhdsWithin_le_nhds
+  have hbound : ∀ᶠ v in 𝓝[>] w, ∀ q : (H.stage i.castSucc).Carrier,
+      lower v ≤ H.regularizedCost i.castSucc last
+        (i.castSucc_le_succ.trans hl) T B u v p q := by
+    filter_upwards [Ioo_mem_nhdsGT hwb] with v hv q
+    exact hcost_lower hv q
+  have hupper' : ∀ ε > 0, ∀ᶠ v in 𝓝[>] w,
+      ∃ q : (H.stage i.castSucc).Carrier,
+        H.regularizedCost i.castSucc last (i.castSucc_le_succ.trans hl) T B u v p q <
+          ((A + ε : ℝ) : WithTop ℝ) := by
+    intro ε hε
     obtain ⟨d, hwd, _, hd⟩ := H.exists_regularizedCost_lt_after_event i last hl hwb hevent
-      hupper hscalar p z hcost (r - A) (sub_pos.mpr hrA)
+      hupper hscalar p z hcost ε hε
     filter_upwards [Ioo_mem_nhdsGT hwd] with v hv
-    have hc := (hvalue_le v z.val.val).trans_lt (hd v hv)
-    have hr : A + (r - A) = r := by ring
-    rw [hr] at hc
-    exact hc.trans hrC
+    exact ⟨z.val.val, hd v hv⟩
+  exact DifferentialGeometry.Analysis.tendsto_sInf_range_of_tendsto_lower
+    (C := fun v q => H.regularizedCost i.castSucc last
+      (i.castSucc_le_succ.trans hl) T B u v p q)
+    (lower := lower) (A := A) (w := w) hlower hbound hupper'
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.Product
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -212,5 +213,67 @@ theorem Operator.hessFun_prod
       ((Connection.LeviCivita (I := J) h).toFun
         (fun p => Operator.gradFun (I := J) h k p) x.2 (Y x.2)) vN = _
   rw [hXx, hYx]
+
+
+theorem Operator.laplacian_prod
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (f : C^∞⟮I, M; Real⟯) (k : C^∞⟮J, N; Real⟯) (x : M × N) :
+    Operator.laplacian (Connection.LeviCivita (g.prod h)) (g.prod h)
+        (fun q : M × N => f q.1 + k q.2) x =
+      Operator.laplacian (Connection.LeviCivita g) g f x.1 +
+        Operator.laplacian (Connection.LeviCivita h) h k x.2 := by
+  let Pf : M × N → Real := fun q => f q.1 + k q.2
+  have hPf : ContMDiff (I.prod J) 𝓘(Real) ∞ Pf :=
+    (f.contMDiff.comp contMDiff_fst).add (k.contMDiff.comp contMDiff_snd)
+  let Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _) :=
+    ⟨fun y => Operator.gradFun (I := I) g f y,
+      Operator.WithBoundary.gradFun_contMDiff_total (I := I) g f.contMDiff⟩
+  let W : ContMDiffSection J F ∞ (TangentSpace J : N → Type _) :=
+    ⟨fun y => Operator.gradFun (I := J) h k y,
+      Operator.WithBoundary.gradFun_contMDiff_total (I := J) h k.contMDiff⟩
+  have hgrad : (fun p : M × N => Operator.gradientFun (I := I.prod J) (g.prod h) Pf p) =
+      fun p : M × N => (Z p.1, W p.2) := by
+    funext p
+    rw [Connection.gradient_eq_gradFun]
+    exact Operator.gradFun_prod (I := I) (J := J) g h f k p
+  have hprod : ∀ v : TangentSpace (I.prod J) x,
+      (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+          (fun p : M × N => (Z p.1, W p.2)) x v =
+        ((Connection.LeviCivita (I := I) g).toFun Z x.1 v.1,
+          (Connection.LeviCivita (I := J) h).toFun W x.2 v.2) := by
+    intro v
+    rw [Connection.LeviCivita_eq_leviCivitaConnectionOfMetric]
+    exact Connection.leviCivita_productVectorField_apply g h Z W x v
+  have hclm :
+      (Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+          (fun p : M × N => (Z p.1, W p.2)) x =
+        ((Connection.LeviCivita (I := I) g).toFun Z x.1).prodMap
+          ((Connection.LeviCivita (I := J) h).toFun W x.2) := by
+    ext v
+    exact hprod v
+  have hlap :
+      Operator.laplacian (Connection.LeviCivita (I := I.prod J) (g.prod h))
+          (g.prod h) Pf x =
+        Operator.laplacian (Connection.LeviCivita (I := I) g) g f x.1 +
+          Operator.laplacian (Connection.LeviCivita (I := J) h) h k x.2 := by
+    change LinearMap.trace Real (TangentSpace (I.prod J) x)
+        ((Connection.LeviCivita (I := I.prod J) (g.prod h)).toFun
+          (fun p : M × N => Operator.gradientFun (I := I.prod J) (g.prod h) Pf p) x).toLinearMap =
+      LinearMap.trace Real (TangentSpace I x.1)
+          ((Connection.LeviCivita (I := I) g).toFun Z x.1).toLinearMap +
+        LinearMap.trace Real (TangentSpace J x.2)
+          ((Connection.LeviCivita (I := J) h).toFun W x.2).toLinearMap
+    rw [hgrad]
+    rw [hclm]
+    change LinearMap.trace Real (E × F)
+        (LinearMap.prodMap
+          ((Connection.LeviCivita (I := I) g).toFun Z x.1).toLinearMap
+          ((Connection.LeviCivita (I := J) h).toFun W x.2).toLinearMap) =
+      LinearMap.trace Real E
+          ((Connection.LeviCivita (I := I) g).toFun Z x.1).toLinearMap +
+        LinearMap.trace Real F
+          ((Connection.LeviCivita (I := J) h).toFun W x.2).toLinearMap
+    exact LinearMap.trace_prodMap' _ _
+  exact hlap
 
 end DifferentialGeometry.Geometry

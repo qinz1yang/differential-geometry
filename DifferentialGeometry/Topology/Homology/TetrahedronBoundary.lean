@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
 import DifferentialGeometry.Topology.Homotopy.RayComplement
+import DifferentialGeometry.Topology.Homology.SphereModels.RayComplement
 
 noncomputable section
 
@@ -221,7 +222,7 @@ private theorem negativeDiagonalRayComplement_eq :
 
 private theorem positiveDiagonalRayComplement_eq :
     positiveDiagonalRayComplement.{u} =
-      (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ¬ ∃ c : ℝ, 0 ≤ c ∧ x = -c • (-diagonalVector)) := by
+      (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ¬ ∃ c : ℝ, 0 ≤ c ∧ x = c • diagonalVector) := by
   ext x
   apply not_congr
   constructor
@@ -229,7 +230,7 @@ private theorem positiveDiagonalRayComplement_eq :
     refine ⟨r, hr, ?_⟩
     apply ULift.ext
     ext i
-    change x.down i = (-r) * (-1)
+    change x.down i = r * 1
     rw [hx]
     ring
   · rintro ⟨c, hc, rfl⟩
@@ -267,58 +268,25 @@ theorem puncturedNegativeRayComplement_contractibleSpace :
     ContractibleSpace puncturedNegativeRayComplement.{u} := by
   have : ContractibleSpace negativeDiagonalRayComplement.{u} := by
     rw [negativeDiagonalRayComplement_eq]
-    exact contractibleSpace_compl_nonpositive_ray diagonalVector diagonalVector_ne_zero
+    exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.2.1
   exact negativeRayPuncturedHomeomorph.contractibleSpace
 
 theorem puncturedPositiveRayComplement_contractibleSpace :
     ContractibleSpace puncturedPositiveRayComplement.{u} := by
   have : ContractibleSpace positiveDiagonalRayComplement.{u} := by
     rw [positiveDiagonalRayComplement_eq]
-    exact contractibleSpace_compl_nonpositive_ray (-diagonalVector) (neg_ne_zero.mpr diagonalVector_ne_zero)
+    exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.2.2.1
   exact positiveRayPuncturedHomeomorph.contractibleSpace
-
-private theorem isClosed_diagonal :
-    IsClosed (Set.ofPred fun x : liftedSphereSpace.{u} 1 =>
-      ∀ i : Fin 3, x.down i = x.down 0) := by
-  have hc (i : Fin 3) : Continuous (fun x : liftedSphereSpace.{u} 1 => x.down i) := by fun_prop
-  have heq : (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ∀ i : Fin 3,
-      x.down i = x.down 0) = ⋂ i, {y | y.down i = y.down 0} := by
-    ext x
-    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
-  rw [heq]
-  exact isClosed_iInter fun i => isClosed_eq (hc i) (hc 0)
 
 theorem isOpen_negativeDiagonalRayComplement :
     IsOpen negativeDiagonalRayComplement.{u} := by
-  have he : negativeDiagonalRayComplement.{u} =
-      ((Set.ofPred fun x : liftedSphereSpace.{u} 1 => x.down 0 ≤ 0) ∩
-        (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ∀ i : Fin 3, x.down i = x.down 0))ᶜ := by
-    ext x
-    apply not_congr
-    constructor
-    · rintro ⟨r, hr, hx⟩
-      exact ⟨by change x.down 0 ≤ 0; rw [hx]; exact hr, fun i => (hx i).trans (hx 0).symm⟩
-    · rintro ⟨h, hx⟩
-      exact ⟨x.down 0, h, hx⟩
-  rw [he]
-  exact ((isClosed_le (show Continuous (fun x : liftedSphereSpace.{u} 1 => x.down 0) by
-    fun_prop) continuous_const).inter isClosed_diagonal).isOpen_compl
+  rw [negativeDiagonalRayComplement_eq]
+  exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).1
 
 theorem isOpen_positiveDiagonalRayComplement :
     IsOpen positiveDiagonalRayComplement.{u} := by
-  have he : positiveDiagonalRayComplement.{u} =
-      ((Set.ofPred fun x : liftedSphereSpace.{u} 1 => 0 ≤ x.down 0) ∩
-        (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ∀ i : Fin 3, x.down i = x.down 0))ᶜ := by
-    ext x
-    apply not_congr
-    constructor
-    · rintro ⟨r, hr, hx⟩
-      exact ⟨by change 0 ≤ x.down 0; rw [hx]; exact hr, fun i => (hx i).trans (hx 0).symm⟩
-    · rintro ⟨h, hx⟩
-      exact ⟨x.down 0, h, hx⟩
-  rw [he]
-  exact ((isClosed_le continuous_const (show Continuous (fun x : liftedSphereSpace.{u} 1 => x.down 0) by
-    fun_prop)).inter isClosed_diagonal).isOpen_compl
+  rw [positiveDiagonalRayComplement_eq]
+  exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.1
 
 theorem isOpen_puncturedNegativeRayComplement : IsOpen puncturedNegativeRayComplement.{u} :=
   isOpen_negativeDiagonalRayComplement.preimage continuous_subtype_val
@@ -330,17 +298,21 @@ theorem puncturedRayComplements_cover :
     puncturedPositiveRayComplement.{u} ∪ puncturedNegativeRayComplement = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
-  by_contra h
-  have hp : ¬ x ∈ puncturedPositiveRayComplement := fun hx => h (Or.inl hx)
-  have hn : ¬ x ∈ puncturedNegativeRayComplement := fun hx => h (Or.inr hx)
-  obtain ⟨r, hr, hx⟩ := Classical.not_not.mp hp
-  obtain ⟨s, hs, hy⟩ := Classical.not_not.mp hn
-  have hrs : r = s := (hx 0).symm.trans (hy 0)
-  have hr0 : r = 0 := by linarith
-  apply x.property
-  apply ULift.ext
-  ext i
-  exact (hx i).trans hr0
+  have hmem : x.val ∈ (Set.ofPred (fun y : liftedSphereSpace.{u} 1 =>
+      ¬ ∃ c : ℝ, 0 ≤ c ∧ y = -c • diagonalVector) ∪
+      Set.ofPred (fun y : liftedSphereSpace.{u} 1 =>
+        ¬ ∃ c : ℝ, 0 ≤ c ∧ y = c • diagonalVector)) := by
+    rw [(puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.2.2.2]
+    exact x.property
+  rcases hmem with hneg | hpos
+  · right
+    change x.val ∈ negativeDiagonalRayComplement
+    rw [negativeDiagonalRayComplement_eq]
+    exact hneg
+  · left
+    change x.val ∈ positiveDiagonalRayComplement
+    rw [positiveDiagonalRayComplement_eq]
+    exact hpos
 
 private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
     integralChainHom 1 tetrahedronFaceBoundaryChain.{u} ≫

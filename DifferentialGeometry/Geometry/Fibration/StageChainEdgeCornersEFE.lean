@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRowFacesEFE
+import DifferentialGeometry.Topology.Maps.ConnectedFibreFrontier
 
 set_option autoImplicit false
 

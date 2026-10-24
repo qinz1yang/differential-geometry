@@ -180,22 +180,8 @@ theorem configuration_pairs_tail
   have htu := tendstoUniformlyOn_of_cPConvergence
     (hpts (Prod.fst '' K) (hK.image_of_continuousOn continuous_fst.continuousOn)
       (image_subset_iff.mpr hfst) 0)
-  have htail : ∀ gamma : ι, ∀ᶠ m in atTop,
-      MapsTo (fun q : E × E => (q.2, points m q.1 gamma)) K V := by
-    intro gamma
-    have hpair : TendstoUniformlyOn (fun m (q : E × E) => (q.2, points m q.1 gamma))
-        (fun q => (q.2, q.1)) atTop K := by
-      rw [Metric.tendstoUniformlyOn_iff] at htu ⊢
-      intro eps heps
-      filter_upwards [htu eps heps] with m hm q hq
-      have hc := dist_le_pi_dist (points m q.1) (fun _ : ι => q.1) gamma
-      have hb := hm q.1 (mem_image_of_mem Prod.fst hq)
-      simpa only [Prod.dist_eq, dist_self, max_eq_right dist_nonneg, dist_comm] using
-        hc.trans_lt (by simpa only [dist_comm] using hb)
-    exact hpair.eventually_mapsTo_of_isCompact hK
-      (continuous_snd.prodMk continuous_fst).continuousOn hV hlim
-  filter_upwards [Filter.eventually_all.mpr htail] with m hm q hq gamma
-  exact hm gamma hq
+  exact TendstoUniformlyOn.eventually_graph_mem_of_isCompact htu hK
+    (fun q hq => mem_image_of_mem Prod.fst hq) hV hlim
 
 omit [FiniteDimensional Real E] [CompleteSpace E]
     [NeZero (Module.finrank Real E)] in

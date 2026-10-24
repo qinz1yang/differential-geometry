@@ -62,7 +62,6 @@ theorem curvDerivNormSq_zero_le_of_local_flow_limit
     obtain ⟨_, hb⟩ := hj₀ (i + i0) (by omega)
     exact hb s hs
   have hKs : IsCompact ({z} : Set (V k)) := isCompact_singleton
-  have hlim := (hconvU _ hKs 2).tendsto_normSq_metricRm04At hKs (mem_singleton _)
   have hterm : ∀ i, normSq0S (seq i) z 4 (metricRm04At (seq i) z) ≤ B k := by
     intro i
     have h1 := (hi0 (i + i0) (by omega)).2 s hs
@@ -73,6 +72,7 @@ theorem curvDerivNormSq_zero_le_of_local_flow_limit
       curvDerivNormSq_zero_eq_normSq0S_metricRm04At] at h1
     exact h1
   rw [curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
-  exact le_of_tendsto hlim (Eventually.of_forall hterm)
+  exact (hconvU {z} hKs 2).normSq_metricRm04At_le hKs (mem_singleton z)
+    (Eventually.of_forall hterm)
 
 end FILL910

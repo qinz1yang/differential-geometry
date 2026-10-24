@@ -405,7 +405,7 @@ theorem christoffelBilin_transition {ι ι' : Type*} [Fintype ι] [DecidableEq �
   exact (metricCoeff_pos G he' hφy hVne).ne' h0
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
-  DifferentialGeometry.Geometry.Operator InnerProductSpace in
+  DifferentialGeometry.Geometry.Operator _root_.InnerProductSpace in
 private theorem bilin_trace_std_F3C {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) :
     (∑ i : Fin (Module.finrank ℝ ℂ), B (stdOrthonormalBasis ℝ ℂ i)
@@ -440,7 +440,7 @@ private theorem neg_add_trace_cancel_F3C {V : Type*} [AddCommGroup V]
     (a h₁ c h₂ : V) : -(a + h₁ + (c + h₂)) + (h₁ + h₂) = -(a + c) := by
   abel
 
-open InnerProductSpace in
+open _root_.InnerProductSpace in
 private theorem laplacian_comp_trace_F3C {X : ℂ → E} {φ : E → E} {z : ℂ}
     (hX : ContDiffAt ℝ 2 X z) (hφ : ContDiffAt ℝ 2 φ (X z)) :
     Laplacian.laplacian (φ ∘ X) z =
@@ -460,7 +460,7 @@ private theorem laplacian_comp_trace_F3C {X : ℂ → E} {φ : E → E} {z : ℂ
   rw [hsum] at hchain
   exact hchain
 
-open InnerProductSpace in
+open _root_.InnerProductSpace in
 private theorem laplacian_eq_neg_of_transition_F3C {X Y : ℂ → E} {φ : E → E} {z : ℂ}
     (A B : E →L[ℝ] E →L[ℝ] E)
     (hX : ContDiffAt ℝ 2 X z) (hφ : ContDiffAt ℝ 2 φ (X z))
@@ -484,7 +484,7 @@ private theorem laplacian_eq_neg_of_transition_F3C {X Y : ℂ → E} {φ : E →
   exact neg_add_trace_cancel_F3C _ _ _ _
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
-  DifferentialGeometry.Geometry.Operator InnerProductSpace in
+  DifferentialGeometry.Geometry.Operator _root_.InnerProductSpace in
 theorem laplacian_chart_eq_christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (b : Module.Basis ι ℝ E) {U : ℂ → M}

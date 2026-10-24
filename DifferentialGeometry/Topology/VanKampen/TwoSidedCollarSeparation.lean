@@ -124,14 +124,14 @@ theorem continuous_pos_iff_endpoints {f : unitInterval → ℝ}
   · intro hzero
     by_contra hone
     have hone' : f 1 < 0 := lt_of_le_of_ne (le_of_not_gt hone) (hne 1)
-    have hz : (0 : ℝ) ∈ Set.Icc (f 1) (f 0) := ⟨hone'.le, hzero.le⟩
-    rcases intermediate_value_univ (1 : unitInterval) (0 : unitInterval) hf hz with ⟨t, ht⟩
+    obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (f := f) hf
+      ⟨1, hone'.le⟩ ⟨0, hzero.le⟩
     exact hne t ht
   · intro hone
     by_contra hzero
     have hzero' : f 0 < 0 := lt_of_le_of_ne (le_of_not_gt hzero) (hne 0)
-    have hz : (0 : ℝ) ∈ Set.Icc (f 0) (f 1) := ⟨hzero'.le, hone.le⟩
-    rcases intermediate_value_univ (0 : unitInterval) (1 : unitInterval) hf hz with ⟨t, ht⟩
+    obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (f := f) hf
+      ⟨0, hzero'.le⟩ ⟨1, hone.le⟩
     exact hne t ht
 
 noncomputable def sideLabel (x : h.range) : Multiplicative (ZMod 2) :=

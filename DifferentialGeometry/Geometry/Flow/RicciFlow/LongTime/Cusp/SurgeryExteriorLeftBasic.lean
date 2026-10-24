@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightSG
+import DifferentialGeometry.Topology.Order.FiniteRangeMonotone
 
 set_option autoImplicit false
 noncomputable section
@@ -46,8 +48,8 @@ theorem exists_event_split (H : ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 < τ) 
     rw [H.time_zero] at hk
     linarith
   obtain ⟨j, rfl⟩ := Fin.exists_succ_eq.mpr hk0
-  refine ⟨j, hk, ?_, ?_⟩
-  · apply le_antisymm
+  have hτstage : H.activeStage ⟨τ, h0, h1⟩ = j.succ := by
+    apply le_antisymm
     · by_contra hcon
       push Not at hcon
       have h2 := H.activeStage_time_le ⟨τ, h0, h1⟩
@@ -55,13 +57,60 @@ theorem exists_event_split (H : ObservedHistory.{u}) {τ : ℝ} (hτ0 : 0 < τ) 
       simp only at h2
       linarith
     · exact H.le_activeStage ⟨τ, h0, h1⟩ _ (le_of_eq hk)
-  · intro t h0' h1' hpt hlt
+  have htime_lt : H.time j.castSucc < τ := by
+    rw [← hk]
+    exact H.time_strictMono (Fin.castSucc_lt_succ (i := j))
+  obtain ⟨ρ, hρ, F', hF'⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_left_const_activeStage H hτ0 h1
+  let u₀ : ℝ := (max (H.time j.castSucc) (τ - ρ) + τ) / 2
+  have hmax₀ : max (H.time j.castSucc) (τ - ρ) < τ := max_lt htime_lt (by linarith)
+  have hu₀_left : H.time j.castSucc < u₀ := by
+    have hle : H.time j.castSucc ≤ max (H.time j.castSucc) (τ - ρ) := le_max_left _ _
+    dsimp [u₀]
+    linarith
+  have hu₀_rho : τ - ρ < u₀ := by
+    have hle : τ - ρ ≤ max (H.time j.castSucc) (τ - ρ) := le_max_right _ _
+    dsimp [u₀]
+    linarith
+  have hu₀_lt : u₀ < τ := by
+    dsimp [u₀]
+    linarith
+  have hu₀0 : 0 ≤ u₀ := (H.time_nonneg j.castSucc).trans hu₀_left.le
+  have hu₀1 : u₀ ≤ H.horizon := hu₀_lt.le.trans h1
+  have hF'u₀ : H.activeStage ⟨u₀, hu₀0, hu₀1⟩ = F' :=
+    hF' u₀ hu₀0 hu₀1 hu₀_rho hu₀_lt
+  have hu₀stage : H.activeStage ⟨u₀, hu₀0, hu₀1⟩ = j.castSucc := by
     apply le_antisymm
-    · have h2 := H.activeStage_time_le ⟨t, h0', h1'⟩
+    · have h2 := H.activeStage_time_le ⟨u₀, hu₀0, hu₀1⟩
       simp only at h2
-      have h3 : H.time (H.activeStage ⟨t, h0', h1'⟩) < H.time j.succ := by linarith
-      have h4 := H.time_strictMono.lt_iff_lt.mp h3
-      exact Fin.le_castSucc_iff.mpr h4
-    · exact H.le_activeStage ⟨t, h0', h1'⟩ _ hpt.le
+      have h3 : H.time (H.activeStage ⟨u₀, hu₀0, hu₀1⟩) < H.time j.succ := by
+        rw [hk]
+        exact lt_of_le_of_lt h2 hu₀_lt
+      exact Fin.le_castSucc_iff.mpr (H.time_strictMono.lt_iff_lt.mp h3)
+    · exact H.le_activeStage ⟨u₀, hu₀0, hu₀1⟩ _ hu₀_left.le
+  have hF'eq : F' = j.castSucc := by
+    rw [← hF'u₀, hu₀stage]
+  refine ⟨j, hk, hτstage, ?_⟩
+  intro t h0' h1' ht hτt
+  let u : ℝ := (max t (τ - ρ) + τ) / 2
+  have hmax : max t (τ - ρ) < τ := max_lt hτt (by linarith)
+  have htu : t < u := by
+    have hle : t ≤ max t (τ - ρ) := le_max_left _ _
+    dsimp [u]
+    linarith
+  have hu_rho : τ - ρ < u := by
+    have hle : τ - ρ ≤ max t (τ - ρ) := le_max_right _ _
+    dsimp [u]
+    linarith
+  have hu_lt : u < τ := by
+    dsimp [u]
+    linarith
+  have hu0 : 0 ≤ u := h0'.trans htu.le
+  have hu1 : u ≤ H.horizon := hu_lt.le.trans h1
+  have hFu : H.activeStage ⟨u, hu0, hu1⟩ = F' := hF' u hu0 hu1 hu_rho hu_lt
+  have hle : H.activeStage ⟨t, h0', h1'⟩ ≤ H.activeStage ⟨u, hu0, hu1⟩ :=
+    H.activeStage_mono
+      (show (⟨t, h0', h1'⟩ : Icc (0 : ℝ) H.horizon) ≤ ⟨u, hu0, hu1⟩ from htu.le)
+  rw [hFu, hF'eq] at hle
+  exact le_antisymm hle (H.le_activeStage ⟨t, h0', h1'⟩ _ ht.le)
 
 end DifferentialGeometry.RicciFlow.LongTime

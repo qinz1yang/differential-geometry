@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
+import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
 
 set_option autoImplicit false
 noncomputable section
@@ -67,9 +68,12 @@ theorem scalar_derivWithin_Iic_ge_of_ricci_deriv
   change S.scalar t x ^ 2 ≤ (Module.finrank ℝ E : ℝ) *
     normSq0S (S.base.metric t) x 2 (S.ricciAt t x) at htr
   have hdim : 0 ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
-  have he := mul_le_mul_of_nonneg_left (le_abs_self
-    (metricTracePair0SAt (S.base.metric t) B) |>.trans htrace) hdim
-  rw [hderiv]
-  nlinarith
+  have hslope : derivWithin (fun r => S.scalar r x) (Iic t) t =
+      2 * normSq0S (S.base.metric t) x 2 (S.ricciAt t x) -
+        metricTracePair0SAt (S.base.metric t) B / 2 := by
+    rw [hderiv]
+    ring
+  exact DifferentialGeometry.Analysis.two_mul_sq_le_card_mul_slope_add_half_of_trace_bound
+    hdim htr htrace hslope
 
 end DifferentialGeometry.RicciFlow

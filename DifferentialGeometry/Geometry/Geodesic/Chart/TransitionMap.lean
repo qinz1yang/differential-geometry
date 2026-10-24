@@ -23,6 +23,7 @@ import Mathlib.Tactic.Cases
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
 import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 
 noncomputable section
 
@@ -248,37 +249,28 @@ theorem chartTransitionAt_comp_chartTransitionAt [I.Boundaryless]
     (chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β y)).comp
         (chartTransitionAt (I := I) α β y) =
       ContinuousLinearMap.id ℝ E := by
-  classical
-  have h_open : IsOpen (chartTransitionSource (I := I) α β) :=
-    chartTransitionSource_isOpen (I := I) α β
-  have h_nhds : chartTransitionSource (I := I) α β ∈ nhds y :=
-    h_open.mem_nhds hy
-  have h_eq : (chartTransitionMap (I := I) β α ∘ chartTransitionMap (I := I) α β)
-      =ᶠ[nhds y] id := by
-    filter_upwards [h_nhds] with z hz
-    simp only [Function.comp_apply, id_eq]
-    exact chartTransitionMap_comp_self_of_mem_source (I := I) α β hz
-  have hdiff_f : DifferentiableAt ℝ (chartTransitionMap (I := I) α β) y :=
-    chartTransitionMap_differentiableAt (I := I) α β hy
-  have hy' : chartTransitionMap (I := I) α β y ∈ chartTransitionSource (I := I) β α :=
-    chartTransitionMap_mapsTo_source (I := I) α β hy
-  have hdiff_g : DifferentiableAt ℝ (chartTransitionMap (I := I) β α)
-      (chartTransitionMap (I := I) α β y) :=
-    chartTransitionMap_differentiableAt (I := I) β α hy'
-  have h_fderiv_comp :
-      fderiv ℝ (chartTransitionMap (I := I) β α ∘ chartTransitionMap (I := I) α β) y =
-        (fderiv ℝ (chartTransitionMap (I := I) β α)
-            (chartTransitionMap (I := I) α β y)).comp
-          (fderiv ℝ (chartTransitionMap (I := I) α β) y) :=
-    fderiv_comp y hdiff_g hdiff_f
-  have h_fderiv_id : fderiv ℝ (id : E → E) y = ContinuousLinearMap.id ℝ E :=
-    fderiv_id
-  have h_chain : fderiv ℝ
-      (chartTransitionMap (I := I) β α ∘ chartTransitionMap (I := I) α β) y =
-      ContinuousLinearMap.id ℝ E := by
-    rw [h_eq.fderiv_eq, h_fderiv_id]
-  rw [chartTransitionAt_def, chartTransitionAt_def]
-  rw [← h_fderiv_comp, h_chain]
+  let c : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
+    { toPartialEquiv :=
+        { toFun := chartTransitionMap (I := I) α β
+          invFun := chartTransitionMap (I := I) β α
+          source := chartTransitionSource (I := I) α β
+          target := chartTransitionSource (I := I) β α
+          map_source' := chartTransitionMap_mapsTo_source (I := I) α β
+          map_target' := chartTransitionMap_mapsTo_source (I := I) β α
+          left_inv' := fun x hx =>
+            chartTransitionMap_comp_self_of_mem_source (I := I) α β hx
+          right_inv' := fun x hx =>
+            chartTransitionMap_comp_self_of_mem_source (I := I) β α hx }
+      open_source := chartTransitionSource_isOpen (I := I) α β
+      open_target := chartTransitionSource_isOpen (I := I) β α
+      contMDiffOn_toFun := (chartTransitionMap_contDiffOn (I := I) α β).contMDiffOn
+      contMDiffOn_invFun := (chartTransitionMap_contDiffOn (I := I) β α).contMDiffOn }
+  change (fderiv ℝ (chartTransitionMap (I := I) β α)
+      (chartTransitionMap (I := I) α β y)).comp
+      (fderiv ℝ (chartTransitionMap (I := I) α β) y) =
+    ContinuousLinearMap.id ℝ E
+  exact DifferentialGeometry.Analysis.fderiv_symm_comp_fderiv_of_partialDiffeomorph
+    (c := c) hy
 
 omit [Module.Finite ℝ E] in
 theorem chartTransitionAt_reverse_comp [I.Boundaryless]

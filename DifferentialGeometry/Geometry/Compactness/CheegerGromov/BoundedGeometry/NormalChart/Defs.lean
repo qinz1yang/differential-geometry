@@ -4,6 +4,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+import DifferentialGeometry.Geometry.Exponential.NormalBall.RadialIsometry
 
 set_option autoImplicit false
 
@@ -275,44 +276,8 @@ theorem mem_image_and_norm_inv_eq_riemannian_distance
       exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
         (I := I) (X.obj k).metric z w
   intro hy
-  obtain ⟨v, hvExp, hvLen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing
-      (I := I) (X.obj k).metric hEnorm x y
-  let z : E := (normalFrame (I := I) (X.obj k).metric x).symm v
-  have hzFrame : normalFrame (I := I) (X.obj k).metric x z = v := by
-    exact (normalFrame (I := I) (X.obj k).metric x).apply_symm_apply v
-  have hzNorm :
-      ‖z‖ = Real.sqrt ((X.obj k).metric.inner x v v) := by
-    have h := normalFrame_sqrt (I := I) (X.obj k).metric x z
-    rw [hzFrame] at h
-    exact h.symm
-  have hyFin : Manifold.riemannianEDist I x y ≠ (⊤ : ENNReal) :=
-    ne_of_lt (hy.trans ENNReal.ofReal_lt_top)
-  have hyReal :
-      (Manifold.riemannianEDist I x y).toReal < (d.chart k x).radius :=
-    (ENNReal.lt_ofReal_iff_toReal_lt hyFin).mp hy
-  have hzBall : z ∈ Metric.ball (0 : E) (d.chart k x).radius := by
-    rw [Metric.mem_ball, dist_zero_right, hzNorm, hvLen]
-    exact hyReal
-  have hmap : (d.chart k x).hom z = y := by
-    calc
-      (d.chart k x).hom z =
-          intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x z :=
-        d.hom_eq k x hcomplete hzBall
-      _ = expMapIntrinsic (I := I) (X.obj k).metric hEnorm x
-          (normalFrame (I := I) (X.obj k).metric x z) := by
-        rw [intrinsicFrame_apply]
-      _ = expMapIntrinsic (I := I) (X.obj k).metric hEnorm x v := by
-        rw [hzFrame]
-      _ = y := hvExp
-  refine ⟨⟨z, hzBall, hmap⟩, ?_⟩
-  change ‖(d.chart k x).hom.symm y‖ =
-    (Manifold.riemannianEDist I x y).toReal
-  have hinv : (d.chart k x).hom.symm y = z := by
-    rw [← hmap]
-    exact (d.chart k x).hom.left_inv
-      ((d.chart k x).ball_subset hzBall)
-  rw [hinv, hzNorm, hvLen]
+  exact NormalBallChart.norm_inv_eq_riemannianEDist (I := I)
+    (X.obj k).metric hEnorm (d.chart k x) (d.hom_eq k x hcomplete) hy
 
 end NormalChartData
 

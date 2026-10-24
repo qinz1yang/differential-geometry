@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.FiniteRangeMonotone
 
 set_option autoImplicit false
 noncomputable section
@@ -15,36 +16,31 @@ theorem exists_left_const_activeStage (H : ObservedHistory.{u}) {τ : ℝ} (hτ 
     (h1 : τ ≤ H.horizon) :
     ∃ ρ > 0, ∃ F' : Fin (H.eventCount + 1), ∀ t (h0' : 0 ≤ t) (h1' : t ≤ H.horizon),
       τ - ρ < t → t < τ → H.activeStage ⟨t, h0', h1'⟩ = F' := by
-  classical
-  have hfin : (range H.time ∩ Iio τ).Finite := (Set.finite_range _).inter_of_left _
-  have hne : (range H.time ∩ Iio τ).Nonempty := ⟨H.time 0, ⟨0, rfl⟩, by
-    rw [mem_Iio, H.time_zero]; exact hτ⟩
-  set m := hfin.toFinset.max' (by simpa using hne) with hm
-  have hmmem : m ∈ range H.time ∩ Iio τ :=
-    hfin.mem_toFinset.mp (Finset.max'_mem hfin.toFinset (by simpa using hne))
-  have hmτ : m < τ := mem_Iio.mp hmmem.2
-  have hmge : ∀ y ∈ range H.time ∩ Iio τ, y ≤ m := fun y hy =>
-    Finset.le_max' _ _ (by simpa using hy)
-  have hm0 : 0 ≤ m := by
-    obtain ⟨k, hk⟩ := hmmem.1
-    rw [← hk]; exact H.time_nonneg k
-  have key : ∀ (t t' : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ H.horizon) (h0' : 0 ≤ t')
-      (h1' : t' ≤ H.horizon), m < t → t < τ → m < t' →
-      H.activeStage ⟨t, h0, h1⟩ ≤ H.activeStage ⟨t', h0', h1'⟩ := by
-    intro t t' h0 h1 h0' h1' hmt htτ hmt'
-    apply H.le_activeStage ⟨t', h0', h1'⟩
-    have h2 := H.activeStage_time_le ⟨t, h0, h1⟩
-    simp only at h2
-    have h3 : H.time (H.activeStage ⟨t, h0, h1⟩) ≤ m :=
-      hmge _ ⟨⟨_, rfl⟩, lt_of_le_of_lt h2 htτ⟩
-    exact h3.trans hmt'.le
-  have hmid : 0 ≤ (m + τ) / 2 := by linarith
-  have hmid1 : (m + τ) / 2 ≤ H.horizon := by linarith
-  refine ⟨τ - m, by linarith, H.activeStage ⟨(m + τ) / 2, hmid, hmid1⟩, ?_⟩
-  intro t h0' h1' ht1 ht2
-  have hmt : m < t := by linarith
-  exact le_antisymm (key t _ h0' h1' hmid hmid1 hmt ht2 (by linarith))
-    (key _ t hmid hmid1 h0' h1' (by linarith) (by linarith) hmt)
+  let f : ℝ → Fin (H.eventCount + 1) := fun t =>
+    if h : t ∈ Icc (0 : ℝ) H.horizon then H.activeStage ⟨t, h.1, h.2⟩ else 0
+  have hfin : (f '' Set.Iio τ).Finite := Set.finite_univ.subset (Set.subset_univ _)
+  have hmono : MonotoneOn f (Set.Iio τ) := by
+    intro t ht u hu htu
+    by_cases ht0 : 0 ≤ t
+    · have hu0 : 0 ≤ u := ht0.trans htu
+      have hth : t ≤ H.horizon := ht.le.trans h1
+      have huh : u ≤ H.horizon := hu.le.trans h1
+      simp only [f, dite_eq_left (show t ∈ Icc (0 : ℝ) H.horizon from ⟨ht0, hth⟩),
+        dite_eq_left (show u ∈ Icc (0 : ℝ) H.horizon from ⟨hu0, huh⟩)]
+      exact H.activeStage_mono htu
+    · have htneg : t < 0 := lt_of_not_ge ht0
+      simp only [f, dite_eq_right (show ¬ t ∈ Icc (0 : ℝ) H.horizon from by
+        rintro ⟨h, _⟩
+        linarith)]
+      exact Fin.zero_le _
+  obtain ⟨ρ, hρ, c, hc⟩ :=
+    DifferentialGeometry.Topology.exists_left_neighborhood_const_of_monotone_finite_range
+      hτ hmono hfin
+  refine ⟨ρ, hρ, c, ?_⟩
+  intro t h0' h1' hlt hτt
+  have hft : f t = H.activeStage ⟨t, h0', h1'⟩ := by
+    simp only [f, dite_eq_left (show t ∈ Icc (0 : ℝ) H.horizon from ⟨h0', h1'⟩)]
+  rw [← hft, hc t hlt hτt]
 
 section Tight
 

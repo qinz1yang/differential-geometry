@@ -2,6 +2,8 @@ import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+import DifferentialGeometry.Geometry.Metric.RadialField
+import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
 noncomputable section
 
@@ -192,3 +194,37 @@ theorem euclideanPolarMap_bijOn :
   exact norm_pos_iff.mpr hx
 
 end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Metric
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
+
+theorem metric_polar_pullback
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (psi : ℝ → ℝ)
+    (hg : ∀ x : E, x ≠ 0 → ∀ v w : E,
+      g.inner x v w = Riemannian.radialBilinearField psi x v w)
+    (q : Metric.sphere (0 : E) 1 × ℝ) (hq : 0 < q.2)
+    (v w : TangentSpace ((𝓡 n).prod 𝓘(ℝ, ℝ)) q) :
+    g.inner (Riemannian.euclideanPolarMap q)
+      (mfderiv ((𝓡 n).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E)
+        (Riemannian.euclideanPolarMap (E := E)) q v)
+      (mfderiv ((𝓡 n).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E)
+        (Riemannian.euclideanPolarMap (E := E)) q w) =
+      psi q.2 ^ 2 * (roundMetric (E := E) (n := n)).inner q.1 v.1 w.1 + v.2 * w.2 := by
+  rw [Riemannian.euclideanPolarMap_mfderiv, Riemannian.euclideanPolarMap_mfderiv]
+  change g.inner (q.2 • (q.1 : E))
+    (v.2 • (q.1 : E) + q.2 • dIncl (n := n) q.1 v.1)
+    (w.2 • (q.1 : E) + q.2 • dIncl (n := n) q.1 w.1) = _
+  have hq1 : (q.1 : E) ≠ 0 := by
+    intro h
+    have hnorm : ‖(q.1 : E)‖ = 1 := norm_eq_of_mem_sphere q.1
+    rw [h, norm_zero] at hnorm
+    norm_num at hnorm
+  rw [hg (q.2 • (q.1 : E)) (smul_ne_zero hq.ne' hq1),
+    Riemannian.radialBilinearField_polar psi (norm_eq_of_mem_sphere q.1)
+      (dIncl_orth q.1 v.1) (dIncl_orth q.1 w.1) hq]
+  rw [roundMetric_inner (E := E) (n := n) q.1 v.1 w.1]
+  ring
+
+end DifferentialGeometry.Geometry.Metric

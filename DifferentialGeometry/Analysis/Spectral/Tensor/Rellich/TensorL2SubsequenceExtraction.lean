@@ -3,6 +3,8 @@ import Mathlib.Topology.MetricSpace.Cauchy
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
 import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Diagonal
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import DifferentialGeometry.Topology.MetricSpace.Cauchy
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -200,156 +202,146 @@ private lemma cauchySeq_tensorL2_of_componentBounded
   obtain ⟨φ, hφ_mono, h_per_triple⟩ :=
     tensorChartComponent_rellich_extraction (I := I) (M := M) g r s
       (S := S) (R := R) hu_bdd
-  refine ⟨φ, hφ_mono, ?_⟩
   obtain ⟨C, hC_nn, h_const_bound⟩ :=
     tensorL2_diff_sq_le_const_mul_sum_componentDiff_sq
       (I := I) (M := M) g r s
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  set Sf : Finset M := chartAtlasPOUFinset (I := I) (M := M)
-  set K : ℕ := Sf.card *
-      ((Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))).card) *
-      ((Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))).card)
-  set δ : ℝ := (ε / 2) / Real.sqrt ((C + 1) * (K + 1 : ℝ))
-  have hCK_pos : 0 < (C + 1) * (K + 1 : ℝ) :=
-    mul_pos (by linarith) (by positivity)
-  have h_sqrt_pos : 0 < Real.sqrt ((C + 1) * (K + 1 : ℝ)) :=
-    Real.sqrt_pos.mpr hCK_pos
-  have hε_half_pos : 0 < ε / 2 := by positivity
-  have hδ_pos : 0 < δ := div_pos hε_half_pos h_sqrt_pos
-  have hδ_ennreal_pos : (0 : ℝ≥0∞) < ENNReal.ofReal δ := by
-    rw [ENNReal.ofReal_pos]; exact hδ_pos
-  have h_per_N : ∀ α ∈ Sf,
-      ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
+  refine ⟨φ, hφ_mono, ?_⟩
+  let Sf : Finset M := chartAtlasPOUFinset (I := I) (M := M)
+  let MIdxR : Type := Fin r → Fin (Module.finrank ℝ E)
+  let MIdxS : Type := Fin s → Fin (Module.finrank ℝ E)
+  let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
+  let ι := {α : M // α ∈ Sf} × MIdxR × MIdxS
+  let _ : Fintype ι := inferInstance
+  let _ : IsFiniteMeasureOnCompacts μ :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
+  let _ : IsFiniteMeasure μ :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  let componentLp (α : M) (Idx : MIdxR) (Jdx : MIdxS)
+      (T : SmoothCcTensor g r s) : MeasureTheory.Lp ℝ 2 μ :=
+    MeasureTheory.MemLp.toLp
+      (tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)
+      ((tensorChartComponentPou_contMDiff (I := I) (M := M)
+          g r s T α Idx Jdx).continuous.memLp_of_hasCompactSupport (μ := μ)
+        (tensorChartComponentPou_hasCompactSupport (I := I) (M := M)
+          g r s T α Idx Jdx))
+  let f : (i : ι) → SmoothCcTensor g r s → MeasureTheory.Lp ℝ 2 μ :=
+    fun i T => componentLp i.1 i.2.1 i.2.2 T
+  let F : ℕ → SmoothCcTensor g r s := fun j => (S (φ j)).toCcTensor
+  have hnorm_i (i : ι) (x y : SmoothCcTensor g r s) :
+      ‖f i x - f i y‖ =
+        (eLpNorm
+          (fun b => tensorChartComponentPou (I := I) (M := M)
+              g r s x i.1 i.2.1 i.2.2 b -
+            tensorChartComponentPou (I := I) (M := M)
+              g r s y i.1 i.2.1 i.2.2 b)
+          2 μ).toReal := by
+    have hed : edist (f i x) (f i y) =
+        eLpNorm
+          (fun b => tensorChartComponentPou (I := I) (M := M)
+              g r s x i.1 i.2.1 i.2.2 b -
+            tensorChartComponentPou (I := I) (M := M)
+              g r s y i.1 i.2.1 i.2.2 b)
+          2 μ := by
+      dsimp [f, componentLp]
+      rw [Lp.edist_toLp_toLp]
+      congr 1
+    calc
+      ‖f i x - f i y‖ = dist (f i x) (f i y) := by rw [dist_eq_norm]
+      _ = (edist (f i x) (f i y)).toReal := Lp.dist_edist _ _
+      _ = _ := by rw [hed]
+  have hsum_eq (x y : SmoothCcTensor g r s) :
+      (∑ i : ι, ‖f i x - f i y‖ ^ 2) =
+        ∑ α ∈ Sf, ∑ Idx : MIdxR, ∑ Jdx : MIdxS,
+          ((eLpNorm
+            (fun b => tensorChartComponentPou (I := I) (M := M)
+                g r s x α Idx Jdx b -
+              tensorChartComponentPou (I := I) (M := M)
+                g r s y α Idx Jdx b)
+            2 μ).toReal) ^ 2 := by
+    calc
+      (∑ i : ι, ‖f i x - f i y‖ ^ 2) =
+          ∑ i : ι,
+            ((eLpNorm
+              (fun b => tensorChartComponentPou (I := I) (M := M)
+                  g r s x i.1 i.2.1 i.2.2 b -
+                tensorChartComponentPou (I := I) (M := M)
+                  g r s y i.1 i.2.1 i.2.2 b)
+              2 μ).toReal) ^ 2 := by
+        exact Finset.sum_congr rfl fun i _ => by rw [hnorm_i i x y]
+      _ = ∑ α ∈ Sf, ∑ Idx : MIdxR, ∑ Jdx : MIdxS,
+            ((eLpNorm
+              (fun b => tensorChartComponentPou (I := I) (M := M)
+                  g r s x α Idx Jdx b -
+                tensorChartComponentPou (I := I) (M := M)
+                  g r s y α Idx Jdx b)
+              2 μ).toReal) ^ 2 := by
+        dsimp [ι]
+        simp_rw [Fintype.sum_prod_type]
+        rw [Finset.univ_eq_attach]
+        exact Finset.sum_attach Sf (fun α : M =>
+          ∑ Idx : MIdxR, ∑ Jdx : MIdxS,
+            ((eLpNorm
+              (fun b => tensorChartComponentPou (I := I) (M := M)
+                  g r s x α Idx Jdx b -
+                tensorChartComponentPou (I := I) (M := M)
+                  g r s y α Idx Jdx b)
+              2 μ).toReal) ^ 2)
+  have hmain : ∀ x y : SmoothCcTensor g r s,
+      ‖x - y‖ ^ 2 ≤ C * ∑ i : ι, ‖f i x - f i y‖ ^ 2 := by
+    intro x y
+    rw [hsum_eq x y]
+    simpa [μ, tensorChartComponentScalar_def] using h_const_bound x y
+  have hper (δ : ℝ) (hδ : 0 < δ) :
+      ∀ α ∈ Sf, ∀ (Idx : MIdxR) (Jdx : MIdxS),
         ∃ N : ℕ, ∀ i ≥ N, ∀ j ≥ N,
           eLpNorm
               (fun b => tensorChartComponentScalar (I := I) (M := M)
                   g r s (S (φ i)).toCcTensor α Idx Jdx b -
                 tensorChartComponentScalar (I := I) (M := M)
                   g r s (S (φ j)).toCcTensor α Idx Jdx b)
-              2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-            ENNReal.ofReal δ := by
+              2 μ ≤ ENNReal.ofReal δ := by
     intro α hα Idx Jdx
-    obtain ⟨u_lim, _, h_tendsto⟩ :=
-      h_per_triple α hα Idx Jdx
+    obtain ⟨u_lim, _, h_tendsto⟩ := h_per_triple α hα Idx Jdx
+    have hδenn : (0 : ℝ≥0∞) < ENNReal.ofReal δ := by
+      rw [ENNReal.ofReal_pos]
+      exact hδ
     exact eLpNorm_diff_tendsto_zero_of_tendsto_zero
       (I := I) (M := M) g r s (S := S) α Idx Jdx (φ := φ)
-      (u_lim := u_lim) h_tendsto
-      (ENNReal.ofReal δ) hδ_ennreal_pos
-  let triples : Finset (M × (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E))) :=
-    Sf ×ˢ ((Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
-      (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
-  choose N hN using fun (t : M × (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E))) (ht : t ∈ triples) =>
-    h_per_N t.1
-      (by
-        simp only [triples, Finset.mem_product] at ht
-        exact ht.1) t.2.1 t.2.2
-  let Nmax : ℕ := triples.attach.sup (fun ⟨t, ht⟩ => N t ht)
-  refine ⟨Nmax, ?_⟩
-  intro i hi j hj
-  rw [dist_eq_norm,
-    show ((S (φ i)).toCcTensor : TensorL2 r s g) -
-            ((S (φ j)).toCcTensor : TensorL2 r s g) =
-          (((S (φ i)).toCcTensor - (S (φ j)).toCcTensor :
-              SmoothCcTensor g r s) : TensorL2 r s g) from
-      (UniformSpace.Completion.coe_sub _ _).symm,
-    UniformSpace.Completion.norm_coe]
-  have h_norm_sq_le :=
-    h_const_bound (S (φ i)).toCcTensor (S (φ j)).toCcTensor
-  have h_K_delta_sq_eq :
-      ∑ _α ∈ Sf, ∑ _Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ _Jdx : Fin s → Fin (Module.finrank ℝ E), δ ^ 2 =
-        (K : ℝ) * δ ^ 2 := by
-    simp only [Finset.sum_const, nsmul_eq_mul]
-    change (Sf.card : ℝ) *
-        (((Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))).card : ℝ) *
-          (((Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))).card : ℝ) *
-            δ ^ 2)) =
-        ((Sf.card *
-            (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))).card *
-            (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))).card : ℕ) : ℝ) *
-          δ ^ 2
-    push_cast
-    ring
-  have h_sum_le :
-      ∑ α ∈ Sf, ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          ((eLpNorm
-              (fun b => tensorChartComponentScalar (I := I) (M := M)
-                  g r s (S (φ i)).toCcTensor α Idx Jdx b -
-                tensorChartComponentScalar (I := I) (M := M)
-                  g r s (S (φ j)).toCcTensor α Idx Jdx b) 2
-              (riemannianVolumeMeasure (I := I) (M := M) g)).toReal) ^ 2 ≤
-        (K : ℝ) * δ ^ 2 := by
-    rw [← h_K_delta_sq_eq]
-    refine Finset.sum_le_sum fun α hα => ?_
-    refine Finset.sum_le_sum fun Idx _ => ?_
-    refine Finset.sum_le_sum fun Jdx _ => ?_
-    have ht_mem : (α, Idx, Jdx) ∈ triples :=
-      Finset.mem_product.mpr ⟨hα,
-        Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩⟩
-    have h_N_le_Nmax : N (α, Idx, Jdx) ht_mem ≤ Nmax := by
-      have := Finset.le_sup (s := triples.attach)
-        (f := fun x : { x // x ∈ triples } => N x.1 x.2)
-        (b := ⟨(α, Idx, Jdx), ht_mem⟩) (Finset.mem_attach _ _)
-      simpa [Nmax] using this
-    have h_eLp_le := hN (α, Idx, Jdx) ht_mem i
-      (h_N_le_Nmax.trans hi) j (h_N_le_Nmax.trans hj)
-    have h_toReal_le : (eLpNorm
-        (fun b => tensorChartComponentScalar (I := I) (M := M)
-            g r s (S (φ i)).toCcTensor α Idx Jdx b -
-          tensorChartComponentScalar (I := I) (M := M)
-            g r s (S (φ j)).toCcTensor α Idx Jdx b) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g)).toReal ≤ δ := by
-      have := ENNReal.toReal_mono ENNReal.ofReal_ne_top h_eLp_le
-      rw [ENNReal.toReal_ofReal hδ_pos.le] at this
-      exact this
-    have h_toReal_nn : 0 ≤ (eLpNorm
-        (fun b => tensorChartComponentScalar (I := I) (M := M)
-            g r s (S (φ i)).toCcTensor α Idx Jdx b -
-          tensorChartComponentScalar (I := I) (M := M)
-            g r s (S (φ j)).toCcTensor α Idx Jdx b) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g)).toReal :=
-      ENNReal.toReal_nonneg
-    nlinarith [h_toReal_le, h_toReal_nn, hδ_pos.le, sq_nonneg δ]
-  have h_norm_sq_le' :
-      ‖((S (φ i)).toCcTensor - (S (φ j)).toCcTensor :
-          SmoothCcTensor g r s)‖ ^ 2 ≤ C * ((K : ℝ) * δ ^ 2) := by
-    refine h_norm_sq_le.trans ?_
-    exact mul_le_mul_of_nonneg_left h_sum_le hC_nn
-  have h_norm_lt : ‖((S (φ i)).toCcTensor - (S (φ j)).toCcTensor :
-      SmoothCcTensor g r s)‖ < ε := by
-    have h_norm_nn : 0 ≤ ‖((S (φ i)).toCcTensor - (S (φ j)).toCcTensor :
-        SmoothCcTensor g r s)‖ := norm_nonneg _
-    have h_eps_sq_pos : 0 < ε ^ 2 := sq_pos_of_pos hε
-    have h_target_sq : C * ((K : ℝ) * δ ^ 2) ≤ (ε / 2) ^ 2 := by
-      have hδ_sq : δ ^ 2 = (ε / 2) ^ 2 / ((C + 1) * (K + 1 : ℝ)) := by
-        change ((ε / 2) / Real.sqrt ((C + 1) * (K + 1 : ℝ))) ^ 2 =
-          (ε / 2) ^ 2 / ((C + 1) * (K + 1 : ℝ))
-        rw [div_pow, Real.sq_sqrt hCK_pos.le]
-      rw [hδ_sq]
-      have hK_nn : (0 : ℝ) ≤ (K : ℝ) := Nat.cast_nonneg K
-      have h_C_K_le : C * (K : ℝ) ≤ (C + 1) * (K + 1 : ℝ) := by
-        nlinarith [hC_nn, hK_nn]
-      have h_C_step : C * ((K : ℝ) * ((ε / 2) ^ 2 / ((C + 1) * (K + 1 : ℝ)))) =
-          (C * (K : ℝ) / ((C + 1) * (K + 1 : ℝ))) * (ε / 2) ^ 2 := by ring
-      rw [h_C_step]
-      have h_ratio_le : C * (K : ℝ) / ((C + 1) * (K + 1 : ℝ)) ≤ 1 :=
-        (div_le_one hCK_pos).mpr h_C_K_le
-      have hε_half_sq_nn : 0 ≤ (ε / 2) ^ 2 := sq_nonneg _
-      nlinarith [h_ratio_le, hε_half_sq_nn,
-        mul_le_mul_of_nonneg_right h_ratio_le hε_half_sq_nn]
-    have h_sq_le : ‖((S (φ i)).toCcTensor - (S (φ j)).toCcTensor :
-        SmoothCcTensor g r s)‖ ^ 2 ≤ (ε / 2) ^ 2 :=
-      h_norm_sq_le'.trans h_target_sq
-    have h_norm_le : ‖((S (φ i)).toCcTensor - (S (φ j)).toCcTensor :
-        SmoothCcTensor g r s)‖ ≤ ε / 2 :=
-      abs_le_of_sq_le_sq' h_sq_le hε_half_pos.le |>.2
-    linarith [h_norm_le, hε.le]
-  exact h_norm_lt
+      (u_lim := u_lim) h_tendsto (ENNReal.ofReal δ) hδenn
+  have hf : ∀ i : ι, CauchySeq (fun n => f i (F n)) := by
+    intro i
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    have hεhalf : 0 < ε / 2 := by positivity
+    obtain ⟨N, hN⟩ := hper (ε / 2) hεhalf i.1 i.1.property i.2.1 i.2.2
+    refine ⟨N, fun m hm n hn => ?_⟩
+    have hed : edist (f i (F m)) (f i (F n)) ≤ ENNReal.ofReal (ε / 2) := by
+      dsimp [f, F, componentLp]
+      rw [Lp.edist_toLp_toLp]
+      have hsub : tensorChartComponentPou (I := I) (M := M)
+            g r s (S (φ m)).toCcTensor i.1 i.2.1 i.2.2 -
+          tensorChartComponentPou (I := I) (M := M)
+            g r s (S (φ n)).toCcTensor i.1 i.2.1 i.2.2 =
+          fun b => tensorChartComponentPou (I := I) (M := M)
+              g r s (S (φ m)).toCcTensor i.1 i.2.1 i.2.2 b -
+            tensorChartComponentPou (I := I) (M := M)
+              g r s (S (φ n)).toCcTensor i.1 i.2.1 i.2.2 b := by
+        funext b
+        rfl
+      rw [hsub]
+      simpa [tensorChartComponentScalar_def] using hN m hm n hn
+    rw [Lp.dist_edist]
+    have hreal : (edist (f i (F m)) (f i (F n))).toReal ≤
+        (ENNReal.ofReal (ε / 2)).toReal := by
+      exact ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
+    rw [ENNReal.toReal_ofReal hεhalf.le] at hreal
+    linarith
+  have hcauchy_smooth : CauchySeq F :=
+    cauchySeq_of_norm_sub_sq_le_sum (X := SmoothCcTensor g r s) (Y := fun _ => MeasureTheory.Lp ℝ 2 μ)
+      (F := F) (f := f) hC_nn hmain hf
+  have hcauchy : CauchySeq (fun j => (F j : TensorL2 r s g)) :=
+    hcauchy_smooth.map (UniformSpace.Completion.uniformContinuous_coe (SmoothCcTensor g r s))
+  simpa [F] using hcauchy
 
 theorem tensorH1Compl_to_tensorL2_relatively_compact
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

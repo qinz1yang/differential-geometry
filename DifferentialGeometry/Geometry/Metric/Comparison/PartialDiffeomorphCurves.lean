@@ -2,6 +2,7 @@ import Mathlib.Topology.Compactness.LocallyCompact
 import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
 set_option autoImplicit false
 
@@ -279,5 +280,67 @@ theorem tendsto_dist_symm_curve_of_compact_metric_bounds
     exact hn.dist_le_mul s hs t ht
 
 end DistanceConvergence
+
+
+noncomputable section CurveSpeed
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem riemannianEDistOf_symm_le_of_curve_speed
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (Φ : PartialDiffeomorph I J M N ∞) {γ : ℝ → N} {a b C : ℝ}
+    (hab : a ≤ b) (hC : 0 ≤ C)
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) J 1 γ (Icc a b))
+    (hstay : ∀ t ∈ Icc a b, γ t ∈ Φ.target)
+    (hspeed : ∀ t ∈ Ioo a b, h.inner (γ t)
+      (mfderiv 𝓘(ℝ, ℝ) J γ t 1) (mfderiv 𝓘(ℝ, ℝ) J γ t 1) ≤ 1)
+    (hlower : ∀ z ∈ Φ.source, ∀ v : TangentSpace I z,
+      g.inner z v v ≤ C ^ 2 * h.inner (Φ z)
+        (mfderiv I J (Φ : M → N) z v) (mfderiv I J (Φ : M → N) z v)) :
+    riemannianEDistOf g (Φ.symm (γ a)) (Φ.symm (γ b)) ≤
+      ENNReal.ofReal C * ENNReal.ofReal (b - a) := by
+  have hsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 ((Φ.symm : N → M) ∘ γ) (Icc a b) :=
+    (Φ.symm.contMDiffOn_toFun.of_le (by simp)).comp hγ hstay
+  apply Geometry.riemannianEDistOf_le_of_curve_speed_bound g hab hsmooth
+  intro t ht
+  have hzT := hstay t ⟨ht.1.le, ht.2.le⟩
+  have hgd := (hγ.contMDiffAt (Icc_mem_nhds ht.1 ht.2)).mdifferentiableAt (by decide)
+  have heq : (Φ : M → N) ∘ (Φ.symm : N → M) =ᶠ[𝓝 (γ t)] id := by
+    filter_upwards [Φ.open_target.mem_nhds hzT] with q hq
+    exact Φ.right_inv hq
+  have hchain (w : TangentSpace J (γ t)) :
+      mfderiv I J (Φ : M → N) (Φ.symm (γ t))
+        (mfderiv J I (Φ.symm : N → M) (γ t) w) = w := by
+    have hh := (mfderiv_comp (γ t)
+      (Φ.mdifferentiableAt (by simp) (Φ.map_target' hzT))
+      (Φ.symm.mdifferentiableAt (by simp) hzT)).symm.trans heq.mfderiv_eq
+    have hw := DFunLike.congr_fun hh w
+    simp only [mfderiv_id] at hw
+    exact hw
+  let w := mfderiv 𝓘(ℝ, ℝ) J γ t (1 : ℝ)
+  have hb := hlower (Φ.symm (γ t)) (Φ.map_target' hzT)
+    (mfderiv J I (Φ.symm : N → M) (γ t) w)
+  rw [hchain w] at hb
+  have heval : h.inner (Φ (Φ.symm (γ t))) w w = h.inner (γ t) w w :=
+    congrArg (fun q : N => h.inner q (show F from w) (show F from w)) (Φ.right_inv hzT)
+  rw [heval] at hb
+  have hbound : g.inner (Φ.symm (γ t))
+      (mfderiv J I (Φ.symm : N → M) (γ t) w)
+      (mfderiv J I (Φ.symm : N → M) (γ t) w) ≤ C ^ 2 :=
+    hb.trans (by
+      have hh := mul_le_mul_of_nonneg_left (hspeed t ht) (sq_nonneg C)
+      rw [mul_one] at hh
+      exact hh)
+  rw [mfderiv_comp_apply t (Φ.symm.mdifferentiableAt (by simp) hzT) hgd]
+  exact (Real.sqrt_le_sqrt hbound).trans_eq (Real.sqrt_sq hC)
+
+end CurveSpeed
 
 end DifferentialGeometry.PartialDiffeomorph

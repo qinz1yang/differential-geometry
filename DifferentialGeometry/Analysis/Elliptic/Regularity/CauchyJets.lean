@@ -1,0 +1,194 @@
+import Mathlib.Analysis.InnerProductSpace.Laplacian
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter InnerProductSpace
+open scoped Topology ContDiff
+
+namespace DifferentialGeometry.Analysis
+
+def ellipticOperator {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (e : OrthonormalBasis (Fin 2) ℝ E)
+    (A : E → Matrix (Fin 2) (Fin 2) ℝ) (beta : E → Fin 2 → ℝ) (c w : E → ℝ)
+    (x : E) : ℝ :=
+  (∑ i : Fin 2, ∑ j : Fin 2, A x i j *
+    fderiv ℝ (fderiv ℝ w) x (e i) (e j)) +
+  (∑ i : Fin 2, beta x i * fderiv ℝ w x (e i)) +
+  c x * w x
+
+private theorem continuousOn_ellipticOperator
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {U : Set E} (hU : IsOpen U) (e : OrthonormalBasis (Fin 2) ℝ E)
+    {A : E → Matrix (Fin 2) (Fin 2) ℝ} {beta : E → Fin 2 → ℝ} {c w : E → ℝ}
+    (hA : ∀ i j, ContDiffOn ℝ ∞ (fun x => A x i j) U)
+    (hbeta : ∀ i, ContDiffOn ℝ ∞ (fun x => beta x i) U)
+    (hc : ContDiffOn ℝ ∞ c U) (hw : ContDiffOn ℝ ∞ w U) :
+    ContinuousOn (ellipticOperator e A beta c w) U := by
+  have hd := hw.fderiv_of_isOpen (m := ∞) hU (by simp)
+  have hdd := hd.fderiv_of_isOpen (m := ∞) hU (by simp)
+  have hprincipal : ContDiffOn ℝ ∞ (fun x =>
+      ∑ i : Fin 2, ∑ j : Fin 2, A x i j *
+        fderiv ℝ (fderiv ℝ w) x (e i) (e j)) U := by
+    apply ContDiffOn.sum
+    intro i _
+    apply ContDiffOn.sum
+    intro j _
+    exact (hA i j).mul ((hdd.clm_apply contDiffOn_const).clm_apply contDiffOn_const)
+  have hdrift : ContDiffOn ℝ ∞ (fun x => ∑ i : Fin 2,
+      beta x i * fderiv ℝ w x (e i)) U := by
+    apply ContDiffOn.sum
+    intro i _
+    exact (hbeta i).mul (hd.clm_apply contDiffOn_const)
+  exact ((hprincipal.add hdrift).add (hc.mul hw)).continuousOn
+
+private theorem fderiv_fderiv_curve_tangent_eq_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {w : E → ℝ} {z τ : E} {γ : ℝ → E}
+    (hw : ContDiffAt ℝ 2 w z) (hγ : HasDerivAt γ τ 0) (hγ0 : γ 0 = z)
+    (hzero : (fun t => fderiv ℝ w (γ t)) =ᶠ[𝓝 0] (fun _ => 0)) :
+    fderiv ℝ (fderiv ℝ w) z τ = 0 := by
+  have hd := (hw.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hdγ : HasFDerivAt (fderiv ℝ w) (fderiv ℝ (fderiv ℝ w) z) (γ 0) := by
+    simpa only [hγ0] using hd.hasFDerivAt
+  have hcomp := hdγ.comp_hasDerivAt 0 hγ
+  have hconst : HasDerivAt (fun t => fderiv ℝ w (γ t)) 0 0 :=
+    (hasDerivAt_const (0 : ℝ) (0 : E →L[ℝ] ℝ)).congr_of_eventuallyEq hzero
+  exact hcomp.unique hconst
+
+private theorem symmetric_form_eq_zero_of_posDef_contraction
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (e : OrthonormalBasis (Fin 2) ℝ E)
+    {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A.PosDef)
+    (H : E →L[ℝ] E →L[ℝ] ℝ) (hH : ∀ u v, H u v = H v u)
+    {τ : E} (hτ : τ ≠ 0) (hker : H τ = 0)
+    (htrace : (∑ i : Fin 2, ∑ j : Fin 2,
+      A i j * H (e i) (e j)) = 0) : H = 0 := by
+  let τ₀ : ℝ := e.repr τ 0
+  let τ₁ : ℝ := e.repr τ 1
+  have hAsym : A 1 0 = A 0 1 := by
+    simpa only [star_trivial] using hA.isHermitian.apply 0 1
+  have h10 : H (e 1) (e 0) = H (e 0) (e 1) := hH _ _
+  have hτexp : τ = τ₀ • e 0 + τ₁ • e 1 := by
+    have h := e.sum_repr τ
+    rw [Fin.sum_univ_two] at h
+    simpa only [τ₀, τ₁] using h.symm
+  have hk1 := congrArg (fun L : E →L[ℝ] ℝ => L (e 0)) hker
+  have hk2 := congrArg (fun L : E →L[ℝ] ℝ => L (e 1)) hker
+  rw [hτexp, map_add, map_smul, map_smul] at hk1 hk2
+  simp only [add_apply, smul_apply, smul_eq_mul,
+    zero_apply, h10] at hk1 hk2
+  have hp : A 0 0 * H (e 0) (e 0) + 2 * A 0 1 * H (e 0) (e 1) +
+      A 1 1 * H (e 1) (e 1) = 0 := by
+    simp only [Fin.sum_univ_two, hAsym, h10] at htrace
+    nlinarith only [htrace]
+  have h00 : H (e 0) (e 0) = 0 := by
+    by_cases hy : τ₁ = 0
+    · have hx : τ₀ ≠ 0 := by
+        intro hx
+        apply hτ
+        rw [hτexp, hx, hy]
+        simp
+      simp only [hy, zero_mul, add_zero] at hk1
+      exact (mul_eq_zero.mp hk1).resolve_left hx
+    · have hn : (![τ₁, -τ₀] : Fin 2 → ℝ) ≠ 0 := by
+        intro hn
+        have hh := congrFun hn 0
+        exact hy (by simpa using hh)
+      have hquad := hA.dotProduct_mulVec_pos hn
+      simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_two, Pi.star_apply,
+        star_trivial, Matrix.cons_val_zero, Matrix.cons_val_one, hAsym] at hquad
+      have hq : 0 < A 0 0 * τ₁ ^ 2 - 2 * A 0 1 * τ₀ * τ₁ +
+          A 1 1 * τ₀ ^ 2 := by nlinarith only [hquad]
+      have hmul : (A 0 0 * τ₁ ^ 2 - 2 * A 0 1 * τ₀ * τ₁ +
+          A 1 1 * τ₀ ^ 2) * H (e 0) (e 0) = 0 := by
+        linear_combination τ₁ ^ 2 * hp - (2 * A 0 1 * τ₁) * hk1 +
+          (A 1 1 * τ₀) * hk1 - (A 1 1 * τ₁) * hk2
+      exact (mul_eq_zero.mp hmul).resolve_left hq.ne'
+  have h01 : H (e 0) (e 1) = 0 := by
+    by_cases hy : τ₁ = 0
+    · have hx : τ₀ ≠ 0 := by
+        intro hx
+        apply hτ
+        rw [hτexp, hx, hy]
+        simp
+      simp only [hy, zero_mul, add_zero] at hk2
+      exact (mul_eq_zero.mp hk2).resolve_left hx
+    · simp only [h00, mul_zero, zero_add] at hk1
+      exact (mul_eq_zero.mp hk1).resolve_left hy
+  have h11 : H (e 1) (e 1) = 0 := by
+    simp only [h00, h01, mul_zero, zero_add] at hp
+    exact (mul_eq_zero.mp hp).resolve_left hA.diag_pos.ne'
+  have h0 : H (e 0) = 0 := by
+    apply ContinuousLinearMap.ext
+    intro u
+    have hu : u = e.repr u 0 • e 0 + e.repr u 1 • e 1 := by
+      have h := e.sum_repr u
+      rw [Fin.sum_univ_two] at h
+      simpa only using h.symm
+    rw [hu, map_add, map_smul, map_smul, h00, h01]
+    simp
+  have h1 : H (e 1) = 0 := by
+    apply ContinuousLinearMap.ext
+    intro u
+    have hu : u = e.repr u 0 • e 0 + e.repr u 1 • e 1 := by
+      have h := e.sum_repr u
+      rw [Fin.sum_univ_two] at h
+      simpa only using h.symm
+    rw [hu, map_add, map_smul, map_smul, h10, h01, h11]
+    simp
+  apply ContinuousLinearMap.ext
+  intro u
+  have hu : u = e.repr u 0 • e 0 + e.repr u 1 • e 1 := by
+    have h := e.sum_repr u
+    rw [Fin.sum_univ_two] at h
+    simpa only using h.symm
+  rw [hu, map_add, map_smul, map_smul, h0, h1]
+  simp
+
+theorem fderiv_fderiv_eq_zero_on_regular_frontier_of_elliptic
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 2)]
+    (e : OrthonormalBasis (Fin 2) ℝ E)
+    {U s : Set E} (hU : IsOpen U) (hsU : s ⊆ U)
+    {A : E → Matrix (Fin 2) (Fin 2) ℝ} {beta : E → Fin 2 → ℝ} {c w : E → ℝ}
+    (hA : ∀ i j, ContDiffOn ℝ ∞ (fun x => A x i j) U)
+    (hbeta : ∀ i, ContDiffOn ℝ ∞ (fun x => beta x i) U)
+    (hc : ContDiffOn ℝ ∞ c U) (hw : ContDiffOn ℝ ∞ w U)
+    (hpos : ∀ x ∈ U, (A x).PosDef)
+    (hpde : ∀ x ∈ s, ellipticOperator e A beta c w x = 0)
+    (hzero : ∀ x ∈ U ∩ frontier s, w x = 0 ∧ fderiv ℝ w x = 0)
+    (hcurve : ∀ x ∈ U ∩ frontier s, ∃ (γ : ℝ → E) (τ : E),
+      γ 0 = x ∧ HasDerivAt γ τ 0 ∧ τ ≠ 0 ∧
+        ∀ᶠ t in 𝓝 0, γ t ∈ U ∩ frontier s) :
+    ∀ x ∈ U ∩ frontier s, fderiv ℝ (fderiv ℝ w) x = 0 := by
+  have hOp := continuousOn_ellipticOperator hU e hA hbeta hc hw
+  have hEq : EqOn (ellipticOperator e A beta c w) (fun _ => 0) s := hpde
+  have hEqClosed : EqOn (ellipticOperator e A beta c w) (fun _ => 0)
+      (U ∩ closure s) :=
+    hEq.of_subset_closure (hOp.mono inter_subset_left) continuousOn_const
+      (fun z hz => ⟨hsU hz, subset_closure hz⟩) inter_subset_right
+  intro z hz
+  obtain ⟨γ, τ, hγ0, hγ, hτ, hnear⟩ := hcurve z hz
+  obtain ⟨hw0, hd0⟩ := hzero z hz
+  have hw2 : ContDiffAt ℝ 2 w z :=
+    (hw.contDiffAt (hU.mem_nhds hz.1)).of_le (by simp)
+  have hnearZero : (fun t => fderiv ℝ w (γ t)) =ᶠ[𝓝 0] (fun _ => 0) := by
+    filter_upwards [hnear] with t ht
+    exact (hzero _ ht).2
+  have hker := fderiv_fderiv_curve_tangent_eq_zero hw2 hγ hγ0 hnearZero
+  have hOp0 := hEqClosed ⟨hz.1, frontier_subset_closure hz.2⟩
+  have hprincipal : (∑ i : Fin 2, ∑ j : Fin 2, A z i j *
+      fderiv ℝ (fderiv ℝ w) z (e i) (e j)) = 0 := by
+    simpa only [ellipticOperator, hd0, hw0, zero_apply, mul_zero,
+      Finset.sum_const_zero, add_zero] using hOp0
+  exact symmetric_form_eq_zero_of_posDef_contraction e (hpos z hz.1)
+    (fderiv ℝ (fderiv ℝ w) z) (hw2.isSymmSndFDerivAt (by norm_num))
+    hτ hker hprincipal
+
+end DifferentialGeometry.Analysis

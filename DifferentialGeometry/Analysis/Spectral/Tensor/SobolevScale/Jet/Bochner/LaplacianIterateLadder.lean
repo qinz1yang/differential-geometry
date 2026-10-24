@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianNorm
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -45,30 +46,135 @@ private lemma tensorL2Inner_self_eq_norm_toL2_sq (g₀ : SmoothRiemannianMetric 
     exact SmoothCcTensor.inner_def X X
   rw [← h1, real_inner_self_eq_norm_sq]
 
+
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+private lemma oneMinusConnLapSmoothIter_comp
+    (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
+    oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p
+        (oneMinusConnLapSmooth (I := I) g₀ 0 2 w) =
+      oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p + 1) w := by
+  induction p with
+  | zero => rfl
+  | succ p ih =>
+      have h1 : oneMinusConnLapSmoothIter (I := I) g₀ 0 2 (p + 1)
+            (oneMinusConnLapSmooth (I := I) g₀ 0 2 w) =
+          oneMinusConnLapSmooth (I := I) g₀ 0 2
+            (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p
+              (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)) := by
+        rw [oneMinusConnLapSmoothIter_succ]
+      rw [h1, ih]
+      rfl
+
+private lemma norm_ccTensorToHs_zero_eq_toL2
+    (g₀ : SmoothRiemannianMetric I M) (w : SmoothCcTensor g₀ 0 2) :
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ =
+      ‖SmoothCcTensor.toL2 w‖ := by
+  have hsq : ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ ^ 2 =
+      ‖SmoothCcTensor.toL2 w‖ ^ 2 := by
+    rw [TensorHs.norm_sq_eq_tsum,
+      ← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M)
+        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
+        (SmoothCcTensor.toL2 w)]
+    refine tsum_congr (fun i => ?_)
+    rw [ccTensorToHs_coeff]
+    unfold tensorSobolevWeight
+    rw [Real.rpow_zero, one_mul]
+  have h1 : 0 ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ := norm_nonneg _
+  have h2 : 0 ≤ ‖SmoothCcTensor.toL2 w‖ := norm_nonneg _
+  nlinarith [hsq, h1, h2,
+    sq_nonneg (‖ccTensorToHs (I := I) (M := M) g₀ 2 0 w‖ -
+      ‖SmoothCcTensor.toL2 w‖)]
+
+private lemma norm_ccTensorToHs_even_iter
+    (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p) w‖ =
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 0
+        (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ := by
+  induction p generalizing w with
+  | zero =>
+      have h : (2 : ℝ) * ((0 : ℕ) : ℝ) = 0 := by norm_num
+      rw [h]
+      rfl
+  | succ p ih =>
+      have harg : (2 : ℝ) * ((p + 1 : ℕ) : ℝ) = (2 : ℝ) * p + 2 := by
+        push_cast
+        ring
+      rw [harg,
+        ccTensorToHs_add_two_norm_eq_oneMinusConnLap (I := I) (M := M) g₀ 2
+          ((2 : ℝ) * p) w,
+        ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 w),
+        oneMinusConnLapSmoothIter_comp]
+
+private lemma norm_ccTensorToHs_odd_iter
+    (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((2 : ℝ) * p + 1) w‖ =
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 1
+        (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ := by
+  induction p generalizing w with
+  | zero =>
+      have h : (2 : ℝ) * ((0 : ℕ) : ℝ) + 1 = 1 := by norm_num
+      rw [h]
+      rfl
+  | succ p ih =>
+      have harg : (2 : ℝ) * ((p + 1 : ℕ) : ℝ) + 1 = ((2 : ℝ) * p + 1) + 2 := by
+        push_cast
+        ring
+      rw [harg,
+        ccTensorToHs_add_two_norm_eq_oneMinusConnLap (I := I) (M := M) g₀ 2
+          ((2 : ℝ) * p + 1) w,
+        ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 w),
+        oneMinusConnLapSmoothIter_comp]
+
+private lemma norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad
+    (g₀ : SmoothRiemannianMetric I M) (w : SmoothCcTensor g₀ 0 2) :
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
+      ‖SmoothCcTensor.toL2 w‖ ^ 2 +
+        ‖SmoothCcTensor.toL2 (covGrad (I := I) (M := M) g₀ 0 2 w)‖ ^ 2 := by
+  classical
+  have hterm : ∀ i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (I := I) (M := M) g₀ 0 2,
+      tensorSobolevWeight (I := I) (M := M) i 1 *
+          ((ccTensorToHs (I := I) (M := M) g₀ 2 1 w).coeff i) ^ 2 =
+        tensorL2Coeff (I := I) (M := M)
+            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
+            (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)) i *
+          tensorL2Coeff (I := I) (M := M)
+            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
+            (SmoothCcTensor.toL2 w) i := by
+    intro i
+    rw [ccTensorToHs_coeff,
+      tensorL2Coeff_ofCompact_oneMinusConnLapSmooth (I := I) (M := M) g₀
+        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) w i]
+    unfold tensorSobolevWeight
+    rw [Real.rpow_one]
+    ring
+  have hcross := tensorL2Inner_eq_tsum_l2Coeff_cross
+    (I := I) (M := M) (g₀ := g₀)
+    (A := oneMinusConnLapSmooth (I := I) g₀ 0 2 w) (B := w)
+  have hadd := oneMinusConnLapSmooth_l2Inner_eq_add_covGrad (I := I) (M := M) g₀ 0 2 w w
+  have heq : ‖ccTensorToHs (I := I) (M := M) g₀ 2 1 w‖ ^ 2 =
+      tensorL2Inner (I := I) (M := M) g₀ 0 2
+        (oneMinusConnLapSmooth (I := I) g₀ 0 2 w).toFun w.toFun := by
+    rw [TensorHs.norm_sq_eq_tsum, hcross]
+    exact tsum_congr hterm
+  rw [heq, hadd,
+    tensorL2Inner_self_eq_norm_toL2_sq (I := I) (M := M) g₀ 0 2 w,
+    tensorL2Inner_self_eq_norm_toL2_sq (I := I) (M := M) g₀ 0 (2 + 1)
+      (covGrad (I := I) (M := M) g₀ 0 2 w)]
+
 theorem smoothCcToTensorHs_even_norm_eq_toL2_iter (g₀ : SmoothRiemannianMetric I M)
     (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w‖ =
       ‖SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ := by
   classical
-  have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w‖ ^ 2 =
-      ‖SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum,
-      ← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-        (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w))]
-    refine tsum_congr (fun i => ?_)
-    rw [smoothCcToTensorHs_coeff,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) w i p,
-      ladder_weight_natCast (I := I) (M := M) g₀ i (2 * p)]
-    ring
-  have h1 : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w‖ :=
-    norm_nonneg _
-  have h2 : 0 ≤ ‖SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖ :=
-    norm_nonneg _
-  nlinarith [hsq, h1, h2,
-    sq_nonneg (‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w‖ -
-      ‖SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)‖)]
+  have hEq : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p : ℕ) : ℝ) w =
+      ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * p : ℕ) : ℝ) w :=
+    TensorHs.ext (funext fun _ => rfl)
+  rw [hEq]
+  have hcast : ((2 * p : ℕ) : ℝ) = (2 : ℝ) * p := by push_cast; ring
+  rw [hcast, norm_ccTensorToHs_even_iter (I := I) (M := M) g₀ p w]
+  exact norm_ccTensorToHs_zero_eq_toL2 (I := I) (M := M) g₀
+    (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)
 
 theorem smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (w : SmoothCcTensor g₀ 0 2) :
@@ -77,46 +183,14 @@ theorem smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
         ‖SmoothCcTensor.toL2 (covGrad (I := I) (M := M) g₀ 0 2
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w))‖ ^ 2 := by
   classical
-  have hterm : ∀ i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2,
-      tensorSobolevWeight (I := I) (M := M) i ((2 * p + 1 : ℕ) : ℝ) *
-          ((smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p + 1 : ℕ) : ℝ) w).coeff i) ^ 2 =
-        tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-            (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g₀ 0 2
-              (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w))) i *
-          tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-            (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)) i := by
-    intro i
-    rw [smoothCcToTensorHs_coeff,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmooth (I := I) (M := M) g₀
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-        (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w) i,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) w i p,
-      ladder_weight_natCast (I := I) (M := M) g₀ i (2 * p + 1)]
-    ring
-  have hcross := tensorL2Inner_eq_tsum_l2Coeff_cross
-    (I := I) (M := M) (g₀ := g₀)
-    (A := oneMinusConnLapSmooth (I := I) g₀ 0 2
-      (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w))
-    (B := oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)
-  have hadd := oneMinusConnLapSmooth_l2Inner_eq_add_covGrad (I := I) (M := M) g₀ 0 2
+  have hEq : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p + 1 : ℕ) : ℝ) w =
+      ccTensorToHs (I := I) (M := M) g₀ 2 ((2 * p + 1 : ℕ) : ℝ) w :=
+    TensorHs.ext (funext fun _ => rfl)
+  rw [hEq]
+  have hcast : ((2 * p + 1 : ℕ) : ℝ) = (2 : ℝ) * p + 1 := by push_cast; ring
+  rw [hcast, norm_ccTensorToHs_odd_iter (I := I) (M := M) g₀ p w]
+  exact norm_sq_ccTensorToHs_one_eq_toL2_add_covGrad (I := I) (M := M) g₀
     (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)
-    (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)
-  have heq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * p + 1 : ℕ) : ℝ) w‖ ^ 2 =
-      tensorL2Inner (I := I) (M := M) g₀ 0 2
-        (oneMinusConnLapSmooth (I := I) g₀ 0 2
-          (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w)).toFun
-        (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w).toFun := by
-    rw [TensorHs.norm_sq_eq_tsum, hcross]
-    exact tsum_congr hterm
-  rw [heq, hadd,
-    tensorL2Inner_self_eq_norm_toL2_sq (I := I) (M := M) g₀ 0 2
-      (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w),
-    tensorL2Inner_self_eq_norm_toL2_sq (I := I) (M := M) g₀ 0 (2 + 1)
-      (covGrad (I := I) (M := M) g₀ 0 2 (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p w))]
 
 theorem smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
     (g₀ : SmoothRiemannianMetric I M) (j : ℕ) (w : SmoothCcTensor g₀ 0 2) :
@@ -124,25 +198,18 @@ theorem smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ)
           (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)‖ := by
   classical
-  have hsq : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 : ℕ) : ℝ) w‖ ^ 2 =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ)
-          (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum, TensorHs.norm_sq_eq_tsum]
-    refine tsum_congr (fun i => ?_)
-    rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmooth (I := I) (M := M) g₀
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) w i,
-      ladder_weight_natCast (I := I) (M := M) g₀ i (j + 2),
-      ladder_weight_natCast (I := I) (M := M) g₀ i j]
-    ring
-  have h1 : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 : ℕ) : ℝ) w‖ :=
-    norm_nonneg _
-  have h2 : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ)
-      (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)‖ := norm_nonneg _
-  nlinarith [hsq, h1, h2,
-    sq_nonneg (‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 : ℕ) : ℝ) w‖ -
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ)
-        (oneMinusConnLapSmooth (I := I) g₀ 0 2 w)‖)]
+  have hEq₁ : smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 2 : ℕ) : ℝ) w =
+      ccTensorToHs (I := I) (M := M) g₀ 2 ((j + 2 : ℕ) : ℝ) w :=
+    TensorHs.ext (funext fun _ => rfl)
+  have hEq₂ : smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ)
+        (oneMinusConnLapSmooth (I := I) g₀ 0 2 w) =
+      ccTensorToHs (I := I) (M := M) g₀ 2 ((j : ℕ) : ℝ)
+        (oneMinusConnLapSmooth (I := I) g₀ 0 2 w) :=
+    TensorHs.ext (funext fun _ => rfl)
+  rw [hEq₁, hEq₂]
+  have hcast : ((j + 2 : ℕ) : ℝ) = (j : ℝ) + 2 := by push_cast; ring
+  rw [hcast]
+  exact ccTensorToHs_add_two_norm_eq_oneMinusConnLap (I := I) (M := M) g₀ 2 (j : ℝ) w
 
 end Spectral
 end Analysis

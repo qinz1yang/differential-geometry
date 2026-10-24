@@ -4,6 +4,8 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry
 
+open scoped ContDiff
+
 variable {𝕜 E F : Type*}
   [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -26,5 +28,26 @@ theorem iteratedFDeriv_pi
   rw [hfun] at hcomp
   rw [hcomp]
   rfl
+
+theorem continuousOn_iteratedFDeriv_pi
+    {ι E F : Type*} [Fintype ι]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : ι → ℝ → E → F} {J : Set ℝ} {V : Set E}
+    (hV : IsOpen V)
+    (hs : ∀ i t, t ∈ J → ContDiffOn ℝ ∞ (f i t) V)
+    (hj : ∀ i r, ContinuousOn
+      (fun p : ℝ × E => iteratedFDeriv ℝ r (f i p.1) p.2) (J ×ˢ V))
+    (r : ℕ) :
+    ContinuousOn (fun p : ℝ × E =>
+      iteratedFDeriv ℝ r (fun x i => f i p.1 x) p.2) (J ×ˢ V) := by
+  let L : (ι → E [×r]→L[ℝ] F) ≃ₗᵢ[ℝ] (E [×r]→L[ℝ] (ι → F)) :=
+    ContinuousMultilinearMap.piₗᵢ _ _
+  have hh := L.continuous.comp_continuousOn (continuousOn_pi.mpr fun i => hj i r)
+  apply hh.congr
+  intro p hp
+  exact iteratedFDeriv_pi
+    (fun i => (hs i p.1 hp.1 p.2 hp.2).contDiffAt (hV.mem_nhds hp.2))
+    (by exact_mod_cast le_top)
 
 end DifferentialGeometry

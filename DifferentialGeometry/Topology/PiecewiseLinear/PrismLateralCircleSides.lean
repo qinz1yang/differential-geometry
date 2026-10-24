@@ -9,6 +9,7 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
 open Set
 
@@ -18,28 +19,11 @@ open Classical in
 theorem isPLSphere_stdSimplex_prism_boundary :
     IsPLSphere 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ ({0, 1} : Set ℝ) ∪
       stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
-  have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
-  have hΔpoly : IsPolyhedron (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hΔ.isPolyhedron
-  obtain ⟨Kd, hKdfin, hKdspace⟩ := hΔpoly.exists_simplicialComplex
-  let _ : Finite Kd.faces := hKdfin.to_subtype
-  have hKd : IsPLBall 2 Kd.space := hKdspace ▸ hΔ
-  have hid : IsPLHomeomorphOn id (Convexity.StdSimplex.coordinateSet ℝ (Fin (1 + 2))) Kd.space := by
-    rw [hKdspace]
-    exact isPLHomeomorphOn_id_of_isHPolytope (isHPolytope_stdSimplex _)
-  have hprism := isPLBall_three_prod hΔ (isPLBall_Icc (zero_lt_one' ℝ))
-  obtain ⟨A, hAfin, hAspace⟩ := hprism.isPolyhedron.exists_simplicialComplex
-  let _ : Finite A.faces := hAfin.to_subtype
-  have hA : IsPLBall 3 A.space := hAspace ▸ hprism
-  have hAbd : (boundaryComplex 3 A).space = Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ {0, 1} ∪
-      stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1 := by
-    have h := boundaryComplex_space_prism Kd hKd (zero_lt_one' ℝ) A (by rw [hAspace, hKdspace])
-    have h2 := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex (n := 1) Kd hid
-    rw [image_id, simplexBoundary_stdVertices_space] at h2
-    rw [← hKdspace, ← h2]
-    convert h using 5
-  have hS : IsPLSphere 2 (boundaryComplex 3 A).space := by
-    convert isPLSphere_boundaryComplex_space_of_isPLBall A hA
-  rwa [hAbd] at hS
+  have h := IsPLBall.isPLSphere_prism_boundary (D := Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
+    (r := id) (isPLBall_stdSimplex 2)
+    (isPLHomeomorphOn_id_of_isHPolytope (isHPolytope_stdSimplex (Fin 3)))
+    (by norm_num : (0 : ℝ) < 1)
+  simpa using h
 
 theorem exists_isPLHomeomorphOn_lateral_side_of_disk_decomposition
     {K D D' : Set ((Fin 3 → ℝ) × ℝ)} (hKA : K ⊆ stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1)

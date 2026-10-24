@@ -338,17 +338,7 @@ theorem exists_finsetBiUnion_eq_mapsTo_chart {n m : ℕ} {N : Type*} [MetricSpac
     exact hWsub i ⟨hi hyball, hCsub s hsK hy⟩
   exact ⟨C, T, hC, hunion, hchart⟩
 
-theorem exists_isPLOn_dist_lt {n m : ℕ} {N : Type*} [MetricSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin m)) N] [HasGroupoid N (plGroupoid m)]
-    {P : Set (EuclideanSpace ℝ (Fin n))} (hP : IsPolyhedron P)
-    {f : EuclideanSpace ℝ (Fin n) → N} (hf : ContinuousOn f P)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ g : EuclideanSpace ℝ (Fin n) → N, IsPLOn n m g P ∧ ∀ x ∈ P, dist (g x) (f x) < ε := by
-  obtain ⟨C, T, hC, hunion, hchart⟩ := exists_finsetBiUnion_eq_mapsTo_chart (m := m) hP hf
-  obtain ⟨g, hg, hgd⟩ :=
-    exists_isPLOn_dist_lt_of_biUnion hC T (by rw [hunion]; exact hf) hchart hε
-  rw [hunion] at hg hgd
-  exact ⟨g, hg, hgd⟩
+
 
 theorem exists_isPLOn_dist_lt_eqOn {n m : ℕ} {N : Type*} [MetricSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin m)) N] [HasGroupoid N (plGroupoid m)]
@@ -363,5 +353,16 @@ theorem exists_isPLOn_dist_lt_eqOn {n m : ℕ} {N : Type*} [MetricSpace N]
     exists_isPLOn_dist_lt_eqOn_of_biUnion hC hQ hfQ T (by rw [hQunion]; exact hf) hchart hε
   rw [hQunion] at hg hgd
   exact ⟨g, hg, hgQ, hgd⟩
+
+theorem exists_isPLOn_dist_lt {n m : ℕ} {N : Type*} [MetricSpace N]
+    [ChartedSpace (EuclideanSpace ℝ (Fin m)) N] [HasGroupoid N (plGroupoid m)]
+    {P : Set (EuclideanSpace ℝ (Fin n))} (hP : IsPolyhedron P)
+    {f : EuclideanSpace ℝ (Fin n) → N} (hf : ContinuousOn f P)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : EuclideanSpace ℝ (Fin n) → N, IsPLOn n m g P ∧ ∀ x ∈ P, dist (g x) (f x) < ε := by
+  obtain ⟨g, hg, -, hgd⟩ :=
+    exists_isPLOn_dist_lt_eqOn (n := n) (m := m) hP IsPolyhedron.empty
+      (empty_subset P) hf (fun x hx => False.elim hx) hε
+  exact ⟨g, hg, hgd⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

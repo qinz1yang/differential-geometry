@@ -7,7 +7,7 @@ import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Filter Set _root_.MeasureTheory Bundle
+open Filter Set _root_.MeasureTheory _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Entropy
@@ -203,7 +203,7 @@ private theorem tendsto_backward_flow_cutoff_defect
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Filter Set _root_.MeasureTheory Bundle
+open Filter Set _root_.MeasureTheory _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Entropy

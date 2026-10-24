@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Construction
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.JetBlend
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.LocalPiece
+import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
 
 set_option autoImplicit false
 

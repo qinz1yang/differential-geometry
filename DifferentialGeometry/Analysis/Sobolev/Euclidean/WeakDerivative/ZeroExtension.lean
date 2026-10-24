@@ -2,11 +2,12 @@ import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
 noncomputable section
 
 open Filter MeasureTheory Set
-open scoped Topology ContDiff
+open scoped Topology ContDiff ENNReal
 
 namespace DeGiorgi
 
@@ -76,6 +77,65 @@ theorem HasWeakPartialDeriv.indicator_of_cutoff_of_ae_zero_off
     obtain ⟨hfx, hgx⟩ := hx hxK
     exact hfg.elim (fun h => h hfx) (fun h => h hgx)
   exact hχone x hxK
+
+
+theorem HasWeakPartialDeriv.ae_eq_zero_off_of_ae_eq_zero_off
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsClosed K)
+    {j : Fin d} {v u : E → ℝ} (hv : MemLp v p (volume.restrict Ω))
+    (hweak : HasWeakPartialDeriv j v u Ω) (_hu : MemW1p p u Ω)
+    (hu0 : ∀ᵐ y ∂(volume.restrict Ω), y ∉ K → u y = 0) :
+    ∀ᵐ y ∂(volume.restrict Ω), y ∉ K → v y = 0 := by
+  have hU : IsOpen (Ω \ K) := hΩ.sdiff hK
+  have hvU : MemLp v p (volume.restrict (Ω \ K)) :=
+    hv.mono_measure (Measure.restrict_mono_set volume (Set.sdiff_subset))
+  have hloc : LocallyIntegrable v (volume.restrict (Ω \ K)) :=
+    hvU.locallyIntegrable hp
+  have hlocOn : LocallyIntegrableOn v (Ω \ K) volume := by
+    intro x hx
+    rcases hloc x with ⟨t, ht, hInt⟩
+    refine ⟨t ∩ (Ω \ K), (mem_nhdsWithin_iff_exists_mem_nhds_inter).mpr ⟨t, ht, subset_rfl⟩, ?_⟩
+    rw [IntegrableOn] at hInt ⊢
+    rw [Measure.restrict_restrict' hU.measurableSet] at hInt
+    simpa only [Set.inter_comm] using hInt
+  have hzero : ∀ᵐ x ∂volume, x ∈ Ω \ K → v x = 0 := by
+    have h := hU.ae_eq_zero_of_integral_contDiff_smul_eq_zero
+      (μ := volume) hlocOn ?_
+    · exact h
+    · intro φ hφ hφc hφsupp
+      have hφΩ : tsupport φ ⊆ Ω := hφsupp.trans Set.sdiff_subset
+      have hweakφ := hweak φ hφ hφc hφΩ
+      have hprod : (fun x => u x * fderiv ℝ φ x (EuclideanSpace.single j 1))
+          =ᵐ[volume.restrict Ω] 0 := by
+        filter_upwards [hu0] with x hx
+        by_cases hd : fderiv ℝ φ x (EuclideanSpace.single j 1) = 0
+        · change u x * fderiv ℝ φ x (EuclideanSpace.single j 1) = 0
+          rw [hd, mul_zero]
+        · have hxSupp : x ∈ tsupport (fun y => fderiv ℝ φ y (EuclideanSpace.single j 1)) :=
+            subset_tsupport _ hd
+          have hxU : x ∈ Ω \ K := hφsupp
+            ((tsupport_fderiv_apply_subset (𝕜 := ℝ) (f := φ)
+              (v := EuclideanSpace.single j 1)) hxSupp)
+          change u x * fderiv ℝ φ x (EuclideanSpace.single j 1) = 0
+          rw [hx hxU.2, zero_mul]
+      have hleft : (∫ x in Ω, u x * fderiv ℝ φ x (EuclideanSpace.single j 1)) = 0 := by
+        rw [integral_congr_ae hprod]
+        simp
+      have hright : (∫ x in Ω, v x * φ x) = 0 := by
+        linarith
+      have hsuppΩ : ∀ x, x ∉ Ω → φ x • v x = 0 := by
+        intro x hx
+        have hxφ : φ x = 0 := by
+          by_contra hne
+          exact hx (hφΩ (subset_tsupport _ hne))
+        simp [hxφ]
+      rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hsuppΩ]
+      rw [show (∫ x in Ω, φ x • v x) = ∫ x in Ω, v x * φ x by
+        exact integral_congr_ae (Eventually.of_forall fun x => by
+          simp only [smul_eq_mul, mul_comm])]
+      exact hright
+  rw [ae_restrict_iff' hΩ.measurableSet]
+  filter_upwards [hzero] with x hx hxΩ hxK
+  exact hx ⟨hxΩ, hxK⟩
 
 end DeGiorgi
 
@@ -215,6 +275,37 @@ theorem exists_weak_extension_of_eq_on_collar
       ring
     · simp only [v, indicator_of_notMem hxB, add_zero]
 
+
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Sobolev
+namespace Euclidean
+
+variable {d : ℕ}
+
+theorem memWkp_indicator_of_ae_eq_zero_off
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω K : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
+    (hK : MeasurableSet K) {u : EuclideanSpace ℝ (Fin d) → ℝ} (hu : MemWkp k p u Ω)
+    (hzero : u =ᵐ[volume.restrict (Ω \ K)] 0) :
+    MemWkp k p (K.indicator u) Ω := by
+  have hUmeas : MeasurableSet (Ω \ K) := hΩ.measurableSet.diff hK
+  have hzero' : ∀ᵐ x ∂volume.restrict Ω, x ∈ Ω \ K → u x = 0 := by
+    apply (ae_restrict_iff' hUmeas).mp
+    rw [Measure.restrict_restrict_of_subset Set.sdiff_subset]
+    exact hzero
+  have heq : u =ᵐ[volume.restrict Ω] K.indicator u := by
+    filter_upwards [hzero', ae_restrict_mem hΩ.measurableSet] with x hx hxΩ
+    by_cases hxK : x ∈ K
+    · rw [Set.indicator_of_mem hxK]
+    · rw [hx ⟨hxΩ, hxK⟩, Set.indicator_of_notMem hxK]
+  exact (MemWkp_congr_ae hp hΩ heq).mp hu
+
+
+end Euclidean
+end Sobolev
+end Analysis
+end DifferentialGeometry
 
 end

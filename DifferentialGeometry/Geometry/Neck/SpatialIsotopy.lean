@@ -9,6 +9,8 @@ import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Geometry.Neck.SpatialOverlap
 import DifferentialGeometry.Topology.Homotopy.LoopModel
+import DifferentialGeometry.Topology.Homotopy.PreconnectedFamily
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.GraphIsotopy
 
 set_option autoImplicit false
 noncomputable section
@@ -109,66 +111,50 @@ theorem exists_spatial_neck_center_isotopy_tolerance :
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ hmeet
   obtain ⟨η, h, hh, hmem, heq⟩ := hgraph eps heps M g p₀ p₁ nk₀ nk₁ hmeet
+  let a : ℝ := eps⁻¹ - 1
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk₁.eps_pos).mpr (nk₁.eps_small.trans (by norm_num))
-  have hzero : (0 : ℝ) ∈ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1) := by
-    constructor <;> linarith
-  have hinside (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) (q : Sphere 2) :
-      (q, (1 - s) * h q) ∈ univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1) := by
-    refine ⟨mem_univ _, ?_⟩
-    have hc := (convex_Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1))
-      (hmem q).2 hzero (sub_nonneg.mpr hs.2) hs.1 (by ring : (1 - s) + s = 1)
-    simpa only [smul_eq_mul, mul_zero, add_zero] using hc
-  have hsource (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) (q : Sphere 2) :
-      (q, (1 - s) * h q) ∈ nk₁.map.source := by
-    have hx := hinside s hs q
-    exact nk₁.domain ⟨hx.1, by constructor <;> linarith [hx.2.1, hx.2.2]⟩
-  let H := fun x : ℝ × Sphere 2 => nk₁.map (x.2, (1 - x.1) * h x.2)
-  have hcoordinates : ContMDiff (𝓘(ℝ).prod I2) IC ∞
-      (fun x : ℝ × Sphere 2 => (x.2, (1 - x.1) * h x.2)) :=
-    contMDiff_snd.prodMk ((contMDiff_const.sub contMDiff_fst).mul (hh.comp contMDiff_snd))
-  have hH : ContMDiffOn (𝓘(ℝ).prod I2) I3 ∞ H (Icc (0 : ℝ) 1 ×ˢ univ) :=
-    nk₁.map.contMDiffOn_toFun.comp hcoordinates.contMDiffOn (fun x hx => hsource x.1 hx.1 x.2)
-  refine ⟨η, h, hh, hH, ?_, ?_, ?_, ?_, ?_⟩
+  have ha : 0 < a := by dsimp only [a]; linarith
+  have hsource : univ ×ˢ Ioo (-a) a ⊆ nk₁.map.source := by
+    intro z hz
+    apply nk₁.domain
+    exact ⟨mem_univ _, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+  have hrange (q : Sphere 2) : h q ∈ Ioo (-a) a := by
+    have hx := hmem q
+    exact ⟨by linarith [hx.2.1], by linarith [hx.2.2]⟩
+  have hU : nk₁.map '' (univ ×ˢ Ioo (-a) a) ⊆
+      nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) := by
+    apply image_mono
+    intro z hz
+    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+  obtain ⟨H, hformula, hH, hzero, hone, hslice, hmemU⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_isotopy_graph_to_section
+      (a := a) nk₁.map ha hsource h hh hrange hU
+  have hHfun : H = (fun x : ℝ × Sphere 2 => nk₁.map (x.2, (1 - x.1) * h x.2)) :=
+    funext hformula
+  refine ⟨η, h, hh, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hHfun] at hH
+    exact hH
   · intro q
-    simpa only [H, sub_zero, one_mul] using heq q
+    have h := (hzero q).trans (heq q)
+    rw [hHfun] at h
+    exact h
   · intro q
-    dsimp only [H]
-    rw [sub_self, zero_mul]
+    have h := hone q
+    rw [hHfun] at h
+    exact h
   · intro s hs
-    have hcoord : Continuous (fun q : Sphere 2 => (q, (1 - s) * h q)) :=
-      continuous_id.prodMk (continuous_const.mul hh.continuous)
-    have hc : Continuous (fun q => H (s, q)) :=
-      nk₁.map.contMDiffOn_toFun.continuousOn.comp_continuous hcoord (hsource s hs)
-    apply (hc.isClosedEmbedding ?_).isEmbedding
-    intro q r heq
-    have hc := nk₁.map.injOn (hsource s hs q) (hsource s hs r) heq
-    exact congrArg Prod.fst hc
+    have h := (hslice s hs).isEmbedding
+    rw [hHfun] at h
+    exact h
   · intro s hs q
-    let f : Sphere 2 → Cylinder := fun q => (q, (1 - s) * h q)
-    have hf : ContMDiff I2 IC ∞ f :=
-      contMDiff_id.prodMk (contMDiff_const.mul hh)
-    have hderiv := mfderiv_comp q
-      (mdifferentiableAt_fst : MDifferentiableAt IC I2 Prod.fst (f q))
-      (hf.mdifferentiable (by simp) q)
-    have hcomp : Prod.fst ∘ f = id := rfl
-    rw [hcomp, mfderiv_id] at hderiv
-    have hinj : Function.Injective (mfderiv I2 IC f q) := by
-      intro v w hvw
-      have hv := DFunLike.congr_fun hderiv v
-      have hw := DFunLike.congr_fun hderiv w
-      change v = (mfderiv IC I2 Prod.fst (f q)) (mfderiv I2 IC f q v) at hv
-      change w = (mfderiv IC I2 Prod.fst (f q)) (mfderiv I2 IC f q w) at hw
-      exact hv.trans ((congrArg (mfderiv IC I2 Prod.fst (f q)) hvw).trans hw.symm)
-    change Function.Injective (mfderiv I2 I3 (nk₁.map ∘ f) q)
-    rw [mfderiv_comp q (nk₁.map.mdifferentiableAt (by simp) (hsource s hs q))
-      (hf.mdifferentiable (by simp) q)]
-    have hmd : nk₁.map.toOpenPartialHomeomorph.MDifferentiable IC I3 :=
-      ⟨nk₁.map.contMDiffOn_toFun.mdifferentiableOn (by simp),
-        nk₁.map.contMDiffOn_invFun.mdifferentiableOn (by simp)⟩
-    exact (hmd.mfderiv_injective (hsource s hs q)).comp hinj
-  · intro x hx
-    exact ⟨(x.2, (1 - x.1) * h x.2), hinside x.1 hx.1 x.2, rfl⟩
+    have h := (hslice s hs).isImmersion.mfderiv_injective (by simp) q
+    rw [hHfun] at h
+    exact h
+  · rintro ⟨s, q⟩ hx
+    have h := hmemU (s, q) hx
+    rw [hHfun] at h
+    exact h
 
 private theorem SpatialNeck.continuous_center_sphere
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]

@@ -19,7 +19,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
@@ -89,7 +89,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
@@ -139,7 +139,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
@@ -188,7 +188,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness.BumpMetricConvergence
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow

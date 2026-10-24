@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRegular
+import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
 set_option autoImplicit false
 
@@ -133,22 +134,23 @@ where
     have hΨ : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) 1
         (fun y : X => (T y - c, F y)) x :=
       ((hT.sub contMDiffAt_const).prodMk_space hF).of_le (by simp)
-    have hmap := map_nhds_eq_of_mfderiv_surjective_at hΨ hsurj
-    have himg : (fun y : X => (T y - c, F y)) '' A ∈ 𝓝 ((T x - c, F x)) := by
-      rw [← hmap]
-      exact Filter.image_mem_map hA
-    have hx0 : (T x - c, F x) = (0, 0) := by rw [hTx, hFx, sub_self]
-    rw [hx0] at himg
-    obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp himg
-    have hv : ((r / 2, 0) : ℝ × ℝ) ∈ Metric.ball ((0, 0) : ℝ × ℝ) r := by
-      rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero,
-        abs_of_pos (half_pos hr), abs_zero]
-      exact max_lt (half_lt_self hr) hr
-    obtain ⟨z, hzA, hzΨ⟩ := hball hv
-    refine ⟨z, hzA, ?_, ?_⟩
-    · have h1 : T z - c = r / 2 := congrArg Prod.fst hzΨ
-      exact sub_pos.mp (h1.symm ▸ half_pos hr)
-    · exact congrArg Prod.snd hzΨ
+    have hmap_shift := map_nhds_eq_of_mfderiv_surjective_at hΨ hsurj
+    have hmap : map (fun y : X => (F y, T y - c)) (𝓝 x) = 𝓝 (F x, T x - c) := by
+      have heq : (fun y : X => (F y, T y - c)) =
+          (Homeomorph.prodComm ℝ ℝ) ∘ (fun y : X => (T y - c, F y)) := rfl
+      calc
+        map (fun y : X => (F y, T y - c)) (𝓝 x)
+            = map ((Homeomorph.prodComm ℝ ℝ) ∘
+                fun y : X => (T y - c, F y)) (𝓝 x) := by rw [heq]
+        _ = map (Homeomorph.prodComm ℝ ℝ)
+              (map (fun y : X => (T y - c, F y)) (𝓝 x)) := map_map.symm
+        _ = map (Homeomorph.prodComm ℝ ℝ) (𝓝 (T x - c, F x)) := by rw [hmap_shift]
+        _ = 𝓝 ((Homeomorph.prodComm ℝ ℝ) (T x - c, F x)) :=
+              (Homeomorph.prodComm ℝ ℝ).map_nhds_eq _
+        _ = 𝓝 (F x, T x - c) := rfl
+    obtain ⟨z, hzA, hzF, hzT⟩ :=
+      exists_eq_and_gt_of_map_nhds_eq (F := F) (T := fun y => T y - c) hmap hA
+    exact ⟨z, hzA, by linarith [hzT], by rw [hzF, hFx]⟩
   mem_closure_compl_of_mem_closure_neg {s W : Set X} {F : X → ℝ} {z : X}
       (hW : IsOpen W) (hzW : z ∈ W)
       (hdef : ∀ y : X, y ∈ W → (y ∈ s ↔ 0 ≤ F y))

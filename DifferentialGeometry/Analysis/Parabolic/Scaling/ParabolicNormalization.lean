@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
 
 set_option autoImplicit false
 noncomputable section
@@ -33,49 +34,9 @@ theorem parabolic_div_at_zero_unit_denominator
     parabolicOperatorWithDrift G T (fun _ _ => 0)
         (fun s y => b s y / d s y) t x =
       parabolicOperatorWithDrift G T (fun _ _ => 0) b t x := by
-  have hdne : d t x ≠ 0 := by
-    rw [hdone]
-    norm_num
-  have hnear : ∀ᶠ y in 𝓝 x, d t y ≠ 0 :=
-    hdspace.continuous.continuousAt.eventually_ne hdne
-  have hbin :
-      ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (b t) y :=
-    Eventually.of_forall fun y => hbspace.mdifferentiableAt (by simp)
-  have hdin :
-      ∀ᶠ y in 𝓝 x,
-        MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => (d t z)⁻¹) y :=
-    hnear.mono fun y hy =>
-      (hdspace.mdifferentiableAt (by simp)).inv hy
-  have hditime :
-      DifferentiableWithinAt ℝ (fun s => (d s x)⁻¹) (Icc 0 T) t :=
-    hdtime.inv hdne
-  have hdiAt :
-      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => (d t y)⁻¹) x :=
-    hdspace.contMDiffAt.inv₀ hdne
-  have hdigradReg :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (T% fun y =>
-          gradientFun (I := I) (G.metric t)
-            (fun z => (d t z)⁻¹) y) x :=
-    (gradientFun_contMDiffAt (G.metric t) hdiAt).mdifferentiableAt
-      (by simp)
-  have hdigrad :
-      gradientFun (I := I) (G.metric t)
-        (fun y => (d t y)⁻¹) x = 0 := by
-    have h :=
-      gradientFun_comp (I := I) (G.metric t)
-        (φ := fun r : ℝ => r⁻¹) (f := d t)
-        (hasDerivAt_inv hdne).differentiableAt
-        (hdspace.mdifferentiableAt (by simp))
-    simpa only [hdgrad, smul_zero] using h
-  have hm :=
-    parabolic_mul_local G T (fun _ _ => 0)
-      b (fun s y => (d s y)⁻¹) t x
-      hbtime hditime hbin hdin
-      (gradientFun_mdiffAt (G.metric t) hbspace x)
-      hdigradReg
-  simpa only [div_eq_mul_inv, hbzero, hdone, inv_one,
-    zero_mul, one_mul, gradientAt, hdigrad, map_zero,
-    mul_zero, sub_zero, zero_add] using hm
+  exact parabolicOperator_div_eq_of_value_eq_zero_of_gradient_eq_zero
+    G T t (fun _ _ => 0) b d x hbzero hdone hdgrad
+    hbtime hdtime (hbspace.contMDiffAt.of_le (by simp))
+    (hdspace.contMDiffAt.of_le (by simp))
 
 end DifferentialGeometry.Analysis

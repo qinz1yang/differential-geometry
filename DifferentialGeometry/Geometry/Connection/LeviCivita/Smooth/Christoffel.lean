@@ -742,17 +742,27 @@ theorem inverseMetricFlatModelInChart_component_contDiffWithinAt_of_mem
     LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord l)
   let εk : E →L[Real] Real :=
     LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord k)
+  have hA :
+      ContDiffOn Real ∞ (metricFlatModelInChart (I := I) g x₀)
+        (extChartAt I x₀).target :=
+    fun z hz =>
+      (metricFlatModelInChart_contDiffWithinAt_of_mem (I := I) g x₀ hz).mono
+        (extChartAt_target_subset_range x₀)
+  have hInv :
+      ∀ z ∈ (extChartAt I x₀).target,
+        (metricFlatModelInChart (I := I) g x₀ z).IsInvertible :=
+    fun z hz => metricFlatModelInChart_isInvertible_of_mem (I := I) g x₀ hz
+  have hinvOn :=
+    DifferentialGeometry.Analysis.Calculus.contDiffOn_map_inverse
+      (A := metricFlatModelInChart (I := I) g x₀) hA hInv
   have hinv :
       ContDiffWithinAt Real ∞
         (fun y : E =>
           ContinuousLinearMap.inverse
             (metricFlatModelInChart (I := I) g x₀ y))
-        (Set.range I) y := by
-    exact
-      (metricFlatModelInChart_isInvertible_of_mem (I := I) g x₀ hy).contDiffAt_map_inverse
-        |>.comp_contDiffWithinAt
-          (x := y)
-          (metricFlatModelInChart_contDiffWithinAt_of_mem (I := I) g x₀ hy)
+        (Set.range I) y :=
+    (hinvOn y hy).mono_of_mem_nhdsWithin
+      (extChartAt_target_mem_nhdsWithin_of_mem (I := I) hy)
   have happ :
       ContDiffWithinAt Real ∞
         (fun y : E =>

@@ -12,32 +12,33 @@ private abbrev Cap (L : ℝ) := {x : E3 // ‖x‖ ≤ L}
 private theorem isConnected_union_iUnion_attached {X J : Type*} [TopologicalSpace X]
     (B : Set X) (C : J → Set X) (hB : IsConnected B) (hC : ∀ j, IsConnected (C j))
     (hBC : ∀ j, (B ∩ C j).Nonempty) : IsConnected (B ∪ ⋃ j, C j) := by
-  let T : Option J → Set X := fun i => i.elim B (fun j => B ∪ C j)
+  let T : Option J → Set X := fun i => Option.elim i B (fun j => B ∪ C j)
+  have hT : ∀ i, IsConnected (T i) := by
+    intro i
+    cases i with
+    | none => exact hB
+    | some j => exact IsConnected.union (hBC j) hB (hC j)
+  have hsub : ∀ i, B ⊆ T i := by
+    intro i
+    cases i <;> simp [T]
   obtain ⟨x, hx⟩ := hB.nonempty
-  have hT : ∀ i, IsPreconnected (T i) := by
-    intro i
-    cases i with
-    | none => exact hB.isPreconnected
-    | some j => exact (IsConnected.union (hBC j) hB (hC j)).isPreconnected
-  have hTx : ∀ i, x ∈ T i := by
-    intro i
-    cases i with
-    | none => exact hx
-    | some j => exact Or.inl hx
-  have he : (⋃ i, T i) = B ∪ ⋃ j, C j := by
+  have hgraph : ∀ i j, Relation.ReflTransGen
+      (fun a b => (T a ∩ T b).Nonempty) i j := by
+    intro i j
+    exact Relation.ReflTransGen.single ⟨x, hsub i hx, hsub j hx⟩
+  have he : iUnion T = B ∪ ⋃ j, C j := by
     ext z
+    simp only [mem_iUnion, mem_union]
     constructor
-    · rintro hz
-      obtain ⟨i, hi⟩ := mem_iUnion.mp hz
+    · rintro ⟨i, hi⟩
       cases i with
       | none => exact Or.inl hi
-      | some j => exact hi.elim Or.inl (fun hz => Or.inr (mem_iUnion.mpr ⟨j, hz⟩))
-    · rintro (hz | hz)
-      · exact mem_iUnion.mpr ⟨none, hz⟩
-      · obtain ⟨j, hj⟩ := mem_iUnion.mp hz
-        exact mem_iUnion.mpr ⟨some j, Or.inr hj⟩
+      | some j => exact hi.elim Or.inl (fun hz => Or.inr ⟨j, hz⟩)
+    · rintro (hz | ⟨j, hj⟩)
+      · exact ⟨none, hz⟩
+      · exact ⟨some j, Or.inr hj⟩
   rw [← he]
-  exact ⟨⟨x, mem_iUnion.mpr ⟨none, hx⟩⟩, isPreconnected_iUnion ⟨x, mem_iInter.mpr hTx⟩ hT⟩
+  exact IsConnected.iUnion_of_reflTransGen hT hgraph
 
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L : ℝ}

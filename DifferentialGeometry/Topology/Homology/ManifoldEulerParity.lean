@@ -2,6 +2,7 @@ import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 import DifferentialGeometry.Topology.Morse.Affine
 import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
 
 set_option autoImplicit false
 noncomputable section
@@ -24,14 +25,8 @@ private theorem hessian_const_sub {E : Type} [NormedAddCommGroup E] [NormedSpace
 private theorem signature_neg_sign {E : Type} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
     (hQ : (QuadraticMap.associated (R := ℝ) Q).SeparatingLeft) :
-    (-1 : ℤ)^sigNeg (-Q) = (-1 : ℤ)^Module.finrank ℝ E * (-1 : ℤ)^sigNeg Q := by
-  let _ : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-  have hr : Q.radical = ⊥ := by
-    rw [QuadraticMap.radical_eq_ker_associated, LinearMap.separatingLeft_iff_ker_eq_bot.mp hQ]
-  have hs := QuadraticForm.sigPos_add_sigNeg_add_radical (Q := Q)
-  rw [hr, finrank_bot, add_zero] at hs
-  rw [sigNeg_neg, ← hs, pow_add, mul_assoc, ← mul_pow]
-  norm_num
+    (-1 : ℤ)^sigNeg (-Q) = (-1 : ℤ)^Module.finrank ℝ E * (-1 : ℤ)^sigNeg Q :=
+  DifferentialGeometry.QuadraticForm.neg_one_pow_sigNeg_neg Q hQ
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

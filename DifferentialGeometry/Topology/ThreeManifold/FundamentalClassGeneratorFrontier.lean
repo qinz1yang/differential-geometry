@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
 import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
 
 noncomputable section
 
@@ -47,18 +48,9 @@ theorem injective_of_bijective_zsmul_linearMap {A B : Type*}
     (f : A →ₗ[ℤ] B) (z : A) (c : B) (hz : f z = c)
     (hgen : Function.Bijective (fun k : ℤ => k • z))
     (hlocal : Function.Bijective (fun k : ℤ => k • c)) :
-    Function.Injective f := by
-  intro a b hab
-  obtain ⟨p, rfl⟩ := hgen.surjective a
-  obtain ⟨q, rfl⟩ := hgen.surjective b
-  have hpq : (p - q) • c = 0 := by
-    simp only [map_zsmul, hz] at hab
-    rw [sub_zsmul]
-    simpa only [sub_eq_add_neg] using (sub_eq_zero.mpr hab : p • c - q • c = 0)
-  have hpq' : p = q := by
-    have h0 : (p - q) • c = (0 : ℤ) • c := by simpa using hpq
-    exact sub_eq_zero.mp (hlocal.injective h0)
-  rw [hpq']
+    Function.Injective f :=
+  LinearMap.injective_of_surjective_zsmul_of_injective_zsmul f hz hgen.surjective
+    hlocal.injective
 
 theorem bijective_zsmul_choose_iff_injective_absoluteToRelative
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

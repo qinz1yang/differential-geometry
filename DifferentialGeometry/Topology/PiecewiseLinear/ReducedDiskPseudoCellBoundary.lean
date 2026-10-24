@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+import DifferentialGeometry.Topology.PiecewiseLinear.Transversality
 
 open Set Topology
 

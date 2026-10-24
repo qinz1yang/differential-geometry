@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -386,25 +387,8 @@ theorem bochner_pointwise_grad_normSq_of_boundaryless
               (gradFun (I := I) g f x) (gradFun (I := I) g f x) +
         2 * g.inner x (gradFun (I := I) g f x)
             (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) := by
-  have h := bochner_pointwise_abstract_of_smooth (I := I) g hf x
-  have hLHS_eq : ΔG (I := I) g ⟨_, (normGradSq_contMDiff (I := I) g hf)⟩ x =
-      ΔG (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩ x := rfl
-  rw [hLHS_eq] at h
-  have h' : ΔG (I := I) g ⟨_, (normGradSqFun_contMDiff (I := I) g hf)⟩ x =
-      2 * (g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x)
-            (gradFun (I := I) g f x) +
-          ricciTensor (I := I) g x (gradFun (I := I) g f x)
-            (gradFun (I := I) g f x) +
-          frobeniusSqGradVector (I := I) g
-            (fun b => gradFun (I := I) g f b) x) := by
-    linarith [h]
-  rw [h']
-  rw [show g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x)
-          (gradFun (I := I) g f x) =
-        g.inner x (gradFun (I := I) g f x)
-          (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) from
-    g.symm x _ _]
-  ring
+  have h := bochner_identity (I := I) g hf x
+  linarith [h]
 
 omit [SigmaCompactSpace M] in
 theorem bochner_pointwise_concrete_metric
@@ -416,8 +400,9 @@ theorem bochner_pointwise_concrete_metric
               (gradFun (I := I) g f x) (gradFun (I := I) g f x) +
         2 * g.inner x (gradFun (I := I) g f x)
             (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) := by
-  rw [bochner_pointwise_grad_normSq_of_boundaryless (I := I) g hf x]
-  rw [frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x]
+  have h := bochner_identity (I := I) g hf x
+  rw [frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x] at h
+  linarith [h]
 
 omit [SigmaCompactSpace M] in
 theorem chartHessFrobeniusSq_nonneg
@@ -438,8 +423,9 @@ theorem bochner_pointwise_half_grad_normSq_of_boundaryless
           (gradFun (I := I) g f x) (gradFun (I := I) g f x) +
         g.inner x (gradFun (I := I) g f x)
           (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) := by
-  rw [bochner_pointwise_concrete_metric (I := I) g hf x]
-  ring
+  have h := bochner_identity (I := I) g hf x
+  rw [frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x] at h
+  exact h
 
 end Curvature
 end Geometry

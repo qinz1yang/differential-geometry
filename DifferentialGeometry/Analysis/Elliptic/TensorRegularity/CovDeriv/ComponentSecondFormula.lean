@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
+import DifferentialGeometry.Analysis.Calculus.Coordinates
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -34,27 +35,12 @@ private lemma euclidPartial_contDiffOn_chartTarget'
     (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
     ContDiffOn ℝ ∞ (euclidPartial (E := E) n u)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hfderiv : ContDiffOn ℝ ∞ (fun z => fderiv ℝ u z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1) u
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
-    have hfw : ContDiffOn ℝ ∞ (fderivWithin ℝ u
-        (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
-    refine hfw.congr (fun z hz => ?_)
-    exact (fderivWithin_of_isOpen (f := u) (𝕜 := ℝ) hopen hz).symm
-  have hcomp : ContDiffOn ℝ ∞
-      ((fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-          L (EuclideanSpace.single n 1)) ∘ (fun z => fderiv ℝ u z))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single n 1)).contDiff.comp_contDiffOn hfderiv
-  refine hcomp.congr (fun z _ => ?_)
+  have h := ContDiffOn.clm_fderiv
+    (E := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) hu
+    (chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single n 1))
+  convert h using 1
+  funext z
   rfl
 
 noncomputable def covDerivComponentEuclid

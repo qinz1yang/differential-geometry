@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Ehresmann.BandMargin
 import DifferentialGeometry.Topology.Ehresmann.FaceTransport
 import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+import DifferentialGeometry.Topology.Morse.FaceTransport
 
 set_option autoImplicit false
 
@@ -25,9 +26,58 @@ theorem exists_diffeomorph_sublevel_of_level_transport
     ∃ Ψ : M ≃ₘ⟮I, I⟯ M,
       Ψ '' {x | g (x, 0) ≤ c} = {x | g (x, 1) ≤ c} ∧
       Ψ '' {x | g (x, 0) = c} = {x | g (x, 1) = c} := by
-  obtain ⟨ε, hε, hmargin⟩ := exists_band_margin_of_level_surjective g hg c hreg isCompact_univ
-  exact exists_diffeomorph_image_sublevel_of_band_transport g hg c hε
-    (fun τ hτ x hx => hmargin τ hτ x (mem_univ x) (by simpa only [Real.norm_eq_abs] using hx))
+  let Z := Fin 0 → ℝ
+  let h : M × ℝ → Z := fun _ => 0
+  let T : M × ℝ → ℝ := fun q => g q
+  have hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, Z) ∞ h := contMDiff_const
+  have hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T := by
+    simpa only [T] using hg
+  obtain ⟨ε, hε, hmargin⟩ :=
+    exists_band_margin_of_level_surjective g hg c hreg isCompact_univ
+  have hreg' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = (0 : Z) →
+      T (y, τ) ≤ c + ε →
+      Surjective (mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y) := by
+    intro τ hτ y hy hle v
+    refine ⟨0, ?_⟩
+    have hconst : (fun z => h (z, τ)) = fun _ => (0 : Z) := rfl
+    rw [hconst, mfderiv_const]
+    change (0 : Z) = v
+    exact Subsingleton.elim _ _
+  have hface' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = (0 : Z) →
+      |T (y, τ) - c| < ε →
+      Surjective (mfderiv I 𝓘(ℝ, Z × ℝ) (fun z => (h (z, τ), T (z, τ))) y) := by
+    intro τ hτ y hy hband v
+    have hslice : Surjective (mfderiv I 𝓘(ℝ) (fun z => T (z, τ)) y) := by
+      simpa only [T] using hmargin τ hτ y (mem_univ y)
+        (by simpa only [T, Real.norm_eq_abs] using hband)
+    obtain ⟨w, hw⟩ := hslice v.2
+    refine ⟨w, ?_⟩
+    have hhslice : MDifferentiableAt I 𝓘(ℝ, Z) (fun z => h (z, τ)) y :=
+      ((hh.comp (contMDiff_id.prodMk (contMDiff_const (c := τ)))) y).mdifferentiableAt (by simp)
+    have hTslice : MDifferentiableAt I 𝓘(ℝ) (fun z => T (z, τ)) y :=
+      ((hT.comp (contMDiff_id.prodMk (contMDiff_const (c := τ)))) y).mdifferentiableAt (by simp)
+    have hder : HasMFDerivAt I 𝓘(ℝ, Z × ℝ) (fun z => (h (z, τ), T (z, τ))) y
+        ((mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y).prod
+          (mfderiv I 𝓘(ℝ) (fun z => T (z, τ)) y)) :=
+      hhslice.hasMFDerivAt.prodMk hTslice.hasMFDerivAt
+    have hhzero : mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y = 0 := by
+      rw [show (fun z => h (z, τ)) = fun _ => (0 : Z) from rfl, mfderiv_const]
+    have hgoal : ((mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y).prod
+        (mfderiv I 𝓘(ℝ) (fun z => T (z, τ)) y)) w = v := by
+      rw [hhzero]
+      apply Prod.ext
+      · change (0 : Z) = v.1
+        exact Subsingleton.elim _ _
+      · exact hw
+    rw [hder.mfderiv]
+    exact hgoal
+  obtain ⟨Ψ, -, himage, hfaceimage⟩ :=
+    exists_ambientDiffeomorph_sublevel_of_compact_transport
+      (Y := M) (F := Z) (E := E) (H := H) (I := I)
+      h T hh hT (0 : Z) c hε hreg' hface' isCompact_univ
+      (fun _ _ _ _ _ => mem_univ _)
+  exact ⟨Ψ, by simpa only [h, T, true_and] using himage,
+    by simpa only [h, T, true_and] using hfaceimage⟩
 
 theorem exists_compactSupport_moving_roundDisk :
     ∃ Ψ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),

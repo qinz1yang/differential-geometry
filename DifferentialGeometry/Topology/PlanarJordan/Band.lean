@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Connected.FiniteClosedCover
 import DifferentialGeometry.Topology.PlanarJordan.Innermost
+import DifferentialGeometry.Topology.Connected.FiniteUnion
 
 open Set
 
@@ -23,10 +24,16 @@ theorem exists_band_edge_components {ι : Type*} [Finite ι]
     have haI : a ∈ Icc (-1 : ℝ) 1 := by rcases haedge with ha | ha <;> rw [ha] <;> norm_num
     have hcont : ContinuousOn (fun u => B (a, u)) (Icc (-h) h) :=
       hB.comp (continuous_const.prodMk continuous_id).continuousOn (fun _ hu => ⟨haI, hu⟩)
-    apply (hI.image _ hcont).exists_unique_subset_of_iUnion_disjoint_closed
-      (fun i => (hC i).isCompact.isClosed) hdisj
-    rintro _ ⟨u, hu, rfl⟩
-    exact (hlevel (a, u) ⟨haI, hu⟩).mpr haedge
+    exact exists_subset_of_isPreconnected_subset_iUnion_of_pairwiseDisjoint
+      (fun i => (hC i).isCompact.isClosed) (hI.image _ hcont).isPreconnected
+      (hI.image _ hcont).nonempty
+      (by
+        rintro _ ⟨u, hu, rfl⟩
+        exact (hlevel (a, u) ⟨haI, hu⟩).mpr haedge)
+      (by
+        intro i j hij
+        exact Set.disjoint_left.mpr fun y _ hy =>
+          Set.disjoint_left.mp (hdisj hij) hy.1 hy.2)
   · intro i
     have hrect : IsConnected (Ioo (-1 : ℝ) 1 ×ˢ Icc (-h) h) :=
       (isConnected_Ioo (by norm_num : (-1 : ℝ) < 1)).prod hI

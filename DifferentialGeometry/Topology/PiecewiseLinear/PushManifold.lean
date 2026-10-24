@@ -19,6 +19,11 @@ universe u
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [HasGroupoid X (plGroupoid 3)]
 
+theorem hasPushProperty_of_isPLBall
+    {C : Set (EuclideanSpace ℝ (Fin 3))} (hC : IsPLBall 3 C) :
+    HasPushProperty C :=
+  hasPushProperty_of_isSimplyEmbedded_frontier hC hC.isPLSphere_frontier.isSimplyEmbedded
+
 theorem exists_isPL_homeomorph_push_disk_in_chart
     {C D N : Set X} (hC : IsPolyhedralBall (n := 3) 3 C)
     (hD : IsPolyhedralBall (n := 3) 2 D) (hDC : D ⊆ frontier C)
@@ -32,8 +37,7 @@ theorem exists_isPL_homeomorph_push_disk_in_chart
   have hDe : D ⊆ e.source := hDC.trans (hcomp.isClosed.frontier_subset.trans hCe)
   have hC' := hC.isPLBall_chart_image e he hCe
   have hD' := hD.isPLBall_chart_image e he hDe
-  have hpush := hasPushProperty_of_isSimplyEmbedded_frontier hC'
-    hC'.isPLSphere_frontier.isSimplyEmbedded
+  have hpush := hasPushProperty_of_isPLBall hC'
   have hDC' : e '' D ⊆ frontier (e '' C) := by
     rw [← hC.image_frontier_chart e he hCe]
     exact image_mono hDC

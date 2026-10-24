@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 
 noncomputable section
 
@@ -13,27 +14,13 @@ theorem exists_contDiff_compactSupport_eq_near_closedBall
     (hf : ContDiffOn ℝ ∞ f (Metric.ball (0 : E) R)) :
     ∃ F : E → ℝ, ContDiff ℝ ∞ F ∧ HasCompactSupport F ∧
       ∀ z ∈ Metric.closedBall (0 : E) r, F =ᶠ[𝓝 z] f := by
-  obtain ⟨s, hrs, hsR⟩ := exists_between hrR
-  obtain ⟨t, hst, htR⟩ := exists_between hsR
-  let b : ContDiffBump (0 : E) := ⟨s, t, hr.trans_lt hrs, hst⟩
-  let F : E → ℝ := fun z => b z * f z
-  have hF : ContDiff ℝ ∞ F := by
-    rw [contDiff_iff_contDiffAt]
-    intro z
-    by_cases hz : z ∈ tsupport b
-    · have hzR : z ∈ Metric.ball (0 : E) R := by
-        rw [b.tsupport_eq] at hz
-        exact Metric.closedBall_subset_ball htR hz
-      exact b.contDiffAt.mul ((hf z hzR).contDiffAt (Metric.isOpen_ball.mem_nhds hzR))
-    · have heq : F =ᶠ[𝓝 z] (0 : E → ℝ) := by
-        filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hz] with q hq
-        simp [F, hq]
-      exact contDiffAt_const.congr_of_eventuallyEq heq
-  refine ⟨F, hF, b.hasCompactSupport.mul_right, ?_⟩
-  intro z hz
-  have hzs : z ∈ Metric.ball (0 : E) s := Metric.closedBall_subset_ball hrs hz
-  filter_upwards [b.eventuallyEq_one_of_mem_ball hzs] with q hq
-  simp [F, hq]
+  have hr' : max r 0 = r := max_eq_left hr
+  obtain ⟨F, hF, hFc, hFeq⟩ :=
+    exists_contDiff_compactSupport_extension_on_isCompact
+      (isCompact_closedBall (0 : E) (max r 0)) Metric.isOpen_ball
+      (by rw [hr']; exact Metric.closedBall_subset_ball hrR) hf
+  rw [hr'] at hFeq
+  exact ⟨F, hF, hFc, fun z hz => hFeq.filter_mono (nhds_le_nhdsSet hz)⟩
 
 theorem exists_contDiff_nonneg_compactSupport_eq_near_closedBall
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

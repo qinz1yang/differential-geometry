@@ -18,78 +18,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem coincidentGermPairs_restrictPreimage_of_interior_disk_germs
-    {M : Type*} [TopologicalSpace M]
-    (q : C(closedDisk, M)) {V : Set M} (hV : IsOpen (q ⁻¹' V))
-    (x y : closedDisk)
-    (hx : (x : ℂ) ∈ Metric.ball (0 : ℂ) 1)
-    (hy : (y : ℂ) ∈ Metric.ball (0 : ℂ) 1)
-    (hxV : q x ∈ V) (hyV : q y ∈ V)
-    (hne : x ≠ y) (hxy : q x = q y)
-    (hgerm : Filter.map (diskExtension q) (𝓝 (x : ℂ)) =
-      Filter.map (diskExtension q) (𝓝 (y : ℂ))) :
-    ((⟨x, hxV⟩ : q ⁻¹' V), (⟨y, hyV⟩ : q ⁻¹' V)) ∈
-      coincidentGermPairs (V.restrictPreimage (q : closedDisk → M)) := by
-  let R : Set closedDisk := q ⁻¹' V
-  let qr := V.restrictPreimage (q : closedDisk → M)
-  have hR : IsOpen R := hV
-  have hsource (z : R) :
-      Filter.map (Subtype.val : R → closedDisk) (𝓝 z) = 𝓝 z.val :=
-    hR.isOpenEmbedding_subtypeVal.map_nhds_eq z
-  have hmap (z : R) :
-      Filter.map (Subtype.val : V → M) (Filter.map qr (𝓝 z)) =
-        Filter.map q (𝓝 z.val) := by
-    rw [Filter.map_map]
-    change Filter.map ((q : closedDisk → M) ∘ (Subtype.val : R → closedDisk))
-      (𝓝 z) = Filter.map q (𝓝 z.val)
-    rw [← Filter.map_map, hsource]
-  have hrestriction : diskExtension q ∘ (Subtype.val : closedDisk → ℂ) =
-      (q : closedDisk → M) := funext (diskExtension_coe q)
-  have hdisk (z : closedDisk) (hz : (z : ℂ) ∈ Metric.ball (0 : ℂ) 1) :
-      Filter.map q (𝓝 z) = Filter.map (diskExtension q) (𝓝 (z : ℂ)) := by
-    calc
-      Filter.map q (𝓝 z) =
-          Filter.map (diskExtension q ∘ (Subtype.val : closedDisk → ℂ)) (𝓝 z) :=
-        congrArg (fun f : closedDisk → M => Filter.map f (𝓝 z)) hrestriction.symm
-      _ = Filter.map (diskExtension q) (𝓝 (z : ℂ)) := by
-        rw [← Filter.map_map, map_nhds_subtype_val]
-        rw [nhdsWithin_eq_nhds.2
-          (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz)
-            Metric.ball_subset_closedBall)]
-  have hfull (z : R) (hz : (z.val : ℂ) ∈ Metric.ball (0 : ℂ) 1) :
-      Filter.map (Subtype.val : V → M) (Filter.map qr (𝓝 z)) =
-        Filter.map (diskExtension q) (𝓝 (z.val : ℂ)) :=
-    (hmap z).trans (hdisk z.val hz)
-  refine ⟨fun h => hne (congrArg Subtype.val h), Subtype.ext hxy, ?_⟩
-  apply Filter.map_injective (Subtype.val_injective : Function.Injective (Subtype.val : V → M))
-  exact (hfull ⟨x, hxV⟩ hx).trans (hgerm.trans (hfull ⟨y, hyV⟩ hy).symm)
-
-private theorem exists_coordinate_outside_finite
-    (e : OpenPartialHomeomorph ℂ ℂ) (h0 : (0 : ℂ) ∈ e.target)
-    (D : Set closedDisk) (hD : D.Finite) (ε : ℝ) (hε : 0 < ε) :
-    ∃ w : ℂ, 0 < ‖w‖ ∧ ‖w‖ < ε ∧ w ∈ e.target ∧
-      ∀ z : closedDisk, (z : ℂ) = e.symm w → z ∉ D := by
-  classical
-  let A : Set ℂ := insert 0 ((fun z : closedDisk => e (z : ℂ)) '' D)
-  have hA : A.Finite := (hD.image (fun z : closedDisk => e (z : ℂ))).insert 0
-  have hnear : e.target ∩ Metric.ball (0 : ℂ) ε ∈ 𝓝 (0 : ℂ) :=
-    inter_mem (e.open_target.mem_nhds h0) (Metric.ball_mem_nhds 0 hε)
-  have hinfinite : (e.target ∩ Metric.ball (0 : ℂ) ε).Infinite :=
-    infinite_of_mem_nhds (0 : ℂ) hnear
-  obtain ⟨w, hw, hwnot⟩ := hinfinite.exists_notMem_finite hA
-  have hw0 : w ≠ 0 := by
-    intro h
-    apply hwnot
-    exact Set.mem_insert_iff.mpr (Or.inl h)
-  refine ⟨w, norm_pos_iff.mpr hw0,
-    by simpa only [Metric.mem_ball, dist_zero_right] using hw.2, hw.1, ?_⟩
-  intro z hz hzD
-  apply hwnot
-  apply Set.mem_insert_of_mem
-  refine ⟨z, hzD, ?_⟩
-  change e (z : ℂ) = w
-  rw [hz, e.right_inv hw.1]
-
 theorem IsMorreyDisk.not_branched_height_zero_germ_of_finite_restriction
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -119,28 +47,8 @@ theorem IsMorreyDisk.not_branched_height_zero_germ_of_finite_restriction
       let H : ℂ → ℝ := fun w => GramQ N (X (e.symm w) - X a)
       ∀ ζ : ℂ, ζ ^ (m + 1) = 1 → ζ ≠ 1 →
         ¬ (∀ᶠ w in 𝓝 (0 : ℂ), H w - H (ζ * w) = 0) := by
-  intro U p GramQ P X F hreg hpower N lift hsplit H ζ hζpower hζne hzero
-  obtain ⟨ε, hε, hgerms⟩ :=
-    hq.coincident_regular_germs_of_branched_height_zero_germ
-      m b e hae hea heinterior hechart hreg hpower N lift hsplit ζ hζpower hζne hzero
-  have h0target : (0 : ℂ) ∈ e.target := by
-    rw [← hea]
-    exact e.map_source hae
-  obtain ⟨w, hwpos, hwε, _hwt, hwavoid⟩ :=
-    exists_coordinate_outside_finite e h0target (q ⁻¹' S) hfinite ε hε
-  obtain ⟨hx, hy, hne, _hrankx, _hranky, hxy, hgerm⟩ := hgerms w hwpos hwε
-  let x : closedDisk := ⟨e.symm w, Metric.ball_subset_closedBall hx⟩
-  let y : closedDisk := ⟨e.symm (ζ * w), Metric.ball_subset_closedBall hy⟩
-  have hxV : q x ∈ Sᶜ := hwavoid x rfl
-  have hvalue : q x = q y :=
-    (diskExtension_coe q x).symm.trans (hxy.trans (diskExtension_coe q y))
-  have hyV : q y ∈ Sᶜ := hvalue ▸ hxV
-  have hdistinct : x ≠ y := fun h => hne (congrArg Subtype.val h)
-  have hopen : IsOpen (q ⁻¹' Sᶜ) := hfinite.isClosed.isOpen_compl
-  have hpair := coincidentGermPairs_restrictPreimage_of_interior_disk_germs
-    q hopen x y hx hy hxV hyV hdistinct hvalue hgerm
-  rw [hno] at hpair
-  exact hpair
+  exact IsMorreyDisk.not_eventually_eq_zero_of_branched_height_difference
+    hq S hfinite hno m b e hae hea heinterior hechart
 
 end DifferentialGeometry.Geometry
 
@@ -195,7 +103,7 @@ theorem profile_branched_height_not_zero_germ
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)}
   have hprofile := profile_regular_value_restriction_no_coincident_germs
     hd3 g a ha ρ hρ hbase hcontact γU q hγ hq hγzero Q hQ
-  exact hq.not_branched_height_zero_germ_of_finite_restriction
+  exact hq.not_eventually_eq_zero_of_branched_height_difference
     (q '' B) hprofile.1 hprofile.2.2 m b e hae hea heinterior hechart
 
 end DiskRegularity.ConsumerAudit

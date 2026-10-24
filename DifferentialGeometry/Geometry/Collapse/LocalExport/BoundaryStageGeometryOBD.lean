@@ -43,7 +43,7 @@ theorem preimage_subset_interior_of_relInterior {Y Z : Type*} [TopologicalSpace 
 theorem isCompact_preimage_of_subset_range {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {ι : Y → Z} (hι : IsEmbedding ι) {K : Set Z} (hK : IsCompact K)
     (hKr : K ⊆ range ι) : IsCompact (ι ⁻¹' K) :=
-  hι.isInducing.isCompact_iff.2 (by rwa [image_preimage_eq_of_subset hKr])
+  hι.isInducing.isCompact_preimage' hK hKr
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

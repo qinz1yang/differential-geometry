@@ -1,6 +1,7 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
 
 set_option autoImplicit false
 noncomputable section
@@ -103,46 +104,11 @@ theorem lRegularizedAction_continuousWithinAt_of_carrier
     ContinuousWithinAt (fun R ↦ lRegularizedAction S R alpha a b) (Set.Iic T) T := by
   have hlag := lRegularizedLagrangian_continuousOn_carrier
     (I := I) (M := M) (D := D) S hS alpha halpha
-  have hboxAll : ∀ R : ℝ, R ≤ T → ∀ s ∈ [[a, b]], R - s ^ 2 ∈ D.carrier := by
-    intro R hR s hs
-    exact hdown (hslab s hs) (by linarith [hR, sq_nonneg s])
-  have hKsub : Set.Icc (T - 1) T ×ˢ [[a, b]] ⊆
-      {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.carrier} := by
-    rintro ⟨R, s⟩ ⟨hR, hs⟩
-    exact hboxAll R hR.2 s hs
-  have hcompLag : ContinuousOn (fun q : ℝ × ℝ ↦ lRegularizedLagrangian S q.1 alpha q.2)
-      (Set.Icc (T - 1) T ×ˢ [[a, b]]) := hlag.mono hKsub
-  obtain ⟨C, hC⟩ := (isCompact_Icc.prod isCompact_uIcc).exists_bound_of_continuousOn hcompLag
-  let C₀ : ℝ := max C 0
-  have hnb : Set.Icc (T - 1) T ∈ 𝓝[Set.Iic T] T := by
-    refine mem_of_superset
-      (Filter.inter_mem (nhdsWithin_le_nhds (Ioi_mem_nhds (by linarith : T - 1 < T)))
-        self_mem_nhdsWithin) ?_
-    intro R hR
-    exact ⟨le_of_lt hR.1, hR.2⟩
-  refine intervalIntegral.continuousWithinAt_of_dominated_interval (s := Set.Iic T) (x₀ := T)
-    (a := a) (b := b) (bound := fun _ ↦ C₀) ?_ ?_ intervalIntegrable_const ?_
-  · filter_upwards [hnb] with R hR
-    have hcontOn : ContinuousOn (fun s : ℝ ↦ lRegularizedLagrangian S R alpha s) (Ι a b) :=
-      ContinuousOn.comp' (g := fun q : ℝ × ℝ ↦ lRegularizedLagrangian S q.1 alpha q.2)
-        (f := fun s : ℝ ↦ (R, s)) (s := Ι a b)
-        (t := Set.Icc (T - 1) T ×ˢ [[a, b]]) hcompLag
-        (continuous_const.prodMk continuous_id).continuousOn
-        (fun s hs ↦ ⟨hR, uIoc_subset_uIcc hs⟩)
-    exact hcontOn.aestronglyMeasurable measurableSet_uIoc
-  · filter_upwards [hnb] with R hR
-    exact ae_of_all _ (fun s hs ↦ by
-      exact (hC (R, s) ⟨hR, uIoc_subset_uIcc hs⟩).trans (le_max_left C 0))
-  · refine ae_of_all _ (fun s hs ↦ ?_)
-    have hs' : s ∈ [[a, b]] := uIoc_subset_uIcc hs
-    refine ContinuousWithinAt.comp
-      (g := fun q : ℝ × ℝ ↦ lRegularizedLagrangian S q.1 alpha q.2)
-      (f := fun R : ℝ ↦ (R, s))
-      (s := Set.Iic T) (t := {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.carrier})
-      (x := T) ?_ ?_ ?_
-    · exact hlag.continuousWithinAt (hslab s hs')
-    · exact (continuous_id.prodMk continuous_const).continuousWithinAt
-    · intro R hR
-      exact hboxAll R hR s hs'
+  refine intervalIntegral.continuousWithinAt_of_continuousOn_Iic_prod
+    (F := fun R s => lRegularizedLagrangian S R alpha s) ?_
+  exact hlag.mono (by
+    intro q hq
+    have hq1 : q.1 ≤ T := hq.1
+    exact hdown (hslab q.2 hq.2) (by linarith [hq1, sq_nonneg q.2]))
 
 end DifferentialGeometry.RicciFlow.Perelman

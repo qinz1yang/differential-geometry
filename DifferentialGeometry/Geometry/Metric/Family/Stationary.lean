@@ -10,7 +10,7 @@ namespace Curvature
 
 open Bundle Manifold MeasureTheory Set Filter
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

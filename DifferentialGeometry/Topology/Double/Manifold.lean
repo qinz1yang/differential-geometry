@@ -10,13 +10,56 @@ open scoped ContDiff Topology
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 namespace DifferentialGeometry.Topology
 
-theorem exists_smoothAtlas_intrinsicDouble
+theorem exists_smoothStructure_double_of_collar
+    {M E H F G : Type} [TopologicalSpace M] [CompactSpace M] [T2Space M]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H M]
+    (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M]
+    (B : Set M) [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace G] [ChartedSpace G B] (J : ModelWithCorners ℝ F G)
+    [hJ : IsManifold J ∞ B] [hJB : BoundarylessManifold J B]
+    (L : (F × ℝ) ≃L[ℝ] E)
+    (r : C(M, ℝ)) (hr : ∀ b : B, r b.val = 0)
+    (hz : ∀ x, r x = 0 → x ∈ B) (hn : ∀ x, 0 ≤ r x)
+    (hI : ∀ x, 0 < r x → I.IsInteriorPoint x)
+    {a : ℝ} [Fact ((0 : ℝ) < a)]
+    (c : C(B × Icc (0 : ℝ) a, M))
+    (hheight : ∀ q, r (c q) = q.2.val)
+    (hsmall : ∀ x, r x ≤ a → x ∈ range c) (hc : IsEmbedding c) (ha : 0 < a)
+    (Y : Opens M) (hY : (Y : Set M) = {x | r x < a})
+    (d : Diffeomorph (J.prod (𝓡∂ 1)) I
+      (⟨{q : B × Icc (0 : ℝ) a | q.2.val < a},
+        isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩ :
+          Opens (B × Icc (0 : ℝ) a)) Y ∞)
+    (hd : ∀ q, (d q).val = c q.val) :
+    ∃ A : ChartedSpace E (Double B), let _ := A
+      IsManifold 𝓘(ℝ, E) ∞ (Double B) ∧
+      BoundarylessManifold 𝓘(ℝ, E) (Double B) ∧
+      T2Space (Double B) ∧
+      ContMDiff I 𝓘(ℝ, E) ∞ (doublePositive B) ∧
+      ContMDiff I 𝓘(ℝ, E) ∞ (doubleNegative B) ∧
+      ∀ b : B, ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
+        (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b) {q | |q.2| < a} ∧
+        ContMDiffOn 𝓘(ℝ, E) (J.prod 𝓘(ℝ, ℝ)) ∞
+          (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).symm
+          {z | |doubleHeight B r hr z| < a} := by
+  obtain ⟨d', hd'⟩ := DifferentialGeometry.Manifold.BoundaryCollar.exists_positiveCoordinates_diffeomorph
+    J I r c hheight Y hY d hd
+  obtain ⟨A, hA, hp, hm, hs⟩ := exists_smoothAtlas_double_of_collar I B J L r hr hz hn hI c hheight
+    hsmall hc ha d' hd'
+  let _ := A
+  have hcopies := contMDiff_double_copies_of_collar I B J r hr hz hn c hheight hsmall hc ha Y hY d hd
+    hp hm (fun b => (hs b).1)
+  exact ⟨A, hA, inferInstance, t2Space_double B r hr hz, hcopies.1, hcopies.2, hs⟩
+
+theorem exists_smoothStructure_double_boundary
     {n : ℕ} {M : Type} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
     [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M] :
     ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1)))
         (Double ((𝓡∂ (n + 1)).boundary M)), let _ := A
       IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) ∞
+        (Double ((𝓡∂ (n + 1)).boundary M)) ∧
+      BoundarylessManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))
         (Double ((𝓡∂ (n + 1)).boundary M)) ∧
       T2Space (Double ((𝓡∂ (n + 1)).boundary M)) ∧
       ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) ∞
@@ -42,16 +85,27 @@ theorem exists_smoothAtlas_intrinsicDouble
     exact HasSmoothBoundary.finrank_boundaryE_succ
   let L : (HasSmoothBoundary.boundaryE I × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
     ContinuousLinearEquiv.ofFinrankEq hdim
-  obtain ⟨d', hd'⟩ := DifferentialGeometry.Manifold.BoundaryCollar.exists_positiveCoordinates_diffeomorph
-    J I r c hheight Y hY d hd
   have hboundary : IsManifold J ∞ (I.boundary M) := by infer_instance
-  obtain ⟨A, hA, hp, hm, hs⟩ := @exists_smoothAtlas_double_of_collar M (EuclideanSpace ℝ (Fin (n + 1)))
-    (EuclideanHalfSpace (n + 1)) (HasSmoothBoundary.boundaryE I) (HasSmoothBoundary.boundaryH I)
-    _ _ _ _ _ _ _ I _ (I.boundary M) _ _ _ _ J hboundary _ L r hr hz hn hI a c hheight
-    hsmall hc.isEmbedding ha d' hd'
-  let _ := A
-  have hcopies := contMDiff_double_copies_of_collar I (I.boundary M) J r hr hz hn c hheight hsmall hc.isEmbedding
-    ha Y hY d hd hp hm (fun b => (hs b).1)
-  exact ⟨A, hA, t2Space_double (I.boundary M) r hr hz, hcopies⟩
+  have hboundaryless : BoundarylessManifold J (I.boundary M) := by infer_instance
+  obtain ⟨A, hA, hB, hT2, hp, hm, _⟩ :=
+    exists_smoothStructure_double_of_collar (hJ := hboundary) (hJB := hboundaryless)
+      I (I.boundary M) J L r hr hz hn hI c hheight hsmall hc.isEmbedding ha Y hY d hd
+  exact ⟨A, hA, hB, hT2, hp, hm⟩
+
+theorem exists_smoothAtlas_intrinsicDouble
+    {n : ℕ} {M : Type} [TopologicalSpace M]
+    [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+    [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M] :
+    ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1)))
+        (Double ((𝓡∂ (n + 1)).boundary M)), let _ := A
+      IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) ∞
+        (Double ((𝓡∂ (n + 1)).boundary M)) ∧
+      T2Space (Double ((𝓡∂ (n + 1)).boundary M)) ∧
+      ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) ∞
+        (doublePositive ((𝓡∂ (n + 1)).boundary M)) ∧
+      ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) ∞
+        (doubleNegative ((𝓡∂ (n + 1)).boundary M)) := by
+  obtain ⟨A, hA, _, hT2, hp, hm⟩ := exists_smoothStructure_double_boundary (n := n) (M := M)
+  exact ⟨A, hA, hT2, hp, hm⟩
 
 end DifferentialGeometry.Topology

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Set Bundle _root_.Manifold Filter
+open Set _root_.Bundle _root_.Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates

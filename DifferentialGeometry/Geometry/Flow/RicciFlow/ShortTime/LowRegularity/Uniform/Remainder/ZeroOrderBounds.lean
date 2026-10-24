@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
+import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNorm
+import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 
 noncomputable section
 
@@ -34,43 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem smoothCc_norm_le_of_fibreSq (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (S : SmoothCcTensor g r s) {K : ℝ} (hK : 0 ≤ K)
-    (hS : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x) ≤ K ^ 2) :
-    ‖S‖ ≤ K *
-      Real.sqrt ((riemannianVolumeMeasure (I := I) (M := M) g).real Set.univ) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have hvol : 0 ≤ (riemannianVolumeMeasure (I := I) (M := M) g).real Set.univ :=
-    ENNReal.toReal_nonneg
-  have hsq : ‖S‖ ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [SmoothCcTensor.norm_def S]
-    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s
-      (fun x => S.toSection x)
-  have hint : ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      (riemannianVolumeMeasure (I := I) (M := M) g).real Set.univ * K ^ 2 := by
-    have hle := MeasureTheory.integral_mono_of_nonneg
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g)
-      (f := fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
-      (g := fun _ : M => K ^ 2)
-      (Filter.Eventually.of_forall
-        (fun x => riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x _))
-      (MeasureTheory.integrable_const _)
-      (Filter.Eventually.of_forall hS)
-    simpa only [MeasureTheory.integral_const, smul_eq_mul] using hle
-  have hfinal : ‖S‖ ^ 2 ≤
-      (K * Real.sqrt ((riemannianVolumeMeasure (I := I) (M := M) g).real Set.univ)) ^ 2 := by
-    rw [hsq, mul_pow, Real.sq_sqrt hvol, mul_comm (K ^ 2)]
-    exact hint
-  have hsqrt := Real.sqrt_le_sqrt hfinal
-  rwa [Real.sqrt_sq (norm_nonneg S),
-    Real.sqrt_sq (mul_nonneg hK (Real.sqrt_nonneg _))] at hsqrt
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ) :
     (riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ ≤
@@ -78,13 +43,14 @@ theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
         (riemannianVolumeMeasure (I := I) (M := M) gBase).real Set.univ := by
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) gBase) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) gBase
-  have hmeas := (volumeMeasure_cross_le (I := I) (M := M) gBase g₀ hEq).1
-  have hpt := Measure.le_iff'.mp hmeas Set.univ
-  rw [Measure.smul_apply, smul_eq_mul] at hpt
+  have hmeas :=
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_apply_le_of_inner_le_on
+      (I := I) (M := M) gBase g₀ (A := Set.univ) MeasurableSet.univ
+      (Q := Λ) (zero_lt_one.trans_le hEq.1) (fun x _ v => (hEq.2 x (Set.mem_univ x) v).2)
   have hne : ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) *
       (riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ ≠ ⊤ :=
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
-  have htoReal := ENNReal.toReal_mono hne hpt
+  have htoReal := ENNReal.toReal_mono hne hmeas
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at htoReal
   exact htoReal
 
@@ -368,7 +334,9 @@ theorem staticN_h1_le (gBase g₀ : SmoothRiemannianMetric I M)
     have hj1 : j ≤ 1 := by
       have hj2 : j < 2 := Finset.mem_range.mp hj
       omega
-    exact smoothCc_norm_le_of_fibreSq (I := I) (M := M) g₀ _ hKsup (hsup j hj1)
+    exact DifferentialGeometry.Analysis.Integral.L2.tensorL2Norm_le_of_fibreNormSq_le
+      (I := I) (M := M) (S := iteratedCovGrad (I := I) g₀ 0 2 j
+        (deTurckRHSSection (I := I) gBase g₀)) hKsup (hsup j hj1)
   have hsum : ∑ j ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (deTurckRHSSection (I := I) gBase g₀)‖ ≤
         2 * (Ksup *

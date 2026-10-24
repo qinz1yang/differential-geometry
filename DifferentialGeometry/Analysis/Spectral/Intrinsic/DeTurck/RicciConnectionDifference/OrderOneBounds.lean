@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
+import DifferentialGeometry.Geometry.Metric.TensorSymmetrization
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -71,30 +73,7 @@ private lemma one_symm_eq (g : SmoothRiemannianMetric I M)
       smoothCcTensorBilinForm (I := I) g S x u w =
         smoothCcTensorBilinForm (I := I) g S x w u) :
     ccTensor02Symm (I := I) (M := M) g S = S := by
-  have hswap : domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) S = S := by
-    refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
-    rw [domDomCongrSection_unitModel]
-    refine ContinuousMultilinearMap.ext (fun v => ?_)
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    have hv : ∀ u w : TangentSpace I x,
-        unitModel (I := I) (M := M) g 2 S x ![u, w] =
-          unitModel (I := I) (M := M) g 2 S x ![w, u] := by
-      intro u w
-      rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x u w,
-        unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x w u]
-      exact hsymm x u w
-    have hveta : (fun i => v ((Equiv.swap (0 : Fin 2) 1) i)) = ![v 1, v 0] := by
-      funext i
-      fin_cases i <;> rfl
-    have hveta' : v = ![v 0, v 1] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hveta]
-    conv_rhs => rw [hveta']
-    exact hv (v 1) (v 0)
-  have htwo : S + S = (2 : Real) • S := (two_smul Real S).symm
-  rw [ccTensor02Symm, hswap, htwo, smul_smul,
-    show (1 / 2 : Real) * 2 = 1 by norm_num, one_smul]
+  exact DifferentialGeometry.TensorMetric.symmetrization_eq_self_of_symm (I := I) (M := M) g S hsymm
 
 private def oneOut0312 : Equiv.Perm (Fin 4) :=
   ⟨![0, 3, 1, 2], ![0, 2, 3, 1], by decide, by decide⟩
@@ -548,16 +527,11 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
   obtain ⟨C0, hC00, hcoeff⟩ := linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (I := I) (M := M) g
   let d : Real := Module.finrank Real E
   let C : Real := d * C0
-  let delta0 : Real := 1 / (16 * (1 + C))
   have hC : 0 ≤ C := mul_nonneg (Nat.cast_nonneg (Module.finrank Real E)) hC00
-  have hden : 0 < 16 * (1 + C) := by linarith only [hC]
-  have hdelta0 : 0 < delta0 := by
-    dsimp only [delta0]
-    exact one_div_pos.mpr hden
-  have hdelta0half : delta0 < 1 / 2 := by
-    dsimp only [delta0]
-    apply (div_lt_iff₀ hden).2
-    linarith only [hC]
+  obtain ⟨delta0, hdelta0, hdelta0half, habsorb⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_absorptive_energy_estimate_of_green_identity
+      (V := SmoothCcTensor g 0 2) (Y := ℝ)
+      (c0 := 0) (c1 := C) (c2 := 1) (by norm_num) hC (by norm_num)
   refine ⟨delta0, hdelta0, hdelta0half, ?_⟩
   intro W hWsymm delta s hdelta0' hdeltaCap hWbound hs
   let P : SmoothCcTensor g 0 2 := s • W
@@ -670,24 +644,39 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
           tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
             (I := I) (M := M) g 0 3 D
         exact congrArg (fun z : Real => C * delta * z) hnorm.symm
-  have hsmall : 2 * C * delta ≤ 1 / 8 := by
-    have hcap : delta * (16 * (1 + C)) ≤ 1 :=
-      (le_div_iff₀ hden).mp hdeltaCap
-    nlinarith only [hcap, hdelta0']
-  change (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2
-      W.toFun U.toFun ≤ (1 / 8 : Real) * ‖D‖ ^ 2
-  calc
-    (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun =
-        2 * (-tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun) := by
-      rw [neg_mul, mul_neg]
-    _ ≤ 2 * |tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun| :=
-      mul_le_mul_of_nonneg_left (neg_le_abs _) (by norm_num)
-    _ ≤ 2 * (C * delta * ‖D‖ ^ 2) :=
-      mul_le_mul_of_nonneg_left habs (by norm_num)
-    _ = (2 * C * delta) * ‖D‖ ^ 2 := by
-      simp only [mul_assoc]
-    _ ≤ (1 / 8 : Real) * ‖D‖ ^ 2 :=
-      mul_le_mul_of_nonneg_right hsmall (sq_nonneg _)
+  have hCdelta : 0 ≤ C * delta := mul_nonneg hC hdelta0'
+  have hpair : -2 * inner ℝ W U ≤
+      2 * ‖C * delta * ‖D‖‖ * ‖‖D‖‖ := by
+    rw [SmoothCcTensor.inner_def]
+    calc
+      (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun =
+          2 * (-tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun) := by
+        rw [neg_mul, mul_neg]
+      _ ≤ 2 * |tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun| :=
+        mul_le_mul_of_nonneg_left (neg_le_abs _) (by norm_num)
+      _ ≤ 2 * (C * delta * ‖D‖ ^ 2) :=
+        mul_le_mul_of_nonneg_left habs (by norm_num)
+      _ = 2 * (C * delta * ‖D‖) * ‖D‖ := by ring
+      _ = 2 * ‖C * delta * ‖D‖‖ * ‖‖D‖‖ := by
+        rw [Real.norm_eq_abs, Real.norm_eq_abs,
+          abs_of_nonneg (mul_nonneg hCdelta (norm_nonneg D)),
+          abs_of_nonneg (norm_nonneg D)]
+  have hA : ‖C * delta * ‖D‖‖ ≤ 0 * delta * ‖W‖ + C * delta * ‖‖D‖‖ := by
+    simp only [Real.norm_eq_abs,
+      abs_of_nonneg (mul_nonneg hCdelta (norm_nonneg D)),
+      abs_of_nonneg (norm_nonneg D), zero_mul, zero_add]
+    exact le_rfl
+  have hB : ‖‖D‖‖ ≤ 1 * ‖‖D‖‖ := by
+    simp only [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg D), one_mul]
+    exact le_rfl
+  have hgen := habsorb delta (fun _ => U)
+    (fun _ => C * delta * ‖D‖) (fun _ => ‖D‖) (fun _ => ‖D‖) W
+    hdelta0' hdeltaCap hpair hA hB
+  have hzero : (16 : Real) * (0 * 1) ^ 2 = 0 := by norm_num
+  rw [hzero] at hgen
+  simp only [zero_mul, add_zero] at hgen
+  simpa only [U, D, SmoothCcTensor.inner_def, Real.norm_eq_abs,
+    abs_of_nonneg (norm_nonneg D)] using hgen
 
 end Spectral
 end Analysis

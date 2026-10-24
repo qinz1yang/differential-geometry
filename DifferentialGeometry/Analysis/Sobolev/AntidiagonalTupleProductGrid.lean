@@ -318,5 +318,155 @@ theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
         rw [antidiagonalTupleGridWindowMulConst, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun j _ => by rw [Finset.sum_mul])
 
+noncomputable def antidiagonalTupleGridWindowShiftConstant (Λ : ℝ) (k : ℕ) : ℝ :=
+  ∑ m ∈ Finset.range (k + 1), Λ ^ m * antidiagonalTupleGridCount m
+
+lemma antidiagonalTupleGridWindowShiftConstant_nonneg {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (k : ℕ) : 0 ≤ antidiagonalTupleGridWindowShiftConstant Λ k :=
+  Finset.sum_nonneg (fun m _ => mul_nonneg (pow_nonneg hΛ0 m)
+    (antidiagonalTupleGridCount_nonneg m))
+
+private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
+    (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {n m : ℕ} (hn : n ≤ m) (hm : 1 ≤ m)
+    (e : Fin n → ℕ) (he : ∑ q, e q = m) :
+    (∏ q : Fin n, b (e q)) ≤
+      Λ ^ m * antidiagonalTupleGridWindow (fun j => b (j + 1)) m := by
+  classical
+  have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
+  set b' : ℕ → ℝ := fun j => b (j + 1) with hb'def
+  have hb'nn : ∀ j, 0 ≤ b' j := fun j => hb _
+  set W : ℝ := antidiagonalTupleGridWindow b' m with hWdef
+  have hW1 : (1 : ℝ) ≤ W :=
+    one_le_antidiagonalTupleGridWindow b' hb'nn (by omega)
+  have hWnn : (0 : ℝ) ≤ W := le_trans zero_le_one hW1
+  set S : Finset (Fin n) := Finset.univ.filter (fun q => 2 ≤ e q) with hSdef
+  set Sc : Finset (Fin n) := Finset.univ.filter (fun q => ¬ (2 ≤ e q)) with hScdef
+  set mT : ℕ := ∑ q ∈ S, (e q - 1) with hmTdef
+  have hSe : ∀ q ∈ S, 2 ≤ e q := by
+    intro q hq; rw [hSdef, Finset.mem_filter] at hq; exact hq.2
+  have hSsum : ∑ q ∈ S, e q ≤ m := by
+    rw [← he]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun q _ _ => Nat.zero_le _)
+  have hmT_add : mT + S.card = ∑ q ∈ S, e q := by
+    rw [hmTdef, Finset.card_eq_sum_ones, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun q hq => by have := hSe q hq; omega)
+  have hcardS : S.card ≤ mT := by
+    rw [hmTdef, Finset.card_eq_sum_ones]
+    exact Finset.sum_le_sum (fun q hq => by have := hSe q hq; omega)
+  have hmT_lt : mT < m := by
+    rcases Nat.eq_zero_or_pos S.card with hc | hc
+    · have hS0 : S = ∅ := Finset.card_eq_zero.mp hc
+      have hz : mT = 0 := by rw [hmTdef, hS0, Finset.sum_empty]
+      omega
+    · omega
+  obtain ⟨f, hsum_f, hprod_f⟩ : ∃ f : Fin S.card → ℕ,
+      (∑ i, f i = mT) ∧ (∏ i, b' (f i)) = ∏ q ∈ S, b (e q) := by
+    refine ⟨fun i => e ((S.equivFin.symm i : {x // x ∈ S}) : Fin n) - 1, ?_, ?_⟩
+    · have h1 : (∑ i : Fin S.card,
+            (e ((S.equivFin.symm i : {x // x ∈ S}) : Fin n) - 1)) =
+          ∑ q : {x // x ∈ S}, (e (q : Fin n) - 1) :=
+        Fintype.sum_equiv S.equivFin.symm _ _ (fun i => rfl)
+      rw [h1, hmTdef]
+      exact Finset.sum_coe_sort S (fun q => e q - 1)
+    · have h1 : (∏ i : Fin S.card,
+            b' (e ((S.equivFin.symm i : {x // x ∈ S}) : Fin n) - 1)) =
+          ∏ q : {x // x ∈ S}, b' (e (q : Fin n) - 1) :=
+        Fintype.prod_equiv S.equivFin.symm _ _ (fun i => rfl)
+      rw [h1, Finset.prod_coe_sort S (fun q => b' (e q - 1))]
+      refine Finset.prod_congr rfl (fun q hq => ?_)
+      have h2 := hSe q hq
+      simp only [hb'def]
+      congr 1
+      omega
+  have hmem : f ∈ Finset.Nat.antidiagonalTuple S.card mT :=
+    Finset.Nat.mem_antidiagonalTuple.mpr hsum_f
+  have hbig : (∏ q ∈ S, b (e q)) ≤ W := by
+    rw [← hprod_f, hWdef]
+    refine le_trans
+      (prodTerm_le_antidiagonalTupleGrid b' hb'nn mT S.card (by omega) f hmem) ?_
+    exact antidiagonalTupleGrid_le_window b' hb'nn hmT_lt
+  have hsmall : (∏ q ∈ Sc, b (e q)) ≤ Λ ^ Sc.card := by
+    calc (∏ q ∈ Sc, b (e q))
+        ≤ ∏ _q ∈ Sc, Λ := by
+          refine Finset.prod_le_prod₀ (fun q _ => hb _) (fun q hq => ?_)
+          rw [hScdef, Finset.mem_filter] at hq
+          have hq2 : e q = 0 ∨ e q = 1 := by omega
+          rcases hq2 with h | h <;> rw [h]
+          · exact h0
+          · exact h1
+      _ = Λ ^ Sc.card := by rw [Finset.prod_const]
+  have hSc_le : Sc.card ≤ m := le_trans (le_trans (Finset.card_filter_le _ _)
+    (le_of_eq (Finset.card_univ.trans (Fintype.card_fin n)))) hn
+  have hpow : Λ ^ Sc.card ≤ Λ ^ m := pow_le_pow_right₀ hΛ1 hSc_le
+  have hsplit : (∏ q : Fin n, b (e q)) = (∏ q ∈ S, b (e q)) * ∏ q ∈ Sc, b (e q) := by
+    rw [hSdef, hScdef]
+    exact (Finset.prod_filter_mul_prod_filter_not Finset.univ (fun q => 2 ≤ e q)
+      (fun q => b (e q))).symm
+  rw [hsplit]
+  calc (∏ q ∈ S, b (e q)) * ∏ q ∈ Sc, b (e q)
+      ≤ W * Λ ^ m := by
+        refine mul_le_mul hbig (le_trans hsmall hpow) (Finset.prod_nonneg (fun q _ => hb _)) hWnn
+    _ = Λ ^ m * W := by ring
+
+private lemma gridShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
+    (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {m : ℕ} (hm1 : 1 ≤ m) :
+    antidiagonalTupleGrid b m ≤
+      Λ ^ m * antidiagonalTupleGridCount m *
+        antidiagonalTupleGridWindow (fun j => b (j + 1)) m := by
+  classical
+  have hb'nn : ∀ j, 0 ≤ (fun j => b (j + 1)) j := fun j => hb _
+  set W : ℝ := antidiagonalTupleGridWindow (fun j => b (j + 1)) m with hWdef
+  rw [antidiagonalTupleGrid, antidiagonalTupleGridCount]
+  have hterm : ∀ n' ∈ Finset.range (m + 1),
+      (∑ e ∈ Finset.Nat.antidiagonalTuple n' m, ∏ q : Fin n', b (e q)) ≤
+        ((Finset.Nat.antidiagonalTuple n' m).card : ℝ) * (Λ ^ m * W) := by
+    intro n' hn'
+    have hn'le : n' ≤ m := by have := Finset.mem_range.mp hn'; omega
+    calc (∑ e ∈ Finset.Nat.antidiagonalTuple n' m, ∏ q : Fin n', b (e q))
+        ≤ ∑ _e ∈ Finset.Nat.antidiagonalTuple n' m, Λ ^ m * W := by
+          refine Finset.sum_le_sum (fun e he => ?_)
+          exact prodShift hb hΛ1 h0 h1 hn'le hm1 e
+            (Finset.Nat.mem_antidiagonalTuple.mp he)
+      _ = ((Finset.Nat.antidiagonalTuple n' m).card : ℝ) * (Λ ^ m * W) := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+  calc (∑ n' ∈ Finset.range (m + 1),
+          ∑ e ∈ Finset.Nat.antidiagonalTuple n' m, ∏ q : Fin n', b (e q))
+      ≤ ∑ n' ∈ Finset.range (m + 1),
+          ((Finset.Nat.antidiagonalTuple n' m).card : ℝ) * (Λ ^ m * W) :=
+        Finset.sum_le_sum hterm
+    _ = Λ ^ m * (∑ n' ∈ Finset.range (m + 1),
+          ((Finset.Nat.antidiagonalTuple n' m).card : ℝ)) * W := by
+        rw [← Finset.sum_mul]; ring
+
+theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
+    (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {k : ℕ} (hk : 1 ≤ k) :
+    antidiagonalTupleGridWindow b (k + 1) ≤
+      antidiagonalTupleGridWindowShiftConstant Λ k * antidiagonalTupleGridWindow (fun j => b (j + 1)) k := by
+  classical
+  have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
+  have hb'nn : ∀ j, 0 ≤ (fun j => b (j + 1)) j := fun j => hb _
+  set Wk : ℝ := antidiagonalTupleGridWindow (fun j => b (j + 1)) k with hWkdef
+  have hWk_nn : (0 : ℝ) ≤ Wk :=
+    antidiagonalTupleGridWindow_nonneg _ hb'nn k
+  have hWk_one : (1 : ℝ) ≤ Wk :=
+    one_le_antidiagonalTupleGridWindow _ hb'nn (by omega)
+  rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindowShiftConstant, Finset.sum_mul]
+  refine Finset.sum_le_sum (fun m hm => ?_)
+  have hmk : m ≤ k := by have := Finset.mem_range.mp hm; omega
+  have hcoef_nn : (0 : ℝ) ≤ Λ ^ m * antidiagonalTupleGridCount m :=
+    mul_nonneg (pow_nonneg hΛ0 m) (antidiagonalTupleGridCount_nonneg m)
+  rcases Nat.eq_zero_or_pos m with hm0 | hm1
+  · subst hm0
+    rw [antidiagonalTupleGrid_zero, pow_zero, one_mul]
+    have hcount : antidiagonalTupleGridCount 0 = 1 := by
+      rw [antidiagonalTupleGridCount, Finset.sum_range_one,
+        Finset.Nat.antidiagonalTuple_zero_zero]
+      norm_num
+    rw [hcount, one_mul]
+    exact hWk_one
+  · refine le_trans (gridShift hb hΛ1 h0 h1 hm1) ?_
+    exact mul_le_mul_of_nonneg_left
+      (antidiagonalTupleGridWindow_mono _ hb'nn hmk) hcoef_nn
+
+
 end Combinatorics
 end DifferentialGeometry

@@ -67,7 +67,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.RicciFlow.Pullback
@@ -182,9 +182,12 @@ private theorem flow_mfderiv_continuousWithinAt_zero_of_jointSmooth
     have hcsm : ContMDiffOn 𝓘(ℝ, E) I 1 c.symm c.target :=
       (contMDiffOn_extChartAt_symm (I := I) (n := ∞) y₀).of_le (by
         exact le_of_lt (by exact_mod_cast ENat.natCast_lt_top 1))
-    have htm : ContinuousOn (tangentMapWithin 𝓘(ℝ, E) I c.symm c.target)
+    have htm_sm : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, E)) (I.prod 𝓘(ℝ, E)) 0
+        (tangentMapWithin 𝓘(ℝ, E) I c.symm c.target)
         (Bundle.TotalSpace.proj ⁻¹' c.target) :=
-      hcsm.continuousOn_tangentMapWithin le_rfl hctgt_open.uniqueMDiffOn
+      hcsm.contMDiffOn_tangentMapWithin le_rfl hctgt_open.uniqueMDiffOn
+    have htm : ContinuousOn (tangentMapWithin 𝓘(ℝ, E) I c.symm c.target)
+        (Bundle.TotalSpace.proj ⁻¹' c.target) := htm_sm.continuousOn
     have hpath : ContinuousAt
         (fun s : ℝ => (TotalSpace.mk' E (c (Φ s x)) (P s) : TangentBundle 𝓘(ℝ, E) E)) 0 := by
       have hpair : ContinuousAt (fun s : ℝ => ((c (Φ s x), P s) : ModelProd E E)) 0 :=

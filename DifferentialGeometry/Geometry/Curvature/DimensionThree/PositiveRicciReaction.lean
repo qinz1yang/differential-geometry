@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalBasis
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingReaction
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
@@ -133,19 +135,27 @@ theorem pinchReact_ge
     0 <= pinchReact delta (DifferentialGeometry.Geometry.Curvature.standardRmDiag3 l1 l2 l3)
       (DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3) 0 0 := by
   rw [pinchReactNull delta l1 l2 l3 hnull]
-  have h1 : 0 <= delta ^ 2 * (1 - 3 * delta) *
-      DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 ^ 2 := by
-    have hdelta_sq : 0 <= delta ^ 2 := sq_nonneg delta
-    have hcoeff : 0 <= 1 - 3 * delta := by nlinarith
-    have hscalar_sq : 0 <= DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 ^
-      2 :=
-      sq_nonneg _
+  rcases lt_or_eq_of_le hdelta13 with hlt | heq
+  · let S := DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3
+    let D := l2 - l3
+    have hden : 1 - 3 * delta ≠ 0 := by nlinarith
+    have hgen :=
+      DifferentialGeometry.Geometry.Curvature.shiftedPinchingQuadratic_nonneg
+        delta (((1 - 3 * delta) * S + D) / 2)
+          (((1 - 3 * delta) * S - D) / 2) 0 hlt
+    change 0 <= delta ^ 2 * (1 - 3 * delta) * S ^ 2 +
+      (1 - delta) * D ^ 2
+    have hsum :
+        ((1 - 3 * delta) * S + D) / 2 + ((1 - 3 * delta) * S - D) / 2 =
+          (1 - 3 * delta) * S := by ring
+    have hdiff :
+        ((1 - 3 * delta) * S + D) / 2 - ((1 - 3 * delta) * S - D) / 2 = D := by ring
+    rw [hsum, hdiff] at hgen
+    field_simp [hden] at hgen
+    ring_nf at hgen ⊢
+    exact hgen
+  · subst delta
     positivity
-  have h2 : 0 <= (1 - delta) * (l2 - l3) ^ 2 := by
-    have hcoeff : 0 <= 1 - delta := by nlinarith
-    have hsquare : 0 <= (l2 - l3) ^ 2 := sq_nonneg _
-    positivity
-  exact add_nonneg h1 h2
 
 def shiftScal3 (delta a b : Real) : Real :=
   (a + b) / (1 - 3 * delta)
@@ -242,21 +252,9 @@ theorem shiftReactBlock3_nonneg_of_lt
     (delta a b c : Real) (hdelta13 : delta < (1 : Real) / 3) :
     0 <= shiftReactBlock3 delta a b c := by
   rw [shiftReactBlock3_eq delta a b c hdelta13]
-  have hcoeff1 : 0 <= 1 - 3 * delta := by nlinarith
-  have hcoeff2 : 0 <= 1 - delta := by nlinarith
-  have hR2 : 0 <= shiftScal3 delta a b ^ 2 := sq_nonneg _
-  have hsq : 0 <= (a - b) ^ 2 + 4 * c ^ 2 := by
-    have h1 : 0 <= (a - b) ^ 2 := sq_nonneg _
-    have h2 : 0 <= 4 * c ^ 2 := by positivity
-    exact add_nonneg h1 h2
-  have hterm1 :
-      0 <= delta ^ 2 * (1 - 3 * delta) * shiftScal3 delta a b ^ 2 := by
-    have hdelta_sq : 0 <= delta ^ 2 := sq_nonneg delta
-    positivity
-  have hterm2 :
-      0 <= (1 - delta) * ((a - b) ^ 2 + 4 * c ^ 2) := by
-    positivity
-  exact add_nonneg hterm1 hterm2
+  simpa only [shiftScal3] using
+    (DifferentialGeometry.Geometry.Curvature.shiftedPinchingQuadratic_nonneg
+      delta a b c hdelta13)
 
 theorem shiftReactBlock3_nonneg
     (delta a b c : Real)
@@ -357,62 +355,38 @@ theorem exists_nullOrthonormalBasis3At
   let innerProductSpace : InnerProductSpace Real (TangentSpace I x) :=
     @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
   let _ := innerProductSpace
-  let e0 : TangentSpace I x := (‖v‖)⁻¹ • v
-  let f : Fin 3 -> TangentSpace I x := fun i => if i = 0 then e0 else 0
-  let s : Set (Fin 3) := fun i => i = 0
-  have hvnorm : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
-  have he0_norm : ‖e0‖ = 1 := by
-    dsimp [e0]
-    rw [norm_smul]
-    have hinv_nonneg : 0 ≤ (‖v‖)⁻¹ := inv_nonneg.mpr (norm_nonneg v)
-    rw [Real.norm_of_nonneg hinv_nonneg]
-    exact inv_mul_cancel₀ hvnorm
-  have he0_inner : Inner.inner Real e0 e0 = 1 := by
-    exact inner_self_eq_one_of_norm_eq_one he0_norm
-  have horth : Orthonormal Real (s.domRestrict f) := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    have hij : i = j := by
-      exact Subtype.ext (i.2.trans j.2.symm)
-    subst j
-    have hval : s.domRestrict f i = e0 := by
-      change f i = e0
-      dsimp [f]
-      have hi0 : (i : Fin 3) = 0 := i.2
-      rw [ite_eq_left hi0]
-    rw [hval]
-    simp [he0_norm]
-  have hcard : Module.finrank Real (TangentSpace I x) = Fintype.card (Fin 3) := by
-    simpa using hdim
   obtain ⟨ob, hob⟩ :=
-    Orthonormal.exists_orthonormalBasis_extension_of_card_eq
-      (𝕜 := Real) (E := TangentSpace I x) (ι := Fin 3)
-      hcard horth
-  let basis : Module.Basis (Fin 3) Real (TangentSpace I x) := ob.toBasis
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_orthonormalBasis_head_eq_normalized
+      (E := TangentSpace I x) (v := v) hv
+  let e : OrthonormalBasis (Fin 3) Real (TangentSpace I x) :=
+    ob.reindex (finCongr hdim)
+  let basis : Module.Basis (Fin 3) Real (TangentSpace I x) := e.toBasis
   have horth_basis :
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis := by
     intro i j
     have hinner :
-        Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+        Inner.inner Real (e i) (e j) = D.inner (e i) (e j) :=
+      MetricFiberData.toCore_inner D (e i) (e j)
     change g.inner x (basis i) (basis j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
     rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
       (basis i) (basis j)]
-    change D.inner (ob i) (ob j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
+    change D.inner (e i) (e j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
     rw [← hinner]
-    simpa [DifferentialGeometry.Geometry.Curvature.delta3] using ob.inner_eq_ite i j
+    simpa [DifferentialGeometry.Geometry.Curvature.delta3] using e.inner_eq_ite i j
   have hscale : v = ‖v‖ • basis 0 := by
-    have hb0 : ob 0 = e0 := by
-      have h0s : (0 : Fin 3) ∈ s := by
-        rfl
-      simpa [f] using hob 0 h0s
-    change v = ‖v‖ • ob 0
+    have hb0 : e 0 = (‖v‖)⁻¹ • v := by
+      dsimp [e]
+      rw [OrthonormalBasis.reindex_apply]
+      rw [show (finCongr hdim).symm (0 : Fin 3) =
+          ⟨0, Module.finrank_pos_iff_exists_ne_zero.mpr ⟨v, hv⟩⟩ from Fin.ext rfl]
+      exact hob
+    change v = ‖v‖ • e 0
     rw [hb0]
-    dsimp [e0]
     rw [smul_smul]
-    rw [mul_inv_cancel₀ hvnorm]
+    rw [mul_inv_cancel₀ (norm_ne_zero_iff.mpr hv)]
     simp
-  exact ⟨⟨basis, horth_basis, ⟨‖v‖, hvnorm, hscale⟩⟩⟩
+  exact ⟨⟨basis, horth_basis, ⟨‖v‖, norm_ne_zero_iff.mpr hv, hscale⟩⟩⟩
+
 
 def shiftScalar3At
     (δ : Real) (g : SmoothRiemannianMetric I M) {x : M}

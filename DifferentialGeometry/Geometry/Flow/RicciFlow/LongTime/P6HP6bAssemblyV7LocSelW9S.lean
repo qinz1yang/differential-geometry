@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpa
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+import DifferentialGeometry.Analysis.Calculus.MonotoneEnvelope
 
 set_option autoImplicit false
 
@@ -1243,9 +1244,13 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_sel_W9S (P : OrientedThreeStage.{
     T hcert hS F q hF hq hacc hrad hord
   obtain ⟨ΘF, hΘF⟩ := hgapJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
   obtain ⟨ΘF8, hΘF8⟩ := hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧ (∀ n, Θw n ≤ T₀ n) ∧
-      (∀ n, Θr n ≤ T₀ n) ∧ (∀ n, ΘF n ≤ T₀ n) ∧ ∀ n, ΘF8 n ≤ T₀ n :=
-    ⟨_, common_T₀ Θw Θr ΘF ΘF8⟩
+  obtain ⟨T₀, hT₀m, hb⟩ :=
+    DifferentialGeometry.Analysis.exists_monotone_ge_finset
+      (fun i : Fin 4 => ![Θw, Θr, ΘF, ΘF8] i)
+  have hbw : ∀ n, Θw n ≤ T₀ n := by simpa using hb 0
+  have hbr : ∀ n, Θr n ≤ T₀ n := by simpa using hb 1
+  have hbF : ∀ n, ΘF n ≤ T₀ n := by simpa using hb 2
+  have hbF8 : ∀ n, ΘF8 n ≤ T₀ n := by simpa using hb 3
   obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord

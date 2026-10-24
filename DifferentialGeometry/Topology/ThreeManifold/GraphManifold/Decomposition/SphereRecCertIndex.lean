@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapInterval
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false
 
@@ -88,36 +89,13 @@ theorem disjoint_interior_lift {A B : Set W.Carrier} {K K' : Set X.Q.Carrier}
     (h : Disjoint (interior A) (interior B)) :
     Disjoint (interior (X.transport '' (A \ S.zeroSphere) ∪ K))
       (interior (X.transport '' (B \ S.zeroSphere) ∪ K')) := by
-  rw [Set.disjoint_left]
-  intro y hy hy'
-  set U := interior (X.transport '' (A \ S.zeroSphere) ∪ K) ∩
-    interior (X.transport '' (B \ S.zeroSphere) ∪ K') with hUdef
-  have hU : IsOpen U := isOpen_interior.inter isOpen_interior
-  have hsub : U ⊆ X.transport '' ((A \ S.zeroSphere) ∩ (B \ S.zeroSphere)) := by
-    rintro x ⟨hx, hx'⟩
-    rcases interior_subset hx with ⟨a, ha, rfl⟩ | hxK
-    · rcases interior_subset hx' with ⟨b, hb, hab⟩ | hxK'
-      · rw [X.transport_image_inter (S.sdiff_zeroSphere_subset A) (S.sdiff_zeroSphere_subset B)]
-        exact ⟨⟨a, ha, rfl⟩, ⟨b, hb, hab⟩⟩
-      · exact (X.transport_notMem_capSet ha.2 (hK' hxK')).elim
-    · rcases interior_subset hx' with ⟨b, hb, rfl⟩ | hxK'
-      · exact (X.transport_notMem_capSet hb.2 (hK hxK)).elim
-      · exact (Set.disjoint_left.mp hKK hxK hxK').elim
-  have hUT : U ⊆ X.capSetᶜ := hsub.trans (X.transport_image_subset_compl_capSet
-    (inter_subset_left.trans (S.sdiff_zeroSphere_subset A)))
-  have hopen : IsOpen (X.transport.symm '' U) :=
-    X.transport.toOpenPartialHomeomorph.isOpen_image_symm_of_subset_target hU hUT
-  have hAB : X.transport.symm '' U ⊆ A ∩ B := by
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨a, ⟨ha, hb⟩, rfl⟩ := hsub hx
-    rw [X.transport_symm_transport ha.2]
-    exact ⟨ha.1, hb.1⟩
-  have hyU : y ∈ U := ⟨hy, hy'⟩
-  have hmem : X.transport.symm y ∈ X.transport.symm '' U := ⟨y, hyU, rfl⟩
-  exact Set.disjoint_left.mp h
-    (interior_maximal (hAB.trans inter_subset_left) hopen hmem)
-    (interior_maximal (hAB.trans inter_subset_right) hopen hmem)
-
+  have h' : Disjoint (interior (A \ S.zeroSphere)) (interior (B \ S.zeroSphere)) :=
+    Disjoint.mono (interior_mono (Set.sdiff_subset ..)) (interior_mono (Set.sdiff_subset ..)) h
+  exact DifferentialGeometry.Topology.disjoint_interior_image_union
+    X.transport.toOpenPartialHomeomorph (S.sdiff_zeroSphere_subset A)
+    (S.sdiff_zeroSphere_subset B)
+    (by change K ⊆ X.transport.targetᶜ; rw [X.transport_target]; simpa using hK)
+    (by change K' ⊆ X.transport.targetᶜ; rw [X.transport_target]; simpa using hK') hKK h'
 end SphereCutCapped
 
 section Pieces

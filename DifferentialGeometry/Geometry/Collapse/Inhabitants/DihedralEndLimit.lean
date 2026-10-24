@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndMaps
 import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
 
 set_option autoImplicit false
 noncomputable section
@@ -93,73 +94,25 @@ theorem dihedralEnd_ball_edist_eq (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : 
   have hfn : (jm.toPartialEquiv : dihedralEndCarrier →
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier) =
       dihedralEndMap.{u} L hL b A := hfun
-  have hfwd (z w : dihedralEndCarrier) :
-      riemannianEDistOf gQ (jm z) (jm w) ≤ riemannianEDistOf gM z w := by
-    have h := edistOf_localPullMetric_le gQ jm hjm z w
-    rwa [hmetric] at h
-  have hxsrc : x ∈ jm.source := hballs r hrR (by linarith) hx
-  have hysrc : y ∈ jm.source := hballs r hrR (by linarith) hy
-  have htarget : riemannianBallOf gQ (jm p) (3 * (r : ℝ)) ⊆ jm.target := by
+  have hsource : {z : dihedralEndCarrier | riemannianEDistOf gM p z <
+      ENNReal.ofReal (3 * (r : ℝ))} ⊆ jm.source := by
+    change riemannianBallOf gM p (3 * (r : ℝ)) ⊆ jm.source
+    exact hballs (3 * (r : ℝ)) (by positivity) hmargin
+  have htarget0 : riemannianBallOf gQ (jm p) (3 * (r : ℝ)) ⊆ jm.target := by
     rw [hfun, htgt]
     exact dihedralEndTargetBall_image ε L (3 * (r : ℝ)) hε hL b A p (by positivity) hmargin
-  have hinner (z : dihedralEndCarrier) (v : TangentSpace (𝓡 3) z) :
-      gQ.inner (jm z) (mfderiv (𝓡 3) (𝓡 3) jm z v)
-        (mfderiv (𝓡 3) (𝓡 3) jm z v) = gM.inner z v v := by
-    rw [hfn]
-    exact dihedralEndMap_inner.{u} ε L hε hL b A z v
-  have hinverse := DifferentialGeometry.PartialDiffeomorph.metric_upper_symm_of_metric_lower
-    jm gM gQ (V := jm.source) (L := 1) (fun _q hq => hq)
-    (fun z _ v => by rw [one_pow, one_mul, hinner z v])
-  have hdx := (hfwd p x).trans_lt hx
-  have hdy := (hfwd p y).trans_lt hy
-  let d := max (riemannianEDistOf gQ (jm p) (jm x)).toReal
-    (riemannianEDistOf gQ (jm p) (jm y)).toReal
-  have hd0 : 0 ≤ d := le_max_of_le_left ENNReal.toReal_nonneg
-  have hdr : d < (r : ℝ) := max_lt (ENNReal.toReal_lt_of_lt_ofReal hdx)
-    (ENNReal.toReal_lt_of_lt_ofReal hdy)
-  let a := (d + (r : ℝ)) / 2
-  let R := (3 * a + 3 * (r : ℝ)) / 2
-  have ha0 : 0 ≤ a := by dsimp [a]; positivity
-  have hda : d ≤ a := by dsimp [a]; linarith
-  have har : a < (r : ℝ) := by dsimp [a]; linarith
-  have hbuffer : 3 * a < R := by dsimp [R]; linarith
-  have hRr : R < 3 * (r : ℝ) := by dsimp [R]; linarith
-  have hsource : riemannianClosedBallOf gQ (jm p) R ⊆ jm.symm.source := by
-    intro z hz
-    apply htarget
-    exact hz.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hRr)
-  have hxT : jm x ∈ riemannianClosedBallOf gQ (jm p) a := by
-    have hfin : riemannianEDistOf gQ (jm p) (jm x) ≠ ⊤ :=
-      ne_top_of_le_ne_top ENNReal.ofReal_ne_top hdx.le
-    calc
-      _ = ENNReal.ofReal (riemannianEDistOf gQ (jm p) (jm x)).toReal :=
-        (ENNReal.ofReal_toReal hfin).symm
-      _ ≤ ENNReal.ofReal a := ENNReal.ofReal_le_ofReal ((le_max_left _ _).trans hda)
-  have hyT : jm y ∈ riemannianClosedBallOf gQ (jm p) a := by
-    have hfin : riemannianEDistOf gQ (jm p) (jm y) ≠ ⊤ :=
-      ne_top_of_le_ne_top ENNReal.ofReal_ne_top hdy.le
-    calc
-      _ = ENNReal.ofReal (riemannianEDistOf gQ (jm p) (jm y)).toReal :=
-        (ENNReal.ofReal_toReal hfin).symm
-      _ ≤ ENNReal.ofReal a := ENNReal.ofReal_le_ofReal ((le_max_right _ _).trans hda)
-  have hupper (z : (connectedSum projectiveThreeSpaceLift.{u}
-      projectiveThreeSpaceLift.{u}).Carrier) (hz : z ∈ riemannianClosedBallOf gQ (jm p) R)
-      (v : TangentSpace (𝓡 3) z) :
-      gM.inner (jm.symm z) (mfderiv (𝓡 3) (𝓡 3) jm.symm z v)
-        (mfderiv (𝓡 3) (𝓡 3) jm.symm z v) ≤ 1 ^ 2 * gQ.inner z v v := by
-    apply hinverse z
-    have hz' := hsource hz
-    change z ∈ jm.target at hz'
-    rw [htgt, ← hfun, ← hsrc] at hz'
-    exact hz'
-  have hinv := edistOf_map_le_of_metric_upper_on_buffered_ball
-    gQ gM jm.symm (jm p) (jm x) (jm y) ha0 hbuffer (by norm_num : (0 : ℝ) < 1)
-      hsource hupper hxT hyT
-  have hix : jm.symm.toPartialEquiv (jm.toPartialEquiv x) = x := jm.left_inv hxsrc
-  have hiy : jm.symm.toPartialEquiv (jm.toPartialEquiv y) = y := jm.left_inv hysrc
-  rw [hix, hiy, _root_.ENNReal.ofReal_one, one_mul] at hinv
-  have heq := le_antisymm hinv (hfwd x y)
-  simpa only [hfun] using heq
+  have htarget : {q : (connectedSum projectiveThreeSpaceLift.{u}
+      projectiveThreeSpaceLift.{u}).Carrier | riemannianEDistOf gQ (jm p) q <
+      ENNReal.ofReal (3 * (r : ℝ))} ⊆
+      (jm : dihedralEndCarrier → _) '' jm.source := by
+    change riemannianBallOf gQ (jm p) (3 * (r : ℝ)) ⊆
+      (jm : dihedralEndCarrier → _) '' jm.source
+    rw [jm.toPartialEquiv.image_source_eq_target]
+    exact htarget0
+  simpa only [hfun] using
+    (DifferentialGeometry.Geometry.Metric.riemannianEDistOf_eq_of_localPullMetric_of_ball_subset
+      gM gQ jm hjm hmetric p x y (r : ℝ) hrR hsource htarget hx hy)
+
 theorem dihedralEnd_ball_image (ε L r : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (p : dihedralEndCarrier) (hr : 0 < r) (hmargin : dihedralEndHeight p + 3 * r ≤ L / 2) :

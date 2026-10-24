@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.MeasureTheory.Integral.Average
 import DifferentialGeometry.External.DeGiorgi.Poincare
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.RieszKernel
 
 noncomputable section
 
@@ -23,112 +24,23 @@ def meanLebesgueOnBall (B : Set E) (u : E → ℝ) : ℝ :=
 theorem riesz_kernel_integrable_of_gt_neg_dim
     {α : ℝ} (hα : -(d : ℝ) < α) {R : ℝ} (hR : 0 < R) :
     IntegrableOn (fun x : E => ‖x‖ ^ α) (Metric.ball (0 : E) R) volume := by
-  let g : ℝ → ℝ := fun r => if r < R then r ^ α else 0
-  have hag :
-      (fun x : E => ‖x‖ ^ α) =ᵐ[volume.restrict (Metric.ball (0 : E) R)] (g ∘ (‖·‖)) := by
-    filter_upwards [ae_restrict_mem measurableSet_ball] with x hx
-    simp only [Function.comp_apply, g, Metric.mem_ball, dist_zero_right] at hx ⊢
-    rw [ite_eq_left hx]
-  rw [IntegrableOn, integrable_congr hag]
-  suffices h : Integrable (fun x : E => g ‖x‖) volume from h.integrableOn
-  have hd_one : 1 ≤ d := Nat.one_le_iff_ne_zero.mpr (NeZero.ne d)
-  have hfin : Module.finrank ℝ E = d := finrank_euclideanSpace_fin
-  have h1d : IntegrableOn (fun y : ℝ => y ^ (Module.finrank ℝ E - 1) • g y) (Set.Ioi 0) := by
-    rw [hfin]
-    set h_ind : ℝ → ℝ := (Set.Ioo (0 : ℝ) R).indicator (fun y => y ^ ((d : ℝ) - 1 + α))
-    have heq : Set.EqOn (fun y : ℝ => y ^ (d - 1) • g y) h_ind (Set.Ioi 0) := by
-      intro r hr
-      simp only [Set.mem_Ioi] at hr
-      simp only [g, smul_eq_mul, h_ind, Set.indicator, Set.mem_Ioo]
-      by_cases h1 : r < R
-      · have h_in : 0 < r ∧ r < R := ⟨hr, h1⟩
-        simp only [ite_eq_left h1, ite_eq_left h_in]
-        rw [← Real.rpow_natCast r (d - 1), ← Real.rpow_add hr,
-          Nat.cast_sub hd_one]
-        push_cast
-        ring_nf
-      · simp only [ite_eq_right h1, mul_zero]
-        have h_not : ¬ (0 < r ∧ r < R) := fun ⟨_, h2⟩ => h1 h2
-        simp only [ite_eq_right h_not]
-    have hα_finite : -1 < (d : ℝ) - 1 + α := by linarith
-    have h_ind_int : IntegrableOn h_ind (Set.Ioi 0) := by
-      apply Integrable.integrableOn
-      refine (integrable_indicator_iff measurableSet_Ioo).mpr ?_
-      have h_int_Ioo : IntegrableOn (fun y : ℝ => y ^ ((d : ℝ) - 1 + α)) (Set.Ioo 0 R) volume :=
-        (intervalIntegral.integrableOn_Ioo_rpow_iff hR).mpr hα_finite
-      exact h_int_Ioo
-    exact h_ind_int.congr_fun heq.symm measurableSet_Ioi
-  exact (MeasureTheory.integrable_fun_norm_addHaar (μ := volume) (f := g)).mpr h1d
+  have hd : 0 < Module.finrank ℝ E := by
+    rw [finrank_euclideanSpace_fin]
+    exact Nat.pos_of_ne_zero (NeZero.ne d)
+  exact (MeasureTheory.integral_norm_rpow_ball (μ := volume) (α := α) (R := R) hd
+    (by simpa [finrank_euclideanSpace_fin] using hα) hR).1
 
 private theorem integral_norm_rpow_ball_of_gt_neg_dim
     {α : ℝ} (hα : -(d : ℝ) < α) {R : ℝ} (hR : 0 < R) :
     ∫ x in Metric.ball (0 : E) R, ‖x‖ ^ α ∂volume =
       (d : ℝ) * (volume (Metric.ball (0 : E) 1)).toReal *
         R ^ ((d : ℝ) + α) / ((d : ℝ) + α) := by
-  let f : ℝ → ℝ := fun r => if 0 < r ∧ r < R then r ^ α else 0
-  have hd_one : 1 ≤ d := Nat.one_le_iff_ne_zero.mpr (NeZero.ne d)
-  have hfin : Module.finrank ℝ E = d := finrank_euclideanSpace_fin
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
-  have hα_pos : (0 : ℝ) < (d : ℝ) + α := by linarith
-  have hconv : ∫ x in Metric.ball (0 : E) R, ‖x‖ ^ α ∂volume = ∫ x : E, f (‖x‖) ∂volume := by
-    rw [← integral_indicator measurableSet_ball]
-    refine integral_congr_ae ?_
-    have hmeas0 : (volume : Measure E) {(0 : E)} = 0 := measure_singleton _
-    have hae : ∀ᵐ x ∂(volume : Measure E), x ≠ (0 : E) :=
-      compl_mem_ae_iff.mpr hmeas0
-    filter_upwards [hae] with x hx
-    simp only [f, indicator, Metric.mem_ball, dist_zero_right]
-    have hpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
-    simp only [and_iff_right hpos]
-  have hrad : ∫ x : E, f (‖x‖) ∂volume =
-      ↑(Module.finrank ℝ E) • (volume : Measure E).real (Metric.ball 0 1) •
-        ∫ y in Set.Ioi (0 : ℝ), y ^ (Module.finrank ℝ E - 1) • f y :=
-    MeasureTheory.integral_fun_norm_addHaar (μ := (volume : Measure E)) f
-  have h1d : ∫ y in Set.Ioi (0 : ℝ), y ^ (Module.finrank ℝ E - 1) • f y =
-      R ^ ((d : ℝ) + α) / ((d : ℝ) + α) := by
-    rw [hfin]
-    have hsupp : ∀ y ∈ Set.Ioi (0 : ℝ), y ^ (d - 1) • f y =
-        Set.indicator (Set.Ioo 0 R) (fun y => y ^ ((d : ℝ) - 1 + α)) y := by
-      intro y hy
-      have hy_pos : 0 < y := hy
-      by_cases hlt : y < R
-      · have h_in : 0 < y ∧ y < R := ⟨hy_pos, hlt⟩
-        have h_in_mem : y ∈ Set.Ioo 0 R := h_in
-        rw [Set.indicator_of_mem h_in_mem]
-        have hf_y : f y = y ^ α := by simp [f, h_in]
-        rw [show (y ^ (d - 1) • f y) = y ^ (d - 1) * y ^ α from by
-          rw [hf_y]; rfl]
-        rw [← Real.rpow_natCast y (d - 1), Nat.cast_sub hd_one,
-          ← Real.rpow_add hy_pos]
-        push_cast
-        ring_nf
-      · have h_not_mem : y ∉ Set.Ioo 0 R := fun ⟨_, h2⟩ => hlt h2
-        rw [Set.indicator_of_notMem h_not_mem]
-        have hf_y : f y = 0 := by
-          simp only [f]
-          have h_not : ¬ (0 < y ∧ y < R) := fun ⟨_, h2⟩ => hlt h2
-          rw [ite_eq_right h_not]
-        rw [hf_y]
-        simp
-    rw [setIntegral_congr_fun measurableSet_Ioi hsupp]
-    rw [setIntegral_indicator measurableSet_Ioo]
-    rw [show Set.Ioi (0 : ℝ) ∩ Set.Ioo 0 R = Set.Ioo 0 R from
-      Set.inter_eq_right.mpr Set.Ioo_subset_Ioi_self]
-    have hexp_finite : -1 < (d : ℝ) - 1 + α := by linarith
-    have hexp_plus_one : ((d : ℝ) - 1 + α) + 1 = (d : ℝ) + α := by ring
-    have h_int_Ioo : ∫ y in Set.Ioo 0 R, y ^ ((d : ℝ) - 1 + α) ∂volume =
-        ∫ y in (0 : ℝ)..R, y ^ ((d : ℝ) - 1 + α) := by
-      rw [intervalIntegral.integral_of_le hR.le]
-      exact (integral_Ioc_eq_integral_Ioo).symm
-    rw [h_int_Ioo]
-    rw [integral_rpow (Or.inl hexp_finite)]
-    rw [hexp_plus_one]
-    rw [show (0 : ℝ) ^ ((d : ℝ) + α) = 0 from
-      Real.zero_rpow hα_pos.ne']
-    ring
-  rw [hconv, hrad, h1d, hfin]
-  simp only [Measure.real, nsmul_eq_mul, smul_eq_mul]
-  ring
+  have hd : 0 < Module.finrank ℝ E := by
+    rw [finrank_euclideanSpace_fin]
+    exact Nat.pos_of_ne_zero (NeZero.ne d)
+  have h := MeasureTheory.integral_norm_rpow_ball (μ := volume)
+    (α := α) (R := R) hd (by simpa [finrank_euclideanSpace_fin] using hα) hR
+  simpa [finrank_euclideanSpace_fin] using h.2
 
 private theorem integral_norm_sub_rpow_ball_of_gt_neg_dim
     {α : ℝ} (hα : -(d : ℝ) < α) {R : ℝ} (hR : 0 < R) (x : E) :
@@ -320,93 +232,33 @@ theorem riesz_kernel_memLp
     {p : ℝ} (hp : (d : ℝ) < p) {z : E} {R : ℝ} (hR : 0 < R) (x : E) :
     MemLp (fun y : E => ‖x - y‖ ^ (1 - (d : ℝ)))
       (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Metric.ball z R)) := by
-  classical
   have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
-  have hd_one_le : (1 : ℝ) ≤ d :=
-    by exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (NeZero.ne d))
+  have hd : 0 < Module.finrank ℝ E := by
+    rw [finrank_euclideanSpace_fin]
+    exact NeZero.pos d
   have hp_pos : 0 < p := lt_trans hd_pos hp
-  have hp_one : 1 < p := by linarith
+  have hd_one : (1 : ℝ) ≤ d := by
+    exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne d)
+  have hp_one : 1 < p := lt_of_le_of_lt hd_one hp
   have hpm1_pos : 0 < p - 1 := by linarith
   set q : ℝ := p / (p - 1) with hq_def
   have hq_pos : 0 < q := div_pos hp_pos hpm1_pos
-  have hq_one : 1 ≤ q := by
-    rw [hq_def]
-    have hpm1_le_p : p - 1 ≤ p := by linarith
-    rw [le_div_iff₀ hpm1_pos]
-    linarith
-  set α : ℝ := (1 - (d : ℝ)) * q with hα_def
-  have hα_gt : -(d : ℝ) < α := by
+  have hα_gt : -(Module.finrank ℝ E : ℝ) < (1 - (d : ℝ)) * q := by
+    have hdim : (Module.finrank ℝ E : ℝ) = d := by rw [finrank_euclideanSpace_fin]
+    rw [hdim]
     have h_lhs : -(d : ℝ) * (p - 1) < (1 - (d : ℝ)) * p := by nlinarith [hp]
     have h_rhs_eq : -(d : ℝ) = -(d : ℝ) * (p - 1) / (p - 1) :=
       (mul_div_cancel_right₀ _ hpm1_pos.ne').symm
     rw [h_rhs_eq]
-    rw [show α = (1 - (d : ℝ)) * p / (p - 1) from by simp [hα_def, hq_def]; ring]
+    rw [show (1 - (d : ℝ)) * q = (1 - (d : ℝ)) * p / (p - 1) from by
+      simp [hq_def]
+      ring]
     exact (div_lt_div_iff_of_pos_right hpm1_pos).mpr h_lhs
-  have hα_int : IntegrableOn (fun y : E => ‖x - y‖ ^ α) (Metric.ball z R) volume := by
-    have hsub : Metric.ball z R ⊆ Metric.ball x (R + dist x z) := by
-      intro y hy
-      rw [Metric.mem_ball] at hy ⊢
-      calc dist y x ≤ dist y z + dist z x := dist_triangle y z x
-        _ < R + dist z x := by linarith
-        _ = R + dist x z := by rw [dist_comm]
-    have hRR_pos : 0 < R + dist x z := by have := dist_nonneg (x := x) (y := z); linarith
-    have hint_origin :
-        IntegrableOn (fun y : E => ‖y‖ ^ α) (Metric.ball (0 : E) (R + dist x z)) volume :=
-      riesz_kernel_integrable_of_gt_neg_dim (d := d) hα_gt hRR_pos
-    have hint_at_x : IntegrableOn (fun y : E => ‖x - y‖ ^ α) (Metric.ball x (R + dist x z))
-      volume := by
-      have hmp := measurePreserving_add_right (volume : Measure E) x
-      have hemb := (MeasurableEquiv.addRight x : E ≃ᵐ E).measurableEmbedding
-      have hpre : ((· + x) ⁻¹' Metric.ball x (R + dist x z)) =
-          Metric.ball (0 : E) (R + dist x z) := by
-        ext z; simp [Metric.mem_ball]
-      have h_eq : ∀ w : E, ‖x - (w + x)‖ ^ α = ‖w‖ ^ α := by
-        intro w
-        congr 1
-        rw [show x - (w + x) = -w from by abel]
-        rw [norm_neg]
-      have hint_translated :
-          IntegrableOn (fun w : E => ‖x - (w + x)‖ ^ α) (Metric.ball (0 : E) (R + dist x z))
-            volume := by
-        refine hint_origin.congr (ae_of_all _ ?_)
-        intro w
-        exact (h_eq w).symm
-      have := (hmp.integrableOn_comp_preimage (β := E) (e := (· + x))
-        (f := fun y : E => ‖x - y‖ ^ α) (s := Metric.ball x (R + dist x z)) hemb).mp
-      apply this
-      have hcomp_eq : (fun y => ‖x - y‖ ^ α) ∘ (· + x) =
-          fun w : E => ‖x - (w + x)‖ ^ α := by funext; rfl
-      rw [hcomp_eq, hpre]
-      exact hint_translated
-    exact hint_at_x.mono_set hsub
-  have h_aesm : AEStronglyMeasurable (fun y : E => ‖x - y‖ ^ (1 - (d : ℝ)))
-      (volume.restrict (Metric.ball z R)) :=
-    (measurable_norm_sub_rpow (1 - (d : ℝ)) x).restrict
-  have h_lintegral_finite :
-      ∫⁻ y in Metric.ball z R, ‖‖x - y‖ ^ (1 - (d : ℝ))‖ₑ ^ q ∂volume ≠ ⊤ := by
-    have h_lintegral_eq :
-        ∫⁻ y in Metric.ball z R, ‖‖x - y‖ ^ (1 - (d : ℝ))‖ₑ ^ q ∂volume =
-        ∫⁻ y in Metric.ball z R, ENNReal.ofReal (‖x - y‖ ^ α) ∂volume := by
-      refine lintegral_congr_ae ?_
-      filter_upwards with y
-      rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
-      rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _) hq_pos.le]
-      congr 1
-      rw [← Real.rpow_mul (norm_nonneg _)]
-    rw [h_lintegral_eq]
-    rw [← ofReal_integral_eq_lintegral_ofReal hα_int (ae_of_all _ fun y =>
-      Real.rpow_nonneg (norm_nonneg _) _)]
-    exact ENNReal.ofReal_ne_top
-  have hq_enn_ne_zero : ENNReal.ofReal q ≠ 0 := by
-    rw [Ne, ENNReal.ofReal_eq_zero]
-    exact not_le.mpr hq_pos
-  change eLpNorm (fun y : E => ‖x - y‖ ^ (1 - (d : ℝ))) (ENNReal.ofReal q)
-      (volume.restrict (Metric.ball z R)) < ⊤
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hq_enn_ne_zero ENNReal.ofReal_ne_top h_aesm]
-  rw [ENNReal.toReal_ofReal hq_pos.le]
-  refine ENNReal.rpow_lt_top_of_nonneg ?_ ?_
-  · positivity
-  exact h_lintegral_finite
+  have h : MemLp (fun y : E => ‖x - y‖ ^ (1 - (d : ℝ)))
+      (ENNReal.ofReal q) (volume.restrict (Metric.ball z R)) :=
+    DifferentialGeometry.Analysis.Sobolev.memLp_norm_sub_rpow_ball
+      (μ := volume) (α := 1 - (d : ℝ)) (q := q) hd hq_pos hα_gt hR
+  simpa [hq_def] using h
 
 end EuclideanMorrey
 end Sobolev

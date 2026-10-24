@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
 import DifferentialGeometry.Geometry.Neck.Chart
 import DifferentialGeometry.Topology.Manifold.OrientedProductChart
+import DifferentialGeometry.Geometry.Boundary.SignedCollarPartition
 
 noncomputable section
 open Set Filter Topology
@@ -67,6 +68,23 @@ private theorem abs_mvfderiv_oriented_height
       using DFunLike.congr_fun hm v
   rw [hd, abs_mul, abs_mul, abs_of_pos hs]
   rcases hσ with rfl | rfl <;> norm_num
+
+private theorem cylindricalChart.contMDiffOn_axial
+    {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] (J : ModelWithCorners ℝ F H)
+    [TopologicalSpace M] [ChartedSpace H M]
+    (C : cylindricalChart J (M := M)) :
+    ContMDiffOn J 𝓘(ℝ) ∞ C.axial (C.target : Set M) := by
+  let f : C.target → ℝ := fun y =>
+    (Real.sqrt C.scale)⁻¹ * (C.chart.symm y : S² × ℝ).2
+  have hf : ContMDiff J 𝓘(ℝ) ∞ f :=
+    contMDiff_const.mul (contMDiff_snd.comp (contMDiff_subtype_val.comp C.chart.symm.contMDiff))
+  have h := contMDiffOn_extend_from_open C.target f (fun _ => 0) isOpen_univ hf.contMDiffOn
+  have hr : (Subtype.val : C.target → M) '' univ = (C.target : Set M) := by
+    ext y
+    exact ⟨fun ⟨z, _, hz⟩ => hz ▸ z.property, fun hy => ⟨⟨y, hy⟩, mem_univ _, rfl⟩⟩
+  rw [hr] at h
+  simpa only [cylindricalChart.axial, f] using h
 
 theorem cylindricalChart.exists_oriented_chart_with_axial_coordinate
     {E H W F G M : Type*}
@@ -156,13 +174,13 @@ theorem exists_uniform_partition_of_signed_neck_collars :
           ∀ j w, w ∈ K j → ∀ i : Fin (n + 1), χ i w ≠ 0 →
             i = j.castSucc ∨ i = j.succ := by
   classical
-  obtain ⟨A, hA, hfamily⟩ := exists_uniform_ordered_partition_of_embedded_product_collars
+  obtain ⟨A, hA, hfamily⟩ := exists_uniform_ordered_partition_of_signed_product_collars
   refine ⟨A, hA, ?_⟩
   intro E H W F G M _ _ _ _ I _ _ _ _ _ _ _ _ _ J _ _ _
   specialize hfamily (W := W) (M := M) (N := S²) I J (𝓡 2)
   intro ι hι hemb hfull hdim n C σ hσ l r hlr hcollar e hinternal
     P Q hP hQ hPQ hcover hleft hright hsep a b hla hab hbr K
-  choose U hU Ψ hΨ hinv hcoordinate hderivative using fun j ↦
+  choose U hU Ψ hΨ hinv hcoordinate _hderivative using fun j ↦
     (C j).exists_oriented_chart_with_axial_coordinate (σ j) (hσ j) ι hι
   have hcollarU (j : Fin n) : (univ : Set S²) ×ˢ Icc (l j) (r j) ⊆ U j := by
     rintro x ⟨_, hx⟩
@@ -172,8 +190,20 @@ theorem exists_uniform_partition_of_signed_neck_collars :
   have heq (j : Fin n) (x : S² × Icc (l j) (r j)) : eU j x = e j x :=
     congrArg (fun y : (C j).target ↦ (y : M)) (hΨ j _)
   have heq' (j : Fin n) : eU j = e j := funext (heq j)
+  let scale : Fin n → ℝ := fun j => Real.sqrt (C j).scale
+  let axial : Fin n → M → ℝ := fun j => (C j).axial
+  have hscale : ∀ j, 0 < scale j := fun j => Real.sqrt_pos.mpr (C j).scale_pos
+  have haxial : ∀ j, ContMDiffOn J 𝓘(ℝ) ∞ (axial j) (C j).target :=
+    fun j => cylindricalChart.contMDiffOn_axial J (C j)
+  have hcoordinateU : ∀ j (x : U j),
+      (x : S² × ℝ).2 = σ j * scale j * axial j (Ψ j x) := by
+    intro j x
+    have h := hcoordinate j (Ψ j x)
+    simpa only [scale, axial, Subtype.val_injective.extend_apply, (Ψ j).symm_apply_apply]
+      using h
   obtain ⟨β, θ, h01, hlocal, horder, hfirst, hlast, hdisj, hadj, hnon, hwedge, hactive⟩ :=
-    hfamily ι hι hemb hfull hdim n U (fun j ↦ (C j).target) Ψ l r hlr hcollarU
+    hfamily ι hι hemb hfull hdim n U (fun j ↦ (C j).target) Ψ σ hσ scale hscale axial
+      haxial hcoordinateU l r hlr hcollarU
       (by intro j x; change eU j x ∈ _; rw [heq]; exact hinternal j x)
       P Q hP hQ hPQ
       (by intro j; change P j ∪ ι ⁻¹' range (eU j) ∪ Q j = univ; rw [heq']; exact hcover j)
@@ -203,19 +233,7 @@ theorem exists_uniform_partition_of_signed_neck_collars :
       change ι w = eU j x
       rwa [heq]
     · intro w v
-      by_cases hw : w ∈ K j
-      · have hwtarget : ι w ∈ (C j).target := by
-          obtain ⟨x, _, hx⟩ := hw
-          rw [← hx]
-          exact ((C j).chart _).property
-        have hd := hderivative j w hwtarget v
-        have hb := hbound w v
-        rw [hd] at hb
-        simpa only [mul_assoc] using hb
-      · rw [hoff w hw]
-        simp only [zero_apply, abs_zero]
-        exact mul_nonneg (mul_nonneg (div_nonneg hA.le (sub_pos.mpr (hab j)).le)
-          (Real.sqrt_nonneg _)) (abs_nonneg _)
+      simpa only [scale, axial] using hbound w v
   · change Pairwise (fun i j ↦
       Disjoint (ι ⁻¹' (eU i '' {x | a i ≤ (x.2 : ℝ) ∧ (x.2 : ℝ) ≤ b i}))
         (ι ⁻¹' (eU j '' {x | a j ≤ (x.2 : ℝ) ∧ (x.2 : ℝ) ≤ b j}))) at hdisj
@@ -228,5 +246,6 @@ theorem exists_uniform_partition_of_signed_neck_collars :
     apply hactive j w _ i hi
     change w ∈ ι ⁻¹' (eU j '' {x | a j ≤ (x.2 : ℝ) ∧ (x.2 : ℝ) ≤ b j})
     rwa [hK]
+
 
 end DifferentialGeometry.Geometry.Neck

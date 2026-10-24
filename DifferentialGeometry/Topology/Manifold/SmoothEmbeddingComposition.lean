@@ -271,7 +271,7 @@ theorem completeSpace_of_continuousLinearEquiv_prod {𝕜 : Type*} [RCLike 𝕜]
       simpa only [Set.image_univ] using hcomp)
   rwa [completeSpace_iff_isComplete_univ]
 
-section Comp
+section CompCharts
 
 variable {𝕜 : Type*} [RCLike 𝕜]
   {E E' E'' F F' : Type*}
@@ -282,16 +282,20 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [CompleteSpace F']
   {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G']
   {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E' G} {J' : ModelWithCorners 𝕜 E'' G'}
-  [I.Boundaryless] [J'.Boundaryless]
+  [J'.Boundaryless]
   {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {n : ℕ∞ω}
   {f : M → N} {g : N → N'} {x : M}
 
-theorem IsImmersionAtOfComplement.comp
+theorem IsImmersionAtOfComplement.comp_of_extend_target_mem_nhds
     (hf : IsImmersionAtOfComplement F I J n f x)
     (hg : IsImmersionAtOfComplement F' J J' n g (f x))
-    (hn : n ≠ 0) :
+    (hn : n ≠ 0)
+    (hTmem : ((hf.domChart.restr
+      (hf.domChart.source ∩ f ⁻¹' hg.domChart.source)).extend I).target ∈
+      𝓝 (((hf.domChart.restr
+        (hf.domChart.source ∩ f ⁻¹' hg.domChart.source)).extend I) x)) :
     IsImmersionAtOfComplement (F × F') I J' n (g ∘ f) x := by
   classical
   set A := hf.domChart with hA
@@ -319,14 +323,15 @@ theorem IsImmersionAtOfComplement.comp
     intro z hz
     exact hz.1
   set T : Set E := (A'.extend I).target with hT
-  have hTopen : IsOpen T := by
-    rw [hT]; exact OpenPartialHomeomorph.isOpen_extend_target A'
   set v₀ : E := (A'.extend I) x with hv₀
   have hv₀T : v₀ ∈ T := by
     rw [hv₀, hT]
     refine (A'.extend I).map_source ?_
     rw [OpenPartialHomeomorph.extend_source, hA'src]
     exact hxs₀
+  have hTmemT : T ∈ 𝓝 v₀ := by
+    simpa only [← hA', ← hA, ← hC, ← hs₀, ← hT, ← hv₀] using hTmem
+  obtain ⟨W, hWT, hWopen, hv₀W⟩ := mem_nhds_iff.mp hTmemT
   have hgfOn : ContMDiffOn I J' n (g ∘ f) s₀ := by
     refine hgOn.comp (hfOn.mono inter_subset_left) (fun z hz => ?_)
     rw [hs₀] at hz
@@ -353,6 +358,7 @@ theorem IsImmersionAtOfComplement.comp
     rw [hv₀, hA']
     simp only [OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.restr_apply,
       Function.comp_apply]
+  have hΦcontW : ContDiffOn 𝕜 n Φ W := hΦcont.mono hWT
   set τ : PartialEquiv E' E' := J.extendCoordChange B C with hτ
   have hcoord : (B.extend J) (f x) = ef (v₀, 0) := by
     have hxT : (A.extend I) x ∈ (A.extend I).target :=
@@ -384,15 +390,15 @@ theorem IsImmersionAtOfComplement.comp
     have hL2 := IsImmersionAtOfComplement.hasFDerivWithinAt_writtenInCharts_comp hf hg hs₀open hxs₀
       (by intro z hz; rw [hs₀] at hz; exact hz) hn
     rw [← hA, ← hB, ← hC, ← hD, ← hef, ← heg, ← hτ, ← hDτ, ← hv₀, ← hA', ← hT] at hL2
-    exact hL2.hasFDerivAt (hTopen.mem_nhds hv₀T)
+    exact hL2.hasFDerivAt (Filter.mem_of_superset (hWopen.mem_nhds hv₀W) hWT)
   set e_comp : (E × (F × F')) ≃L[𝕜] E'' :=
     (ContinuousLinearEquiv.prodAssoc 𝕜 E F F').symm.trans
       (((ef.trans Hτ).prodCongr (ContinuousLinearEquiv.refl 𝕜 F')).trans eg) with hecomp
   set Θ : E × (F × F') → E'' := fun p => Φ p.1 + e_comp (0, p.2) with hΘ
-  have hΘcont : ContDiffOn 𝕜 n Θ (T ×ˢ univ) := by
-    have h1 : ContDiffOn 𝕜 n (fun p : E × (F × F') => Φ p.1) (T ×ˢ univ) :=
-      hΦcont.comp contDiffOn_fst (fun p hp => hp.1)
-    have h2 : ContDiffOn 𝕜 n (fun p : E × (F × F') => e_comp (0, p.2)) (T ×ˢ univ) :=
+  have hΘcont : ContDiffOn 𝕜 n Θ (W ×ˢ univ) := by
+    have h1 : ContDiffOn 𝕜 n (fun p : E × (F × F') => Φ p.1) (W ×ˢ univ) :=
+      hΦcontW.comp contDiffOn_fst (fun p hp => hp.1)
+    have h2 : ContDiffOn 𝕜 n (fun p : E × (F × F') => e_comp (0, p.2)) (W ×ˢ univ) :=
       (e_comp.toContinuousLinearMap.comp
         ((ContinuousLinearMap.inr 𝕜 E (F × F')).comp
           (ContinuousLinearMap.snd 𝕜 E (F × F')))).contDiff.contDiffOn
@@ -450,7 +456,7 @@ theorem IsImmersionAtOfComplement.comp
     exact hsum.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq (funext fun p => rfl))
   obtain ⟨e, hve, hesub, hecont, heinv, heeq⟩ :=
     DifferentialGeometry.Analysis.exists_localInverse_of_hasFDerivAt_equiv_of_ne_zero hn hΘcont
-      (hTopen.prod isOpen_univ) ⟨hv₀T, mem_univ _⟩ hΘderiv
+      (hWopen.prod isOpen_univ) ⟨hv₀W, mem_univ _⟩ hΘderiv
   have hAext : ⇑(A.extend I) = I ∘ ⇑A := OpenPartialHomeomorph.extend_coe A
   let U : Set E := {v : E | (v, 0) ∈ e.source}
   have hUopen : IsOpen U := e.open_source.preimage (continuous_id.prodMk continuous_const)
@@ -650,6 +656,44 @@ theorem IsImmersionAtOfComplement.comp
     rw [hAsource] at hy
     exact hsig_of_mem y hy.2
   · exact hwritten
+
+end CompCharts
+
+section Comp
+
+variable {𝕜 : Type*} [RCLike 𝕜]
+  {E E' E'' F F' : Type*}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
+  [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [CompleteSpace F']
+  {H G G' : Type*} [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace G']
+  {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E' G} {J' : ModelWithCorners 𝕜 E'' G'}
+  [I.Boundaryless] [J'.Boundaryless]
+  {M N N' : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
+  {n : ℕ∞ω}
+  {f : M → N} {g : N → N'} {x : M}
+
+theorem IsImmersionAtOfComplement.comp
+    (hf : IsImmersionAtOfComplement F I J n f x)
+    (hg : IsImmersionAtOfComplement F' J J' n g (f x))
+    (hn : n ≠ 0) :
+    IsImmersionAtOfComplement (F × F') I J' n (g ∘ f) x := by
+  let s₀ : Set M := hf.domChart.source ∩ f ⁻¹' hg.domChart.source
+  have hs₀open : IsOpen s₀ :=
+    hf.contMDiffOn_domChart.continuousOn.isOpen_inter_preimage
+      hf.domChart.open_source hg.domChart.open_source
+  let A' := hf.domChart.restr s₀
+  have hxsrc : x ∈ hf.domChart.source ∩ s₀ :=
+    ⟨hf.mem_domChart_source, hf.mem_domChart_source, hg.mem_domChart_source⟩
+  have hxext : x ∈ (A'.extend I).source := by
+    rw [OpenPartialHomeomorph.extend_source, hf.domChart.restr_source' s₀ hs₀open]
+    exact hxsrc
+  exact IsImmersionAtOfComplement.comp_of_extend_target_mem_nhds hf hg hn
+    ((OpenPartialHomeomorph.isOpen_extend_target A').mem_nhds
+      ((A'.extend I).map_source hxext))
 
 end Comp
 

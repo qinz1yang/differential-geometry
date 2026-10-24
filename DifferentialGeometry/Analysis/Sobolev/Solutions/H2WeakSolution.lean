@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+import DifferentialGeometry.External.DeGiorgi.PositivePart
 
 noncomputable section
 
@@ -239,51 +240,27 @@ theorem hasWeakPartialDeriv_of_strong_L2_limit
             (EuclideanSpace.single k 1) - g x) 2 (volume.restrict Ω''))
       atTop (𝓝 0)) :
     DeGiorgi.HasWeakPartialDeriv (d := d) k g w_i_func Ω'' := by
-  classical
-  set ψ : ℕ → E → ℝ := fun n y =>
-    (fderiv ℝ (uSeq n) y) (EuclideanSpace.single i 1) with hψ_def
-  set gψ : ℕ → E → ℝ := fun n y =>
+  let ψ : ℕ → E → ℝ := fun n y =>
+    (fderiv ℝ (uSeq n) y) (EuclideanSpace.single i 1)
+  let gψ : ℕ → E → ℝ := fun n y =>
     (fderiv ℝ (fun z : E => (fderiv ℝ (uSeq n) z) (EuclideanSpace.single i 1)) y)
-      (EuclideanSpace.single k 1) with hgψ_def
-  have hψ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (ψ n) :=
-    fun n => contDiff_partial_aux (hu_seq_smooth n) i
-  have hψ_support : ∀ n, HasCompactSupport (ψ n) :=
-    fun n => hasCompactSupport_partial_aux (hu_seq_support n) i
-  have hψ_cont : ∀ n, Continuous (ψ n) := fun n => (hψ_smooth n).continuous
-  have hgψ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (gψ n) :=
-    fun n => contDiff_kdi_partial (hu_seq_smooth n) i k
-  have hgψ_support : ∀ n, HasCompactSupport (gψ n) :=
-    fun n => hasCompactSupport_kdi_partial (hu_seq_support n) i k
-  have hgψ_cont : ∀ n, Continuous (gψ n) := fun n => (hgψ_smooth n).continuous
-  have hψ_l2 : ∀ n, MemLp (ψ n) 2 (volume.restrict Ω'') := fun n =>
-    memLp_two_continuous_compact_support_restrict (hψ_cont n) (hψ_support n) Ω''
-  have hgψ_l2 : ∀ n, MemLp (gψ n) 2 (volume.restrict Ω'') := fun n =>
-    memLp_two_continuous_compact_support_restrict (hgψ_cont n) (hgψ_support n) Ω''
-  have hψ_diff_lp : ∀ n, MemLp (fun x : E => ψ n x - w_i_func x) 2
-      (volume.restrict Ω'') := fun n => (hψ_l2 n).sub hw_i_l2
-  have hgψ_diff_lp : ∀ n, MemLp (fun x : E => gψ n x - g x) 2
-      (volume.restrict Ω'') := fun n => (hgψ_l2 n).sub hg_l2
-  have h_weak_n : ∀ n,
-      DeGiorgi.HasWeakPartialDeriv (d := d) k (gψ n) (ψ n) Ω'' := by
-    intro n
-    rw [hgψ_def, hψ_def]
-    exact hasWeakPartialDeriv_kdi_partial_of_smooth (d := d)
-      (hu_seq_smooth n) hΩ''_open i k
-  have h_ofReal_2 : ENNReal.ofReal 2 = (2 : ℝ≥0∞) := by
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_cast]
-    rw [show (2 : ℝ≥0∞) = ((2 : ℕ) : ℝ≥0∞) from by norm_cast]
-    exact ENNReal.ofReal_natCast 2
-  refine DeGiorgi.HasWeakPartialDeriv.of_eLpNormApprox_p (d := d) hΩ''_open
-    (p := 2) (by norm_num : (1 : ℝ) < 2)
-    (i := k) (f := w_i_func) (g := g) (ψ := ψ) (gψ := gψ)
-    (hf_memLp := ?_) (hg_memLp := ?_) (hψ_wd := h_weak_n)
-    (hψ_fun_memLp := ?_) (hψ_fun := ?_)
-    (hψ_grad_memLp := ?_) (hψ_grad := ?_)
-  · rw [h_ofReal_2]; exact hw_i_l2
-  · rw [h_ofReal_2]; exact hg_l2
-  · intro n; rw [h_ofReal_2]; exact hψ_diff_lp n
-  · rw [h_ofReal_2]; exact h_partial_converges_Ω''
-  · intro n; rw [h_ofReal_2]; exact hgψ_diff_lp n
-  · rw [h_ofReal_2]; exact h_kdi_converges_Ω''
+      (EuclideanSpace.single k 1)
+  refine DeGiorgi.HasWeakPartialDeriv.of_eLpNormApprox (d := d) (Ω := Ω'')
+    hΩ''_open (i := k) (f := w_i_func) (g := g) (ψ := ψ) (gψ := gψ)
+    hw_i_l2 hg_l2 ?_ ?_ ?_ ?_ ?_
+  · intro n
+    simpa only [ψ, gψ] using
+      hasWeakPartialDeriv_kdi_partial_of_smooth (d := d)
+        (hu_seq_smooth n) hΩ''_open i k
+  · intro n
+    convert (memLp_two_continuous_compact_support_restrict
+        (contDiff_partial_aux (hu_seq_smooth n) i).continuous
+        (hasCompactSupport_partial_aux (hu_seq_support n) i) Ω'').sub hw_i_l2 using 1
+  · simpa only [ψ] using h_partial_converges_Ω''
+  · intro n
+    convert (memLp_two_continuous_compact_support_restrict
+        (contDiff_kdi_partial (hu_seq_smooth n) i k).continuous
+        (hasCompactSupport_kdi_partial (hu_seq_support n) i k) Ω'').sub hg_l2 using 1
+  · simpa only [gψ] using h_kdi_converges_Ω''
 
 end DifferentialGeometry.Analysis.Sobolev.H2WeakSolution

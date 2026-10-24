@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore74
+import DifferentialGeometry.Topology.Embedding.CompactFrontier
 
 set_option autoImplicit false
 
@@ -17,14 +18,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem image_frontier_of_isOpenEmbedding {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {ι : X → Y} (hι : Topology.IsOpenEmbedding ι) {A : Set X}
-    (hA : IsCompact A) : ι '' frontier A = frontier (ι '' A) := by
-  have hpre : ι ⁻¹' frontier (ι '' A) = frontier A := by
-    rw [hι.isOpenMap.preimage_frontier_eq_frontier_preimage hι.continuous,
-      hι.injective.preimage_image]
-  have hsub : frontier (ι '' A) ⊆ range ι := by
-    have hcl : IsClosed (ι '' A) := (hA.image hι.continuous).isClosed
-    exact (frontier_subset_closure.trans hcl.closure_subset).trans (image_subset_range ι A)
-  rw [← hpre, image_preimage_eq_of_subset hsub]
+    (hA : IsCompact A) : ι '' frontier A = frontier (ι '' A) :=
+  DifferentialGeometry.Topology.Embedding.image_frontier_of_isOpenEmbedding_of_isCompact hι hA
 
 variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold (𝓡 3) ∞ X]
   {A : Set X} {W : CompactCarrier.{u}}

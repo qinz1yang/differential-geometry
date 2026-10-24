@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalOperator
 
 set_option autoImplicit false
 noncomputable section
@@ -13,23 +14,21 @@ private theorem exists_pair_of_bivector_coordinates (c : Fin 3 → ℝ) :
     ∃ u v : Fin 3 → ℝ, ∀ i : Fin 3,
       u (bivectorIndex3 i).1 * v (bivectorIndex3 i).2 -
         u (bivectorIndex3 i).2 * v (bivectorIndex3 i).1 = c i := by
-  by_cases ha : c 0 = 0
-  · by_cases hb : c 1 = 0
-    · refine ⟨![0, 1, 0], ![0, 0, c 2], ?_⟩
-      intro i
-      fin_cases i <;> simp [bivectorIndex3, ha, hb]
-    · refine ⟨![1, c 2 / c 1, 0], ![0, 0, c 1], ?_⟩
-      intro i
-      fin_cases i <;> simp [bivectorIndex3, ha, hb]
-  · refine ⟨![1, 0, -(c 2 / c 0)], ![0, c 0, c 1], ?_⟩
-    intro i
-    fin_cases i <;> simp [bivectorIndex3, ha]
+  simpa [DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3, bivectorIndex3] using
+    DifferentialGeometry.Tensor.LinearAlgebra.exists_pair_eq_bivector_coordinates c
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+  [BoundarylessManifold I M] in
+private theorem vec4_eq_four {x : M} (a b c d : TangentSpace I x) :
+    vec4 a b c d = ![a, b, c, d] := by
+  funext i
+  fin_cases i <;> rfl
 
 omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem exists_pair_for_curvature_quadratic
@@ -72,27 +71,48 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self_nonneg_of_sectionalCurvatu
       g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 ≠ 0 →
       0 ≤ sectionalCurvature g x u v) (c : E3) :
     0 ≤ ⟪traceNormalizedCurvatureOperatorAt g x B c, c⟫_ℝ := by
-  by_cases hc : c = 0
-  · simp [hc]
-  obtain ⟨u, v, hgram, hquad⟩ := exists_pair_for_curvature_quadratic g x B hB c.ofLp
-  have hsum : 0 < ∑ i : Fin 3, c.ofLp i ^ 2 := by
-    rw [← EuclideanSpace.real_norm_sq_eq c]
-    exact sq_pos_of_pos (norm_pos_iff.mpr hc)
-  have harea : 0 < g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
-    rw [hgram]
-    exact hsum
-  have hr := hsec u v (ne_of_gt harea)
-  rw [sectionalCurvature_eq_metricRm04StandardAt_div] at hr
-  have hR : 0 ≤ metricRm04StandardAt g x u v v u := by
-    have hm := mul_nonneg hr harea.le
-    rwa [div_mul_cancel₀ _ (ne_of_gt harea)] at hm
+  let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
+  have hBorth : Orthonormal ℝ B := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    change g.inner x (B i) (B j) = if i = j then 1 else 0
+    simpa [delta3] using hB i j
+  let Bortho : OrthonormalBasis (Fin 3) ℝ (TangentSpace I x) := B.toOrthonormalBasis hBorth
+  let R : AlgebraicCurvatureTensor (TangentSpace I x) :=
+    ⟨(metricAlgebraicCurvatureTensorAt g x : Tensor04At (I := I) (M := M) x),
+      (metricAlgebraicCurvatureTensorAt g x).2⟩
+  have : Fact (Module.finrank ℝ (TangentSpace I x) = 3) :=
+    ⟨by simpa using Module.finrank_eq_card_basis B⟩
+  have hsecR : ∀ u v : TangentSpace I x, 0 ≤ sectional R u v := by
+    intro u v
+    by_cases hli : LinearIndependent ℝ ![u, v]
+    · have hden : 0 < sectionalCurvatureDenominator g x u v :=
+        Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x u v hli
+      have hden' : g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 ≠ 0 := by
+        rw [← Riemannian.sectionalCurvatureDenominator_def]
+        exact ne_of_gt hden
+      have hr := hsec u v hden'
+      rw [sectionalCurvature_eq_metricRm04StandardAt_div] at hr
+      have hden'' : 0 < g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
+        rwa [Riemannian.sectionalCurvatureDenominator_def] at hden
+      have hm := mul_nonneg hr hden''.le
+      rw [div_mul_cancel₀ _ (ne_of_gt hden'')] at hm
+      change 0 ≤ metricRm04StandardAt g x u v v u
+      simpa only [metricRm04StandardAt, tensor04StandardAt, vec4_eq_four,
+        Matrix.cons_val_zero, Matrix.cons_val_one] using hm
+    · change 0 ≤ metricRm04StandardAt g x u v v u
+      rw [Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent g x u v hli]
+  have hcoord := curvatureOperatorQuadratic_coordinate_nonneg R Bortho hsecR c.ofLp
   rw [traceNormalizedCurvatureOperatorAt_inner_self]
-  have heq : (∑ i : Fin 3, ∑ j : Fin 3, c i * c j *
-      metricRm04StandardAt g x (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-        (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)) = metricRm04StandardAt g x u v v u :=
-    hquad.symm
-  rw [heq]
-  positivity
+  convert hcoord using 1
+  simp [R, Bortho, metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt,
+    tensor04StandardAt, vec4_eq_four, DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3,
+    bivectorIndex3]
+  rfl
 
 omit [BoundarylessManifold I M] in
 theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_nonneg_of_sectionalCurvature_nonneg

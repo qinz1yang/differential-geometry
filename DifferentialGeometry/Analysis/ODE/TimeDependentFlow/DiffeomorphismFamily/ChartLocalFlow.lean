@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocal
 namespace DifferentialGeometry.Analysis.ODE
 
 open Bundle
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

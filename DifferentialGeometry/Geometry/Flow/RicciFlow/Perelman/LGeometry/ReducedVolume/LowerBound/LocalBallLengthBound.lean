@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.RampBound
 
 set_option autoImplicit false
 
@@ -27,65 +28,6 @@ variable {D : RealTimeInterval}
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-theorem lRampAct_uniform_bound_on_compact
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    {t₀ t₁ omega : Real} (ht₀omega : t₀ ≤ omega)
-    (hreg : Icc t₀ t₁ ⊆ D.regular) (p : M)
-    {K : Set E} (hKc : IsCompact K)
-    (hKchart : K ⊆ interior (extChartAt I p).target) :
-    ∃ Cg Cs : Real, 0 ≤ Cg ∧ 0 ≤ Cs ∧
-      ∀ {T a L : Real} {y z : E} (_hT : T ≤ omega) (hL : 0 < L),
-        (∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ Icc t₀ t₁) →
-        MapsTo (lChartRamp y z hL.le).toFun (Icc (0 : Real) L) K →
-        lChartAction S T a p (lChartRamp y z hL.le) ≤
-          (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
-  obtain ⟨Cg, hCg⟩ := chartGramOp_bound (I := I) hS.smoothMetric hreg
-    isCompact_Icc p hKchart hKc
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
-  have hscalar : ContinuousOn (fun q : Real × M ↦ S.scalar q.1 q.2)
-      (Icc t₀ t₁ ×ˢ (univ : Set M)) := by
-    apply hSc.scalar_continuousOn.mono
-    intro q hq
-    exact ⟨D.regular_subset (hreg hq.1), hq.2⟩
-  obtain ⟨C₀, hC₀⟩ :=
-    (isCompact_Icc.prod (isCompact_univ : IsCompact (univ : Set M))).exists_bound_of_continuousOn
-      hscalar
-  let C : Real := max C₀ 0
-  let Cs : Real := 2 * (omega - t₀) * C
-  have hC : 0 ≤ C := le_max_right _ _
-  have homega : 0 ≤ omega - t₀ := sub_nonneg.mpr ht₀omega
-  refine ⟨Cg, Cs, NNReal.coe_nonneg Cg, mul_nonneg
-    (mul_nonneg (by norm_num) homega) hC, ?_⟩
-  intro T a L y z _hT hL htime hrange
-  apply lRampAct_bound (I := I) S hS T a p hL
-  · intro r hr
-    exact hreg (htime r hr)
-  · intro r hr
-    exact hKchart (hrange hr)
-  · intro r hr
-    exact hCg (T - (a + r) ^ 2,
-      (lChartRamp y z hL.le).toFun r) ⟨htime r hr, hrange hr⟩
-  · intro r hr
-    have hforward := htime r hr
-    have hsquare : (a + r) ^ 2 ≤ omega - t₀ := by
-      linarith [hforward.1, _hT]
-    have hscalar₀ := hC₀
-      (T - (a + r) ^ 2,
-        (extChartAt I p).symm ((lChartRamp y z hL.le).toFun r))
-      ⟨hforward, mem_univ _⟩
-    rw [Real.norm_eq_abs] at hscalar₀
-    have hscalarC :
-        |S.scalar (T - (a + r) ^ 2)
-          ((extChartAt I p).symm ((lChartRamp y z hL.le).toFun r))| ≤ C :=
-      hscalar₀.trans (le_max_left C₀ 0)
-    rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : Real) ≤ 2),
-      abs_of_nonneg (sq_nonneg (a + r))]
-    dsimp only [Cs]
-    exact mul_le_mul
-      (mul_le_mul_of_nonneg_left hsquare (by norm_num)) hscalarC
-      (abs_nonneg _) (mul_nonneg (by positivity) homega)
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redLen_ramp_bound
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
@@ -111,7 +53,8 @@ theorem redLen_ramp_bound
                     (b - c)) + Cs * (b - c)) /
               (2 * b) := by
   obtain ⟨Cg, Cs, hCg, hCs, hramp⟩ :=
-    lRampAct_uniform_bound_on_compact (I := I) S hS ht₀omega hregFwd p hKc hKchart
+    DifferentialGeometry.PDE.RicciFlow.Perelman.lRampAction_uniform_bound_on_compact
+      (I := I) S hS ht₀omega hregFwd p hKc hKchart
   refine ⟨Cg, Cs, hCg, hCs, ?_⟩
   intro T b c l₀ x W hT hc hcb hslab hforward hbdom hmin hrayc hyK hred z hzK
   have hb : 0 < b := hc.trans hcb

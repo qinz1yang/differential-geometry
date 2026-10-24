@@ -159,113 +159,26 @@ theorem const_flat_eq_nhds
             ((tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) z).symm v))) =
       MetricKoszul.koszulCov (fderiv Real B z) v w := by
-  apply ContinuousLinearMap.ext
-  intro u
-  have hv := mdifferentiableAt_tangentConstAt_self
-    (I := 𝓘(Real, E)) z (constantModelVectorField v z)
-  have hw := mdifferentiableAt_tangentConstAt_self
-    (I := 𝓘(Real, E)) z (constantModelVectorField w z)
-  have hu := mdifferentiableAt_tangentConstAt_self
-    (I := 𝓘(Real, E)) z (constantModelVectorField u z)
-  have hKos := leviCivitaConnectionOfMetric_inner_eq_koszulScalar
-    (I := 𝓘(Real, E)) g
-      (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField v z))
-      (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField w z))
-      (tangentConstAt (I := 𝓘(Real, E)) z (constantModelVectorField u z)) z hv hw hu
-  rw [tangentConst_model z v, tangentConst_model z w,
-    tangentConst_model z u] at hKos
-  have hwu :
-      (fun y : E ↦ g.inner y (constantModelVectorField w y)
-        (constantModelVectorField u y)) =ᶠ[nhds z] fun y ↦ B y w u := by
-    filter_upwards [hB] with y hy
-    exact (tangentBilinearFormToModel_apply y (g.inner y) w u).symm.trans
-      (congrArg (fun L : E →L[Real] E →L[Real] Real ↦ L w u) hy)
-  have huv :
-      (fun y : E ↦ g.inner y (constantModelVectorField u y)
-        (constantModelVectorField v y)) =ᶠ[nhds z] fun y ↦ B y v u := by
-    filter_upwards [hB] with y hy
-    calc
-      g.inner y (constantModelVectorField u y) (constantModelVectorField v y) =
-          g.inner y (constantModelVectorField v y) (constantModelVectorField u y) :=
-        g.symm y _ _
-      _ = B y v u :=
-        (tangentBilinearFormToModel_apply y (g.inner y) v u).symm.trans
-          (congrArg (fun L : E →L[Real] E →L[Real] Real ↦ L v u) hy)
-  have hvw :
-      (fun y : E ↦ g.inner y (constantModelVectorField v y)
-        (constantModelVectorField w y)) =ᶠ[nhds z] fun y ↦ B y v w := by
-    filter_upwards [hB] with y hy
-    exact (tangentBilinearFormToModel_apply y (g.inner y) v w).symm.trans
-      (congrArg (fun L : E →L[Real] E →L[Real] Real ↦ L v w) hy)
-  have hdir_wu :
-      directionalDerivAlong (I := 𝓘(Real, E)) (constantModelVectorField v)
-          (fun y ↦ g.inner y (constantModelVectorField w y)
-            (constantModelVectorField u y)) z =
-        fderiv Real B z v w u := by
-    unfold directionalDerivAlong
-    rw [mvfderiv_model_apply_eq_fderiv, constantModelVectorField_apply,
-      hwu.fderiv_eq]
-    exact fderiv_eval2 hBdiff u v w
-  have hdir_uv :
-      directionalDerivAlong (I := 𝓘(Real, E)) (constantModelVectorField w)
-          (fun y ↦ g.inner y (constantModelVectorField u y)
-            (constantModelVectorField v y)) z =
-        fderiv Real B z w v u := by
-    unfold directionalDerivAlong
-    rw [mvfderiv_model_apply_eq_fderiv, constantModelVectorField_apply,
-      huv.fderiv_eq]
-    exact fderiv_eval2 hBdiff u w v
-  have hdir_vw :
-      directionalDerivAlong (I := 𝓘(Real, E)) (constantModelVectorField u)
-          (fun y ↦ g.inner y (constantModelVectorField v y)
-            (constantModelVectorField w y)) z =
-        fderiv Real B z u v w := by
-    unfold directionalDerivAlong
-    rw [mvfderiv_model_apply_eq_fderiv, constantModelVectorField_apply,
-      hvw.fderiv_eq]
-    exact fderiv_eval2 hBdiff w u v
-  change tangentBilinearFormToModel z (g.inner z)
-    (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-      ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
-        (constantModelVectorField w) z)
-        (constantModelVectorField v z))) u = _ at hKos
-  rw [hB.eq_of_nhds] at hKos
-  unfold koszulScalar at hKos
-  rw [bracket_const_eq_zero, bracket_const_eq_zero,
-    bracket_const_eq_zero] at hKos
-  simp only [map_zero, sub_zero, add_zero] at hKos
-  rw [hdir_wu, hdir_uv, hdir_vw] at hKos
-  rw [MetricKoszul.koszul_cov_apply]
-  exact hKos
-
-theorem const_cov_eq_koszul
-    (g : SmoothRiemannianMetric 𝓘(Real, E) E)
-    (B : E → E →L[Real] E →L[Real] Real)
-    (hB : ∀ y : E, tangentBilinearFormToModel y (g.inner y) = B y) {z : E}
-    (hBdiff : DifferentiableAt Real B z)
-    (hco : IsCoercive (B z)) (v w : E) :
-    tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
-          (constantModelVectorField w) z)
-          ((tangentSpaceModelContinuousLinearEquiv
-            (I := 𝓘(Real, E)) z).symm v)) =
-      MetricKoszul.koszulVec hco (fderiv Real B z) v w := by
-  calc
-    tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
-          (constantModelVectorField w) z)
-          ((tangentSpaceModelContinuousLinearEquiv
-            (I := 𝓘(Real, E)) z).symm v)) =
-        hco.sharp (B z
-          (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
-            ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
-              (constantModelVectorField w) z)
-              ((tangentSpaceModelContinuousLinearEquiv
-                (I := 𝓘(Real, E)) z).symm v)))) :=
-      (hco.sharp_apply _).symm
-    _ = hco.sharp (MetricKoszul.koszulCov (fderiv Real B z) v w) := by
-      rw [const_flat_eq_koszul g B hB hBdiff v w]
-    _ = MetricKoszul.koszulVec hco (fderiv Real B z) v w := rfl
+  classical
+  obtain ⟨U, hU_mem, hU_eq⟩ := hB.exists_mem
+  let B' : E → E →L[Real] E →L[Real] Real :=
+    fun y ↦ if y ∈ U then B y else tangentBilinearFormToModel y (g.inner y)
+  have hB' : ∀ y : E, tangentBilinearFormToModel y (g.inner y) = B' y := by
+    intro y
+    by_cases hy : y ∈ U
+    · calc
+        tangentBilinearFormToModel y (g.inner y) = B y := hU_eq hy
+        _ = B' y := by simp [B', hy]
+    · simp [B', hy]
+  have hB'event : B' =ᶠ[nhds z] B := by
+    filter_upwards [hU_mem] with y hy
+    simp [B', hy]
+  have hB'diff : DifferentiableAt Real B' z :=
+    hBdiff.congr_of_eventuallyEq hB'event
+  have hmain := const_flat_eq_koszul g B' hB' hB'diff v w
+  have hzU : z ∈ U := mem_of_mem_nhds hU_mem
+  rw [hB'event.fderiv_eq] at hmain
+  simpa [B', hzU] using hmain
 
 theorem const_cov_eq_nhds
     (g : SmoothRiemannianMetric 𝓘(Real, E) E)
@@ -295,6 +208,20 @@ theorem const_cov_eq_nhds
     _ = hco.sharp (MetricKoszul.koszulCov (fderiv Real B z) v w) := by
       rw [const_flat_eq_nhds g B hB hBdiff v w]
     _ = MetricKoszul.koszulVec hco (fderiv Real B z) v w := rfl
+
+theorem const_cov_eq_koszul
+    (g : SmoothRiemannianMetric 𝓘(Real, E) E)
+    (B : E → E →L[Real] E →L[Real] Real)
+    (hB : ∀ y : E, tangentBilinearFormToModel y (g.inner y) = B y) {z : E}
+    (hBdiff : DifferentiableAt Real B z)
+    (hco : IsCoercive (B z)) (v w : E) :
+    tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z
+        ((leviCivitaConnectionOfMetric (I := 𝓘(Real, E)) g
+          (constantModelVectorField w) z)
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm v)) =
+      MetricKoszul.koszulVec hco (fderiv Real B z) v w := by
+  exact const_cov_eq_nhds g B (Filter.Eventually.of_forall hB) hBdiff hco v w
 
 theorem cov_eq_fderiv_add
     (g : SmoothRiemannianMetric 𝓘(Real, E) E)

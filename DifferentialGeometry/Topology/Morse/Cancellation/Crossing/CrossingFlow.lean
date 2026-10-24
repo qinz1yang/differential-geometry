@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
+import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
 
 set_option autoImplicit false
 
@@ -288,29 +289,9 @@ theorem reaches_bottom {x : M} (hx : f x ∈ Icc a' b') :
 theorem exists_alphaLimit_subset {K : Set M} (hK : IsCompact K) {x : M}
     (hcon : ∀ t, 0 ≤ t → C.flow (-t) x ∈ K) :
     ∃ Ω : Set M, Ω.Nonempty ∧ IsCompact Ω ∧ Ω ⊆ K ∧ ∀ t, MapsTo (C.flow t) Ω Ω := by
-  set ψ : Flow ℝ M := C.toFlow.reverse with hψ
-  have hψ' : ∀ t y, ψ t y = C.flow (-t) y := fun t y => rfl
-  set Ω := omegaLimit atTop (⇑ψ) {x} with hΩ
-  have himage : closure (image2 (⇑ψ) (Ici 0) {x}) ⊆ K := by
-    refine closure_minimal ?_ hK.isClosed
-    rintro _ ⟨t, ht, y, hy, rfl⟩
-    rw [mem_singleton_iff] at hy
-    subst hy
-    rw [hψ']
-    exact hcon t ht
-  have hΩK : Ω ⊆ K :=
-    (omegaLimit_subset_closure_image2 atTop (⇑ψ) {x} (Ici_mem_atTop (0 : ℝ))).trans himage
-  have hΩne : Ω.Nonempty :=
-    nonempty_omegaLimit_of_isCompact_absorbing atTop (⇑ψ) {x} hK
-      ⟨Ici 0, Ici_mem_atTop 0, himage⟩ (singleton_nonempty x)
-  have hΩc : IsCompact Ω := hK.of_isClosed_subset (isClosed_omegaLimit _ _ _) hΩK
-  have hinv : ∀ t, MapsTo (ψ t) Ω Ω :=
-    Flow.isInvariant_omegaLimit atTop ψ {x} fun t =>
-      tendsto_atTop_atTop.2 fun b => ⟨b - t, fun s hs => by linarith⟩
-  refine ⟨Ω, hΩne, hΩc, hΩK, fun t z hz => ?_⟩
-  have := hinv (-t) hz
-  change C.flow (-(-t)) z ∈ Ω at this
-  rwa [neg_neg] at this
+  obtain ⟨Ω, hne, hc, hsub, hinv⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_compact_alphaLimit_subset (Φ := C.toFlow) hK hcon
+  exact ⟨Ω, hne, hc, hsub, hinv⟩
 
 theorem exists_b'_le_f_flow_neg {x : M} (hx : f x ∈ Icc a' b') :
     ∃ T, 0 ≤ T ∧ b' ≤ f (C.flow (-T) x) := by

@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
 
 section Regression

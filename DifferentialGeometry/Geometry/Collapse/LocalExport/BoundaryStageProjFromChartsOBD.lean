@@ -1,11 +1,12 @@
 import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifoldOBD
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSrc74
+import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold Topology
+open Set Function Metric Manifold Topology TopologicalSpace
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -23,59 +24,24 @@ theorem exists_stageProj_of_charts {W : CompactCarrier.{0}} {k : ℕ}
       ((mvfderiv W.model f p : TangentSpace W.model p →L[ℝ] H) :
         TangentSpace W.model p →ₗ[ℝ] H)) = k) :
     ∃ (Q : StageProj74 W k) (ι : Q.Base → H), StageIdentSrc Q f ι X ∧ range ι = B := by
-  obtain ⟨cs, hM, hval, himm, hinto⟩ := exists_smoothChartedBase (E := EuclideanSpace ℝ
-      (Fin k)) B hchart
-  let par : TopologicalSpace.Opens W.Carrier := ⟨X, hX⟩
-  have hsm : ContMDiff W.model 𝓘(ℝ, H) ∞ (fun z : par => f z) := by
-    intro z
-    exact (hf z z.2).comp z ((contMDiff_subtype_val (I := W.model) (U := par)) z)
-  let pr : par → B := fun z => ⟨f z, hmaps z z.2⟩
-  have hprsm : ContMDiff W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) ∞ pr := hinto W.model pr hsm
-  have hsubmer : ∀ x : par, Surjective (mfderiv W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) pr x) := by
-    intro x
-    have hpd : MDifferentiableAt W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) pr x :=
-      (hprsm x).mdifferentiableAt (by simp)
-    have hvd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, H) (Subtype.val : B → H)
-        (pr x) := (hval (pr x)).mdifferentiableAt (by simp)
-    have hcomp := mfderiv_comp x hvd hpd
-    have hfd : MDifferentiableAt W.model 𝓘(ℝ, H) f (x : W.Carrier) :=
-      (hf x x.2).mdifferentiableAt (by simp)
-    have hvv : MDifferentiableAt W.model W.model (Subtype.val : par → W.Carrier) x :=
-      ((contMDiff_subtype_val (I := W.model) (U := par)) x).mdifferentiableAt
-        (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    have hcomp2 := mfderiv_comp x hfd hvv
-    have hvp : (Subtype.val ∘ pr : par → H) = f ∘ (Subtype.val : par → W.Carrier) := rfl
-    rw [hvp, hcomp2, mfderiv_subtype_val (I := W.model) par x] at hcomp
-    have hrk := hrank x x.2
-    let D : TangentSpace W.model x →L[ℝ] EuclideanSpace ℝ (Fin k) :=
-      mfderiv W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) pr x
-    let Dv : EuclideanSpace ℝ (Fin k) →L[ℝ] H :=
-      mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, H) (Subtype.val : B → H) (pr x)
-    let A : TangentSpace W.model (x : W.Carrier) →L[ℝ] H :=
-      mfderiv W.model 𝓘(ℝ, H) f (x : W.Carrier)
-    have hmv : mvfderiv W.model f (x : W.Carrier) = A := rfl
-    rw [hmv] at hrk
-    have hAeq : A = Dv.comp D := hcomp
-    have h1 : LinearMap.range A.toLinearMap = Submodule.map Dv.toLinearMap
-        (LinearMap.range D.toLinearMap) := by
-      have hAl : A.toLinearMap = Dv.toLinearMap.comp D.toLinearMap := by rw [hAeq]; rfl
-      rw [hAl]
-      exact LinearMap.range_comp _ _
-    have h2 := (Submodule.equivMapOfInjective Dv.toLinearMap (himm (pr x))
-      (LinearMap.range D.toLinearMap)).finrank_eq
-    rw [← h1, hrk] at h2
-    have h3 : LinearMap.range D.toLinearMap = ⊤ :=
-      Submodule.eq_top_of_finrank_eq (h2.trans finrank_euclideanSpace_fin.symm)
-    exact LinearMap.range_eq_top.1 h3
+  let Xo : Opens W.Carrier := ⟨X, hX⟩
+  obtain ⟨N, instTop, instCharts, instManifold, ι, hemb, hιsm, hrange, π, hπsm, hsubm, hcomm⟩ :=
+    DifferentialGeometry.Geometry.Manifold.exists_smooth_submersion_of_charts
+      (f := f) (k := k) (X := Xo) (B := B) (I := W.model) hf hmaps hchart hrank
   let Q : StageProj74 W k :=
-    { Base := B
-      parent := par
+    { Base := N
+      baseTop := instTop
+      baseCharts := instCharts
+      baseSmooth := instManifold
+      baseT2 := hemb.t2Space
+      parent := Xo
       parent_interior := hXi
-      proj := ⟨pr, hprsm.continuous⟩
-      proj_smooth := hprsm
-      proj_submersion := hsubmer }
-  refine ⟨Q, Subtype.val, ?_, ?_⟩
-  · exact ⟨IsEmbedding.subtypeVal, fun z => rfl, rfl⟩
-  · exact Subtype.range_coe
+      proj := ⟨π, hπsm.continuous⟩
+      proj_smooth := hπsm
+      proj_submersion := hsubm }
+  refine ⟨Q, ι, ?_, hrange⟩
+  refine ⟨hemb, fun z => hcomm z, ?_⟩
+  change (Xo : Set W.Carrier) = X
+  rfl
 
 end DifferentialGeometry.Geometry.Collapse

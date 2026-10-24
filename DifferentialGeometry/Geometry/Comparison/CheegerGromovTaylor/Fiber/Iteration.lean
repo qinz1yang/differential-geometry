@@ -2226,10 +2226,6 @@ theorem intrinsicCore_center_fix
   have ha : 0 ≤ a :=
     (norm_nonneg (points i₀ : E)).trans (hptsS i₀)
   have haR : a < R := by linarith
-  obtain ⟨c, hcS, hcminCE⟩ :=
-    CenterOfMass.exists_minOn_compact
-      (I := 𝓘(Real, E)) gPull (fun _ : ι => (1 : Real)) points
-      (intrinsicCore_compact (E := E) haR) ⟨points i₀, hptsS i₀⟩
   let : MetricSpace (intrinsicPullBall (E := E) R) :=
     HopfRinow.riemMetricSpace
       (I := 𝓘(Real, E)) (M := intrinsicPullBall (E := E) R)
@@ -2246,39 +2242,13 @@ theorem intrinsicCore_center_fix
   intro hdist
   obtain ⟨join, hjensen⟩ :=
     intrinsicCore_jensen (I := I) g hEnorm p hR h4aR hloc hK hsmall hRm
-  have hcmin :
-      ∀ z ∈ intrinsicCore (E := E) R a,
-        CenterOfMass.metricEnergy (fun _ : ι => (1 : Real)) points c ≤
-          CenterOfMass.metricEnergy (fun _ : ι => (1 : Real)) points z := by
-    intro z hz
-    rw [← CenterOfMass.centerEnergy_eq_dist
-      (I := 𝓘(Real, E)) gPull (fun _ : ι => (1 : Real)) points c,
-      ← CenterOfMass.centerEnergy_eq_dist
-        (I := 𝓘(Real, E)) gPull (fun _ : ι => (1 : Real)) points z]
-    exact hcminCE z hz
-  have hstrict :
-      CenterOfMass.StrictMidConvexOn join (intrinsicCore (E := E) R a)
-        (CenterOfMass.metricEnergy (fun _ : ι => (1 : Real)) points) :=
-    CenterOfMass.metricEnergy_strict
-      (fun _ : ι => (1 : Real)) points
-      (fun _ => by norm_num) ⟨i₀, by norm_num⟩
-      (fun i => hjensen (points i) (hptsS i))
-  have hTcS : T c ∈ intrinsicCore (E := E) R a := hmap hcS
-  have hTcmin :
-      ∀ z ∈ intrinsicCore (E := E) R a,
-        CenterOfMass.metricEnergy (fun _ : ι => (1 : Real)) points (T c) ≤
-          CenterOfMass.metricEnergy (fun _ : ι => (1 : Real)) points z := by
-    intro z hz
-    rw [CenterOfMass.metricEnergy_perm
-      (fun _ : ι => (1 : Real)) points T e
-      (fun _ => rfl) hperm hptsS hdist hcS]
-    exact hcmin z hz
-  have hfix : T c = c :=
-    CenterOfMass.min_unique_of_mid hstrict hTcS hcS hTcmin hcmin
-  refine ⟨c, ⟨hcS, hcmin, hfix⟩, ?_⟩
-  intro y hy
-  exact CenterOfMass.min_unique_of_mid
-    hstrict hy.1 hcS hy.2.1 hcmin
+  exact CenterOfMass.exists_fixed_center
+    (fun _ : ι => (1 : Real)) points
+    (intrinsicCore_compact (E := E) haR)
+    ⟨points i₀, hptsS i₀⟩
+    (fun _ => by norm_num) ⟨i₀, by norm_num⟩
+    (fun i => hjensen (points i) (hptsS i))
+    T e hmap (fun _ => rfl) hperm hptsS hdist
 
 end CheegerGromovTaylor
 end Riemannian

@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.ProductSlice
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import DifferentialGeometry.Geometry.DifferentialForm.GlobalPoincare
 import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
 
 set_option autoImplicit false
 
@@ -47,21 +48,13 @@ theorem exists_global_gradient_potential_of_parallel_section
     exact ContMDiff.clm_bundle_apply (b := id) g.contMDiff X.contMDiff
   let alpha : DifferentialGeometry.DifferentialForm I M 1 :=
     DifferentialGeometry.DifferentialForm.ofCotangent theta htheta
-  have hcovtheta :
-      (cotangentCov (LeviCivita (I := I) g)).toFun theta = 0 := by
-    funext x
-    apply ContinuousLinearMap.ext
-    intro v
-    apply ContinuousLinearMap.ext
-    intro y
-    rw [cotangentCov_metricDuality g
-      (X.contMDiff.mdifferentiableAt (by simp)) v y]
-    rw [hparallel x v]
-    simp
   have halpha : DifferentialGeometry.DifferentialForm.isClosed alpha := by
-    exact DifferentialGeometry.DifferentialForm.isClosed_of_cotangentCov_eq_zero_of_torsion_eq_zero
-      (LeviCivita (I := I) g) theta htheta hcovtheta
-      (LeviCivita_torsion_eq_zero (I := I) g)
+    exact isClosed_parallelTwoTensor_dual_of_parallel_section
+      g (totalNabla0SFun_metricTensorField_eq_zero g)
+      (X := X) hparallel (theta := theta)
+      (fun y v => by
+        simp [theta, DifferentialGeometry.Tensor0SBundle.metricTensorField_apply])
+      htheta
   obtain ⟨f, hf, hdf⟩ :=
     DifferentialGeometry.DifferentialForm.exists_global_potential alpha halpha
   refine ⟨f, hf, ?_⟩

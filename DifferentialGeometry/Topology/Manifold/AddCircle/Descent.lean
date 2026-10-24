@@ -59,3 +59,56 @@ theorem contMDiffOn_of_comp_coe {U : Set K} {f : K × AddCircle (1 : ℝ) → N}
     rw [hleft]
 
 end AddCircle
+
+namespace DifferentialGeometry.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {K : Type*} [TopologicalSpace K] [ChartedSpace H K]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+
+theorem contMDiffOn_prod_circle_iff {U : Set K} {f : K × AddCircle (1 : ℝ) → N} :
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) J ∞ f (U ×ˢ univ) ↔
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : K × ℝ => f (p.1, (p.2 : AddCircle (1 : ℝ)))) (U ×ˢ univ) := by
+  constructor
+  · intro hf
+    have hΦ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞
+        (fun p : K × ℝ => (p.1, (p.2 : AddCircle (1 : ℝ)))) (U ×ˢ univ) :=
+      contMDiffOn_fst.prodMk (AddCircle.contMDiff_coe.comp contMDiff_snd).contMDiffOn
+    exact hf.comp hΦ (fun p hp => ⟨hp.1, mem_univ _⟩)
+  · exact AddCircle.contMDiffOn_of_comp_coe
+
+theorem contMDiff_prod_circle_iff {γ : ℝ → C(AddCircle (1 : ℝ), N)} :
+    ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : ℝ × AddCircle (1 : ℝ) => γ p.1 p.2) ↔
+      ContMDiff 𝓘(ℝ, ℝ × ℝ) J ∞
+        (fun p : ℝ × ℝ => γ p.2 (p.1 : AddCircle (1 : ℝ))) := by
+  constructor
+  · intro h
+    have hswap : ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : ℝ × ℝ => γ p.1 (p.2 : AddCircle (1 : ℝ))) :=
+      h.comp (contMDiff_fst.prodMk (AddCircle.contMDiff_coe.comp contMDiff_snd))
+    have hswap' : ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : ℝ × ℝ => γ p.2 (p.1 : AddCircle (1 : ℝ))) :=
+      hswap.comp (contMDiff_snd.prodMk contMDiff_fst)
+    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hswap'
+    exact hswap'
+  · intro h
+    have h' : ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : ℝ × ℝ => γ p.2 (p.1 : AddCircle (1 : ℝ))) := by
+      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at h
+      exact h
+    have hswap : ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : ℝ × ℝ => γ p.1 (p.2 : AddCircle (1 : ℝ))) :=
+      h'.comp (contMDiff_snd.prodMk contMDiff_fst)
+    have hOn : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) J ∞
+        (fun p : ℝ × AddCircle (1 : ℝ) => γ p.1 p.2) (univ ×ˢ univ) :=
+      (contMDiffOn_prod_circle_iff (I := 𝓘(ℝ, ℝ)) (J := J) (K := ℝ) (N := N)
+        (f := fun p : ℝ × AddCircle (1 : ℝ) => γ p.1 p.2)).mpr hswap.contMDiffOn
+    rw [univ_prod_univ] at hOn
+    exact contMDiffOn_univ.mp hOn
+
+end DifferentialGeometry.Topology

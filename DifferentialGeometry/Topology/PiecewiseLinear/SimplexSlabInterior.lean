@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
+import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 
 open Set
 
@@ -12,34 +13,34 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
+private theorem exists_lt_and_gt_of_mem_convexHull_inter_slab
+    (T : Finset E) (ℓ : E →ᵃ[ℝ] ℝ) {a b : ℝ}
+    (havoid : ∀ v ∈ T, ℓ v ≠ a ∧ ℓ v ≠ b)
+    (hne : (convexHull ℝ (T : Set E) ∩ ℓ ⁻¹' Icc a b).Nonempty) :
+    (∃ x ∈ convexHull ℝ (T : Set E), ℓ x < b) ∧
+      ∃ x ∈ convexHull ℝ (T : Set E), a < ℓ x := by
+  obtain ⟨p, hp, hpa, hpb⟩ := hne
+  constructor
+  · rcases lt_or_eq_of_le hpb with hpb | hpb
+    · exact ⟨p, hp, hpb⟩
+    · obtain ⟨⟨v, hv, hvb⟩, -⟩ := exists_lt_and_gt_of_mem_convexHull_fiber T ℓ
+        (fun v hv => (havoid v hv).2) ⟨p, hp, hpb⟩
+      exact ⟨v, subset_convexHull ℝ _ hv, hvb⟩
+  · rcases lt_or_eq_of_le hpa with hpa | hpa
+    · exact ⟨p, hp, hpa⟩
+    · obtain ⟨-, v, hv, hav⟩ := exists_lt_and_gt_of_mem_convexHull_fiber T ℓ
+        (fun v hv => (havoid v hv).1) ⟨p, hp, hpa.symm⟩
+      exact ⟨v, subset_convexHull ℝ _ hv, hav⟩
+
 theorem interior_convexHull_inter_slab_nonempty
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E))
     (hcard : T.card = Module.finrank ℝ E + 1) (ℓ : E →ᵃ[ℝ] ℝ) {a b : ℝ} (hab : a < b)
     (havoid : ∀ v ∈ T, ℓ v ≠ a ∧ ℓ v ≠ b)
     (hne : (convexHull ℝ (T : Set E) ∩ ℓ ⁻¹' Icc a b).Nonempty) :
     (interior (convexHull ℝ (T : Set E) ∩ ℓ ⁻¹' Icc a b)).Nonempty := by
-  obtain ⟨p, hp, hpa, hpb⟩ := hne
-  have hinter : (interior (convexHull ℝ (T : Set E))).Nonempty := by
-    rw [interior_convexHull_eq_openSimplex hT hcard]
-    exact ⟨T.centroid ℝ id, centroid_mem_openSimplex (Finset.card_pos.mp (by omega))⟩
-  have hbelow : ∃ x ∈ convexHull ℝ (T : Set E), ℓ x < b := by
-    rcases lt_or_eq_of_le hpb with hpb | hpb
-    · exact ⟨p, hp, hpb⟩
-    · obtain ⟨⟨v, hv, hvb⟩, -⟩ := exists_lt_and_gt_of_mem_convexHull_fiber T ℓ
-        (fun v hv => (havoid v hv).2) ⟨p, hp, hpb⟩
-      exact ⟨v, subset_convexHull ℝ _ hv, hvb⟩
-  have habove : ∃ x ∈ convexHull ℝ (T : Set E), a < ℓ x := by
-    rcases lt_or_eq_of_le hpa with hpa | hpa
-    · exact ⟨p, hp, hpa⟩
-    · obtain ⟨-, v, hv, hav⟩ := exists_lt_and_gt_of_mem_convexHull_fiber T ℓ
-        (fun v hv => (havoid v hv).1) ⟨p, hp, hpa.symm⟩
-      exact ⟨v, subset_convexHull ℝ _ hv, hav⟩
-  obtain ⟨x, hx, hxab⟩ := Topology.exists_mem_interior_preimage_Ioo_of_convex
-    (convex_convexHull ℝ (T : Set E)) hinter ℓ.continuous_of_finiteDimensional hab hbelow habove
-  refine ⟨x, ?_⟩
-  rw [interior_inter]
-  exact ⟨hx, interior_maximal (preimage_mono Ioo_subset_Icc_self)
-    (isOpen_Ioo.preimage ℓ.continuous_of_finiteDimensional) hxab⟩
+  obtain ⟨hbelow, habove⟩ := exists_lt_and_gt_of_mem_convexHull_inter_slab T ℓ havoid hne
+  exact interior_convexHull_inter_slab_nonempty_of_lt_of_lt T hT hcard ℓ hab hbelow habove
 
 theorem closure_interior_convexHull_inter_slab
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E))
@@ -50,8 +51,9 @@ theorem closure_interior_convexHull_inter_slab
   by_cases hne : (convexHull ℝ (T : Set E) ∩ ℓ ⁻¹' Icc a b).Nonempty
   · have hpoly : IsHPolytope (convexHull ℝ (T : Set E) ∩ ℓ ⁻¹' Icc a b) :=
       (isHPolytope_convexHull_of_affineIndependent T hT).inter_preimage isHPolytope_Icc ℓ
+    obtain ⟨hbelow, habove⟩ := exists_lt_and_gt_of_mem_convexHull_inter_slab T ℓ havoid hne
     exact (hpoly.convex.closure_interior_eq_closure_of_nonempty_interior
-      (interior_convexHull_inter_slab_nonempty T hT hcard ℓ hab havoid hne)).trans
+      (interior_convexHull_inter_slab_nonempty_of_lt_of_lt T hT hcard ℓ hab hbelow habove)).trans
           hpoly.isClosed.closure_eq
   · rw [not_nonempty_iff_eq_empty.mp hne, interior_empty, closure_empty]
 

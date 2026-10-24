@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.CovariantDerivative
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -93,35 +94,8 @@ private lemma partialDeriv_scalarOnE_eq_euclidPartial_pulled
         (extChartAt I α ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
       euclidPartial (E := E) m (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f)
         y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    toEuclidean_symm_mem_target (I := I) hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  rw [euclidPartial_def]
-  have hpushed_eq :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f =ᶠ[𝓝 y]
-        ((scalarOnE (I := I) α f) ∘ (toEuclidean (E := E)).symm) := by
-    have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
-    have hy_sob : y ∈ (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) := hy
-    filter_upwards [hopen.mem_nhds hy] with z hz
-    have hz_sob : z ∈ (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) := hz
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α f hz_sob]
-    rfl
-  rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
-  rw [(toEuclidean (E := E)).symm.comp_right_fderiv
-    (f := scalarOnE (I := I) α f) (x := y)]
-  rw [ContinuousLinearMap.comp_apply]
-  rw [show (toEuclidean (E := E)).symm.toContinuousLinearMap
-      (EuclideanSpace.single m (1 : ℝ)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]; rfl]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
-  rw [show (toEuclidean (E := E)).symm y = extChartAt I α b from hphi_b.symm]
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
+    (I := I) (M := M) f α m hy
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
@@ -137,25 +111,8 @@ private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
       euclidPartial (E := E) m (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f)
         y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    toEuclidean_symm_mem_target (I := I) hy
-  have hb_chart : b ∈ (chartAt H α).source :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I)
-      (M := M) α hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  have hb_int :
-      extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
-    rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
-    exact hy_pre
-  rw [mvfderiv_apply_scalar (I := I) f (x := b)
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
-  rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt
-    (I := I) α hf hb_chart hb_int m]
-  exact partialDeriv_scalarOnE_eq_euclidPartial_pulled
-    (I := I) (M := M) f α m hy
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
+    (I := I) (M := M) f α m hy hf
 
 private lemma mvfderiv_pull_eq_euclidPartial_on_target
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

@@ -1,0 +1,74 @@
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+
+noncomputable section
+
+open MeasureTheory
+open scoped ContDiff Manifold Topology BigOperators
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Integral.L2
+
+variable
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+      [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+theorem exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq
+    (g : SmoothRiemannianMetric I M) (s k : ℕ)
+    (hk : Module.finrank ℝ E / 2 + 1 ≤ k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : SmoothCcTensor g 0 s) (x : M),
+      riemannianFiberNormSq (I := I) (M := M) g 0 s x (T.toSection x) ≤
+        C ^ 2 * ‖ccTensorToHs (I := I) (M := M) g s (k : ℝ) T‖ ^ 2 := by
+  classical
+  obtain ⟨Cpt, hCpt, hpt⟩ :=
+    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
+      (I := I) (M := M) g 0 s
+  obtain ⟨Chs, hChs, hhs⟩ := hsJet_le (I := I) (M := M) g s k
+  refine ⟨Cpt * Chs, mul_nonneg hCpt hChs, ?_⟩
+  intro T x
+  have hwin : Module.finrank ℝ E / 2 + 2 ≤ k + 1 := by omega
+  have hsubset :
+      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤
+        ∑ j ∈ Finset.range (k + 1),
+          ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hwin)
+      (fun j _ _ => sq_nonneg _)
+  have hsq :
+      ∑ j ∈ Finset.range (k + 1),
+          ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤
+        (∑ j ∈ Finset.range (k + 1),
+          ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
+    Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
+  have hsum :
+      ∑ j ∈ Finset.range (k + 1),
+          ‖iteratedCovGrad (I := I) g 0 s j T‖ ≤
+        Chs * ‖ccTensorToHs (I := I) (M := M) g s (k : ℝ) T‖ :=
+    hhs T
+  calc
+    riemannianFiberNormSq (I := I) (M := M) g 0 s x (T.toSection x)
+        ≤ Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+            ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 := hpt T x
+    _ ≤ Cpt ^ 2 *
+          (∑ j ∈ Finset.range (k + 1),
+            ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
+      mul_le_mul_of_nonneg_left (hsubset.trans hsq) (sq_nonneg Cpt)
+    _ ≤ Cpt ^ 2 *
+          (Chs * ‖ccTensorToHs (I := I) (M := M) g s (k : ℝ) T‖) ^ 2 :=
+      mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (Finset.sum_nonneg (fun j _ => norm_nonneg _)) hsum 2)
+        (sq_nonneg Cpt)
+    _ = (Cpt * Chs) ^ 2 *
+          ‖ccTensorToHs (I := I) (M := M) g s (k : ℝ) T‖ ^ 2 := by
+      ring
+
+end DifferentialGeometry.Analysis.Sobolev

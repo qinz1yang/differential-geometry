@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Estimates.ProductBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureContractions
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.ContractionBounds
 
 noncomputable section
 open Bundle Manifold Set
@@ -16,6 +17,43 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+private def toTerm : CurvatureContraction → DifferentialGeometry.CurvatureContraction.Term
+  | .inner i j k => .inner i j k
+  | .ricci m v k => .ricci m v k
+  | .tensor .ricci m p v => .tensor .ricci m p v
+  | .tensor .riemann m p v => .tensor .riemann m p v
+
+private theorem admissible_toTerm {A : CurvatureContraction} {w n a : ℕ}
+    (h : A.Admissible w n a) : (toTerm A).Admissible w n a := by
+  cases A with
+  | inner i j k =>
+      simpa [toTerm, CurvatureContraction.Admissible,
+        DifferentialGeometry.CurvatureContraction.Term.Admissible] using h
+  | ricci m v k =>
+      simpa [toTerm, CurvatureContraction.Admissible,
+        DifferentialGeometry.CurvatureContraction.Term.Admissible] using h
+  | tensor kind m p v =>
+      cases kind <;>
+        simpa [toTerm, CurvatureContraction.Admissible,
+          DifferentialGeometry.CurvatureContraction.Term.Admissible] using h
+
+private theorem eval_toTerm
+    (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+    (W : c.Field (I := I)) (x t : ℝ) (A : CurvatureContraction) :
+    A.eval c G W x t =
+      DifferentialGeometry.CurvatureContraction.Term.eval (G.metric t) (c.lift x t)
+        (fun j => c.iteratedDs G.metric j (c.unitTangent G.metric) x t)
+        (W x t)
+        (fun kind j =>
+          match kind with
+          | .ricci => CurvatureTensorKind.ricci.field G j t (c.lift x t)
+          | .riemann => CurvatureTensorKind.riemann.field G j t (c.lift x t))
+        (toTerm A) := by
+  cases A with
+  | inner i j k => rfl
+  | ricci m v k => rfl
+  | tensor kind m p v => cases kind <;> rfl
+
 theorem CurvatureContraction.abs_eval_le_of_lower_derivative_bounds
     (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (W : c.Field (I := I))
     {m : ℕ} (hm : 2 ≤ m) {C D ρ : ℝ} (hC : 1 ≤ C) (hD : 1 ≤ D) (hρ : 1 ≤ ρ)
@@ -30,94 +68,38 @@ theorem CurvatureContraction.abs_eval_le_of_lower_derivative_bounds
       (c.iteratedDs G.metric j (c.unitTangent G.metric)) x t)
     |A.eval c G W x t| ≤ C * D ^ (m + 4) *
       (ρ ^ (m + 3) + ρ ^ 2 * N (m + 1) + ρ * N (m + 2)) * Real.sqrt (c.normSq G.metric W x t) := by
-  classical
   let Z := fun j => c.iteratedDs G.metric j (c.unitTangent G.metric) x t
-  let N := fun j => Real.sqrt ((G.metric t).inner (c.lift x t) (Z j) (Z j))
-  let NW := Real.sqrt (c.normSq G.metric W x t)
-  let F := ρ ^ (m + 3) + ρ ^ 2 * N (m + 1) + ρ * N (m + 2)
-  have hN (j : ℕ) : 0 ≤ N j := Real.sqrt_nonneg _
-  have hNW : 0 ≤ NW := Real.sqrt_nonneg _
-  have hC0 : 0 ≤ C := zero_le_one.trans hC
-  have hD0 : 0 ≤ D := zero_le_one.trans hD
-  have hρ0 : 0 ≤ ρ := zero_le_one.trans hρ
-  have hF : 0 ≤ F := by dsimp only [F]; positivity
-  have hprod (r : ℕ) (S : Finset (Fin r)) (v : Fin r → ℕ)
-      (hw : (∑ i ∈ S, v i) ≤ m + 3) (hv : ∀ i ∈ S, v i ≤ m + 2)
-      (hcard : S.card ≤ m + 4) : (∏ i ∈ S, N (v i)) ≤ D ^ (m + 4) * F := by
-    have hh := prod_le_of_weight_sum_lt_two_mul S v N hD hρ hN
-      (n := m + 1) (w := m + 3) (fun j hj => hjets j (by omega)) hw (by omega) hv
-    have h2 : m + 3 - (m + 1) = 2 := by omega
-    have h1 : m + 3 - (m + 1 + 1) = 1 := by omega
-    rw [h2, h1, pow_one] at hh
-    exact hh.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hD hcard) hF)
-  change |A.eval c G W x t| ≤ C * D ^ (m + 4) * F * NW
-  cases A with
-  | inner i j k =>
-    rcases hA with ⟨hw, hi, hj, hk⟩
-    have hp : N i * N j * N k ≤ D ^ (m + 4) * F := by
-      simpa [Fin.prod_univ_three] using hprod 3 Finset.univ ![i, j, k]
-        (by simpa [Fin.sum_univ_three] using hw)
-        (by simpa [Fin.forall_fin_succ] using And.intro hi (And.intro hj hk)) (by simp)
-    have hab := abs_inner_le_sqrt_mul_sqrt (G.metric t) (c.lift x t) (Z i) (Z j)
-    have hkw := abs_inner_le_sqrt_mul_sqrt (G.metric t) (c.lift x t) (Z k) (W x t)
-    have hraw : |CurvatureContraction.eval c G W (.inner i j k) x t| ≤ (N i * N j * N k) * NW := by
-      change |(G.metric t).inner (c.lift x t) (Z i) (Z j) *
-        (G.metric t).inner (c.lift x t) (Z k) (W x t)| ≤ _
-      rw [abs_mul]
-      exact (mul_le_mul hab hkw (abs_nonneg _) (mul_nonneg (hN i) (hN j))).trans_eq (by dsimp only [N, NW, CurveMap.normSq]; ring)
-    refine hraw.trans ((mul_le_mul_of_nonneg_right hp hNW).trans ?_)
-    have hc := mul_le_mul_of_nonneg_right hC (mul_nonneg (mul_nonneg (pow_nonneg hD0 (m + 4)) hF) hNW)
-    simpa only [one_mul, mul_assoc] using hc
-  | ricci j v k =>
-    rcases hA with ⟨hw, hv, hk, hj⟩
-    have hp := hprod (2 + j + 1) Finset.univ (Fin.cons k v)
-      (by simpa [Fin.sum_univ_succ, add_comm] using hw)
-      (by intro i _; exact Fin.cases hk (fun i => hv i) i)
-      (by simp only [Finset.card_univ, Fintype.card_fin]; omega)
-    rw [Fin.prod_univ_succ] at hp
-    simp only [Fin.cons_zero, Fin.cons_succ] at hp
-    have hab := abs_apply_le_norm0S (G.metric t) (c.lift x t) (2 + j)
-      (CurvatureTensorKind.ricci.field G j t (c.lift x t)) (fun i => Z (v i))
-    have htensor : |CurvatureTensorKind.ricci.field G j t (c.lift x t) (fun i => Z (v i))| ≤
-        C * ∏ i, N (v i) :=
-      hab.trans (mul_le_mul_of_nonneg_right (hambient .ricci j hj) (Finset.prod_nonneg (fun i _ => hN (v i))))
-    have hkw := abs_inner_le_sqrt_mul_sqrt (G.metric t) (c.lift x t) (Z k) (W x t)
-    have hraw : |CurvatureContraction.eval c G W (.ricci j v k) x t| ≤
-        C * (N k * ∏ i, N (v i)) * NW := by
-      change |CurvatureTensorKind.ricci.field G j t (c.lift x t) (fun i => Z (v i)) *
-        (G.metric t).inner (c.lift x t) (Z k) (W x t)| ≤ _
-      rw [abs_mul]
-      exact (mul_le_mul htensor hkw (abs_nonneg _) (mul_nonneg hC0 (Finset.prod_nonneg (fun i _ => hN (v i))))).trans_eq (by dsimp only [N, NW, CurveMap.normSq]; ring)
-    refine hraw.trans ?_
-    calc
-      _ ≤ C * (D ^ (m + 4) * F) * NW :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hp hC0) hNW
-      _ = _ := by ring
-  | tensor kind j p v =>
-    rcases hA with ⟨hw, hv, hj⟩
-    have hp := hprod (kind.arity + j) (Finset.univ.erase p) v hw
-      (fun i hi => hv i (Finset.ne_of_mem_erase hi)) (by
-        rw [Finset.card_erase_of_mem (Finset.mem_univ p), Finset.card_univ, Fintype.card_fin]
-        cases kind <;> dsimp only [CurvatureTensorKind.arity] <;> omega)
-    have hab := abs_apply_le_norm0S (G.metric t) (c.lift x t) (kind.arity + j)
-      (kind.field G j t (c.lift x t)) (Function.update (fun i => Z (v i)) p (W x t))
-    have hvals : (fun i => Real.sqrt ((G.metric t).inner (c.lift x t)
-        (Function.update (fun i => Z (v i)) p (W x t) i)
-        (Function.update (fun i => Z (v i)) p (W x t) i))) = Function.update (fun i => N (v i)) p NW := by
-      funext i
-      by_cases hip : i = p
-      · subst i; simp only [Function.update_self]; rfl
-      · simp only [Function.update_of_ne hip]; rfl
-    rw [hvals, Finset.prod_update_of_mem (Finset.mem_univ p), Finset.sdiff_singleton_eq_erase] at hab
-    have hraw : |CurvatureContraction.eval c G W (.tensor kind j p v) x t| ≤
-        C * (NW * ∏ i ∈ Finset.univ.erase p, N (v i)) :=
-      hab.trans (mul_le_mul_of_nonneg_right (hambient kind j hj)
-        (mul_nonneg hNW (Finset.prod_nonneg fun i _ => hN (v i))))
-    refine hraw.trans ?_
-    calc
-      _ ≤ C * (NW * (D ^ (m + 4) * F)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hp hNW) hC0
-      _ = _ := by ring
+  let T : (kind : DifferentialGeometry.CurvatureContraction.TensorKind) →
+      (j : ℕ) → (Fin (kind.arity + j) → TangentSpace I (c.lift x t)) → ℝ :=
+    fun kind j =>
+      match kind with
+      | .ricci => CurvatureTensorKind.ricci.field G j t (c.lift x t)
+      | .riemann => CurvatureTensorKind.riemann.field G j t (c.lift x t)
+  have hZ : ∀ j ≤ m, Real.sqrt
+      ((G.metric t).inner (c.lift x t) (Z j) (Z j)) ≤ D * ρ ^ j := by
+    intro j hj
+    simpa [Z, CurveMap.normSq] using hjets j hj
+  have hT : ∀ (kind : DifferentialGeometry.CurvatureContraction.TensorKind) (j : ℕ),
+      j ≤ m + 1 → ∀ v : Fin (kind.arity + j) → TangentSpace I (c.lift x t),
+        |T kind j v| ≤ C * ∏ i, Real.sqrt
+          ((G.metric t).inner (c.lift x t) (v i) (v i)) := by
+    intro kind j hj v
+    cases kind
+    · have hb := abs_apply_le_norm0S (G.metric t) (c.lift x t) (2 + j)
+        (CurvatureTensorKind.ricci.field G j t (c.lift x t)) v
+      have ha := hambient .ricci j hj
+      simpa [T] using hb.trans (mul_le_mul_of_nonneg_right ha
+        (Finset.prod_nonneg (fun i _ => Real.sqrt_nonneg _)))
+    · have hb := abs_apply_le_norm0S (G.metric t) (c.lift x t) (4 + j)
+        (CurvatureTensorKind.riemann.field G j t (c.lift x t)) v
+      have ha := hambient .riemann j hj
+      simpa [T] using hb.trans (mul_le_mul_of_nonneg_right ha
+        (Finset.prod_nonneg (fun i _ => Real.sqrt_nonneg _)))
+  have hmain :=
+    DifferentialGeometry.CurvatureContraction.abs_eval_le_of_lower_derivative_bounds
+      (g := G.metric t) (x := c.lift x t) Z (W x t) T hm hC hD hρ hT hZ
+      (toTerm A) (admissible_toTerm hA)
+  simpa [Z, T, eval_toTerm, CurveMap.normSq] using hmain
 
 def curvatureForcingConstant (m : ℕ) (C D : ℝ) : ℝ :=
   (1 + ((curvatureForcingExpansion m).map (fun z => |z.1|)).sum) * C * D ^ (m + 4)

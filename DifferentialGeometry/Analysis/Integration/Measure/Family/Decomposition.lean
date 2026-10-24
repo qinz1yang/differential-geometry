@@ -12,6 +12,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Compactness.LocallyFinite
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+import DifferentialGeometry.Analysis.Calculus.Matrix.Trace
 
 noncomputable section
 
@@ -428,36 +429,10 @@ lemma trace_chartGramMatrix_inv_deriv_chart_independent
     rw [Matrix.isUnit_iff_isUnit_det]
     have hpos : 0 < G₀.det := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_fam t) x₀ hx0
     exact (ne_of_gt hpos).isUnit
-  have hJT_unit : IsUnit Jᵀ := by
-    rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_transpose]
-    exact (Matrix.isUnit_iff_isUnit_det _).mp hJ_unit
   have hJ_det : IsUnit J.det := (Matrix.isUnit_iff_isUnit_det _).mp hJ_unit
-  have hJT_det : IsUnit (Jᵀ).det := by
-    rw [Matrix.det_transpose]; exact hJ_det
-  have hinv : G₁⁻¹ = J⁻¹ * G₀⁻¹ * (Jᵀ)⁻¹ := by
-    rw [hG1_eq]
-    rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev]
-    simp only [Matrix.mul_assoc]
-  have hJTinv : (Jᵀ)⁻¹ * Jᵀ = 1 := Matrix.nonsing_inv_mul _ hJT_det
-  have hJinvJ : J * J⁻¹ = 1 := Matrix.mul_nonsing_inv _ hJ_det
-  have hgoal :
-      Matrix.trace (G₁⁻¹ * dG₁) = Matrix.trace (G₀⁻¹ * dG₀) := by
-    rw [hinv, hdG1_eq]
-    have hrw1 :
-        (J⁻¹ * G₀⁻¹ * (Jᵀ)⁻¹) * (Jᵀ * dG₀ * J)
-          = J⁻¹ * G₀⁻¹ * ((Jᵀ)⁻¹ * Jᵀ) * dG₀ * J := by
-      simp only [Matrix.mul_assoc]
-    rw [hrw1]
-    rw [hJTinv]
-    rw [Matrix.mul_one]
-    rw [show J⁻¹ * G₀⁻¹ * dG₀ * J = (J⁻¹ * G₀⁻¹ * dG₀) * J from by
-      simp only [Matrix.mul_assoc]]
-    rw [Matrix.trace_mul_comm]
-    rw [show J * (J⁻¹ * G₀⁻¹ * dG₀) = (J * J⁻¹) * G₀⁻¹ * dG₀ from by
-      simp only [← Matrix.mul_assoc]]
-    rw [hJinvJ]
-    rw [Matrix.one_mul]
-  linarith [hgoal]
+  have hG0_det : IsUnit G₀.det := (Matrix.isUnit_iff_isUnit_det _).mp hG0_unit
+  rw [hG1_eq, hdG1_eq]
+  exact (Matrix.trace_inv_mul_congruence (J := J) (G := G₀) (G' := dG₀) hJ_det hG0_det).symm
 
 end ChartInvarianceOfTraceTimeDeriv
 

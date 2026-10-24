@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.DyadicScale
 import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -12,8 +13,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
-open scoped Manifold ContDiff ENNReal
+open Bundle DifferentialGeometry.Tensor0SBundle Set MeasureTheory
+open scoped Manifold ContDiff ENNReal Bundle
 
 open DifferentialGeometry.Integral.Measure
 
@@ -118,34 +119,78 @@ theorem exists_coll_scale
             (I := I) (S.base.metric (time : ℝ)) B'.center x <
               ENNReal.ofReal (B'.radius / 2)}).toReal := by
   let n : ℕ := Module.finrank ℝ E
-  let V : ℕ → ℝ := fun j => (B.dyadic j).volume.toReal
-  let W : ℕ → ℝ := fun j => V j / (B.dyadic j).radius ^ n
+  let g : SmoothRiemannianMetric I M := S.base.metric (time : ℝ)
+  let : MeasurableSpace M := borel M
+  let : BorelSpace M := ⟨rfl⟩
+  let mu : Measure M := volumeMeasureOn (I := I) (M := M) S.family time
+  let p : M := B.center
+  let r : ℝ := B.radius
+  let : RiemannianBundle (fun x : M => TangentSpace I x) :=
+    ⟨g.toRiemannianMetric⟩
+  let : ∀ x : M, NormedAddCommGroup (TangentSpace I x) := fun x =>
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := fun y : M => TangentSpace I y) x
+  let : ∀ x : M, InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+    Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
+  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  let : PseudoEMetricSpace M := inferInstance
+  have hball : ∀ s : ℝ, Metric.eball p (ENNReal.ofReal s) =
+      {x : M | riemannianEDistOf g p x < ENNReal.ofReal s} := by
+    intro s
+    ext x
+    simp only [Metric.mem_eball]
+    change Manifold.riemannianEDist I x p < ENNReal.ofReal s ↔
+      Manifold.riemannianEDist I p x < ENNReal.ofReal s
+    rw [Manifold.riemannianEDist_comm]
+  have : IsFiniteMeasure mu :=
+    DifferentialGeometry.Integral.Measure.volumeMeasureOn_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) S.family time
   obtain ⟨ε, ρ, hε, hρ, hvol⟩ :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_edist_vol
-      (I := I) (g := S.base.metric (time : ℝ)) B.center
-  have hr_tend : Filter.Tendsto (fun j : ℕ => (B.dyadic j).radius)
-      Filter.atTop (nhds 0) := by
-    simpa only [dyadic_radius, zero_mul] using
-      (tendsto_pow_atTop_nhds_zero_of_lt_one
-        (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) < 1)).mul_const
-          B.radius
-  have hr_small : ∀ᶠ j : ℕ in Filter.atTop, (B.dyadic j).radius ≤ ρ := by
-    filter_upwards [hr_tend.eventually_lt_const hρ] with j hj
+      (I := I) (g := g) p
+  have hr : 0 < r := by simpa only [r] using B.radius_pos
+  have ha_tend : Filter.Tendsto (fun j : ℕ => r / (2 : ℝ) ^ j) Filter.atTop (nhds 0) := by
+    have hpow : Filter.Tendsto (fun j : ℕ => ((2 : ℝ)⁻¹) ^ j) Filter.atTop (nhds 0) := by
+      simpa only [one_div] using
+        tendsto_pow_atTop_nhds_zero_of_lt_one
+          (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) < 1)
+    simpa only [div_eq_mul_inv, inv_pow, mul_comm, mul_zero] using hpow.mul_const r
+  have ha_small : ∀ᶠ j : ℕ in Filter.atTop, r / (2 : ℝ) ^ j ≤ ρ := by
+    filter_upwards [ha_tend.eventually_lt_const hρ] with j hj
     exact hj.le
-  have hW : ∀ j : ℕ, 0 ≤ W j := by
-    intro j
-    exact div_nonneg ENNReal.toReal_nonneg (pow_nonneg (B.dyadic j).radius_pos.le _)
-  have hlow : ∀ᶠ j : ℕ in Filter.atTop, ε ≤ W j := by
-    filter_upwards [hr_small] with j hj
-    have hjvol := hvol (B.dyadic j).radius (B.dyadic j).radius_pos hj
-    have hjvol' : ε * (B.dyadic j).radius ^ n ≤ V j := by
-      simpa only [n, V, FlowMetricBall.volume, FlowMetricBall.set,
-        FlowMetricBall.setAt, volumeMeasureOn_eq_metric, SolutionOn.family_metric,
-        dyadic, shrink] using hjvol
-    exact (le_div_iff₀ (pow_pos (B.dyadic j).radius_pos n)).2 hjvol'
-  obtain ⟨j, hjdrop, hjbase⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_drop_lower W
-      (q := (1 / 2 : ℝ)) (by norm_num) (by norm_num) hW hε hlow
+  have hlowW : ∀ᶠ j : ℕ in Filter.atTop,
+      ε * (r / (2 : ℝ) ^ j) ^ n ≤
+        (mu (Metric.eball p (ENNReal.ofReal (r / (2 : ℝ) ^ j)))).toReal := by
+    filter_upwards [ha_small] with j hj
+    have hjpos : 0 < r / (2 : ℝ) ^ j := div_pos hr (pow_pos (by norm_num) j)
+    have h := hvol (r / (2 : ℝ) ^ j) hjpos hj
+    rw [hball]
+    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionOn.family_metric] using h
+  obtain ⟨j, hjbase, hjdrop⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_dyadic_ball_volume_drop
+      mu p hr n (measure_ne_top mu (Metric.eball p (ENNReal.ofReal r)))
+      ⟨ε, hε, hlowW⟩
+  have hrad : ∀ k : ℕ, (B.dyadic k).radius = r / (2 : ℝ) ^ k := by
+    intro k
+    simp only [dyadic_radius, r, div_eq_mul_inv, one_mul, inv_pow, mul_comm]
+  have hvol : ∀ k : ℕ, (B.dyadic k).volume =
+      mu (Metric.eball p (ENNReal.ofReal (r / (2 : ℝ) ^ k))) := by
+    intro k
+    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt, mu,
+      dyadic, shrink, p, g, hball, r, div_eq_mul_inv, one_mul, inv_pow, mul_comm]
+  have hvolB : B.volume = mu (Metric.eball p (ENNReal.ofReal r)) := by
+    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt, mu,
+      p, g, hball, r]
+  have hjbase' : (B.dyadic j).volume.toReal / (B.dyadic j).radius ^ n ≤
+      B.volume.toReal / B.radius ^ n := by
+    rw [hvol j, hvolB, hrad j]
+    simpa only [n, r] using hjbase
+  have hjdrop' : (B.dyadic j).volume.toReal <
+      (2 : ℝ) ^ (n + 1) * (B.dyadic (j + 1)).volume.toReal := by
+    rw [hvol j, hvol (j + 1)]
+    simpa only [n] using hjdrop
   refine ⟨B.dyadic j, ?_, ?_, ?_, ?_, ?_⟩
   · apply shrink_nested B (by positivity)
     exact pow_le_one₀ (by norm_num) (by norm_num)
@@ -154,25 +199,19 @@ theorem exists_coll_scale
       (pow_le_one₀ (by norm_num) (by norm_num))
   · exact shrink_rm B (by positivity)
       (pow_le_one₀ (by norm_num) (by norm_num)) hB
-  · simpa only [W, V, n, dyadic, shrink, pow_zero, one_mul] using hjbase
-  · have hrj : 0 < (B.dyadic j).radius := (B.dyadic j).radius_pos
-    have hrn : 0 < (B.dyadic j).radius ^ n := pow_pos hrj n
-    have hsuc : (B.dyadic (j + 1)).radius ^ n =
-        (B.dyadic j).radius ^ n / (2 : ℝ) ^ n := by
-      rw [dyadic_succ_radius, div_pow]
-    have hdrop : (1 / 2 : ℝ) *
-        (V j / (B.dyadic j).radius ^ n) <
-          V (j + 1) / ((B.dyadic j).radius ^ n / (2 : ℝ) ^ n) := by
-      simpa only [W, hsuc] using hjdrop
-    have htwo : 0 < (2 : ℝ) ^ n := by positivity
-    have hscaled := mul_lt_mul_of_pos_right hdrop hrn
-    have hV : V j < (2 : ℝ) ^ (n + 1) * V (j + 1) := by
-      field_simp at hscaled
-      rw [pow_succ]
-      nlinarith
-    rw [← dyadic_succ_radius]
-    change V j < (2 : ℝ) ^ (n + 1) * V (j + 1)
-    exact hV
+  · exact hjbase'
+  · rw [show (B.dyadic j).radius / 2 = r / (2 : ℝ) ^ (j + 1) by
+      rw [hrad j]
+      field_simp
+      ring]
+    change (B.dyadic j).volume.toReal <
+      (2 : ℝ) ^ (n + 1) *
+        (volumeMeasureOn (I := I) (M := M) S.family time
+          {x : M | riemannianEDistOf g p x <
+            ENNReal.ofReal (r / (2 : ℝ) ^ (j + 1))}).toReal
+    rw [← hball (r / (2 : ℝ) ^ (j + 1))]
+    rw [← hvol (j + 1)]
+    exact hjdrop'
 
 end FlowMetricBall
 

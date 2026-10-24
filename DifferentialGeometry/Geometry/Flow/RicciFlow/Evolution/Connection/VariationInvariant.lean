@@ -1,11 +1,14 @@
 import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor.RSTensor
 
 set_option autoImplicit false
 
@@ -84,6 +87,12 @@ private theorem metricInverseInBasis_identity_of_orthonormal
   intro i j
   constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
 
+private def nablaRicTraceSlots : Equiv.Perm (Fin 5) where
+  toFun := ![2, 0, 3, 4, 1]
+  invFun := ![1, 4, 0, 2, 3]
+  left_inv := by decide
+  right_inv := by decide
+
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
   [T2Space M] in
 private theorem normSq0S_le_of_nablaRicTraceAt
@@ -97,59 +106,38 @@ private theorem normSq0S_le_of_nablaRicTraceAt
     normSq0S (I := I) g y 3 NRic ≤
       (Fintype.card Idx : Real) ^ 5 * normSq0S (I := I) g y 5 NRm := by
   classical
-  have hsrc : 0 ≤ normSq0S (I := I) g y 5 NRm := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g y 5 basis hinv NRm]
-    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hcomp : ∀ slots : Fin 3 → Idx,
-      component0S (I := I) basis NRic slots =
-        ∑ i : Idx,
-          component0S (I := I) basis NRm ![slots 0, i, slots 1, slots 2, i] := by
+  have htraceTensor : NRic = metricTraceFirstTwo0STensor (I := I) g
+      (NRm.domDomCongr nablaRicTraceSlots) := by
+    refine tensor0SSpace_ext (𝕜 := Real) (I := I) (M := M) 3 y ?_
     intro slots
-    have hv3 : (fun a : Fin 3 => basis (slots a)) =
-        vec3 (I := I) (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) := by
+    rw [show slots = vec3 (I := I) (slots 0) (slots 1) (slots 2) from by
       funext a
-      fin_cases a <;> simp [vec3]
-    rw [component0S_apply, hv3,
-      htrace (basis (slots 0)) (basis (slots 1)) (basis (slots 2))]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hv5 : (fun a : Fin 5 => basis (![slots 0, i, slots 1, slots 2, i] a)) =
-        vec5 (I := I) (basis (slots 0)) (basis i) (basis (slots 1))
-          (basis (slots 2)) (basis i) := by
+      fin_cases a <;> rfl]
+    rw [htrace (slots 0) (slots 1) (slots 2)]
+    have hterm : ∀ i j : Idx,
+        (NRm.domDomCongr nablaRicTraceSlots)
+            (metricTraceInput (I := I) (basis i) (basis j)
+              (vec3 (I := I) (slots 0) (slots 1) (slots 2))) =
+          NRm (vec5 (I := I) (slots 0) (basis i) (slots 1) (slots 2) (basis j)) := by
+      intro i j
+      rw [Tensor0SSpace.domDomCongr_apply]
+      congr 1
       funext a
-      fin_cases a <;> simp [vec5]
-    rw [component0S_apply, hv5]
-    simp [identityInvMetric, diagonalInvMetric]
-  have habs : ∀ slots : Fin 3 → Idx,
-      |component0S (I := I) basis NRic slots| ≤
-        (Fintype.card Idx : Real) * Real.sqrt (normSq0S (I := I) g y 5 NRm) := by
-    intro slots
-    rw [hcomp slots]
-    calc |∑ i : Idx, component0S (I := I) basis NRm ![slots 0, i, slots 1, slots 2, i]|
-        ≤ ∑ i : Idx,
-            |component0S (I := I) basis NRm ![slots 0, i, slots 1, slots 2, i]| :=
-          Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ _i : Idx, Real.sqrt (normSq0S (I := I) g y 5 NRm) :=
-          Finset.sum_le_sum fun i _ =>
-            component_le_sqrt (I := I) g basis hinv NRm
-              ![slots 0, i, slots 1, slots 2, i]
-      _ = (Fintype.card Idx : Real) * Real.sqrt (normSq0S (I := I) g y 5 NRm) := by
-          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g y 3 basis hinv NRic]
-  calc ∑ slots : Fin 3 → Idx, (component0S (I := I) basis NRic slots) ^ 2
-      ≤ ∑ _slots : Fin 3 → Idx,
-          ((Fintype.card Idx : Real) *
-            Real.sqrt (normSq0S (I := I) g y 5 NRm)) ^ 2 := by
-        refine Finset.sum_le_sum fun slots _ => ?_
-        obtain ⟨hlo, hhi⟩ := abs_le.mp (habs slots)
-        exact sq_le_sq' hlo hhi
-    _ = (Fintype.card (Fin 3 → Idx) : Real) *
-        ((Fintype.card Idx : Real) *
-          Real.sqrt (normSq0S (I := I) g y 5 NRm)) ^ 2 := by
-        rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    _ = (Fintype.card Idx : Real) ^ 5 * normSq0S (I := I) g y 5 NRm := by
-        rw [Fintype.card_fun, Fintype.card_fin, mul_pow, Real.sq_sqrt hsrc]
-        push_cast
-        ring
+      rw [metricTraceInput_apply]
+      fin_cases a <;> simp [vec3, vec5, nablaRicTraceSlots]
+    rw [metricTraceFirstTwo0STensor_apply,
+      metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
+        (identityInvMetric (Idx := Idx)) hinv]
+    unfold metricTrace0S2InBasis
+    simp only [hterm]
+  have hnorm := trace_normSq_rank_le (I := I) (M := M) g (s := 3)
+    (T := NRm.domDomCongr nablaRicTraceSlots)
+  rw [← htraceTensor] at hnorm
+  rw [normSq0S_domDomCongr (I := I) g y basis hinv nablaRicTraceSlots NRm] at hnorm
+  have hcard : (Fintype.card Idx : Real) = (Module.finrank Real E : Real) := by
+    rw [← Module.finrank_eq_card_basis basis]
+    rfl
+  simpa only [hcard, Nat.reduceAdd] using hnorm
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRicciNormBoundOn_nablaRicci

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
+import DifferentialGeometry.Geometry.Metric.PullbackScaling
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +47,10 @@ theorem ObservedHistory.scalar_backwardPointTrace_eq_of_survivor_identity
   have hpt : Bt.point (K.activeStage w) le_rfl (K.activeStage_mono hwt) = f j₀ x :=
     BackwardPointTrace.point_unique Bt B _ le_rfl _
   have hdom : (tn : ℝ) + σ / R ∈ K.stageDomain j₀.val := hσ ▸ K.activeStage_mem w
-  rw [hpt, hid j₀ hdom, metricScalarAt_scaleMetric, metricScalarAt_localPull, ← hσ,
-    mul_inv_cancel_left₀ hR.ne']
+  rw [hpt, hid j₀ hdom, ← DifferentialGeometry.localPullMetric_scaleMetric
+      (K.stageMetric j₀.val ((tn : ℝ) + σ / R)) (f j₀) (hf j₀) R hR,
+    metricScalarAt_localPullMetric_scaleMetric
+      (K.stageMetric j₀.val ((tn : ℝ) + σ / R)) (f j₀) (hf j₀) hR,
+    ← hσ, mul_inv_cancel_left₀ hR.ne']
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

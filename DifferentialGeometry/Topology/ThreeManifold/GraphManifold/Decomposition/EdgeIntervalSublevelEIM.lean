@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Immersion
 import DifferentialGeometry.Topology.Embedding.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskSublevelOED
 
 set_option autoImplicit false
 
@@ -63,19 +64,7 @@ theorem regularSublevel_isSmoothEmbedding_val
     letI := regularSublevelChartedSpace hdim hΨ hB hreg hregb
     IsSmoothEmbedding (𝓡∂ (d + 1)) 𝓘(ℝ, E) ∞
       (Subtype.val : {x : M // Ψ x = 0 ∧ 0 ≤ B x} → M) := by
-  let _ := regularSublevelChartedSpace hdim hΨ hB hreg hregb
-  refine ⟨IsImmersionOfComplement.isImmersion (F := G) (fun x => ?_),
-    Topology.IsEmbedding.subtypeVal⟩
-  have hint : (𝓘(ℝ, E)).IsInteriorPoint x.1 := BoundarylessManifold.isInteriorPoint
-  rcases x.2.2.eq_or_lt with h0 | hpos
-  · obtain ⟨Φ, hxΦ, hΦ1, hΦ⟩ := exists_sliceChart_of_zero hdim hΨ hB hint h0.symm
-      (hregb x.1 x.2.1 h0.symm)
-    exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ zero_le_one hΦ
-      hxΦ (by rw [hΦ1]; exact one_pos)
-  · obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos hdim hΨ hB hint hpos
-      (hreg x.1 x.2.1 x.2.2)
-    exact regularSublevel_isImmersionAt_of_chart hdim hΨ hB hreg hregb x Φ le_rfl hΦ hxΦ
-      (hΦpos x.1 hxΦ)
+  exact DifferentialGeometry.Manifold.RegularLevel.regularSublevel_isSmoothEmbedding_val (I := 𝓘(ℝ, E)) hdim hΨ hB hreg hregb
 
 theorem isBoundaryPoint_iff_of_range_eq_regularSublevel
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ G)

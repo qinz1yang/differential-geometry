@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
@@ -31,26 +32,31 @@ theorem riemann_of_injective_local_isometry
   have hrange : range D = univ := D.surjective.range_eq
   let : SigmaCompactSpace hf.image := isSigmaCompact_univ_iff.mp
     (hrange ▸ isSigmaCompact_range D.continuous)
-  have hpoint : (Subtype.val : hf.image → T) ∘ D = f := funext (diffeomorphOntoImage_apply f hf hinj)
-  have hd : mfderiv (𝓡 3) (𝓡 3) D x = mfderiv (𝓡 3) (𝓡 3) f x := by
-    have hc := mfderiv_comp x
-      ((contMDiff_subtype_val (I := 𝓡 3) (U := hf.image) (n := ∞)).mdifferentiable (by simp) (D x))
-      (D.contMDiff.mdifferentiable (by simp) x)
+  let R : SmoothRiemannianMetric (𝓡 3) hf.image := h.restrictOpen hf.image
+  have hpoint : (Subtype.val : hf.image → T) ∘ D = f :=
+    funext (diffeomorphOntoImage_apply f hf hinj)
+  have hd (y : S) : mfderiv (𝓡 3) (𝓡 3) D y = mfderiv (𝓡 3) (𝓡 3) f y := by
+    have hc := mfderiv_comp y
+      ((contMDiff_subtype_val (I := 𝓡 3) (U := hf.image) (n := ∞)).mdifferentiable (by simp) (D y))
+      (D.contMDiff.mdifferentiable (by simp) y)
     rw [mfderiv_subtype_val] at hc
     exact hc.symm.trans (mfderiv_congr hpoint)
-  have hg : g = pullbackMetricOfInjectiveLocalDiffeomorph h f hf hinj := by
-    apply SmoothRiemannianMetric.ext_inner
+  have hmet : ∀ y : (⊤ : TopologicalSpace.Opens S),
+      ∀ a b : TangentSpace (𝓡 3) (y : S),
+        g.inner (y : S) a b = R.inner (D y)
+          (mfderiv (𝓡 3) (𝓡 3) D (y : S) a)
+          (mfderiv (𝓡 3) (𝓡 3) D (y : S) b) := by
     intro y a b
-    rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner]
-    exact hmetric y a b
-  have he := metricRm04Standard_pullbackCross (h.restrictOpen hf.image) D x v w z u
+    rw [SmoothRiemannianMetric.restrictOpen_inner, hd (y : S)]
+    exact hmetric (y : S) a b
+  have hmain := metricRm04StandardAt_eq_of_partialDiffeomorph_restriction
+    (I := 𝓡 3) (J := 𝓡 3) D.toPartialDiffeomorph ⊤ (subset_univ _) g R hmet
+      ⟨x, Set.mem_univ x⟩ v w z u
   have hr := metricRm04StandardAt_restrictOpen h hf.image (D x)
     (mfderiv (𝓡 3) (𝓡 3) D x v) (mfderiv (𝓡 3) (𝓡 3) D x w)
     (mfderiv (𝓡 3) (𝓡 3) D x z) (mfderiv (𝓡 3) (𝓡 3) D x u)
-  rw [hg]
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross (h.restrictOpen hf.image) D) x v w z u = _
   simp only [mfderiv_subtype_val_apply] at hr
-  have ht := he.trans hr
+  have ht := hmain.trans hr
   have hDx : (D x : T) = f x := diffeomorphOntoImage_apply f hf hinj x
   dsimp only [TangentSpace] at hd
   erw [hd, hDx] at ht

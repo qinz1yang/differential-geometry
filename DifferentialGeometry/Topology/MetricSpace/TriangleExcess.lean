@@ -1,0 +1,22 @@
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Tactic.Linarith
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Topology.MetricSpace
+
+variable {X : Type*} [MetricSpace X]
+
+theorem prefix_excess_le (q a b u v : X)
+    (hu : dist q u + dist u a = dist q a)
+    (hv : dist q v + dist v b = dist q b) :
+    0 ≤ dist q u + dist q v - dist u v ∧
+      dist q u + dist q v - dist u v ≤ dist q a + dist q b - dist a b := by
+  have htri := dist_triangle u q v
+  have h1 := dist_triangle a u b
+  have h2 := dist_triangle u v b
+  rw [dist_comm u q] at htri
+  rw [dist_comm a u] at h1
+  constructor <;> linarith
+
+end DifferentialGeometry.Topology.MetricSpace

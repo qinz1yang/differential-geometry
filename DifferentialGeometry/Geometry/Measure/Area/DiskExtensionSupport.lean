@@ -2,6 +2,7 @@ import Mathlib.Topology.Algebra.Support
 import Mathlib.Analysis.Normed.Group.Uniform
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+import DifferentialGeometry.Analysis.InnerProductSpace.ConvexProjectionBall
 
 section
 
@@ -15,47 +16,16 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem norm_diskRetraction_of_one_le_norm (z : ℂ) (hz : 1 ≤ ‖z‖) :
-    ‖(diskRetraction z : ℂ)‖ = 1 := by
-  let w : ℂ := diskRetraction z
-  have hw : ‖w‖ ≤ 1 := by
-    simpa only [w, Metric.mem_closedBall, dist_zero_right] using (diskRetraction z).property
-  apply le_antisymm hw
-  by_contra hn
-  have hwlt : ‖w‖ < 1 := lt_of_not_ge hn
-  have hd : z - w ≠ 0 := by
-    intro he
-    have hzw := sub_eq_zero.mp he
-    rw [hzw] at hz
-    exact (not_lt_of_ge hz) hwlt
-  let t : ℝ := (1 - ‖w‖) / (2 * (‖z - w‖ + 1))
-  have hden : 0 < 2 * (‖z - w‖ + 1) := by positivity
-  have ht : 0 < t := div_pos (sub_pos.mpr hwlt) hden
-  have htmul : t * (2 * (‖z - w‖ + 1)) = 1 - ‖w‖ := by
-    exact div_mul_cancel₀ _ (ne_of_gt hden)
-  have htnorm : ‖w‖ + t * ‖z - w‖ < 1 := by
-    nlinarith [norm_nonneg (z - w)]
-  have hy : w + t • (z - w) ∈ closedDisk := by
-    rw [Metric.mem_closedBall, dist_zero_right]
-    calc
-      ‖w + t • (z - w)‖ ≤ ‖w‖ + ‖t • (z - w)‖ := norm_add_le _ _
-      _ = ‖w‖ + t * ‖z - w‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht]
-      _ ≤ 1 := htnorm.le
-  have hvar := convexProjection_variational
-    (E := ℂ) ⟨0, by simp⟩ isClosed_closedBall.isComplete (convex_closedBall (0 : ℂ) 1)
-    z ⟨w + t • (z - w), hy⟩
-  change inner ℝ (z - w) (w + t • (z - w) - w) ≤ 0 at hvar
-  rw [add_sub_cancel_left, real_inner_smul_right, real_inner_self_eq_norm_sq] at hvar
-  exact (not_le_of_gt (mul_pos ht (sq_pos_of_pos (norm_pos_iff.mpr hd)))) hvar
-
 variable {Y : Type*} [PseudoMetricSpace Y]
 
 theorem diskExtension_dist_le_of_one_le_norm
     (u : C(closedDisk, Y)) (p : Y) {R : ℝ}
     (hboundary : ∀ θ : loopCircle, dist (u (diskBoundary θ)) p ≤ R)
     (z : ℂ) (hz : 1 ≤ ‖z‖) : dist (diskExtension u z) p ≤ R := by
-  obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one
-    (norm_diskRetraction_of_one_le_norm z hz)
+  obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one (by
+    simpa only [diskRetraction] using
+      DifferentialGeometry.Analysis.InnerProductSpace.norm_convexProjection_closedBall_eq_one
+        (E := ℂ) hz)
   have he : diskBoundary θ = diskRetraction z := Subtype.ext hθ
   change dist (u (diskRetraction z)) p ≤ R
   rw [← he]

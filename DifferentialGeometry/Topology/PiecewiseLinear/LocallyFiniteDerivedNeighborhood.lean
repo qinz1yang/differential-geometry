@@ -7,6 +7,7 @@ import Mathlib.Geometry.Euclidean.Inversion.Basic
 import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialComplexExhaustion
 
 open Set Topology
 
@@ -31,14 +32,20 @@ theorem LocallyFinitePLPieceIn.exists_finite_subcomplex_neighborhood
       S.space ∈ 𝓝[T.complex.space] x := by
   classical
   obtain ⟨v, hv, hxv⟩ := exists_vertex_mem_openStar T.complex hx
-  refine ⟨starComplex T.complex v, T.starComplex_faces_finite hv,
-    starComplex_faces_subset T.complex v, ?_⟩
-  rw [starComplex_space T.complex v hv]
+  let _ : Finite (starComplex T.complex v).faces := (T.starComplex_faces_finite hv).to_subtype
+  have hC : IsCompact (starComplex T.complex v).space :=
+    SimplicialComplex.isCompact_geometricSpace (starComplex T.complex v)
+  have hCK : (starComplex T.complex v).space ⊆ T.complex.space :=
+    space_mono_of_faces_subset (starComplex_faces_subset T.complex v)
+  obtain ⟨S, hSfin, hSsub, hCS⟩ :=
+    exists_finite_subcomplex_superset_of_isCompact T.locallyFinite hC hCK
+  refine ⟨S, hSfin, hSsub, ?_⟩
+  rw [starComplex_space T.complex v hv] at hCS
   have hpre : (Subtype.val : T.complex.space → E) ⁻¹' closedStar T.complex v ∈
       𝓝 (⟨x, hx⟩ : T.complex.space) :=
     Filter.mem_of_superset ((T.isOpen_preimage_openStar v).mem_nhds hxv)
       (preimage_mono (openStar_subset_closedStar T.complex hv))
-  exact preimage_coe_mem_nhds_subtype.mp hpre
+  exact Filter.mem_of_superset (preimage_coe_mem_nhds_subtype.mp hpre) hCS
 
 open Classical in
 theorem LocallyFinitePLPieceIn.derivedNeighborhood_mem_nhdsWithin

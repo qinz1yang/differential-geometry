@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u v
 variable {M : Type u} [TopologicalSpace M]

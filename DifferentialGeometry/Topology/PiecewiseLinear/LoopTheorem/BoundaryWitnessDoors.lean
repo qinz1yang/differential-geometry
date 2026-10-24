@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitness
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchInjection
+import DifferentialGeometry.Topology.Embedding.LiftPath
 
 open Set Topology
 
@@ -141,7 +142,7 @@ noncomputable def liftFreeLoop (hρ : IsEmbedding ρ) (w : freeLoop M)
 theorem liftFreeLoop_apply (hρ : IsEmbedding ρ) (w : freeLoop M)
     (hw : ∀ θ, w θ ∈ Set.range ρ) (θ : loopCircle) :
     ρ (liftFreeLoop hρ w hw θ) = w θ :=
-  Classical.choose_spec (Set.mem_range.mp (hw θ))
+  Topology.IsEmbedding.liftFreeLoop_apply hρ w hw θ
 
 end Lift
 

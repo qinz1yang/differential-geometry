@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 import DifferentialGeometry.Topology.Manifold.AddCircle
+import DifferentialGeometry.Analysis.Integration.Measure.DensityComparison
 
 noncomputable section
 
@@ -35,21 +36,18 @@ theorem exists_integral_comp_coe_le_mul_riemannianVolumeMeasure
   have hJ : Continuous J := by
     exact continuousOn_univ.mp (continuousOn_paramDensity g isOpen_univ
       (AddCircle.contMDiff_coe.of_le (by decide)).contMDiffOn)
-  obtain ⟨x₀, hx₀, hmin⟩ := isCompact_Icc.exists_isMinOn
-    (show (Icc (0 : ℝ) 1).Nonempty from ⟨0, by simp⟩) hJ.continuousOn
-  have hm : 0 < J x₀ := circle_paramDensity_pos g x₀
+  have hJpos : ∀ x ∈ Icc (0 : ℝ) 1, 0 < J x :=
+    fun x _ => circle_paramDensity_pos g x
+  obtain ⟨C₀, hC₀pos, hC₀⟩ := exists_pos_forall_integral_le_mul_integral_mul
+    (a := (0 : ℝ)) (b := 1) zero_le_one hJ.continuousOn hJpos
   let c := Measure.addHaarScalarFactor (modelHaar (E := ℝ)) (volume : Measure ℝ)
   have hc : (0 : ℝ) < c := by
     exact_mod_cast Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure
       (modelHaar (E := ℝ)) (volume : Measure ℝ)
-  refine ⟨((c : ℝ) * J x₀)⁻¹, inv_pos.mpr (mul_pos hc hm), ?_⟩
+  refine ⟨C₀ / c, div_pos hC₀pos hc, ?_⟩
   intro φ hφ hφ0
-  have hφq : Continuous (fun x : ℝ => φ (x : AddCircle (1 : ℝ))) :=
-    hφ.comp (AddCircle.continuous_mk' (1 : ℝ))
-  have hJi : IntegrableOn (fun x : ℝ => J x * φ (x : AddCircle (1 : ℝ)))
-      (Ioc 0 1) := (hJ.mul hφq).integrableOn_Icc.mono_set Ioc_subset_Icc_self
-  have hφi : IntegrableOn (fun x : ℝ => φ (x : AddCircle (1 : ℝ))) (Ioc 0 1) :=
-    hφq.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  have hφnonneg : ∀ x : ℝ, 0 ≤ φ (x : AddCircle (1 : ℝ)) := fun x => hφ0 _
+  have hmain := hC₀ (fun x : ℝ => φ (x : AddCircle (1 : ℝ))) hφnonneg
   have heq : (∫ z, φ z ∂riemannianVolumeMeasure (I := 𝓘(ℝ, ℝ))
       (M := AddCircle (1 : ℝ)) g) =
       (c : ℝ) * ∫ x in Ioc (0 : ℝ) 1, J x * φ (x : AddCircle (1 : ℝ)) := by
@@ -67,20 +65,15 @@ theorem exists_integral_comp_coe_le_mul_riemannianVolumeMeasure
     rw [(modelHaar (E := ℝ)).isAddLeftInvariant_eq_smul (volume : Measure ℝ),
       Measure.restrict_smul, integral_smul_nnreal_measure] at he
     exact he
-  have hb : J x₀ * (∫ x in Ioc (0 : ℝ) 1, φ (x : AddCircle (1 : ℝ))) ≤
-      ∫ x in Ioc (0 : ℝ) 1, J x * φ (x : AddCircle (1 : ℝ)) := by
-    rw [← integral_const_mul]
-    apply integral_mono_ae (hφi.const_mul _) hJi
-    filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
-    exact mul_le_mul_of_nonneg_right (hmin (Ioc_subset_Icc_self hx)) (hφ0 _)
-  rw [← restrict_Ioc_eq_restrict_Icc]
-  rw [heq]
-  have hb' := mul_le_mul_of_nonneg_left hb hc.le
+  rw [integral_Icc_eq_integral_Ioc, heq]
+  have hmain' : (∫ x in Ioc (0 : ℝ) 1, φ (x : AddCircle (1 : ℝ))) ≤
+      C₀ * ∫ x in Ioc (0 : ℝ) 1, J x * φ (x : AddCircle (1 : ℝ)) := by
+    simpa only [intervalIntegral.integral_of_le zero_le_one] using hmain
   calc
-    (∫ x in Ioc (0 : ℝ) 1, φ (x : AddCircle (1 : ℝ))) =
-        ((c : ℝ) * J x₀)⁻¹ * ((c : ℝ) *
-          (J x₀ * ∫ x in Ioc (0 : ℝ) 1, φ (x : AddCircle (1 : ℝ)))) := by
-      field_simp
-    _ ≤ _ := mul_le_mul_of_nonneg_left hb' (inv_nonneg.mpr (mul_pos hc hm).le)
+    (∫ x in Ioc (0 : ℝ) 1, φ (x : AddCircle (1 : ℝ))) ≤
+        C₀ * ∫ x in Ioc (0 : ℝ) 1, J x * φ (x : AddCircle (1 : ℝ)) := hmain'
+    _ = (C₀ / c) * (c * ∫ x in Ioc (0 : ℝ) 1,
+        J x * φ (x : AddCircle (1 : ℝ))) := by
+      field_simp [ne_of_gt hc]
 
 end DifferentialGeometry.Integral.Measure

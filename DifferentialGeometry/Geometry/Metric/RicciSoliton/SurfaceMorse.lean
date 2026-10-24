@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Operator.HessianExtrema
 import DifferentialGeometry.Topology.Morse.CriticalPoints
 import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 import DifferentialGeometry.Topology.Morse.Riemannian
+import DifferentialGeometry.Analysis.Calculus.Cutoff.FinitePartitionOfUnity
+import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
 
 set_option autoImplicit false
 
@@ -69,24 +71,11 @@ private lemma isConnected_source_inter_preimage_sphere
     IsConnected (e.source ∩ e ⁻¹' Metric.sphere (0 : Plane) r) := by
   have hsphereTarget : Metric.sphere (0 : Plane) r ⊆ e.target :=
     (Metric.sphere_subset_ball hrR).trans hball
-  have himage : e.symm '' Metric.sphere (0 : Plane) r =
-      e.source ∩ e ⁻¹' Metric.sphere (0 : Plane) r := by
-    ext x
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      have hzTarget := hsphereTarget hz
-      refine ⟨e.map_target hzTarget, ?_⟩
-      change e (e.symm z) ∈ Metric.sphere (0 : Plane) r
-      rw [e.right_inv hzTarget]
-      exact hz
-    · rintro ⟨hxsource, hxe⟩
-      exact ⟨e x, hxe, e.left_inv hxsource⟩
-  rw [← himage]
   have hrank : 1 < Module.rank Real Plane := by
     rw [← Module.finrank_eq_rank]
     norm_num [Plane]
-  exact (isConnected_sphere (E := Plane) hrank 0 hr).image
-    e.symm (e.continuousOn_symm.mono hsphereTarget)
+  exact OpenPartialHomeomorph.isConnected_preimage e
+    (isConnected_sphere (E := Plane) hrank 0 hr) hsphereTarget
 
 private lemma exists_gt_strictMonoOn_sub_const_mul_exp
     {c a : Real} (hc : 0 ≤ c) (ha : c * Real.exp a < 1) :
@@ -374,52 +363,21 @@ private theorem exists_finite_bumps
       ∀ q ∈ s,
         (fun x : M => 1 - ∑ p : ↥hs.toFinset, (χ p : M → Real) x) =ᶠ[𝓝 q] 0 := by
   classical
-  have hnhds : ∀ p : ↥hs.toFinset,
-      U p ∩ (s \ {(p : M)})ᶜ ∈ 𝓝 (p : M) := by
-    intro p
-    apply inter_mem (hU p)
-    apply hs.sdiff.isClosed.isOpen_compl.mem_nhds
-    exact fun hp => hp.2 rfl
-  have hbump : ∀ p : ↥hs.toFinset,
-      ∃ χ : SmoothBumpFunction I (p : M),
-        tsupport (χ : M → Real) ⊆ U p ∩ (s \ {(p : M)})ᶜ := by
-    intro p
-    obtain ⟨χ, _, hχ⟩ :=
-      (SmoothBumpFunction.nhds_basis_tsupport (I := I) (p : M)).mem_iff.mp
-        (hnhds p)
-    exact ⟨χ, hχ⟩
-  choose χ hχ using hbump
-  refine ⟨χ, fun p => (hχ p).trans inter_subset_left, ?_⟩
-  intro q hq
-  let q' : ↥hs.toFinset := ⟨q, hs.mem_toFinset.mpr hq⟩
-  have hnear : ∀ p : ↥hs.toFinset,
-      ∀ᶠ x in 𝓝 q, (χ p : M → Real) x = if p = q' then 1 else 0 := by
-    intro p
-    by_cases hp : p = q'
-    · subst p
-      filter_upwards [(χ q').eventuallyEq_one] with x hx
-      simpa only [ite_eq_left, Pi.one_apply] using hx
-    · have hqNotSupport : q ∉ tsupport (χ p : M → Real) := by
-        intro hqSupport
-        have hqAvoid := (hχ p hqSupport).2
-        apply hqAvoid
-        refine ⟨hq, ?_⟩
-        intro hqp
-        apply hp
-        apply Subtype.ext
-        simpa only [q'] using hqp.symm
-      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hqNotSupport] with x hx
-      simpa only [hp, ite_false, Pi.zero_apply] using hx
-  have hall : ∀ᶠ x in 𝓝 q, ∀ p ∈ (Finset.univ : Finset ↥hs.toFinset),
-      (χ p : M → Real) x = if p = q' then 1 else 0 :=
-    (eventually_all_finset (Finset.univ : Finset ↥hs.toFinset)).2
-      (fun p _ => hnear p)
-  filter_upwards [hall] with x hx
-  have hsum : (∑ p : ↥hs.toFinset, (χ p : M → Real) x) =
-      ∑ p : ↥hs.toFinset, if p = q' then 1 else 0 :=
-    Finset.sum_congr rfl fun p hp => hx p hp
-  rw [hsum]
-  simp
+  let U' : M → Set M := fun p => if hp : p ∈ hs.toFinset then U ⟨p, hp⟩ else univ
+  have hU' : ∀ p ∈ hs.toFinset, U' p ∈ 𝓝 p := by
+    intro p hp
+    have hUp : U' p = U ⟨p, hp⟩ := by simp only [U', dite_eq_left hp]
+    rw [hUp]
+    exact hU ⟨p, hp⟩
+  obtain ⟨χ, hχ, hsum⟩ :=
+    DifferentialGeometry.Analysis.exists_finset_smoothBump_sum_eq_one_near
+      (I := I) (s := hs.toFinset) U' hU'
+  refine ⟨χ, ?_, ?_⟩
+  · intro p
+    have hp : (p : M) ∈ hs.toFinset := p.property
+    simpa only [U', dite_eq_left hp] using hχ p
+  · intro q hq
+    exact hsum q (hs.mem_toFinset.mpr hq)
 
 private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
     [CompactSpace M]

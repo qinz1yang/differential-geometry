@@ -102,7 +102,7 @@ theorem exists_backwardSurvivor_reducedAction_minimizer_of_distance_le
     rw [hn]
     have heq : 32 * b ^ 4 * 9 * Real.sqrt C = 288 * b ^ 4 * Real.sqrt C := by ring
     simpa only [heq] using hsmall
-  obtain ⟨α₀, hα₀, h0, h1, _, hgap⟩ := exists_contMDiff_curve_energy_eq_and_radius_bound
+  obtain ⟨α₀, hα₀, h0, h1, _, hgap⟩ := _root_.DifferentialGeometry.RicciFlow.Perelman.exists_contMDiff_curve_energy_eq_and_radius_bound
     ((H.event i).incoming.flow.base.metric T) (RiemannianMetricComplete.of_compact _)
       C b r hb hr x y hdist htime' hsmall'
   have hgap' : Real.sqrt b * Real.sqrt

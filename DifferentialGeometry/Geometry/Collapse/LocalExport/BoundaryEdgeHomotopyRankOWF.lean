@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubm
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeHomotopyKernelOWF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTraceOWF
 import DifferentialGeometry.Geometry.Fibration.EdgeLevelDiskEFE
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 set_option autoImplicit false
 
@@ -112,10 +114,13 @@ theorem abs_dedge_sub_deta_plateau (hΔ : 0 < Δ) {Hd : ℝ}
       S.edgeRatio j (S.boundaryOriginalMap z.val)) =ᶠ[𝓝 q] S.edgeEta j.1 := by
     filter_upwards [(S.isOpen_edgePlateau j).mem_nhds hq] with z hz
     exact S.edgeRatio_boundaryOriginalMap_plateau hΔ j hz
-  exact abs_dclm_sub_germ (S.edgeRatio j) (inv_nonneg.mpr (S.rho_pos j.1).le)
+  exact DifferentialGeometry.Analysis.abs_mvfderiv_sub_of_germ_of_deriv_close
+    (I := W.model) (Iint := 𝓡 3) (Hm := W.kind.Space) (Hint := E3)
+    (g := g) (ĝ := S.completion.metric) (val := Subtype.val) (ℓ := S.edgeRatio j)
+    (Mconst := (S.rho j.1)⁻¹) (Hd := Hd) (inv_nonneg.mpr (S.rho_pos j.1).le)
     (fun w => by rw [← div_eq_inv_mul]; exact S.abs_edgeRatio_le j w) C.toChain.E
-    S.boundaryOriginalMap q hE hF _ hev (fun v => hder _ v) S.completion.metric
-    (S.inner_dval q hD) u
+    S.boundaryOriginalMap q hE hF (mdifferentiableAt_val W q) _
+    hev (fun v => hder _ v) (S.inner_dval q hD) u
 
 include C in
 theorem homotopy_reg (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)

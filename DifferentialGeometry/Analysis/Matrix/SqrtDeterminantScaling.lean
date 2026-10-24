@@ -35,4 +35,12 @@ theorem sqrt_det_mul_inv_sq_smul_of_nonneg (G : Matrix ι ι ℝ)
       (r ^ Fintype.card ι / r ^ 2) * (Real.sqrt G.det * G⁻¹ i j) := by
   rw [sqrt_det_mul_inv_sq_smul, abs_of_nonneg hr]
 
+theorem sqrt_det_eq_abs_det_mul_sqrt_det_of_mul_transpose {ι : Type*} [Fintype ι]
+    [DecidableEq ι] (Q H L : Matrix ι ι ℝ)
+    (hH : H = L.transpose * Q * L) :
+    Real.sqrt H.det = |L.det| * Real.sqrt Q.det := by
+  rw [hH, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+  rw [show L.det * Q.det * L.det = L.det ^ 2 * Q.det by ring]
+  rw [Real.sqrt_mul (sq_nonneg L.det), Real.sqrt_sq_eq_abs]
+
 end Matrix

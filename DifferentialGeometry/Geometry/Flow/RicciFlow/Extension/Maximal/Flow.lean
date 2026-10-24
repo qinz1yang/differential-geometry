@@ -7,7 +7,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

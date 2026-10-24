@@ -5,6 +5,8 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometri
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.HigherOrderTame
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.JetTower
+import DifferentialGeometry.Analysis.Calculus.Inequalities
+import DifferentialGeometry.Geometry.Connection.Koszul
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -835,42 +837,6 @@ private theorem real_holder_two_nonneg
   have hrhs_nn : 0 ≤ (∫ x, φ x ^ p ∂μ) ^ (1 / p) * (∫ x, ψ x ^ q ∂μ) ^ (1 / q) := by positivity
   exact (ENNReal.ofReal_le_ofReal_iff hrhs_nn).mp hHolder
 
-private theorem young_weighted_product_bound
-    (wi wl CS CT ΛS ΛT NS NT Iφp Iψq : ℝ)
-    (hwi_nn : 0 ≤ wi) (hwl_nn : 0 ≤ wl) (hwsum : wi + wl = 1)
-    (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
-    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (_hIφp : 0 ≤ Iφp) (hIψq : 0 ≤ Iψq)
-    (hS : Iφp ^ wi ≤ CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi))
-    (hT : Iψq ^ wl ≤ CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :
-    Iφp ^ wi * Iψq ^ wl ≤
-      CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) := by
-  have hT_nn : 0 ≤ Iψq ^ wl := Real.rpow_nonneg hIψq _
-  have hprod : Iφp ^ wi * Iψq ^ wl ≤
-      (CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi)) *
-      (CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :=
-    mul_le_mul hS hT hT_nn (by positivity)
-  have h1wi : (1 : ℝ) - wi = wl := by rw [← hwsum]; ring
-  have h1wl : (1 : ℝ) - wl = wi := by rw [← hwsum]; ring
-  rw [h1wi, h1wl] at hprod
-  have hsq_rpow : ∀ (b : ℝ), 0 ≤ b → ∀ w : ℝ, b ^ (2 * w) = (b ^ 2) ^ w := by
-    intro b hb w
-    rw [Real.rpow_mul hb 2 w, Real.rpow_two]
-  have hregroup :
-      (CS * ΛS ^ (2 * wl) * NS ^ (2 * wi)) * (CT * ΛT ^ (2 * wi) * NT ^ (2 * wl))
-        = CS * CT * ((ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl) := by
-    rw [Real.mul_rpow (by positivity) (by positivity),
-      Real.mul_rpow (by positivity) (by positivity),
-      hsq_rpow ΛS hΛS wl, hsq_rpow NS hNS wi, hsq_rpow ΛT hΛT wi, hsq_rpow NT hNT wl]
-    ring
-  rw [hregroup] at hprod
-  have hyoung : (ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl ≤
-      wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2) :=
-    Real.geom_mean_le_arith_mean2_weighted hwi_nn hwl_nn (by positivity) (by positivity) hwsum
-  calc Iφp ^ wi * Iψq ^ wl
-      ≤ CS * CT * ((ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl) := hprod
-    _ ≤ CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) :=
-        mul_le_mul_of_nonneg_left hyoung (by positivity)
-
 noncomputable def gnGridCoeff
     (g : SmoothRiemannianMetric I M) (m : ℕ) : ℝ :=
   if 1 ≤ m then
@@ -1160,15 +1126,13 @@ theorem grid_rs_bound
               (iteratedCovGrad (I := I) g r₂ s₂ m T)).symm] at hTe
         set Iφp : ℝ := ∫ x, Sj i x ^ p ∂μ with hIφp
         set Iψq : ℝ := ∫ x, Tj l x ^ q ∂μ with hIψq
-        have hIφp_nn : 0 ≤ Iφp := by
-          rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
         have hIψq_nn : 0 ≤ Iψq := by
           rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := young_weighted_product_bound wi wl (CSf m) (CTf m) ΛS ΛT
+        have hys := DifferentialGeometry.Analysis.Calculus.rpow_mul_le_of_weighted_bounds wi wl (CSf m) (CTf m) ΛS ΛT
           ‖iteratedCovGrad (I := I) g r₁ s₁ m S‖
           ‖iteratedCovGrad (I := I) g r₂ s₂ m T‖
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
-          (norm_nonneg _) (norm_nonneg _) hIφp_nn hIψq_nn hSe hTe
+          (norm_nonneg _) (norm_nonneg _) hIψq_nn hSe hTe
         have hNS_sum : ‖iteratedCovGrad (I := I) g r₁ s₁ m S‖ ^ 2 ≤
             ∑ a ∈ Finset.range (k + 1),
               ‖iteratedCovGrad (I := I) g r₁ s₁ a S‖ ^ 2 :=
@@ -1538,15 +1502,13 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
               (iteratedCovGrad (I := I) g r₂ s₂ m T)).symm] at hTe
         set Iφp : ℝ := ∫ x, Sj i x ^ p ∂μ with hIφp
         set Iψq : ℝ := ∫ x, Tj l x ^ q ∂μ with hIψq
-        have hIφp_nn : 0 ≤ Iφp := by
-          rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
         have hIψq_nn : 0 ≤ Iψq := by
           rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := young_weighted_product_bound wi wl (CSf m) (CTf m) ΛS ΛT
+        have hys := DifferentialGeometry.Analysis.Calculus.rpow_mul_le_of_weighted_bounds wi wl (CSf m) (CTf m) ΛS ΛT
           ‖iteratedCovGrad (I := I) g r₁ s₁ m S‖
           ‖iteratedCovGrad (I := I) g r₂ s₂ m T‖
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
-          (norm_nonneg _) (norm_nonneg _) hIφp_nn hIψq_nn hSe hTe
+          (norm_nonneg _) (norm_nonneg _) hIψq_nn hSe hTe
         have hNS_sum : ‖iteratedCovGrad (I := I) g r₁ s₁ m S‖ ^ 2 ≤
             ∑ a ∈ Finset.range (k + 1),
               ‖iteratedCovGrad (I := I) g r₁ s₁ a S‖ ^ 2 :=
@@ -1711,37 +1673,6 @@ private lemma raisedKoszul_norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 �
   rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hsqrt
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma raisedKoszul_norm_iteratedCovGrad_domDomCongr_eq
-    (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
-    (S : SmoothCcTensor g₀ 0 s) (n : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 s n (domDomCongrSection (I := I) g₀ σ S)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
-  rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
-  have hpt : (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 s n
-          (domDomCongrSection (I := I) g₀ σ S)).toSection x)) =
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 s n S).toSection x)) :=
-    funext fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) g₀ σ S n x
-  rw [hpt]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma raisedKoszul_norm_iteratedCovGrad_ccTensor02Symm_le
-    (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2) (m : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 2 m (ccTensor02Symm (I := I) g₀ P)‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ := by
-  rw [iteratedCovGrad_ccTensor02Symm_eq (I := I) g₀ P m]
-  refine le_trans (norm_add_le _ _) ?_
-  simp only [norm_smul, Real.norm_eq_abs]
-  rw [raisedKoszul_norm_iteratedCovGrad_domDomCongr_eq (I := I) g₀ 2 (Equiv.swap 0 1) P m,
-    show |(1 / 2 : ℝ)| = 1 / 2 from by norm_num]
-  linarith
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma raisedKoszul_norm_iteratedCovGrad_eq_koszul
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -1768,52 +1699,9 @@ private lemma raisedKoszul_norm_iteratedCovGrad_koszul_le
     (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 n (koszulCovecCc (I := I) g₀ P)‖ ≤
       (3 / 2) * ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ := by
-  set W : SmoothCcTensor g₀ 0 3 := ccTensor02SymmCovGrad3 (I := I) g₀ P with hW
-  set DA : SmoothCcTensor g₀ 0 3 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2) W with hDA
-  set DB : SmoothCcTensor g₀ 0 3 := domDomCongrSection (I := I) g₀ (finRotate 3) W with hDB
-  set DC : SmoothCcTensor g₀ 0 3 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2) W with hDC
-  have hkos : koszulCovecCc (I := I) g₀ P = (1 / 2 : ℝ) • (DA + DB - DC) := by
-    rw [koszulCovecCc, hDA, hDB, hDC, hW]
-  have hWeq : ‖iteratedCovGrad (I := I) g₀ 0 3 n W‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) (ccTensor02Symm (I := I) g₀ P)‖ := by
-    refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
-    rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs, hW, ccTensor02SymmCovGrad3_def]
-    have hpt : (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-          ((iteratedCovGrad (I := I) g₀ 0 3 n
-            (covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ P))).toSection x)) =
-        (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (n + 1)) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) (ccTensor02Symm (I := I) g₀ P)).toSection x)) :=
-      funext fun x =>
-        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) g₀ 0 2 n (ccTensor02Symm (I := I) g₀ P) x
-    rw [hpt]
-  have hDAeq : ‖iteratedCovGrad (I := I) g₀ 0 3 n DA‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 3 n W‖ := by
-    rw [hDA]; exact raisedKoszul_norm_iteratedCovGrad_domDomCongr_eq (I := I) g₀ 3 _ W n
-  have hDBeq : ‖iteratedCovGrad (I := I) g₀ 0 3 n DB‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 3 n W‖ := by
-    rw [hDB]; exact raisedKoszul_norm_iteratedCovGrad_domDomCongr_eq (I := I) g₀ 3 _ W n
-  have hDCeq : ‖iteratedCovGrad (I := I) g₀ 0 3 n DC‖ =
-      ‖iteratedCovGrad (I := I) g₀ 0 3 n W‖ := by
-    rw [hDC]; exact raisedKoszul_norm_iteratedCovGrad_domDomCongr_eq (I := I) g₀ 3 _ W n
-  have hccTensor02Symm_le := raisedKoszul_norm_iteratedCovGrad_ccTensor02Symm_le (I := I) g₀ P (n + 1)
-  have hWbound : ‖iteratedCovGrad (I := I) g₀ 0 3 n W‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ := le_trans (le_of_eq hWeq) hccTensor02Symm_le
-  have htri : ‖iteratedCovGrad (I := I) g₀ 0 3 n (DA + DB - DC)‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 0 3 n DA‖ + ‖iteratedCovGrad (I := I) g₀ 0 3 n DB‖ +
-        ‖iteratedCovGrad (I := I) g₀ 0 3 n DC‖ := by
-    rw [show DA + DB - DC = DA + DB + (-DC) from by abel, iteratedCovGrad_add,
-      iteratedCovGrad_add, iteratedCovGrad_neg]
-    refine le_trans (norm_add_le _ _) ?_
-    rw [norm_neg]
-    exact add_le_add (norm_add_le _ _) le_rfl
-  rw [hDAeq, hDBeq, hDCeq] at htri
-  rw [hkos, iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs,
-    show |(1 / 2 : ℝ)| = 1 / 2 from by norm_num]
-  linarith [htri, hWbound]
+  have _ : BoundarylessManifold I M := inferInstance
+  exact DifferentialGeometry.Geometry.Connection.norm_iteratedCovGrad_koszulCovec_le
+    (I := I) (M := M) g₀ P n
 
 end RaisedKoszulOrder0SumHelpers
 

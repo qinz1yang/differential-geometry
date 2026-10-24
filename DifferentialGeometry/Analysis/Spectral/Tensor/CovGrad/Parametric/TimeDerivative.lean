@@ -14,6 +14,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.IntegratedSecondOrder
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -48,42 +49,8 @@ private theorem timeDeriv2_at
     (hf : ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) n f p₀)
     (hmn : m + 1 ≤ n) :
     ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) m
-      (fun p : M × ℝ => deriv (fun t => f (p.1, t)) p.2) p₀ := by
-  have hrw :
-      (fun p : M × ℝ => deriv (fun t => f (p.1, t)) p.2) =
-        fun p : M × ℝ =>
-          (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, F) (fun t => f (p.1, t)) p.2) (1 : ℝ) := by
-    funext p
-    rw [mfderiv_eq_fderiv]
-    exact (fderiv_apply_one_eq_deriv
-      (f := fun t => f (p.1, t)) (x := p.2)).symm
-  rw [hrw]
-  have harg :
-      ContMDiffAt ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, ℝ)) n
-        (fun q : (M × ℝ) × ℝ => (q.1.1, q.2)) (p₀, p₀.2) :=
-    ContMDiffAt.prodMk contMDiffAt_fst.fst contMDiffAt_snd
-  have hf' :
-      ContMDiffAt ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) n
-        (fun q : (M × ℝ) × ℝ => f (q.1.1, q.2)) (p₀, p₀.2) :=
-    hf.comp (p₀, p₀.2) harg
-  have hApply :=
-    ContMDiffAt.mfderiv_apply
-      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, F))
-      (f := fun (p : M × ℝ) (t : ℝ) => f (p.1, t))
-      (g := fun p : M × ℝ => p.2)
-      (g₁ := fun p : M × ℝ => p)
-      (g₂ := fun _ : M × ℝ => (1 : ℝ))
-      (x₀ := p₀) (m := m) (n := n)
-      hf' contMDiffAt_snd contMDiffAt_id contMDiffAt_const hmn
-  refine hApply.congr_of_eventuallyEq ?_
-  filter_upwards with p
-  have hcoord := congrFun
-    (inTangentCoordinates_model_space
-      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, F))
-      (fun p : M × ℝ => p.2) (fun x : M × ℝ => f (x.1, x.2))
-      (fun x : M × ℝ => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, F) (fun t => f (x.1, t)) x.2) p₀) p
-  exact (congrArg (fun A : ℝ →L[ℝ] F => A 1) hcoord).symm
+      (fun p : M × ℝ => deriv (fun t => f (p.1, t)) p.2) p₀ :=
+  DifferentialGeometry.Analysis.contMDiffAt_deriv_snd (I := I) hf hmn
 
 private noncomputable def timeDerivFib
     (g : SmoothRiemannianMetric I M) (b c : ℕ)

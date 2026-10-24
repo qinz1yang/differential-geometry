@@ -52,7 +52,7 @@ theorem recipPartial_factors (hm : 3 ≤ m) (F : ES m → ES m)
     intro z hz j hjk
     have hzU : z ∈ U := hball hz
     exact recipConfFactor_offdiag hm F hF hconf hU hzU hjk
-  exact apply_eq_of_off_partial_eq_zero Metric.isOpen_ball (convex_ball c r)
+  exact eq_of_forall_fderiv_basis_ne_eq_zero Metric.isOpen_ball (convex_ball c r)
     hdiff hzero hx hy hxy
 
 end

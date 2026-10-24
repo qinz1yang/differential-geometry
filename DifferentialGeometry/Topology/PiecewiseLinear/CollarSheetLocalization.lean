@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.FillingFaceIsolation
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Topology
 
@@ -79,7 +80,7 @@ theorem exists_section34_collar_sheet_localization
     prod_mono_left sdiff_subset
   have hcomp : ContinuousOn (fun z => u (ρ z)) (K ×ˢ Icc (0 : ℝ) c) :=
     hu.continuousOn.comp (hρ.mono hprod) (hρP.mono_left hprod)
-  obtain ⟨d, hd, hdc, hshort⟩ := exists_short_product_image_subset_of_compact hK hc hcomp
+  obtain ⟨d, hd, hdc, hshort⟩ := IsCompact.exists_image_prod_Icc_subset hK hc hcomp
     (mapsTo_univ _ _) (fun x hx => by rw [hbottom x hx.1]; exact mem_image_of_mem u hx)
     (mem_nhdsSetWithin.mpr ⟨O₀ ∪ O₁, hO₀.union hO₁, hKO, inter_subset_left⟩)
   refine ⟨d, hd, hdc, ?_⟩

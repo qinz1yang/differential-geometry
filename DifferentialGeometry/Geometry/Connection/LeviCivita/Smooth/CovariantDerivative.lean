@@ -37,7 +37,10 @@ theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt
             (fun y : M => TangentSpace I y →L[Real] TangentSpace I y))) x :=
   covariantDerivative_homSection_contMDiffAt_of_coeff
     (I := I) (leviCivitaConnectionOfMetric (I := I) g) e b hx hσdiff hσ
-    (fun i k j => lc_christoffel_contMDiffAt (I := I) e b g hx i j k)
+    (fun i k j =>
+      (leviCivitaConnectionOfMetric_christoffel_contMDiffOn (I := I) e b g e.baseSet
+        (subset_refl _) i j k).contMDiffAt
+        (e.open_baseSet.mem_nhds hx))
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt_one
@@ -56,7 +59,10 @@ theorem leviCivitaConnectionOfMetric_homSection_contMDiffAt_one
             (fun y : M => TangentSpace I y →L[Real] TangentSpace I y))) x := by
   exact covariantDerivative_homSection_contMDiffAt_of_coeff_one
     (I := I) (leviCivitaConnectionOfMetric (I := I) g) e b hx hσdiff hσ
-    (fun i k j => lc_christoffel_contMDiffAt (I := I) e b g hx i j k)
+    (fun i k j =>
+      (leviCivitaConnectionOfMetric_christoffel_contMDiffOn (I := I) e b g e.baseSet
+        (subset_refl _) i j k).contMDiffAt
+        (e.open_baseSet.mem_nhds hx))
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally

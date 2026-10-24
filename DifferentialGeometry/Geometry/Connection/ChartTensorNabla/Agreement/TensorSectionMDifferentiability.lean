@@ -4,6 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+import DifferentialGeometry.Bundle.SectionMFDeriv
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -48,69 +49,38 @@ theorem differentiableAt_tensor0SChartE_pullback_of_mdifferentiableAt
       (tensor0SChartESectionRepr (I := I) n α T ∘ (extChartAt I α).symm)
       (extChartAt I α b) := by
   classical
-  let _h_top : TopologicalSpace (TotalSpace (Tensor0SModel n ℝ E)
-      (fun x : M => Tensor0SSpace n I x)) :=
-    tensor0SBundleTopology n
-  let _h_fib : FiberBundle (Tensor0SModel n ℝ E)
-      (fun x : M => Tensor0SSpace n I x) :=
-    tensor0SBundleFiber n
-  have hb_base_α : b ∈ (trivializationAt (Tensor0SModel n ℝ E)
+  have hb_source : b ∈ (chartAt H α).source :=
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
+  have hb_base : b ∈ (trivializationAt (Tensor0SModel n ℝ E)
       (fun y : M => Tensor0SSpace n I y) α).baseSet := by
     change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
     exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  have hα_repr_diff : MDifferentiableAt I 𝓘(ℝ, Tensor0SModel n ℝ E)
-      (fun b' : M =>
-        ((trivializationAt (Tensor0SModel n ℝ E)
-            (fun y : M => Tensor0SSpace n I y) α) ⟨b', T b'⟩).2) b :=
-    (Trivialization.mdifferentiableAt_section_iff (IB := I)
-      (e := trivializationAt (Tensor0SModel n ℝ E)
-        (fun y : M => Tensor0SSpace n I y) α) T hb_base_α).mp hT_at
-  have hα_repr_eq : ∀ {b' : M}, b' ∈ (trivializationAt (Tensor0SModel n ℝ E)
-      (fun y : M => Tensor0SSpace n I y) α).baseSet →
-      ((trivializationAt (Tensor0SModel n ℝ E)
-          (fun y : M => Tensor0SSpace n I y) α) ⟨b', T b'⟩).2 =
-        tensor0SChartESectionRepr (I := I) n α T b' := by
-    intro b' hb'
-    unfold tensor0SChartESectionRepr
-    have hcoe := (trivializationAt (Tensor0SModel n ℝ E)
-      (fun y : M => Tensor0SSpace n I y) α).coe_linearMapAt_of_mem (R := ℝ) hb'
-    have happ := congrFun hcoe (T b')
-    exact happ.symm
-  have hbase_α_open : IsOpen ((trivializationAt (Tensor0SModel n ℝ E)
-      (fun y : M => Tensor0SSpace n I y) α).baseSet) :=
-    (trivializationAt (Tensor0SModel n ℝ E)
-      (fun y : M => Tensor0SSpace n I y) α).open_baseSet
-  have hbase_α_nhds : (trivializationAt (Tensor0SModel n ℝ E)
-      (fun y : M => Tensor0SSpace n I y) α).baseSet ∈ 𝓝 b :=
-    hbase_α_open.mem_nhds hb_base_α
-  have h_funeq :
-      tensor0SChartESectionRepr (I := I) n α T =ᶠ[𝓝 b]
-      (fun b' : M =>
-        ((trivializationAt (Tensor0SModel n ℝ E)
-            (fun y : M => Tensor0SSpace n I y) α) ⟨b', T b'⟩).2) := by
-    filter_upwards [hbase_α_nhds] with b' hb' using (hα_repr_eq hb').symm
-  have hrepr_α_diff : MDifferentiableAt I 𝓘(ℝ, Tensor0SModel n ℝ E)
-      (tensor0SChartESectionRepr (I := I) n α T) b :=
-    hα_repr_diff.congr_of_eventuallyEq h_funeq
-  have hb_source : b ∈ (chartAt H α).source :=
-    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
   have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
-  have hpb := mdifferentiableAt_iff_source_of_mem_source (I := I)
-    (E' := Tensor0SModel n ℝ E) (I' := 𝓘(ℝ, Tensor0SModel n ℝ E)) (x := α)
-    (f := tensor0SChartESectionRepr (I := I) n α T) hb_source
-  have hwithin : MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ, Tensor0SModel n ℝ E)
-      (tensor0SChartESectionRepr (I := I) n α T ∘ (extChartAt I α).symm)
-      (range I) (extChartAt I α b) := hpb.mp hrepr_α_diff
-  have htgt_subset : (extChartAt I α).target ⊆ range I :=
-    extChartAt_target_subset_range α
-  have hint_open : IsOpen (interior ((extChartAt I α).target : Set E)) :=
-    isOpen_interior
-  have hrange_nhds : range I ∈ 𝓝 (extChartAt I α b) :=
-    Filter.mem_of_superset (hint_open.mem_nhds hb_int)
-      (interior_subset.trans htgt_subset)
-  rw [mdifferentiableWithinAt_iff_differentiableWithinAt] at hwithin
-  exact hwithin.differentiableAt hrange_nhds
+  have hdiff := (Bundle.Trivialization.differentiableAt_section_iff_chart (I := I)
+    (e := trivializationAt (Tensor0SModel n ℝ E)
+      (fun y : M => Tensor0SSpace n I y) α)
+    (sigma := T) hb_source hb_base hb_int).mp hT_at
+  refine hdiff.congr_of_eventuallyEq ?_
+  have hsrc_ext : b ∈ (extChartAt I α).source := by
+    rw [extChartAt_source]
+    exact hb_source
+  have hb_base' : (extChartAt I α).symm (extChartAt I α b) ∈
+      (trivializationAt (Tensor0SModel n ℝ E)
+        (fun y : M => Tensor0SSpace n I y) α).baseSet := by
+    rw [(extChartAt I α).left_inv hsrc_ext]
+    exact hb_base
+  have hbase_nhds : (extChartAt I α).symm ⁻¹'
+      (trivializationAt (Tensor0SModel n ℝ E)
+        (fun y : M => Tensor0SSpace n I y) α).baseSet ∈ 𝓝 (extChartAt I α b) :=
+    (continuousAt_extChartAt_symm' (I := I) hsrc_ext).preimage_mem_nhds
+      ((trivializationAt (Tensor0SModel n ℝ E)
+        (fun y : M => Tensor0SSpace n I y) α).open_baseSet.mem_nhds hb_base')
+  filter_upwards [hbase_nhds] with b' hb'
+  unfold tensor0SChartESectionRepr
+  exact congrFun ((trivializationAt (Tensor0SModel n ℝ E)
+    (fun y : M => Tensor0SSpace n I y) α).coe_linearMapAt_of_mem (R := ℝ) hb')
+    (T ((extChartAt I α).symm b'))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in

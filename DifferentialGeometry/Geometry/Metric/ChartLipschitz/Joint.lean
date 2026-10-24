@@ -7,7 +7,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian
 
 open Bundle Filter Manifold Set
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

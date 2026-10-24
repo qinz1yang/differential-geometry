@@ -3255,10 +3255,7 @@ theorem CollarChart.exists_twist (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     split_ifs <;> simp_all
   have hT0 : ∀ y, coordN (slideTwist (n - 1) y) 0 = coordN y 0 :=
     fun y => hTj y 0 (by omega) (by omega)
-  have hG0 : ∀ y, coordN (G y) 0 = coordN y 0 :=
-    fun y => hGj y 0 (by omega) (by omega)
   have hθT : ∀ y, θ (slideTwist (n - 1) y) = θ y := fun y => by simp only [θ, hT0]
-  have hθG : ∀ y, θ (G y) = θ y := fun y => by simp only [θ, hG0]
   have hext : ∀ u v : Fin (n - 1) → ℝ, (∀ j, coordN u j = coordN v j) → u = v := by
     intro u v h
     funext i
@@ -3279,21 +3276,6 @@ theorem CollarChart.exists_twist (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         have := Real.sin_sq_add_cos_sq (θ y)
         linear_combination (coordN y (n - 1 - 1)) * this
       · rw [hGj _ _ hj1 hjm, hTj _ _ hj1 hjm]
-  have hTG : ∀ y, slideTwist (n - 1) (G y) = y := by
-    intro y
-    apply hext
-    intro j
-    by_cases hj1 : j = 1
-    · subst hj1
-      rw [hT1, hθG, hG1, hGm]
-      have := Real.sin_sq_add_cos_sq (θ y)
-      linear_combination (coordN y 1) * this
-    · by_cases hjm : j = n - 1 - 1
-      · subst hjm
-        rw [hTm, hθG, hG1, hGm]
-        have := Real.sin_sq_add_cos_sq (θ y)
-        linear_combination (coordN y (n - 1 - 1)) * this
-      · rw [hTj _ _ hj1 hjm, hGj _ _ hj1 hjm]
   have hcoord : ∀ j, ContDiff ℝ ∞ (fun y : Fin (n - 1) → ℝ => coordN y j) := by
     intro j
     unfold coordN
@@ -3408,57 +3390,27 @@ theorem CollarChart.exists_twist (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     refine ⟨?_, fun j hj2 hjl => hTj _ _ (by omega) (by omega)⟩
     rw [hT1, hθ]
     simp
-  refine ⟨{ U := slideDom (n - 1) (η / 2)
-            isOpen_U := hopen _ (by linarith)
-            φ := fun y => Ch.φ (slideTwist (n - 1) y)
-            smooth := ?_
-            immersion := ?_
-            inj := ?_
-            level := fun y hy => Ch.level _ (hmapsU y hy)
-            open_image := ?_
-            hκ := Ch.hκ
-            strip := Ch.strip
-            avoid := fun y hy s hs x hx => Ch.avoid _ (hmapsU y hy) s hs x hx }, ⟨rfl, ?_, ?_⟩,
-    fun y => rfl⟩
-  · exact Ch.smooth.comp hTs.contMDiff.contMDiffOn hmapsU
-  · intro y hy
-    have hTy := hmapsU y hy
-    have hφd : MDifferentiableAt 𝓘(ℝ, Fin (n - 1) → ℝ) I Ch.φ (slideTwist (n - 1) y) :=
-      (Ch.smooth.contMDiffAt (Ch.isOpen_U.mem_nhds hTy)).mdifferentiableAt (by simp)
+  have hderivInj : ∀ y ∈ slideDom (n - 1) (η / 2),
+      Function.Injective (fderiv ℝ (slideTwist (n - 1)) y) := by
+    intro y hy
     have hTd' : DifferentiableAt ℝ (slideTwist (n - 1)) y := hTs.differentiable (by simp) _
     have hGd : DifferentiableAt ℝ G (slideTwist (n - 1) y) := hGs.differentiable (by simp) _
     have hcomp := fderiv_comp y hGd hTd'
     have hid : G ∘ slideTwist (n - 1) = id := funext hGT
     rw [hid, fderiv_id] at hcomp
+    intro u v huv
     have key : ∀ w, fderiv ℝ G (slideTwist (n - 1) y) (fderiv ℝ (slideTwist (n - 1)) y w) = w := by
       intro w
       have := congrArg (fun L => L w) hcomp
       simpa using this.symm
-    have hinjT : Function.Injective (fderiv ℝ (slideTwist (n - 1)) y) := by
-      intro u v huv
-      rw [← key u, ← key v, huv]
-    change Function.Injective (mfderiv 𝓘(ℝ, Fin (n - 1) → ℝ) I (Ch.φ ∘ slideTwist (n - 1)) y)
-    rw [mfderiv_comp y hφd hTd'.mdifferentiableAt, mfderiv_eq_fderiv]
-    exact (Ch.immersion _ hTy).comp hinjT
-  · intro x hx y hy h
-    exact hTinj (Ch.inj (hmapsU x hx) (hmapsU y hy) h)
-  · intro V hV hVo
-    have hTV : slideTwist (n - 1) '' V = G ⁻¹' V := by
-      ext z
-      constructor
-      · rintro ⟨w, hw, rfl⟩
-        change G (slideTwist (n - 1) w) ∈ V
-        rw [hGT]
-        exact hw
-      · intro hz
-        exact ⟨G z, hz, hTG z⟩
-    obtain ⟨W, hW, hWeq⟩ := Ch.open_image (slideTwist (n - 1) '' V)
-      (by rintro _ ⟨w, hw, rfl⟩; exact hmapsU w (hV hw))
-      (by rw [hTV]; exact hVo.preimage hGs.continuous)
-    refine ⟨W, hW, ?_⟩
-    rw [← hWeq, Set.image_image]
+    rw [← key u, ← key v, huv]
+  obtain ⟨Ch₂, hU₂, hφ₂⟩ :=
+    CollarChart.exists_comp_diffeomorph (D := D) Ch (hopen (η / 2) (by linarith))
+      hTs hmapsU hderivInj hTinj.injOn
+  refine ⟨Ch₂, ⟨hU₂, ?_, ?_⟩, fun y => congrFun hφ₂ y⟩
   · intro y hy
-    change Ch.φ (slideTwist (n - 1) y) ∈ _ ↔ _
+    rw [hφ₂]
+    change Ch.φ (slideTwist (n - 1) y) ∈ D.leftSphere q₁ hq₁ ε c₂ ↔ y ∈ slideA (n - 1) ℓ
     rw [hCh.2.1 _ (hmaps y hy)]
     simp only [slideA, Set.mem_ofPred_eq]
     constructor
@@ -3470,7 +3422,8 @@ theorem CollarChart.exists_twist (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       rw [hfix y h0]
       exact ⟨h0, hj⟩
   · intro y hy
-    change Ch.φ (slideTwist (n - 1) y) ∈ _ ↔ _
+    rw [hφ₂]
+    change Ch.φ (slideTwist (n - 1) y) ∈ D.rightSphere q₂ hq₂ ε c₂ ↔ y ∈ slideB (n - 1) ℓ
     rw [hCh.2.2 _ (hmaps y hy)]
     simp only [slideB, Set.mem_ofPred_eq]
     constructor

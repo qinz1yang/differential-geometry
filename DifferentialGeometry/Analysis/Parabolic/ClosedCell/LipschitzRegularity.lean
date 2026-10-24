@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.ClosedCell.SmoothRegularity
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
 
 noncomputable section
 

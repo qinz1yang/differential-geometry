@@ -25,14 +25,6 @@ theorem exists_witness_monoEps {M : Type u} [TopologicalSpace M] [ChartedSpace T
   let ⟨W, hW⟩ := h
   ⟨W.monoEps heps hsmall, hW.mono_eps heps hsmall heps hsmall⟩
 
-theorem hasSpatialCanonicalTimeControl_monoEps {H : ObservedHistory.{u}}
-    {eps eps' C1 C2 : ℝ} {Ctime : ℝ≥0} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
-    {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
-    (h : H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
-    H.HasSpatialCanonicalTimeControl eps' C1 C2 Ctime v z := by
-  obtain ⟨hw, ht⟩ := h
-  exact ⟨exists_witness_monoEps heps hsmall hw, ht⟩
-
 theorem hasSpatialCanonicalTimeControl_mono_all {H : ObservedHistory.{u}}
     {eps eps' C1 C2 C1' C2' : ℝ} {Ctime Ctime' : ℝ≥0} (heps : eps ≤ eps')
     (hsmall : eps' < 1 / 11) (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') (hCtime : Ctime ≤ Ctime')
@@ -40,7 +32,14 @@ theorem hasSpatialCanonicalTimeControl_mono_all {H : ObservedHistory.{u}}
     (h : H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
     H.HasSpatialCanonicalTimeControl eps' C1' C2' Ctime' v z :=
   hasSpatialCanonicalTimeControl_mono hC1 hC2 hCtime
-    (hasSpatialCanonicalTimeControl_monoEps heps hsmall h)
+    ⟨exists_witness_monoEps heps hsmall h.1, h.2⟩
+
+theorem hasSpatialCanonicalTimeControl_monoEps {H : ObservedHistory.{u}}
+    {eps eps' C1 C2 : ℝ} {Ctime : ℝ≥0} (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
+    {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
+    (h : H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
+    H.HasSpatialCanonicalTimeControl eps' C1 C2 Ctime v z :=
+  hasSpatialCanonicalTimeControl_mono_all heps hsmall le_rfl le_rfl le_rfl h
 
 theorem false_of_not_good_of_eventually_good_decoupled {ηout εsel C C1' C2' : ℝ}
     {Ctime' : ℝ≥0} (hη : ηout ≤ εsel) (hsmall : εsel < 1 / 11) (hC1 : C ≤ C1') (hC2 : C ≤ C2')
@@ -71,8 +70,8 @@ theorem goodConstants_accommodate {C : ℝ} (hC : 1 ≤ C) (C1 C2 : ℝ) (Ctime 
       False) :=
   ⟨le_max_left _ _, le_max_left _ _, le_max_left _ _, le_max_right _ _, le_max_right _ _,
     le_max_right _ _, hC.trans (le_max_right _ _), hC.trans (le_max_right _ _),
-    fun _ _ _ h => hasSpatialCanonicalTimeControl_mono (le_max_left _ _) (le_max_left _ _)
-      (le_max_left _ _) h,
+    fun _ _ _ h => hasSpatialCanonicalTimeControl_mono_all (le_refl εsel) hsmall
+      (le_max_left _ _) (le_max_left _ _) (le_max_left _ _) h,
     fun H t y hbad hgood => false_of_not_good_of_eventually_good_decoupled hη hsmall
       (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) H t y hbad hgood⟩
 

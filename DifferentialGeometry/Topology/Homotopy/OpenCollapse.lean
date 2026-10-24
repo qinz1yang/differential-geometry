@@ -1,5 +1,6 @@
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Maps.Proper.Basic
+import DifferentialGeometry.Topology.Maps.Proper
 
 noncomputable section
 
@@ -77,9 +78,7 @@ theorem openCollapse_prod_quotient [TopologicalSpace Y] [CompactSpace Y] [T2Spac
     (K : Type*) [TopologicalSpace K] :
     _root_.Topology.IsQuotientMap (Prod.map (id : K → K) (openCollapse U)) := by
   let := hU.locallyCompactSpace
-  have hp : IsProperMap (Prod.map (id : K → K) (openCollapse U)) :=
-    isProperMap_id.prodMap (continuous_openCollapse U hU).isProperMap
-  exact hp.isClosedMap.isQuotientMap hp.continuous
-    ((surjective_id : Surjective (id : K → K)).prodMap (openCollapse_surjective U hne))
+  exact isQuotientMap_prodMap_id_of_isProperMap
+    (continuous_openCollapse U hU).isProperMap (openCollapse_surjective U hne) K
 
 end DifferentialGeometry.Topology

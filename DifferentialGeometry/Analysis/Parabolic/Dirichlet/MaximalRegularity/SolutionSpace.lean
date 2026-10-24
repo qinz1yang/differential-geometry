@@ -25,7 +25,14 @@ private abbrev I_half (n : ℕ) [NeZero n] :
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-  (kernelIntegral_time_le_one)
+  (kernelIntegral_time_le_one spectralHomogeneousMode
+    spectralHomogeneousDerivMode spectralHomogeneousDerivMode_eq_smul
+    SpectralModes spectralWeight spectralDerivMode spectralSolMode
+    spectralLaplacian_coeff maximalRegularityDerivFieldOfSpectral
+    maximalRegularityDerivFieldOfSpectral_coeff
+    maximalRegularitySolutionFieldOfSpectral
+    maximalRegularitySolutionFieldOfSpectral_coeff
+    maximalRegularityOp_solves_of_spectral)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
@@ -57,19 +64,10 @@ theorem homogeneousDerivModeCoeff_eq_smul
     homogeneousDerivModeCoeff (a := a) (T := T) u₀ i =
       (-dirichletLaplacianEigenvalue i) •
         homogeneousModeCoeff (a := a) (T := T) u₀ i := by
-  refine Lp.ext ?_
-  have hderiv : homogeneousDerivModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t => -dirichletLaplacianEigenvalue i *
-        (Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i) :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hmode : homogeneousModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t =>
-        Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hsmul := Lp.coeFn_smul (-dirichletLaplacianEigenvalue i)
-    (homogeneousModeCoeff (a := a) (T := T) u₀ i)
-  filter_upwards [hderiv, hmode, hsmul] with t htderiv htmode htsmul
-  rw [htderiv, htsmul, Pi.smul_apply, htmode, smul_eq_mul]
+  simpa only [homogeneousDerivModeCoeff, homogeneousModeCoeff,
+    spectralHomogeneousDerivMode, spectralHomogeneousMode] using
+    spectralHomogeneousDerivMode_eq_smul
+      (dirichletLaplacianEigenvalue (g := g)) (u := fun i => u₀.coeff i) i
 
 private theorem norm_homogeneousModeCoeff_sq_eq
     (u₀ : DirichletHs g (a + 1))
@@ -494,8 +492,26 @@ theorem maximalRegularityDuhamelMap_timeDeriv_eq (hT : 0 < T)
   rw [TimeSobolev.timeH1.timeDeriv_apply,
     maximalRegularityDuhamelMap_deriv]
   rw [maximalRegularityHomogeneousDerivField_eq_laplacian hT.le u₀]
-  have hsolve := maximalRegularityOp_solves (a := a) hT f
-  rw [maximalRegularityOp_timeDeriv (a := a) hT f] at hsolve
+  have hsolve : maximalRegularityDerivField a hT.le f =
+      timeDirichletHsLaplacian g a
+        (maximalRegularitySolField a hT.le f) + f := by
+    refine timeModeCoeff_injective (fun i => ?_)
+    rw [timeModeCoeff_add, timeModeCoeff_timeDirichletHsLaplacian,
+      maximalRegularityDerivField_timeModeCoeff (a := a) hT.le f i,
+      maximalRegularitySolField_timeModeCoeff (a := a) hT.le f i]
+    let c : SpectralModes (dirichletLaplacianEigenvalue (g := g)) a T :=
+      { coeff := fun i => timeModeCoeff f i
+        weighted_summable := by
+          simpa only [spectralWeight, dirichletSobolevWeight] using
+            (summable_weight_mul_norm_timeModeCoeff_sq (a := a) (f := f)) }
+    have hgen := maximalRegularityOp_solves_of_spectral
+      (dirichletLaplacianEigenvalue (g := g))
+      (dirichletLaplacianEigenvalue_nonneg (g := g)) hT.le c i
+    simpa only [c, spectralDerivMode, spectralSolMode, spectralLaplacian_coeff,
+      maximalRegularityDerivFieldOfSpectral_coeff,
+      maximalRegularitySolutionFieldOfSpectral_coeff,
+      spectralWeight, dirichletSobolevWeight, derivModeCoeff, solModeCoeff,
+      neg_smul] using hgen
   rw [hsolve, maximalRegularityDuhamelSolField, map_add]
   abel
 

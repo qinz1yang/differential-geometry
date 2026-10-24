@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdLateP6HB4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestJointPrefixP6HP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 
 set_option autoImplicit false
 

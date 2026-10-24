@@ -488,17 +488,15 @@ theorem hessianComponentBoundedContinuousFunction_holderWith
       rw [ENNReal.ofReal_rpow_of_nonneg (dist_nonneg) alpha.coe_nonneg]
 
 omit [DecidableEq n] [Nonempty n] in
-theorem norm_matrixLapFreezeDefect_le
+private theorem norm_matrixLapFreezeDefect_apply_le
     (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
     (d2u : BoundedContinuousFunction (Euc n)
       (Euc n →L[Real] Euc n →L[Real] F))
-    (omega : n → n → NNReal) (M : NNReal)
-    (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
-    (hd2unorm : ∀ x, ‖d2u x‖ ≤ M) :
-    ‖matrixLapFreezeDefect a x0 d2u‖ ≤
+    (omega : n → n → NNReal) (M : NNReal) (x : Euc n)
+    (homega : ∀ i j, ‖a i j x0 - a i j x‖ ≤ omega i j)
+    (hd2unorm : ∀ y, ‖d2u y‖ ≤ M) :
+    ‖matrixLapFreezeDefect a x0 d2u x‖ ≤
       ∑ i, ∑ j, (omega i j : Real) * M := by
-  rw [BoundedContinuousFunction.norm_le (by positivity)]
-  intro x
   rw [matrixLapFreezeDefect_apply]
   calc
     ‖∑ i, ∑ j, (a i j x0 - a i j x) •
@@ -515,10 +513,73 @@ theorem norm_matrixLapFreezeDefect_le
       apply Finset.sum_le_sum
       intro j hj
       rw [norm_smul]
-      exact mul_le_mul (homega i j x)
+      exact mul_le_mul (homega i j)
         ((norm_hessianComponentBoundedContinuousFunction_apply_le d2u i j x).trans
           (hd2unorm x))
         (norm_nonneg _) (by positivity)
+
+omit [DecidableEq n] [Nonempty n] in
+private theorem matrixLapFreezeDefect_holderWith_of_component
+    {alpha Kd2u : NNReal}
+    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (d2u : BoundedContinuousFunction (Euc n)
+      (Euc n →L[Real] Euc n →L[Real] F))
+    (Ka omega : n → n → NNReal) (M : NNReal)
+    (hcomponent : ∀ i j,
+      HolderWith (omega i j * Kd2u + M * Ka i j) alpha (fun x ↦
+        (a i j x0 - a i j x) •
+          d2u x (EuclideanSpace.basisFun n Real i)
+            (EuclideanSpace.basisFun n Real j))) :
+    HolderWith
+      (∑ i, ∑ j, (omega i j * Kd2u + M * Ka i j)) alpha
+      (matrixLapFreezeDefect a x0 d2u : Euc n → F) := by
+  classical
+  let C : n → n → NNReal :=
+    fun i j ↦ omega i j * Kd2u + M * Ka i j
+  have hcomponent' : ∀ i j,
+      HolderWith (C i j) alpha (fun x ↦
+        (a i j x0 - a i j x) •
+          d2u x (EuclideanSpace.basisFun n Real i)
+            (EuclideanSpace.basisFun n Real j)) := by
+    intro i j
+    simpa only [C] using hcomponent i j
+  have hinner : ∀ i,
+      HolderWith (∑ j, C i j) alpha (fun x ↦
+        ∑ j, (a i j x0 - a i j x) •
+          d2u x (EuclideanSpace.basisFun n Real i)
+            (EuclideanSpace.basisFun n Real j)) := by
+    intro i
+    exact holderWith_finset_sum Finset.univ
+      (fun j _ ↦ hcomponent' i j)
+  have hall := holderWith_finset_sum Finset.univ
+    (K := fun i ↦ ∑ j, C i j)
+    (f := fun i x ↦ ∑ j, (a i j x0 - a i j x) •
+      d2u x (EuclideanSpace.basisFun n Real i)
+        (EuclideanSpace.basisFun n Real j))
+    (fun i _ ↦ hinner i)
+  have heq : (matrixLapFreezeDefect a x0 d2u : Euc n → F) =
+      fun x ↦ ∑ i, ∑ j, (a i j x0 - a i j x) •
+        d2u x (EuclideanSpace.basisFun n Real i)
+          (EuclideanSpace.basisFun n Real j) := by
+    funext x
+    exact matrixLapFreezeDefect_apply a x0 d2u x
+  rw [heq]
+  simpa only [C] using hall
+
+omit [DecidableEq n] [Nonempty n] in
+theorem norm_matrixLapFreezeDefect_le
+    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (d2u : BoundedContinuousFunction (Euc n)
+      (Euc n →L[Real] Euc n →L[Real] F))
+    (omega : n → n → NNReal) (M : NNReal)
+    (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
+    (hd2unorm : ∀ x, ‖d2u x‖ ≤ M) :
+    ‖matrixLapFreezeDefect a x0 d2u‖ ≤
+      ∑ i, ∑ j, (omega i j : Real) * M := by
+  rw [BoundedContinuousFunction.norm_le (by positivity)]
+  intro x
+  exact norm_matrixLapFreezeDefect_apply_le a x0 d2u omega M x
+    (fun i j ↦ homega i j x) hd2unorm
 
 omit [DecidableEq n] [Nonempty n] in
 theorem matrixLapFreezeDefect_holderWith
@@ -536,51 +597,23 @@ theorem matrixLapFreezeDefect_holderWith
       (∑ i, ∑ j, (omega i j * Kd2u + M * Ka i j)) alpha
       (matrixLapFreezeDefect a x0 d2u : Euc n → F) := by
   classical
-  let C : n → n → NNReal :=
-    fun i j ↦ omega i j * Kd2u + M * Ka i j
-  have hcomponent : ∀ i j,
-      HolderWith (C i j) alpha (fun x ↦
-        (a i j x0 - a i j x) •
-          d2u x (EuclideanSpace.basisFun n Real i)
-            (EuclideanSpace.basisFun n Real j)) := by
-    intro i j
-    have hcoeff : HolderWith (Ka i j) alpha
-        (fun x : Euc n ↦ a i j x0 - a i j x) := by
-      intro x y
-      rw [show edist (a i j x0 - a i j x) (a i j x0 - a i j y) =
-          edist (a i j x) (a i j y) by
-        simp only [edist_dist, Real.dist_eq]
-        rw [show a i j x0 - a i j x - (a i j x0 - a i j y) =
-          -(a i j x - a i j y) by ring, abs_neg]]
-      exact ha i j x y
-    have hhess := hessianComponentBoundedContinuousFunction_holderWith d2u hd2u i j
-    apply holderWith_smul_of_norm_le hcoeff hhess
-    · exact homega i j
-    · intro x
-      exact (norm_hessianComponentBoundedContinuousFunction_apply_le d2u i j x).trans
-        (hd2unorm x)
-  have hinner : ∀ i,
-      HolderWith (∑ j, C i j) alpha (fun x ↦
-        ∑ j, (a i j x0 - a i j x) •
-          d2u x (EuclideanSpace.basisFun n Real i)
-            (EuclideanSpace.basisFun n Real j)) := by
-    intro i
-    exact holderWith_finset_sum Finset.univ
-      (fun j _ ↦ hcomponent i j)
-  have hall := holderWith_finset_sum Finset.univ
-    (K := fun i ↦ ∑ j, C i j)
-    (f := fun i x ↦ ∑ j, (a i j x0 - a i j x) •
-      d2u x (EuclideanSpace.basisFun n Real i)
-        (EuclideanSpace.basisFun n Real j))
-    (fun i _ ↦ hinner i)
-  have heq : (matrixLapFreezeDefect a x0 d2u : Euc n → F) =
-      fun x ↦ ∑ i, ∑ j, (a i j x0 - a i j x) •
-        d2u x (EuclideanSpace.basisFun n Real i)
-          (EuclideanSpace.basisFun n Real j) := by
-    funext x
-    exact matrixLapFreezeDefect_apply a x0 d2u x
-  rw [heq]
-  simpa only [C] using hall
+  apply matrixLapFreezeDefect_holderWith_of_component a x0 d2u Ka omega M
+  intro i j
+  have hcoeff : HolderWith (Ka i j) alpha
+      (fun x : Euc n ↦ a i j x0 - a i j x) := by
+    intro x y
+    rw [show edist (a i j x0 - a i j x) (a i j x0 - a i j y) =
+        edist (a i j x) (a i j y) by
+      simp only [edist_dist, Real.dist_eq]
+      rw [show a i j x0 - a i j x - (a i j x0 - a i j y) =
+        -(a i j x - a i j y) by ring, abs_neg]]
+    exact ha i j x y
+  have hhess := hessianComponentBoundedContinuousFunction_holderWith d2u hd2u i j
+  apply holderWith_smul_of_norm_le hcoeff hhess
+  · exact homega i j
+  · intro x
+    exact (norm_hessianComponentBoundedContinuousFunction_apply_le d2u i j x).trans
+      (hd2unorm x)
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_matrixLapFreezeDefect_le_of_support
@@ -596,28 +629,10 @@ theorem norm_matrixLapFreezeDefect_le_of_support
       ∑ i, ∑ j, (omega i j : Real) * M := by
   rw [BoundedContinuousFunction.norm_le (by positivity)]
   intro x
-  rw [matrixLapFreezeDefect_apply]
   by_cases hx : x ∈ s
-  · calc
-      ‖∑ i, ∑ j, (a i j x0 - a i j x) •
-          d2u x (EuclideanSpace.basisFun n Real i)
-            (EuclideanSpace.basisFun n Real j)‖ ≤
-          ∑ i, ∑ j, ‖(a i j x0 - a i j x) •
-            d2u x (EuclideanSpace.basisFun n Real i)
-              (EuclideanSpace.basisFun n Real j)‖ :=
-        (norm_sum_le _ _).trans
-          (Finset.sum_le_sum fun i _ ↦ norm_sum_le _ _)
-      _ ≤ ∑ i, ∑ j, (omega i j : Real) * M := by
-        apply Finset.sum_le_sum
-        intro i hi
-        apply Finset.sum_le_sum
-        intro j hj
-        rw [norm_smul]
-        exact mul_le_mul (homega i j x hx)
-          ((norm_hessianComponentBoundedContinuousFunction_apply_le d2u i j x).trans
-            (hd2unorm x))
-          (norm_nonneg _) (by positivity)
-  · rw [hd2usupport x hx]
+  · exact norm_matrixLapFreezeDefect_apply_le a x0 d2u omega M x
+      (fun i j ↦ homega i j x hx) hd2unorm
+  · rw [matrixLapFreezeDefect_apply, hd2usupport x hx]
     simp only [zero_apply, smul_zero,
       Finset.sum_const_zero, norm_zero]
     exact Finset.sum_nonneg fun i _ ↦
@@ -642,55 +657,27 @@ theorem matrixLapFreezeDefect_holderWith_of_support
       (∑ i, ∑ j, (omega i j * Kd2u + M * Ka i j)) alpha
       (matrixLapFreezeDefect a x0 d2u : Euc n → F) := by
   classical
-  let C : n → n → NNReal :=
-    fun i j ↦ omega i j * Kd2u + M * Ka i j
-  have hcomponent : ∀ i j,
-      HolderWith (C i j) alpha (fun x ↦
-        (a i j x0 - a i j x) •
-          d2u x (EuclideanSpace.basisFun n Real i)
-            (EuclideanSpace.basisFun n Real j)) := by
-    intro i j
-    have hcoeff : HolderWith (Ka i j) alpha
-        (s.domRestrict fun x : Euc n ↦ a i j x0 - a i j x) := by
-      intro x y
-      change edist (a i j x0 - a i j x.1) (a i j x0 - a i j y.1) ≤ _
-      rw [show edist (a i j x0 - a i j x.1) (a i j x0 - a i j y.1) =
-          edist (a i j x.1) (a i j y.1) by
-        simp only [edist_dist, Real.dist_eq]
-        rw [show a i j x0 - a i j x.1 - (a i j x0 - a i j y.1) =
-          -(a i j x.1 - a i j y.1) by ring, abs_neg]]
-      exact ha i j x y
-    have hhess := hessianComponentBoundedContinuousFunction_holderWith d2u hd2u i j
-    apply holderWith_smul_of_restrict_of_support hcoeff hhess
-    · exact homega i j
-    · intro x
-      exact (norm_hessianComponentBoundedContinuousFunction_apply_le d2u i j x).trans
-        (hd2unorm x)
-    · intro x hx
-      rw [hessianComponentBoundedContinuousFunction_apply, hd2usupport x hx]
-      simp
-  have hinner : ∀ i,
-      HolderWith (∑ j, C i j) alpha (fun x ↦
-        ∑ j, (a i j x0 - a i j x) •
-          d2u x (EuclideanSpace.basisFun n Real i)
-            (EuclideanSpace.basisFun n Real j)) := by
-    intro i
-    exact holderWith_finset_sum Finset.univ
-      (fun j _ ↦ hcomponent i j)
-  have hall := holderWith_finset_sum Finset.univ
-    (K := fun i ↦ ∑ j, C i j)
-    (f := fun i x ↦ ∑ j, (a i j x0 - a i j x) •
-      d2u x (EuclideanSpace.basisFun n Real i)
-        (EuclideanSpace.basisFun n Real j))
-    (fun i _ ↦ hinner i)
-  have heq : (matrixLapFreezeDefect a x0 d2u : Euc n → F) =
-      fun x ↦ ∑ i, ∑ j, (a i j x0 - a i j x) •
-        d2u x (EuclideanSpace.basisFun n Real i)
-          (EuclideanSpace.basisFun n Real j) := by
-    funext x
-    exact matrixLapFreezeDefect_apply a x0 d2u x
-  rw [heq]
-  simpa only [C] using hall
+  apply matrixLapFreezeDefect_holderWith_of_component a x0 d2u Ka omega M
+  intro i j
+  have hcoeff : HolderWith (Ka i j) alpha
+      (s.domRestrict fun x : Euc n ↦ a i j x0 - a i j x) := by
+    intro x y
+    change edist (a i j x0 - a i j x.1) (a i j x0 - a i j y.1) ≤ _
+    rw [show edist (a i j x0 - a i j x.1) (a i j x0 - a i j y.1) =
+        edist (a i j x.1) (a i j y.1) by
+      simp only [edist_dist, Real.dist_eq]
+      rw [show a i j x0 - a i j x.1 - (a i j x0 - a i j y.1) =
+        -(a i j x.1 - a i j y.1) by ring, abs_neg]]
+    exact ha i j x y
+  have hhess := hessianComponentBoundedContinuousFunction_holderWith d2u hd2u i j
+  apply holderWith_smul_of_restrict_of_support hcoeff hhess
+  · exact homega i j
+  · intro x
+    exact (norm_hessianComponentBoundedContinuousFunction_apply_le d2u i j x).trans
+      (hd2unorm x)
+  · intro x hx
+    rw [hessianComponentBoundedContinuousFunction_apply, hd2usupport x hx]
+    simp
 
 def matrixFreezeInterpolationHolderConst
     (epsilon alpha : NNReal) (Ka omega : n → n → NNReal) : NNReal :=
@@ -1109,134 +1096,6 @@ theorem variable_coefficient_schauder_estimate_of_interpolation_scale_on
     halpha0 halpha1 hepsilon s a x0 hA u du d2u hu hdu hfBound hfHolder
     Ka omega ha homega hd2uHolderX hd2usupport hcoeX.le hsmall
 
-theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control_on
-    {alpha Kf Bf X : NNReal}
-    (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (s : Set (Euc n))
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
-    (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
-    (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
-    (hfBound : ‖variableMatrixLap a d2u‖ ≤ Bf)
-    (hfHolder : HolderWith Kf alpha (variableMatrixLap a d2u))
-    (Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha
-      (s.domRestrict (a i j : Euc n → Real)))
-    (homega : ∀ i j x, x ∈ s → ‖a i j x0 - a i j x‖ ≤ omega i j)
-    (hd2unorm : ∀ x, ‖d2u x‖ ≤ X)
-    (hd2uHolder : HolderWith X alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
-    (hd2usupport : ∀ x, x ∉ s → d2u x = 0)
-    (hX : (X : ENNReal) ≤
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F))
-    (hsmall : spdLaplacianSchauderDefectConst
-      (fun i j ↦ a i j x0) hA alpha
-        (∑ i, ∑ j, (omega i j + Ka i j))
-        (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
-      ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA
-        alpha Kf Bf u) /
-        (1 - spdLaplacianSchauderDefectConst
-          (fun i j ↦ a i j x0) hA alpha
-            (∑ i, ∑ j, (omega i j + Ka i j))
-            (∑ i, ∑ j, omega i j)) : NNReal) := by
-  let Kosc : NNReal := ∑ i, ∑ j, (omega i j + Ka i j)
-  let Bosc : NNReal := ∑ i, ∑ j, omega i j
-  let epsilon : NNReal := spdLaplacianSchauderDefectConst
-    (fun i j ↦ a i j x0) hA alpha Kosc Bosc
-  let C : NNReal := spdLaplacianSchauderConst
-    (fun i j ↦ a i j x0) hA alpha Kf Bf u
-  have hK : (∑ i, ∑ j, (omega i j * X + X * Ka i j)) = X * Kosc := by
-    simp only [Kosc, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i hi
-    apply Finset.sum_congr rfl
-    intro j hj
-    ring
-  have hB : (∑ i, ∑ j, omega i j * X) = X * Bosc := by
-    simp only [Bosc, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i hi
-    apply Finset.sum_congr rfl
-    intro j hj
-    ring
-  have hraw := variable_coefficient_schauder_estimate_of_coefficient_oscillation_on
-    halpha0 halpha1 s a x0 hA u du d2u hu hdu hfBound hfHolder
-    Ka omega X ha homega hd2unorm hd2uHolder hd2usupport
-  rw [hK, hB,
-    spdLaplacianSchauderConst_add_source halpha1
-      (fun i j ↦ a i j x0) hA Kf (X * Kosc) Bf (X * Bosc) u,
-    spdLaplacianSchauderDefectConst_nnreal_mul
-      (fun i j ↦ a i j x0) hA alpha X Kosc Bosc] at hraw
-  have hraw' :
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
-        (C : ENNReal) + (epsilon : ENNReal) * X := by
-    simpa only [C, epsilon, ENNReal.coe_add, ENNReal.coe_mul,
-      mul_comm] using hraw
-  have hself :
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
-        (C : ENNReal) + (epsilon : ENNReal) *
-          eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) :=
-    hraw'.trans (by gcongr)
-  have hfinite :
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≠ ⊤ :=
-    ne_of_lt (hraw'.trans_lt (ENNReal.add_lt_top.mpr
-      ⟨ENNReal.coe_lt_top,
-        ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.coe_lt_top⟩))
-  have habsorb := ennreal_le_coe_div_one_sub_of_le_add_mul
-    hfinite (show epsilon < 1 by simpa only [epsilon, Kosc, Bosc] using hsmall)
-    hself
-  simpa only [C, epsilon, Kosc, Bosc] using habsorb
-
-theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control
-    {alpha Kf Bf X : NNReal}
-    (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
-    (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
-    (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
-    (hfBound : ‖variableMatrixLap a d2u‖ ≤ Bf)
-    (hfHolder : HolderWith Kf alpha (variableMatrixLap a d2u))
-    (Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Euc n → Real))
-    (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
-    (hd2unorm : ∀ x, ‖d2u x‖ ≤ X)
-    (hd2uHolder : HolderWith X alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
-    (hX : (X : ENNReal) ≤
-      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F))
-    (hsmall : spdLaplacianSchauderDefectConst
-      (fun i j ↦ a i j x0) hA alpha
-        (∑ i, ∑ j, (omega i j + Ka i j))
-        (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
-      ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA
-        alpha Kf Bf u) /
-        (1 - spdLaplacianSchauderDefectConst
-          (fun i j ↦ a i j x0) hA alpha
-            (∑ i, ∑ j, (omega i j + Ka i j))
-            (∑ i, ∑ j, omega i j)) : NNReal) := by
-  apply variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control_on
-    halpha0 halpha1 Set.univ a x0 hA u du d2u hu hdu hfBound hfHolder
-    Ka omega
-  · exact fun i j ↦ (ha i j).holderOnWith Set.univ |>.holderWith
-  · exact fun i j x _ ↦ homega i j x
-  · exact hd2unorm
-  · exact hd2uHolder
-  · simp
-  · exact hX
-  · exact hsmall
-
 theorem variable_coefficient_schauder_estimate_of_small_oscillation_on
     {alpha Kf Kd2u Bf M : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
@@ -1340,9 +1199,138 @@ theorem variable_coefficient_schauder_estimate_of_small_oscillation_on
         (⟨x, Set.mem_univ x⟩ : Set.univ)
         (⟨y, Set.mem_univ y⟩ : Set.univ)
     exact h
-  exact variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control_on
+  let Kosc : NNReal := ∑ i, ∑ j, (omega i j + Ka i j)
+  let Bosc : NNReal := ∑ i, ∑ j, omega i j
+  let epsilon : NNReal := spdLaplacianSchauderDefectConst
+    (fun i j ↦ a i j x0) hA alpha Kosc Bosc
+  let C : NNReal := spdLaplacianSchauderConst
+    (fun i j ↦ a i j x0) hA alpha Kf Bf u
+  have hK : (∑ i, ∑ j, (omega i j * X + X * Ka i j)) = X * Kosc := by
+    simp only [Kosc, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hB : (∑ i, ∑ j, omega i j * X) = X * Bosc := by
+    simp only [Bosc, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hraw := variable_coefficient_schauder_estimate_of_coefficient_oscillation_on
     halpha0 halpha1 s a x0 hA u du d2u hu hdu hfBound hfHolder
-    Ka omega ha homega hd2unorm hd2uHolderX hd2usupport hcoeX.le hsmall
+    Ka omega X ha homega hd2unorm hd2uHolderX hd2usupport
+  rw [hK, hB,
+    spdLaplacianSchauderConst_add_source halpha1
+      (fun i j ↦ a i j x0) hA Kf (X * Kosc) Bf (X * Bosc) u,
+    spdLaplacianSchauderDefectConst_nnreal_mul
+      (fun i j ↦ a i j x0) hA alpha X Kosc Bosc] at hraw
+  have hraw' :
+      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+        (C : ENNReal) + (epsilon : ENNReal) * X := by
+    simpa only [C, epsilon, ENNReal.coe_add, ENNReal.coe_mul,
+      mul_comm] using hraw
+  have hself :
+      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+        (C : ENNReal) + (epsilon : ENNReal) *
+          eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) :=
+    hraw'.trans (by gcongr; exact hcoeX.le)
+  have hfinite :
+      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≠ ⊤ :=
+    ne_of_lt (hraw'.trans_lt (ENNReal.add_lt_top.mpr
+      ⟨ENNReal.coe_lt_top,
+        ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.coe_lt_top⟩))
+  have habsorb := ennreal_le_coe_div_one_sub_of_le_add_mul
+    hfinite (show epsilon < 1 by simpa only [epsilon, Kosc, Bosc] using hsmall)
+    hself
+  simpa only [C, epsilon, Kosc, Bosc] using habsorb
+
+theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control_on
+    {alpha Kf Bf X : NNReal}
+    (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
+    (s : Set (Euc n))
+    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (hA : Matrix.PosDef (fun i j ↦ a i j x0))
+    (u : BoundedContinuousFunction (Euc n) F)
+    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (Euc n)
+      (Euc n →L[Real] Euc n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (hdu : ∀ x,
+      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+    (hfBound : ‖variableMatrixLap a d2u‖ ≤ Bf)
+    (hfHolder : HolderWith Kf alpha (variableMatrixLap a d2u))
+    (Ka omega : n → n → NNReal)
+    (ha : ∀ i j, HolderWith (Ka i j) alpha
+      (s.domRestrict (a i j : Euc n → Real)))
+    (homega : ∀ i j x, x ∈ s → ‖a i j x0 - a i j x‖ ≤ omega i j)
+    (hd2unorm : ∀ x, ‖d2u x‖ ≤ X)
+    (hd2uHolder : HolderWith X alpha
+      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+    (hd2usupport : ∀ x, x ∉ s → d2u x = 0)
+    (hX : (X : ENNReal) ≤
+      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F))
+    (hsmall : spdLaplacianSchauderDefectConst
+      (fun i j ↦ a i j x0) hA alpha
+        (∑ i, ∑ j, (omega i j + Ka i j))
+        (∑ i, ∑ j, omega i j) < 1) :
+    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+      ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA
+        alpha Kf Bf u) /
+        (1 - spdLaplacianSchauderDefectConst
+          (fun i j ↦ a i j x0) hA alpha
+            (∑ i, ∑ j, (omega i j + Ka i j))
+            (∑ i, ∑ j, omega i j)) : NNReal) := by
+  have _ := hX
+  exact variable_coefficient_schauder_estimate_of_small_oscillation_on
+    halpha0 halpha1 s a x0 hA u du d2u hu hdu hfBound hfHolder
+    Ka omega ha homega hd2unorm hd2uHolder hd2usupport hsmall
+
+theorem variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control
+    {alpha Kf Bf X : NNReal}
+    (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
+    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (hA : Matrix.PosDef (fun i j ↦ a i j x0))
+    (u : BoundedContinuousFunction (Euc n) F)
+    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (Euc n)
+      (Euc n →L[Real] Euc n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (hdu : ∀ x,
+      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+    (hfBound : ‖variableMatrixLap a d2u‖ ≤ Bf)
+    (hfHolder : HolderWith Kf alpha (variableMatrixLap a d2u))
+    (Ka omega : n → n → NNReal)
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Euc n → Real))
+    (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
+    (hd2unorm : ∀ x, ‖d2u x‖ ≤ X)
+    (hd2uHolder : HolderWith X alpha
+      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+    (hX : (X : ENNReal) ≤
+      eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F))
+    (hsmall : spdLaplacianSchauderDefectConst
+      (fun i j ↦ a i j x0) hA alpha
+        (∑ i, ∑ j, (omega i j + Ka i j))
+        (∑ i, ∑ j, omega i j) < 1) :
+    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+      ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA
+        alpha Kf Bf u) /
+        (1 - spdLaplacianSchauderDefectConst
+          (fun i j ↦ a i j x0) hA alpha
+            (∑ i, ∑ j, (omega i j + Ka i j))
+            (∑ i, ∑ j, omega i j)) : NNReal) := by
+  apply variable_coefficient_schauder_estimate_of_small_oscillation_of_hessian_control_on
+    halpha0 halpha1 Set.univ a x0 hA u du d2u hu hdu hfBound hfHolder
+    Ka omega
+  · exact fun i j ↦ (ha i j).holderOnWith Set.univ |>.holderWith
+  · exact fun i j x _ ↦ homega i j x
+  · exact hd2unorm
+  · exact hd2uHolder
+  · simp
+  · exact hX
+  · exact hsmall
 
 theorem variable_coefficient_schauder_estimate_of_small_oscillation
     {alpha Kf Kd2u Bf M : NNReal}

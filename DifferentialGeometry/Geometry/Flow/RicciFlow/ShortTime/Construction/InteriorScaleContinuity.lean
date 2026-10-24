@@ -46,8 +46,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open _root_.Bundle
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE

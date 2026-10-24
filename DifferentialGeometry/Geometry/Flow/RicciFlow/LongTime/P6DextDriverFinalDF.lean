@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J11KappaCDrvJ11S
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverTruncated
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeBoundRescale
 
 set_option autoImplicit false
 
@@ -436,18 +438,15 @@ theorem hDextJF_of_drvResF_DW {P : OrientedThreeStage.{u}} {g : P.Metric}
     Filter.Eventually.of_forall fun n => (hprep0 n).2.1
   have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
     one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
-  have hdfin : ∀ n, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-      ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-        ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
-  exact ObservedHistory.forall_subseq_depthExtendable_of_guarded2
+  exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.forall_subseq_depthExtendable_of_guarded2T_Cg (Cg := 4) (by norm_num)
     (G := fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl)
     (Q := Q) (a₀ := a₀K) (Aκ := A + 3) (pF := q) (rX := 1)
     F ind c hc K rfl Kh σ y R hRr hsurv hanc hext hr₀ hw hseed hκ (fun _ => 1 / 200) hradii hkap
     hPhi hpinch hε hεX hεN Tn aSeed haT hsT has pT seedTrace L hL hgood hwin rfl (fun _ => 1)
     hhalf htime (Filter.Eventually.of_forall hsm) (Filter.Eventually.of_forall hclock) hRr2
     records qK T₀K recK hsep hT₀K hεle hκU hphi hfin (fun _ => rfl) hHI hcanK hδF hacc hrad hord
-    hscaleK hbirthA hpinchK0 hslabK hpinchF hderF (fun _ => 1 / 200) hradii hC2 hroom hdistσ hκR
+    hscaleK hbirthA hpinchK0 (fun n => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivT_of_full (K n) (hslabK n) (Tn n : ℝ)) hpinchF (fun n => OrientedThreeStage.IncomingSlab.derivativeBoundBefore_mono (G := ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl) (Ctime := Ctime) (qcan := Q n) (t₀ := min (K n).horizon (Tn n)) (t₁ := (K n).horizon) (min_le_left _ _) (hderF n)) (fun _ => 1 / 200) hradii hC2 hroom hdistσ hκR
     hκRF one_pos hsm hclock hRa (fun _ => 0) (ObservedHistory.hT₀X_zero aSeed)
-    (ObservedHistory.hOldX_kernel K _) hdfin
+    (ObservedHistory.hOldX_kernel K _)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

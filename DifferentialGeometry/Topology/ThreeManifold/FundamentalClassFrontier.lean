@@ -16,37 +16,8 @@ def noncompactThreeManifoldTopHomologyVanishing : Prop :=
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
 omit [IsManifold ThreeModel ∞ M] in
-theorem not_isOpen_singleton_of_chartedSpace (x : M) : ¬ IsOpen ({x} : Set M) := by
-  intro hopen
-  have hx : x ∈ (chartAt ThreeSpace x).source := mem_chart_source ThreeSpace x
-  have hmem : (chartAt ThreeSpace x) '' ({x} : Set M) ∈ 𝓝 ((chartAt ThreeSpace x) x) :=
-    (chartAt ThreeSpace x).image_mem_nhds hx (hopen.mem_nhds rfl)
-  rw [image_singleton] at hmem
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hmem
-  obtain ⟨v, hv⟩ : ∃ v : ThreeSpace, v ≠ 0 := exists_ne 0
-  let c : ℝ := r / (2 * (‖v‖ + 1))
-  have hcpos : 0 < c := by positivity
-  have hcle : c * ‖v‖ < r := by
-    have h1 : c * (‖v‖ + 1) = r / 2 := by
-      simp only [c]
-      field_simp
-    nlinarith [norm_nonneg v]
-  have hmem2 : (chartAt ThreeSpace x) x + c • v ∈
-      Metric.ball ((chartAt ThreeSpace x) x) r := by
-    rw [Metric.mem_ball, dist_eq_norm]
-    have hsub : (chartAt ThreeSpace x) x + c • v - (chartAt ThreeSpace x) x = c • v := by
-      simp
-    rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_pos hcpos]
-    exact hcle
-  have hne : (chartAt ThreeSpace x) x + c • v ≠ (chartAt ThreeSpace x) x := by
-    intro h
-    have hzero : c • v = 0 := by
-      have h2 := congrArg (fun z => z - (chartAt ThreeSpace x) x) h
-      simpa only [add_sub_cancel_left, sub_self] using h2
-    rcases smul_eq_zero.mp hzero with h' | h'
-    · exact hcpos.ne' h'
-    · exact hv h'
-  exact hne (mem_singleton_iff.mp (hball hmem2))
+theorem not_isOpen_singleton_of_chartedSpace (x : M) : ¬ IsOpen ({x} : Set M) :=
+  ChartedSpace.not_isOpen_singleton (E := ThreeSpace) x
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem not_isCompact_compl_singleton [T2Space M] (x : M) : ¬ IsCompact ({x}ᶜ : Set M) :=

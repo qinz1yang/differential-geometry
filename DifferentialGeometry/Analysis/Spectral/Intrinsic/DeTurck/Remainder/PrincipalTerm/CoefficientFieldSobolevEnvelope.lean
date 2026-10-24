@@ -70,19 +70,8 @@ private lemma smoothCcToTensorHs_norm_logConvex (g₀ : SmoothRiemannianMetric I
     (T₀ : SmoothCcTensor g₀ 0 2) (k : ℕ) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) T₀‖ ^ 2 ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) T₀‖ *
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ := by
-  have hv := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorHsInclusion_norm_sq_le
-    (I := I) (M := M) (g := g₀) (r := 0) (s := 2) (a := (k : ℝ))
-    (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℝ) + 2) T₀)
-  rw [tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
-        (show (k : ℝ) + 1 ≤ (k : ℝ) + 2 by linarith) T₀,
-      tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
-        (show (k : ℝ) ≤ (k : ℝ) + 2 by linarith) T₀] at hv
-  rw [smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-        (show ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 by push_cast; ring) T₀,
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-        (show ((k + 2 : ℕ) : ℝ) = (k : ℝ) + 2 by push_cast; ring) T₀]
-  exact hv
+        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ :=
+  hs_logConvex (I := I) (M := M) g₀ T₀ k
 
 private lemma logConvex_extreme_product_le {f : ℕ → ℝ} (hf_nn : ∀ k, 0 ≤ f k)
     (hlc : ∀ k, f (k + 1) ^ 2 ≤ f (k + 2) * f k)

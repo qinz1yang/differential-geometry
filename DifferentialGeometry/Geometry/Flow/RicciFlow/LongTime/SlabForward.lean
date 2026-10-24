@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.PathApproximation
+import DifferentialGeometry.Geometry.Metric.PathLength
 
 set_option autoImplicit false
 
@@ -26,27 +28,7 @@ theorem exists_clipped_path (P : OrientedThreeStage.{u}) (g : P.Metric)
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧
       (∀ s, γ s = γ (projIcc (0 : ℝ) 1 zero_le_one s)) ∧
       metricPathELength g γ 0 1 < r := by
-  obtain ⟨β, hβ0, hβ1, hβ, hlen⟩ := exists_lt_of_edistOf_lt g h
-  let γ := β ∘ Real.smoothTransition
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := by
-    rw [← contMDiffOn_univ]
-    apply hβ.comp
-    · rw [contMDiffOn_univ, contMDiff_iff_contDiff]
-      fun_prop
-    · intro s _
-      exact ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-  refine ⟨γ, by simpa [γ] using hβ0, by simpa [γ] using hβ1, hγ, ?_, ?_⟩
-  · intro s
-    simp only [γ, Function.comp_apply, Real.smoothTransition.projIcc]
-  · have heq : metricPathELength g γ 0 1 = metricPathELength g β 0 1 := by
-      let : RiemannianBundle (TangentSpace ThreeModel : P.Carrier → Type _) := ⟨g.toRiemannianMetric⟩
-      change pathELength ThreeModel (β ∘ Real.smoothTransition) 0 1 = pathELength ThreeModel β 0 1
-      rw [pathELength_comp_of_monotoneOn zero_le_one (Real.smoothTransition.monotone.monotoneOn _)]
-      · simp only [Real.smoothTransition.zero, Real.smoothTransition.one]
-      · exact (Real.smoothTransition.contDiff : ContDiff ℝ 1 Real.smoothTransition).contDiffOn.differentiableOn (by norm_num)
-      · simpa only [Real.smoothTransition.zero, Real.smoothTransition.one] using
-          hβ.mdifferentiableOn (by norm_num)
-    exact heq.trans_lt hlen
+  exact DifferentialGeometry.exists_clipped_path_of_edist_lt (I := ThreeModel) g h
 
 theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
     (hcont : ContinuousOn f (Icc a b)) (hLR : L < R) (hinit : f a < R)
@@ -107,10 +89,29 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
     have hle : ∀ w ∈ Ico a v, f w ≤ ENNReal.ofReal (Real.exp (9 * Kb * (v - a)) * ℓ) := by
       intro w hw
       have hws : w ∈ Ico a s := ⟨hw.1, hw.2.trans hvs⟩
-      have hb := pathLength_exp G.flow G.equation hK (hcarr w hws) (hreg w hws) γ
-        (fun t' ht' z hz => hRm t' ⟨ht'.1, ht'.2.trans_lt hws.2⟩ (γ z)
-          (hmem t' (hstay t' ⟨ht'.1, ht'.2.trans_lt hw.2⟩) z hz))
-        ⟨hw.1, le_rfl⟩ ⟨le_rfl, hw.1⟩
+      have hb : metricPathELength (G.flow.base.metric w) γ 0 1 ≤
+          ENNReal.ofReal (Real.exp (9 * Kb * |w - a|)) *
+            metricPathELength (G.flow.base.metric a) γ 0 1 := by
+        apply DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel)
+          (g := G.flow.base.metric w) (h := G.flow.base.metric a) (γ := γ)
+          (L := Real.exp (9 * Kb * |w - a|)) (Real.exp_pos _).le
+        intro z hz V
+        have hcurv : ∀ t ∈ Icc a w,
+            normSq0S (G.flow.base.metric t) (γ z) 4 (G.flow.base.rm04 t (γ z)) ≤ Kb ^ 2 := by
+          intro t ht
+          exact (Real.sqrt_le_iff.mp (hRm t ⟨ht.1, ht.2.trans_lt hws.2⟩ (γ z)
+            (hmem t (hstay t ⟨ht.1, ht.2.trans_lt hw.2⟩) z ⟨hz.1.le, hz.2.le⟩))).2
+        have hm := (metric_inner_exp_bounds_of_curvature_bound (I := ThreeModel) G.flow
+          G.equation (hcarr w hws) (hreg w hws) (γ z) hcurv
+          ⟨hw.1, le_rfl⟩ ⟨le_rfl, hw.1⟩ V).2
+        rw [Real.sqrt_sq hK] at hm
+        norm_num [ThreeSpace] at hm
+        have heq : Real.exp (18 * Kb * |w - a|) =
+            Real.exp (9 * Kb * |w - a|) ^ 2 := by
+          rw [← Real.exp_nat_mul]
+          congr 1
+          ring
+        rwa [heq] at hm
       have he : Real.exp (9 * Kb * |w - a|) ≤ Real.exp (9 * Kb * (v - a)) := by
         rw [abs_of_nonneg (sub_nonneg.mpr hw.1)]
         exact Real.exp_le_exp.mpr (by nlinarith [mul_nonneg hK (sub_nonneg.mpr hw.2.le)])

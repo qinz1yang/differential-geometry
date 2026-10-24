@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripLipschitz
 import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+import DifferentialGeometry.Topology.EMetricSpace.Retraction
 
 noncomputable section
 
@@ -39,17 +40,21 @@ theorem exists_extendedGeodesicStrip_lipschitz_radius [Nonempty M] [Preconnected
       ∃ K : ℝ≥0, ∀ z w : ℂ,
         riemannianEDistOf g (extendedGeodesicStrip g γ₀ γ₁ z) (extendedGeodesicStrip g γ₀ γ₁ w) ≤
           (K : ℝ≥0∞) * edist z w := by
-  obtain ⟨ρ, hρ, hstrip⟩ := exists_geodesicStrip_lipschitz_radius g
+  let instM : PseudoEMetricSpace M :=
+    { edist := riemannianEDistOf (I := 𝓘(ℝ, E)) g
+      edist_self := riemannianEDistOf_self (I := 𝓘(ℝ, E)) g
+      edist_comm := riemannianEDistOf_comm (I := 𝓘(ℝ, E)) g
+      edist_triangle := riemannianEDistOf_triangle (I := 𝓘(ℝ, E)) g }
   obtain ⟨C, hC⟩ := exists_lipschitz_stripClamp
+  obtain ⟨ρ, hρ, hstrip⟩ := exists_geodesicStrip_lipschitz_radius g
   refine ⟨ρ, hρ, fun γ₀ γ₁ L₀ L₁ h₀ h₁ hnear => ?_⟩
   obtain ⟨K, hK⟩ := hstrip γ₀ γ₁ L₀ L₁ h₀ h₁ hnear
   refine ⟨K * C, fun z w => ?_⟩
-  apply (hK (stripClamp z) (stripClamp_mem z) (stripClamp w) (stripClamp_mem w)).trans
-  have h : (K : ℝ≥0∞) * edist (stripClamp z) (stripClamp w) ≤
-      (K : ℝ≥0∞) * ((C : ℝ≥0∞) * edist z w) := by
-    gcongr
-    exact hC z w
-  simpa only [ENNReal.coe_mul, mul_assoc] using h
+  have h := @DifferentialGeometry.Topology.lipschitzWith_comp_of_lipschitzOn_range
+    ℂ ℂ M _ _ instM stripClamp unitStrip C hC
+    (fun z _ => stripClamp_mem z) (geodesicStrip g γ₀ γ₁) K
+    (fun z hz w hw => hK z hz w hw)
+  exact h z w
 
 theorem integrable_extendedGeodesicStrip_density
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ₀ γ₁ : ℝ → M} {K : ℝ≥0}

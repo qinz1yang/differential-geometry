@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -66,7 +66,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff _root_.Topology
 

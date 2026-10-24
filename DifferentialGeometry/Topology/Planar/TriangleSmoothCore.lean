@@ -44,60 +44,7 @@ theorem exists_diffeomorph_closedBall_subset_triangle
     (hK : IsCompact K) (hKt : K ⊆ interior (convexHull ℝ (range b))) :
     ∃ D : Plane ≃ₘ[ℝ] Plane,
       K ⊆ D '' ball 0 1 ∧ D '' closedBall 0 1 ⊆ interior (convexHull ℝ (range b)) := by
-  have hpos (x : Plane) (hx : x ∈ K) (i : Fin 3) : 0 < b.coord i x := by
-    have h := hKt hx
-    rw [b.interior_convexHull] at h
-    exact h i
-  have hi (i : Fin 3) : ∃ δ > 0, ∀ x ∈ K, δ < b.coord i x := by
-    obtain ⟨δ, hδ, hb⟩ := DifferentialGeometry.Topology.exists_pos_lt_norm_of_isCompact hK
-      (b.coord i).continuous_of_finiteDimensional.continuousOn
-      (fun x hx => (hpos x hx i).ne')
-    exact ⟨δ, hδ, fun x hx => by
-      simpa only [Real.norm_eq_abs, abs_of_pos (hpos x hx i)] using hb x hx⟩
-  choose δ hδ hb using hi
-  let m := min (1 / 12 : ℝ) (min (δ 0) (min (δ 1) (δ 2)))
-  have hm : 0 < m := lt_min (by norm_num) (lt_min (hδ 0) (lt_min (hδ 1) (hδ 2)))
-  have hm12 : m ≤ 1 / 12 := min_le_left _ _
-  have hmi (i : Fin 3) : m ≤ δ i := by
-    fin_cases i
-    · exact (min_le_right _ _).trans (min_le_left _ _)
-    · exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-    · exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  let ε := m / 8
-  have hε : 0 < ε := div_pos hm (by norm_num)
-  let f := fun x => roundedTriangleFunction b ε x + m / 2
-  have hsub : {x | f x ≤ 0} ⊆ interior (convexHull ℝ (range b)) := by
-    intro x hx
-    rw [b.interior_convexHull]
-    intro i
-    have hc := neg_coord_le_roundedTriangleFunction b hε i x
-    change roundedTriangleFunction b ε x + m / 2 ≤ 0 at hx
-    linarith
-  let c := Finset.univ.centroid ℝ b
-  have hc (i : Fin 3) : b.coord i c = 1 / 3 := by
-    change b.coord i (Finset.univ.centroid ℝ b) = _
-    rw [b.coord_apply_centroid (Finset.mem_univ i)]
-    norm_num
-  have hneg : f c < 0 := by
-    have h := roundedTriangleFunction_le_of_le_coord b hε (fun i => (hc i).ge)
-    change roundedTriangleFunction b ε c + m / 2 < 0
-    dsimp [ε] at h
-    linarith
-  have hbounded := ((finite_range b).isCompact_convexHull ℝ).isBounded.subset
-    (hsub.trans interior_subset)
-  obtain ⟨D, -, -, hclosed, hopen, -⟩ := Diffeomorph.exists_diffeomorph_convex_sublevel
-    ((convexOn_roundedTriangleFunction b hε).add (convexOn_const (m / 2) convex_univ))
-    ((contDiff_roundedTriangleFunction b ε).add contDiff_const) hbounded hneg
-  refine ⟨D, ?_, ?_⟩
-  · rw [hopen]
-    intro x hx
-    have h := roundedTriangleFunction_le_of_le_coord b hε
-      (fun i => (hmi i).trans (hb i x hx).le)
-    change roundedTriangleFunction b ε x + m / 2 < 0
-    dsimp [ε] at h
-    linarith
-  · rw [hclosed]
-    exact hsub
+  exact exists_diffeomorph_closedBall_subset_simplex_interior b hK hKt
 
 theorem exists_smooth_jordan_disk_subset_triangle
     (b : AffineBasis (Fin 3) ℝ Plane) {K : Set Plane}

@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersAD
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NoTransverseTransportHC_R15T
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrim
 
 set_option autoImplicit false
 noncomputable section
@@ -129,21 +130,6 @@ theorem second_trim_collision_data
         affineSubdisk (u n) 0 s x = affineSubdisk (u n) 0 s y → ε ≤ dist (x : ℂ) (y : ℂ)) ∧
       ∃ m : ℕ, ∀ p : M, ((affineSubdisk (u n) 0 s) ⁻¹' {p}).Finite ∧
         ((affineSubdisk (u n) 0 s) ⁻¹' {p}).ncard ≤ m := by
-  have hs0 : 0 < s := hρ₁.trans hρ₁s
-  obtain ⟨μ, hμ, h⟩ := second_trim_regular_collar hΓ hd hq hqrank hρ₁ hρ₁s hs hqcol hu hC0 hCk
-  filter_upwards [h] with n ⟨h1, h2, h3, h4⟩
-  have hQ : SmoothDiskExtension (E := E) (affineSubdisk (u n) 0 s)
-      (fun z => diskExtension (u n) (s • z)) := by
-    have := (hu n).smoothDiskExtension_affineSubdisk 0 s hs0.le (by rw [norm_zero, zero_add]; exact hs)
-    simpa only [zero_add] using this
-  have hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle,
-      affineSubdisk (u n) 0 s z ≠ diskTrace (affineSubdisk (u n) 0 s) θ := by
-    intro z hz θ hzθ
-    have hb : ‖((diskBoundary θ : closedDisk) : ℂ)‖ = 1 := Circle.norm_coe _
-    have h5 : diskBoundary θ = z := h2 (diskBoundary θ) z (by rw [hb]; exact hμ) hzθ.symm
-    have h6 : ‖(z : ℂ)‖ = 1 := by rw [← h5]; exact hb
-    exact absurd hz (by rw [h6]; exact lt_irrefl 1)
-  obtain ⟨-, -, -, -, -, hε, hm⟩ := exists_collar_trim_radius h4 h3 hQ h1 hsep
-  exact ⟨hε, hm⟩
-
+  exact DifferentialGeometry.Geometry.MinimalSurface.Plateau.exists_uniform_collision_bounds_of_second_trim
+    hΓ hd hq hqrank hρ₁ hρ₁s hs hqcol hu hC0 hCk
 end DifferentialGeometry.RicciFlow.LongTime

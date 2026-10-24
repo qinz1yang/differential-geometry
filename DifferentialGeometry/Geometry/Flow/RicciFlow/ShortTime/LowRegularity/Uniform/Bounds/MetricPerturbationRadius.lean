@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
+import DifferentialGeometry.Geometry.Metric.UniformMetricPerturbationRadius
 
 noncomputable section
 
@@ -16,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
 
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.CheegerGromovCompactness
@@ -132,5 +133,64 @@ theorem lowRegularityTimeHorizon_uniform_pos {Ctop B0 B1 D ρ Cpt : ℝ} {Fc : �
   lowRegularityTimeHorizon_pos hCtop hB0 hB1 hD hρ (uniformRealizationRadius_pos hCpt hFc d)
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+
+
+namespace DifferentialGeometry.Geometry.Metric
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+open Set _root_.Bundle
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.CheegerGromovCompactness
+
+theorem exists_uniform_metricPerturbationRadius
+    (hDim : Module.finrank ℝ E = 3)
+    (gBase : SmoothRiemannianMetric I M) {Λ K0 K1 : ℝ}
+    (hΛ : 1 ≤ Λ) (hK0 : 0 ≤ K0) (hK1 : 0 ≤ K1)
+    (hRm : ∀ (x : M) (v w u : TangentSpace I x),
+      gBase.inner x (riemannOp (LeviCivita (I := I) gBase) x v w u)
+          (riemannOp (LeviCivita (I := I) gBase) x v w u) ≤
+        K0 * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
+    (hRm1 : ∀ x : M,
+      Real.sqrt (normSq0S (I := I) gBase x 5
+        (iterCov (I := I) gBase 4
+          (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ K1) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ g : SmoothRiemannianMetric I M,
+      MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
+      (∀ a ≤ 3, MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
+      ∀ T : SmoothCcTensor g 0 2,
+        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
+          gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T) (1 / 3) := by
+  let R := DifferentialGeometry.RicciFlow.IntrinsicSpectral.metricPerturbationRealizationParameters
+    (I := I) (M := M) gBase Λ K0 K1
+  have hR : DifferentialGeometry.RicciFlow.IntrinsicSpectral.HasUniformMetricPerturbationRealization
+      (I := I) (M := M) gBase Λ R :=
+    DifferentialGeometry.RicciFlow.IntrinsicSpectral.has_uniform_metric_perturbation_realization
+      (I := I) (M := M) hDim gBase hΛ hK0 hRm hK1 hRm1
+  refine ⟨R.radius, hR.radius_pos, ?_⟩
+  intro g hEq hjet T hT
+  have hT' : ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤
+      R.radius := by
+    rw [← norm_ccHs_eq_smoothHs]
+    have htwo : ((1 : ℕ) : ℝ) + 1 = 2 := by norm_num
+    rw [htwo]
+    exact hT
+  have h := hR.realize g hEq hjet T hT'
+  exact metricCauchySchwarzBound_mono (I := I) (M := M) g
+    (ccTensorBilinSymm (I := I) g T) hR.threshold_le_third h
+
+end DifferentialGeometry.Geometry.Metric
 
 end

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabMetricTensorLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Calculus.Bilinear.Polarization
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +9,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
@@ -136,13 +137,6 @@ private theorem slabComparison_ricciQuadraticField_uniform
   rw [dist_comm, Real.dist_eq]
   exact hb.trans_lt (hscale.trans_lt hAe)
 
-private theorem slabRicciTensor_polarization
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v) (v w : V) :
-    B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
-  simp only [map_add, add_apply, hB w v]
-  ring
-
 theorem slabComparison_ricciPair_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
@@ -170,10 +164,14 @@ theorem slabComparison_ricciPair_continuousOn
         (hm (k i) (hi.trans (StrictMono.le_apply hk))) Y hY.continuousOn
     exact (slabComparison_ricciQuadraticField_uniform L hle hk hcomp hab hsub hK Y hY).continuousOn
       hcont.frequently
-  have hsum := hquad (fun x => V x + W x) (hV.add_section hW)
-  exact ((hsum.sub (hquad V hV)).sub (hquad W hW)).div_const 2 |>.congr
-    (fun p _ => slabRicciTensor_polarization (ricciTensor (I := I3) (g p.1) p.2)
-      (ricciTensor_symm _ _) (V p.2) (W p.2))
+  exact DifferentialGeometry.Analysis.continuousOn_bilinear_apply_of_symm
+    (B := fun p : ℝ × L.space.M => ricciTensor (I := I3) (g p.1) p.2)
+    (v := fun p : ℝ × L.space.M => V p.2)
+    (w := fun p : ℝ × L.space.M => W p.2)
+    (S := Set.Icc a b ×ˢ K)
+    (fun p v w => ricciTensor_symm (I := I3) (g p.1) p.2 v w)
+    (hquad V hV) (hquad W hW)
+    (hquad (fun x => V x + W x) (hV.add_section hW))
 
 theorem slabComparison_ricciTensor_cont
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}

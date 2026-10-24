@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
 noncomputable section
 
@@ -11,6 +12,18 @@ variable {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "Y" => Lp E 2 (volume.restrict Ω)
+
+omit [NeZero d] in
+private lemma innerₗ_injective_lp :
+    Function.Injective (innerₗ Y) := by
+  intro x y h
+  have h' : ∀ z : Y, (innerₗ Y) x z = (innerₗ Y) y z := by
+    intro z
+    exact congrArg (fun f : Y →ₗ[ℝ] ℝ => f z) h
+  exact ext_inner_right ℝ (fun z => by simpa only [innerₗ_apply_apply] using h' z)
+
+private instance weakBilinInner_t2Space : T2Space (WeakBilin (innerₗ Y)) :=
+  (WeakBilin.isEmbedding innerₗ_injective_lp).t2Space
 
 omit [NeZero d] in
 private theorem gradLpOfWitness_eq_of_hasWeakPartialDeriv (hΩ : IsOpen Ω)
@@ -57,18 +70,45 @@ private theorem exists_subseq_tendsto_inner_gradients_finset
         (Classical.choose (hf i (σ n)).2)) z) atTop
         (𝓝 (inner ℝ (DeGiorgi.gradLpOfWitness (hv i)) z)) := by
   classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i s hi ih =>
-    obtain ⟨σ, hσ, hσlim⟩ := ih
-    obtain ⟨τ, hτ, hτlim⟩ := exists_subseq_tendsto_inner_gradient hΩ
-      (fun n => hf i (σ n)) (hv i) (fun n => hbound i (σ n))
-      ((hlim i).comp hσ.tendsto_atTop)
-    refine ⟨σ ∘ τ, hσ.comp hτ, ?_⟩
-    intro j hj z
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact hτlim z
-    · exact (hσlim j hj z).comp hτ.tendsto_atTop
+  let S : {i // i ∈ s} → ℕ → WeakBilin (innerₗ Y) := fun i n =>
+    show WeakBilin (innerₗ Y) from
+      DeGiorgi.gradLpOfWitness (Classical.choose (hf i.1 n).2)
+  have hSfix : ∀ (t : {i // i ∈ s}) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧
+        Tendsto (fun n => S t (ψ (σ n))) atTop
+          (𝓝 (show WeakBilin (innerₗ Y) from
+            DeGiorgi.gradLpOfWitness (hv t.1))) := by
+    intro t ψ hψ
+    obtain ⟨σ, hσ, hconv⟩ :=
+      exists_subseq_tendsto_inner_gradient (f := fun n => f t.1 (ψ n))
+        (v := v t.1) hΩ (fun n => hf t.1 (ψ n)) (hv t.1)
+        (fun n => hbound t.1 (ψ n)) ((hlim t.1).comp hψ.tendsto_atTop)
+    refine ⟨σ, hσ, ?_⟩
+    rw [WeakBilin.tendsto_iff_forall_eval_tendsto (innerₗ Y) innerₗ_injective_lp]
+    intro z
+    simpa only [S, innerₗ_apply_apply] using hconv z
+  have hS : ∀ (t : {i // i ∈ s}) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧ ∃ a : WeakBilin (innerₗ Y),
+        Tendsto (fun n => S t (ψ (σ n))) atTop (𝓝 a) := by
+    intro t ψ hψ
+    obtain ⟨σ, hσ, hconv⟩ := hSfix t ψ hψ
+    exact ⟨σ, hσ, show WeakBilin (innerₗ Y) from
+      DeGiorgi.gradLpOfWitness (hv t.1), hconv⟩
+  obtain ⟨ψ, hψ, hconv⟩ :=
+    DifferentialGeometry.exists_strictMono_subseq_forall_tendsto (s := S) hS
+  refine ⟨ψ, hψ, ?_⟩
+  intro i hi z
+  let t : {i // i ∈ s} := ⟨i, hi⟩
+  obtain ⟨a, ha⟩ := hconv t
+  obtain ⟨τ, hτ, hfixed⟩ := hSfix t ψ hψ
+  have ha_comp : Tendsto (fun n => S t (ψ (τ n))) atTop (𝓝 a) :=
+    ha.comp hτ.tendsto_atTop
+  have ha_eq : a = show WeakBilin (innerₗ Y) from
+      DeGiorgi.gradLpOfWitness (hv i) :=
+    tendsto_nhds_unique ha_comp hfixed
+  have hweak := (WeakBilin.tendsto_iff_forall_eval_tendsto (innerₗ Y)
+    innerₗ_injective_lp).mp ha z
+  simpa [S, t, ha_eq, innerₗ_apply_apply] using hweak
 
 theorem exists_subseq_tendsto_inner_gradients
     {ι : Type*} [Finite ι] (hΩ : IsOpen Ω)

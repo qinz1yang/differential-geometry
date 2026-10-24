@@ -3,6 +3,7 @@ import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
+import DifferentialGeometry.Analysis.Parabolic.ScalarComparison
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -169,26 +170,11 @@ theorem scalar_curvature_lower_bound_of_parabolic_inequality
           (scalarLowerBarrier n c0))) :
     ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,
       scalarLowerBarrier n c0 t <= scalar t x := by
-  refine
-    Analysis.Parabolic.scalar_weak_maximum_principle_supersolutions_of_lipschitz_on_value_set_of_regular_positive_time
-    (I := I) G T (le_of_lt hT) X scalar (scalarLowerBarrier n c0)
-    (fun a _t => scalarLowerReaction n a) K hw_cont
-    (fun t ht htpos => hw_mdiff t ht)
-    (fun t ht htpos => hw_grad t ht)
-    (fun t ht htpos x => hscalar_time t ht x)
-    (fun t ht htpos =>
-      (scalarLowerBarrier_hasDerivWithinAt
-        (s := Set.Icc 0 T) n c0 t hn
-        (ne_of_gt (hden t ht))).differentiableWithinAt)
-    (fun t ht htpos y => hscalar_space t ht y)
-    (fun t ht htpos y => hdiff_space t ht y)
-    (fun t ht htpos x => hdiff_grad t ht x)
-    hparabolic
-    (fun t ht htpos =>
-      scalarLowerBarrier_derivWithin
-        (T := T) (n := n) (c0 := c0) (t := t)
-        (uniqueDiffOn_Icc hT t ht) hn (ne_of_gt (hden t ht)))
-    (fun x => by simpa using hinit x) hF_lip
+  simpa only [scalarLowerBarrier, scalarLowerReaction] using
+    DifferentialGeometry.Analysis.Parabolic.scalarLowerBarrier_le_of_parabolic_supersolution
+      (I := I) (M := M) G T n c0 hT hn X scalar K hden
+      hw_cont hw_mdiff hw_grad hscalar_time hscalar_space hdiff_space hdiff_grad
+      hparabolic hinit hF_lip
 
 theorem scalar_curvature_positive_of_lower_barrier
     {n c0 t Rtx : Real}

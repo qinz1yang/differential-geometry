@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Implicit
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
 import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import Mathlib.Analysis.Calculus.ImplicitContDiff
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -89,84 +90,34 @@ theorem implicitSolution_hasStrictFDerivAt
           G zp.1 zp.2 = 0 → zp.1 = f zp.2) := by
   classical
   obtain ⟨L, hL⟩ := hinv
-  have hk : HasFDerivAt (fun z : E => (z, params₀))
-      (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) z₀ :=
-    (hasFDerivAt_id z₀).prodMk (hasFDerivAt_const params₀ z₀)
-  have hDL : D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) = (L : E →L[ℝ] E) := by
-    have h1 : HasFDerivAt
-        ((fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) ∘
-          (fun z : E => (z, params₀)))
-        (D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E)))) z₀ :=
-      hjoint.hasFDerivAt.comp z₀ hk
-    exact h1.unique hL
-  have hDv : ∀ v : E, D (v, (0 : (ι → ℝ) × (ι → E))) = L v := by
-    intro v
-    have h := DFunLike.congr_fun hDL v
-    simpa [ContinuousLinearMap.inl_apply] using h
-  have hDsurj : Function.Surjective ⇑D := fun w =>
-    ⟨(L.symm w, 0), by rw [hDv]; exact L.apply_symm_apply w⟩
-  let φ : ImplicitFunctionData ℝ (E × ((ι → ℝ) × (ι → E))) E ((ι → ℝ) × (ι → E)) :=
-    { leftFun := fun w => G w.1 w.2
-      leftDeriv := D
-      rightFun := Prod.snd
-      rightDeriv := ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))
-      pt := (z₀, params₀)
-      hasStrictFDerivAt_leftFun := hjoint
-      hasStrictFDerivAt_rightFun := hasStrictFDerivAt_snd
-      range_leftDeriv := LinearMap.range_eq_top.mpr hDsurj
-      range_rightDeriv := LinearMap.range_eq_top.mpr Prod.snd_surjective
-      isCompl_ker := by
-        constructor
-        · rw [disjoint_iff, Submodule.eq_bot_iff]
-          rintro ⟨z, q⟩ hmem
-          rw [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.mem_ker] at hmem
-          obtain ⟨hzD, hzS⟩ := hmem
-          have hq : q = 0 := hzS
-          subst hq
-          have hLz : L z = 0 := by rw [← hDv]; exact hzD
-          have hz : z = 0 := by have := congrArg L.symm hLz; simpa using this
-          simp [hz]
-        · rw [codisjoint_iff, Submodule.eq_top_iff']
-          rintro ⟨z, q⟩
-          rw [Submodule.mem_sup]
-          refine ⟨(-(L.symm (D (0, q))), q), ?_, (z + L.symm (D (0, q)), 0), ?_, ?_⟩
-          · rw [LinearMap.mem_ker]
-            change D (-(L.symm (D ((0 : E), q))), q) = 0
-            have hsplit : D (-(L.symm (D ((0 : E), q))), q)
-                = D (-(L.symm (D ((0 : E), q))), (0 : (ι → ℝ) × (ι → E))) + D ((0 : E), q) := by
-              rw [← ContinuousLinearMap.map_add]; congr 1; simp
-            rw [hsplit, hDv]
-            simp [map_neg, ContinuousLinearEquiv.apply_symm_apply]
-          · rw [LinearMap.mem_ker]; rfl
-          · simp }
-  have hf0 : (φ.implicitFunction (φ.leftFun φ.pt) params₀).1 = z₀ := by
-    have hpt : φ.implicitFunction (φ.leftFun φ.pt) (φ.rightFun φ.pt) = φ.pt := by
-      rw [ImplicitFunctionData.implicitFunction_apply, ←
-        ImplicitFunctionData.toOpenPartialHomeomorph_apply]
-      exact φ.toOpenPartialHomeomorph.left_inv φ.pt_mem_toOpenPartialHomeomorph_source
-    have hr : φ.rightFun φ.pt = params₀ := rfl
-    rw [← hr, hpt]
-  refine ⟨fun params => (φ.implicitFunction (φ.leftFun φ.pt) params).1,
-    (ContinuousLinearMap.fst ℝ E ((ι → ℝ) × (ι → E))).comp
-      (fderiv ℝ (φ.implicitFunction (φ.leftFun φ.pt)) (φ.rightFun φ.pt)),
-    hf0, implicitFunction_firstComponent_hasStrictFDerivAt φ, ?_, ?_⟩
-  · have htend : Filter.Tendsto
-        (fun params : (ι → ℝ) × (ι → E) => (φ.leftFun φ.pt, params))
-        (nhds params₀) (nhds (φ.prodFun φ.pt)) :=
-      tendsto_const_nhds.prodMk_nhds Filter.tendsto_id
-    have hleft := htend.eventually φ.leftFun_implicitFunction
-    have hright := htend.eventually φ.rightFun_implicitFunction
-    filter_upwards [hleft, hright] with params hl hr
-    set x := φ.implicitFunction (φ.leftFun φ.pt) params with hx
-    have hr' : x.2 = params := hr
-    calc G x.1 params
-        = φ.leftFun (x.1, params) := rfl
-      _ = φ.leftFun x := by rw [← hr']
-      _ = φ.leftFun φ.pt := hl
-      _ = 0 := hz₀
-  · filter_upwards [φ.leftFun_eq_iff_implicitFunction] with zp hzp hGzp
-    have hle : φ.leftFun zp = φ.leftFun φ.pt := hGzp.trans hz₀.symm
-    exact congrArg Prod.fst (hzp.mp hle).symm
+  let S := ContinuousLinearEquiv.prodComm ℝ ((ι → ℝ) × (ι → E)) E
+  let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
+  have hF : HasStrictFDerivAt F (D.comp S.toContinuousLinearMap) (params₀, z₀) := by
+    simpa [F, S, Function.comp_def] using
+      (HasStrictFDerivAt.comp (x := (params₀, z₀)) hjoint S.hasStrictFDerivAt)
+  have hright : (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) = (L : E →L[ℝ] E) := by
+    have h1 : HasFDerivAt (fun z : E => F (params₀, z))
+        (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) z₀ :=
+      hF.hasFDerivAt.comp z₀
+        ((hasFDerivAt_const params₀ z₀).prodMk (hasFDerivAt_id z₀))
+    have h2 : HasFDerivAt (fun z : E => F (params₀, z)) (L : E →L[ℝ] E) z₀ := by
+      simpa [F] using hL
+    exact h1.unique h2
+  have hif : (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E).IsInvertible := by
+    rw [hright]
+    exact ⟨L, rfl⟩
+  let ψ := hF.implicitFunctionOfProdDomain hif
+  refine ⟨ψ, _, ?_, hF.hasStrictFDerivAt_implicitFunctionOfProdDomain hif, ?_, ?_⟩
+  · exact eq_of_tendsto_nhds (hF.tendsto_implicitFunctionOfProdDomain hif)
+  · filter_upwards [hF.eventually_apply_implicitFunctionOfProdDomain hif] with p hp
+    simpa [F, hz₀, ψ] using hp
+  · have hiff : ∀ᶠ zp in nhds (z₀, params₀),
+        G zp.1 zp.2 = 0 ↔ ψ zp.2 = zp.1 := by
+      have h := (continuous_swap.tendsto (z₀, params₀)).eventually
+        (hF.eventually_apply_eq_iff_implicitFunctionOfProdDomain hif)
+      simpa [F, hz₀, ψ] using h
+    filter_upwards [hiff] with zp hzp hG
+    exact (hzp.mp hG).symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem existsPinnedDeriv
@@ -185,77 +136,60 @@ theorem existsPinnedDeriv
           (E × ((ι → ℝ) × (ι → E)))) (z₀, params₀) := by
   classical
   obtain ⟨L, hL⟩ := hinv
-  have hjoint_strict : HasStrictFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2)
-      (fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) (z₀, params₀))
-      (z₀, params₀) := hjoint.hasStrictFDerivAt hn
-  set D := fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2)
-    (z₀, params₀)
-  have hjoint_hd : HasFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) D (z₀, params₀) :=
-    hjoint_strict.hasFDerivAt
-  have hk : HasFDerivAt (fun z : E => (z, params₀))
-      (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) z₀ :=
-    (hasFDerivAt_id z₀).prodMk (hasFDerivAt_const params₀ z₀)
-  have hDL : D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) =
-      (L : E →L[ℝ] E) := by
-    have h1 : HasFDerivAt
-        ((fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) ∘
-          (fun z : E => (z, params₀)))
-        (D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E)))) z₀ :=
-      hjoint_hd.comp z₀ hk
-    exact h1.unique hL
-  have hDv : ∀ v : E, D (v, (0 : (ι → ℝ) × (ι → E))) = L v := by
-    intro v
-    have h := DFunLike.congr_fun hDL v
-    simpa [ContinuousLinearMap.inl_apply] using h
-  have hDsplit : ∀ (v : E) (u : (ι → ℝ) × (ι → E)),
-      D (v, u) = L v + D ((0 : E), u) := by
-    intro v u
-    have hsum : ((v, u) : E × ((ι → ℝ) × (ι → E))) =
-        (v, (0 : (ι → ℝ) × (ι → E))) + ((0 : E), u) := by
-      ext <;> simp
-    rw [hsum, map_add, hDv]
-  let Deq : (E × ((ι → ℝ) × (ι → E))) ≃L[ℝ]
-      (E × ((ι → ℝ) × (ι → E))) :=
-    ContinuousLinearEquiv.equivOfInverse
-      (D.prod (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))))
-      (((L.symm : E →L[ℝ] E).comp
-          (ContinuousLinearMap.fst ℝ E ((ι → ℝ) × (ι → E)) -
-            (D.comp (ContinuousLinearMap.inr ℝ E ((ι → ℝ) × (ι → E)))).comp
-              (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))))).prod
-        (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))))
-      (by
-        rintro ⟨v, u⟩
-        have hk2 : D (v, u) - D ((0 : E), u) = L v := by
-          rw [hDsplit v u]
-          abel
-        simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
-          sub_apply, ContinuousLinearMap.coe_fst',
-          ContinuousLinearMap.coe_snd', ContinuousLinearMap.inr_apply,
-          ContinuousLinearEquiv.coe_coe, Prod.mk.injEq, and_true]
-        rw [hk2]
-        exact L.symm_apply_apply v)
-      (by
-        rintro ⟨a, b⟩
-        simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
-          sub_apply, ContinuousLinearMap.coe_fst',
-          ContinuousLinearMap.coe_snd', ContinuousLinearMap.inr_apply,
-          ContinuousLinearEquiv.coe_coe, Prod.mk.injEq, and_true]
-        rw [hDsplit (L.symm (a - D ((0 : E), b))) b, L.apply_symm_apply]
-        abel)
-  have hΦ_hd : HasFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
-      (Deq : (E × ((ι → ℝ) × (ι → E))) →L[ℝ]
-        (E × ((ι → ℝ) × (ι → E)))) (z₀, params₀) := by
-    change HasFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
-      (D.prod (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E)))) (z₀, params₀)
-    exact hjoint_hd.prodMk hasFDerivAt_snd
-  have hΦcd : ContDiffAt ℝ n
-      (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2)) (z₀, params₀) :=
-    hjoint.prodMk contDiffAt_snd
-  exact ⟨Deq, hΦcd.hasStrictFDerivAt' hΦ_hd hn⟩
+  let S := ContinuousLinearEquiv.prodComm ℝ ((ι → ℝ) × (ι → E)) E
+  let D : E × ((ι → ℝ) × (ι → E)) →L[ℝ] E :=
+    fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) (z₀, params₀)
+  have hD : HasStrictFDerivAt (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) D (z₀, params₀) :=
+    hjoint.hasStrictFDerivAt hn
+  let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
+  have hF : HasStrictFDerivAt F (D.comp S.toContinuousLinearMap) (params₀, z₀) := by
+    simpa [F, S, Function.comp_def] using
+      (HasStrictFDerivAt.comp (x := (params₀, z₀)) hD S.hasStrictFDerivAt)
+  have hright : (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) = (L : E →L[ℝ] E) := by
+    have h1 : HasFDerivAt (fun z : E => F (params₀, z))
+        (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) z₀ :=
+      hF.hasFDerivAt.comp z₀
+        ((hasFDerivAt_const params₀ z₀).prodMk (hasFDerivAt_id z₀))
+    have h2 : HasFDerivAt (fun z : E => F (params₀, z)) (L : E →L[ℝ] E) z₀ := by
+      simpa [F] using hL
+    exact h1.unique h2
+  let T := (ContinuousLinearEquiv.refl ℝ ((ι → ℝ) × (ι → E))).skewProd L
+      ((D.comp S.toContinuousLinearMap).comp
+        (ContinuousLinearMap.inl ℝ ((ι → ℝ) × (ι → E)) E))
+  have hT : T.toContinuousLinearMap =
+      (ContinuousLinearMap.fst ℝ ((ι → ℝ) × (ι → E)) E).prod
+        (D.comp S.toContinuousLinearMap) := by
+    apply ContinuousLinearMap.ext
+    intro q
+    rcases q with ⟨⟨p, z⟩, e⟩
+    change ((p, z), L e + (D.comp S.toContinuousLinearMap) ((p, z), 0)) =
+      ((p, z), (D.comp S.toContinuousLinearMap) ((p, z), e))
+    have hsplit : (D.comp S.toContinuousLinearMap) ((p, z), e) =
+        (D.comp S.toContinuousLinearMap) ((p, z), 0) +
+          (D.comp S.toContinuousLinearMap) ((0 : (ι → ℝ) × (ι → E)), e) := by
+      conv_lhs => rw [show ((p, z), e) = ((p, z), 0) + ((0 : (ι → ℝ) × (ι → E)), e) by ext <;> simp]
+      rw [map_add]
+    have hz : (D.comp S.toContinuousLinearMap)
+        ((0 : (ι → ℝ) × (ι → E)), e) = L e := by
+      have := DFunLike.congr_fun hright e
+      simpa using this
+    rw [hsplit, hz]
+    simp [add_comm]
+  have hΦ : HasStrictFDerivAt (fun r : ((ι → ℝ) × (ι → E)) × E => (r.1, F r))
+      T.toContinuousLinearMap (params₀, z₀) := by
+    rw [hT]
+    exact hasStrictFDerivAt_fst.prodMk hF
+  let Deq := S.symm.trans (T.trans S)
+  have hcomp : HasStrictFDerivAt (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
+      Deq.toContinuousLinearMap (z₀, params₀) := by
+    have h1 : HasStrictFDerivAt ((fun r : ((ι → ℝ) × (ι → E)) × E => (r.1, F r)) ∘ S.symm)
+        (T.toContinuousLinearMap.comp S.symm.toContinuousLinearMap) (z₀, params₀) :=
+      HasStrictFDerivAt.comp (x := (z₀, params₀)) hΦ S.symm.hasStrictFDerivAt
+    have h2 : HasStrictFDerivAt (S ∘ ((fun r : ((ι → ℝ) × (ι → E)) × E => (r.1, F r)) ∘ S.symm))
+        (S.toContinuousLinearMap.comp (T.toContinuousLinearMap.comp S.symm.toContinuousLinearMap)) (z₀, params₀) :=
+      HasStrictFDerivAt.comp (x := (z₀, params₀)) S.hasStrictFDerivAt h1
+    convert h2 using 1 <;> ext w <;> simp [Deq, S, F, Function.comp_def]
+  exact ⟨Deq, hcomp⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem existsPinnedLocal
@@ -290,48 +224,42 @@ theorem implicitSolution_contDiffAt
         (∀ᶠ zp in nhds (z₀, params₀),
           G zp.1 zp.2 = 0 → zp.1 = f zp.2) := by
   classical
-  have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  obtain ⟨Deq, hΦstrict⟩ := existsPinnedDeriv G z₀ params₀ hn0 hjoint hinv
-  have hΦ_hd := hΦstrict.hasFDerivAt
-  have hΦcd : ContDiffAt ℝ (n : ℕ∞) (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
-      (z₀, params₀) := hjoint.prodMk contDiffAt_snd
-  set invF := hΦstrict.localInverse
-    (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2)) Deq (z₀, params₀) with hinvF
-  have hinvF_cd : ContDiffAt ℝ (n : ℕ∞) invF
-      ((G z₀ params₀, params₀) : E × ((ι → ℝ) × (ι → E))) :=
-    hΦcd.to_localInverse hΦ_hd hn0
-  rw [hz₀] at hinvF_cd
-  refine ⟨fun params => (invF ((0 : E), params)).1, ?_, ?_, ?_, ?_⟩
-  · change (invF ((0 : E), params₀)).1 = z₀
-    have him : invF ((G z₀ params₀, params₀) : E × ((ι → ℝ) × (ι → E))) = (z₀, params₀) :=
-      hΦstrict.localInverse_apply_image
-    rw [hz₀] at him
-    rw [him]
-  · have hg1 : ContDiffAt ℝ (n : ℕ∞)
-        (fun params : (ι → ℝ) × (ι → E) => ((0 : E), params)) params₀ :=
-      contDiffAt_const.prodMk contDiffAt_id
-    exact (hinvF_cd.comp params₀ hg1).fst
-  · have htend : Filter.Tendsto (fun params : (ι → ℝ) × (ι → E) => ((0 : E), params))
-        (nhds params₀) (nhds ((0 : E), params₀)) :=
-      tendsto_const_nhds.prodMk_nhds Filter.tendsto_id
-    have hri : ∀ᶠ y in nhds ((G z₀ params₀, params₀) : E × ((ι → ℝ) × (ι → E))),
-        (G (invF y).1 (invF y).2, (invF y).2) = y := hΦstrict.eventually_right_inverse
-    rw [hz₀] at hri
-    have hpb := htend.eventually hri
-    filter_upwards [hpb] with params hq
-    have hq2 : (invF ((0 : E), params)).2 = params := congrArg Prod.snd hq
-    have hq1 : G (invF ((0 : E), params)).1 (invF ((0 : E), params)).2 = 0 :=
-      congrArg Prod.fst hq
-    change G (invF ((0 : E), params)).1 params = 0
-    rw [hq2] at hq1; exact hq1
-  · have hli : ∀ᶠ x in nhds ((z₀, params₀) : E × ((ι → ℝ) × (ι → E))),
-        invF (G x.1 x.2, x.2) = x := hΦstrict.eventually_left_inverse
-    filter_upwards [hli] with zp hzp
-    intro hG
-    have hΦzp : ((G zp.1 zp.2, zp.2) : E × ((ι → ℝ) × (ι → E))) = ((0 : E), zp.2) := by rw [hG]
-    rw [hΦzp] at hzp
-    change zp.1 = (invF ((0 : E), zp.2)).1
-    rw [hzp]
+  have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by
+    exact_mod_cast (show n ≠ 0 by omega)
+  obtain ⟨L, hL⟩ := hinv
+  let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
+  have hF : ContDiffAt ℝ (n : ℕ∞) F (params₀, z₀) := by
+    have hswap : ContDiffAt ℝ (n : ℕ∞)
+        (Prod.swap : ((ι → ℝ) × (ι → E)) × E → E × ((ι → ℝ) × (ι → E))) (params₀, z₀) := by
+      change ContDiffAt ℝ (n : ℕ∞) (fun r : ((ι → ℝ) × (ι → E)) × E => (r.2, r.1)) (params₀, z₀)
+      exact ((ContinuousLinearEquiv.prodComm ℝ ((ι → ℝ) × (ι → E)) E).toContinuousLinearMap.contDiff).contDiffAt
+    simpa [F, Function.comp_def, Prod.swap] using hjoint.comp (params₀, z₀) hswap
+  have hright : (fderiv ℝ F (params₀, z₀) ∘L
+      ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) = (L : E →L[ℝ] E) := by
+    have h1 : HasFDerivAt (fun z : E => F (params₀, z))
+        (fderiv ℝ F (params₀, z₀) ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) z₀ :=
+      (hF.differentiableAt hn0).hasFDerivAt.comp z₀
+        ((hasFDerivAt_const params₀ z₀).prodMk (hasFDerivAt_id z₀))
+    have h2 : HasFDerivAt (fun z : E => F (params₀, z)) (L : E →L[ℝ] E) z₀ := by
+      simpa [F] using hL
+    exact h1.unique h2
+  have hif : ((fderiv ℝ F (params₀, z₀)) ∘L
+      ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E).IsInvertible := by
+    rw [hright]
+    exact ⟨L, rfl⟩
+  let ψ := hF.implicitFunction hn0 hif
+  refine ⟨ψ, ?_, ?_, ?_, ?_⟩
+  · exact hF.implicitFunction_apply_self hn0 hif
+  · exact hF.contDiffAt_implicitFunction hn0 hif
+  · filter_upwards [hF.eventually_apply_implicitFunction hn0 hif] with p hp
+    simpa [F, hz₀, ψ] using hp
+  · have hiff : ∀ᶠ zp in nhds (z₀, params₀),
+        G zp.1 zp.2 = 0 ↔ ψ zp.2 = zp.1 := by
+      have h := (continuous_swap.tendsto (z₀, params₀)).eventually
+        (hF.eventually_apply_eq_iff_implicitFunction hn0 hif)
+      simpa [F, hz₀, ψ] using h
+    filter_upwards [hiff] with zp hzp hG
+    exact (hzp.mp hG).symm
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
     [T3Space M] in

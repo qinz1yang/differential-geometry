@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set TopologicalSpace
+open _root_.Bundle Set TopologicalSpace
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 

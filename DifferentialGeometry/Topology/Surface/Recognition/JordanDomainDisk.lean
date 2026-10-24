@@ -59,7 +59,7 @@ private theorem compact_eq_closure_inside {D C : Set Schoenflies.Plane}
   rw [closure_eq_self_union_frontier, hC.frontier_inside,
     ← hi, ← hfr, ← closure_eq_interior_union_frontier, hD.isClosed.closure_eq]
 
-theorem exists_disk_of_jordan_frontier_plane {D : Set Schoenflies.Plane}
+private theorem exists_disk_of_jordan_frontier_plane_core {D : Set Schoenflies.Plane}
     (hD : IsCompact D) (hint : (interior D).Nonempty)
     {c : Circle → Schoenflies.Plane} (hc : Continuous c) (hinj : Injective c)
     (hfr : frontier D = range c) :
@@ -127,7 +127,7 @@ theorem exists_disk_of_jordan_frontier_openEmbedding
       (hf.isOpenMap _ isOpen_interior) (mem_image_of_mem f hx)
   have hcurve : frontier (f '' D) = range (f ∘ c) := by
     rw [hfront, hfr, range_comp]
-  obtain ⟨e, he, her, heb⟩ := exists_disk_of_jordan_frontier_plane hk hint'
+  obtain ⟨e, he, her, heb⟩ := exists_disk_of_jordan_frontier_plane_core hk hint'
     (hf.continuous.comp hc) (hf.injective.comp hinj) hcurve
   have hpreim : ∀ z, ∃ y ∈ D, f y = e z := by
     intro z
@@ -156,6 +156,15 @@ theorem exists_disk_of_jordan_frontier_openEmbedding
     · rintro ⟨t, rfl⟩
       obtain ⟨z, hz, hez⟩ := (heb.symm ▸ mem_range_self t)
       exact ⟨z, hz, hf.injective ((haf z).trans hez)⟩
+
+theorem exists_disk_of_jordan_frontier_plane {D : Set Schoenflies.Plane}
+    (hD : IsCompact D) (hint : (interior D).Nonempty)
+    {c : Circle → Schoenflies.Plane} (hc : Continuous c) (hinj : Injective c)
+    (hfr : frontier D = range c) :
+    ∃ e : Disk 2 → Schoenflies.Plane, Topology.IsClosedEmbedding e ∧
+      range e = D ∧ e '' diskSphere 2 = range c := by
+  exact exists_disk_of_jordan_frontier_openEmbedding id Topology.IsOpenEmbedding.id
+    hD hint hc hinj hfr
 
 theorem exists_disk_of_jordan_frontier_openChart
     {Y : Type*} [TopologicalSpace Y] [T2Space Y]

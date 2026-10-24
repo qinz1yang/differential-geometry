@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricCompa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+import DifferentialGeometry.Analysis.Calculus.SqrtPerturbation
 
 set_option autoImplicit false
 
@@ -20,23 +21,9 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem seed_eps_real {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
-    Real.sqrt ((1 - min (1 / 2) (η' / (2 * (d + 1))))⁻¹) * d < d + η' := by
-  set ε := min (1 / 2) (η' / (2 * (d + 1))) with hεdef
-  have hε0 : 0 < ε := lt_min (by norm_num) (by positivity)
-  have hε1 : ε ≤ 1 / 2 := min_le_left _ _
-  have hε2 : ε ≤ η' / (2 * (d + 1)) := min_le_right _ _
-  have hL : Real.sqrt ((1 - ε)⁻¹) ≤ 1 + ε := by
-    rw [Real.sqrt_le_left (by linarith), inv_le_iff_one_le_mul₀ (by linarith)]
-    have h1 : 0 ≤ 1 - ε - ε ^ 2 := by nlinarith
-    nlinarith [mul_nonneg hε0.le h1]
-  have hεd : ε * d < η' := by
-    have h1 : ε * d ≤ η' / (2 * (d + 1)) * d := mul_le_mul_of_nonneg_right hε2 hd0
-    have h2 : η' / (2 * (d + 1)) * d < η' := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-      nlinarith
-    linarith
-  calc Real.sqrt ((1 - ε)⁻¹) * d ≤ (1 + ε) * d := mul_le_mul_of_nonneg_right hL hd0
-    _ < d + η' := by nlinarith
+    Real.sqrt ((1 - min (1 / 2) (η' / (2 * (d + 1))))⁻¹) * d < d + η' :=
+  DifferentialGeometry.Analysis.sqrt_inv_sub_mul_lt_add_of_le hd0 hη'
+    (lt_min (by norm_num) (by positivity)) (min_le_left _ _) (min_le_right _ _)
 
 theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {o' y : Q.Carrier} (hco : E.RegularCrossing o o') (hcp : E.RegularCrossing p' y) {r d : ℝ}

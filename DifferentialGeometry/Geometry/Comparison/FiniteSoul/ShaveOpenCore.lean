@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+import DifferentialGeometry.Topology.MetricSpace.InfDist
 
 set_option autoImplicit false
 
@@ -239,56 +240,14 @@ theorem ball_infDist_frontier_subset_interior [NeZero (Module.finrank ℝ E)]
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {C : Set M} {y : M} (hy : y ∈ C) : ball y (infDist y (frontier C)) ⊆ interior C := by
-  have hr1 : 1 ≤ r := one_le_two.trans hr
+  refine Metric.ball_infDist_frontier_subset_interior_of_geodesic hy ?_
   intro z hz
-  rw [mem_ball, dist_comm] at hz
-  have hl : 0 < infDist y (frontier C) := lt_of_le_of_lt dist_nonneg hz
   obtain ⟨u, -, hseg, hend⟩ := g.exists_unit_segment_expMap hr hnorm y z
-  set d := dist y z with hd
-  set c : ℝ → M := fun s => g.expMap (⟨y, s • u⟩ : TangentBundle I M) with hcdef
-  have hc0 : c 0 = y := by simp only [hcdef, zero_smul]; exact g.expMap_zero hr1 y
-  have hcd : ∀ s ∈ Icc 0 d, dist y (c s) = s := by
-    intro s hs
-    have h := hseg 0 ⟨le_rfl, dist_nonneg⟩ s hs
-    change dist (c 0) (c s) = |0 - s| at h
-    rw [hc0, zero_sub, abs_neg, abs_of_nonneg hs.1] at h
-    exact h
-  have hcont : ContinuousOn c (Icc 0 d) := by
-    refine Metric.continuousOn_iff.2 fun s hs ε hε => ⟨ε, hε, fun t ht hts => ?_⟩
-    have h := hseg t ht s hs
-    simp only [hcdef]
-    rw [h, ← Real.dist_eq]
-    exact hts
-  have hnf : ∀ s ∈ Icc 0 d, c s ∉ frontier C := by
-    intro s hs hf
-    have h1 := infDist_le_dist_of_mem (x := y) hf
-    rw [hcd s hs] at h1
-    linarith [hs.2]
-  have hyint : y ∈ interior C := by
-    have hyf : y ∉ frontier C := fun hf => by
-      rw [infDist_zero_of_mem hf] at hl; exact lt_irrefl 0 hl
-    by_contra hyi
-    exact hyf ⟨subset_closure hy, hyi⟩
-  have hpre : IsPreconnected (c '' Icc 0 d) := isPreconnected_Icc.image c hcont
-  have hcover : c '' Icc 0 d ⊆ interior C ∪ (closure C)ᶜ := by
-    rintro _ ⟨s, hs, rfl⟩
-    by_cases hi : c s ∈ interior C
-    · exact Or.inl hi
-    · right
-      intro hcl
-      exact hnf s hs ⟨hcl, hi⟩
-  have hdisj : c '' Icc 0 d ∩ (interior C ∩ (closure C)ᶜ) = ∅ := by
-    ext w
-    simp only [mem_inter_iff, mem_compl_iff, mem_empty_iff_false, iff_false, not_and, not_not]
-    intro _ hw
-    exact interior_subset_closure hw
-  rcases (isPreconnected_iff_subset_of_disjoint.1 hpre) _ _ isOpen_interior
-      isClosed_closure.isOpen_compl hcover hdisj with hsub | hsub
-  · have hzimg : z ∈ c '' Icc 0 d := ⟨d, ⟨dist_nonneg, le_rfl⟩, hend⟩
-    exact hsub hzimg
-  · exfalso
-    have hyimg : y ∈ c '' Icc 0 d := ⟨0, ⟨le_rfl, dist_nonneg⟩, hc0⟩
-    exact hsub hyimg (subset_closure hy)
+  have hr1 : 1 ≤ r := one_le_two.trans hr
+  refine ⟨fun s => g.expMap (⟨y, s • u⟩ : TangentBundle I M), ?_, hend, hseg⟩
+  change g.expMap (⟨y, (0 : ℝ) • u⟩ : TangentBundle I M) = y
+  rw [zero_smul]
+  exact g.expMap_zero hr1 y
 
 end DifferentialGeometry.Geometry.FiniteSoul
 

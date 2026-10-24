@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
+import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup Filter Topology
 
@@ -114,26 +115,22 @@ theorem tendsto_dist_rayTo_sub (x o : HUpper n) (ξ : BoundaryH n) :
 
 theorem busemann_lipschitz (ξ : BoundaryH n) (x y : HUpper n) :
     |busemann ξ x - busemann ξ y| ≤ dist x y := by
-  have hb : Real.log (- lorB (basepointH : HUpper n).val ξ.val) = 0 := by
-    rw [lorB_basepointH_boundary, neg_neg, Real.log_one]
-  have hx : Tendsto (fun t => dist x (rayTo basepointH ξ t) - t) atTop (𝓝 (busemann ξ x)) := by
-    have h := tendsto_dist_rayTo_sub x basepointH ξ
-    rw [hb, sub_zero] at h
-    exact h
-  have hy : Tendsto (fun t => dist y (rayTo basepointH ξ t) - t) atTop (𝓝 (busemann ξ y)) := by
-    have h := tendsto_dist_rayTo_sub y basepointH ξ
-    rw [hb, sub_zero] at h
-    exact h
-  have hdiff : Tendsto (fun t => dist x (rayTo basepointH ξ t) - dist y (rayTo basepointH ξ t))
-      atTop (𝓝 (busemann ξ x - busemann ξ y)) := by
-    refine (hx.sub hy).congr fun t => ?_
-    ring
-  have habs : Tendsto
-      (fun t => |dist x (rayTo basepointH ξ t) - dist y (rayTo basepointH ξ t)|)
-      atTop (𝓝 |busemann ξ x - busemann ξ y|) := hdiff.abs
-  have hbound : ∀ t, |dist x (rayTo basepointH ξ t) - dist y (rayTo basepointH ξ t)|
-      ≤ dist x y := fun t => abs_dist_sub_le x y _
-  exact le_of_tendsto habs (Filter.Eventually.of_forall hbound)
+  have hiso : Isometry (rayTo (basepointH : HUpper n) ξ) := by
+    apply Isometry.of_dist_eq
+    intro t s
+    rw [dist_rayTo, Real.dist_eq]
+  have hfun : busemann ξ = DifferentialGeometry.Geometry.Metric.busemannFunction
+      (rayTo (basepointH : HUpper n) ξ) := by
+    funext z
+    exact tendsto_nhds_unique
+      (by
+        have h := tendsto_dist_rayTo_sub z basepointH ξ
+        rw [lorB_basepointH_boundary, neg_neg, Real.log_one, sub_zero] at h
+        exact h)
+      (DifferentialGeometry.Geometry.Metric.busemannFunction_tendsto hiso z)
+  rw [hfun]
+  simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using
+    (DifferentialGeometry.Geometry.Metric.busemannFunction_lipschitz hiso).dist_le_mul x y
 
 def horoball (ξ : BoundaryH n) (c : ℝ) : Set (HUpper n) :=
   { x | busemann ξ x ≤ c }

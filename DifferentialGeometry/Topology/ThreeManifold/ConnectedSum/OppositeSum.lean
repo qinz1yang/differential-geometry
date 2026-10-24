@@ -1,5 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.BallChartAffine
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 
 set_option autoImplicit false
 noncomputable section
@@ -103,22 +105,22 @@ theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpa
     (o : Orientation ℝ (TangentSpace (𝓡 3) y) (Fin 3)) :
     Orientation.map (Fin 3)
       (LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) (-1) (by norm_num)) o = -o := by
-  rw [Orientation.map_eq_neg_iff_det_neg o _
-    (by
-      change Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
-      rw [finrank_euclideanSpace])]
-  have hlm : ((LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) (-1)
-      (by norm_num) : TangentSpace (𝓡 3) y ≃ₗ[ℝ] TangentSpace (𝓡 3) y) : _ →ₗ[ℝ] _)
-      = (-1 : ℝ) • (LinearMap.id : TangentSpace (𝓡 3) y →ₗ[ℝ] TangentSpace (𝓡 3) y) := by
+  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ (TangentSpace (𝓡 3) y) := by
+    change Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
+    rw [finrank_euclideanSpace]
+  have hodd : Odd (Module.finrank ℝ (TangentSpace (𝓡 3) y)) := by
+    rw [show Module.finrank ℝ (TangentSpace (𝓡 3) y) = 3 by
+      change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
+      rw [finrank_euclideanSpace]
+      simp]
+    norm_num
+  have hneg : LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) (-1) (by norm_num) =
+      (LinearEquiv.neg ℝ : TangentSpace (𝓡 3) y ≃ₗ[ℝ] TangentSpace (𝓡 3) y) := by
     ext v
     simp [LinearEquiv.smulOfNeZero_apply]
-  rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]
-  have hfr : Module.finrank ℝ (TangentSpace (𝓡 3) y) = 3 := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-    rw [finrank_euclideanSpace]
-    norm_num
-  rw [hfr]
-  norm_num
+  rw [hneg]
+  exact Orientation.map_negLinearEquiv_of_odd (R := ℝ)
+    (E := TangentSpace (𝓡 3) y) o hcard hodd
 
 end SeamOrientation
 
@@ -383,19 +385,8 @@ private theorem reflect_localDiffeomorphAt_cancel
     {g : A → B} {F : B → C} {x : A}
     (hg : IsLocalDiffeomorphAt I (𝓡 3) ∞ g x)
     (hcomp : IsLocalDiffeomorphAt I (𝓡 3) ∞ (F ∘ g) x) :
-    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ F (g x) := by
-  have hpt : hg.localInverse (g x) = x :=
-    hg.localInverse_left_inv hg.localInverse_mem_target
-  have hcomp' : IsLocalDiffeomorphAt I (𝓡 3) ∞ (F ∘ g)
-      (hg.localInverse (g x)) := by
-    rw [hpt]
-    exact hcomp
-  have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-      ((F ∘ g) ∘ hg.localInverse) (g x) :=
-    hg.localInverse_isLocalDiffeomorphAt.comp (K := 𝓡 3) (P := C) hcomp'
-  refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-  filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-  simpa only [Function.comp_apply, id_eq] using (congrArg F hy).symm
+    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ F (g x) :=
+  DifferentialGeometry.isLocalDiffeomorphAt_of_comp hcomp hg
 
 theorem isLocalDiffeomorph_reflectHomeomorph :
     letI := ConnectedSumQuotient.csChartedSpace (orientedBallChart X).toBallChart

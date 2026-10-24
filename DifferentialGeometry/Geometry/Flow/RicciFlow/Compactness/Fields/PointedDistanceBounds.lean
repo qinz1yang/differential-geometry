@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
 import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
 
 set_option autoImplicit false
 
@@ -96,21 +97,29 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
       exact hy
     rw [← hmetric t y (hKU hyK)]
     exact (hN₁ k hk₁ t ht).2 y hyK v |>.2
-  have himage := DifferentialGeometry.PartialDiffeomorph.image_eball_subset_closedEBall_of_quad_le
+  have hlocal := DifferentialGeometry.PartialDiffeomorph.edist_map_le_mul_of_quad_le_on_closedEBall
     (Φ.partialDiffeomorph (co.φ k)) (by exact_mod_cast le_top)
-    (g := R) (h := g) (O := P.basepoint) (r := r) (r₂ := r)
-    (fun y v ↦ by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl)
-    (fun y v ↦ by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl)
-    le_rfl hLpos.le hsrcBall hquad
-  have hxBall : x ∈ Metric.eball P.basepoint (ENNReal.ofReal r) := by
-    rw [Metric.mem_eball', IsRiemannianManifold.out (I := I)]
-    exact hx
-  have hmem := himage (mem_image_of_mem (Φ.partialDiffeomorph (co.φ k)) hxBall)
-  change edist (Φ.map (co.φ k) x) (Φ.map (co.φ k) P.basepoint) ≤ _ at hmem
-  have hbase : Φ.map (co.φ k) P.basepoint = (X.term (subseq (co.φ k))).basepoint :=
-    Φ.basepoint_map (co.φ k)
-  rw [hbase, edist_comm, IsRiemannianManifold.out (I := I)] at hmem
-  exact hmem.trans (ENNReal.ofReal_le_ofReal (le_max_right _ _))
+    (g := R) (h := g) (x := P.basepoint) (y := x) (rho := r) (C := 2 * L)
+    (fun z v ↦ by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl)
+    (fun z v ↦ by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl)
+    hLpos.le hsrcBall hquad (by
+      rw [IsRiemannianManifold.out (I := I)]
+      exact hx)
+  rw [IsRiemannianManifold.out (I := I), IsRiemannianManifold.out (I := I),
+    Φ.basepoint_map (co.φ k)] at hlocal
+  refine hlocal.trans ?_
+  have hxle : riemannianEDist I P.basepoint x ≤ ENNReal.ofReal r := by
+    change riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r
+    exact hx.le
+  calc
+    ENNReal.ofReal (Real.sqrt (2 * L)) * riemannianEDist I P.basepoint x
+        ≤ ENNReal.ofReal (Real.sqrt (2 * L)) * ENNReal.ofReal r :=
+      mul_le_mul_of_nonneg_left hxle (by positivity)
+    _ = ENNReal.ofReal (Real.sqrt (2 * L) * r) :=
+      (ENNReal.ofReal_mul (Real.sqrt_nonneg (2 * L))).symm
+    _ ≤ ENNReal.ofReal (max 1 (Real.sqrt (2 * L) * r)) :=
+      ENNReal.ofReal_le_ofReal (le_max_right _ _)
+
 
 theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metricFamilySmoothOn
     (Φ : PointedCGHMaps (I := I) X P subseq)

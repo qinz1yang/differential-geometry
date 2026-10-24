@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
 open scoped Manifold ContDiff RealInnerProductSpace

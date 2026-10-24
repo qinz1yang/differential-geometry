@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivativeTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+import DifferentialGeometry.Topology.Order.FiniteMonotone
 
 set_option autoImplicit false
 noncomputable section
@@ -35,17 +36,30 @@ private theorem exists_old_event_of_mem_Ioo_not_mem_range
     (hne : t ∉ Set.range H.time) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.succ ≤ last ∧
       t ∈ Ioo (H.time j.castSucc) (H.time j.succ) := by
-  let tH : Icc (0 : ℝ) H.horizon :=
-    ⟨t, (H.time_nonneg first).trans ht.1.le, ht.2.le.trans (H.time_le_horizon_at last)⟩
-  let k := H.activeStage tH
-  have hk : k < last := by
-    apply H.time_strictMono.lt_iff_lt.mp
-    exact (H.activeStage_time_le tH).trans_lt ht.2
-  have hkfirst : first ≤ k := H.le_activeStage tH first ht.1.le
-  let j : Fin H.eventCount := ⟨k.val, by have := last.isLt; change k.val < H.eventCount; omega⟩
-  refine ⟨j, hkfirst, hk, ?_, ?_⟩
-  · exact lt_of_le_of_ne (H.activeStage_time_le tH) (fun he => hne ⟨j.castSucc, he⟩)
-  · exact H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)
+  have hfirst_lt_last : first < last :=
+    H.time_strictMono.lt_iff_lt.mp (ht.1.trans ht.2)
+  have hlast : last ≠ 0 := by
+    intro h
+    have hval := Fin.lt_def.mp hfirst_lt_last
+    rw [h] at hval
+    exact Nat.not_lt_zero first.val hval
+  let i : Fin H.eventCount := last.pred hlast
+  have hi : i.succ = last := Fin.succ_pred last hlast
+  have hfirst_le_i : first ≤ i.castSucc := by
+    rcases Fin.succ_le_or_le_castSucc first i with h | h
+    · have htle : H.time i.succ ≤ H.time first := H.time_strictMono.monotone h
+      rw [hi] at htle
+      linarith [ht.1, ht.2, htle]
+    · exact h
+  have ht' : t ∈ Ioo (H.time first) (H.time i.succ) := by
+    simpa only [hi] using ht
+  obtain ⟨j, hfj, hji, hjx⟩ :=
+    DifferentialGeometry.Topology.exists_fin_succ_between_of_strictMono
+      H.time_strictMono hfirst_le_i ht' hne
+  refine ⟨j, hfj, ?_, hjx⟩
+  have hsucc_le : j.succ ≤ i.succ :=
+    Fin.le_def.mpr (Nat.succ_le_succ (Fin.le_def.mp hji))
+  exact hsucc_le.trans_eq hi
 
 private theorem metricScalarAt_backwardSurvivorIncomingFootprint_old_slab
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

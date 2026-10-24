@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
+import DifferentialGeometry.Geometry.Measure.BallComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -11,117 +12,12 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private theorem exists_window_partialDiffeomorph_of_embedding
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    {D : ℝ} (f : standardCapWindow D → N)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (hinj : Injective f)
-    (p : standardCapWindow D) :
-    ∃ Φ : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace
-        N ∞,
-      Φ.source = (standardCapWindow D : Set ThreeSpace) ∧
-      Φ.target = range f ∧
-      ∀ x : standardCapWindow D, Φ x.val = f x := by
-  let U := standardCapWindow D
-  have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
-    hf
-  let V := hlocal.image
-  let e : Diffeomorph ThreeModel ThreeModel U V ∞ :=
-    DifferentialGeometry.Topology.diffeomorphRangeOfInjective hlocal
-      hinj
-  let x₀ : U := p
-  let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel U ⟨x₀⟩
-  let iV := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel V ⟨e x₀⟩
-  let Φ := (iU.symm.trans e.toPartialDiffeomorph).trans iV
-  refine ⟨Φ, ?_, ?_, ?_⟩
-  · ext x
-    change ((x ∈ iU.target ∧ iU.symm x ∈ (univ : Set U)) ∧
-      e (iU.symm x) ∈ (univ : Set V)) ↔ x ∈ U
-    simp only [mem_univ, and_true, iU,
-      DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
-    rfl
-  · ext y
-    change (y ∈ iV.target ∧ (iV.symm y ∈ (univ : Set V) ∧
-      e.symm (iV.symm y) ∈ (univ : Set U))) ↔ y ∈ range f
-    simp only [mem_univ, and_self, and_true, iV,
-      DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
-    rfl
-  · intro x
-    change (e (iU.symm x.val) : N) = f x
-    rw [show iU.symm x.val = x from
-      DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply
-        ThreeModel U ⟨x₀⟩ x.property]
-    rfl
-
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N]
   {D : ℝ} (h : SmoothRiemannianMetric ThreeModel N)
   (Φ : standardCapWindow D → N)
   (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ) (hiΦ : Injective Φ)
 
-omit [T2Space N] in
-include hΦ hiΦ in
-private theorem image_coordinate_ball_subset_of_metric_upper
-    (hupper : ∀ x : standardCapWindow D, ‖x.val‖ < D → ∀ v : TangentSpace ThreeModel x,
-      h.inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
-        (mfderiv ThreeModel ThreeModel Φ x v) ≤ 4 * metric.inner x.val v v)
-    (p : standardCapWindow D) {r : ℝ} (hr : 0 < r) (hmargin : ‖p.val‖ + r < D) :
-    Φ '' {x : standardCapWindow D | dist x.val p.val ≤ r / 4} ⊆
-      riemannianBallOf h (Φ p) r := by
-  let ge := DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace
-  have hed (x y : ThreeSpace) : riemannianEDistOf ge x y = edist x y :=
-    DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
-  obtain ⟨F, hsource, _, hmap⟩ := exists_window_partialDiffeomorph_of_embedding Φ hΦ hiΦ p
-  have hnorm {z : ThreeSpace} (hz : z ∈ riemannianClosedBallOf ge p.val r) : ‖z‖ < D := by
-    have hdist : dist z p.val ≤ r := by
-      change riemannianEDistOf ge p.val z ≤ ENNReal.ofReal r at hz
-      rw [hed, edist_dist, ENNReal.ofReal_le_ofReal_iff hr.le] at hz
-      rwa [dist_comm]
-    have hn := norm_le_norm_sub_add z p.val
-    rw [← dist_eq_norm] at hn
-    linarith
-  have hsub : riemannianClosedBallOf ge p.val r ⊆ standardCapWindow D := by
-    intro z hz
-    change ‖z‖ < D + 1
-    exact (hnorm hz).trans (by linarith)
-  have hu : ∀ z ∈ riemannianClosedBallOf ge p.val r, ∀ v : TangentSpace ThreeModel z,
-      h.inner (F z) (mfderiv ThreeModel ThreeModel (F : ThreeSpace → N) z v)
-        (mfderiv ThreeModel ThreeModel (F : ThreeSpace → N) z v) ≤
-      (2 : ℝ)^2 * ge.inner z v v := by
-    intro z hz v
-    let q : standardCapWindow D := ⟨z, hsub hz⟩
-    have hd : mfderiv ThreeModel ThreeModel Φ q =
-        mfderiv ThreeModel ThreeModel (F : ThreeSpace → N) z := by
-      have heq : (fun x : standardCapWindow D => F x) = Φ := funext hmap
-      rw [← heq]
-      exact mfderiv_restrict_open (F : ThreeSpace → N) (standardCapWindow D) q
-    have hb := hupper q (hnorm hz) v
-    rw [hd, ← hmap q] at hb
-    apply hb.trans
-    change 4 * metric.inner z v v ≤
-      2 ^ 2 * @inner ℝ ThreeSpace _ (show ThreeSpace from v) (show ThreeSpace from v)
-    rw [real_inner_self_eq_norm_sq]
-    nlinarith [metric_inner_le z v]
-  rintro _ ⟨x, hx, rfl⟩
-  have hy : riemannianEDistOf ge p.val x.val < ENNReal.ofReal r := by
-    rw [hed, edist_dist]
-    apply (ENNReal.ofReal_lt_ofReal_iff hr).mpr
-    rw [dist_comm]
-    exact hx.trans_lt (by linarith)
-  have hd := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
-    ge h F p.val x.val hr (by norm_num : (0 : ℝ) < 2)
-    (by rw [hsource]; exact hsub) hu hy
-  rw [hmap p, hmap x] at hd
-  apply hd.trans_lt
-  calc
-    ENNReal.ofReal 2 * riemannianEDistOf ge p.val x.val ≤
-        ENNReal.ofReal 2 * ENNReal.ofReal (r / 4) := by
-      rw [hed, edist_dist, dist_comm]
-      exact mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal hx)
-    _ = ENNReal.ofReal (r / 2) := by
-      rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
-      congr 1
-      ring
-    _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)
 private local instance : MeasurableSpace ThreeSpace := borel ThreeSpace
 private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : MeasurableSpace V := borel V
@@ -131,38 +27,6 @@ private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpa
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
 variable [SigmaCompactSpace N]
-
-include hΦ hiΦ in
-private theorem volume_image_ge_of_metric_lower
-    (hlower : ∀ x : standardCapWindow D, ‖x.val‖ < D → ∀ v : TangentSpace ThreeModel x,
-      (1 / 4 : ℝ) * metric.inner x.val v v ≤
-        h.inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
-          (mfderiv ThreeModel ThreeModel Φ x v))
-    {S : Set (standardCapWindow D)} (hS : MeasurableSet S)
-    (hSD : S ⊆ {x : standardCapWindow D | ‖x.val‖ < D}) :
-    ENNReal.ofReal (1 / 8 : ℝ) *
-      riemannianVolumeMeasure ThreeModel (standardCapWindow D)
-        (metric.restrictOpen (standardCapWindow D)) S ≤
-      riemannianVolumeMeasure ThreeModel N h (Φ '' S) := by
-  let hp := pullbackMetricOfInjectiveLocalDiffeomorph h Φ hΦ hiΦ
-  let g₀ := metric.restrictOpen (standardCapWindow D)
-  have hcomp (x : standardCapWindow D) (hx : x ∈ S) (v : TangentSpace ThreeModel x) :
-      (scaleMetric (1 / 4 : ℝ) (by norm_num) g₀).inner x v v ≤
-        1 * hp.inner x v v := by
-    rw [scaleMetric_inner, one_mul, pullbackMetricOfInjectiveLocalDiffeomorph_inner]
-    exact hlower x (hSD hx) v
-  have hv := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-    hp (scaleMetric (1 / 4 : ℝ) (by norm_num) g₀) zero_lt_one hS hcomp
-  rw [volume_scale_apply] at hv
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  rw [hdim] at hv
-  norm_num at hv
-  have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    hp h Φ hΦ hiΦ (fun x v z => pullbackMetricOfInjectiveLocalDiffeomorph_inner h Φ hΦ hiΦ x v z) hS
-  rw [← heq]
-  rw [← ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1 / 2)] at hv
-  norm_num at hv
-  exact hv
 
 include hΦ hiΦ in
 theorem window_ball_volume_ge_of_metric_bounds
@@ -176,32 +40,118 @@ theorem window_ball_volume_ge_of_metric_bounds
     ENNReal.ofReal (1 / 8 : ℝ) *
       riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p.val (r / 4)) ≤
     riemannianVolumeMeasure ThreeModel N h (riemannianBallOf h (Φ p) r) := by
-  let S : Set (standardCapWindow D) := {x | dist x.val p.val ≤ r / 4}
-  have hS : MeasurableSet S := (isClosed_le (continuous_subtype_val.dist continuous_const)
-    continuous_const).measurableSet
-  have hSD : S ⊆ {x : standardCapWindow D | ‖x.val‖ < D} := by
+  let U := standardCapWindow D
+  let g : SmoothRiemannianMetric ThreeModel U := metric.restrictOpen U
+  let S : Set U := {x | dist x.val p.val ≤ r / 4}
+  let : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
+  let : MeasurableSpace U := borel U
+  let : BorelSpace U := ⟨rfl⟩
+  have hS : MeasurableSet S :=
+    (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const).measurableSet
+  have hcomp : ∀ x ∈ S, ∀ v : TangentSpace ThreeModel x,
+      g.inner x v v ≤ 4 * h.inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
+        (mfderiv ThreeModel ThreeModel Φ x v) := by
+    intro x hx v
+    rw [SmoothRiemannianMetric.restrictOpen_inner]
+    have hxr : dist x.val p.val ≤ r / 4 := hx
+    have hxnorm : ‖x.val‖ < D := by
+      have hn := norm_le_norm_sub_add x.val p.val
+      rw [← dist_eq_norm] at hn
+      linarith
+    have hl := (hmetric x hxnorm v).1
+    nlinarith
+  have hvolimg := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_ge_of_inner_le
+    g h hΦ hiΦ hS hcomp
+  have himageU : Metric.closedBall p.val (r / 4) ⊆ U := by
     intro x hx
-    have hn := norm_le_norm_sub_add x.val p.val
-    change dist x.val p.val ≤ r / 4 at hx
-    rw [dist_eq_norm] at hx
-    change ‖x.val‖ < D
-    linarith
-  have himage : Metric.closedBall p.val (r / 4) ⊆ standardCapWindow D := by
-    intro x hx
-    have hn := norm_le_norm_sub_add x p.val
-    rw [Metric.mem_closedBall, dist_eq_norm] at hx
     change ‖x‖ < D + 1
+    have hxr : dist x p.val ≤ r / 4 := by
+      simpa only [Metric.mem_closedBall] using hx
+    have hn := norm_le_norm_sub_add x p.val
+    rw [← dist_eq_norm] at hn
     linarith
-  have hvol : riemannianVolumeMeasure ThreeModel (standardCapWindow D)
-      (metric.restrictOpen (standardCapWindow D)) S =
+  have hvol : riemannianVolumeMeasure ThreeModel U g S =
       riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p.val (r / 4)) :=
     DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-      metric (standardCapWindow D) Metric.isClosed_closedBall.measurableSet himage
-  rw [← hvol]
-  exact (volume_image_ge_of_metric_lower h Φ hΦ hiΦ
-    (fun x hx v => (hmetric x hx v).1) hS hSD).trans
-      (measure_mono (image_coordinate_ball_subset_of_metric_upper h Φ hΦ hiΦ
-        (fun x hx v => (hmetric x hx v).2) p hr hmargin))
+      metric U Metric.isClosed_closedBall.measurableSet himageU
+  have hstd : euclideanMetric (E := ThreeSpace) =
+      DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro x v w
+    rfl
+  have hsource : riemannianClosedBallOf
+      (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val (r / 2) ⊆ U := by
+    intro x hx
+    change ‖x‖ < D + 1
+    have hxr : dist x p.val ≤ r / 2 := by
+      have h := hx
+      change riemannianEDistOf
+        (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val x ≤
+          ENNReal.ofReal (r / 2) at h
+      rw [DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric, edist_dist, dist_comm] at h
+      exact (ENNReal.ofReal_le_ofReal_iff (by positivity : (0 : ℝ) ≤ r / 2)).mp h
+    have hn := norm_le_norm_sub_add x p.val
+    rw [← dist_eq_norm] at hn
+    linarith
+  have hupper : ∀ x : U,
+      x.val ∈ riemannianClosedBallOf
+        (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val (r / 2) →
+      ∀ v : TangentSpace ThreeModel x,
+        h.inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
+          (mfderiv ThreeModel ThreeModel Φ x v) ≤
+          (2 : ℝ) ^ 2 * (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace).inner
+            x.val v v := by
+    intro x hx v
+    have hxr : dist x.val p.val ≤ r / 2 := by
+      have h := hx
+      change riemannianEDistOf
+        (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val x.val ≤
+          ENNReal.ofReal (r / 2) at h
+      rw [DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric, edist_dist, dist_comm] at h
+      exact (ENNReal.ofReal_le_ofReal_iff (by positivity : (0 : ℝ) ≤ r / 2)).mp h
+    have hxnorm : ‖x.val‖ < D := by
+      have hn := norm_le_norm_sub_add x.val p.val
+      rw [← dist_eq_norm] at hn
+      linarith
+    have hu := (hmetric x hxnorm v).2
+    have hm : metric.inner x.val v v ≤
+        (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace).inner x.val v v := by
+      have h2 : (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace).inner
+          x.val v v = ‖(show ThreeSpace from v)‖ ^ 2 := by
+        rw [← hstd]
+        rw [euclideanMetric_inner (x := (x : ThreeSpace))
+          (v := (show ThreeSpace from v)) (w := (show ThreeSpace from v))]
+        exact real_inner_self_eq_norm_sq (show ThreeSpace from v)
+      rw [h2]
+      exact metric_inner_le x.val (show ThreeSpace from v)
+    nlinarith [hu, hm]
+  have hsub := DifferentialGeometry.Geometry.Metric.image_closedBall_subset_ball_of_metric_upper_on_opens
+    (g := h) (h := DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) U Φ hΦ hiΦ p
+    (r := r / 4) (R := r / 2) (L := 2) (c := 3)
+    (by positivity) (by linarith) (by norm_num) (by norm_num) hsource hupper
+  have hSsub : S ⊆ {x : U | x.val ∈ riemannianClosedBallOf
+      (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val (r / 4)} := by
+    intro x hx
+    change riemannianEDistOf
+      (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val x.val ≤
+        ENNReal.ofReal (r / 4)
+    rw [DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric, edist_dist, dist_comm]
+    exact ENNReal.ofReal_le_ofReal hx
+  have himage : Φ '' S ⊆ riemannianBallOf h (Φ p) r := by
+    calc
+      Φ '' S ⊆ Φ '' {x : U | x.val ∈ riemannianClosedBallOf
+          (DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace) p.val (r / 4)} :=
+        Set.image_mono hSsub
+      _ ⊆ riemannianBallOf h (Φ p) (3 * (r / 4)) := hsub
+      _ ⊆ riemannianBallOf h (Φ p) r := riemannianBallOf_mono h (Φ p) (by nlinarith)
+  calc
+    ENNReal.ofReal (1 / 8 : ℝ) *
+        riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p.val (r / 4)) =
+        ENNReal.ofReal (1 / 8 : ℝ) * riemannianVolumeMeasure ThreeModel U g S := by
+      rw [← hvol]
+    _ ≤ riemannianVolumeMeasure ThreeModel N h (Φ '' S) := hvolimg
+    _ ≤ riemannianVolumeMeasure ThreeModel N h (riemannianBallOf h (Φ p) r) := measure_mono himage
+
 theorem exists_uniform_scaled_window_ball_volume_lower (R₀ : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]

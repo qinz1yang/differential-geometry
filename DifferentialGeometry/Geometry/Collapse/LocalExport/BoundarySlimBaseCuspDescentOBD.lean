@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibresV2b
+import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
 
 set_option autoImplicit false
 
@@ -39,31 +40,9 @@ theorem fderiv_ne_zero_of_comp_fst {φ : EuclideanSpace ℝ (Fin k) × F → M} 
     (hφs : Surjective (mfderiv ((𝓡 k).prod IF) IM φ x₀))
     (hG : MDifferentiableAt IM 𝓘(ℝ, ℝ) G (φ x₀)) (hG0 : mfderiv IM 𝓘(ℝ, ℝ) G (φ x₀) ≠ 0)
     (hcomp : ∀ x, G (φ x) = h x.1) : fderiv ℝ h x₀.1 ≠ 0 := by
-  intro h0
-  apply hG0
-  have hmk : MDifferentiableAt (𝓡 k) ((𝓡 k).prod IF) (fun t => (t, x₀.2)) x₀.1 :=
-    mdifferentiableAt_id.prodMk mdifferentiableAt_const
-  have hd : MDifferentiableAt (𝓡 k) 𝓘(ℝ, ℝ) h x₀.1 := by
-    have h1 : MDifferentiableAt (𝓡 k) 𝓘(ℝ, ℝ) (G ∘ φ ∘ fun t => (t, x₀.2)) x₀.1 :=
-      hG.comp x₀.1 (hφ.comp x₀.1 hmk)
-    have h2 : (G ∘ φ ∘ fun t => (t, x₀.2)) = h := funext fun t => hcomp (t, x₀.2)
-    rwa [h2] at h1
-  have e1 : mfderiv ((𝓡 k).prod IF) 𝓘(ℝ, ℝ) (G ∘ φ) x₀ =
-      (mfderiv IM 𝓘(ℝ, ℝ) G (φ x₀)).comp (mfderiv ((𝓡 k).prod IF) IM φ x₀) :=
-    mfderiv_comp x₀ hG hφ
-  have e2 : mfderiv ((𝓡 k).prod IF) 𝓘(ℝ, ℝ) (h ∘ Prod.fst) x₀ =
-      (mfderiv (𝓡 k) 𝓘(ℝ, ℝ) h x₀.1).comp (mfderiv ((𝓡 k).prod IF) (𝓡 k) Prod.fst x₀) :=
-    mfderiv_comp x₀ hd mdifferentiableAt_fst
-  have e3 : G ∘ φ = h ∘ Prod.fst := funext hcomp
-  have hz : mfderiv (𝓡 k) 𝓘(ℝ, ℝ) h x₀.1 = 0 := by
-    rw [mfderiv_eq_fderiv]
-    exact h0
-  have hc : (mfderiv IM 𝓘(ℝ, ℝ) G (φ x₀)).comp (mfderiv ((𝓡 k).prod IF) IM φ x₀) = 0 := by
-    rw [← e1, e3, e2, hz]
-    exact ContinuousLinearMap.zero_comp _
-  ext w
-  obtain ⟨v, rfl⟩ := hφs w
-  exact congrArg (fun L => L v) hc
+  exact (fderiv_ne_zero_iff_of_surjective_comp_fst
+    (E := EF) (H := HF) (X := F) (E' := EM) (H' := HM) (M := M) (I := IF) (J := IM) (k := k)
+    (φ := φ) (G := G) (h := h) (x₀ := x₀) hφ hφs hG hcomp).1 hG0
 
 end Rank
 

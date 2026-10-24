@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbeddingOBDd
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
+import DifferentialGeometry.Geometry.Fibration.ProductChart
 
 set_option autoImplicit false
 
@@ -60,10 +61,10 @@ theorem standardFibre_of_chart (dec : BoundaryDecompositionV2b C.toChain)
     rw [hrφ] at h
     exact C.source_two_subset_pieceInterior dec h.1
   have hφ' := isSmoothEmbedding_toInterior W φ hφ hint
-  have hslice : IsSmoothEmbedding IF ((𝓡 1).prod IF) ∞ (fun z : F => ((0 : ℝ¹), z)) :=
-    isSmoothEmbedding_const_prodMk_of_centered_chart (0 : ℝ¹) (chartAt ℝ¹ (0 : ℝ¹))
-      (mem_chart_source ℝ¹ (0 : ℝ¹)) (IsManifold.chart_mem_maximalAtlas (0 : ℝ¹)) (by simp)
-  have hemb := Manifold.IsSmoothEmbedding.comp hφ' hslice (by simp)
+  have hemb : IsSmoothEmbedding IF (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) ∞
+      (fun z : F => (⟨φ (0, z), hint (0, z)⟩ : W.pieceInterior ⊤)) :=
+    DifferentialGeometry.Geometry.Fibration.isSmoothEmbedding_slice_of_productChart
+      (IF := IF) (IM := modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) hφ'
   refine ⟨{ emb := fun z => (⟨φ (0, z), hint (0, z)⟩ : W.pieceInterior ⊤)
             isSmoothEmbedding := hemb
             range_eq := ?_ }⟩

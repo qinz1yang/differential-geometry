@@ -5,6 +5,10 @@ import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.InverseLoewner
+import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.QuadraticFormBounds
+import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.UniformQuadraticForm
+import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -31,35 +35,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] in
-private lemma sphere_isCompact :
-    IsCompact {ξ : Fin (Module.finrank ℝ E) → ℝ |
-      ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 = 1} := by
-  have hcont : Continuous
-      (fun ξ : Fin (Module.finrank ℝ E) → ℝ =>
-        ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) :=
-    continuous_finsetSum _ (fun i _ => (continuous_apply i).pow 2)
-  have hclosed : IsClosed {ξ : Fin (Module.finrank ℝ E) → ℝ |
-      ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 = 1} :=
-    isClosed_eq hcont continuous_const
-  have hbdd : Bornology.IsBounded {ξ : Fin (Module.finrank ℝ E) → ℝ |
-      ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 = 1} := by
-    refine (Metric.isBounded_iff_subset_closedBall (0 : _)).mpr ⟨1, ?_⟩
-    intro ξ hξ
-    rw [Metric.mem_closedBall, dist_zero_right]
-    refine (pi_norm_le_iff_of_nonneg zero_le_one).mpr ?_
-    intro i
-    have hle : ξ i ^ 2 ≤ ∑ j : Fin (Module.finrank ℝ E), ξ j ^ 2 := by
-      refine Finset.single_le_sum (s := Finset.univ)
-        (f := fun j : Fin (Module.finrank ℝ E) => ξ j ^ 2) ?_ (Finset.mem_univ i)
-      intro j _
-      exact sq_nonneg _
-    rw [hξ] at hle
-    have habs : |ξ i| ≤ 1 := by
-      have h_abs_sq : |ξ i| ^ 2 ≤ 1 := by rw [sq_abs]; exact hle
-      nlinarith [abs_nonneg (ξ i), sq_nonneg (|ξ i| - 1)]
-    exact habs
-  exact (isCompact_iff_isClosed_bounded.mpr ⟨hclosed, hbdd⟩)
+private lemma chartGramMatrix_inv_dotProduct_mulVec
+    (g : SmoothRiemannianMetric I M) (α b : M)
+    (ξ : Fin (Module.finrank ℝ E) → ℝ) :
+    ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ *ᵥ ξ =
+      ∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j *
+            ξ i * ξ j := by
+  classical
+  simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  refine Finset.sum_congr rfl fun j _ => ?_
+  ring
 
 theorem exists_chartInvGramMatrix_quadForm_lower_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -74,169 +62,42 @@ theorem exists_chartInvGramMatrix_quadForm_lower_bound_on_compact
               ∑ j : Fin (Module.finrank ℝ E),
                 chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j := by
   classical
-  set Q : M × (Fin (Module.finrank ℝ E) → ℝ) → ℝ := fun p =>
-    ∑ i : Fin (Module.finrank ℝ E),
-      ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g α p.1 i j * p.2 i * p.2 j
-    with hQ_def
-  have hQ_pos_baseSet : ∀ b ∈ (trivializationAt E (TangentSpace I) α).baseSet,
-      ∀ ξ : Fin (Module.finrank ℝ E) → ℝ, ξ ≠ 0 →
-        0 < ∑ i : Fin (Module.finrank ℝ E),
-              ∑ j : Fin (Module.finrank ℝ E),
-                chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j := by
-    intro b hb ξ hξ
-    have hG_pd : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).PosDef :=
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb
-    have hGinv_pd : (chartInvGramMatrix (I := I) g α b).PosDef := by
-      unfold chartInvGramMatrix
-      exact hG_pd.inv
-    have hdot_pos :
-        0 < star ξ ⬝ᵥ chartInvGramMatrix (I := I) g α b *ᵥ ξ :=
-      hGinv_pd.dotProduct_mulVec_pos hξ
-    have hexp :
-        star ξ ⬝ᵥ chartInvGramMatrix (I := I) g α b *ᵥ ξ =
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j := by
-      simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun j _ => ?_)
-      ring
-    rw [← hexp]; exact hdot_pos
-  have hQ_cont : ContinuousOn Q
-      ((trivializationAt E (TangentSpace I) α).baseSet ×ˢ
-        (Set.univ : Set (Fin (Module.finrank ℝ E) → ℝ))) := by
-    refine continuousOn_finsetSum _ (fun i _ => ?_)
-    refine continuousOn_finsetSum _ (fun j _ => ?_)
-    refine ContinuousOn.mul ?_ ?_
-    · refine ContinuousOn.mul ?_ ?_
-      · have hentry := (chartInvGramMatrix_entry_contMDiffOn
-          (I := I) g α i j).continuousOn
-        exact hentry.comp continuous_fst.continuousOn (fun p hp => hp.1)
-      · exact ((continuous_apply i).comp continuous_snd).continuousOn
-    · exact ((continuous_apply j).comp continuous_snd).continuousOn
-  set Sph : Set (Fin (Module.finrank ℝ E) → ℝ) :=
-    {ξ | ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 = 1} with hSph_def
-  have hSph_compact : IsCompact Sph := sphere_isCompact (E := E)
-  set K : Set (M × (Fin (Module.finrank ℝ E) → ℝ)) := Kα ×ˢ Sph with hK_def
-  have hK_compact : IsCompact K := hKα_compact.prod hSph_compact
-  have hK_sub_baseSet :
-      K ⊆ (trivializationAt E (TangentSpace I) α).baseSet ×ˢ Set.univ := by
-    intro p hp
-    exact ⟨hKα_sub_baseSet hp.1, mem_univ _⟩
-  have hQ_cont_K : ContinuousOn Q K := hQ_cont.mono hK_sub_baseSet
-  have hSph_ne_zero : ∀ ξ ∈ Sph, ξ ≠ 0 := by
-    intro ξ hξ hξ0
-    have : (1 : ℝ) = 0 := by
-      rw [← hξ, hξ0]; simp
-    exact one_ne_zero this
-  by_cases hK_ne : K.Nonempty
-  · obtain ⟨p₀, hp₀_mem, hp₀_min⟩ :=
-      hK_compact.exists_isMinOn hK_ne hQ_cont_K
-    have hp₀_M : p₀.1 ∈ Kα := hp₀_mem.1
-    have hp₀_S : p₀.2 ∈ Sph := hp₀_mem.2
-    have hp₀_ξne : p₀.2 ≠ 0 := hSph_ne_zero p₀.2 hp₀_S
-    have hp₀_base : p₀.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      hKα_sub_baseSet hp₀_M
-    have hp₀_pos : 0 < Q p₀ :=
-      hQ_pos_baseSet p₀.1 hp₀_base p₀.2 hp₀_ξne
-    refine ⟨Q p₀, hp₀_pos, ?_⟩
-    intro b hb ξ
-    by_cases hξ_eq : (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) = 0
-    · have hξzero : ∀ i, ξ i = 0 := by
-        intro i
-        have hle : ξ i ^ 2 ≤ ∑ j : Fin (Module.finrank ℝ E), ξ j ^ 2 := by
-          refine Finset.single_le_sum (s := Finset.univ)
-            (f := fun j : Fin (Module.finrank ℝ E) => ξ j ^ 2) ?_ (Finset.mem_univ i)
-          intro j _; exact sq_nonneg _
-        rw [hξ_eq] at hle
-        have hsqz : ξ i ^ 2 = 0 := le_antisymm hle (sq_nonneg _)
-        exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsqz
-      have hQzero :
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) = 0 := by
-        refine Finset.sum_eq_zero (fun i _ => ?_)
-        refine Finset.sum_eq_zero (fun j _ => ?_)
-        rw [hξzero i, mul_zero, zero_mul]
-      rw [hξ_eq, mul_zero, hQzero]
-    · have hξ_pos : 0 < ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 :=
-        lt_of_le_of_ne (Finset.sum_nonneg (fun i _ => sq_nonneg _))
-          (Ne.symm hξ_eq)
-      set r : ℝ := Real.sqrt (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2)
-        with hr_def
-      have hr_pos : 0 < r := Real.sqrt_pos.mpr hξ_pos
-      have hr_ne : r ≠ 0 := ne_of_gt hr_pos
-      have hr_sq : r ^ 2 = ∑ i, ξ i ^ 2 := by
-        rw [hr_def, sq]; rw [Real.mul_self_sqrt (le_of_lt hξ_pos)]
-      set η : Fin (Module.finrank ℝ E) → ℝ := fun i => ξ i / r with hη_def
-      have hη_sph : η ∈ Sph := by
-        rw [hSph_def]
-        change ∑ i : Fin (Module.finrank ℝ E), η i ^ 2 = 1
-        have : ∑ i : Fin (Module.finrank ℝ E), η i ^ 2 =
-            (∑ i, ξ i ^ 2) / r ^ 2 := by
-          rw [Finset.sum_div]
-          refine Finset.sum_congr rfl (fun i _ => ?_)
-          rw [hη_def, div_pow]
-        rw [this, hr_sq]
-        exact div_self (ne_of_gt hξ_pos)
-      have hbη_mem : (b, η) ∈ K := ⟨hb, hη_sph⟩
-      have hmin_le_bη : Q p₀ ≤ Q (b, η) := hp₀_min hbη_mem
-      have hQscale :
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) =
-            r ^ 2 *
-              (∑ i : Fin (Module.finrank ℝ E),
-                ∑ j : Fin (Module.finrank ℝ E),
-                  chartInvGramMatrix (I := I) g α b i j * η i * η j) := by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [hη_def]
-        change chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j =
-          r ^ 2 * (chartInvGramMatrix (I := I) g α b i j * (ξ i / r) * (ξ j / r))
-        field_simp
-      rw [hQscale]
-      have hQη : Q (b, η) =
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g α b i j * η i * η j := rfl
-      rw [← hQη]
-      rw [← hr_sq, mul_comm]
-      exact mul_le_mul_of_nonneg_left hmin_le_bη (sq_nonneg r)
-  · refine ⟨1, one_pos, ?_⟩
-    intro b hb ξ
-    by_cases hKα_ne : Kα.Nonempty
-    · by_cases hn : Nonempty (Fin (Module.finrank ℝ E))
-      · have : Nonempty (Fin (Module.finrank ℝ E)) := hn
-        set i₀ : Fin (Module.finrank ℝ E) := Classical.arbitrary _
-        set e₀ : Fin (Module.finrank ℝ E) → ℝ :=
-          (Pi.single i₀ (1 : ℝ) : Fin (Module.finrank ℝ E) → ℝ) with he₀_def
-        have h0 : e₀ ∈ Sph := by
-          rw [hSph_def]
-          change ∑ i : Fin (Module.finrank ℝ E), (e₀ i) ^ 2 = 1
-          rw [Finset.sum_eq_single i₀]
-          · simp [he₀_def]
-          · intro i _ hi
-            rw [he₀_def, Pi.single_apply, ite_eq_right hi]; ring
-          · intro h
-            exact absurd (Finset.mem_univ _) h
-        obtain ⟨b₀, hb₀⟩ := hKα_ne
-        exact absurd ⟨(b₀, e₀), ⟨hb₀, h0⟩⟩ hK_ne
-      · have hempty : ¬ Nonempty (Fin (Module.finrank ℝ E)) := hn
-        have hsum_empty : ∀ f : Fin (Module.finrank ℝ E) → ℝ,
-            ∑ i : Fin (Module.finrank ℝ E), f i = 0 := by
-          intro f
-          apply Finset.sum_eq_zero
-          intro i _
-          exact absurd ⟨i⟩ hempty
-        rw [hsum_empty]
-        rw [mul_zero]
-        exact le_of_eq (hsum_empty _).symm
-    · exact absurd ⟨b, hb⟩ hKα_ne
+  let A : M → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    fun b => chartInvGramMatrix (I := I) g α b
+  have hcont : ∀ i j, ContinuousOn (fun b : M => A b i j) Kα := by
+    intro i j
+    exact (chartInvGramMatrix_entry_contMDiffOn (I := I) g α i j).continuousOn.mono
+      hKα_sub_baseSet
+  have hpos : ∀ b ∈ Kα, (A b).PosDef := by
+    intro b hb
+    change (chartInvGramMatrix (I := I) g α b).PosDef
+    unfold chartInvGramMatrix
+    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α
+      (hKα_sub_baseSet hb)).inv
+  obtain ⟨c, hc, hbound⟩ :=
+    DifferentialGeometry.Analysis.Schauder.exists_uniform_matrix_quadratic_lower_bound
+      hKα_compact A hcont hpos
+  refine ⟨c, hc, ?_⟩
+  intro b hb ξ
+  let v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+    (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm ξ
+  have hv : v.ofLp = ξ := by
+    simp [v]
+  have hnorm : ‖v‖ ^ 2 = ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    simp [hv]
+  have hquad : star v ⬝ᵥ (A b).mulVec v.ofLp =
+      ∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j := by
+    rw [hv]
+    simp only [A, dotProduct, Matrix.mulVec, Finset.mul_sum, Pi.star_apply, star_trivial]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  have h := hbound b hb v
+  rw [hnorm, hquad] at h
+  exact h
 
 theorem chartInvGram_quad_ub
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -251,106 +112,19 @@ theorem chartInvGram_quad_ub
                 chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) ≤
             C * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) := by
   classical
-  set Q : M × (Fin (Module.finrank ℝ E) → ℝ) → ℝ := fun p =>
-    ∑ i : Fin (Module.finrank ℝ E),
-      ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g α p.1 i j * p.2 i * p.2 j
-    with hQ_def
-  have hQ_cont : ContinuousOn Q
-      ((trivializationAt E (TangentSpace I) α).baseSet ×ˢ
-        (Set.univ : Set (Fin (Module.finrank ℝ E) → ℝ))) := by
-    refine continuousOn_finsetSum _ (fun i _ => ?_)
-    refine continuousOn_finsetSum _ (fun j _ => ?_)
-    refine ContinuousOn.mul ?_ ?_
-    · refine ContinuousOn.mul ?_ ?_
-      · have hentry := (chartInvGramMatrix_entry_contMDiffOn
-          (I := I) g α i j).continuousOn
-        exact hentry.comp continuous_fst.continuousOn (fun p hp => hp.1)
-      · exact ((continuous_apply i).comp continuous_snd).continuousOn
-    · exact ((continuous_apply j).comp continuous_snd).continuousOn
-  set Sph : Set (Fin (Module.finrank ℝ E) → ℝ) :=
-    {ξ | ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 = 1} with hSph_def
-  have hSph_compact : IsCompact Sph := sphere_isCompact (E := E)
-  set K : Set (M × (Fin (Module.finrank ℝ E) → ℝ)) := Kα ×ˢ Sph with hK_def
-  have hK_compact : IsCompact K := hKα_compact.prod hSph_compact
-  have hK_sub_baseSet :
-      K ⊆ (trivializationAt E (TangentSpace I) α).baseSet ×ˢ Set.univ := by
-    intro p hp
-    exact ⟨hKα_sub_baseSet hp.1, mem_univ _⟩
-  have hQ_cont_K : ContinuousOn Q K := hQ_cont.mono hK_sub_baseSet
-  obtain ⟨B, hB⟩ := hK_compact.bddAbove_image hQ_cont_K
-  refine ⟨max 1 B, lt_of_lt_of_le zero_lt_one (le_max_left _ _), ?_⟩
+  obtain ⟨C, hC, hbound⟩ :=
+    Matrix.exists_quadraticForm_upper_bound_on_compact
+      (X := M) (n := Fin (Module.finrank ℝ E)) hKα_compact
+      (fun b => chartInvGramMatrix (I := I) g α b)
+      (fun i j =>
+        (chartInvGramMatrix_entry_contMDiffOn (I := I) g α i j).continuousOn.mono
+          hKα_sub_baseSet)
+  refine ⟨max C 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), ?_⟩
   intro b hb ξ
-  by_cases hξ_eq : (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) = 0
-  · have hξzero : ∀ i, ξ i = 0 := by
-      intro i
-      have hle : ξ i ^ 2 ≤ ∑ j : Fin (Module.finrank ℝ E), ξ j ^ 2 := by
-        refine Finset.single_le_sum (s := Finset.univ)
-          (f := fun j : Fin (Module.finrank ℝ E) => ξ j ^ 2) ?_ (Finset.mem_univ i)
-        intro j _
-        exact sq_nonneg _
-      rw [hξ_eq] at hle
-      have hsqz : ξ i ^ 2 = 0 := le_antisymm hle (sq_nonneg _)
-      exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsqz
-    have hQzero :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) = 0 := by
-      refine Finset.sum_eq_zero (fun i _ => ?_)
-      refine Finset.sum_eq_zero (fun j _ => ?_)
-      rw [hξzero i, mul_zero, zero_mul]
-    rw [hQzero, hξ_eq, mul_zero]
-  · have hξ_pos : 0 < ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 :=
-      lt_of_le_of_ne (Finset.sum_nonneg (fun i _ => sq_nonneg _))
-        (Ne.symm hξ_eq)
-    set r : ℝ := Real.sqrt (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2)
-      with hr_def
-    have hr_pos : 0 < r := Real.sqrt_pos.mpr hξ_pos
-    have hr_sq : r ^ 2 = ∑ i, ξ i ^ 2 := by
-      rw [hr_def, sq]
-      rw [Real.mul_self_sqrt (le_of_lt hξ_pos)]
-    set η : Fin (Module.finrank ℝ E) → ℝ := fun i => ξ i / r with hη_def
-    have hη_sph : η ∈ Sph := by
-      rw [hSph_def]
-      change ∑ i : Fin (Module.finrank ℝ E), η i ^ 2 = 1
-      have hsum : ∑ i : Fin (Module.finrank ℝ E), η i ^ 2 =
-          (∑ i, ξ i ^ 2) / r ^ 2 := by
-        rw [Finset.sum_div]
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [hη_def, div_pow]
-      rw [hsum, hr_sq]
-      exact div_self (ne_of_gt hξ_pos)
-    have hbη_mem : (b, η) ∈ K := ⟨hb, hη_sph⟩
-    have hQ_le : Q (b, η) ≤ max 1 B :=
-      (hB ⟨(b, η), hbη_mem, rfl⟩).trans (le_max_right _ _)
-    have hQscale :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) =
-          r ^ 2 *
-            (∑ i : Fin (Module.finrank ℝ E),
-              ∑ j : Fin (Module.finrank ℝ E),
-                chartInvGramMatrix (I := I) g α b i j * η i * η j) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [hη_def]
-      change chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j =
-        r ^ 2 * (chartInvGramMatrix (I := I) g α b i j * (ξ i / r) * (ξ j / r))
-      field_simp
-    rw [hQscale]
-    have hQη : Q (b, η) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g α b i j * η i * η j := rfl
-    rw [← hQη]
-    calc
-      r ^ 2 * Q (b, η) ≤ r ^ 2 * max 1 B :=
-        mul_le_mul_of_nonneg_left hQ_le (sq_nonneg r)
-      _ = max 1 B * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) := by
-        rw [← hr_sq]
-        ring
+  have hsum_nonneg : 0 ≤ ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2 :=
+    Finset.sum_nonneg fun i _ => sq_nonneg (ξ i)
+  exact (hbound b hb ξ).trans
+    (mul_le_mul_of_nonneg_right (le_max_left C 1) hsum_nonneg)
 
 theorem chartInvGram_quad_le
     (g h : SmoothRiemannianMetric I M) (α : M) {b : M}
@@ -367,59 +141,32 @@ theorem chartInvGram_quad_le
         ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) := by
   classical
-  let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb
-  let ξDual : Module.Dual ℝ (TangentSpace I b) :=
-    ∑ i : Fin (Module.finrank ℝ E), ξ i • basis.coord i
-  let A : Tensor0SSpace 1 I b := dualToCotangent (I := I) ξDual
-  have hA (i : Fin (Module.finrank ℝ E)) :
-      cotangentToDual (I := I) A (basis i) = ξ i := by
-    simp only [A, cotangentToDual_dualToCotangent, ξDual,
-      LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
-    rw [Finset.sum_eq_single i]
-    · simp
-    · intro j _ hji
-      simp [hji]
-    · simp
-  have hinv (g' : SmoothRiemannianMetric I M) :
-      MetricInverseInBasis (I := I) g' b basis
-        (fun i j => chartInvGramMatrix (I := I) g' α b i j) := by
-    have hgram : ∀ i j : Fin (Module.finrank ℝ E),
-        g'.inner b (basis i) (basis j) = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g' α b i j := by
-      intro i j
-      simp [basis, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    intro i j
-    constructor
-    · simp only [hgram]
-      rw [← Matrix.mul_apply,
-        chartInvGramMatrix_mul_chartGramMatrix (I := I) g' α hb,
-        Matrix.one_apply]
-    · simp only [hgram]
-      rw [← Matrix.mul_apply,
-        chartGramMatrix_mul_chartInvGramMatrix (I := I) g' α hb,
-        Matrix.one_apply]
-  have hcoord (g' : SmoothRiemannianMetric I M) :
-      normSq0S (I := I) g' b 1 A =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g' α b i j * ξ i * ξ j := by
-    rw [Tensor0SBundle.normSq0S_eq_coord (I := I) g' b 1 basis
-      (fun i j => chartInvGramMatrix (I := I) g' α b i j)
-      (hinv g') A,
-      Tensor0SBundle.coordInner0S_one_eq]
-    simp only [hA]
-  calc
-    (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) h α b i j * ξ i * ξ j) =
-        normSq0S (I := I) h b 1 A := (hcoord h).symm
-    _ ≤ C ^ 1 * normSq0S (I := I) g b 1 A :=
-      Tensor0SBundle.normSq0S_upper_le_of_equiv
-        (I := I) g h b 1 hC hequiv A
-    _ = C * (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α b i j * ξ i * ξ j) := by
-      rw [hcoord]
-      simp
+  have hG : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).PosDef :=
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb
+  have hH : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h α b).PosDef :=
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) h α hb
+  have hpoint : ∀ v : Fin (Module.finrank ℝ E) → ℝ,
+      C⁻¹ * (v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *ᵥ v) ≤
+        v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h α b *ᵥ v := by
+    intro v
+    let V : TangentSpace I b :=
+      ∑ i : Fin (Module.finrank ℝ E),
+        v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b
+    have hg := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+      (I := I) g α b v
+    have hh := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+      (I := I) h α b v
+    have hg' : v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b *ᵥ v =
+        ((g.inner b) V) V := by
+      simpa only [Pi.star_apply, star_trivial] using hg
+    have hh' : v ⬝ᵥ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) h α b *ᵥ v =
+        ((h.inner b) V) V := by
+      simpa only [Pi.star_apply, star_trivial] using hh
+    have hv := (hequiv V).1
+    rw [hg', hh']
+    exact hv
+  have hcore := Matrix.quadraticForm_inv_le_of_quadraticForm_le hG hH hC hpoint
+  simpa only [chartInvGramMatrix, chartGramMatrix_inv_dotProduct_mulVec] using hcore ξ
 
 theorem chartInvGram_ent_le
     (g : SmoothRiemannianMetric I M) (α : M) {b : M}
@@ -436,82 +183,7 @@ theorem chartInvGram_ent_le
   have hpos : (chartInvGramMatrix (I := I) g α b).PosSemidef := by
     unfold chartInvGramMatrix
     exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb).inv.posSemidef
-  have hdiag_nonneg (k : Fin (Module.finrank ℝ E)) :
-      0 ≤ chartInvGramMatrix (I := I) g α b k k := hpos.diag_nonneg
-  have hdiag_le (k : Fin (Module.finrank ℝ E)) :
-      chartInvGramMatrix (I := I) g α b k k ≤ C := by
-    simpa [Pi.single_apply] using hquad (Pi.single k (1 : ℝ))
-  by_cases hij : i = j
-  · subst j
-    rw [abs_of_nonneg (hdiag_nonneg i)]
-    exact hdiag_le i
-  have hsymm : chartInvGramMatrix (I := I) g α b j i =
-      chartInvGramMatrix (I := I) g α b i j := by
-    simpa using hpos.isHermitian.apply i j
-  let ei : Fin (Module.finrank ℝ E) → ℝ := Pi.single i (1 : ℝ)
-  let ej : Fin (Module.finrank ℝ E) → ℝ := Pi.single j (1 : ℝ)
-  have hei_sq : ∑ p : Fin (Module.finrank ℝ E), ei p ^ 2 = 1 := by
-    simp [ei, Pi.single_apply]
-  have hej_sq : ∑ p : Fin (Module.finrank ℝ E), ej p ^ 2 = 1 := by
-    simp [ej, Pi.single_apply]
-  have hcross : ∑ p : Fin (Module.finrank ℝ E), ei p * ej p = 0 := by
-    rw [Finset.sum_eq_single i]
-    · simp [ei, ej, hij]
-    · intro p _ hpi
-      simp [ei, hpi]
-    · simp
-  have hcross_two : ∑ p : Fin (Module.finrank ℝ E), 2 * ei p * ej p = 0 := by
-    simp_rw [mul_assoc]
-    rw [← Finset.mul_sum, hcross, mul_zero]
-  have hplus_norm : ∑ p : Fin (Module.finrank ℝ E), (ei p + ej p) ^ 2 = 2 := by
-    simp_rw [add_sq]
-    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hei_sq, hej_sq]
-    rw [hcross_two]
-    ring
-  have hminus_norm : ∑ p : Fin (Module.finrank ℝ E), (ei p - ej p) ^ 2 = 2 := by
-    simp_rw [sub_sq]
-    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, hei_sq, hej_sq]
-    rw [hcross_two]
-    ring
-  have hplus_eval :
-      (∑ p : Fin (Module.finrank ℝ E),
-        ∑ q : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α b p q * (ei p + ej p) * (ei q + ej q)) =
-        chartInvGramMatrix (I := I) g α b i i +
-          chartInvGramMatrix (I := I) g α b i j +
-          chartInvGramMatrix (I := I) g α b j i +
-          chartInvGramMatrix (I := I) g α b j j := by
-    simp only [mul_add, add_mul, Finset.sum_add_distrib]
-    simp [ei, ej, Pi.single_apply]
-    ring
-  have hminus_eval :
-      (∑ p : Fin (Module.finrank ℝ E),
-        ∑ q : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α b p q * (ei p - ej p) * (ei q - ej q)) =
-        chartInvGramMatrix (I := I) g α b i i -
-          chartInvGramMatrix (I := I) g α b i j -
-          chartInvGramMatrix (I := I) g α b j i +
-          chartInvGramMatrix (I := I) g α b j j := by
-    simp only [mul_sub, sub_mul, Finset.sum_sub_distrib]
-    simp [ei, ej, Pi.single_apply]
-    ring
-  by_cases hentry : 0 ≤ chartInvGramMatrix (I := I) g α b i j
-  · have hplus := hquad (ei + ej)
-    change (∑ p : Fin (Module.finrank ℝ E),
-        ∑ q : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α b p q * (ei p + ej p) * (ei q + ej q)) ≤
-      C * ∑ p : Fin (Module.finrank ℝ E), (ei p + ej p) ^ 2 at hplus
-    rw [hplus_eval, hplus_norm, hsymm] at hplus
-    rw [abs_of_nonneg hentry]
-    nlinarith [hdiag_nonneg i, hdiag_nonneg j]
-  · have hminus := hquad (ei - ej)
-    change (∑ p : Fin (Module.finrank ℝ E),
-        ∑ q : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α b p q * (ei p - ej p) * (ei q - ej q)) ≤
-      C * ∑ p : Fin (Module.finrank ℝ E), (ei p - ej p) ^ 2 at hminus
-    rw [hminus_eval, hminus_norm, hsymm] at hminus
-    rw [abs_of_neg (lt_of_not_ge hentry)]
-    nlinarith [hdiag_nonneg i, hdiag_nonneg j]
+  exact Matrix.abs_entry_le_of_posSemidef_quadraticForm_le hpos hquad i j
 
 theorem chartInvGram_uniform_ub
     {ι : Type*} (gBase : SmoothRiemannianMetric I M)
@@ -575,72 +247,63 @@ theorem chartInvGram_uniform_lb
   intro k b hb ξ
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     hKα_sub_baseSet hb
-  let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb_base
-  let ξDual : Module.Dual ℝ (TangentSpace I b) :=
-    ∑ i : Fin (Module.finrank ℝ E), ξ i • basis.coord i
-  let A : Tensor0SSpace 1 I b := dualToCotangent (I := I) ξDual
-  have hA (i : Fin (Module.finrank ℝ E)) :
-      cotangentToDual (I := I) A (basis i) = ξ i := by
-    simp only [A, cotangentToDual_dualToCotangent, ξDual,
-      LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
-    rw [Finset.sum_eq_single i]
-    · simp
-    · intro j _ hji
-      simp [hji]
-    · simp
-  have hinv (g : SmoothRiemannianMetric I M) :
-      MetricInverseInBasis (I := I) g b basis
-        (fun i j => chartInvGramMatrix (I := I) g α b i j) := by
-    have hgram : ∀ i j : Fin (Module.finrank ℝ E),
-        g.inner b (basis i) (basis j) = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j := by
-      intro i j
-      simp [basis, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    intro i j
-    constructor
-    · simp only [hgram]
-      rw [← Matrix.mul_apply,
-        chartInvGramMatrix_mul_chartGramMatrix (I := I) g α hb_base,
-        Matrix.one_apply]
-    · simp only [hgram]
-      rw [← Matrix.mul_apply,
-        chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hb_base,
-        Matrix.one_apply]
-  have hbase_coord :
-      normSq0S (I := I) gBase b 1 A =
+  let G : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k) α b
+  let H : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase α b
+  have hGpos : G.PosDef :=
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) (gSeq k) α hb_base
+  have hHpos : H.PosDef :=
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) gBase α hb_base
+  have hpoint : ∀ v : Fin (Module.finrank ℝ E) → ℝ,
+      Λ⁻¹ * (v ⬝ᵥ G *ᵥ v) ≤ v ⬝ᵥ H *ᵥ v := by
+    intro v
+    let V : TangentSpace I b :=
+      ∑ i : Fin (Module.finrank ℝ E),
+        v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b
+    have hg := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+      (I := I) (gSeq k) α b v
+    have hh := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec
+      (I := I) gBase α b v
+    have hg' : v ⬝ᵥ G *ᵥ v = (((gSeq k).inner b) V) V := by
+      simpa only [G, Pi.star_apply, star_trivial] using hg
+    have hh' : v ⬝ᵥ H *ᵥ v = ((gBase.inner b) V) V := by
+      simpa only [H, Pi.star_apply, star_trivial] using hh
+    have hup := (hequiv k b hb V).2
+    have hscale := mul_le_mul_of_nonneg_left hup (inv_nonneg.mpr hΛpos.le)
+    rw [hg', hh']
+    calc Λ⁻¹ * (((gSeq k).inner b) V) V ≤
+          Λ⁻¹ * (Λ * ((gBase.inner b) V) V) := hscale
+      _ = ((gBase.inner b) V) V := by
+          rw [← mul_assoc, inv_mul_cancel₀ hΛpos.ne', one_mul]
+  have hcore := Matrix.quadraticForm_inv_le_of_quadraticForm_le hGpos hHpos hΛ hpoint ξ
+  have hcore_sum :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E), H⁻¹ i j * ξ i * ξ j) ≤
+        Λ * (∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E), G⁻¹ i j * ξ i * ξ j) := by
+    simpa only [G, H, chartGramMatrix_inv_dotProduct_mulVec] using hcore
+  have hbase_sum :
+      cBase * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) ≤
         ∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E), H⁻¹ i j * ξ i * ξ j := by
+    simpa only [H, chartInvGramMatrix] using hbase b hb ξ
+  unfold chartInvGramMatrix
+  calc cBase / Λ * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) =
+      Λ⁻¹ * (cBase * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2)) := by
+        rw [div_eq_mul_inv]
+        ring
+    _ ≤ Λ⁻¹ * (∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E), H⁻¹ i j * ξ i * ξ j) :=
+        mul_le_mul_of_nonneg_left hbase_sum (inv_nonneg.mpr hΛpos.le)
+    _ ≤ Λ⁻¹ * (Λ * (∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E), G⁻¹ i j * ξ i * ξ j)) :=
+        mul_le_mul_of_nonneg_left hcore_sum (inv_nonneg.mpr hΛpos.le)
+    _ = ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) gBase α b i j * ξ i * ξ j := by
-    rw [Tensor0SBundle.normSq0S_eq_coord (I := I) gBase b 1 basis
-      (fun i j => chartInvGramMatrix (I := I) gBase α b i j)
-      (hinv gBase) A,
-      Tensor0SBundle.coordInner0S_one_eq]
-    simp only [hA]
-  have hseq_coord :
-      normSq0S (I := I) (gSeq k) b 1 A =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) (gSeq k) α b i j * ξ i * ξ j := by
-    rw [Tensor0SBundle.normSq0S_eq_coord (I := I) (gSeq k) b 1 basis
-      (fun i j => chartInvGramMatrix (I := I) (gSeq k) α b i j)
-      (hinv (gSeq k)) A,
-      Tensor0SBundle.coordInner0S_one_eq]
-    simp only [hA]
-  have hnorm :
-      Λ⁻¹ * normSq0S (I := I) gBase b 1 A ≤
-        normSq0S (I := I) (gSeq k) b 1 A := by
-    simpa using Tensor0SBundle.normSq0S_lower_le_of_equiv
-      (I := I) gBase (gSeq k) b 1 hΛ (hequiv k b hb) A
-  have hΛinv_nonneg : 0 ≤ Λ⁻¹ := inv_nonneg.mpr hΛpos.le
-  calc
-    cBase / Λ * (∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) =
-        Λ⁻¹ * (cBase * ∑ i : Fin (Module.finrank ℝ E), ξ i ^ 2) := by
-          rw [div_eq_mul_inv]
-          ring
-    _ ≤ Λ⁻¹ * normSq0S (I := I) gBase b 1 A :=
-      mul_le_mul_of_nonneg_left
-        (hbase b hb ξ |>.trans_eq hbase_coord.symm) hΛinv_nonneg
-    _ ≤ normSq0S (I := I) (gSeq k) b 1 A := hnorm
-    _ = _ := hseq_coord
+            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k) α b)⁻¹ i j *
+              ξ i * ξ j := by
+        rw [← mul_assoc, inv_mul_cancel₀ hΛpos.ne', one_mul]
 
 theorem chartInvGram_pou_lb
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] {ι : Type*} (gBase : SmoothRiemannianMetric I M)

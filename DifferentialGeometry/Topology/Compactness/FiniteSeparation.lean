@@ -74,42 +74,37 @@ theorem exists_perturbation_radius_preserving_containment_pairwise_disjoint
         (∀ i, g i '' A i ⊆ U) ∧
         Pairwise (fun i j => Disjoint (g i '' A i) (g j '' A j)) ∧
         Pairwise fun i j => Disjoint (g i '' B i) (g j '' B j) := by
+  have hdis' : ∀ i j, i ≠ j → Disjoint (A i) (A j) := fun i j hij => hdis hij
+  obtain ⟨V, hVopen, hAV, hVdis⟩ :=
+    exists_open_supersets_preserving_disjointness A hA (fun i j => i ≠ j) hdis'
+  let W : ι → Set X := fun i => V i ∩ U
+  have hWopen : ∀ i, IsOpen (W i) := fun i => (hVopen i).inter hU
+  have hAW : ∀ i, A i ⊆ W i := fun i x hx => ⟨hAV i hx, hAU i hx⟩
+  have hWdis : Pairwise fun i j => Disjoint (W i) (W j) := by
+    intro i j hij
+    exact (hVdis i j hij).mono inter_subset_left inter_subset_left
   have hinside (i : ι) :
       ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε →
-        Metric.thickening δ (A i) ⊆ U := by
-    obtain ⟨ε, hε, hεU⟩ := (hA i).exists_thickening_subset_open hU (hAU i)
-    exact ⟨ε, hε, fun δ _ hδε => (Metric.thickening_mono hδε.le _).trans hεU⟩
-  obtain ⟨εU, hεU, hinside⟩ :=
-    exists_pos_uniform_finite (fun i δ => Metric.thickening δ (A i) ⊆ U) hinside
-  let P := {p : ι × ι // p.1 ≠ p.2}
-  have hseparate (p : P) :
-      ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε →
-        Disjoint (Metric.thickening δ (A p.1.1))
-          (Metric.thickening δ (A p.1.2)) := by
-    obtain ⟨ε, hε, hεdis⟩ :=
-      (hdis p.2).exists_thickenings (hA p.1.1) (hA p.1.2).isClosed
-    exact ⟨ε, hε, fun δ _ hδε => hεdis.mono
-      (Metric.thickening_mono hδε.le _) (Metric.thickening_mono hδε.le _)⟩
-  obtain ⟨εD, hεD, hseparate⟩ := exists_pos_uniform_finite
-    (fun p : P => fun δ => Disjoint (Metric.thickening δ (A p.1.1))
-      (Metric.thickening δ (A p.1.2))) hseparate
-  let δ := min εU εD / 2
-  have hδ : 0 < δ := div_pos (lt_min hεU hεD) (by norm_num)
-  have hδεU : δ < εU :=
-    (half_lt_self (lt_min hεU hεD)).trans_le (min_le_left εU εD)
-  have hδεD : δ < εD :=
-    (half_lt_self (lt_min hεU hεD)).trans_le (min_le_right εU εD)
+        Metric.thickening δ (A i) ⊆ W i := by
+    obtain ⟨ε, hε, hεW⟩ := (hA i).exists_thickening_subset_open (hWopen i) (hAW i)
+    exact ⟨ε, hε, fun δ _ hδε => (Metric.thickening_mono hδε.le _).trans hεW⟩
+  obtain ⟨ε, hε, hinside⟩ :=
+    exists_pos_uniform_finite (fun i δ => Metric.thickening δ (A i) ⊆ W i) hinside
+  let δ := ε / 2
+  have hδ : 0 < δ := half_pos hε
+  have hδε : δ < ε := half_lt_self hε
   refine ⟨δ, hδ, ?_⟩
   intro g hg
   have hgA (i : ι) : g i '' A i ⊆ Metric.thickening δ (A i) := by
     rintro y ⟨x, hx, rfl⟩
     exact Metric.mem_thickening_iff.mpr ⟨x, hx, hg i x hx⟩
-  refine ⟨fun i => (hgA i).trans (hinside i δ hδ hδεU), ?_, ?_⟩
+  have hgW (i : ι) : g i '' A i ⊆ W i := (hgA i).trans (hinside i δ hδ hδε)
+  refine ⟨fun i => (hgW i).trans inter_subset_right, ?_, ?_⟩
   · intro i j hij
-    exact (hseparate ⟨(i, j), hij⟩ δ hδ hδεD).mono (hgA i) (hgA j)
+    exact (hWdis hij).mono (hgW i) (hgW j)
   · intro i j hij
-    exact (hseparate ⟨(i, j), hij⟩ δ hδ hδεD).mono
-      ((image_mono (hBA i)).trans (hgA i))
-      ((image_mono (hBA j)).trans (hgA j))
+    exact (hWdis hij).mono
+      ((image_mono (hBA i)).trans (hgW i))
+      ((image_mono (hBA j)).trans (hgW j))
 
 end DifferentialGeometry.Topology.Compactness

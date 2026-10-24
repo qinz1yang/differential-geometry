@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
+import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -35,6 +36,17 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+    [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma norm_mul_le_mul_norm
+    {c : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C) (hc_bd : ∀ y, ‖c y‖ ≤ C)
+    (f : EuclN → ℝ) (y : EuclN) :
+    ‖c y * f y‖ ≤ C * ‖f y‖ := by
+  rw [norm_mul, ← abs_of_nonneg hC]
+  exact mul_le_mul_of_nonneg_right
+    (by simpa [abs_of_nonneg hC] using hc_bd y) (norm_nonneg _)
+
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma memLp_bdd_mul
@@ -43,21 +55,8 @@ lemma memLp_bdd_mul
     {f : EuclN → ℝ}
     (hf : MemLp f 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     MemLp (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  have hpt : ∀ y : EuclN, ‖c y * f y‖ ≤ ‖(C : ℝ) • f y‖ := by
-    intro y
-    have h1 : ‖c y * f y‖ = ‖c y‖ * ‖f y‖ := norm_mul _ _
-    have h2 : ‖(C : ℝ) • f y‖ = C * ‖f y‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC]
-    rw [h1, h2]
-    exact mul_le_mul_of_nonneg_right (hc_bd y) (norm_nonneg _)
-  have hmono := eLpNorm_mono (μ := chartLebesgueMeasure (I := I) (M := M) α)
-    (p := 2) (hc_meas.mul hf.aestronglyMeasurable) hpt
-  calc eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α)
-      ≤ eLpNorm ((C : ℝ) • f) 2 (chartLebesgueMeasure (I := I) (M := M) α) := hmono
-    _ = ‖(C : ℝ)‖ₑ * eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_const_smul (C : ℝ) f 2 _
-    _ < ⊤ := ENNReal.mul_lt_top (by simp) hf
+  exact hf.of_le_mul (hc_meas.mul hf.aestronglyMeasurable)
+    (Filter.Eventually.of_forall (norm_mul_le_mul_norm hC hc_bd f))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -69,22 +68,8 @@ lemma eLpNorm_bdd_mul_le
     eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α) ≤
       ENNReal.ofReal C *
         eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  have hpt : ∀ y : EuclN, ‖c y * f y‖ ≤ ‖(C : ℝ) • f y‖ := by
-    intro y
-    have h1 : ‖c y * f y‖ = ‖c y‖ * ‖f y‖ := norm_mul _ _
-    have h2 : ‖(C : ℝ) • f y‖ = C * ‖f y‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC]
-    rw [h1, h2]
-    exact mul_le_mul_of_nonneg_right (hc_bd y) (norm_nonneg _)
-  calc eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α)
-      ≤ eLpNorm ((C : ℝ) • f) 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_mono hcf hpt
-    _ = ‖(C : ℝ)‖ₑ * eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_const_smul (C : ℝ) f 2 _
-    _ = ENNReal.ofReal C *
-          eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-        rw [Real.enorm_eq_ofReal hC]
+  exact eLpNorm_le_mul_eLpNorm_of_ae_le_mul hcf
+    (Filter.Eventually.of_forall (norm_mul_le_mul_norm hC hc_bd f)) 2
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

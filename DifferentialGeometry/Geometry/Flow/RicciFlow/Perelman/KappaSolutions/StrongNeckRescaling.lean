@@ -6,7 +6,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle _root_.Manifold Set
+open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 

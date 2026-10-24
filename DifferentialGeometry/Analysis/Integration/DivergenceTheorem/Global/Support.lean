@@ -5,6 +5,7 @@ import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Compactness.LocallyCompact
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
 import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
+import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 
 noncomputable section
 
@@ -757,6 +758,16 @@ theorem integral_divergence_eq_zero_of_hasCompactSupport
   rw [show (fun x : M => ∑ α ∈ S, tangentSectionAction (I := I) X (φ α) x)
       = (fun _ : M => (0 : ℝ)) from funext h_pt]
   rw [integral_zero, neg_zero]
+
+theorem integral_laplacian_eq_zero_of_hasCompactSupport
+    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M)
+    {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ) ∞ h) (hcs : HasCompactSupport h) :
+    ∫ x, Geometry.Operator.ΔG (I := I) g ⟨h, hh⟩ x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
+  integral_divergence_eq_zero_of_hasCompactSupport (I := I) g
+    (Geometry.Operator.gradG (I := I) g ⟨h, hh⟩)
+    (Geometry.Operator.hasCompactSupport_grad_g (I := I) g ⟨h, hh⟩ hcs)
 
 end DivergenceTheorem
 end Integral

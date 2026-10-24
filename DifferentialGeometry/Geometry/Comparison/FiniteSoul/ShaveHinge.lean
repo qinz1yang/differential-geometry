@@ -16,6 +16,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import DifferentialGeometry.Topology.MetricSpace.InfDist
 
 set_option autoImplicit false
 
@@ -149,14 +150,14 @@ theorem dist_infDist_expMap_smul_of_foot
     have h := hlip 0 l
     rwa [h0, sub_zero, abs_of_nonneg hl0] at h
   obtain ⟨hrad, hseg⟩ := g.dist_expMap_smul_eq_of_dist_eq hr1 hnorm hu hmin
-  refine ⟨hseg, fun t ht => ⟨hrad t ht, le_antisymm ?_ ?_⟩⟩
-  · have h1 := infDist_le_dist_of_mem (x := g.expMap (⟨x, t • u⟩ : TangentBundle I M)) hfoot
-    rw [hseg t ht l ⟨hl0, le_rfl⟩, abs_of_nonpos (by linarith [ht.2])] at h1
-    linarith
-  · have h1 : infDist x B ≤ infDist (g.expMap (⟨x, t • u⟩ : TangentBundle I M)) B +
-        dist x (g.expMap (⟨x, t • u⟩ : TangentBundle I M)) := infDist_le_infDist_add_dist
-    rw [hrad t ht] at h1
-    linarith
+  refine ⟨hseg, fun t ht => ⟨hrad t ht, ?_⟩⟩
+  have h0 : g.expMap (⟨x, (0 : ℝ) • u⟩ : TangentBundle I M) = x := by
+    rw [zero_smul]
+    exact g.expMap_zero hr1 x
+  have hsub := Metric.infDist_sub_of_isGeodesicOn (B := B)
+    (γ := fun s => g.expMap (⟨x, s • u⟩ : TangentBundle I M)) hl0 hseg hfoot ?_
+  · exact hsub t ht
+  · simpa only [h0] using hmin
 
 theorem inner_eq_zero_of_isLocalMin_dist [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

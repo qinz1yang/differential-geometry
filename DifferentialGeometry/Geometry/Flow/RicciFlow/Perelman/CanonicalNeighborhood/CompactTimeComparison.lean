@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure

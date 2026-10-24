@@ -218,7 +218,7 @@ section
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 open Bundle Filter _root_.Topology
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 

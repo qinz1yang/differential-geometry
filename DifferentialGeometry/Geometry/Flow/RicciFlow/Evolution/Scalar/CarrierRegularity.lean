@@ -14,13 +14,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import DifferentialGeometry.Topology.Uniform.Evaluation
 
 set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood.FiniteHorn Bundle Filter Set
+open CanonicalNeighborhood.FiniteHorn _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
@@ -36,24 +37,8 @@ private theorem continuousOn_of_uniform_time_sequences
       ∀ K : Set E, IsCompact K → K ⊆ U →
         TendstoUniformlyOn (fun n => f (τ n)) (f t) atTop K) :
     ContinuousOn (fun q : ℝ × E => f q.1 q.2) (J ×ˢ U) := by
-  rintro ⟨t, y⟩ ⟨ht, hy⟩
-  rw [continuousWithinAt_iff_continuousAt_domRestrict _ (s := J ×ˢ U)
-    (x := (t, y)) ⟨ht, hy⟩]
-  apply tendsto_iff_seq_tendsto.mpr
-  intro q hq
-  have hval := continuous_subtype_val.continuousAt.tendsto.comp hq
-  have hτ : Tendsto (fun n => (q n).val.1) atTop (𝓝 t) :=
-    continuous_fst.continuousAt.tendsto.comp hval
-  have hyseq : Tendsto (fun n => (q n).val.2) atTop (𝓝 y) :=
-    continuous_snd.continuousAt.tendsto.comp hval
-  obtain ⟨K, hK, hyK, hKU⟩ := exists_compact_between isCompact_singleton hU
-    (singleton_subset_iff.mpr hy)
-  have hKnhds : K ∈ 𝓝 y := mem_of_superset
-    (isOpen_interior.mem_nhds (hyK (mem_singleton y))) interior_subset
-  have hunif := htime t ht (fun n => (q n).val.1)
-    (fun n => (q n).property.1) hτ K hK hKU
-  exact hunif.tendsto_comp ((hspace t ht y hy).mono hKU)
-    (tendsto_nhdsWithin_iff.mpr ⟨hyseq, hyseq.eventually hKnhds⟩)
+  exact DifferentialGeometry.Topology.continuousOn_prod_of_uniform_time_sequence_convergence
+    hU hspace htime
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]

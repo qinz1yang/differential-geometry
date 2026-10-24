@@ -1,12 +1,14 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set MeasureTheory
+open Filter Set MeasureTheory
+open scoped Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -105,6 +107,53 @@ theorem rampDown_smul {T : ℝ} (hT : 0 < T) (c : ℝ) (z : X) :
       Lp.coeFn_smul c (rampDown T z).deriv] with t hcz hz hc
     rw [hcz, hc, Pi.smul_apply, hz]
     simp only [smul_smul, mul_comm]
+
+
+theorem rampUp_add {T : ℝ} (hT : 0 < T) (z w : X) :
+    rampUp T (z + w) = rampUp T z + rampUp T w := by
+  apply timeH1.ext
+  · rw [← toFun_zero (rampUp T (z + w)), initial_add,
+      ← toFun_zero (rampUp T z), ← toFun_zero (rampUp T w),
+      rampUp_zero hT, rampUp_zero hT, rampUp_zero hT, add_zero]
+  · rw [deriv_add]
+    apply Lp.ext
+    filter_upwards [rampUp_deriv hT (z + w), rampUp_deriv hT z,
+      rampUp_deriv hT w, Lp.coeFn_add (rampUp T z).deriv
+        (rampUp T w).deriv] with t hzw hz hw hadd
+    rw [hzw, hadd, Pi.add_apply, hz, hw, smul_add]
+
+theorem rampDown_add {T : ℝ} (hT : 0 < T) (z w : X) :
+    rampDown T (z + w) = rampDown T z + rampDown T w := by
+  apply timeH1.ext
+  · rw [← toFun_zero (rampDown T (z + w)), initial_add,
+      ← toFun_zero (rampDown T z), ← toFun_zero (rampDown T w),
+      rampDown_zero hT, rampDown_zero hT, rampDown_zero hT]
+  · rw [deriv_add]
+    apply Lp.ext
+    filter_upwards [rampDown_deriv hT (z + w), rampDown_deriv hT z,
+      rampDown_deriv hT w, Lp.coeFn_add (rampDown T z).deriv
+        (rampDown T w).deriv] with t hzw hz hw hadd
+    rw [hzw, hadd, Pi.add_apply, hz, hw, smul_add]
+
+noncomputable def rampUpLM (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T where
+  toFun := rampUp T
+  map_add' := rampUp_add hT
+  map_smul' := rampUp_smul hT
+
+noncomputable def rampDownLM (T : ℝ) (hT : 0 < T) : X →ₗ[ℝ] timeH1 X T where
+  toFun := rampDown T
+  map_add' := rampDown_add hT
+  map_smul' := rampDown_smul hT
+
+theorem rampUp_tendsto {T : ℝ} (hT : 0 < T) [FiniteDimensional ℝ X]
+    {z : ℕ → X} {z₀ : X} (hz : Tendsto z atTop (𝓝 z₀)) :
+    Tendsto (fun n => rampUp T (z n)) atTop (𝓝 (rampUp T z₀)) :=
+  (LinearMap.continuous_of_finiteDimensional (rampUpLM T hT)).continuousAt.tendsto.comp hz
+
+theorem rampDown_tendsto {T : ℝ} (hT : 0 < T) [FiniteDimensional ℝ X]
+    {z : ℕ → X} {z₀ : X} (hz : Tendsto z atTop (𝓝 z₀)) :
+    Tendsto (fun n => rampDown T (z n)) atTop (𝓝 (rampDown T z₀)) :=
+  (LinearMap.continuous_of_finiteDimensional (rampDownLM T hT)).continuousAt.tendsto.comp hz
 
 end timeH1
 

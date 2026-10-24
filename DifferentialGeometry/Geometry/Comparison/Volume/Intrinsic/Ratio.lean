@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
 import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
+import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -107,19 +108,9 @@ theorem densUB_of_pole
     (hcap : ∀ᶠ t in 𝓝[>] (0 : Real),
       curveDensity (I := I) g γ V t / hyperbolicDensity q' d t ≤ N) :
     ∀ t ∈ Set.Ioo (0 : Real) b,
-      curveDensity (I := I) g γ V t ≤ N * hyperbolicDensity q' d t := by
-  intro t ht
-  have hev : ∀ᶠ s in 𝓝[>] (0 : Real),
-      curveDensity (I := I) g γ V s / hyperbolicDensity q' d s ≤ N ∧
-        s ∈ Set.Ioo (0 : Real) t := by
-    filter_upwards [hcap, Ioo_mem_nhdsGT ht.1] with s hsN hsIoo
-    exact ⟨hsN, hsIoo⟩
-  obtain ⟨s, hsN, hs⟩ := hev.exists
-  have hsb : s ∈ Set.Ioo (0 : Real) b := ⟨hs.1, hs.2.trans ht.2⟩
-  have hRt : curveDensity (I := I) g γ V t / hyperbolicDensity q' d t ≤ N :=
-    le_trans (hanti hsb ht hs.2.le) hsN
-  have hpt : 0 < hyperbolicDensity q' d t := hyperbolicDensity_pos hq' ht.1
-  rwa [div_le_iff₀ hpt] at hRt
+      curveDensity (I := I) g γ V t ≤ N * hyperbolicDensity q' d t :=
+  DifferentialGeometry.Analysis.le_mul_of_antitoneOn_div_of_eventually_le
+    (fun _ ht => hyperbolicDensity_pos hq' ht.1) hanti hcap
 
 private lemma hyperbolicSn_ge_id {q : Real} (hq : 0 ≤ q) {t : Real} (ht : 0 ≤ t) :
     t ≤ hyperbolicSn q t := by

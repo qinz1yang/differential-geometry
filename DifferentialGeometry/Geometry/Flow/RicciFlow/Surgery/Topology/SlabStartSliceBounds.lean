@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartCurvatureRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.InitialTime
 
 set_option autoImplicit false
 
@@ -9,6 +10,9 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology NNReal
 
@@ -107,24 +111,55 @@ theorem abs_derivWithin_Ici_scalar_le_curvature_jets_at_start (y : P.Carrier) :
           Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) +
         2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
           curvDerivNormSq 0 (G.flow.base.metric a) y := by
-  have hIoo : Ioo a s ∈ 𝓝[>] a := Ioo_mem_nhdsGT G.lt
-  have hL := tendsto_nhdsGT_of_continuousWithinAt_start (self_mem_nhdsWithin (s := Ioi a)) y
-    ((G.continuousWithinAt_derivWithin_Ici_scalar_at_start y).mono
-      (prod_mono Ioi_subset_Ici_self subset_rfl))
-  have hJ (k : ℕ) := tendsto_nhdsGT_of_continuousWithinAt_start
-    (mem_of_superset hIoo Ioo_subset_Ico_self) y
-    ((G.curvDerivNormSq_continuousOn k) (a, y) ⟨⟨le_rfl, G.lt⟩, mem_univ y⟩)
-  refine le_of_tendsto_of_tendsto hL.abs
-    ((((hJ 2).sqrt).const_mul _).add ((hJ 0).const_mul _)) ?_
-  filter_upwards [hIoo] with t ht
-  have hd := (G.equation.scalarTime
-    (show t ∈ (RealTimeInterval.closedOpen a s G.lt).carrier from ⟨ht.1.le, ht.2⟩)
-    Subset.rfl y).differentiableAt
-    ((RealTimeInterval.closedOpen a s G.lt).regular_mem_nhds ht)
-  change |derivWithin (fun v => G.flow.scalar v y) (Ici t) t| ≤ _
-  rw [hd.derivWithin (uniqueDiffWithinAt_Ici t)]
-  exact abs_deriv_scalar_le_of_curvature_jets G.flow G.equation
-    (show t ∈ (RealTimeInterval.closedOpen a s G.lt).regular from ht) y le_rfl le_rfl
+  let c : ℝ := (a + s) / 2
+  have hac : a < c := by dsimp only [c]; linarith [G.lt]
+  have hcs : c < s := by dsimp only [c]; linarith [G.lt]
+  let Gc : P.ClosedSlab a c :=
+    OrientedThreeStage.ClosedSlab.ofClosedOpen P G.lt G.flow G.equation
+      G.smoothUpTo.jointContMDiffOn hac hcs
+  have hEq := (DifferentialGeometry.PDE.RicciFlow.scalar_hasDerivWithinAt_Ici Gc
+    ⟨le_rfl, hac⟩ y).derivWithin (uniqueDiffWithinAt_Ici a)
+  change derivWithin (fun v => G.flow.scalar v y) (Ici a) a =
+      laplacianAt (flowG G.flow) a (G.flow.scalar a) y +
+        2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) at hEq
+  rw [hEq]
+  have hlap := abs_laplacian_scalar_le_second_curvature G.flow a y
+  have hric := ricTower_normSq_le G.flow a 0 y
+  have hric0 : 0 ≤ normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) :=
+    normSq0S_nonneg _ _ _ _
+  have h2 : Real.sqrt (nablaKRm04NormSqIntrinsic G.flow 2 a y) =
+      Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) := by
+    rw [curvNormSq_eq G.flow 2 a y]
+  have hlap' : |laplacianAt (flowG G.flow) a (G.flow.scalar a) y| ≤
+      (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
+        Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) := by
+    simpa only [h2] using hlap
+  have hric' : normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) ≤
+      (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
+        curvDerivNormSq 0 (G.flow.base.metric a) y := by
+    change normSq0S (G.flow.base.metric a) y 2
+      ((ricCovTower (G.flow.base.metric a) (G.flow.base.metric a) 0) y) ≤ _
+    rw [curvNormSq_eq G.flow 0 a y]
+    simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero] using hric
+  calc
+    |laplacianAt (flowG G.flow) a (G.flow.scalar a) y +
+        2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y)|
+        ≤ |laplacianAt (flowG G.flow) a (G.flow.scalar a) y| +
+            2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) := by
+          have h := abs_add_le (laplacianAt (flowG G.flow) a (G.flow.scalar a) y)
+            (2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y))
+          simpa only [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), abs_of_nonneg hric0]
+            using h
+    _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
+          Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) +
+        2 * ((Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
+          curvDerivNormSq 0 (G.flow.base.metric a) y) :=
+      add_le_add hlap' (mul_le_mul_of_nonneg_left hric' (by norm_num))
+    _ = (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
+          Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) +
+        2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
+          curvDerivNormSq 0 (G.flow.base.metric a) y := by ring
+
 
 theorem abs_derivWithin_Ici_scalar_le_at_start_of_curvature_jets {K : ℝ} (hK : 0 ≤ K)
     {y : P.Carrier}

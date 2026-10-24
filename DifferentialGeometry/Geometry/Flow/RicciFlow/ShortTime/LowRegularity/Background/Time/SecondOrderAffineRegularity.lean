@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.SecondOrderSmallPerturbationBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.SecondOrderExtensions
 
 noncomputable section
 
@@ -65,6 +66,44 @@ private noncomputable abbrev incl34
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
+private theorem denseExtensionHi_norm_le {g : SmoothRiemannianMetric I M} {c : ℝ}
+    (T : metricH2 (I := I) (M := M) g → a2HiOp (I := I) (M := M) g)
+    (hT : Continuous T)
+    (core : SmoothCcTensor g 0 2 → a2HiOp (I := I) (M := M) g)
+    (hcore : ∀ S : SmoothCcTensor g 0 2,
+      T (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S) = core S)
+    (hbd : ∀ S : SmoothCcTensor g 0 2, ‖core S‖ ≤ c)
+    (v : metricH2 (I := I) (M := M) g) :
+    ‖T v‖ ≤ c := by
+  have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
+    ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
+  exact DifferentialGeometry.Analysis.Spectral.secondOrderAction_continuous_extension_and_lipschitz
+    (Core := SmoothCcTensor g 0 2) (Full := metricH2 (I := I) (M := M) g)
+    (Value := a2HiOp (I := I) (M := M) g)
+    (J := ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
+    (hJ := hdense)
+    (A := T) (hA := hT) (core := core) (hcore := hcore)
+    (normValue := norm) (hnormValue := continuous_norm) (C := c) (hC := hbd) v
+
+private theorem denseExtensionLo_norm_le {g : SmoothRiemannianMetric I M} {c : ℝ}
+    (T : metricH2 (I := I) (M := M) g → a2LoOp (I := I) (M := M) g)
+    (hT : Continuous T)
+    (core : SmoothCcTensor g 0 2 → a2LoOp (I := I) (M := M) g)
+    (hcore : ∀ S : SmoothCcTensor g 0 2,
+      T (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S) = core S)
+    (hbd : ∀ S : SmoothCcTensor g 0 2, ‖core S‖ ≤ c)
+    (v : metricH2 (I := I) (M := M) g) :
+    ‖T v‖ ≤ c := by
+  have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
+    ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
+  exact DifferentialGeometry.Analysis.Spectral.secondOrderAction_continuous_extension_and_lipschitz
+    (Core := SmoothCcTensor g 0 2) (Full := metricH2 (I := I) (M := M) g)
+    (Value := a2LoOp (I := I) (M := M) g)
+    (J := ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
+    (hJ := hdense)
+    (A := T) (hA := hT) (core := core) (hcore := hcore)
+    (normValue := norm) (hnormValue := continuous_norm) (C := c) (hC := hbd) v
+
 private theorem a2HiBackground_total_le
     (g gB : SmoothRiemannianMetric I M) {ρ δ c : ℝ}
     (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
@@ -85,22 +124,13 @@ private theorem a2HiBackground_total_le
     (v : metricH2 (I := I) (M := M) g) :
     ‖show a2HiOp (I := I) (M := M) g from
       lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB hρ hδ0 hδ_le hreal v‖ ≤ c := by
-  have hdense : DenseRange
-      (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
-    ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
-  have hclosed : IsClosed {w : metricH2 (I := I) (M := M) g |
-      ‖show a2HiOp (I := I) (M := M) g from
-        lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M)
-          g gB hρ hδ0 hδ_le hreal w‖ ≤ c} :=
-    isClosed_le
-      (Continuous.comp
-        (continuous_norm (E := a2HiOp (I := I) (M := M) g)) hcont)
-      continuous_const
-  refine hdense.induction_on v hclosed ?_
-  intro S
-  have h := hbd S
-  rw [← hcore S] at h
-  exact h
+  exact denseExtensionHi_norm_le (g := g) (c := c)
+    (T := fun w => lowerScaleSecondOrderActionFourthToSecondOrderBackground
+      (I := I) (M := M) g gB hρ hδ0 hδ_le hreal w)
+    (hT := hcont)
+    (core := fun S => (lowCoreActionCoefficientsBackground (I := I) (M := M)
+      g gB hρ hδ0 hδ_le hreal S).secondOrderActionFourthToSecondOrder (I := I) (M := M))
+    (hcore := hcore) (hbd := hbd) v
 
 private theorem a2LoBackground_total_le
     (g gB : SmoothRiemannianMetric I M) {ρ δ c : ℝ}
@@ -122,22 +152,13 @@ private theorem a2LoBackground_total_le
     (v : metricH2 (I := I) (M := M) g) :
     ‖show a2LoOp (I := I) (M := M) g from
       lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB hρ hδ0 hδ_le hreal v‖ ≤ c := by
-  have hdense : DenseRange
-      (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
-    ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
-  have hclosed : IsClosed {w : metricH2 (I := I) (M := M) g |
-      ‖show a2LoOp (I := I) (M := M) g from
-        lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M)
-          g gB hρ hδ0 hδ_le hreal w‖ ≤ c} :=
-    isClosed_le
-      (Continuous.comp
-        (continuous_norm (E := a2LoOp (I := I) (M := M) g)) hcont)
-      continuous_const
-  refine hdense.induction_on v hclosed ?_
-  intro S
-  have h := hbd S
-  rw [← hcore S] at h
-  exact h
+  exact denseExtensionLo_norm_le (g := g) (c := c)
+    (T := fun w => lowerScaleSecondOrderActionThirdToFirstOrderBackground
+      (I := I) (M := M) g gB hρ hδ0 hδ_le hreal w)
+    (hT := hcont)
+    (core := fun S => (lowCoreActionCoefficientsBackground (I := I) (M := M)
+      g gB hρ hδ0 hδ_le hreal S).secondOrderActionThirdToFirstOrder (I := I) (M := M))
+    (hcore := hcore) (hbd := hbd) v
 
 theorem radialSecondOrderActionBackground_pairing_bound
     (hDim : Module.finrank ℝ E = 3)

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSu
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
 set_option autoImplicit false
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -82,17 +83,8 @@ omit [CompleteSpace X] in
 theorem norm_le_of_ae_le (u : timeH1 X T) (hT : 0 < T) {R : ℝ}
     (hae : ∀ᵐ t ∂timeMeasure T, ‖u.toFun t‖ ≤ R) :
     ∀ t ∈ Set.Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ R := by
-  intro t ht
-  have hnorm_cont : ContinuousOn (fun s => ‖u.toFun s‖) (Set.Icc (0 : ℝ) T) :=
-    continuous_norm.comp_continuousOn u.continuousOn_toFun
-  have hmin_cont : ContinuousOn (fun s => min ‖u.toFun s‖ R) (Set.Icc (0 : ℝ) T) :=
-    hnorm_cont.inf continuousOn_const
-  have hmin : (fun s => min ‖u.toFun s‖ R)
-      =ᵐ[(volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) T)] fun s => ‖u.toFun s‖ := by
-    filter_upwards [hae] with s hs using min_eq_left hs
-  exact min_eq_left_iff.mp
-    (MeasureTheory.Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) hT.ne hmin
-      hmin_cont hnorm_cont ht)
+  exact MeasureTheory.ContinuousOn.norm_le_of_ae_le_Icc hT.ne
+    u.continuousOn_toFun hae
 
 end timeH1
 

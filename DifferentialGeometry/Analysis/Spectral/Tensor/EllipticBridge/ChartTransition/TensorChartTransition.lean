@@ -4,6 +4,7 @@ import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Topology.VectorBundle.Hom
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -294,78 +295,12 @@ theorem tensorChartComponentRaw_chartTransition_decomp
 
 section UniformBound
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouTsupport_inter_isCompact (γ α : M) :
-    IsCompact
-      (tsupport (fun x : M =>
-          ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-        tsupport (fun x : M =>
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (pouTsupport_isCompact (I := I) (M := M) γ).inter_right
-    (isClosed_tsupport _)
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma pouTsupport_subset_chartSource (γ : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H γ).source :=
   DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_inter_subset_chartSource_inter (γ α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-      tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H γ).source ∩ (chartAt H α).source := by
-  intro x hx
-  exact ⟨pouTsupport_subset_chartSource (I := I) (M := M) γ hx.1,
-    pouTsupport_subset_chartSource (I := I) (M := M) α hx.2⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma exists_transitionCoeff_bound_on_pouTsupport_pair
-    (r s : ℕ) (γ α : M) (P₀ Q : TensorCompIdx (E := E) r s) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-          tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
-        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ C := by
-  classical
-  set K : Set M := tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-      tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_def
-  by_cases hK_empty : K = ∅
-  · refine ⟨0, le_refl 0, ?_⟩
-    intro b hb
-    rw [hK_empty] at hb
-    exact absurd hb (Set.notMem_empty b)
-  · have hK_ne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hK_empty
-    have hK_compact : IsCompact K :=
-      pouTsupport_inter_isCompact (I := I) (M := M) γ α
-    have hK_sub : K ⊆ (chartAt H γ).source ∩ (chartAt H α).source :=
-      pouTsupport_inter_subset_chartSource_inter (I := I) (M := M) γ α
-    have h_cont_overlap : ContinuousOn
-        (transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q)
-        ((chartAt H γ).source ∩ (chartAt H α).source) :=
-      (contMDiffOn_transitionCoeff (E := E) (I := I) (M := M)
-        r s γ α P₀ Q).continuousOn
-    have h_cont_K : ContinuousOn
-        (transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q) K :=
-      h_cont_overlap.mono hK_sub
-    have h_abs_cont_K : ContinuousOn
-        (fun b => |transitionCoeff (E := E) (I := I) (M := M)
-          r s γ α P₀ Q b|) K :=
-      continuous_abs.comp_continuousOn h_cont_K
-    obtain ⟨b_max, _hb_max_mem, hb_max⟩ :=
-      hK_compact.exists_isMaxOn hK_ne h_abs_cont_K
-    set C₀ : ℝ := |transitionCoeff (E := E) (I := I) (M := M)
-      r s γ α P₀ Q b_max| with hC₀_def
-    have hC₀_nn : 0 ≤ C₀ := abs_nonneg _
-    refine ⟨C₀, hC₀_nn, ?_⟩
-    intro b hb
-    exact hb_max hb
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartAtlasPOU_tsupport_eq_empty_of_notMem_finset
@@ -407,109 +342,54 @@ private lemma pouTsupport_inter_eq_empty_of_right_notMem_finset
   exact Set.inter_empty _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma exists_transitionCoeff_bound_on_pouTsupport_joint_PQ
-    (r s : ℕ) (γ α : M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ P₀ Q : TensorCompIdx (E := E) r s,
-      ∀ b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-          tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
-        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ C := by
-  classical
-  suffices h_aux :
-      ∀ T : Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s),
-        ∃ C : ℝ, 0 ≤ C ∧
-          ∀ PQ ∈ T,
-          ∀ b ∈ tsupport (fun x : M =>
-                ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-              tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
-            |transitionCoeff (E := E) (I := I) (M := M)
-              r s γ α PQ.1 PQ.2 b| ≤ C by
-    obtain ⟨C, hC_nn, hC_le⟩ := h_aux
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s ×
-        TensorCompIdx (E := E) r s))
-    refine ⟨C, hC_nn, ?_⟩
-    intro P₀ Q b hb
-    exact hC_le (P₀, Q) (Finset.mem_univ _) b hb
-  intro T
-  induction T using Finset.induction_on with
-  | empty =>
-    refine ⟨0, le_refl 0, ?_⟩
-    intro PQ hPQ
-    exact absurd hPQ (Finset.notMem_empty _)
-  | insert PQ T' _hPQ_notin ih =>
-    obtain ⟨C_T, hC_T_nn, hC_T_le⟩ := ih
-    obtain ⟨C_PQ, hC_PQ_nn, hC_PQ_le⟩ :=
-      exists_transitionCoeff_bound_on_pouTsupport_pair
-        (E := E) (I := I) (M := M) r s γ α PQ.1 PQ.2
-    refine ⟨max C_T C_PQ, le_max_of_le_left hC_T_nn, ?_⟩
-    intro QQ hQQ b hb
-    rcases Finset.mem_insert.mp hQQ with heq | hin
-    · subst heq
-      exact le_trans (hC_PQ_le b hb) (le_max_right _ _)
-    · exact le_trans (hC_T_le QQ hin b hb) (le_max_left _ _)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma exists_transitionCoeff_uniform_bound_on_pouTsupport
-    (r s : ℕ) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ γ α : M, ∀ P₀ Q : TensorCompIdx (E := E) r s, ∀ b : M,
-        b ∈ tsupport (fun x : M =>
+private lemma exists_uniform_bound_on_pouTsupport_fintype
+    {κ : Type*} [Finite κ] (g : M → M → κ → M → ℝ)
+    (hg : ∀ γ α (k : κ), ContinuousOn (g γ α k)
+      ((chartAt H γ).source ∩ (chartAt H α).source)) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ γ α (k : κ) (b : M),
+      b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
           tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ K := by
+      |g γ α k b| ≤ K := by
   classical
-  suffices h_aux :
-      ∀ S : Finset (M × M),
-        ∃ K : ℝ, 0 ≤ K ∧
-          ∀ γα ∈ S,
-          ∀ P₀ Q : TensorCompIdx (E := E) r s, ∀ b : M,
-            b ∈ tsupport (fun x : M =>
-                ((chartAtlasPOU I M γα.1 : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-              tsupport (fun x : M =>
-                ((chartAtlasPOU I M γα.2 : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-            |transitionCoeff (E := E) (I := I) (M := M)
-              r s γα.1 γα.2 P₀ Q b| ≤ K by
-    obtain ⟨K, hK_nn, hK_le⟩ := h_aux
-      (chartAtlasPOUFinset (I := I) (M := M) ×ˢ
-        chartAtlasPOUFinset (I := I) (M := M))
-    refine ⟨K, hK_nn, ?_⟩
-    intro γ α P₀ Q b hb
-    by_cases hγ : γ ∈ chartAtlasPOUFinset (I := I) (M := M)
-    · by_cases hα : α ∈ chartAtlasPOUFinset (I := I) (M := M)
-      · have hmem : (γ, α) ∈
-            chartAtlasPOUFinset (I := I) (M := M) ×ˢ
-              chartAtlasPOUFinset (I := I) (M := M) :=
-          Finset.mem_product.mpr ⟨hγ, hα⟩
-        exact hK_le (γ, α) hmem P₀ Q b hb
-      · have h_empty := pouTsupport_inter_eq_empty_of_right_notMem_finset
-          (I := I) (M := M) γ hα
-        rw [h_empty] at hb
-        exact absurd hb (Set.notMem_empty b)
-    · have h_empty := pouTsupport_inter_eq_empty_of_left_notMem_finset
-        (I := I) (M := M) hγ α
-      rw [h_empty] at hb
+  let s := chartAtlasPOUFinset (I := I) (M := M)
+  let ι := ↥(s.product (@Finset.univ κ (Fintype.ofFinite κ)))
+  let U : ι → Set M := fun i => (chartAt H i.1.1).source
+  let ρ : ι → C(M, ℝ) := fun i =>
+    ContinuousMap.mk (fun b : M =>
+      ((chartAtlasPOU I M i.1.1 : C^∞⟮I, M; ℝ⟯) : M → ℝ) b)
+      (chartAtlasPOU I M i.1.1).contMDiff.continuous
+  let f : ι → ι → M → ℝ := fun i j b => g i.1.1 j.1.1 j.1.2 b
+  have hρ : ∀ i, tsupport (ρ i) ⊆ U i := by
+    intro i
+    simpa [ρ, U] using pouTsupport_subset_chartSource (I := I) (M := M) i.1.1
+  have hf : ∀ i j, ContinuousOn (f i j) (U i ∩ U j) := by
+    intro i j
+    simpa [f, U] using hg i.1.1 j.1.1 j.1.2
+  obtain ⟨K, hK, hle⟩ :=
+    DifferentialGeometry.Analysis.Calculus.Manifold.exists_uniform_bound_on_pairwise_partitionOfUnity_supports
+      (ρ := ρ) hρ hf
+  refine ⟨K, hK, ?_⟩
+  intro γ α k b hb
+  by_cases hγ : γ ∈ s
+  · by_cases hα : α ∈ s
+    · let i : ι := ⟨(γ, k), Finset.mem_product.mpr
+        ⟨hγ, @Finset.mem_univ κ (Fintype.ofFinite κ) k⟩⟩
+      let j : ι := ⟨(α, k), Finset.mem_product.mpr
+        ⟨hα, @Finset.mem_univ κ (Fintype.ofFinite κ) k⟩⟩
+      have hb' : b ∈ tsupport (ρ i) ∩ tsupport (ρ j) := by
+        simpa [ρ, i, j] using hb
+      have h := hle i j b hb'
+      simpa [f, i, j] using h
+    · have hemp := pouTsupport_inter_eq_empty_of_right_notMem_finset
+        (I := I) (M := M) γ hα
+      rw [hemp] at hb
       exact absurd hb (Set.notMem_empty b)
-  intro S
-  induction S using Finset.induction_on with
-  | empty =>
-    refine ⟨0, le_refl 0, ?_⟩
-    intro γα hγα
-    exact absurd hγα (Finset.notMem_empty _)
-  | insert γα S' _hγα_notin ih =>
-    obtain ⟨K_S, hK_S_nn, hK_S_le⟩ := ih
-    obtain ⟨K_γα, hK_γα_nn, hK_γα_le⟩ :=
-      exists_transitionCoeff_bound_on_pouTsupport_joint_PQ
-        (E := E) (I := I) (M := M) r s γα.1 γα.2
-    refine ⟨max K_S K_γα, le_max_of_le_left hK_S_nn, ?_⟩
-    intro δβ hδβ P₀ Q b hb
-    rcases Finset.mem_insert.mp hδβ with heq | hin
-    · subst heq
-      exact le_trans (hK_γα_le P₀ Q b hb) (le_max_right _ _)
-    · exact le_trans (hK_S_le δβ hin P₀ Q b hb) (le_max_left _ _)
+  · have hemp := pouTsupport_inter_eq_empty_of_left_notMem_finset
+      (I := I) (M := M) hγ α
+    rw [hemp] at hb
+    exact absurd hb (Set.notMem_empty b)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem transitionCoeff_le_uniform_on_pouTsupport
@@ -520,9 +400,14 @@ theorem transitionCoeff_le_uniform_on_pouTsupport
             ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
           tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ K :=
-  exists_transitionCoeff_uniform_bound_on_pouTsupport
-    (E := E) (I := I) (M := M) r s
+        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ K := by
+  obtain ⟨K, hK, hle⟩ := exists_uniform_bound_on_pouTsupport_fintype
+    (I := I) (M := M)
+    (κ := TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)
+    (fun γ α k b => transitionCoeff (E := E) (I := I) (M := M) r s γ α k.1 k.2 b)
+    (fun γ α k =>
+      (contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s γ α k.1 k.2).continuousOn)
+  exact ⟨K, hK, fun γ α P₀ Q b hb => hle γ α (P₀, Q) b hb⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -532,31 +417,6 @@ private lemma isOpen_extCoordChange_source (γ α : M) :
   rw [ext_coord_change_source (I := I) α γ, I.image_eq, I.range_eq_univ,
     Set.inter_univ]
   exact ((chartAt H γ).symm ≫ₕ chartAt H α).open_source.preimage I.continuous_symm
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouTsupport_inter_image_extChartAt_isCompact (γ α : M) :
-    IsCompact
-      ((extChartAt I γ) '' (tsupport (fun x : M =>
-          ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-        tsupport (fun x : M =>
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))) := by
-  classical
-  have hK_compact : IsCompact (tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-      tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    pouTsupport_inter_isCompact (I := I) (M := M) γ α
-  have h_cont : ContinuousOn (extChartAt I γ) (chartAt H γ).source := by
-    have h := continuousOn_extChartAt (I := I) γ
-    rw [extChartAt_source (I := I)] at h
-    exact h
-  have hK_sub : tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-      tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H γ).source := fun x hx =>
-    pouTsupport_subset_chartSource (I := I) (M := M) γ hx.1
-  exact hK_compact.image_of_continuousOn (h_cont.mono hK_sub)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -571,132 +431,35 @@ private lemma extChartAt_mem_extCoordChange_source
   rw [← h_image]
   exact ⟨b, ⟨hbγ, hbα⟩, rfl⟩
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_inter_image_subset_extCoordChange_source
-    (γ α : M) :
-    (extChartAt I γ) '' (tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-      tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) ⊆
-      ((extChartAt I γ).symm ≫ extChartAt I α).source := by
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma chartTransition_fderiv_continuousOn (γ α : M) :
+    ContinuousOn
+      (fun b : M => ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)
+        (extChartAt I γ b)‖)
+      ((chartAt H γ).source ∩ (chartAt H α).source) := by
   classical
-  rintro z ⟨b, hb, rfl⟩
-  have hb_inter : b ∈ (chartAt H γ).source ∩ (chartAt H α).source :=
-    pouTsupport_inter_subset_chartSource_inter (I := I) (M := M) γ α hb
-  exact extChartAt_mem_extCoordChange_source
-    (I := I) (M := M) hb_inter.1 hb_inter.2
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_fderiv_chartTransition_bound_on_pouTsupport_pair
-    (γ α : M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-          tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
-        ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)
-            (extChartAt I γ b)‖ ≤ C := by
-  classical
-  set U : Set E := ((extChartAt I γ).symm ≫ extChartAt I α).source with hU_def
-  have hU_open : IsOpen U :=
-    isOpen_extCoordChange_source (I := I) (M := M) γ α
-  have h_contDiff : ContDiffOn ℝ ∞
-      (extChartAt I α ∘ (extChartAt I γ).symm) U :=
+  let e : Set E := ((extChartAt I γ).symm ≫ extChartAt I α).source
+  have he_open : IsOpen e := isOpen_extCoordChange_source (I := I) (M := M) γ α
+  have hdiff : ContDiffOn ℝ ∞ (extChartAt I α ∘ (extChartAt I γ).symm) e :=
     contDiffOn_ext_coord_change (I := I) (n := ∞) α γ
-  have h_one_le : (1 : WithTop ℕ∞) ≤ ∞ := by
+  have hle : (1 : WithTop ℕ∞) ≤ ∞ := by
     exact_mod_cast (by decide : (1 : ℕ∞) ≤ ⊤)
-  have h_cont_fderiv : ContinuousOn
-      (fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)) U :=
-    h_contDiff.continuousOn_fderiv_of_isOpen hU_open h_one_le
-  have h_cont_norm : ContinuousOn
-      (fun y : E => ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm) y‖) U :=
-    continuous_norm.comp_continuousOn h_cont_fderiv
-  set K_E : Set E := (extChartAt I γ) '' (tsupport (fun x : M =>
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-      tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) with hKE_def
-  have hKE_compact : IsCompact K_E :=
-    pouTsupport_inter_image_extChartAt_isCompact (I := I) (M := M) γ α
-  have hKE_subset_U : K_E ⊆ U :=
-    pouTsupport_inter_image_subset_extCoordChange_source (I := I) (M := M) γ α
-  by_cases hKE_empty : K_E = ∅
-  · refine ⟨0, le_refl 0, ?_⟩
-    intro b hb
-    have h_mem : extChartAt I γ b ∈ K_E := ⟨b, hb, rfl⟩
-    rw [hKE_empty] at h_mem
-    exact absurd h_mem (Set.notMem_empty _)
-  · have hKE_ne : K_E.Nonempty := Set.nonempty_iff_ne_empty.mpr hKE_empty
-    have h_cont_norm_KE : ContinuousOn
-        (fun y : E => ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm) y‖)
-        K_E := h_cont_norm.mono hKE_subset_U
-    obtain ⟨y_max, _hy_mem, hy_max⟩ :=
-      hKE_compact.exists_isMaxOn hKE_ne h_cont_norm_KE
-    set C₀ : ℝ := ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm) y_max‖
-      with hC₀_def
-    have hC₀_nn : 0 ≤ C₀ := norm_nonneg _
-    refine ⟨C₀, hC₀_nn, ?_⟩
-    intro b hb
-    have h_mem : extChartAt I γ b ∈ K_E := ⟨b, hb, rfl⟩
-    exact hy_max h_mem
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_fderiv_chartTransition_uniform_bound_on_pouTsupport :
-    ∃ K_jacobian : ℝ, 0 ≤ K_jacobian ∧
-      ∀ γ α : M, ∀ b : M,
-        b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-          tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)
-            (extChartAt I γ b)‖ ≤ K_jacobian := by
-  classical
-  suffices h_aux :
-      ∀ S : Finset (M × M),
-        ∃ K_jacobian : ℝ, 0 ≤ K_jacobian ∧
-          ∀ γα ∈ S, ∀ b : M,
-            b ∈ tsupport (fun x : M =>
-                ((chartAtlasPOU I M γα.1 : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-              tsupport (fun x : M =>
-                ((chartAtlasPOU I M γα.2 : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-            ‖fderiv ℝ (extChartAt I γα.2 ∘ (extChartAt I γα.1).symm)
-                (extChartAt I γα.1 b)‖ ≤ K_jacobian by
-    obtain ⟨K_jacobian, hK_nn, hK_le⟩ := h_aux
-      (chartAtlasPOUFinset (I := I) (M := M) ×ˢ
-        chartAtlasPOUFinset (I := I) (M := M))
-    refine ⟨K_jacobian, hK_nn, ?_⟩
-    intro γ α b hb
-    by_cases hγ : γ ∈ chartAtlasPOUFinset (I := I) (M := M)
-    · by_cases hα : α ∈ chartAtlasPOUFinset (I := I) (M := M)
-      · have hmem : (γ, α) ∈
-            chartAtlasPOUFinset (I := I) (M := M) ×ˢ
-              chartAtlasPOUFinset (I := I) (M := M) :=
-          Finset.mem_product.mpr ⟨hγ, hα⟩
-        exact hK_le (γ, α) hmem b hb
-      · have h_empty := pouTsupport_inter_eq_empty_of_right_notMem_finset
-          (I := I) (M := M) γ hα
-        rw [h_empty] at hb
-        exact absurd hb (Set.notMem_empty b)
-    · have h_empty := pouTsupport_inter_eq_empty_of_left_notMem_finset
-        (I := I) (M := M) hγ α
-      rw [h_empty] at hb
-      exact absurd hb (Set.notMem_empty b)
-  intro S
-  induction S using Finset.induction_on with
-  | empty =>
-    refine ⟨0, le_refl 0, ?_⟩
-    intro γα hγα
-    exact absurd hγα (Finset.notMem_empty _)
-  | insert γα S' _hγα_notin ih =>
-    obtain ⟨K_S, hK_S_nn, hK_S_le⟩ := ih
-    obtain ⟨K_γα, hK_γα_nn, hK_γα_le⟩ :=
-      exists_fderiv_chartTransition_bound_on_pouTsupport_pair
-        (E := E) (I := I) (M := M) γα.1 γα.2
-    refine ⟨max K_S K_γα, le_max_of_le_left hK_S_nn, ?_⟩
-    intro δβ hδβ b hb
-    rcases Finset.mem_insert.mp hδβ with heq | hin
-    · subst heq
-      exact le_trans (hK_γα_le b hb) (le_max_right _ _)
-    · exact le_trans (hK_S_le δβ hin b hb) (le_max_left _ _)
+  have hfderiv : ContinuousOn
+      (fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)) e :=
+    hdiff.continuousOn_fderiv_of_isOpen he_open hle
+  have hnorm : ContinuousOn
+      (fun y : E => ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm) y‖) e :=
+    continuous_norm.comp_continuousOn hfderiv
+  have hchart : ContinuousOn (extChartAt I γ)
+      ((chartAt H γ).source ∩ (chartAt H α).source) := by
+    have h := continuousOn_extChartAt (I := I) γ
+    rw [extChartAt_source (I := I)] at h
+    exact h.mono (Set.inter_subset_left)
+  have hmaps : MapsTo (extChartAt I γ)
+      ((chartAt H γ).source ∩ (chartAt H α).source) e :=
+    fun b hb => extChartAt_mem_extCoordChange_source (I := I) (M := M) hb.1 hb.2
+  exact hnorm.comp' hchart hmaps
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartTransition_fderiv_le_uniform_on_pouTsupport :
@@ -707,11 +470,19 @@ theorem chartTransition_fderiv_le_uniform_on_pouTsupport :
           tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)
-            (extChartAt I γ b)‖ ≤ K_jacobian :=
-  exists_fderiv_chartTransition_uniform_bound_on_pouTsupport
-    (E := E) (I := I) (M := M)
+            (extChartAt I γ b)‖ ≤ K_jacobian := by
+  obtain ⟨K, hK, hle⟩ := exists_uniform_bound_on_pouTsupport_fintype
+    (I := I) (M := M) (κ := Unit)
+    (fun γ α _ b => ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)
+      (extChartAt I γ b)‖)
+    (fun γ α _ => chartTransition_fderiv_continuousOn (I := I) (M := M) γ α)
+  refine ⟨K, hK, ?_⟩
+  intro γ α b hb
+  have h := hle γ α Unit.unit b hb
+  rwa [abs_of_nonneg (norm_nonneg _)] at h
 
 end UniformBound
+
 
 end TensorSpectral
 end Parabolic

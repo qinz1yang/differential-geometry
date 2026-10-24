@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenEmbeddingCharts
 
 open scoped Manifold ContDiff Topology
 
@@ -55,6 +56,27 @@ theorem leftDefault_mem_interior [T2Space M] : (leftDefault c hn : M) ∈ (c.int
       norm_num)
   have hyz : y = (3 / 2 : ℝ) • (spherePoint hn : EuclideanSpace ℝ (Fin n)) :=
     c.chart.toPartialEquiv.injOn (c.closedBall_one_subset_source hy) hsource heq
+  have hnorm : ‖y‖ = 3 / 2 := by
+    rw [hyz, BallChart.norm_radial (spherePoint hn) (by norm_num)]
+  linarith
+
+theorem rightDefault_val :
+    (rightDefault d hn : N) = d.chart ((3 / 2 : ℝ) • (spherePoint hn : EuclideanSpace ℝ (Fin n))) :=
+  BallChart.radialMap_val d (spherePoint hn) (3 / 2) _
+
+theorem rightDefault_mem_interior [T2Space N] : (rightDefault d hn : N) ∈ (d.interior : Set N) := by
+  change (rightDefault d hn : N) ∉ d.chart '' Metric.closedBall 0 1
+  rw [rightDefault_val]
+  rintro ⟨y, hy, heq⟩
+  have hy1 : ‖y‖ ≤ 1 := by
+    simpa [Metric.mem_closedBall, dist_zero_right] using hy
+  have hsource : (3 / 2 : ℝ) • (spherePoint hn : EuclideanSpace ℝ (Fin n)) ∈ d.chart.source :=
+    d.closedBall_subset_source (by
+      rw [Metric.mem_closedBall, dist_zero_right,
+        BallChart.norm_radial (spherePoint hn) (by norm_num)]
+      norm_num)
+  have hyz : y = (3 / 2 : ℝ) • (spherePoint hn : EuclideanSpace ℝ (Fin n)) :=
+    d.chart.toPartialEquiv.injOn (d.closedBall_one_subset_source hy) hsource heq
   have hnorm : ‖y‖ = 3 / 2 := by
     rw [hyz, BallChart.norm_radial (spherePoint hn) (by norm_num)]
   linarith
@@ -812,18 +834,176 @@ section TransitionSmooth
 
 variable [T2Space M] [Nonempty H] [IsManifold I ∞ M]
 
-theorem contMDiffOn_leftChart_trans_leftChart (hn : 0 < n)
+private def interiorLeftGeneral : c.interior → ConnectedSumQuotient c d a :=
+  fun u => inl c d a (c.interiorToPunctured u)
+
+omit [Nonempty H] [IsManifold I ∞ M] in
+private theorem continuous_interiorLeftGeneral : Continuous (interiorLeftGeneral c d a) :=
+  (continuous_inl c d a).comp c.continuous_interiorToPunctured
+
+omit [Nonempty H] [IsManifold I ∞ M] in
+private theorem interiorLeftGeneral_injective : Function.Injective (interiorLeftGeneral c d a) :=
+  (inl_injective c d a).comp c.interiorToPunctured_injective
+
+omit [Nonempty H] [IsManifold I ∞ M] in
+private theorem isOpenEmbedding_interiorLeft :
+    Topology.IsOpenEmbedding (interiorLeftGeneral c d a) := by
+  refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
+    (continuous_interiorLeftGeneral c d a) (interiorLeftGeneral_injective c d a) ?_
+  intro U hU
+  have hUopen : IsOpen (c.interiorToPunctured '' U) := by
+    have hbase : IsOpen (Subtype.val '' U) :=
+      c.interior.isOpen.isOpenEmbedding_subtypeVal.isOpenMap U hU
+    have hpre : (Subtype.val : c.Punctured → M) ⁻¹' (Subtype.val '' U) =
+        c.interiorToPunctured '' U := by
+      ext p
+      constructor
+      · rintro ⟨u, hu, hpu⟩
+        exact ⟨u, hu, Subtype.ext hpu⟩
+      · rintro ⟨u, hu, rfl⟩
+        exact ⟨u, hu, rfl⟩
+    rw [← hpre]
+    exact hbase.preimage continuous_subtype_val
+  have hdisj : ∀ z, c.boundaryMap z ∉ c.interiorToPunctured '' U := by
+    rintro z ⟨u, hu, hzu⟩
+    have hmem : (c.boundaryMap z : M) ∈ c.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 :=
+      ⟨(z : EuclideanSpace ℝ (Fin n)), by simp [Metric.mem_closedBall], rfl⟩
+    have hnot : (u : M) ∉ c.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 :=
+      (BallChart.mem_interior (c := c)).mp u.2
+    exact hnot (by simpa only [← hzu, BallChart.interiorToPunctured_val] using hmem)
+  have himg : interiorLeftGeneral c d a '' U = inl c d a '' (c.interiorToPunctured '' U) := by
+    ext x
+    constructor
+    · rintro ⟨u, hu, rfl⟩
+      exact ⟨c.interiorToPunctured u, ⟨u, hu, rfl⟩, rfl⟩
+    · rintro ⟨p, ⟨u, hu, rfl⟩, rfl⟩
+      exact ⟨u, hu, rfl⟩
+  rw [himg]
+  exact isOpen_image_inl c d a hUopen hdisj
+
+private def leftChartRestr (c : BallChart n I M) (_d : BallChart n J N)
+    (_a : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
+    (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
+    OpenPartialHomeomorph c.interior H :=
+  f.subtypeRestr ⟨⟨(leftDefault c hn : M), leftDefault_mem_interior c hn⟩⟩
+
+private noncomputable def leftInteriorChartEmbedding (c : BallChart n I M)
+    (d : BallChart n J N)
+    (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
+    (hn : 0 < n) :
+    OpenPartialHomeomorph c.interior (ConnectedSumQuotient c d a) := by
+  haveI : Nonempty c.interior :=
+    ⟨⟨(leftDefault c hn : M), leftDefault_mem_interior c hn⟩⟩
+  exact Topology.IsOpenEmbedding.toOpenPartialHomeomorph (interiorLeftGeneral c d a)
+    (isOpenEmbedding_interiorLeft c d a)
+
+omit [Nonempty H] [IsManifold I ∞ M] in
+private theorem leftInteriorChartEmbedding_source (hn : 0 < n) :
+    (leftInteriorChartEmbedding c d a hn).source = Set.univ := by
+  have : Nonempty c.interior :=
+    ⟨⟨(leftDefault c hn : M), leftDefault_mem_interior c hn⟩⟩
+  exact Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
+
+omit [Nonempty H] [IsManifold I ∞ M] in
+private theorem leftChartRestr_target (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
+    (leftChartRestr c d a hn f).target = leftChartSource c f := by
+  rw [leftChartRestr, OpenPartialHomeomorph.subtypeRestr_def,
+    OpenPartialHomeomorph.trans_target'']
+  simp [leftChartSource]
+
+omit [IsManifold I ∞ M] in
+private theorem leftChart_eqOnSource_interiorChart (hn : 0 < n)
+    (f : OpenPartialHomeomorph M H) :
+    OpenPartialHomeomorph.EqOnSource (leftChart c d a hn f)
+      ((leftChartRestr c d a hn f).symm.trans (leftInteriorChartEmbedding c d a hn)) := by
+  have hsource : (leftChart c d a hn f).source =
+      ((leftChartRestr c d a hn f).symm.trans (leftInteriorChartEmbedding c d a hn)).source := by
+    rw [leftChart_source, OpenPartialHomeomorph.trans_source,
+      OpenPartialHomeomorph.symm_source, leftChartRestr_target, leftInteriorChartEmbedding_source,
+      Set.preimage_univ, Set.inter_univ]
+  refine ⟨hsource, ?_⟩
+  intro y hy
+  rw [leftChart_apply, OpenPartialHomeomorph.trans_apply]
+  simp only [leftInteriorChartEmbedding]
+  have hy' : y ∈ (leftChartRestr c d a hn f).target := by
+    rw [leftChartRestr_target]
+    exact hy
+  have hval := OpenPartialHomeomorph.subtypeRestr_symm_apply
+    (e := f) (U := c.interior) (hU := ⟨⟨(leftDefault c hn : M), leftDefault_mem_interior c hn⟩⟩)
+    (y := y) hy'
+  have hcoord := leftCoord_val_of_mem c hn f y hy
+  apply congrArg (inl c d a)
+  apply Subtype.ext
+  change (leftCoord c hn f y : M) =
+    (Subtype.val ∘ (f.subtypeRestr
+      ⟨⟨(leftDefault c hn : M), leftDefault_mem_interior c hn⟩⟩).symm) y
+  rw [hval, hcoord]
+
+omit [Nonempty H] in
+private theorem contMDiffOn_leftChartRestr_trans (hn : 0 < n)
     (f g : OpenPartialHomeomorph M H) (hf : f ∈ atlas H M) (hg : g ∈ atlas H M) :
-    ContMDiffOn I I ∞ ((leftChart c d a hn f).trans (leftChart c d a hn g).symm)
-      ((leftChart c d a hn f).trans (leftChart c d a hn g).symm).source := by
+    ContMDiffOn I I ∞
+      ((leftChartRestr c d a hn f).symm.trans (leftChartRestr c d a hn g))
+      ((leftChartRestr c d a hn f).symm.trans (leftChartRestr c d a hn g)).source := by
+  have hs : Nonempty c.interior :=
+    ⟨⟨(leftDefault c hn : M), leftDefault_mem_interior c hn⟩⟩
   have hmem : f.symm.trans g ∈ contDiffGroupoid ∞ I :=
     StructureGroupoid.compatible (contDiffGroupoid ∞ I) hf hg
   have hsmooth : ContMDiffOn I I ∞ (f.symm.trans g) (f.symm.trans g).source :=
     contMDiffOn_of_mem_contDiffGroupoid hmem
-  refine (hsmooth.mono (leftChart_trans_source_subset c d a hn f g)).congr ?_
-  intro y hy
+  have hsub : ((leftChartRestr c d a hn f).symm.trans (leftChartRestr c d a hn g)).source ⊆
+      (f.symm.trans g).source := by
+    intro y hy
+    rw [OpenPartialHomeomorph.trans_source] at hy
+    have hy1target : y ∈ (leftChartRestr c d a hn f).target := by
+      simpa only [OpenPartialHomeomorph.symm_source] using hy.1
+    have hy1 : y ∈ leftChartSource c f := by
+      rwa [leftChartRestr_target] at hy1target
+    obtain ⟨hyf, -⟩ := (mem_leftChartSource c f y).mp hy1
+    have hval := OpenPartialHomeomorph.subtypeRestr_symm_apply
+      (e := f) (U := c.interior) (hU := hs) (y := y) hy1target
+    have hy2 := hy.2
+    simp only [leftChartRestr, OpenPartialHomeomorph.subtypeRestr_source] at hy2
+    have hy2' : (Subtype.val ((leftChartRestr c d a hn f).symm y) : M) ∈ g.source := hy2
+    have hval'' : (Subtype.val ((leftChartRestr c d a hn f).symm y) : M) = (f.symm y : M) := by
+      change (Subtype.val ((f.subtypeRestr hs).symm y) : M) = (f.symm y : M)
+      simpa only [Function.comp_apply] using hval
+    have hgs : f.symm y ∈ g.source := by
+      rwa [hval''] at hy2'
+    change y ∈ f.target ∩ f.symm ⁻¹' g.source
+    exact ⟨hyf, hgs⟩
+  refine (hsmooth.mono hsub).congr (fun y hy => ?_)
+  rw [OpenPartialHomeomorph.trans_source] at hy
+  have hy1target : y ∈ (leftChartRestr c d a hn f).target := by
+    simpa only [OpenPartialHomeomorph.symm_source] using hy.1
+  have hval := OpenPartialHomeomorph.subtypeRestr_symm_apply
+    (e := f) (U := c.interior) (hU := hs) (y := y) hy1target
   rw [OpenPartialHomeomorph.trans_apply, OpenPartialHomeomorph.trans_apply]
-  exact leftChart_trans_apply_eq c d a hn f g hy
+  change (leftChartRestr c d a hn g) ((leftChartRestr c d a hn f).symm y) =
+    g (f.symm y)
+  rw [leftChartRestr, OpenPartialHomeomorph.subtypeRestr_coe]
+  change g ((leftChartRestr c d a hn f).symm y) = g (f.symm y)
+  have hval' : (Subtype.val ((leftChartRestr c d a hn f).symm y) : M) = (f.symm y : M) := hval
+  exact congrArg g hval'
+
+theorem contMDiffOn_leftChart_trans_leftChart (hn : 0 < n)
+    (f g : OpenPartialHomeomorph M H) (hf : f ∈ atlas H M) (hg : g ∈ atlas H M) :
+    ContMDiffOn I I ∞ ((leftChart c d a hn f).trans (leftChart c d a hn g).symm)
+      ((leftChart c d a hn f).trans (leftChart c d a hn g).symm).source := by
+  have hfg := contMDiffOn_leftChartRestr_trans c d a hn f g hf hg
+  have hcont := DifferentialGeometry.Topology.Manifold.contMDiffOn_openEmbedding_chart_trans
+    (e := leftInteriorChartEmbedding c d a hn)
+    (hsrc := leftInteriorChartEmbedding_source c d a hn)
+    (f := leftChartRestr c d a hn f) (g := leftChartRestr c d a hn g) hfg
+  have hEqf := leftChart_eqOnSource_interiorChart c d a hn f
+  have hEqg := leftChart_eqOnSource_interiorChart c d a hn g
+  have hEq := hEqf.trans' hEqg.symm'
+  rw [hEq.source_eq]
+  exact hcont.congr (fun y hy => by
+    rw [← hEq.source_eq] at hy
+    exact hEq.eqOn hy)
 
 end TransitionSmooth
 
@@ -831,18 +1011,176 @@ section TransitionSmoothRight
 
 variable [T2Space N] [Nonempty K] [IsManifold J ∞ N]
 
-theorem contMDiffOn_rightChart_trans_rightChart (hn : 0 < n)
+private def interiorRightGeneral : d.interior → ConnectedSumQuotient c d a :=
+  fun v => inr c d a (d.interiorToPunctured v)
+
+omit [Nonempty K] [IsManifold J ∞ N] in
+private theorem continuous_interiorRightGeneral : Continuous (interiorRightGeneral c d a) :=
+  (continuous_inr c d a).comp d.continuous_interiorToPunctured
+
+omit [Nonempty K] [IsManifold J ∞ N] in
+private theorem interiorRightGeneral_injective : Function.Injective (interiorRightGeneral c d a) :=
+  (inr_injective c d a).comp d.interiorToPunctured_injective
+
+omit [Nonempty K] [IsManifold J ∞ N] in
+private theorem isOpenEmbedding_interiorRight :
+    Topology.IsOpenEmbedding (interiorRightGeneral c d a) := by
+  refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
+    (continuous_interiorRightGeneral c d a) (interiorRightGeneral_injective c d a) ?_
+  intro V hV
+  have hVopen : IsOpen (d.interiorToPunctured '' V) := by
+    have hbase : IsOpen (Subtype.val '' V) :=
+      d.interior.isOpen.isOpenEmbedding_subtypeVal.isOpenMap V hV
+    have hpre : (Subtype.val : d.Punctured → N) ⁻¹' (Subtype.val '' V) =
+        d.interiorToPunctured '' V := by
+      ext q
+      constructor
+      · rintro ⟨v, hv, hqv⟩
+        exact ⟨v, hv, Subtype.ext hqv⟩
+      · rintro ⟨v, hv, rfl⟩
+        exact ⟨v, hv, rfl⟩
+    rw [← hpre]
+    exact hbase.preimage continuous_subtype_val
+  have hdisj : ∀ z, d.boundaryMap z ∉ d.interiorToPunctured '' V := by
+    rintro z ⟨v, hv, hzv⟩
+    have hmem : (d.boundaryMap z : N) ∈ d.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 :=
+      ⟨(z : EuclideanSpace ℝ (Fin n)), by simp [Metric.mem_closedBall], rfl⟩
+    have hnot : (v : N) ∉ d.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 :=
+      (BallChart.mem_interior (c := d)).mp v.2
+    exact hnot (by simpa only [← hzv, BallChart.interiorToPunctured_val] using hmem)
+  have himg : interiorRightGeneral c d a '' V = inr c d a '' (d.interiorToPunctured '' V) := by
+    ext x
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      exact ⟨d.interiorToPunctured v, ⟨v, hv, rfl⟩, rfl⟩
+    · rintro ⟨q, ⟨v, hv, rfl⟩, rfl⟩
+      exact ⟨v, hv, rfl⟩
+  rw [himg]
+  exact isOpen_image_inr c d a hVopen hdisj
+
+private def rightChartRestr (_c : BallChart n I M) (d : BallChart n J N)
+    (_a : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
+    (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
+    OpenPartialHomeomorph d.interior K :=
+  g.subtypeRestr ⟨⟨(rightDefault d hn : N), rightDefault_mem_interior d hn⟩⟩
+
+private noncomputable def rightInteriorChartEmbedding (c : BallChart n I M)
+    (d : BallChart n J N)
+    (a : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 ≃ₜ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
+    (hn : 0 < n) :
+    OpenPartialHomeomorph d.interior (ConnectedSumQuotient c d a) := by
+  haveI : Nonempty d.interior :=
+    ⟨⟨(rightDefault d hn : N), rightDefault_mem_interior d hn⟩⟩
+  exact Topology.IsOpenEmbedding.toOpenPartialHomeomorph (interiorRightGeneral c d a)
+    (isOpenEmbedding_interiorRight c d a)
+
+omit [Nonempty K] [IsManifold J ∞ N] in
+private theorem rightInteriorChartEmbedding_source (hn : 0 < n) :
+    (rightInteriorChartEmbedding c d a hn).source = Set.univ := by
+  have : Nonempty d.interior :=
+    ⟨⟨(rightDefault d hn : N), rightDefault_mem_interior d hn⟩⟩
+  exact Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
+
+omit [Nonempty K] [IsManifold J ∞ N] in
+private theorem rightChartRestr_target (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
+    (rightChartRestr c d a hn g).target = rightChartSource d g := by
+  rw [rightChartRestr, OpenPartialHomeomorph.subtypeRestr_def,
+    OpenPartialHomeomorph.trans_target'']
+  simp [rightChartSource]
+
+omit [IsManifold J ∞ N] in
+private theorem rightChart_eqOnSource_interiorChart (hn : 0 < n)
+    (g : OpenPartialHomeomorph N K) :
+    OpenPartialHomeomorph.EqOnSource (rightChart c d a hn g)
+      ((rightChartRestr c d a hn g).symm.trans (rightInteriorChartEmbedding c d a hn)) := by
+  have hsource : (rightChart c d a hn g).source =
+      ((rightChartRestr c d a hn g).symm.trans (rightInteriorChartEmbedding c d a hn)).source := by
+    rw [rightChart_source, OpenPartialHomeomorph.trans_source,
+      OpenPartialHomeomorph.symm_source, rightChartRestr_target,
+      rightInteriorChartEmbedding_source, Set.preimage_univ, Set.inter_univ]
+  refine ⟨hsource, ?_⟩
+  intro z hz
+  rw [rightChart_apply, OpenPartialHomeomorph.trans_apply]
+  simp only [rightInteriorChartEmbedding]
+  have hz' : z ∈ (rightChartRestr c d a hn g).target := by
+    rw [rightChartRestr_target]
+    exact hz
+  have hval := OpenPartialHomeomorph.subtypeRestr_symm_apply
+    (e := g) (U := d.interior) (hU := ⟨⟨(rightDefault d hn : N), rightDefault_mem_interior d hn⟩⟩)
+    (y := z) hz'
+  have hcoord := rightCoord_val_of_mem d hn g z hz
+  apply congrArg (inr c d a)
+  apply Subtype.ext
+  change (rightCoord d hn g z : N) =
+    (Subtype.val ∘ (g.subtypeRestr
+      ⟨⟨(rightDefault d hn : N), rightDefault_mem_interior d hn⟩⟩).symm) z
+  rw [hval, hcoord]
+
+omit [Nonempty K] in
+private theorem contMDiffOn_rightChartRestr_trans (hn : 0 < n)
     (g h : OpenPartialHomeomorph N K) (hg : g ∈ atlas K N) (hh : h ∈ atlas K N) :
-    ContMDiffOn J J ∞ ((rightChart c d a hn g).trans (rightChart c d a hn h).symm)
-      ((rightChart c d a hn g).trans (rightChart c d a hn h).symm).source := by
+    ContMDiffOn J J ∞
+      ((rightChartRestr c d a hn g).symm.trans (rightChartRestr c d a hn h))
+      ((rightChartRestr c d a hn g).symm.trans (rightChartRestr c d a hn h)).source := by
+  have hs : Nonempty d.interior :=
+    ⟨⟨(rightDefault d hn : N), rightDefault_mem_interior d hn⟩⟩
   have hmem : g.symm.trans h ∈ contDiffGroupoid ∞ J :=
     StructureGroupoid.compatible (contDiffGroupoid ∞ J) hg hh
   have hsmooth : ContMDiffOn J J ∞ (g.symm.trans h) (g.symm.trans h).source :=
     contMDiffOn_of_mem_contDiffGroupoid hmem
-  refine (hsmooth.mono (rightChart_trans_source_subset c d a hn g h)).congr ?_
-  intro z hz
+  have hsub : ((rightChartRestr c d a hn g).symm.trans (rightChartRestr c d a hn h)).source ⊆
+      (g.symm.trans h).source := by
+    intro z hz
+    rw [OpenPartialHomeomorph.trans_source] at hz
+    have hz1target : z ∈ (rightChartRestr c d a hn g).target := by
+      simpa only [OpenPartialHomeomorph.symm_source] using hz.1
+    have hz1 : z ∈ rightChartSource d g := by
+      rwa [rightChartRestr_target] at hz1target
+    obtain ⟨hzg, -⟩ := (mem_rightChartSource d g z).mp hz1
+    have hval := OpenPartialHomeomorph.subtypeRestr_symm_apply
+      (e := g) (U := d.interior) (hU := hs) (y := z) hz1target
+    have hz2 := hz.2
+    simp only [rightChartRestr, OpenPartialHomeomorph.subtypeRestr_source] at hz2
+    have hz2' : (Subtype.val ((rightChartRestr c d a hn g).symm z) : N) ∈ h.source := hz2
+    have hval'' : (Subtype.val ((rightChartRestr c d a hn g).symm z) : N) = (g.symm z : N) := by
+      change (Subtype.val ((g.subtypeRestr hs).symm z) : N) = (g.symm z : N)
+      simpa only [Function.comp_apply] using hval
+    have hhs : g.symm z ∈ h.source := by
+      rwa [hval''] at hz2'
+    change z ∈ g.target ∩ g.symm ⁻¹' h.source
+    exact ⟨hzg, hhs⟩
+  refine (hsmooth.mono hsub).congr (fun z hz => ?_)
+  rw [OpenPartialHomeomorph.trans_source] at hz
+  have hz1target : z ∈ (rightChartRestr c d a hn g).target := by
+    simpa only [OpenPartialHomeomorph.symm_source] using hz.1
+  have hval := OpenPartialHomeomorph.subtypeRestr_symm_apply
+    (e := g) (U := d.interior) (hU := hs) (y := z) hz1target
   rw [OpenPartialHomeomorph.trans_apply, OpenPartialHomeomorph.trans_apply]
-  exact rightChart_trans_apply_eq c d a hn g h hz
+  change (rightChartRestr c d a hn h) ((rightChartRestr c d a hn g).symm z) =
+    h (g.symm z)
+  rw [rightChartRestr, OpenPartialHomeomorph.subtypeRestr_coe]
+  change h ((rightChartRestr c d a hn g).symm z) = h (g.symm z)
+  have hval' : (Subtype.val ((rightChartRestr c d a hn g).symm z) : N) = (g.symm z : N) := hval
+  exact congrArg h hval'
+
+theorem contMDiffOn_rightChart_trans_rightChart (hn : 0 < n)
+    (g h : OpenPartialHomeomorph N K) (hg : g ∈ atlas K N) (hh : h ∈ atlas K N) :
+    ContMDiffOn J J ∞ ((rightChart c d a hn g).trans (rightChart c d a hn h).symm)
+      ((rightChart c d a hn g).trans (rightChart c d a hn h).symm).source := by
+  have hfg := contMDiffOn_rightChartRestr_trans c d a hn g h hg hh
+  have hcont := DifferentialGeometry.Topology.Manifold.contMDiffOn_openEmbedding_chart_trans
+    (e := rightInteriorChartEmbedding c d a hn)
+    (hsrc := rightInteriorChartEmbedding_source c d a hn)
+    (f := rightChartRestr c d a hn g) (g := rightChartRestr c d a hn h) hfg
+  have hEqg := rightChart_eqOnSource_interiorChart c d a hn g
+  have hEqh := rightChart_eqOnSource_interiorChart c d a hn h
+  have hEq := hEqg.trans' hEqh.symm'
+  rw [hEq.source_eq]
+  exact hcont.congr (fun z hz => by
+    rw [← hEq.source_eq] at hz
+    exact hEq.eqOn hz)
 
 end TransitionSmoothRight
 

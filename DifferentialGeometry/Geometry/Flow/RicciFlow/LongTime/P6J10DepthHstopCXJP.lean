@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstExitFinalP6M6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVFinalP6HF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDProtCP6SB2
 
 set_option autoImplicit false
 
@@ -20,29 +22,17 @@ universe u
 private theorem activeStage_eq_of_mem_CXJF2b (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
     H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
+  H.activeStage_eq_of_mem_slab e v h1 h2
 
 private theorem lt_time_succ_of_le_castSucc_CXJF25 (H : ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ := by
-  have hlt : (H.activeStage v : ℕ) < H.eventCount :=
-    lt_of_le_of_lt (Fin.le_iff_val_le_val.mp h) e.isLt
-  have h1 := H.activeStage_before_next v hlt
-  refine h1.trans_le (H.time_strictMono.monotone ?_)
-  rw [Fin.le_iff_val_le_val]
-  simp only [Fin.val_succ]
-  have := Fin.le_iff_val_le_val.mp h
-  simp only [Fin.val_castSucc] at this
-  omega
+    (v : ℝ) < H.time e.succ :=
+  H.lt_time_succ_of_le_castSucc v e h
 
 private theorem activeStage_eq_of_mem_CXJF25 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
     H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
+  H.activeStage_eq_of_mem_slab e v h1 h2
 
 theorem hRicC_scalC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb K ℓ : ℝ} (hC2 : 0 ≤ C2') (KH : RetainedCoreHistory.{u})

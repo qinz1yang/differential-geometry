@@ -17,6 +17,9 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
+import DifferentialGeometry.Analysis.InnerProductSpace.Conormal
+import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
 
 set_option autoImplicit false
 
@@ -859,34 +862,7 @@ private theorem sourceSectionCovariantDerivative_ambient
       (fun p => TotalSpace.mk' E p (Y p))) (v : ℂ) :
     sourceSectionCovariantDerivative g U (fun q => Y (U q)) z v =
       (leviCivitaConnectionOfMetric g) Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
-  let line : ℝ → ℂ := fun t => z + t • v
-  have hl : ContDiff ℝ ∞ line := contDiff_const.add (contDiff_id.smul contDiff_const)
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 (fun t => U (line t)) 0 :=
-    (show ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U (line 0) by simpa [line] using hU).comp 0
-      (hl.contMDiff.contMDiffAt.of_le (by simp))
-  have hX : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
-      (fun p => TotalSpace.mk' E p (Y p)) (U (line 0)) :=
-    hY.mdifferentiable (by simp) (U (line 0))
-  have hvel : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ) : E) =
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v :=
-    source_mfderiv_line (I := 𝓘(ℝ, E)) (r := U)
-      (hU.mdifferentiableAt (by simp)) v
-  have hchain :
-      (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
-        (fun t => Y (U (line t))) 0 : E) =
-      (leviCivitaConnectionOfMetric g) Y (U (line 0))
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ)) :=
-    covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E))
-      (X := Y) (V := fun t => Y (U (line t)))
-      g (fun t => U (line t)) 0 hγ hX (Eventually.of_forall (fun _ => rfl))
-  change (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
-    (fun t => Y (U (line t))) 0 : E) = _
-  rw [hchain, hvel]
-  let A : M → E →L[ℝ] E := fun p => (leviCivitaConnectionOfMetric g) Y p
-  change A (U (line 0)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) =
-    A (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v)
-  have hline0 : line 0 = z := by simp only [line, zero_smul, add_zero]
-  rw [hline0]
+  exact DifferentialGeometry.Geometry.sourceSectionCovariantDerivative_ambient g hU Y hY v
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem contDiffOn_stressWithin_of_smooth_interior
@@ -1112,14 +1088,27 @@ private theorem contDiffOn_ball_indicator_of_collar
       f =ᶠ[𝓝[S ∩ Metric.closedBall p r] q] (fun _ => 0)) :
     ContDiffOn ℝ 1 ((Metric.ball p r).indicator f) S := by
   classical
+  have hzero : ∀ z ∈ (S ∩ Metric.ball p r) ∩ frontier (Metric.ball p r),
+      f z = 0 ∧ fderiv ℝ f z = 0 := by
+    intro z hz
+    by_cases hr : 0 < r
+    · have hzs : dist z p = r := by
+        simpa only [Metric.mem_sphere, frontier_ball p hr.ne'] using hz.2
+      exact absurd hz.1.2 (by
+        rw [Metric.mem_ball]
+        linarith)
+    · have hball : Metric.ball p r = ∅ := Metric.ball_eq_empty.mpr (le_of_not_gt hr)
+      rw [hball] at hz
+      exact (by simpa using hz.1.2 : False).elim
+  have hinside : ContDiffOn ℝ 1 ((Metric.ball p r).indicator f)
+      (S ∩ Metric.ball p r) :=
+    (DifferentialGeometry.Analysis.contDiffOn_indicator_of_frontier_firstJet_zero
+      (hS.inter Metric.isOpen_ball) Metric.isOpen_ball hf hzero).1
   intro q hq
   apply ContDiffAt.contDiffWithinAt
   by_cases hqb : q ∈ Metric.ball p r
-  · have heq : (Metric.ball p r).indicator f =ᶠ[𝓝 q] f := by
-      filter_upwards [Metric.isOpen_ball.mem_nhds hqb] with z hz
-      exact indicator_of_mem hz f
-    exact ((hf q ⟨hq, hqb⟩).contDiffAt
-      ((hS.inter Metric.isOpen_ball).mem_nhds ⟨hq, hqb⟩)).congr_of_eventuallyEq heq
+  · exact (hinside q ⟨hq, hqb⟩).contDiffAt
+      ((hS.inter Metric.isOpen_ball).mem_nhds ⟨hq, hqb⟩)
   · have heq : (Metric.ball p r).indicator f =ᶠ[𝓝 q] (fun _ => 0) := by
       by_cases hqc : q ∈ Metric.closedBall p r
       · have hqs : q ∈ Metric.sphere p r := by
@@ -1256,20 +1245,11 @@ theorem gram_stress_eq_inward_and_outward_flux
     (a * g.inner x V N - b * g.inner x V T) / J = Real.sqrt a * g.inner x V ν ∧
       -((a * g.inner x V N - b * g.inner x V T) / J) =
         Real.sqrt a * g.inner x V (-ν) := by
-  dsimp only
-  have ha : Real.sqrt (g.inner x T T) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (g.pos x T hT))
-  have hJ : Real.sqrt (g.inner x T T * g.inner x N N - g.inner x T N ^ 2) ≠ 0 :=
-    ne_of_gt (Real.sqrt_pos.mpr hdet)
-  have hin : (g.inner x T T * g.inner x V N - g.inner x T N * g.inner x V T) /
-      Real.sqrt (g.inner x T T * g.inner x N N - g.inner x T N ^ 2) =
-      Real.sqrt (g.inner x T T) * g.inner x V
-        ((Real.sqrt (g.inner x T T) *
-          Real.sqrt (g.inner x T T * g.inner x N N - g.inner x T N ^ 2))⁻¹ •
-            (g.inner x T T • N - g.inner x T N • T)) := by
-    simp only [map_smul, map_sub, smul_eq_mul]
-    field_simp [ha, hJ]
-  refine ⟨hin, ?_⟩
-  rw [hin, map_neg, mul_neg]
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.gramStress_eq_sqrt_gram_mul_inner_conormal_of_bilinear_form
+    (F := TangentSpace 𝓘(ℝ, E) x) (B := g.inner x)
+    (fun v w => g.symm x v w) T N V (g.pos x T hT) hdet
+  refine ⟨h.2.2.2, ?_⟩
+  rw [h.2.2.2, map_neg, mul_neg]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem gram_inward_conormal_geometry
@@ -1281,44 +1261,10 @@ theorem gram_inward_conormal_geometry
     let J := Real.sqrt (a * g.inner x N N - b ^ 2)
     let ν := (Real.sqrt a * J)⁻¹ • (a • N - b • T)
     g.inner x ν ν = 1 ∧ g.inner x ν T = 0 ∧ 0 < g.inner x ν N := by
-  let a := g.inner x T T
-  let b := g.inner x T N
-  let Δ := a * g.inner x N N - b ^ 2
-  let d := Real.sqrt a * Real.sqrt Δ
-  let Q := a • N - b • T
-  have ha : 0 < a := g.pos x T hT
-  have hΔ : 0 < Δ := hdet
-  have hd : 0 < d := mul_pos (Real.sqrt_pos.mpr ha) (Real.sqrt_pos.mpr hΔ)
-  have hd2 : d ^ 2 = a * Δ := by
-    dsimp only [d]
-    rw [mul_pow, Real.sq_sqrt ha.le, Real.sq_sqrt hΔ.le]
-  have hNT : g.inner x N T = b := g.symm x N T
-  have hQT : g.inner x Q T = 0 := by
-    simp only [Q, map_sub, map_smul, _root_.sub_apply,
-      _root_.smul_apply, smul_eq_mul, hNT]
-    change a * b - b * a = 0
-    ring
-  have hQN : g.inner x Q N = Δ := by
-    simp only [Q, map_sub, map_smul, _root_.sub_apply,
-      _root_.smul_apply, smul_eq_mul]
-    change a * g.inner x N N - b * b = Δ
-    dsimp [Δ]
-    ring
-  have hQQ : g.inner x Q Q = a * Δ := by
-    change g.inner x Q (a • N - b • T) = a * Δ
-    rw [map_sub, map_smul, map_smul, hQN, hQT]
-    simp only [smul_eq_mul, mul_zero, sub_zero]
-  change g.inner x (d⁻¹ • Q) (d⁻¹ • Q) = 1 ∧
-    g.inner x (d⁻¹ • Q) T = 0 ∧ 0 < g.inner x (d⁻¹ • Q) N
-  have hscale (v : TangentSpace 𝓘(ℝ, E) x) :
-      g.inner x (d⁻¹ • Q) v = d⁻¹ * g.inner x Q v := by
-    simp only [map_smul, _root_.smul_apply, smul_eq_mul]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hscale, map_smul, smul_eq_mul, hQQ, ← hd2]
-    field_simp [hd.ne']
-  · rw [hscale, hQT, mul_zero]
-  · rw [hscale, hQN]
-    exact mul_pos (inv_pos.mpr hd) hΔ
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.gramStress_eq_sqrt_gram_mul_inner_conormal_of_bilinear_form
+    (F := TangentSpace 𝓘(ℝ, E) x) (B := g.inner x)
+    (fun v w => g.symm x v w) T N 0 (g.pos x T hT) hdet
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
 
 def inwardConormalWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (z : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=

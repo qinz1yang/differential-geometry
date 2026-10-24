@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismChain
 
 open Set
 
@@ -99,36 +100,38 @@ theorem exists_isPLHomeomorphOn_prism_union_of_marked_cap
       ρ (p, 1) = g (p, 1) ∧
       ρ '' ({p} ×ˢ Icc (0 : ℝ) 1) =
         f '' ({p} ×ˢ Icc (0 : ℝ) 1) ∪ g '' ({p} ×ˢ Icc (0 : ℝ) 1) := by
-  obtain ⟨f', g', hf', hg', hzero, hone, hmid, hseam, hg'p, haxisf, haxisg⟩ :=
-    exists_marked_half_prisms hP hf hg hcap hp hmark
-  have hagree : EqOn f' g'
-      ((P ×ˢ Icc (0 : ℝ) (1 / 2)) ∩ (P ×ˢ Icc (1 / 2 : ℝ) 1)) := by
-    rintro ⟨x, t⟩ ⟨hx, ht⟩
-    exact hseam ⟨hx.1, le_antisymm hx.2.2 ht.2.1⟩
-  have hsurj : SurjOn f'
-      ((P ×ˢ Icc (0 : ℝ) (1 / 2)) ∩ (P ×ˢ Icc (1 / 2 : ℝ) 1)) (A ∩ B) := by
-    intro y hy
-    obtain ⟨⟨x, t⟩, ⟨hx, rfl⟩, hxy⟩ := hinter ▸ hy
-    exact ⟨(x, 1 / 2), ⟨⟨hx, by norm_num⟩, ⟨hx, by norm_num⟩⟩,
-      (hmid x hx).trans hxy⟩
-  obtain ⟨ρ, hρ, hleft, hright⟩ := exists_isPLHomeomorphOn_union
-    (hP.prod isHPolytope_Icc.isPolyhedron) (hP.prod isHPolytope_Icc.isPolyhedron)
-    hf' hg' hagree hsurj
-  have hunion (Q : Set E) : (Q ×ˢ Icc (0 : ℝ) (1 / 2)) ∪
-      (Q ×ˢ Icc (1 / 2 : ℝ) 1) = Q ×ˢ Icc (0 : ℝ) 1 := by
-    rw [← prod_union, Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)]
-  refine ⟨ρ, hunion P ▸ hρ, ?_, ?_, ?_, ?_⟩
-  · intro x hx
-    exact (hleft ⟨hx, by norm_num⟩).trans (hzero x hx)
-  · have htop : P ×ˢ {(1 : ℝ)} ⊆ P ×ˢ Icc (1 / 2 : ℝ) 1 := by
-      rintro ⟨x, t⟩ ⟨hx, rfl⟩
-      exact ⟨hx, by norm_num⟩
-    exact (hright.mono htop).image_eq.trans hone
-  · exact (hright ⟨hp, by norm_num⟩).trans hg'p
-  · conv_lhs => rw [← hunion {p}, image_union]
-    have hleft' := hleft.mono (prod_mono (singleton_subset_iff.mpr hp) Subset.rfl)
-    have hright' := hright.mono (prod_mono (singleton_subset_iff.mpr hp) Subset.rfl)
-    rw [hleft'.image_eq, hright'.image_eq, haxisf, haxisg]
+  obtain ⟨τ, hτ, hτp, hseam⟩ := exists_prism_cap_transition hP hf hg hcap hp hmark
+  let g' : E × ℝ → F := g ∘ Prod.map τ id
+  have hg' : IsPLHomeomorphOn g' (P ×ˢ Icc (0 : ℝ) 1) B :=
+    (hτ.prodMap isHPolytope_Icc.isPolyhedron.isPLHomeomorphOn_id).trans hg
+  have hseam' : ∀ x ∈ P, f (x, 1) = g' (x, 0) := fun x hx => (hseam x hx).symm
+  obtain ⟨ρ, hρ, hρ0, hρ1, hρX⟩ :=
+    exists_isPLHomeomorphOn_prism_stack hP hf hg' hseam' hinter
+  have htop : ρ '' (P ×ˢ ({1} : Set ℝ)) = g '' (P ×ˢ ({1} : Set ℝ)) := by
+    calc
+      ρ '' (P ×ˢ ({1} : Set ℝ)) = (fun x : E => ρ (x, 1)) '' P := by
+        rw [← (hP.isPLHomeomorphOn_prod_const 1).image_eq, image_image]
+      _ = (fun x : E => g' (x, 1)) '' P := image_congr fun x hx => hρ1 x hx
+      _ = (fun x : E => g (τ x, 1)) '' P := rfl
+      _ = g '' (P ×ˢ ({1} : Set ℝ)) := by
+        have hPtop : (fun x : E => (x, 1)) '' P = P ×ˢ ({1} : Set ℝ) :=
+          (hP.isPLHomeomorphOn_prod_const 1).image_eq
+        rw [show (fun x : E => g (τ x, 1)) =
+          g ∘ Prod.map τ id ∘ (fun x : E => (x, 1)) by rfl]
+        rw [image_comp, image_comp, hPtop, prodMap_image_prod, image_id, hτ.image_eq]
+  have hmarkρ : ρ (p, 1) = g (p, 1) := by
+    rw [hρ1 p hp]
+    change g (τ p, 1) = g (p, 1)
+    rw [hτp]
+  have haxis : ρ '' ({p} ×ˢ Icc (0 : ℝ) 1) =
+      f '' ({p} ×ˢ Icc (0 : ℝ) 1) ∪ g '' ({p} ×ˢ Icc (0 : ℝ) 1) := by
+    rw [hρX {p} (singleton_subset_iff.mpr hp)]
+    congr 1
+    change (g ∘ Prod.map τ id) '' ({p} ×ˢ Icc (0 : ℝ) 1) =
+      g '' ({p} ×ˢ Icc (0 : ℝ) 1)
+    rw [image_comp, prodMap_image_prod, image_id]
+    simp only [image_singleton, hτp]
+  exact ⟨ρ, hρ, hρ0, htop, hmarkρ, haxis⟩
 
 theorem exists_cylindricalDiagram_of_marked_prism_pair
     {P : Set E} (hP : IsPolyhedron P) {A B : Set F} {f g : E × ℝ → F}

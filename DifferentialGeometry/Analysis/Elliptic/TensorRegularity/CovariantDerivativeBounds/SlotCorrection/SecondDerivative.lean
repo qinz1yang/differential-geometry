@@ -269,12 +269,14 @@ private lemma inputSlotChartKernel_iteratedFDeriv_two_uniform_on_pouTsupport
         (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
                         ((extChartAt I α).symm y)) (extChartAt I α b)‖) K_set :=
     hcont.comp hφ_cont hmaps
-  obtain ⟨C, hC_mem⟩ := hK_compact.bddAbove_image hcont_M
+  obtain ⟨C, hC⟩ := hK_compact.exists_bound_of_continuousOn hcont_M
   refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro b hb
-  have hb_K : b ∈ K_set := hb.1
-  have h := hC_mem ⟨b, hb_K, rfl⟩
-  exact le_trans h (le_max_left _ _)
+  have h : ‖iteratedFDeriv ℝ 2
+      (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
+                      ((extChartAt I α).symm y)) (extChartAt I α b)‖ ≤ C := by
+    simpa only [norm_norm] using hC b hb.1
+  exact h.trans (le_max_left _ _)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma outputSlotChartKernel_iteratedFDeriv_two_uniform_on_pouTsupport
@@ -311,12 +313,14 @@ private lemma outputSlotChartKernel_iteratedFDeriv_two_uniform_on_pouTsupport
         (fun y : E => outputSlotChartKernel (I := I) g r s α B.toFun l
                         ((extChartAt I α).symm y)) (extChartAt I α b)‖) K_set :=
     hcont.comp hφ_cont hmaps
-  obtain ⟨C, hC_mem⟩ := hK_compact.bddAbove_image hcont_M
+  obtain ⟨C, hC⟩ := hK_compact.exists_bound_of_continuousOn hcont_M
   refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro b hb
-  have hb_K : b ∈ K_set := hb.1
-  have h := hC_mem ⟨b, hb_K, rfl⟩
-  exact le_trans h (le_max_left _ _)
+  have h : ‖iteratedFDeriv ℝ 2
+      (fun y : E => outputSlotChartKernel (I := I) g r s α B.toFun l
+                      ((extChartAt I α).symm y)) (extChartAt I α b)‖ ≤ C := by
+    simpa only [norm_norm] using hC b hb.1
+  exact h.trans (le_max_left _ _)
 
 end Elliptic
 end Analysis

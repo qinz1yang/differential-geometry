@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrde
 import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Operator.Family.Basic
+import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
 
 noncomputable section
 
@@ -82,49 +83,62 @@ theorem parabolicHessianComponent_euclideanChartRepresentation
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) alpha (u p.time)))
         ((toEuclidean (E := E)).symm p.space) := by
-  let w : Real → E → Real := fun t y ↦ scalarOnE (I := I) alpha (u t) y
-  have hjet := parabolicSpatialJet_linearEquiv
-    (toEuclidean (E := E)).symm w 2 p
-  unfold parabolicHessianComponent
-  rw [show parabolicSpatialJet 2
-      (parabolicEuclideanChartRepresentation I alpha u) p =
-        (parabolicSpatialJet 2 w
-          (parabolicLinearMap
-            ((toEuclidean (E := E)).symm : EuclN E →L[Real] E) p)).compContinuousLinearMap
-              (fun _ ↦ ((toEuclidean (E := E)).symm : EuclN E →L[Real] E)) by
-    exact hjet]
+  let e : EuclN E →L[Real] E := (toEuclidean (E := E)).symm
+  let phi : EuclN E → E := fun x => e x
+  let f : E → Real := scalarOnE (I := I) alpha (u p.time)
+  have hf : ContDiffAt Real 2 f (phi p.space) := by
+    change ContDiffAt Real 2 (scalarOnE (I := I) alpha (u p.time))
+      ((toEuclidean (E := E)).symm p.space)
+    exact hu.of_le (by norm_num)
+  have hphi : ContDiffAt Real 2 phi p.space := by
+    fun_prop
+  have hchain := hessianCurryEquiv_iteratedFDeriv_two_comp
+    (f := f) (phi := phi) hf hphi
+  have hDphiFun : fderiv Real phi = fun _ => e := by
+    funext x
+    exact (e.hasFDerivAt (x := x)).fderiv
+  have hDphi : fderiv Real phi p.space = e := by
+    rw [hDphiFun]
+  have hD2phi : hessianCurryEquiv (EuclN E) E
+      (iteratedFDeriv Real 2 phi p.space) = 0 := by
+    rw [hessianCurryEquiv_iteratedFDeriv_two_eq_fderiv, hDphiFun]
+    simp
+  have hbasis (k : Fin (Module.finrank Real E)) :
+      e (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k) =
+        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+    change (toEuclidean (E := E)).symm
+        (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real k) =
+      DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
+    rw [EuclideanSpace.basisFun_apply,
+      DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+  change hessianCurryEquiv (EuclN E) Real
+      (iteratedFDeriv Real 2 (f ∘ phi) p.space)
+      (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real i)
+      (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real j) =
+    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        (scalarOnE (I := I) alpha (u p.time)))
+      ((toEuclidean (E := E)).symm p.space)
+  rw [hchain, hDphi, hD2phi]
+  simp only [c2PullbackHessian, add_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, zero_apply,
+    ContinuousLinearMap.map_zero, zero_add]
   simp only [hessianCurryEquiv, LinearIsometryEquiv.trans_apply,
-    continuousMultilinearCurryRightEquiv_apply',
     continuousMultilinearCurryFin1_apply,
-    ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  calc
-    _ = (parabolicSpatialJet 2 w
-          (parabolicLinearMap
-            ((toEuclidean (E := E)).symm : EuclN E →L[Real] E) p))
-        ![(toEuclidean (E := E)).symm
-            (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real i),
-          (toEuclidean (E := E)).symm
-            (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real j)] := by
-      congr 1
-      funext q
-      fin_cases q <;> rfl
-    _ = _ := by
-      change iteratedFDeriv Real 2 (w p.time)
-        ((toEuclidean (E := E)).symm p.space)
-        ![(toEuclidean (E := E)).symm
-            (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real i),
-          (toEuclidean (E := E)).symm
-            (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real j)] = _
-      rw [show (toEuclidean (E := E)).symm
-          (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real i) =
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i by
-        rw [EuclideanSpace.basisFun_apply, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]]
-      rw [show (toEuclidean (E := E)).symm
-          (EuclideanSpace.basisFun (Fin (Module.finrank Real E)) Real j) =
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j by
-        rw [EuclideanSpace.basisFun_apply, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]]
-      exact (DifferentialGeometry.Analysis.Calculus.partialDeriv_partialDeriv_eq_iteratedFDeriv_two
-        (scalarOnE (I := I) alpha (u p.time)) hu i j).symm
+    continuousMultilinearCurryRightEquiv_apply']
+  rw [hbasis i, hbasis j]
+  rw [show (Fin.snoc (Fin.snoc 0
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) : Fin 2 → E) =
+      ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i,
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] by
+    funext k
+    fin_cases k <;> rfl]
+  rw [show phi p.space = (toEuclidean (E := E)).symm p.space by rfl]
+  simpa only [f] using
+    (DifferentialGeometry.Analysis.Calculus.partialDeriv_partialDeriv_eq_iteratedFDeriv_two
+      f hu i j).symm
 
 def euclideanChartPoint
     (alpha : M) (p : ParabolicPoint (EuclN E)) : M :=

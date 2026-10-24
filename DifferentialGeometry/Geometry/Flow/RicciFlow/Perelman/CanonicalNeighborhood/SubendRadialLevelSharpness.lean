@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RadialLevelCalibration
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.MetricSpace.RadialSet
 
 set_option autoImplicit false
 noncomputable section
@@ -193,22 +194,59 @@ theorem exists_hrays_of_endGeometry {g : SmoothRiemannianMetric I3 W} (H : Finit
   obtain ⟨i₀, hi₀⟩ := endData.rays
   exact ⟨i₀, fun i hi x hx => hi₀ x (antitone_nat_of_succ_le H.nested hi hx)⟩
 
+private def endRayToRay {E : UniformSpace.Completion W} (a : EndRay E) :
+    DifferentialGeometry.Topology.Ray E where
+  length := a.length
+  length_pos := a.length_pos
+  point := fun s => (a.point s : UniformSpace.Completion W)
+  radial := a.radial
+
+omit [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W] in
+private theorem length_eq_of_ray_point_eq_endRay {E : UniformSpace.Completion W}
+    {a : DifferentialGeometry.Topology.Ray E} {b : EndRay E}
+    (h : a.point a.length = (b.point b.length : UniformSpace.Completion W)) :
+    a.length = b.length := by
+  have ha := a.radial a.length ⟨a.length_pos, le_rfl⟩
+  have hb := b.radial b.length ⟨b.length_pos, le_rfl⟩
+  rw [h] at ha
+  exact ha.symm.trans hb
+
 theorem subend_subset_closedBall_iff_forall_rayLength_le {g : SmoothRiemannianMetric I3 W}
     {H : FiniteHorn g} {i : ℕ} {r : ℝ}
     (hrays : ∀ x ∈ H.subend i, ∃ a : EndRay H.endpoint, a.point a.length = x) :
     H.subend i ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint ≤ r} ↔
       ∀ a : EndRay H.endpoint, a.point a.length ∈ H.subend i → a.length ≤ r := by
+  have hrays' : ∀ y ∈ (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i,
+      ∃ a : DifferentialGeometry.Topology.Ray H.endpoint, a.point a.length = y := by
+    rintro y ⟨x, hx, rfl⟩
+    obtain ⟨a, ha⟩ := hrays x hx
+    exact ⟨endRayToRay a, by
+      change (a.point a.length : UniformSpace.Completion W) = (x : UniformSpace.Completion W)
+      rw [ha]⟩
   constructor
   · intro h a ha
-    have hthis : dist (a.point a.length : UniformSpace.Completion W) H.endpoint ≤ r := h ha
-    rwa [a.radial a.length ⟨a.length_pos, le_rfl⟩] at hthis
+    have hL : (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i ⊆
+        Metric.closedBall H.endpoint r := by
+      rintro y ⟨x, hx, rfl⟩
+      exact h hx
+    have hR := (DifferentialGeometry.Topology.subset_closedBall_iff_forall_rayLength_le
+      (S := (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) hrays').1 hL
+    have hgen := hR (endRayToRay a) ⟨a.point a.length, ha, rfl⟩
+    simpa only [endRayToRay] using hgen
   · intro h x hx
-    obtain ⟨a, ha⟩ := hrays x hx
-    have hle : a.length ≤ r := h a (by rwa [ha])
-    have hthis : dist (a.point a.length : UniformSpace.Completion W) H.endpoint ≤ r := by
-      rwa [a.radial a.length ⟨a.length_pos, le_rfl⟩]
-    change dist (x : UniformSpace.Completion W) H.endpoint ≤ r
-    rwa [← ha]
+    have hR : ∀ a : DifferentialGeometry.Topology.Ray H.endpoint,
+        a.point a.length ∈ (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i →
+          a.length ≤ r := by
+      intro a ha
+      rcases ha with ⟨y, hy, hay⟩
+      obtain ⟨b, hb⟩ := hrays y hy
+      have hlen : a.length = b.length :=
+        length_eq_of_ray_point_eq_endRay (hay.symm.trans (by rw [hb]))
+      rw [hlen]
+      exact h b (by rwa [hb])
+    have hL := (DifferentialGeometry.Topology.subset_closedBall_iff_forall_rayLength_le
+      (S := (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i) hrays').2 hR
+    exact hL ⟨x, hx, rfl⟩
 
 variable [SigmaCompactSpace W] in
 theorem finite_horn_barriers_of_inner_sharpness_density {g : SmoothRiemannianMetric I3 W}

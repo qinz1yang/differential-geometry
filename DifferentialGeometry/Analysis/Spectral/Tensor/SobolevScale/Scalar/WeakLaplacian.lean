@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
+import Mathlib.Topology.DenseEmbedding
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace RealInnerProductSpace

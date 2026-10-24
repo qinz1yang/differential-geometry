@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureFinalP6M
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
 
 set_option autoImplicit false
 
@@ -42,24 +43,10 @@ theorem exists_tracedPinching_of_pre841 {H : ℕ → ObservedHistory.{u}}
   refine ⟨Phi, hPhi, fun D T _ _ => Eventually.of_forall fun n x _ v hvt _ tr => ?_⟩
   have hfixed := d.native.pinching n v
     (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
-  have hpair := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ _ _).mp hfixed
   have hage : d.native.pinchingShift ≤ d.native.pinchingShift + (v : ℝ) :=
     le_add_of_nonneg_right v.2.1
-  have h2 := hbound _ hage _ _ hpair
-  have hpos := hPhi.pos (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
-    (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt ((H n).stageMetric ((H n).activeStage v) v)
-    (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) (by
-      change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-      simp)
-  apply (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
-    basis horth).mpr
-  rcases le_or_gt 0 (leastCurvatureOperatorEigenvalueAt ((H n).stageMetric ((H n).activeStage v) v)
-      (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
-      (metricAlgebraicCurvatureTensorAt ((H n).stageMetric ((H n).activeStage v) v)
-        (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))) with h | h
-  · linarith
-  · linarith
+  exact DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI
+    hPhi hbound _ hage _ hfixed
 
 theorem false_of_selection_eventSlab_main :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧

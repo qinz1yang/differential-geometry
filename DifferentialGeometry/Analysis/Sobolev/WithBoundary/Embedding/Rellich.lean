@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
 import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+import DifferentialGeometry.Topology.Sequences.Diagonal
 
 noncomputable section
 
@@ -147,22 +148,40 @@ private lemma exists_diagonal_chart_rellich_subseq
                 2 (volume.restrict (Metric.ball (0 : EuN) R)))
               atTop (𝓝 0) := by
   classical
-  induction S using Finset.induction_on with
-  | empty =>
-      exact ⟨id, strictMono_id, fun α hα => absurd hα (Finset.notMem_empty α)⟩
-  | insert a S ha ih =>
-      rcases ih with ⟨φ, hφ, hprev⟩
-      rcases exists_chart_rellich_subseq (n := n) (M := M) g hu_smooth hu_int hu_bdd a φ with
-        ⟨σ, hσ, R, hR, hsupp, w, hw, hconv⟩
-      refine ⟨φ ∘ σ, hφ.comp hσ, ?_⟩
-      intro α hα
-      rcases Finset.mem_insert.mp hα with rfl | hα
-      · exact ⟨R, hR, hsupp, w, hw, hconv⟩
-      · rcases hprev α hα with ⟨Rα, hRα, hsuppα, wα, hwα, hconvα⟩
-        refine ⟨Rα, hRα, fun k => hsuppα (σ k), wα, hwα, ?_⟩
-        exact hconvα.comp
-          (tendsto_atTop_atTop_of_monotone hσ.monotone
-            (fun k => ⟨k, hσ.id_le k⟩))
+  let P : M → (ℕ → ℕ) → Prop := fun α φ =>
+    ∃ R : ℝ, 0 < R ∧
+      (∀ k, tsupport
+        (chartSmoothExt (n := n) (M := M) α
+          (fun x : M =>
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+              : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)) ⊆
+        Metric.ball (0 : EuN) R) ∧
+      ∃ w : EuN → ℝ,
+        MemLp w 2 (volume.restrict (Metric.ball (0 : EuN) R)) ∧
+        Tendsto
+          (fun k => eLpNorm
+            (fun z => chartSmoothExt (n := n) (M := M) α
+                (fun x : M =>
+                  (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+                    : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x) z - w z)
+            2 (volume.restrict (Metric.ball (0 : EuN) R)))
+          atTop (𝓝 0)
+  have hsub : ∀ α (φ σ : ℕ → ℕ), StrictMono σ → P α φ → P α (φ ∘ σ) := by
+    intro α φ σ hσ hP
+    obtain ⟨R, hR, hsupp, w, hw, hconv⟩ := hP
+    exact ⟨R, hR, fun k => hsupp (σ k), w, hw,
+      hconv.comp (tendsto_atTop_atTop_of_monotone hσ.monotone
+        (fun k => ⟨k, hσ.id_le k⟩))⟩
+  have hext : ∀ α (φ : ℕ → ℕ), StrictMono φ →
+      ∃ σ : ℕ → ℕ, StrictMono σ ∧ P α (φ ∘ σ) := by
+    intro α φ hφ
+    obtain ⟨σ, hσ, R, hR, hsupp, w, hw, hconv⟩ :=
+      exists_chart_rellich_subseq (n := n) (M := M) g hu_smooth hu_int hu_bdd α φ
+    exact ⟨σ, hσ, R, hR, hsupp, w, hw, hconv⟩
+  obtain ⟨φ, hφ, hP⟩ :=
+    DifferentialGeometry.Topology.exists_strictMono_forall_of_forall_subseq S
+      (fun α _ => hsub α) (fun α _ => hext α)
+  exact ⟨φ, hφ, fun α hα => hP α hα⟩
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
 private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm

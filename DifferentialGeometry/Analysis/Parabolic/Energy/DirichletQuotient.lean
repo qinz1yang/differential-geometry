@@ -6,6 +6,7 @@ import Mathlib.Tactic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.Compact
 import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyComparison
 
 noncomputable section
 open scoped InnerProductSpace
@@ -262,18 +263,6 @@ open Set Filter
 open scoped Topology
 namespace DifferentialGeometry.Analysis
 
-private theorem le_exp_mul_of_deriv_le_mul
-    {f f' : ℝ → ℝ} {a b C : ℝ} (hab : a < b)
-    (hf : ContinuousOn f (Icc a b))
-    (hd : ∀ t ∈ Ioo a b, HasDerivAt f (f' t) t)
-    (hbound : ∀ t ∈ Ioo a b, f' t ≤ C * f t) :
-    f b ≤ Real.exp (C * (b - a)) * f a := by
-  have h := DifferentialGeometry.exp_neg_intervalIntegral_mul_le_of_deriv_add_mul_nonneg hab
-    hf.neg (a := fun _ => -C) continuousOn_const
-    (fun t ht => (hd t ht).neg) (fun t ht => by have hh := hbound t ht; dsimp; linarith)
-  simp only [intervalIntegral.integral_const,smul_eq_mul,mul_neg,neg_neg] at h
-  simpa only [Pi.neg_apply,mul_neg,neg_mul,neg_le_neg_iff,mul_comm] using h
-
 theorem terminal_positive_of_dirichlet_quotient_bounds
     {energy frequency energy' frequency' : ℝ → ℝ} {a b K B C : ℝ}
     (hab : a < b) (hK : 0 ≤ K) (hB : 0 ≤ B)
@@ -286,47 +275,22 @@ theorem terminal_positive_of_dirichlet_quotient_bounds
     (hNbound : ∀ t ∈ Ioo a b, frequency' t ≤ K * frequency t + B)
     (hEbound : ∀ t ∈ Ioo a b, -(2 * frequency t + C) * energy t ≤ energy' t) :
     0 < energy b := by
-  let bound := (frequency a + 1) * Real.exp ((K + B) * (b - a))
-  have hfreqA : 0 ≤ frequency a := hnonneg a ⟨le_rfl,hab⟩
-  have hfreq (t : ℝ) (ht : t ∈ Ico a b) : frequency t ≤ bound := by
-    rcases ht.1.eq_or_lt with rfl | hat
-    · have hExp : 1 ≤ Real.exp ((K + B) * (b - a)) :=
-        Real.one_le_exp_iff.mpr (mul_nonneg (add_nonneg hK hB) (sub_pos.mpr hab).le)
-      dsimp [bound]
-      nlinarith
-    · have hncont : ContinuousOn (fun s => frequency s + 1) (Icc a t) :=
-        (hfrequency.mono fun s hs => ⟨hs.1,hs.2.trans_lt ht.2⟩).add continuousOn_const
-      have hfreq' := le_exp_mul_of_deriv_le_mul hat hncont
-        (fun s hs => (hN s ⟨hs.1,hs.2.trans ht.2⟩).add_const 1)
-        (C := K + B) (fun s hs => by
-          have hn := hNbound s ⟨hs.1,hs.2.trans ht.2⟩
-          have hnn := hnonneg s ⟨hs.1.le,hs.2.trans ht.2⟩
-          nlinarith)
-      have hExp : Real.exp ((K + B) * (t - a)) ≤ Real.exp ((K + B) * (b - a)) :=
-        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le a) (add_nonneg hK hB))
-      have hh := mul_le_mul_of_nonneg_right hExp (by linarith : 0 ≤ frequency a + 1)
-      dsimp [bound]
-      nlinarith
-  have hlower (t : ℝ) (ht : t ∈ Ioo a b) :
-      Real.exp (-(2 * bound + C) * (t - a)) * energy a ≤ energy t := by
-    have hh := DifferentialGeometry.exp_neg_intervalIntegral_mul_le_of_deriv_add_mul_nonneg ht.1
-      (henergy.mono (Icc_subset_Icc_right ht.2.le))
-      (a := fun _ => 2 * bound + C) continuousOn_const
-      (fun s hs => hE s ⟨hs.1,hs.2.trans ht.2⟩)
-      (fun s hs => by
-        have hne := hEbound s ⟨hs.1,hs.2.trans ht.2⟩
-        have hf := hfreq s ⟨hs.1.le,hs.2.trans ht.2⟩
-        have he := (hpositive s ⟨hs.1.le,hs.2.trans ht.2⟩).le
-        nlinarith)
-    simpa only [intervalIntegral.integral_const,smul_eq_mul,neg_mul,mul_neg,mul_comm] using hh
-  have hlim : Real.exp (-(2 * bound + C) * (b - a)) * energy a ≤ energy b := by
-    apply le_of_tendsto_of_tendsto
-      (((Real.continuous_exp.comp (continuous_const.mul (continuous_id.sub continuous_const))).mul
-        continuous_const).continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
-      ((henergy b ⟨hab.le,le_rfl⟩).mono_of_mem_nhdsWithin (Icc_mem_nhdsLT hab))
+  have hb_nonneg : 0 ≤ energy b := by
+    apply ge_of_tendsto
+      ((henergy b ⟨hab.le, le_rfl⟩).mono_of_mem_nhdsWithin (Icc_mem_nhdsLT hab))
     filter_upwards [Ioo_mem_nhdsLT hab] with t ht
-    exact hlower t ht
-  exact (mul_pos (Real.exp_pos _) (hpositive a ⟨le_rfl,hab⟩)).trans_le hlim
+    exact (hpositive t ⟨ht.1.le, ht.2⟩).le
+  by_contra hnot
+  have hb_eq : energy b = 0 := le_antisymm (le_of_not_gt hnot) hb_nonneg
+  have hzero := ODE.eq_zero_of_terminal_zero_of_energy_bounds hab hK hB henergy
+    (hfrequency.mono (fun t ht => ⟨ht.1.le, ht.2⟩))
+    (fun t ht => by
+      rcases ht.2.eq_or_lt with h | h
+      · exact h ▸ hb_nonneg
+      · exact (hpositive t ⟨ht.1, h⟩).le)
+    (fun t ht => hnonneg t ⟨ht.1.le, ht.2⟩)
+    hE hN hNbound hEbound hb_eq
+  exact (ne_of_gt (hpositive a ⟨le_rfl, hab⟩)) (hzero a ⟨le_rfl, hab.le⟩)
 
 end DifferentialGeometry.Analysis
 
@@ -353,26 +317,29 @@ theorem eq_zero_of_terminal_zero_of_dirichlet_quotient_bounds
   have hzero (t : ℝ) (ht : t ∈ Ioo a b) : energy t = 0 := by
     by_contra hne
     have hp : 0 < energy t := lt_of_le_of_ne (hnonneg t (Ioo_subset_Icc_self ht)) (Ne.symm hne)
-    obtain ⟨c,hc,hcz,hpos⟩ := exists_first_zero_of_nonneg_on_interval ht.2
+    obtain ⟨c, hc, hcz, hpos⟩ := exists_first_zero_of_nonneg_on_interval ht.2
       (henergy.mono (Icc_subset_Icc_left ht.1.le))
-      (fun s hs => hnonneg s ⟨ht.1.le.trans hs.1,hs.2⟩) hp hterminal
+      (fun s hs => hnonneg s ⟨ht.1.le.trans hs.1, hs.2⟩) hp hterminal
+    have hsub : Icc t c ⊆ Icc a b := fun s hs => ⟨ht.1.le.trans hs.1, hs.2.trans hc.2⟩
+    have hsubopen : Ioo t c ⊆ Ioo a b := fun s hs => ⟨ht.1.trans hs.1, hs.2.trans_le hc.2⟩
     let N := fun s => dirichlet s / energy s
-    let N' := fun s => (dirichlet' s * energy s - dirichlet s * energy' s) / (energy s)^2
-    have hsub : Icc t c ⊆ Icc a b := fun s hs => ⟨ht.1.le.trans hs.1,hs.2.trans hc.2⟩
-    have hsubopen : Ioo t c ⊆ Ioo a b := fun s hs => ⟨ht.1.trans hs.1,hs.2.trans_le hc.2⟩
-    have hNcont : ContinuousOn N (Ico t c) :=
-      (hdirichlet.mono (fun s hs => ⟨ht.1.trans_le hs.1,hs.2.trans_le hc.2⟩)).div
-        ((henergy.mono hsub).mono Ico_subset_Icc_self) (fun s hs => (hpos s hs).ne')
-    have hnpos : ∀ s ∈ Ico t c, 0 ≤ N s := fun s hs =>
-      div_nonneg (hdnonneg s (hsub (Ico_subset_Icc_self hs))) (hpos s hs).le
+    let N' := fun s => (dirichlet' s * energy s - dirichlet s * energy' s) / (energy s) ^ 2
+    have hNcont : ContinuousOn N (Ioo t c) :=
+      (hdirichlet.mono (fun s hs => ⟨ht.1.trans hs.1, hs.2.trans_le hc.2⟩)).div
+        ((henergy.mono hsub).mono Ioo_subset_Icc_self) (fun s hs => (hpos s ⟨hs.1.le, hs.2⟩).ne')
+    have hNnonneg : ∀ s ∈ Ioo t c, 0 ≤ N s := fun s hs =>
+      div_nonneg (hdnonneg s (hsub (Ioo_subset_Icc_self hs))) (hpos s ⟨hs.1.le, hs.2⟩).le
     have hNd : ∀ s ∈ Ioo t c, HasDerivAt N (N' s) s := fun s hs =>
-      (hD s (hsubopen hs)).fun_div (hE s (hsubopen hs)) (hpos s ⟨hs.1.le,hs.2⟩).ne'
-    have hpositive := terminal_positive_of_dirichlet_quotient_bounds hc.1 hK hB
-      (henergy.mono hsub) hNcont hpos hnpos
-      (fun s hs => hE s (hsubopen hs)) hNd
-      (fun s hs => hNbound s (hsubopen hs) (hpos s ⟨hs.1.le,hs.2⟩))
-      (fun s hs => hEbound s (hsubopen hs) (hpos s ⟨hs.1.le,hs.2⟩))
-    exact (ne_of_gt hpositive) hcz
+      (hD s (hsubopen hs)).fun_div (hE s (hsubopen hs)) (hpos s ⟨hs.1.le, hs.2⟩).ne'
+    have hNbound' : ∀ s ∈ Ioo t c, N' s ≤ K * N s + B := fun s hs =>
+      hNbound s (hsubopen hs) (hpos s ⟨hs.1.le, hs.2⟩)
+    have hEbound' : ∀ s ∈ Ioo t c, -(2 * N s + C) * energy s ≤ energy' s := fun s hs =>
+      hEbound s (hsubopen hs) (hpos s ⟨hs.1.le, hs.2⟩)
+    have hzero' := ODE.eq_zero_of_terminal_zero_of_energy_bounds hc.1 hK hB
+      (henergy.mono hsub) hNcont
+      (fun s hs => hnonneg s (hsub hs)) hNnonneg
+      (fun s hs => hE s (hsubopen hs)) hNd hNbound' hEbound' hcz
+    exact (ne_of_gt hp) (hzero' t ⟨le_rfl, hc.1.le⟩)
   have hEq : Set.EqOn energy (fun _ => 0) (Ioo a b) := fun s hs => hzero s hs
   exact hEq.of_subset_closure henergy continuousOn_const Ioo_subset_Icc_self
     (by rw [closure_Ioo hab.ne])

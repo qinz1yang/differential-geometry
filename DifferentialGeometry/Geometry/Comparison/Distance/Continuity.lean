@@ -10,6 +10,8 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Geometry.Metric.Distance.PathBound
+import DifferentialGeometry.Topology.Metric.CompactUniformity
 
 open Set Function Filter Bundle Manifold Metric MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal NNReal Uniformity
@@ -204,64 +206,73 @@ theorem param_edist_le
       ENNReal.ofReal (L * dist u v) := by
   let η := ContinuousAffineMap.lineMap (R := ℝ) u v
   let γ : ℝ → M := Ψ ∘ η
-  have hηU : MapsTo η (Set.Icc (0 : ℝ) 1) U := by
+  have hηU : Set.MapsTo η (Set.Icc (0 : ℝ) 1) U := by
     intro t ht
     apply hseg
     rw [segment_eq_image_lineMap]
     exact ⟨t, ht, rfl⟩
-  have hηsource : MapsTo η (Set.Icc (0 : ℝ) 1) Ψ.source :=
-    fun t ht ↦ hU (hηU ht)
+  have hηsource : Set.MapsTo η (Set.Icc (0 : ℝ) 1) Ψ.source :=
+    fun t ht => hU (hηU ht)
   have hηsmooth :
       ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 η (Set.Icc (0 : ℝ) 1) := by
     rw [contMDiffOn_iff_contDiffOn]
     exact η.contDiff.contDiffOn
-  have hγsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc (0 : ℝ) 1) :=
-    Ψ.contMDiffOn_toFun.comp hηsmooth hηsource
-  have hγzero : γ 0 = Ψ u := by
-    simp only [γ, Function.comp_apply, η, ContinuousAffineMap.coe_lineMap_eq,
-      AffineMap.lineMap_apply_zero]
-  have hγone : γ 1 = Ψ v := by
-    simp only [γ, Function.comp_apply, η, ContinuousAffineMap.coe_lineMap_eq,
-      AffineMap.lineMap_apply_one]
-  have hpoint : ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      ‖mfderiv 𝓘(ℝ, ℝ) I γ t 1‖ₑ ≤
-        ENNReal.ofReal (L * dist u v) := by
-    intro t ht
-    have hΨdiff : MDifferentiableAt 𝓘(ℝ, E) I Ψ (η t) :=
-      Ψ.mdifferentiableAt one_ne_zero (hηsource ht)
-    have hηdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) η t := by
-      rw [mdifferentiableAt_iff_differentiableAt]
-      exact η.differentiableAt
-    have hchain :
-        mfderiv 𝓘(ℝ, ℝ) I γ t 1 =
-          mfderiv 𝓘(ℝ, E) I Ψ (η t)
-            (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) η t 1) := by
-      rw [show γ = Ψ ∘ η from rfl, mfderiv_comp t hΨdiff hηdiff]
+  have hC : 0 ≤ max L 0 := le_max_right _ _
+  have hbound : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+      ∀ v : TangentSpace 𝓘(ℝ, E) (η t),
+      ‖mfderiv 𝓘(ℝ, E) I Ψ (η t) v‖ₑ ≤
+        ENNReal.ofReal (max L 0) * ‖v‖ₑ := by
+    intro t ht v
+    have hv : ‖v‖ₑ = ENNReal.ofReal ‖(v : E)‖ := by
+      rw [← ofReal_norm]
+    have h := hspd (η t) (hηU ⟨ht.1.le, ht.2.le⟩) (v : E)
+    by_cases hL : 0 ≤ L
+    · rw [max_eq_left hL, hv, ← ENNReal.ofReal_mul hL]
+      exact h
+    · have hLneg : L < 0 := lt_of_not_ge hL
+      have hnonpos : L * ‖v‖ ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg hLneg.le (norm_nonneg _)
+      have hzero : ENNReal.ofReal (L * ‖v‖) = 0 :=
+        ENNReal.ofReal_eq_zero.mpr hnonpos
+      rw [max_eq_right hLneg.le]
+      simp only [ENNReal.ofReal_zero, zero_mul]
+      exact h.trans_eq hzero
+  have hpath : Manifold.riemannianEDist I (Ψ (η 0)) (Ψ (η 1)) ≤
+      ENNReal.ofReal (max L 0) * Manifold.pathELength 𝓘(ℝ, E) η 0 1 := by
+    exact DifferentialGeometry.Geometry.Metric.edist_le_mul_pathELength_of_enorm_mfderiv_le
+      (I := 𝓘(ℝ, E)) (J := I) (f := (Ψ : E → M)) (U := Ψ.source)
+      (hU := Ψ.open_source) (hf := Ψ.contMDiffOn_toFun)
+      (γ := η) (a := 0) (b := 1) (C := max L 0) hC zero_le_one
+      hηsmooth hηsource hbound
+  have hlen : Manifold.pathELength 𝓘(ℝ, E) η 0 1 =
+      ENNReal.ofReal (dist u v) := by
+    rw [Manifold.pathELength_eq_lintegral_mfderivWithin_Icc]
+    simp only [mfderivWithin_eq_fderivWithin]
+    refine (MeasureTheory.setLIntegral_congr_fun
+      (g := fun t : ℝ => ‖fderivWithin ℝ (⇑η) (Set.Icc (0 : ℝ) 1) t 1‖ₑ)
+      measurableSet_Icc ?_).trans ?_
+    · intro t ht
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
+      have h1 : (NormedSpace.fromTangentSpace t)
+          (1 : TangentSpace 𝓘(ℝ, ℝ) t) = (1 : ℝ) := rfl
+      rw [h1]
       rfl
-    have hηderiv :
-        mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) η t 1 = v - u := by
-      rw [mfderiv_eq_fderiv, η.fderiv]
-      change ((AffineMap.lineMap u v).linear : ℝ →ₗ[ℝ] E) 1 = v - u
-      rw [AffineMap.lineMap_linear]
-      simp
-    rw [hchain, hηderiv]
-    simpa only [dist_eq_norm, norm_sub_rev] using
-      hspd (η t) (hηU ht) (v - u)
-  calc
-    riemannianEDist I (Ψ u) (Ψ v) ≤ pathELength I γ 0 1 :=
-      riemannianEDist_le_pathELength hγsmooth hγzero hγone zero_le_one
-    _ = ∫⁻ t in Set.Icc (0 : ℝ) 1,
-        ‖mfderiv 𝓘(ℝ, ℝ) I γ t 1‖ₑ := by
-      rw [pathELength_eq_lintegral_mfderiv_Icc]
-    _ ≤ ∫⁻ _ in Set.Icc (0 : ℝ) 1,
-        ENNReal.ofReal (L * dist u v) :=
-      MeasureTheory.setLIntegral_mono' measurableSet_Icc hpoint
-    _ = ENNReal.ofReal (L * dist u v) *
-        MeasureTheory.volume (Set.Icc (0 : ℝ) 1) := by
-      rw [MeasureTheory.setLIntegral_const]
-    _ = ENNReal.ofReal (L * dist u v) := by
-      rw [Real.volume_Icc]
-      norm_num
+    · rw [show (⇑η : ℝ → E) = ContinuousAffineMap.lineMap (R := ℝ) u v from rfl]
+      rw [lintegral_fderiv_lineMap_eq_edist, edist_dist]
+  have hzero : η 0 = u := by
+    simp [η, ContinuousAffineMap.coe_lineMap_eq, AffineMap.lineMap_apply_zero]
+  have hone : η 1 = v := by
+    simp [η, ContinuousAffineMap.coe_lineMap_eq, AffineMap.lineMap_apply_one]
+  rw [hzero, hone, hlen] at hpath
+  have hmain : riemannianEDist I (Ψ u) (Ψ v) ≤
+      ENNReal.ofReal (max L 0) * ENNReal.ofReal (dist u v) := hpath
+  by_cases hL : 0 ≤ L
+  · rw [max_eq_left hL, ← ENNReal.ofReal_mul hL] at hmain
+    exact hmain
+  · rw [max_eq_right (le_of_lt (lt_of_not_ge hL))] at hmain
+    have hzero' : ENNReal.ofReal (0 : ℝ) = 0 := ENNReal.ofReal_zero
+    rw [hzero', zero_mul] at hmain
+    exact hmain.trans (zero_le : (0 : ℝ≥0∞) ≤ ENNReal.ofReal (L * dist u v))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [T2Space M] in
@@ -363,34 +374,35 @@ theorem dist_lt_riedist_compact
   let : RiemannianBundle (fun x : N ↦ TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : N ↦ TangentSpace I x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   have : RegularSpace N := inferInstance
-  let rdist : PseudoEMetricSpace N :=
-    PseudoEMetricSpace.ofRiemannianMetric I N
-  let krdist : PseudoEMetricSpace K :=
-    PseudoEMetricSpace.induced ((↑) : K → N) rdist
+  let rdist : PseudoEMetricSpace N := PseudoEMetricSpace.ofRiemannianMetric I N
+  let krdist : PseudoEMetricSpace K := PseudoEMetricSpace.induced ((↑) : K → N) rdist
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  have hmetric : {p : K × K | dist p.1 p.2 < ε} ∈ 𝓤 K :=
-    Metric.dist_mem_uniformity hε
-  have htop : krdist.toUniformSpace.toTopologicalSpace =
+  have hE : krdist.toUniformSpace.toTopologicalSpace =
       (inferInstance : TopologicalSpace K) := rfl
-  have huni : krdist.toUniformSpace = (inferInstance : UniformSpace K) :=
-    unique_uniformity_of_compact (t := (inferInstance : TopologicalSpace K)) htop rfl
-  have hRiemannian :
-      {p : K × K | dist p.1 p.2 < ε} ∈ @uniformity K krdist.toUniformSpace := by
-    rw [huni]
-    exact hmetric
-  rcases (@uniformity_basis_edist_nnreal K krdist).mem_iff.mp hRiemannian with
-    ⟨δ, hδ, hδsub⟩
-  refine ⟨δ, NNReal.coe_pos.2 hδ, ?_⟩
+  have hM : PseudoMetricSpace.toUniformSpace.toTopologicalSpace =
+      (inferInstance : TopologicalSpace K) := rfl
+  obtain ⟨δ, hδ, hδsub⟩ :=
+    @DifferentialGeometry.Topology.Metric.exists_pos_forall_dist_lt_of_edist_lt_of_compact
+      K _ _ _ krdist hE hM ε hε
+  let δr : ℝ := (min δ 1).toReal
+  have hminpos : 0 < min δ 1 := lt_min hδ zero_lt_one
+  have hmin_lt_top : min δ 1 < ⊤ := lt_of_le_of_lt (min_le_right _ _) ENNReal.one_lt_top
+  have hδrpos : 0 < δr := by
+    rw [ENNReal.toReal_pos_iff]
+    exact ⟨hminpos, hmin_lt_top⟩
+  refine ⟨δr, hδrpos, ?_⟩
   intro x hx y hy hxy
   let xK : K := ⟨x, hx⟩
   let yK : K := ⟨y, hy⟩
-  have hmem : (xK, yK) ∈ {p : K × K | dist p.1 p.2 < ε} := by
-    apply hδsub
-    change riemannianEDist I x y < (δ : ℝ≥0∞)
-    simpa only [ENNReal.ofReal_coe_nnreal] using hxy
-  exact hmem
+  have hxyK : @edist K krdist.toEDist xK yK < min δ 1 := by
+    change riemannianEDist I x y < min δ 1
+    rw [← ENNReal.ofReal_toReal hmin_lt_top.ne]
+    exact hxy
+  have hdist := hδsub xK yK (lt_of_lt_of_le hxyK (min_le_left _ _))
+  change dist x y < ε
+  simpa only [xK, yK, Subtype.dist_eq] using hdist
 
 section CompactMetric
 
@@ -404,27 +416,32 @@ theorem dist_lt_of_riedist
       ⟨g.toRiemannianMetric⟩
     ∃ δ : ℝ, 0 < δ ∧ ∀ x y : N,
       riemannianEDist I x y < ENNReal.ofReal δ → dist x y < ε := by
-  have hmetric : {p : N × N | dist p.1 p.2 < ε} ∈ 𝓤 N :=
-    Metric.dist_mem_uniformity hε
-  rw [compactSpace_uniformity] at hmetric
   let : RiemannianBundle (fun x : N ↦ TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : RegularSpace N := inferInstance
   let : IsContinuousRiemannianBundle E (fun x : N ↦ TangentSpace I x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
-  let rdist : PseudoEMetricSpace N :=
-    PseudoEMetricSpace.ofRiemannianMetric I N
-  have hRiemannian :
-      {p : N × N | dist p.1 p.2 < ε} ∈ @uniformity N rdist.toUniformSpace := by
-    rw [@compactSpace_uniformity N rdist.toUniformSpace]
-    exact hmetric
-  rcases (@uniformity_basis_edist_nnreal N rdist).mem_iff.mp hRiemannian with
-    ⟨δ, hδ, hδsub⟩
-  refine ⟨δ, NNReal.coe_pos.2 hδ, fun x y hxy ↦ ?_⟩
-  change (x, y) ∈ {p : N × N | dist p.1 p.2 < ε}
-  apply hδsub
-  change riemannianEDist I x y < (δ : ℝ≥0∞)
-  simpa only [ENNReal.ofReal_coe_nnreal] using hxy
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let rdist : PseudoEMetricSpace N := PseudoEMetricSpace.ofRiemannianMetric I N
+  have hE : rdist.toUniformSpace.toTopologicalSpace =
+      (inferInstance : TopologicalSpace N) := rfl
+  have hM : PseudoMetricSpace.toUniformSpace.toTopologicalSpace =
+      (inferInstance : TopologicalSpace N) := rfl
+  obtain ⟨δ, hδ, hδsub⟩ :=
+    @DifferentialGeometry.Topology.Metric.exists_pos_forall_dist_lt_of_edist_lt_of_compact
+      N _ _ _ rdist hE hM ε hε
+  let δr : ℝ := (min δ 1).toReal
+  have hminpos : 0 < min δ 1 := lt_min hδ zero_lt_one
+  have hmin_lt_top : min δ 1 < ⊤ := lt_of_le_of_lt (min_le_right _ _) ENNReal.one_lt_top
+  have hδrpos : 0 < δr := by
+    rw [ENNReal.toReal_pos_iff]
+    exact ⟨hminpos, hmin_lt_top⟩
+  refine ⟨δr, hδrpos, ?_⟩
+  intro x y hxy
+  have hxy' : @edist N rdist.toEDist x y < min δ 1 := by
+    change riemannianEDist I x y < min δ 1
+    rw [← ENNReal.ofReal_toReal hmin_lt_top.ne]
+    exact hxy
+  exact hδsub x y (lt_of_lt_of_le hxy' (min_le_left _ _))
 
 end CompactMetric
 

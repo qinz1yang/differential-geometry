@@ -105,7 +105,9 @@ theorem exists_dense_euclidean_tangents_of_intrinsic_eight_comparison_and_dimH
     SpaceOfDirections.dist_le_pi hthree A tendsto_one_div_add_atTop_nhds_zero_nat
     (Filter.Eventually.of_forall (fun k i => (hopp k i).le))
     (Filter.Eventually.of_forall (fun k i j hij s t => (hcross k i j hij s t).le))
-  exact exists_pointed_euclidean_tangent_of_orthogonal_frame q.val hcompT hsegments
-    (htangent q.val q.property).le v hvopp (fun i j hij => hvcross i j hij true true)
+  exact isometryEquiv_euclideanSpace_of_orthogonal_frame
+    (Y := SpaceOfDirections q.val) inferInstance hcompT hsegments
+    (htangent q.val q.property).le v hvopp
+    (fun i j hij => hvcross i j hij true true)
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

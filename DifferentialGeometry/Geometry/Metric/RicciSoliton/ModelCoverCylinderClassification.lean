@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuoti
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
 import DifferentialGeometry.Geometry.DifferentialForm.Diffeomorph
 import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Quotient
 
 set_option autoImplicit false
 noncomputable section
@@ -38,31 +39,13 @@ private theorem solitonModelCovering_factorization_preserves_metric_potential
     (e : Q ≃ₘ⟮K, I⟯ M) (he : ∀ x, e (q x) = p x) :
     Diffeomorph.pullbackMetricCross g e = k ∧ ∀ y, f (e y) = psi y := by
   constructor
-  · have hqld := solitonModelCovering_isLocalDiffeomorph hq
-    apply SmoothRiemannianMetric.ext_inner
-    intro y v w
-    obtain ⟨x, rfl⟩ := solitonModelCovering_surjective hq y
-    let D := hqld.mfderivToContinuousLinearEquiv (by simp) x
-    have hD (u : TangentSpace K (q x)) : mfderiv J K q x (D.symm u) = u := by
-      rw [← hqld.mfderivToContinuousLinearEquiv_coe (by simp)]
-      exact D.apply_symm_apply u
-    have hcomp : (e : Q → M) ∘ q = p := funext he
-    have hderiv : mfderiv K I e (q x) ∘L mfderiv J K q x = mfderiv J I p x := by
-      have hd := mfderiv_comp x
-        (e.contMDiff.mdifferentiableAt (by simp))
-        (hqld.contMDiff.mdifferentiableAt (by simp))
-      rw [hcomp] at hd
-      exact hd.symm
-    have heD (u : TangentSpace K (q x)) :
-        mfderiv K I e (q x) u = mfderiv J I p x (D.symm u) := by
-      have hd := congrArg (fun L => L (D.symm u)) hderiv
-      change mfderiv K I e (q x) (mfderiv J K q x (D.symm u)) =
-        mfderiv J I p x (D.symm u) at hd
-      erw [hD] at hd
-      exact hd
-    rw [Diffeomorph.pullbackMetricCross_inner, heD, heD, he x]
-    rw [← solitonModelCovering_metric hp]
-    rw [solitonModelCovering_metric hq, hD, hD]
+  · exact pullbackMetricCross_eq_of_common_local_isometry
+      (solitonModelCovering_isLocalDiffeomorph hp)
+      (solitonModelCovering_isLocalDiffeomorph hq)
+      (solitonModelCovering_metric_eq_localPull hp).symm
+      (solitonModelCovering_metric_eq_localPull hq).symm
+      (solitonModelCovering_surjective hq)
+      he
   · intro y
     obtain ⟨x, rfl⟩ := solitonModelCovering_surjective hq y
     rw [he x, ← solitonModelCovering_potential hp, solitonModelCovering_potential hq]
@@ -75,81 +58,6 @@ variable {G : Type*} [TopologicalSpace G]
 variable {J : ModelWithCorners Real E G} [J.Boundaryless]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N] [SigmaCompactSpace N] [T2Space N]
-
-theorem solitonModelCovering_roundThreeCylinder_target_diffeomorph_trichotomy
-    {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯}
-    {cover : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real → N}
-    (hπ : solitonModelCovering roundThreeCylinderShrinkerMetric
-      roundThreeCylinderShrinkerPotential g f cover) :
-    (coveringDeckGroup cover = ⊥ ∧
-      ∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
-          (𝓡 2).prod 𝓘(Real, Real), J⟯ N,
-        ∀ x, e x = cover x) ∨
-    (coveringDeckGroup cover = cylinderAntipodalGroup ∧
-      ∃ e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), J⟯ N,
-        ∀ x, e (realProjectivePlaneQuotientMap x.1, x.2) = cover x) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
-      ∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, J⟯ N,
-        ∀ x, e (cylinderDiagonalQuotientDiffeomorph
-          (cylinderDiagonalQuotientMap x)) = cover x) := by
-  have hquotient := solitonModelCovering_roundThreeCylinder_isQuotientCoveringMap hπ
-  have hlocal := solitonModelCovering_isLocalDiffeomorph hπ
-  rcases solitonModelCovering_roundThreeCylinder_deckGroup_eq_trichotomy hπ with
-    htrivial | hantipodal | hdiagonal
-  · left
-    have hinjective : Function.Injective cover := by
-      intro x y hxy
-      obtain ⟨gamma, hgamma⟩ := hquotient.apply_eq_iff_mem_orbit.mp hxy
-      have hmem : gamma.1 ∈ (⊥ : Subgroup
-          (Equiv.Perm
-            (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))) := by
-        rw [← htrivial.1]
-        exact gamma.property
-      have hone : gamma.1 = 1 := by
-        simpa only [Subgroup.mem_bot] using hmem
-      change gamma.1 y = x at hgamma
-      rw [hone] at hgamma
-      exact hgamma.symm
-    let e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
-        (𝓡 2).prod 𝓘(Real, Real), J⟯ N :=
-      hlocal.diffeomorphOfBijective
-        ⟨hinjective, solitonModelCovering_surjective hπ⟩
-    exact ⟨htrivial.1, e, fun _ => rfl⟩
-  · right
-    left
-    have hquotient' : IsQuotientCoveringMap cover cylinderAntipodalGroup :=
-      (IsQuotientCoveringMap.subgroup_congr
-        cover (Equiv.Perm
-          (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))
-        (coveringDeckGroup cover) cylinderAntipodalGroup
-        hantipodal.1).mp hquotient
-    let e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), J⟯ N :=
-      cylinderAntipodalQuotientDiffeomorph.symm.trans
-        (hquotient'.orbitRelQuotientDiffeomorph hlocal)
-    refine ⟨hantipodal.1, e, fun x => ?_⟩
-    change (hquotient'.orbitRelQuotientDiffeomorph hlocal)
-      (cylinderAntipodalQuotientDiffeomorph.symm
-        (realProjectivePlaneQuotientMap x.1, x.2)) = cover x
-    rw [cylinderAntipodalQuotientDiffeomorph_symm_apply]
-    exact hquotient'.orbitRelQuotientDiffeomorph_apply hlocal x
-  · right
-    right
-    have hquotient' : IsQuotientCoveringMap cover cylinderDiagonalGroup :=
-      (IsQuotientCoveringMap.subgroup_congr
-        cover (Equiv.Perm
-          (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))
-        (coveringDeckGroup cover) cylinderDiagonalGroup
-        hdiagonal.1).mp hquotient
-    let e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, J⟯ N :=
-      cylinderDiagonalQuotientDiffeomorph.symm.trans
-        (hquotient'.orbitRelQuotientDiffeomorph hlocal)
-    refine ⟨hdiagonal.1, e, fun x => ?_⟩
-    change (hquotient'.orbitRelQuotientDiffeomorph hlocal)
-      (cylinderDiagonalQuotientDiffeomorph.symm
-        (cylinderDiagonalQuotientDiffeomorph
-          (cylinderDiagonalQuotientMap x))) = cover x
-    rw [Diffeomorph.symm_apply_apply]
-    exact hquotient'.orbitRelQuotientDiffeomorph_apply hlocal x
 
 private instance euclideanThreeFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
@@ -181,20 +89,57 @@ theorem solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy
           (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
         ∀ x, f (e (cylinderDiagonalQuotientDiffeomorph x)) =
           cylinderDiagonalQuotientPotential x) := by
-  rcases solitonModelCovering_roundThreeCylinder_target_diffeomorph_trichotomy hπ with
-    ⟨hgroup, e, he⟩ | ⟨hgroup, e, he⟩ | ⟨hgroup, e, he⟩
+  have hquotient := solitonModelCovering_roundThreeCylinder_isQuotientCoveringMap hπ
+  have hlocal := solitonModelCovering_isLocalDiffeomorph hπ
+  rcases solitonModelCovering_roundThreeCylinder_deckGroup_eq_trichotomy hπ with
+    htrivial | hantipodal | hdiagonal
   · left
+    have hinjective : Function.Injective cover := by
+      intro x y hxy
+      obtain ⟨gamma, hgamma⟩ := hquotient.apply_eq_iff_mem_orbit.mp hxy
+      have hmem : gamma.1 ∈ (⊥ : Subgroup
+          (Equiv.Perm
+            (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))) := by
+        rw [← htrivial.1]
+        exact gamma.property
+      have hone : gamma.1 = 1 := by
+        simpa only [Subgroup.mem_bot] using hmem
+      change gamma.1 y = x at hgamma
+      rw [hone] at hgamma
+      exact hgamma.symm
+    let e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
+        (𝓡 2).prod 𝓘(Real, Real), J⟯ N :=
+      hlocal.diffeomorphOfBijective
+        ⟨hinjective, solitonModelCovering_surjective hπ⟩
+    have he : ∀ x, e x = cover x := fun _ => rfl
     have hpres := solitonModelCovering_factorization_preserves_metric_potential hπ
       (solitonModelCovering_refl normalizedGradientRicciSoliton_roundThreeCylinder) e he
-    exact ⟨hgroup, e, he, hpres.1, fun x =>
+    exact ⟨htrivial.1, e, he, hpres.1, fun x =>
       (hpres.2 x).trans (roundThreeCylinderShrinkerPotential_apply x)⟩
   · right
     left
+    have hquotient' : IsQuotientCoveringMap cover cylinderAntipodalGroup :=
+      (IsQuotientCoveringMap.subgroup_congr
+        cover (Equiv.Perm
+          (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))
+        (coveringDeckGroup cover) cylinderAntipodalGroup
+        hantipodal.1).mp hquotient
+    let e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), J⟯ N :=
+      cylinderAntipodalQuotientDiffeomorph.symm.trans
+        (hquotient'.orbitRelQuotientDiffeomorph hlocal)
+    have he : ∀ x,
+        e (realProjectivePlaneQuotientMap x.1, x.2) = cover x := by
+      intro x
+      change (hquotient'.orbitRelQuotientDiffeomorph hlocal)
+        (cylinderAntipodalQuotientDiffeomorph.symm
+          (realProjectivePlaneQuotientMap x.1, x.2)) = cover x
+      rw [cylinderAntipodalQuotientDiffeomorph_symm_apply]
+      exact hquotient'.orbitRelQuotientDiffeomorph_apply hlocal x
     let d := cylinderAntipodalQuotientDiffeomorph.trans e
     have hd : ∀ x, d (cylinderAntipodalQuotientMap x) = cover x := he
     have hpres := solitonModelCovering_factorization_preserves_metric_potential hπ
       solitonModelCovering_cylinderAntipodalQuotient d hd
-    refine ⟨hgroup, e, he, ?_, ?_⟩
+    refine ⟨hantipodal.1, e, he, ?_, ?_⟩
     · have hleft : Diffeomorph.pullbackMetricCross
           (Diffeomorph.pullbackMetricCross g e) cylinderAntipodalQuotientDiffeomorph =
             cylinderAntipodalQuotientMetric := by
@@ -211,11 +156,51 @@ theorem solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy
       exact hf.trans (cylinderAntipodalQuotientDiffeomorph_potential x)
   · right
     right
+    have hquotient' : IsQuotientCoveringMap cover cylinderDiagonalGroup :=
+      (IsQuotientCoveringMap.subgroup_congr
+        cover (Equiv.Perm
+          (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real))
+        (coveringDeckGroup cover) cylinderDiagonalGroup
+        hdiagonal.1).mp hquotient
+    let e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, J⟯ N :=
+      cylinderDiagonalQuotientDiffeomorph.symm.trans
+        (hquotient'.orbitRelQuotientDiffeomorph hlocal)
+    have he : ∀ x, e (cylinderDiagonalQuotientDiffeomorph
+        (cylinderDiagonalQuotientMap x)) = cover x := by
+      intro x
+      change (hquotient'.orbitRelQuotientDiffeomorph hlocal)
+        (cylinderDiagonalQuotientDiffeomorph.symm
+          (cylinderDiagonalQuotientDiffeomorph
+            (cylinderDiagonalQuotientMap x))) = cover x
+      rw [Diffeomorph.symm_apply_apply]
+      exact hquotient'.orbitRelQuotientDiffeomorph_apply hlocal x
     let d := cylinderDiagonalQuotientDiffeomorph.trans e
     have hd : ∀ x, d (cylinderDiagonalQuotientMap x) = cover x := he
     have hpres := solitonModelCovering_factorization_preserves_metric_potential hπ
       solitonModelCovering_cylinderDiagonalQuotient d hd
-    exact ⟨hgroup, e, he, hpres⟩
+    exact ⟨hdiagonal.1, e, he, hpres⟩
+
+theorem solitonModelCovering_roundThreeCylinder_target_diffeomorph_trichotomy
+    {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯}
+    {cover : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real → N}
+    (hπ : solitonModelCovering roundThreeCylinderShrinkerMetric
+      roundThreeCylinderShrinkerPotential g f cover) :
+    (coveringDeckGroup cover = ⊥ ∧
+      ∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
+          (𝓡 2).prod 𝓘(Real, Real), J⟯ N,
+        ∀ x, e x = cover x) ∨
+    (coveringDeckGroup cover = cylinderAntipodalGroup ∧
+      ∃ e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), J⟯ N,
+        ∀ x, e (realProjectivePlaneQuotientMap x.1, x.2) = cover x) ∨
+    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+      ∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, J⟯ N,
+        ∀ x, e (cylinderDiagonalQuotientDiffeomorph
+          (cylinderDiagonalQuotientMap x)) = cover x) := by
+  rcases solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy hπ with
+    ⟨hgroup, e, he, _, _⟩ | ⟨hgroup, e, he, _, _⟩ | ⟨hgroup, e, he, _, _⟩
+  · exact Or.inl ⟨hgroup, e, he⟩
+  · exact Or.inr (Or.inl ⟨hgroup, e, he⟩)
+  · exact Or.inr (Or.inr ⟨hgroup, e, he⟩)
 
 theorem solitonModelCovering_roundThreeCylinder_target_isometry_dichotomy_of_exists_nonvanishing_top_form
     {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯}
@@ -277,8 +262,8 @@ theorem solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff
       roundThreeCylinderShrinkerPotential g f cover) :
     (∃ Ω : DifferentialForm I M 3, ∀ x, Ω x ≠ 0) ↔
       coveringDeckGroup cover ≠ cylinderAntipodalGroup := by
-  rcases solitonModelCovering_roundThreeCylinder_target_diffeomorph_trichotomy hcover with
-    ⟨hgroup, e, _⟩ | ⟨hgroup, e, _⟩ | ⟨hgroup, e, _⟩
+  rcases solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy hcover with
+    ⟨hgroup, e, _, _, _⟩ | ⟨hgroup, e, _, _, _⟩ | ⟨hgroup, e, _, _, _⟩
   · have horient := (e.exists_nonvanishing_differentialForm_iff 3).mp
       cylinder_exists_nonvanishing_top_form
     exact iff_of_true horient (hgroup ▸ cylinderAntipodalGroup_ne_bot.symm)

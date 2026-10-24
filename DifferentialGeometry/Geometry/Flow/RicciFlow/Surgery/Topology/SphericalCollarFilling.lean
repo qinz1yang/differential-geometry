@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
 import DifferentialGeometry.Topology.Ehresmann.Interval
 import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import DifferentialGeometry.Analysis.NormedSpace.RadialExtension
 
 set_option autoImplicit false
 noncomputable section
@@ -132,9 +134,42 @@ private theorem continuous_puncturedDirection :
   (continuous_puncturedNorm.inv₀ (fun x => norm_ne_zero_of_punctured x)).smul
     continuous_puncturedValue
 
-theorem continuous_collarPolarCoordinates : Continuous collarPolarCoordinates :=
-  Continuous.prodMk (Continuous.subtype_mk continuous_puncturedDirection _)
-    (Continuous.subtype_mk continuous_puncturedNorm _)
+private theorem collarPolarCoordinates_eq (x : PuncturedClosedCell) :
+    collarPolarCoordinates x =
+      ((homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).1,
+        (⟨((homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).2 : ℝ),
+          ⟨((homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).2).2.le,
+            by rw [homeomorphUnitSphereProd_apply_snd_coe]; exact x.1.2⟩⟩ :
+          Icc (0 : ℝ) 1)) := by
+  refine Prod.ext ?_ ?_
+  · refine Subtype.ext ?_
+    rw [show ((collarPolarCoordinates x).1 : ThreeSpace) =
+      (‖(x.1 : ThreeSpace)‖)⁻¹ • (x.1 : ThreeSpace) from rfl]
+    exact (homeomorphUnitSphereProd_apply_fst_coe ThreeSpace
+      ⟨(x.1 : ThreeSpace), x.2⟩).symm
+  · refine Subtype.ext ?_
+    rw [show ((collarPolarCoordinates x).2 : ℝ) = ‖(x.1 : ThreeSpace)‖ from rfl]
+    exact (homeomorphUnitSphereProd_apply_snd_coe ThreeSpace
+      ⟨(x.1 : ThreeSpace), x.2⟩).symm
+
+theorem continuous_collarPolarCoordinates : Continuous collarPolarCoordinates := by
+  let g : PuncturedClosedCell → Sphere 2 × Icc (0 : ℝ) 1 := fun x =>
+    ((homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).1,
+      (⟨((homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).2 : ℝ),
+        ⟨((homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).2).2.le,
+          by rw [homeomorphUnitSphereProd_apply_snd_coe]; exact x.1.2⟩⟩ :
+        Icc (0 : ℝ) 1))
+  have hg : Continuous g := by
+    have hcont : Continuous fun x : PuncturedClosedCell =>
+        homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩ :=
+      (homeomorphUnitSphereProd ThreeSpace).continuous.comp
+        (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val)
+          (fun x => x.2))
+    refine Continuous.prodMk hcont.fst ?_
+    refine Continuous.subtype_mk ?_ _
+    exact continuous_subtype_val.comp hcont.snd
+  have hEq : collarPolarCoordinates = g := funext collarPolarCoordinates_eq
+  rwa [hEq]
 
 theorem continuous_collarFilling : Continuous collarFilling :=
   Continuous.prodMk (Continuous.subtype_mk continuous_puncturedDirection _)
@@ -143,21 +178,19 @@ theorem continuous_collarFilling : Continuous collarFilling :=
 
 theorem injective_collarPolarCoordinates : Function.Injective collarPolarCoordinates := by
   intro x y h
-  have hdir : (‖(x.1 : ThreeSpace)‖)⁻¹ • (x.1 : ThreeSpace) =
-      (‖(y.1 : ThreeSpace)‖)⁻¹ • (y.1 : ThreeSpace) := by
-    have h1 := congrArg (fun z : Sphere 2 × Icc (0 : ℝ) 1 => (z.1 : ThreeSpace)) h
-    simpa only [collarPolarCoordinates, puncturedSpherePoint] using h1
-  have hnorm : ‖(x.1 : ThreeSpace)‖ = ‖(y.1 : ThreeSpace)‖ := by
+  have hdir : (homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).1 =
+      (homeomorphUnitSphereProd ThreeSpace ⟨(y.1 : ThreeSpace), y.2⟩).1 := by
+    have h1 := congrArg (fun z : Sphere 2 × Icc (0 : ℝ) 1 => z.1) h
+    rwa [collarPolarCoordinates_eq x, collarPolarCoordinates_eq y] at h1
+  have hnorm : (homeomorphUnitSphereProd ThreeSpace ⟨(x.1 : ThreeSpace), x.2⟩).2 =
+      (homeomorphUnitSphereProd ThreeSpace ⟨(y.1 : ThreeSpace), y.2⟩).2 := by
+    refine Subtype.ext ?_
     have h2 := congrArg (fun z : Sphere 2 × Icc (0 : ℝ) 1 => (z.2 : ℝ)) h
-    simpa only [collarPolarCoordinates] using h2
-  have hval : (x.1 : ThreeSpace) = (y.1 : ThreeSpace) := by
-    calc (x.1 : ThreeSpace)
-        = ‖(x.1 : ThreeSpace)‖ • ((‖(x.1 : ThreeSpace)‖)⁻¹ • (x.1 : ThreeSpace)) :=
-          (smul_inv_norm_punctured x).symm
-      _ = ‖(y.1 : ThreeSpace)‖ •
-          ((‖(y.1 : ThreeSpace)‖)⁻¹ • (y.1 : ThreeSpace)) := by
-          rw [hdir, hnorm]
-      _ = (y.1 : ThreeSpace) := smul_inv_norm_punctured y
+    rwa [collarPolarCoordinates_eq x, collarPolarCoordinates_eq y] at h2
+  have hxy := (homeomorphUnitSphereProd ThreeSpace).injective (Prod.ext hdir hnorm)
+  have hval : ((x.1 : DifferentialGeometry.Topology.ClosedCell 3) : ThreeSpace) =
+      ((y.1 : DifferentialGeometry.Topology.ClosedCell 3) : ThreeSpace) :=
+    congrArg (fun z : {x : ThreeSpace // x ≠ 0} => (z : ThreeSpace)) hxy
   exact Subtype.ext (Subtype.ext hval)
 
 theorem injective_collarFilling : Function.Injective collarFilling := by
@@ -185,33 +218,34 @@ theorem range_collarPolarCoordinates :
   ext z
   constructor
   · rintro ⟨x, rfl⟩
-    rw [collarPolarCoordinates]
+    change 0 < ((collarPolarCoordinates x).2 : ℝ)
+    rw [show ((collarPolarCoordinates x).2 : ℝ) = ‖(x.1 : ThreeSpace)‖ from rfl]
     exact norm_pos_iff.mpr x.2
   · intro hz
     set r : ℝ := (z.2 : ℝ) with hr
     have hrpos : 0 < r := hz
-    have hrle : r ≤ 1 := by rw [hr]; exact z.2.2.2
-    have hnorm : ‖r • (z.1 : ThreeSpace)‖ = r := by
-      rw [norm_smul, Real.norm_of_nonneg hrpos.le, norm_sphere_eq_one z.1, mul_one]
-    have hv0 : r • (z.1 : ThreeSpace) ≠ 0 := by
-      rw [← norm_ne_zero_iff, hnorm]
-      exact hrpos.ne'
-    refine ⟨puncturedOf (r • (z.1 : ThreeSpace)) (by rw [hnorm]; exact hrle) hv0, ?_⟩
+    obtain ⟨w, hw⟩ := (homeomorphUnitSphereProd ThreeSpace).surjective
+      (z.1, (⟨r, hrpos⟩ : Ioi (0 : ℝ)))
+    have hw' : w = (homeomorphUnitSphereProd ThreeSpace).symm
+        (z.1, (⟨r, hrpos⟩ : Ioi (0 : ℝ))) := by
+      rw [← hw, Homeomorph.symm_apply_apply]
+    have hwval : (w : ThreeSpace) = r • (z.1 : ThreeSpace) := by
+      rw [hw', homeomorphUnitSphereProd_symm_apply_coe]
+    have hwnorm : ‖(w : ThreeSpace)‖ = r := by
+      rw [hwval, norm_smul, Real.norm_of_nonneg hrpos.le, norm_sphere_eq_one z.1, mul_one]
+    have hle : ‖(w : ThreeSpace)‖ ≤ 1 := by
+      rw [hwnorm, hr]
+      exact z.2.2.2
+    refine ⟨⟨⟨(w : ThreeSpace), hle⟩, w.2⟩, ?_⟩
     refine Prod.ext ?_ ?_
     · refine Subtype.ext ?_
-      rw [show (collarPolarCoordinates (puncturedOf (r • (z.1 : ThreeSpace))
-          (by rw [hnorm]; exact hrle) hv0)).1 =
-          puncturedSpherePoint (puncturedOf (r • (z.1 : ThreeSpace))
-            (by rw [hnorm]; exact hrle) hv0) from rfl]
-      rw [coe_puncturedSpherePoint]
-      have hcoe : ((puncturedOf (r • (z.1 : ThreeSpace))
-          (by rw [hnorm]; exact hrle) hv0).1 : ThreeSpace) = r • (z.1 : ThreeSpace) := rfl
-      rw [hcoe, hnorm, smul_smul, inv_mul_cancel₀ hrpos.ne', one_smul]
+      rw [show ((collarPolarCoordinates ⟨⟨(w : ThreeSpace), hle⟩, w.2⟩).1 : ThreeSpace) =
+        (‖(w : ThreeSpace)‖)⁻¹ • (w : ThreeSpace) from rfl]
+      rw [hwnorm, hwval, smul_smul, inv_mul_cancel₀ hrpos.ne', one_smul]
     · refine Subtype.ext ?_
-      rw [coe_collarPolarCoordinates_snd]
-      have hcoe : ((puncturedOf (r • (z.1 : ThreeSpace))
-          (by rw [hnorm]; exact hrle) hv0).1 : ThreeSpace) = r • (z.1 : ThreeSpace) := rfl
-      rw [hcoe, hnorm, hr]
+      rw [show ((collarPolarCoordinates ⟨⟨(w : ThreeSpace), hle⟩, w.2⟩).2 : ℝ) =
+        ‖(w : ThreeSpace)‖ from rfl]
+      rw [hwnorm, hr]
 
 theorem range_collarFilling :
     range collarFilling = {z : TubeDomain | (z.2 : ℝ) ∈ Ioc (-2 : ℝ) 2} := by
@@ -413,48 +447,45 @@ private theorem collarFilling_rayPunctured (u : ThreeSpace) (hu : ‖u‖ = 1) (
 theorem not_continuous_extension_collarFilling
     (F : DifferentialGeometry.Topology.ClosedCell 3 → TubeDomain) (hF : Continuous F)
     (hagree : ∀ x : PuncturedClosedCell, F x.1 = collarFilling x) : False := by
-  have hkey : ∀ u : Sphere 2,
-      F (DifferentialGeometry.Topology.closedCellCenter 3) = (u, collarHeight rayBase) := by
-    intro u
-    have hu : ‖(u : ThreeSpace)‖ = 1 := norm_sphere_eq_one u
-    have hray : Tendsto (fun n : ℕ => rayPoint (u : ThreeSpace) hu n) atTop
-        (𝓝 (DifferentialGeometry.Topology.closedCellCenter 3)) := tendsto_rayPoint _ hu
-    have hlimF : Tendsto (fun n : ℕ => F (rayPoint (u : ThreeSpace) hu n)) atTop
-        (𝓝 (F (DifferentialGeometry.Topology.closedCellCenter 3))) :=
-      hF.continuousAt.tendsto.comp hray
-    have hcont : Continuous fun r : Icc (0 : ℝ) 1 =>
-        (collarSpherePoint (u : ThreeSpace) hu, collarHeight r) :=
-      Continuous.prodMk continuous_const (Continuous.subtype_mk (by fun_prop) _)
-    have hlim : Tendsto (fun n : ℕ => collarFilling (rayPunctured (u : ThreeSpace) hu n))
-        atTop (𝓝 (collarSpherePoint (u : ThreeSpace) hu, collarHeight rayBase)) :=
-      Filter.Tendsto.congr' (Eventually.of_forall fun n =>
-          (collarFilling_rayPunctured (u : ThreeSpace) hu n).symm)
-        ((hcont.continuousAt (x := rayBase)).tendsto.comp tendsto_rayParam)
-    have hlimF' : Tendsto (fun n : ℕ => collarFilling (rayPunctured (u : ThreeSpace) hu n))
-        atTop (𝓝 (F (DifferentialGeometry.Topology.closedCellCenter 3))) :=
-      Filter.Tendsto.congr' (Eventually.of_forall fun n =>
-        hagree (rayPunctured (u : ThreeSpace) hu n)) hlimF
-    have huniq := tendsto_nhds_unique hlimF' hlim
-    rw [show collarSpherePoint (u : ThreeSpace) hu = u from Subtype.ext rfl] at huniq
-    exact huniq
-  have hmem : (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) ∈
-      Metric.sphere (0 : ThreeSpace) 1 := by
-    rw [Metric.mem_sphere, dist_eq_norm, sub_zero, PiLp.norm_single]
-    norm_num
-  have hmem' : (-(EuclideanSpace.single (0 : Fin 3) (1 : ℝ))) ∈
-      Metric.sphere (0 : ThreeSpace) 1 := by
-    rw [Metric.mem_sphere, dist_eq_norm, sub_zero, norm_neg, PiLp.norm_single]
-    norm_num
-  have hne : (⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), hmem⟩ : Sphere 2) ≠
-      ⟨-(EuclideanSpace.single (0 : Fin 3) (1 : ℝ)), hmem'⟩ := by
+  let R : ThreeSpace → DifferentialGeometry.Topology.ClosedCell 3 := fun x =>
+    ⟨(max 1 ‖x‖)⁻¹ • x, by
+      have hmax : 0 < max 1 ‖x‖ := lt_of_lt_of_le one_pos (le_max_left _ _)
+      rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_nonneg hmax.le]
+      calc (max 1 ‖x‖)⁻¹ * ‖x‖ ≤ (max 1 ‖x‖)⁻¹ * max 1 ‖x‖ :=
+            mul_le_mul_of_nonneg_left (le_max_right _ _) (inv_nonneg.mpr hmax.le)
+        _ = 1 := inv_mul_cancel₀ hmax.ne'⟩
+  have hR : Continuous R := by
+    refine Continuous.subtype_mk ?_ _
+    exact ((continuous_const.max continuous_norm).inv₀
+      (fun x => (lt_of_lt_of_le one_pos (le_max_left _ _)).ne')).smul continuous_id
+  let F' : ThreeSpace → Metric.sphere (0 : ThreeSpace) 1 := fun x => (F (R x)).1
+  have hF' : Continuous F' := by
+    change Continuous fun x => (F (R x)).1
+    exact continuous_fst.comp (hF.comp hR)
+  refine DifferentialGeometry.Analysis.not_exists_continuous_extension_normalize ⟨F', hF', ?_⟩
+  intro x hx
+  have hmax : 0 < max 1 ‖x‖ := lt_of_lt_of_le one_pos (le_max_left _ _)
+  have hR0 : (R x : ThreeSpace) ≠ 0 := by
     intro h
-    have hv := congrArg (fun z : Sphere 2 => (z : ThreeSpace)) h
-    have h0 := congrArg (fun v : ThreeSpace => v 0) hv
-    simp only [PiLp.single_eq_same] at h0
-    norm_num at h0
-  have hEq := (hkey ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), hmem⟩).symm.trans
-    (hkey ⟨-(EuclideanSpace.single (0 : Fin 3) (1 : ℝ)), hmem'⟩)
-  exact hne (Prod.ext_iff.mp hEq).1
+    apply hx
+    have hcoe : ((R x : DifferentialGeometry.Topology.ClosedCell 3) : ThreeSpace) =
+        (max 1 ‖x‖)⁻¹ • x := rfl
+    rw [hcoe] at h
+    exact (smul_eq_zero.mp h).resolve_left (inv_ne_zero hmax.ne')
+  have hdir : F' x = (collarFilling ⟨R x, hR0⟩).1 := by
+    change (F (R x)).1 = _
+    rw [hagree ⟨R x, hR0⟩]
+  refine hdir.trans ?_
+  refine Subtype.ext ?_
+  rw [collarFilling_fst]
+  have hcoe : ((R x : DifferentialGeometry.Topology.ClosedCell 3) : ThreeSpace) =
+      (max 1 ‖x‖)⁻¹ • x := rfl
+  rw [hcoe]
+  have hnorm : ‖(max 1 ‖x‖)⁻¹ • x‖ = (max 1 ‖x‖)⁻¹ * ‖x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hmax)]
+  rw [hnorm, smul_smul]
+  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+  field_simp
 
 def ClosedCellBoundaryBijectionFree : Prop :=
   ¬ ∃ φ : DifferentialGeometry.Topology.ClosedCell 3 → Sphere 2,

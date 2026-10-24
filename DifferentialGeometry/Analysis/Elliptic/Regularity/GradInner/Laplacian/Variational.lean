@@ -334,21 +334,27 @@ theorem g_inner_polar
     (g : SmoothRiemannianMetric I M) (b : M) (u w : TangentSpace I b) :
     g.inner b (u + w) (u + w) - g.inner b (u - w) (u - w) =
       4 * g.inner b u w := by
-  classical
-  have h_inner_sym : g.inner b w u = g.inner b u w := g.symm b _ _
-  have hp1 : g.inner b (u + w) (u + w) =
-      g.inner b u u + g.inner b u w + g.inner b w u + g.inner b w w := by
-    rw [ContinuousLinearMap.map_add (g.inner b) u w]
-    rw [add_apply]
-    rw [(g.inner b u).map_add, (g.inner b w).map_add]
-    ring
-  have hp2 : g.inner b (u - w) (u - w) =
-      g.inner b u u - g.inner b u w - g.inner b w u + g.inner b w w := by
-    rw [ContinuousLinearMap.map_sub (g.inner b) u w]
-    rw [sub_apply]
-    rw [(g.inner b u).map_sub, (g.inner b w).map_sub]
-    ring
-  rw [hp1, hp2, h_inner_sym]
+  let B : LinearMap.BilinForm ℝ (TangentSpace I b) :=
+    LinearMap.mk₂ ℝ (fun v w => g.inner b v w)
+      (fun v₁ v₂ w => by simp)
+      (fun c v w => by simp)
+      (fun v w₁ w₂ => by simp)
+      (fun c v w => by simp)
+  have hsymm : B.IsSymm := ⟨fun v w => g.symm b v w⟩
+  have h₁ := LinearMap.BilinForm.IsSymm.polarization (B := B) u w hsymm
+  have h₂ := LinearMap.BilinForm.IsSymm.polarization (B := B) u (-w) hsymm
+  have h₂' : -B u w =
+      (B (u - w) (u - w) - B u u - B w w) / 2 := by
+    simpa only [sub_eq_add_neg, map_add, map_neg, neg_neg, add_apply,
+      LinearMap.neg_apply] using h₂
+  have hplus : B (u + w) (u + w) =
+      2 * B u w + B u u + B w w := by
+    nlinarith [h₁]
+  have hminus : B (u - w) (u - w) =
+      -2 * B u w + B u u + B w w := by
+    nlinarith [h₂']
+  change B (u + w) (u + w) - B (u - w) (u - w) = 4 * B u w
+  rw [hplus, hminus]
   ring
 
 omit [CompactSpace M] in
@@ -359,27 +365,27 @@ theorem ricciTensor_polar
     ricciTensor (I := I) g b (u + w) (u + w) -
         ricciTensor (I := I) g b (u - w) (u - w) =
       4 * ricciTensor (I := I) g b u w := by
-  classical
-  have h_sym : ricciTensor (I := I) g b w u =
-      ricciTensor (I := I) g b u w :=
-    ricciTensor_symm (I := I) g b w u
-  have hp1 : ricciTensor (I := I) g b (u + w) (u + w) =
-      ricciTensor (I := I) g b u u + ricciTensor (I := I) g b u w +
-        ricciTensor (I := I) g b w u + ricciTensor (I := I) g b w w := by
-    rw [ContinuousLinearMap.map_add (ricciTensor (I := I) g b) u w]
-    rw [add_apply]
-    rw [(ricciTensor (I := I) g b u).map_add,
-      (ricciTensor (I := I) g b w).map_add]
-    ring
-  have hp2 : ricciTensor (I := I) g b (u - w) (u - w) =
-      ricciTensor (I := I) g b u u - ricciTensor (I := I) g b u w -
-        ricciTensor (I := I) g b w u + ricciTensor (I := I) g b w w := by
-    rw [ContinuousLinearMap.map_sub (ricciTensor (I := I) g b) u w]
-    rw [sub_apply]
-    rw [(ricciTensor (I := I) g b u).map_sub,
-      (ricciTensor (I := I) g b w).map_sub]
-    ring
-  rw [hp1, hp2, h_sym]
+  let B : LinearMap.BilinForm ℝ (TangentSpace I b) :=
+    LinearMap.mk₂ ℝ (fun v w => ricciTensor (I := I) g b v w)
+      (fun v₁ v₂ w => by simp)
+      (fun c v w => by simp)
+      (fun v w₁ w₂ => by simp)
+      (fun c v w => by simp)
+  have hsymm : B.IsSymm := ⟨fun v w => ricciTensor_symm (I := I) g b v w⟩
+  have h₁ := LinearMap.BilinForm.IsSymm.polarization (B := B) u w hsymm
+  have h₂ := LinearMap.BilinForm.IsSymm.polarization (B := B) u (-w) hsymm
+  have h₂' : -B u w =
+      (B (u - w) (u - w) - B u u - B w w) / 2 := by
+    simpa only [sub_eq_add_neg, map_add, map_neg, neg_neg, add_apply,
+      LinearMap.neg_apply] using h₂
+  have hplus : B (u + w) (u + w) =
+      2 * B u w + B u u + B w w := by
+    nlinarith [h₁]
+  have hminus : B (u - w) (u - w) =
+      -2 * B u w + B u u + B w w := by
+    nlinarith [h₂']
+  change B (u + w) (u + w) - B (u - w) (u - w) = 4 * B u w
+  rw [hplus, hminus]
   ring
 
 theorem gradInnerCLM_smoothToH1Compl_eq_resolvent_of_rhs_identification

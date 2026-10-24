@@ -12,6 +12,7 @@ import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.Tactic.Ext
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomain
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 open MeasureTheory
@@ -545,35 +546,10 @@ theorem not_compactSpace (hn : 1 ≤ n) : ¬ CompactSpace (PO n 1) := by
 theorem infinite_of_finite_covolume (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     [hfd : HasFundamentalDomain Γ (PO n 1)]
     (covol : covolume Γ (PO n 1) ≠ ⊤) : Infinite ↥Γ := by
-  have hnc : NoncompactSpace (PO n 1) :=
+  let : NoncompactSpace (PO n 1) :=
     ⟨fun hc => not_compactSpace hn (isCompact_univ_iff.mp hc)⟩
-  have huniv : (volume : Measure (PO n 1)) Set.univ = ⊤ :=
-    measure_univ_of_isMulLeftInvariant _
-  by_contra hinf
-  rw [not_infinite_iff_finite] at hinf
-  set 𝓕 := hfd.ExistsIsFundamentalDomain.choose with h𝓕def
-  have h𝓕 : IsFundamentalDomain Γ 𝓕 volume := hfd.ExistsIsFundamentalDomain.choose_spec
-  have hvol : volume 𝓕 ≠ ⊤ := by
-    have hcv : covolume Γ (PO n 1) = volume 𝓕 := by
-      unfold MeasureTheory.covolume
-      rw [dite_eq_left hfd]
-    rw [hcv] at covol
-    exact covol
-  have : Finite ↥Γ := hinf
-  let : Fintype ↥Γ := Fintype.ofFinite ↥Γ
-  have h1 : (Set.univ : Set (PO n 1)) =ᵐ[volume] ⋃ γ : ↥Γ, γ • 𝓕 := h𝓕.iUnion_smul_ae_eq.symm
-  have hle : (volume : Measure (PO n 1)) Set.univ ≤ Fintype.card ↥Γ • volume 𝓕 := by
-    rw [measure_congr h1]
-    calc (volume : Measure (PO n 1)) (⋃ γ : ↥Γ, γ • 𝓕) ≤ ∑' γ : ↥Γ, volume (γ • 𝓕) :=
-        measure_iUnion_le _
-      _ = ∑' γ : ↥Γ, volume 𝓕 := tsum_congr fun γ => MeasureTheory.measure_smul volume γ 𝓕
-      _ = Fintype.card ↥Γ • volume 𝓕 := by
-        rw [tsum_fintype, Finset.sum_const, Finset.card_univ]
-  have htop : (⊤ : ℝ≥0∞) ≤ Fintype.card ↥Γ • volume 𝓕 := huniv ▸ hle
-  have hfin : Fintype.card ↥Γ • volume 𝓕 ≠ ⊤ := by
-    rw [nsmul_eq_mul]
-    exact ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hvol
-  exact hfin (top_le_iff.mp htop)
+  exact DifferentialGeometry.Analysis.Integration.Measure.infinite_of_finite_covolume volume
+    (measure_univ_of_isMulLeftInvariant volume) covol
 
 theorem t3Space (hn : 1 ≤ n) : T3Space (PO n 1) := by
   have : IsClosed (SetLike.coe (Subgroup.center ↥(unitary M)) : Set ↥(unitary M)) :=

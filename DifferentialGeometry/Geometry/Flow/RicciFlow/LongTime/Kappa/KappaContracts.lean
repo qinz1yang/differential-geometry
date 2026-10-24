@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.MonotoneVolumeBound
 
 set_option autoImplicit false
 
@@ -303,45 +304,37 @@ theorem localKappaWide_of_reducedVolume {P : OrientedThreeStage.{u}} {g : P.Metr
   refine ⟨v A / 2 / C, div_pos (half_pos hvA) hC, ?_⟩
   intro n H t p r hr hacc hsmall hvol x hx ρ' hlow hup hball
   have hρ : 0 < ρ' := hball.1
-  have hr0 : 0 < r := hsmall.1
   obtain ⟨hupper, hdepth⟩ := h6 (F.tower.history n) t x ρ' (L * r) hρ hup hball
   have hθ : 3 / (4 * L ^ 2) * (L * r) ^ 2 = 3 / 4 * r ^ 2 := by
     field_simp
   rw [hθ] at hdepth
   have hlowV := h5 n t p r hr hacc hsmall hvol x hx ρ' hlow hball
-  have hτ : 0 < σ * ρ' ^ 2 := by positivity
-  have hmono : redVolTau (F.tower.history n) t x (3 / 4 * r ^ 2) ≤
-      redVolTau (F.tower.history n) t x (σ * ρ' ^ 2) := by
+  have hτpos : 0 < σ * ρ' ^ 2 := by positivity
+  have hτstar : 3 / 4 * r ^ 2 ≤ (t : ℝ) := by
+    have h2r : 2 * r ^ 2 ≤ (t : ℝ) := le_of_lt hr
+    nlinarith [sq_nonneg r]
+  have hanti : ∀ ⦃s t' : ℝ⦄, σ * ρ' ^ 2 ≤ s → s ≤ t' → t' ≤ 3 / 4 * r ^ 2 →
+      redVolTau (F.tower.history n) t x t' ≤
+        redVolTau (F.tower.history n) t x s := by
+    intro s t' hs hst ht'
+    have hs0 : 0 < s := lt_of_lt_of_le hτpos hs
+    have ht0 : 0 < t' := lt_of_lt_of_le hs0 hst
     unfold redVolTau
-    refine historyReducedVolumeMonotone_holds (F.tower.history n) _ x t _ _
-      ((F.tower.history n).toHistory.activeStage_mem t) (Real.sqrt_pos.2 hτ)
-      (Real.sqrt_le_sqrt hdepth) ?_
-    rw [Real.sq_sqrt (by positivity)]
-    linarith
-  have hchain := (hlowV.trans hmono).trans hupper
-  set V := ballVolume (H.stageMetric (H.activeStage t) t) x ρ' with hV
-  have hsplit : ENNReal.ofReal (v A) =
-      ENNReal.ofReal (v A / 2) + ENNReal.ofReal (v A / 2) := by
-    rw [← ENNReal.ofReal_add (half_pos hvA).le (half_pos hvA).le]
-    congr 1
-    ring
-  rw [hsplit] at hchain
-  have hhalf : ENNReal.ofReal (v A / 2) ≤ ENNReal.ofReal (C / ρ' ^ 3) * V :=
-    (ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp hchain
-  have hρ3 : 0 < ρ' ^ 3 := pow_pos hρ 3
-  have hreal : v A / 2 / C * ρ' ^ 3 = v A / 2 * (ρ' ^ 3 / C) := by
-    field_simp
-  have hone : C / ρ' ^ 3 * (ρ' ^ 3 / C) = 1 := by
-    field_simp
-  calc
-    ENNReal.ofReal (v A / 2 / C * ρ' ^ 3) =
-        ENNReal.ofReal (v A / 2) * ENNReal.ofReal (ρ' ^ 3 / C) := by
-      rw [hreal, ENNReal.ofReal_mul (half_pos hvA).le]
-    _ ≤ ENNReal.ofReal (C / ρ' ^ 3) * V * ENNReal.ofReal (ρ' ^ 3 / C) :=
-      mul_le_mul_left hhalf _
-    _ = V := by
-      rw [mul_comm (ENNReal.ofReal (C / ρ' ^ 3)) V, mul_assoc,
-        ← ENNReal.ofReal_mul (div_pos hC hρ3).le, hone, _root_.ENNReal.ofReal_one, mul_one]
+    exact historyReducedVolumeMonotone_holds (F.tower.history n) _ x t
+      (Real.sqrt s) (Real.sqrt t')
+      ((F.tower.history n).toHistory.activeStage_mem t)
+      (Real.sqrt_pos.2 hs0) (Real.sqrt_le_sqrt hst)
+      (by
+        rw [Real.sq_sqrt ht0.le]
+        exact ht'.trans hτstar)
+  have hmain := DifferentialGeometry.Analysis.ENNReal.ofReal_le_of_antitone_le_upper_bound
+    (V := fun τ => redVolTau (F.tower.history n) t x τ)
+    (μ := ballVolume (H.stageMetric (H.activeStage t) t) x ρ')
+    (τ := σ * ρ' ^ 2) (τstar := 3 / 4 * r ^ 2)
+    (v := v A) (C := C) (ρ := ρ') (η := v A / 2)
+    hdepth hanti (by simpa using hlowV) hupper (half_pos hvA).le (by linarith) hC hρ
+  have hhalf : v A - v A / 2 = v A / 2 := by ring
+  simpa [hhalf] using hmain
 
 theorem localKappa_of_reducedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}

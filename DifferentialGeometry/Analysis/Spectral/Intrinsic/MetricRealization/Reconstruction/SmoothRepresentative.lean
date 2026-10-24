@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.HeatOutput
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+import DifferentialGeometry.Analysis.Spectral.Sequence
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -141,57 +142,16 @@ theorem spectralCoeff_weightedPow_summable
       Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
         tensorSobolevWeight (I := I) (M := M) i (-p)) := by
     simpa only [eigenvalueTail_eq_weight] using h_tail_p
-  have h_dom :
-      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i (2 * (N : ℝ) + p) *
-            (spectralCoeff (I := I) (M := M) g r s u i) ^ 2) +
-          (1 / 2) * tensorSobolevWeight (I := I) (M := M) i (-p)) :=
-    (h_spec.mul_left _).add (h_tailp.mul_left _)
-  refine Summable.of_nonneg_of_le ?_ ?_ h_dom
-  · intro i
-    have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (N : ℝ) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i (N : ℝ)
-    positivity
-  · intro i
-    set c := spectralCoeff (I := I) (M := M) g r s u i with hc_def
-    set wN := tensorSobolevWeight (I := I) (M := M) i (N : ℝ) with hwN_def
-    have hwN_nonneg : 0 ≤ wN := tensorSobolevWeight_nonneg (I := I) (M := M) i (N : ℝ)
-    have hwp_pos : 0 < tensorSobolevWeight (I := I) (M := M) i p :=
-      tensorSobolevWeight_pos (I := I) (M := M) i p
-    have h_split :
-        tensorSobolevWeight (I := I) (M := M) i (2 * (N : ℝ) + p) =
-          wN * wN * tensorSobolevWeight (I := I) (M := M) i p := by
-      rw [hwN_def]
-      rw [show (2 * (N : ℝ) + p) = ((N : ℝ) + (N : ℝ)) + p by ring,
-        TensorHs.tensorSobolevWeight_add (I := I) (M := M) i ((N : ℝ) + (N : ℝ)) p,
-        TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (N : ℝ) (N : ℝ)]
-    have h_neg :
-        tensorSobolevWeight (I := I) (M := M) i (-p) =
-          (tensorSobolevWeight (I := I) (M := M) i p)⁻¹ :=
-      TensorHs.tensorSobolevWeight_neg (I := I) (M := M) i p
-    set wp := tensorSobolevWeight (I := I) (M := M) i p with hwp_def
-    rw [h_split, h_neg]
-    have hwp_ne : wp ≠ 0 := ne_of_gt hwp_pos
-    have key : 2 * (|c| * wN) ≤ wN * wN * wp * c ^ 2 + wp⁻¹ := by
-      set a := Real.sqrt wp with ha_def
-      have hsqrt_sq : a ^ 2 = wp := Real.sq_sqrt (le_of_lt hwp_pos)
-      have hsqrt_pos : 0 < a := Real.sqrt_pos.mpr hwp_pos
-      have hsqrt_ne : a ≠ 0 := ne_of_gt hsqrt_pos
-      have hc_sq : c ^ 2 = |c| ^ 2 := (sq_abs c).symm
-      have h_amgm : 2 * (a * wN * |c|) * a⁻¹ ≤ (a * wN * |c|) ^ 2 + a⁻¹ ^ 2 :=
-        two_mul_le_add_sq (a * wN * |c|) a⁻¹
-      have hinv_mul : a⁻¹ * a = 1 := inv_mul_cancel₀ hsqrt_ne
-      have hinv_sq : a⁻¹ ^ 2 = wp⁻¹ := by rw [inv_pow, hsqrt_sq]
-      have hcross : 2 * (a * wN * |c|) * a⁻¹ = 2 * (|c| * wN) := by
-        have : a * wN * |c| * a⁻¹ = (a⁻¹ * a) * (wN * |c|) := by ring
-        rw [show 2 * (a * wN * |c|) * a⁻¹ = 2 * (a * wN * |c| * a⁻¹) by ring,
-          this, hinv_mul, one_mul]
-        ring
-      have hlead : (a * wN * |c|) ^ 2 = wN * wN * wp * c ^ 2 := by
-        rw [mul_pow, mul_pow, hsqrt_sq, ← hc_sq]; ring
-      rw [hcross, hlead, hinv_sq] at h_amgm
-      exact h_amgm
-    nlinarith [key, hwN_nonneg, abs_nonneg c, hwp_pos.le]
+  let w : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+    fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  have hw : ∀ i, 0 < w i := fun i =>
+    lt_of_lt_of_le zero_lt_one (one_le_one_add_lambda (I := I) (M := M) i)
+  have hmain := DifferentialGeometry.Analysis.Spectral.summable_abs_mul_weight_of_summable_sq_mul_weight
+    (a := fun i => spectralCoeff (I := I) (M := M) g r s u i) (w := w) hw
+    (N := N) (p := p)
+    (by simpa only [w, tensorSobolevWeight] using h_spec)
+    (by simpa only [w, tensorSobolevWeight] using h_tailp)
+  simpa only [w, tensorSobolevWeight, mul_comm] using hmain
 
 def TensorSuperCriticalReconstruct (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     Prop :=

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
 
 noncomputable section
 open Set Filter Manifold
@@ -187,31 +188,15 @@ private theorem metric_distance_limit_of_nearby_points
   have hfinite' (n) : riemannianEDistOf (g n) (p n) (v n) ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hfinite n, hnear n⟩)
       (riemannianEDistOf_triangle (g n) (p n) (x n) (v n))
-  have hbound (n) : |(riemannianEDistOf (g n) (p n) (v n)).toReal -
-      (riemannianEDistOf (g n) (p n) (x n)).toReal| ≤
-      (riemannianEDistOf (g n) (x n) (v n)).toReal := by
-    have h₁ := ENNReal.toReal_le_add
-      (riemannianEDistOf_triangle (g n) (p n) (x n) (v n)) (hfinite n) (hnear n)
-    have hrev : riemannianEDistOf (g n) (v n) (x n) ≠ ⊤ := by
-      rw [riemannianEDistOf_comm]
-      exact hnear n
-    have h₂ := ENNReal.toReal_le_add
-      (riemannianEDistOf_triangle (g n) (p n) (v n) (x n)) (hfinite' n) hrev
-    rw [riemannianEDistOf_comm (g n) (v n) (x n)] at h₂
-    exact abs_le.mpr ⟨by linarith, by linarith⟩
-  have hzero' : Tendsto (fun n => (riemannianEDistOf (g n) (x n) (v n)).toReal)
-      atTop (𝓝 0) := by
-    have ht := (ENNReal.continuousAt_toReal (show (0 : ℝ≥0∞) ≠ ⊤ by simp)).tendsto.comp hzero
-    change Tendsto (fun n => (riemannianEDistOf (g n) (x n) (v n)).toReal) atTop
-      (𝓝 (ENNReal.toReal 0)) at ht
-    exact ht
-  have habs := squeeze_zero (fun n => abs_nonneg _) hbound hzero'
-  have hdiff : Tendsto (fun n => (riemannianEDistOf (g n) (p n) (v n)).toReal -
-      (riemannianEDistOf (g n) (p n) (x n)).toReal) atTop (𝓝 0) := by
-    exact (tendsto_zero_iff_abs_tendsto_zero _).mpr habs
+  let instM : ∀ n, PseudoEMetricSpace (M n) := fun n =>
+    { edist := fun a b => riemannianEDistOf (g n) a b
+      edist_self := riemannianEDistOf_self (g n)
+      edist_comm := riemannianEDistOf_comm (g n)
+      edist_triangle := riemannianEDistOf_triangle (g n) }
   refine ⟨hfinite', ?_⟩
-  have hh := hdiff.add hdistance
-  simpa only [sub_add_cancel, zero_add] using hh
+  have hmain := @EMetric.tendsto_toReal_edist_of_tendsto_toReal_edist_of_tendsto_edist_zero
+    M instM p x v R hfinite hnear hdistance hzero
+  exact hmain
 
 theorem exists_spatial_neck_centers_at_escape_radius
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
+import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantJet
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
@@ -153,80 +154,65 @@ theorem exists_iteratedCovGrad_fiberNormSq_le_smoothCcToTensorHs_sq
           ((iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x) ≤
         C ^ 2 * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖ ^ 2 := by
   classical
-  set K : ℕ := Module.finrank ℝ E / 2 + 1 with hK_def
-  have hK_super : 2 * K > Module.finrank ℝ E + 2 * 0 := by rw [hK_def]; omega
-  set N : ℕ := 2 * (2 * K + q) with hN_def
-  have hNm : N ≤ m := by rw [hN_def, hK_def]; omega
-  obtain ⟨Cemb, hCemb_pos, hCemb⟩ :=
-    tensorPouSobolevHilbert_embedding_Ck_gNorm (I := I) (M := M) g₀ 0 (2 + q) K 0 hK_super
-  obtain ⟨Cit, hCit_nn, hCit⟩ :=
-    iteratedCovGrad_toHs_norm_le (I := I) (M := M) g₀ 0 2 q (2 * K)
+  let K : ℕ := Module.finrank ℝ E / 2 + 1
+  let mG : ℕ := q + K
+  have hmG : Module.finrank ℝ E < 2 * (mG - q) := by
+    have hdiv := Nat.div_mul_le_self (Module.finrank ℝ E) 2
+    dsimp [mG, K]
+    omega
+  obtain ⟨Cgen, hCgen_nn, hCgen⟩ :=
+    exists_iteratedCovGrad_fiberNormSq_le_toHs_sq (I := I) (M := M) g₀ 0 2 q mG hmG
+  let k : ℕ := mG + (mG - q)
+  have h2k : 2 * k ≤ m := by
+    dsimp [k, mG, K]
+    omega
   obtain ⟨Crev, hCrev_nn, hCrev⟩ :=
-    exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum (I := I) (M := M) g₀ 0 2 (2 * K + q)
-  obtain ⟨Cspec, hCspec_nn, hCspec⟩ :=
-    exists_iteratedCovGrad_sum_le_smoothCcToTensorHs (I := I) (M := M) g₀ N
-  refine ⟨Cemb * Cit * Crev * Cspec, by positivity, fun T₀ x => ?_⟩
+    exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum (I := I) (M := M) g₀ 0 2 k
+  obtain ⟨Csum, hCsum_nn, hCsum⟩ :=
+    exists_iteratedCovGrad_sum_le_smoothCcToTensorHs (I := I) (M := M) g₀ (2 * k)
+  refine ⟨Cgen * (Crev * Csum), by positivity, ?_⟩
+  intro T₀ x
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + q) I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + q)
-  set Nm : ℝ := ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖ with hNm_def
-  have hNm_nn : 0 ≤ Nm := norm_nonneg _
-  have hbridge : ∀ σ : ℝ, smoothCcToTensorHs (I := I) (M := M) g₀ σ T₀ =
-      ccSpectralEmbed (I := I) (M := M) g₀ σ T₀ :=
-    fun σ => DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs.ext
-      (funext (fun i => rfl))
-  have hspecmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (N : ℝ) T₀‖ ≤ Nm := by
-    rw [hNm_def, hbridge (N : ℝ), hbridge (m : ℝ)]
-    refine ccSpectralEmbed_norm_mono (I := I) (M := M) g₀ ?_ T₀
-    exact_mod_cast hNm
-  have hsumcongr : (∑ j ∈ Finset.range (2 * (2 * K + q) + 1),
-        tensorL2Norm (I := I) (M := M) g₀ 0 (2 + j)
-          (iteratedCovGrad (I := I) g₀ 0 2 j T₀).toFun) =
-      ∑ j ∈ Finset.range (N + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ := by
-    rw [hN_def]
-    exact Finset.sum_congr rfl
-      (fun j _ => (SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 2 j T₀)).symm)
-  have hrev : ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-    (g := g₀) (r := 0) (s := 2)
-        (2 * K + q) T₀‖ ≤
-      Crev * (Cspec * Nm) := by
+  have hgen := hCgen T₀ x
+  have hspec : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) T₀‖ ≤
+      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖ := by
+    have heq (σ : ℝ) : smoothCcToTensorHs (I := I) (M := M) g₀ σ T₀ =
+        ccSpectralEmbed (I := I) (M := M) g₀ σ T₀ :=
+      DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs.ext
+        (funext (fun i => rfl))
+    rw [heq ((2 * k : ℕ) : ℝ), heq (m : ℝ)]
+    exact ccSpectralEmbed_norm_mono (I := I) (M := M) g₀ (by exact_mod_cast h2k) T₀
+  have hbridge : ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) k T₀‖ ≤
+      Crev * (Csum * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖) := by
     refine le_trans (hCrev T₀) ?_
-    rw [hsumcongr]
-    refine mul_le_mul_of_nonneg_left
-      (le_trans (hCspec T₀) (mul_le_mul_of_nonneg_left hspecmono hCspec_nn)) hCrev_nn
-  have hit : ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-    (g := g₀) (r := 0) (s := 2 + q)
-        (2 * K) (iteratedCovGrad (I := I) g₀ 0 2 q T₀)‖ ≤
-      Cit * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-        (g := g₀) (r := 0) (s := 2)
-        (2 * K + q) T₀‖ := hCit T₀
-  have hemb := hCemb (iteratedCovGrad (I := I) g₀ 0 2 q T₀) x
-  have hnorm : ‖(iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x‖ ≤
-      (Cemb * Cit * Crev * Cspec) * Nm := by
-    calc ‖(iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x‖
-        ≤ Cemb * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-          (g := g₀) (r := 0) (s := 2 + q)
-            (2 * K) (iteratedCovGrad (I := I) g₀ 0 2 q T₀)‖ := hemb
-      _ ≤ Cemb * (Cit *
-        ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g₀)
-        (r := 0) (s := 2)
-            (2 * K + q) T₀‖) := mul_le_mul_of_nonneg_left hit hCemb_pos.le
-      _ ≤ Cemb * (Cit * (Crev * (Cspec * Nm))) :=
-          mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left hrev hCit_nn) hCemb_pos.le
-      _ = (Cemb * Cit * Crev * Cspec) * Nm := by ring
+    refine mul_le_mul_of_nonneg_left ?_ hCrev_nn
+    exact le_trans (hCsum T₀) (mul_le_mul_of_nonneg_left hspec hCsum_nn)
+  have hnorm : ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) k T₀‖ ≤
+      (Crev * Csum) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖ := by
+    calc
+      ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) k T₀‖
+          ≤ Crev * (Csum * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖) := hbridge
+      _ = (Crev * Csum) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖ := by ring
+  have hsq : ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) k T₀‖ ^ 2 ≤
+      ((Crev * Csum) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖) ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) hnorm 2
   have hns : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
         ((iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x) =
       ‖(iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x‖ ^ 2 := by
-    rw [norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-        (iteratedCovGrad (I := I) g₀ 0 2 q T₀),
-      Real.sq_sqrt (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + q) x _)]
-  rw [hns]
-  have hsq_le : ‖(iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x‖ ^ 2 ≤
-      ((Cemb * Cit * Crev * Cspec) * Nm) ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) hnorm 2
-  refine le_trans hsq_le ?_
-  rw [hNm_def, mul_pow]
+    rw [norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M)
+      g₀ 0 (2 + q) x (iteratedCovGrad (I := I) g₀ 0 2 q T₀),
+      Real.sq_sqrt (riemannianFiberNormSq_nonneg (I := I) (M := M)
+        g₀ 0 (2 + q) x _)]
+  rw [hns] at hgen ⊢
+  calc
+    ‖(iteratedCovGrad (I := I) g₀ 0 2 q T₀).toSection x‖ ^ 2
+        ≤ Cgen ^ 2 * ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) k T₀‖ ^ 2 := hgen
+    _ ≤ Cgen ^ 2 *
+          ((Crev * Csum) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖) ^ 2 :=
+        mul_le_mul_of_nonneg_left hsq (sq_nonneg Cgen)
+    _ = (Cgen * (Crev * Csum)) ^ 2 *
+          ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T₀‖ ^ 2 := by ring
 
 theorem deTurckPrincipalCometricCoeff_perOrder_l2_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

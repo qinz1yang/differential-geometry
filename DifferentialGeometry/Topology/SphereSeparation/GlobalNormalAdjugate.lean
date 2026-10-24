@@ -4,9 +4,13 @@ import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Module.Normalize
 import DifferentialGeometry.Topology.SphereSeparation.GlobalNormal
+import DifferentialGeometry.Analysis.Matrix.AdjugateRank
+import DifferentialGeometry.Analysis.InnerProductSpace.CofactorNormal
 
 open Function Set Matrix
 open scoped ContDiff Manifold Topology Matrix.Norms.Elementwise
+
+open DifferentialGeometry.Analysis.InnerProductSpace
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
@@ -61,91 +65,26 @@ theorem contDiff_matrixAdjugateNormal :
 noncomputable def adjugateNormal (A : R3 →ₗ[ℝ] R3) (x : R3) : R3 :=
   matrixAdjugateNormal (LinearMap.toMatrix' A) x
 
-private lemma adjugate_col_zero (A : Matrix (Fin 3) (Fin 3) ℝ) :
-    A.adjugate.col 0 = A.row 1 ⨯₃ A.row 2 := by
-  ext i
-  fin_cases i <;> simp [Matrix.adjugate_fin_three, cross_apply]
-  ring
-
-private lemma adjugate_col_one (A : Matrix (Fin 3) (Fin 3) ℝ) :
-    A.adjugate.col 1 = A.row 2 ⨯₃ A.row 0 := by
-  ext i
-  fin_cases i <;> simp [Matrix.adjugate_fin_three, cross_apply] <;> ring
-
-private lemma adjugate_col_two (A : Matrix (Fin 3) (Fin 3) ℝ) :
-    A.adjugate.col 2 = A.row 0 ⨯₃ A.row 1 := by
-  ext i
-  fin_cases i <;> simp [Matrix.adjugate_fin_three, cross_apply]
-  ring
-
 theorem rank_le_one_of_adjugate_eq_zero (A : Matrix (Fin 3) (Fin 3) ℝ)
     (hadj : A.adjugate = 0) : A.rank ≤ 1 := by
-  have h12 : A.row 1 ⨯₃ A.row 2 = 0 := by
-    rw [← adjugate_col_zero A, hadj]
-    rfl
-  have h20 : A.row 2 ⨯₃ A.row 0 = 0 := by
-    rw [← adjugate_col_one A, hadj]
-    rfl
-  have h01 : A.row 0 ⨯₃ A.row 1 = 0 := by
-    rw [← adjugate_col_two A, hadj]
-    rfl
-  have h02 : A.row 0 ⨯₃ A.row 2 = 0 := by
-    rw [← cross_anticomm, h20, neg_zero]
-  have h10 : A.row 1 ⨯₃ A.row 0 = 0 := by
-    rw [← cross_anticomm, h01, neg_zero]
-  have h21 : A.row 2 ⨯₃ A.row 1 = 0 := by
-    rw [← cross_anticomm, h12, neg_zero]
-  by_cases hrow : ∃ i, A.row i ≠ 0
-  · obtain ⟨i, hi⟩ := hrow
-    have hcross : ∀ j, A.row i ⨯₃ A.row j = 0 := by
-      intro j
-      fin_cases i <;> fin_cases j
-      · exact cross_self _
-      · exact h01
-      · exact h02
-      · exact h10
-      · exact cross_self _
-      · exact h12
-      · exact h20
-      · exact h21
-      · exact cross_self _
-    have hmultiple : ∀ j, ∃ c : ℝ, c • A.row i = A.row j := by
-      intro j
-      have hdep : ¬ LinearIndependent ℝ ![A.row i, A.row j] := by
-        rw [← crossProduct_ne_zero_iff_linearIndependent]
-        simp [hcross j]
-      rw [LinearIndependent.pair_iff' hi, not_forall_not] at hdep
-      exact hdep
-    rw [Matrix.rank_eq_finrank_span_row]
-    calc
-      Module.finrank ℝ (Submodule.span ℝ (Set.range A.row)) ≤
-          Module.finrank ℝ (ℝ ∙ A.row i) := by
-        apply Submodule.finrank_mono
-        rw [Submodule.span_le]
-        rintro v ⟨j, rfl⟩
-        exact Submodule.mem_span_singleton.mpr (hmultiple j)
-      _ = 1 := finrank_span_singleton hi
-  · have hAzero : A = 0 := by
-      ext i j
-      have hi : A.row i = 0 := not_ne_iff.mp (not_exists.mp hrow i)
-      exact congrFun hi j
-    simp [hAzero]
+  have h := (Matrix.adjugate_eq_zero_iff_rank_le_sub_two (K := ℝ) (n := Fin 3)
+    (by norm_num) A).mp hadj
+  simpa using h
 
 theorem adjugate_ne_zero_of_rank_eq_two (A : Matrix (Fin 3) (Fin 3) ℝ)
     (hrank : A.rank = 2) : A.adjugate ≠ 0 := by
-  intro hadj
-  have := rank_le_one_of_adjugate_eq_zero A hadj
+  intro h
+  have hle := (Matrix.adjugate_eq_zero_iff_rank_le_sub_two (K := ℝ) (n := Fin 3)
+    (by norm_num) A).mp h
+  have hle' : A.rank ≤ 1 := by simpa using hle
   omega
 
 theorem adjugateNormal_orthogonal (A : R3 →ₗ[ℝ] R3) (x w : R3)
     (hdet : (LinearMap.toMatrix' A).det = 0) :
     A w ⬝ᵥ adjugateNormal A x = 0 := by
-  let M := LinearMap.toMatrix' A
   rw [← LinearMap.toMatrix'_mulVec A w]
-  change (M *ᵥ w) ⬝ᵥ (M.adjugateᵀ *ᵥ x) = 0
-  rw [Matrix.dotProduct_transpose_mulVec]
-  rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, hdet]
-  simp
+  simpa [adjugateNormal, matrixAdjugateNormal] using
+    matrix_adjugate_transpose_mulVec_mem_orthogonal_range (LinearMap.toMatrix' A) x hdet w
 
 theorem adjugateNormal_ne_zero_of_rank_two_of_mem_ker
     (A : R3 →ₗ[ℝ] R3) (x : R3) (hx : x ≠ 0)
@@ -159,64 +98,13 @@ theorem adjugateNormal_ne_zero_of_rank_two_of_mem_ker
       (LinearMap.range (Matrix.toLin' (LinearMap.toMatrix' A))) = 2
     rw [Matrix.toLin'_toMatrix']
     exact hrank
-  have hdet : M.det = 0 := by
-    by_contra hdet
-    have hfull : M.rank = 3 := by
-      simpa using Matrix.rank_of_det_ne_zero hdet
-    omega
-  have hadj : M.adjugate ≠ 0 := adjugate_ne_zero_of_rank_eq_two M hrankM
-  have hkerfin : Module.finrank ℝ (LinearMap.ker A) = 1 := by
-    have h := LinearMap.finrank_range_add_finrank_ker A
-    rw [hrank] at h
-    norm_num [Module.finrank_fin_fun] at h
-    omega
-  have hspan : ℝ ∙ x = LinearMap.ker A := by
-    apply Submodule.eq_of_le_of_finrank_eq
-    · rw [Submodule.span_le]
-      intro y hy
-      obtain rfl := Set.mem_singleton_iff.mp hy
-      exact hxker
-    · rw [finrank_span_singleton hx, hkerfin]
-  have hlinne : Matrix.toLin' M.adjugate ≠ 0 := by
-    intro hzero
-    apply hadj
-    apply Matrix.toLin'.injective
-    simpa using hzero
-  obtain ⟨z, hz⟩ : ∃ z : R3, Matrix.toLin' M.adjugate z ≠ 0 := by
-    apply Classical.byContradiction
-    intro hnone
-    apply hlinne
-    apply LinearMap.ext
-    intro z
-    exact not_ne_iff.mp (not_exists.mp hnone z)
-  let y := M.adjugate *ᵥ z
-  have hyne : y ≠ 0 := by simpa [y, Matrix.toLin'_apply] using hz
-  have hyker : A y = 0 := by
-    rw [← LinearMap.toMatrix'_mulVec A y]
-    change M *ᵥ (M.adjugate *ᵥ z) = 0
-    rw [Matrix.mulVec_mulVec, Matrix.mul_adjugate, hdet]
-    simp
-  have hyspan : y ∈ ℝ ∙ x := by
-    rw [hspan]
-    exact hyker
-  rw [Submodule.mem_span_singleton] at hyspan
-  obtain ⟨c, hcy⟩ := hyspan
-  intro hnormal
-  have hnormal' : M.adjugateᵀ *ᵥ x = 0 := by
-    simpa [adjugateNormal, matrixAdjugateNormal, M] using hnormal
-  have hdot : x ⬝ᵥ c • x = 0 := by
-    rw [hcy]
-    change x ⬝ᵥ M.adjugate *ᵥ z = 0
-    rw [← Matrix.dotProduct_transpose_mulVec M.adjugate z x]
-    simp [hnormal']
-  rw [dotProduct_smul, smul_eq_mul] at hdot
-  have hc : c ≠ 0 := by
-    intro hc
-    apply hyne
-    rw [← hcy]
-    simp [hc]
-  have hself : x ⬝ᵥ x = 0 := (mul_eq_zero.mp hdot).resolve_left hc
-  exact hx (dotProduct_self_eq_zero.mp hself)
+  have hxker' : M *ᵥ x = 0 := by
+    rw [LinearMap.toMatrix'_mulVec]
+    exact hxker
+  have hrank' : M.rank + 1 = Fintype.card (Fin 3) := by
+    rw [Fintype.card_fin, hrankM]
+  have hne := matrix_adjugate_transpose_mulVec_ne_zero_of_rank M x hx hxker' hrank'
+  simpa [adjugateNormal, matrixAdjugateNormal, M] using hne
 
 noncomputable abbrev e3coord :
     EuclideanThree ≃L[ℝ] R3 :=

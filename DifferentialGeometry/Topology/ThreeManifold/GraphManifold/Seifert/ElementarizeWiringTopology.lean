@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
+import DifferentialGeometry.Topology.Connected.Sublevel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.MaximumPrinciple
 
 set_option autoImplicit false
 
@@ -50,14 +52,15 @@ theorem exists_levelPath (F : CircleFibration C U) (D : BaseMorseData F.base) (y
     fun θ s hs => by
       rw [hcs]
       constructor <;> linarith [abs_le.mp hs]
-  refine ⟨fun r => L.flow r y, L.smooth.continuous.comp (continuous_id.prodMk continuous_const),
-    L.flow_zero y, L.width, L.width_pos, fun r hr => ?_⟩
-  have h := LiftedBicollar.f_projection_flow D hcs hcf L (x := y) (θ := θ) (s := 0) (r := r)
-    hθ.symm (by simpa using L.width_pos) (by simpa using hr)
-  change D.f (F.projection (L.flow r y)) = _
-  rw [h]
-  change portHeight F D y + D.κ * r = _
-  rw [hy]
+  have hcf' : ∀ r, |r| < L.width → D.f (c (θ, r)) = D.level 0 + D.κ * r := by
+    intro r hr
+    exact hcf θ r (L.lt_one_of_lt_width hcs hr).1 (L.lt_one_of_lt_width hcs hr).2
+  obtain ⟨γ, hγc, hγ0, w, hw, hγu⟩ :=
+    DifferentialGeometry.Analysis.exists_levelPath_of_flow
+      (π := F.projection) (β := L.baseFlow) (Φ := fun r x => L.flow r x)
+      L.smooth.continuous L.flow_zero L.projection_flow L.width_pos hθ.symm
+      (fun r hr => by simpa using L.baseFlow_apply θ 0 r (by simpa using L.width_pos) (by simpa using hr)) hcf'
+  exact ⟨γ, hγc, hγ0, w, hw, hγu⟩
 
 section Piece
 
@@ -242,86 +245,56 @@ theorem portHeight_top [Fact (0 < D.level 0)] (hKc : Continuous K) (hKi : Inject
 theorem exists_level_mem_component (hUc : IsClosed (U : Set C.Carrier)) [ConnectedSpace U]
     {x₀ : C.Carrier} (hx₀ : x₀ ∈ lowSet F D) :
     ∃ x : U, x.val ∈ connectedComponentIn (lowSet F D) x₀ ∧ portHeight F D x = D.level 0 := by
-  by_contra hne
-  push Not at hne
-  set R := connectedComponentIn (lowSet F D) x₀ with hRdef
-  have hlowc : IsClosed (lowSet F D) := by
-    have h : lowSet F D = Subtype.val '' {x : U | portHeight F D x ≤ D.level 0} := by
-      ext y
-      exact ⟨fun ⟨hy, h⟩ => ⟨⟨y, hy⟩, h, rfl⟩, fun ⟨x, hx, hxy⟩ => hxy ▸ val_mem_lowSet.mpr hx⟩
-    rw [h]
-    exact hUc.isClosedMap_subtype_val _
-      (isClosed_le (contMDiff_portHeight F D).continuous continuous_const)
-  have hRc : IsClosed R := by
-    rw [hRdef, connectedComponentIn_eq_image hx₀]
-    exact hlowc.isClosedMap_subtype_val _ isClosed_connectedComponent
-  have hclopen : IsClopen (Subtype.val ⁻¹' R : Set U) := by
-    refine ⟨hRc.preimage continuous_subtype_val, isOpen_iff_mem_nhds.mpr fun y hy => ?_⟩
-    have hyle := val_mem_lowSet.mp (connectedComponentIn_subset _ _ hy)
-    obtain ⟨V, hVo, hyV, hVR, -⟩ :=
-      exists_open_component_nhds hy (lt_of_le_of_ne hyle (hne y hy))
-    exact Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hVR ⟨z, hz, rfl⟩
-  rcases isClopen_iff.mp hclopen with h | h
-  · have hm : (⟨x₀, hx₀.1⟩ : U) ∈ (Subtype.val ⁻¹' R : Set U) := mem_connectedComponentIn hx₀
-    rw [h] at hm
-    exact hm
-  · obtain ⟨b, hb⟩ := D.exists_level_zero_lt
-    obtain ⟨x, hx⟩ := F.surjective b
-    have hm : x ∈ (Subtype.val ⁻¹' R : Set U) := by
-      rw [h]
-      exact mem_univ x
-    have hle := val_mem_lowSet.mp (connectedComponentIn_subset _ _ hm)
-    change D.f (F.projection x) ≤ D.level 0 at hle
-    rw [hx] at hle
-    linarith
+  have hlc : LocallyConnectedSpace U := locallyConnectedSpace_opens U
+  have hUcpt : CompactSpace U := isCompact_iff_compactSpace.mp hUc.isCompact
+  have hxU : portHeight F D ⟨x₀, hx₀.1⟩ ≤ D.level 0 := hx₀.2
+  obtain ⟨b, hb⟩ := D.exists_level_zero_lt
+  obtain ⟨y, hy⟩ := F.surjective b
+  have hgt : ∃ y : U, D.level 0 < portHeight F D y := by
+    refine ⟨y, ?_⟩
+    change D.level 0 < D.f (F.projection y)
+    rw [hy]
+    exact hb
+  obtain ⟨y, hycomp, hyheight⟩ :=
+    DifferentialGeometry.Topology.exists_mem_level_of_mem_sublevel_of_exists_gt
+      (X := U) (f := portHeight F D) (contMDiff_portHeight F D).continuous
+      (x := ⟨x₀, hx₀.1⟩) (l := D.level 0) hxU hgt
+  refine ⟨y, ?_, hyheight⟩
+  have hpre : IsPreconnected (connectedComponentIn
+      {z : U | portHeight F D z ≤ D.level 0} ⟨x₀, hx₀.1⟩) :=
+    isPreconnected_connectedComponentIn
+  have hlow : ∀ z ∈ connectedComponentIn
+      {z : U | portHeight F D z ≤ D.level 0} ⟨x₀, hx₀.1⟩,
+      portHeight F D z ≤ D.level 0 := connectedComponentIn_subset _ _
+  have hxcomp : (⟨x₀, hx₀.1⟩ : U).val ∈ connectedComponentIn (lowSet F D) x₀ :=
+    mem_connectedComponentIn hx₀
+  exact image_val_subset_component (F := F) (D := D) hpre hlow
+    (mem_connectedComponentIn hxU) hxcomp ⟨y, hycomp, rfl⟩
 
 theorem exists_isBoundaryPoint_mem_component (hUc : IsClosed (U : Set C.Carrier)) (x : U)
     (hx : portHeight F D x ≤ D.level 0) :
     ∃ y : U, C.model.IsBoundaryPoint y.val ∧
       y.val ∈ connectedComponentIn (lowSet F D) x.val := by
-  set R := connectedComponentIn (lowSet F D) x.val with hRdef
-  have hxR : x.val ∈ R := mem_connectedComponentIn (val_mem_lowSet.mpr hx)
-  have hlowc : IsClosed (lowSet F D) := by
-    have h : lowSet F D = Subtype.val '' {x : U | portHeight F D x ≤ D.level 0} := by
-      ext y
-      exact ⟨fun ⟨hy, h⟩ => ⟨⟨y, hy⟩, h, rfl⟩, fun ⟨x, hx, hxy⟩ => hxy ▸ val_mem_lowSet.mpr hx⟩
-    rw [h]
-    exact hUc.isClosedMap_subtype_val _
-      (isClosed_le (contMDiff_portHeight F D).continuous continuous_const)
-  have hRc : IsClosed R := by
-    rw [hRdef, connectedComponentIn_eq_image (val_mem_lowSet.mpr hx)]
-    exact hlowc.isClosedMap_subtype_val _ isClosed_connectedComponent
   have hUcpt : CompactSpace U := isCompact_iff_compactSpace.mp hUc.isCompact
-  have hR'c : IsCompact (Subtype.val ⁻¹' R : Set U) :=
-    (hRc.preimage continuous_subtype_val).isCompact
-  obtain ⟨y, hyR, hymin⟩ := hR'c.exists_isMinOn ⟨x, hxR⟩
-    (contMDiff_portHeight F D).continuous.continuousOn
-  have hyle := val_mem_lowSet.mp (connectedComponentIn_subset _ _ hyR)
-  rcases eq_or_lt_of_le (portHeight_nonneg F D y) with h0 | h0
-  · exact ⟨y, (BaseMorseData.f_projection_eq_zero_iff F D y).mp h0.symm, hyR⟩
-  exfalso
-  rcases lt_or_eq_of_le hyle with hlt | heq
-  · obtain ⟨V, hVo, hyV, hVR, -⟩ := exists_open_component_nhds hyR hlt
-    have hmin : IsLocalMin (portHeight F D) y :=
-      Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hymin (hVR ⟨z, hz, rfl⟩)
-    have hb :=
-      DifferentialGeometry.Topology.Manifold.isBoundaryPoint_of_isLocalMin_of_mfderiv_ne_zero hmin
-        (mfderiv_portHeight_ne_zero F D (by linarith [D.κ_pos]))
-    exact (C.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp
-      (isInteriorPoint_of_portHeight_pos F D h0) hb
-  · obtain ⟨γ, hγ, hγ0, w, hw, hγu⟩ := exists_levelPath F D y heq
-    have hsub : Subtype.val '' (γ '' Icc (-(w / 2)) 0) ⊆ R := by
-      refine image_val_subset_component (isPreconnected_Icc.image _ hγ.continuousOn) ?_
-        ⟨0, ⟨by linarith, le_rfl⟩, hγ0⟩ hyR
-      rintro _ ⟨r, hr, rfl⟩
-      rw [hγu r (by rw [abs_lt]; constructor <;> linarith [hr.1, hr.2])]
-      nlinarith [D.κ_pos, hr.2]
-    have hm : γ (-(w / 2)) ∈ (Subtype.val ⁻¹' R : Set U) :=
-      hsub ⟨_, ⟨_, ⟨le_rfl, by linarith⟩, rfl⟩, rfl⟩
-    have h1 := hymin hm
-    change portHeight F D y ≤ portHeight F D (γ (-(w / 2))) at h1
-    rw [hγu _ (by rw [abs_neg, abs_of_pos (by linarith)]; linarith), heq] at h1
-    nlinarith [D.κ_pos]
+  have h0 : ∀ y : U, portHeight F D y = 0 ↔ C.model.IsBoundaryPoint y := by
+    intro y
+    exact (BaseMorseData.f_projection_eq_zero_iff F D y).trans
+      (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (u := U) (x := y)).symm
+  have hreg : ∀ y : U, C.model.IsInteriorPoint y → portHeight F D y ≤ D.level 0 →
+      mfderiv C.model 𝓘(ℝ, ℝ) (portHeight F D) y ≠ 0 := by
+    intro y _ hy
+    exact mfderiv_portHeight_ne_zero F D (by linarith [D.κ_pos])
+  obtain ⟨y, hyC, hyb⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_boundaryPoint_mem_component_of_sublevel
+      (M := U) (I := C.model) (f := portHeight F D)
+      (contMDiff_portHeight F D) (portHeight_nonneg F D) h0 (D.level_zero_pos)
+      hreg x hx
+  refine ⟨y, ?_, ?_⟩
+  · exact (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (x := y)).mp hyb
+  · exact image_val_subset_component (F := F) (D := D)
+      isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _)
+      (mem_connectedComponentIn hx) (mem_connectedComponentIn (val_mem_lowSet.mpr hx))
+      ⟨y, hyC, rfl⟩
 
 end Top
 

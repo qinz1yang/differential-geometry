@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure MeasureTheory
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 
 def localDoublingFactor (n : ℕ) (a : ℝ) : ℝ :=
   hyperbolicRadialVolume (Real.sqrt (a / ((n - 1 : ℕ) : ℝ))) (n - 1) 1 /

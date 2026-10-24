@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.Convexity
 
 set_option autoImplicit false
 
@@ -28,30 +29,19 @@ theorem inner_add_smul_le_tube {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M)
     (a b : TangentSpace I x) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : α + β ≤ 1) :
     g.inner x (α • a + β • b) (α • a + β • b) ≤ α * g.inner x a a + β * g.inner x b b := by
-  have hexp : g.inner x (α • a + β • b) (α • a + β • b) =
-      α * α * g.inner x a a + α * β * g.inner x a b + β * α * g.inner x b a +
-        β * β * g.inner x b b := by
-    simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
-    ring
-  have hsym : g.inner x b a = g.inner x a b := g.symm x b a
-  have hnn : ∀ w : TangentSpace I x, 0 ≤ g.inner x w w := fun w => by
-    by_cases hw : w = 0
-    · rw [hw]; simp
-    · exact (g.pos x w hw).le
-  have hdiff := hnn (a - b)
-  have hdexp : g.inner x (a - b) (a - b) =
-      g.inner x a a - g.inner x a b - g.inner x b a + g.inner x b b := by
-    simp only [map_sub, sub_apply]
-    ring
-  rw [hdexp, hsym] at hdiff
-  rw [hexp, hsym]
-  have ha := hnn a
-  have hb := hnn b
-  nlinarith [mul_nonneg hα hβ, mul_nonneg (mul_nonneg hα hβ) hdiff,
-    mul_nonneg hα (sub_nonneg.mpr (show α ≤ 1 - β by linarith)),
-    mul_nonneg hβ (sub_nonneg.mpr (show β ≤ 1 - α by linarith)),
-    mul_nonneg (mul_nonneg hα (sub_nonneg.mpr (show β ≤ 1 - α by linarith))) ha,
-    mul_nonneg (mul_nonneg hβ (sub_nonneg.mpr (show α ≤ 1 - β by linarith))) hb]
+  let K : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
+  have hK : ContinuousAt (fun v : TangentSpace I x => K.inner v v) 0 :=
+    g.toRiemannianMetric.continuousAt x
+  have hKb : Bornology.IsVonNBounded ℝ
+      {v : TangentSpace I x | RCLike.re (K.inner v v) < 1} :=
+    g.toRiemannianMetric.isVonNBounded x
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    K.toNormedAddCommGroupOfTopology hK hKb
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology K hK hKb
+  have hinner (u v : TangentSpace I x) : inner ℝ u v = g.inner x u v := rfl
+  simpa only [hinner] using
+    DifferentialGeometry.Analysis.InnerProductSpace.inner_add_smul_self_le a b hα hβ hαβ
 
 theorem normalFlowProfile_spec {ε : ℝ} (hε : 0 < ε) :
     ContDiff ℝ ∞ (fun τ : ℝ => Real.smoothTransition ((τ - ε / 8) / (ε / 4))) ∧

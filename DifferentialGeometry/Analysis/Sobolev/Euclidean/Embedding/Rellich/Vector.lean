@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
 noncomputable section
 
@@ -9,6 +10,81 @@ open scoped ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ} [NeZero d]
+
+omit [NeZero d] in
+private lemma tendsto_toLp_iff_tendsto_eLpNorm
+    {Ω : Set (EuclideanSpace ℝ (Fin d))} {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    {u : ℕ → EuclideanSpace ℝ (Fin d) → ℝ} {v : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hu : ∀ n, MemLp (u n) p (volume.restrict Ω))
+    (hv : MemLp v p (volume.restrict Ω)) :
+    Tendsto (fun n => (hu n).toLp (u n)) atTop
+        (𝓝 (hv.toLp v)) ↔
+      Tendsto (fun n => eLpNorm (fun x => u n x - v x) p
+        (volume.restrict Ω)) atTop (𝓝 0) := by
+  have hnorm_eq : ∀ n,
+      ‖(hu n).toLp (u n) - hv.toLp v‖ =
+        (eLpNorm (fun x => u n x - v x) p (volume.restrict Ω)).toReal := by
+    intro n
+    rw [← dist_eq_norm, Lp.dist_edist, Lp.edist_toLp_toLp]
+    rfl
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  constructor
+  · intro h
+    have hreal : Tendsto
+        (fun n => (eLpNorm (fun x => u n x - v x) p
+          (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
+      Tendsto.congr' (Eventually.of_forall hnorm_eq) h
+    have hfin : ∀ n,
+        eLpNorm (fun x => u n x - v x) p (volume.restrict Ω) ≠ ∞ :=
+      fun n => ((hu n).sub hv).eLpNorm_lt_top.ne
+    exact (ENNReal.tendsto_toReal_zero_iff hfin).mp hreal
+  · intro h
+    have hreal := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
+    exact Tendsto.congr' (Eventually.of_forall fun n => (hnorm_eq n).symm) hreal
+
+private theorem rellich_kondrachov_W01p_seq_finset_aux
+    {ι : Type*} (s : Finset ι)
+    {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
+    {p : ℝ≥0∞} [hfact : Fact (1 ≤ p)] (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
+    (u : ι → ℕ → EuclideanSpace ℝ (Fin d) → ℝ)
+    (hu_mem : ∀ i n, DeGiorgi.MemW01p p (u i n) Ω)
+    (R : ι → ℝ)
+    (hu_bdd_fun : ∀ i n, eLpNorm (u i n) p (volume.restrict Ω) ≤ ENNReal.ofReal (R i))
+    (hu_bdd_grad : ∀ i n, ∑ j : Fin d,
+      eLpNorm (fun x => (Classical.choose (hu_mem i n).2).weakGrad x j)
+        p (volume.restrict Ω) ≤ ENNReal.ofReal (R i)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ i ∈ s,
+      ∃ v : EuclideanSpace ℝ (Fin d) → ℝ, MemLp v p (volume.restrict Ω) ∧
+        Tendsto (fun n => eLpNorm (fun x => u i (φ n) x - v x) p
+          (volume.restrict Ω)) atTop (𝓝 0) := by
+  classical
+  let S : {i // i ∈ s} → ℕ → Lp ℝ p (volume.restrict Ω) := fun i n =>
+    (hu_mem i.1 n).1.1.toLp (u i.1 n)
+  have hS : ∀ (t : {i // i ∈ s}) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧ ∃ a : Lp ℝ p (volume.restrict Ω),
+        Tendsto (fun n => S t (ψ (σ n))) atTop (𝓝 a) := by
+    intro t ψ hψ
+    obtain ⟨σ, hσ, v, hv, hlim⟩ :=
+      rellich_kondrachov_W01p_seq (d := d) (Ω := Ω) (p := p)
+        (u := fun n => u t.1 (ψ n)) (R := R t.1)
+        hΩ_open hΩ_bdd hp_one hp_top (fun n => hu_mem t.1 (ψ n))
+        (fun n => hu_bdd_fun t.1 (ψ n)) (fun n => hu_bdd_grad t.1 (ψ n))
+    refine ⟨σ, hσ, hv.toLp v, ?_⟩
+    exact (tendsto_toLp_iff_tendsto_eLpNorm
+      (u := fun n => u t.1 (ψ (σ n))) (v := v)
+      (fun n => (hu_mem t.1 (ψ (σ n))).1.1) hv).mpr hlim
+  obtain ⟨ψ, hψ, hconv⟩ :=
+    DifferentialGeometry.exists_strictMono_subseq_forall_tendsto (s := S) hS
+  refine ⟨ψ, hψ, ?_⟩
+  intro i hi
+  let t : {i // i ∈ s} := ⟨i, hi⟩
+  obtain ⟨a, ha⟩ := hconv t
+  refine ⟨a, Lp.memLp a, ?_⟩
+  exact (tendsto_toLp_iff_tendsto_eLpNorm
+    (u := fun n => u i (ψ n)) (v := a)
+    (fun n => (hu_mem i (ψ n)).1.1) (Lp.memLp a)).mp (by
+      simpa [S, t] using ha)
 
 private theorem rellich_kondrachov_W01p_seq_finset
     {ι : Type*} (s : Finset ι)
@@ -27,20 +103,8 @@ private theorem rellich_kondrachov_W01p_seq_finset
         Tendsto (fun n => eLpNorm (fun x => u i (φ n) x - v x) p
           (volume.restrict Ω)) atTop (𝓝 0) := by
   classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i s hi ih =>
-    obtain ⟨φ, hφ, hconv⟩ := ih
-    obtain ⟨ψ, hψ, v, hv, hlim⟩ := rellich_kondrachov_W01p_seq
-      (d := d) (Ω := Ω) (p := p) (u := fun n => u i (φ n)) (R := R i)
-      hΩ_open hΩ_bdd hp_one hp_top (fun n => hu_mem i (φ n))
-      (fun n => hu_bdd_fun i (φ n)) (fun n => hu_bdd_grad i (φ n))
-    refine ⟨φ ∘ ψ, hφ.comp hψ, ?_⟩
-    intro j hj
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact ⟨v, hv, hlim⟩
-    · obtain ⟨w, hw, hwlim⟩ := hconv j hj
-      exact ⟨w, hw, hwlim.comp hψ.tendsto_atTop⟩
+  exact rellich_kondrachov_W01p_seq_finset_aux (hfact := ⟨hp_one⟩)
+    s hΩ_open hΩ_bdd hp_one hp_top u hu_mem R hu_bdd_fun hu_bdd_grad
 
 theorem rellich_kondrachov_W01p_seq_coordinates
     {ι : Type*} [Finite ι]

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalCon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteGuardedA6K
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.Descent
 
 set_option autoImplicit false
 

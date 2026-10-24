@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
+import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
 
 set_option autoImplicit false
 
@@ -145,36 +146,56 @@ theorem subsingleton_annular_supports_meeting_ball
         dist k x < 19 / 20 * (Z.zero k hk).radius) ∧
       ∃ O : Set X, IsOpen O ∧ ball p (ℓ * ρ p) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Z.zero k hk).radial O := by
-  have hshell : ∀ k (hk : k ∈ Z.centres),
-      (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-        ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty →
-      ∀ x ∈ ball p (ℓ * ρ p), 3 / 20 * (Z.zero k hk).radius < dist k x ∧
-        dist k x < 19 / 20 * (Z.zero k hk).radius := fun k hk hmeet =>
-    zero_support_shell_of_lipschitz hρL (hρ k) hℓ hT (Z.radius_mem k hk).1 hsmall
-      (fun x hx => zero_cutoff_tsupport_subset_annulus Z he hk hx) hmeet
-  have hp : p ∈ ball p (ℓ * ρ p) := mem_ball_self (mul_pos hℓ (hρ p))
-  refine ⟨fun k₁ hk₁ k₂ hk₂ h₁ h₂ => ?_, fun k hk hmeet => ⟨hshell k hk hmeet, ?_⟩⟩
-  · by_contra hne
-    have hdisj := Z.disjoint k₁ hk₁ k₂ hk₂ hne
-    have hR₁ := (Z.zero k₁ hk₁).radius_pos
-    have hR₂ := (Z.zero k₂ hk₂).radius_pos
-    have hp₁ : p ∈ ball k₁ (Z.zero k₁ hk₁).radius := by
-      rw [mem_ball, dist_comm]
-      linarith [(hshell k₁ hk₁ h₁ p hp).2]
-    have hp₂ : p ∈ ball k₂ (Z.zero k₂ hk₂).radius := by
-      rw [mem_ball, dist_comm]
-      linarith [(hshell k₂ hk₂ h₂ p hp).2]
-    exact Set.disjoint_left.mp hdisj hp₁ hp₂
-  · obtain ⟨O, hO, hsub, hsm⟩ := (Z.zero k hk).radial_spec.2.1
-    have hc : (Z.zero k hk).center = k := Z.zero_center k hk
-    have hR := (Z.zero k hk).radius_pos
-    refine ⟨O, hO, fun x hx => hsub ⟨?_, ?_⟩, hsm⟩
-    · change 3 / 40 ≤ (Z.zero k hk).radius⁻¹ * dist x (Z.zero k hk).center
-      rw [hc, dist_comm, le_inv_mul_iff₀ hR]
-      linarith [(hshell k hk hmeet x hx).1]
-    · change (Z.zero k hk).radius⁻¹ * dist x (Z.zero k hk).center ≤ 11
-      rw [hc, dist_comm, inv_mul_le_iff₀ hR]
-      linarith [(hshell k hk hmeet x hx).2]
+  let ι := {k : X // k ∈ Z.centres}
+  let z : ι → X := fun k => k.1
+  let R : ι → ℝ := fun k => (Z.zero k.1 k.2).radius
+  let S : ι → Set X := fun k => tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+    ((Z.zero k.1 k.2).radial y))
+  have hgen := DifferentialGeometry.Geometry.Metric.subsingleton_annular_supports_meeting_ball
+    (p := p) (ℓ := ℓ) (T := T) hρL hρ z R S hℓ hT
+    (by
+      intro k
+      exact (Z.radius_mem k.1 k.2).1)
+    (by simpa using hsmall)
+    (by
+      intro k x hx
+      dsimp only [S] at hx
+      have h := zero_cutoff_tsupport_subset_annulus Z he (k := k.1) k.2 hx
+      dsimp only [R, z]
+      constructor <;> linarith [h.1, h.2])
+    (by
+      intro i j hij
+      have h := Z.disjoint i.1 i.2 j.1 j.2 (fun h => hij (Subtype.ext h))
+      simpa only [R, z] using h)
+  refine ⟨?_, ?_⟩
+  · intro k₁ hk₁ k₂ hk₂ h₁ h₂
+    have h₁' : (S ⟨k₁, hk₁⟩ ∩ ball p (ℓ * ρ p)).Nonempty := by
+      simpa only [S] using h₁
+    have h₂' : (S ⟨k₂, hk₂⟩ ∩ ball p (ℓ * ρ p)).Nonempty := by
+      simpa only [S] using h₂
+    exact congrArg Subtype.val (hgen.1 h₁' h₂')
+  · intro k hk hmeet
+    have hmeet' : (S ⟨k, hk⟩ ∩ ball p (ℓ * ρ p)).Nonempty := by
+      simpa only [S] using hmeet
+    refine ⟨?_, ?_⟩
+    · intro x hx
+      have hb := hgen.2 ⟨k, hk⟩ hmeet' x hx
+      dsimp only [R, z] at hb
+      exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
+    · obtain ⟨O, hO, hsub, hsm⟩ := (Z.zero k hk).radial_spec.2.1
+      have hc : (Z.zero k hk).center = k := Z.zero_center k hk
+      have hR := (Z.zero k hk).radius_pos
+      refine ⟨O, hO, fun x hx => hsub ⟨?_, ?_⟩, hsm⟩
+      · change 3 / 40 ≤ (Z.zero k hk).radius⁻¹ * dist x (Z.zero k hk).center
+        rw [hc, dist_comm, le_inv_mul_iff₀ hR]
+        have hb := hgen.2 ⟨k, hk⟩ hmeet' x hx
+        dsimp only [R, z] at hb
+        linarith [hb.1]
+      · change (Z.zero k hk).radius⁻¹ * dist x (Z.zero k hk).center ≤ 11
+        rw [hc, dist_comm, inv_mul_le_iff₀ hR]
+        have hb := hgen.2 ⟨k, hk⟩ hmeet' x hx
+        dsimp only [R, z] at hb
+        linarith [hb.2]
 
 end ZeroSupports
 

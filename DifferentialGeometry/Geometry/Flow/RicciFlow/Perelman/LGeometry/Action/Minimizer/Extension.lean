@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.Punctured
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.LocalExistence.Curve
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.ODE.Extension
 
 set_option autoImplicit false
 

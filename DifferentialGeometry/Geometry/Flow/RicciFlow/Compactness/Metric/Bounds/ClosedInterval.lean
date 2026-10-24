@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Qua
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.Family.Comparison
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set Bundle
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -36,28 +37,40 @@ theorem metric_uniform_equivalent_on_closed_interval_of_solution
     simp only [metricEquivalenceFactor, one_mul]
     exact Real.one_le_exp (by positivity)
   refine ⟨hfactor, fun x hx v => ?_⟩
-  by_cases hv : v = 0
-  · subst v
-    simp
-  let f : ℝ → ℝ := fun s => (S.base.metric s).inner x v v
-  let f' : ℝ → ℝ := fun s => -2 * S.ricciAt s x (vec2 v v)
-  have hpos (s : ℝ) : 0 < f s := (S.base.metric s).pos x v hv
-  have hd (s : ℝ) (hs : s ∈ Icc a b) :
-      HasDerivWithinAt (fun r => Real.log (f r)) (f' s / f s) (Icc a b) s :=
-    (metric_inner_hasDerivWithinAt_on_closed_interval S hS hab hcarrier hregular hs x v v).log
-      (hpos s).ne'
-  have hbound (s : ℝ) (hs : s ∈ Icc a b) : ‖f' s / f s‖ ≤ 2 * A := by
-    rw [Real.norm_eq_abs, abs_div, abs_of_pos (hpos s)]
-    dsimp only [f']
-    rw [abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
-    exact (div_le_iff₀ (hpos s)).mpr (by
-      have h := mul_le_mul_of_nonneg_left (hquad s hs x hx v) (by norm_num : (0 : ℝ) ≤ 2)
-      simpa only [f, mul_assoc] using h)
-  have hlog := (convex_Icc a b).norm_image_sub_le_of_norm_hasDerivWithin_le hd hbound ht₀ ht
-  have hlog' : |Real.log (f t) - Real.log (f t₀)| ≤ 2 * A * |t - t₀| := by
-    simpa only [Real.norm_eq_abs] using hlog
-  have hexp := exp_bounds_of_abs_log_sub_le (hpos t₀) (hpos t) hlog'
-  simpa only [metricEquivalenceFactor, one_mul, Real.exp_neg, f] using hexp
+  have hderiv : ∀ r ∈ Icc a b,
+      ∃ d : ℝ,
+        HasDerivWithinAt (fun u => (S.base.metric u).inner x v v) d (Icc a b) r ∧
+          |d| ≤ (2 * A) * (S.base.metric r).inner x v v := by
+    intro r hr
+    refine ⟨-2 * S.ricciAt r x (vec2 v v), ?_, ?_⟩
+    · exact metric_inner_hasDerivWithinAt_on_closed_interval S hS hab hcarrier hregular hr x v v
+    · rw [abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
+      calc
+        2 * |S.ricciAt r x (vec2 v v)|
+            ≤ 2 * (A * (S.base.metric r).inner x v v) :=
+          mul_le_mul_of_nonneg_left (hquad r hr x hx v) (by norm_num)
+        _ = (2 * A) * (S.base.metric r).inner x v v := by ring
+  have hupper := inner_le_exp_mul_inner_of_abs_deriv_le
+    (fun u => S.base.metric u) x v hderiv ht ht₀
+  have hlower := inner_le_exp_mul_inner_of_abs_deriv_le
+    (fun u => S.base.metric u) x v hderiv ht₀ ht
+  have hfac : (metricEquivalenceFactor 1 A t t₀)⁻¹ =
+      Real.exp (-(2 * A * |t - t₀|)) := by
+    rw [metricEquivalenceFactor, one_mul, ← Real.exp_neg]
+  constructor
+  · rw [hfac]
+    have h := hlower
+    rw [abs_sub_comm t₀ t] at h
+    have hmul := mul_le_mul_of_nonneg_left h
+      (Real.exp_pos (-(2 * A * |t - t₀|))).le
+    calc
+      Real.exp (-(2 * A * |t - t₀|)) * (S.base.metric t₀).inner x v v
+          ≤ Real.exp (-(2 * A * |t - t₀|)) *
+              (Real.exp (2 * A * |t - t₀|) *
+                (S.base.metric t).inner x v v) := hmul
+      _ = (S.base.metric t).inner x v v := by
+        rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
+  · simpa only [metricEquivalenceFactor, one_mul] using hupper
 
 end FixedManifold
 

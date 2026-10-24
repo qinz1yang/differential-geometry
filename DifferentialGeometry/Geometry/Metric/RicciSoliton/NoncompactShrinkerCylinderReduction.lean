@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature

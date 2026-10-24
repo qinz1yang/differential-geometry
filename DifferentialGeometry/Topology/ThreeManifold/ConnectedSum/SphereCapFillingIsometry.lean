@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
 import DifferentialGeometry.Topology.Manifold.StereographicChart
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingSmooth
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SmoothOrientationPartialDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
@@ -658,64 +659,8 @@ theorem orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
           (𝓡 3) (𝓡 3) ∞ φ hx).mfderivToContinuousLinearEquiv
           (by simp)).toLinearEquiv
         (stdOrientation x) = o.orientation (φ x) := by
-  intro x hx
-  set hld := PartialDiffeomorph.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ φ hx with hlddef
-  set D := differentialEquivOfBijective 𝓘(ℝ, E3) (𝓡 3)
-    (fun u => φ u) hbij x with hD
-  have hcoe : (hld.mfderivToContinuousLinearEquiv
-      (by simp : (∞ : WithTop ℕ∞) ≠ 0)).toContinuousLinearMap
-      = mfderiv 𝓘(ℝ, E3) (𝓡 3) (fun u => φ u) x :=
-    IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe hld _
-  have hDcoe : D.toContinuousLinearMap
-      = mfderiv 𝓘(ℝ, E3) (𝓡 3) (fun u => φ u) x :=
-    ContinuousLinearMap.ext (fun v => by
-      change D v = mfderiv 𝓘(ℝ, E3) (𝓡 3) (fun u => φ u) x v
-      exact differentialEquivOfBijective_apply 𝓘(ℝ, E3) (𝓡 3)
-        (fun u => φ u) hbij x v)
-  have hL : (hld.mfderivToContinuousLinearEquiv
-      (by simp : (∞ : WithTop ℕ∞) ≠ 0)).toLinearEquiv = D.toLinearEquiv := by
-    apply LinearEquiv.ext
-    intro v
-    change (hld.mfderivToContinuousLinearEquiv (by simp : (∞ : WithTop ℕ∞) ≠ 0)) v = D v
-    have hcoe_v : (hld.mfderivToContinuousLinearEquiv (by simp : (∞ : WithTop ℕ∞) ≠ 0)) v
-        = mfderiv 𝓘(ℝ, E3) (𝓡 3) (fun u => φ u) x v := congrArg (fun L => L v) hcoe
-    rw [hcoe_v]
-    exact (differentialEquivOfBijective_apply 𝓘(ℝ, E3) (𝓡 3)
-      (fun u => φ u) hbij x v).symm
-  rw [hL]
-  have hval : (pullbackSmoothOrientation 𝓘(ℝ, E3) (𝓡 3) (fun u => φ u)
-      hφ hbij (smoothOrientationOfManifoldOrientation (𝓡 3)
-        (reindexManifoldOrientation (𝓡 3) csIdx o))).val x
-      = (euclideanSmoothOrientation E3 stdOrientationModel).val x := by
-    rw [h]
-  have hiff := (pullbackSmoothOrientation_eq_iff 𝓘(ℝ, E3) (𝓡 3)
-    (fun u => φ u) hφ hbij
-    (smoothOrientationOfManifoldOrientation (𝓡 3)
-      (reindexManifoldOrientation (𝓡 3) csIdx o))
-    (euclideanSmoothOrientation E3 stdOrientationModel) x).mp hval
-  rw [euclideanSmoothOrientation_apply] at hiff
-  have hN : (smoothOrientationOfManifoldOrientation (𝓡 3)
-      (reindexManifoldOrientation (𝓡 3) csIdx o)).val (φ x)
-      = Orientation.reindex ℝ E3 csIdx (o.orientation (φ x)) := rfl
-  rw [hN] at hiff
-  have h2 : Orientation.map (Fin (Module.finrank ℝ E3)) D.toLinearEquiv
-        stdOrientationModel
-      = Orientation.reindex ℝ E3 csIdx (o.orientation (φ x)) := by
-    simpa only [tangentOrientationEquiv, finCongr_refl, Orientation.reindex_refl,
-      Equiv.trans_apply, Equiv.refl_apply] using hiff
-  have hstep : Orientation.reindex ℝ E3 csIdx
-        (Orientation.map (Fin 3) D.toLinearEquiv (stdOrientation x))
-      = Orientation.map (Fin (Module.finrank ℝ E3)) D.toLinearEquiv
-          stdOrientationModel := by
-    have h1 := orientation_reindex_map_comm (R := ℝ)
-      (M := TangentSpace 𝓘(ℝ, E3) x)
-      (N := E3) csIdx D.toLinearEquiv (stdOrientation x)
-    have hstd' : Orientation.reindex ℝ (TangentSpace 𝓘(ℝ, E3) x) csIdx
-        (stdOrientation x) = stdOrientationModel := rfl
-    exact h1.trans (congrArg (fun z => Orientation.map
-      (Fin (Module.finrank ℝ E3)) D.toLinearEquiv z) hstd')
-  apply (Orientation.reindex ℝ E3 csIdx).injective
-  exact hstep.trans h2
+  exact DifferentialGeometry.Topology.Manifold.orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
+    o φ hφ hbij h
 
 theorem tangentOrientationEquiv_negLinearEquiv
     (o : Orientation ℝ E3

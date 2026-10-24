@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
+import DifferentialGeometry.Geometry.Metric.Tensor.NormSqShift
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
@@ -156,73 +157,6 @@ private theorem int7_zero
       (((((hc0I.add hc1I).add hc2I).add hc3I).add hc4I).add hc5I) hc6I
       hg012345 hg6
   simpa only [g0, g1, g2, g3, g4, g5, g6, Pi.add_apply] using hall
-
-omit [T2Space M] in
-private theorem norm_sq_shift
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 2 x)
-    (a r l : Real)
-    (hA : metricTracePair0SAt (I := I) g A = r)
-    (hB : metricTracePair0SAt (I := I) g B = l) :
-    normSq0S (I := I) g x 2
-        (A + B - a • metricTensor0S (I := I) g x) =
-      normSq0S (I := I) g x 2 A +
-        normSq0S (I := I) g x 2 B +
-        2 * inner02 (I := I) g x A B -
-        2 * a * (r + l) + a ^ 2 * (Module.finrank Real E : Real) := by
-  classical
-  let D := tensor0SMetricData (I := I) g x 2
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h' i j
-  have hmetric :
-      normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) =
-        (Module.finrank Real E : Real) := by
-    change normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) =
-      (Module.finrank Real (TangentSpace I x) : Real)
-    simpa only [Fintype.card_fin] using
-      normSq0S_metricTensor0S_eq_card (I := I) g basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv
-  have hBA : inner0S (I := I) g x 2 B A = inner02 (I := I) g x A B := by
-    rw [inner0S_symm (I := I) g x B A]
-    rfl
-  have hAg :
-      inner0S (I := I) g x 2 A (metricTensor0S (I := I) g x) = r := by
-    rw [inner0S_symm (I := I) g x A (metricTensor0S (I := I) g x)]
-    exact hA
-  have hBackground :
-      inner0S (I := I) g x 2 B (metricTensor0S (I := I) g x) = l := by
-    rw [inner0S_symm (I := I) g x B (metricTensor0S (I := I) g x)]
-    exact hB
-  rw [normSq0S_eq_inner]
-  change D.inner
-      (A + B - a • metricTensor0S (I := I) g x)
-      (A + B - a • metricTensor0S (I := I) g x) = _
-  unfold MetricFiberData.inner
-  simp only [map_sub, map_add, map_smul, LinearMap.sub_apply,
-    LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
-  change
-    inner0S (I := I) g x 2 A A + inner0S (I := I) g x 2 B A -
-          a * inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) A +
-        (inner0S (I := I) g x 2 A B + inner0S (I := I) g x 2 B B -
-          a * inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) B) -
-      a *
-        (inner0S (I := I) g x 2 A (metricTensor0S (I := I) g x) +
-          inner0S (I := I) g x 2 B (metricTensor0S (I := I) g x) -
-          a * inner0S (I := I) g x 2
-            (metricTensor0S (I := I) g x) (metricTensor0S (I := I) g x)) = _
-  rw [hBA, hAg, hBackground]
-  rw [show inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) A = r from hA]
-  rw [show inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) B = l from hB]
-  rw [show inner0S (I := I) g x 2 A B = inner02 (I := I) g x A B from rfl]
-  rw [← normSq0S_eq_inner, ← normSq0S_eq_inner, ← normSq0S_eq_inner, hmetric]
-  ring
 
 theorem weighted_hess_split [I.Boundaryless] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}
@@ -870,8 +804,8 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
     simpa only [Ric, R, metricRicci_apply] using
       (metricScalarAt_def (I := I) (M := M) g x).symm
   have hsq (x : M) :=
-    norm_sq_shift (I := I) g (Ric x) (Hess x)
-      (1 / (2 * s)) (R x) (L x) (hRtrace x) (hHtrace x)
+    normSq0S_add_sub_smul_metricTensor0S (I := I) g (Ric x) (Hess x)
+      (a := 1 / (2 * s)) (r := R x) (l := L x) (hRtrace x) (hHtrace x)
   have hHBzero : (∫ x, HB x ∂μw) = 0 := by
     simpa only [HB, RicGrad, Ric, Hess, q, L, z, μw,
       metricRicci_apply, grad_g_mk_apply, gradient_eq_gradFun] using

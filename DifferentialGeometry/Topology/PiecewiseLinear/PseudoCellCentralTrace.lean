@@ -4,55 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellChartDisks
+import DifferentialGeometry.Topology.Plane.Jordan
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem central_trace_enclosing_curve (𝒞 : Finset (Set Schoenflies.Plane))
-    (h𝒞 : ∀ γ ∈ 𝒞, Schoenflies.IsJordanCurve γ)
-    (hdisj : ∀ γ ∈ 𝒞, ∀ γ' ∈ 𝒞, γ ≠ γ' → Disjoint γ γ') {C : Set Schoenflies.Plane}
-    (hC : IsCompact C) (hCo : IsOpen (C \ ⋃ γ ∈ 𝒞, γ))
-    {c : Schoenflies.Plane} (hc : c ∈ C) (hc𝒞 : ∀ γ ∈ 𝒞, c ∉ γ) :
-    ∃ γ ∈ 𝒞, c ∈ Schoenflies.inside γ := by
-  classical
-  have hcU : c ∉ ⋃ γ ∈ 𝒞, γ := by
-    simp only [mem_iUnion, not_exists]
-    exact fun γ hγ => hc𝒞 γ hγ
-  have hkey : ∀ A : Set Schoenflies.Plane, IsPreconnected A → Disjoint A (⋃ γ ∈ 𝒞, γ) →
-      c ∈ A → A ⊆ C := by
-    intro A hA hAU hcA
-    have hsub := hA.subset_left_of_subset_union hCo hC.isClosed.isOpen_compl
-      (Set.disjoint_left.mpr fun z hz hz' => hz' hz.1)
-      (fun z hz => by
-        by_cases hzC : z ∈ C
-        · exact Or.inl ⟨hzC, Set.disjoint_left.mp hAU hz⟩
-        · exact Or.inr hzC)
-      ⟨c, hcA, hc, hcU⟩
-    exact hsub.trans sdiff_subset
-  by_contra hnone
-  push Not at hnone
-  have hA := isPreconnected_compl_union_iUnion_closure_inside 𝒞 h𝒞 hdisj isClosed_empty
-    (by rw [compl_empty]; exact isPreconnected_univ) (fun γ _ => Set.empty_disjoint _)
-  rw [empty_union] at hA
-  have hcA : c ∈ (⋃ γ ∈ 𝒞, closure (Schoenflies.inside γ))ᶜ := by
-    simp only [mem_compl_iff, mem_iUnion, not_exists]
-    intro γ hγ hcγ
-    rw [closure_inside_eq_union (h𝒞 γ hγ)] at hcγ
-    rcases hcγ with h | h
-    · exact hnone γ hγ h
-    · exact hc𝒞 γ hγ h
-  have hAU : Disjoint (⋃ γ ∈ 𝒞, closure (Schoenflies.inside γ))ᶜ (⋃ γ ∈ 𝒞, γ) := by
-    rw [Set.disjoint_compl_left_iff_subset]
-    exact iUnion₂_mono fun γ hγ => by
-      rw [closure_inside_eq_union (h𝒞 γ hγ)]
-      exact subset_union_right
-  have hsub := hkey _ hA hAU hcA
-  have hcpt : IsCompact (C ∪ ⋃ γ ∈ 𝒞, closure (Schoenflies.inside γ)) :=
-    hC.union (𝒞.isCompact_biUnion fun γ hγ =>
-      (Schoenflies.jordan_curve_theorem (h𝒞 γ hγ)).isBounded_inside.isCompact_closure)
-  obtain ⟨z, hz⟩ := (Set.ne_univ_iff_exists_notMem _).mp hcpt.ne_univ
-  exact hz (Or.inl (hsub fun hz' => hz (Or.inr hz')))
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -163,7 +119,9 @@ theorem IsPseudoCell.exists_central_disk_of_finite_trace
     obtain ⟨x, hx, hxP⟩ := hPγ
     have hxP' := hΨi (hGE i hx) hE.centerMem hxP
     exact (hGT i hx).1.2 (hxP'.symm ▸ hP)
-  obtain ⟨γ, hγ, hcγ⟩ := central_trace_enclosing_curve 𝒞 h𝒞 h𝒞d hCp hCo hcC hc𝒞
+  obtain ⟨γ, hγ, hcγ⟩ :=
+    DifferentialGeometry.Topology.exists_jordan_curve_inside_of_isCompact_of_isOpen_sdiff
+      𝒞 h𝒞 h𝒞d hCp hCo hcC hc𝒞
   obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hγ
   have hclb : closure (Schoenflies.inside (Ψ '' G i)) ⊆ Metric.ball 0 1 :=
     closure_inside_subset_ball (hJor i) (image_subset_iff.mpr fun x hx => hΨb (hGE i hx))

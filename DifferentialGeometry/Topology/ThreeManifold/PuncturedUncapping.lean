@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Diffeomorph.IntervalGerm
 import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
 import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
+import DifferentialGeometry.Analysis.Calculus.Interval
 
 noncomputable section
 
@@ -167,26 +168,8 @@ private theorem signed_annulus_parameter_eq_iff
     (hzero : ρ (1 / 4) = 0) (s t : Bool) (r r' : Icc (1 / 4 : ℝ) 1) :
     (1 + (if s then ρ r.val else -ρ r.val)) / 2 =
         (1 + (if t then ρ r'.val else -ρ r'.val)) / 2 ↔
-      (s = t ∧ r = r') ∨ (r.val = 1 / 4 ∧ r'.val = 1 / 4) := by
-  have hr : 0 ≤ ρ r.val := (hρ r.property).1
-  have hr' : 0 ≤ ρ r'.val := (hρ r'.property).1
-  constructor
-  · intro h
-    by_cases hst : s = t
-    · refine Or.inl ⟨hst, ?_⟩
-      apply Subtype.ext
-      apply ρ.injective
-      change ρ r.val = ρ r'.val
-      subst t
-      cases s <;> simp only [Bool.false_eq_true, ite_false, ite_true] at h <;> linarith
-    · have hs : ρ r.val = 0 ∧ ρ r'.val = 0 := by
-        cases s <;> cases t <;> simp only [Bool.false_eq_true, ite_false, ite_true] at h <;>
-          first | exact False.elim (hst rfl) | constructor <;> linarith
-      exact Or.inr ⟨ρ.injective (hs.1.trans hzero.symm), ρ.injective (hs.2.trans hzero.symm)⟩
-  · rintro (⟨hst, hrr⟩ | ⟨hr0, hr0'⟩)
-    · rw [hst, hrr]
-    · rw [hr0, hr0', hzero]
-      simp only [neg_zero, ite_self]
+      (s = t ∧ r = r') ∨ (r.val = 1 / 4 ∧ r'.val = 1 / 4) :=
+  DifferentialGeometry.Analysis.signed_interval_parameter_eq_iff ρ.injective hzero hρ s t r r'
 
 private theorem uncappingAnnulusMap_eq_iff
     (Ψ : T.Index → Cylinder ≃ₘ⟮CI, CI⟯ Cylinder)

@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import Mathlib.Topology.Algebra.MvPolynomial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -66,54 +69,43 @@ theorem basisInvMetric_hasDerivWithinAt_of_pairings
         basisInvMetric (I := I) (g t) x basis i a *
           basisInvMetric (I := I) (g t) x basis j c * R a c) J t := by
   classical
-  let metric : ℝ → Fin n → Fin n → ℝ := fun s a c =>
-    (g s).inner x (basis a) (basis c)
-  let gInv : ℝ → Fin n → Fin n → ℝ :=
-    fun s => basisInvMetric (I := I) (g s) x basis
-  let G : ℝ → (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) := fun s => matrixCLM (metric s)
-  let Gdot : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) := matrixCLM (fun a c => -2 * R a c)
-  let InvG : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) := ContinuousLinearMap.inverse (G t)
-  let dInv : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) := -(InvG * Gdot * InvG)
-  have hinv (s : ℝ) := basisInvMetric_isInverse (I := I) (g s) x basis
-  have hGInv (s : ℝ) : G s * matrixCLM (gInv s) = ContinuousLinearMap.id ℝ _ := by
-    ext v a
-    simpa [G, metric, mul_apply_eq_comp] using
-      metric_mul_inverse_apply (metric s) (gInv s) (fun p q => (hinv s p q).2) v a
-  have hInvG (s : ℝ) : matrixCLM (gInv s) * G s = ContinuousLinearMap.id ℝ _ := by
-    ext v a
-    simpa [G, metric, mul_apply_eq_comp] using
-      inverse_mul_metric_apply (metric s) (gInv s) (fun p q => (hinv s p q).1) v a
-  have hGinvertible : (G t).IsInvertible :=
-    ContinuousLinearMap.IsInvertible.of_inverse (hGInv t) (hInvG t)
-  have hInverse (s : ℝ) : ContinuousLinearMap.inverse (G s) = matrixCLM (gInv s) :=
-    ContinuousLinearMap.inverse_eq (hGInv s) (hInvG s)
-  have hG : HasDerivWithinAt G Gdot J t := by
-    dsimp only [G, Gdot]
-    unfold matrixCLM
-    apply HasDerivWithinAt.fun_sum
-    intro a _
-    apply HasDerivWithinAt.fun_sum
-    intro c _
-    exact (hmetric a c).smul_const (frameEntryCLM a c)
-  have hInv : HasDerivWithinAt
-      (fun s => ContinuousLinearMap.inverse (G s)) dInv J t := by
-    have hF := (hasFDerivAt_clmInv (G t) hGinvertible).comp_hasFDerivWithinAt
-      t hG.hasFDerivWithinAt
-    simpa [dInv, InvG, Function.comp_def, ContinuousLinearMap.mulLeftRight_apply]
-      using hF.hasDerivWithinAt
-  have hApp := hInv.clm_apply
-    (hasDerivWithinAt_const t J (Pi.single (M := fun _ : Fin n => ℝ) j 1))
-  have hProj := (hasDerivWithinAt_const t J
-    (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)).clm_apply hApp
-  have hentry := matrixInvDerivEntry (gInv t) R
-    (basisInvMetric_symm (I := I) (g t) x basis) i j
-  refine (hProj.congr_deriv ?_).congr ?_ ?_
-  · simpa [dInv, InvG, Gdot, hInverse, ContinuousLinearMap.mulLeftRight_apply, gInv]
-      using hentry
-  · intro s _hs
-    rw [hInverse s]
-    simp [gInv, sum_mul_pi_single]
-  · rw [hInverse t]
-    simp [gInv, sum_mul_pi_single]
+  let A : ℝ → Matrix (Fin n) (Fin n) ℝ := fun s =>
+    Matrix.of fun a c => (g s).inner x (basis a) (basis c)
+  let B : ℝ → Matrix (Fin n) (Fin n) ℝ := fun s =>
+    Matrix.of fun a c => basisInvMetric (I := I) (g s) x basis a c
+  let A' : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun a c => -2 * R a c
+  have hA : HasDerivWithinAt A A' J t := by
+    change HasDerivWithinAt (fun s a c => (g s).inner x (basis a) (basis c))
+      (fun a c => -2 * R a c) J t
+    exact hasDerivWithinAt_pi.mpr fun a =>
+      hasDerivWithinAt_pi.mpr fun c => hmetric a c
+  have hAB : ∀ s, A s * B s = 1 := by
+    intro s
+    ext a c
+    simpa [A, B, Matrix.mul_apply, Matrix.one_apply] using
+      (basisInvMetric_isInverse (I := I) (g s) x basis a c).2
+  have hBA : ∀ s, B s * A s = 1 := by
+    intro s
+    ext a c
+    simpa [A, B, Matrix.mul_apply, Matrix.one_apply] using
+      (basisInvMetric_isInverse (I := I) (g s) x basis a c).1
+  have hderiv := DifferentialGeometry.Analysis.hasDerivWithinAt_matrix_inv hA (hAB t) (hBA t)
+  have hBinv (s : ℝ) : (A s)⁻¹ = B s := Matrix.inv_eq_left_inv (hBA s)
+  rw [show (fun s => (A s)⁻¹) = B from funext hBinv] at hderiv
+  rw [hBinv t] at hderiv
+  have hderiv' : HasDerivWithinAt B (-(B t * A' * B t)) J t := by
+    convert hderiv using 1
+    simp [neg_mul, Matrix.mul_assoc]
+  have hAsymm : Matrix.transpose (A t) = A t := by
+    ext a c
+    exact (g t).symm x (basis c) (basis a)
+  have hcoord := hasDerivWithinAt_pi.mp (hasDerivWithinAt_pi.mp hderiv' i) j
+  change HasDerivWithinAt (fun s => B s i j) ((-(B t * A' * B t)) i j) J t at hcoord
+  rw [show (-(B t * A' * B t)) i j =
+      2 * ∑ a : Fin n, ∑ c : Fin n, B t i a * B t j c * R a c by
+    simpa [A'] using
+      DifferentialGeometry.Analysis.Matrix.neg_mul_neg_two_mul_apply_eq_sum
+        (hBA t) hAsymm R i j] at hcoord
+  exact hcoord
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

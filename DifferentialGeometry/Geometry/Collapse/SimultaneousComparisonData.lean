@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
 import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+import DifferentialGeometry.Topology.MetricSpace.TriangleExcess
 
 set_option autoImplicit false
 
@@ -20,21 +21,13 @@ theorem simultaneous_prefix_excess_le (q a b u v : X)
     (hv : dist q v + dist v b = dist q b) :
     0 ≤ dist q u + dist q v - dist u v ∧
       dist q u + dist q v - dist u v ≤ dist q a + dist q b - dist a b := by
-  have htri := dist_triangle u q v
-  have h1 := dist_triangle a u b
-  have h2 := dist_triangle u v b
-  rw [dist_comm u q] at htri
-  rw [dist_comm a u] at h1
-  constructor <;> linarith
+  exact DifferentialGeometry.Topology.MetricSpace.prefix_excess_le q a b u v hu hv
 
 theorem simultaneous_mixed_prefix_excess_le (q p z v : X)
     (hv : dist q v + dist v z = dist q z) :
     0 ≤ dist q p + dist q v - dist p v ∧
       dist q p + dist q v - dist p v ≤ dist q p + dist q z - dist p z := by
-  have h1 := dist_triangle p q v
-  have h2 := dist_triangle p v z
-  rw [dist_comm p q] at h1
-  constructor <;> linarith
+  exact DifferentialGeometry.Topology.MetricSpace.prefix_excess_le q p z p v (by simp) hv
 
 theorem simultaneous_annular_prefix_model_angle (p q z u v : X)
     {κ a δ τ : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (har : a ≤ dist q p)

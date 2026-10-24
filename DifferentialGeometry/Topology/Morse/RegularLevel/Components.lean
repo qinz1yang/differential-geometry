@@ -1,5 +1,6 @@
 import Mathlib.Topology.Homeomorph.Lemmas
 import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+import DifferentialGeometry.Topology.Connected.Component
 
 open Set Manifold
 open scoped Manifold ContDiff
@@ -68,19 +69,16 @@ theorem exists_diffeomorph_superlevel_components_of_no_critical_values
   · intro x hx
     have hm : Φ x ∈ connectedComponentIn {y | b ≤ f y} x :=
       hpath x (fun t ht => hx.trans (hbound x t ht.1))
-    have h := Φ.toHomeomorph.image_connectedComponentIn (show x ∈ {y | a ≤ f y} from hab.trans hx)
-    change Φ '' connectedComponentIn {y | a ≤ f y} x =
-      connectedComponentIn (Φ '' {y | a ≤ f y}) (Φ x) at h
-    rw [hclosed] at h
+    have h :=
+      DifferentialGeometry.Topology.Homeomorph.image_connectedComponentIn_eq_of_mem_connectedComponentIn
+        Φ.toHomeomorph hclosed (hab.trans hx) hm
     exact h.trans (connectedComponentIn_eq hm).symm
   · intro x hx
     have hm : Φ x ∈ connectedComponentIn {y | b < f y} x :=
       hpath x (fun t ht => hx.trans_le (hbound x t ht.1))
-    have h := Φ.toHomeomorph.image_connectedComponentIn
-      (show x ∈ {y | a < f y} from hab.trans_lt hx)
-    change Φ '' connectedComponentIn {y | a < f y} x =
-      connectedComponentIn (Φ '' {y | a < f y}) (Φ x) at h
-    rw [hopen] at h
+    have h :=
+      DifferentialGeometry.Topology.Homeomorph.image_connectedComponentIn_eq_of_mem_connectedComponentIn
+        Φ.toHomeomorph hopen (hab.trans_lt hx) hm
     exact h.trans (connectedComponentIn_eq hm).symm
 
 theorem connectedComponentIn_superlevel_inter_eq_of_no_critical_values

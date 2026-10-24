@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
+import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
 
 set_option autoImplicit false
 
@@ -32,37 +33,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-private theorem contMDiff_metric_mfderiv_pairing
-    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    (g : SmoothRiemannianMetric I M) (f : E → M)
-    (hf : ContMDiff (modelWithCornersSelf ℝ E) I ∞ f) (v w : E) :
-    ContMDiff (modelWithCornersSelf ℝ E) 𝓘(ℝ, ℝ) ∞
-      (fun z : E => g.inner (f z)
-        (mfderiv (modelWithCornersSelf ℝ E) I f z v)
-        (mfderiv (modelWithCornersSelf ℝ E) I f z w)) := by
-  let D := modelWithCornersSelf ℝ E
-  have htangent : ContMDiff D.tangent I.tangent ∞ (tangentMap D I f) :=
-    hf.contMDiff_tangentMap (le_refl _)
-  have hsection (a : E) : ContMDiff D I.tangent ∞
-      (fun z : E => TotalSpace.mk' E (f z) (mfderiv D I f z a)) := by
-    have hconst : ContMDiff D D.tangent ∞ (fun z : E =>
-        (TotalSpace.mk' E z a : TangentBundle D E)) :=
-      (contMDiff_vectorSpace_iff_contDiff (V := fun _ : E => a)).mpr
-        contDiff_const
-    have hcomp := htangent.comp hconst
-    exact hcomp.congr fun _ => rfl
-  let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  let _ := rb
-  have hinner := ContMDiff.inner_bundle
-    (F := E) (B := M) (E := (TangentSpace I : M → Type _))
-    (b := f) (v := fun z => mfderiv D I f z v)
-    (w := fun z => mfderiv D I f z w) (hsection v) (hsection w)
-  exact hinner.congr (fun _ => rfl)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameMetric_apply_contDiff
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -73,7 +43,8 @@ theorem intrinsicFrameMetric_apply_contDiff
   let F : E → M := intrinsicFramedExp (I := I) g hEnorm p
   have hF : ContMDiff D I ∞ F :=
     intrinsicFrame_smooth (I := I) g hEnorm p
-  have hscalar := contMDiff_metric_mfderiv_pairing (I := I) g F hF v w
+  have hscalar := DifferentialGeometry.Geometry.Metric.contMDiff_metric_mfderiv_pairing
+    (I := I) g F hF v w
   have hmetric : ContMDiff D 𝓘(ℝ, ℝ) ∞
       (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z v w) :=
     hscalar.congr fun z => intrinsicFrameMetric_apply (I := I) g hEnorm p z v w

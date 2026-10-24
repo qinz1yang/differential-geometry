@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactne
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Restriction
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
 
 set_option autoImplicit false
 
@@ -20,8 +21,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-open private exists_uniform_injectivity_of_complete_metric_extension from
-  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
 open private PointedRiemannianConvergenceMaps.changeSourceMetric
   canonicalSourceData_derivNormSupOn_eq_of_source_metric_eqOn from
   DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
@@ -50,12 +49,68 @@ private theorem exists_complete_extensions_on_growing_balls
         ∀ n : ℕ, ∀ R : ℝ, 0 ≤ R → R < (n : ℝ) + 1 →
           riemannianClosedBallOf (g n) (X.obj (sigma n)).basepoint R =
             riemannianClosedBallOf (X.obj (sigma n)).metric (X.obj (sigma n)).basepoint R := by
-  choose N hN using fun n : ℕ => eventually_atTop.mp (hcompact ((n : ℝ) + 1) (by positivity))
-  obtain ⟨sigma, hsigma, hsigN⟩ := exists_strictMono_ge N
-  choose g U hcomplete hU hKU hsame hmono _ hopen hclosed _ using fun n =>
-    Geometry.exists_complete_metric_extension_of_riemannianClosedBall
-      (X.obj (sigma n)).metric (X.obj (sigma n)).basepoint (hN n (sigma n) (hsigN n))
-  exact ⟨sigma, hsigma, g, U, hcomplete, hU, hKU, hsame, hmono, hopen, hclosed⟩
+  classical
+  choose sigma r g U hsigma hr hrlim hc hU hKU hsame hmono hopen hclosed using fun k : ℕ =>
+    exists_complete_metric_extensions_on_growing_balls (I := I) X
+      (rho := (k : ℝ) + 2) (by linarith [Nat.cast_nonneg (α := ℝ) k])
+      (fun R hR _ => hcompact R hR)
+  have hex : ∀ k (prev : ℕ), ∃ n, prev < sigma k n ∧ (k : ℝ) + 1 < r k n := by
+    intro k prev
+    obtain ⟨N1, hN1⟩ := eventually_atTop.mp
+      ((hsigma k).tendsto_atTop.eventually_gt_atTop prev)
+    obtain ⟨N2, hN2⟩ := eventually_atTop.mp
+      ((hrlim k).eventually (eventually_gt_nhds
+        (show (k : ℝ) + 1 < (k : ℝ) + 2 by linarith)))
+    exact ⟨max N1 N2, hN1 _ (le_max_left _ _), hN2 _ (le_max_right _ _)⟩
+  obtain ⟨i0, hi0pos, hi0r⟩ := hex 0 0
+  let sel : ℕ → ℕ := fun k =>
+    Nat.rec i0 (fun k prev => Classical.choose (hex (k+1) (sigma k prev))) k
+  have hsel_zero : sel 0 = i0 := rfl
+  have hsel_succ (k : ℕ) :
+      sel (k+1) = Classical.choose (hex (k+1) (sigma k (sel k))) := rfl
+  have hi0r' : (1 : ℝ) < r 0 i0 := by simpa using hi0r
+  have hsel0 : 0 < sigma 0 (sel 0) ∧ (1 : ℝ) < r 0 (sel 0) := by
+    simpa only [hsel_zero] using ⟨hi0pos, hi0r'⟩
+  have hsel (k : ℕ) :
+      sigma k (sel k) < sigma (k+1) (sel (k+1)) ∧
+        (k : ℝ) + 2 < r (k+1) (sel (k+1)) := by
+    have h := Classical.choose_spec (hex (k+1) (sigma k (sel k)))
+    rw [← hsel_succ k] at h
+    have h2 := h.2
+    push_cast at h2
+    exact ⟨h.1, by linarith⟩
+  let Sigma : ℕ → ℕ := fun k => sigma k (sel k)
+  let G : ∀ k, SmoothRiemannianMetric I (X.obj (Sigma k)).M := fun k => g k (sel k)
+  let UU : ∀ k, Set (X.obj (Sigma k)).M := fun k => U k (sel k)
+  have hSigma : StrictMono Sigma := by
+    apply strictMono_nat_of_lt_succ
+    intro k
+    simpa only [Sigma] using (hsel k).1
+  have hRgt : ∀ k : ℕ, (k : ℝ) + 1 < r k (sel k) := by
+    intro k
+    cases k with
+    | zero => simpa using hsel0.2
+    | succ k =>
+        have h := (hsel k).2
+        have hcast : ((k + 1 : ℕ) : ℝ) + 1 = (k : ℝ) + 2 := by
+          push_cast
+          ring
+        rwa [hcast]
+  refine ⟨Sigma, hSigma, G, UU, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro n
+    exact hc n (sel n)
+  · intro n
+    exact hU n (sel n)
+  · intro n
+    exact (riemannianClosedBallOf_mono _ _ (hRgt n).le).trans (hKU n (sel n))
+  · intro n y hy
+    exact hsame n (sel n) y hy
+  · intro n y v
+    exact hmono n (sel n) y v
+  · intro n R hR
+    exact hopen n (sel n) R (hR.trans (hRgt n).le)
+  · intro n R hR hRn
+    exact hclosed n (sel n) R hR (lt_trans hRn (hRgt n))
 
 theorem exists_pointed_convergence_of_eventually_compact_balls
     (X : PointedRiemannianSeq.{u, uE, uH} I) (hconn : ∀ n, ConnectedSpace (X.obj n).M)
@@ -112,7 +167,8 @@ theorem exists_pointed_convergence_of_eventually_compact_balls
     obtain ⟨C, hC, hCbound⟩ := hjets (r + 1) (by linarith) 0
     obtain ⟨a, κ, ha, hκ, hra, hac, hv⟩ := hvol r (r + 1) hr (by linarith) C hC
     obtain ⟨iota, hiota, hinj⟩ :=
-      exists_uniform_injectivity_of_complete_metric_extension.{u} (I := I) hκ
+      DifferentialGeometry.Geometry.exists_uniform_injectivity_of_complete_metric_extension.{u}
+        (I := I) hκ
     refine ⟨iota * a, mul_pos hiota ha, ?_⟩
     filter_upwards [hsigma.tendsto_atTop.eventually hCbound, hsigma.tendsto_atTop.eventually hv,
       eventually_lt_nat_add_one (r + 1)] with n hn hvn hRn

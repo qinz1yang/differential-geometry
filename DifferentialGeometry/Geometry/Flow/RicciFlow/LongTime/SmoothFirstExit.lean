@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.PathLength
 
 set_option autoImplicit false
 
@@ -63,14 +64,7 @@ theorem path_length_le_of_quad (P : OrientedThreeStage.{u}) (g h : P.Metric)
     (hquad : ∀ s ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ s),
       g.inner (γ s) v v ≤ L ^ 2 * h.inner (γ s) v v) :
     metricPathELength g γ 0 1 ≤ ENNReal.ofReal L * metricPathELength h γ 0 1 := by
-  rw [metricPathELength_eq, metricPathELength_eq,
-    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  apply setLIntegral_mono' measurableSet_Ioo
-  intro s hs
-  have hroot := Real.sqrt_le_sqrt
-    (hquad s hs (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ s 1))
-  rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL] at hroot
-  simpa only [ENNReal.ofReal_mul hL] using ENNReal.ofReal_le_ofReal hroot
+  exact DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel) g h γ hL hquad
 
 theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)

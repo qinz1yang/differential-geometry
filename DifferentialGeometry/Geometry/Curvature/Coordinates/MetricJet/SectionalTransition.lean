@@ -19,9 +19,7 @@ theorem coefficientSectional_transition {E : Type*} [NormedAddCommGroup E]
     {x : E} (hx : x ∈ U) (v u : E) :
     coefficientSectional b x v u =
       coefficientSectional c (Φ x) (fderiv ℝ Φ x v) (fderiv ℝ Φ x u) := by
-  rw [coefficientSectional_def, coefficientSectional_def,
-    coefficientRm04_transition hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hx v u u v,
-    hpull x hx v v, hpull x hx u u, hpull x hx v u]
+  exact coefficientSectional_transition_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hx v u
 
 theorem coefficientRm04_lower_bound_of_pullback {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
@@ -36,7 +34,7 @@ theorem coefficientRm04_lower_bound_of_pullback {E : Type*} [NormedAddCommGroup 
     ∀ y ∈ U, ∀ v u : E,
       κ * (b y v v * b y u u - (b y v u) ^ 2) ≤ coefficientRm04 b y v u u v := by
   intro y hy v u
-  rw [coefficientRm04_transition hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy v u u v,
+  rw [coefficientRm04_transition_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy v u u v,
     hpull y hy v v, hpull y hy u u, hpull y hy v u]
   exact hκ (Φ y) (hΦUV hy) (fderiv ℝ Φ y v) (fderiv ℝ Φ y u)
 
@@ -52,7 +50,7 @@ theorem coefficientSectional_nonneg_of_pullback {E : Type*} [NormedAddCommGroup 
       0 ≤ coefficientRm04 b y v u u v ∧ 0 ≤ coefficientSectional b y v u := by
   intro y hy v u
   have h1 : 0 ≤ coefficientRm04 b y v u u v := by
-    rw [coefficientRm04_transition hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy v u u v]
+    rw [coefficientRm04_transition_cross hU hV hc hcsymm hcco hΦ hΦUV hΦinv hpull hy v u u v]
     exact hsign (Φ y) (hΦUV hy) (fderiv ℝ Φ y v) (fderiv ℝ Φ y u)
   obtain ⟨C, hC, hCu⟩ := isCoercive_of_pullback hcco hΦUV hΦinv hpull y hy
   refine ⟨h1, ?_⟩

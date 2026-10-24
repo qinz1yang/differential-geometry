@@ -5,6 +5,7 @@ Authors: Hongzhou Lin
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+import DifferentialGeometry.Analysis.Normed.SquaredTriangle
 
 noncomputable section
 
@@ -201,12 +202,12 @@ theorem ratio_le_two (hn : 1 ≤ n) (o : HUpper n) (a b : BoundaryH n) :
 
 theorem bratioB_triangle (a b c : BoundaryH n) :
     bratioB a c ≤ 2 * (bratioB a b + bratioB b c) := by
-  have h := sdot_self_nonneg ((a.val - b.val) + (c.val - b.val))
-  simp only [sdot_add_left, sdot_add_right, sdot_sub_left, sdot_sub_right,
-    sdot_self_of_boundary, sdot_comm b.val a.val, sdot_comm c.val a.val,
-    sdot_comm c.val b.val] at h
-  simp only [bratioB, lorB, a.tc_eq, b.tc_eq, c.tc_eq]
-  linarith
+  have h := DifferentialGeometry.Analysis.Normed.dist_sq_le_two_mul_add_dist_sq
+    (spatial a) (spatial b) (spatial c)
+  have h' : chordDist a c ^ 2 ≤ 2 * (chordDist a b ^ 2 + chordDist b c ^ 2) := by
+    simpa only [chordDist] using h
+  rw [chordDist_sq, chordDist_sq, chordDist_sq] at h'
+  nlinarith
 
 theorem ratio_triangle (hn : 1 ≤ n) (o : HUpper n) (a b c : BoundaryH n) :
     ratio o a c ≤ 2 * (ratio o a b + ratio o b c) := by

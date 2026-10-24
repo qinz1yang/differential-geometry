@@ -7,23 +7,27 @@ noncomputable section
 open Set Function Topology
 namespace DifferentialGeometry.Topology
 
-theorem exists_doublePositive_neighborhood_homotopyEquiv
-    {X : Type} [TopologicalSpace X]
-    (B : Set X) (r : C(X, ℝ)) (hr : ∀ b : B, r b.val = 0)
-    (hn : ∀ x, 0 ≤ r x) (hz : ∀ x, r x = 0 → x ∈ B)
+theorem exists_homotopyEquiv_nonneg_of_collar
+    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (h : C(Y, ℝ)) (f : C(Y, X)) (j : C(X, Y))
+    (hjf : ∀ x, f (j x) = x)
+    (hcover : ∀ y, 0 ≤ h y ↔ ∃ x, j x = y)
     {ε a : ℝ} (ha : 0 < a) (haε : a < ε)
-    (s : B × Ioo (-ε) ε ≃ₜ {z : Double B | |doubleHeight B r hr z| < ε})
-    (hs : ∀ q, doubleHeight B r hr (s q).val = q.2.val) :
-    Nonempty (ContinuousMap.HomotopyEquiv {z : Double B | -a < doubleHeight B r hr z} X) := by
+    (s : Z × Ioo (-ε) ε ≃ₜ {z : Y | |h z| < ε})
+    (hs : ∀ q, h (s q).val = q.2.val) :
+    Nonempty (ContinuousMap.HomotopyEquiv {z : Y | -a < h z} X) := by
   classical
-  let h := doubleHeight B r hr
-  let U := {z : Double B | -a < h z}
+  have hj (x : X) : 0 ≤ h (j x) := (hcover (j x)).mpr ⟨x, rfl⟩
+  have hsec (y : Y) (hy : 0 ≤ h y) : j (f y) = y := by
+    obtain ⟨x, rfl⟩ := (hcover y).mp hy
+    rw [hjf x]
+  let U := {z : Y | -a < h z}
   let E := {q : unitInterval × U | h q.2.val ≤ 0}
   have hε : 0 < ε := ha.trans haε
-  let v : E → {z : Double B | |h z| < ε} := fun q =>
+  let v : E → {z : Y | |h z| < ε} := fun q =>
     ⟨q.val.2.val, abs_lt.mpr ⟨(neg_lt_neg haε).trans q.val.2.property, q.property.trans_lt hε⟩⟩
   have hv : Continuous v := by fun_prop
-  let w : E → B × Ioo (-ε) ε := s.symm ∘ v
+  let w : E → Z × Ioo (-ε) ε := s.symm ∘ v
   have hw : Continuous w := s.symm.continuous.comp hv
   have hwt (q : E) : (w q).2.val = h q.val.2.val := by
     have hh := hs (w q)
@@ -38,7 +42,7 @@ theorem exists_doublePositive_neighborhood_homotopyEquiv
     constructor
     · nlinarith [mul_nonpos_of_nonneg_of_nonpos q.val.1.property.1 hq]
     · exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr q.val.1.property.2) hq
-  let k : E → B × Ioo (-ε) ε := fun q =>
+  let k : E → Z × Ioo (-ε) ε := fun q =>
     ((w q).1, ⟨t q, (neg_lt_neg haε).trans (q.val.2.property.trans_le (ht q).1), (ht q).2.trans_lt hε⟩)
   have hk : Continuous k := by
     have htt : Continuous t := (continuous_const.sub
@@ -98,23 +102,48 @@ theorem exists_doublePositive_neighborhood_homotopyEquiv
       change 0 ≤ (1 - (1 : ℝ)) * _
       simp
     · exact le_of_lt (lt_of_not_ge hq)
-  let j : C(X, U) := ⟨fun x => ⟨doublePositive B x, (neg_lt_zero.mpr ha).trans_le (hn x)⟩,
-    (doublePositive B).continuous.subtype_mk _⟩
-  let R : C(U, X) := ⟨fun q => doubleFold B (G (1, q)).val,
-    (doubleFold B).continuous.comp (continuous_subtype_val.comp (hGc.comp (continuous_const.prodMk continuous_id)))⟩
-  have hposval (q : U) : j (R q) = G (1, q) := by
-    obtain ⟨x, hx⟩ := (Set.ext_iff.mp (range_doublePositive B r hr hn hz) (G (1, q)).val).mpr (hGone q)
+  let jU : C(X, U) := ⟨fun x => ⟨j x, (neg_lt_zero.mpr ha).trans_le (hj x)⟩,
+    j.continuous.subtype_mk _⟩
+  let R : C(U, X) := ⟨fun q => f (G (1, q)).val,
+    f.continuous.comp (continuous_subtype_val.comp (hGc.comp (continuous_const.prodMk continuous_id)))⟩
+  have hposval (q : U) : jU (R q) = G (1, q) := by
     apply Subtype.ext
-    change doublePositive B (doubleFold B (G (1, q)).val) = (G (1, q)).val
-    rw [← hx, doubleFold_positive]
-  let H : (ContinuousMap.id U).Homotopy (j.comp R) :=
+    change j (f (G (1, q)).val) = (G (1, q)).val
+    exact hsec (G (1, q)).val (hGone q)
+  let H : (ContinuousMap.id U).Homotopy (jU.comp R) :=
     ⟨⟨G, hGc⟩, hGzero, fun q => (hposval q).symm⟩
-  refine ⟨⟨R, j, ⟨H.symm⟩, ?_⟩⟩
-  have hRj : R.comp j = ContinuousMap.id X := by
+  refine ⟨⟨R, jU, ⟨H.symm⟩, ?_⟩⟩
+  have hRj : R.comp jU = ContinuousMap.id X := by
     ext x
-    change doubleFold B (G (1, j x)).val = x
-    rw [hGfix (1, j x) (hn x)]
-    rfl
+    change f (G (1, jU x)).val = x
+    rw [hGfix (1, jU x) (hj x)]
+    exact hjf x
   simpa only [hRj] using ContinuousMap.Homotopic.refl (ContinuousMap.id X)
+
+theorem exists_homotopyEquiv_doublePositive_neighborhood
+    {X : Type} [TopologicalSpace X]
+    (B : Set X) (r : C(X, ℝ)) (hr : ∀ b : B, r b.val = 0)
+    (hn : ∀ x, 0 ≤ r x) (hz : ∀ x, r x = 0 → x ∈ B)
+    {ε a : ℝ} (ha : 0 < a) (haε : a < ε)
+    (s : B × Ioo (-ε) ε ≃ₜ {z : Double B | |doubleHeight B r hr z| < ε})
+    (hs : ∀ q, doubleHeight B r hr (s q).val = q.2.val) :
+    Nonempty (ContinuousMap.HomotopyEquiv {z : Double B | -a < doubleHeight B r hr z} X) := by
+  have hcover : ∀ z : Double B,
+      0 ≤ doubleHeight B r hr z ↔ ∃ x, doublePositive B x = z := by
+    intro z
+    rw [← Set.mem_range, range_doublePositive B r hr hn hz]
+    exact Iff.rfl
+  exact exists_homotopyEquiv_nonneg_of_collar (doubleHeight B r hr) (doubleFold B) (doublePositive B)
+    (fun x => doubleFold_positive B x) hcover ha haε s hs
+
+theorem exists_doublePositive_neighborhood_homotopyEquiv
+    {X : Type} [TopologicalSpace X]
+    (B : Set X) (r : C(X, ℝ)) (hr : ∀ b : B, r b.val = 0)
+    (hn : ∀ x, 0 ≤ r x) (hz : ∀ x, r x = 0 → x ∈ B)
+    {ε a : ℝ} (ha : 0 < a) (haε : a < ε)
+    (s : B × Ioo (-ε) ε ≃ₜ {z : Double B | |doubleHeight B r hr z| < ε})
+    (hs : ∀ q, doubleHeight B r hr (s q).val = q.2.val) :
+    Nonempty (ContinuousMap.HomotopyEquiv {z : Double B | -a < doubleHeight B r hr z} X) :=
+  exists_homotopyEquiv_doublePositive_neighborhood B r hr hn hz ha haε s hs
 
 end DifferentialGeometry.Topology

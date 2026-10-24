@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+import DifferentialGeometry.Geometry.Affine.AffineSpan
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -10,28 +11,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem affineMap_injOn_affineSpan_of_independent {s : Finset E} (hs : s.Nonempty)
     (A : E →ᵃ[ℝ] F) (hA : AffineIndependent ℝ (fun v : s => A v)) :
-    Set.InjOn A (affineSpan ℝ (s : Set E)) := by
-  classical
-  let : Nonempty s := hs.to_subtype
-  let p : s → F := fun v => A v
-  have himage : AffineIndependent ℝ ((↑) : s.image A → F) := by
-    have heq : range p = (s.image A : Set F) := by
-      ext y
-      simp only [p, mem_range, Finset.mem_coe, Finset.mem_image]
-      exact ⟨fun ⟨v, hv⟩ => ⟨v.1, v.2, hv⟩, fun ⟨v, hv, h⟩ => ⟨⟨v, hv⟩, h⟩⟩
-    have hh : AffineIndependent ℝ ((↑) : range p → F) := hA.range
-    rw [heq] at hh
-    exact hh
-  obtain ⟨B, hB⟩ := exists_affineMap_of_affineIndependent himage
-    (fun y => (Function.invFun p y).1)
-  have hBA (v : E) (hv : v ∈ s) : B (A v) = v := by
-    rw [hB _ (Finset.mem_image.mpr ⟨v, hv, rfl⟩)]
-    have hi := Function.leftInverse_invFun hA.injective (⟨v, hv⟩ : s)
-    exact congrArg Subtype.val hi
-  have hid : Set.EqOn (B.comp A) (AffineMap.id ℝ E) (affineSpan ℝ (s : Set E)) :=
-    AffineMap.eqOn_affineSpan hBA
-  intro x hx y hy hxy
-  exact (hid hx).symm.trans ((congrArg B hxy).trans (hid hy))
+    Set.InjOn A (affineSpan ℝ (s : Set E)) :=
+  DifferentialGeometry.Geometry.Affine.affineMap_injOn_affineSpan_of_independent hs A hA
 
 variable [FiniteDimensional ℝ E]
 

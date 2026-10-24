@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
 import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
+import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
+import DifferentialGeometry.Topology.Manifold.LocalCompactness
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 set_option autoImplicit false
 noncomputable section
@@ -126,9 +129,50 @@ theorem exists_normalizedDatum_physicalInsertedMetric_cap_derivative_bounds :
   · rw [metricScalarAt_scaleMetric, inv_inv, abs_mul, abs_of_pos d.scalar_pos]
     exact (mul_le_mul_of_nonneg_left hs d.scalar_pos.le).trans_eq (mul_comm _ _)
 
+private theorem sigmaCompactSpace_of_secondCountable
+    {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+    [hSC : SecondCountableTopology M] : SigmaCompactSpace M :=
+  DifferentialGeometry.Topology.Manifold.sigmaCompactSpace_of_chartedSpace (𝓡 3)
+
 section Isometry
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+
+private theorem restrict_jet_normSq0S_metricRm04
+    (g : SmoothRiemannianMetric (𝓡 3) M) (U : Opens M) (j : ℕ) (x : U) :
+    Real.sqrt (normSq0S (g.restrictOpen U) x (4 + j)
+      (iterCov (g.restrictOpen U) 4 (metricRm04 (g.restrictOpen U)) j x)) =
+    Real.sqrt (normSq0S g (x : M) (4 + j) (iterCov g 4 (metricRm04 g) j (x : M))) := by
+  have hr : metricRm04 (g.restrictOpen U) = restrictOpen0S 4 (V := U) (metricRm04 g) := by
+    apply DFunLike.ext
+    intro q
+    apply tensor0SSpace_ext (I := 𝓡 3) 4 q
+    intro w
+    have ht := metricRm04StandardAt_restrictOpen g U q (w 0) (w 1) (w 2) (w 3)
+    simp only [mfderiv_subtype_val_apply] at ht
+    have hw : vec4 (w 0) (w 1) (w 2) (w 3) = w := by
+      funext i
+      fin_cases i <;> rfl
+    change metricRm04 (g.restrictOpen U) q (vec4 (w 0) (w 1) (w 2) (w 3)) =
+      metricRm04 g (q : M) (vec4 (w 0) (w 1) (w 2) (w 3)) at ht
+    rw [hw] at ht
+    exact ht
+  rw [hr, DifferentialGeometry.Geometry.Tensor.iter_cov_restrict_open,
+    normSq0S_restrictOpen_apply]
+  rfl
+
+private theorem curvature_jets_of_injective_local_isometry_of_sigmaCompact
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+    [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+    [hSigma : SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
+    (f : M → N) (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) (hinj : Function.Injective f)
+    (hmetric : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
+      g.inner x v w = h.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x w))
+    (j : ℕ) (x : M) :
+    Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) =
+      Real.sqrt (normSq0S h (f x) (4 + j) (iterCov h 4 (metricRm04 h) j (f x))) :=
+  curvature_jets_of_injective_local_isometry g h f hf hinj hmetric j x
 
 private theorem actual_isometry_curvature_jets
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
@@ -139,31 +183,45 @@ private theorem actual_isometry_curvature_jets
     Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) =
       Real.sqrt (normSq0S h (D x) (4 + j) (iterCov h 4 (metricRm04 h) j (D x))) ∧
       metricScalarAt g x = metricScalarAt h (D x) := by
+  let U : Opens M := ⟨(chartAt E3 x).source, (chartAt E3 x).open_source⟩
+  have hxU : x ∈ U := mem_chart_source E3 x
+  have hSC : SecondCountableTopology U := (chartAt E3 x).secondCountableTopology_source
+  have hSigma : SigmaCompactSpace U := sigmaCompactSpace_of_secondCountable (hSC := hSC)
+  have hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun y : U => D (y : M)) :=
+    DifferentialGeometry.isLocalDiffeomorph_comp D.isLocalDiffeomorph
+      (DifferentialGeometry.isLocalDiffeomorph_subtype_val U)
+  have hmf (y : U) (v : TangentSpace (𝓡 3) y) :
+      mfderiv (𝓡 3) (𝓡 3) ((D : M → N) ∘ (Subtype.val : U → M)) y v =
+        mfderiv (𝓡 3) (𝓡 3) (D : M → N) (y : M) v := by
+    rw [mfderiv_comp (f := (Subtype.val : U → M)) (g := (D : M → N)) y
+      (D.contMDiff.mdifferentiableAt (by simp))
+      ((contMDiff_subtype_val (I := 𝓡 3) (n := ∞) (U := U)).mdifferentiableAt (by simp))]
+    rw [ContinuousLinearMap.comp_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
+  have hmetricU : ∀ (y : U) (v w : TangentSpace (𝓡 3) y),
+      (g.restrictOpen U).inner y v w =
+        h.inner (D (y : M)) (mfderiv (𝓡 3) (𝓡 3) (fun y : U => D (y : M)) y v)
+          (mfderiv (𝓡 3) (𝓡 3) (fun y : U => D (y : M)) y w) := by
+    intro y v w
+    rw [SmoothRiemannianMetric.restrictOpen_inner]
+    change g.inner (y : M) v w =
+      h.inner (D (y : M))
+        (mfderiv (𝓡 3) (𝓡 3) ((D : M → N) ∘ (Subtype.val : U → M)) y v)
+        (mfderiv (𝓡 3) (𝓡 3) ((D : M → N) ∘ (Subtype.val : U → M)) y w)
+    rw [hmf y v, hmf y w]
+    exact hmetric (y : M) v w
+  have hinj : Function.Injective (fun y : U => D (y : M)) := fun a b hab => Subtype.ext (D.injective hab)
+  have hjet := curvature_jets_of_injective_local_isometry_of_sigmaCompact
+    (hSigma := hSigma) (g.restrictOpen U) h (fun y : U => D (y : M)) hlocal hinj hmetricU j
+    ⟨x, hxU⟩
+  have hcurv : Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) =
+      Real.sqrt (normSq0S h (D x) (4 + j) (iterCov h 4 (metricRm04 h) j (D x))) := by
+    simpa only [restrict_jet_normSq0S_metricRm04 g U j ⟨x, hxU⟩] using hjet
+  refine ⟨hcurv, ?_⟩
   have hg : g = Diffeomorph.pullbackMetric h D := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rw [Diffeomorph.pullbackMetric_inner]
     exact hmetric y v w
-  have hRm (y : M) (w : Fin 4 → TangentSpace (𝓡 3) y) :
-      metricRm04 g y w = metricRm04 h (D y) (fun i => mfderiv (𝓡 3) (𝓡 3) D y (w i)) := by
-    rw [hg]
-    have hc := metricRm04Standard_pullback h D y (w 0) (w 1) (w 2) (w 3)
-    have hw : vec4 (w 0) (w 1) (w 2) (w 3) = w := by
-      funext i
-      fin_cases i <;> rfl
-    have hdw : vec4 (mfderiv (𝓡 3) (𝓡 3) D y (w 0)) (mfderiv (𝓡 3) (𝓡 3) D y (w 1))
-        (mfderiv (𝓡 3) (𝓡 3) D y (w 2)) (mfderiv (𝓡 3) (𝓡 3) D y (w 3)) =
-        (fun i => mfderiv (𝓡 3) (𝓡 3) D y (w i)) := by
-      funext i
-      fin_cases i <;> rfl
-    change metricRm04 (Diffeomorph.pullbackMetric h D) y (vec4 (w 0) (w 1) (w 2) (w 3)) =
-      metricRm04 h (D y) (vec4 (mfderiv (𝓡 3) (𝓡 3) D y (w 0)) (mfderiv (𝓡 3) (𝓡 3) D y (w 1))
-        (mfderiv (𝓡 3) (𝓡 3) D y (w 2)) (mfderiv (𝓡 3) (𝓡 3) D y (w 3))) at hc
-    rw [hw, hdw] at hc
-    exact hc
-  have hjet := iter_cov_of_metric_isometry g h D hmetric (metricRm04 g) (metricRm04 h) hRm j x
-  have hn := normSq0S_of_metric_isometry g h D hmetric (4 + j) x _ _ hjet
-  refine ⟨congrArg Real.sqrt hn, ?_⟩
   rw [hg]
   exact metricScalarAt_pullback h D x
 end Isometry

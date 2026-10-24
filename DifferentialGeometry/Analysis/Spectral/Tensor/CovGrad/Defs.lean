@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
 import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -155,12 +156,46 @@ private lemma covGradSmoothSection_hasCompactSupport
       (fun x : M => TensorRSSpace.toModel
         (covGradSmoothSection (I := I) (M := M) g r s w x)) := by
   classical
-  refine HasCompactSupport.of_support_subset_isCompact w.hasCompactSupport ?_
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hxnot
-  exact hx (covGradSmoothSection_toModel_eq_zero_off_tsupport
-    (I := I) (M := M) g r s w hxnot)
+  have hw_supp : Function.support (fun x : M => TensorRSSpace.toModel (w.toSection x)) =
+      {x : M | w.toSection x ≠ 0} := by
+    ext x
+    simp only [Function.mem_support, ne_eq]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      apply TensorRSSpace.toModel_injective
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  have hw_compact : IsCompact (closure {x : M | w.toSection x ≠ 0}) := by
+    rw [← hw_supp]
+    simpa [HasCompactSupport, tsupport, SmoothCcTensor.toFun] using w.hasCompactSupport
+  have hsupp : Function.support
+      (fun x : M => TensorRSSpace.toModel
+        (covGradSmoothSection (I := I) (M := M) g r s w x)) =
+      {x : M | covGradGradSection (I := I) (M := M) g r s w x ≠ 0} := by
+    ext x
+    simp only [Function.mem_support, ne_eq, covGradSmoothSection_apply]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, map_zero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      let hinj : Function.Injective
+          (fun T : TangentSpace I x →L[ℝ] TensorRSSpace r s I x =>
+            TensorRSSpace.toModel
+              ((covGradBundleEquiv (I := I) (M := M) r s x) T)) :=
+        TensorRSSpace.toModel_injective.comp
+          (covGradBundleEquiv (I := I) (M := M) r s x).injective
+      apply hinj
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  rw [HasCompactSupport, tsupport, hsupp]
+  exact hw_compact.of_isClosed_subset isClosed_closure
+    (by
+      simpa [covGradGradSection] using
+        covariantDerivative_tsupport_subset
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+          w.toSection)
 
 noncomputable def covGrad (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     SmoothCcTensor g r s → SmoothCcTensor g r (s + 1) :=

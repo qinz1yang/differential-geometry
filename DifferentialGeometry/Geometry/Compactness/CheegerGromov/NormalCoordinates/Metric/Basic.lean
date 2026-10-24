@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -255,46 +256,14 @@ theorem normal_coord_metric_cont_diff_on_of_smooth
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  have hscalar : ∀ v w : E, ContMDiffOn 𝓘(Real, E) 𝓘(Real, Real) ∞
-      (fun z => Y.metric.inner (expMapDiffeo (I := I) Y.metric x z)
-          (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z v)
-          (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z w))
-      S := by
-    intro v w
-    have hg : ContMDiffOn 𝓘(Real, E) (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
-        (fun z => TotalSpace.mk' (E →L[Real] E →L[Real] Real)
-          (E := fun b : Y.M => TangentSpace I b →L[Real] TangentSpace I b →L[Real] Real)
-          (expMapDiffeo (I := I) Y.metric x z)
-          (Y.metric.inner (expMapDiffeo (I := I) Y.metric x z)))
-        S :=
-      Y.metric.contMDiff.comp_contMDiffOn hf
-    have hv := exp_map_diffeo_pushforward_section_cont_mdiff_on (I := I) Y x hU hf v
-    have hw := exp_map_diffeo_pushforward_section_cont_mdiff_on (I := I) Y x hU hf w
-    have htotal : ContMDiffOn 𝓘(Real, E) (I.prod 𝓘(Real, Real)) ∞
-        (fun z => TotalSpace.mk' Real (E := Bundle.Trivial Y.M Real)
-          (expMapDiffeo (I := I) Y.metric x z)
-          (Y.metric.inner (expMapDiffeo (I := I) Y.metric x z)
-            (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z v)
-            (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z w)))
-        S :=
-      ContMDiffOn.clm_bundle_apply₂
-        (E₁ := fun b : Y.M => TangentSpace I b) (E₂ := fun b : Y.M => TangentSpace I b)
-        (E₃ := fun _ : Y.M => Real)
-        (b := fun z => expMapDiffeo (I := I) Y.metric x z)
-        (ψ := fun z => Y.metric.inner (expMapDiffeo (I := I) Y.metric x z))
-        (v := fun z => mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z v)
-        (w := fun z => mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z w)
-        hg hv hw
-    intro z hz
-    have h_at := htotal z hz
-    rw [contMDiffWithinAt_totalSpace] at h_at
-    exact h_at.2
-  rw [contDiffOn_clm_apply]
-  intro v
-  rw [contDiffOn_clm_apply]
-  intro w
-  rw [← contMDiffOn_iff_contDiffOn]
-  exact (hscalar v w).congr (fun z _ => normal_coord_metric_apply (I := I) Y x z v w)
+  have hfun : normalCoordMetric (I := I) Y x =
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients Y.metric
+        (fun w => expMapDiffeo (I := I) Y.metric x w) := by
+    funext z
+    ext v w
+    rw [normal_coord_metric_apply, DifferentialGeometry.Geometry.pullbackMetricCoefficients_apply]
+  rw [hfun]
+  exact DifferentialGeometry.Geometry.contDiffOn_pullback_metric_coefficients (I := I) Y.metric hU hf
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_coord_metric_cont_diff_on

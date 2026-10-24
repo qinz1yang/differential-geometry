@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
 
 open Set Topology
 open scoped ContinuousMap
@@ -31,43 +32,6 @@ theorem IsPLSphere.nonempty_integralSingularHomologyOne_equiv_int
       (EuclideanSpace.equiv (Fin 2) ℝ).symm)
   exact ⟨(integralSingularHomologyHomotopyEquiv 1 e.toHomotopyEquiv).trans
     (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))⟩
-
-private theorem exists_product_chart_nonseparating {T G : Set E3}
-    (hT : IsPLTorus T) (hG : IsPLSphere 1 G) (hGT : G ⊆ T)
-    (hnonsep : IsPreconnected (T \ G)) :
-    ∃ (J Q : Set E3) (f : E3 × E3 → E3) (q : E3), IsPLSphere 1 J ∧
-      IsPLSphere 1 Q ∧ IsPLHomeomorphOn f (J ×ˢ Q) T ∧ q ∈ Q ∧
-      f '' (J ×ˢ {q}) = G := by
-  obtain ⟨L, hLfin, hL, hLc, hLT⟩ := hT.exists_combinatorial_triangulation
-  let _ : Finite L.faces := hLfin.to_subtype
-  have hLo := hL.isOrientable_euclidean_three L hLc
-  have hβ := hT.bettiOne_le_two
-  rw [← hLT] at hβ
-  have hχ := hL.eulerChar_eq_two_sub_bettiOne_of_isOrientable L hLc hLo
-  have hGL : G ⊆ L.space := hLT ▸ hGT
-  have hnonsep' : IsPreconnected (L.space \ G) := by rwa [hLT]
-  obtain ⟨R, hRfin, hR, -, hRc, hRχ, W, ρ, -, -, -, -, hρ, hzero, -, -, hRbd,
-      hWR, hcover, hGm, hGp, hdisjpm⟩ :=
-    hL.exists_connected_annulus_complement L hLo hG hGL hnonsep' Filter.univ_mem
-  let _ : Finite R.faces := hRfin.to_subtype
-  have hRbd' := hRbd.trans (show ρ '' (G ×ˢ {(-1 : ℝ), 1}) =
-      ρ '' (G ×ˢ {(-1 : ℝ)}) ∪ ρ '' (G ×ˢ {(1 : ℝ)}) by
-    rw [← singleton_union, prod_union, image_union])
-  have hRχ0 : eulerChar R = 0 := by
-    have hle := hR.eulerChar_nonpos_of_boundary_eq_union R hRc hGm hGp hdisjpm hRbd'
-    omega
-  obtain ⟨h, hh, hh0, hh1⟩ :=
-    hR.exists_isPLHomeomorphOn_annulus_of_eulerChar_eq_zero R hRc hRχ0 hGm hGp hdisjpm hRbd'
-  obtain ⟨g, hg, -, hg34⟩ :=
-    exists_isCylindricalDiagram_of_annulus_bicollar hh hh0 hh1 hG.isPolyhedron hρ hzero hWR
-  have hRW : R.space ∪ W = T := by rw [union_comm, hcover, hLT]
-  obtain ⟨g', hg', hends, hgg'⟩ := hg.exists_eq_ends_of_isOrientable L
-    hL.isCombinatorialManifoldWithBoundary hLo (hRW.trans hLT.symm).subset
-    (by norm_num : (0 : ℝ) ≤ 3 / 4) (by norm_num : (3 / 4 : ℝ) < 1)
-  obtain ⟨J, Q, f, γ, hJ, hQ, hf, hγQ, -, hfib⟩ := hg'.exists_prod_chart_of_eq_ends hends
-  refine ⟨J, Q, f, γ (3 / 4), hJ, hQ, hRW ▸ hf, hγQ _ (by norm_num), ?_⟩
-  rw [hfib _ (by norm_num), image_congr fun z hz =>
-    hgg' z ⟨hz.1, by rw [mem_singleton_iff.mp hz.2]; norm_num⟩, hg34]
 
 private theorem exists_homeomorph_pinned_product {T G J Q : Set E3}
     {f : E3 × E3 → E3} (hf : IsPLHomeomorphOn f (J ×ˢ Q) T)

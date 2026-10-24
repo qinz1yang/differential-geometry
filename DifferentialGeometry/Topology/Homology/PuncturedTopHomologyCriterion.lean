@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
 import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
 import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
+import DifferentialGeometry.Topology.Algebra.Module.ExactSequenceRankOne
 
 noncomputable section
 
@@ -11,38 +12,9 @@ universe u
 namespace DifferentialGeometry.Topology
 
 theorem injective_of_surjective_intLinearMap_int (φ : ℤ →ₗ[ℤ] ℤ)
-    (hφ : Function.Surjective φ) : Function.Injective φ := by
-  have hmul : ∀ m : ℤ, φ m = m * φ 1 := by
-    intro m
-    have h := map_zsmul φ m (1 : ℤ)
-    rw [show m • (1 : ℤ) = m by simp, smul_eq_mul] at h
-    exact h
-  have hone : φ 1 ≠ 0 := by
-    intro h0
-    obtain ⟨m, hm⟩ := hφ 1
-    rw [hmul m, h0, mul_zero] at hm
-    exact one_ne_zero hm.symm
-  intro a b hab
-  have hzero : φ (a - b) = 0 := by rw [map_sub, hab, sub_self]
-  rw [hmul (a - b)] at hzero
-  rcases mul_eq_zero.mp hzero with h' | h'
-  · exact sub_eq_zero.mp h'
-  · exact absurd h' hone
-
-private lemma injective_of_surjective_intEquiv_linearMap
-    {A B : Type*} [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B]
-    (f : A →ₗ[ℤ] B) (e : A ≃ₗ[ℤ] ℤ) (g : B ≃ₗ[ℤ] ℤ)
-    (hf : Function.Surjective f) : Function.Injective f := by
-  let ψ : ℤ →ₗ[ℤ] ℤ := g.toLinearMap.comp (f.comp e.symm.toLinearMap)
-  have hψ : Function.Surjective ψ := g.surjective.comp (hf.comp e.symm.surjective)
-  have hinjψ : Function.Injective ψ := injective_of_surjective_intLinearMap_int ψ hψ
-  intro a b hab
-  apply e.injective
-  apply hinjψ
-  calc
-    ψ (e a) = g (f a) := congrArg (fun z : A => g (f z)) (e.symm_apply_apply a)
-    _ = g (f b) := congrArg g hab
-    _ = ψ (e b) := (congrArg (fun z : A => g (f z)) (e.symm_apply_apply b)).symm
+    (hφ : Function.Surjective φ) : Function.Injective φ :=
+  DifferentialGeometry.Algebra.Module.injective_of_surjective_of_linearEquiv_int
+    φ (LinearEquiv.refl ℤ ℤ) (LinearEquiv.refl ℤ ℤ) hφ
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -70,18 +42,14 @@ theorem nonempty_linearEquiv_int_of_subsingleton_compl_singleton (n : ℕ)
     (hsurj : Function.Surjective (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)))
     (h : Subsingleton (integralSingularHomology (n + 2) ({x}ᶜ : Set M))) :
     Nonempty (integralSingularHomology (n + 2) M ≃ₗ[ℤ] ℤ) := by
-  have hinj : Function.Injective (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) := by
-    intro a b hab
-    have hex := LinearMap.exact_iff.mp
-      (integralRelative_exact_absolute (X := M) (n + 2) ({x}ᶜ))
-    have hmem : a - b ∈ LinearMap.ker (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) :=
-      LinearMap.mem_ker.mpr (by rw [map_sub, hab, sub_self])
-    rw [hex] at hmem
-    obtain ⟨c, hc⟩ := LinearMap.mem_range.mp hmem
-    rw [h.allEq c 0, map_zero] at hc
-    exact sub_eq_zero.mp hc.symm
-  exact ⟨(LinearEquiv.ofBijective (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M))
-    ⟨hinj, hsurj⟩).trans (integralManifoldLocalTopEquiv E n hd M x)⟩
+  have hf : Function.Injective (integralSingularHomologyMap (n + 2)
+      (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
+    injective_subsingletonInclusion_of_subsingleton_localTopHomology_succ (E := E) n hd M x
+  exact (DifferentialGeometry.Algebra.Module.subsingleton_iff_nonempty_linearEquiv_int_of_injective_kernel
+    (f := integralSingularHomologyMap (n + 2) (singularSubspaceInclusion ({x}ᶜ : Set M)))
+    (g := integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) hf
+    (LinearMap.exact_iff.mp (integralRelative_exact_absolute (X := M) (n + 2) ({x}ᶜ))).symm
+    hsurj (integralManifoldLocalTopEquiv E n hd M x)).mp h
 
 theorem subsingleton_compl_singleton_of_nonempty_linearEquiv_int (n : ℕ)
     (hd : finrank ℝ E = n + 2) (M : Type u) [TopologicalSpace M] [T1Space M]
@@ -89,23 +57,14 @@ theorem subsingleton_compl_singleton_of_nonempty_linearEquiv_int (n : ℕ)
     (hsurj : Function.Surjective (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)))
     (he : Nonempty (integralSingularHomology (n + 2) M ≃ₗ[ℤ] ℤ)) :
     Subsingleton (integralSingularHomology (n + 2) ({x}ᶜ : Set M)) := by
-  obtain ⟨e⟩ := he
-  have hincl := injective_subsingletonInclusion_of_subsingleton_localTopHomology_succ
-    (E := E) n hd M x
-  let g := integralManifoldLocalTopEquiv E n hd M x
-  have hinj : Function.Injective (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) :=
-    injective_of_surjective_intEquiv_linearMap
-      (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) e g hsurj
-  have hker : LinearMap.ker (integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) = ⊥ := by
-    rw [Submodule.eq_bot_iff]
-    intro a ha
-    exact hinj (by rw [ha, map_zero])
-  have hzero : integralSingularHomologyMap (n + 2)
-      (singularSubspaceInclusion ({x}ᶜ : Set M)) = 0 := by
-    have hex := LinearMap.exact_iff.mp
-      (integralRelative_exact_absolute (X := M) (n + 2) ({x}ᶜ))
-    exact LinearMap.range_eq_bot.mp (by rw [← hex, hker])
-  exact ⟨fun a b => hincl (by simp [hzero])⟩
+  have hf : Function.Injective (integralSingularHomologyMap (n + 2)
+      (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
+    injective_subsingletonInclusion_of_subsingleton_localTopHomology_succ (E := E) n hd M x
+  exact (DifferentialGeometry.Algebra.Module.subsingleton_iff_nonempty_linearEquiv_int_of_injective_kernel
+    (f := integralSingularHomologyMap (n + 2) (singularSubspaceInclusion ({x}ᶜ : Set M)))
+    (g := integralAbsoluteToRelative (n + 2) ({x}ᶜ : Set M)) hf
+    (LinearMap.exact_iff.mp (integralRelative_exact_absolute (X := M) (n + 2) ({x}ᶜ))).symm
+    hsurj (integralManifoldLocalTopEquiv E n hd M x)).mpr he
 
 theorem subsingleton_compl_singleton_iff_nonempty_linearEquiv_int (n : ℕ)
     (hd : finrank ℝ E = n + 2) (M : Type u) [TopologicalSpace M] [T1Space M]
@@ -162,26 +121,30 @@ theorem subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology
     (x₀ : M) (hpd : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (he : Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ)) :
     Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3) := by
-  obtain ⟨e⟩ := he
-  let e' : integralSingularHomology 3 M ≃ₗ[ℤ] ℤ := e
-  let g' : integralRelativeHomology 3 ({x₀}ᶜ : Set M) ≃ₗ[ℤ] ℤ :=
-    localIntegralHomologyEquivInt (M := M) x₀
   have hsurj : Function.Surjective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M)) :=
     absoluteToRelative_surjective_of_noncompactPoincareDuality_punctured x₀ hpd
-  have hinj : Function.Injective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M)) :=
-    DifferentialGeometry.Topology.injective_of_surjective_intEquiv_linearMap
-      (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M)) e' g' hsurj
-  exact (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-    x₀).mpr hinj
+  have hf : Function.Injective (integralSingularHomologyMap 3
+      (singularSubspaceInclusion ({x₀}ᶜ : Set M))) :=
+    injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_four x₀
+  exact (DifferentialGeometry.Algebra.Module.subsingleton_iff_nonempty_linearEquiv_int_of_injective_kernel
+    (f := integralSingularHomologyMap 3 (singularSubspaceInclusion ({x₀}ᶜ : Set M)))
+    (g := (absoluteToRelative M ({x₀}ᶜ) 3).hom) hf
+    (LinearMap.exact_iff.mp (integralRelative_exact_absolute 3 ({x₀}ᶜ : Set M))).symm
+    hsurj (localIntegralHomologyEquivInt (M := M) x₀)).mpr he
 
 theorem nonempty_integralHomology_linearEquiv_int_of_punctured_subsingleton
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (x₀ : M) (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3))
     (hsurj : Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3)) :
-    Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
-  ⟨(LinearEquiv.ofBijective ((absoluteToRelative M ({x₀}ᶜ) 3).hom)
-      ⟨absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃, hsurj⟩).trans
-    (localIntegralHomologyEquivInt (M := M) x₀)⟩
+    Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) := by
+  have hf : Function.Injective (integralSingularHomologyMap 3
+      (singularSubspaceInclusion ({x₀}ᶜ : Set M))) :=
+    injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_four x₀
+  exact (DifferentialGeometry.Algebra.Module.subsingleton_iff_nonempty_linearEquiv_int_of_injective_kernel
+    (f := integralSingularHomologyMap 3 (singularSubspaceInclusion ({x₀}ᶜ : Set M)))
+    (g := (absoluteToRelative M ({x₀}ᶜ) 3).hom) hf
+    (LinearMap.exact_iff.mp (integralRelative_exact_absolute 3 ({x₀}ᶜ : Set M))).symm
+    hsurj (localIntegralHomologyEquivInt (M := M) x₀)).mp h₃
 
 theorem nonempty_integralHomology_linearEquiv_int_of_noncompactThreeManifoldTopHomologyVanishing
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]

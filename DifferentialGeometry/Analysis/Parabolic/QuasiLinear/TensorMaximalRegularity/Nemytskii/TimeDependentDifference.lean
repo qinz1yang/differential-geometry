@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependent
+import DifferentialGeometry.Analysis.Parabolic.Nemytskii
 
 open MeasureTheory
 open scoped ENNReal NNReal
@@ -62,7 +63,7 @@ theorem timeNemyTame_sub_norm_le
           (C : ℝ) * (‖f t‖ + ‖g t‖) * P :=
         add_le_add_right (mul_le_mul_of_nonneg_left hp (by positivity)) _
       _ = _ := by ring
-  have hmain := timeL2_norm_le_four (F - G) (f - g) j f g
+  have hmain := DifferentialGeometry.Analysis.Parabolic.timeL2_norm_le_of_ae_four_bound (F - G) (f - g) j f g
     (mul_nonneg A.coe_nonneg hR) B.coe_nonneg
     (mul_nonneg C.coe_nonneg hP) (mul_nonneg C.coe_nonneg hP) hbound
   change ‖F - G‖ ≤ _

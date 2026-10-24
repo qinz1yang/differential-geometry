@@ -113,7 +113,7 @@ private theorem second_jet_apply_swap_last
           (u := d) (m := ![a, a]) (by norm_cast)))
   have hfun : (fun z : E => F z c d) = (fun z : E => F z d c) := by
     funext z
-    show intrinsicFrameMetric (I := I) g hEnorm p z c d =
+    change intrinsicFrameMetric (I := I) g hEnorm p z c d =
       intrinsicFrameMetric (I := I) g hEnorm p z d c
     rw [intrinsicFrameMetric_apply (I := I) g hEnorm p z c d,
       intrinsicFrameMetric_apply (I := I) g hEnorm p z d c]
@@ -128,26 +128,6 @@ private theorem second_jet_apply_swap_last
       rw [hfun]
     _ = iteratedFDeriv ℝ 2 F 0 ![a, a] d c :=
       hdc
-
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem eq_of_diag_of_symm {b₁ b₂ : E → E → ℝ}
-    (h₁a : ∀ x y z, b₁ (x + y) z = b₁ x z + b₁ y z)
-    (h₁b : ∀ x y z, b₁ x (y + z) = b₁ x y + b₁ x z)
-    (h₂a : ∀ x y z, b₂ (x + y) z = b₂ x z + b₂ y z)
-    (h₂b : ∀ x y z, b₂ x (y + z) = b₂ x y + b₂ x z)
-    (s₁ : ∀ x y, b₁ x y = b₁ y x) (s₂ : ∀ x y, b₂ x y = b₂ y x)
-    (d : ∀ x, b₁ x x = b₂ x x) :
-    ∀ x y, b₁ x y = b₂ x y := by
-  intro x y
-  have e₁ : b₁ (x + y) (x + y) = b₁ x x + 2 * b₁ x y + b₁ y y := by
-    rw [h₁a x y (x + y), h₁b x x y, h₁b y x y, s₁ y x]
-    ring
-  have e₂ : b₂ (x + y) (x + y) = b₂ x x + 2 * b₂ x y + b₂ y y := by
-    rw [h₂a x y (x + y), h₂b x x y, h₂b y x y, s₂ y x]
-    ring
-  have hxy := d (x + y)
-  rw [e₁, e₂, d x, d y] at hxy
-  linarith
 
 omit [T2Space (TangentBundle I M)] in
 private theorem second_jet_diag
@@ -199,32 +179,36 @@ private theorem second_jet_diag_last
           (normalFrame (I := I) g p a))
         (normalFrame (I := I) g p d) := by
   set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
-  refine eq_of_diag_of_symm
-    (b₁ := fun x y => iteratedFDeriv ℝ 2 F 0
-      ![a, a] x y)
-    (b₂ := fun x y => -(2 / 3 : ℝ) * g.inner p
+  let B₁ : LinearMap.BilinForm ℝ E :=
+    LinearMap.mk₂ ℝ (fun x y => iteratedFDeriv ℝ 2 F 0 ![a, a] x y)
+      (by intro x y z; simp only [map_add, add_apply])
+      (by intro x y z; simp only [map_smul, smul_apply])
+      (by intro x y z; simp only [map_add])
+      (by intro x y z; simp only [map_smul])
+  let B₂ : LinearMap.BilinForm ℝ E :=
+    LinearMap.mk₂ ℝ (fun x y => -(2 / 3 : ℝ) * g.inner p
       (riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p
         (normalFrame (I := I) g p x) (normalFrame (I := I) g p a)
         (normalFrame (I := I) g p a))
       (normalFrame (I := I) g p y))
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ c d
-  · intro x y z
-    simp only [map_add, add_apply]
-  · intro x y z
-    simp only [map_add]
-  · intro x y z
-    simp only [map_add, add_apply]
-    ring
-  · intro x y z
-    simp only [map_add]
-    ring
-  · intro x y
+      (by intro x y z; simp only [map_add, add_apply]; ring)
+      (by intro x y z; simp only [map_smul, smul_apply]; ring)
+      (by intro x y z; simp only [map_add]; ring)
+      (by intro x y z; simp only [map_smul]; ring)
+  have hB₁ : B₁.IsSymm := by
+    constructor
+    intro x y
     exact second_jet_apply_swap_last (I := I) g hEnorm p a x y
-  · intro x y
-    rw [riemannOp_diag_symm]
-    rw [g.symm]
-  · intro x
+  have hB₂ : B₂.IsSymm := by
+    constructor
+    intro x y
+    simp only [B₂, LinearMap.mk₂_apply]
+    rw [riemannOp_diag_symm, g.symm]
+  have hdiag : ∀ x, B₁ x x = B₂ x x := by
+    intro x
     exact second_jet_diag (I := I) g hEnorm p a x
+  have h := LinearMap.BilinForm.ext_of_isSymm hB₁ hB₂ hdiag
+  exact congrArg (fun B : LinearMap.BilinForm ℝ E => B c d) h
 
 omit [T2Space (TangentBundle I M)] in
 theorem iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp
@@ -245,10 +229,24 @@ theorem iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp
               (normalFrame (I := I) g p u))
             (normalFrame (I := I) g p y)) := by
   set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
-  refine eq_of_diag_of_symm
-    (b₁ := fun a b => iteratedFDeriv ℝ 2 F 0
-      ![a, b] x y)
-    (b₂ := fun a b => -(1 / 3 : ℝ) *
+  let B₁ : LinearMap.BilinForm ℝ E :=
+    LinearMap.mk₂ ℝ (fun a b => iteratedFDeriv ℝ 2 F 0 ![a, b] x y)
+      (by
+        intro a a' b
+        exact second_jet_apply_add_left (I := I) g hEnorm p a a' b x y)
+      (by
+        intro c a b
+        simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+          map_smul, smul_apply, smul_eq_mul])
+      (by
+        intro a b b'
+        exact second_jet_apply_add_right (I := I) g hEnorm p a b b' x y)
+      (by
+        intro c a b
+        simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+          map_smul, smul_apply, smul_eq_mul])
+  let B₂ : LinearMap.BilinForm ℝ E :=
+    LinearMap.mk₂ ℝ (fun a b => -(1 / 3 : ℝ) *
       (g.inner p
           (riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p
             (normalFrame (I := I) g p x) (normalFrame (I := I) g p a)
@@ -259,24 +257,26 @@ theorem iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp
             (normalFrame (I := I) g p x) (normalFrame (I := I) g p b)
             (normalFrame (I := I) g p a))
           (normalFrame (I := I) g p y)))
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ u v
-  · intro a a' b
-    exact second_jet_apply_add_left (I := I) g hEnorm p a a' b x y
-  · intro a b b'
-    exact second_jet_apply_add_right (I := I) g hEnorm p a b b' x y
-  · intro a a' b
-    simp only [map_add, add_apply]
-    ring
-  · intro a b b'
-    simp only [map_add, add_apply]
-    ring
-  · intro a b
+      (by intro a a' b; simp only [map_add, add_apply]; ring)
+      (by intro c a b; simp only [map_smul, smul_apply]; ring)
+      (by intro a b b'; simp only [map_add, add_apply]; ring)
+      (by intro c a b; simp only [map_smul, smul_apply]; ring)
+  have hB₁ : B₁.IsSymm := by
+    constructor
+    intro a b
     exact second_jet_apply_symm (I := I) g hEnorm p a b x y
-  · intro a b
+  have hB₂ : B₂.IsSymm := by
+    constructor
+    intro a b
+    simp only [B₂, LinearMap.mk₂_apply]
     ring
-  · intro a
+  have hdiag : ∀ a, B₁ a a = B₂ a a := by
+    intro a
+    simp only [B₁, B₂, LinearMap.mk₂_apply]
     rw [second_jet_diag_last (I := I) g hEnorm p a x y]
     ring
+  have h := LinearMap.BilinForm.ext_of_isSymm hB₁ hB₂ hdiag
+  exact congrArg (fun B : LinearMap.BilinForm ℝ E => B u v) h
 
 omit [T2Space (TangentBundle I M)] in
 theorem metricRm04StandardAt_normalFrame_add_eq_second_jet

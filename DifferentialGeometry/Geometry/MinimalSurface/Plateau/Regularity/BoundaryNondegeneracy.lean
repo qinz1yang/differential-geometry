@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
 import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+import DifferentialGeometry.Topology.MetricSpace.AnnulusContainment
 
 set_option autoImplicit false
 noncomputable section
@@ -109,24 +110,8 @@ private theorem exists_annulus_mapsTo_of_boundary
     {V : Set M} (hV : IsOpen V)
     (hboundary : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → u z ∈ V) :
     ∃ r : ℝ, 0 < r ∧ r < 1 ∧
-      ∀ z : closedDisk, r ≤ ‖(z : ℂ)‖ → u z ∈ V := by
-  let K : Set closedDisk := (u ⁻¹' V)ᶜ
-  have hK : IsCompact K := (hV.preimage u.continuous).isClosed_compl.isCompact
-  by_cases hnonempty : K.Nonempty
-  · obtain ⟨z₀, hz₀, hmax⟩ := hK.exists_isMaxOn hnonempty
-      (continuous_norm.comp continuous_subtype_val).continuousOn
-    have hnorm : ‖(z₀ : ℂ)‖ < 1 := by
-      apply lt_of_le_of_ne (mem_closedBall_zero_iff.mp z₀.property)
-      intro heq
-      exact hz₀ (hboundary z₀ heq)
-    refine ⟨(‖(z₀ : ℂ)‖ + 1) / 2, by positivity, by linarith, ?_⟩
-    intro z hz
-    by_contra hnot
-    have hle : ‖(z : ℂ)‖ ≤ ‖(z₀ : ℂ)‖ := hmax hnot
-    linarith
-  · refine ⟨1 / 2, by norm_num, by norm_num, fun z _ => ?_⟩
-    by_contra hnot
-    exact hnonempty ⟨z, hnot⟩
+      ∀ z : closedDisk, r ≤ ‖(z : ℂ)‖ → u z ∈ V :=
+  DifferentialGeometry.Topology.exists_annulus_mapsTo_of_boundary u hV hboundary
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M]

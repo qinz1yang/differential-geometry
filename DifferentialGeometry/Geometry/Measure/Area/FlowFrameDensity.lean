@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import DifferentialGeometry.Geometry.Measure.Area.Pullback
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Topology.Diffeomorph.Flow
+import DifferentialGeometry.Analysis.InnerProductSpace.TwoDimensionalArea
 
 set_option autoImplicit false
 noncomputable section
@@ -22,24 +23,13 @@ private theorem tangentTwoJacobian_eq_reference_mul
     (v w : TangentSpace I z) :
     tangentTwoJacobian g₁ v w =
       tangentTwoJacobian g₀ v w * tangentTwoJacobian g₁ (b 0) (b 1) := by
-  have hexpand (a : TangentSpace I z) :
-      a = b.repr a 0 • b 0 + b.repr a 1 • b 1 := by
-    simpa only [Fin.sum_univ_two] using (b.sum_repr a).symm
-  let d : ℝ := |b.repr v 0 * b.repr w 1 - b.repr v 1 * b.repr w 0|
-  have hfactor (g : SmoothRiemannianMetric I S) :
-      tangentTwoJacobian g v w = d * tangentTwoJacobian g (b 0) (b 1) := by
-    calc
-      tangentTwoJacobian g v w =
-          tangentTwoJacobian g
-            (b.repr v 0 • b 0 + b.repr v 1 • b 1)
-            (b.repr w 0 • b 0 + b.repr w 1 • b 1) :=
-        congrArg₂ (tangentTwoJacobian g) (hexpand v) (hexpand w)
-      _ = _ := tangentTwoJacobian_changeOfFrame g (b 0) (b 1) _ _ _ _
-  have hunit : tangentTwoJacobian g₀ (b 0) (b 1) = 1 := by
-    simp [tangentTwoJacobian, hb]
-  have hbase : tangentTwoJacobian g₀ v w = d := by
-    rw [hfactor g₀, hunit, mul_one]
-  rw [hfactor g₁, hbase]
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.tangentTwoJacobian_eq_mul_of_orthonormalBasis
+    (g₀ := (g₀.inner z).toBilinForm)
+    (g₁ := (g₁.inner z).toBilinForm)
+    (fun v w => g₁.symm z v w) b hb v w
+  simpa only [tangentTwoJacobian,
+    DifferentialGeometry.Analysis.InnerProductSpace.twoJacobianOf,
+    ContinuousLinearMap.toBilinForm_apply] using h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

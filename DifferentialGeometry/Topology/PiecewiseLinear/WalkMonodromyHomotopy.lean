@@ -71,29 +71,45 @@ theorem walkParity_eq_of_homotopic {u w : K.vertices}
     ε.walkParity p = ε.walkParity q := by
   obtain ⟨Γp, hΓp⟩ := ε.exists_walkLift p false
   obtain ⟨Γq, hΓq⟩ := ε.exists_walkLift q false
-  have h0 : (walkPath p).toContinuousMap 0 =
-      ε.toBoolCocycle.toFiberBundleCore.proj
-        (⟨vertexPoint K u, false⟩ : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) :=
-    (walkPath p).source
-  have h1 : (walkPath q).toContinuousMap 0 =
-      ε.toBoolCocycle.toFiberBundleCore.proj
-        (⟨vertexPoint K u, false⟩ : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) :=
-    (walkPath q).source
-  have hliftp : Γp.toContinuousMap =
-      ε.isCoveringMap.liftPath (walkPath p).toContinuousMap
-        (⟨vertexPoint K u, false⟩ : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) h0 :=
-    (ε.isCoveringMap.eq_liftPath_iff' h0).mpr ⟨funext fun t => hΓp t, Γp.source⟩
-  have hliftq : Γq.toContinuousMap =
-      ε.isCoveringMap.liftPath (walkPath q).toContinuousMap
-        (⟨vertexPoint K u, false⟩ : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) h1 :=
-    (ε.isCoveringMap.eq_liftPath_iff' h1).mpr ⟨funext fun t => hΓq t, Γq.source⟩
-  have hsame := ε.isCoveringMap.liftPath_apply_one_eq_of_homotopicRel hpq
-    (⟨vertexPoint K u, false⟩ : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) h0 h1
-  have hval : Γp.toContinuousMap 1 = Γq.toContinuousMap 1 := by
-    rw [hliftp, hliftq, hsame]
-  have hend := Γp.target.symm.trans (hval.trans Γq.target)
-  have hbool := Bundle.TotalSpace.mk_inj.mp hend
-  rwa [Bool.false_xor, Bool.false_xor] at hbool
+  let exp : ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
+    ⟨vertexPoint K u, false⟩
+  let eyp0 : ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
+    ⟨vertexPoint K w, Bool.xor false (ε.walkParity p)⟩
+  let eyq0 : ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
+    ⟨vertexPoint K w, Bool.xor false (ε.walkParity q)⟩
+  let ex : ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {vertexPoint K u} := ⟨exp, rfl⟩
+  let eyp : ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {vertexPoint K w} := ⟨eyp0, rfl⟩
+  let eyq : ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {vertexPoint K w} := ⟨eyq0, rfl⟩
+  let f : C(ε.toBoolCocycle.toFiberBundleCore.TotalSpace, K.space) :=
+    ⟨ε.toBoolCocycle.toFiberBundleCore.proj, ε.isCoveringMap.continuous⟩
+  have hmapP : (Path.Homotopic.Quotient.mk Γp).map f =
+      Path.Homotopic.Quotient.mk (walkPath p) := by
+    rw [← Path.Homotopic.Quotient.mk_map Γp f]
+    apply Quotient.sound
+    rw [show Γp.map f.continuous = walkPath p by
+      ext t
+      exact congrArg Subtype.val (hΓp t)]
+  have hmapQ : (Path.Homotopic.Quotient.mk Γq).map f =
+      Path.Homotopic.Quotient.mk (walkPath q) := by
+    rw [← Path.Homotopic.Quotient.mk_map Γq f]
+    apply Quotient.sound
+    rw [show Γq.map f.continuous = walkPath q by
+      ext t
+      exact congrArg Subtype.val (hΓq t)]
+  have hp : ε.isCoveringMap.monodromy (Path.Homotopic.Quotient.mk (walkPath p)) ex = eyp := by
+    refine ε.isCoveringMap.monodromy_eq_of_map_eq
+      (Γ := Path.Homotopic.Quotient.mk Γp) ?_
+    rw [hmapP, Path.Homotopic.Quotient.cast_rfl_rfl]
+  have hq : ε.isCoveringMap.monodromy (Path.Homotopic.Quotient.mk (walkPath q)) ex = eyq := by
+    refine ε.isCoveringMap.monodromy_eq_of_map_eq
+      (Γ := Path.Homotopic.Quotient.mk Γq) ?_
+    rw [hmapQ, Path.Homotopic.Quotient.cast_rfl_rfl]
+  have hclasses : Path.Homotopic.Quotient.mk (walkPath p) =
+      Path.Homotopic.Quotient.mk (walkPath q) := Quotient.sound hpq
+  have hpoints : eyp = eyq := by
+    rw [← hp, ← hq, hclasses]
+  simpa [eyp, eyq, eyp0, eyq0] using
+    congrArg (fun z : ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {vertexPoint K w} => z.1.2) hpoints
 
 open Classical in
 theorem walkMonodromy_eq_of_homotopic {u w : K.vertices}

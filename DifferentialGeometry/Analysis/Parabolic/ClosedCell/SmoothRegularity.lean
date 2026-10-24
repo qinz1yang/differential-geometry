@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.ClosedCell.TimeDerivatives
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.SpacetimeRegularity
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
 
 noncomputable section
 
@@ -75,42 +76,9 @@ theorem contDiffOn_closedCell_of_continuousOn_weighted_weak_equation
         ContDiffOn ℝ (⊤ : ℕ∞) (fun q : ℝ × W => u (q.1, z + r • q.2))
           (Ioo a' b' ×ˢ Ω₀) := by
   intro z Ψ Q Ωh hΩhc hΩhs U K u hU hu hspatial hweak a' b' haa hbb Ω₀ hΩ₀ hΩ₀Ω
-  let ν := (volume.restrict (Icc a' b')).prod (volume.restrict Ω₀)
-  let νh := (volume.restrict (Icc a b)).prod (volume.restrict Ωh)
-  have hν : ν ≤ νh := Measure.prod_mono
-    (Measure.restrict_mono (Icc_subset_Icc haa.le hbb.le) le_rfl)
-    (Measure.restrict_mono (subset_closure.trans hΩ₀Ω) le_rfl)
-  have hmap := quasiMeasurePreserving_prod_add_smul_restrict
-    (volume.restrict (Icc a b)) volume z hr.ne' Ω
-  have hUlocal : (fun q : ℝ × W => U (q.1, z + r • q.2)) =ᵐ[ν]
-      fun q => u (q.1, z + r • q.2) :=
-    (hmap.ae hU).filter_mono (ae_mono hν)
-  have hulocal : ContinuousOn (fun q : ℝ × W => u (q.1, z + r • q.2))
-      (Ioo a' b' ×ˢ Ω₀) := by
-    apply hu.comp (by fun_prop)
-    intro q hq
-    exact ⟨⟨haa.trans hq.1.1, hq.1.2.trans hbb⟩, hΩ₀Ω (subset_closure hq.2)⟩
-  rw [contDiffOn_infty]
-  intro s
-  let L := s + Module.finrank ℝ V + 2
-  have hLs : (s : ℝ) + (Module.finrank ℝ V + 1 : ℝ) / 2 < L := by
-    dsimp [L]
-    push_cast
-    have hn : (0 : ℝ) ≤ Module.finrank ℝ V := Nat.cast_nonneg _
-    linarith
-  obtain ⟨X, hXroot, _, hXspace, _, hXtime⟩ := exists_closedCell_time_weak_partial_trees
-    L L D g hg Φ c hr hsource α hα hab hreg Ω hΩ hΩhc hΩhs U K hspatial hweak
+  exact contDiffOn_of_continuousOn_weighted_weak_equation
+    D g hg Φ c hr hsource α hα hab hreg Ω hΩ hΩhc hΩhs U K u hU hu hspatial hweak
     haa hbb hΩ₀ hΩ₀Ω
-  let Y : Fin (L + 1) → ∀ n : ℕ, (Fin n → Fin (Module.finrank ℝ V)) → Lp ℝ 2 ν :=
-    fun j => X j.castSucc
-  apply contDiffOn_of_continuousOn_finite_time_weak_partial_trees
-    hΩ₀ hLs (fun q => u (q.1, z + r • q.2)) hulocal Y
-  · exact hXroot.trans hUlocal
-  · intro j n hjn β i
-    exact hXspace j.castSucc n (by dsimp only [L] at hjn ⊢; omega) β i
-  · intro j n hjn β φ hφ hφc hφs
-    have h := hXtime j.castSucc n (by dsimp only [L] at hjn ⊢; omega) β φ hφ hφc hφs
-    exact h
 
 theorem contDiffOn_affineImage_of_continuousOn_weighted_weak_equation
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)

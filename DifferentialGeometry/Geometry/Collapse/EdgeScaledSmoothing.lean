@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
 import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
+import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 
 set_option autoImplicit false
 
@@ -36,36 +38,29 @@ theorem inner_gradFun_le_of_mem_minimizingDirectionsTo (g : SmoothRiemannianMetr
     (hq : 0 < infDist q A) (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F q) {u : TangentSpace I q}
     (hu : u ∈ minimizingDirectionsTo g hEnorm A q) :
     g.inner q (gradFun g F q) u ≤ -(1 - ε) := by
-  obtain ⟨hu1, hend⟩ := hu
-  set d := infDist q A with hd_def
-  let γ := intrinsicGeodesic g hEnorm q u
-  have hγ0 : γ 0 = q := intrinsicGeodesic_zero g hEnorm q u
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := intrinsicGeodesic_contMDiff g hEnorm q u
-  have hcomp := hasDerivAt_comp_mfderiv_along I F γ 0 (by simpa only [hγ0] using hF)
-    (hγ.contMDiffAt.mdifferentiableAt (by simp))
-  have hstep (t : ℝ) (ht : t ∈ Icc 0 d) : F (γ t) - F (γ 0) ≤ -(1 - ε) * t := by
-    have hdist := infDist_intrinsicGeodesic_to_set g hEnorm hu1 hend ht
-    have hqt : dist q (γ t) ≤ t := by
-      simpa only [intrinsicGeodesic_zero, hu1, Real.sqrt_one, one_mul, sub_zero] using
-        dist_intrinsicGeodesic_le_mul g hEnorm q u ht.1
-    have hl := (abs_le.mp (hlip (γ t) q)).2
-    rw [dist_comm (γ t) q] at hl
-    have hdist' : infDist (γ t) A = d - t := hdist
-    rw [hγ0]
-    nlinarith [mul_le_mul_of_nonneg_left hqt hε]
-  have hslope := (hasDerivWithinAt_iff_tendsto_slope' (s := Set.Ioi (0 : ℝ))
-    (by simp)).mp hcomp.hasDerivWithinAt
-  have hD : _ ≤ -(1 - ε) := le_of_tendsto hslope (by
-    filter_upwards [Ioo_mem_nhdsGT hq] with t ht
-    rw [slope_def_field, sub_zero, div_le_iff₀ ht.1]
-    exact hstep t ⟨ht.1.le, ht.2.le⟩)
-  change mvfderiv (I := I) F (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) ≤ -(1 - ε) at hD
-  have hvel : (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = (u : E) :=
-    intrinsicGeodesic_mfderiv_zero g hEnorm q u
-  rw [hvel] at hD
-  erw [hγ0] at hD
-  have h := inner_gradientFun g F q u
-  exact h.trans_le hD
+  have hAne : A.Nonempty := ⟨_, hu.2⟩
+  have hqcl : q ∉ closure A := (Metric.infDist_pos_iff_notMem_closure hAne).mpr hq
+  have hu' : u ∈ Bundle.ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo g (closure A) q := by
+    rw [Bundle.ContMDiffRiemannianMetric.finiteMinimizingDirectionsTo]
+    refine ⟨hu.1, ?_⟩
+    rw [Metric.infDist_closure,
+      show g.expMap (⟨q, Metric.infDist q A • u⟩ : TangentBundle I M) =
+          intrinsicGeodesic g hEnorm q u (Metric.infDist q A) from
+        Bundle.ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic
+          g hEnorm q u (Metric.infDist q A)]
+    exact subset_closure hu.2
+  have hlip' : ∀ y : M,
+      |(F y - Metric.infDist y (closure A)) - (F q - Metric.infDist q (closure A))| ≤
+        ε * dist y q := by
+    intro y
+    simpa only [Metric.infDist_closure] using hlip y q
+  have h := DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_add_inner_le_of_lipschitz_infDist
+    (g := g) (r := ⊤) le_top hEnorm isClosed_closure hqcl hF hε hlip' hu' u
+  have h' := (abs_le.mp h).2
+  rw [hu.1, Real.sqrt_one, mul_one] at h'
+  change g.inner q (gradientFun (I := I) g F q) u ≤ -(1 - ε)
+  rw [inner_gradientFun]
+  linarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M] in
 theorem sqrt_gInner_gradFun_le_of_lipschitzWith (g : SmoothRiemannianMetric I M)

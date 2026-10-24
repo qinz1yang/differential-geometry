@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE

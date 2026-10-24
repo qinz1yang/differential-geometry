@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Geodesic.AbsoluteContinuity
 
 set_option autoImplicit false
 
@@ -487,6 +488,7 @@ theorem exists_absolutelyContinuousOnInterval_of_lRegularizedSpeedSq_le
     {Q : ℝ} (hQ : ∀ s ∈ Ioo a b, lRegularizedSpeedSq S T γ s ≤ Q) :
     ∃ c ∈ Ioo a b, Manifold.absolutelyContinuousOnInterval I γ c b ∧
       ∃ C, ∀ s ∈ Ioo c b, |lRegularizedLagrangian S T γ s| ≤ C := by
+  classical
   set p := γ b with hp
   set e := extChartAt I p with he
   obtain ⟨r, hr, hball⟩ : ∃ r > 0, Metric.closedBall (e p) (2 * r) ⊆ e.target := by
@@ -494,130 +496,92 @@ theorem exists_absolutelyContinuousOnInterval_of_lRegularizedSpeedSq_le
       (mem_extChartAt_target p)
     exact ⟨ε / 4, by positivity, (Metric.closedBall_subset_ball (by linarith)).trans h⟩
   have hcb : ContinuousWithinAt γ (Iic b) b := continuousWithinAt_Iio_iff_Iic.1 hcont
-  obtain ⟨l, hl, hsub⟩ : ∃ l < b, Ioc l b ⊆ γ ⁻¹' (e.source ∩ e ⁻¹' Metric.ball (e p) r) := by
-    have hO : IsOpen (e.source ∩ e ⁻¹' Metric.ball (e p) r) :=
+  obtain ⟨c₁, hc₁, hsub₁⟩ : ∃ c₁ ∈ Ioo a b,
+      Icc c₁ b ⊆ γ ⁻¹' (e.source ∩ e ⁻¹' Metric.closedBall (e p) (2 * r)) := by
+    have hO : IsOpen (e.source ∩ e ⁻¹' Metric.ball (e p) (2 * r)) :=
       (continuousOn_extChartAt p).isOpen_inter_preimage (isOpen_extChartAt_source p)
         Metric.isOpen_ball
     have hN := hcb.preimage_mem_nhdsWithin
-      (hO.mem_nhds ⟨mem_extChartAt_source p, Metric.mem_ball_self hr⟩)
+      (hO.mem_nhds ⟨mem_extChartAt_source p, Metric.mem_ball_self (by linarith)⟩)
     obtain ⟨l, hl, hsub⟩ := mem_nhdsLE_iff_exists_Ioc_subset.1 hN
-    exact ⟨l, hl, hsub⟩
-  set c := (max a l + b) / 2 with hcdef
-  have hac : a < c := by linarith [le_max_left a l]
-  have hlc : l < c := by linarith [le_max_right a l]
-  have hcb' : c < b := by linarith [max_lt hab hl]
-  have hgood : ∀ s ∈ Icc c b, γ s ∈ e.source ∧ e (γ s) ∈ Metric.ball (e p) r := fun s hs =>
-    hsub ⟨hlc.trans_le hs.1, hs.2⟩
-  have hγcont : ContinuousOn γ (Icc c b) := by
+    have hl' : l < b := hl
+    refine ⟨(max a l + b) / 2, ⟨by linarith [le_max_left a l], by linarith [max_lt hab hl']⟩,
+      fun s hs => ?_⟩
+    have hlc : l < (max a l + b) / 2 := by
+      have h1 : l ≤ max a l := le_max_right a l
+      linarith
+    have hmem : γ s ∈ e.source ∩ e ⁻¹' Metric.ball (e p) (2 * r) :=
+      hsub ⟨lt_of_lt_of_le hlc hs.1, hs.2⟩
+    exact ⟨hmem.1, Metric.ball_subset_closedBall hmem.2⟩
+  have hγcont : ContinuousOn γ (Icc c₁ b) := by
     intro s hs
     rcases eq_or_lt_of_le hs.2 with rfl | hlt
     · exact hcb.mono fun t ht => ht.2
-    · exact ((hγ s ⟨hac.trans_le hs.1, hlt⟩).contMDiffAt (isOpen_Ioo.mem_nhds
-        ⟨hac.trans_le hs.1, hlt⟩)).continuousAt.continuousWithinAt
-  set u : ℝ → E := fun s => e (γ s) with hu_def
-  have hucont : ContinuousOn u (Icc c b) :=
-    (continuousOn_extChartAt p).comp hγcont fun s hs => (hgood s hs).1
-  have hback : ∀ s ∈ Icc c b, γ s = e.symm (u s) := fun s hs => (e.left_inv (hgood s hs).1).symm
-  have hdiff : ∀ s ∈ Ico c b, HasDerivAt u (deriv u s) s := by
-    intro s hs
-    have hsab : s ∈ Ioo a b := ⟨hac.trans_le hs.1, hs.2⟩
-    have hγs : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s :=
-      ((hγ s hsab).contMDiffAt (isOpen_Ioo.mem_nhds hsab)).mdifferentiableAt one_ne_zero
-    have hes : MDifferentiableAt I 𝓘(ℝ, E) e (γ s) :=
-      mdifferentiableAt_extChartAt (by rw [← extChartAt_source (I := I)]; exact (hgood s ⟨hs.1,
-        hs.2.le⟩).1)
-    exact (mdifferentiableAt_iff_differentiableAt.1 (hes.comp s hγs)).hasDerivAt
-  set Kt := (fun s : ℝ => T - s ^ 2) '' Icc c b with hKtdef
-  have hKt : IsCompact Kt := isCompact_Icc.image (by fun_prop)
-  have hKtD : Kt ⊆ D.carrier := by
+    · exact ((hγ s ⟨hc₁.1.trans_le hs.1, hlt⟩).contMDiffAt (isOpen_Ioo.mem_nhds
+        ⟨hc₁.1.trans_le hs.1, hlt⟩)).continuousAt.continuousWithinAt
+  have hgood : ∀ s ∈ Icc c₁ b, γ s ∈ e.source := fun s hs => (hsub₁ hs).1
+  have hK : IsCompact ((fun s : ℝ => T - s ^ 2) '' Icc c₁ b) :=
+    isCompact_Icc.image (continuous_const.sub (continuous_id.pow 2))
+  have hKD : ((fun s : ℝ => T - s ^ 2) '' Icc c₁ b) ⊆ D.carrier := by
     rintro _ ⟨s, hs, rfl⟩
-    exact hcarrier s ⟨hac.trans_le hs.1, hs.2⟩
-  have hCb : IsCompact (Metric.closedBall (e p) (2 * r)) := isCompact_closedBall _ _
-  obtain ⟨lam, Λ, hlam, hQb⟩ := exists_chartQuad_bounds S hS p hKt hKtD hCb hball
-  have hub : ∀ s ∈ Icc c b, u s ∈ Metric.closedBall (e p) (2 * r) := fun s hs =>
-    Metric.ball_subset_closedBall (_root_.Metric.ball_subset_ball (by linarith) (hgood s hs).2)
-  have hsq : ∀ s ∈ Ico c b,
-      lRegularizedSpeedSq S T γ s = chartQuad S p (T - s ^ 2) (u s) (deriv u s) := by
-    intro s hs
-    have hev : γ =ᶠ[𝓝 s] fun r => e.symm (u r) := by
-      filter_upwards [Ioo_mem_nhds (hlc.trans_le hs.1) hs.2] with t ht
-      exact e.left_inv (hsub ⟨ht.1, ht.2.le⟩).1 |>.symm
-    have hvel := (lVelocity_congr_of_eventuallyEq hev).trans
-      (lVelocity_extChartAt_symm_comp p (hdiff s hs).differentiableAt
-        (hball (hub s ⟨hs.1, hs.2.le⟩)))
-    have key : ∀ y : M, y = e.symm (u s) → ∀ w : E,
-        (S.base.metric (T - s ^ 2)).inner y w w =
-          (S.base.metric (T - s ^ 2)).inner (e.symm (u s)) w w := by
-      rintro y rfl w
-      rfl
-    unfold lRegularizedSpeedSq chartQuad
-    rw [hvel]
-    exact key _ (hback s ⟨hs.1, hs.2.le⟩) _
-  have hsKt : ∀ s ∈ Icc c b, T - s ^ 2 ∈ Kt := fun s hs => ⟨s, hs, rfl⟩
-  set C₀ := Real.sqrt (|Q| / lam) with hC₀
-  have hder : ∀ s ∈ Ico c b, ‖deriv u s‖ ≤ C₀ := by
-    intro s hs
-    have hsI : s ∈ Icc c b := ⟨hs.1, hs.2.le⟩
-    have h1 := (hQb _ (hsKt s hsI) _ (hub s hsI) (deriv u s)).1
-    have h2 := hQ s ⟨hac.trans_le hs.1, hs.2⟩
-    rw [hsq s hs] at h2
-    have h3 : ‖deriv u s‖ ^ 2 ≤ |Q| / lam := by
-      rw [le_div_iff₀ hlam]
-      nlinarith [le_abs_self Q]
-    calc ‖deriv u s‖ = Real.sqrt (‖deriv u s‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
-      _ ≤ C₀ := Real.sqrt_le_sqrt h3
-  have hC₀ : 0 ≤ C₀ := Real.sqrt_nonneg _
-  have hdist : ∀ x ∈ Icc c b, ∀ y ∈ Icc c b, x ≤ y → ‖u y - u x‖ ≤ C₀ * (y - x) := by
-    intro x hx y hy hxy
-    have hsubxy : Icc x y ⊆ Icc c b := Icc_subset_Icc hx.1 hy.2
-    have h := norm_image_sub_le_of_norm_deriv_right_le_segment (hucont.mono hsubxy)
-      (fun t ht => (hdiff t ⟨hx.1.trans ht.1, ht.2.trans_le hy.2⟩).hasDerivWithinAt)
-      (fun t ht => hder t ⟨hx.1.trans ht.1, ht.2.trans_le hy.2⟩) y (right_mem_Icc.2 hxy)
-    exact h
-  have hLip : LipschitzOnWith (Real.toNNReal C₀) u (uIcc c b) := by
-    rw [uIcc_of_le hcb'.le]
-    refine LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_
-    rw [Real.coe_toNNReal _ hC₀, dist_eq_norm, dist_eq_norm, Real.norm_eq_abs]
-    rcases le_total x y with hxy | hyx
-    · rw [norm_sub_rev, abs_of_nonpos (by linarith)]
-      linarith [hdist x hx y hy hxy]
-    · rw [abs_of_nonneg (by linarith)]
-      linarith [hdist y hy x hx hyx]
-  have hAC : Manifold.absolutelyContinuousOnInterval I γ c b := by
-    have h := Manifold.absolutelyContinuousOnInterval_comp_of_contMDiffOn
-      (isOpen_extChartAt_target p) (contMDiffOn_extChartAt_symm (n := 1) (I := I) p)
-      (absolutelyContinuousOnInterval_model hLip.absolutelyContinuousOnInterval)
-      (fun s hs => hball (hub s (by rwa [uIcc_of_le hcb'.le] at hs)))
-    refine Manifold.absolutelyContinuousOnInterval_congr h fun s hs => ?_
-    rw [uIcc_of_le hcb'.le] at hs
-    exact (hback s hs).symm
-  have hscalarOn := continuousOn_scalar_extChartAt_symm S hS p hKtD hball
-  obtain ⟨CR, hCR⟩ := (hKt.prod hCb).exists_bound_of_continuousOn hscalarOn
-  refine ⟨c, ⟨hac, hcb'⟩, hAC, |Q| / 2 + 2 * (c ^ 2 + b ^ 2) * |CR|, fun s hs => ?_⟩
-  have hsI : s ∈ Icc c b := Ioo_subset_Icc_self hs
-  have hsIco : s ∈ Ico c b := ⟨hs.1.le, hs.2⟩
-  have hsp := hQ s ⟨hac.trans hs.1, hs.2⟩
-  have hsp0 := (hQb _ (hsKt s hsI) _ (hub s hsI) (deriv u s)).1
-  rw [← hsq s hsIco] at hsp0
-  have hR := (hCR (T - s ^ 2, u s) ⟨hsKt s hsI, hub s hsI⟩).trans (le_abs_self _)
-  rw [Real.norm_eq_abs] at hR
-  have hR' := abs_le.1 hR
-  have hRγ : S.scalar (T - s ^ 2) (γ s) = S.scalar (T - s ^ 2) (e.symm (u s)) := by
-    rw [← hback s hsI]
-  have hs2 : s ^ 2 ≤ c ^ 2 + b ^ 2 := by
-    rcases le_total 0 s with h0 | h0
-    · have := mul_le_mul hs.2.le hs.2.le h0 (h0.trans hs.2.le)
-      nlinarith [sq_nonneg c]
-    · have := mul_le_mul (neg_le_neg hs.1.le) (neg_le_neg hs.1.le) (neg_nonneg.2 h0)
-        (by linarith [hs.1])
-      nlinarith [sq_nonneg b]
-  have hLag : lRegularizedLagrangian S T γ s =
-      (1 / 2 : ℝ) * lRegularizedSpeedSq S T γ s + 2 * s ^ 2 * S.scalar (T - s ^ 2) (γ s) := rfl
-  rw [hLag, hRγ, abs_le]
-  have hQ0 := le_abs_self Q
-  have hCR0 := abs_nonneg CR
-  have hl0 : 0 ≤ lam * ‖deriv u s‖ ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
-  constructor <;> nlinarith [sq_nonneg s]
+    exact hcarrier s ⟨hc₁.1.trans_le hs.1, hs.2⟩
+  have hC : IsCompact ((fun s : ℝ => e (γ s)) '' Icc c₁ b) :=
+    isCompact_Icc.image_of_continuousOn
+      ((continuousOn_extChartAt p).comp hγcont fun s hs => hgood s hs)
+  have hCt : ((fun s : ℝ => e (γ s)) '' Icc c₁ b) ⊆ e.target := by
+    rintro _ ⟨s, hs, rfl⟩
+    exact e.map_source (by simpa only [extChartAt_source] using hgood s hs)
+  obtain ⟨lam, Lam, hlam_pos, hlamP⟩ := exists_chartQuad_bounds S hS p hK hKD hC hCt
+  have hlam : ∃ c₁' ∈ Ioo a b, ∃ lam > 0, ∀ s ∈ Ioo c₁' b, ∀ ξ : E,
+      lam * ‖ξ‖ ^ 2 ≤
+        _root_.DifferentialGeometry.Geometry.Riemannian.Geodesic.chartMetricQuad
+          (fun s => S.base.metric (T - s ^ 2)) (γ b) s (extChartAt I (γ b) (γ s)) ξ := by
+    refine ⟨c₁, hc₁, lam, hlam_pos, fun s hs ξ => ?_⟩
+    have hsI : s ∈ Icc c₁ b := Ioo_subset_Icc_self hs
+    exact (hlamP (T - s ^ 2) ⟨s, hsI, rfl⟩ (e (γ s)) ⟨s, hsI, rfl⟩ ξ).1
+  have hVb : ∃ c₂ ∈ Ioo a b, ∃ CV, ∀ s ∈ Icc c₂ b,
+      |(fun s x => 2 * s ^ 2 * S.scalar (T - s ^ 2) x) s (γ s)| ≤ CV := by
+    set Im := (fun s : ℝ => (T - s ^ 2, γ s)) '' Icc c₁ b with hIm
+    have hImc : IsCompact Im :=
+      isCompact_Icc.image_of_continuousOn
+        (((continuous_const (y := T)).sub (continuous_id.pow 2)).continuousOn.prodMk hγcont)
+    have hImcar : Im ⊆ D.carrier ×ˢ (univ : Set M) := by
+      rintro _ ⟨s, hs, rfl⟩
+      exact ⟨hcarrier s ⟨hc₁.1.trans_le hs.1, hs.2⟩, trivial⟩
+    obtain ⟨CR, hCR⟩ := hImc.exists_bound_of_continuousOn (hS.scalarCont.mono hImcar)
+    refine ⟨c₁, hc₁, 2 * (|c₁| + |b| + 1) ^ 2 * |CR|, fun s hs => ?_⟩
+    have hsI : s ∈ Icc c₁ b := hs
+    have hmem : (T - s ^ 2, γ s) ∈ Im := ⟨s, hsI, rfl⟩
+    have hCRs : |S.scalar (T - s ^ 2) (γ s)| ≤ CR := by
+      have h := hCR (T - s ^ 2, γ s) hmem
+      rwa [Real.norm_eq_abs] at h
+    have hCR0 : 0 ≤ CR := le_trans (abs_nonneg _) hCRs
+    have hsabs : |s| ≤ |c₁| + |b| + 1 := by
+      rw [abs_le]
+      constructor <;> linarith [neg_abs_le c₁, le_abs_self b, abs_nonneg c₁, abs_nonneg b, hs.1, hs.2]
+    have hs2 : s ^ 2 ≤ (|c₁| + |b| + 1) ^ 2 := by
+      have h0 : 0 ≤ |c₁| + |b| + 1 := by positivity
+      nlinarith [sq_abs s, sq_nonneg (|c₁| + |b| + 1), abs_nonneg s]
+    have h2s : |2 * s ^ 2 * S.scalar (T - s ^ 2) (γ s)| =
+        2 * s ^ 2 * |S.scalar (T - s ^ 2) (γ s)| := by
+      rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), abs_of_nonneg (sq_nonneg s)]
+    rw [h2s]
+    have hfac : 2 * s ^ 2 ≤ 2 * (|c₁| + |b| + 1) ^ 2 := by linarith
+    calc 2 * s ^ 2 * |S.scalar (T - s ^ 2) (γ s)|
+        ≤ 2 * (|c₁| + |b| + 1) ^ 2 * |S.scalar (T - s ^ 2) (γ s)| :=
+          mul_le_mul_of_nonneg_right hfac (abs_nonneg _)
+      _ ≤ 2 * (|c₁| + |b| + 1) ^ 2 * |CR| :=
+          mul_le_mul_of_nonneg_left (le_trans hCRs (le_abs_self CR)) (by positivity)
+  have hQ' : ∀ s ∈ Ioo a b,
+      ((fun s => S.base.metric (T - s ^ 2)) s).inner (γ s)
+        ((mfderiv% γ s) (1 : ℝ)) ((mfderiv% γ s) (1 : ℝ)) ≤ Q := hQ
+  obtain ⟨c, hc, hAC, C, hC⟩ :=
+    _root_.DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_absolutelyContinuousOnInterval_of_speedSq_le
+      (I := I) (g := fun s => S.base.metric (T - s ^ 2))
+      (V := fun s x => 2 * s ^ 2 * S.scalar (T - s ^ 2) x)
+      hab hγ hcont hQ' hlam hVb
+  exact ⟨c, hc, hAC, C, fun s hs => by
+    simpa only [lRegularizedLagrangian, lVelocity] using hC s hs⟩
 
 end DifferentialGeometry.RicciFlow.Perelman
 

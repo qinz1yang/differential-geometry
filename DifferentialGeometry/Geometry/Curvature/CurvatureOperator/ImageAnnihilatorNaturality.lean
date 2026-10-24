@@ -4,7 +4,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]

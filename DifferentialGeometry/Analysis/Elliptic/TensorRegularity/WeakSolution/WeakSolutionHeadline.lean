@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
+import DifferentialGeometry.Analysis.Calculus.Coordinates
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -194,28 +195,12 @@ lemma euclidPartial_contDiffOn_chartTarget
     (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
     ContDiffOn ℝ ∞ (euclidPartial (E := E) l u)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α
-  have hfderiv : ContDiffOn ℝ ∞ (fun z => fderiv ℝ u z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1) u
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
-    have hfw : ContDiffOn ℝ ∞ (fderivWithin ℝ u
-        (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
-    refine hfw.congr (fun z hz => ?_)
-    exact (fderivWithin_of_isOpen (f := u) (𝕜 := ℝ) hopen hz).symm
-  have hcomp : ContDiffOn ℝ ∞
-      ((fun L : EuclN →L[ℝ] ℝ => L (EuclideanSpace.single l 1)) ∘
-        (fun z => fderiv ℝ u z))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single l 1)).contDiff.comp_contDiffOn hfderiv
-  refine hcomp.congr (fun z _ => ?_)
+  have h := ContDiffOn.clm_fderiv (E := EuclN) hu
+    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α)
+    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single l 1))
+  convert h using 1
+  funext z
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
@@ -994,8 +979,8 @@ theorem tensorComponentWeakRHS_tsupport_subset
           rw [this]; simp only [mul_zero, zero_mul]
         · have := euclidPartial_eq_zero_of_notMem_tsupport (E := E) j hyφ
           rw [euclidPartial_def] at this
-          rw [this]; simp only [mul_zero, zero_mul]
-      rw [hprinc0]; simp only [zero_mul, mul_zero, add_zero]
+          rw [this]; simp only [mul_zero]
+      rw [hprinc0]; simp only [zero_mul, add_zero]
     have hint0 : ∫ y, tensorComponentWeakRHS (I := I) (M := M)
         g r s T F α P₀ y * φ y ∂(volume : Measure EuclN) = 0 := by
       rw [← hbilin, hbilin_zero]
@@ -1146,7 +1131,7 @@ theorem tensorComponent_isSmoothWeakSolution
         have := hu_partial_zero i y hyu
         rw [euclidPartial_def] at this
         rw [this]; simp only [mul_zero, zero_mul]
-    rw [hprinc]; simp only [zero_mul, mul_zero, add_zero]
+    rw [hprinc]; simp only [zero_mul, add_zero]
   have hRHS_eq :
       ∫ y, tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀ y
         * ψ y ∂(volume : Measure EuclN) =

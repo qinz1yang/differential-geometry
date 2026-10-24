@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.N
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponentsEIM
+import DifferentialGeometry.Topology.Connected.FiniteComponents
 
 set_option autoImplicit false
 
@@ -32,31 +33,10 @@ theorem actualComponent_eq_range {X : Type*} [TopologicalSpace X] [T2Space X] {B
   have hxU : x ∈ ⋃ i, range (g i) := hB ▸ hxB
   obtain ⟨i, hxi⟩ := mem_iUnion.1 hxU
   refine ⟨i, ?_⟩
-  rw [hC]
-  have hsubB : range (g i) ⊆ B := hB ▸ subset_iUnion (fun j => range (g j)) i
-  apply Subset.antisymm
-  · let R : Set X := ⋃ (j : ι) (_ : j ≠ i), range (g j)
-    have hAc : IsClosed (range (g i)) := (isCompact_range (hg i)).isClosed
-    have hRc : IsClosed R := isClosed_iUnion_of_finite fun j =>
-      isClosed_iUnion_of_finite fun _ => (isCompact_range (hg j)).isClosed
-    have hcover : connectedComponentIn B x ⊆ range (g i) ∪ R := by
-      intro y hy
-      have hyU : y ∈ ⋃ j, range (g j) := hB ▸ connectedComponentIn_subset B x hy
-      obtain ⟨j, hj⟩ := mem_iUnion.1 hyU
-      by_cases hji : j = i
-      · subst hji
-        exact Or.inl hj
-      · exact Or.inr (mem_iUnion₂.2 ⟨j, hji, hj⟩)
-    have hdAR : Disjoint (range (g i)) R :=
-      disjoint_iUnion_right.2 fun j => disjoint_iUnion_right.2 fun hji => hdisj (Ne.symm hji)
-    have hpre := isPreconnected_connectedComponentIn (F := B) (x := x)
-    rw [isPreconnected_iff_subset_of_disjoint_closed] at hpre
-    have hempty : connectedComponentIn B x ∩ (range (g i) ∩ R) = ∅ := by
-      rw [hdAR.inter_eq, inter_empty]
-    rcases hpre _ _ hAc hRc hcover hempty with h | h
-    · exact h
-    · exact (Set.disjoint_left.1 hdAR hxi (h (mem_connectedComponentIn hxB))).elim
-  · exact (isConnected_range (hg i)).isPreconnected.subset_connectedComponentIn hxi hsubB
+  rw [hC, ← hB]
+  exact DifferentialGeometry.Topology.connectedComponentIn_iUnion_of_isCompact_isPreconnected
+    (fun j => isCompact_range (hg j)) (fun j => (isConnected_range (hg j)).isPreconnected)
+    hdisj hxi
 
 theorem faces_of_family {X Y : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace Y]
     [T2Space Y] {B : Set X} {ι : Type*} [Finite ι] {S : Type*} [TopologicalSpace S]

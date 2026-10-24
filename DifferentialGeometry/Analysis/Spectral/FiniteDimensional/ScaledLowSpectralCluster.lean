@@ -21,9 +21,11 @@ theorem iInf_rayleigh_ge_scaled_relative_low_cluster
         α * (1 - 2 * ε) - η - (t - 1) * δ ≤
       (⨅ x : {x : E3 // x ≠ 0}, B.rayleighQuotient x) := by
   obtain ⟨_, _, _, hleastA, _, _⟩ :=
-    exists_unit_least_eigenvector_low_cluster A hA hv hcloseA
+    Spectral.FiniteDimensional.exists_unit_least_eigenvector_low_cluster
+      (by norm_num : 2 ≤ Module.finrank ℝ E3) A hA hv hcloseA
   have hscale := mul_le_mul_of_nonneg_left (abs_le.mp hleastA).1 (sub_nonneg.mpr ht)
-  have hgain := iInf_rayleigh_ge_relative_low_cluster A B hA hB hv hcloseB
+  have hgain := Spectral.FiniteDimensional.iInf_rayleigh_ge_relative_low_cluster
+    (by norm_num : 2 ≤ Module.finrank ℝ E3) A B hA hB hv hcloseB
     (le_trans zero_le_one ht) hα hincrement
   nlinarith
 

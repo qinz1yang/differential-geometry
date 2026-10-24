@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
 import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
 
 noncomputable section
 
@@ -16,6 +17,23 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private abbrev Op3 := EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)
+
+private abbrev Fib3 := EuclideanSpace ℝ (Fin 3)
+
+private def matrixToOp : Matrix (Fin 3) (Fin 3) ℝ →ₗ[ℝ] Op3 :=
+  LinearMap.toContinuousLinearMap.toLinearMap.comp Matrix.toEuclideanLin.toLinearMap
+
+private theorem continuous_matrixToOp : Continuous matrixToOp :=
+  matrixToOp.continuous_of_finiteDimensional
+
+private theorem iInf_rayleighQuotient_matrixToOp (N : Matrix (Fin 3) (Fin 3) ℝ) :
+    (⨅ v : {v : Fib3 // v ≠ 0}, (matrixToOp N).rayleighQuotient v) =
+      minimumRayleighQuotient3 N := by
+  rw [ContinuousLinearMap.iInf_rayleighQuotient_eq_sInf_inner_sphere]
+  unfold minimumRayleighQuotient3
+  congr 1
 
 private theorem tensor04_tendsto_apply {ι : Type*} {l : Filter ι} {x : M}
     {A : ι → Tensor04At (I := I) (M := M) x} {A₀ : Tensor04At (I := I) (M := M) x}
@@ -80,13 +98,21 @@ theorem leastCurvatureOperatorEigenvalueAt_tendsto_of_components
       · exact hB _
       · exact hB _
       · exact hB _)
-  have hmin := continuous_minimumRayleighQuotient3.continuousAt.tendsto.comp hmatrix
+  have hOp : Tendsto (fun k => matrixToOp (curvatureOperatorMatrixAt x (B (g k)) (A k))) l
+      (𝓝 (matrixToOp (curvatureOperatorMatrixAt x (B g₀) A₀))) :=
+    (continuous_matrixToOp.tendsto _).comp hmatrix
+  have hinf := (ContinuousLinearMap.continuous_iInf_rayleighQuotient (𝕜 := ℝ) (E := Fib3)).tendsto _ |>.comp hOp
   have heq (h : SmoothRiemannianMetric I M)
       (T : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-      minimumRayleighQuotient3 (curvatureOperatorMatrixAt x (B h) T) =
+      (⨅ v : {v : Fib3 // v ≠ 0},
+        (matrixToOp (curvatureOperatorMatrixAt x (B h) T)).rayleighQuotient v) =
         leastCurvatureOperatorEigenvalueAt h x T := by
-    rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin h x (B h) (horth h)]
+    rw [iInf_rayleighQuotient_matrixToOp,
+      leastCurvatureOperatorEigenvalueAt_eq_sectionalMin h x (B h) (horth h)]
     exact minimumRayleighQuotient3_eq_min_eigenvalue (curvatureOperatorMatrixAt_isHermitian x (B h) T)
-  simpa only [Function.comp_def, heq] using hmin
+  rw [show (⨅ v : {v : Fib3 // v ≠ 0},
+      (matrixToOp (curvatureOperatorMatrixAt x (B g₀) A₀)).rayleighQuotient v) =
+      leastCurvatureOperatorEigenvalueAt g₀ x A₀ from heq g₀ A₀] at hinf
+  exact hinf.congr (fun k => heq (g k) (A k))
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

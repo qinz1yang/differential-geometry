@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CapBirthP6J7
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.StepApproximation
 
 set_option autoImplicit false
 
@@ -91,24 +92,9 @@ theorem paramCompat_of_steps {p : CutoffParameters} {θ : ℝ} (hθ : 0 ≤ θ) 
     (hρ : ∀ j t, 0 ≤ t → t ≤ s j → (∀ i < j, s i < t) → p.neckRadius t = r j)
     (hr : Antitone r) (hsparse : ∀ j, θ * s j ≤ s (j + 1))
     (hstep : ∀ j x, 0 ≤ x → x ≤ s j → (∀ i < j, s i < x) → p.delta x * r j ≤ r (j + 1)) :
-    SurgeryParamCompat p θ := by
-  have hval : ∀ t, 0 ≤ t → p.neckRadius t = r (stepIndex s hunb t) := fun t ht =>
-    hρ _ t ht (stepIndex_spec s hunb t).1 (stepIndex_spec s hunb t).2
-  refine ⟨fun x hx y hy hxy => ?_, fun x y hx hxy hyθ => ?_⟩
-  · rw [hval x (mem_Ici.mp hx), hval y (mem_Ici.mp hy)]
-    exact hr (stepIndex_le s hunb (hxy.trans (stepIndex_spec s hunb y).1))
-  · have hy0 : 0 ≤ y := hx.trans hxy
-    obtain ⟨h1, h2⟩ := at_most_one_step_in_window s hunb hθ hsparse hxy hyθ
-    have hd := p.delta_lt_one x hx
-    have hρx := p.neckRadius_pos x hx
-    rw [hval y hy0]
-    rcases Nat.eq_or_lt_of_le h2 with h3 | h3
-    · rw [h3]
-      rw [hval x hx]
-      exact hstep _ x hx (stepIndex_spec s hunb x).1 (stepIndex_spec s hunb x).2
-    · have h4 : stepIndex s hunb y = stepIndex s hunb x := by omega
-      rw [h4, ← hval x hx]
-      nlinarith
+    SurgeryParamCompat p θ :=
+  DifferentialGeometry.antitoneOn_and_mul_le_of_sparse_steps p.neckRadius p.delta s r hθ hunb hρ hr
+    hsparse hstep (fun x hx => p.delta_lt_one x hx) (fun x hx => p.neckRadius_pos x hx)
 
 theorem window_le_two_mul {aSeed a Tn : ℝ} (hclock : aSeed = Tn - 1 ^ 2) (h1 : 1 ≤ aSeed)
     (has : aSeed ≤ a) : Tn ≤ 2 * a := by

@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
+import DifferentialGeometry.Analysis.Normed.Euclidean
 
 set_option autoImplicit false
 
@@ -202,12 +204,8 @@ theorem Gaf02Chain.edge_height
       exact lt_of_le_of_lt b4 (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj)
 
 theorem norm_le_abs_add_abs (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ≤ |v 0| + |v 1| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs,
-    sq_abs]
-  have h : (v 0) ^ 2 + (v 1) ^ 2 ≤ (|v 0| + |v 1|) ^ 2 := by
-    nlinarith [abs_nonneg (v 0), abs_nonneg (v 1), sq_abs (v 0), sq_abs (v 1)]
-  calc Real.sqrt ((v 0) ^ 2 + (v 1) ^ 2) ≤ Real.sqrt ((|v 0| + |v 1|) ^ 2) := Real.sqrt_le_sqrt h
-    _ = |v 0| + |v 1| := Real.sqrt_sq (by positivity)
+  simpa only [Fin.sum_univ_two] using
+    DifferentialGeometry.Analysis.EuclideanSpace.norm_le_sum_abs (n := 2) v
 
 section Pair
 
@@ -346,7 +344,8 @@ theorem Gaf02Chain.edge_homotopy_conorm
     fun ξ' hξ' => by
       obtain ⟨W, hW, -, h9⟩ := hco ξ' hξ'
       exact ⟨W, hW, h9⟩
-  obtain ⟨W, hW, hlt⟩ := conorm_homotopy _ _ _ ha hab hθ.1 hθ.2 ξ hξ
+  obtain ⟨W, hW, hlt⟩ :=
+    DifferentialGeometry.Analysis.conorm_homotopy _ _ _ ha hab hθ.1 hθ.2 ξ hξ
   exact ⟨W, hW, by rw [hpair W]; exact hlt⟩
 
 theorem Gaf02Chain.edge_trace

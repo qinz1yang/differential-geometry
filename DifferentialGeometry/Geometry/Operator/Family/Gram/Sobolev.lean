@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.AbsolutelyContinuous
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Curve
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.CoerciveEnergy
 
 noncomputable section
 
@@ -41,22 +42,18 @@ theorem MetricConnectionFamilyOn.exists_timeH1_extChartAt
   obtain ⟨c, hc, hcLower⟩ := chartGramOp_lower hG (mapsTo_iff_image_subset.mp hreg)
     (isCompact_Icc.image_of_continuousOn htau) p (mapsTo_iff_image_subset.mp hchart)
     (isCompact_Icc.image_of_continuousOn (hAC.continuousOn.mono Icc_subset_uIcc))
-  have hsqBound : ∀ᵐ r ∂timeMeasure L,
-      ‖deriv f r‖ ^ 2 ≤ |(G.metric (tau r)).inner (gamma r)
-        ((mfderiv 𝓘(ℝ, ℝ) I gamma r : ℝ →L[ℝ] _) (1 : ℝ))
-        ((mfderiv 𝓘(ℝ, ℝ) I gamma r : ℝ →L[ℝ] _) (1 : ℝ))| / c := by
+  have hcoer : ∀ᵐ r ∂timeMeasure L, ∀ v : E,
+      c * ‖v‖ ^ 2 ≤ inner ℝ (chartGramOp G p (tau r, f r) v) v := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
+    exact hcLower (tau r, f r) ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩
+  have hIntChart : Integrable (fun r ↦ inner ℝ
+      (chartGramOp G p (tau r, f r) (deriv f r)) (deriv f r))
+      (timeMeasure L) := by
+    refine hInt.congr ?_
     filter_upwards [hmdiff, ae_restrict_mem measurableSet_Icc] with r hmd hr
-    apply (le_div_iff₀' hc).2
-    have hgram := hcLower (tau r, f r) ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩ (deriv f r)
-    dsimp only [f, Function.comp_apply] at hgram
-    rw [chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))] at hgram
-    exact hgram.trans (le_abs_self _)
-  have hdmeas := aestronglyMeasurable_deriv f (timeMeasure L)
-  have hsqInt : Integrable (fun r ↦ ‖deriv f r‖ ^ 2) (timeMeasure L) :=
-    (hInt.abs.div_const c).mono_nonneg (hdmeas.norm.pow 2)
-      (Eventually.of_forall fun r ↦ sq_nonneg ‖deriv f r‖) hsqBound
-  exact timeH1.exists_of_absolutelyContinuousOnInterval f hAC
-    ((memLp_two_iff_integrable_sq_norm hdmeas).2 hsqInt)
+    exact (chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))).symm
+  exact timeH1.exists_of_absolutelyContinuousOnInterval_of_integrable_coercive_energy
+    (f := f) (A := fun r ↦ chartGramOp G p (tau r, f r)) hc hAC hcoer hIntChart
 
 end DifferentialGeometry.Geometry.Curvature
 
@@ -102,21 +99,17 @@ theorem MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier
   obtain ⟨c, hc, hcLower⟩ := chartGramOp_lower_of_carrier hG (mapsTo_iff_image_subset.mp hreg)
     (isCompact_Icc.image_of_continuousOn htau) p (mapsTo_iff_image_subset.mp hchart)
     (isCompact_Icc.image_of_continuousOn (hAC.continuousOn.mono Icc_subset_uIcc))
-  have hsqBound : ∀ᵐ r ∂timeMeasure L,
-      ‖deriv f r‖ ^ 2 ≤ |(G.metric (tau r)).inner (gamma r)
-        ((mfderiv 𝓘(ℝ, ℝ) I gamma r : ℝ →L[ℝ] _) (1 : ℝ))
-        ((mfderiv 𝓘(ℝ, ℝ) I gamma r : ℝ →L[ℝ] _) (1 : ℝ))| / c := by
+  have hcoer : ∀ᵐ r ∂timeMeasure L, ∀ v : E,
+      c * ‖v‖ ^ 2 ≤ inner ℝ (chartGramOp G p (tau r, f r) v) v := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
+    exact hcLower (tau r, f r) ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩
+  have hIntChart : Integrable (fun r ↦ inner ℝ
+      (chartGramOp G p (tau r, f r) (deriv f r)) (deriv f r))
+      (timeMeasure L) := by
+    refine hInt.congr ?_
     filter_upwards [hmdiff, ae_restrict_mem measurableSet_Icc] with r hmd hr
-    apply (le_div_iff₀' hc).2
-    have hgram := hcLower (tau r, f r) ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩ (deriv f r)
-    dsimp only [f, Function.comp_apply] at hgram
-    rw [chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))] at hgram
-    exact hgram.trans (le_abs_self _)
-  have hdmeas := aestronglyMeasurable_deriv f (timeMeasure L)
-  have hsqInt : Integrable (fun r ↦ ‖deriv f r‖ ^ 2) (timeMeasure L) :=
-    (hInt.abs.div_const c).mono_nonneg (hdmeas.norm.pow 2)
-      (Eventually.of_forall fun r ↦ sq_nonneg ‖deriv f r‖) hsqBound
-  exact timeH1.exists_of_absolutelyContinuousOnInterval f hAC
-    ((memLp_two_iff_integrable_sq_norm hdmeas).2 hsqInt)
+    exact (chartGramOp_inner_deriv G p (tau r) hmd (hsrc (Icc_subset_uIcc hr))).symm
+  exact timeH1.exists_of_absolutelyContinuousOnInterval_of_integrable_coercive_energy
+    (f := f) (A := fun r ↦ chartGramOp G p (tau r, f r)) hc hAC hcoer hIntChart
 
 end DifferentialGeometry.Geometry.Curvature

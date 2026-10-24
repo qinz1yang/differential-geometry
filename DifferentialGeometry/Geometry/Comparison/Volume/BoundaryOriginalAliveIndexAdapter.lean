@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Ind
 import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShiftedJacobiIndex
+import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
 
 set_option autoImplicit false
 
@@ -63,6 +64,57 @@ private theorem x124_adapter_affine_indexForm
         (a := s) (b := t)
         (fun q => DifferentialGeometry.Analysis.ODE.indexIntegrand R W V W V q) ℓ a
       simpa only [smul_eq_mul] using congrArg (fun x : ℝ => ℓ * x) hchange
+
+private theorem general_indexForm_nonneg_of_perpFrame_indexForm_nonneg
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {J : ModelWithCorners ℝ E E} [J.Boundaryless]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace E N]
+    [IsManifold J ∞ N] [T2Space N]
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (g : SmoothRiemannianMetric J N) (γ : ℝ → N)
+    (F : ι → ∀ t : ℝ, TangentSpace J (γ t))
+    (R : ℝ → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι)
+    (hFdiff : ∀ i t, 0 < t →
+      DifferentiableAt ℝ (chartRepAt (I := J) γ (F i) t) t)
+    (hFpar : ∀ i t, 0 < t →
+      covDerivAlong (I := J) g γ (F i) t = 0)
+    (hFON : ∀ t, 0 < t → ∀ i j,
+      g.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0)
+    (hRmatch : ∀ t, 0 < t →
+      R t = perpCurvOp (I := J) g γ F t)
+    (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
+    (Z : ℝ → EuclideanSpace ℝ ι) (hZ : ContDiff ℝ ∞ Z)
+    (hframe : 0 ≤ indexForm (I := J) g γ a 1
+      (perpFrameLift (I := J) F Z) (perpFrameLift (I := J) F Z)) :
+    0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
+      Z (deriv Z) Z (deriv Z) := by
+  have ha1 : a < 1 := ha.2
+  have hframeIndex := perpLift_indexForm (I := J) g γ F Z Z a 1
+    (fun t _ => (hZ.differentiable (by simp)).differentiableAt)
+    (fun t _ => (hZ.differentiable (by simp)).differentiableAt)
+    (fun i t ht => by
+      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
+      exact hFdiff i t (lt_of_lt_of_le ha.1 ht'.1))
+    (fun i t ht => by
+      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
+      exact hFpar i t (lt_of_lt_of_le ha.1 ht'.1))
+    (fun t ht i j => by
+      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
+      exact hFON t (lt_of_lt_of_le ha.1 ht'.1) i j)
+  have hrewrite :
+      DifferentialGeometry.Analysis.ODE.indexForm R a 1 Z (deriv Z) Z (deriv Z) =
+        DifferentialGeometry.Analysis.ODE.indexForm
+          (perpCurvOp (I := J) g γ F) a 1 Z (deriv Z) Z (deriv Z) := by
+    unfold DifferentialGeometry.Analysis.ODE.indexForm
+    apply intervalIntegral.integral_congr
+    intro s hs
+    have hs' : s ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at hs
+    unfold DifferentialGeometry.Analysis.ODE.indexIntegrand
+    rw [hRmatch s (lt_of_lt_of_le ha.1 hs'.1)]
+  rw [hrewrite]
+  rw [← hframeIndex]
+  exact hframe
 
 theorem boundaryOriginal_actualSegment_index_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -232,41 +284,16 @@ theorem boundaryOriginal_alive_noConj_of_index
         (perpFrameLift (I := J) F Z)
         (perpFrameLift (I := J) F Z)) : False := by
   have _hFperp := hFperp
-  obtain ⟨a, ha, ha2, Z, hZ, hZa, hZ1, hnegative⟩ :=
-    IsJacobiFieldOn.exists_contDiff_indexForm_neg_shifted
-      hsol hc hRcont hRsym hy hya hyc hne
-  have ha1 : a < 1 := by nlinarith
-  have hnonneg := hactualIndex a ⟨ha, ha1⟩ Z hZ hZa hZ1
-  have hframeIndex := perpLift_indexForm (I := J) g γ F Z Z a 1
-    (fun t ht => by
-      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
-      exact (hZ.differentiable (by simp)).differentiableAt)
-    (fun t ht => by
-      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
-      exact (hZ.differentiable (by simp)).differentiableAt)
-    (fun i t ht => by
-      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
-      exact hFdiff i t (lt_of_lt_of_le ha ht'.1))
-    (fun i t ht => by
-      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
-      exact hFpar i t (lt_of_lt_of_le ha ht'.1))
-    (fun t ht i j => by
-      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at ht
-      exact hFON t (lt_of_lt_of_le ha ht'.1) i j)
-  have hcurv : ∀ s ∈ Icc a 1, R s = perpCurvOp (I := J) g γ F s := by
-    intro s hs
-    exact hRmatch s (lt_of_lt_of_le ha hs.1)
-  have hrewrite : indexForm R a 1 Z (deriv Z) Z (deriv Z) =
-      indexForm (perpCurvOp (I := J) g γ F) a 1 Z (deriv Z) Z (deriv Z) := by
-    unfold DifferentialGeometry.Analysis.ODE.indexForm
-    apply intervalIntegral.integral_congr
-    intro s hs
-    have hs' : s ∈ Icc a 1 := by rwa [uIcc_of_le ha1.le] at hs
-    unfold DifferentialGeometry.Analysis.ODE.indexIntegrand
-    rw [hcurv s hs']
-  rw [hrewrite] at hnegative
-  rw [hframeIndex] at hnonneg
-  exact (not_lt_of_ge hnonneg) hnegative
+  have hnonneg : ∀ a ∈ Ioo (0 : ℝ) 1,
+      ∀ Z : ℝ → EuclideanSpace ℝ ι, ContDiff ℝ ∞ Z → Z a = 0 → Z 1 = 0 →
+        0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
+          Z (deriv Z) Z (deriv Z) := by
+    intro a ha Z hZ hZa hZ1
+    exact general_indexForm_nonneg_of_perpFrame_indexForm_nonneg
+      g γ F R hFdiff hFpar hFON hRmatch a ha Z hZ
+      (hactualIndex a ha Z hZ hZa hZ1)
+  exact DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.not_conjugate_of_indexForm_nonneg_shifted
+    hsol hRcont hRsym hy hya hne hnonneg c hc hyc
 
 theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -319,45 +346,23 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
             g.inner (Γ t) (F' i t) (mfderiv 𝓘(ℝ) J Γ t 1) = 0) ∧
           (∀ t, t ∈ Icc (0 : ℝ) (1 - a) →
             perpCurvOp (I := J) g Γ F' t = R (a + t))) : False := by
-  have hactualIndex : ∀ a : ℝ, a ∈ Ioo (0 : ℝ) 1 →
+  have _hFdiff := hFdiff
+  have _hFpar := hFpar
+  have _hFON := hFON
+  have _hFperp := hFperp
+  have _hRmatch := hRmatch
+  have hnonneg : ∀ a ∈ Ioo (0 : ℝ) 1,
       ∀ Z : ℝ → EuclideanSpace ℝ ι, ContDiff ℝ ∞ Z → Z a = 0 → Z 1 = 0 →
-      0 ≤ indexForm (I := J) g γ a 1
-        (perpFrameLift (I := J) F Z) (perpFrameLift (I := J) F Z) := by
+        0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
+          Z (deriv Z) Z (deriv Z) := by
     intro a ha Z hZ hZa hZ1
     obtain ⟨Γ, hΓ, _hΓeq, hgeo, hmin, hUnit, F', hFbundle', hFdiff', hFpar',
       hFON', hFperp', hRmatch'⟩ := hminSegments a ha
-    have hcoef := boundaryOriginal_shifted_index_nonneg
+    exact boundaryOriginal_shifted_index_nonneg
       g Γ R F' a ha hΓ hgeo hmin hUnit hFbundle' hFdiff' hFpar' hFON' hFperp'
       hRmatch' Z hZ hZa hZ1
-    have hindexEq : indexForm (I := J) g γ a 1
-        (perpFrameLift (I := J) F Z) (perpFrameLift (I := J) F Z) =
-      DifferentialGeometry.Analysis.ODE.indexForm
-        (perpCurvOp (I := J) g γ F) a 1 Z (deriv Z) Z (deriv Z) := by
-      exact perpLift_indexForm (I := J) g γ F Z Z a 1
-        (fun t _ => (hZ.differentiable (by simp)).differentiableAt)
-        (fun t _ => (hZ.differentiable (by simp)).differentiableAt)
-        (fun i t ht => by
-          have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha.2.le] at ht
-          exact hFdiff i t (lt_of_lt_of_le ha.1 ht'.1))
-        (fun i t ht => by
-          have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha.2.le] at ht
-          exact hFpar i t (lt_of_lt_of_le ha.1 ht'.1))
-        (fun t ht i j => by
-          have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha.2.le] at ht
-          exact hFON t (lt_of_lt_of_le ha.1 ht'.1) i j)
-    have hRtoActual : DifferentialGeometry.Analysis.ODE.indexForm
-        R a 1 Z (deriv Z) Z (deriv Z) =
-      DifferentialGeometry.Analysis.ODE.indexForm
-        (perpCurvOp (I := J) g γ F) a 1 Z (deriv Z) Z (deriv Z) := by
-      unfold DifferentialGeometry.Analysis.ODE.indexForm
-      refine intervalIntegral.integral_congr fun t ht => ?_
-      have ht' : t ∈ Icc a 1 := by rwa [uIcc_of_le ha.2.le] at ht
-      unfold DifferentialGeometry.Analysis.ODE.indexIntegrand
-      rw [hRmatch t (lt_of_lt_of_le ha.1 ht'.1)]
-    rw [hindexEq, ← hRtoActual]
-    exact hcoef
-  exact boundaryOriginal_alive_noConj_of_index g γ F R c hFdiff hFpar hFON
-    hFperp hRmatch hRcont hRsym hsol hc hy hya hyc hne hactualIndex
+  exact DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.not_conjugate_of_indexForm_nonneg_shifted
+    hsol hRcont hRsym hy hya hne hnonneg c hc hyc
 
 private theorem boundaryOriginalAdapter_infty_ne_zero :
     (∞ : WithTop ℕ∞) ≠ 0 := by simp
@@ -408,10 +413,16 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
   dsimp only
   intro hp γ F R y v c hPole hFdiff hFpar hFON hFperp hRmatch hRcont hRsym
     hsol hc hy hya hyc hne hactualIndex
-  have _hboundary := hp
-  have _hlimit := hPole
-  exact boundaryOriginal_alive_noConj_of_index k γ F R c
-    hFdiff hFpar hFON hFperp hRmatch hRcont hRsym hsol hc hy hya hyc hne hactualIndex
+  have hnonneg : ∀ a ∈ Ioo (0 : ℝ) 1,
+      ∀ Z : ℝ → EuclideanSpace ℝ (Fin 2), ContDiff ℝ ∞ Z → Z a = 0 → Z 1 = 0 →
+        0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
+          Z (deriv Z) Z (deriv Z) := by
+    intro a ha Z hZ hZa hZ1
+    exact general_indexForm_nonneg_of_perpFrame_indexForm_nonneg
+      k γ F R hFdiff hFpar hFON hRmatch a ha Z hZ
+      (hactualIndex a ha Z hZ hZa hZ1)
+  exact DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.not_conjugate_of_indexForm_nonneg_shifted
+    hsol hRcont hRsym hy hya hne hnonneg c hc hyc
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

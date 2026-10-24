@@ -1,6 +1,10 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.SlotSwapPairingCalculus
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.IteratedCovGradJetBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
+import DifferentialGeometry.Analysis.Estimates.WindowSums
+import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjoint
+import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -248,15 +252,37 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
       tensorL2Inner (I := I) (M := M) g 0 σ
         (oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X).toFun
         (oneMinusConnLapSmoothIter (I := I) g 0 σ r Y).toFun := by
-  have hsplit : oneMinusConnLapSmoothIter (I := I) g 0 σ a X =
-      oneMinusConnLapSmoothIter (I := I) g 0 σ r
-        (oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X) := by
-    rw [← oneMinusConnLapSmoothIter_add (I := I) (M := M) g 0 σ r (a - r) X]
-    congr 1
-    omega
-  rw [hsplit]
-  exact oneMinusConnLapSmoothIter_l2Inner_selfAdjoint (I := I) (M := M) g 0 σ r
-    (oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X) Y
+  let L : SmoothCcTensor g 0 σ →ₗ[ℝ] SmoothCcTensor g 0 σ :=
+    1 - rawConnLapLin (I := I) g 0 σ
+  have hL : ∀ T : SmoothCcTensor g 0 σ,
+      L T = oneMinusConnLapSmooth (I := I) g 0 σ T := by
+    intro T
+    change T - rawTensorConnLapSmooth (I := I) g 0 σ T =
+      T - rawTensorConnLapSmooth (I := I) g 0 σ T
+    rfl
+  have hiter : ∀ n (T : SmoothCcTensor g 0 σ),
+      (L ^ n) T = oneMinusConnLapSmoothIter (I := I) g 0 σ n T := by
+    intro n
+    induction n with
+    | zero =>
+        intro T
+        simp
+    | succ k ih =>
+        intro T
+        rw [pow_succ', Module.End.mul_apply, ih, hL, oneMinusConnLapSmoothIter_succ]
+  have hLsa : ∀ X Y : SmoothCcTensor g 0 σ, inner ℝ (L X) Y = inner ℝ X (L Y) := by
+    intro X Y
+    rw [hL X, hL Y]
+    change tensorL2Inner (I := I) (M := M) g 0 σ
+        (oneMinusConnLapSmooth (I := I) g 0 σ X).toFun Y.toFun =
+      tensorL2Inner (I := I) (M := M) g 0 σ X.toFun
+        (oneMinusConnLapSmooth (I := I) g 0 σ Y).toFun
+    exact oneMinusConnLapSmooth_l2Inner_selfAdjoint (I := I) (M := M) g 0 σ X Y
+  have h :=
+    DifferentialGeometry.Analysis.InnerProductSpace.inner_pow_eq_inner_pow_sub_mul_pow
+      L hLsa hr X Y
+  rw [hiter a X, hiter (a - r) X, hiter r Y] at h
+  simpa only [SmoothCcTensor.inner_def] using h
 
 omit [CompactSpace M] in
 theorem termLadder_pairing_abs_le_transport (g : SmoothRiemannianMetric I M)
@@ -330,16 +356,8 @@ theorem termAsm_sum_window_le (P w : ℕ) (φ A B : ℕ → ℝ)
     (h : ∀ c, c < P → A c ≤ φ c * ∑ e ∈ Finset.range (c + w + 1), B e) :
     ∑ c ∈ Finset.range P, A c ≤
       (∑ c ∈ Finset.range P, φ c) * ∑ e ∈ Finset.range (P + w), B e := by
-  have hterm : ∀ c ∈ Finset.range P,
-      A c ≤ φ c * ∑ e ∈ Finset.range (P + w), B e := by
-    intro c hc
-    rw [Finset.mem_range] at hc
-    refine le_trans (h c hc) ?_
-    refine mul_le_mul_of_nonneg_left ?_ (hφ_nn c)
-    refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun e _ _ => hB_nn e)
-    exact Finset.range_subset_range.mpr (by omega)
-  refine le_trans (Finset.sum_le_sum hterm) ?_
-  rw [← Finset.sum_mul]
+  exact DifferentialGeometry.Analysis.Estimates.sum_range_le_mul_sum_range_of_le_window
+    P w φ A B hφ_nn hB_nn h
 
 theorem termAsm_iterL_norm_le (g₀ : SmoothRiemannianMetric I M) (σ a : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ v : SmoothCcTensor g₀ 0 σ,

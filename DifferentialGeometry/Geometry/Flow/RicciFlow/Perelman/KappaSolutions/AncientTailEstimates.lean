@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Bundle Set MeasureTheory
+open _root_.Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
@@ -268,7 +268,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
-open Bundle Set MeasureTheory
+open _root_.Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature

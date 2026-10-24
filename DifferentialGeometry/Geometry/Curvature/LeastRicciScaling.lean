@@ -1,9 +1,10 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -24,48 +25,73 @@ theorem least_ricci_eigenpair_of_scaleMetric
     g.inner x u u = 1 ∧ ricciSharp g x u = (c * μ) • u ∧
       (∀ z, g.inner x z z = 1 → c * μ ≤ ricciTensor g x z z) ∧
       Module.End.eigenspace (ricciSharp g x).toLinearMap (c * μ) = Submodule.span ℝ {u} := by
-  have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  have hsq : Real.sqrt c * Real.sqrt c = c := Real.mul_self_sqrt hc.le
-  have hinv : c * ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹) = 1 := by
-    rw [← mul_inv, hsq, mul_inv_cancel₀ hc.ne']
-  have he (z : TangentSpace I x) :
-      ricciSharp (scaleMetric c hc g) x z = μ • z ↔ ricciSharp g x z = (c * μ) • z := by
+  let e0 : TangentSpace I x ≃ₗ[ℝ] TangentSpace I x :=
+    { toFun := fun v => (Real.sqrt c)⁻¹ • v
+      invFun := fun v => Real.sqrt c • v
+      left_inv := by
+        intro v
+        change Real.sqrt c • ((Real.sqrt c)⁻¹ • v) = v
+        rw [smul_smul]
+        rw [mul_inv_cancel₀ (ne_of_gt (Real.sqrt_pos.mpr hc)), one_smul]
+      right_inv := by
+        intro v
+        change (Real.sqrt c)⁻¹ • (Real.sqrt c • v) = v
+        rw [smul_smul]
+        rw [inv_mul_cancel₀ (ne_of_gt (Real.sqrt_pos.mpr hc)), one_smul]
+      map_add' := by
+        intro v w
+        rw [smul_add]
+      map_smul' := by
+        intro a v
+        rw [smul_comm (Real.sqrt c)⁻¹ a v]
+        rfl }
+  have he : ∀ v w : TangentSpace I x,
+      ((scaleMetric c hc g).inner x).toBilinForm (e0 v) (e0 w) =
+        (g.inner x).toBilinForm v w := by
+    intro v w
+    simpa [e0] using scaleMetric_inner_inv_sqrt_smul c hc g x v w
+  have hB : ∀ v : TangentSpace I x,
+      ((ricciSharp (scaleMetric c hc g) x).toLinearMap) (e0 v) =
+        e0 ((c⁻¹ : ℝ) • ((ricciSharp g x).toLinearMap) v) := by
+    intro v
+    change ricciSharp (scaleMetric c hc g) x ((Real.sqrt c)⁻¹ • v) =
+      (Real.sqrt c)⁻¹ • (c⁻¹ • ricciSharp g x v)
     rw [ricciSharp_scaleMetric]
-    constructor
-    · intro h
-      change c⁻¹ • ricciSharp g x z = μ • z at h
-      calc
-        ricciSharp g x z = c • (c⁻¹ • ricciSharp g x z) := by
-          rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul]
-        _ = c • (μ • z) := congrArg (fun v : TangentSpace I x ↦ c • v) h
-        _ = (c * μ) • z := by rw [smul_smul]
-    · intro h
-      change c⁻¹ • ricciSharp g x z = μ • z
-      rw [h, smul_smul, ← mul_assoc, inv_mul_cancel₀ hc.ne', one_mul]
-  have heu : ricciSharp g x (Real.sqrt c • w) = (c * μ) • (Real.sqrt c • w) := by
-    rw [map_smul, (he w).mp heigen, smul_comm]
-  refine ⟨?_, heu, ?_, ?_⟩
-  · rw [scaleMetric_inner] at hunit
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    rw [← mul_assoc, hsq]
-    exact hunit
+    change c⁻¹ • ricciSharp g x ((Real.sqrt c)⁻¹ • v) =
+      (Real.sqrt c)⁻¹ • (c⁻¹ • ricciSharp g x v)
+    rw [map_smul, smul_smul, smul_smul]
+    congr 1
+    rw [mul_comm]
+  have h := leastEigenpair_map_linearIsometry_smul
+    (V := TangentSpace I x) (W := TangentSpace I x)
+    (A := (ricciSharp g x).toLinearMap) (c := c⁻¹) (inv_pos.mpr hc)
+    e0 ((g.inner x).toBilinForm) ((scaleMetric c hc g).inner x).toBilinForm he
+    ((ricciSharp (scaleMetric c hc g) x).toLinearMap) hB μ w (by simpa using hunit)
+    heigen (by
+      intro z hz
+      change (scaleMetric c hc g).inner x z z = 1 at hz
+      change μ ≤ (scaleMetric c hc g).inner x
+        (ricciSharp (scaleMetric c hc g) x z) z
+      rw [inner_ricciSharp]
+      exact hmin z hz) hsimple
+  obtain ⟨hunit', heigen', hmin', hsimple'⟩ := h
+  dsimp only
+  have hw' : e0.symm w = Real.sqrt c • w := rfl
+  have hval : μ / c⁻¹ = c * μ := by
+    field_simp
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rwa [hw'] at hunit'
+  · rw [hw'] at heigen'
+    rw [hval] at heigen'
+    exact heigen'
   · intro z hz
-    have hn : (scaleMetric c hc g).inner x ((Real.sqrt c)⁻¹ • z) ((Real.sqrt c)⁻¹ • z) = 1 := by
-      rw [scaleMetric_inner]
-      simp only [map_smul, smul_apply, smul_eq_mul, hz, mul_one]
-      exact hinv
-    have hm := mul_le_mul_of_nonneg_left (hmin _ hn) hc.le
-    rw [ricciTensor_scaleMetric] at hm
-    simp only [map_smul, smul_apply, smul_eq_mul] at hm
-    have hcoeff : c * ((Real.sqrt c)⁻¹ * ((Real.sqrt c)⁻¹ * ricciTensor g x z z)) =
-        ricciTensor g x z z := by
-      calc
-        _ = (c * ((Real.sqrt c)⁻¹ * (Real.sqrt c)⁻¹)) * ricciTensor g x z z := by ring
-        _ = _ := by rw [hinv, one_mul]
-    exact hm.trans_eq hcoeff
-  · rw [Submodule.span_singleton_smul_eq hs.ne'.isUnit, ← hsimple]
-    ext z
-    rw [Module.End.mem_eigenspace_iff, Module.End.mem_eigenspace_iff]
-    exact (he z).symm
+    have hz' : ((g.inner x).toBilinForm) z z = 1 := by simpa using hz
+    have hz'' := hmin' z hz'
+    rw [hval] at hz''
+    change c * μ ≤ (g.inner x).toBilinForm ((ricciSharp g x).toLinearMap z) z at hz''
+    change c * μ ≤ g.inner x (ricciSharp g x z) z at hz''
+    rwa [inner_ricciSharp] at hz''
+  · rw [hval] at hsimple'
+    rwa [hw'] at hsimple'
 
 end DifferentialGeometry.Geometry.Curvature

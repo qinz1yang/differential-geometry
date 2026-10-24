@@ -10,6 +10,8 @@ import Mathlib.Data.Nat.Nth
 import Mathlib.Geometry.Euclidean.Inversion.Basic
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingPrecomp
+import DifferentialGeometry.Topology.DoublePointSet
+import DifferentialGeometry.Topology.Pasting
 
 open Set Topology
 
@@ -111,67 +113,46 @@ theorem locallyInjective_of_glue_boundary_arc {D D₁ D₂ : SingularTwoCell M}
     (hD₂disj : ∀ x ∈ D₂.domain, x ∉ B → ∀ z ∈ D₁.domain, D₂ x ≠ D₁ z) :
     ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, InjOn D U := by
   have hPclosed : IsClosed P := hPball.isPolyhedron.isCompact.isClosed
-  have hcross : ∀ a ∈ P, ∀ b ∈ Q, b ∉ P → D a ≠ D b := by
-    intro a haP b hbQ hbP hab
+  have hPloc : IsLocallyInjective (P.domRestrict D) := by
+    intro x
+    obtain ⟨V, hV, hVinj⟩ := hD₁loc (f₁ x) (hf₁.bijOn.mapsTo x.property)
+    have hpre : P ∩ f₁ ⁻¹' V ∈ 𝓝[P] (x : EuclideanSpace ℝ (Fin 2)) := by
+      have h := mem_nhdsWithin_inter_preimage hf₁ (hf₁.bijOn.mapsTo x.property) hV
+      rwa [hf₁.bijOn.invOn_invFunOn.1 x.property] at h
+    obtain ⟨W, hWopen, hxW, hWsub⟩ := mem_nhdsWithin.mp hpre
+    refine ⟨{z : P | (z : EuclideanSpace ℝ (Fin 2)) ∈ W}, hWopen.preimage continuous_subtype_val, hxW, ?_⟩
+    intro a ha b hb hab
+    have hfa : f₁ a ∈ V := (hWsub ⟨ha, a.property⟩).2
+    have hfb : f₁ b ∈ V := (hWsub ⟨hb, b.property⟩).2
+    have hval : D₁ (f₁ a) = D₁ (f₁ b) := ((hDP a.property).symm.trans hab).trans (hDP b.property)
+    exact Subtype.ext (hf₁.bijOn.injOn a.property b.property (hVinj hfa hfb hval))
+  have hQ : InjOn D Q := by
+    intro a ha b hb hab
+    have hfa : f₂ a ∈ D₂.domain := hf₂.bijOn.mapsTo ha
+    have hfb : f₂ b ∈ D₂.domain := hf₂.bijOn.mapsTo hb
+    have hval : D₂ (f₂ a) = D₂ (f₂ b) := (hDQ ha).symm.trans (hab.trans (hDQ hb))
+    exact hf₂.bijOn.injOn ha hb (hD₂inj hfa hfb hval)
+  have hdisj : Disjoint (D '' P) (D '' (Q \ P)) := by
+    rw [Set.disjoint_left]
+    rintro y hyP hyQ
+    rcases hyP with ⟨a, haP, hay⟩
+    rcases hyQ with ⟨b, hbQP, hby⟩
+    have hbQ : b ∈ Q := hbQP.1
+    have hbP : b ∉ P := hbQP.2
     have hbB : f₂ b ∉ B := fun hmem =>
       hbP (mem_seam_of_image_mem_of_injOn hf₂.bijOn.injOn inter_subset_right hB hbQ hmem).1
-    refine hD₂disj (f₂ b) (hf₂.bijOn.mapsTo hbQ) hbB (f₁ a) (hf₁.bijOn.mapsTo haP) ?_
-    exact ((hDQ hbQ).symm.trans hab.symm).trans (hDP haP)
+    exact hD₂disj (f₂ b) (hf₂.bijOn.mapsTo hbQ) hbB (f₁ a) (hf₁.bijOn.mapsTo haP)
+      ((hDQ hbQ).symm.trans (hby.trans (hay.symm.trans (hDP haP))))
+  have hloc : IsLocallyInjective (D.domain.domRestrict D) :=
+    isLocallyInjective_of_isClosed_union (R := D.domain) hPclosed hdom.symm hPloc hQ hdisj
   intro x hx
-  rw [hdom] at hx
-  rcases hx with hxP | hxQ
-  · obtain ⟨V, hV, hVinj⟩ := hD₁loc (f₁ x) (hf₁.bijOn.mapsTo hxP)
-    have hU₁ : P ∩ f₁ ⁻¹' V ∈ 𝓝[P] x := by
-      have h := mem_nhdsWithin_inter_preimage hf₁ (hf₁.bijOn.mapsTo hxP) hV
-      rwa [hf₁.bijOn.invOn_invFunOn.1 hxP] at h
-    obtain ⟨W, hWopen, hxW, hWsub⟩ := mem_nhdsWithin.mp hU₁
-    refine ⟨(P ∩ W) ∪ (Q \ P), ?_, ?_⟩
-    · rw [hdom]
-      refine mem_nhdsWithin.mpr ⟨W, hWopen, hxW, ?_⟩
-      rintro z ⟨hzW, hzP | hzQ⟩
-      · exact Or.inl ⟨hzP, hzW⟩
-      · by_cases hzP : z ∈ P
-        · exact Or.inl ⟨hzP, hzW⟩
-        · exact Or.inr ⟨hzQ, hzP⟩
-    · rintro a (⟨haP, haW⟩ | ⟨haQ, haP⟩) b (⟨hbP, hbW⟩ | ⟨hbQ, hbP⟩) hab
-      · have hfa : f₁ a ∈ V := (hWsub ⟨haW, haP⟩).2
-        have hfb : f₁ b ∈ V := (hWsub ⟨hbW, hbP⟩).2
-        refine hf₁.bijOn.injOn haP hbP (hVinj hfa hfb ?_)
-        exact ((hDP haP).symm.trans hab).trans (hDP hbP)
-      · exact absurd hab (hcross a haP b hbQ hbP)
-      · exact absurd hab.symm (hcross b hbP a haQ haP)
-      · exact injOn_of_subset_second_piece (U := Q \ P) hf₂ hDQ hD₂inj
-          (fun z hz => hz.1) ⟨haQ, haP⟩ ⟨hbQ, hbP⟩ hab
-  · by_cases hxP : x ∈ P
-    · obtain ⟨V, hV, hVinj⟩ := hD₁loc (f₁ x) (hf₁.bijOn.mapsTo hxP)
-      have hU₁ : P ∩ f₁ ⁻¹' V ∈ 𝓝[P] x := by
-        have h := mem_nhdsWithin_inter_preimage hf₁ (hf₁.bijOn.mapsTo hxP) hV
-        rwa [hf₁.bijOn.invOn_invFunOn.1 hxP] at h
-      obtain ⟨W, hWopen, hxW, hWsub⟩ := mem_nhdsWithin.mp hU₁
-      refine ⟨(P ∩ W) ∪ (Q \ P), ?_, ?_⟩
-      · rw [hdom]
-        refine mem_nhdsWithin.mpr ⟨W, hWopen, hxW, ?_⟩
-        rintro z ⟨hzW, hzP | hzQ⟩
-        · exact Or.inl ⟨hzP, hzW⟩
-        · by_cases hzP : z ∈ P
-          · exact Or.inl ⟨hzP, hzW⟩
-          · exact Or.inr ⟨hzQ, hzP⟩
-      · rintro a (⟨haP, haW⟩ | ⟨haQ, haP⟩) b (⟨hbP, hbW⟩ | ⟨hbQ, hbP⟩) hab
-        · have hfa : f₁ a ∈ V := (hWsub ⟨haW, haP⟩).2
-          have hfb : f₁ b ∈ V := (hWsub ⟨hbW, hbP⟩).2
-          refine hf₁.bijOn.injOn haP hbP (hVinj hfa hfb ?_)
-          exact ((hDP haP).symm.trans hab).trans (hDP hbP)
-        · exact absurd hab (hcross a haP b hbQ hbP)
-        · exact absurd hab.symm (hcross b hbP a haQ haP)
-        · exact injOn_of_subset_second_piece (U := Q \ P) hf₂ hDQ hD₂inj
-            (fun z hz => hz.1) ⟨haQ, haP⟩ ⟨hbQ, hbP⟩ hab
-    · refine ⟨Q \ P, ?_,
-        injOn_of_subset_second_piece (U := Q \ P) hf₂ hDQ hD₂inj (fun z hz => hz.1)⟩
-      rw [hdom]
-      refine mem_nhdsWithin.mpr ⟨Pᶜ, hPclosed.isOpen_compl, hxP, ?_⟩
-      rintro z ⟨hzP, hzPQ | hzQ⟩
-      · exact absurd hzPQ hzP
-      · exact ⟨hzQ, hzP⟩
+  obtain ⟨U, hUne, hUinj⟩ := (isLocallyInjective_iff_nhds.mp hloc) ⟨x, hx⟩
+  obtain ⟨u, hu, hsub⟩ := (mem_nhds_subtype D.domain ⟨x, hx⟩ U).mp hUne
+  refine ⟨u ∩ D.domain, Filter.inter_mem (mem_nhdsWithin_of_mem_nhds hu) self_mem_nhdsWithin, ?_⟩
+  intro a ha b hb hab
+  have haU : (⟨a, ha.2⟩ : D.domain) ∈ U := hsub ha.1
+  have hbU : (⟨b, hb.2⟩ : D.domain) ∈ U := hsub hb.1
+  exact congrArg (fun z : D.domain => (z : EuclideanSpace ℝ (Fin 2))) (hUinj haU hbU hab)
 
 theorem mem_first_piece_of_glue_boundary_arc {D D₁ D₂ : SingularTwoCell M}
     {P Q B : Set (EuclideanSpace ℝ (Fin 2))}
@@ -209,24 +190,36 @@ theorem doublePointSet_of_glue_boundary_arc {D D₁ D₂ : SingularTwoCell M}
     (hD₂inj : InjOn D₂ D₂.domain)
     (hD₂disj : ∀ x ∈ D₂.domain, x ∉ B → ∀ z ∈ D₁.domain, D₂ x ≠ D₁ z) :
     doublePointSet D D.domain = doublePointSet D₁ D₁.domain := by
-  apply Subset.antisymm
-  · rintro y ⟨a, ha, b, hb, hne, hay, hby⟩
-    rw [hdom] at ha hb
-    obtain ⟨haP, hbP⟩ := mem_first_piece_of_glue_boundary_arc hf₁ hf₂ hDP hDQ hB hD₂inj
-      hD₂disj ha hb (hay.trans hby.symm) hne
-    refine ⟨f₁ a, hf₁.bijOn.mapsTo haP, f₁ b, hf₁.bijOn.mapsTo hbP, ?_, ?_, ?_⟩
-    · exact fun h => hne (hf₁.bijOn.injOn haP hbP h)
-    · exact (hDP haP).symm.trans hay
-    · exact (hDP hbP).symm.trans hby
-  · rintro y ⟨w₁, hw₁, w₂, hw₂, hne, hw₁y, hw₂y⟩
-    obtain ⟨z₁, hz₁P, rfl⟩ := hf₁.bijOn.surjOn hw₁
-    obtain ⟨z₂, hz₂P, rfl⟩ := hf₁.bijOn.surjOn hw₂
-    refine ⟨z₁, ?_, z₂, ?_, ?_, ?_, ?_⟩
-    · rw [hdom]; exact Or.inl hz₁P
-    · rw [hdom]; exact Or.inl hz₂P
-    · exact fun h => hne (by rw [h])
-    · exact (hDP hz₁P).trans hw₁y
-    · exact (hDP hz₂P).trans hw₂y
+  have hQ : InjOn D Q := by
+    intro a ha b hb hab
+    have hfa : f₂ a ∈ D₂.domain := hf₂.bijOn.mapsTo ha
+    have hfb : f₂ b ∈ D₂.domain := hf₂.bijOn.mapsTo hb
+    have hval : D₂ (f₂ a) = D₂ (f₂ b) := (hDQ ha).symm.trans (hab.trans (hDQ hb))
+    exact hf₂.bijOn.injOn ha hb (hD₂inj hfa hfb hval)
+  have hdisj : Disjoint (D '' P) (D '' (Q \ P)) := by
+    rw [Set.disjoint_left]
+    rintro y hyP hyQ
+    rcases hyP with ⟨a, haP, hay⟩
+    rcases hyQ with ⟨b, hbQP, hby⟩
+    have hbQ : b ∈ Q := hbQP.1
+    have hbP : b ∉ P := hbQP.2
+    have hbB : f₂ b ∉ B := fun hmem =>
+      hbP (mem_seam_of_image_mem_of_injOn hf₂.bijOn.injOn inter_subset_right hB hbQ hmem).1
+    exact hD₂disj (f₂ b) (hf₂.bijOn.mapsTo hbQ) hbB (f₁ a) (hf₁.bijOn.mapsTo haP)
+      ((hDQ hbQ).symm.trans (hby.trans (hay.symm.trans (hDP haP))))
+  have hDunion : doublePointSet D D.domain = doublePointSet D P := by
+    simpa only [doublePointSet, DoublePointSet.doublePointSet] using
+      (doublePointSet_eq_of_union (P := P) (Q := Q) (R := D.domain) hdom.symm hQ hdisj)
+  have hEq : doublePointSet D P = doublePointSet (D₁ ∘ f₁) P := by
+    apply Set.Subset.antisymm
+    · rintro y ⟨a, ha, b, hb, hne, hay, hby⟩
+      exact ⟨a, ha, b, hb, hne, (hDP ha).symm.trans hay, (hDP hb).symm.trans hby⟩
+    · rintro y ⟨a, ha, b, hb, hne, hay, hby⟩
+      exact ⟨a, ha, b, hb, hne, (hDP ha).trans hay, (hDP hb).trans hby⟩
+  have hcomp : doublePointSet (D₁ ∘ f₁) P = doublePointSet D₁ D₁.domain := by
+    simpa only [doublePointSet, DoublePointSet.doublePointSet] using
+      (DoublePointSet.doublePointSet_comp_of_bijOn (f := f₁) (g := D₁) hf₁.bijOn)
+  rw [hDunion, hEq, hcomp]
 
 def normalSingularSetTriangulationCongr {D D' : SingularTwoCell M} {BdM : Set M}
     (T : NormalSingularSetTriangulation D' BdM)

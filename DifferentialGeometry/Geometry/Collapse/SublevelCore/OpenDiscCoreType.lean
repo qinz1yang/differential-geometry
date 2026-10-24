@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
 import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
+import DifferentialGeometry.Bundle.VectorBundle.DiscBundle
 
 set_option autoImplicit false
 
@@ -29,34 +30,9 @@ theorem continuous_fiberNorm : Continuous (fun z : TotalSpace F V => ‖z.2‖) 
 variable (IB) in
 include IB in
 theorem interior_closedDisc_eq_openDisc {T : ℝ} (hT : 0 < T) :
-    interior {z : TotalSpace F V | ‖z.2‖ ≤ T} = {z | ‖z.2‖ < T} := by
-  have hc := continuous_fiberNorm IB (F := F) (V := V)
-  apply Subset.antisymm
-  · intro z hz
-    have hzT' : z ∈ {z : TotalSpace F V | ‖z.2‖ ≤ T} := interior_subset hz
-    have hzT : ‖z.2‖ ≤ T := hzT'
-    rcases hzT.lt_or_eq with h | h
-    · exact h
-    exfalso
-    let γ : ℝ → TotalSpace F V := fun s => ⟨z.proj, (1 + s) • z.2⟩
-    have hγ : Continuous γ :=
-      ((contMDiff_totalSpace_smul (IB := IB) (F := F) (V := V)).comp
-        ((contMDiff_const.add contMDiff_id).prodMk (contMDiff_const (c := z)))).continuous
-    have hγ0 : γ 0 = z := by
-      change (⟨z.proj, (1 + 0 : ℝ) • z.2⟩ : TotalSpace F V) = z
-      rw [add_zero, one_smul]
-    have hev : ∀ᶠ s in 𝓝 (0 : ℝ), γ s ∈ interior {z : TotalSpace F V | ‖z.2‖ ≤ T} :=
-      hγ.continuousAt.preimage_mem_nhds (by rw [hγ0]; exact isOpen_interior.mem_nhds hz)
-    obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp hev
-    have hs : dist (δ / 2) 0 < δ := by
-      rw [Real.dist_eq, sub_zero, abs_of_pos (by positivity)]
-      linarith
-    have hmem' : γ (δ / 2) ∈ {z : TotalSpace F V | ‖z.2‖ ≤ T} := interior_subset (hball hs)
-    have hmem : ‖(1 + δ / 2) • z.2‖ ≤ T := hmem'
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), h] at hmem
-    nlinarith
-  · exact interior_maximal (fun z (hz : ‖z.2‖ < T) => show ‖z.2‖ ≤ T from le_of_lt hz)
-      (isOpen_lt hc continuous_const)
+    interior {z : TotalSpace F V | ‖z.2‖ ≤ T} = {z | ‖z.2‖ < T} :=
+  DifferentialGeometry.VectorBundle.interior_closedDisc_eq_openDisc
+    (continuous_fiberNorm IB (F := F) (V := V)) hT
 
 variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}

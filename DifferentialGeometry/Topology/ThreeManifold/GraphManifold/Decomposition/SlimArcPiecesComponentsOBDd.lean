@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Topology.Connected.FiniteComponents
 
 set_option autoImplicit false
 
@@ -18,28 +19,8 @@ theorem isClosed_otherPieces (hcpt : ∀ i, IsCompact (pc i)) (i : Fin N) :
 theorem connectedComponentIn_arcPiece (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hdisj : Pairwise fun i j => Disjoint (pc i) (pc j))
     {i : Fin N} {x : H} (hx : x ∈ pc i) : connectedComponentIn (⋃ j, pc j) x = pc i := by
-  have hsub : pc i ⊆ ⋃ j, pc j := subset_iUnion _ i
-  refine Subset.antisymm ?_ ((hpre i).subset_connectedComponentIn hx hsub)
-  have hcc := isPreconnected_connectedComponentIn (F := ⋃ j, pc j) (x := x)
-  have hccD : connectedComponentIn (⋃ j, pc j) x ⊆ ⋃ j, pc j := connectedComponentIn_subset _ _
-  have hcover : connectedComponentIn (⋃ j, pc j) x ⊆
-      pc i ∪ ⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j := by
-    intro z hz
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (hccD hz)
-    by_cases hji : j = i
-    · exact Or.inl (hji ▸ hj)
-    · exact Or.inr (mem_biUnion (show j ∈ ({i}ᶜ : Set _) from hji) hj)
-  have hx_cc : x ∈ connectedComponentIn (⋃ j, pc j) x :=
-    mem_connectedComponentIn (mem_iUnion.mpr ⟨i, hx⟩)
-  by_contra hns
-  obtain ⟨z, hz, hzn⟩ := not_subset.mp hns
-  have hzo : z ∈ ⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j := (hcover hz).resolve_left hzn
-  obtain ⟨w, hw⟩ := (isPreconnected_closed_iff.mp hcc) (pc i)
-    (⋃ j ∈ ({i}ᶜ : Set (Fin N)), pc j) (hcpt i).isClosed (isClosed_otherPieces hcpt i)
-    hcover ⟨x, hx_cc, hx⟩ ⟨z, hz, hzo⟩
-  obtain ⟨-, hwi, hwo⟩ := hw
-  obtain ⟨j, hmem, hw'⟩ := mem_iUnion₂.mp hwo
-  exact Set.disjoint_left.mp (hdisj (Ne.symm hmem)) hwi hw'
+  exact DifferentialGeometry.Topology.connectedComponentIn_iUnion_of_isCompact_isPreconnected
+    hcpt hpre hdisj hx
 
 def arcPieceComponentEquiv (hcpt : ∀ i, IsCompact (pc i))
     (hpre : ∀ i, IsPreconnected (pc i)) (hne : ∀ i, (pc i).Nonempty)

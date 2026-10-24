@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
+import DifferentialGeometry.Topology.ContinuousMap.CompactRange
 
 set_option autoImplicit false
 
@@ -25,26 +28,12 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] in
 private theorem rampDown_add {L : Real} (hL : 0 < L) (z w : E) :
     timeH1.rampDown L (z + w) =
-      timeH1.rampDown L z + timeH1.rampDown L w := by
-  apply timeH1.ext
-  · rw [← timeH1.toFun_zero (timeH1.rampDown L (z + w)),
-      timeH1.initial_add, ← timeH1.toFun_zero (timeH1.rampDown L z),
-      ← timeH1.toFun_zero (timeH1.rampDown L w),
-      timeH1.rampDown_zero hL, timeH1.rampDown_zero hL,
-      timeH1.rampDown_zero hL]
-  · rw [timeH1.deriv_add]
-    apply Lp.ext
-    filter_upwards [timeH1.rampDown_deriv hL (z + w),
-      timeH1.rampDown_deriv hL z, timeH1.rampDown_deriv hL w,
-      Lp.coeFn_add (timeH1.rampDown L z).deriv
-        (timeH1.rampDown L w).deriv] with s hzw hz hw hadd
-    rw [hzw, hadd, Pi.add_apply, hz, hw, smul_add]
+      timeH1.rampDown L z + timeH1.rampDown L w :=
+  timeH1.rampDown_add hL z w
 
 private def rampDownLM (L : Real) (hL : 0 < L) :
-    E →ₗ[Real] timeH1 E L where
-  toFun := timeH1.rampDown L
-  map_add' := rampDown_add hL
-  map_smul' := timeH1.rampDown_smul hL
+    E →ₗ[Real] timeH1 E L :=
+  timeH1.rampDownLM L hL
 
 omit [NeZero (Module.finrank Real E)] in
 omit [FiniteDimensional ℝ E] in
@@ -66,9 +55,8 @@ omit [NeZero (Module.finrank Real E)] in
 private theorem rampDown_tendsto {L : Real} (hL : 0 < L)
     {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
     Tendsto (fun n ↦ timeH1.rampDown L (z n)) atTop
-      (nhds (timeH1.rampDown L z₀)) := by
-  exact (LinearMap.continuous_of_finiteDimensional
-    (rampDownLM L hL)).continuousAt.tendsto.comp hz
+      (nhds (timeH1.rampDown L z₀)) :=
+  timeH1.rampDown_tendsto hL hz
 
 omit [NeZero (Module.finrank Real E)] in
 omit [FiniteDimensional ℝ E] in
@@ -77,35 +65,8 @@ private theorem h1_uniform
     (hv : Tendsto v atTop (nhds u)) :
     TendstoUniformly
       (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) := by
-    simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    change Tendsto (norm ∘ fun n ↦ u - v n) atTop (nhds 0)
-    simpa only [norm_zero] using
-      continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
-    _ = ε := by field_simp
+      (fun r ↦ u.toFun r.1) atTop :=
+  DifferentialGeometry.Analysis.timeH1_tendstoUniformly v u hv
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in

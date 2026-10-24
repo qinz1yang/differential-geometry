@@ -12,6 +12,50 @@ namespace Submodule
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
+theorem norm_starProjection_sub_le_two_mul {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (L R : Submodule ℝ H) [L.HasOrthogonalProjection]
+    [R.HasOrthogonalProjection] {a : ℝ} (ha : 0 ≤ a)
+    (hR : ∀ v ∈ R, ‖v - L.starProjection v‖ ≤ a * ‖v‖)
+    (hL : ∀ u ∈ L, ‖u - R.starProjection u‖ ≤ a * ‖u‖) :
+    ‖R.starProjection - L.starProjection‖ ≤ 2 * a := by
+  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun z => ?_
+  have hsplit : (R.starProjection - L.starProjection) z =
+      (R.starProjection z - L.starProjection (R.starProjection z)) -
+        L.starProjection (z - R.starProjection z) := by
+    rw [sub_apply, map_sub]
+    abel
+  have h1 : ‖R.starProjection z - L.starProjection (R.starProjection z)‖ ≤ a * ‖z‖ :=
+    (hR _ (R.starProjection_apply_mem z)).trans
+      (mul_le_mul_of_nonneg_left (R.norm_starProjection_apply_le z) ha)
+  have h2 : ‖L.starProjection (z - R.starProjection z)‖ ≤ a * ‖z‖ := by
+    set w := L.starProjection (z - R.starProjection z) with hwdef
+    have hw : w ∈ L := L.starProjection_apply_mem _
+    have hinner : ‖w‖ ^ 2 = ⟪w - R.starProjection w, z⟫_ℝ := by
+      rw [← real_inner_self_eq_norm_sq]
+      calc ⟪w, w⟫_ℝ = ⟪w, L.starProjection (z - R.starProjection z)⟫_ℝ := by rw [← hwdef]
+        _ = ⟪L.starProjection w, z - R.starProjection z⟫_ℝ :=
+          (L.inner_starProjection_left_eq_right w _).symm
+        _ = ⟪w, z⟫_ℝ - ⟪w, R.starProjection z⟫_ℝ := by
+          rw [L.starProjection_eq_self_iff.mpr hw, inner_sub_right]
+        _ = ⟪w, z⟫_ℝ - ⟪R.starProjection w, z⟫_ℝ := by
+          rw [R.inner_starProjection_left_eq_right w z]
+        _ = ⟪w - R.starProjection w, z⟫_ℝ := by rw [inner_sub_left]
+    have hle : ‖w‖ ^ 2 ≤ a * ‖w‖ * ‖z‖ := by
+      rw [hinner]
+      calc ⟪w - R.starProjection w, z⟫_ℝ ≤ ‖w - R.starProjection w‖ * ‖z‖ :=
+            real_inner_le_norm _ _
+        _ ≤ a * ‖w‖ * ‖z‖ := mul_le_mul_of_nonneg_right (hL w hw) (norm_nonneg z)
+    rcases (norm_nonneg w).eq_or_lt with h0 | hpos
+    · rw [← h0]
+      positivity
+    · have : ‖w‖ * ‖w‖ ≤ (a * ‖z‖) * ‖w‖ := by nlinarith
+      exact le_of_mul_le_mul_right this hpos
+  rw [hsplit]
+  calc _ ≤ ‖R.starProjection z - L.starProjection (R.starProjection z)‖ +
+        ‖L.starProjection (z - R.starProjection z)‖ := norm_sub_le _ _
+    _ ≤ a * ‖z‖ + a * ‖z‖ := add_le_add h1 h2
+    _ = 2 * a * ‖z‖ := by ring
+
 theorem norm_starProjection_sub_le_of_one_sided_bound
     (P Q : Submodule 𝕜 H) [FiniteDimensional 𝕜 P] [FiniteDimensional 𝕜 Q]
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 Q)

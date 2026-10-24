@@ -59,22 +59,42 @@ theorem LocalPacketsOnBFRZ.zero_face_standard_param
       range e = {x | (P.zero.zero c hc).radial x = a}) := by
   have hfr := P.frontier_zero_sublevel hc ha
   have hA := P.isClosed_zero_sublevel hc a
-  rcases P.zero_sublevel_types c hc a ha with h | h | h | h | h
-  · obtain ⟨-, hN, ⟨D⟩, -⟩ := h
-    refine Or.inl ⟨?_⟩
-    have h1 : IsCompact (range D.symm) := isCompact_range D.symm.continuous
-    have h2 : range D.symm = univ := D.symm.toEquiv.surjective.range_eq
-    rw [h2] at h1
-    exact h1
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
-    obtain ⟨he', hr'⟩ := closureSphere_param_of_sphere he
-    exact Or.inr (Or.inl ⟨_, he', (hr'.trans hr).trans hfr⟩)
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
-    exact Or.inr (Or.inr ⟨e, he, hr.trans hfr⟩)
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
-    obtain ⟨he', hr'⟩ := closureSphere_param_of_sphere he
-    exact Or.inr (Or.inl ⟨_, he', (hr'.trans hr).trans hfr⟩)
-  · obtain ⟨e, he, hr⟩ := h.frontier_standard_param hA
-    exact Or.inr (Or.inr ⟨e, he, hr.trans hfr⟩)
+  rcases zero_sublevel_frontier_standard_param (oM := oM) hA
+      (P.zero_sublevel_types c hc a ha) with ⟨-, hf⟩ | ⟨e, he, hr⟩ | ⟨e, he, hr⟩
+  · rcases P.zero_sublevel_types c hc a ha with h | h | h | h | h
+    · obtain ⟨-, hN, ⟨D⟩, -⟩ := h
+      refine Or.inl ⟨?_⟩
+      have h1 : IsCompact (range D.symm) := by
+        simpa only [Set.image_univ] using
+          hN.isCompact_univ.image D.symm.continuous
+      have h2 : range D.symm = univ := D.symm.toEquiv.surjective.range_eq
+      rw [h2] at h1
+      exact h1
+    · obtain ⟨e, -, hr⟩ := h.frontier_standard_param hA
+      have hne : (Metric.sphere (0 : E3) 1).Nonempty :=
+        NormedSpace.sphere_nonempty.mpr zero_le_one
+      let z : Metric.sphere (0 : E3) 1 := ⟨hne.choose, hne.choose_spec⟩
+      have hz : e z ∈ range e := ⟨z, rfl⟩
+      rw [hr, hf] at hz
+      exact hz.elim
+    · obtain ⟨e, -, hr⟩ := h.frontier_standard_param hA
+      let z : Topology.Torus := (1, 1)
+      have hz : e z ∈ range e := ⟨z, rfl⟩
+      rw [hr, hf] at hz
+      exact hz.elim
+    · obtain ⟨e, -, hr⟩ := h.frontier_standard_param hA
+      have hne : (Metric.sphere (0 : E3) 1).Nonempty :=
+        NormedSpace.sphere_nonempty.mpr zero_le_one
+      let z : Metric.sphere (0 : E3) 1 := ⟨hne.choose, hne.choose_spec⟩
+      have hz : e z ∈ range e := ⟨z, rfl⟩
+      rw [hr, hf] at hz
+      exact hz.elim
+    · obtain ⟨e, -, hr⟩ := h.frontier_standard_param hA
+      let z : Topology.Torus := (1, 1)
+      have hz : e z ∈ range e := ⟨z, rfl⟩
+      rw [hr, hf] at hz
+      exact hz.elim
+  · exact Or.inr (Or.inl ⟨e, he, hr.trans hfr⟩)
+  · exact Or.inr (Or.inr ⟨e, he, hr.trans hfr⟩)
 
 end DifferentialGeometry.Geometry.Collapse

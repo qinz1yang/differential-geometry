@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRowFacesEFE
+import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 
 set_option autoImplicit false
 
@@ -34,26 +35,9 @@ theorem exists_nonneg_gt_near {E H M : Type*} [NormedAddCommGroup E] [NormedSpac
     (hs : Surjective (fun v : TangentSpace I x =>
       (mfderiv I 𝓘(ℝ, ℝ) F x v, mfderiv I 𝓘(ℝ, ℝ) T x v)))
     (hF0 : 0 ≤ F x) {O : Set M} (hO : O ∈ 𝓝 x) : ∃ y ∈ O, 0 ≤ F y ∧ T x < T y := by
-  have hf : ContMDiffAt I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 1 (fun y => (F y, T y)) x := hF.prodMk hT
-  have hd : mfderiv I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (fun y => (F y, T y)) x =
-      (mfderiv I 𝓘(ℝ, ℝ) F x).prod (mfderiv I 𝓘(ℝ, ℝ) T x) :=
-    mfderiv_prodMk (hF.mdifferentiableAt one_ne_zero) (hT.mdifferentiableAt one_ne_zero)
-  have hsurj : Surjective (mfderiv I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (fun y => (F y, T y)) x) := by
-    rw [hd]
-    exact hs
-  have hmap := DifferentialGeometry.Topology.map_nhds_eq_of_mfderiv_surjective_at hf hsurj
-  have hS : (fun y => (F y, T y)) '' O ∈ 𝓝 (F x, T x) := by
-    rw [← hmap]
-    exact image_mem_map hO
-  have hc : Tendsto (fun t : ℝ => (F x + t, T x + t)) (𝓝 0) (𝓝 (F x, T x)) := by
-    have : Continuous (fun t : ℝ => (F x + t, T x + t)) := by fun_prop
-    simpa using this.tendsto 0
-  obtain ⟨t, ht, htp⟩ := (((hc.eventually hS).filter_mono nhdsWithin_le_nhds).and
-    (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
-  obtain ⟨y, hyO, hy⟩ := ht
-  have h1 : F y = F x + t := congrArg Prod.fst hy
-  have h2 : T y = T x + t := congrArg Prod.snd hy
-  exact ⟨y, hyO, by rw [h1]; linarith [htp], by rw [h2]; linarith [htp]⟩
+  obtain ⟨y, hyO, hyF, hyT⟩ :=
+    exists_ge_and_gt_of_surjective_mfderiv_prod (I := I) hF hT hs hO
+  exact ⟨y, hyO, hF0.trans hyF, hyT⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

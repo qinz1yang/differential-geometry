@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+import DifferentialGeometry.Topology.FiniteReverseChain
 
 noncomputable section
 
@@ -39,14 +40,14 @@ def finiteAncestorChain (H : ObservedHistory.{u})
 theorem exists_unique_finiteAncestorChain (H : ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     Nonempty (Unique (FiniteAncestorChain H terminal)) := by
-  let canonical := finiteAncestorChain H terminal
+  obtain ⟨c, hc, huniq⟩ := DifferentialGeometry.Topology.exists_unique_finite_reverse_chain
+    (X := fun j : Fin (H.eventCount + 1) => ConnectedComponents (H.stage j).Carrier)
+    (f := fun j : Fin H.eventCount => (H.event j).transition.childParent) terminal
+  let canonical : FiniteAncestorChain H terminal := ⟨c, hc.1, hc.2⟩
   refine ⟨{ default := canonical, uniq := ?_ }⟩
   intro chain
-  have hcomponent : chain.component = canonical.component := by
-    funext j
-    induction j using Fin.reverseInduction with
-    | last => exact chain.terminal_eq.trans canonical.terminal_eq.symm
-    | cast j ih => rw [chain.parent_eq, canonical.parent_eq, ih]
-  exact FiniteAncestorChain.ext chain canonical hcomponent
+  have hchain : chain.component = c :=
+    huniq chain.component ⟨chain.terminal_eq, chain.parent_eq⟩
+  exact FiniteAncestorChain.ext chain canonical (by simpa [canonical] using hchain)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

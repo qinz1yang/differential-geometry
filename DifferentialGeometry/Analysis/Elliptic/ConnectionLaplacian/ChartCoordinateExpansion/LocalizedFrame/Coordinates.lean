@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
+import DifferentialGeometry.Analysis.LinearAlgebra.Gram
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -177,32 +178,6 @@ private lemma orthonormal_matrix_form_at
   intro l _
   exact (mul_assoc _ _ _).symm.trans (mul_right_comm _ _ _)
 
-omit [I.Boundaryless] in
-private lemma orthonormal_matrix_inverse_at
-    (hb_pou : b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x))
-    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
-    (coordMatrix (I := I) (M := M) g α (b := b)).transpose *
-        coordMatrix (I := I) (M := M) g α (b := b) =
-      chartInvGramMatrix (I := I) g α b := by
-  classical
-  have hAGA := orthonormal_matrix_form_at (I := I) (M := M) g α
-      (b := b) hb_pou hb
-  set A : Matrix (Fin (Module.finrank ℝ E))
-      (Fin (Module.finrank ℝ E)) ℝ :=
-    coordMatrix (I := I) (M := M) g α (b := b)
-  set G : Matrix (Fin (Module.finrank ℝ E))
-      (Fin (Module.finrank ℝ E)) ℝ := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b
-  have hAGA_right : A * (G * A.transpose) = 1 := by
-    rw [← Matrix.mul_assoc]; exact hAGA
-  have hA_left_inv : (G * A.transpose) * A = 1 :=
-    mul_eq_one_comm.mp hAGA_right
-  rw [Matrix.mul_assoc] at hA_left_inv
-  have hAt_eq_Ginv : A.transpose * A = G⁻¹ :=
-    (Matrix.inv_eq_right_inv hA_left_inv).symm
-  unfold chartInvGramMatrix
-  exact hAt_eq_Ginv
-
 end LinearAlgebra
 
 omit [I.Boundaryless] in
@@ -217,9 +192,9 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_orthonormality
         chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b *
           chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b) =
       chartInvGramMatrix (I := I) g α b k l := by
-  classical
   exact congrArg (fun A => A k l)
-    (orthonormal_matrix_inverse_at (I := I) (M := M) g α (b := b) hb_pou hb)
+    (Matrix.transpose_mul_self_eq_inv_of_mul_transpose_mul_eq_one
+      (orthonormal_matrix_form_at (I := I) (M := M) g α (b := b) hb_pou hb))
 
 end Connection
 end Geometry

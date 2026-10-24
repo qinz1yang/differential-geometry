@@ -1,12 +1,13 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.Topology.Semicontinuity.Basic
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Filter MeasureTheory Set
-open scoped Topology
+open scoped Topology ENNReal
 
 namespace MeasureTheory
 
@@ -78,6 +79,84 @@ theorem tendsto_integral_le_integral_of_eventually_le
       fun x hx ↦ sub_nonpos.mpr hx) hlimsub hintsub
   simp only [Pi.sub_apply] at hbound
   rw [integral_sub hf hB] at hbound
+  linarith
+
+theorem lowerSemicontinuousAt_integral_of_continuousAt_of_integrable_le
+    {X : Type*} [TopologicalSpace X] [FirstCountableTopology X] {x₀ : X} {μ : Measure ℝ} {s : Set ℝ}
+    (_hs : MeasurableSet s) (_hμ : μ s ≠ ∞) {f : X → ℝ → ℝ} {g : ℝ → ℝ}
+    (hg : Integrable g (μ.restrict s))
+    (hgf : ∀ x, ∀ᵐ r ∂(μ.restrict s), g r ≤ f x r)
+    (hf : ∀ x, Integrable (f x) (μ.restrict s))
+    (hcont : ∀ᵐ r ∂(μ.restrict s), ContinuousAt (fun x => f x r) x₀) :
+    LowerSemicontinuousAt (fun x => ∫ r in s, f x r ∂μ) x₀ := by
+  let F : X → ℝ → ℝ := fun x r => f x r - g r
+  let J : X → ℝ := fun x => ∫ r in s, F x r ∂μ
+  let c : ℝ := ∫ r in s, g r ∂μ
+  have hFint : ∀ x, Integrable (F x) (μ.restrict s) := fun x => (hf x).sub hg
+  have hF_nonneg : ∀ x, 0 ≤ᵐ[μ.restrict s] F x := fun x =>
+    (hgf x).mono fun r hr => sub_nonneg.mpr hr
+  have hJ_nonneg : ∀ x, 0 ≤ J x := fun x =>
+    integral_nonneg_of_ae (hF_nonneg x)
+  have hcontF : ∀ᵐ r ∂(μ.restrict s),
+      ContinuousAt (fun x => ENNReal.ofReal (F x r)) x₀ := by
+    filter_upwards [hcont] with r hr
+    exact ENNReal.continuous_ofReal.continuousAt.comp (hr.sub continuousAt_const)
+  have hlim : ∀ᵐ r ∂(μ.restrict s),
+      liminf (fun x => ENNReal.ofReal (F x r)) (𝓝 x₀) = ENNReal.ofReal (F x₀ r) := by
+    filter_upwards [hcontF] with r hr
+    exact hr.tendsto.liminf_eq
+  have hlintegral : ∀ x,
+      ∫⁻ r in s, ENNReal.ofReal (F x r) ∂μ = ENNReal.ofReal (J x) := by
+    intro x
+    exact (ofReal_integral_eq_lintegral_ofReal (μ := μ.restrict s)
+      (hFint x) (hF_nonneg x)).symm
+  have hleft : ∫⁻ r in s, ENNReal.ofReal (F x₀ r) ∂μ =
+      ∫⁻ r in s, liminf (fun x => ENNReal.ofReal (F x r)) (𝓝 x₀) ∂μ := by
+    refine lintegral_congr_ae ?_
+    filter_upwards [hlim] with r hr
+    exact hr.symm
+  have hfatou : ∫⁻ r in s, liminf (fun x => ENNReal.ofReal (F x r)) (𝓝 x₀) ∂μ ≤
+      liminf (fun x => ∫⁻ r in s, ENNReal.ofReal (F x r) ∂μ) (𝓝 x₀) :=
+    lintegral_liminf_le' (μ := μ.restrict s) (u := 𝓝 x₀)
+      (f := fun x r => ENNReal.ofReal (F x r))
+      (fun x => (hFint x).aemeasurable.ennreal_ofReal)
+  have hbase : ENNReal.ofReal (J x₀) ≤
+      liminf (fun x => ENNReal.ofReal (J x)) (𝓝 x₀) := by
+    calc
+      ENNReal.ofReal (J x₀) = ∫⁻ r in s, ENNReal.ofReal (F x₀ r) ∂μ :=
+        (hlintegral x₀).symm
+      _ = ∫⁻ r in s, liminf (fun x => ENNReal.ofReal (F x r)) (𝓝 x₀) ∂μ := hleft
+      _ ≤ liminf (fun x => ∫⁻ r in s, ENNReal.ofReal (F x r) ∂μ) (𝓝 x₀) := hfatou
+      _ = liminf (fun x => ENNReal.ofReal (J x)) (𝓝 x₀) := by
+        congr 1
+        funext x
+        exact hlintegral x
+  have hJ_lsc : LowerSemicontinuousAt J x₀ := by
+    intro a ha
+    by_cases hpos : 0 < J x₀
+    · have haJ : ENNReal.ofReal a < ENNReal.ofReal (J x₀) :=
+        (ENNReal.ofReal_lt_ofReal_iff hpos).mpr ha
+      have hev := eventually_lt_of_lt_liminf (lt_of_lt_of_le haJ hbase)
+      filter_upwards [hev] with x hx
+      exact (ENNReal.ofReal_lt_ofReal_iff'.1 hx).1
+    · have hzero : J x₀ = 0 := le_antisymm (not_lt.mp hpos) (hJ_nonneg x₀)
+      have ha0 : a < 0 := by linarith
+      filter_upwards [univ_mem] with x _
+      linarith [hJ_nonneg x]
+  have hIeq : ∀ x, ∫ r in s, f x r ∂μ = J x + c := by
+    intro x
+    have hsub : J x = ∫ r in s, f x r ∂μ - c := by
+      change (∫ r in s, (f x r - g r) ∂μ) = ∫ r in s, f x r ∂μ - c
+      rw [integral_sub (hf x) hg]
+    linarith
+  intro a ha
+  change a < ∫ r in s, f x₀ r ∂μ at ha
+  have haJ : a - c < J x₀ := by
+    rw [hIeq x₀] at ha
+    linarith
+  have hev := hJ_lsc (a - c) haJ
+  filter_upwards [hev] with x hx
+  rw [hIeq x]
   linarith
 
 end MeasureTheory

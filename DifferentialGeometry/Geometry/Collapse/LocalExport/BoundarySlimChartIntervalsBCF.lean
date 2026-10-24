@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFron
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEqualityApplicationsBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSlabsCompactBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
+import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
 
 set_option autoImplicit false
 
@@ -36,20 +37,7 @@ theorem image_subset_closure_relInterior {X H : Type*} [TopologicalSpace X] [Top
     (hopen : ∀ V ⊆ U, IsOpen V → ∃ O : Set H, IsOpen O ∧ O ∩ Bs = f '' V) {M : Set X}
     (hM : M ⊆ closure (interior M)) :
     f '' (M ∩ U) ⊆ closure (relInterior Bs (f '' (M ∩ U))) := by
-  rintro _ ⟨p, ⟨hpM, hpU⟩, rfl⟩
-  rw [_root_.mem_closure_iff]
-  intro O' hO' hyO'
-  have hV : IsOpen (U ∩ f ⁻¹' O') := hcont.isOpen_inter_preimage hU hO'
-  obtain ⟨q, hqV, hqM⟩ := _root_.mem_closure_iff.mp (hM hpM) _ hV ⟨hpU, hyO'⟩
-  have hW : IsOpen (U ∩ f ⁻¹' O' ∩ interior M) := hV.inter isOpen_interior
-  obtain ⟨O'', hO'', hOW⟩ := hopen _ (fun x hx => hx.1.1) hW
-  have hqW : q ∈ U ∩ f ⁻¹' O' ∩ interior M := ⟨hqV, hqM⟩
-  have hfq : f q ∈ O'' ∩ Bs := hOW ▸ mem_image_of_mem f hqW
-  refine ⟨f q, hqV.2, ?_⟩
-  refine mem_relInterior_iff.mpr ⟨hfq.2, O'', hO'', hfq.1, ?_⟩
-  rw [hOW]
-  rintro _ ⟨x, hx, rfl⟩
-  exact ⟨x, ⟨interior_subset hx.2, hx.1.1⟩, rfl⟩
+  simpa [relInterior] using _root_.DifferentialGeometry.Topology.image_subset_closure_relInterior hU hcont hopen hM
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 

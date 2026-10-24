@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
+import DifferentialGeometry.Analysis.Calculus.GrowthBounds
 
 noncomputable section
 
@@ -98,17 +99,6 @@ theorem curveShorteningRegularityLambda_zero_field_bound (c : ProductCurve M)
   rw [hz]
   exact le_of_lt (mul_pos hA (zpow_pos (by linarith only [ht] : (0 : ℝ) < t - tstar) _))
 
-theorem curveShorteningRegularityLambda_zpow_neg_anti {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y)
-    (n : ℕ) : y ^ (-(n : ℤ)) ≤ x ^ (-(n : ℤ)) := by
-  rw [zpow_neg, zpow_neg]
-  exact (inv_le_inv₀ (pow_pos (lt_of_lt_of_le hx hxy) n) (pow_pos hx n)).2
-    (pow_le_pow_left₀ hx.le hxy n)
-
-theorem curveShorteningRegularityLambda_zpow_neg_add_one_anti {x y : ℝ} (hx : 0 < x)
-    (hxy : x ≤ y) (m : ℕ) : y ^ (-((m : ℤ) + 1)) ≤ x ^ (-((m : ℤ) + 1)) := by
-  simpa only [Nat.cast_add, Nat.cast_one] using
-    curveShorteningRegularityLambda_zpow_neg_anti hx hxy (m + 1)
-
 theorem curveShorteningRegularityLambda_boundOn_window {tstar d : ℝ} (hd : 0 < d) {P : ℝ → Prop}
     (h : ∀ t, tstar < t → t ≤ tstar + d → P t) :
     ∀ t ∈ Icc (tstar + d / 2) (tstar + d), P t := by
@@ -126,18 +116,7 @@ theorem curveShorteningRegularityLambda_zpow_bound_of_window_of_mono {f : ℝ �
       f t ≤ A * (t - tstar) ^ (-((m : ℤ) + 1)))
     (hmono : ∀ s t, tstar < s → s ≤ t → t ≤ tstar + d → f s ≤ f t) :
     ∀ t, tstar < t → t ≤ tstar + d → f t ≤ A * (t - tstar) ^ (-((m : ℤ) + 1)) := by
-  intro t ht₁ ht₂
-  rcases le_or_gt (tstar + d / 2) t with hhalf | hhalf
-  · exact hwin t ⟨hhalf, ht₂⟩
-  · have hmid2 : tstar + d / 2 ≤ tstar + d := by linarith only [hd]
-    have hlow : t - tstar ≤ d / 2 := by linarith only [hhalf]
-    have hpos : 0 < t - tstar := by linarith only [ht₁]
-    have hmid : f t ≤ f (tstar + d / 2) := hmono t (tstar + d / 2) ht₁ hhalf.le hmid2
-    have hmid' : f (tstar + d / 2) ≤ A * (d / 2) ^ (-((m : ℤ) + 1)) := by
-      simpa only [add_sub_cancel_left] using hwin (tstar + d / 2) ⟨le_rfl, hmid2⟩
-    have hcmp : (d / 2) ^ (-((m : ℤ) + 1)) ≤ (t - tstar) ^ (-((m : ℤ) + 1)) :=
-      curveShorteningRegularityLambda_zpow_neg_add_one_anti hpos hlow m
-    exact hmid.trans (hmid'.trans (mul_le_mul_of_nonneg_left hcmp hA))
+  exact DifferentialGeometry.Analysis.le_mul_zpow_of_le_on_right_half_Icc_of_mono hA hd hwin hmono
 
 theorem curveShorteningRegularityLambda_coefficient_mono {f : ℝ → ℝ} {A A' : ℕ → ℝ} {m : ℕ}
     {tstar : ℝ} (hA : A m ≤ A' m)

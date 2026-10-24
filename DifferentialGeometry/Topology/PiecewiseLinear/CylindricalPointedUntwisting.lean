@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalManifold
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPointedPseudoIsotopy
+import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
 open Set
 

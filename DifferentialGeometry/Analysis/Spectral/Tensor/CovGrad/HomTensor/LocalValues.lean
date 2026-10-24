@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+import DifferentialGeometry.Geometry.Bundle.Hom.LocalValues
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
@@ -38,135 +39,86 @@ private theorem homTensorRSSpaceT2 {r t : ℕ} {x : M} :
   unfold TensorRSSpace
   exact ContinuousLinearMap.instT2Space
 
-private noncomputable def chooseSmoothCcTensorAt
-    (g : SmoothRiemannianMetric I M) (r a : ℕ) (x : M) (v : TensorRSSpace r a I x) :
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private noncomputable def toSmoothCcTensor
+    (g : SmoothRiemannianMetric I M) (r a : ℕ)
+    (s : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x)) :
     SmoothCcTensor g r a where
-  toSection :=
-    letI : NormedAddCommGroup (TensorRSModel r a ℝ E) :=
-      Tensor0SBundle.tensorRSModelNormedAddCommGroup r a
-    letI : NormedSpace ℝ (TensorRSModel r a ℝ E) := Tensor0SBundle.tensorRSModelNormedSpace r a
-    Classical.choose (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
-      (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x v)
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
+  toSection := s.1
+  hasCompactSupport := by
+    have hs : IsCompact (closure {x : M | s.1 x ≠ 0}) := by
+      simpa only [ContMDiffSection.mem_compactlySupportedSections] using s.2
+    have hsupp : {x : M | s.1 x ≠ 0} =
+        {x : M | TensorRSSpace.toModel (s.1 x) ≠ 0} := by
+      ext x
+      constructor
+      · intro hx h0
+        exact hx (TensorRSSpace.toModel_injective h0)
+      · intro hx h0
+        exact hx (by rw [h0, TensorRSSpace.toModel_zero])
+    have hm : IsCompact (closure {x : M | TensorRSSpace.toModel (s.1 x) ≠ 0}) := by
+      simpa only [hsupp] using hs
+    simpa only [HasCompactSupport, Function.support, tsupport] using hm
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma chooseSmoothCcTensorAt_eq
-    (g : SmoothRiemannianMetric I M) (r a : ℕ) (x : M) (v : TensorRSSpace r a I x) :
-    (chooseSmoothCcTensorAt (I := I) (M := M) g r a x v).toSection x = v := by
-  let : NormedAddCommGroup (TensorRSModel r a ℝ E) :=
-    Tensor0SBundle.tensorRSModelNormedAddCommGroup r a
-  let : NormedSpace ℝ (TensorRSModel r a ℝ E) := Tensor0SBundle.tensorRSModelNormedSpace r a
-  change (Classical.choose (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
-    (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x v)) x = v
-  exact Classical.choose_spec (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
-    (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x v)
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem mem_compactlySupportedSections_of_smoothCcTensor
+    (g : SmoothRiemannianMetric I M) (r a : ℕ) (W : SmoothCcTensor g r a) :
+    W.toSection ∈ ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x) := by
+  rw [ContMDiffSection.mem_compactlySupportedSections]
+  have hsupp : {x : M | W.toSection x ≠ 0} =
+      {x : M | TensorRSSpace.toModel (W.toSection x) ≠ 0} := by
+    ext x
+    constructor
+    · intro hx h0
+      exact hx (TensorRSSpace.toModel_injective h0)
+    · intro hx h0
+      exact hx (by rw [h0, TensorRSSpace.toModel_zero])
+  have hm : IsCompact (closure {x : M | TensorRSSpace.toModel (W.toSection x) ≠ 0}) := by
+    simpa only [HasCompactSupport, Function.support, tsupport] using W.hasCompactSupport
+  simpa only [hsupp] using hm
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-private noncomputable def valueLocalLinearHomFib
-    (g : SmoothRiemannianMetric I M) (r a c : ℕ)
-    (F : SmoothCcTensor g r a → SmoothCcTensor g r c)
-    (hadd : ∀ (W₁ W₂ : SmoothCcTensor g r a) (x : M),
-      (F (W₁ + W₂)).toSection x = (F W₁).toSection x + (F W₂).toSection x)
-    (hsmul : ∀ (k : ℝ) (W : SmoothCcTensor g r a) (x : M),
-      (F (k • W)).toSection x = k • (F W).toSection x)
-    (hloc : ∀ (W₁ W₂ : SmoothCcTensor g r a) (x : M),
-      W₁.toSection x = W₂.toSection x → (F W₁).toSection x = (F W₂).toSection x)
-    (x : M) : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x :=
-  letI : (b : M) → NormedAddCommGroup (TensorRSSpace r a I b) := fun b =>
-    Tensor0SBundle.tensorRSSpaceNormedAddCommGroup r a b
-  letI : (b : M) → NormedSpace ℝ (TensorRSSpace r a I b) := fun b =>
-    Tensor0SBundle.tensorRSSpaceNormedSpace r a b
-  letI : NormedAddCommGroup (TensorRSSpace r c I x) :=
-    Tensor0SBundle.tensorRSSpaceNormedAddCommGroup r c x
-  letI : NormedSpace ℝ (TensorRSSpace r c I x) :=
-    Tensor0SBundle.tensorRSSpaceNormedSpace r c x
-  letI instSource : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r a I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r a
-  haveI : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
-    homTensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r a I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
-  LinearMap.toContinuousLinearMap
-    { toFun := fun v : TensorRSSpace r a I x =>
-        (F (chooseSmoothCcTensorAt (I := I) (M := M) g r a x v)).toSection x
-      map_add' := fun v w => by
-        have hsum : (chooseSmoothCcTensorAt (I := I) (M := M) g r a x (v + w)).toSection x =
-            (chooseSmoothCcTensorAt (I := I) (M := M) g r a x v +
-              chooseSmoothCcTensorAt (I := I) (M := M) g r a x w).toSection x := by
-          rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-            chooseSmoothCcTensorAt_eq, chooseSmoothCcTensorAt_eq, chooseSmoothCcTensorAt_eq]
-        rw [hloc _ _ x hsum, hadd]
-      map_smul' := fun k v => by
-        have hsm : (chooseSmoothCcTensorAt (I := I) (M := M) g r a x (k • v)).toSection x =
-            (k • chooseSmoothCcTensorAt (I := I) (M := M) g r a x v).toSection x := by
-          rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-            chooseSmoothCcTensorAt_eq, chooseSmoothCcTensorAt_eq]
-        rw [hloc _ _ x hsm, hsmul]
-        rfl }
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem toSmoothCcTensor_add
+    (g : SmoothRiemannianMetric I M) (r a : ℕ)
+    (s t : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x)) :
+    toSmoothCcTensor g r a (s + t) =
+      toSmoothCcTensor g r a s + toSmoothCcTensor g r a t := by
+  apply SmoothCcTensor.ext
+  change ((s + t : ContMDiffSection.compactlySupportedSections (I := I)
+    (F := TensorRSModel r a ℝ E)
+    (V := fun x : M => TensorRSSpace r a I x)) :
+      Cₛ^∞⟮I; TensorRSModel r a ℝ E, (fun x : M => TensorRSSpace r a I x)⟯) =
+    (s : Cₛ^∞⟮I; TensorRSModel r a ℝ E,
+      (fun x : M => TensorRSSpace r a I x)⟯) +
+    (t : Cₛ^∞⟮I; TensorRSModel r a ℝ E,
+      (fun x : M => TensorRSSpace r a I x)⟯)
+  exact Submodule.coe_add s t
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma valueLocalLinearHomFib_apply
-    (g : SmoothRiemannianMetric I M) (r a c : ℕ)
-    (F : SmoothCcTensor g r a → SmoothCcTensor g r c)
-    (hadd : ∀ (W₁ W₂ : SmoothCcTensor g r a) (x : M),
-      (F (W₁ + W₂)).toSection x = (F W₁).toSection x + (F W₂).toSection x)
-    (hsmul : ∀ (k : ℝ) (W : SmoothCcTensor g r a) (x : M),
-      (F (k • W)).toSection x = k • (F W).toSection x)
-    (hloc : ∀ (W₁ W₂ : SmoothCcTensor g r a) (x : M),
-      W₁.toSection x = W₂.toSection x → (F W₁).toSection x = (F W₂).toSection x)
-    (W : SmoothCcTensor g r a) (x : M) :
-    valueLocalLinearHomFib (I := I) (M := M) g r a c F hadd hsmul hloc x (W.toSection x) =
-      (F W).toSection x := by
-  let : (b : M) → NormedAddCommGroup (TensorRSSpace r a I b) := fun b =>
-    Tensor0SBundle.tensorRSSpaceNormedAddCommGroup r a b
-  let : (b : M) → NormedSpace ℝ (TensorRSSpace r a I b) := fun b =>
-    Tensor0SBundle.tensorRSSpaceNormedSpace r a b
-  let : NormedAddCommGroup (TensorRSSpace r c I x) :=
-    Tensor0SBundle.tensorRSSpaceNormedAddCommGroup r c x
-  let : NormedSpace ℝ (TensorRSSpace r c I x) :=
-    Tensor0SBundle.tensorRSSpaceNormedSpace r c x
-  let instSource : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r a I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r a
-  have : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
-    homTensorRSSpaceFiniteDimensional (I := I) (M := M)
-  have : T2Space (TensorRSSpace r a I x) :=
-    homTensorRSSpaceT2 (I := I) (M := M)
-  rw [valueLocalLinearHomFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  exact hloc _ W x (chooseSmoothCcTensorAt_eq (I := I) (M := M) g r a x (W.toSection x))
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private theorem valueLocalLinearHomFib_contMDiff
-    (g : SmoothRiemannianMetric I M) (r a c : ℕ)
-    (F : SmoothCcTensor g r a → SmoothCcTensor g r c)
-    (hadd : ∀ (W₁ W₂ : SmoothCcTensor g r a) (x : M),
-      (F (W₁ + W₂)).toSection x = (F W₁).toSection x + (F W₂).toSection x)
-    (hsmul : ∀ (k : ℝ) (W : SmoothCcTensor g r a) (x : M),
-      (F (k • W)).toSection x = k • (F W).toSection x)
-    (hloc : ∀ (W₁ W₂ : SmoothCcTensor g r a) (x : M),
-      W₁.toSection x = W₂.toSection x → (F W₁).toSection x = (F W₂).toSection x) :
-    ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)
-        (E := fun z : M => TensorRSSpace r a I z →L[ℝ] TensorRSSpace r c I z) x
-        (valueLocalLinearHomFib (I := I) (M := M) g r a c F hadd hsmul hloc x)) := by
-  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-    (F₁ := TensorRSModel r a ℝ E) (V₁ := fun z : M => TensorRSSpace r a I z)
-    (F₂ := TensorRSModel r c ℝ E) (V₂ := fun z : M => TensorRSSpace r c I z)
-    (φ := fun x => valueLocalLinearHomFib (I := I) (M := M) g r a c F hadd hsmul hloc x)
-  intro Z
-  set Wσ : SmoothCcTensor g r a := ⟨Z, HasCompactSupport.of_compactSpace _⟩ with hWσ
-  have hpt : ∀ x : M, valueLocalLinearHomFib (I := I) (M := M) g r a c F hadd hsmul hloc x (Z x) =
-      (F Wσ).toSection x := fun x =>
-    valueLocalLinearHomFib_apply (I := I) (M := M) g r a c F hadd hsmul hloc Wσ x
-  refine (F Wσ).toSection.contMDiff.congr ?_
-  intro x
-  exact (congrArg (TotalSpace.mk' (TensorRSModel r c ℝ E)
-    (E := fun z : M => TensorRSSpace r c I z) x) (hpt x)).symm ▸ rfl
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem toSmoothCcTensor_smul
+    (g : SmoothRiemannianMetric I M) (r a : ℕ) (c : ℝ)
+    (s : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x)) :
+    toSmoothCcTensor g r a (c • s) = c • toSmoothCcTensor g r a s := by
+  apply SmoothCcTensor.ext
+  change ((c • s : ContMDiffSection.compactlySupportedSections (I := I)
+    (F := TensorRSModel r a ℝ E)
+    (V := fun x : M => TensorRSSpace r a I x)) :
+      Cₛ^∞⟮I; TensorRSModel r a ℝ E, (fun x : M => TensorRSSpace r a I x)⟯) =
+    c • (s : Cₛ^∞⟮I; TensorRSModel r a ℝ E,
+      (fun x : M => TensorRSSpace r a I x)⟯)
+  exact Submodule.coe_smul c s
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -180,16 +132,70 @@ theorem exists_value_local_homTensorRSFieldApply (g : SmoothRiemannianMetric I M
       W₁.toSection x = W₂.toSection x → (F W₁).toSection x = (F W₂).toSection x) :
     ∃ Θ : HomTensorRSField (E := E) (M := M) r a c I,
       ∀ (W : SmoothCcTensor g r a), F W = homTensorRSFieldApply (I := I) (M := M) g r a c Θ W := by
-  refine ⟨{ toFun := fun x : M =>
-              valueLocalLinearHomFib (I := I) (M := M) g r a c F hadd hsmul hloc x
-            contMDiff_toFun :=
-              valueLocalLinearHomFib_contMDiff (I := I) (M := M) g r a c F hadd hsmul hloc }, fun W
-                => ?_⟩
+  let T : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x) →
+      Cₛ^∞⟮I; TensorRSModel r c ℝ E, (fun x : M => TensorRSSpace r c I x)⟯ :=
+    fun s => (F (toSmoothCcTensor (I := I) (M := M) g r a s)).toSection
+  have hT_add : ∀ s t : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x), T (s + t) = T s + T t := by
+    intro s t
+    change (F (toSmoothCcTensor (I := I) (M := M) g r a (s + t))).toSection =
+      (F (toSmoothCcTensor (I := I) (M := M) g r a s)).toSection +
+      (F (toSmoothCcTensor (I := I) (M := M) g r a t)).toSection
+    rw [toSmoothCcTensor_add (I := I) (M := M) (E := E) g r a]
+    apply ContMDiffSection.ext
+    intro x
+    simpa only [ContMDiffSection.coe_add, Pi.add_apply] using
+      hadd (toSmoothCcTensor (I := I) (M := M) g r a s)
+        (toSmoothCcTensor (I := I) (M := M) g r a t) x
+  have hT_smul : ∀ (k : ℝ) (s : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x)), T (k • s) = k • T s := by
+    intro k s
+    change (F (toSmoothCcTensor (I := I) (M := M) g r a (k • s))).toSection =
+      k • (F (toSmoothCcTensor (I := I) (M := M) g r a s)).toSection
+    rw [toSmoothCcTensor_smul (I := I) (M := M) (E := E) g r a]
+    apply ContMDiffSection.ext
+    intro x
+    simpa only [ContMDiffSection.coe_smul, Pi.smul_apply] using
+      hsmul k (toSmoothCcTensor (I := I) (M := M) g r a s) x
+  have hT_loc : ∀ (s t : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x)) (x : M),
+      (s : Cₛ^∞⟮I; TensorRSModel r a ℝ E,
+        (fun x : M => TensorRSSpace r a I x)⟯) x =
+      (t : Cₛ^∞⟮I; TensorRSModel r a ℝ E,
+        (fun x : M => TensorRSSpace r a I x)⟯) x → T s x = T t x := by
+    intro s t x hst
+    exact hloc (toSmoothCcTensor (I := I) (M := M) g r a s)
+      (toSmoothCcTensor (I := I) (M := M) g r a t) x (by simpa [toSmoothCcTensor] using hst)
+  obtain ⟨Θ, hΘ, hΘ_apply⟩ :=
+    DifferentialGeometry.Bundle.Hom.exists_contMDiff_homSection_of_additive_homogeneous_local
+      (I := I) (M := M) (F₁ := TensorRSModel r a ℝ E)
+      (V₁ := fun x : M => TensorRSSpace r a I x)
+      (F₂ := TensorRSModel r c ℝ E)
+      (V₂ := fun x : M => TensorRSSpace r c I x)
+      T hT_add hT_smul hT_loc
+  refine ⟨{ toFun := Θ, contMDiff_toFun := hΘ }, ?_⟩
+  intro W
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
+  let sW : ContMDiffSection.compactlySupportedSections (I := I)
+      (F := TensorRSModel r a ℝ E)
+      (V := fun x : M => TensorRSSpace r a I x) :=
+    ⟨W.toSection, mem_compactlySupportedSections_of_smoothCcTensor (I := I) (M := M) g r a W⟩
+  have hsW : toSmoothCcTensor (I := I) (M := M) g r a sW = W := by
+    apply SmoothCcTensor.ext
+    rfl
   rw [homTensorRSFieldApply_toSection]
-  exact (valueLocalLinearHomFib_apply (I := I) (M := M) g r a c F hadd hsmul hloc W x).symm
+  change (F W).toSection x = Θ x (W.toSection x)
+  have h := hΘ_apply sW x
+  dsimp only [T] at h
+  rw [hsW] at h
+  simpa only [sW] using h
 end Connection
 end Geometry
 end DifferentialGeometry

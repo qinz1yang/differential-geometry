@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+import DifferentialGeometry.Geometry.Curvature.SectionalBounds
 
 set_option autoImplicit false
 
@@ -24,10 +25,8 @@ theorem sectionalBoundedBelow_zero_of_rm04_eq_mul_gram74
     (h : ∀ (x : M) (X Y : TangentSpace I x), metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y)) :
     SectionalBoundedBelow g 0 := by
-  intro x v w
-  rw [zero_mul, h x v w]
-  refine mul_nonneg hκ (sub_nonneg.mpr ?_)
-  simpa only [pow_two] using SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v w
+  simpa only [min_eq_right hκ] using
+    sectionalBoundedBelow_of_metricRm04StandardAt_eq_mul_gram (g := g) (κ := κ) h
 
 theorem exists_nonneg_metric_sphericalSpaceForm74 (G : SphericalSpaceFormGroup) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) G.manifold.Carrier, SectionalBoundedBelow g 0 :=
@@ -69,14 +68,17 @@ theorem metricRm04At_round_nonneg74 {E : Type*} [NormedAddCommGroup E] [InnerPro
     {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     (x : Metric.sphere (0 : E) 1) (b : Fin 4 → TangentSpace (𝓡 n) x) (h03 : b 0 = b 3)
     (h12 : b 1 = b 2) : 0 ≤ metricRm04At (roundMetric (E := E) (n := n)) x b := by
+  have hbound : SectionalBoundedBelow (roundMetric (E := E) (n := n)) 0 := by
+    simpa only [min_eq_right zero_le_one] using
+      sectionalBoundedBelow_of_metricRm04StandardAt_eq_mul_gram
+        (g := roundMetric (E := E) (n := n)) (κ := 1) (fun x X Y => by
+          rw [one_mul]
+          exact roundMetric_sec_value x X Y)
   have hb : b = vec4 (b 0) (b 1) (b 2) (b 3) := by
     ext k
     fin_cases k <;> rfl
-  rw [hb, ← metricRm04StandardAt_apply, ← h03, ← h12, roundMetric_sec_value]
-  refine sub_nonneg.mpr ?_
-  simpa only [pow_two] using
-    SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (roundMetric (E := E) (n := n)) x
-      (b 0) (b 1)
+  rw [hb, ← metricRm04StandardAt_apply, ← h03, ← h12]
+  simpa using hbound x (b 0) (b 1)
 
 theorem sphereTwoTimesCircleMetric74_nonneg :
     SectionalBoundedBelow sphereTwoTimesCircleMetric74 0 := by

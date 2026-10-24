@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Met
 import DifferentialGeometry.Geometry.Measure.BallMetricLocality
 import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
 import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
+import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
 
 set_option autoImplicit false
 noncomputable section
@@ -135,42 +136,7 @@ private theorem exists_uniform_injectivity_of_complete_metric_extension
               riemannianVolumeMeasure I P.M P.metric (riemannianBallOf P.metric x a)) →
           ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
             HasInjRadiusAt { P with metric := g' } x (iota * a) := by
-  obtain ⟨iota, hiota, hinj⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
-      (I := I) hκ
-  refine ⟨iota, hiota, ?_⟩
-  intro P g' U hcomplete hU r a R C hr ha hra hac hRU hsame hmono hcurv hvol x hx
-  have heq : ∀ z ∈ riemannianClosedBallOf P.metric P.basepoint R,
-      g'.inner z = P.metric.inner z := fun z hz => hsame z (hRU hz)
-  have hvol' : ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-      riemannianVolumeMeasure I P.M g' (riemannianBallOf g' x a) := by
-    rw [Geometry.Measure.riemannianVolumeMeasure_ball_eq_of_eqOn_outer_closedBall
-      P.metric g' hr ha.le hra hx heq hmono]
-    exact hvol x hx
-  have hcontrol : ∀ y ∈ riemannianBallOf g' x a,
-      a ^ 4 * Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y) ≤ 1 := by
-    intro y hy
-    rw [riemannianBallOf_eq_of_eqOn_outer_closedBall
-      P.metric g' hr ha.le hra hx heq hmono] at hy
-    have hyR : y ∈ riemannianClosedBallOf P.metric P.basepoint R :=
-      riemannianClosedBallOf_subset_of_add_radius_le P.metric hr ha.le hra hx
-        (show riemannianEDistOf P.metric x y ≤ ENNReal.ofReal a from le_of_lt hy)
-    have hgerm : ∀ᶠ z in 𝓝 y, ∀ v w : TangentSpace I z,
-        g'.inner z v w = P.metric.inner z v w := by
-      filter_upwards [hU.mem_nhds (hRU hyR)] with z hz
-      intro v w
-      exact congrArg (fun A => A v w) (hsame z hz)
-    have hbound : curvDerivNorm 0 g' y ≤ C := by
-      rw [curvDerivNorm_eq_of_metric_eventuallyEq g' P.metric y hgerm 0]
-      exact hcurv y hyR
-    have hsq : Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y) ≤ C ^ 2 := by
-      change Real.sqrt (Tensor0SBundle.normSq0S g' y 4 (metricRm04At g' y)) ≤ C at hbound
-      have hC : 0 ≤ C := (Real.sqrt_nonneg _).trans hbound
-      have h := (sq_le_sq₀ (Real.sqrt_nonneg _) hC).2 hbound
-      rwa [Real.sq_sqrt (Tensor0SBundle.normSq0S_nonneg _ _ _ _)] at h
-    exact (mul_le_mul_of_nonneg_left hsq (pow_nonneg ha.le 4)).trans hac
-  exact hasInjRadiusAt_of_expMap_injOn { P with metric := g' } x (mul_pos hiota ha)
-    (hinj P.M g' hcomplete x a ha hcontrol hvol')
+  exact DifferentialGeometry.Geometry.exists_uniform_injectivity_of_complete_metric_extension (I := I) hκ
 
 private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
@@ -236,8 +202,9 @@ private theorem exists_finite_pointed_metric_convergence_of_all_compact_balls
     change curvDerivNorm p (g k) x ≤ C
     rw [curvDerivNorm_eq_of_metric_eventuallyEq (g k) (X.obj k).metric x hgerm p]
     exact hk x hxg
-  obtain ⟨iota, hiota, hinj⟩ := exists_uniform_injectivity_of_complete_metric_extension.{u}
-    (I := I) hκ
+  obtain ⟨iota, hiota, hinj⟩ :=
+    DifferentialGeometry.Geometry.exists_uniform_injectivity_of_complete_metric_extension.{u}
+      (I := I) hκ
   have hinjY : ∀ᶠ k in atTop, ∀ x : (Y.obj k).M,
       riemannianEDistOf (Y.obj k).metric (Y.obj k).basepoint x ≤ ENNReal.ofReal r →
         HasInjRadiusAt (Y.obj k) x (iota * a) := by

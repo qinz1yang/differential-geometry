@@ -17,6 +17,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacianChart
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -57,61 +58,13 @@ private lemma raw_reprT_contDiffOn_goodSet
             (rawTensorConnLapSmooth (I := I) g r s T).toSection y) ∘
         (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  let _h_top : TopologicalSpace
-      (TotalSpace (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x)) :=
-    tensorRSBundleTopology r s
-  let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) :=
-    tensorRSBundleFiber r s
-  generalize rawTensorConnLapSmooth (I := I) g r s T = S
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M =>
-          TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
-    S.toSection.contMDiff
-  let e := trivializationAt (TensorRSModel r s ℝ E)
-    (fun x : M => TensorRSSpace r s I x) α
-  have hbase : e.baseSet = (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-        ((trivializationAt (Tensor0SModel s ℝ E)
-          (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-          (chartAt H α).source
-    change (trivializationAt E (TangentSpace I) α).baseSet ∩
-          (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-    rw [Set.inter_self]
-    rfl
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := e)).mp hsmooth_total.contMDiffOn
-  rw [hbase] at hrewrite
-  have hcenter_of_mass_on_source :
-      ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun b : M => tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => S.toSection y) b)
-        ((chartAt H α).source) := by
-    refine ContMDiffOn.congr hrewrite ?_
-    intro x hx
-    have hx_base : x ∈ e.baseSet := by
-      rw [hbase]; exact hx
-    change e.linearMapAt ℝ x (S.toSection x) = _
-    rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
-  have hsymm_on :
-      ContMDiffOn 𝓘(ℝ, E) I (∞ : WithTop ℕ∞)
-        (extChartAt I α).symm (extChartAt I α).target :=
-    contMDiffOn_extChartAt_symm (I := I) (n := ∞) (x := α)
-  have hmaps : Set.MapsTo (extChartAt I α).symm
-      (extChartAt I α).target (chartAt H α).source := by
-    intro y hy
-    have hx := (extChartAt I α).map_target hy
-    rwa [extChartAt_source] at hx
-  have hcomp := hcenter_of_mass_on_source.comp hsymm_on hmaps
-  rw [contMDiffOn_iff_contDiffOn] at hcomp
-  refine hcomp.mono ?_
-  rintro z ⟨x, hx_good, rfl⟩
-  exact interior_subset
-    (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx_good)
+  change ContDiffOn ℝ ∞
+    (fun y : E => tensorRSChartESectionRepr (I := I) r s α
+      (fun x : M => (rawTensorConnLapSmooth (I := I) g r s T).toSection x)
+      ((extChartAt I α).symm y))
+    ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α)
+  exact tensorRSChartESectionRepr_contDiffOn (I := I)
+    (rawTensorConnLapSmooth (I := I) g r s T).toSection α
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 theorem rawTensorRepr_chart_pulled_contDiffOn_goodSet_image
@@ -136,31 +89,17 @@ theorem rawTensorRepr_chart_pulled_contDiffAt_goodSet
             (rawTensorConnLapSmooth (I := I) g r s T).toSection y) ∘
         (extChartAt I α).symm)
       (extChartAt I α b) := by
-  classical
   have hU_open : IsOpen
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hx_mem : extChartAt I α b ∈
       (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
     ⟨b, hb_good, rfl⟩
-  have hcd : ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M =>
-            (rawTensorConnLapSmooth (I := I) g r s T).toSection y) ∘
-        (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    rawTensorRepr_chart_pulled_contDiffOn_goodSet_image
-      (I := I) (M := M) g r s α T
-  have hat : ContDiffAt ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M =>
-            (rawTensorConnLapSmooth (I := I) g r s T).toSection y) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b) :=
-    hcd.contDiffAt (hU_open.mem_nhds hx_mem)
   have hN_le : (N : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) :=
     WithTop.coe_le_coe.mpr (le_top : (N : ℕ∞) ≤ ⊤)
-  exact hat.of_le hN_le
+  exact ((rawTensorRepr_chart_pulled_contDiffOn_goodSet_image
+    (I := I) (M := M) g r s α T).contDiffAt
+      (hU_open.mem_nhds hx_mem)).of_le hN_le
 
 end Elliptic
 end Analysis

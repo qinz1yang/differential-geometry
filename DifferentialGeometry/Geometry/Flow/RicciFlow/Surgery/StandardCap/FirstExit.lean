@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCapture
+import DifferentialGeometry.Topology.FirstExit
 
 set_option autoImplicit false
 noncomputable section
@@ -37,23 +38,11 @@ private theorem first_exit_distance_lower
       ENNReal.ofReal (R / 2) ≤ riemannianEDistOf gX (γ 0) (γ τ) ∧
       riemannianEDistOf gX (γ 0) (γ τ) ≠ ⊤ ∧
       R / 2 ≤ (riemannianEDistOf gX (γ 0) (γ τ)).toReal := by
-  have hstartR : γ 0 ∈ riemannianBallOf gX pole R :=
-    hstart.trans_le (ENNReal.ofReal_le_ofReal (half_le_self hR.le))
-  obtain ⟨τ, hτ, hstay, hfront⟩ := DifferentialGeometry.exists_first_exit_frontier
-    hK hT hγ.continuousOn (hball hstartR) hexit
-  have hdist : ENNReal.ofReal (R / 2) ≤ riemannianEDistOf gX (γ 0) (γ τ) := by
-    apply le_of_not_gt
-    intro hlt
-    apply hfront.2
-    apply hball
-    show riemannianEDistOf gX pole (γ τ) < ENNReal.ofReal R
-    calc
-      _ ≤ riemannianEDistOf gX pole (γ 0) + riemannianEDistOf gX (γ 0) (γ τ) :=
-        riemannianEDistOf_triangle gX pole (γ 0) (γ τ)
-      _ < ENNReal.ofReal (R / 2) + ENNReal.ofReal (R / 2) :=
-        ENNReal.add_lt_add hstart hlt
-      _ = ENNReal.ofReal R := by
-        rw [← ENNReal.ofReal_add (half_pos hR).le (half_pos hR).le, add_halves]
+  obtain ⟨τ, hτ, hstay, hfront, hdist⟩ :=
+    DifferentialGeometry.exists_first_exit_edist_ge hK hR hT
+      (riemannianEDistOf gX) hball
+      (fun x y z => riemannianEDistOf_triangle gX x y z)
+      hγ.continuousOn hstart hexit
   have hfinite : riemannianEDistOf gX (γ 0) (γ τ) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
       (DifferentialGeometry.edistOf_le_arcLength gX hτ.1.le

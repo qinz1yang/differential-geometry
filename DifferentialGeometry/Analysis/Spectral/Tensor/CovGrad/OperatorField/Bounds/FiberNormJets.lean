@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Natural
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.Parallelism
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+import DifferentialGeometry.Analysis.Estimates.DiscreteConvolution
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
@@ -781,49 +782,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
 theorem operatorFieldApplicationGdiag_nonneg (j : ℕ) : 0 ≤ diagonalGridGrowthFactor (E := E) j := by
   rw [diagonalGridGrowthFactor]; positivity
 
-private lemma diagonalGrid_step_le (n : ℝ) (hn : 0 ≤ n) (j : ℕ) (cΦ cW : ℕ → ℝ)
-    (hcΦ : ∀ i, 0 ≤ cΦ i) (hcW : ∀ l, 0 ≤ cW l) :
-    (∑ i ∈ Finset.range (j + 1), cΦ (i + 1) * ∑ l ∈ Finset.range (j + 1 - i), cW l) +
-        n * ∑ i ∈ Finset.range (j + 1), cΦ i * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1) ≤
-      (n + 1) * ∑ i ∈ Finset.range (j + 1 + 1),
-        cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l := by
-  classical
-  set D : ℝ := ∑ i ∈ Finset.range (j + 1 + 1), cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l
-    with hD_def
-  have hcell_nn : ∀ i, 0 ≤ cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l := by
-    intro i; exact mul_nonneg (hcΦ i) (Finset.sum_nonneg (fun l _ => hcW l))
-  have hD_nn : 0 ≤ D := Finset.sum_nonneg (fun i _ => hcell_nn i)
-  have hWshift : ∀ m : ℕ, (∑ l ∈ Finset.range m, cW (l + 1)) ≤ ∑ l ∈ Finset.range (m + 1), cW
-    l := by
-    intro m
-    rw [Finset.sum_range_succ' (fun l => cW l) m]
-    exact le_add_of_nonneg_right (hcW 0)
-  have hA : (∑ i ∈ Finset.range (j + 1), cΦ (i + 1) * ∑ l ∈ Finset.range (j + 1 - i), cW l) ≤
-    D := by
-    rw [hD_def]
-    rw [Finset.sum_range_succ' (fun i => cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l) (j + 1)]
-    refine le_trans ?_ (le_add_of_nonneg_right (hcell_nn 0))
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    have hile : i ≤ j := by simp only [Finset.mem_range] at hi; omega
-    refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (hcΦ (i + 1))
-    rw [show j + 1 + 1 - (i + 1) = j + 1 - i from by omega]
-  have hB : (∑ i ∈ Finset.range (j + 1), cΦ i * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1)) ≤
-    D := by
-    rw [hD_def]
-    rw [Finset.sum_range_succ (fun i => cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l) (j + 1)]
-    refine le_trans ?_ (le_add_of_nonneg_right (hcell_nn (j + 1)))
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    have hile : i ≤ j := by simp only [Finset.mem_range] at hi; omega
-    refine mul_le_mul_of_nonneg_left ?_ (hcΦ i)
-    refine le_trans (hWshift (j + 1 - i)) (le_of_eq ?_)
-    rw [show j + 1 - i + 1 = j + 1 + 1 - i from by omega]
-  calc (∑ i ∈ Finset.range (j + 1), cΦ (i + 1) * ∑ l ∈ Finset.range (j + 1 - i), cW l) +
-          n * ∑ i ∈ Finset.range (j + 1), cΦ i * ∑ l ∈ Finset.range (j + 1 - i), cW (l + 1)
-      ≤ D + n * D := by
-        refine add_le_add hA ?_
-        exact mul_le_mul_of_nonneg_left hB hn
-    _ = (n + 1) * D := by ring
-
 omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_le (g : SmoothRiemannianMetric I M) :
     ∀ (j a b : ℕ) (Φ : SmoothCcTensor g a b) (W : SmoothCcTensor g 0 a) (x : M),
@@ -936,7 +894,8 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
         cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l with hDG_def
       have hstep : SA + (Module.finrank ℝ E : ℝ) * SB ≤ ((Module.finrank ℝ E : ℝ) + 1) * DG := by
         rw [hSA_def, hSB_def, hDG_def]
-        exact diagonalGrid_step_le (Module.finrank ℝ E : ℝ) hn_nn j cΦ cW hcΦ_nn hcW_nn
+        exact DifferentialGeometry.Analysis.Estimates.sum_range_mul_sum_range_succ_add_le
+          cΦ cW hcΦ_nn hcW_nn (Module.finrank ℝ E : ℝ) hn_nn j
       have hGdiag_succ : diagonalGridGrowthFactor (E := E) (j + 1) =
         (2 * ((Module.finrank ℝ E : ℝ) + 1)) * Gj := by
         rw [hGj_def, diagonalGridGrowthFactor, diagonalGridGrowthFactor, pow_succ]; ring
@@ -1843,7 +1802,8 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
         cΦ i * ∑ l ∈ Finset.range (j + 1 + 1 - i), cW l with hDG_def
       have hstep : SA + (Module.finrank ℝ E : ℝ) * SB ≤ ((Module.finrank ℝ E : ℝ) + 1) * DG := by
         rw [hSA_def, hSB_def, hDG_def]
-        exact diagonalGrid_step_le (Module.finrank ℝ E : ℝ) hn_nn j cΦ cW hcΦ_nn hcW_nn
+        exact DifferentialGeometry.Analysis.Estimates.sum_range_mul_sum_range_succ_add_le
+          cΦ cW hcΦ_nn hcW_nn (Module.finrank ℝ E : ℝ) hn_nn j
       have hGdiag_succ : diagonalGridGrowthFactor (E := E) (j + 1) =
           (2 * ((Module.finrank ℝ E : ℝ) + 1)) * Gj := by
         rw [hGj_def, diagonalGridGrowthFactor, diagonalGridGrowthFactor, pow_succ]; ring

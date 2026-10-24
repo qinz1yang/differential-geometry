@@ -3,6 +3,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+import Mathlib.Order.Monotone.Basic
+import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
 noncomputable section
 
@@ -341,6 +343,71 @@ lemma eLpNorm_iterWeakPartial_le_of_norm_le
   exact le_trans h1 (le_trans h2 hu)
 
 omit [NeZero d] in
+private lemma eventually_memLp_of_forall_subseq_tendsto
+    {Ω : Set E} {u : ℕ → E → ℝ}
+    (h : ∀ (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧ ∃ a : E → ℝ,
+        MemLp a 2 (volume.restrict Ω) ∧
+        Tendsto (fun n => eLpNorm (fun x => u (ψ (σ n)) x - a x) 2
+          (volume.restrict Ω)) atTop (𝓝 0)) :
+    ∀ᶠ n in atTop, MemLp (u n) 2 (volume.restrict Ω) := by
+  by_contra hnot
+  rw [Filter.eventually_atTop] at hnot
+  push Not at hnot
+  have hfreq : ∀ N, ∃ n > N, ¬ MemLp (u n) 2 (volume.restrict Ω) := by
+    intro N
+    obtain ⟨n, hn, hbad⟩ := hnot (N + 1)
+    exact ⟨n, by omega, hbad⟩
+  obtain ⟨ψ, hψ, hbad⟩ := Nat.exists_strictMono_subsequence hfreq
+  obtain ⟨σ, hσ, a, ha, halim⟩ := h ψ hψ
+  have hfin : ∀ᶠ n in atTop,
+      eLpNorm (fun x => u (ψ (σ n)) x - a x) 2
+        (volume.restrict Ω) < ∞ :=
+    halim.eventually (isOpen_Iio.mem_nhds ENNReal.zero_lt_top)
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hfin
+  have hdiff : MemLp (fun x => u (ψ (σ N)) x - a x) 2
+      (volume.restrict Ω) :=
+    memLp_iff.mpr (hN N le_rfl)
+  have hsum : MemLp (fun x => (u (ψ (σ N)) x - a x) + a x) 2
+      (volume.restrict Ω) := hdiff.add ha
+  have hu : MemLp (u (ψ (σ N))) 2 (volume.restrict Ω) := by
+    convert hsum using 1
+    ext x
+    ring
+  exact hbad (σ N) hu
+
+omit [NeZero d] in
+private lemma tendsto_toLp_iff_tendsto_eLpNorm_two
+    {Ω : Set E}
+    {u : ℕ → E → ℝ} {v : E → ℝ}
+    (hu : ∀ n, MemLp (u n) 2 (volume.restrict Ω))
+    (hv : MemLp v 2 (volume.restrict Ω)) :
+    Tendsto (fun n => (hu n).toLp (u n)) atTop
+        (𝓝 (hv.toLp v)) ↔
+      Tendsto (fun n => eLpNorm (fun x => u n x - v x) 2
+        (volume.restrict Ω)) atTop (𝓝 0) := by
+  have hnorm_eq : ∀ n,
+      ‖(hu n).toLp (u n) - hv.toLp v‖ =
+        (eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω)).toReal := by
+    intro n
+    rw [← dist_eq_norm, Lp.dist_edist, Lp.edist_toLp_toLp]
+    rfl
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  constructor
+  · intro h
+    have hreal : Tendsto
+        (fun n => (eLpNorm (fun x => u n x - v x) 2
+          (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
+      Tendsto.congr' (Eventually.of_forall hnorm_eq) h
+    have hfin : ∀ n,
+        eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω) ≠ ∞ :=
+      fun n => ((hu n).sub hv).eLpNorm_lt_top.ne
+    exact (ENNReal.tendsto_toReal_zero_iff hfin).mp hreal
+  · intro h
+    have hreal := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
+    exact Tendsto.congr' (Eventually.of_forall fun n => (hnorm_eq n).symm) hreal
+
+omit [NeZero d] in
 lemma exists_diagonal_extraction_lp
     {ι : Type*} [Finite ι] {Ω : Set E}
     {s : ι → ℕ → E → ℝ}
@@ -353,28 +420,79 @@ lemma exists_diagonal_extraction_lp
         Tendsto (fun n => eLpNorm (fun x => s t (ψ n) x - a x) 2
           (volume.restrict Ω)) atTop (𝓝 0) := by
   classical
-  let : Fintype ι := Fintype.ofFinite ι
-  have hmain : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ t ∈ (Finset.univ : Finset ι), ∃ a : E → ℝ, MemLp a 2 (volume.restrict Ω) ∧
-        Tendsto (fun n => eLpNorm (fun x => s t (ψ n) x - a x) 2
-          (volume.restrict Ω)) atTop (𝓝 0) := by
-    induction (Finset.univ : Finset ι) using Finset.induction_on with
-    | empty =>
-        refine ⟨id, strictMono_id, ?_⟩
-        intro t ht
-        exact absurd ht (Finset.notMem_empty t)
-    | insert t T' ht_notin ih =>
-        rcases ih with ⟨ψ₀, hψ₀_mono, hP₀⟩
-        rcases h t ψ₀ hψ₀_mono with ⟨σ, hσ_mono, a, ha_mem, ha⟩
-        refine ⟨ψ₀ ∘ σ, hψ₀_mono.comp hσ_mono, ?_⟩
-        intro t' ht'
-        rcases Finset.mem_insert.mp ht' with rfl | ht'_T'
-        · exact ⟨a, ha_mem, ha⟩
-        · rcases hP₀ t' ht'_T' with ⟨a_t', ha_t'_mem, ha_t'⟩
-          exact ⟨a_t', ha_t'_mem, ha_t'.comp (tendsto_atTop_atTop_of_monotone hσ_mono.monotone
-            (fun n => ⟨n, hσ_mono.id_le n⟩))⟩
-  rcases hmain with ⟨ψ, hψ_mono, hP⟩
-  exact ⟨ψ, hψ_mono, fun t => hP t (Finset.mem_univ t)⟩
+  let T : ι → ℕ → Lp ℝ 2 (volume.restrict Ω) := fun t n =>
+    if h : MemLp (s t n) 2 (volume.restrict Ω) then h.toLp (s t n) else 0
+  have h_ev : ∀ t, ∀ᶠ n in atTop,
+      MemLp (s t n) 2 (volume.restrict Ω) :=
+    fun t => eventually_memLp_of_forall_subseq_tendsto (u := s t) (h t)
+  have hT : ∀ (t : ι) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧
+        ∃ a : Lp ℝ 2 (volume.restrict Ω),
+          Tendsto (fun n => T t (ψ (σ n))) atTop (𝓝 a) := by
+    intro t ψ hψ
+    obtain ⟨σ, hσ, a, ha, halim⟩ := h t ψ hψ
+    have h_ev_comp : ∀ᶠ n in atTop,
+        MemLp (s t (ψ (σ n))) 2 (volume.restrict Ω) :=
+      (hψ.comp hσ).tendsto_atTop.eventually (h_ev t)
+    obtain ⟨N, hN⟩ := eventually_atTop.mp h_ev_comp
+    let τ : ℕ → ℕ := fun n => n + N
+    have hτ : StrictMono τ := fun a b hab => Nat.add_lt_add_right hab N
+    have hmem : ∀ n, MemLp (s t (ψ (σ (τ n)))) 2 (volume.restrict Ω) := by
+      intro n
+      exact hN (τ n) (by dsimp [τ]; omega)
+    refine ⟨σ ∘ τ, hσ.comp hτ, ha.toLp a, ?_⟩
+    have hLp : Tendsto
+        (fun n => (hmem n).toLp (s t (ψ (σ (τ n))))) atTop
+          (𝓝 (ha.toLp a)) :=
+      (tendsto_toLp_iff_tendsto_eLpNorm_two
+        (u := fun n => s t (ψ (σ (τ n)))) (v := a) hmem ha).mpr
+          (halim.comp hτ.tendsto_atTop)
+    refine Tendsto.congr' (Eventually.of_forall fun n => ?_) hLp
+    simp [T, hmem n]
+  obtain ⟨ψ, hψ, hconv⟩ :=
+    DifferentialGeometry.exists_strictMono_subseq_forall_tendsto (s := T) hT
+  refine ⟨ψ, hψ, ?_⟩
+  intro t
+  obtain ⟨a, ha⟩ := hconv t
+  have hgood : ∀ᶠ n in atTop,
+      MemLp (s t (ψ n)) 2 (volume.restrict Ω) :=
+    hψ.tendsto_atTop.eventually (h_ev t)
+  have hnorm : Tendsto (fun n => ‖T t (ψ n) - a‖) atTop (𝓝 0) :=
+    tendsto_iff_norm_sub_tendsto_zero.mp ha
+  have hnorm_eq : ∀ᶠ n in atTop,
+      ‖T t (ψ n) - a‖ =
+        (eLpNorm (fun x => s t (ψ n) x - a x) 2
+          (volume.restrict Ω)).toReal := by
+    filter_upwards [hgood] with n hmem
+    dsimp [T]
+    rw [dite_eq_left hmem]
+    rw [← dist_eq_norm, Lp.dist_edist]
+    conv_lhs => rw [← Lp.toLp_coeFn a (Lp.memLp a)]
+    rw [Lp.edist_toLp_toLp]
+    rfl
+  have hreal : Tendsto
+      (fun n => (eLpNorm (fun x => s t (ψ n) x - a x) 2
+        (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
+    Tendsto.congr' hnorm_eq hnorm
+  let F : ℕ → ℝ≥0∞ := fun n =>
+    if h : MemLp (s t (ψ n)) 2 (volume.restrict Ω) then
+      eLpNorm (fun x => s t (ψ n) x - a x) 2 (volume.restrict Ω)
+    else 0
+  have hF_eq : ∀ᶠ n in atTop, F n =
+      eLpNorm (fun x => s t (ψ n) x - a x) 2 (volume.restrict Ω) := by
+    filter_upwards [hgood] with n hmem
+    simp [F, hmem]
+  have hFfin : ∀ n, F n ≠ ∞ := by
+    intro n
+    dsimp [F]
+    split_ifs with h
+    · exact (h.sub (Lp.memLp a)).eLpNorm_lt_top.ne
+    · simp
+  have hrealF : Tendsto (fun n => (F n).toReal) atTop (𝓝 0) :=
+    Tendsto.congr' (hF_eq.mono fun n hn => congrArg ENNReal.toReal hn.symm) hreal
+  have hF0 : Tendsto F atTop (𝓝 0) :=
+    (ENNReal.tendsto_toReal_zero_iff hFfin).mp hrealF
+  exact ⟨a, Lp.memLp a, (Filter.tendsto_congr' hF_eq).mp hF0⟩
 
 lemma eLpNorm_grad_eq_restrict
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)

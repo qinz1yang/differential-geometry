@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
 
 noncomputable section
 
@@ -385,81 +386,6 @@ lemma chartLowerAllUpperIndices_model_smul
 
 section Smoothness
 
-private noncomputable def chartLowerEvalBasisLinear (n : ℕ) :
-    Tensor0SModel n ℝ E →ₗ[ℝ]
-      ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) where
-  toFun := fun Φ φ => Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))
-  map_add' Φ₁ Φ₂ := by
-    funext φ
-    simp [add_apply]
-  map_smul' c Φ := by
-    funext φ
-    simp [smul_apply]
-
-@[simp] private lemma chartLowerEvalBasisLinear_apply (n : ℕ)
-    (Φ : Tensor0SModel n ℝ E)
-    (φ : Fin n → Fin (Module.finrank ℝ E)) :
-    chartLowerEvalBasisLinear (E := E) n Φ φ =
-      Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := rfl
-
-private lemma chartLowerEvalBasisLinear_injective (n : ℕ) :
-    Function.Injective (chartLowerEvalBasisLinear (E := E) n) := by
-  intro Φ₁ Φ₂ h
-  apply ContinuousMultilinearMap.toMultilinearMap_injective
-  refine Module.Basis.ext_multilinear (e := fun _ : Fin n => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ?_
-  intro v
-  exact congr_fun h v
-
-private lemma chartLower_finrank_tensor0SModel (n : ℕ) :
-    Module.finrank ℝ (Tensor0SModel n ℝ E) =
-      (Module.finrank ℝ E) ^ n := by
-  induction n with
-  | zero =>
-      rw [pow_zero]
-      rw [(continuousMultilinearCurryFin0 ℝ E ℝ).toLinearEquiv.finrank_eq]
-      exact Module.finrank_self ℝ
-  | succ n ih =>
-      rw [(continuousMultilinearCurryLeftEquiv ℝ
-        (fun _ : Fin (n + 1) => E) ℝ).toLinearEquiv.finrank_eq]
-      let φ : (E →L[ℝ] Tensor0SModel n ℝ E) ≃ₗ[ℝ]
-          (E →ₗ[ℝ] Tensor0SModel n ℝ E) :=
-        { toFun := fun f => f.toLinearMap
-          invFun := fun f => LinearMap.toContinuousLinearMap f
-          left_inv := fun _ => rfl
-          right_inv := fun _ => rfl
-          map_add' := fun _ _ => rfl
-          map_smul' := fun _ _ => rfl }
-      rw [φ.finrank_eq, Module.finrank_linearMap, ih]
-      ring
-
-omit [Module.Finite ℝ E] in
-private lemma chartLower_finrank_basis_pi (n : ℕ) :
-    Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) =
-      (Module.finrank ℝ E) ^ n := by
-  rw [Module.finrank_pi, Fintype.card_pi]
-  simp [Fintype.card_fin]
-
-private lemma chartLowerEvalBasisLinear_bijective (n : ℕ) :
-    Function.Bijective (chartLowerEvalBasisLinear (E := E) n) := by
-  have h_inj := chartLowerEvalBasisLinear_injective (E := E) n
-  refine ⟨h_inj, ?_⟩
-  have h_eq : Module.finrank ℝ (Tensor0SModel n ℝ E) =
-      Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) := by
-    rw [chartLower_finrank_tensor0SModel, chartLower_finrank_basis_pi]
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h_eq).mp h_inj
-
-private noncomputable def chartLowerEvalBasisCLE (n : ℕ) :
-    Tensor0SModel n ℝ E ≃L[ℝ]
-      ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) :=
-  (LinearEquiv.ofBijective (chartLowerEvalBasisLinear (E := E) n)
-    (chartLowerEvalBasisLinear_bijective (E := E) n)).toContinuousLinearEquiv
-
-@[simp] private lemma chartLowerEvalBasisCLE_apply (n : ℕ)
-    (Φ : Tensor0SModel n ℝ E)
-    (φ : Fin n → Fin (Module.finrank ℝ E)) :
-    chartLowerEvalBasisCLE (E := E) n Φ φ =
-      Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := rfl
-
 omit [IsManifold I ∞ M] in
 private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
     {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
@@ -467,20 +393,17 @@ private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
         Φ b (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))) U) :
     ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
-  have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
-      (fun b : M => chartLowerEvalBasisCLE (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
-    intro φ
-    exact h φ
-  have hsymm_smooth :
-      ContMDiff 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ)
-        𝓘(ℝ, Tensor0SModel n ℝ E) ∞
-        (chartLowerEvalBasisCLE (E := E) n).symm :=
-    (chartLowerEvalBasisCLE (E := E) n).symm.toContinuousLinearMap.contMDiff
-  have hcomp := hsymm_smooth.comp_contMDiffOn hpi
-  refine hcomp.congr ?_
-  intro b _
-  exact ((chartLowerEvalBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
+  let B : Module.Basis (Fin n → Fin (Module.finrank ℝ E)) ℝ (Tensor0SModel n ℝ E) :=
+    DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMapBasis
+      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) n
+  have hB : ∀ (φ : Fin n → Fin (Module.finrank ℝ E)) (Φ : Tensor0SModel n ℝ E),
+      B.coord φ Φ =
+        Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := by
+    intro φ Φ
+    rw [Module.Basis.coord_apply,
+      DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+  exact (ContMDiffOn.iff_components (b := B)).mpr
+    (fun φ => (h φ).congr (fun b _ => hB φ (Φ b)))
 
 private lemma chartGramBilin_basis_basis
     (g : SmoothRiemannianMetric I M) (α b : M)

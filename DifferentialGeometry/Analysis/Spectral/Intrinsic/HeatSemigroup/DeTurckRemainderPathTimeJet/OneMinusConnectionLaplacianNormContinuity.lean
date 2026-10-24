@@ -113,7 +113,7 @@ private theorem oneMinusConnLapSmooth_section_jointContMDiffOn
       SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
   rw [hsec]
 
-private theorem oneMinusConnLapSmoothIter_section_jointContMDiffOn
+theorem oneMinusConnLapSmoothIter_section_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (Sfam : ℝ → SmoothCcTensor g₀ 0 2) (S : Set ℝ) (k : ℕ)
     (hSfam : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)

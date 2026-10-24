@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
+import DifferentialGeometry.Geometry.Bundle.Section
 
 noncomputable section
 
@@ -116,129 +117,9 @@ private theorem contractTraceField_joint_pointwise (r s : ℕ) (x₀ : M) (z : M
           =
       Tensor0SBundle.modelContractTrace (𝕜 := ℝ) (E := E) r s
         ((trivializationAt (Tensor0SBundle.TensorRSModel (1 + r) (s + 1) ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace (1 + r) (s + 1) I y) x₀ ⟨z, Tz⟩).2) := by
-  let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (1 + r) (s + 1)
-  let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (s + 1)
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (1 + r)
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r
-  set L : E →L[ℝ] E := (trivializationAt E (TangentSpace I) x₀).symmL ℝ z with hLdef
-  set Linv : E →L[ℝ] E := (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt ℝ z with
-    hLinvdef
-  set Tx : Tensor0SBundle.TensorRSModel (1 + r) (s + 1) ℝ E :=
-    Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) (1 + r) (s + 1) z Tz with hTxdef
-  have hL : L.comp Linv = ContinuousLinearMap.id ℝ E := by
-    ext y
-    exact (trivializationAt E (TangentSpace I) x₀).symmL_continuousLinearMapAt (R := ℝ) hx y
-  have h_cLMAt : ∀ (k : ℕ) (U : Tensor0SBundle.Tensor0SSpace k I z) (v : Fin k → E),
-      (trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).continuousLinearMapAt ℝ z U v =
-      U (fun i => L (v i)) := by
-    intro k U v
-    rw [Trivialization.continuousLinearMapAt_apply,
-      show ⇑((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).linearMapAt ℝ z) =
-        fun y => (trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀ ⟨z, y⟩).2 from
-      (trivializationAt _ _ x₀).coe_linearMapAt_of_mem (R := ℝ) hx]
-    rfl
-  have h_symmL : ∀ (k : ℕ) (U : Tensor0SBundle.Tensor0SModel k ℝ E) (u : Fin k → E),
-      ((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).symmL ℝ z U) u =
-        U (fun i => Linv (u i)) := by
-    intro k U u
-    have h_inv : ∀ y : E, L (Linv y) = y := by
-      intro y
-      have h := congrArg (fun f : E →L[ℝ] E => f y) hL
-      simpa [ContinuousLinearMap.comp_apply] using h
-    have hu : u = fun i => L (Linv (u i)) := by
-      funext i; exact (h_inv (u i)).symm
-    calc
-      ((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).symmL ℝ z U) u
-          = ((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-              (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).symmL ℝ z U)
-              (fun i => L (Linv (u i))) := by rw [← hu]
-      _ = (trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).continuousLinearMapAt ℝ z
-            ((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-              (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).symmL ℝ z U)
-            (fun i => Linv (u i)) := (h_cLMAt k _ _).symm
-      _ = U (fun i => Linv (u i)) := by
-            rw [(trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-              (fun y : M => Tensor0SBundle.Tensor0SSpace k I y) x₀).continuousLinearMapAt_symmL
-              (R := ℝ) hx]
-  have h_input :
-      ((trivializationAt (Tensor0SBundle.TensorRSModel (1 + r) (s + 1) ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace (1 + r) (s + 1) I y) x₀ ⟨z, Tz⟩).2) =
-      (Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) (s + 1) L).comp
-        (Tx.comp (Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) (1 + r) Linv)) := by
-    refine ContinuousLinearMap.ext fun β => ?_
-    refine ContinuousMultilinearMap.ext fun v => ?_
-    change (trivializationAt (Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace (s + 1) I y) x₀).continuousLinearMapAt ℝ z
-        ((Tz) ((trivializationAt (Tensor0SBundle.Tensor0SModel (1 + r) ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace (1 + r) I y) x₀).symmL ℝ z β)) v =
-      ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) (s + 1) L)
-        (Tx ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) (1 + r) Linv) β))) v
-    rw [h_cLMAt, Tensor0SBundle.model_covariantChange_apply]
-    have hβ :
-        (trivializationAt (Tensor0SBundle.Tensor0SModel (1 + r) ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace (1 + r) I y) x₀).symmL ℝ z β =
-          Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := z)
-            ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) (1 + r) Linv) β) := by
-      apply Tensor0SBundle.Tensor0SSpace.toModel_injective
-      apply ContinuousMultilinearMap.ext
-      intro u
-      change Tensor0SBundle.Tensor0SSpace.toModel
-          ((trivializationAt (Tensor0SBundle.Tensor0SModel (1 + r) ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace (1 + r) I y) x₀).symmL ℝ z β) u =
-        ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) (1 + r) Linv) β) u
-      have hs := h_symmL (1 + r) β u
-      exact hs
-    rw [hβ]; rfl
-  have h_output :
-      (trivializationAt (Tensor0SBundle.TensorRSModel r s ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace r s I y) x₀
-        ⟨z, Tensor0SBundle.contractTrace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s z Tz⟩).2
-          =
-      (Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) s L).comp
-        ((Tensor0SBundle.modelContractTrace (𝕜 := ℝ) (E := E) r s Tx).comp
-          (Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) r Linv)) := by
-    refine ContinuousLinearMap.ext fun β => ?_
-    refine ContinuousMultilinearMap.ext fun v => ?_
-    change (trivializationAt (Tensor0SBundle.Tensor0SModel s ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace s I y) x₀).continuousLinearMapAt ℝ z
-        ((Tensor0SBundle.contractTrace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s z Tz)
-          ((trivializationAt (Tensor0SBundle.Tensor0SModel r ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace r I y) x₀).symmL ℝ z β)) v =
-      ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) s L)
-        ((Tensor0SBundle.modelContractTrace (𝕜 := ℝ) (E := E) r s Tx)
-          ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) r Linv) β))) v
-    rw [h_cLMAt, Tensor0SBundle.model_covariantChange_apply]
-    change ((Tensor0SBundle.modelContractTrace (𝕜 := ℝ) (E := E) r s
-          ((Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) (1 + r) (s + 1) z) Tz))
-        ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) r z)
-          ((trivializationAt (Tensor0SBundle.Tensor0SModel r ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace r I y) x₀).symmL ℝ z β))) (fun i => L (v i))
-              =
-      (((Tensor0SBundle.modelContractTrace (𝕜 := ℝ) (E := E) r s) Tx)
-        ((Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) r Linv) β)) (fun i => L (v i))
-    have hβ2 : (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) r z)
-          ((trivializationAt (Tensor0SBundle.Tensor0SModel r ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace r I y) x₀).symmL ℝ z β) =
-          (Tensor0SBundle.modelCovariantChange (𝕜 := ℝ) (E := E) r Linv) β := by
-      refine ContinuousMultilinearMap.ext fun u => ?_
-      rw [Tensor0SBundle.model_covariantChange_apply]
-      exact h_symmL r β u
-    rw [hβ2]
-  rw [h_input, h_output]
-  exact (Tensor0SBundle.model_contract_trace_naturality (𝕜 := ℝ) (E := E)
-    r s L Linv hL Tx).symm
+          (fun y : M => Tensor0SBundle.TensorRSSpace (1 + r) (s + 1) I y) x₀ ⟨z, Tz⟩).2)  := by
+  exact Tensor0SBundle.contract_trace_trivialization_eq (𝕜 := ℝ) (E := E) (H := H)
+    (I := I) (M := M) (r := r) (s := s) (x₀ := x₀) (x := z) hx Tz
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -412,24 +293,7 @@ theorem jointTotalSpace_add {d : ℕ} {S : Set ℝ}
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p + B p))
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact ((e.linear ℝ hx).map_add (A p) (B p)).symm
-  · exact ((e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_add
-      (A p₀) (B p₀)).symm
+  exact ContMDiffOn.add_bundle hA hB
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -447,24 +311,8 @@ theorem jointTotalSpace_sub {d : ℕ} {S : Set ℝ}
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p - B p))
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact ((e.linear ℝ hx).map_sub (A p) (B p)).symm
-  · exact ((e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_sub
-      (A p₀) (B p₀)).symm
+  simpa only [neg_smul, one_smul, sub_eq_add_neg] using
+    ContMDiffOn.add_bundle hA ((ContMDiffOn.smul_bundle (contMDiffOn_const (c := (-1 : ℝ))) hB))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -479,24 +327,7 @@ theorem jointTotalSpace_smul {d : ℕ} {S : Set ℝ} (a : ℝ)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (a • A p))
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  refine
-    ((contMDiffWithinAt_const (I := I.prod 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
-      (c := a)).smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact ((e.linear ℝ hx).map_smul a (A p)).symm
-  · exact ((e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_smul
-      a (A p₀)).symm
+  simpa only using ContMDiffOn.smul_bundle (contMDiffOn_const (c := a)) hA
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -515,26 +346,7 @@ theorem jointTotalSpaceRS_add {r s : ℕ} {S : Set ℝ}
         (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z) p.1 (A p + B p))
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.TensorRSModel r s ℝ E)
-    (fun z : M => Tensor0SBundle.TensorRSSpace r s I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.TensorRSModel r s ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.TensorRSModel r s ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    rw [Pi.add_apply]
-    exact (e.linear ℝ hx).map_add (A p) (B p)
-  · rw [Pi.add_apply]
-    exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_add
-      (A p₀) (B p₀)
+  exact ContMDiffOn.add_bundle hA hB
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -549,23 +361,7 @@ theorem jointTotalSpaceRS_const_smul {r s : ℕ} {S : Set ℝ} (a : ℝ)
         (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z) p.1 (a • A p))
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.TensorRSModel r s ℝ E)
-    (fun z : M => Tensor0SBundle.TensorRSSpace r s I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.TensorRSModel r s ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z)).mp (hA p₀ hp₀)
-  refine ((contMDiffWithinAt_const (c := a)).smul (I := 𝓘(ℝ, ℝ))
-    hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_smul a (A p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_smul
-      a (A p₀)
+  simpa only using ContMDiffOn.smul_bundle (contMDiffOn_const (c := a)) hA
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -584,23 +380,7 @@ theorem jointTotalSpaceRS_sub {r s : ℕ} {S : Set ℝ}
         (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z) p.1 (A p - B p))
       ((Set.univ : Set M) ×ˢ S) := by
   let := Tensor0SBundle.tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.TensorRSModel r s ℝ E)
-    (fun z : M => Tensor0SBundle.TensorRSSpace r s I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.TensorRSModel r s ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.TensorRSModel r s ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r s I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_sub (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_sub
-      (A p₀) (B p₀)
+  simpa only [neg_smul, one_smul, sub_eq_add_neg] using
+    ContMDiffOn.add_bundle hA ((ContMDiffOn.smul_bundle (contMDiffOn_const (c := (-1 : ℝ))) hB))
 
 end DifferentialGeometry

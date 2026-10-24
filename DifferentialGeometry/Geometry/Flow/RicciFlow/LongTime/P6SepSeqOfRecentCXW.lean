@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepRhoPlusFixV2P6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthLateness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Estimates.ProfileBounds
 
 set_option autoImplicit false
 
@@ -20,18 +21,8 @@ private theorem ceiling_absorption_CXW (q : CutoffParameters)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) {t N : ℝ} (ht : 0 ≤ t) (hN : 0 ≤ N) :
     N * max N (q.neckRadius t ^ 2)⁻¹ ≤
       max N (N ^ 2 * q.neckRadius 0 ^ 2) * (q.neckRadius t ^ 2)⁻¹ := by
-  have hrt := q.neckRadius_pos t ht
-  have hnr := hanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr ht) ht
-  have hsq := pow_le_pow_left₀ hrt.le hnr 2
-  rw [mul_max_of_nonneg _ _ hN]
-  refine max_le ?_ ?_
-  · rw [← div_eq_mul_inv]
-    apply (le_div_iff₀ (sq_pos_of_pos hrt)).mpr
-    calc N * N * q.neckRadius t ^ 2 = N ^ 2 * q.neckRadius t ^ 2 := by ring
-      _ ≤ N ^ 2 * q.neckRadius 0 ^ 2 :=
-        mul_le_mul_of_nonneg_left hsq (sq_nonneg N)
-      _ ≤ max N (N ^ 2 * q.neckRadius 0 ^ 2) := le_max_right _ _
-  · exact mul_le_mul_of_nonneg_right (le_max_left _ _) (inv_nonneg.mpr (sq_nonneg _))
+  exact DifferentialGeometry.Analysis.mul_max_inv_sq_le_max_mul_inv_sq
+    q.neckRadius_pos hanti ht hN
 
 theorem sepRhoPlus_young_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)

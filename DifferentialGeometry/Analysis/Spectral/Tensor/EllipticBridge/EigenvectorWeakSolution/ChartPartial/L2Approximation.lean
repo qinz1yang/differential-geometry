@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.UniformBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.CLM
 
 open DifferentialGeometry.Geometry.Curvature
 

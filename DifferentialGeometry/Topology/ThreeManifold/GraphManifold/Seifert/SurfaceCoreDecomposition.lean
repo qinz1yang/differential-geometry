@@ -1058,28 +1058,25 @@ theorem exists_split_margin (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     ((isClosed_le continuous_const hh).inter (isClosed_le hh continuous_const)).isCompact
   let g : compSet D i x₀ → ℝ := fun y => min (F y - D.level i.castSucc) (D.level i.succ - F y)
   have hg : Continuous g := (hF.sub continuous_const).min (continuous_const.sub hF)
-  rcases C.eq_empty_or_nonempty with hCe | hCne
-  · refine ⟨1, one_pos, fun y h1 h2 => absurd (show y ∈ C from ⟨h1, h2⟩) ?_⟩
-    rw [hCe]
-    exact notMem_empty y
-  · obtain ⟨y₀, hy₀C, hy₀⟩ := hC.exists_isMinOn hCne hg.continuousOn
-    have hpos : 0 < g y₀ := by
-      have hS := (mem_slabSet_iff hab.le y₀.val).mp y₀.2
-      have h1 : 1 / 4 ≤ mobiusHeight (sd.e y₀).val := hy₀C.1
-      have h2 : mobiusHeight (sd.e y₀).val ≤ 7 / 4 := hy₀C.2
-      have hne1 : F y₀ ≠ D.level i.castSucc := fun he => by
-        have := (sd.he y₀).1.mp he
-        linarith
-      have hne2 : F y₀ ≠ D.level i.succ := fun he => by
-        have := (sd.he y₀).2.mp he
-        linarith
-      exact lt_min (sub_pos.mpr (lt_of_le_of_ne hS.1 (Ne.symm hne1)))
-        (sub_pos.mpr (lt_of_le_of_ne hS.2 hne2))
-    refine ⟨g y₀, hpos, fun y h1 h2 => ?_⟩
-    have hle : g y₀ ≤ g y := hy₀ (show y ∈ C from ⟨h1, h2⟩)
-    have hm1 : g y ≤ F y - D.level i.castSucc := min_le_left _ _
-    have hm2 : g y ≤ D.level i.succ - F y := min_le_right _ _
-    exact ⟨by linarith, by linarith⟩
+  have hpos : ∀ y ∈ C, 0 < g y := by
+    intro y hy
+    have hS := (mem_slabSet_iff hab.le y.val).mp y.2
+    have h1 : 1 / 4 ≤ mobiusHeight (sd.e y).val := hy.1
+    have h2 : mobiusHeight (sd.e y).val ≤ 7 / 4 := hy.2
+    have hne1 : F y ≠ D.level i.castSucc := fun he => by
+      have := (sd.he y).1.mp he
+      linarith
+    have hne2 : F y ≠ D.level i.succ := fun he => by
+      have := (sd.he y).2.mp he
+      linarith
+    exact lt_min (sub_pos.mpr (lt_of_le_of_ne hS.1 (Ne.symm hne1)))
+      (sub_pos.mpr (lt_of_le_of_ne hS.2 hne2))
+  obtain ⟨m, hm, hmle⟩ := hC.exists_forall_le' hg.continuousOn (a := 0) hpos
+  refine ⟨m, hm, fun y h1 h2 => ?_⟩
+  have hle : m ≤ g y := hmle y ⟨h1, h2⟩
+  have hm1 : g y ≤ F y - D.level i.castSucc := min_le_left _ _
+  have hm2 : g y ≤ D.level i.succ - F y := min_le_right _ _
+  exact ⟨by linarith, by linarith⟩
 
 theorem exists_planarMobiusDecomposition_of_margin (hgap : D.κ < D.level 1 - D.level 0)
     (hsk : ∀ π : PIdx D, Nonempty (SlabPiece D π.1 (pRep D π).2) ∨

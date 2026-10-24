@@ -13,6 +13,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEi
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
+import DifferentialGeometry.Geometry.Metric.TensorInnerPointwiseSmoothness
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply)
 open DifferentialGeometry.Geometry.Curvature
@@ -481,11 +482,12 @@ theorem tensorInnerPointwise_pair_section_jointContMDiffOn
       (fun p => (B p.2).toSection p.1 (ContinuousMultilinearMap.constOfIsEmpty ℝ
         (fun _ : Fin 0 => TangentSpace I p.1) (1 : ℝ)))
       (fun p => (B p.2).toFun p.1) (harmOf B) (hTvalOf B hB) φ
-  exact chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder (I := I) (M := M) hN g₀ α
-    (0 + 2)
-    (fun p => loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 ((A p.2).toFun p.1))
-    (fun p => loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 ((B p.2).toFun p.1))
-    hcoeff_A hcoeff_B
+  exact ContMDiffOn.congr
+    (DifferentialGeometry.Tensor.tensorInnerPointwise_jointContMDiffOn
+      (I := I) (M := M) hN g₀ 0 2 α
+      (fun p => (A p.2).toSection p.1) (fun p => (B p.2).toSection p.1)
+      hcoeff_A hcoeff_B)
+    (fun p hp => (hbridge p hp).symm)
 
 end FiniteOrderPairing
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusRegularCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+import DifferentialGeometry.Geometry.Fibration.Quotient
 
 set_option autoImplicit false
 
@@ -257,99 +258,57 @@ private def twistedCoverProjectionMap
   ⟨fun c => twistedCoverProjection Ψ honto c.val,
     (contMDiff_twistedCoverProjection Ψ honto hrel hl).continuous.comp continuous_subtype_val⟩
 
-private theorem exists_twistedCoverTrivialization
+theorem exists_twistedCoverTrivialization
     (hl : IsLocalDiffeomorph mobiusTwistedCoverModel C.model ∞ Ψ)
     (b : mobiusSurface.{u}.Carrier) :
     ∃ V : TopologicalSpace.Opens mobiusSurface.{u}.Carrier, b ∈ V ∧
     ∃ e : ↥(TopologicalSpace.Opens.comap (twistedCoverProjectionMap Ψ honto hrel hl) V)
         ≃ₘ⟮C.model, (SurfaceModel.model mobiusSurface.{u}.kind).prod (𝓡 1)⟯ (V × Circle),
       ∀ x, (e x).1.val = (twistedCoverProjectionMap Ψ honto hrel hl) x.val := by
-  let a : MobiusCoverBase := Function.surjInv mobiusRegularBaseParam_surjective b
-  have ha : mobiusRegularBaseParam a = b := Function.surjInv_eq _ b
-  let hπ := isLocalDiffeomorph_mobiusRegularBaseParam a
-  let V : TopologicalSpace.Opens mobiusSurface.{u}.Carrier :=
-    ⟨hπ.localInverse.source, hπ.localInverse.open_source⟩
-  have hb : b ∈ V := ha ▸ hπ.localInverse_mem_source
-  let α : V → MobiusCoverBase := fun v => hπ.localInverse v.val
-  have hα : IsLocalDiffeomorph (SurfaceModel.model mobiusSurface.{u}.kind)
-      mobiusCoverBaseModel ∞ α :=
-    DifferentialGeometry.isLocalDiffeomorph_restrict_open V
-      (fun v => hπ.localInverse.isLocalDiffeomorphAt _ _ ∞ v.property)
-  have hαbase (v : V) : mobiusRegularBaseParam (α v) = v.val :=
-    hπ.localInverse_right_inv v.property
-  let P : C((⊤ : TopologicalSpace.Opens C.Carrier), mobiusSurface.{u}.Carrier) :=
-    twistedCoverProjectionMap Ψ honto hrel hl
-  let W := TopologicalSpace.Opens.comap P V
-  let f : V × Circle → C.Carrier := fun q => Ψ (α q.1, q.2)
-  have hf : IsLocalDiffeomorph
-      ((SurfaceModel.model mobiusSurface.{u}.kind).prod (𝓡 1)) C.model ∞ f :=
-    DifferentialGeometry.isLocalDiffeomorph_comp hl
-      (hα.prodMap (Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph)
-  have hfP (q : V × Circle) : twistedCoverProjection Ψ honto (f q) = q.1.val :=
-    (twistedCoverProjection_apply Ψ honto hrel (α q.1, q.2)).trans (hαbase q.1)
-  let fU : V × Circle → (⊤ : TopologicalSpace.Opens C.Carrier) :=
-    fun q => ⟨f q, mem_univ (f q)⟩
-  have hfW (q : V × Circle) : fU q ∈ W := by
-    change twistedCoverProjection Ψ honto (f q) ∈ V
-    rw [hfP q]
-    exact q.1.property
-  let E : V × Circle → W := fun q => ⟨fU q, hfW q⟩
-  have hE : IsLocalDiffeomorph
-      ((SurfaceModel.model mobiusSurface.{u}.kind).prod (𝓡 1)) C.model ∞ E := by
-    intro q
-    exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hfW
-      (DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
-        (fun r => mem_univ (f r)) (hf q))
-  have hEinj : Function.Injective E := by
-    intro q r he
-    have hc : Ψ (α q.1, q.2) = Ψ (α r.1, r.2) :=
-      congrArg (fun w : W => w.val.val) he
-    rcases (hrel (α q.1, q.2) (α r.1, r.2)).mp hc with hs | hs
-    · have hsbase : α r.1 = α q.1 :=
-        congrArg (fun p : MobiusCoverBase × Circle => p.1) hs
-      apply Prod.ext
-      · apply Subtype.ext
-        exact (hαbase q.1).symm.trans
-          ((congrArg mobiusRegularBaseParam hsbase.symm).trans (hαbase r.1))
-      · exact (congrArg (fun p : MobiusCoverBase × Circle => p.2) hs).symm
-    · have hsbase : α r.1 = mobiusTwistedBaseDeck (α q.1) :=
-        congrArg (fun p : MobiusCoverBase × Circle => p.1) hs
-      have hqr : r.1 = q.1 := by
-        apply Subtype.ext
-        exact (hαbase r.1).symm.trans
-          ((congrArg mobiusRegularBaseParam hsbase).trans
-            ((mobiusRegularBaseParam_deck (α q.1)).trans (hαbase q.1)))
-      have hfix : mobiusTwistedBaseDeck (α q.1) = α q.1 :=
-        hsbase.symm.trans (congrArg α hqr)
-      exact False.elim (mobiusTwistedBaseDeck_ne (α q.1) hfix)
-  have hEsurj : Function.Surjective E := by
+  let sigma : MobiusCoverBase ≃ MobiusCoverBase :=
+    { toFun := mobiusTwistedBaseDeck
+      invFun := mobiusTwistedBaseDeck
+      left_inv := by
+        intro p
+        change (-(-p.1), unitInterval.symm (unitInterval.symm p.2)) = p
+        rw [neg_neg, unitInterval.symm_symm]
+      right_inv := by
+        intro p
+        change (-(-p.1), unitInterval.symm (unitInterval.symm p.2)) = p
+        rw [neg_neg, unitInterval.symm_symm] }
+  let alpha : Circle ≃ Circle :=
+    { toFun := fun z => z⁻¹
+      invFun := fun z => z⁻¹
+      left_inv := by intro z; simp
+      right_inv := by intro z; simp }
+  let q0 : MobiusCoverBase × Circle → (⊤ : TopologicalSpace.Opens C.Carrier) :=
+    fun x => ⟨Ψ x, mem_univ (Ψ x)⟩
+  have hq0 : IsLocalDiffeomorph mobiusTwistedCoverModel C.model ∞ q0 := by
+    intro x
+    exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
+      (fun _ => mem_univ (Ψ x)) (hl x)
+  have hq0surj : Function.Surjective q0 := by
     intro w
-    obtain ⟨p, hp⟩ := honto w.val.val
-    have hpb : mobiusRegularBaseParam p.1 ∈ V := by
-      rw [← twistedCoverProjection_apply Ψ honto hrel p, hp]
-      exact w.property
-    let v : V := ⟨mobiusRegularBaseParam p.1, hpb⟩
-    have hπeq : mobiusRegularBaseParam p.1 = mobiusRegularBaseParam (α v) :=
-      (hαbase v).symm
-    rcases (mobiusRegularBaseParam_eq_iff p.1 (α v)).mp hπeq with hs | hs
-    · refine ⟨(v, p.2), ?_⟩
-      apply Subtype.ext
-      apply Subtype.ext
-      change Ψ (α v, p.2) = w.val.val
-      rw [hs]
-      exact hp
-    · refine ⟨(v, p.2⁻¹), ?_⟩
-      apply Subtype.ext
-      apply Subtype.ext
-      change Ψ (α v, p.2⁻¹) = w.val.val
-      rw [hs]
-      exact ((hrel p (mobiusTwistedDeck p)).mpr (Or.inr rfl)).symm.trans hp
-  let D := hE.diffeomorphOfBijective ⟨hEinj, hEsurj⟩
-  refine ⟨V, hb, D.symm, ?_⟩
-  intro x
-  exact (hfP (D.symm x)).symm.trans
-    (congrArg (twistedCoverProjection Ψ honto)
-      (congrArg (fun w : W => w.val.val) (D.apply_symm_apply x)))
+    obtain ⟨x, hx⟩ := honto w.val
+    exact ⟨x, Subtype.ext hx⟩
+  have hq0fib : ∀ x y, q0 x = q0 y ↔ y = x ∨ y = (sigma x.1, alpha x.2) := by
+    intro x y
+    rw [Subtype.ext_iff]
+    exact hrel x y
+  obtain ⟨V, hb, e, he⟩ :=
+    DifferentialGeometry.Geometry.Fibration.exists_fibreBundle_of_freeInvolution
+      (IP := mobiusCoverBaseModel) (IF := 𝓡 1) (IM := SurfaceModel.model mobiusSurface.{u}.kind)
+      (IC := C.model) (B := MobiusCoverBase) (F := Circle)
+      (M := mobiusSurface.{u}.Carrier) (C := (⊤ : TopologicalSpace.Opens C.Carrier))
+      sigma alpha mobiusRegularBaseParam q0 (twistedCoverProjectionMap Ψ honto hrel hl)
+      isLocalDiffeomorph_mobiusRegularBaseParam mobiusRegularBaseParam_surjective
+      mobiusRegularBaseParam_eq_iff hq0 hq0surj hq0fib
+      (fun x => by
+        change twistedCoverProjection Ψ honto (Ψ x) = mobiusRegularBaseParam x.1
+        exact twistedCoverProjection_apply Ψ honto hrel x)
+      (twistedCoverProjectionMap Ψ honto hrel hl).continuous
+      (by intro x; exact mobiusTwistedBaseDeck_ne x) b
+  exact ⟨V, hb, e, he⟩
 
 end Descent
 

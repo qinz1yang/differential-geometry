@@ -17,12 +17,21 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 theorem isClopen_preimage_pathComponentIn {M : Type u} [TopologicalSpace M]
     [LocallyPathConnectedSpace M] {O : Set M} (hO : IsOpen O) (x : M) :
     IsClopen (Subtype.val ⁻¹' pathComponentIn O x : Set O) := by
-  refine isClopen_preimage_of_cover (D := O \ pathComponentIn O x) (hO.pathComponentIn x)
-    (isOpen_diff_pathComponentIn hO x) (fun y hy => ?_) ?_
-  · by_cases h : y ∈ pathComponentIn O x
-    · exact Or.inl h
-    · exact Or.inr ⟨hy, h⟩
-  · exact Set.disjoint_left.mpr fun _ h h' => h'.2 h
+  by_cases hx : x ∈ O
+  · let _ : LocallyPathConnectedSpace O := hO.locallyPathConnectedSpace
+    let xO : O := ⟨x, hx⟩
+    have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = pathComponent xO := by
+      ext y
+      change JoinedIn O x (y : M) ↔ Joined xO y
+      exact joinedIn_iff_joined hx y.2
+    rw [hpre]
+    exact IsClopen.pathComponent xO
+  · have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = ∅ := by
+      ext y
+      change JoinedIn O x (y : M) ↔ False
+      exact ⟨fun hy => hx hy.source_mem, False.elim⟩
+    rw [hpre]
+    exact isClopen_empty
 
 namespace TorusPresentation
 

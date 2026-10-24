@@ -313,17 +313,23 @@ theorem timeL2_norm_le_of_ae_bound
     (f : timeL2 X T) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ᵐ s ∂(timeMeasure T), ‖f s‖ ≤ C) :
     ‖f‖ ≤ Real.sqrt T * C := by
-  rw [show (‖f‖ : ℝ) = (eLpNorm f 2 (timeMeasure T)).toReal from rfl]
-  have hle := eLpNorm_le_of_ae_bound (μ := timeMeasure T) (p := 2)
-    (Lp.memLp f).aestronglyMeasurable hbound
-  refine le_trans (ENNReal.toReal_mono ?_ hle) ?_
-  · exact ENNReal.mul_ne_top
-      (by rw [TimeSobolev.timeMeasure_univ]
-          exact ENNReal.rpow_ne_top_of_nonneg (by norm_num) (by finiteness))
-      ENNReal.ofReal_ne_top
-  · rw [ENNReal.toReal_mul, TimeSobolev.timeMeasure_univ,
-      show ((2 : ℝ≥0∞).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
-      TimeSobolev.toReal_ofReal_rpow_half, ENNReal.toReal_ofReal hC]
+  have h := Lp.norm_le_of_ae_bound (μ := timeMeasure T) hC hbound
+  have hcoe : ((measureUnivNNReal (timeMeasure T) : ℝ≥0) : ℝ) ^ (1 / 2 : ℝ) =
+      Real.sqrt T := by
+    rcases le_or_gt 0 T with hT | hT
+    · have hm : ((measureUnivNNReal (timeMeasure T) : ℝ≥0) : ℝ) = T := by
+        change (timeMeasure T Set.univ).toReal = T
+        rw [TimeSobolev.timeMeasure_univ]
+        exact ENNReal.toReal_ofReal hT
+      rw [hm, Real.sqrt_eq_rpow]
+    · have hm : ((measureUnivNNReal (timeMeasure T) : ℝ≥0) : ℝ) = 0 := by
+        change (timeMeasure T Set.univ).toReal = 0
+        rw [TimeSobolev.timeMeasure_univ, ENNReal.ofReal_eq_zero.2 hT.le,
+          ENNReal.toReal_zero]
+      rw [hm, Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0),
+        Real.sqrt_eq_zero'.2 hT.le]
+  rw [show ((2 : ℝ≥0∞).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num, hcoe] at h
+  exact h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem truncatedNonlin_norm_le {L_R : ℝ≥0} {R : ℝ} (hR : 0 ≤ R)

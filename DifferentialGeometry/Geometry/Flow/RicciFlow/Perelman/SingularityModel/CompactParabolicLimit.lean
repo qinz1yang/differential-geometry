@@ -9,7 +9,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness

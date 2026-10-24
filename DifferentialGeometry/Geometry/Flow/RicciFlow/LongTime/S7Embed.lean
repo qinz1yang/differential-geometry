@@ -273,6 +273,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Metric.Pullback.Local
 
 set_option autoImplicit false
 
@@ -345,16 +346,33 @@ theorem pullbackOfImmersion_eq_cross {P Q N : Type u}
     gN.pullbackOfImmersion (I := 𝓡 3) G hG hGinj =
       Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3)
         (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj) e := by
-  have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-  have hG' : G = F ∘ e := funext fun x => (hGF x).symm
-  subst hG'
-  ext x v w
-  rw [SmoothRiemannianMetric.pullbackOfImmersion_inner,
-    Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.pullbackOfImmersion_inner]
-  rw [mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) x
-      ((hF (e x)).mdifferentiableAt hinf) ((e.contMDiff x).mdifferentiableAt hinf) (v := v),
-    mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) x
-      ((hF (e x)).mdifferentiableAt hinf) ((e.contMDiff x).mdifferentiableAt hinf) (v := w)]
-  rfl
+  have heinj : ∀ x, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e : P → Q) x) := by
+    intro x
+    rw [← e.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
+    exact (e.mfderivToContinuousLinearEquiv infty_ne_zero x).injective
+  have hcomp := SmoothRiemannianMetric.pullbackOfImmersion_comp
+    (g := gN) (h := F) (f := (e : P → Q)) hF e.contMDiff hFinj heinj
+  have hleft : gN.pullbackOfImmersion (I := 𝓡 3) G hG hGinj =
+      gN.pullbackOfImmersion (I := 𝓡 3) (F ∘ (e : P → Q)) (hF.comp e.contMDiff)
+        (fun x => by
+          rw [mfderiv_comp x (hF.mdifferentiableAt infty_ne_zero)
+            (e.contMDiff.mdifferentiableAt infty_ne_zero)]
+          exact (hFinj ((e : P → Q) x)).comp (heinj x)) := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro x v w
+    rw [SmoothRiemannianMetric.pullbackOfImmersion_inner,
+      SmoothRiemannianMetric.pullbackOfImmersion_inner]
+    rw [show G = F ∘ (e : P → Q) from funext fun x => (hGF x).symm]
+  have hcross : Diffeomorph.pullbackMetricCross (I := 𝓡 3) (J := 𝓡 3)
+        (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj) e =
+      (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj).pullbackOfImmersion
+        (I := 𝓡 3) (e : P → Q) e.contMDiff heinj := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro x v w
+    rw [Diffeomorph.pullbackMetricCross_inner,
+      SmoothRiemannianMetric.pullbackOfImmersion_inner]
+    rfl
+  rw [hleft, hcross]
+  exact hcomp.symm
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -1,5 +1,6 @@
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.Compactness.Compact
+import DifferentialGeometry.Topology.Connected.FiniteClosedCover
 
 open Set
 
@@ -43,5 +44,16 @@ theorem exists_finite_isConnected_partition {X ι : Type*} [TopologicalSpace X]
     · intro x hx
       obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
       exact mem_sUnion.mpr ⟨B ⟨i, hi⟩, ⟨⟨i, hi⟩, rfl⟩, hAB ⟨i, hi⟩ hxi⟩
+
+
+theorem connectedComponentIn_iUnion_of_isCompact_isPreconnected {H : Type*}
+    [TopologicalSpace H] [T2Space H] {ι : Type*} [Finite ι] {s : ι → Set H}
+    (hc : ∀ i, IsCompact (s i)) (hp : ∀ i, IsPreconnected (s i))
+    (hd : Pairwise fun i j => Disjoint (s i) (s j)) {i : ι} {x : H}
+    (hx : x ∈ s i) : connectedComponentIn (⋃ j, s j) x = s i := by
+  refine Subset.antisymm ?_ ((hp i).subset_connectedComponentIn hx (subset_iUnion s i))
+  exact (isPreconnected_connectedComponentIn (F := ⋃ j, s j) (x := x)).subset_of_subset_iUnion_disjoint_closed
+    (fun j => (hc j).isClosed) hd (connectedComponentIn_subset _ _)
+    ⟨x, mem_connectedComponentIn (mem_iUnion.mpr ⟨i, hx⟩), hx⟩
 
 end DifferentialGeometry.Topology

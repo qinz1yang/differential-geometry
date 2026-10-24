@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Comparison
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Koszul
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -291,28 +293,18 @@ theorem finiteDifferenceKoszulInFrame
     (i j l : Idx) :
     2 * connectionDiffLoweredInFrame (I := I) S frame var base var x i j l =
       finiteDifferenceKoszulRHSInFrame (I := I) S frame base var x i j l := by
-  rw [finiteDifferenceKoszulRHSInFrame]
-  rw [metricCovDerivCompInFrameAtBase_eq_connectionDiff
-    (I := I) S frame hframe hu hx hvar i j l]
-  rw [metricCovDerivCompInFrameAtBase_eq_connectionDiff
-    (I := I) S frame hframe hu hx hvar j i l]
-  rw [metricCovDerivCompInFrameAtBase_eq_connectionDiff
-    (I := I) S frame hframe hu hx hvar l i j]
-  have hji := connectionDiffLoweredInFrame_symm
-    (I := I) S frame hframe hu hx (metricTime := var) hbase hvar j i l
-  have hli := connectionDiffLoweredInFrame_symm
-    (I := I) S frame hframe hu hx (metricTime := var) hbase hvar l i j
-  have hlj := connectionDiffVectorInFrame_symm
-    (I := I) S frame hframe hu hx hbase hvar l j
-  have hsym1 :
-      (S.family.metric var).inner x (frame j x)
-          (connectionDiffVectorInFrame (I := I) S frame base var x i l) =
-        connectionDiffLoweredInFrame (I := I) S frame var base var x i l j := by
-    unfold connectionDiffLoweredInFrame
-    exact (S.family.metric var).symm x (frame j x)
-      (connectionDiffVectorInFrame (I := I) S frame base var x i l)
-  rw [hji, hli, hlj, hsym1]
-  ring
+  have hcomp :=
+    DifferentialGeometry.Geometry.Connection.two_mul_leviCivita_sub_connection_inner_eq_metricCovDeriv_sum
+      (I := I) (g := S.family.metric var)
+      (nabla := S.family.connection var) (nabla' := S.family.connection base)
+      (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩)
+      (SolutionOn.leviCivita (I := I) S ⟨base, hbase⟩).2
+      frame hframe hu hx i j l
+  simpa [finiteDifferenceKoszulRHSInFrame, metricCovDerivCompInFrameAtBase,
+    DifferentialGeometry.Geometry.Connection.metricCovDerivComp,
+    connectionDiffLoweredInFrame, connectionDiffVectorInFrame, map_sub,
+    DifferentialGeometry.Geometry.Connection.connectionDiffLowered] using hcomp
+
 
 def ConnectionPairingDerivativeInFrameOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

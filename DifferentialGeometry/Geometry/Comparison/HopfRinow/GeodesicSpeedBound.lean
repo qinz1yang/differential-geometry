@@ -33,6 +33,7 @@ import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Metric.Path.Speed
+import DifferentialGeometry.Topology.EMetricSpace.Cauchy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -41,7 +42,7 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
+open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -438,72 +439,37 @@ theorem maximalGeodesic_cauchySeq_of_tendsto_sup
     CauchySeq (fun n => maximalGeodesic (I := I) g p v (tₙ n)) := by
   set γ : ℝ → M := maximalGeodesic (I := I) g p v with hγ_def
   set c : ℝ := Real.sqrt ((g.inner p) v v) with hc_def
-  have hc_nn : (0 : ℝ) ≤ c := Real.sqrt_nonneg _
-  have htₙ_cauchy : CauchySeq tₙ := htₙ_lim.cauchySeq
-  rw [Metric.cauchySeq_iff] at htₙ_cauchy
-  rw [EMetric.cauchySeq_iff]
-  intro ε hε
-  obtain ⟨δ₀, hδ₀_nn, hδ₀_ofReal_pos, hδ₀_ofReal_lt⟩ :=
-    ENNReal.lt_iff_exists_real_btwn.mp hε
-  have hδ₀_pos : 0 < δ₀ := ENNReal.ofReal_pos.mp hδ₀_ofReal_pos
-  have hcc_pos : 0 < c + 1 := by linarith
-  set δ : ℝ := δ₀ / (c + 1) with hδ_def
-  have hδ_pos : 0 < δ := div_pos hδ₀_pos hcc_pos
-  obtain ⟨N, hN⟩ := htₙ_cauchy δ hδ_pos
-  refine ⟨N, fun m hm n hn => ?_⟩
-  set s : ℝ := min (tₙ m) (tₙ n) with hs_def
-  set t : ℝ := max (tₙ m) (tₙ n) with ht_def
-  have hst : s ≤ t := min_le_max
-  have h_bound :
-      riemannianEDist I (γ s) (γ t) ≤ ENNReal.ofReal (c * (t - s)) := by
-    have :=
-      maximalGeodesic_edist_le_speed_mul_time (I := I) g p v (s := s) (t := t)
-        hst (hγ_smooth.contMDiffOn) hSpeedBound
-    simpa [hγ_def, hc_def] using this
-  have h_edist_bound :
-      edist (γ s) (γ t) ≤ ENNReal.ofReal (c * (t - s)) := by
-    rw [IsRiemannianManifold.out (I := I) (γ s) (γ t)]
-    exact h_bound
-  have h_edist_eq :
-      edist (γ (tₙ m)) (γ (tₙ n)) = edist (γ s) (γ t) := by
-    rcases le_total (tₙ m) (tₙ n) with h | h
-    · have hs_eq : s = tₙ m := by rw [hs_def, min_eq_left h]
-      have ht_eq : t = tₙ n := by rw [ht_def, max_eq_right h]
-      rw [hs_eq, ht_eq]
-    · have hs_eq : s = tₙ n := by rw [hs_def, min_eq_right h]
-      have ht_eq : t = tₙ m := by rw [ht_def, max_eq_left h]
-      rw [hs_eq, ht_eq, edist_comm]
-  have ht_sub_s : t - s = |tₙ m - tₙ n| := by
-    rcases le_total (tₙ m) (tₙ n) with h | h
-    · rw [hs_def, ht_def, min_eq_left h, max_eq_right h,
-          abs_of_nonpos (sub_nonpos.mpr h)]
-      ring
-    · rw [hs_def, ht_def, min_eq_right h, max_eq_left h,
-          abs_of_nonneg (sub_nonneg.mpr h)]
-  have h_dist_lt : |tₙ m - tₙ n| < δ := by
-    have := hN m hm n hn
-    rwa [Real.dist_eq] at this
-  have ht_sub_s_nn : 0 ≤ t - s := sub_nonneg.mpr hst
-  have h_ct_sub_s_le : c * (t - s) ≤ c * δ := by
-    have h_abs_lt : t - s < δ := by rw [ht_sub_s]; exact h_dist_lt
-    exact mul_le_mul_of_nonneg_left h_abs_lt.le hc_nn
-  have h_cdelta_lt_real : c * δ < δ₀ := by
-    rw [hδ_def]
-    have hrw : c * (δ₀ / (c + 1)) = δ₀ * (c / (c + 1)) := by ring
-    rw [hrw]
-    have hfrac_lt_one : c / (c + 1) < 1 := by
-      rw [div_lt_one hcc_pos]; linarith
-    have := (mul_lt_mul_of_pos_left hfrac_lt_one hδ₀_pos)
-    rwa [mul_one] at this
-  calc edist (γ (tₙ m)) (γ (tₙ n))
-      = edist (γ s) (γ t) := h_edist_eq
-    _ ≤ ENNReal.ofReal (c * (t - s)) := h_edist_bound
-    _ ≤ ENNReal.ofReal (c * δ) := ENNReal.ofReal_le_ofReal h_ct_sub_s_le
-    _ < ENNReal.ofReal δ₀ := by
-          rw [ENNReal.ofReal_lt_ofReal_iff hδ₀_pos]
-          exact h_cdelta_lt_real
-    _ < ε := hδ₀_ofReal_lt
-
+  let C : ℝ≥0 := ⟨c, Real.sqrt_nonneg _⟩
+  have hLip : LipschitzWith C γ := by
+    intro s t
+    rcases le_total s t with hst | hst
+    · have h := maximalGeodesic_edist_le_speed_mul_time (I := I) g p v (s := s) (t := t)
+        hst (hγ_smooth.contMDiffOn.mono (Set.subset_univ _)) hSpeedBound
+      calc
+        edist (γ s) (γ t) = riemannianEDist I (γ s) (γ t) :=
+          IsRiemannianManifold.out (I := I) (γ s) (γ t)
+        _ ≤ ENNReal.ofReal (c * (t - s)) := by
+          simpa only [hγ_def, hc_def] using h
+        _ = (C : ℝ≥0∞) * edist s t := by
+          rw [edist_dist, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hst)]
+          rw [show t - s = -(s - t) by ring]
+          rw [ENNReal.coe_nnreal_eq]
+          exact ENNReal.ofReal_mul C.2
+    · have h := maximalGeodesic_edist_le_speed_mul_time (I := I) g p v (s := t) (t := s)
+        hst (hγ_smooth.contMDiffOn.mono (Set.subset_univ _)) hSpeedBound
+      calc
+        edist (γ s) (γ t) = edist (γ t) (γ s) := edist_comm _ _
+        _ = riemannianEDist I (γ t) (γ s) :=
+          IsRiemannianManifold.out (I := I) (γ t) (γ s)
+        _ ≤ ENNReal.ofReal (c * (s - t)) := by
+          simpa only [hγ_def, hc_def] using h
+        _ = (C : ℝ≥0∞) * edist s t := by
+          rw [edist_dist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hst)]
+          rw [ENNReal.coe_nnreal_eq]
+          exact ENNReal.ofReal_mul C.2
+  have hcauchy := DifferentialGeometry.Cauchy.cauchySeq_comp_of_lipschitzOnWith
+    (s := Set.univ) (fun x _ y _ => hLip x y) htₙ_lim (by simp)
+  simpa only [hγ_def] using hcauchy
 omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
  [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] in
@@ -564,79 +530,37 @@ theorem curve_cauchy_speed
     (hSpeedBound : ∀ τ ∈ Set.Ioo a b,
       ‖mfderiv 𝓘(ℝ, ℝ) I γ τ (1 : ℝ)‖ₑ ≤ ENNReal.ofReal c) :
     Cauchy (Filter.map γ (nhdsWithin b (Set.Iio b))) := by
-  have hNB : (nhdsWithin b (Set.Iio b)).NeBot := nhdsLT_neBot b
-  refine EMetric.cauchy_iff.mpr ⟨?_, ?_⟩
-  · have : (Filter.map γ (nhdsWithin b (Set.Iio b))).NeBot := Filter.map_neBot
-    exact Filter.NeBot.ne this
-  · intro ε hε
-    obtain ⟨δ₀, _hδ₀_nn, hδ₀_ofReal_pos, hδ₀_ofReal_lt⟩ :=
-      ENNReal.lt_iff_exists_real_btwn.mp hε
-    have hδ₀_pos : 0 < δ₀ := ENNReal.ofReal_pos.mp hδ₀_ofReal_pos
-    have hcc_pos : 0 < c + 1 := by linarith
-    set η : ℝ := min (δ₀ / (c + 1)) ((b - a) / 2) with hη_def
-    have hη_le1 : η ≤ δ₀ / (c + 1) := min_le_left _ _
-    have hη_le2 : η ≤ (b - a) / 2 := min_le_right _ _
-    have hη_pos : 0 < η := lt_min (div_pos hδ₀_pos hcc_pos) (by linarith)
-    have hba_gt : a < b - η := by linarith
-    have hIoo_mem : Set.Ioo (b - η) b ∈ nhdsWithin b (Set.Iio b) := by
-      have : Set.Ioo (b - η) b ∈ 𝓝[<] b :=
-        Ioo_mem_nhdsLT (by linarith : b - η < b)
-      simpa [nhdsWithin] using this
-    refine ⟨γ '' Set.Ioo (b - η) b, Filter.image_mem_map hIoo_mem, ?_⟩
-    rintro x ⟨sx, hsx, rfl⟩ y ⟨sy, hsy, rfl⟩
-    set s : ℝ := min sx sy with hs_def
-    set t : ℝ := max sx sy with ht_def
-    have hst : s ≤ t := min_le_max
-    have hs_lo : b - η < s := lt_min hsx.1 hsy.1
-    have ht_hi : t < b := max_lt hsx.2 hsy.2
-    have ht_sub_s_lt : t - s < η := by
-      have hs_hi : s ≤ t := hst
-      have : t - s < b - (b - η) := by
-        have hsx_lo : b - η < sx := hsx.1
-        have hsy_lo : b - η < sy := hsy.1
-        rcases le_total sx sy with h | h
-        · rw [hs_def, ht_def, min_eq_left h, max_eq_right h]; linarith [hsy.2]
-        · rw [hs_def, ht_def, min_eq_right h, max_eq_left h]; linarith [hsx.2]
-      linarith
-    have ht_sub_s_nn : 0 ≤ t - s := sub_nonneg.mpr hst
-    have hIcc_sub : Set.Icc s t ⊆ Set.Ioo a b := by
-      intro τ hτ
-      exact ⟨lt_of_lt_of_le (lt_trans hba_gt hs_lo) hτ.1, lt_of_le_of_lt hτ.2 ht_hi⟩
-    have hγ_Icc : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc s t) :=
-      hγ_smooth.mono hIcc_sub
-    have h_bound :
-        riemannianEDist I (γ s) (γ t) ≤ ENNReal.ofReal (c * (t - s)) :=
-      curve_edist_le_speed_mul_time (I := I) (γ := γ) (s := s) (t := t)
-        (c := c) hc_nonneg hst hγ_Icc
-        (fun τ hτ => hSpeedBound τ (hIcc_sub hτ))
-    have h_edist_bound :
-        edist (γ s) (γ t) ≤ ENNReal.ofReal (c * (t - s)) := by
-      rw [IsRiemannianManifold.out (I := I) (γ s) (γ t)]; exact h_bound
-    have h_edist_eq : edist (γ sx) (γ sy) = edist (γ s) (γ t) := by
-      rcases le_total sx sy with h | h
-      · rw [hs_def, ht_def, min_eq_left h, max_eq_right h]
-      · rw [hs_def, ht_def, min_eq_right h, max_eq_left h, edist_comm]
-    have h_cts_lt : c * (t - s) < δ₀ := by
-      have h1 : c * (t - s) ≤ c * η :=
-        mul_le_mul_of_nonneg_left ht_sub_s_lt.le hc_nonneg
-      have h2 : c * η < δ₀ := by
-        have h2a : c * η ≤ c * (δ₀ / (c + 1)) :=
-          mul_le_mul_of_nonneg_left hη_le1 hc_nonneg
-        have hrw : c * (δ₀ / (c + 1)) = δ₀ * (c / (c + 1)) := by ring
-        have hfrac : c / (c + 1) < 1 := by rw [div_lt_one hcc_pos]; linarith
-        have h2b : δ₀ * (c / (c + 1)) < δ₀ := by
-          have := mul_lt_mul_of_pos_left hfrac hδ₀_pos
-          rwa [mul_one] at this
-        calc c * η ≤ c * (δ₀ / (c + 1)) := h2a
-          _ = δ₀ * (c / (c + 1)) := hrw
-          _ < δ₀ := h2b
-      linarith
-    rw [h_edist_eq]
-    calc edist (γ s) (γ t)
-        ≤ ENNReal.ofReal (c * (t - s)) := h_edist_bound
-      _ < ENNReal.ofReal δ₀ := by
-            rw [ENNReal.ofReal_lt_ofReal_iff hδ₀_pos]; exact h_cts_lt
-      _ < ε := hδ₀_ofReal_lt
+  let C : ℝ≥0 := ⟨c, hc_nonneg⟩
+  have hLip : LipschitzOnWith C γ (Set.Ioo a b) := by
+    intro s hs t ht
+    rcases le_total s t with hst | hst
+    · have hIcc : Set.Icc s t ⊆ Set.Ioo a b := fun τ hτ =>
+        ⟨lt_of_lt_of_le hs.1 hτ.1, lt_of_le_of_lt hτ.2 ht.2⟩
+      have h := curve_edist_le_speed_mul_time (I := I) (γ := γ) (s := s) (t := t) (c := c)
+        hc_nonneg hst (hγ_smooth.mono hIcc) (fun τ hτ => hSpeedBound τ (hIcc hτ))
+      calc
+        edist (γ s) (γ t) = riemannianEDist I (γ s) (γ t) :=
+          IsRiemannianManifold.out (I := I) (γ s) (γ t)
+        _ ≤ ENNReal.ofReal (c * (t - s)) := h
+        _ = (C : ℝ≥0∞) * edist s t := by
+          rw [edist_dist, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hst)]
+          rw [show t - s = -(s - t) by ring]
+          rw [ENNReal.coe_nnreal_eq]
+          exact ENNReal.ofReal_mul C.2
+    · have hIcc : Set.Icc t s ⊆ Set.Ioo a b := fun τ hτ =>
+        ⟨lt_of_lt_of_le ht.1 hτ.1, lt_of_le_of_lt hτ.2 hs.2⟩
+      have h := curve_edist_le_speed_mul_time (I := I) (γ := γ) (s := t) (t := s) (c := c)
+        hc_nonneg hst (hγ_smooth.mono hIcc) (fun τ hτ => hSpeedBound τ (hIcc hτ))
+      calc
+        edist (γ s) (γ t) = edist (γ t) (γ s) := edist_comm _ _
+        _ = riemannianEDist I (γ t) (γ s) :=
+          IsRiemannianManifold.out (I := I) (γ t) (γ s)
+        _ ≤ ENNReal.ofReal (c * (s - t)) := h
+        _ = (C : ℝ≥0∞) * edist s t := by
+          rw [edist_dist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hst)]
+          rw [ENNReal.coe_nnreal_eq]
+          exact ENNReal.ofReal_mul C.2
+  exact DifferentialGeometry.Cauchy.map_nhdsLT_of_lipschitzOnWith hab hLip
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

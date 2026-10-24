@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Covering.SphericalBall
 import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Topology.Connected.Frontier
 
 section
 set_option autoImplicit false
@@ -28,17 +29,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem eq_of_connected_open_of_frontier_eq
     {X : Type*} [TopologicalSpace X] {A B : Set X}
     (hA : IsOpen A) (hB : IsOpen B) (hcA : IsPreconnected A) (hcB : IsPreconnected B)
-    (hF : frontier A = frontier B) (hAB : (A ∩ B).Nonempty) : A = B := by
-  have hdis : Disjoint A (frontier B) := by
-    rw [← hF]
-    simpa only [hA.interior_eq] using (disjoint_interior_frontier (s := A))
-  have hdis' : Disjoint B (frontier A) := by
-    rw [hF]
-    simpa only [hB.interior_eq] using (disjoint_interior_frontier (s := B))
-  exact ((DifferentialGeometry.Topology.isPreconnected_subset_interior_of_meets_of_disjoint_frontier
-    hcA hAB hdis).trans interior_subset).antisymm
-      ((DifferentialGeometry.Topology.isPreconnected_subset_interior_of_meets_of_disjoint_frontier
-        hcB (by simpa only [inter_comm] using hAB) hdis').trans interior_subset)
+    (hF : frontier A = frontier B) (hAB : (A ∩ B).Nonempty) : A = B :=
+  DifferentialGeometry.Topology.eq_of_isOpen_isPreconnected_of_frontier_eq hA hB hcA hcB hF hAB
 
 theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slice
     (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}

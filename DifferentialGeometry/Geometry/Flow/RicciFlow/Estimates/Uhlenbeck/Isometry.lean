@@ -15,7 +15,7 @@ open Set Filter
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped BigOperators Topology NNReal Manifold ContDiff
+open scoped BigOperators _root_.Topology NNReal Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

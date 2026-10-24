@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
+import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
 
 set_option autoImplicit false
 

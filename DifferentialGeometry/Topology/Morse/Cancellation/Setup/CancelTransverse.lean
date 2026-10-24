@@ -1,4 +1,8 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
+import DifferentialGeometry.Analysis.InnerProductSpace.Transport
+import DifferentialGeometry.Analysis.ODE.Flow.Velocity
+import DifferentialGeometry.Analysis.ODE.Linear.Invariant
+import Mathlib.Analysis.InnerProductSpace.Dual
 
 open Set Filter
 
@@ -63,106 +67,8 @@ theorem contMDiffAt_velocity {G : ℝ × M → M} {U : Set (ℝ × M)} (hU : IsO
     (hZ : ∀ x ∈ S, Z x = mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 (unitTangent 0))
     {x₀ : M} (hx₀ : x₀ ∈ S) :
     ContMDiffAt I (I.prod 𝓘(ℝ, Fin n → ℝ)) ∞ (fun x => (⟨x, Z x⟩ : TangentBundle I M)) x₀ := by
-  rw [Bundle.contMDiffAt_section]
-  set e := extChartAt I x₀ with he
-  set Ĝ : ℝ × (Fin n → ℝ) → Fin n → ℝ := fun q => e (G (q.1, e.symm q.2)) with hĜdef
-  set Û : Set (ℝ × (Fin n → ℝ)) :=
-    {q | q.2 ∈ e.target ∧ (q.1, e.symm q.2) ∈ U ∧ G (q.1, e.symm q.2) ∈ e.source} with hÛdef
-  set σ : ℝ × (Fin n → ℝ) → ℝ × M := fun q => (q.1, e.symm q.2) with hσdef
-  have hT : IsOpen e.target := isOpen_extChartAt_target x₀
-  have hσc : ContinuousOn σ {q | q.2 ∈ e.target} := by
-    refine continuousOn_fst.prodMk ?_
-    exact (continuousOn_extChartAt_symm x₀).comp continuousOn_snd fun q hq => hq
-  have hU1 : IsOpen {q : ℝ × (Fin n → ℝ) | q.2 ∈ e.target ∧ σ q ∈ U} :=
-    hσc.isOpen_inter_preimage (hT.preimage continuous_snd) hU
-  have hÛo : IsOpen Û := by
-    have hGc : ContinuousOn (fun q => G (σ q)) {q | q.2 ∈ e.target ∧ σ q ∈ U} :=
-      hG.continuousOn.comp (hσc.mono fun q hq => hq.1) fun q hq => hq.2
-    have hpre := hGc.isOpen_inter_preimage hU1 (isOpen_extChartAt_source (I := I) x₀)
-    have hset : {q | q.2 ∈ e.target ∧ σ q ∈ U} ∩
-        (fun q => G (σ q)) ⁻¹' e.source = Û := by
-      ext q
-      simp only [hÛdef, mem_ofPred_eq, mem_inter_iff, mem_preimage, hσdef]
-      tauto
-    rwa [hset] at hpre
-  have hσs : ContMDiffOn 𝓘(ℝ, ℝ × (Fin n → ℝ)) (𝓘(ℝ, ℝ).prod I) ∞ σ {q | q.2 ∈ e.target} := by
-    refine ContMDiffOn.prodMk ?_ ?_
-    · exact (ContinuousLinearMap.fst ℝ ℝ (Fin n → ℝ)).contMDiffOn
-    · exact (contMDiffOn_extChartAt_symm x₀).comp
-        (ContinuousLinearMap.snd ℝ ℝ (Fin n → ℝ)).contMDiffOn fun q hq => hq
-  have hĜ : ContDiffOn ℝ ∞ Ĝ Û := by
-    refine ContMDiffOn.contDiffOn ?_
-    have h1 : ContMDiffOn 𝓘(ℝ, ℝ × (Fin n → ℝ)) I ∞ (fun q => G (σ q)) Û :=
-      hG.comp (hσs.mono fun q hq => hq.1) fun q hq => hq.2.1
-    have h2 : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ e e.source := by
-      rw [he, extChartAt_source]
-      exact contMDiffOn_extChartAt
-    exact h2.comp h1 fun q hq => hq.2.2
-  have hfd : ContDiffOn ℝ ∞ (fderiv ℝ Ĝ) Û :=
-    ((contDiffOn_infty_iff_fderiv_of_isOpen hÛo).1 hĜ).2
-  have hx₀Û : (0, e x₀) ∈ Û := by
-    refine ⟨mem_extChartAt_target x₀, ?_, ?_⟩
-    · change (0, e.symm (e x₀)) ∈ U
-      rw [he, extChartAt_to_inv]
-      exact hSU x₀ hx₀
-    · change G (0, e.symm (e x₀)) ∈ e.source
-      rw [he, extChartAt_to_inv, hG0 x₀ hx₀]
-      exact mem_extChartAt_source x₀
-  have hcand : ContMDiffAt I 𝓘(ℝ, Fin n → ℝ) ∞ (fun x => fderiv ℝ Ĝ (0, e x) (1, 0)) x₀ := by
-    have h1 : ContDiffAt ℝ ∞ (fun q => fderiv ℝ Ĝ q (1, 0)) (0, e x₀) :=
-      (hfd.clm_apply contDiffOn_const).contDiffAt (hÛo.mem_nhds hx₀Û)
-    have h2 : ContMDiffAt I 𝓘(ℝ, ℝ × (Fin n → ℝ)) ∞ (fun x => ((0 : ℝ), e x)) x₀ := by
-      have : (fun x => ((0 : ℝ), e x)) = (ContinuousLinearMap.inr ℝ ℝ (Fin n → ℝ)) ∘ e := by
-        funext x; rfl
-      rw [this]
-      exact (ContinuousLinearMap.inr ℝ ℝ (Fin n → ℝ)).contMDiffAt.comp x₀ contMDiffAt_extChartAt
-    exact h1.contMDiffAt.comp x₀ h2
-  refine hcand.congr_of_eventuallyEq ?_
-  have hnhds : e.source ∩ S ∈ 𝓝 x₀ :=
-    inter_mem (extChartAt_source_mem_nhds x₀) (hS.mem_nhds hx₀)
-  filter_upwards [hnhds] with x hx
-  have hxs : x ∈ (chartAt H x₀).source := by rw [← extChartAt_source I]; exact hx.1
-  rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I x₀ x hx.1 (Z x),
-    tangentSpaceModelContinuousLinearEquiv_apply]
-  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 := by
-    have h1 : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ G (0, x) :=
-      hG.contMDiffAt (hU.mem_nhds (hSU x hx.2))
-    have h2 : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞ (fun r : ℝ => (r, x)) 0 :=
-      contMDiffAt_id.prodMk contMDiffAt_const
-    exact (h1.comp 0 h2).mdifferentiableAt (by simp)
-  have hext : MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) e (G (0, x)) := by
-    rw [hG0 x hx.2]; exact mdifferentiableAt_extChartAt hxs
-  have hcomp := mfderiv_comp_of_eq hext hγ rfl
-  rw [hG0 x hx.2] at hcomp
-  have hfder : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) (e ∘ fun r => G (r, x)) 0 =
-      fderiv ℝ (fun r => e (G (r, x))) 0 := mfderiv_eq_fderiv
-  have hkey : (mfderiv I 𝓘(ℝ, Fin n → ℝ) e x)
-      ((mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0) (unitTangent 0)) =
-        fderiv ℝ (fun r => e (G (r, x))) 0 1 :=
-    DFunLike.congr_fun (hcomp.symm.trans hfder) (unitTangent 0)
-  have hcurve : (fun r => e (G (r, x))) = fun r => Ĝ (r, e x) := by
-    funext r
-    simp only [hĜdef]
-    rw [e.left_inv hx.1]
-  have hxÛ : (0, e x) ∈ Û := by
-    refine ⟨(extChartAt I x₀).map_source hx.1, ?_, ?_⟩
-    · change (0, e.symm (e x)) ∈ U
-      rw [e.left_inv hx.1]
-      exact hSU x hx.2
-    · change G (0, e.symm (e x)) ∈ e.source
-      rw [e.left_inv hx.1, hG0 x hx.2]
-      exact hx.1
-  have hĜd : DifferentiableAt ℝ Ĝ (0, e x) :=
-    (hĜ.differentiableOn (by simp)).differentiableAt (hÛo.mem_nhds hxÛ)
-  have hchain : HasFDerivAt (Ĝ ∘ fun r : ℝ => (r, e x))
-      ((fderiv ℝ Ĝ (0, e x)).comp (ContinuousLinearMap.inl ℝ ℝ (Fin n → ℝ))) 0 :=
-    hĜd.hasFDerivAt.comp (0 : ℝ) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0 : ℝ) (e x))
-  have hfin : fderiv ℝ (fun r => e (G (r, x))) 0 1 = fderiv ℝ Ĝ (0, e x) (1, 0) := by
-    rw [hcurve]
-    change fderiv ℝ (Ĝ ∘ fun r : ℝ => (r, e x)) 0 1 = _
-    rw [hchain.fderiv]
-    rfl
-  exact (congrArg (mfderiv I 𝓘(ℝ, Fin n → ℝ) e x) (hZ x hx.2)).trans (hkey.trans hfin)
+  exact (DifferentialGeometry.Analysis.ODE.contMDiffOn_velocity hU hG hS hSU hG0 hZ).contMDiffAt
+    (hS.mem_nhds hx₀)
 
 end Velocity
 
@@ -192,13 +98,11 @@ theorem negPart_mul_posPart_const
     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) (i : Fin k) (j : Fin (n - k)) :
     ∀ t ∈ Icc t₀ t₁, negPart hk (γ t) i * posPart hk (γ t) j =
       negPart hk (γ t₀) i * posPart hk (γ t₀) j := by
-  have hd : ∀ t ∈ Icc t₀ t₁,
-      HasDerivAt (fun s => negPart hk (γ s) i * posPart hk (γ s) j) 0 t := by
-    intro t ht
-    have := (hasDerivAt_negPart_coord hk hγ ht i).mul (hasDerivAt_posPart_coord hk hγ ht j)
-    convert this using 1; ring
-  refine constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hd) fun t ht => ?_
-  exact (hd t (Ico_subset_Icc_self ht)).hasDerivWithinAt
+  exact DifferentialGeometry.Analysis.mul_eq_mul_of_hasDerivAt_mul
+    (u := fun i t => negPart hk (γ t) i) (v := fun j t => posPart hk (γ t) j)
+    (a := fun t => theta r₀ (γ t))
+    (fun i t ht => hasDerivAt_negPart_coord hk hγ ht i)
+    (fun j t ht => (hasDerivAt_posPart_coord hk hγ ht j).congr_deriv (by ring)) i j
 
 theorem morseNorm_sq_eq_sum (y : Fin n → ℝ) : morseNorm n y ^ 2 = ∑ i, y i ^ 2 := by
   change ‖(WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))‖ ^ 2 = _
@@ -228,54 +132,55 @@ theorem solve_transport {k m : ℕ} {u u' : EuclideanSpace ℝ (Fin k)}
     (hlev : inner ℝ v v' = inner ℝ u u') (hv0 : v = 0 → u' = 0 ∧ v' = 0) :
     u' = (-κ * (‖v‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2))) • u ∧
       v' = (-κ * (‖u‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2))) • v := by
-  by_cases hv : v = 0
-  · obtain ⟨h1, h2⟩ := hv0 hv
-    subst hv
-    simp [h1, h2]
-  obtain ⟨i₀, hi₀⟩ : ∃ i, u i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hu (by ext i; simp [h i])
-  obtain ⟨j₀, hj₀⟩ : ∃ j, v j ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hv (by ext j; simp [h j])
-  set α : ℝ := -κ - v' j₀ / v j₀ with hα
-  set β : ℝ := -κ - u' i₀ / u i₀ with hβ
-  have hu' : u' = α • u := by
-    ext i
-    have h := hprod i j₀
-    simp only [PiLp.smul_apply, smul_eq_mul, hα]
-    field_simp
-    linarith
-  have hv' : v' = β • v := by
-    ext j
-    have h := hprod i₀ j
-    simp only [PiLp.smul_apply, smul_eq_mul, hβ]
-    field_simp
-    linarith
-  have hsum : α + β = -κ := by
-    have h := hprod i₀ j₀
-    rw [hu', hv'] at h
-    simp only [PiLp.smul_apply, smul_eq_mul] at h
-    have h' : (α + β + κ) * (u i₀ * v j₀) = 0 := by linarith
-    rcases mul_eq_zero.1 h' with h'' | h''
-    · linarith
-    · exact absurd h'' (mul_ne_zero hi₀ hj₀)
-  have hlev' : β * ‖v‖ ^ 2 = α * ‖u‖ ^ 2 := by
-    rw [hu', hv', inner_smul_right, inner_smul_right, real_inner_self_eq_norm_sq,
-      real_inner_self_eq_norm_sq] at hlev
-    exact hlev
-  have hpos : 0 < ‖u‖ ^ 2 + ‖v‖ ^ 2 := by
-    have : 0 < ‖u‖ := norm_pos_iff.2 hu
-    positivity
-  have hαv : α = -κ * (‖v‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2)) := by
-    field_simp
-    nlinarith [hsum, hlev']
-  have hβv : β = -κ * (‖u‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2)) := by
-    field_simp
-    nlinarith [hsum, hlev']
-  exact ⟨by rw [hu', hαv], by rw [hv', hβv]⟩
+  have hinner : ∀ (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin m)),
+      inner ℝ a u' * inner ℝ b v + inner ℝ a u * inner ℝ b v' =
+        -κ * inner ℝ a u * inner ℝ b v := by
+    intro a b
+    simp only [PiLp.inner_apply, Real.inner_apply]
+    calc
+      (∑ i, a i * u' i) * (∑ j, b j * v j) +
+          (∑ i, a i * u i) * (∑ j, b j * v' j)
+          = ∑ i, ∑ j, (a i * b j) * (u' i * v j + u i * v' j) := by
+            rw [Fintype.sum_mul_sum, Fintype.sum_mul_sum]
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro j _
+            ring
+      _ = ∑ i, ∑ j, (a i * b j) * (-κ * (u i * v j)) := by
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            rw [hprod i j]
+      _ = (-κ * (∑ i, a i * u i)) * (∑ j, b j * v j) := by
+            rw [show (-κ * (∑ i, a i * u i)) * (∑ j, b j * v j)
+                = -κ * ((∑ i, a i * u i) * (∑ j, b j * v j)) by ring,
+              Fintype.sum_mul_sum]
+            simp_rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            ring
+  have hprod' : ∀ (φ : EuclideanSpace ℝ (Fin k) →L[ℝ] ℝ)
+      (ψ : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ),
+      φ u' * ψ v + φ u * ψ v' = -κ * φ u * ψ v := by
+    intro φ ψ
+    let a := (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin k))).symm φ
+    let b := (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin m))).symm ψ
+    have hφ : φ = innerSL ℝ a := by
+      ext x
+      simp [a, InnerProductSpace.toDual_symm_apply]
+    have hψ : ψ = innerSL ℝ b := by
+      ext y
+      simp [b, InnerProductSpace.toDual_symm_apply]
+    rw [hφ, hψ]
+    simpa only [innerSL_apply_apply] using hinner a b
+  exact DifferentialGeometry.Analysis.InnerProductSpace.eq_smul_of_transport_relation hu hprod'
+    hlev hv0
 
 end ModelField
 

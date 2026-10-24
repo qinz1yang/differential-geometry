@@ -7,7 +7,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -203,7 +203,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Tensor.Coordinates (chartCoordCLM)
@@ -353,7 +353,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 

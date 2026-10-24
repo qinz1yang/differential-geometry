@@ -2,6 +2,8 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelMotion
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+import DifferentialGeometry.Analysis.Matrix.Rank
+import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
 
 set_option autoImplicit false
 
@@ -39,28 +41,12 @@ theorem curvatureOperator_rank_two_reaction_annihilation_impossible
       Matrix.mulVec A v = 0 →
         Matrix.mulVec (curvatureOperatorReaction3 A) v = 0) :
     False := by
-  have hdim : A.rank +
-      Module.finrank Real (Matrix.mulVecLin A).ker = 3 := by
-    simpa [Matrix.rank] using (Matrix.mulVecLin A).finrank_range_add_finrank_ker
-  have hkerpos : 0 < Module.finrank Real (Matrix.mulVecLin A).ker := by
-    omega
-  obtain ⟨v, hvne⟩ := Module.finrank_pos_iff_exists_ne_zero.mp hkerpos
-  have hvker : Matrix.mulVec A v = 0 := by
-    exact LinearMap.mem_ker.mp v.2
-  have hvreaction : Matrix.mulVec (curvatureOperatorReaction3 A) v = 0 :=
-    hnull v hvker
-  have hR : (curvatureOperatorReaction3 A).PosDef :=
-    curvatureOperatorReaction3_posDef_of_rank_two hA hrank
-  have hvne' : (v : Fin 3 → Real) ≠ 0 := by
-    intro h
-    apply hvne
-    exact Subtype.ext h
-  have hpositive : 0 < dotProduct v
-      (Matrix.mulVec (curvatureOperatorReaction3 A) v) := by
-    simpa [show star (v : Fin 3 → Real) = v from rfl] using
-      hR.dotProduct_mulVec_pos hvne'
-  rw [hvreaction] at hpositive
-  simp at hpositive
+  have hnull' : ∀ v : Fin 3 → Real,
+      Matrix.mulVec A v = 0 → (A * A + A.adjugate).mulVec v = 0 := by
+    intro v hv
+    simpa [curvatureOperatorReaction3] using hnull v hv
+  have htrichotomy := Matrix.rank_trichotomy_of_reaction_annihilation hA hnull'
+  omega
 
 theorem curvatureOperator_rank_trichotomy_of_reaction_annihilation
     {A : Matrix (Fin 3) (Fin 3) Real} (hA : A.PosSemidef)
@@ -68,11 +54,11 @@ theorem curvatureOperator_rank_trichotomy_of_reaction_annihilation
       Matrix.mulVec A v = 0 →
         Matrix.mulVec (curvatureOperatorReaction3 A) v = 0) :
     A.rank = 0 ∨ A.rank = 1 ∨ A.rank = 3 := by
-  have hle : A.rank ≤ 3 := Matrix.rank_le_height A
-  have htwo : A.rank ≠ 2 := by
-    intro htwo
-    exact curvatureOperator_rank_two_reaction_annihilation_impossible hA htwo hnull
-  omega
+  have hnull' : ∀ v : Fin 3 → Real,
+      Matrix.mulVec A v = 0 → (A * A + A.adjugate).mulVec v = 0 := by
+    intro v hv
+    simpa [curvatureOperatorReaction3] using hnull v hv
+  exact Matrix.rank_trichotomy_of_reaction_annihilation hA hnull'
 
 theorem curvatureOperatorReaction3_preserves_kernel
     {A : Matrix (Fin 3) (Fin 3) Real} {v : Fin 3 → Real}
@@ -184,61 +170,20 @@ theorem curvatureOperatorReaction3_mulVec_eq_zero_of_rank_le_one
 
 theorem curvatureOperator_rank_zero_iff
     {A : Matrix (Fin 3) (Fin 3) Real} :
-    A.rank = 0 ↔ A = 0 := by
-  constructor
-  · intro h
-    have hspan : Submodule.span Real (Set.range A.col) = ⊥ := by
-      rw [← Matrix.range_mulVecLin]
-      exact Submodule.finrank_eq_zero.mp h
-    apply Matrix.ext
-    intro i j
-    have hc : A.col j ∈ Submodule.span Real (Set.range A.col) :=
-      Submodule.subset_span (Set.mem_range_self j)
-    have hc0 : A.col j = 0 := by
-      have hc' : A.col j ∈ (⊥ : Submodule Real (Fin 3 → Real)) := by
-        rw [← hspan]
-        exact hc
-      simpa using hc'
-    have hi := congr_fun hc0 i
-    simpa [Matrix.col] using hi
-  · intro h
-    subst A
-    simp [Matrix.rank]
+    A.rank = 0 ↔ A = 0 :=
+  Matrix.rank_eq_zero_iff
 
 theorem curvatureOperator_rank_three_iff_injective
     {A : Matrix (Fin 3) (Fin 3) Real} :
     A.rank = 3 ↔ Function.Injective (Matrix.mulVecLin A) := by
-  constructor
-  · intro h
-    apply LinearMap.ker_eq_bot.mp
-    have hdim : A.rank +
-        Module.finrank Real (Matrix.mulVecLin A).ker = 3 := by
-      simpa [Matrix.rank] using (Matrix.mulVecLin A).finrank_range_add_finrank_ker
-    have hker : Module.finrank Real (Matrix.mulVecLin A).ker = 0 := by omega
-    exact Submodule.finrank_eq_zero.mp hker
-  · intro h
-    have hker : Module.finrank Real (Matrix.mulVecLin A).ker = 0 := by
-      rw [Submodule.finrank_eq_zero]
-      exact LinearMap.ker_eq_bot.mpr h
-    have hdim : A.rank +
-        Module.finrank Real (Matrix.mulVecLin A).ker = 3 := by
-      simpa [Matrix.rank] using (Matrix.mulVecLin A).finrank_range_add_finrank_ker
-    omega
+  simpa only [Matrix.coe_mulVecLin, Fintype.card_fin] using
+    (Matrix.rank_eq_card_iff_injective_mulVec (K := Real) (A := A))
 
 private theorem adjugate_eq_zero_of_rank_lt
     {R : Type*} [Field R] {n : ℕ}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (hrank : A.rank < n) :
-    A.adjugate = 0 := by
-  ext i j
-  rw [Matrix.adjugate_fin_succ_eq_det_submatrix]
-  have hminor : (A.submatrix j.succAbove i.succAbove).det = 0 := by
-    by_contra hdet
-    have heq := Matrix.rank_of_det_ne_zero hdet
-    have hle := Matrix.rank_submatrix_le A j.succAbove i.succAbove
-    rw [heq, Fintype.card_fin] at hle
-    omega
-  rw [hminor, mul_zero]
-  rfl
+    A.adjugate = 0 :=
+  Matrix.adjugate_eq_zero_of_rank_lt (A := A) hrank
 
 theorem curvatureOperatorReaction3_mulVec_eq_zero_of_rank_ne_two
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hrank : A.rank ≠ 2)
@@ -246,7 +191,7 @@ theorem curvatureOperatorReaction3_mulVec_eq_zero_of_rank_ne_two
     (curvatureOperatorReaction3 A).mulVec v = 0 := by
   have hle : A.rank ≤ 3 := Matrix.rank_le_height A
   by_cases hthree : A.rank = 3
-  · have hinj := curvatureOperator_rank_three_iff_injective.mp hthree
+  · have hinj := (Matrix.rank_eq_card_iff_injective_mulVec (K := Real) (A := A)).mp (by simpa using hthree)
     have hvzero : v = 0 := by
       apply hinj
       change A.mulVec v = A.mulVec 0

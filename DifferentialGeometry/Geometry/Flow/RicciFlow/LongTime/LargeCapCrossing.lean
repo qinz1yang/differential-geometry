@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceLeftWindowCXSP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.CrossingComparison
+import DifferentialGeometry.Topology.Order.LeftLimit
 
 set_option autoImplicit false
 
@@ -62,124 +64,169 @@ theorem pairEDist_le_pow_mul_of_crossings
           ENNReal.ofReal (Λ * ((t : ℝ) - v))) := by
   classical
   intro v hav hvt hG
-  let S : Icc (0 : ℝ) H.horizon → Finset (Fin H.eventCount) := fun w =>
-    Finset.univ.filter (fun e => (w : ℝ) < H.time e.succ ∧ H.time e.succ ≤ (t : ℝ))
-  let k : Icc (0 : ℝ) H.horizon → ℕ := fun w => ((S w).filter (· ∈ K)).card
-  have key : ∀ (m : ℕ) (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ t),
-      (S w).card = m →
-      (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), w < s →
-        A.pairEDist (hat := hat) B s has hst < X) →
-      A.pairEDist (hat := hat) B w haw hwt ≤
-        C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
-          ENNReal.ofReal (Λ * ((t : ℝ) - w))) := by
-    intro m
-    induction m using Nat.strong_induction_on with
-    | _ m ih =>
-      intro w haw hwt hm hGw
-      have hCk : 1 ≤ C ^ k w := one_le_pow₀ hC
-      by_cases hempty : S w = ∅
-      · have hst : H.activeStage w = H.activeStage t := by
-          apply H.activeStage_eq_of_forall_time_not_mem_Ioc hwt
-          intro i hi
-          have hiS : i ∈ S w := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi.1, hi.2⟩
-          rw [hempty] at hiS
-          exact absurd hiS (Finset.notMem_empty _)
-        have h1 := hslab w t haw hwt hat le_rfl hwt hst hGw
-        exact h1.trans (le_mul_of_one_le_left zero_le hCk)
-      · obtain ⟨e₀, he₀⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
-        have he₀' := (Finset.mem_filter.mp he₀).2
-        have hcr := (H.crossed_event_iff_mem_Ioc w t e₀).mpr he₀'
-        have hlt : H.activeStage w < H.activeStage t :=
-          hcr.1.trans_lt (Fin.castSucc_lt_iff_succ_le.mpr hcr.2)
-        obtain ⟨e, he⟩ :=
-          Fin.exists_castSucc_eq.mpr (ne_of_lt (hlt.trans_le (Fin.le_last _)))
-        have hesucc : e.succ ≤ H.activeStage t :=
-          Fin.castSucc_lt_iff_succ_le.mp (by rw [he]; exact hlt)
-        have heIoc := (H.crossed_event_iff_mem_Ioc w t e).mp ⟨he.ge, hesucc⟩
-        let τ : Icc (0 : ℝ) H.horizon :=
-          ⟨H.time e.succ, H.time_nonneg _, H.time_le_horizon_at _⟩
-        have hwτ : w < τ := heIoc.1
-        have haτ : a ≤ τ := haw.trans hwτ.le
-        have hτt : τ ≤ t := heIoc.2
-        have hGτ : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t), τ < s →
-            A.pairEDist (hat := hat) B s has hst < X :=
-          fun s has hst hτs => hGw s has hst (hwτ.trans hτs)
-        have hsub : S τ ⊆ S w := by
-          intro i hi
-          have hi' := (Finset.mem_filter.mp hi).2
-          exact Finset.mem_filter.mpr
-            ⟨Finset.mem_univ _, (show (w : ℝ) < τ from hwτ).trans hi'.1, hi'.2⟩
-        have heS : e ∈ S w := Finset.mem_filter.mpr ⟨Finset.mem_univ _, heIoc⟩
-        have heSτ : e ∉ S τ := fun h => lt_irrefl _ (Finset.mem_filter.mp h).2.1
-        have hcard : (S τ).card < m :=
-          (Finset.card_lt_card ((Finset.ssubset_iff_of_subset hsub).mpr
-            ⟨e, heS, heSτ⟩)).trans_eq hm
-        have hIH := ih _ hcard τ haτ hτt rfl hGτ
-        have hsplit : ENNReal.ofReal (Λ * ((t : ℝ) - w)) =
-            ENNReal.ofReal (Λ * ((t : ℝ) - τ)) + ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := by
-          rw [← ENNReal.ofReal_add (mul_nonneg hΛ (sub_nonneg.mpr hτt))
-            (mul_nonneg hΛ (sub_nonneg.mpr hwτ.le))]
-          congr 1
-          ring
-        have hfilt : (S τ).filter (· ∈ K) ⊆ (S w).filter (· ∈ K) :=
-          Finset.filter_subset_filter _ hsub
-        by_cases heK : e ∈ K
-        · have hj := hjumpK e heK w τ haw hwt haτ hτt rfl he.symm hGw
-          have hkk : k τ + 1 ≤ k w := by
-            have hins : insert e ((S τ).filter (· ∈ K)) ⊆ (S w).filter (· ∈ K) := by
-              intro i hi
-              rcases Finset.mem_insert.mp hi with rfl | hi
-              · exact Finset.mem_filter.mpr ⟨heS, heK⟩
-              · exact hfilt hi
-            have hc := Finset.card_le_card hins
-            rwa [Finset.card_insert_of_notMem
-              (fun h => heSτ (Finset.mem_filter.mp h).1)] at hc
-          have hpow : C * C ^ k τ ≤ C ^ k w := by
-            rw [← pow_succ']
-            exact pow_le_pow_right₀ hC hkk
-          calc A.pairEDist (hat := hat) B w haw hwt
-              ≤ C * A.pairEDist (hat := hat) B τ haτ hτt +
-                  ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := hj
-            _ ≤ C * (C ^ k τ * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - τ)))) +
-                  ENNReal.ofReal (Λ * ((τ : ℝ) - w)) :=
-                add_le_add (mul_le_mul_right hIH C) le_rfl
-            _ = (C * C ^ k τ) * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
-                  ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := by rw [mul_assoc]
-            _ ≤ C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
-                  C ^ k w * ENNReal.ofReal (Λ * ((τ : ℝ) - w)) :=
-                add_le_add (mul_le_mul_left hpow _) (le_mul_of_one_le_left zero_le hCk)
-            _ = C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - w))) := by
-                rw [← mul_add, add_assoc, ← hsplit]
-        · have hj := hjump1 e heK w τ haw hwt haτ hτt rfl he.symm hGw
-          have hkk : k τ ≤ k w := Finset.card_le_card hfilt
-          have hpow : C ^ k τ ≤ C ^ k w := pow_le_pow_right₀ hC hkk
-          calc A.pairEDist (hat := hat) B w haw hwt
-              ≤ A.pairEDist (hat := hat) B τ haτ hτt +
-                  ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := hj
-            _ ≤ C ^ k τ * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
-                  ENNReal.ofReal (Λ * ((τ : ℝ) - w)) := add_le_add hIH le_rfl
-            _ ≤ C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - τ))) +
-                  C ^ k w * ENNReal.ofReal (Λ * ((τ : ℝ) - w)) :=
-                add_le_add (mul_le_mul_left hpow _) (le_mul_of_one_le_left zero_le hCk)
-            _ = C ^ k w * (A.pairEDist (hat := hat) B t hat le_rfl +
-                  ENNReal.ofReal (Λ * ((t : ℝ) - w))) := by
-                rw [← mul_add, add_assoc, ← hsplit]
-  have hk : k v ≤ n := by
-    refine le_trans ?_ hKn
-    change ((S v).filter (· ∈ K)).card ≤ _
-    rw [← Set.ncard_coe_finset]
-    refine Set.ncard_le_ncard ?_ (Set.toFinite _)
-    intro i hi
-    have h1 := Finset.mem_filter.mp (Finset.mem_coe.mp hi)
-    have h2 := (Finset.mem_filter.mp h1.1).2
-    exact ⟨h1.2, (show (a : ℝ) ≤ v from hav).trans_lt h2.1, h2.2⟩
-  exact (key _ v hav hvt rfl hG).trans (mul_le_mul_left (pow_le_pow_right₀ hC hk) _)
+  let mk (s : ℝ) (has : (a : ℝ) ≤ s) (hst : s ≤ (t : ℝ)) : Icc (0 : ℝ) H.horizon :=
+    ⟨s, le_trans a.2.1 has, le_trans hst t.2.2⟩
+  let d : ℝ → ℝ≥0∞ := fun s =>
+    if h : s ∈ Icc (a : ℝ) (t : ℝ) then
+      A.pairEDist (hat := hat) B (mk s h.1 h.2) h.1 h.2
+    else 0
+  have hd_eq : ∀ (s : Icc (0 : ℝ) H.horizon) (has : (a : ℝ) ≤ s) (hst : (s : ℝ) ≤ (t : ℝ)),
+      d s = A.pairEDist (hat := hat) B s has hst := by
+    intro s has hst
+    dsimp [d, mk]
+    rw [dite_eq_left (show (s : ℝ) ∈ Icc (a : ℝ) (t : ℝ) from ⟨has, hst⟩)]
+  let S : Finset ℝ := (Finset.univ.image (fun j : Fin (H.eventCount + 1) => H.time j)).filter
+    (fun s => s ∈ Ioc (a : ℝ) (t : ℝ))
+  let J : Finset ℝ := (Finset.univ.filter (fun e : Fin H.eventCount =>
+    e ∈ K ∧ H.time e.succ ∈ Ioc (a : ℝ) (t : ℝ))).image (fun e => H.time e.succ)
+  have hJS : J ⊆ S := by
+    intro s hs
+    obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hs
+    obtain ⟨-, -, htime⟩ := Finset.mem_filter.mp he
+    exact Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨e.succ, Finset.mem_univ _, rfl⟩, htime⟩
+  have hS : ∀ s ∈ S, (a : ℝ) < s ∧ s ≤ (t : ℝ) := by
+    intro s hs
+    exact (Finset.mem_filter.mp hs).2
+  have hcard : J.card ≤ n := by
+    have hcard_eq : J.card = (Finset.univ.filter (fun e : Fin H.eventCount =>
+        e ∈ K ∧ H.time e.succ ∈ Ioc (a : ℝ) (t : ℝ))).card :=
+      Finset.card_image_of_injective _ (fun e f h => (Fin.succ_injective _) (H.time_strictMono.injective h))
+    rw [hcard_eq, ← Set.ncard_coe_finset]
+    refine (Set.ncard_le_ncard ?_ (Set.toFinite _)).trans hKn
+    intro e he
+    obtain ⟨-, heK, htime⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp he)
+    exact ⟨heK, htime⟩
+  have stage_before : ∀ (v s : ℝ) (e : Fin H.eventCount) (hav : (a : ℝ) ≤ v)
+      (hvs : v < s) (hst : s = H.time e.succ) (hvt : v ≤ (t : ℝ)) (hst_le : s ≤ (t : ℝ))
+      (hno : ∀ r ∈ S, ¬ (v < r ∧ r < s)),
+      H.activeStage (mk v hav hvt) = e.castSucc := by
+    intro v s e hav hvs hst hvt hst_le hno
+    let vI : Icc (0 : ℝ) H.horizon := mk v hav hvt
+    have hvge : H.time e.castSucc ≤ v := by
+      by_contra hlt
+      have hlt' : v < H.time e.castSucc := lt_of_not_ge hlt
+      have haτ : (a : ℝ) < H.time e.castSucc := lt_of_le_of_lt hav hlt'
+      have hτt : H.time e.castSucc ≤ (t : ℝ) := by
+        have hτs : H.time e.castSucc < s := by rw [hst]; exact H.time_strictMono e.castSucc_lt_succ
+        exact hτs.le.trans hst_le
+      have hτS : H.time e.castSucc ∈ S :=
+        Finset.mem_filter.mpr ⟨Finset.mem_image.mpr
+          ⟨e.castSucc, Finset.mem_univ _, rfl⟩, haτ, hτt⟩
+      exact hno _ hτS ⟨hlt', by rw [hst]; exact H.time_strictMono e.castSucc_lt_succ⟩
+    have hstage_ge : e.castSucc ≤ H.activeStage vI := by
+      have h_at : H.activeStage ⟨H.time e.castSucc, H.time_nonneg _, H.time_le_horizon_at _⟩ =
+          e.castSucc := H.activeStage_at_time e.castSucc
+      have hle : (⟨H.time e.castSucc, H.time_nonneg _, H.time_le_horizon_at _⟩ : Icc (0 : ℝ) H.horizon) ≤ vI :=
+        Subtype.mk_le_mk.mpr hvge
+      simpa [h_at, vI, mk] using H.activeStage_mono hle
+    have hstage_le : H.activeStage vI ≤ e.castSucc := by
+      by_contra hcon
+      have h1 : e.succ ≤ H.activeStage vI := Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hcon)
+      have h2 := (H.time_strictMono.monotone h1).trans (H.activeStage_time_le vI)
+      exact absurd hvs (not_lt_of_ge (by simpa [hst, vI, mk] using h2))
+    exact le_antisymm hstage_le hstage_ge
+  let d' : ℝ → ℝ≥0∞ := fun s => if v ≤ s then d s else 0
+  have hslab' : ∀ x w, (a : ℝ) ≤ x → x ≤ w → w ≤ (t : ℝ) →
+      (∀ s ∈ S, ¬ (x < s ∧ s ≤ w)) →
+      d' x ≤ d' w + ENNReal.ofReal (Λ * (w - x)) := by
+    intro x w hax hxw hwt hno
+    by_cases hxv : v ≤ x
+    · have hdx : d' x = d x := by simp [d', hxv]
+      have hdw : d' w = d w := by simp [d', hxv.trans hxw]
+      rw [hdx, hdw]
+      let xI : Icc (0 : ℝ) H.horizon := mk x hax (hxw.trans hwt)
+      let wI : Icc (0 : ℝ) H.horizon := mk w (hax.trans hxw) hwt
+      have hno_events : ∀ i : Fin H.eventCount, H.time i.succ ∉ Ioc x w := by
+        intro i hi
+        have hmem : H.time i.succ ∈ S :=
+          Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨i.succ, Finset.mem_univ _, rfl⟩,
+            ⟨hax.trans_lt hi.1, hi.2.trans hwt⟩⟩
+        exact hno _ hmem hi
+      have hstage := H.activeStage_eq_of_forall_time_not_mem_Ioc
+        (a := xI) (b := wI) (Subtype.mk_le_mk.mpr hxw) (by
+          intro i
+          simpa [xI, wI, mk] using hno_events i)
+      have hGlocal : ∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t),
+          xI < s → A.pairEDist (hat := hat) B s has hst < X := by
+        intro s has hst hxs
+        exact hG s has hst (lt_of_le_of_lt hxv (by simpa [xI, mk] using hxs))
+      have hmain := hslab xI wI hax (hxw.trans hwt) (hax.trans hxw) hwt
+        (Subtype.mk_le_mk.mpr hxw) hstage hGlocal
+      rw [hd_eq xI hax (hxw.trans hwt), hd_eq wI (hax.trans hxw) hwt]
+      simpa [xI, wI, mk] using hmain
+    · rw [show d' x = 0 by simp [d', hxv]]
+      exact zero_le
+  have hjumpC : ∀ s ∈ J, ∀ x, (a : ℝ) ≤ x → x < s →
+      (∀ r ∈ S, ¬ (x < r ∧ r < s)) →
+      d' x ≤ C * d' s + ENNReal.ofReal (Λ * (s - x)) := by
+    intro s hsJ x hax hxs hno
+    by_cases hxv : v ≤ x
+    · have hdx : d' x = d x := by simp [d', hxv]
+      have hds : d' s = d s := by simp [d', hxv.trans hxs.le]
+      rw [hdx, hds]
+      obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hsJ
+      obtain ⟨-, heK, htime⟩ := Finset.mem_filter.mp he
+      have hxt : x ≤ (t : ℝ) := hxs.le.trans htime.2
+      let xI : Icc (0 : ℝ) H.horizon := mk x hax hxt
+      let sI : Icc (0 : ℝ) H.horizon := mk (H.time e.succ) (hax.trans hxs.le) htime.2
+      have hstage := stage_before x (H.time e.succ) e hax hxs rfl hxt htime.2 hno
+      have hGlocal : ∀ (r : Icc (0 : ℝ) H.horizon) (has : a ≤ r) (hst : r ≤ t),
+          xI < r → A.pairEDist (hat := hat) B r has hst < X := by
+        intro r has hst hxr
+        exact hG r has hst (lt_of_le_of_lt hxv (by simpa [xI, mk] using hxr))
+      rw [hd_eq xI hax hxt, hd_eq sI (hax.trans hxs.le) htime.2]
+      exact hjumpK e heK xI sI hax hxt (hax.trans hxs.le) htime.2 rfl hstage hGlocal
+    · rw [show d' x = 0 by simp [d', hxv]]
+      exact zero_le
+  have hjump1' : ∀ s ∈ S, s ∉ J → ∀ x, (a : ℝ) ≤ x → x < s →
+      (∀ r ∈ S, ¬ (x < r ∧ r < s)) →
+      d' x ≤ d' s + ENNReal.ofReal (Λ * (s - x)) := by
+    intro s hsS hsJ x hax hxs hno
+    by_cases hxv : v ≤ x
+    · have hdx : d' x = d x := by simp [d', hxv]
+      have hds : d' s = d s := by simp [d', hxv.trans hxs.le]
+      rw [hdx, hds]
+      obtain ⟨himg, hjIoc⟩ := Finset.mem_filter.mp hsS
+      obtain ⟨j, -, htimej⟩ := Finset.mem_image.mp himg
+      rw [← htimej] at hsJ hjIoc hxs hno ⊢
+      have hjne : j ≠ 0 := by
+        intro hj0
+        have hzero : H.time j = 0 := by rw [hj0, H.time_zero]
+        have : (a : ℝ) < 0 := by simpa [hzero] using hjIoc.1
+        linarith [a.2.1]
+      obtain ⟨e, rfl⟩ := Fin.exists_succ_eq_of_ne_zero hjne
+      have heK : e ∉ K := by
+        intro heK
+        have hmem : H.time e.succ ∈ J :=
+          Finset.mem_image.mpr ⟨e, Finset.mem_filter.mpr
+            ⟨Finset.mem_univ _, heK, ⟨hjIoc.1, hjIoc.2⟩⟩, rfl⟩
+        exact hsJ hmem
+      have hxt : x ≤ (t : ℝ) := hxs.le.trans hjIoc.2
+      let xI : Icc (0 : ℝ) H.horizon := mk x hax hxt
+      let sI : Icc (0 : ℝ) H.horizon := mk (H.time e.succ) (hax.trans hxs.le) hjIoc.2
+      have hstage := stage_before x (H.time e.succ) e hax hxs rfl hxt hjIoc.2 hno
+      have hGlocal : ∀ (r : Icc (0 : ℝ) H.horizon) (has : a ≤ r) (hst : r ≤ t),
+          xI < r → A.pairEDist (hat := hat) B r has hst < X := by
+        intro r has hst hxr
+        exact hG r has hst (lt_of_le_of_lt hxv (by simpa [xI, mk] using hxr))
+      rw [hd_eq xI hax hxt, hd_eq sI (hax.trans hxs.le) hjIoc.2]
+      exact hjump1 e heK xI sI hax hxt (hax.trans hxs.le) hjIoc.2 rfl hstage hGlocal
+    · rw [show d' x = 0 by simp [d', hxv]]
+      exact zero_le
+  have hmain := DifferentialGeometry.Analysis.ODE.le_pow_mul_of_finset_jumps
+    (d := d') (a := (a : ℝ)) (t := (t : ℝ)) (hat := hat) (Λ := Λ) hΛ (C := C) hC n S J
+    hJS hS hcard hslab' hjumpC hjump1'
+  have hmain' := hmain v hav hvt
+  have hdv : d' v = d v := by simp [d']
+  have hdt : d' t = d t := by simp [d', hvt]
+  rw [hdv, hdt] at hmain'
+  let tI : Icc (0 : ℝ) H.horizon := mk (t : ℝ) hat le_rfl
+  have ht_eq : d t = A.pairEDist (hat := hat) B tI hat le_rfl :=
+    hd_eq tI hat le_rfl
+  let vI : Icc (0 : ℝ) H.horizon := mk v hav hvt
+  have hv_eq : d v = A.pairEDist (hat := hat) B vI hav hvt := hd_eq vI hav hvt
+  rw [hv_eq, ht_eq] at hmain'
+  simpa [d, mk, vI, tI] using hmain'
 
 theorem jump_of_eventually
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -210,47 +257,103 @@ theorem jump_of_eventually
     have hweq : w = ⟨H.time e.succ, H.time_nonneg _, H.time_le_horizon_at _⟩ := Subtype.ext hw
     rw [hweq]
     exact H.activeStage_at_time e.succ
-  rw [pairEDist_eq_of_activeStage A B w haw hwt e.succ hwstage
-    (hf.trans e.castSucc_lt_succ.le) hl, hw]
   have hvT : (v : ℝ) < H.time e.succ := by
     by_contra hcon
     have hle := H.le_activeStage v e.succ (le_of_not_gt hcon)
     rw [hv] at hle
     exact absurd hle (not_le_of_gt e.castSucc_lt_succ)
   have hTt : H.time e.succ ≤ (t : ℝ) := hw ▸ hwt
-  apply ENNReal.le_of_forall_pos_le_add
-  intro ε hε _
-  have hε' : (0 : ℝ) < ε := NNReal.coe_pos.mpr hε
-  obtain ⟨s, hs1, hs2⟩ := ((hev ε hε').and (Ioo_mem_nhdsLT hvT)).exists
-  let sI : Icc (0 : ℝ) H.horizon :=
-    ⟨s, v.2.1.trans hs2.1.le, hs2.2.le.trans (H.time_le_horizon_at _)⟩
-  have hvs : v ≤ sI := hs2.1.le
-  have has : a ≤ sI := hav.trans hvs
-  have hst : sI ≤ t := (show s ≤ (t : ℝ) from hs2.2.le.trans hTt)
-  have hsstage : H.activeStage sI = e.castSucc := by
-    apply le_antisymm
-    · by_contra hcon
-      have h1 : e.succ ≤ H.activeStage sI := Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hcon)
-      have h2 := (H.time_strictMono.monotone h1).trans (H.activeStage_time_le sI)
-      exact absurd hs2.2 (not_lt_of_ge h2)
-    · rw [← hv]
-      exact H.activeStage_mono hvs
-  have hsl := hslab v sI hav hvt has hst hvs (hv.trans hsstage.symm) hG
-  rw [pairEDist_eq_of_activeStage A B sI has hst e.castSucc hsstage hf
-    (e.castSucc_lt_succ.le.trans hl)] at hsl
-  have hdrift : ENNReal.ofReal (Λ * ((sI : ℝ) - v)) ≤
-      ENNReal.ofReal (Λ * (H.time e.succ - v)) :=
-    ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (by linarith [hs2.2]) hΛ)
+  set τ : ℝ := H.time e.succ with hτ
+  have hvτ : (v : ℝ) < τ := hvT
+  have hτt : τ ≤ (t : ℝ) := hTt
+  let d : ℝ → ℝ≥0∞ := fun s =>
+    if h : s ∈ Icc (v : ℝ) τ then
+      A.pairEDist (hat := hat) B
+        ⟨s, le_trans v.2.1 h.1, le_trans h.2 (by rw [hτ]; exact H.time_le_horizon_at _)⟩
+        (hav.trans h.1) (h.2.trans hτt)
+    else 0
+  have hd_eq : ∀ (s : Icc (0 : ℝ) H.horizon) (hvs : (v : ℝ) ≤ s) (hst : (s : ℝ) ≤ τ),
+      d s = A.pairEDist (hat := hat) B s (hav.trans hvs) (hst.trans hτt) := by
+    intro s hvs hst
+    dsimp [d]
+    rw [dite_eq_left (show (s : ℝ) ∈ Icc (v : ℝ) τ from ⟨hvs, hst⟩)]
+  have hslab' : ∀ s, (v : ℝ) < s → s < τ →
+      d v ≤ d s + ENNReal.ofReal (Λ * (s - v)) := by
+    intro s hvs hst
+    let hsI : Icc (0 : ℝ) H.horizon :=
+      ⟨s, le_trans v.2.1 hvs.le, le_trans hst.le (by rw [hτ]; exact H.time_le_horizon_at _)⟩
+    have hvsI : v ≤ hsI := Subtype.mk_le_mk.mpr hvs.le
+    have hstI : hsI ≤ t := Subtype.mk_le_mk.mpr (hst.le.trans hτt)
+    have hstage_s : H.activeStage hsI = e.castSucc := by
+      apply le_antisymm
+      · by_contra hcon
+        have h1 : e.succ ≤ H.activeStage hsI :=
+          Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hcon)
+        have h2 := (H.time_strictMono.monotone h1).trans (H.activeStage_time_le hsI)
+        exact absurd hst (not_lt_of_ge (by simpa [hsI, hτ] using h2))
+      · rw [← hv]
+        exact H.activeStage_mono hvsI
+    have hv_eq : d v = A.pairEDist (hat := hat) B v hav hvt := by
+      simpa using hd_eq v le_rfl hvτ.le
+    have hs_eq : d s =
+        A.pairEDist (hat := hat) B hsI (hav.trans hvsI) hstI :=
+      hd_eq hsI hvs.le hst.le
+    rw [hv_eq, hs_eq]
+    simpa [hsI] using (hslab v hsI hav hvt (hav.trans hvsI) hstI hvsI
+      (hv.trans hstage_s.symm) hG)
+  have hlim' : ∀ ε > 0, ∀ᶠ s in 𝓝[<] τ,
+      d s ≤ c * d τ + ENNReal.ofReal ε := by
+    intro ε hε
+    filter_upwards [hev ε hε, Ioo_mem_nhdsLT hvτ] with s hs_hev hs_Ioo
+    let hsI : Icc (0 : ℝ) H.horizon :=
+      ⟨s, le_trans v.2.1 hs_Ioo.1.le, le_trans hs_Ioo.2.le (by rw [hτ]; exact H.time_le_horizon_at _)⟩
+    have hvsI : v ≤ hsI := Subtype.mk_le_mk.mpr hs_Ioo.1.le
+    have hstI : hsI ≤ t := Subtype.mk_le_mk.mpr (hs_Ioo.2.le.trans hτt)
+    have hstage_s : H.activeStage hsI = e.castSucc := by
+      apply le_antisymm
+      · by_contra hcon
+        have h1 : e.succ ≤ H.activeStage hsI :=
+          Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hcon)
+        have h2 := (H.time_strictMono.monotone h1).trans (H.activeStage_time_le hsI)
+        exact absurd hs_Ioo.2 (not_lt_of_ge (by simpa [hsI, hτ] using h2))
+      · rw [← hv]
+        exact H.activeStage_mono hvsI
+    have hs_eq : d s = riemannianEDistOf (H.stageMetric e.castSucc s)
+        (A.point e.castSucc hf (e.castSucc_lt_succ.le.trans hl))
+        (B.point e.castSucc hf (e.castSucc_lt_succ.le.trans hl)) := by
+      rw [hd_eq hsI hs_Ioo.1.le hs_Ioo.2.le]
+      rw [pairEDist_eq_of_activeStage A B hsI (hav.trans hvsI) hstI
+        e.castSucc hstage_s hf (e.castSucc_lt_succ.le.trans hl)]
+    have hτ_eq : d τ = riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
+        (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
+        (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) := by
+      let τI : Icc (0 : ℝ) H.horizon :=
+        ⟨τ, H.time_nonneg _, by rw [hτ]; exact H.time_le_horizon_at _⟩
+      have hvτI : a ≤ τI := by
+        change (a : ℝ) ≤ (τI : ℝ)
+        exact hav.trans hvτ.le
+      have hτIt : τI ≤ t := by
+        change (τI : ℝ) ≤ (t : ℝ)
+        exact hτt
+      have hdτ : d τ = A.pairEDist (hat := hat) B τI hvτI hτIt :=
+        hd_eq τI hvτ.le le_rfl
+      rw [hdτ]
+      rw [pairEDist_eq_of_activeStage A B τI hvτI hτIt e.succ
+        (by simpa [hτ] using H.activeStage_at_time e.succ)
+        (hf.trans e.castSucc_lt_succ.le) hl]
+    rw [hs_eq, hτ_eq]
+    exact hs_hev
+  have hmain := DifferentialGeometry.Topology.le_mul_add_of_tendsto_left (d := d) (v := (v : ℝ)) (τ := τ)
+    hvτ hΛ hslab' hlim'
+  have hτw : d τ = A.pairEDist (hat := hat) B w haw hwt := by
+    calc d τ = d (w : ℝ) := by rw [hw]
+      _ = A.pairEDist (hat := hat) B w haw hwt := by
+        simpa using hd_eq w (by rw [hw]; exact hvτ.le) (by rw [hw])
   calc A.pairEDist (hat := hat) B v hav hvt
-      ≤ (c * riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
-          (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
-          (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) + ENNReal.ofReal ε) +
-          ENNReal.ofReal (Λ * (H.time e.succ - v)) := hsl.trans (add_le_add hs1 hdrift)
-    _ = c * riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
-          (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
-          (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) +
-          ENNReal.ofReal (Λ * (H.time e.succ - v)) + ε := by
-        rw [ENNReal.ofReal_coe_nnreal, add_right_comm]
+      = d v := (hd_eq v le_rfl hvτ.le).symm
+    _ ≤ c * d τ + ENNReal.ofReal (Λ * (τ - v)) := hmain
+    _ = c * A.pairEDist (hat := hat) B w haw hwt +
+          ENNReal.ofReal (Λ * ((w : ℝ) - v)) := by rw [hτw, hw]
 
 theorem activeStage_eq_succ_of_time (e : Fin H.eventCount) (w : Icc (0 : ℝ) H.horizon)
     (hw : (w : ℝ) = H.time e.succ) : H.activeStage w = e.succ := by

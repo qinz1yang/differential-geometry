@@ -39,11 +39,8 @@ theorem rfsHomotopyGroupsHypothesis_of_subsingleton_punctured_homology_two {M : 
       DifferentialGeometry.Topology.cubeSphereFundamentalClass)
     (hHLD : DifferentialGeometry.Topology.HurewiczLowDegreeHypothesis M) :
     RfsHomotopyGroupsHypothesis M :=
-  have hpd : noncompactPoincareDualityTwoOne ({x}ᶜ : Set M) :=
-    (noncompactPoincareDualityTwoOne_iff_subsingleton_integralSingularHomology_two_compl_singleton
-      x).mpr hH₂
   rfsHomotopyGroupsHypothesis_of_inputs
-    (subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured x hpd)
+    (DifferentialGeometry.Topology.subsingleton_integralSingularHomology_two_of_subsingleton_compl_singleton x hH₂)
     hgen hHLD
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

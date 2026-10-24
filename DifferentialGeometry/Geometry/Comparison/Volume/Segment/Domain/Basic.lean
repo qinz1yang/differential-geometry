@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Topology.EMetricSpace.TriangleEquality
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -112,37 +113,36 @@ theorem segmentDom_smul [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianM
       = ENNReal.ofReal (L * s) + ENNReal.ofReal (L * (1 - s)) := by
     rw [← ENNReal.ofReal_add (mul_nonneg hLnn hs0) (mul_nonneg hLnn h1s)]
     congr 1; ring
-  have hlow : ENNReal.ofReal (L * s)
-      ≤ riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-          (intrinsicGeodesic (I := I) g hEnorm x v s) := by
-    have htri : riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-        (intrinsicGeodesic (I := I) g hEnorm x v 1)
-        ≤ riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-            (intrinsicGeodesic (I := I) g hEnorm x v s)
+  have heqsum : riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+      (intrinsicGeodesic (I := I) g hEnorm x v 1)
+      = riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+          (intrinsicGeodesic (I := I) g hEnorm x v s)
+        + riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v s)
+          (intrinsicGeodesic (I := I) g hEnorm x v 1) := by
+    refine le_antisymm riemannianEDist_triangle ?_
+    calc riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+          (intrinsicGeodesic (I := I) g hEnorm x v s)
           + riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v s)
-              (intrinsicGeodesic (I := I) g hEnorm x v 1) :=
-      riemannianEDist_triangle
-    have hchain : ENNReal.ofReal (L * s) + ENNReal.ofReal (L * (1 - s))
-        ≤ riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-            (intrinsicGeodesic (I := I) g hEnorm x v s)
-          + ENNReal.ofReal (L * (1 - s)) := by
-      calc ENNReal.ofReal (L * s) + ENNReal.ofReal (L * (1 - s))
-          = riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-              (intrinsicGeodesic (I := I) g hEnorm x v 1) := by
-            rw [← hsplit, hg1, hg0, hedist1]
-        _ ≤ riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-              (intrinsicGeodesic (I := I) g hEnorm x v s)
-            + riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v s)
-                (intrinsicGeodesic (I := I) g hEnorm x v 1) := htri
-        _ ≤ riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
-              (intrinsicGeodesic (I := I) g hEnorm x v s)
-            + ENNReal.ofReal (L * (1 - s)) := add_le_add le_rfl hup2
-    exact (ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp hchain
-  have heq : riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+            (intrinsicGeodesic (I := I) g hEnorm x v 1)
+        ≤ ENNReal.ofReal (L * s) + ENNReal.ofReal (L * (1 - s)) := add_le_add hup hup2
+      _ = ENNReal.ofReal L := hsplit.symm
+      _ = riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+          (intrinsicGeodesic (I := I) g hEnorm x v 1) := by rw [hg1, hg0, hedist1]
+  have hfinA : riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+      (intrinsicGeodesic (I := I) g hEnorm x v 1) ≠ ⊤ := by
+    rw [hg1, hg0, hedist1]
+    exact ENNReal.ofReal_ne_top
+  have hxy : ENNReal.ofReal (L * s) + ENNReal.ofReal (L * (1 - s))
+      ≤ riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
+          (intrinsicGeodesic (I := I) g hEnorm x v 1) := by
+    rw [← hsplit, hg1, hg0, hedist1]
+  have hmid : riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm x v 0)
       (intrinsicGeodesic (I := I) g hEnorm x v s) = ENNReal.ofReal (L * s) :=
-    le_antisymm hup hlow
-  rw [hg0] at heq
-  rw [mem_segmentDom, sqrt_gInner_smul_self (I := I) g x hs0 v, ← hL, ← hgs, heq,
+    (DifferentialGeometry.Topology.eq_of_add_eq_of_le_of_add_le hfinA heqsum hup hup2 hxy).1
+  have hmid' : riemannianEDist I x (intrinsicGeodesic (I := I) g hEnorm x v s)
+      = ENNReal.ofReal (L * s) := by
+    simpa only [hg0] using hmid
+  rw [mem_segmentDom, sqrt_gInner_smul_self (I := I) g x hs0 v, ← hL, ← hgs, hmid',
     ENNReal.toReal_ofReal (mul_nonneg hLnn hs0)]
   ring
 

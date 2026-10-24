@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LimitNoncollapseP
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
+import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 set_option autoImplicit false
 
@@ -62,21 +63,40 @@ theorem exists_slow_level
           (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
           (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ := by
   have hk1 : ∀ k : ℕ, (0 : ℝ) < (k : ℝ) + 1 := fun k => by positivity
-  obtain ⟨Ls, hLs, hev⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diagonal_nat _
-    (fun k : ℕ => hK ((k : ℝ) + 1) ((k : ℝ) + 1) ((k : ℝ) + 1) (hk1 k) (hk1 k) (hk1 k))
-  have hL1 : Tendsto (fun n => (Ls n : ℝ) + 1) atTop atTop :=
-    (tendsto_natCast_atTop_atTop.comp hLs).atTop_add tendsto_const_nhds
-  refine ⟨fun n => min ((Ls n : ℝ) + 1) (M n), ?_, fun n => min_le_right _ _, ?_⟩
+  let P : ℝ → ℕ → Prop := fun a n =>
+    ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
+        (a / Real.sqrt (R n)),
+    ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - a / R n ≤ v →
+    ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
+      ((H n).activeStage_mono hvt) x,
+    ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ a →
+      (H n).isParabolicallyRmControlledBall v
+        (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
+        (ϱ / Real.sqrt (R n)) →
+      ENNReal.ofReal (κ * ϱ ^ 3) ≤
+        Geometry.Collapse.ballVolume
+          (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
+          (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ
+  have hP : ∀ k : ℕ, ∀ᶠ n in atTop, P ((k : ℝ) + 1) n :=
+    fun k => hK ((k : ℝ) + 1) ((k : ℝ) + 1) ((k : ℝ) + 1) (hk1 k) (hk1 k) (hk1 k)
+  have hmono : ∀ {a b : ℝ} {n : ℕ}, b ≤ a → P a n → P b n := by
+    intro a b n hba hPa x hx v hvt hv tr ϱ hϱ0 hϱ hball
+    have hx' := riemannianBallOf_mono _ _
+      (div_le_div_of_nonneg_right hba (Real.sqrt_nonneg _)) hx
+    have hv' : (t n : ℝ) - a / R n ≤ v :=
+      (sub_le_sub_left (div_le_div_of_nonneg_right hba (hR n).le) _).trans hv
+    exact hPa x hx' v hvt hv' tr ϱ hϱ0 (hϱ.trans hba) hball
+  let Q : ℕ → ℕ → Prop := fun k n => P ((k : ℝ) + 1) n
+  obtain ⟨j, hj, hev⟩ :=
+    Filter.exists_tendsto_atTop_eventually_diagonal (P := Q) hP
+  have hjR : Tendsto (fun n : ℕ => (j n : ℝ) + 1) atTop atTop :=
+    (tendsto_natCast_atTop_atTop.comp hj).atTop_add tendsto_const_nhds
+  refine ⟨fun n => min (M n) ((j n : ℝ) + 1), ?_, fun n => min_le_left _ _, ?_⟩
   · refine tendsto_atTop.2 fun b => ?_
-    filter_upwards [hL1.eventually_ge_atTop b, hM.eventually_ge_atTop b] with n h1 h2
+    filter_upwards [hM.eventually_ge_atTop b, hjR.eventually_ge_atTop b] with n h1 h2
     exact le_min h1 h2
   · filter_upwards [hev] with n hn
-    intro x hx v hvt hv tr ϱ hϱ0 hϱ hball
-    have hmL : min ((Ls n : ℝ) + 1) (M n) ≤ (Ls n : ℝ) + 1 := min_le_left _ _
-    have hx' := riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right hmL (Real.sqrt_nonneg _)) hx
-    have hv' : (t n : ℝ) - ((Ls n : ℝ) + 1) / R n ≤ v := by
-      linarith [div_le_div_of_nonneg_right hmL (hR n).le]
-    exact hn x hx' v hvt hv' tr ϱ hϱ0 (hϱ.trans hmL) hball
+    exact hmono (min_le_right _ _) hn
 
 theorem exists_tracedKappa_le
     (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,

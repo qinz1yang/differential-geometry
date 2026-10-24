@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlow
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
+import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff
@@ -32,46 +33,20 @@ theorem exists_inward_halfSpace_localFlow
     rw [hgf.eq_of_nhdsWithin (by simp)]
     exact hpos
   obtain ⟨A, hA, hAgf⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hgf
-  have hspeed : {x | 0 < (g x).1} ∈ 𝓝 ((0 : ℝ), z) :=
-    (isOpen_lt continuous_const (hg.continuous.fst)).mem_nhds hgpos
-  have hstay : {p | Φ p ∈ U ∩ A ∩ {x | 0 < (g x).1}} ∈ 𝓝 (((0 : ℝ), z), (0 : ℝ)) := by
-    apply hΦ.continuous.continuousAt.preimage_mem_nhds
-    rw [hzero]
-    exact inter_mem (inter_mem (hU.mem_nhds hz) hA) hspeed
-  obtain ⟨B, hB, T, hT, hBT⟩ := mem_nhds_prod_iff.mp hstay
-  obtain ⟨W, hWB, hW, hzW⟩ := mem_nhds_iff.mp (inter_mem hB (hU.mem_nhds hz))
-  obtain ⟨r, hr, hrT⟩ := Metric.mem_nhds_iff.mp hT
-  let ε := r / 2
-  have hε : 0 < ε := by dsimp [ε]; positivity
-  have hsmall : ∀ x ∈ W, ∀ t ∈ Icc (0 : ℝ) ε,
-      Φ (x, t) ∈ U ∩ A ∩ {y | 0 < (g y).1} := by
-    intro x hx t ht
-    apply hBT ⟨(hWB hx).1, hrT ?_⟩
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
-    dsimp [ε] at ht
-    constructor <;> linarith [ht.1, ht.2]
-  refine ⟨Φ, hΦ, hzero, hadd, hinj, W, hW, hzW, fun x hx => (hWB hx).2, ε, hε, ?_⟩
-  intro x hx hxpos t ht
-  have hmono : StrictMonoOn (fun s => (Φ (x, s)).1) (Icc (0 : ℝ) ε) := by
-    apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
-      ((hΦ.continuous.comp (continuous_const.prodMk continuous_id)).fst.continuousOn)
-    intro s hs
-    have hds := (ContinuousLinearMap.fst ℝ ℝ E).hasFDerivAt.comp_hasDerivAt s (hder x s)
-    change HasDerivAt (fun s => (Φ (x, s)).1) (g (Φ (x, s))).1 s at hds
-    change 0 < deriv (fun s => (Φ (x, s)).1) s
-    rw [hds.deriv]
-    exact (hsmall x hx s (interior_subset hs)).2
-  have hn : 0 ≤ (Φ (x, t)).1 := by
-    have hh := hmono.monotoneOn (show (0 : ℝ) ∈ Icc (0 : ℝ) ε from ⟨le_rfl, hε.le⟩) ht ht.1
-    rw [hzero] at hh
-    exact hxpos.trans hh
-  refine ⟨(hsmall x hx t ht).1.1, hn, ?_, ?_⟩
-  · rw [← hAgf ⟨(hsmall x hx t ht).1.2, hn, mem_univ _⟩]
-    exact hder x t
-  · intro htpos
-    have hh := hmono (show (0 : ℝ) ∈ Icc (0 : ℝ) ε from ⟨le_rfl, hε.le⟩) ht htpos
-    change (Φ (x, 0)).1 < (Φ (x, t)).1 at hh
-    rw [hzero] at hh
-    exact hxpos.trans_lt hh
+  obtain ⟨A₀, hA₀A, hA₀, hzA₀⟩ := mem_nhds_iff.mp hA
+  let U' : Set (ℝ × E) := U ∩ A₀
+  have hU' : IsOpen U' := hU.inter hA₀
+  have hzU' : (0, z) ∈ U' := ⟨hz, hzA₀⟩
+  obtain ⟨W, hW, hzW, hWU', ε, hε, hmain⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_local_flow_half_space_pos hU' hzU' hΦ hzero
+      hg.continuous hder hgpos
+  refine ⟨Φ, hΦ, hzero, hadd, hinj, W, hW, hzW, ?_, ε, hε, ?_⟩
+  · intro x hx
+    exact (hWU' hx).1
+  · intro x hx hxpos t ht
+    obtain ⟨hUt, hhalf, hderg, hstrict⟩ := hmain x hx hxpos t ht
+    refine ⟨hUt.1, hhalf, ?_, hstrict⟩
+    rw [← hAgf ⟨hA₀A hUt.2, hhalf, mem_univ _⟩]
+    exact hderg
 
 end DifferentialGeometry.Manifold.BoundaryCollar

@@ -3,69 +3,17 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergen
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 import DifferentialGeometry.Geometry.Geodesic.Ray
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Geometry.Comparison.MinimizingRayBlowup
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 
 set_option autoImplicit false
 
 open Set Filter Bundle Manifold
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem inverse_curve_edist_le
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (Φ : PartialDiffeomorph I J M N ∞) {γ : ℝ → N} {a b C : ℝ}
-    (hab : a ≤ b) (hC : 0 ≤ C)
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) J 1 γ (Icc a b))
-    (hstay : ∀ t ∈ Icc a b, γ t ∈ Φ.target)
-    (hunit : ∀ t ∈ Ioo a b, h.inner (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) J γ t 1) (mfderiv 𝓘(ℝ, ℝ) J γ t 1) ≤ 1)
-    (hlower : ∀ z ∈ Φ.source, ∀ v : TangentSpace I z,
-      g.inner z v v ≤ C ^ 2 * h.inner (Φ z)
-        (mfderiv I J (Φ : M → N) z v) (mfderiv I J (Φ : M → N) z v)) :
-    riemannianEDistOf g (Φ.symm (γ a)) (Φ.symm (γ b)) ≤
-      ENNReal.ofReal C * ENNReal.ofReal (b - a) := by
-  have hsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 ((Φ.symm : N → M) ∘ γ) (Icc a b) :=
-    (Φ.symm.contMDiffOn_toFun.of_le (by simp)).comp hγ hstay
-  apply Geometry.riemannianEDistOf_le_of_curve_speed_bound g hab hsmooth
-  intro t ht
-  have hzT := hstay t ⟨ht.1.le, ht.2.le⟩
-  have hgd := (hγ.contMDiffAt (Icc_mem_nhds ht.1 ht.2)).mdifferentiableAt (by decide)
-  have heq : (Φ : M → N) ∘ (Φ.symm : N → M) =ᶠ[𝓝 (γ t)] id := by
-    filter_upwards [Φ.open_target.mem_nhds hzT] with q hq
-    exact Φ.right_inv hq
-  have hchain (w : TangentSpace J (γ t)) :
-      mfderiv I J (Φ : M → N) (Φ.symm (γ t))
-        (mfderiv J I (Φ.symm : N → M) (γ t) w) = w := by
-    have hh := (mfderiv_comp (γ t)
-      (Φ.mdifferentiableAt (by simp) (Φ.map_target' hzT))
-      (Φ.symm.mdifferentiableAt (by simp) hzT)).symm.trans heq.mfderiv_eq
-    have hw := DFunLike.congr_fun hh w
-    simp only [mfderiv_id] at hw
-    exact hw
-  let w := mfderiv 𝓘(ℝ, ℝ) J γ t (1 : ℝ)
-  have hb := hlower (Φ.symm (γ t)) (Φ.map_target' hzT)
-    (mfderiv J I (Φ.symm : N → M) (γ t) w)
-  rw [hchain w] at hb
-  have heval : h.inner (Φ (Φ.symm (γ t))) w w = h.inner (γ t) w w :=
-    congrArg (fun q : N => h.inner q (show F from w) (show F from w)) (Φ.right_inv hzT)
-  rw [heval] at hb
-  have hbound : g.inner (Φ.symm (γ t))
-      (mfderiv J I (Φ.symm : N → M) (γ t) w)
-      (mfderiv J I (Φ.symm : N → M) (γ t) w) ≤ C ^ 2 :=
-    hb.trans (by
-      have hh := mul_le_mul_of_nonneg_left (hunit t ht) (sq_nonneg C)
-      rw [mul_one] at hh
-      exact hh)
-  rw [mfderiv_comp_apply t (Φ.symm.mdifferentiableAt (by simp) hzT) hgd]
-  exact (Real.sqrt_le_sqrt hbound).trans_eq (Real.sqrt_sq hC)
 
 universe u uE uH
 
@@ -164,7 +112,7 @@ theorem PointedRiemannianConvergenceMaps.exists_curve_subseq_limit
     filter_upwards [hmetric C hC] with n hn
     have hordered (s t : ℝ) (hs : s ∈ Icc 0 (τ n)) (ht : t ∈ Icc 0 (τ n)) (hst : s ≤ t) :
         edist (f n s) (f n t) ≤ (C : ℝ≥0∞) * edist s t := by
-      have hb := inverse_curve_edist_le L.metric (X.obj (σ n)).metric
+      have hb := DifferentialGeometry.PartialDiffeomorph.riemannianEDistOf_symm_le_of_curve_speed L.metric (X.obj (σ n)).metric
         (Φ.partialDiffeomorph n) hst C.coe_nonneg
         ((hγ n).mono (Icc_subset_Icc hs.1 (ht.2.trans (hτell n))))
         (fun t ht' => hstay n t ⟨hs.1.trans ht'.1, ht'.2.trans ht.2⟩)
@@ -395,6 +343,84 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_w
   exact ⟨phi, g, hphi, hg, hbase, hconv,
     hg.tendsto_cocompact_right_endpoint_of_edist_lt hrho hbound,
     fun x => hg.not_tendsto_right_endpoint_of_edist_lt hrho x (hbound x)⟩
+
+theorem PointedRiemannianConvergenceMaps.tendsto_scalar_of_endpoint_blowup
+    [I.Boundaryless]
+    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
+    {rho : ℝ} {ell : ℕ → ℝ} (hell : Tendsto ell atTop (𝓝 rho))
+    {gamma : ∀ n, ℝ → (X.obj (f n)).M} {ray : Ico 0 rho → L.M}
+    (hdist : ∀ t : Ico 0 rho, ∀ᶠ n in atTop,
+      riemannianEDistOf (X.obj (f n)).metric (gamma n t) (gamma n (ell n)) ≤
+        ENNReal.ofReal (ell n - t))
+    (hf : ∀ t : Ico 0 rho, Tendsto (fun n =>
+      metricScalarAt (X.obj (f n)).metric (gamma n t)) atTop
+        (𝓝 (metricScalarAt L.metric (ray t))))
+    (htip : Tendsto (fun n => metricScalarAt (X.obj (f n)).metric
+      (gamma n (ell n))) atTop atTop)
+    (Cprop qbar : ℝ) (hCprop : 0 < Cprop)
+    (hgrad : ∀ t : Ico 0 rho, ∀ᶠ n in atTop,
+      DifferentialGeometry.Geometry.Comparison.LocalGradientBound
+        (M := (X.obj (f n)).M)
+        (fun x y => riemannianEDistOf (X.obj (f n)).metric x y)
+        (fun x => metricScalarAt (X.obj (f n)).metric x) (gamma n t) Cprop qbar) :
+    Tendsto (fun t : Ico 0 rho => metricScalarAt L.metric (ray t))
+      (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop :=
+  DifferentialGeometry.Geometry.Comparison.tendsto_of_endpoint_blowup_along_minimizing_rays
+    (M := fun n => (X.obj (f n)).M)
+    (fun n x y => riemannianEDistOf (X.obj (f n)).metric x y)
+    (fun n x => metricScalarAt (X.obj (f n)).metric x)
+    hCprop (fun n => gamma n (ell n)) ell hell (fun n t => gamma n t)
+    (fun t => metricScalarAt L.metric (ray t)) hdist hf htip hgrad
+
+theorem PointedRiemannianConvergenceMaps.exists_isometric_ray_with_missing_endpoint_of_scalar_blowup
+    [I.Boundaryless]
+    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
+    (Φ : PointedRiemannianConvergenceMaps X L f)
+    {rho : ℝ} (hrho : 0 < rho) [PseudoEMetricSpace L.M]
+    (phi : ℕ → ℕ) (hphi : StrictMono phi) (ray : C(Ico 0 rho, L.M))
+    (hray : Isometry ray) (hbase : ray ⟨0, le_rfl, hrho⟩ = L.basepoint)
+    (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
+    (gamma : ∀ n, ℝ → (X.obj (f n)).M)
+    (hconv : ∀ A : Set (Ico 0 rho), IsCompact A →
+      TendstoUniformlyOn
+        (fun n (t : Ico 0 rho) => (Φ.partialDiffeomorph (phi n)).symm (gamma (phi n) t))
+        ray atTop A)
+    (hescape : Tendsto ray (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (cocompact L.M))
+    (hmissing : ∀ x : L.M, ¬ Tendsto ray
+      (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (𝓝 x))
+    (hdist : ∀ t : Ico 0 rho, ∀ᶠ n in atTop,
+      riemannianEDistOf (X.obj (f n)).metric (gamma n t) (gamma n (ell n)) ≤
+        ENNReal.ofReal (ell n - t))
+    (hf : ∀ t : Ico 0 rho, Tendsto (fun n =>
+      metricScalarAt (X.obj (f n)).metric (gamma n t)) atTop
+        (𝓝 (metricScalarAt L.metric (ray t))))
+    (htip : Tendsto (fun n => metricScalarAt (X.obj (f n)).metric
+      (gamma n (ell n))) atTop atTop)
+    (Cprop qbar : ℝ) (hCprop : 0 < Cprop)
+    (hgrad : ∀ t : Ico 0 rho, ∀ᶠ n in atTop,
+      DifferentialGeometry.Geometry.Comparison.LocalGradientBound
+        (M := (X.obj (f n)).M)
+        (fun x y => riemannianEDistOf (X.obj (f n)).metric x y)
+        (fun x => metricScalarAt (X.obj (f n)).metric x) (gamma n t) Cprop qbar) :
+    ∃ (psi : ℕ → ℕ) (ray' : C(Ico 0 rho, L.M)), StrictMono psi ∧ Isometry ray' ∧
+      ray' ⟨0, le_rfl, hrho⟩ = L.basepoint ∧
+      (∀ A : Set (Ico 0 rho), IsCompact A →
+        TendstoUniformlyOn
+          (fun n (t : Ico 0 rho) => (Φ.partialDiffeomorph (psi n)).symm (gamma (psi n) t))
+          ray' atTop A) ∧
+      Tendsto ray' (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (cocompact L.M) ∧
+      (∀ x : L.M, ¬ Tendsto ray'
+        (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (𝓝 x)) ∧
+      Tendsto (fun t : Ico 0 rho => metricScalarAt L.metric (ray' t))
+        (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
+  have hblow : Tendsto (fun t : Ico 0 rho => metricScalarAt L.metric (ray t))
+      (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop :=
+    PointedRiemannianConvergenceMaps.tendsto_scalar_of_endpoint_blowup
+      (X := X) (L := L) (f := f) (rho := rho) (ell := ell)
+      (gamma := gamma) (ray := ray) hell hdist hf htip Cprop qbar hCprop hgrad
+  exact ⟨phi, ray, hphi, hray, hbase, hconv, hescape, hmissing, hblow⟩
 
 theorem PointedRiemannianConvergenceMaps.tendsto_edist_curve_endpoint_zero
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

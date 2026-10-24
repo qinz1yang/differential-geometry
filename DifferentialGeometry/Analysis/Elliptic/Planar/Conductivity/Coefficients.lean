@@ -78,6 +78,59 @@ theorem contDiffOn_planarConductivity
   · change ContDiffOn ℝ n (fun x => (Real.sqrt (a x * b x - c x ^ 2))⁻¹ * a x) s
     exact hi.mul ha
 
+theorem planarConductivity_isotropic_hasFDerivAt (κ : ℝ) (hκ : 0 < κ) :
+    (fun p : ℝ × ℝ => planarConductivity (κ + p.1 ^ 2) (κ + p.2 ^ 2) (p.1 * p.2)) 0 = 1 ∧
+      HasFDerivAt (fun p : ℝ × ℝ =>
+        planarConductivity (κ + p.1 ^ 2) (κ + p.2 ^ 2) (p.1 * p.2))
+        (0 : (ℝ × ℝ) →L[ℝ] Matrix (Fin 2) (Fin 2) ℝ) 0 := by
+  constructor
+  · have hs : Real.sqrt (κ * κ) = κ := by
+      simpa only [pow_two] using Real.sqrt_sq hκ.le
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [planarConductivity, hs, hκ.ne']
+  · let outer : ℝ × ℝ × ℝ → Fin 2 → Fin 2 → ℝ := fun t i j =>
+      planarConductivity t.1 t.2.1 t.2.2 i j
+    let inner : ℝ × ℝ → ℝ × ℝ × ℝ := fun p =>
+      (κ + p.1 ^ 2, κ + p.2 ^ 2, p.1 * p.2)
+    let Ω : Set (ℝ × ℝ × ℝ) := {t | 0 < t.1 * t.2.1 - t.2.2 ^ 2}
+    have hΩ : IsOpen Ω := isOpen_lt continuous_const (by fun_prop)
+    have hp : (κ, κ, 0) ∈ Ω := by
+      change 0 < κ * κ - (0 : ℝ) ^ 2
+      simpa using mul_pos hκ hκ
+    have ha : ContDiffOn ℝ 1 (fun t : ℝ × ℝ × ℝ => t.1) Ω := by fun_prop
+    have hb : ContDiffOn ℝ 1 (fun t : ℝ × ℝ × ℝ => t.2.1) Ω := by fun_prop
+    have hc : ContDiffOn ℝ 1 (fun t : ℝ × ℝ × ℝ => t.2.2) Ω := by fun_prop
+    have h1 : HasFDerivAt (fun p : ℝ × ℝ => p.1)
+        (ContinuousLinearMap.fst ℝ ℝ ℝ) 0 := hasFDerivAt_fst
+    have h2 : HasFDerivAt (fun p : ℝ × ℝ => p.2)
+        (ContinuousLinearMap.snd ℝ ℝ ℝ) 0 := hasFDerivAt_snd
+    have hfirst : HasFDerivAt (fun p : ℝ × ℝ => κ + p.1 ^ 2)
+        (0 : (ℝ × ℝ) →L[ℝ] ℝ) 0 := by
+      simpa using! (h1.pow 2).const_add κ
+    have hsecond : HasFDerivAt (fun p : ℝ × ℝ => κ + p.2 ^ 2)
+        (0 : (ℝ × ℝ) →L[ℝ] ℝ) 0 := by
+      simpa using! (h2.pow 2).const_add κ
+    have hcross : HasFDerivAt (fun p : ℝ × ℝ => p.1 * p.2)
+        (0 : (ℝ × ℝ) →L[ℝ] ℝ) 0 := by
+      simpa [Pi.mul_apply] using! h1.mul h2
+    have hin : HasFDerivAt inner (0 : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ × ℝ)) 0 := by
+      simpa [inner] using! hfirst.prodMk (hsecond.prodMk hcross)
+    change HasFDerivAt (fun p : ℝ × ℝ => fun i j =>
+      planarConductivity (κ + p.1 ^ 2) (κ + p.2 ^ 2) (p.1 * p.2) i j)
+      (0 : (ℝ × ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ)) 0
+    rw [hasFDerivAt_pi']
+    intro i
+    rw [hasFDerivAt_pi']
+    intro j
+    have houtij : DifferentiableAt ℝ
+        (fun t : ℝ × ℝ × ℝ => planarConductivity t.1 t.2.1 t.2.2 i j)
+        (inner 0) := by
+      have h0 := ((contDiffOn_planarConductivity ha hb hc (fun t ht => ht) i j).contDiffAt
+        (hΩ.mem_nhds hp)).differentiableAt (by norm_num)
+      simpa [inner] using h0
+    have hcompij := houtij.hasFDerivAt.comp (0 : ℝ × ℝ) hin
+    simpa [inner, Function.comp_def] using hcompij.congr_fderiv (by simp)
+
 end DifferentialGeometry.Analysis
 
 end

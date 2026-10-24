@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.Distance
 import DifferentialGeometry.Geometry.Metric.EndTranslations
 import DifferentialGeometry.Geometry.Metric.CompactInjectivity
 import DifferentialGeometry.Geometry.Metric.LocalExponential
+import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
 
 set_option autoImplicit false
 
@@ -14,12 +15,117 @@ open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open Bundle _root_.Manifold Set TopologicalSpace
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal Bundle
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+theorem le_intrinsicInjRadius_of_local_isometry
+    (g : SmoothRiemannianMetric I M)
+    (hg : RiemannianMetricComplete g)
+    (Φ : PartialDiffeomorph I I M M ∞)
+    (U : Opens M) (hU : (U : Set M) ⊆ Φ.source)
+    (hpres : ∀ x ∈ U, ∀ v w : TangentSpace I x,
+      g.inner x v w = g.inner (Φ x)
+        (mfderiv I I Φ x v) (mfderiv I I Φ x w))
+    (p : M) (hp : p ∈ U) (rho : ℝ)
+    (hrho : ENNReal.ofReal rho < intrinsicInjectivityRadiusOf g hg (Φ p))
+    (hstay : ∀ z : E, ‖z‖ < rho →
+      MapsTo (fun t : ℝ => expMap g p (t • normalFrame g p z))
+        (Icc (-1 : ℝ) 1) U) :
+    ENNReal.ofReal rho ≤ intrinsicInjectivityRadiusOf g hg p := by
+  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let : T3Space M := inferInstance
+  let : RiemannianBundle (fun x : M => TangentSpace I x) :=
+    ⟨g.toRiemannianMetric⟩
+  let _ : ∀ x : M, InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+    InnerProductSpace.ofCoreOfTopology ((g.toRiemannianMetric).toCore x)
+      ((g.toRiemannianMetric).continuousAt x) ((g.toRiemannianMetric).isVonNBounded x)
+  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let metricSpace : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  let : PseudoEMetricSpace M := metricSpace.toPseudoEMetricSpace
+  let : IsRiemannianManifold I M := inferInstance
+  let : @CompleteSpace M metricSpace.toUniformSpace := hg.complete
+  have hnorm : ∀ x : M, ∀ v : TangentSpace I x,
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) := by
+    intro x v
+    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+    rfl
+  let hnormI : IsMetricNorm g := hnorm
+  have hdef (q : M) :
+      intrinsicInjectivityRadiusOf g hg q = intrinsicInjRadius g hnorm q := by
+    unfold intrinsicInjectivityRadiusOf
+    rfl
+  have hrho' : ENNReal.ofReal rho < intrinsicInjRadius g hnorm (Φ p) := by
+    simpa only [hdef (Φ p)] using hrho
+  have hstay' : ∀ z : E, ‖z‖ < rho →
+      MapsTo (intrinsicGeodesic g hnormI p (normalFrame g p z))
+        (Icc (-1 : ℝ) 1) U := by
+    intro z hz t ht
+    have h := hstay z hz ht
+    rw [expMap_eq_expMapIntrinsic g hnormI p] at h
+    change expMapIntrinsic g hnormI p (t • normalFrame g p z) ∈ U at h
+    rw [expMapIntrinsic_def g hnormI p,
+      intrinsicGeodesic_smul g hnormI p (normalFrame g p z) t] at h
+    exact h
+  have hmain : ENNReal.ofReal rho ≤ intrinsicInjRadius g hnorm p := by
+    let D := (Φ.isLocalDiffeomorphAt I I ∞ (hU hp)).mfderivToContinuousLinearEquiv
+      (by decide : (∞ : WithTop ℕ∞) ≠ 0)
+    let T : E ≃L[ℝ] E :=
+      ((normalFrame g p).trans D).trans (normalFrame g (Φ p)).symm
+    have hT (z : E) : normalFrame g (Φ p) (T z) =
+        mfderiv I I Φ p (normalFrame g p z) := by
+      exact (normalFrame g (Φ p)).apply_symm_apply _
+    have hTnorm (z : E) : ‖T z‖ = ‖z‖ := by
+      have hsq : ‖T z‖ ^ 2 = ‖z‖ ^ 2 := calc
+        ‖T z‖ ^ 2 = g.inner (Φ p)
+            (normalFrame g (Φ p) (T z)) (normalFrame g (Φ p) (T z)) :=
+          (normalFrame_normSq g (Φ p) (T z)).symm
+        _ = g.inner (Φ p) (mfderiv I I Φ p (normalFrame g p z))
+            (mfderiv I I Φ p (normalFrame g p z)) := by rw [hT]
+        _ = g.inner p (normalFrame g p z) (normalFrame g p z) :=
+          (hpres p hp _ _).symm
+        _ = ‖z‖ ^ 2 := normalFrame_normSq g p z
+      exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
+    apply le_intrInjRadius g hnorm p
+    change Set.InjOn (intrinsicFramedExp g hnorm p) _
+    rw [Metric.eball_ofReal]
+    intro v hv w hw heq
+    have hvnorm : ‖v‖ < rho := by simpa only [Metric.mem_ball, dist_zero_right] using hv
+    have hwnorm : ‖w‖ < rho := by simpa only [Metric.mem_ball, dist_zero_right] using hw
+    have hmap (z : E) (hz : ‖z‖ < rho) :
+        Φ (intrinsicFramedExp g hnorm p z) =
+          intrinsicFramedExp g hnorm (Φ p) (T z) := by
+      rw [intrinsicFrame_apply, intrinsicFrame_apply, hT]
+      exact expMapIntrinsic_map_partialIso g g hnormI hnormI Φ U hU hpres
+        p (normalFrame g p z) (hstay' z hz)
+    apply T.injective
+    apply intrinsicInjOn_ball g hnorm (Φ p) hrho'
+    · simpa only [Metric.mem_ball, dist_zero_right, hTnorm] using hvnorm
+    · simpa only [Metric.mem_ball, dist_zero_right, hTnorm] using hwnorm
+    · exact (hmap v hvnorm).symm.trans
+        ((congrArg (Φ : M → M) heq).trans (hmap w hwnorm))
+  simpa only [hdef p] using hmain
+
+end DifferentialGeometry.Geometry.Metric
+
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
 
 private local instance capBundle : RiemannianBundle (fun x : E3 => TangentSpace (𝓡 3) x) :=
   ⟨metric.toRiemannianMetric⟩
@@ -74,41 +180,28 @@ private theorem injectivityRadius_le_of_partialIso
       MapsTo (intrinsicGeodesic metric cap_enorm p (normalFrame metric p z))
         (Icc (-1 : ℝ) 1) U) :
     ENNReal.ofReal ρ ≤ intrinsicInjRadius metric cap_enorm p := by
-  let D := (Φ.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (hU hp)).mfderivToContinuousLinearEquiv
-    (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-  let T : E3 ≃L[ℝ] E3 :=
-    ((normalFrame metric p).trans D).trans (normalFrame metric (Φ p)).symm
-  have hT (z : E3) : normalFrame metric (Φ p) (T z) =
-      mfderiv (𝓡 3) (𝓡 3) Φ p (normalFrame metric p z) := by
-    exact (normalFrame metric (Φ p)).apply_symm_apply _
-  have hnorm (z : E3) : ‖T z‖ = ‖z‖ := by
-    have hsq : ‖T z‖ ^ 2 = ‖z‖ ^ 2 := calc
-      ‖T z‖ ^ 2 = metric.inner (Φ p)
-          (normalFrame metric (Φ p) (T z)) (normalFrame metric (Φ p) (T z)) :=
-        (normalFrame_normSq metric (Φ p) (T z)).symm
-      _ = metric.inner (Φ p) (mfderiv (𝓡 3) (𝓡 3) Φ p (normalFrame metric p z))
-          (mfderiv (𝓡 3) (𝓡 3) Φ p (normalFrame metric p z)) := by rw [hT]
-      _ = metric.inner p (normalFrame metric p z) (normalFrame metric p z) :=
-        (hpres p hp _ _).symm
-      _ = ‖z‖ ^ 2 := normalFrame_normSq metric p z
-    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-  apply le_intrInjRadius metric cap_enorm p
-  change Set.InjOn (intrinsicFramedExp metric cap_enorm p) _
-  rw [Metric.eball_ofReal]
-  intro v hv w hw heq
-  have hvnorm : ‖v‖ < ρ := by simpa only [Metric.mem_ball, dist_zero_right] using hv
-  have hwnorm : ‖w‖ < ρ := by simpa only [Metric.mem_ball, dist_zero_right] using hw
-  have hmap (z : E3) (hz : ‖z‖ < ρ) :
-      Φ (intrinsicFramedExp metric cap_enorm p z) =
-        intrinsicFramedExp metric cap_enorm (Φ p) (T z) := by
-    rw [intrinsicFrame_apply, intrinsicFrame_apply, hT]
-    exact expMapIntrinsic_map_partialIso metric metric cap_enorm cap_enorm Φ U hU hpres
-      p (normalFrame metric p z) (hstay z hz)
-  apply T.injective
-  apply intrinsicInjOn_ball metric cap_enorm (Φ p) hρ
-  · simpa only [Metric.mem_ball, dist_zero_right, hnorm] using hvnorm
-  · simpa only [Metric.mem_ball, dist_zero_right, hnorm] using hwnorm
-  · exact (hmap v hvnorm).symm.trans ((congrArg (Φ : E3 → E3) heq).trans (hmap w hwnorm))
+  have hbridge (q : E3) :
+      intrinsicInjectivityRadiusOf metric metric_complete q =
+        intrinsicInjRadius metric cap_enorm q := by
+    rw [intrinsicInjectivityRadiusOf_model_eq]
+    rfl
+  have hρ' : ENNReal.ofReal ρ <
+      intrinsicInjectivityRadiusOf metric metric_complete (Φ p) := by
+    simpa only [hbridge (Φ p)] using hρ
+  have hstay' : ∀ z : E3, ‖z‖ < ρ →
+      MapsTo (fun t : ℝ => expMap metric p (t • normalFrame metric p z))
+        (Icc (-1 : ℝ) 1) U := by
+    intro z hz t ht
+    let cap_enormI : IsMetricNorm metric := cap_enorm
+    have hEq : expMap metric p (t • normalFrame metric p z) =
+        intrinsicGeodesic metric cap_enormI p (normalFrame metric p z) t := by
+      rw [expMap_eq_expMapIntrinsic metric cap_enormI p]
+      rw [expMapIntrinsic_def metric cap_enormI p,
+        intrinsicGeodesic_smul metric cap_enormI p (normalFrame metric p z) t]
+    simpa only [hEq] using hstay z hz ht
+  have h := DifferentialGeometry.Geometry.Metric.le_intrinsicInjRadius_of_local_isometry
+    metric metric_complete Φ U hU hpres p hp ρ hρ' hstay'
+  simpa only [hbridge p] using h
 
 theorem exists_pos_le_intrinsicInjectivityRadius :
     ∃ ι : ℝ, 0 < ι ∧ ∀ p : E3,

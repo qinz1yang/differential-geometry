@@ -412,7 +412,7 @@ private theorem mem_slab_of_edist_lt
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
   exact hcap hball
 
-open scoped Bundle in
+open scoped _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem not_slab_avoiding_sequence_in_compact

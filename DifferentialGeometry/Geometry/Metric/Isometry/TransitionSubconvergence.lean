@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteOrderProof
 import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
+import DifferentialGeometry.Geometry.Metric.Isometry.GeneralEllipticity
 
 set_option autoImplicit false
 
@@ -9,9 +10,6 @@ open scoped ContDiff
 namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-private theorem natCast_le_infty (n : ℕ) : (n : WithTop ℕ∞) ≤ ∞ := by
-  exact_mod_cast le_top
 
 theorem exists_transition_jet_bound_of_uniform_metric_bounds (K : ℕ)
     (H G : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (τ : ℕ → E → E) {U V : Set E}
@@ -26,15 +24,11 @@ theorem exists_transition_jet_bound_of_uniform_metric_bounds (K : ℕ)
     {A : ℝ} (hHb : ∀ i q, 1 ≤ q → q ≤ K → ∀ x ∈ U, ‖iteratedFDeriv ℝ q (H i) x‖ ≤ A)
     (hGb : ∀ i q, 1 ≤ q → q ≤ K → ∀ y ∈ V, ‖iteratedFDeriv ℝ q (G i) y‖ ≤ A) :
     ∃ M : ℝ, ∀ i r, 1 ≤ r → r ≤ K + 1 → ∀ x ∈ U, ‖iteratedFDeriv ℝ r (τ i) x‖ ≤ M := by
-  obtain ⟨M, hM⟩ := exists_isometry_jet_bound_of_finite_metric_bounds (E0 := E) K (max 1 A)
-  refine ⟨M, fun i r hr hrK x hx => ?_⟩
-  have hpow : ∀ q, 1 ≤ q → A ≤ max 1 A ^ q := fun q hq =>
-    (le_max_right 1 A).trans (le_self_pow₀ (le_max_left 1 A) (by omega))
-  exact hM (H i) (G i) (τ i) U V hU hV ((hH i).of_le (natCast_le_infty K))
-    ((hG i).of_le (natCast_le_infty K)) ((hτ i).of_le (natCast_le_infty (K + 1))) (hmap i)
-    (hiso i) (hGsymm i) (hHell i) (hGell i)
-    (fun q hq hqK y hy => (hHb i q hq hqK y hy).trans (hpow q hq))
-    (fun q hq hqK y hy => (hGb i q hq hqK y hy).trans (hpow q hq)) r hr hrK x hx
+  obtain ⟨M, hM⟩ := exists_transition_jet_bound_of_ellipticity (E := E) K (1 / 2) 2 A
+    (by norm_num) (by norm_num)
+  exact ⟨M, fun i r hr hrK x hx =>
+    hM H G τ U V hU hV hH hG hτ hmap hiso hGsymm hHell hGell hHb hGb
+      i r hr hrK x hx⟩
 
 theorem exists_transition_cK_subseq (K : ℕ)
     (H G : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (τ : ℕ → E → E) {U V : Set E}
@@ -50,21 +44,8 @@ theorem exists_transition_cK_subseq (K : ℕ)
     (hGb : ∀ i q, 1 ≤ q → q ≤ K → ∀ y ∈ V, ‖iteratedFDeriv ℝ q (G i) y‖ ≤ A) :
     ∃ (φ : ℕ → ℕ) (τinf : E → E), StrictMono φ ∧ ContDiffOn ℝ K τinf U ∧
       ∀ S : Set E, IsCompact S → S ⊆ U → MapCPConvergenceOn S K (fun k => τ (φ k)) τinf := by
-  obtain ⟨M, hM⟩ := exists_transition_jet_bound_of_uniform_metric_bounds K H G τ hU hV hH hG hτ
-    hmap hiso hGsymm hHell hGell hHb hGb
-  obtain ⟨Z, hZ⟩ := hVb
-  have hbdd : ∀ r : ℕ, r ≤ K + 1 → ∀ S : Set E, IsCompact S → S ⊆ U →
-      ∃ B : ℝ, ∀ k : ℕ, ∀ x ∈ S, ‖iteratedFDeriv ℝ r (τ k) x‖ ≤ B := by
-    intro r hr S _ hSU
-    rcases Nat.eq_zero_or_pos r with rfl | hr0
-    · exact ⟨Z, fun k x hx => by
-        rw [norm_iteratedFDeriv_zero]
-        exact hZ _ (hmap k (hSU hx))⟩
-    · exact ⟨M, fun k x hx => hM k r hr0 hr x (hSU hx)⟩
-  obtain ⟨φ, τinf, hφ, hreg, hconv⟩ := exists_cP_subseq_on_of_le (K + 1) (by omega) hU τ
-    (fun k => (hτ k).of_le (natCast_le_infty (K + 1))) hbdd
-  simp only [Nat.add_sub_cancel] at hreg hconv
-  exact ⟨φ, τinf, hφ, hreg, hconv⟩
+  exact exists_transition_cK_subseq_of_ellipticity (E := E) K (1 / 2) 2
+    (by norm_num) (by norm_num) H G τ hU hV hVb hH hG hτ hmap hiso hGsymm hHell hGell hHb hGb
 
 omit [FiniteDimensional ℝ E] in
 theorem tendsto_of_mapCPConvergenceOn {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

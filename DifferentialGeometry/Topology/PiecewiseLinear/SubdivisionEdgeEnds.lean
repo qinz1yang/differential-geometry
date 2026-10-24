@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
+import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
 
 open Set
 
@@ -47,33 +48,33 @@ theorem IsSubdivision.exists_unique_neighbor_in_segment
     ∃ c, c ≠ a ∧ ({a, c} : Finset E) ∈ K'.faces ∧ c ∈ segment ℝ a b ∧
       ∀ d, d ≠ a → ({a, d} : Finset E) ∈ K'.faces → d ∈ segment ℝ a b → d = c := by
   classical
-  let L := simplexComplex ({a, b} : Finset E) (K.indep he)
-  have hLK : L.faces ⊆ K.faces := fun s hs => K.down_closed he hs.2 hs.1
-  have hLs : L.space = segment ℝ a b := by
-    rw [simplexComplex_space _ _ (by simp), Finset.coe_pair, convexHull_pair]
-  let R := PiecewiseLinear.restrict K' L.space
-  have hRsub : IsSubdivision R L := hsub.restrict L hLK
-  have hRs : R.space = segment ℝ a b := hRsub.space_eq.trans hLs
-  have : Finite R.faces := (restrict_faces_finite K' L.space).to_subtype
-  have hdim : ∀ s ∈ R.faces, s.card ≤ 2 := fun s hs =>
-    hRsub.card_le (fun t ht => (Finset.card_le_card ht.2).trans Finset.card_le_two) hs
-  have haR : ({a} : Finset E) ∈ R.faces := by
-    refine ⟨ha, ?_⟩
-    rw [Finset.coe_singleton, convexHull_singleton, singleton_subset_iff, hLs]
-    exact left_mem_segment ℝ a b
-  have hray : ∀ t ∈ Ioc (0 : ℝ) 1, a + t • (b - a) ∈ R.space := by
-    intro t ht
-    rw [hRs]
-    exact (convex_segment a b).add_smul_sub_mem (left_mem_segment ℝ a b)
-      (right_mem_segment ℝ a b) ⟨ht.1.le, ht.2⟩
-  obtain ⟨c, _, hca, hac, -⟩ := exists_pair_mem_faces_of_forall_add_smul_mem_space hdim haR
-    (sub_ne_zero.mpr hab.symm) one_pos hray
-  have hc : c ∈ segment ℝ a b := hLs ▸ hac.2 (subset_convexHull ℝ _ (by simp))
-  have hac' : ({a, c} : Finset E) ∈ K'.faces := by
-    convert hac.1 using 1
-    ext y
-    simp only [Finset.mem_insert, Finset.mem_singleton]
-  exact ⟨c, hca, hac', hc, fun d hda had hd =>
-    eq_of_neighbors_on_segment K' hda hca had hac' hd hc⟩
+  have _ : ({a} : Finset E) ∈ K'.faces := ha
+  obtain ⟨n, c, hn, hc0, hcn, hmono, -, hedge, -, -⟩ :=
+    hsub.exists_path_of_edge (Set.toFinite K'.faces) hab he
+  have h1n : 1 ≤ n := hn
+  have hc1pos : 0 < c 1 := by
+    have h := hmono (show (0 : ℕ) ∈ Iic n by simp)
+      (show (1 : ℕ) ∈ Iic n by simpa using h1n) (by norm_num)
+    simpa [hc0] using h
+  have hc1le : c 1 ≤ 1 := by
+    rcases lt_or_eq_of_le h1n with hlt | heq
+    · calc c 1 ≤ c n := (hmono (show (1 : ℕ) ∈ Iic n by simpa using hlt.le)
+          (show n ∈ Iic n by simp) hlt).le
+        _ = 1 := hcn
+    · simpa [heq] using hcn.le
+  have hc1Icc : c 1 ∈ Icc (0 : ℝ) 1 := ⟨hc1pos.le, hc1le⟩
+  have hseg : AffineMap.lineMap a b (c 1) ∈ segment ℝ a b := by
+    rw [segment_eq_image_lineMap ℝ a b]
+    exact ⟨c 1, hc1Icc, rfl⟩
+  have hac : ({a, AffineMap.lineMap a b (c 1)} : Finset E) ∈ K'.faces := by
+    simpa [hc0, AffineMap.lineMap_apply_zero] using hedge 0 hn
+  have hca : AffineMap.lineMap a b (c 1) ≠ a := by
+    intro h
+    have hc10 : c 1 = 0 :=
+      (AffineMap.lineMap_injective ℝ hab) (by simpa [AffineMap.lineMap_apply_zero] using h)
+    linarith
+  refine ⟨AffineMap.lineMap a b (c 1), hca, hac, hseg, ?_⟩
+  intro d hda had hd
+  exact (eq_of_neighbors_on_segment K' hca hda hac had hseg hd).symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

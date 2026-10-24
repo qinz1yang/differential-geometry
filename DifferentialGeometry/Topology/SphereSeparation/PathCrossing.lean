@@ -1,6 +1,7 @@
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Path
 import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+import DifferentialGeometry.Topology.Connected.PathCrossing
 
 open Set
 
@@ -12,26 +13,10 @@ theorem exists_mem_Ioo_of_continuousOn (d : TwoSidedSeparation S)
     {a b : ℝ} {gamma : ℝ → X} (hab : a ≤ b)
     (hgamma : ContinuousOn gamma (Icc a b))
     (ha : gamma a ∈ d.negativeSide) (hb : gamma b ∈ d.positiveSide) :
-    ∃ t ∈ Ioo a b, gamma t ∈ S := by
-  have hhit : ∃ t ∈ Icc a b, gamma t ∈ S := by
-    by_contra! havoid
-    have hsub : gamma '' Icc a b ⊆ Sᶜ := by
-      rintro _ ⟨t, ht, rfl⟩
-      exact havoid t ht
-    rcases d.subset_positiveSide_or_subset_negativeSide
-        (isPreconnected_Icc.image gamma hgamma) hsub with hpos | hneg
-    · exact Set.disjoint_left.mp d.disjoint
-        (hpos ⟨a, ⟨le_rfl, hab⟩, rfl⟩) ha
-    · exact Set.disjoint_left.mp d.disjoint hb
-        (hneg ⟨b, ⟨hab, le_rfl⟩, rfl⟩)
-  obtain ⟨t, ht, hS⟩ := hhit
-  have hta : t ≠ a := by
-    intro heq
-    exact d.negativeSide_subset_compl ha (heq ▸ hS)
-  have htb : t ≠ b := by
-    intro heq
-    exact d.positiveSide_subset_compl hb (heq ▸ hS)
-  exact ⟨t, ⟨lt_of_le_of_ne ht.1 hta.symm, lt_of_le_of_ne ht.2 htb⟩, hS⟩
+    ∃ t ∈ Ioo a b, gamma t ∈ S :=
+  DifferentialGeometry.Topology.exists_mem_Ioo_of_isOpen_union_compl
+    d.isOpen_negativeSide d.isOpen_positiveSide d.disjoint.symm
+    (by rw [union_comm]; exact d.union_eq_compl) hab hgamma ha hb
 
 theorem exists_mem_Ioo_of_path (d : TwoSidedSeparation S) {x y : X}
     (gamma : Path x y) (hx : x ∈ d.negativeSide) (hy : y ∈ d.positiveSide) :

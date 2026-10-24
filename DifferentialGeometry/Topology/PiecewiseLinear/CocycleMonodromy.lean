@@ -8,6 +8,7 @@ import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
 import DifferentialGeometry.Topology.PiecewiseLinear.BranchSignChain
 import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+import DifferentialGeometry.Topology.SimplicialComplex.Cocycle
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -42,6 +43,11 @@ def walkMonodromy {u w : K.vertices}
     (p : (SimplicialComplex.edgeGraph K).Walk u w) : ZMod 2 :=
   (p.darts.map ε.dartJump).sum
 
+private theorem walkMonodromy_eq_dartsSum {u w : K.vertices}
+    (p : (SimplicialComplex.edgeGraph K).Walk u w) :
+    ε.walkMonodromy p =
+      (p.darts.map fun d => boolZMod2 (ε.parity (d.fst : E) (d.snd : E))).sum := rfl
+
 theorem walkMonodromy_nil {u : K.vertices} :
     ε.walkMonodromy (Walk.nil : (SimplicialComplex.edgeGraph K).Walk u u) = 0 := rfl
 
@@ -64,6 +70,53 @@ theorem parity_symm_of_adj {u v : K.vertices}
     ε.parity (v : E) (u : E) = ε.parity (u : E) (v : E) :=
   (ε.symm (u : E) (v : E) ((SimplicialComplex.edgeGraph_adj K u v).mp h).2).symm
 
+private theorem boolZMod2_parity_symm_of_adj (ε : SimplicialBoolCocycle K) {u v : K.vertices}
+    (h : (SimplicialComplex.edgeGraph K).Adj u v) :
+    boolZMod2 (ε.parity (u : E) (v : E)) = boolZMod2 (ε.parity (v : E) (u : E)) :=
+  (congrArg boolZMod2 (ε.parity_symm_of_adj h)).symm
+
+private theorem exists_delta_iff_isCoboundary (ε : SimplicialBoolCocycle K) :
+    (∃ delta : K.vertices → ZMod 2,
+      ∀ v w : K.vertices, (SimplicialComplex.edgeGraph K).Adj v w →
+        boolZMod2 (ε.parity (v : E) (w : E)) = delta v + delta w) ↔
+      ε.IsCoboundary := by
+  classical
+  constructor
+  · rintro ⟨delta, hdelta⟩
+    let δ : E → Bool := fun a =>
+      if ha : a ∈ K.vertices then zmod2Bool (delta ⟨a, ha⟩) else false
+    refine ⟨δ, ?_⟩
+    intro a b hab
+    have ha : a ∈ K.vertices :=
+      K.down_closed hab (by simp) (Finset.singleton_nonempty a)
+    have hb : b ∈ K.vertices :=
+      K.down_closed hab (by simp) (Finset.singleton_nonempty b)
+    by_cases hne : a = b
+    · subst hne
+      have hsing : ({a} : Finset E) ∈ K.faces := by simpa using hab
+      rw [ε.self a hsing]
+      simp [δ]
+    · have hadj : (SimplicialComplex.edgeGraph K).Adj ⟨a, ha⟩ ⟨b, hb⟩ := by
+        rw [SimplicialComplex.edgeGraph_adj]
+        exact ⟨fun h => hne (congrArg Subtype.val h), hab⟩
+      have hd := hdelta ⟨a, ha⟩ ⟨b, hb⟩ hadj
+      apply boolZMod2_injective
+      calc
+        boolZMod2 (ε.parity a b) = delta ⟨a, ha⟩ + delta ⟨b, hb⟩ := hd
+        _ = boolZMod2 (δ a) + boolZMod2 (δ b) := by
+          rw [show δ a = zmod2Bool (delta ⟨a, ha⟩) by simp [δ, ha],
+            show δ b = zmod2Bool (delta ⟨b, hb⟩) by simp [δ, hb],
+            boolZMod2_zmod2Bool, boolZMod2_zmod2Bool]
+        _ = boolZMod2 (Bool.xor (δ a) (δ b)) := by rw [boolZMod2_xor]
+  · rintro ⟨δ, hδ⟩
+    refine ⟨fun v => boolZMod2 (δ (v : E)), ?_⟩
+    intro v w hvw
+    have hface : ({(v : E), (w : E)} : Finset E) ∈ K.faces :=
+      ((SimplicialComplex.edgeGraph_adj K v w).mp hvw).2
+    change boolZMod2 (ε.parity (v : E) (w : E)) =
+      boolZMod2 (δ (v : E)) + boolZMod2 (δ (w : E))
+    rw [hδ (v : E) (w : E) hface, boolZMod2_xor]
+
 theorem walkMonodromy_reverse {u w : K.vertices}
     (p : (SimplicialComplex.edgeGraph K).Walk u w) :
     ε.walkMonodromy p.reverse = ε.walkMonodromy p := by
@@ -79,48 +132,42 @@ theorem walkMonodromy_eq_of_coboundary {δ : E → Bool}
     (hδ : ∀ a b, {a, b} ∈ K.faces → ε.parity a b = Bool.xor (δ a) (δ b))
     {u w : K.vertices} (p : (SimplicialComplex.edgeGraph K).Walk u w) :
     ε.walkMonodromy p = boolZMod2 (δ (u : E)) + boolZMod2 (δ (w : E)) := by
-  induction p with
-  | nil => rw [ε.walkMonodromy_nil, CharTwo.add_self_eq_zero]
-  | cons h q ih =>
-      rename_i a b _
-      rw [ε.walkMonodromy_cons, ih,
-        hδ (a : E) (b : E) ((SimplicialComplex.edgeGraph_adj K a b).mp h).2, boolZMod2_xor,
-        add_assoc, ← add_assoc (boolZMod2 (δ (b : E))), CharTwo.add_self_eq_zero, zero_add]
+  rw [walkMonodromy_eq_dartsSum]
+  refine SimpleGraph.walkSum_eq_of_potential
+    (fun v w : K.vertices => boolZMod2 (ε.parity (v : E) (w : E)))
+    (delta := fun v => boolZMod2 (δ (v : E))) ?_ p
+  intro v w hvw
+  have hface : ({(v : E), (w : E)} : Finset E) ∈ K.faces :=
+    ((SimplicialComplex.edgeGraph_adj K v w).mp hvw).2
+  rw [hδ (v : E) (w : E) hface, boolZMod2_xor]
 
 theorem walkMonodromy_eq_zero_of_isCoboundary (hε : ε.IsCoboundary) {u : K.vertices}
     (p : (SimplicialComplex.edgeGraph K).Walk u u) : ε.walkMonodromy p = 0 := by
-  obtain ⟨δ, hδ⟩ := hε
-  rw [ε.walkMonodromy_eq_of_coboundary hδ p, CharTwo.add_self_eq_zero]
+  have hpot := (exists_delta_iff_isCoboundary ε).mpr hε
+  have h := (SimpleGraph.isCoboundary_iff_forall_walkMonodromy_eq_zero
+    (SimplicialComplex.edgeGraph K)
+    (fun v w : K.vertices => boolZMod2 (ε.parity (v : E) (w : E)))
+    (fun v w hvw => boolZMod2_parity_symm_of_adj ε hvw)).mp hpot u p
+  simpa only [walkMonodromy_eq_dartsSum] using h
 
 open Classical in
 theorem isCoboundary_of_forall_walkMonodromy_eq_zero (v₀ : K.vertices)
     (hconn : ∀ v : K.vertices, (SimplicialComplex.edgeGraph K).Reachable v₀ v)
     (hzero : ∀ p : (SimplicialComplex.edgeGraph K).Walk v₀ v₀, ε.walkMonodromy p = 0) :
     ε.IsCoboundary := by
-  let m : K.vertices → ZMod 2 := fun v => ε.walkMonodromy (hconn v).some
-  have hedge : ∀ u v : K.vertices, (SimplicialComplex.edgeGraph K).Adj u v →
-      boolZMod2 (ε.parity (u : E) (v : E)) = m u + m v := by
-    intro u v huv
-    have hloop := hzero
-      (((hconn u).some.append (Walk.cons huv Walk.nil)).append (hconn v).some.reverse)
-    rw [ε.walkMonodromy_append, ε.walkMonodromy_append, ε.walkMonodromy_cons,
-      ε.walkMonodromy_nil, add_zero, ε.walkMonodromy_reverse] at hloop
-    have hm : m u + boolZMod2 (ε.parity (u : E) (v : E)) + m v = 0 := hloop
-    have hj : boolZMod2 (ε.parity (u : E) (v : E)) = -m u - m v := by linear_combination hm
-    rw [hj, sub_eq_add_neg, CharTwo.neg_eq, CharTwo.neg_eq]
-  refine ⟨fun a => if ha : a ∈ K.vertices then zmod2Bool (m ⟨a, ha⟩) else false, ?_⟩
-  intro a b hab
-  have ha : a ∈ K.vertices := K.down_closed hab (by simp) (Finset.singleton_nonempty a)
-  have hb : b ∈ K.vertices := K.down_closed hab (by simp) (Finset.singleton_nonempty b)
-  apply boolZMod2_injective
-  rw [boolZMod2_xor]
-  dsimp only
-  rw [dite_eq_left ha, dite_eq_left hb, boolZMod2_zmod2Bool, boolZMod2_zmod2Bool]
-  by_cases hne : a = b
-  · subst hne
-    rw [ε.self a ha]
-    exact (CharTwo.add_self_eq_zero (m ⟨a, ha⟩)).symm
-  · exact hedge ⟨a, ha⟩ ⟨b, hb⟩ ⟨fun h => hne (congrArg Subtype.val h), hab⟩
+  rw [← exists_delta_iff_isCoboundary ε]
+  refine (SimpleGraph.isCoboundary_iff_forall_walkMonodromy_eq_zero
+    (SimplicialComplex.edgeGraph K)
+    (fun v w : K.vertices => boolZMod2 (ε.parity (v : E) (w : E)))
+    (fun v w hvw => boolZMod2_parity_symm_of_adj ε hvw)).mpr ?_
+  intro u p
+  have hq := hzero (((hconn u).some.append p).append (hconn u).some.reverse)
+  rw [ε.walkMonodromy_append, ε.walkMonodromy_append, ε.walkMonodromy_reverse] at hq
+  have hcancel : ∀ a b : ZMod 2, (a + b) + a = b := by
+    intro a b
+    rw [add_comm (a + b) a, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
+  rw [hcancel] at hq
+  simpa only [walkMonodromy_eq_dartsSum] using hq
 
 open Classical in
 theorem isCoboundary_of_preconnected
@@ -128,20 +175,27 @@ theorem isCoboundary_of_preconnected
     (hzero : ∀ (u : K.vertices) (p : (SimplicialComplex.edgeGraph K).Walk u u),
       ε.walkMonodromy p = 0) :
     ε.IsCoboundary := by
-  rcases isEmpty_or_nonempty K.vertices with hempty | hne
-  · refine ⟨fun _ => false, ?_⟩
-    intro a b hab
-    exact (hempty.false ⟨a, K.down_closed hab (by simp) (Finset.singleton_nonempty a)⟩).elim
-  · obtain ⟨v₀⟩ := hne
-    exact ε.isCoboundary_of_forall_walkMonodromy_eq_zero v₀ (hconn v₀) (hzero v₀)
+  have hsub := hconn.subsingleton_connectedComponent
+  rw [← exists_delta_iff_isCoboundary ε]
+  refine (SimpleGraph.isCoboundary_iff_forall_walkMonodromy_eq_zero
+    (SimplicialComplex.edgeGraph K)
+    (fun v w : K.vertices => boolZMod2 (ε.parity (v : E) (w : E)))
+    (fun v w hvw => boolZMod2_parity_symm_of_adj ε hvw)).mpr ?_
+  intro u p
+  simpa only [walkMonodromy_eq_dartsSum] using hzero u p
 
 open Classical in
 theorem isCoboundary_iff_forall_walkMonodromy_eq_zero
     (hconn : (SimplicialComplex.edgeGraph K).Preconnected) :
     ε.IsCoboundary ↔ ∀ (u : K.vertices) (p : (SimplicialComplex.edgeGraph K).Walk u u),
-      ε.walkMonodromy p = 0 :=
-  ⟨fun hε _ p => ε.walkMonodromy_eq_zero_of_isCoboundary hε p,
-    fun hzero => ε.isCoboundary_of_preconnected hconn hzero⟩
+      ε.walkMonodromy p = 0 := by
+  have hsub := hconn.subsingleton_connectedComponent
+  rw [← exists_delta_iff_isCoboundary ε]
+  simpa only [walkMonodromy_eq_dartsSum] using
+    (SimpleGraph.isCoboundary_iff_forall_walkMonodromy_eq_zero
+      (SimplicialComplex.edgeGraph K)
+      (fun v w : K.vertices => boolZMod2 (ε.parity (v : E) (w : E)))
+      (fun v w hvw => boolZMod2_parity_symm_of_adj ε hvw))
 
 open Classical in
 theorem isCoboundary_of_walkMonodromy_generated

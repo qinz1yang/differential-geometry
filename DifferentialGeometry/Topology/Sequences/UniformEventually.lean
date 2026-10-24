@@ -41,4 +41,17 @@ theorem exists_pos_eventually_of_antitone_of_subsequence
       exact hmono (f (g N)) _ _ (hpos m) hm.le (hgood N))
   exact ⟨width m, hpos m, hm⟩
 
+theorem false_of_eventually_mono_of_not_le_mul {P : ℕ → ℝ → Prop}
+    (hmono : ∀ n {K K' : ℝ}, 0 ≤ K → K ≤ K' → P n K → P n K')
+    {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) {σ : ℕ → ℕ} (hσ : StrictMono σ)
+    (hgood : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop, P (σ n) (K * R (σ n)))
+    (hbad : ∀ n, ¬ P n (n * R n)) : False := by
+  obtain ⟨K, hK, hgood⟩ := hgood
+  obtain ⟨N, hN⟩ := exists_nat_ge K
+  obtain ⟨i, hPi, hiN⟩ := (hgood.and (eventually_ge_atTop N)).exists
+  have hKle : K ≤ (σ i : ℝ) := hN.trans (Nat.cast_le.mpr (hiN.trans (hσ.id_le i)))
+  exact hbad (σ i) (hmono (σ i) (mul_nonneg hK (hR _).le)
+    (mul_le_mul_of_nonneg_right hKle (hR _).le) hPi)
+
+
 end Filter

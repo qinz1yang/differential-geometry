@@ -2,6 +2,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationBall
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.Cusp
 
 set_option autoImplicit false
 

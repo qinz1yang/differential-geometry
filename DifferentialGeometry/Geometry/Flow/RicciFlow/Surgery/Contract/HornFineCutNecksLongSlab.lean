@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckNormalization
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCoreFrontierDistance
+import DifferentialGeometry.Geometry.Metric.Distance.ScalarGradient
 
 set_option autoImplicit false
 
@@ -28,59 +30,66 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
     (hx : 18 * A ^ 2 * M ≤ localPropagationRadius Cgrad ^ 2 * metricScalarAt L.metric x) :
     ENNReal.ofReal (2 * A / Real.sqrt (metricScalarAt L.metric x)) <
       riemannianEDistOf L.metric x w := by
-  set R := metricScalarAt L.metric x with hRdef
-  have hR : 0 < R := by linarith only [hx7, hM]
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have hρ0 : 0 < localPropagationRadius Cgrad := localPropagationRadius_pos Cgrad.coe_nonneg
-  have h2M : 0 < 2 * M := by linarith only [hM]
-  have hs2M : 0 < Real.sqrt (2 * M) := Real.sqrt_pos.mpr h2M
-  have hrad : 3 * A / Real.sqrt R ≤ localPropagationRadius Cgrad / Real.sqrt (2 * M) := by
-    rw [div_le_div_iff₀ hsR hs2M]
-    have hsq : (3 * A * Real.sqrt (2 * M)) ^ 2 ≤
-        (localPropagationRadius Cgrad * Real.sqrt R) ^ 2 := by
-      simp only [mul_pow, Real.sq_sqrt h2M.le, Real.sq_sqrt hR.le]
-      nlinarith only [hx]
-    exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hsq
-  by_contra hle
-  push Not at hle
-  have hlt : riemannianEDistOf L.metric x w < ENNReal.ofReal (3 * A / Real.sqrt R) :=
-    hle.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (div_lt_div_of_pos_right (by linarith) hsR))
-  have hwlim := (L.tendsto_metricScalarAt w).eventually_lt_const
-    (show metricScalarAt L.metric w < 2 * M by linarith only [hw, hM])
-  have hxlim := (L.tendsto_metricScalarAt x).eventually_const_lt
-    (show 6 * M < R by linarith only [hx7, hM])
-  have hev : ∀ᶠ t in 𝓝[<] s, False := by
-    filter_upwards [Ioo_mem_nhdsLT G.lt, hwlim, hxlim, L.eventually_riemannianEDistOf_lt x w hlt]
-      with t ht hwt hxt hd
-    have hgrad' : ∀ z : P.Carrier, 2 * (2 * M) ≤ G.flow.scalar t z →
-        ∀ v : TangentSpace ThreeModel z, |scalarDifferential G.flow t z v| ≤
-          2 * (Cgrad : ℝ) * (G.flow.scalar t z * Real.sqrt (G.flow.scalar t z)) *
-            Real.sqrt ((G.flow.base.metric t).inner z v v) := by
-      intro z hz v
-      have hb := hgrad z t ht (by linarith only [hqM, hz, hM]) v
-      have hz0 : 0 ≤ G.flow.scalar t z := by linarith only [hz, hM]
-      have hnn : 0 ≤ (Cgrad : ℝ) * G.flow.scalar t z * Real.sqrt (G.flow.scalar t z) *
-          Real.sqrt ((G.flow.base.metric t).inner z v v) :=
-        mul_nonneg (mul_nonneg (mul_nonneg Cgrad.coe_nonneg hz0) (Real.sqrt_nonneg _))
-          (Real.sqrt_nonneg _)
-      have heq : 2 * (Cgrad : ℝ) * (G.flow.scalar t z * Real.sqrt (G.flow.scalar t z)) *
-          Real.sqrt ((G.flow.base.metric t).inner z v v) =
-        2 * ((Cgrad : ℝ) * G.flow.scalar t z * Real.sqrt (G.flow.scalar t z) *
-          Real.sqrt ((G.flow.base.metric t).inner z v v)) := by ring
-      rw [heq]
-      linarith only [hb, hnn]
-    have hball : (x : P.Carrier) ∈ riemannianClosedBallOf (G.flow.base.metric t) (w : P.Carrier)
-        (localPropagationRadius Cgrad / Real.sqrt (2 * M)) := by
-      change riemannianEDistOf (G.flow.base.metric t) (w : P.Carrier) (x : P.Carrier) ≤ _
-      rw [riemannianEDistOf_comm]
-      exact hd.le.trans (ENNReal.ofReal_le_ofReal hrad)
-    have hwt' : G.flow.scalar t (w : P.Carrier) ≤ 2 * M := hwt.le
-    have h3 := scalar_le_on_ball_of_gradient_bound G.flow Cgrad.coe_nonneg h2M hgrad' hwt' hball
-    have hxt' : 6 * M < G.flow.scalar t (x : P.Carrier) := hxt
-    linarith only [h3, hxt']
-  obtain ⟨t, ht⟩ := hev.exists
-  exact ht
+  have hCnonneg : 0 ≤ (Cgrad : ℝ) := Cgrad.coe_nonneg
+  have hrad_sq : (localPropagationRadius (Cgrad : ℝ)) ^ 2 =
+      1 / (400 * ((Cgrad : ℝ) + 1) ^ 2) := by
+    unfold localPropagationRadius
+    field_simp
+    ring
+  have hx_lower : 7200 * A ^ 2 * M * ((Cgrad : ℝ) + 1) ^ 2 ≤
+      metricScalarAt L.metric x := by
+    rw [hrad_sq] at hx
+    have hden : 0 < 400 * ((Cgrad : ℝ) + 1) ^ 2 := by positivity
+    have := mul_le_mul_of_nonneg_left hx hden.le
+    field_simp [hden.ne'] at this
+    nlinarith
+  have hx' : 2 * M * (1 + Cgrad * (2 * A)) ^ 2 <
+      metricScalarAt L.metric x := by
+    by_cases hcase : (1 : ℝ) / 50 ≤ (Cgrad : ℝ) * A
+    · have hsquare : ((Cgrad : ℝ) * A) ^ 2 ≤ A ^ 2 * ((Cgrad : ℝ) + 1) ^ 2 := by
+        have hle : (Cgrad : ℝ) * A ≤ A * ((Cgrad : ℝ) + 1) := by
+          nlinarith [hA.le, hCnonneg]
+        have hnn : 0 ≤ (Cgrad : ℝ) * A := mul_nonneg hCnonneg hA.le
+        have hsq := sq_le_sq' (by nlinarith [hnn]) hle
+        simpa only [mul_pow] using hsq
+      have hcompare : 2 * (1 + (Cgrad : ℝ) * (2 * A)) ^ 2 ≤
+          7000 * ((Cgrad : ℝ) * A) ^ 2 := by
+        ring_nf
+        nlinarith only [sq_nonneg ((Cgrad : ℝ) * A - 1 / 50), hcase]
+      have hcompareM : 2 * M * (1 + Cgrad * (2 * A)) ^ 2 ≤
+          7000 * ((Cgrad : ℝ) * A) ^ 2 * M := by
+        nlinarith [hcompare, hM.le]
+      have hsquareM : 7000 * ((Cgrad : ℝ) * A) ^ 2 * M ≤
+          7000 * A ^ 2 * M * ((Cgrad : ℝ) + 1) ^ 2 := by
+        nlinarith [hsquare, hM.le]
+      have hlower : 7000 * A ^ 2 * M * ((Cgrad : ℝ) + 1) ^ 2 <
+          metricScalarAt L.metric x := by
+        have hpos : 0 < A ^ 2 * M * ((Cgrad : ℝ) + 1) ^ 2 := by positivity
+        nlinarith [hx_lower]
+      exact lt_of_le_of_lt (le_trans hcompareM hsquareM) hlower
+    · have hcase' : (Cgrad : ℝ) * A < 1 / 50 := lt_of_not_ge hcase
+      have hthr : 2 * M * (1 + Cgrad * (2 * A)) ^ 2 < 7 * M := by
+        have hsquare : (1 + (Cgrad : ℝ) * (2 * A)) ^ 2 < (26 / 25 : ℝ) ^ 2 := by
+          have htwo : (Cgrad : ℝ) * (2 * A) < 2 / 50 := by nlinarith
+          have hpos : 0 ≤ 1 + (Cgrad : ℝ) * (2 * A) := by positivity
+          nlinarith
+        nlinarith
+      linarith
+  have hxM : 2 * M < metricScalarAt L.metric x := by
+    have hsq : 1 ≤ (1 + (Cgrad : ℝ) * (2 * A)) ^ 2 := by
+      have hCA : 0 ≤ (Cgrad : ℝ) * (2 * A) := by positivity
+      nlinarith [sq_nonneg ((Cgrad : ℝ) * (2 * A)), hCA]
+    nlinarith [mul_le_mul_of_nonneg_left hsq (by positivity : (0 : ℝ) ≤ 2 * M)]
+  refine DifferentialGeometry.Geometry.Metric.ofReal_lt_riemannianEDistOf_of_inv_sqrt_gap
+    (A := 2 * A) L.metric Cgrad.coe_nonneg (by positivity : (0 : ℝ) < 2 * M)
+    (by positivity : (0 : ℝ) ≤ 2 * A) hx' ?_
+  intro r hr hball
+  apply L.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefore (x := x) (y := w) hgrad
+  · linarith
+  · exact hxM
+  · linarith
+  · exact hball
+
 
 theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     (L : G.TerminalLimitMetric) {Ctime : ℝ≥0} {q : ℝ} (hq : 0 < q)

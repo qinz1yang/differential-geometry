@@ -16,25 +16,16 @@ theorem concaveOn_sq_dist_sub_sq_of_isometry
     (hs : fourPointComparison 0 (univ : Set X)) {γ : ℝ → X}
     (hγ : Isometry γ) (x : X) :
     ConcaveOn ℝ univ (fun t => dist x (γ t) ^ 2 - t ^ 2) := by
-  refine ⟨convex_univ, ?_⟩
-  intro u hu v hv a b ha hb hab
-  have hb1 : b ≤ 1 := by linarith
-  have haeq : a = 1 - b := by linarith
-  subst a
-  have hd₁ : dist (γ u) (γ ((1 - b) * u + b * v)) = b * dist (γ u) (γ v) := by
-    simp only [hγ.dist_eq, Real.dist_eq]
-    rw [show u - ((1 - b) * u + b * v) = b * (u - v) by ring,
-      abs_mul, abs_of_nonneg hb]
-  have hd₂ : dist (γ ((1 - b) * u + b * v)) (γ v) = (1 - b) * dist (γ u) (γ v) := by
-    simp only [hγ.dist_eq, Real.dist_eq]
-    rw [show (1 - b) * u + b * v - v = (1 - b) * (u - v) by ring,
-      abs_mul, abs_of_nonneg ha]
-  have h := quadratic_side_comparison_of_fourPointComparison hs
-    (mem_univ (γ u)) (mem_univ (γ v)) (mem_univ (γ ((1 - b) * u + b * v)))
-    (mem_univ x) ⟨hb, hb1⟩ hd₁ hd₂
-  rw [hγ.dist_eq, Real.dist_eq, sq_abs] at h
-  simp only [smul_eq_mul]
-  nlinarith
+  have hconv : ConvexOn ℝ univ (fun t => t ^ 2 - dist x (γ t) ^ 2) :=
+    convexOn_sq_sub_sq_dist_of_quadratic_side convex_univ
+      (fun s _ t _ => by simpa only [Real.dist_eq] using hγ.dist_eq s t) x
+      (fun a _ b _ z _ _ ht haz hzb =>
+        quadratic_side_comparison_of_fourPointComparison hs (mem_univ a) (mem_univ b)
+          (mem_univ z) (mem_univ x) ht haz hzb)
+  have hneg := hconv.neg
+  change ConcaveOn ℝ univ (fun t => -(t ^ 2 - dist x (γ t) ^ 2)) at hneg
+  simpa only [neg_sub] using hneg
+
 
 theorem sq_dist_isometry_line
     (hs : fourPointComparison 0 (univ : Set X)) {γ : ℝ → X}

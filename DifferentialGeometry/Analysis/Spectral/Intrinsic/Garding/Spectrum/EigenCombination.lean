@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
+import DifferentialGeometry.Analysis.InnerProductSpace.FiniteParseval
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -109,39 +110,11 @@ theorem finiteEigenCombo_tensorL2Coeff
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         ((finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g)) i =
       (if i ∈ F then c i else 0) := by
-  classical
-  rw [tensorL2Coeff_eq_inner, finiteEigenCombo_toL2,
-    inner_sum]
-  have h_term : ∀ j ∈ F,
-      (inner ℝ
-          (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) i)
-          (c j • tensorResolventEigenbasisVec (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) j) : ℝ) =
-        (if i = j then c j else 0) := by
-    intro j _
-    rw [inner_smul_right]
-    rw [show tensorResolventEigenbasisVec (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) j =
-          tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) j from
-        (tensorResolventHilbertEigenbasisSigma_apply
-          (I := I) (M := M) (hCompact (I := I) (M := M) g) j).symm]
-    have horth := (tensorResolventHilbertEigenbasisSigma
-        (I := I) (M := M) (hCompact (I := I) (M := M) g)).orthonormal
-    rw [orthonormal_iff_ite] at horth
-    rw [horth i j]
-    by_cases h : i = j <;> simp [h]
-  rw [Finset.sum_congr rfl h_term]
-  by_cases hiF : i ∈ F
-  · rw [Finset.sum_eq_single i]
-    · simp [hiF]
-    · intro j _ hji
-      rw [ite_eq_right (fun h => hji h.symm)]
-    · intro h; exact absurd hiF h
-  · rw [ite_eq_right hiF, Finset.sum_eq_zero]
-    intro j hj
-    rw [ite_eq_right (fun h => hiF (by rw [h]; exact hj))]
+  rw [tensorL2Coeff_eq_inner, finiteEigenCombo_toL2]
+  simpa only [tensorResolventHilbertEigenbasisSigma_apply] using
+    HilbertBasis.inner_finite_sum
+      (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+        (hCompact (I := I) (M := M) g)) F c i
 
 theorem finiteEigenCombo_weakSolution
     (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
@@ -253,11 +226,12 @@ theorem finiteEigenCombo_l2NormSq
     (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
     ‖(finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g)‖ ^ 2 =
       ∑ i ∈ F, (c i) ^ 2 := by
-  have h := finiteEigenCombo_iterRawConnLap_l2NormSq (I := I) (M := M) g F c 0
-  rw [rawTensorConnLapIter_zero, SmoothCcTensor.toL2_apply] at h
-  rw [h]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  simp
+  have hbd : BoundarylessManifold I M := ‹BoundarylessManifold I M›
+  rw [finiteEigenCombo_toL2 (I := I) (M := M) g F c]
+  simpa only [tensorResolventHilbertEigenbasisSigma_apply] using
+    norm_sq_finite_eigenCombination
+      (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+        (hCompact (I := I) (M := M) g)) F c
 
 open scoped Classical in
 def finiteEigenComboHs

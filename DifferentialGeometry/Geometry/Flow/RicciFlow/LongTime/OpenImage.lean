@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
 
 set_option autoImplicit false
 
@@ -25,40 +26,8 @@ theorem openImage {M D : Type u} [TopologicalSpace M]
     (hinj : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x => Θ (σ1, x)) x1))
     {V : Set M} (hV : V ∈ 𝓝 x1) :
     ∀ᶠ q in 𝓝 (σ1, x1), ∃ x ∈ V, (σ1, x) ∈ U ∧ Θ (σ1, x) = Θ q := by
-  classical
-  let N : Opens M := ⟨(fun x : M => ((σ1 : ℝ), x)) ⁻¹' (U : Set (ℝ × M)),
-    U.isOpen.preimage (continuous_const.prodMk continuous_id)⟩
-  have hx1 : x1 ∈ N := hx
-  have hsl : ContMDiff (𝓡 3) (𝓘(ℝ, ℝ).prod (𝓡 3)) ∞ (fun x : M => ((σ1 : ℝ), x)) :=
-    contMDiff_const.prodMk contMDiff_id
-  have hΘ1 : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => Θ (σ1, x)) N :=
-    hΘ.comp hsl.contMDiffOn (fun _ hy => hy)
-  have hsm := contMDiff_restrict (fun x => Θ (σ1, x)) N hΘ1
-  let z0 : N := ⟨x1, hx1⟩
-  have hinj' : Function.Injective
-      (mfderiv (𝓡 3) (𝓡 3) (fun z : N => (fun x => Θ (σ1, x)) (z : M)) z0) := by
-    intro a b hab
-    have h := mfderiv_comp_val (fun x => Θ (σ1, x)) N hΘ1 z0
-    rw [h a, h b] at hab
-    exact hinj hab
-  have hloc := isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv hsm (x := z0)
-    (BoundarylessManifold.isInteriorPoint (I := 𝓡 3)) (by simp) hinj'
-  have hmem := hloc.localInverse_mem_source
-  have hLz : hloc.localInverse (Θ (σ1, x1)) = z0 :=
-    hloc.localInverse_left_inv hloc.localInverse_mem_target
-  have hO1 : hloc.localInverse.source ∈ 𝓝 (Θ (σ1, x1)) :=
-    hloc.localInverse.open_source.mem_nhds hmem
-  have hLc : ContinuousAt (fun y => ((hloc.localInverse y : N) : M)) (Θ (σ1, x1)) :=
-    continuous_subtype_val.continuousAt.comp hloc.continuousAt_localInverse
-  have hO2 : (fun y => ((hloc.localInverse y : N) : M)) ⁻¹' V ∈ 𝓝 (Θ (σ1, x1)) := by
-    apply hLc.preimage_mem_nhds
-    rw [hLz]
-    exact hV
-  have hΘc : ContinuousAt Θ (σ1, x1) :=
-    (hΘ.contMDiffAt (U.isOpen.mem_nhds hx)).continuousAt
-  filter_upwards [hΘc.preimage_mem_nhds hO1, hΘc.preimage_mem_nhds hO2] with q hqs hqV
-  exact ⟨((hloc.localInverse (Θ q) : N) : M), hqV, (hloc.localInverse (Θ q)).2,
-    hloc.localInverse_right_inv hqs⟩
+  exact DifferentialGeometry.Geometry.exists_mem_slice_image_of_injective_mfderiv
+    (I := 𝓡 3) Θ U hΘ hx hinj hV
 
 theorem bsm_heq (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1))
     (hle : first ≤ last) {k₁ k₂ : Fin (K.eventCount + 1)} (hk : k₁ = k₂)
@@ -95,7 +64,8 @@ theorem patch_rr {t : ℝ} {z₀ : Hold.Carrier}
     Filter.inter_mem hV (p.neighborhood.isOpen.mem_nhds p.mem_neighborhood)
   obtain ⟨δr, hδr, hconst⟩ :=
     exists_right_const_activeStage (F.tower.history p.n).toHistory ht0 hth
-  have himg := openImage p.map U p.smooth hU hinj hVN
+  have himg := DifferentialGeometry.Geometry.exists_mem_slice_image_of_injective_mfderiv
+    (I := 𝓡 3) p.map U p.smooth hU hinj hVN
   have hUn : (U : Set (ℝ × Hold.Carrier)) ∈ 𝓝 (t, z₀) := U.isOpen.mem_nhds hU
   have hδn : {q : ℝ × Hold.Carrier | q.1 < t + δr} ∈ 𝓝 (t, z₀) :=
     (isOpen_lt continuous_fst continuous_const).mem_nhds (show t < t + δr by linarith)

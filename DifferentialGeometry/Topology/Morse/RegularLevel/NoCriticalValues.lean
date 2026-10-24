@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
 import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+import DifferentialGeometry.Topology.Sublevel
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -442,82 +443,48 @@ theorem frontier_sublevel_eq_levelSet {E : Type*} [NormedAddCommGroup E] [Normed
       -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (v x)) ∧
       (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (v x)) ≤ 0) :
     frontier (sublevel f a) = f ⁻¹' {a} := by
-  let hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v :=
-    exists_globalIntegralCurve_of_compactSupport v hv hsupp
-  have hjoint : Continuous (fun p : ℝ × M =>
-      curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) p.2 p.1) :=
-    (contMDiff_globalFlow_joint_of_compactSupport v hv hsupp).continuous
-  apply le_antisymm
-  · intro x hx
-    by_contra hne
-    have hfne : f x ≠ a := by
-      change f x = a → False
-      exact hne
-    have hlt_or_gt : f x < a ∨ a < f x := lt_or_gt_of_ne hfne
-    rcases hlt_or_gt with hlt | hgt
-    · have hmem : x ∈ interior (sublevel f a) := by
-        rw [mem_interior]
-        exact ⟨{y : M | f y < a}, by
-          intro y hy
-          change f y ≤ a
-          exact le_of_lt hy, isOpen_lt hf.continuous continuous_const, hlt⟩
-      exact hx.2 hmem
-    · have hmem : x ∉ closure (sublevel f a) := by
-        have hopen : IsOpen {y : M | f y > a} :=
-          isOpen_lt continuous_const hf.continuous
-        intro hcl
-        rcases mem_closure_iff.mp hcl {y : M | f y > a} hopen hgt with ⟨y, hyU, hyS⟩
-        exact (not_le_of_gt hyU) (by
-          change f y ≤ a
-          exact hyS)
-      exact hmem hx.1
-  · intro x hx
-    constructor
-    · exact subset_closure (by
-        change f x ≤ a
-        exact le_of_eq hx)
-    · have hiff : x ∈ closure (sublevel f a)ᶜ ↔ x ∈ (interior (sublevel f a))ᶜ := by
-        calc
-          x ∈ closure (sublevel f a)ᶜ ↔ x ∈ (interior ((sublevel f a)ᶜ)ᶜ)ᶜ := by
-            rw [closure_eq_compl_interior_compl (s := (sublevel f a)ᶜ)]
-          _ ↔ x ∈ (interior (sublevel f a))ᶜ := by
-            rw [compl_compl (x := sublevel f a)]
-      have hxcompl : x ∈ closure (sublevel f a)ᶜ := by
-        rw [mem_closure_iff]
-        intro U hUopen hxU
-        have hcont_at : ContinuousAt (fun t : ℝ => curveAt v hcomplete x (-t)) 0 := by
-          have hpair : ContinuousAt (fun t : ℝ => (-t, x)) 0 := by
-            exact (continuousAt_id.neg).prodMk continuousAt_const
-          have hcomp := hjoint.continuousAt.comp hpair
-          simpa [Function.comp_def] using hcomp
-        have hev : ∀ᶠ t in nhds (0 : ℝ), curveAt v hcomplete x (-t) ∈ U :=
-          hcont_at.tendsto.eventually
-            (hUopen.mem_nhds (by simpa [curveAt_zero v hcomplete x] using hxU))
-        rcases Metric.eventually_nhds_iff.mp hev with ⟨δ, hδ, hδmem⟩
-        let t : ℝ := min (δ / 2) (b - a)
-        have htpos : 0 < t := by
-          dsimp [t]
-          exact lt_min (div_pos hδ (by norm_num)) (sub_pos.mpr hab)
-        have htmem : t ∈ Set.Icc (0 : ℝ) (b - a) := by
-          dsimp [t]
-          constructor
-          · exact le_of_lt htpos
-          · exact min_le_right (δ / 2) (b - a)
-        have hvalue := reverseFlow_value_on_levelSet (I := I) (f := f) (hf := hf) (v := v) (hv := hv)
-          (hsupp := hsupp) (hdfOn := hdfOn) (hrate := hrate) (x := x) hx (t := t) htmem
-        have hgt : a < f (curveAt v hcomplete x (-t)) := by
-          have hval : f (curveAt v hcomplete x (-t)) = a + t := hvalue
-          linarith [htpos]
-        have htltδ : |t| < δ := by
-          dsimp [t]
-          rw [abs_of_nonneg (le_of_lt htpos)]
-          exact lt_of_le_of_lt (min_le_left (δ / 2) (b - a)) (by linarith [hδ])
-        have hball : curveAt v hcomplete x (-t) ∈ U := by
-          exact hδmem (by simpa [dist_eq_norm, Real.norm_eq_abs] using htltδ)
-        exact ⟨curveAt v hcomplete x (-t), ⟨hball, by
-          change ¬ f (curveAt v hcomplete x (-t)) ≤ a
-          exact not_le_of_gt hgt⟩⟩
-      exact hiff.mp hxcompl
+  have hcluster : ∀ x, f x = a → ∃ᶠ y in 𝓝 x, a < f y := by
+    let hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v :=
+      exists_globalIntegralCurve_of_compactSupport v hv hsupp
+    have hjoint : Continuous (fun p : ℝ × M =>
+        curveAt v hcomplete p.2 p.1) :=
+      (contMDiff_globalFlow_joint_of_compactSupport v hv hsupp).continuous
+    intro x hx
+    rw [frequently_nhds_iff]
+    intro U hxU hUopen
+    have hcont_at : ContinuousAt (fun t : ℝ => curveAt v hcomplete x (-t)) 0 := by
+      have hpair : ContinuousAt (fun t : ℝ => (-t, x)) 0 := by
+        exact (continuousAt_id.neg).prodMk continuousAt_const
+      have hcomp := hjoint.continuousAt.comp hpair
+      simpa [Function.comp_def] using hcomp
+    have hev : ∀ᶠ t in nhds (0 : ℝ), curveAt v hcomplete x (-t) ∈ U :=
+      hcont_at.tendsto.eventually
+        (hUopen.mem_nhds (by simpa [curveAt_zero v hcomplete x] using hxU))
+    rcases Metric.eventually_nhds_iff.mp hev with ⟨δ, hδ, hδmem⟩
+    let t : ℝ := min (δ / 2) (b - a)
+    have htpos : 0 < t := by
+      dsimp [t]
+      exact lt_min (div_pos hδ (by norm_num)) (sub_pos.mpr hab)
+    have htmem : t ∈ Set.Icc (0 : ℝ) (b - a) := by
+      dsimp [t]
+      constructor
+      · exact le_of_lt htpos
+      · exact min_le_right (δ / 2) (b - a)
+    have hvalue := reverseFlow_value_on_levelSet (I := I) (f := f) (hf := hf) (v := v) (hv := hv)
+      (hsupp := hsupp) (hdfOn := hdfOn) (hrate := hrate) (x := x) hx (t := t) htmem
+    have hgt : a < f (curveAt v hcomplete x (-t)) := by
+      have hval : f (curveAt v hcomplete x (-t)) = a + t := hvalue
+      linarith [htpos]
+    have htltδ : |t| < δ := by
+      dsimp [t]
+      rw [abs_of_nonneg (le_of_lt htpos)]
+      exact lt_of_le_of_lt (min_le_left (δ / 2) (b - a)) (by linarith [hδ])
+    have hball : curveAt v hcomplete x (-t) ∈ U := by
+      exact hδmem (by simpa [dist_eq_norm, Real.norm_eq_abs] using htltδ)
+    exact ⟨curveAt v hcomplete x (-t), hball, hgt⟩
+  simpa [sublevel, Set.preimage, Set.mem_Iic, Set.mem_singleton_iff] using
+    (DifferentialGeometry.Topology.frontier_sublevel_eq_level_of_frequently_gt
+      f hf.continuous a hcluster)
 
 noncomputable def levelSetCollarHomeomorph {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {M : Type*}

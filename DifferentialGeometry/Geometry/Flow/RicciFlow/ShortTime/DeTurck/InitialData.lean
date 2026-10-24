@@ -8,8 +8,8 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open _root_.Bundle
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow.DeTurck

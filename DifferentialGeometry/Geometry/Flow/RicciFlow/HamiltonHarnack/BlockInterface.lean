@@ -78,7 +78,8 @@ theorem hamiltonBlockPSD_of_gram
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramP Y X)
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) := by
   intro U W
-  exact hamiltonBlockQuadratic_nonneg_of_gram Y X U W
+  rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
+  exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
 
 theorem hamiltonBlockPSD_iff_hamiltonQuadratic_nonneg
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -112,12 +113,16 @@ theorem hamiltonBlockPSD_iff_exists_gram_factorization
         M = hamiltonGramM X := by
   constructor
   · intro hPSD
-    apply exists_hamiltonGram_factorization K P M hKPair hKSkew hPSkew hMSymm
+    apply DifferentialGeometry.Tensor.QuadraticForm.exists_gram_factorization K P M
+      hKPair hKSkew hPSkew hMSymm
     intro U W
-    rw [← hamiltonBlockQuadratic_eq_hamiltonQuadraticForm K P M U W]
-    exact hPSD U W
+    have h := hPSD U W
+    rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm] at h
+    exact h
   · rintro ⟨m, Y, X, hY, rfl, rfl, rfl⟩
-    exact hamiltonBlockPSD_of_gram Y X
+    intro U W
+    rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
+    exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
 
 theorem hamilton_trace_from_quadratic_nonneg
     {ι : Type*} [Fintype ι]

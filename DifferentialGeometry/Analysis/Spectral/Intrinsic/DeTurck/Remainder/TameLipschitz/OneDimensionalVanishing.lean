@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartLieDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
 import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+import DifferentialGeometry.Tensor.Multilinear.Permutation
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -70,33 +71,13 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma dim1_smul_rep (h1 : Module.finrank ℝ E = 1) (e : E) (he : e ≠ 0) (v : E) :
-    ∃ c : ℝ, c • e = v :=
-  exists_smul_eq_of_finrank_eq_one (K := ℝ) (V := E) h1 he v
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma dim1_domDomCongr_eq (h1 : Module.finrank ℝ E = 1) {d : ℕ}
     (f : ContinuousMultilinearMap ℝ (fun _ : Fin d => E) ℝ) (ρ : Equiv.Perm (Fin d)) :
     ContinuousMultilinearMap.domDomCongr ρ f = f := by
-  classical
-  have hpos : 0 < Module.finrank ℝ E := h1 ▸ Nat.one_pos
-  set b := Module.finBasis ℝ E with hb
-  set e : E := b ⟨0, hpos⟩ with he_def
-  have he : e ≠ 0 := b.ne_zero _
-  apply ContinuousMultilinearMap.ext
-  intro v
-  have hrep : ∀ i : Fin d, ∃ c : ℝ, c • e = v i := fun i => dim1_smul_rep h1 e he (v i)
-  choose c hc using hrep
-  have hv : v = fun i => c i • e := by
-    funext i
-    exact (hc i).symm
-  rw [ContinuousMultilinearMap.domDomCongr_apply, hv]
-  have hL : (f fun i => c (ρ i) • e) = (∏ i, c (ρ i)) • f (fun _ => e) :=
-    f.map_smul_univ (fun i => c (ρ i)) (fun _ => e)
-  have hR : (f fun i => c i • e) = (∏ i, c i) • f (fun _ => e) :=
-    f.map_smul_univ c (fun _ => e)
-  rw [hL, hR, Equiv.prod_comp ρ c]
+  ext v
+  exact congrArg (fun g : MultilinearMap ℝ (fun _ : Fin d => E) ℝ => g v)
+    (MultilinearMap.domDomCongr_eq_of_finrank_eq_one h1 f.toMultilinearMap ρ)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

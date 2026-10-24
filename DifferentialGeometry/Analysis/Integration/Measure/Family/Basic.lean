@@ -11,6 +11,10 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Compactness.LocallyFinite
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+import Mathlib.MeasureTheory.Measure.WithDensity
+import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FirstVariation
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
 
 noncomputable section
 
@@ -113,6 +117,29 @@ lemma per_chart_integrand_hasDerivAt
   rw [← halgebra]
   exact hprod
 
+private lemma hasDerivAt_riemannianVolumeDensity_local
+    [T2Space M] [SigmaCompactSpace M]
+    (q : SmoothRiemannianMetric I M) {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
+    (hreg : MetricFamilyRegularAt (I := I) g_fam t) (x : M) :
+    HasDerivAt (fun s => riemannianVolumeDensity q (g_fam s) x)
+      ((1 / 2) * traceTimeDerivMetric (I := I) g_fam t x *
+        riemannianVolumeDensity q (g_fam t) x) t := by
+  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
+    mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
+  have hd := per_chart_integrand_hasDerivAt (I := I) (M := M) (g_fam := g_fam) (t := t)
+    hreg x hx (fun _ _ => (1 : ℝ)) (fun _ => (1 : ℝ))
+    (by simpa using hasDerivAt_const t (1 : ℝ))
+  have hchart : HasDerivAt (fun s => chartDensity (I := I) (g_fam s) x x)
+      ((1 / 2) * traceTimeDerivMetric (I := I) g_fam t x *
+        chartDensity (I := I) (g_fam t) x x) t := by
+    simpa only [deriv_const, one_mul, mul_one, zero_add] using hd
+  have hdq := hchart.div_const (chartDensity (I := I) q x x)
+  have heq (s : ℝ) : riemannianVolumeDensity q (g_fam s) x =
+      chartDensity (I := I) (g_fam s) x x / chartDensity (I := I) q x x :=
+    riemannianVolumeDensity_apply_of_mem_chart_source q (g_fam s) x (mem_chart_source H x)
+  simp only [heq]
+  exact hdq.congr_deriv (by ring)
+
 theorem chartLocal_weighted_finset_sum_eq_riemannianMeasure_integral
     [T2Space M] [CompactSpace M]
     (g_fam : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
@@ -209,151 +236,27 @@ lemma continuousOn_traceTimeDerivMetric_on_base
             deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1)))
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
   classical
-  set n := Fin (Module.finrank ℝ E)
-  have hG_joint : ∀ i j : n, ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2 i j)
-      (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := fun i j =>
-    hreg.continuousOn_chartGramMatrix α i j
-  have hdG_joint : ∀ i j : n, ContinuousOn
-      (fun p : ℝ × M =>
-        deriv (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1)
-      (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := fun i j =>
-    hreg.continuousOn_deriv_chartGramMatrix α i j
-  have h_det_cont : ContinuousOn
-      (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).det)
+  have hG : ContinuousOn
+      (fun p : ℝ × M => (fun i j : Fin (Module.finrank ℝ E) =>
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2 i j))
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-    have hexp : (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).det)
-        = (fun p : ℝ × M =>
-            ∑ σ : Equiv.Perm n, ((Equiv.Perm.sign σ : ℤ) : ℝ) *
-              ∏ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2 (σ i) i) := by
-      funext p
-      rw [Matrix.det_apply]
-      simp [Units.smul_def]
-      rfl
-    rw [hexp]
-    refine continuousOn_finsetSum _ (fun σ _ => ?_)
-    refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ => ?_)
-    exact hG_joint (σ i) i
-  have h_adj_cont : ∀ k v : n, ContinuousOn
-      (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).adjugate k v)
+    rw [continuousOn_pi]
+    intro i
+    rw [continuousOn_pi]
+    intro j
+    exact hreg.continuousOn_chartGramMatrix α i j
+  have hH : ContinuousOn
+      (fun p : ℝ × M => (fun i j : Fin (Module.finrank ℝ E) =>
+        deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1))
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-    intro k v
-    have hform : ∀ p : ℝ × M,
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).adjugate k v
-          = ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).updateRow v
-              (Pi.single k 1)).det := by
-      intro p; rw [adjugate_apply]
-    have hexp : ∀ p : ℝ × M,
-        ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).updateRow v (Pi.single k 1)).det
-          = ∑ σ : Equiv.Perm n, ((Equiv.Perm.sign σ : ℤ) : ℝ) *
-            ∏ i : n,
-              ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).updateRow v
-                (Pi.single k 1)) (σ i) i := by
-      intro p
-      rw [Matrix.det_apply]
-      simp [Units.smul_def]
-      rfl
-    have hfn_eq :
-        (fun p : ℝ × M =>
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).adjugate k v)
-          = fun p : ℝ × M =>
-            ∑ σ : Equiv.Perm n, ((Equiv.Perm.sign σ : ℤ) : ℝ) *
-              ∏ i : n,
-                ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).updateRow v
-                  (Pi.single k 1)) (σ i) i := by
-      funext p; rw [hform p, hexp p]
-    rw [hfn_eq]
-    refine continuousOn_finsetSum _ (fun σ _ => ?_)
-    refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ => ?_)
-    by_cases hiv : σ i = v
-    · have hconst :
-          (fun p : ℝ × M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).updateRow v
-              (Pi.single k 1)) (σ i) i)
-            = fun _ => (Pi.single k 1 : n → ℝ) i := by
-        funext p
-        rw [hiv, Matrix.updateRow_self]
-      rw [hconst]; exact continuousOn_const
-    · have hnonrow :
-          (fun p : ℝ × M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).updateRow v
-              (Pi.single k 1)) (σ i) i)
-            = fun p : ℝ × M =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2 (σ i) i := by
-        funext p
-        rw [Matrix.updateRow_apply]
-        exact ite_eq_right hiv
-      rw [hnonrow]; exact hG_joint (σ i) i
-  have h_det_ne_zero : ∀ p ∈ (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet
-        : Set (ℝ × M)),
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).det ≠ 0 := by
-    intro p hp
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_fam p.1) α hp.2)
-  have h_inv_cont : ∀ i j : n, ContinuousOn
-      (fun p : ℝ × M => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹) i j)
-      (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-    intro i j
-    have h_inv_entry : ∀ p : ℝ × M,
-        ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹) i j
-          = (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).det⁻¹ *
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).adjugate i j := by
-      intro p
-      rw [Matrix.inv_def]
-      simp [Matrix.smul_apply, Ring.inverse_eq_inv']
-    have hfn_eq :
-        (fun p : ℝ × M => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹) i j)
-          = fun p : ℝ × M =>
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).det⁻¹ *
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).adjugate i j := by
-      funext p; exact h_inv_entry p
-    rw [hfn_eq]
-    refine ContinuousOn.mul ?_ (h_adj_cont i j)
-    exact h_det_cont.inv₀ h_det_ne_zero
-  have h_prod_cont : ∀ i j : n, ContinuousOn
-      (fun p : ℝ × M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹ *
-          Matrix.of fun i j : n =>
-            deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1) i j)
-      (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-    intro i j
-    have hfun :
-        (fun p : ℝ × M =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹ *
-            Matrix.of fun i j : n =>
-              deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1) i j)
-          = fun p : ℝ × M =>
-            ∑ k : n, ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹) i k *
-              (deriv (fun s : ℝ =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 k j) p.1) := by
-      funext p
-      rw [Matrix.mul_apply]
-      rfl
-    rw [hfun]
-    refine continuousOn_finsetSum _ (fun k _ => ?_)
-    exact (h_inv_cont i k).mul (hdG_joint k j)
-  have htrace_eq : ∀ p : ℝ × M,
-      Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹ *
-          Matrix.of fun i j : n =>
-            deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1)
-        = ∑ i : n,
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹ *
-              Matrix.of fun i j : n =>
-                deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1) i i := by
-    intro p
-    rfl
-  have hfun : (fun p : ℝ × M =>
-        Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹ *
-          Matrix.of fun i j : n =>
-            deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1))
-      = fun p : ℝ × M =>
-          ∑ i : n, ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2)⁻¹ *
-            Matrix.of fun i j : n =>
-              deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α p.2 i j) p.1) i i := by
-    funext p; exact htrace_eq p
-  rw [hfun]
-  refine continuousOn_finsetSum _ (fun i _ => h_prod_cont i i)
+    rw [continuousOn_pi]
+    intro i
+    rw [continuousOn_pi]
+    intro j
+    exact hreg.continuousOn_deriv_chartGramMatrix α i j
+  exact MeasureTheory.ContinuousOn.matrix_trace_inv_mul hG hH (fun p hp =>
+    ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos
+      (I := I) (g_fam p.1) α hp.2))
 
 lemma traceTimeDerivMetric_continuous
     {g_fam : ℝ → SmoothRiemannianMetric I M} {t : ℝ}
@@ -513,6 +416,51 @@ private lemma chartDensity_nonneg_of_base
   unfold chartDensity
   exact Real.sqrt_nonneg _
 
+private lemma integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
+    [T2Space M]
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {f : M → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
+    (hf_support : tsupport f ⊆ (chartAt H α).source) :
+    Integrable f (chartLocalMeasure (I := I) g α) := by
+  classical
+  have hsupp_compact : IsCompact (tsupport f) := hf_cs
+  have hμ_support : chartLocalMeasure (I := I) g α (tsupport f) < ⊤ :=
+    chartLocalMeasure_compact_lt_top (I := I) g α hsupp_compact hf_support
+  obtain ⟨C, hC⟩ : ∃ C, ∀ x, ‖f x‖ ≤ C := by
+    have hCpt := hsupp_compact.image hf_cont.norm
+    obtain ⟨C, hCmem⟩ := hCpt.bddAbove
+    refine ⟨max C 0, fun x => ?_⟩
+    by_cases hx : x ∈ tsupport f
+    · exact (hCmem ⟨x, hx, rfl⟩).trans (le_max_left _ _)
+    · have hf_zero : f x = 0 := by
+        by_contra hne
+        exact hx (subset_tsupport _ hne)
+      simp [hf_zero]
+  have hbnd : ∀ᵐ x ∂(chartLocalMeasure (I := I) g α),
+      ENNReal.ofReal ‖f x‖ ≤
+        ENNReal.ofReal C * (tsupport f).indicator (fun _ => (1 : ℝ≥0∞)) x := by
+    refine Filter.Eventually.of_forall (fun x => ?_)
+    by_cases hx : x ∈ tsupport f
+    · rw [Set.indicator_of_mem hx, mul_one]
+      exact ENNReal.ofReal_le_ofReal (hC x)
+    · rw [Set.indicator_of_notMem hx, mul_zero]
+      have hf_zero : f x = 0 := by
+        by_contra hne
+        exact hx (subset_tsupport _ hne)
+      rw [hf_zero]; simp
+  refine ⟨hf_cont.aestronglyMeasurable, ?_⟩
+  rw [hasFiniteIntegral_iff_norm]
+  calc ∫⁻ x, ENNReal.ofReal ‖f x‖ ∂(chartLocalMeasure (I := I) g α)
+      ≤ ∫⁻ x, ENNReal.ofReal C *
+            (tsupport f).indicator (fun _ => (1 : ℝ≥0∞)) x
+            ∂(chartLocalMeasure (I := I) g α) := lintegral_mono_ae hbnd
+    _ = ENNReal.ofReal C * chartLocalMeasure (I := I) g α (tsupport f) := by
+          rw [lintegral_const_mul _ ((measurable_const).indicator
+            (isClosed_tsupport _).measurableSet)]
+          rw [lintegral_indicator (isClosed_tsupport _).measurableSet]
+          rw [setLIntegral_const, one_mul]
+    _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hμ_support
+
 lemma per_chart_hasDerivAt
     [T2Space M] [CompactSpace M]
     {g_fam : ℝ → SmoothRiemannianMetric I M} {f : ℝ → M → ℝ} {t : ℝ}
@@ -528,93 +476,148 @@ lemma per_chart_hasDerivAt
             (chartAtlasPOU I M) α x
           ∂(chartLocalMeasure (I := I) (g_fam t) α)) t := by
   classical
-  set n := Fin (Module.finrank ℝ E) with hn_def
-  set ρα : M → ℝ := fun x => (chartAtlasPOU I M) α x with hρα_def
-  set μₐ : MeasureTheory.Measure M := chartLocalMeasure (I := I) (g_fam t) α with hμα_def
-  set target : Set E := (extChartAt I α).target with htarget_def
-  set symm : E → M := fun y => (extChartAt I α).symm y with hsymm_def
-  have htarget_meas : MeasurableSet target :=
-    measurableSet_extChartAt_target (I := I) α
-  have hρα_cont : Continuous ρα := ((chartAtlasPOU I M) α).contMDiff.continuous
-  have hρα_nonneg : ∀ x, 0 ≤ ρα x := fun x => (chartAtlasPOU I M).nonneg _ _
-  have hρα_le_one : ∀ x, ρα x ≤ 1 := fun x => (chartAtlasPOU I M).le_one _ _
-  have hρα_subord : tsupport ρα ⊆ (chartAt H α).source :=
-    (chartAtlasPOU_isSubordinate I M) α
-  have hρα_tsupport_compact : IsCompact (tsupport ρα) := isClosed_tsupport ρα |>.isCompact
-  have hf_cont_joint : Continuous (fun p : ℝ × M => f p.1 p.2) := hf.continuous_joint
-  have hft_cont : Continuous (f t) := by
-    have : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (t, x))) := by
-      refine hf_cont_joint.comp ?_
-      exact continuous_const.prodMk continuous_id
-    exact this
-  have h_deriv_cont_joint_M : Continuous
-      (fun p : ℝ × M => deriv (fun s : ℝ => f s p.2) p.1) :=
-    hf.continuous_deriv_joint
-  have h_deriv_cont : Continuous (fun x : M => deriv (fun s : ℝ => f s x) t) := by
-    have : Continuous ((fun p : ℝ × M => deriv (fun s : ℝ => f s p.2) p.1)
-        ∘ (fun x : M => (t, x))) :=
-      h_deriv_cont_joint_M.comp (continuous_const.prodMk continuous_id)
-    exact this
-  have h_tr_cont : Continuous (fun x : M => traceTimeDerivMetric (I := I) g_fam t x) :=
-    traceTimeDerivMetric_continuous (I := I) (M := M) hreg
-  have h_density_contOn : ContinuousOn
-      (fun x : M => chartDensity (I := I) (g_fam t) α x)
-      (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartDensity_continuousOn (I := I) (g_fam t) α
-  have h_symm_contOn : ContinuousOn symm target :=
-    continuousOn_extChartAt_symm (I := I) α
-  have h_symm_maps : ∀ y ∈ target, symm y ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro y hy
-    have hsrc : symm y ∈ (extChartAt I α).source := (extChartAt I α).map_target hy
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsrc
-    exact hsrc
-  obtain ⟨Cf, hCf⟩ : ∃ C, ∀ x, ‖f t x‖ ≤ C := by
-    have hIm := (isCompact_univ (X := M)).image hft_cont.norm
-    obtain ⟨C, hC⟩ := hIm.bddAbove
-    exact ⟨C, fun x => hC ⟨x, Set.mem_univ _, rfl⟩⟩
-  set Fmdl : ℝ → E → ℝ := fun s y =>
-    f s (symm y) * ρα (symm y) * chartDensity (I := I) (g_fam s) α (symm y)
-  set Fprim : ℝ → E → ℝ := fun s y =>
-    (deriv (fun r : ℝ => f r (symm y)) s +
-      (1/2) * traceTimeDerivMetric (I := I) g_fam s (symm y) *
-        f s (symm y)) * ρα (symm y) *
-      chartDensity (I := I) (g_fam s) α (symm y)
-  have hH'_deriv : ∀ᵐ y ∂((modelHaar (E := E)).restrict target),
-      ∀ s ∈ (Set.univ : Set ℝ), HasDerivAt (fun r => Fmdl r y) (Fprim s y) s := by
-    refine (MeasureTheory.ae_restrict_iff' htarget_meas).mpr ?_
-    refine Filter.Eventually.of_forall (fun y hy => ?_)
-    intro s _
-    have hsym_base : symm y ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-      h_symm_maps y hy
-    have hslice : HasDerivAt (fun r : ℝ => f r (symm y))
-        (deriv (fun r : ℝ => f r (symm y)) s) s :=
-      hf.hasDerivAt_time (symm y) s
-    have hpcd := per_chart_integrand_hasDerivAt
-      (I := I) (M := M) (t := s) (hreg.at_any s) α (x := symm y) hsym_base f ρα hslice
-    exact hpcd
-  set K : Set M := tsupport ρα
-  set K' : Set E := (extChartAt I α) '' K
-  have hK_compact : IsCompact K := hρα_tsupport_compact
-  have hK'_compact : IsCompact K' :=
-    hK_compact.image_of_continuousOn (continuousOn_extChartAt (I := I) α |>.mono (by
-      intro y hy
-      have : y ∈ (chartAt H α).source := hρα_subord hy
-      rw [← extChartAt_source_eq_chartAt_source (I := I)] at this
-      exact this))
-  have hK'_meas : MeasurableSet K' := hK'_compact.measurableSet
-  have hK'_meas_lt_top : (modelHaar (E := E)) K' < ⊤ :=
-    hK'_compact.measure_lt_top
-  have h_deriv_cont_joint : Continuous
-      (fun p : ℝ × M => deriv (fun s : ℝ => f s p.2) p.1) :=
-    hf.continuous_deriv_joint
-  set I₁ : Set ℝ := Set.Icc (t - 1) (t + 1)
-  have hI₁_compact : IsCompact I₁ := isCompact_Icc
-  have ht_interior : t ∈ Set.Ioo (t - 1 : ℝ) (t + 1) := by
-    refine ⟨?_, ?_⟩ <;> linarith
-  have ht_in_I₁ : t ∈ I₁ := ⟨by linarith, by linarith⟩
-  set ball_s : Set ℝ := Metric.ball t 1
-  have hballs_nhd : ball_s ∈ 𝓝 t := Metric.ball_mem_nhds _ one_pos
-  have hballs_sub_I₁ : ball_s ⊆ I₁ := by
+  set ρα : M → ℝ := fun x => (chartAtlasPOU I M) α x with hρα
+  set μ : MeasureTheory.Measure M := chartLocalMeasure (I := I) (g_fam t) α with hμ
+  let F : ℝ → M → ℝ := fun s x => f s x * ρα x
+  let ρ : ℝ → M → ℝ := fun s x => riemannianVolumeDensity (I := I) (g_fam t) (g_fam s) x
+  let F' : ℝ → M → ℝ := fun s x =>
+    deriv (fun u => F u x) s * ρ s x + F s x * deriv (fun u => ρ u x) s
+  have hρα_cont : Continuous ρα := by
+    rw [hρα]
+    exact ((chartAtlasPOU I M) α).contMDiff.continuous
+  have hρα_nonneg : ∀ x, 0 ≤ ρα x := by
+    intro x
+    rw [hρα]
+    exact (chartAtlasPOU I M).nonneg α x
+  have hρα_compact : IsCompact (tsupport ρα) := by
+    rw [hρα]
+    exact (isClosed_tsupport ((chartAtlasPOU I M) α)).isCompact
+  have hρα_subord : tsupport ρα ⊆ (chartAt H α).source := by
+    rw [hρα]
+    exact (chartAtlasPOU_isSubordinate I M) α
+  have hρ_pos : ∀ s x, 0 < ρ s x := by
+    intro s x
+    exact riemannianVolumeDensity_pos (g_fam t) (g_fam s) x
+  have hρ_meas : ∀ s, AEMeasurable (ρ s) μ := by
+    intro s
+    have hcont : Continuous (ρ s) :=
+      (riemannianVolumeDensity_contMDiff (I := I) (M := M) (g_fam t) (g_fam s)).continuous
+    exact hcont.aemeasurable
+  have hρ_cont : Continuous (fun p : ℝ × M => ρ p.1 p.2) := by
+    have h := riemannianVolumeDensity_family_continuousOn (I := I) (M := M)
+      (g_fam t) g_fam (J := Set.univ)
+      (fun α i j => hreg.continuousOn_chartGramMatrix α i j)
+    exact continuousOn_univ.mp (by simpa only [ρ, univ_prod_univ] using h)
+  have hf_cont_t : Continuous (fun x : M => f t x) := by
+    have h : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (t, x))) :=
+      hf.continuous_joint.comp (continuous_const.prodMk continuous_id)
+    exact h
+  have hdf_cont_t : Continuous (fun x : M => deriv (fun s : ℝ => f s x) t) := by
+    have h : Continuous ((fun p : ℝ × M => deriv (fun s : ℝ => f s p.2) p.1) ∘
+        (fun x : M => (t, x))) :=
+      hf.continuous_deriv_joint.comp (continuous_const.prodMk continuous_id)
+    exact h
+  have hρ_deriv : ∀ x s, HasDerivAt (fun u => ρ u x) (deriv (fun u => ρ u x) s) s := by
+    intro x s
+    have h := hasDerivAt_riemannianVolumeDensity_local (I := I) (M := M) (g_fam t) (hreg.at_any s) x
+    simpa only [ρ, h.deriv] using h
+  have hF_deriv : ∀ x s, HasDerivAt (fun u => F u x) (deriv (fun u => F u x) s) s := by
+    intro x s
+    have h := (hf.hasDerivAt_time x s).mul_const (ρα x)
+    simpa only [F, h.deriv] using h
+  have hF_deriv_explicit : ∀ x s,
+      deriv (fun u => f u x * ρα x) s = deriv (fun u => f u x) s * ρα x := by
+    intro x s
+    exact ((hf.hasDerivAt_time x s).mul_const (ρα x)).deriv
+  have hρ_t : ∀ x, ρ t x = 1 := by
+    intro x
+    exact riemannianVolumeDensity_self (I := I) (M := M) (g_fam t) x
+  have hf_meas : ∀ s, AEMeasurable (F s) μ := by
+    intro s
+    have hfs : Continuous (fun x : M => f s x) := by
+      have h : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (s, x))) :=
+        hf.continuous_joint.comp (continuous_const.prodMk continuous_id)
+      exact h
+    exact (hfs.mul hρα_cont).aemeasurable
+  have hρα_cs : HasCompactSupport ρα := hρα_compact
+  have hf_int : Integrable (fun x => F t x * ρ t x) μ := by
+    have hρt : (fun x => F t x * ρ t x) = fun x => f t x * ρα x := by
+      funext x
+      rw [hρ_t x, mul_one]
+    rw [hρt]
+    have hcont : Continuous (fun x => f t x * ρα x) := hf_cont_t.mul hρα_cont
+    have hcs : HasCompactSupport (fun x => f t x * ρα x) := by
+      have h := hρα_cs.mul_left (f := fun x => f t x)
+      change HasCompactSupport ((fun x => f t x) * ρα)
+      exact h
+    have hsub : tsupport (fun x => f t x * ρα x) ⊆ (chartAt H α).source := by
+      refine (tsupport_mul_subset_right (f := fun x => f t x) (g := ρα)).trans ?_
+      exact hρα_subord
+    exact integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
+      (I := I) (g_fam t) α hcont hcs hsub
+  have hderivρ_s : ∀ x s, deriv (fun u => ρ u x) s =
+      (1/2) * traceTimeDerivMetric (I := I) g_fam s x * ρ s x := by
+    intro x s
+    have h := hasDerivAt_riemannianVolumeDensity_local (I := I) (M := M) (g_fam t) (hreg.at_any s) x
+    simpa only [ρ] using h.deriv
+  have hderivρ_t : ∀ x, deriv (fun u => ρ u x) t = (1/2) * traceTimeDerivMetric (I := I) g_fam t x := by
+    intro x
+    rw [hderivρ_s x t, hρ_t x, mul_one]
+  have hderiv_meas : AEStronglyMeasurable (F' t) μ := by
+    have hcont : Continuous
+        (fun x => deriv (fun s : ℝ => f s x) t * ρα x + f t x * ρα x *
+          ((1/2) * traceTimeDerivMetric (I := I) g_fam t x)) := by
+      refine Continuous.add (hdf_cont_t.mul hρα_cont) ?_
+      refine Continuous.mul (hf_cont_t.mul hρα_cont) ?_
+      exact continuous_const.mul (traceTimeDerivMetric_continuous (I := I) (M := M) hreg)
+    have heq : F' t = fun x => deriv (fun s : ℝ => f s x) t * ρα x + f t x * ρα x *
+        ((1/2) * traceTimeDerivMetric (I := I) g_fam t x) := by
+      funext x
+      simp only [F', F, hρ_t x, hderivρ_t x]
+      rw [((hf.hasDerivAt_time x t).mul_const (ρα x)).deriv]
+      ring
+    rw [heq]
+    exact hcont.aestronglyMeasurable
+  let K : Set M := tsupport ρα
+  let I₁ : Set ℝ := Set.Icc (t - 1) (t + 1)
+  let G : ℝ × M → ℝ := fun p =>
+    deriv (fun u => f u p.2) p.1 * ρα p.2 * ρ p.1 p.2 +
+      f p.1 p.2 * ρα p.2 * deriv (fun u => ρ u p.2) p.1
+  have hG_cont : ContinuousOn G (I₁ ×ˢ K) := by
+    have hdf : ContinuousOn (fun p : ℝ × M => deriv (fun u => f u p.2) p.1)
+        (I₁ ×ˢ K) := hf.continuous_deriv_joint.continuousOn.mono (by intro p hp; exact mem_univ p)
+    have hf0 : ContinuousOn (fun p : ℝ × M => f p.1 p.2) (I₁ ×ˢ K) :=
+      hf.continuous_joint.continuousOn.mono (by intro p hp; exact mem_univ p)
+    have hρα0 : ContinuousOn (fun p : ℝ × M => ρα p.2) (I₁ ×ˢ K) := by
+      change ContinuousOn (ρα ∘ Prod.snd) (I₁ ×ˢ K)
+      exact hρα_cont.comp_continuousOn (s := I₁ ×ˢ K) continuousOn_snd
+    have hρ0 : ContinuousOn (fun p : ℝ × M => ρ p.1 p.2) (I₁ ×ˢ K) :=
+      hρ_cont.continuousOn.mono (by intro p hp; exact mem_univ p)
+    have hderivρ0 : ContinuousOn (fun p : ℝ × M => deriv (fun u => ρ u p.2) p.1)
+        (I₁ ×ˢ K) := by
+      have hbase : ContinuousOn
+          (fun p : ℝ × M => (1/2) * traceTimeDerivMetric (I := I) g_fam p.1 p.2 * ρ p.1 p.2)
+          (I₁ ×ˢ K) :=
+        (continuous_const.mul (traceTimeDerivMetric_joint_continuous (I := I) (M := M) hreg)).continuousOn.mul hρ0
+      refine hbase.congr ?_
+      intro p hp
+      exact (hderivρ_s p.2 p.1).trans (by rfl)
+    change ContinuousOn (fun p : ℝ × M =>
+      deriv (fun u => f u p.2) p.1 * ρα p.2 * ρ p.1 p.2 +
+        f p.1 p.2 * ρα p.2 * deriv (fun u => ρ u p.2) p.1) (I₁ ×ˢ K)
+    exact ((hdf.mul hρα0).mul hρ0).add ((hf0.mul hρα0).mul hderivρ0)
+  obtain ⟨C, hC⟩ := (isCompact_Icc.prod hρα_compact).exists_bound_of_continuousOn hG_cont
+  let bound : M → ℝ := fun x => max C 0 * K.indicator (fun _ => (1 : ℝ)) x
+  have hK_meas : MeasurableSet K := hρα_compact.isClosed.measurableSet
+  have hK_fin : μ K < ⊤ := by
+    rw [hμ]
+    exact chartLocalMeasure_compact_lt_top (I := I) (g_fam t) α hρα_compact hρα_subord
+  have h_ind_int : Integrable (K.indicator (fun _ => (1 : ℝ))) μ := by
+    rw [integrable_indicator_iff hK_meas]
+    exact integrableOn_const (hs := ne_of_lt hK_fin)
+  have hbound : Integrable bound μ := by
+    simpa only [bound, smul_eq_mul] using h_ind_int.const_mul (max C 0)
+  have hballs_sub_I₁ : Metric.ball t 1 ⊆ I₁ := by
     intro s hs
     have hs' : |s - t| < 1 := by
       change dist s t < 1 at hs
@@ -622,392 +625,70 @@ lemma per_chart_hasDerivAt
     refine ⟨?_, ?_⟩
     · have := (abs_lt.mp hs').1; linarith
     · have := (abs_lt.mp hs').2; linarith
-  set Ω : Set (ℝ × E) := I₁ ×ˢ K'
-  have hΩ_compact : IsCompact Ω := hI₁_compact.prod hK'_compact
-  have hK'_sub_target : K' ⊆ target := by
-    intro y hy
-    obtain ⟨x, hxK, hx_eq⟩ := hy
-    have hx_source : x ∈ (extChartAt I α).source := by
-      have : x ∈ (chartAt H α).source := hρα_subord hxK
-      rw [← extChartAt_source_eq_chartAt_source (I := I)] at this
-      exact this
-    rw [← hx_eq]
-    exact (extChartAt I α).map_source hx_source
-  have h_Fprim_continuousOn_Ω :
-      ContinuousOn (fun p : ℝ × E => Fprim p.1 p.2) (I₁ ×ˢ K') := by
-    have h_symm_contOn_K' : ContinuousOn symm K' := h_symm_contOn.mono hK'_sub_target
-    have h_symm_pair_contOn :
-        ContinuousOn (fun p : ℝ × E => (p.1, symm p.2)) (I₁ ×ˢ K') := by
-      refine ContinuousOn.prodMk continuousOn_fst ?_
-      refine h_symm_contOn_K'.comp continuousOn_snd ?_
-      intro p hp
-      exact hp.2
-    have hf_comp : ContinuousOn (fun p : ℝ × E => f p.1 (symm p.2)) (I₁ ×ˢ K') := by
-      exact hf_cont_joint.continuousOn.comp h_symm_pair_contOn (fun _ _ => Set.mem_univ _)
-    have hρα_comp : ContinuousOn (fun p : ℝ × E => ρα (symm p.2)) (I₁ ×ˢ K') := by
-      have : ContinuousOn (fun y : E => ρα (symm y)) K' := by
-        exact hρα_cont.continuousOn.comp h_symm_contOn_K' (fun _ _ => Set.mem_univ _)
-      exact (this.comp continuousOn_snd (fun _ hp => hp.2))
-    have hdensity_comp : ContinuousOn
-        (fun p : ℝ × E => chartDensity (I := I) (g_fam p.1) α (symm p.2))
-        (I₁ ×ˢ K') := by
-      have h_joint_cont : ContinuousOn
-          (fun p : ℝ × M => chartDensity (I := I) (g_fam p.1) α p.2)
-          (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
-        continuousOn_chartDensity_family (I := I) (M := M) hreg α
-      have hmaps : Set.MapsTo (fun p : ℝ × E => ((p.1, symm p.2) : ℝ × M))
-          (I₁ ×ˢ K')
-          (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-        intro p hp
-        refine ⟨Set.mem_univ _, ?_⟩
-        exact h_symm_maps p.2 (hK'_sub_target hp.2)
-      have h := h_joint_cont.comp h_symm_pair_contOn hmaps
-      exact h
-    have h_deriv_comp : ContinuousOn
-        (fun p : ℝ × E => deriv (fun r : ℝ => f r (symm p.2)) p.1) (I₁ ×ˢ K') := by
-      have h := h_deriv_cont_joint.continuousOn.comp h_symm_pair_contOn
-        (fun _ _ => Set.mem_univ _)
-      exact h
-    have h_symm_pair_mapsTo : Set.MapsTo (fun p : ℝ × E => ((p.1, symm p.2) : ℝ × M))
-        (I₁ ×ˢ K')
-        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := fun p hp =>
-      ⟨Set.mem_univ _, h_symm_maps p.2 (hK'_sub_target hp.2)⟩
-    have h_tr_base_pb :
-        ContinuousOn (fun p : ℝ × E => Matrix.trace
-          ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α (symm p.2))⁻¹ *
-            (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
-              deriv (fun s => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) α (symm p.2) i j) p.1)))
-        (I₁ ×ˢ K') :=
-      continuousOn_chartTrace_form_of_base_pullback (I := I) (M := M) hreg α
-        (sym := symm) h_symm_pair_contOn h_symm_pair_mapsTo
-    have h_tr_comp : ContinuousOn
-        (fun p : ℝ × E => traceTimeDerivMetric (I := I) g_fam p.1 (symm p.2))
-        (I₁ ×ˢ K') := by
-      refine h_tr_base_pb.congr ?_
-      intro p hp
-      have hsym_base : symm p.2 ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-        h_symm_maps p.2 (hK'_sub_target hp.2)
-      exact traceTimeDerivMetric_eq_trace_chartGramMatrix
-        (I := I) (M := M) (t := p.1) (hreg.at_any p.1) α hsym_base
-    change ContinuousOn (fun p : ℝ × E =>
-        (deriv (fun r : ℝ => f r (symm p.2)) p.1 +
-            (1/2) * traceTimeDerivMetric (I := I) g_fam p.1 (symm p.2) *
-              f p.1 (symm p.2)) * ρα (symm p.2) *
-          chartDensity (I := I) (g_fam p.1) α (symm p.2)) (I₁ ×ˢ K')
-    refine ContinuousOn.mul (ContinuousOn.mul ?_ hρα_comp) hdensity_comp
-    refine ContinuousOn.add h_deriv_comp ?_
-    refine ContinuousOn.mul ?_ hf_comp
-    refine ContinuousOn.mul continuousOn_const ?_
-    exact h_tr_comp
-  obtain ⟨CH, hCH⟩ : ∃ C, ∀ p ∈ (I₁ ×ˢ K'), |Fprim p.1 p.2| ≤ C := by
-    classical
-    by_cases hne' : (I₁ ×ˢ K' : Set (ℝ × E)).Nonempty
-    · have hΩne : Ω.Nonempty := hne'
-      have h_abs_cont : ContinuousOn (fun p : ℝ × E => |Fprim p.1 p.2|) Ω :=
-        h_Fprim_continuousOn_Ω.abs
-      have hbdd := hΩ_compact.bddAbove_image h_abs_cont
-      obtain ⟨C, hC⟩ := hbdd
-      refine ⟨C, fun p hp => ?_⟩
-      exact hC ⟨p, hp, rfl⟩
-    · refine ⟨0, fun p hp => ?_⟩
-      exact (hne' ⟨p, hp⟩).elim
-  set C₀ : ℝ := |CH|
-  set b : E → ℝ := fun y => C₀ * (K'.indicator (fun _ : E => (1 : ℝ))) y with hb_def
-  have hb_nonneg : ∀ y, 0 ≤ b y := by
-    intro y
-    have h_ind_nonneg : 0 ≤ K'.indicator (fun _ : E => (1 : ℝ)) y :=
-      Set.indicator_nonneg (fun _ _ => zero_le_one) _
-    exact mul_nonneg (abs_nonneg _) h_ind_nonneg
-  have hb_integrable : Integrable b ((modelHaar (E := E)).restrict target) := by
-    have h_ind_int : Integrable (K'.indicator (fun _ : E => (1 : ℝ)))
-        ((modelHaar (E := E)).restrict target) := by
-      have h_rest_int : Integrable (K'.indicator (fun _ : E => (1 : ℝ))) (modelHaar (E := E)) := by
-        rw [integrable_indicator_iff hK'_meas]
-        exact integrableOn_const (hs := ne_of_lt hK'_meas_lt_top)
-      exact h_rest_int.restrict
-    have := h_ind_int.const_mul C₀
-    simpa [b, smul_eq_mul] using this
-  have h_bound_prop : ∀ᵐ y ∂((modelHaar (E := E)).restrict target),
-      ∀ s ∈ ball_s, ‖Fprim s y‖ ≤ b y := by
-    refine (MeasureTheory.ae_restrict_iff' htarget_meas).mpr ?_
-    refine Filter.Eventually.of_forall (fun y hy => ?_)
-    intro s hs
-    by_cases hyK' : y ∈ K'
-    · have hp : (s, y) ∈ (I₁ ×ˢ K' : Set (ℝ × E)) := ⟨hballs_sub_I₁ hs, hyK'⟩
-      have hbound := hCH (s, y) hp
-      have hby : b y = C₀ := by
-        simp [b, Set.indicator_of_mem hyK']
-      rw [Real.norm_eq_abs, hby]
-      have : |Fprim s y| ≤ CH := hbound
-      refine this.trans ?_
-      exact le_abs_self _
-    · have h_symm_y_not_in : symm y ∉ K := by
-        intro hsymInK
-        exact hyK' ⟨symm y, hsymInK, by
-          exact (extChartAt I α).right_inv hy⟩
-      have hρ_zero : ρα (symm y) = 0 := by
-        by_contra h
-        have : symm y ∈ Function.support ρα := h
-        exact h_symm_y_not_in (subset_tsupport _ this)
-      have hH'_zero : Fprim s y = 0 := by
-        change (deriv (fun r : ℝ => f r (symm y)) s +
-            (1/2) * traceTimeDerivMetric (I := I) g_fam s (symm y) *
-              f s (symm y)) * ρα (symm y) *
-            chartDensity (I := I) (g_fam s) α (symm y) = 0
-        rw [hρ_zero, mul_zero, zero_mul]
-      rw [hH'_zero]
-      have hby_nonneg : 0 ≤ b y := hb_nonneg y
-      simpa using hby_nonneg
-  have hH_meas_at_t : ∀ᶠ s in 𝓝 t,
-      AEStronglyMeasurable (Fmdl s) ((modelHaar (E := E)).restrict target) := by
-    refine Filter.Eventually.of_forall (fun s => ?_)
-    have h_symm_contOn_target : ContinuousOn symm target := h_symm_contOn
-    have h_f_s_comp_contOn : ContinuousOn (fun y : E => f s (symm y)) target := by
-      have hf_s_cont : Continuous (f s) := by
-        have : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (s, x))) := by
-          refine hf_cont_joint.comp ?_
-          exact continuous_const.prodMk continuous_id
-        exact this
-      exact hf_s_cont.continuousOn.comp h_symm_contOn_target
-        (fun _ _ => Set.mem_univ _)
-    have h_ρα_comp_contOn : ContinuousOn (fun y : E => ρα (symm y)) target :=
-      hρα_cont.continuousOn.comp h_symm_contOn_target (fun _ _ => Set.mem_univ _)
-    have h_density_comp_contOn : ContinuousOn
-        (fun y : E => chartDensity (I := I) (g_fam s) α (symm y)) target := by
-      have h_density_s : ContinuousOn
-          (fun x : M => chartDensity (I := I) (g_fam s) α x)
-          (trivializationAt E (TangentSpace I) α).baseSet :=
-        chartDensity_continuousOn (I := I) (g_fam s) α
-      exact h_density_s.comp h_symm_contOn_target h_symm_maps
-    have h_H_s_contOn : ContinuousOn (Fmdl s) target := by
-      exact (h_f_s_comp_contOn.mul h_ρα_comp_contOn).mul h_density_comp_contOn
-    exact (h_H_s_contOn.aestronglyMeasurable htarget_meas)
-  have hH_int_at_t : Integrable (Fmdl t) ((modelHaar (E := E)).restrict target) := by
-    have h_Ht_cont_K' : ContinuousOn (Fmdl t) K' := by
-      have h_symm_contOn_K' : ContinuousOn symm K' := h_symm_contOn.mono hK'_sub_target
-      have hf_cont : Continuous (f t) := by
-        have : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (t, x))) := by
-          refine hf_cont_joint.comp ?_
-          exact continuous_const.prodMk continuous_id
-        exact this
-      have h_f_comp : ContinuousOn (fun y : E => f t (symm y)) K' :=
-        hf_cont.continuousOn.comp h_symm_contOn_K' (fun _ _ => Set.mem_univ _)
-      have h_ρα_comp : ContinuousOn (fun y : E => ρα (symm y)) K' :=
-        hρα_cont.continuousOn.comp h_symm_contOn_K' (fun _ _ => Set.mem_univ _)
-      have h_density_comp : ContinuousOn
-          (fun y : E => chartDensity (I := I) (g_fam t) α (symm y)) K' := by
-        refine h_density_contOn.comp h_symm_contOn_K' ?_
-        intro y hy
-        exact h_symm_maps y (hK'_sub_target hy)
-      exact (h_f_comp.mul h_ρα_comp).mul h_density_comp
-    obtain ⟨C_Fmdl, hC_H⟩ : ∃ C, ∀ y ∈ K', |Fmdl t y| ≤ C := by
-      by_cases hK'_ne : K'.Nonempty
-      · have h_abs_cont : ContinuousOn (fun y : E => |Fmdl t y|) K' := h_Ht_cont_K'.abs
-        obtain ⟨C, hC⟩ := hK'_compact.bddAbove_image h_abs_cont
-        refine ⟨C, fun y hy => ?_⟩
-        exact hC ⟨y, hy, rfl⟩
-      · refine ⟨0, fun y hy => ?_⟩
-        exact absurd ⟨y, hy⟩ hK'_ne
-    have hH_t_vanish : ∀ y ∈ target, y ∉ K' → Fmdl t y = 0 := by
-      intro y hy_tg hy_not
-      have : symm y ∉ K := by
-        intro h
-        have hsrc : symm y ∈ (chartAt H α).source := hρα_subord h
-        have hsrc' : symm y ∈ (extChartAt I α).source := by
-          rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hsrc
-        apply hy_not
-        refine ⟨symm y, h, ?_⟩
-        exact (extChartAt I α).right_inv hy_tg
-      have hρ_zero : ρα (symm y) = 0 := by
-        by_contra h
-        exact this (subset_tsupport _ (show symm y ∈ Function.support ρα from h))
-      change f t (symm y) * ρα (symm y) * chartDensity (I := I) (g_fam t) α (symm y) = 0
-      rw [hρ_zero, mul_zero, zero_mul]
-    set C_Fprim : ℝ := max C_Fmdl 0
-    have hC_Fprim_nonneg : 0 ≤ C_Fprim := le_max_right _ _
-    have h_domHt : ∀ᵐ y ∂((modelHaar (E := E)).restrict target),
-        ‖Fmdl t y‖ ≤ C_Fprim * K'.indicator (fun _ : E => (1 : ℝ)) y := by
-      refine (MeasureTheory.ae_restrict_iff' htarget_meas).mpr ?_
-      refine Filter.Eventually.of_forall (fun y hy => ?_)
-      by_cases hyK' : y ∈ K'
-      · rw [Set.indicator_of_mem hyK', mul_one, Real.norm_eq_abs]
-        calc |Fmdl t y| ≤ C_Fmdl := hC_H y hyK'
-          _ ≤ C_Fprim := le_max_left _ _
-      · rw [hH_t_vanish y hy hyK']
-        rw [Set.indicator_of_notMem hyK', mul_zero, norm_zero]
-    have h_bound_int' : Integrable
-        (fun y : E => C_Fprim * K'.indicator (fun _ : E => (1 : ℝ)) y)
-        ((modelHaar (E := E)).restrict target) := by
-      have h_ind_int : Integrable (K'.indicator (fun _ : E => (1 : ℝ)))
-          ((modelHaar (E := E)).restrict target) := by
-        have h_rest_int : Integrable (K'.indicator (fun _ : E => (1 : ℝ)))
-            (modelHaar (E := E)) := by
-          rw [integrable_indicator_iff hK'_meas]
-          exact integrableOn_const (hs := ne_of_lt hK'_meas_lt_top)
-        exact h_rest_int.restrict
-      simpa [smul_eq_mul] using h_ind_int.const_mul C_Fprim
-    have h_meas_Ht : AEStronglyMeasurable (Fmdl t) ((modelHaar (E := E)).restrict target) := by
-      have h_symm_contOn_target : ContinuousOn symm target := h_symm_contOn
-      have hf_cont : Continuous (f t) := by
-        have : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (t, x))) := by
-          refine hf_cont_joint.comp ?_
-          exact continuous_const.prodMk continuous_id
-        exact this
-      have h_f_cont : ContinuousOn (fun y : E => f t (symm y)) target :=
-        hf_cont.continuousOn.comp h_symm_contOn_target (fun _ _ => Set.mem_univ _)
-      have h_ρ_cont : ContinuousOn (fun y : E => ρα (symm y)) target :=
-        hρα_cont.continuousOn.comp h_symm_contOn_target (fun _ _ => Set.mem_univ _)
-      have h_d_cont : ContinuousOn
-          (fun y : E => chartDensity (I := I) (g_fam t) α (symm y)) target :=
-        h_density_contOn.comp h_symm_contOn_target h_symm_maps
-      exact ((h_f_cont.mul h_ρ_cont).mul h_d_cont).aestronglyMeasurable htarget_meas
-    exact h_bound_int'.mono' h_meas_Ht h_domHt
-  have hH'_meas_at_t : AEStronglyMeasurable (Fprim t)
-      ((modelHaar (E := E)).restrict target) := by
-    have h_t_in_I₁ : t ∈ I₁ := ht_in_I₁
-    have h_Ht'_cont_K' : ContinuousOn (fun y : E => Fprim t y) K' := by
-      have := h_Fprim_continuousOn_Ω
-      have : ContinuousOn (fun p : ℝ × E => Fprim p.1 p.2) (I₁ ×ˢ K') := this
-      intro y hy
-      have hp : (t, y) ∈ (I₁ ×ˢ K') := ⟨h_t_in_I₁, hy⟩
-      have hat : ContinuousWithinAt (fun p : ℝ × E => Fprim p.1 p.2) (I₁ ×ˢ K') (t, y) :=
-        this (t, y) hp
-      have hincl_cont : Continuous (fun e : E => (t, e)) :=
-        continuous_const.prodMk continuous_id
-      have hincl_mapsTo : Set.MapsTo (fun e : E => (t, e)) K' (I₁ ×ˢ K') :=
-        fun e he => ⟨h_t_in_I₁, he⟩
-      exact hat.comp hincl_cont.continuousWithinAt hincl_mapsTo
-    have h_Ht'_zero_off : ∀ y ∈ target, y ∉ K' → Fprim t y = 0 := by
-      intro y hy hyK'
-      have h_symm_y_not_K : symm y ∉ K := by
-        intro h
-        apply hyK'
-        refine ⟨symm y, h, ?_⟩
-        exact (extChartAt I α).right_inv hy
-      have hρ_zero : ρα (symm y) = 0 := by
-        by_contra h
-        exact h_symm_y_not_K (subset_tsupport _
-          (show symm y ∈ Function.support ρα from h))
-      change (deriv (fun r : ℝ => f r (symm y)) t +
-          (1/2) * traceTimeDerivMetric (I := I) g_fam t (symm y) *
-            f t (symm y)) * ρα (symm y) *
-          chartDensity (I := I) (g_fam t) α (symm y) = 0
-      rw [hρ_zero, mul_zero, zero_mul]
-    have h_ind_Ht : Fprim t =ᵐ[(modelHaar (E := E)).restrict target]
-        K'.indicator (fun y => Fprim t y) := by
-      refine (MeasureTheory.ae_restrict_iff' htarget_meas).mpr ?_
-      refine Filter.Eventually.of_forall (fun y hy => ?_)
-      by_cases hyK' : y ∈ K'
-      · rw [Set.indicator_of_mem hyK']
-      · rw [Set.indicator_of_notMem hyK']
-        exact h_Ht'_zero_off y hy hyK'
-    refine AEStronglyMeasurable.congr ?_ h_ind_Ht.symm
-    have h_ind_meas : AEStronglyMeasurable
-        (K'.indicator (fun y : E => Fprim t y))
-        ((modelHaar (E := E)).restrict target) := by
-      have h_restrict : AEStronglyMeasurable (fun y : E => Fprim t y)
-          ((modelHaar (E := E)).restrict K') := by
-        exact h_Ht'_cont_K'.aestronglyMeasurable hK'_meas
-      have : AEStronglyMeasurable (K'.indicator (fun y : E => Fprim t y))
-          (modelHaar (E := E)) := by
-        refine (aestronglyMeasurable_indicator_iff hK'_meas).mpr ?_
-        exact h_restrict
-      exact this.restrict
-    exact h_ind_meas
-  have h_s_mem : ball_s ∈ 𝓝 t := hballs_nhd
-  have h_diff_ballsupersed : ∀ᵐ y ∂((modelHaar (E := E)).restrict target),
-      ∀ s ∈ ball_s, HasDerivAt (fun r => Fmdl r y) (Fprim s y) s := by
-    filter_upwards [hH'_deriv] with y hy
-    intro s' _
-    exact hy s' (Set.mem_univ _)
-  have h_setInt := hasDerivAt_setIntegral_model (E := E) target
-    (F := Fmdl) (F' := Fprim) (b := b) t (s := ball_s) h_s_mem hH_meas_at_t hH_int_at_t
-    hH'_meas_at_t h_bound_prop hb_integrable h_diff_ballsupersed
-  obtain ⟨_, h_inner⟩ := h_setInt
-  have h_lhs_eq : ∀ s : ℝ,
-      (∫ y in target, Fmdl s y ∂(modelHaar (E := E)))
-        = ∫ x, f s x
-            ∂((chartLocalMeasure (I := I) (g_fam s) α).withDensity
-                (fun y : M => ENNReal.ofReal (ρα y))) := by
+  have hdom : ∀ᵐ x ∂μ, ∀ s ∈ Metric.ball t 1, ‖F' s x‖ ≤ bound x := by
+    filter_upwards with x s hs
+    by_cases hxK : x ∈ K
+    · have hp : (s, x) ∈ I₁ ×ˢ K := ⟨hballs_sub_I₁ hs, hxK⟩
+      have hFG : F' s x = G (s, x) := by
+        simp only [F', G, F]
+        rw [hF_deriv_explicit x s]
+      rw [hFG, Real.norm_eq_abs]
+      have hb : bound x = max C 0 := by
+        simp only [bound, K, Set.indicator_of_mem hxK, mul_one]
+      rw [hb]
+      exact (hC (s, x) hp).trans (le_max_left _ _)
+    · have hραx : ρα x = 0 := by
+        by_contra hne
+        exact hxK (subset_tsupport _ hne)
+      have hzero : F' s x = 0 := by
+        simp [F', F, hραx]
+      rw [hzero, norm_zero]
+      simp only [bound, K, Set.indicator_of_notMem hxK, mul_zero]
+      exact le_rfl
+  have hmain := hasDerivAt_integral_withDensity (mu := μ) (rho := ρ) (f := F) (t := t)
+    hρ_pos hρ_meas hf_meas hρ_deriv hF_deriv hf_int hbound hderiv_meas hdom
+  have hL_eq : ∀ s, (∫ x, F s x ∂(μ.withDensity (fun x => ENNReal.ofReal (ρ s x))))
+      = ∫ x, f s x ∂((chartLocalMeasure (I := I) (g_fam s) α).withDensity
+          (fun y : M => ENNReal.ofReal (ρα y))) := by
     intro s
-    have hρα_meas : AEMeasurable (fun y : M => ENNReal.ofReal (ρα y))
-        (chartLocalMeasure (I := I) (g_fam s) α) :=
-      (ENNReal.measurable_ofReal.comp hρα_cont.measurable).aemeasurable
-    have hρα_lt_top : ∀ᵐ y ∂(chartLocalMeasure (I := I) (g_fam s) α),
-        ENNReal.ofReal (ρα y) < ⊤ := Filter.Eventually.of_forall (fun _ => by simp)
-    have h_withD :
-        ∫ x, f s x
-          ∂((chartLocalMeasure (I := I) (g_fam s) α).withDensity
-              (fun y : M => ENNReal.ofReal (ρα y)))
-          = ∫ x, (ENNReal.ofReal (ρα x)).toReal • f s x
-              ∂(chartLocalMeasure (I := I) (g_fam s) α) :=
-      integral_withDensity_eq_integral_toReal_smul₀
-        (μ := chartLocalMeasure (I := I) (g_fam s) α)
-        (f := fun y : M => ENNReal.ofReal (ρα y)) hρα_meas hρα_lt_top
-        (g := f s)
-    have h_smul_eq : (fun x : M =>
-        (ENNReal.ofReal (ρα x)).toReal • f s x) = fun x : M => f s x * ρα x := by
-      funext x
-      rw [ENNReal.toReal_ofReal (hρα_nonneg x), smul_eq_mul, mul_comm]
-    have hfs_cont : Continuous (f s) := by
-      have : Continuous ((fun p : ℝ × M => f p.1 p.2) ∘ (fun x : M => (s, x))) := by
-        refine hf_cont_joint.comp ?_
-        exact continuous_const.prodMk continuous_id
-      exact this
-    have h_fρ_meas : Measurable (fun x : M => f s x * ρα x) :=
-      (hfs_cont.mul hρα_cont).measurable
-    have h_ICLM := integral_chartLocalMeasure (I := I) (M := M) (g_fam s) α
-      (fun x => f s x * ρα x) h_fρ_meas
-    rw [h_withD, h_smul_eq, h_ICLM]
-    have h_integrand_eq : (fun y : E =>
-        chartDensity (I := I) (g_fam s) α (symm y) * (f s (symm y) * ρα (symm y)))
-          = fun y : E => Fmdl s y := by
-      funext y
-      change chartDensity (I := I) (g_fam s) α ((extChartAt I α).symm y) *
-            (f s ((extChartAt I α).symm y) * ρα ((extChartAt I α).symm y))
-        = f s ((extChartAt I α).symm y) * ρα ((extChartAt I α).symm y) *
-            chartDensity (I := I) (g_fam s) α ((extChartAt I α).symm y)
-      ring
-    rw [h_integrand_eq]
-  have h_rhs_eq :
-      (∫ y in target, Fprim t y ∂(modelHaar (E := E)))
-        = ∫ x, (deriv (fun s : ℝ => f s x) t
-              + (1/2) * traceTimeDerivMetric (I := I) g_fam t x * f t x) *
-              ρα x
-            ∂(chartLocalMeasure (I := I) (g_fam t) α) := by
-    set gFn : M → ℝ := fun x =>
-      (deriv (fun s : ℝ => f s x) t +
-        (1/2) * traceTimeDerivMetric (I := I) g_fam t x * f t x) * ρα x
-    have hg_cont : Continuous gFn := by
-      refine Continuous.mul ?_ hρα_cont
-      refine h_deriv_cont.add ?_
-      refine Continuous.mul ?_ hft_cont
-      exact (continuous_const.mul h_tr_cont)
-    have hg_meas : Measurable gFn := hg_cont.measurable
-    have h_ICLM := integral_chartLocalMeasure (I := I) (M := M) (g_fam t) α gFn hg_meas
-    rw [h_ICLM]
-    refine MeasureTheory.setIntegral_congr_ae htarget_meas ?_
-    refine Filter.Eventually.of_forall (fun y hy => ?_)
-    change (deriv (fun r : ℝ => f r (symm y)) t +
-            (1/2) * traceTimeDerivMetric (I := I) g_fam t (symm y) *
-              f t (symm y)) * ρα (symm y) *
-            chartDensity (I := I) (g_fam t) α (symm y)
-      = chartDensity (I := I) (g_fam t) α ((extChartAt I α).symm y) *
-          gFn ((extChartAt I α).symm y)
-    change _ = chartDensity (I := I) (g_fam t) α (symm y) * gFn (symm y)
-    change _ = chartDensity (I := I) (g_fam t) α (symm y) *
-        ((deriv (fun r : ℝ => f r (symm y)) t +
-          (1/2) * traceTimeDerivMetric (I := I) g_fam t (symm y) *
-            f t (symm y)) * ρα (symm y))
+    have hmeasure : μ.withDensity (fun x => ENNReal.ofReal (ρ s x)) =
+        chartLocalMeasure (I := I) (g_fam s) α := by
+      rw [hμ]
+      exact (chartLocalMeasure_eq_withDensity (I := I) (g_fam t) (g_fam s) α).symm
+    rw [hmeasure]
+    conv_rhs =>
+      rw [integral_withDensity_eq_integral_toReal_smul₀
+        (f := fun x => ENNReal.ofReal (ρα x))
+        (ENNReal.measurable_ofReal.comp_aemeasurable hρα_cont.aemeasurable)
+        (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top) (f s)]
+    apply integral_congr_ae
+    filter_upwards with x
+    rw [ENNReal.toReal_ofReal (hρα_nonneg x), smul_eq_mul]
+    simp only [F]
     ring
-  rw [show (fun s : ℝ => ∫ x, f s x
-        ∂((chartLocalMeasure (I := I) (g_fam s) α).withDensity
-            (fun y : M => ENNReal.ofReal (ρα y))))
-      = fun s : ℝ => ∫ y in target, Fmdl s y ∂(modelHaar (E := E)) from ?_]
-  · rw [h_rhs_eq.symm]
-    exact h_inner
-  · funext s
-    exact (h_lhs_eq s).symm
+  have hR_eq : (∫ x, (deriv (fun s : ℝ => F s x) t + deriv (fun s : ℝ => ρ s x) t / ρ t x * F t x)
+        ∂(μ.withDensity (fun x => ENNReal.ofReal (ρ t x))))
+      = ∫ x, (deriv (fun s : ℝ => f s x) t
+              + (1/2) * traceTimeDerivMetric (I := I) g_fam t x * f t x) *
+            ρα x ∂(chartLocalMeasure (I := I) (g_fam t) α) := by
+    have hmeasure : μ.withDensity (fun x => ENNReal.ofReal (ρ t x)) =
+        chartLocalMeasure (I := I) (g_fam t) α := by
+      rw [hμ]
+      have h1 : (fun x => ENNReal.ofReal (ρ t x)) = fun _ => (1 : ℝ≥0∞) := by
+        funext x; rw [hρ_t x, ENNReal.ofReal_one]
+      rw [h1]
+      change (chartLocalMeasure (I := I) (g_fam t) α).withDensity (1 : M → ℝ≥0∞) =
+        chartLocalMeasure (I := I) (g_fam t) α
+      rw [withDensity_one]
+    rw [hmeasure]
+    apply integral_congr_ae
+    filter_upwards with x
+    have hF_deriv_t : deriv (fun s : ℝ => F s x) t = deriv (fun s : ℝ => f s x) t * ρα x :=
+      ((hf.hasDerivAt_time x t).mul_const (ρα x)).deriv
+    rw [hF_deriv_t, hderivρ_t x, hρ_t x, div_one]
+    simp only [F]
+    ring
+  exact (hmain.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => (hL_eq s).symm)).congr_deriv hR_eq
 
 end PerChartHasDerivAt
 

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Quotient
+import DifferentialGeometry.Analysis.Convex.Weights
 
 set_option autoImplicit false
 
@@ -34,35 +36,10 @@ theorem normWeightsConvergence {U : Set E'} (hU : IsOpen U)
     (hlow : ∀ k, ∀ z ∈ U, δ < ∑ j, num k j z)
     (hlowinf : ∀ z ∈ U, δ < ∑ j, numinf j z) (i : ι) :
     MapCInfConvergenceOnCompacts U (fun k => normWeights (num k) i) (normWeights numinf i) := by
-  have hpi := mapCInfConvergence_pi hU hconv (fun i k => hc k i) hcinf
-  set Lsum : (ι → Real) →L[Real] Real := ∑ j : ι, ContinuousLinearMap.proj j with hLsum
-  have hpic : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (fun z (j : ι) => num k j z) U :=
-    fun k => contDiffOn_pi.mpr fun j => hc k j
-  have hpiinfc : ContDiffOn Real (∞ : WithTop ℕ∞) (fun z (j : ι) => numinf j z) U :=
-    contDiffOn_pi.mpr fun j => hcinf j
-  have hsum0 := mapCInfConvergence_clm hU Lsum hpi hpic hpiinfc
-  have hLapp : ∀ v : ι → Real, Lsum v = ∑ j, v j := by
-    intro v
-    rw [hLsum, sum_apply]
-    exact Finset.sum_congr rfl fun j _ => ContinuousLinearMap.proj_apply j v
-  have hsum : MapCInfConvergenceOnCompacts U (fun k z => ∑ j, num k j z)
-      (fun z => ∑ j, numinf j z) := by
-    refine hsum0.congr hU (fun k z _ => ?_) (fun z _ => ?_)
-    · exact (hLapp (fun j => num k j z)).symm
-    · exact (hLapp (fun j => numinf j z)).symm
-  have hsumc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (fun z => ∑ j, num k j z) U :=
-    fun k => ContDiffOn.sum fun j _ => hc k j
-  have hsuminfc : ContDiffOn Real (∞ : WithTop ℕ∞) (fun z => ∑ j, numinf j z) U :=
-    ContDiffOn.sum fun j _ => hcinf j
-  have hinv := mapCInfConvergence_inv hU hδ hsum hsumc hsuminfc hlow hlowinf
-  have hinvc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (fun z => (∑ j, num k j z)⁻¹) U :=
-    fun k => (hsumc k).inv (fun z hz => ne_of_gt (lt_trans hδ (hlow k z hz)))
-  have hinvinfc : ContDiffOn Real (∞ : WithTop ℕ∞) (fun z => (∑ j, numinf j z)⁻¹) U :=
-    hsuminfc.inv (fun z hz => ne_of_gt (lt_trans hδ (hlowinf z hz)))
-  have hmul := mapCInfConvergence_mul hU (hconv i) hinv
-    (fun k => hc k i) (hcinf i) hinvc hinvinfc
-  refine hmul.congr hU (fun k z _ => ?_) (fun z _ => ?_) <;>
-    simp [normWeights, div_eq_mul_inv]
+  change MapCInfConvergenceOnCompacts U
+    (fun k z => num k i z / ∑ j, num k j z)
+    (fun z => numinf i z / ∑ j, numinf j z)
+  exact mapCInfConvergenceOnCompacts_div_sum hU hδ hconv hc hcinf hlow hlowinf i
 
 variable {X : Type uX} [NormedAddCommGroup X] [NormedSpace Real X]
 
@@ -143,22 +120,8 @@ theorem cutRaw_sum_half {a : ι -> X -> Real} {i0 : ι} {x : X}
     (hbase : a i0 x ∈ Set.Icc (0 : Real) 1)
     (hnn : forall i, 0 <= a i x) (hcover : exists i, a i x = 1) :
     (1 / 2 : Real) <= ∑ i, cutRaw (a i0) a i0 i x := by
-  have hrawnn : forall i, 0 <= cutRaw (a i0) a i0 i x :=
-    fun i => cutRaw_nonneg hbase hnn i
-  by_cases hhalf : (1 / 2 : Real) <= a i0 x
-  · exact hhalf.trans (by
-      simpa only [cutRaw_same] using
-        (Finset.single_le_sum (fun j _ => hrawnn j) (Finset.mem_univ i0)))
-  · obtain ⟨j, hj⟩ := hcover
-    have hji : j ≠ i0 := by
-      intro h
-      subst j
-      linarith
-    have hjraw : (1 / 2 : Real) <= cutRaw (a i0) a i0 j x := by
-      rw [cutRaw_of_ne (a i0) a i0 j x hji, hj, mul_one]
-      linarith
-    exact hjraw.trans
-      (Finset.single_le_sum (fun q _ => hrawnn q) (Finset.mem_univ j))
+  change (1 / 2 : Real) <= ∑ i, DifferentialGeometry.Analysis.Convex.cutWeightNumerator a i0 i x
+  exact DifferentialGeometry.Analysis.Convex.one_half_le_sum_cutWeightNumerator hbase hnn hcover
 
 theorem cutWeights_convergence {U : Set X} (hU : IsOpen U)
     {a : Nat -> ι -> X -> Real} {ainf : ι -> X -> Real}

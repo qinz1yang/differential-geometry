@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.MaximalRegularity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -473,6 +474,50 @@ theorem maximalRegularityOp_trace0 (hT : 0 < T)
     TimeSobolev.timeH1.trace0 _ T
         (maximalRegularityOp (I := I) (M := M) a hT f) = 0 :=
   rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem summable_solutionModeCoeff_of_compact
+    (hT : 0 ≤ T)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 2) *
+      ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) :=
+  summable_solutionModeCoeff (I := I) (M := M) (a := a) hT h_compact f
+
+noncomputable def tensorSpectralFrame (a : ℝ) {T : ℝ}
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s)) :
+    SpectralFrame (TensorEigenIdx (I := I) (M := M) g r s)
+      (TensorHs (I := I) (M := M) g r s a) T where
+  weight := fun i => tensorSobolevWeight (I := I) (M := M) i a
+  weight_pos := fun i => tensorSobolevWeight_pos (I := I) (M := M) i a
+  coeff := fun f i => timeModeCoeff (I := I) (M := M) f i
+  synth := fun g => timeL2OfModes (I := I) (M := M) (σ := a) g
+  coeff_synth := by
+    intro g hsum
+    funext i
+    exact timeL2OfModes_timeModeCoeff (I := I) (M := M) (σ := a) g hsum i
+  synth_coeff := by
+    intro f
+    apply timeModeCoeff_injective (I := I) (M := M) h_compact
+    intro i
+    exact timeL2OfModes_timeModeCoeff (I := I) (M := M) (σ := a)
+      (fun j => timeModeCoeff (I := I) (M := M) f j)
+      (summable_weight_mul_norm_timeModeCoeff_sq (I := I) (M := M)
+        (a := a) (f := f) h_compact) i
+  coeff_add := by
+    intro f f'
+    funext i
+    exact timeModeCoeff_add (I := I) (M := M) f f' i
+  norm_sq_eq_tsum := by
+    intro f
+    exact norm_sq_eq_tsum_timeModeCoeff (I := I) (M := M) (a := a)
+      (f := f) h_compact
+  coeff_summable := by
+    intro f
+    exact summable_weight_mul_norm_timeModeCoeff_sq (I := I) (M := M)
+      (a := a) (f := f) h_compact
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_Ha2_le

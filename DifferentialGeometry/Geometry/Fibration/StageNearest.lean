@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 import DifferentialGeometry.Geometry.Fibration.StageClouds
 import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
+import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+import DifferentialGeometry.Topology.Manifold.SmoothExtension
 
 set_option autoImplicit false
 
@@ -32,36 +34,15 @@ theorem starProjection_comp_mem (Q : Submodule ℝ H) (a : H → H) (z : H) :
 theorem norm_starProjection_comp_sub_affine_le (Q W : Submodule ℝ H) (a : H → H)
     {x z : H} (hx : x ∈ Q) (hW : W ≤ Q) {B : ℝ}
     (h : ‖a z - (x + W.starProjection (z - x))‖ ≤ B) :
-    ‖Q.starProjection (a z) - (x + W.starProjection (z - x))‖ ≤ B := by
-  have hmem : x + W.starProjection (z - x) ∈ Q :=
-    Q.add_mem hx (hW (W.starProjection_apply_mem _))
-  have hfix : Q.starProjection (x + W.starProjection (z - x)) = x + W.starProjection (z - x) :=
-    Q.starProjection_eq_self_iff.mpr hmem
-  rw [← hfix, ← map_sub]
-  exact (Q.norm_starProjection_apply_le _).trans h
+    ‖Q.starProjection (a z) - (x + W.starProjection (z - x))‖ ≤ B :=
+  Submodule.norm_starProjection_comp_sub_le Q W a hx hW h
 
 theorem norm_fderiv_starProjection_comp_sub_le (Q W : Submodule ℝ H) {a : H → H} {z : H}
     (ha : DifferentiableAt ℝ a z) (hW : W ≤ Q) {B : ℝ}
     (h : ‖fderiv ℝ a z - W.starProjection‖ ≤ B) :
     DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
-      ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - W.starProjection‖ ≤ B := by
-  have hd : HasFDerivAt (fun y => Q.starProjection (a y))
-      (Q.starProjection.comp (fderiv ℝ a z)) z :=
-    Q.starProjection.hasFDerivAt.comp z ha.hasFDerivAt
-  refine ⟨hd.differentiableAt, ?_⟩
-  rw [hd.fderiv]
-  have hQW : Q.starProjection.comp W.starProjection = W.starProjection := by
-    ext v
-    simp only [ContinuousLinearMap.comp_apply]
-    exact Q.starProjection_eq_self_iff.mpr (hW (W.starProjection_apply_mem v))
-  have heq : Q.starProjection.comp (fderiv ℝ a z) - W.starProjection =
-      Q.starProjection.comp (fderiv ℝ a z - W.starProjection) := by
-    rw [ContinuousLinearMap.comp_sub, hQW]
-  rw [heq]
-  calc _ ≤ ‖Q.starProjection‖ * ‖fderiv ℝ a z - W.starProjection‖ :=
-        ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ 1 * B := mul_le_mul Q.starProjection_norm_le h (norm_nonneg _) zero_le_one
-    _ = B := one_mul B
+      ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - W.starProjection‖ ≤ B :=
+  Submodule.norm_fderiv_starProjection_comp_sub_le Q W ha hW h
 
 omit [FiniteDimensional ℝ H] in
 theorem exists_nearestAmbientExtension {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
@@ -70,24 +51,8 @@ theorem exists_nearestAmbientExtension {k : ℕ} {Z : Set H} [ChartedSpace (Fin 
       (Subtype.val : Z → H)) :
     ∃ a : H → H, (∀ y (hy : y ∈ Ω), a y = p ⟨y, hy⟩) ∧ (∀ y ∈ Ω, ContDiffAt ℝ ∞ a y) ∧
       ∀ y (hy : y ∈ Ω),
-        fderiv ℝ a y = mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun w : Ω => (p w : H)) ⟨y, hy⟩ := by
-  classical
-  have hext : ∀ z : Ω, nearestAmbientExtension Ω Z p z = p z := fun z => dite_eq_left z.property
-  have heq : (fun y : Ω => nearestAmbientExtension Ω Z p y) = (fun y : Ω => (p y : H)) :=
-    funext hext
-  have hsm : ContMDiff 𝓘(ℝ, H) 𝓘(ℝ, H) ∞ (fun y : Ω => (p y : H)) :=
-    hemb.contMDiff.comp p.contMDiff
-  have hcd : ∀ z : Ω, ContDiffAt ℝ ∞ (nearestAmbientExtension Ω Z p) z := by
-    intro z
-    have h : ContMDiffAt 𝓘(ℝ, H) 𝓘(ℝ, H) ∞ (fun y : Ω => nearestAmbientExtension Ω Z p y) z := by
-      rw [heq]
-      exact hsm z
-    exact contMDiffAt_iff_contDiffAt.mp (contMDiffAt_subtype_iff.mp h)
-  refine ⟨nearestAmbientExtension Ω Z p, fun y hy => hext ⟨y, hy⟩, fun y hy => hcd ⟨y, hy⟩,
-    fun y hy => ?_⟩
-  change fderiv ℝ (nearestAmbientExtension Ω Z p) ((⟨y, hy⟩ : Ω) : H) = _
-  rw [← heq, DifferentialGeometry.mfderiv_restrict_open, mfderiv_eq_fderiv]
-  rfl
+        fderiv ℝ a y = mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun w : Ω => (p w : H)) ⟨y, hy⟩ :=
+  Manifold.exists_contDiffAt_extension_of_smoothEmbedding hemb Ω p
 
 end Projected
 

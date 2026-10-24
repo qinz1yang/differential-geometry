@@ -30,21 +30,10 @@ theorem convexOn_sq_sub_sq_dist_of_fourPointComparison {X : Type*} [MetricSpace 
     (hσ : ∀ s ∈ J, ∀ t ∈ J, dist (σ s) (σ t) = |s - t|) (hmem : ∀ t ∈ J, σ t ∈ S)
     {q : X} (hq : q ∈ S) :
     ConvexOn ℝ J (fun t => t ^ 2 - dist q (σ t) ^ 2) := by
-  refine ⟨hJ, fun x hx y hy a b ha hb hab => ?_⟩
-  have hm : a • x + b • y ∈ J := hJ hx hy ha hb hab
-  simp only [smul_eq_mul] at hm ⊢
-  have ha' : a = 1 - b := by linarith
-  subst ha'
-  have hxm : dist (σ x) (σ ((1 - b) * x + b * y)) = b * dist (σ x) (σ y) := by
-    rw [hσ x hx _ hm, hσ x hx y hy, show x - ((1 - b) * x + b * y) = b * (x - y) by ring,
-      abs_mul, abs_of_nonneg hb]
-  have hmy : dist (σ ((1 - b) * x + b * y)) (σ y) = (1 - b) * dist (σ x) (σ y) := by
-    rw [hσ _ hm y hy, hσ x hx y hy, show (1 - b) * x + b * y - y = (1 - b) * (x - y) by ring,
-      abs_mul, abs_of_nonneg ha]
-  have hk := quadratic_side_comparison_of_fourPointComparison hS (hmem x hx) (hmem y hy)
-    (hmem _ hm) hq ⟨hb, by linarith⟩ hxm hmy
-  rw [hσ x hx y hy, sq_abs] at hk
-  nlinarith
+  exact convexOn_sq_sub_sq_dist_of_quadratic_side hJ hσ q
+    (fun a ha b hb z hz _ ht haz hzb =>
+      quadratic_side_comparison_of_fourPointComparison hS (hmem a ha) (hmem b hb)
+        (hmem z hz) hq ht haz hzb)
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov
 

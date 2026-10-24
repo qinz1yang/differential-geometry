@@ -107,14 +107,14 @@ theorem arzelaAscoli_subseq_vec
       StrictMono phi ∧
         forall K : Set X, IsCompact K ->
           TendstoUniformlyOn (fun n => f (phi n)) g atTop K := by
-  have hmem : forall n : Nat, f n ∈ closure (Set.range f : Set C(X, V)) :=
-    fun n => subset_closure ⟨n, rfl⟩
-  rcases (arzelaAscoli_isCompact_closure f hequi hbdd).tendsto_subseq hmem with
-    ⟨g, _hg, phi, hphi, htendsto⟩
-  exact
-    ⟨phi, g, hphi,
-      ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp
-        (by simpa [Function.comp_def] using htendsto)⟩
+  obtain ⟨phi, g, hphi, htendsto⟩ :=
+    DifferentialGeometry.Analysis.arzela_ascoli_subseq_tendsto_of_pointwise_compact f hequi
+      (fun x => by
+        obtain ⟨M, hM⟩ := hbdd x
+        exact ⟨Metric.closedBall 0 M, isCompact_closedBall 0 M,
+          Eventually.of_forall fun k => mem_closedBall_zero_iff.mpr (hM k)⟩)
+  exact ⟨phi, g, hphi,
+    ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp htendsto⟩
 
 end VectorTarget
 
@@ -124,7 +124,7 @@ end DifferentialGeometry
 namespace DifferentialGeometry.Analysis
 
 open Filter Set Topology
-open scoped Topology BoundedContinuousFunction
+open scoped Topology
 
 theorem arzela_subseq_compact
     {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -134,40 +134,15 @@ theorem arzela_subseq_compact
     (hequi : Equicontinuous (fun n => (f n : X -> Y))) :
     exists (phi : Nat -> Nat) (g : C(X, Y)),
       StrictMono phi ∧ TendstoUniformly (fun n => f (phi n)) g atTop := by
-  classical
-  let fb : Nat → (X →ᵇ Y) := fun n => BoundedContinuousFunction.mkOfCompact (f n)
-  let A : Set (X →ᵇ Y) := Set.range fb
-  have hEq : Equicontinuous ((↑) : A -> X -> Y) := by
-    let idx : A -> Nat := fun q => Classical.choose q.2
-    have hidx : forall q : A, fb (idx q) = q.1 :=
-      fun q => Classical.choose_spec q.2
-    have hsub := hequi.comp idx
-    have hfun :
-        ((fun n : Nat => (f n : X -> Y)) ∘ idx) =
-          (fun q : A => (q.1 : X -> Y)) := by
-      funext q x
-      calc
-        f (idx q) x = fb (idx q) x := rfl
-        _ = q.1 x := by rw [hidx q]
-    simpa only [hfun] using hsub
-  have hcompact : IsCompact (closure A) :=
-    BoundedContinuousFunction.arzela_ascoli K hK A
-      (by
-        intro q x hq
-        rcases hq with ⟨n, rfl⟩
-        exact hval n x)
-      hEq
-  have hmem : forall n : Nat, fb n ∈ closure A :=
+  have hmem : ∀ n : ℕ, f n ∈ closure (Set.range f : Set C(X, Y)) :=
     fun n => subset_closure ⟨n, rfl⟩
-  rcases hcompact.tendsto_subseq hmem with
-    ⟨g, _hg, phi, hphi, htendsto⟩
-  refine ⟨phi, g.toContinuousMap, hphi, ?_⟩
-  have huniform : TendstoUniformly (fun n => fb (phi n)) g atTop :=
-    BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp
-      (by simpa only [Function.comp_def] using htendsto)
-  change TendstoUniformly (fun n x => f (phi n) x) (fun x => g x) atTop
-  change TendstoUniformly (fun n x => fb (phi n) x) (fun x => g x) atTop at huniform
-  simpa only [fb, BoundedContinuousFunction.mkOfCompact_apply] using huniform
+  obtain ⟨g, _hg, phi, hphi, hconv⟩ :=
+    (arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi
+      (fun x => ⟨K, hK, fun n => hval n x⟩)).tendsto_subseq hmem
+  exact ⟨phi, g, hphi,
+    tendstoUniformlyOn_univ.mp
+      ((ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp hconv)
+        univ isCompact_univ)⟩
 
 alias arzela_ascoli_isCompact_closure :=
   CheegerGromovCompactness.arzelaAscoli_isCompact_closure

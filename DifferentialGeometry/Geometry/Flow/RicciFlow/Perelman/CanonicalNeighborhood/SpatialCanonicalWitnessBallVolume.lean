@@ -20,7 +20,7 @@ universe u
 
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 
-open _root_.Manifold Bundle in
+open _root_.Manifold _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGroup E]

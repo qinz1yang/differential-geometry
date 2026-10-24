@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
+import DifferentialGeometry.Analysis.Calculus.SlopeLimits
 
 noncomputable section
 
@@ -138,16 +139,14 @@ theorem rfs_csf_boundary_isotopy_of_velocityExtension_exists
 
 theorem tendsto_div_eq_zero_of_eventually_eq_zero {A : ℝ → ℝ} {c : ℝ}
     (hA : ∀ᶠ h in 𝓝[>] (0 : ℝ), A h = 0)
-    (ht : Tendsto (fun h : ℝ => A h / h) (𝓝[>] (0 : ℝ)) (𝓝 c)) : c = 0 := by
-  have h0 : Tendsto (fun h : ℝ => A h / h) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)) :=
-    tendsto_const_nhds.congr' (hA.mono fun h hh => by simp only [hh, zero_div])
-  exact tendsto_nhds_unique ht h0
+    (ht : Tendsto (fun h : ℝ => A h / h) (𝓝[>] (0 : ℝ)) (𝓝 c)) : c = 0 :=
+  DifferentialGeometry.Analysis.tendsto_div_eq_zero_of_eventually_eq_zero hA ht
 
 theorem not_exists_tendsto_div_of_eventually_eq_zero_of_neg_bound {A : ℝ → ℝ} {th : ℝ}
     (hth : th < 0) (hA : ∀ᶠ h in 𝓝[>] (0 : ℝ), A h = 0) :
     ¬ ∃ c : ℝ, c ≤ th ∧ Tendsto (fun h : ℝ => A h / h) (𝓝[>] (0 : ℝ)) (𝓝 c) := by
   rintro ⟨c, hc, ht⟩
-  have hc0 : c = 0 := tendsto_div_eq_zero_of_eventually_eq_zero hA ht
+  have hc0 : c = 0 := DifferentialGeometry.Analysis.tendsto_div_eq_zero_of_eventually_eq_zero hA ht
   linarith
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in

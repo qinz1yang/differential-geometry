@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 noncomputable section
 
@@ -55,23 +56,17 @@ theorem forward_uniqueness_density_dot_continuous
       (pde_hasDerivAt (I := I) g₁ hpde₁ ht x)
       (forwardUniquenessRm (I := I) g₁ g₂ hS₁ hS₂ hpde₁ hpde₂ t ht x))
   have hdenSmooth := dens_jointContMDiffOn (I := I) g₁ g₂ hg₁ hg₂
-  have hdCont : ContinuousOn
+  have hdAt (x : M) : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => deriv (fun s => forwardUniqueDensity (I := I) g₁ g₂ s p.2) p.1)
-      (Ioo a b ×ˢ (univ : Set M)) := by
-    intro p hp
-    have hat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => forwardUniqueDensity (I := I) g₁ g₂ q.1 q.2) p :=
-      hdenSmooth.contMDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds hp)
-    have hdAt : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => deriv (fun s => forwardUniqueDensity (I := I) g₁ g₂ s q.2) q.1) p :=
-      DifferentialGeometry.timeDeriv_smoothAt hat (by simp)
-    exact hdAt.continuousAt.continuousWithinAt
-  have hc : Continuous (fun x => deriv (fun s => forwardUniqueDensity (I := I) g₁ g₂ s x) t) := by
-    have hslice : Continuous (fun x : M => (t, x)) := continuous_const.prodMk continuous_id
-    have hmap : MapsTo (fun x : M => (t, x)) univ (Ioo a b ×ˢ (univ : Set M)) :=
-      fun _ _ => ⟨ht, mem_univ _⟩
-    have hcomp := hdCont.comp_continuous hslice (fun x => hmap (mem_univ x))
-    simpa only [Function.comp_def] using hcomp
+      (t, x) :=
+    DifferentialGeometry.timeDeriv_smoothAt
+      (hdenSmooth.contMDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, mem_univ x⟩))
+      (by simp)
+  have hc : Continuous (fun x : M =>
+      deriv (fun s => forwardUniqueDensity (I := I) g₁ g₂ s x) t) := by
+    apply continuous_iff_continuousAt.mpr
+    intro x
+    exact (hdAt x).continuousAt.comp (continuousAt_const.prodMk continuousAt_id)
   exact hc.congr fun x => (hdens x).deriv
 
 end DifferentialGeometry.RicciFlow

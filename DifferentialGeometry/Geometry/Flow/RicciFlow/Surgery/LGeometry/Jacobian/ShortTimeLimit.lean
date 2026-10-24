@@ -62,22 +62,36 @@ private theorem sqrt_det_inner_comp {X : Type*} [TopologicalSpace X] [ChartedSpa
         Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
           g.inner y (chartModelBasis ThreeSpace i) (chartModelBasis ThreeSpace k)).det := by
   let B : LinearMap.BilinForm ℝ ThreeSpace := (g.inner y).toLinearMap₁₂
-  have h1 : (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
-      g.inner y (A (chartModelBasis ThreeSpace i)) (A (chartModelBasis ThreeSpace k))) =
-      (B.comp (A : ThreeSpace →ₗ[ℝ] ThreeSpace) A).toMatrix (chartModelBasis ThreeSpace) := by
-    ext i k
-    rw [LinearMap.BilinForm.toMatrix_apply]
-    rfl
-  have h2 : (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
+  have hgram : (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
       g.inner y (chartModelBasis ThreeSpace i) (chartModelBasis ThreeSpace k)) =
-      B.toMatrix (chartModelBasis ThreeSpace) := by
+      LinearMap.BilinForm.toMatrix (chartModelBasis ThreeSpace) B := by
     ext i k
     rw [LinearMap.BilinForm.toMatrix_apply]
     rfl
-  rw [h1, h2, LinearMap.BilinForm.toMatrix_comp (chartModelBasis ThreeSpace)
-    (chartModelBasis ThreeSpace), Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose,
-    LinearMap.det_toMatrix, show ∀ d G : ℝ, d * G * d = d ^ 2 * G from fun d G => by ring,
-    Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
+  have h := LinearMap.BilinForm.sqrt_det_gram_eq_abs_det_mul_sqrt_det_toMatrix
+    (B := B) (b := chartModelBasis ThreeSpace)
+    (v := fun i => A (chartModelBasis ThreeSpace i))
+  have hdet : (chartModelBasis ThreeSpace).det
+      (fun i => A (chartModelBasis ThreeSpace i)) =
+      LinearMap.det (A : ThreeSpace →ₗ[ℝ] ThreeSpace) := by
+    rw [show (fun i => A (chartModelBasis ThreeSpace i)) =
+      (A : ThreeSpace →ₗ[ℝ] ThreeSpace) ∘ (chartModelBasis ThreeSpace) from rfl,
+      Module.Basis.det_comp, Module.Basis.det_self, mul_one]
+  calc
+    Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
+        g.inner y (A (chartModelBasis ThreeSpace i))
+          (A (chartModelBasis ThreeSpace k))).det
+        = Real.sqrt (Matrix.of fun i j : Fin (Module.finrank ℝ ThreeSpace) =>
+            B (A (chartModelBasis ThreeSpace i))
+              (A (chartModelBasis ThreeSpace j))).det := rfl
+    _ = |(chartModelBasis ThreeSpace).det
+          (fun i => A (chartModelBasis ThreeSpace i))| *
+          Real.sqrt (LinearMap.BilinForm.toMatrix (chartModelBasis ThreeSpace) B).det := h
+    _ = |LinearMap.det (A : ThreeSpace →ₗ[ℝ] ThreeSpace)| *
+          Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
+            g.inner y (chartModelBasis ThreeSpace i)
+              (chartModelBasis ThreeSpace k)).det := by
+      rw [hdet, ← hgram]
 
 private theorem exists_contMDiff_eqOn_Icc {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] {γ : ℝ → X} {K : Set ℝ} (hK : IsOpen K)
@@ -85,47 +99,14 @@ private theorem exists_contMDiff_eqOn_Icc {X : Type*} [TopologicalSpace X]
     {c b : ℝ} (hc : 0 < c) (hcb : c < b) (hKsub : Icc 0 b ⊆ K)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ γ K) :
     ∃ α : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ α ∧ EqOn α γ (Icc 0 c) := by
-  have h0K : (0 : ℝ) ∈ K := hKsub ⟨le_rfl, hc.le.trans hcb.le⟩
-  obtain ⟨η₁, hη₁, hball⟩ := Metric.isOpen_iff.1 hK 0 h0K
-  have hneg : -(η₁ / 2) ∈ K := hball (by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_neg, abs_of_pos (half_pos hη₁)]
-    linarith)
-  set η := min (η₁ / 2) (b - c) with hηdef
-  have hη : 0 < η := lt_min (half_pos hη₁) (by linarith)
-  have hη1 : η ≤ η₁ / 2 := min_le_left _ _
-  have hη2 : η ≤ b - c := min_le_right _ _
-  have hsub : Ioo (-η) (c + η) ⊆ K := fun t ht =>
-    hKc.Icc_subset hneg (hKsub ⟨hc.le.trans hcb.le, le_rfl⟩)
-      ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  let ψ : ContDiffBump (c / 2 : ℝ) := ⟨c / 2, c / 2 + η, half_pos hc, by linarith⟩
-  let φ : ℝ → ℝ := fun t => ψ t * t
-  have hφ : ContDiff ℝ ∞ φ := ψ.contDiff.mul contDiff_id
-  have hφK : ∀ t, φ t ∈ K := by
-    intro t
-    by_cases ht : t ∈ Ioo (-η) (c + η)
-    · have h0 : 0 ≤ ψ t := ψ.nonneg
-      have h1 : ψ t ≤ 1 := ψ.le_one
-      apply hsub
-      rcases le_total 0 t with htt | htt
-      · exact ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩
-      · exact ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩
-    · have hz : ψ t = 0 := by
-        apply ψ.zero_of_le_dist
-        change c / 2 + η ≤ dist t (c / 2)
-        rw [Real.dist_eq]
-        by_contra hlt
-        exact ht ⟨by linarith [(abs_lt.1 (not_le.1 hlt)).1],
-          by linarith [(abs_lt.1 (not_le.1 hlt)).2]⟩
-      change ψ t * t ∈ K
-      rw [hz, zero_mul]
-      exact h0K
-  refine ⟨γ ∘ φ, hγ.comp_contMDiff hφ.contMDiff hφK, fun t ht => ?_⟩
-  have h1 : ψ t = 1 := ψ.one_of_mem_closedBall (by
-    change dist t (c / 2) ≤ c / 2
-    rw [Real.dist_eq, abs_le]
-    constructor <;> linarith [ht.1, ht.2])
-  change γ (ψ t * t) = γ t
-  rw [h1, one_mul]
+  have _ : IsPreconnected K := hKc
+  have hsub : Icc 0 c ⊆ K := fun t ht => hKsub ⟨ht.1, ht.2.trans hcb.le⟩
+  have hseg : Set.uIcc (0 : ℝ) c ⊆ K := by
+    rw [Set.uIcc_of_le hc.le]
+    exact hsub
+  obtain ⟨α, hα, hαg⟩ := ContMDiffOn.exists_extension_uIcc hγ hK hseg
+  refine ⟨α, hα, fun t ht => ?_⟩
+  exact (hαg t (by rw [Set.uIcc_of_le hc.le]; exact ht)).self_of_nhds
 
 section BaseWindow
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
+import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -185,62 +186,11 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_reaction_relation
       (traceFreeRicciNormSq scalar ricciNormSq)
       traceFreeRicciNormSqLaplacian nablaRicNormSq gradScalarNormSq scalar ricciNormSq Q := by
   intro t x hR
-  have hRic' := hRic t x
-  have hSq' := hSq t x
-  have hDeriv0 :
-      HasDerivWithinAt
-        (fun s : Real => ricciNormSq s x - ((1 : Real) / 3) * scalar s x ^ 2)
-        ((ricciNormLap (t : Real) x +
-            (-2 * nablaRicNormSq (t : Real) x + 4 * reaction (t : Real) x)) -
-          ((1 : Real) / 3) *
-            (scalarCurvatureSqLaplacian (t : Real) x +
-              (-2 * gradScalarNormSq (t : Real) x +
-                4 * scalar (t : Real) x * ricciNormSq (t : Real) x)))
-        D.carrier
-        (t : Real) := by
-    have hsub := hRic'.sub (hSq'.const_mul ((1 : Real) / 3))
-    have hfun :
-        ((fun s : Real => ricciNormSq s x) -
-          fun s : Real => ((1 : Real) / 3) * scalar s x ^ 2) =
-          fun s : Real => ricciNormSq s x - ((1 : Real) / 3) * scalar s x ^ 2 := by
-      rfl
-    rw [← hfun]
-    exact hsub
-  have hDeriv :
-      HasDerivWithinAt
-        (fun s : Real => traceFreeRicciNormSq scalar ricciNormSq s x)
-        ((ricciNormLap (t : Real) x +
-            (-2 * nablaRicNormSq (t : Real) x + 4 * reaction (t : Real) x)) -
-          ((1 : Real) / 3) *
-            (scalarCurvatureSqLaplacian (t : Real) x +
-              (-2 * gradScalarNormSq (t : Real) x +
-                4 * scalar (t : Real) x * ricciNormSq (t : Real) x)))
-        D.carrier
-        (t : Real) := by
-    have hfun : (fun s : Real => traceFreeRicciNormSq scalar ricciNormSq s x) =
-        fun s : Real => ricciNormSq s x - ((1 : Real) / 3) * scalar s x ^ 2 := by
-      funext s
-      unfold traceFreeRicciNormSq traceFreeRicciNormSqOf traceFreeRicciNormSqAtOf
-      ring
-    rw [hfun]
-    exact hDeriv0
-  have hValue :
-      ((ricciNormLap (t : Real) x +
-          (-2 * nablaRicNormSq (t : Real) x + 4 * reaction (t : Real) x)) -
-        ((1 : Real) / 3) *
-          (scalarCurvatureSqLaplacian (t : Real) x +
-            (-2 * gradScalarNormSq (t : Real) x +
-              4 * scalar (t : Real) x * ricciNormSq (t : Real) x))) =
-      traceFreeRicciNormSqLaplacian (t : Real) x +
-        (-2 * nablaRicNormSq (t : Real) x +
-          ((2 : Real) / 3) * gradScalarNormSq (t : Real) x +
-          (4 * ricciNormSq (t : Real) x *
-              traceFreeRicciNormSq scalar ricciNormSq (t : Real) x -
-            2 * Q (t : Real) x) / scalar (t : Real) x) := by
-    rw [hLap t x, ← hRel (t : Real) x hR]
-    ring
-  rw [hValue] at hDeriv
-  exact hDeriv
+  simpa only [traceFreeRicciNormSq, traceFreeRicciNormSqOf, traceFreeRicciNormSqAtOf] using
+    DifferentialGeometry.Analysis.Parabolic.traceFreeRicciNormSq_heatEquation_of_reactionRelation
+      (D := D) scalar ricciNormSq ricciNormLap scalarCurvatureSqLaplacian
+        traceFreeRicciNormSqLaplacian nablaRicNormSq gradScalarNormSq Q reaction
+        hRic hSq hLap hRel t x hR
 
 omit [TopologicalSpace M] in
 theorem trace_free_ricci_norm_sq_heat_equation

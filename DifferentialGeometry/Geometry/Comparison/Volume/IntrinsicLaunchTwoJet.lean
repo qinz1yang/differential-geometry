@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidualCurvature
+import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 
 set_option autoImplicit false
 
@@ -39,19 +40,7 @@ theorem intrinsicLaunchJet_two_zero_of_residual
           (show TangentSpace I p from b)
           (show TangentSpace I p from a)
           (show TangentSpace I p from a) := by
-  let X : E :=
-    (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E)
-  let R : E := show E from
-    (DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
-      (show TangentSpace I p from b)
-      (show TangentSpace I p from a)
-      (show TangentSpace I p from a)
-  change X = -(1 / 3 : ℝ) • R
-  have hsix : (6 : ℝ) • X = (-2 : ℝ) • R :=
-    (intrJetResidual_two_zero_eq_six (I := I) g hEnorm p a b).symm.trans
-      (intrJetResidual_two_zero_eq_curvature (I := I) g hEnorm p a b)
-  linear_combination (norm := module) (1 / 6 : ℝ) • hsix
+  exact intrinsicLaunchJet_two_zero g hEnorm p a b
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

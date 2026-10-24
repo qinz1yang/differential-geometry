@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.LocalDiffeomorphPartial
 import DifferentialGeometry.Geometry.Neck.SpatialNeckCurveLength
 import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
+import DifferentialGeometry.Topology.FirstExit
 
 set_option autoImplicit false
 
@@ -16,44 +17,16 @@ private theorem exists_first_exit_of_leaves
     {γ : ℝ → X} (hγ : ContinuousOn γ (Icc 0 1))
     (h0 : γ 0 ∈ interior K) (hleave : ∃ u ∈ Icc (0 : ℝ) 1, γ u ∉ K) :
     ∃ t : ℝ, t ∈ Ioc 0 1 ∧ (∀ s ∈ Icc 0 t, γ s ∈ K) ∧ γ t ∈ frontier K := by
-  let T := Icc (0 : ℝ) 1
-  let _ : CompactSpace T := isCompact_iff_compactSpace.mp isCompact_Icc
-  let γT : T → X := fun t => γ t
-  let B : Set T := γT ⁻¹' (interior K)ᶜ
-  have hγT : Continuous γT := hγ.domRestrict
-  have hBclosed : IsClosed B := isOpen_interior.isClosed_compl.preimage hγT
   obtain ⟨u, hu, huleave⟩ := hleave
-  have hBne : B.Nonempty := ⟨⟨u, hu⟩, fun h => huleave (interior_subset h)⟩
-  obtain ⟨t, htB, htmin⟩ :=
-    hBclosed.isCompact.exists_isMinOn hBne continuous_subtype_val.continuousOn
-  have htNot : γ (t : ℝ) ∉ interior K := htB
-  have htne : (t : ℝ) ≠ 0 := by
-    intro ht
-    apply htNot
-    simpa only [ht] using h0
-  have htpos : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 (Ne.symm htne)
-  have hbefore : ∀ s ∈ Ico (0 : ℝ) t, γ s ∈ interior K := by
-    intro s hs
-    by_contra hsNot
-    let sT : T := ⟨s, hs.1, hs.2.le.trans t.property.2⟩
-    have hsB : sT ∈ B := hsNot
-    exact (not_le_of_gt hs.2) (htmin hsB)
-  have htClosure : (t : ℝ) ∈ closure (Ico (0 : ℝ) t) := by
-    rw [closure_Ico (Ne.symm htne)]
-    exact ⟨htpos.le, le_rfl⟩
-  have hcont : ContinuousWithinAt γ (Ico (0 : ℝ) t) t :=
-    (hγ t t.property).mono (fun s hs => ⟨hs.1, hs.2.le.trans t.property.2⟩)
-  have htK : γ t ∈ K := by
-    have hclosure := hcont.mem_closure htClosure
-      (fun s hs => interior_subset (hbefore s hs))
-    simpa only [hK.closure_eq] using hclosure
-  refine ⟨t, ⟨htpos, t.property.2⟩, ?_, ?_⟩
-  · intro s hs
-    by_cases hst : s = t
-    · simpa only [hst] using htK
-    · exact interior_subset (hbefore s ⟨hs.1, lt_of_le_of_ne hs.2 hst⟩)
-  · rw [frontier, hK.closure_eq]
-    exact ⟨htK, htNot⟩
+  have hu0 : 0 < u := by
+    by_contra hnot
+    have hueq : u = 0 := le_antisymm (le_of_not_gt hnot) hu.1
+    subst u
+    exact huleave (interior_subset h0)
+  have hγu : ContinuousOn γ (Icc 0 u) := hγ.mono (Icc_subset_Icc le_rfl hu.2)
+  obtain ⟨t, ht, hstay, hfront⟩ :=
+    DifferentialGeometry.exists_first_exit_frontier hK hu0 hγu h0 huleave
+  exact ⟨t, ⟨ht.1, ht.2.trans hu.2⟩, hstay, hfront⟩
 
 private local instance neckExitSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩

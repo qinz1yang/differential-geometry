@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import DifferentialGeometry.Topology.Manifold.ModelTransport
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
 set_option autoImplicit false
 
@@ -64,19 +65,10 @@ theorem chartAt_linearModelChange (x : LinearModelChange X L) :
 
 theorem isManifold {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X] :
     IsManifold 𝓘(ℝ, F) n (LinearModelChange X L) := by
-  apply isManifold_of_contDiffOn
-  intro e e' he he'
-  obtain ⟨c, hc, d, hd, rfl⟩ := he
-  obtain ⟨c', hc', d', hd', rfl⟩ := he'
-  obtain rfl := OpenPartialHomeomorph.singletonChartedSpace_mem_atlas_eq _ (by simp) d hd
-  obtain rfl := OpenPartialHomeomorph.singletonChartedSpace_mem_atlas_eq _ (by simp) d' hd'
-  have hT := HasGroupoid.compatible (G := contDiffGroupoid n 𝓘(ℝ, E)) hc hc'
-  have hT' := (mem_groupoid_of_pregroupoid.mp hT).1
-  simp only [contDiffPregroupoid, modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
-    range_id, preimage_id_eq, inter_univ, Function.id_comp, Function.comp_id] at hT' ⊢
-  have hmain : ContDiffOn ℝ n (L ∘ (c.symm ≫ₕ c') ∘ L.symm) (L.symm ⁻¹' (c.symm ≫ₕ c').source) :=
-    L.contDiff.comp_contDiffOn (hT'.comp L.symm.contDiff.contDiffOn (fun _ hy => hy))
-  exact (hmain.mono (fun y hy => ⟨hy.1.2, hy.2.1⟩)).congr (fun y _ => rfl)
+  change letI := chartedSpaceTransHomeomorph (M := X) L.toHomeomorph
+    IsManifold 𝓘(ℝ, F) n X
+  exact isManifold_transHomeomorph_of_le (n := n) (m := n) 𝓘(ℝ, E) 𝓘(ℝ, F)
+    L.toHomeomorph L (fun _ => rfl) (le_refl n)
 
 variable {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X]
 

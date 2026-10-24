@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingScaling
 
 set_option autoImplicit false
 noncomputable section
@@ -128,25 +129,20 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     (hmetric : ∀ v ∈ Icc (-θ) 0,
       S.base.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
+  let U0 : SolutionOn (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K) D :=
+    { base.metric := gflow }
+  have hU0 : Perelman.PhiAlmostNonnegative U0 (Icc (H.time first) s) Phi := by
+    intro v hv x
+    exact H.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
+      first last hle G L K gflow hslabs hlast hPhi hpinch hpinchFinal hv x
   let U : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorIncomingFootprint first last hle G K) D :=
     { base.metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
-      (Perelman.rescalePinchingFunction Q Phi) := by
-    intro v hv x
-    have hlo : -(θ / Q) ≤ v / Q := by
-      simpa only [neg_div] using div_le_div_of_nonneg_right hv.1 hQ.le
-    have hhi : v / Q ≤ 0 := div_nonpos_of_nonpos_of_nonneg hv.2 hQ.le
-    have ht : s + v / Q ∈ Icc (H.time first) s := by constructor <;> linarith
-    have hp := H.curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
-      first last hle G L K gflow hslabs hlast hPhi hpinch hpinchFinal ht x
-    change curvatureOperatorLowerBoundAt (scaleMetric Q hQ (gflow (s + v / Q))) x
-      (metricAlgebraicCurvatureTensorAt (scaleMetric Q hQ (gflow (s + v / Q))) x)
-      (Perelman.rescalePinchingFunction Q Phi
-        (metricScalarAt (scaleMetric Q hQ (gflow (s + v / Q))) x))
-    rw [curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
-      Perelman.rescalePinchingFunction]
-    simpa only [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul] using hp
+      (Perelman.rescalePinchingFunction Q Phi) :=
+    DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U0) (S' := U) hQ hU0 hstart
+      (fun _ _ => rfl)
   have hp := hU.localPullback f hf
   intro v hv x
   change curvatureOperatorLowerBoundAt (S.base.metric v) x

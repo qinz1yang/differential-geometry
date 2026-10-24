@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.InverseFunction
+import DifferentialGeometry.Analysis.ODE.Flow.Box
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff
@@ -79,10 +80,7 @@ theorem exists_flowBox_of_flow [CompleteSpace E]
     (hder : HasDerivAt (fun t => Φ ((0, z), t)) (g (0, z)) 0)
     (hg : (g (0, z)).1 ≠ 0) :
     ∃ e : PartialDiffeomorph 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × E) (ℝ × E) (ℝ × E) 1,
-      (0, z) ∈ e.source ∧ (e : ℝ × E → ℝ × E) = fun p => Φ ((0, p.2), p.1) := by
-  apply exists_partialDiffeomorph_of_contDiffAt (flowBoxLinear (g (0, z)) hg)
-  · exact (hΦ.comp ((contDiff_const.prodMk contDiff_snd).prodMk contDiff_fst)).contDiffAt.of_le
-      (by norm_num)
-  · exact hasFDerivAt_flowBox hΦ hzero hder hg
+      (0, z) ∈ e.source ∧ (e : ℝ × E → ℝ × E) = fun p => Φ ((0, p.2), p.1) :=
+  DifferentialGeometry.Analysis.ODE.exists_flow_box_of_flow hΦ hzero hder hg
 
 end DifferentialGeometry.Manifold.BoundaryCollar

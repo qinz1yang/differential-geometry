@@ -22,7 +22,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow
 namespace HamiltonPositiveRicci
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]

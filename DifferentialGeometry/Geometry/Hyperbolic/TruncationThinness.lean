@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
 import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphBalls
+import DifferentialGeometry.Geometry.Metric.VolumeGrowth
 
 set_option autoImplicit false
 
@@ -57,6 +58,43 @@ private theorem exists_pos_log_inv_lt_reciprocal (C₀ C₁ c : ℝ) (hc : 0 < c
 
 universe u
 
+
+private noncomputable def hyperbolicTruncationEnds {H : FiniteVolumeHyperbolicModel.{u}}
+    (Tr : HyperbolicTruncation H) (o : H.Carrier) :
+    DifferentialGeometry.Geometry.Metric.HasFiniteExponentialCylindricalEnds.{0, 0, u, 0, 0, 0}
+      H.metric o where
+  core := Set.range Tr.inclusion
+  core_compact := isCompact_range Tr.inclusion.continuous
+  core_dist := by
+    obtain ⟨C, hC, hcore, -⟩ := Tr.exists_core_and_cusp_distance_bound o
+    refine ⟨C, hC, ?_⟩
+    rintro q ⟨q0, rfl⟩
+    exact hcore q0
+  n := Tr.count
+  ends := fun i => hyperbolicCuspEnd Tr i
+  cover := by
+    intro y hy
+    change y ∈ Set.range Tr.inclusion ∪ ⋃ i, Set.range (Tr.cuspMap i)
+    rw [Tr.exhausts]
+    exact Set.mem_univ y
+  boundary_mem_core := by
+    intro i x
+    change Tr.cuspMap i (x, (0 : EuclideanHalfSpace 1)) ∈ Set.range Tr.inclusion
+    rw [show (0 : EuclideanHalfSpace 1) = halfZero from rfl, Tr.cusp_zero i x]
+    exact Set.mem_range_self _
+  end_dist := by
+    obtain ⟨C, hC, -, hcusp⟩ := Tr.exists_core_and_cusp_distance_bound o
+    exact ⟨C, hC, hcusp⟩
+  ball_subset_tail := by
+    intro i p r hr hrs
+    exact Tr.riemannianBallOf_cuspMap_subset_tail i p hr hrs
+  tail_volume := by
+    intro i a ha
+    dsimp only [hyperbolicCuspEnd]
+    rw [Tr.volume_image_cusp_tail i ha]
+    congr 1
+    norm_num
+
 theorem exists_log_radius_volume_superlevel_subset_ball_of_radius_pos
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H) (o : H.Carrier)
     {R : ℝ} (hR : 0 < R) :
@@ -65,71 +103,9 @@ theorem exists_log_radius_volume_superlevel_subset_ball_of_radius_pos
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (riemannianBallOf H.metric y R)} ⊆
         riemannianBallOf H.metric o (C + Real.log (1 / w)) := by
-  let μ := Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
-  let V : ℝ≥0∞ := μ univ
-  have hV : V ≠ ⊤ := H.finite_volume.ne
-  have harea (i : Fin Tr.count) :
-      Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
-        (Tr.cusp i).torusMetric univ ≤ V := by
-    have htail := Tr.volume_image_cusp_tail i (by norm_num : (0 : ℝ) ≤ 0)
-    simp only [neg_zero, Real.exp_zero, ENNReal.ofReal_one, mul_one] at htail
-    rw [← htail]
-    exact measure_mono (subset_univ _)
-  let A : ℝ := max 1 (V.toReal * Real.exp R / R ^ 3)
-  have hAone : 1 ≤ A := le_max_left _ _
-  have hA : 0 < A := zero_lt_one.trans_le hAone
-  have hlogA : 0 ≤ Real.log A := Real.log_nonneg hAone
-  obtain ⟨D, hD, hcore, hcusp⟩ := Tr.exists_core_and_cusp_distance_bound o
-  let C : ℝ := D + R + 1 + Real.log A
-  have hC : 0 < C := by dsimp [C]; linarith
-  refine ⟨C, hC, ?_⟩
-  intro w hw hw1 y hy
-  have hlogw : 0 ≤ Real.log (1 / w) := Real.log_nonneg ((one_le_div hw).mpr hw1)
-  have hCw : 0 < C + Real.log (1 / w) := add_pos_of_pos_of_nonneg hC hlogw
-  have hycover : y ∈ range Tr.inclusion ∪ ⋃ i, range (Tr.cuspMap i) := by
-    rw [Tr.exhausts]
-    exact mem_univ y
-  rcases hycover with ⟨q, rfl⟩ | hycusp
-  · apply (hcore q).trans_lt
-    apply (ENNReal.ofReal_lt_ofReal_iff hCw).mpr
-    dsimp [C]
-    linarith
-  · obtain ⟨i, p, rfl⟩ := mem_iUnion.mp hycusp
-    apply (hcusp i p).trans_lt
-    apply (ENNReal.ofReal_lt_ofReal_iff hCw).mpr
-    by_cases hs : p.2.val 0 ≤ R
-    · dsimp [C]
-      linarith
-    · have hsR : R < p.2.val 0 := lt_of_not_ge hs
-      have hupper := Tr.volume_riemannianBallOf_cuspMap_le i p hR hsR
-      have htotal : μ (riemannianBallOf H.metric (Tr.cuspMap i p) R) ≤
-          V * ENNReal.ofReal (Real.exp (R - p.2.val 0)) :=
-        hupper.trans (mul_le_mul_left (harea i) _)
-      have hmass : ENNReal.ofReal (w * R ^ 3) ≤
-          V * ENNReal.ofReal (Real.exp (R - p.2.val 0)) := hy.trans htotal
-      rw [← ENNReal.ofReal_toReal hV, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg] at hmass
-      have hreal : w * R ^ 3 ≤ V.toReal * Real.exp (R - p.2.val 0) :=
-        (ENNReal.ofReal_le_ofReal_iff
-          (mul_nonneg ENNReal.toReal_nonneg (Real.exp_pos _).le)).mp hmass
-      have hexp : Real.exp (R - p.2.val 0) = Real.exp R * Real.exp (-p.2.val 0) := by
-        rw [sub_eq_add_neg, Real.exp_add]
-      rw [hexp] at hreal
-      have hwexp : w ≤ A * Real.exp (-p.2.val 0) := by
-        have hscale : w ≤ (V.toReal * Real.exp R / R ^ 3) * Real.exp (-p.2.val 0) := by
-          calc
-            w ≤ (V.toReal * Real.exp R * Real.exp (-p.2.val 0)) / R ^ 3 := by
-              apply (le_div_iff₀ (pow_pos hR 3)).mpr
-              simpa only [mul_assoc] using hreal
-            _ = (V.toReal * Real.exp R / R ^ 3) * Real.exp (-p.2.val 0) := by ring
-        exact hscale.trans (mul_le_mul_of_nonneg_right
-          (le_max_right 1 (V.toReal * Real.exp R / R ^ 3)) (Real.exp_pos _).le)
-      have hslog : p.2.val 0 ≤ Real.log A + Real.log (1 / w) := by
-        have h := le_log_div_of_le_mul_exp_neg hA hw hwexp
-        simpa only [Real.log_div hA.ne' hw.ne', one_div, Real.log_inv,
-          sub_eq_add_neg] using h
-      dsimp [C]
-      linarith
-
+  simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast] using
+    DifferentialGeometry.Geometry.Metric.exists_log_radius_volume_superlevel_subset_ball
+      H.metric H.complete H.finite_volume o (hyperbolicTruncationEnds Tr o) hR
 theorem exists_log_radius_volume_superlevel_subset_ball
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H) (o : H.Carrier) :
     ∃ C > 0, ∀ w : ℝ, 0 < w → w ≤ 1 →
@@ -246,7 +222,7 @@ theorem exists_metric_tolerance_volume_superlevel_preimage_subset_ball
     apply hmass.trans
     apply hhi.trans
     apply mul_le_mul'
-    · simpa only [finrank_euclideanSpace_fin] using ENNReal.ofReal_le_ofReal hpow
+    · simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast] using ENNReal.ofReal_le_ofReal hpow
     · exact measure_mono (riemannianBallOf_mono H.metric p hlarge3)
   have hfinite : Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
       (riemannianBallOf H.metric p 3) ≠ ⊤ :=

@@ -204,5 +204,112 @@ theorem sqrt_normSq0S_le_of_component_bound_of_coercive
       rw [Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq_eq_abs,
         abs_of_nonneg hBnn]
 
+theorem cotangentSharp_eq_sum_orthonormal_basis
+    {n : ℕ} (g : SmoothRiemannianMetric I M) {x : M}
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (horth : ∀ i j : Fin n,
+      g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0)
+    (β : Tensor0SSpace 1 I x) :
+    cotangentSharp (I := I) g x β =
+      ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) • basis e := by
+  classical
+  let gInv : Fin n → Fin n → ℝ := fun i j => if i = j then 1 else 0
+  have hdiag : ∀ i : Fin n, gInv i i = 1 := by intro i; simp [gInv]
+  have hoff : ∀ i k : Fin n, i ≠ k → gInv i k = 0 := by
+    intro i k hk; simp [gInv, hk]
+  have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
+    intro i j
+    refine ⟨?_, ?_⟩
+    · rw [Finset.sum_eq_single i]
+      · rw [hdiag i, one_mul]; exact horth i j
+      · intro k _ hk; rw [hoff i k (fun h => hk h.symm), zero_mul]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    · rw [Finset.sum_eq_single j]
+      · rw [hdiag j, mul_one]; exact horth i j
+      · intro k _ hk; rw [hoff k j hk, mul_zero]
+      · intro h; exact absurd (Finset.mem_univ j) h
+  rw [cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  congr 1
+  rw [Finset.sum_eq_single i]
+  · rw [hdiag i, one_mul, cotangentToDual_apply]
+  · intro j _ hj; rw [hoff i j (fun h => hj h.symm), zero_mul]
+  · intro h; exact absurd (Finset.mem_univ i) h
+
+omit [FiniteDimensional ℝ E] in
+private theorem tensor0S_snoc_sum_last
+    {n r : ℕ} {x : M}
+    (T : Tensor0SSpace (r + 1) I x)
+    (A : Fin r → TangentSpace I x)
+    (coef : Fin n → ℝ) (vecs : Fin n → TangentSpace I x) :
+    T (Fin.snoc A (∑ e : Fin n, coef e • vecs e)) =
+      ∑ e : Fin n, coef e * T (Fin.snoc A (vecs e)) := by
+  classical
+  have hupd : ∀ Z : TangentSpace I x,
+      Fin.snoc (α := fun _ : Fin (r + 1) => TangentSpace I x) A Z =
+        Function.update (Fin.snoc (α := fun _ : Fin (r + 1) => TangentSpace I x) A (0 : TangentSpace I x)) (Fin.last r) Z := by
+    intro Z
+    funext i
+    refine Fin.lastCases ?_ ?_ i
+    · simp [Fin.snoc]
+    · intro j
+      simp [Fin.snoc, Function.update]
+  rw [hupd (∑ e : Fin n, coef e • vecs e)]
+  rw [show T (Function.update (Fin.snoc (α := fun _ : Fin (r + 1) => TangentSpace I x) A (0 : TangentSpace I x)) (Fin.last r)
+        (∑ e : Fin n, coef e • vecs e)) =
+      T.toMultilinearMap (Function.update (Fin.snoc (α := fun _ : Fin (r + 1) => TangentSpace I x) A (0 : TangentSpace I x))
+        (Fin.last r) (∑ e : Fin n, coef e • vecs e)) from rfl]
+  rw [T.toMultilinearMap.map_update_sum]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [show T.toMultilinearMap (Function.update (Fin.snoc (α := fun _ : Fin (r + 1) => TangentSpace I x) A (0 : TangentSpace I x))
+        (Fin.last r) (coef e • vecs e)) =
+      T (Function.update (Fin.snoc (α := fun _ : Fin (r + 1) => TangentSpace I x) A (0 : TangentSpace I x))
+        (Fin.last r) (coef e • vecs e)) from rfl]
+  rw [T.map_update_smul, ← hupd (vecs e)]
+  simp [smul_eq_mul]
+
+theorem abs_tensor_sharp_last_le
+    {n r : ℕ} (g : SmoothRiemannianMetric I M) {x : M}
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (horth : ∀ i j : Fin n,
+      g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0)
+    (T : Tensor0SSpace (r + 1) I x) (A : Fin r → TangentSpace I x)
+    (β : Tensor0SSpace 1 I x) :
+    |T (Fin.snoc A (cotangentSharp (I := I) g x β))| ≤
+      (n : ℝ) * (Real.sqrt (∑ e : Fin n, (T (Fin.snoc A (basis e))) ^ 2) *
+        Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2)) := by
+  classical
+  set NT : ℝ :=
+    Real.sqrt (∑ e : Fin n, (T (Fin.snoc A (basis e))) ^ 2) with hNT
+  set Nβ : ℝ :=
+    Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2) with hNβ
+  have hNTnn : 0 ≤ NT := Real.sqrt_nonneg _
+  have hNβnn : 0 ≤ Nβ := Real.sqrt_nonneg _
+  have hexp : T (Fin.snoc A (cotangentSharp (I := I) g x β)) =
+      ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) *
+        T (Fin.snoc A (basis e)) := by
+    rw [cotangentSharp_eq_sum_orthonormal_basis (I := I) g basis horth β]
+    exact tensor0S_snoc_sum_last (I := I) T A
+      (fun e : Fin n => β (fun _ : Fin 1 => basis e)) (fun e => basis e)
+  rw [hexp]
+  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+  refine le_trans (Finset.sum_le_sum (g := fun _ : Fin n => NT * Nβ) ?_) ?_
+  · intro e _
+    rw [abs_mul, mul_comm]
+    have hTbnd : |T (Fin.snoc A (basis e))| ≤ NT := by
+      rw [hNT, ← Real.sqrt_sq_eq_abs]
+      exact Real.sqrt_le_sqrt
+        (Finset.single_le_sum
+          (f := fun e' : Fin n => (T (Fin.snoc A (basis e'))) ^ 2)
+          (fun i _ => sq_nonneg _) (Finset.mem_univ e))
+    have hβbnd : |β (fun _ : Fin 1 => basis e)| ≤ Nβ := by
+      rw [hNβ, ← Real.sqrt_sq_eq_abs]
+      exact Real.sqrt_le_sqrt
+        (Finset.single_le_sum
+          (f := fun e' : Fin n => (β (fun _ : Fin 1 => basis e')) ^ 2)
+          (fun i _ => sq_nonneg _) (Finset.mem_univ e))
+    exact mul_le_mul hTbnd hβbnd (abs_nonneg _) hNTnn
+  · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
 end Tensor0SBundle
 end DifferentialGeometry

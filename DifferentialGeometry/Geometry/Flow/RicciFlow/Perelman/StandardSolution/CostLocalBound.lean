@@ -2,6 +2,7 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostEndpoint
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.Compactness.LocallyBounded
 
 set_option autoImplicit false
 
@@ -97,28 +98,9 @@ theorem lCost_bddAbove_on_compact_of_rm
     (x : M) {Cpt : Set M} (hCpt : IsCompact Cpt) :
     ∃ A : ℝ, 0 ≤ A ∧
       ∀ y ∈ Cpt, lCost S T x y tau ≤ A := by
-  classical
-  have hlocal (y : M) : ∃ U : Set M,
-      IsOpen U ∧ y ∈ U ∧
-        ∃ B : ℝ, ∀ q ∈ U, lCost S T x q tau < B := by
-    obtain ⟨B, hB⟩ :=
-      lCost_locally_bddAbove_of_rm (I := I) S hS K T tau htau
-        hreg hRm x y
-    obtain ⟨U, hUsub, hUopen, hyU⟩ := mem_nhds_iff.mp hB
-    exact ⟨U, hUopen, hyU, B, fun q hq => hUsub hq⟩
-  choose U hUopen hUself B hUbound using hlocal
-  obtain ⟨s, hcover⟩ := hCpt.elim_finite_subcover U hUopen
-    (fun y _hy => mem_iUnion.mpr ⟨y, hUself y⟩)
-  refine ⟨∑ a ∈ s, max 0 (B a), ?_, ?_⟩
-  · exact Finset.sum_nonneg (fun a _ha => le_max_left 0 (B a))
-  · intro y hy
-    rcases mem_iUnion.mp (hcover hy) with ⟨a, ha⟩
-    rcases mem_iUnion.mp ha with ⟨has, hya⟩
-    calc
-      lCost S T x y tau ≤ B a := (hUbound a y hya).le
-      _ ≤ max 0 (B a) := le_max_right _ _
-      _ ≤ ∑ a ∈ s, max 0 (B a) :=
-        Finset.single_le_sum (fun a _ha => le_max_left 0 (B a)) has
+  exact DifferentialGeometry.Topology.bddAbove_on_compact_of_locally_bddAbove
+    (fun y => lCost_locally_bddAbove_of_rm (I := I) S hS K T tau htau hreg hRm x y)
+    hCpt
 
 end DifferentialGeometry.RicciFlow
 

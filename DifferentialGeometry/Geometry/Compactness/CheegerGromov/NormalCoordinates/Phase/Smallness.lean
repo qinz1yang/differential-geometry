@@ -136,54 +136,15 @@ theorem exists_normal_q_lt
       4 * (q : Real) < r ∧
       3 * h.metricC 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
       PhaseFlow.phaseErr (normalPhaseK h (2 * q)) < eps := by
-  have htwo : Tendsto (fun q : NNReal ↦ 2 * q) (nhds 0) (nhds 0) := by
-    have hcont : Continuous (fun q : NNReal ↦ 2 * q) :=
-      continuous_const.mul continuous_id
-    have hAt : Tendsto (fun q : NNReal ↦ 2 * q) (nhds (0 : NNReal))
-        (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
-    simpa using hAt
-  have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (normalPhaseK h (2 * q)) < eps :=
-    htwo (normalPhaseErr_lt_ev (I := I) h heps)
-  obtain ⟨δ, hδ, herr⟩ := Metric.eventually_nhds_iff_ball.mp herrEv
-  let C : Real := h.metricC 1
-  have hC : 0 ≤ C := h.metricC_nonneg 1
-  let accelBound : Real := 1 / (24 * (C + 1))
-  have hden : 0 < 24 * (C + 1) := mul_pos (by norm_num) (by linarith)
-  have haccelBound : 0 < accelBound := one_div_pos.mpr hden
-  let qReal : Real := min (δ / 4) (min (r / 8) accelBound)
-  have hqReal : 0 < qReal := by
-    dsimp only [qReal]
-    exact lt_min (div_pos hδ (by norm_num))
-      (lt_min (div_pos hr (by norm_num)) haccelBound)
-  let q : NNReal := ⟨qReal, hqReal.le⟩
-  have hqδ : qReal ≤ δ / 4 := min_le_left _ _
-  have hqRadius : qReal ≤ r / 8 :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hqAccel : qReal ≤ accelBound :=
-    (min_le_right _ _).trans (min_le_right _ _)
-  have hqBall : q ∈ Metric.ball (0 : NNReal) δ := by
-    rw [Metric.mem_ball, NNReal.dist_eq]
-    change |qReal - 0| < δ
-    rw [sub_zero, abs_of_pos hqReal]
-    exact hqδ.trans_lt (div_lt_self hδ (by norm_num))
-  have herrQ : PhaseFlow.phaseErr (normalPhaseK h (2 * q)) < eps :=
-    herr q hqBall
-  have hqRadius' : 4 * qReal < r := by
-    nlinarith
-  have hqProd : qReal * (24 * (C + 1)) ≤ 1 := by
-    apply (le_div_iff₀ hden).mp
-    simpa only [accelBound, one_div] using hqAccel
-  have hlinear : 12 * C * qReal ≤ 1 := by
-    nlinarith
-  have hmul : 0 ≤ qReal * (1 - 12 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
-  refine ⟨q, ?_, ?_, ?_, herrQ⟩
-  · exact_mod_cast hqReal
-  · change 4 * qReal < r
-    exact hqRadius'
-  · change 3 * C * (2 * qReal) ^ 2 ≤ qReal
-    nlinarith
+  obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
+    PhaseFlow.exists_small_phase_radius (K := normalPhaseK h)
+      (normalPhaseK_zero h) (normalPhaseK_cont h).continuousAt
+      (h.metricC_nonneg 1) hr heps
+  have hq0 : (0 : Real) < q := by exact_mod_cast hq
+  refine ⟨q, hq, ?_, ?_, herr⟩
+  · linarith
+  · nlinarith [hqAccel, hq0.le]
+
 
 namespace NormalRadiusProfile
 
@@ -196,8 +157,16 @@ theorem exists_phase_q
     ∃ q : NNReal, 0 < q ∧
       4 * (q : Real) < h.phaseRadius R ∧
       3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
-      PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < eps :=
-  exists_normal_q_lt (I := I) hb (h.phaseRadius_pos R) heps
+      PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < eps := by
+  obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
+    PhaseFlow.exists_small_phase_radius (K := normalPhaseK hb)
+      (normalPhaseK_zero hb) (normalPhaseK_cont hb).continuousAt
+      (hb.metricC_nonneg 1) (h.phaseRadius_pos R) heps
+  have hq0 : (0 : Real) < q := by exact_mod_cast hq
+  refine ⟨q, hq, ?_, ?_, herr⟩
+  · linarith
+  · nlinarith [hqAccel, hq0.le]
+
 
 theorem exists_phase_scale
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -477,54 +446,15 @@ theorem exists_chart_q_lt
       4 * (q : Real) < r ∧
       3 * b.C 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
       PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps := by
-  have htwo : Tendsto (fun q : NNReal ↦ 2 * q) (nhds 0) (nhds 0) := by
-    have hcont : Continuous (fun q : NNReal ↦ 2 * q) :=
-      continuous_const.mul continuous_id
-    have hAt : Tendsto (fun q : NNReal ↦ 2 * q) (nhds (0 : NNReal))
-        (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
-    simpa using hAt
-  have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    htwo (chartPhaseErr_lt_ev g b heps)
-  obtain ⟨δ, hδ, herr⟩ := Metric.eventually_nhds_iff_ball.mp herrEv
-  let C : Real := b.C 1
-  have hC : 0 ≤ C := b.C_nonneg 1
-  let accelBound : Real := 1 / (24 * (C + 1))
-  have hden : 0 < 24 * (C + 1) := mul_pos (by norm_num) (by linarith)
-  have haccelBound : 0 < accelBound := one_div_pos.mpr hden
-  let qReal : Real := min (δ / 4) (min (r / 8) accelBound)
-  have hqReal : 0 < qReal := by
-    dsimp only [qReal]
-    exact lt_min (div_pos hδ (by norm_num))
-      (lt_min (div_pos hr (by norm_num)) haccelBound)
-  let q : NNReal := ⟨qReal, hqReal.le⟩
-  have hqδ : qReal ≤ δ / 4 := min_le_left _ _
-  have hqRadius : qReal ≤ r / 8 :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hqAccel : qReal ≤ accelBound :=
-    (min_le_right _ _).trans (min_le_right _ _)
-  have hqBall : q ∈ Metric.ball (0 : NNReal) δ := by
-    rw [Metric.mem_ball, NNReal.dist_eq]
-    change |qReal - 0| < δ
-    rw [sub_zero, abs_of_pos hqReal]
-    exact hqδ.trans_lt (div_lt_self hδ (by norm_num))
-  have herrQ : PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    herr q hqBall
-  have hqRadius' : 4 * qReal < r := by
-    nlinarith
-  have hqProd : qReal * (24 * (C + 1)) ≤ 1 := by
-    apply (le_div_iff₀ hden).mp
-    simpa only [accelBound, one_div] using hqAccel
-  have hlinear : 12 * C * qReal ≤ 1 := by
-    nlinarith
-  have hmul : 0 ≤ qReal * (1 - 12 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
-  refine ⟨q, ?_, ?_, ?_, herrQ⟩
-  · exact_mod_cast hqReal
-  · change 4 * qReal < r
-    exact hqRadius'
-  · change 3 * C * (2 * qReal) ^ 2 ≤ qReal
-    nlinarith
+  obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
+    PhaseFlow.exists_small_phase_radius (K := chartPhaseK g b)
+      (chartPhaseK_zero g b) (chartPhaseK_cont g b).continuousAt
+      (b.C_nonneg 1) hr heps
+  have hq0 : (0 : Real) < q := by exact_mod_cast hq
+  refine ⟨q, hq, ?_, ?_, herr⟩
+  · linarith
+  · nlinarith [hqAccel, hq0.le]
+
 
 omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
@@ -540,58 +470,10 @@ theorem exists_chart_biq_lt
       3 * b.C 1 * (2 * (q : Real)) ^ 2 ≤
         (2 / 3 : Real) * (q : Real) ∧
       PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps := by
-  have htwo : Tendsto (fun q : NNReal ↦ 2 * q) (nhds 0) (nhds 0) := by
-    have hcont : Continuous (fun q : NNReal ↦ 2 * q) :=
-      continuous_const.mul continuous_id
-    have hAt : Tendsto (fun q : NNReal ↦ 2 * q) (nhds (0 : NNReal))
-        (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
-    simpa using hAt
-  have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    htwo (chartPhaseErr_lt_ev g b heps)
-  obtain ⟨epsBall, hepsBall, herr⟩ :=
-    Metric.eventually_nhds_iff_ball.mp herrEv
-  let C : Real := b.C 1
-  have hC : 0 ≤ C := b.C_nonneg 1
-  let accelBound : Real := 1 / (18 * (C + 1))
-  have hden : 0 < 18 * (C + 1) := mul_pos (by norm_num) (by linarith)
-  have haccelBound : 0 < accelBound := one_div_pos.mpr hden
-  let qReal : Real := min (epsBall / 4) (min (r / 12) accelBound)
-  have hqReal : 0 < qReal := by
-    dsimp only [qReal]
-    exact lt_min (div_pos hepsBall (by norm_num))
-      (lt_min (div_pos hr (by norm_num)) haccelBound)
-  let q : NNReal := ⟨qReal, hqReal.le⟩
-  have hqEps : qReal ≤ epsBall / 4 := min_le_left _ _
-  have hqRadius : qReal ≤ r / 12 :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hqAccel : qReal ≤ accelBound :=
-    (min_le_right _ _).trans (min_le_right _ _)
-  have hqBall : q ∈ Metric.ball (0 : NNReal) epsBall := by
-    rw [Metric.mem_ball, NNReal.dist_eq]
-    change |qReal - 0| < epsBall
-    rw [sub_zero, abs_of_pos hqReal]
-    exact hqEps.trans_lt (div_lt_self hepsBall (by norm_num))
-  have herrQ : PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    herr q hqBall
-  have hqRadius' : 6 * qReal < r := by
-    nlinarith
-  have hqProd : qReal * (18 * (C + 1)) ≤ 1 := by
-    apply (le_div_iff₀ hden).mp
-    simpa only [accelBound, one_div] using hqAccel
-  have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith
-  have hcoef : 12 * C * qReal ≤ (2 / 3 : Real) := by
-    nlinarith
-  have hmul : 0 ≤ qReal * ((2 / 3 : Real) - 12 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hcoef)
-  refine ⟨q, ?_, ?_, ?_, ?_⟩
-  · exact_mod_cast hqReal
-  · change 6 * qReal < r
-    exact hqRadius'
-  · change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith
-  · exact herrQ
+  exact PhaseFlow.exists_small_phase_radius (K := chartPhaseK g b)
+    (chartPhaseK_zero g b) (chartPhaseK_cont g b).continuousAt
+    (b.C_nonneg 1) hr heps
+
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] in
 theorem exists_chart_biq

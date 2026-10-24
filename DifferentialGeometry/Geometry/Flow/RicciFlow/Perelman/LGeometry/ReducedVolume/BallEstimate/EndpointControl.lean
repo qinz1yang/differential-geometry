@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
 import DifferentialGeometry.Topology.FirstExit
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.ODE.InnerProductComparison
 
 set_option autoImplicit false
 
@@ -459,55 +460,76 @@ theorem lMetric_slab [CompactSpace M]
           Q * (S.base.metric T).inner x v v := by
   let : CompleteSpace E := FiniteDimensional.complete Real E
   obtain ⟨A, hA, hRic⟩ := lRicci_bound (I := I) S hS hreg
-  have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
-    (fun _ : Nat ↦ S) (fun _ ↦ hS) Set.univ t₀ t₁ T 1 A
-    (S.base.metric T) hreg hT (by norm_num) hA
-    (fun _ ↦ by
-      refine ⟨by norm_num, ?_⟩
-      intro x _hx v
-      simp)
-    (fun _ t ht x _hx v ↦ hRic t ht x v)
-  let Q : Real := Real.exp (2 * A * (t₁ - t₀))
-  have htlen : 0 ≤ t₁ - t₀ := by linarith [hT.1, hT.2]
-  have hQ : 1 ≤ Q := by
-    rw [show (1 : Real) = Real.exp 0 by simp]
-    exact Real.exp_le_exp.mpr (mul_nonneg
-      (mul_nonneg (by norm_num) hA) htlen)
-  refine ⟨Q, hQ, ?_⟩
-  intro t ht x v
-  let F : Real := metricEquivalenceFactor 1 A t T
-  have hF : F = Real.exp (2 * A * |t - T|) := by
-    simp only [F, metricEquivalenceFactor, one_mul]
-  have hFpos : 0 < F := by rw [hF]; exact Real.exp_pos _
-  have habs : |t - T| ≤ t₁ - t₀ := by
-    rw [abs_le]
-    constructor <;> linarith [ht.1, ht.2, hT.1, hT.2]
-  have hFQ : F ≤ Q := by
-    rw [hF]
+  refine ⟨Real.exp (2 * A * (t₁ - t₀)), ?_, ?_⟩
+  · rw [show (1 : Real) = Real.exp 0 by simp]
     exact Real.exp_le_exp.mpr
-      (mul_le_mul_of_nonneg_left habs (mul_nonneg (by norm_num) hA))
-  have hpair := (hequiv 0 t ht).2 x (Set.mem_univ x) v
-  have hTnn : 0 ≤ (S.base.metric T).inner x v v := by
-    by_cases hv : v = 0
-    · subst v
-      simp
-    · exact ((S.base.metric T).pos x v hv).le
-  have htnn : 0 ≤ (S.base.metric t).inner x v v := by
-    by_cases hv : v = 0
-    · subst v
-      simp
-    · exact ((S.base.metric t).pos x v hv).le
-  constructor
-  · calc
-      (S.base.metric T).inner x v v =
-          F * (F⁻¹ * (S.base.metric T).inner x v v) := by
-        field_simp [hFpos.ne']
-      _ ≤ F * (S.base.metric t).inner x v v :=
-        mul_le_mul_of_nonneg_left hpair.1 hFpos.le
-      _ ≤ Q * (S.base.metric t).inner x v v :=
-        mul_le_mul_of_nonneg_right hFQ htnn
-  · exact hpair.2.trans
-      (mul_le_mul_of_nonneg_right hFQ hTnn)
+      (mul_nonneg (mul_nonneg (by norm_num) hA) (by linarith [hT.1, hT.2]))
+  · intro t ht x v
+    have hderiv : ∀ s ∈ Icc t₀ t₁, ∀ w : TangentSpace I x,
+        HasDerivAt (fun r : Real => (S.family.metric r).inner x w w)
+          (deriv (fun r : Real => (S.family.metric r).inner x w w) s) s := by
+      intro s hs w
+      have hd : HasDerivAt (fun r : Real => (S.family.metric r).inner x w w)
+          ((-2 : Real) * S.ricciAt s x (vec2 w w)) s :=
+        (hS.equation ⟨s, hreg hs⟩ x w w).hasDerivAt (D.regular_mem_nhds (hreg hs))
+      exact hd.congr_deriv hd.deriv.symm
+    have hbound : ∀ s ∈ Icc t₀ t₁, ∀ w : TangentSpace I x,
+        |deriv (fun r : Real => (S.family.metric r).inner x w w) s| ≤
+          2 * A * (S.family.metric s).inner x w w := by
+      intro s hs w
+      have hd : HasDerivAt (fun r : Real => (S.family.metric r).inner x w w)
+          ((-2 : Real) * S.ricciAt s x (vec2 w w)) s :=
+        (hS.equation ⟨s, hreg hs⟩ x w w).hasDerivAt (D.regular_mem_nhds (hreg hs))
+      rw [hd.deriv]
+      have hric := hRic s hs x w
+      calc
+        |(-2 : Real) * S.ricciAt s x (vec2 w w)|
+            = 2 * |S.ricciAt s x (vec2 w w)| := by
+          rw [abs_mul]
+          norm_num
+        _ ≤ 2 * (A * (S.base.metric s).inner x w w) :=
+          mul_le_mul_of_nonneg_left hric (by norm_num)
+        _ = 2 * A * (S.family.metric s).inner x w w := by
+          rw [SolutionOn.family_metric]
+          ring
+    have hpair :=
+      DifferentialGeometry.Analysis.ODE.metric_equivalent_of_deriv_bound
+        (g := fun r => (S.family.metric r).inner x) A T hT hderiv hbound t ht v
+    have hpair' : Real.exp (-(2 * A * |t - T|)) * (S.base.metric T).inner x v v ≤
+          (S.base.metric t).inner x v v ∧
+        (S.base.metric t).inner x v v ≤
+          Real.exp (2 * A * |t - T|) * (S.base.metric T).inner x v v := by
+      simpa only [SolutionOn.family_metric] using hpair
+    have hTnn : 0 ≤ (S.base.metric T).inner x v v := by
+      by_cases hv : v = 0
+      · subst v
+        simp
+      · exact ((S.base.metric T).pos x v hv).le
+    have htnn : 0 ≤ (S.base.metric t).inner x v v := by
+      by_cases hv : v = 0
+      · subst v
+        simp
+      · exact ((S.base.metric t).pos x v hv).le
+    have hQ : Real.exp (2 * A * |t - T|) ≤ Real.exp (2 * A * (t₁ - t₀)) := by
+      apply Real.exp_le_exp.mpr
+      have hcoef : 0 ≤ 2 * A := mul_nonneg (by norm_num) hA
+      have habs : |t - T| ≤ t₁ - t₀ := by
+        rw [abs_le]
+        constructor <;> linarith [ht.1, ht.2, hT.1, hT.2]
+      exact mul_le_mul_of_nonneg_left habs hcoef
+    constructor
+    · calc
+        (S.base.metric T).inner x v v =
+            Real.exp (2 * A * |t - T|) *
+              (Real.exp (-(2 * A * |t - T|)) * (S.base.metric T).inner x v v) := by
+          rw [← mul_assoc, ← Real.exp_add]
+          have harg : 2 * A * |t - T| + -(2 * A * |t - T|) = 0 := by ring
+          rw [harg, Real.exp_zero, one_mul]
+        _ ≤ Real.exp (2 * A * |t - T|) * (S.base.metric t).inner x v v :=
+          mul_le_mul_of_nonneg_left hpair'.1 (Real.exp_pos _).le
+        _ ≤ Real.exp (2 * A * (t₁ - t₀)) * (S.base.metric t).inner x v v :=
+          mul_le_mul_of_nonneg_right hQ htnn
+    · exact hpair'.2.trans (mul_le_mul_of_nonneg_right hQ hTnn)
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
@@ -526,16 +548,6 @@ theorem lMetric_scale [CompactSpace M]
                 (S.base.metric T).inner x v v := by
   let : CompleteSpace E := FiniteDimensional.complete Real E
   obtain ⟨A, hA, hRic⟩ := lRicci_bound (I := I) S hS hreg
-  have hT : T ∈ Icc (T - rho ^ 2) T :=
-    ⟨sub_le_self T (sq_nonneg rho), le_rfl⟩
-  have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
-    (fun _ : Nat ↦ S) (fun _ ↦ hS) Set.univ (T - rho ^ 2) T T 1 A
-    (S.base.metric T) hreg hT (by norm_num) hA
-    (fun _ ↦ by
-      refine ⟨by norm_num, ?_⟩
-      intro x _hx v
-      simp)
-    (fun _ t ht x _hx v ↦ hRic t ht x v)
   refine ⟨A, hA, ?_⟩
   intro eps heps heps1 r hr hrho' t ht x v
   have hr2 : r ^ 2 ≤ rho ^ 2 :=
@@ -544,24 +556,50 @@ theorem lMetric_scale [CompactSpace M]
     calc
       eps * r ^ 2 ≤ 1 * r ^ 2 :=
         mul_le_mul_of_nonneg_right heps1 (sq_nonneg r)
-      _ ≤ rho ^ 2 := by simpa only [one_mul] using hr2
-  have htBig : t ∈ Icc (T - rho ^ 2) T :=
-    ⟨by linarith [ht.1], ht.2⟩
-  let F : Real := metricEquivalenceFactor 1 A t T
-  let Q : Real := Real.exp (2 * A * eps * r ^ 2)
-  have hF : F = Real.exp (2 * A * |t - T|) := by
-    simp only [F, metricEquivalenceFactor, one_mul]
-  have hFpos : 0 < F := by rw [hF]; exact Real.exp_pos _
-  have habs : |t - T| ≤ eps * r ^ 2 := by
-    rw [abs_of_nonpos (sub_nonpos.mpr ht.2)]
-    linarith [ht.1]
-  have hFQ : F ≤ Q := by
-    rw [hF]
-    have hcoef : 0 ≤ 2 * A := mul_nonneg (by norm_num) hA
-    have he : 2 * A * |t - T| ≤ 2 * A * (eps * r ^ 2) := by
-      nlinarith
-    exact Real.exp_le_exp.mpr (by nlinarith [he])
-  have hpair := (hequiv 0 t htBig).2 x (Set.mem_univ x) v
+      _ = r ^ 2 := one_mul _
+      _ ≤ rho ^ 2 := hr2
+  have hsub : Icc (T - eps * r ^ 2) T ⊆ Icc (T - rho ^ 2) T := by
+    intro s hs
+    exact ⟨by linarith [hs.1, hepsr], hs.2⟩
+  have hT : T ∈ Icc (T - eps * r ^ 2) T :=
+    ⟨by linarith [mul_nonneg heps (sq_nonneg r)], le_rfl⟩
+  have hderiv : ∀ s ∈ Icc (T - eps * r ^ 2) T, ∀ w : TangentSpace I x,
+      HasDerivAt (fun q : Real => (S.family.metric q).inner x w w)
+        (deriv (fun q : Real => (S.family.metric q).inner x w w) s) s := by
+    intro s hs w
+    have hs' := hsub hs
+    have hd : HasDerivAt (fun q : Real => (S.family.metric q).inner x w w)
+        ((-2 : Real) * S.ricciAt s x (vec2 w w)) s :=
+      (hS.equation ⟨s, hreg hs'⟩ x w w).hasDerivAt (D.regular_mem_nhds (hreg hs'))
+    exact hd.congr_deriv hd.deriv.symm
+  have hbound : ∀ s ∈ Icc (T - eps * r ^ 2) T, ∀ w : TangentSpace I x,
+      |deriv (fun q : Real => (S.family.metric q).inner x w w) s| ≤
+        2 * A * (S.family.metric s).inner x w w := by
+    intro s hs w
+    have hs' := hsub hs
+    have hd : HasDerivAt (fun q : Real => (S.family.metric q).inner x w w)
+        ((-2 : Real) * S.ricciAt s x (vec2 w w)) s :=
+      (hS.equation ⟨s, hreg hs'⟩ x w w).hasDerivAt (D.regular_mem_nhds (hreg hs'))
+    rw [hd.deriv]
+    have hric := hRic s hs' x w
+    calc
+      |(-2 : Real) * S.ricciAt s x (vec2 w w)|
+          = 2 * |S.ricciAt s x (vec2 w w)| := by
+        rw [abs_mul]
+        norm_num
+      _ ≤ 2 * (A * (S.base.metric s).inner x w w) :=
+        mul_le_mul_of_nonneg_left hric (by norm_num)
+      _ = 2 * A * (S.family.metric s).inner x w w := by
+        rw [SolutionOn.family_metric]
+        ring
+  have hpair :=
+    DifferentialGeometry.Analysis.ODE.metric_equivalent_of_deriv_bound
+      (g := fun q => (S.family.metric q).inner x) A T hT hderiv hbound t ht v
+  have hpair' : Real.exp (-(2 * A * |t - T|)) * (S.base.metric T).inner x v v ≤
+        (S.base.metric t).inner x v v ∧
+      (S.base.metric t).inner x v v ≤
+        Real.exp (2 * A * |t - T|) * (S.base.metric T).inner x v v := by
+    simpa only [SolutionOn.family_metric] using hpair
   have hTnn : 0 ≤ (S.base.metric T).inner x v v := by
     by_cases hv : v = 0
     · subst v
@@ -572,17 +610,29 @@ theorem lMetric_scale [CompactSpace M]
     · subst v
       simp
     · exact ((S.base.metric t).pos x v hv).le
+  have habs : |t - T| ≤ eps * r ^ 2 := by
+    rw [abs_of_nonpos (sub_nonpos.mpr ht.2)]
+    linarith [ht.1]
+  have hQ : Real.exp (2 * A * |t - T|) ≤ Real.exp (2 * A * eps * r ^ 2) := by
+    apply Real.exp_le_exp.mpr
+    have hcoef : 0 ≤ 2 * A := mul_nonneg (by norm_num) hA
+    calc
+      2 * A * |t - T| ≤ 2 * A * (eps * r ^ 2) :=
+        mul_le_mul_of_nonneg_left habs hcoef
+      _ = 2 * A * eps * r ^ 2 := by ring
   constructor
   · calc
       (S.base.metric T).inner x v v =
-          F * (F⁻¹ * (S.base.metric T).inner x v v) := by
-        field_simp [hFpos.ne']
-      _ ≤ F * (S.base.metric t).inner x v v :=
-        mul_le_mul_of_nonneg_left hpair.1 hFpos.le
-      _ ≤ Q * (S.base.metric t).inner x v v :=
-        mul_le_mul_of_nonneg_right hFQ htnn
-  · exact hpair.2.trans
-      (mul_le_mul_of_nonneg_right hFQ hTnn)
+          Real.exp (2 * A * |t - T|) *
+            (Real.exp (-(2 * A * |t - T|)) * (S.base.metric T).inner x v v) := by
+        rw [← mul_assoc, ← Real.exp_add]
+        have harg : 2 * A * |t - T| + -(2 * A * |t - T|) = 0 := by ring
+        rw [harg, Real.exp_zero, one_mul]
+      _ ≤ Real.exp (2 * A * |t - T|) * (S.base.metric t).inner x v v :=
+        mul_le_mul_of_nonneg_left hpair'.1 (Real.exp_pos _).le
+      _ ≤ Real.exp (2 * A * eps * r ^ 2) * (S.base.metric t).inner x v v :=
+        mul_le_mul_of_nonneg_right hQ htnn
+  · exact hpair'.2.trans (mul_le_mul_of_nonneg_right hQ hTnn)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

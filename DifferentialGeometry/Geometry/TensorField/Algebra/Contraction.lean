@@ -7,6 +7,7 @@ import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Analysis.Multilinear.PredualBasis
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+import DifferentialGeometry.Geometry.TensorField.Algebra.Trace
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
@@ -279,78 +280,6 @@ theorem contract_trace_apply (r s : ℕ) (x : M)
           (tensorRSSpaceContinuousLinearEquiv (I := I) (1 + r) (s + 1) x T)) := by
   rfl
 
-private theorem trace_bilinear_change_frame_coord
-    (L K : E →L[𝕜] E) (hKL : ∀ z, K (L z) = z)
-    (F : (E →L[𝕜] 𝕜) →L[𝕜] E →L[𝕜] 𝕜) :
-    (∑ i : Fin (Module.finrank 𝕜 E),
-        F ((LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord i)).comp L)
-          (K ((Module.finBasis 𝕜 E) i))) =
-      ∑ i : Fin (Module.finrank 𝕜 E),
-        F (LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord i))
-          ((Module.finBasis 𝕜 E) i) := by
-  let d := Module.finrank 𝕜 E
-  let b : Module.Basis (Fin d) 𝕜 E := Module.finBasis 𝕜 E
-  change (∑ i : Fin d, F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L)
-      (K (b i))) =
-    ∑ i : Fin d, F (LinearMap.toContinuousLinearMap (b.coord i)) (b i)
-  have h_cov : ∀ j : Fin d,
-      (∑ i : Fin d, (b.coord j (K (b i))) •
-          ((LinearMap.toContinuousLinearMap (b.coord i)).comp L)) =
-        LinearMap.toContinuousLinearMap (b.coord j) := by
-    intro j
-    ext z
-    calc
-      (∑ i : Fin d, (b.coord j (K (b i))) •
-          ((LinearMap.toContinuousLinearMap (b.coord i)).comp L)) z
-          = ∑ i : Fin d, b.coord j (K (b i)) * b.coord i (L z) := by
-              simp [smul_eq_mul]
-      _ = b.coord j (∑ i : Fin d, b.coord i (L z) • K (b i)) := by
-              symm
-              rw [map_sum]
-              refine Finset.sum_congr rfl fun i _ => ?_
-              rw [map_smul]
-              simp [smul_eq_mul, mul_comm]
-      _ = b.coord j (K (∑ i : Fin d, b.coord i (L z) • b i)) := by
-              congr 1
-              symm
-              rw [map_sum]
-              refine Finset.sum_congr rfl fun i _ => ?_
-              rw [map_smul]
-      _ = b.coord j (K (L z)) := by
-              rw [show (∑ i : Fin d, b.coord i (L z) • b i) = L z from b.sum_repr (L z)]
-      _ = b.coord j z := by rw [hKL z]
-      _ = (LinearMap.toContinuousLinearMap (b.coord j)) z := rfl
-  calc
-    (∑ i : Fin d, F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L) (K (b i)))
-        = ∑ i : Fin d, ∑ j : Fin d,
-            (b.coord j (K (b i))) •
-              F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L) (b j) := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          calc
-            F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L) (K (b i))
-                = F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L)
-                    (∑ j : Fin d, b.coord j (K (b i)) • b j) := by
-                  rw [show (∑ j : Fin d, b.coord j (K (b i)) • b j) = K (b i) from
-                    b.sum_repr (K (b i))]
-            _ = ∑ j : Fin d, (b.coord j (K (b i))) •
-                    F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L) (b j) := by
-                  rw [map_sum]
-                  refine Finset.sum_congr rfl fun j _ => ?_
-                  rw [map_smul]
-    _ = ∑ j : Fin d, ∑ i : Fin d,
-            (b.coord j (K (b i))) •
-              F ((LinearMap.toContinuousLinearMap (b.coord i)).comp L) (b j) := by
-          rw [Finset.sum_comm]
-    _ = ∑ j : Fin d, F
-            (∑ i : Fin d, (b.coord j (K (b i))) •
-              ((LinearMap.toContinuousLinearMap (b.coord i)).comp L)) (b j) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [map_sum]
-          simp [map_smul]
-    _ = ∑ j : Fin d, F (LinearMap.toContinuousLinearMap (b.coord j)) (b j) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [h_cov j]
-
 private theorem trace_bilinear_change_frame_cdual
     (L K : E →L[𝕜] E) (hKL : ∀ z, K (L z) = z)
     (F : (E →L[𝕜] 𝕜) →L[𝕜] E →L[𝕜] 𝕜) :
@@ -360,8 +289,58 @@ private theorem trace_bilinear_change_frame_cdual
       ∑ i : Fin (Module.finrank 𝕜 E),
         F ((Module.finBasis 𝕜 E).cDualBasis i)
           ((Module.finBasis 𝕜 E) i) := by
-  simpa [Module.Basis.cDualBasis, Module.Basis.coe_dualBasis]
-    using trace_bilinear_change_frame_coord (𝕜 := 𝕜) (E := E) L K hKL F
+  classical
+  let d := Module.finrank 𝕜 E
+  let b : Module.Basis (Fin d) 𝕜 E := Module.finBasis 𝕜 E
+  have hKsurj : Function.Surjective (K : E →ₗ[𝕜] E) := by
+    intro z
+    exact ⟨L z, hKL z⟩
+  have hKbij : Function.Bijective (K : E →ₗ[𝕜] E) :=
+    ⟨(LinearMap.injective_iff_surjective).mpr hKsurj, hKsurj⟩
+  let e : E ≃ₗ[𝕜] E := LinearEquiv.ofBijective (K : E →ₗ[𝕜] E) hKbij
+  have hLK : ∀ z, L (K z) = z := by
+    intro z
+    apply hKbij.1
+    exact hKL (K z)
+  have hes : ∀ z, e.symm (K z) = z := by
+    intro z
+    simpa [e] using e.symm_apply_apply z
+  have hcoord : ∀ i : Fin d, (b.map e).coord i = b.coord i ∘ₗ L.toLinearMap := by
+    intro i
+    refine (b.map e).ext fun j => ?_
+    simp [e, hes, Module.Basis.map_apply, Module.Basis.coord_apply, hLK]
+  have hcomp : ∀ i : Fin d, (b.cDualBasis i).comp L =
+      LinearMap.toContinuousLinearMap ((b.coord i).comp L.toLinearMap) := by
+    intro i
+    ext z
+    simp [Module.Basis.cDualBasis]
+  let Fₗ : Module.Dual 𝕜 E →ₗ[𝕜] E →ₗ[𝕜] 𝕜 :=
+    { toFun := fun α => (F (LinearMap.toContinuousLinearMap α)).toLinearMap
+      map_add' := by
+        intro α β
+        ext v
+        simp
+      map_smul' := by
+        intro a α
+        ext v
+        simp }
+  calc
+    (∑ i : Fin d, F ((b.cDualBasis i).comp L) (K (b i)))
+        = ∑ i : Fin d, F (LinearMap.toContinuousLinearMap ((b.map e).coord i))
+            ((b.map e) i) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [hcomp i, ← hcoord i, Module.Basis.map_apply]
+          rfl
+    _ = ∑ i : Fin d,
+          F (LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord i))
+            ((Module.finBasis 𝕜 E) i) := by
+          simpa [Fₗ] using
+            tracePairing_basis_independent (K := 𝕜) (V := E) Fₗ (b.map e)
+              (Module.finBasis 𝕜 E)
+    _ = ∑ i : Fin d,
+          F ((Module.finBasis 𝕜 E).cDualBasis i) ((Module.finBasis 𝕜 E) i) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          simp [Module.Basis.cDualBasis]
 
 private noncomputable def model_trace_pairing_first (r s : ℕ)
     (T : TensorRSModel (1 + r) (s + 1) 𝕜 E)
@@ -394,71 +373,6 @@ private theorem model_trace_pairing_first_apply (r s : ℕ)
   simp [model_trace_pairing_first, model_tensorWithCovector_first_bilinear_apply,
     modelInteriorProduct]
 
-private theorem trace_bilinear_basis_coord
-    {Idx : Type*} [Fintype Idx]
-    (basis : Module.Basis Idx 𝕜 E)
-    (F : (E →L[𝕜] 𝕜) →L[𝕜] E →L[𝕜] 𝕜) :
-    (∑ i : Idx,
-        F (LinearMap.toContinuousLinearMap (basis.coord i)) (basis i)) =
-      ∑ j : Fin (Module.finrank 𝕜 E),
-        F (LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord j))
-          ((Module.finBasis 𝕜 E) j) := by
-  let d := Module.finrank 𝕜 E
-  let b : Module.Basis (Fin d) 𝕜 E := Module.finBasis 𝕜 E
-  change (∑ i : Idx,
-      F (LinearMap.toContinuousLinearMap (basis.coord i)) (basis i)) =
-    ∑ j : Fin d, F (LinearMap.toContinuousLinearMap (b.coord j)) (b j)
-  have h_cov : ∀ j : Fin d,
-      (∑ i : Idx, (b.coord j (basis i)) •
-          LinearMap.toContinuousLinearMap (basis.coord i)) =
-        LinearMap.toContinuousLinearMap (b.coord j) := by
-    intro j
-    ext z
-    calc
-      (∑ i : Idx, (b.coord j (basis i)) •
-          LinearMap.toContinuousLinearMap (basis.coord i)) z
-          = ∑ i : Idx, b.coord j (basis i) * basis.coord i z := by
-              simp [smul_eq_mul]
-      _ = b.coord j (∑ i : Idx, basis.coord i z • basis i) := by
-              symm
-              rw [map_sum]
-              refine Finset.sum_congr rfl fun i _ => ?_
-              rw [map_smul]
-              simp [smul_eq_mul, mul_comm]
-      _ = b.coord j z := by
-              rw [show (∑ i : Idx, basis.coord i z • basis i) = z from basis.sum_repr z]
-      _ = (LinearMap.toContinuousLinearMap (b.coord j)) z := rfl
-  calc
-    (∑ i : Idx, F (LinearMap.toContinuousLinearMap (basis.coord i)) (basis i))
-        = ∑ i : Idx, ∑ j : Fin d,
-            (b.coord j (basis i)) •
-              F (LinearMap.toContinuousLinearMap (basis.coord i)) (b j) := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          calc
-            F (LinearMap.toContinuousLinearMap (basis.coord i)) (basis i)
-                = F (LinearMap.toContinuousLinearMap (basis.coord i))
-                    (∑ j : Fin d, b.coord j (basis i) • b j) := by
-                  rw [show (∑ j : Fin d, b.coord j (basis i) • b j) = basis i from
-                    b.sum_repr (basis i)]
-            _ = ∑ j : Fin d, (b.coord j (basis i)) •
-                    F (LinearMap.toContinuousLinearMap (basis.coord i)) (b j) := by
-                  rw [map_sum]
-                  refine Finset.sum_congr rfl fun j _ => ?_
-                  rw [map_smul]
-    _ = ∑ j : Fin d, ∑ i : Idx,
-            (b.coord j (basis i)) •
-              F (LinearMap.toContinuousLinearMap (basis.coord i)) (b j) := by
-          rw [Finset.sum_comm]
-    _ = ∑ j : Fin d, F
-            (∑ i : Idx, (b.coord j (basis i)) •
-              LinearMap.toContinuousLinearMap (basis.coord i)) (b j) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [map_sum]
-          simp [map_smul]
-    _ = ∑ j : Fin d, F (LinearMap.toContinuousLinearMap (b.coord j)) (b j) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [h_cov j]
-
 theorem model_contract_trace_apply_basis
     {Idx : Type*} [Fintype Idx]
     (basis : Module.Basis Idx 𝕜 E) (r s : ℕ)
@@ -489,8 +403,21 @@ theorem model_contract_trace_apply_basis
           model_trace_pairing_first (𝕜 := 𝕜) (E := E) r s T β tail
             (LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord j))
             ((Module.finBasis 𝕜 E) j) := by
-          exact trace_bilinear_basis_coord (𝕜 := 𝕜) (E := E) basis
-            (model_trace_pairing_first (𝕜 := 𝕜) (E := E) r s T β tail)
+          let F : (E →L[𝕜] 𝕜) →L[𝕜] E →L[𝕜] 𝕜 :=
+            model_trace_pairing_first (𝕜 := 𝕜) (E := E) r s T β tail
+          let Fₗ : Module.Dual 𝕜 E →ₗ[𝕜] E →ₗ[𝕜] 𝕜 :=
+            { toFun := fun α => (F (LinearMap.toContinuousLinearMap α)).toLinearMap
+              map_add' := by
+                intro α β
+                ext v
+                simp
+              map_smul' := by
+                intro a α
+                ext v
+                simp }
+          simpa [F, Fₗ] using
+            tracePairing_basis_independent (K := 𝕜) (V := E) Fₗ basis
+              (Module.finBasis 𝕜 E)
     _ = ∑ j : Fin (Module.finrank 𝕜 E),
           (modelContractCovariantBilinear
             (𝕜 := 𝕜) (E := E) r s

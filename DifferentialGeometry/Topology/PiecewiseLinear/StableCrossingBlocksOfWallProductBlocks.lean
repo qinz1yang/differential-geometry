@@ -6,6 +6,8 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
 import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockRecentre
 import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
+import DifferentialGeometry.Analysis.Calculus.AffineShear
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 open Set Topology Metric
 
@@ -17,72 +19,39 @@ theorem AffineMap.eq_add_smul_of_eqOn_plane (H : ℝ × ℝ × ℝ →ᵃ[ℝ] �
     {w₀ : ℝ × ℝ × ℝ} (hw₀ : w₀.2.2 = 0) {δ : ℝ} (hδ : 0 < δ)
     (hfix : ∀ w ∈ ball w₀ δ, w.2.2 = 0 → H w = w) (w : ℝ × ℝ × ℝ) :
     H w = w + w.2.2 • (H.linear (0, 0, 1) - (0, 0, 1)) := by
-  have hH0 : H w₀ = w₀ := hfix w₀ (mem_ball_self hδ) hw₀
-  have hsmall : ∀ v : ℝ × ℝ × ℝ, v.2.2 = 0 → ‖v‖ < δ → H.linear v = v := by
-    intro v hv hvn
-    have hm : v + w₀ ∈ ball w₀ δ := by rwa [mem_ball, dist_eq_norm, add_sub_cancel_right]
-    have h1 := hfix (v + w₀) hm (by simp [hv, hw₀])
-    have h2 : H (v + w₀) = H.linear v + H w₀ := H.map_vadd w₀ v
-    rw [h2, hH0] at h1
-    exact add_right_cancel h1
-  have hplane : ∀ v : ℝ × ℝ × ℝ, v.2.2 = 0 → H.linear v = v := by
-    intro v hv
-    rcases eq_or_ne v 0 with h0 | h0
-    · rw [h0, map_zero]
-    · have hvpos : 0 < ‖v‖ := norm_pos_iff.mpr h0
-      have hs : 0 < δ / (2 * ‖v‖) := by positivity
-      have hsv : ‖(δ / (2 * ‖v‖)) • v‖ < δ := by
-        rw [norm_smul, Real.norm_of_nonneg hs.le]
-        have : δ / (2 * ‖v‖) * ‖v‖ = δ / 2 := by field_simp
-        linarith
-      have h1 := hsmall ((δ / (2 * ‖v‖)) • v) (by simp [hv]) hsv
-      rw [map_smul] at h1
-      exact smul_right_injective _ hs.ne' h1
-  have hz : (w - w₀ - w.2.2 • ((0, 0, 1) : ℝ × ℝ × ℝ)).2.2 = 0 := by simp [hw₀]
-  have hHw : H w = H.linear (w - w₀) + w₀ := by
-    have h1 := H.map_vadd w₀ (w - w₀)
-    rw [vadd_eq_add, vadd_eq_add, sub_add_cancel, hH0] at h1
-    exact h1
-  have hdec : w - w₀ = (w - w₀ - w.2.2 • ((0, 0, 1) : ℝ × ℝ × ℝ)) +
-      w.2.2 • ((0, 0, 1) : ℝ × ℝ × ℝ) := by abel
-  rw [hHw, hdec, map_add, map_smul, hplane _ hz, smul_sub]
-  abel
+  let φ : ℝ × ℝ × ℝ →L[ℝ] ℝ :=
+    (ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
+  have hφ : ∀ p : ℝ × ℝ × ℝ, φ p = p.2.2 := by
+    intro p
+    rfl
+  have hfix' : ∀ x : ℝ × ℝ × ℝ, ‖x - w₀‖ < δ → φ x = 0 → H x = x := by
+    intro x hx hφx
+    refine hfix x ?_ ?_
+    · simpa [mem_ball, dist_eq_norm] using hx
+    · simpa [hφ] using hφx
+  have hmain := DifferentialGeometry.Analysis.AffineMap.eq_add_smul_of_eqOn_ker_nhds
+    (φ := φ) (v := (0, 0, 1)) (hv := by simp [hφ]) (H := H) (x₀ := w₀)
+    (hx₀ := by simpa [hφ] using hw₀) (δ := δ) hδ hfix' w
+  simpa [hφ] using hmain
 
 theorem AffineMap.eq_mul_of_eq_zero_on_plane (G : ℝ × ℝ × ℝ →ᵃ[ℝ] ℝ)
     {w₀ : ℝ × ℝ × ℝ} (hw₀ : w₀.2.2 = 0) {δ : ℝ} (hδ : 0 < δ)
     (hzero : ∀ w ∈ ball w₀ δ, w.2.2 = 0 → G w = 0) (w : ℝ × ℝ × ℝ) :
     G w = G.linear (0, 0, 1) * w.2.2 := by
-  have hG0 : G w₀ = 0 := hzero w₀ (mem_ball_self hδ) hw₀
-  have hsmall : ∀ v : ℝ × ℝ × ℝ, v.2.2 = 0 → ‖v‖ < δ → G.linear v = 0 := by
-    intro v hv hvn
-    have hm : v + w₀ ∈ ball w₀ δ := by rwa [mem_ball, dist_eq_norm, add_sub_cancel_right]
-    have h1 := hzero (v + w₀) hm (by simp [hv, hw₀])
-    have h2 : G (v + w₀) = G.linear v + G w₀ := G.map_vadd w₀ v
-    rw [h2, hG0, add_zero] at h1
-    exact h1
-  have hplane : ∀ v : ℝ × ℝ × ℝ, v.2.2 = 0 → G.linear v = 0 := by
-    intro v hv
-    rcases eq_or_ne v 0 with h0 | h0
-    · rw [h0, map_zero]
-    · have hvpos : 0 < ‖v‖ := norm_pos_iff.mpr h0
-      have hs : 0 < δ / (2 * ‖v‖) := by positivity
-      have hsv : ‖(δ / (2 * ‖v‖)) • v‖ < δ := by
-        rw [norm_smul, Real.norm_of_nonneg hs.le]
-        have : δ / (2 * ‖v‖) * ‖v‖ = δ / 2 := by field_simp
-        linarith
-      have h1 := hsmall ((δ / (2 * ‖v‖)) • v) (by simp [hv]) hsv
-      rw [map_smul, smul_eq_mul] at h1
-      rcases mul_eq_zero.mp h1 with h2 | h2
-      · exact absurd h2 hs.ne'
-      · exact h2
-  have hz : (w - w₀ - w.2.2 • ((0, 0, 1) : ℝ × ℝ × ℝ)).2.2 = 0 := by simp [hw₀]
-  have hGw : G w = G.linear (w - w₀) := by
-    have h1 := G.map_vadd w₀ (w - w₀)
-    rw [vadd_eq_add, vadd_eq_add, sub_add_cancel, hG0, add_zero] at h1
-    exact h1
-  have hdec : w - w₀ = (w - w₀ - w.2.2 • ((0, 0, 1) : ℝ × ℝ × ℝ)) +
-      w.2.2 • ((0, 0, 1) : ℝ × ℝ × ℝ) := by abel
-  rw [hGw, hdec, map_add, map_smul, hplane _ hz, zero_add, smul_eq_mul, mul_comm]
+  let φ : ℝ × ℝ × ℝ →L[ℝ] ℝ :=
+    (ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
+  have hφ : ∀ p : ℝ × ℝ × ℝ, φ p = p.2.2 := by
+    intro p
+    rfl
+  have hzero' : ∀ x : ℝ × ℝ × ℝ, ‖x - w₀‖ < δ → φ x = 0 → G x = 0 := by
+    intro x hx hφx
+    refine hzero x ?_ ?_
+    · simpa [mem_ball, dist_eq_norm] using hx
+    · simpa [hφ] using hφx
+  have hmain := DifferentialGeometry.Analysis.AffineMap.eq_mul_of_eq_zero_on_ker_nhds
+    (φ := φ) (v := (0, 0, 1)) (hv := by simp [hφ]) (G := G) (x₀ := w₀)
+    (hx₀ := by simpa [hφ] using hw₀) (δ := δ) hδ hzero' w
+  simpa [hφ] using hmain
 
 theorem neg_add_eq_kink_zero (w₀ w : ℝ × ℝ × ℝ) :
     -w₀ + w = (w.1 + kinkOffset (-w₀.1) 0 w₀.2.2 w.2.2, w.2.1 + kinkOffset (-w₀.2.1) 0 w₀.2.2 w.2.2,

@@ -6,6 +6,7 @@ import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.Tactic.Ext
 import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
+import DifferentialGeometry.Topology.Algebra.Group.Conjugacy
 
 open MeasureTheory DifferentialGeometry.ProjectiveOrthogonalGroup
 
@@ -48,32 +49,13 @@ theorem covolume_ne_zero (Γ : Subgroup (PO n 1))
 theorem inv_mul_mem_centralizer_of_forall_conj_eq {Γ Λ : Subgroup (PO n 1)} (f : Γ ≃* Λ)
     {g₁ g₂ : PO n 1} (h₁ : ∀ γ : Γ, (f γ : PO n 1) = g₁ * γ * g₁⁻¹)
     (h₂ : ∀ γ : Γ, (f γ : PO n 1) = g₂ * γ * g₂⁻¹) :
-    g₂⁻¹ * g₁ ∈ Subgroup.centralizer (SetLike.coe Γ) := by
-  rw [Subgroup.mem_centralizer_iff]
-  intro x hx
-  have h : g₁ * x * g₁⁻¹ = g₂ * x * g₂⁻¹ := by
-    have e₁ := h₁ ⟨x, hx⟩
-    have e₂ := h₂ ⟨x, hx⟩
-    rw [← e₁, ← e₂]
-  calc x * (g₂⁻¹ * g₁) = g₂⁻¹ * (g₂ * x * g₂⁻¹) * g₁ := by group
-    _ = g₂⁻¹ * (g₁ * x * g₁⁻¹) * g₁ := by rw [← h]
-    _ = g₂⁻¹ * g₁ * x := by group
+    g₂⁻¹ * g₁ ∈ Subgroup.centralizer (SetLike.coe Γ) :=
+  DifferentialGeometry.Algebra.Group.inv_mul_mem_centralizer_of_forall_conj_eq f h₁ h₂
 
 theorem eq_map_conj_of_forall_conj_eq {Γ Λ : Subgroup (PO n 1)} (f : Γ ≃* Λ) {g : PO n 1}
     (h : ∀ γ : Γ, (f γ : PO n 1) = g * γ * g⁻¹) :
-    Λ = Subgroup.map (MulAut.conj g).toMonoidHom Γ := by
-  ext x
-  simp only [Subgroup.mem_map, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
-  constructor
-  · intro hx
-    refine ⟨f.symm ⟨x, hx⟩, (f.symm ⟨x, hx⟩).prop, ?_⟩
-    have hx' := h (f.symm ⟨x, hx⟩)
-    rw [MulEquiv.apply_symm_apply] at hx'
-    exact hx'.symm
-  · rintro ⟨y, hy, rfl⟩
-    have hy' := h ⟨y, hy⟩
-    rw [← hy']
-    exact (f ⟨y, hy⟩).prop
+    Λ = Subgroup.map (MulAut.conj g).toMonoidHom Γ :=
+  DifferentialGeometry.Algebra.Group.eq_map_conj_of_forall_conj_eq f h
 
 theorem isDiscrete_map_conj {Γ : Subgroup (PO n 1)} (g : PO n 1)
     (disc : IsDiscrete (SetLike.coe Γ)) :

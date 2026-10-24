@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+import DifferentialGeometry.Analysis.Calculus.CompactSupportExtension
 
 noncomputable section
 
@@ -216,85 +217,17 @@ private lemma image_toE_chart_support_subset_chartTarget
   exact ⟨z, hz_target, hzy⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma smoothChartExt_contDiffAt_of_notMem
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) {y : EuclN}
-    (hy_off : y ∉ (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport
-          (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x)))) :
-    ContDiffAt ℝ ∞ (smoothChartExt (I := I) (M := M) g α v) y := by
-  classical
-  set K : Set EuclN := (toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport
-        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x)))
-    with hK_def
-  have hK_compact : IsCompact K := image_toE_chart_support_isCompact (I := I) (M := M) g α v
-  have hK_closed : IsClosed K := hK_compact.isClosed
-  have hK_compl_open : IsOpen Kᶜ := hK_closed.isOpen_compl
-  have hy_compl : y ∈ Kᶜ := hy_off
-  apply ContDiffAt.congr_of_eventuallyEq (f := fun _ : EuclN => (0 : ℝ)) contDiffAt_const
-  filter_upwards [hK_compl_open.mem_nhds hy_compl] with z hz
-  by_cases hz_target : z ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-      (I := I) (M := M) α
-  · obtain ⟨w, hw_target, hwz⟩ := hz_target
-    have h_eq : (toEuclidean (E := E)).symm z = w := by
-      rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-    have hsmooth_eq := smoothChartExt_apply_of_mem_target
-      (I := I) (M := M) g α v (h_eq ▸ hw_target)
-    by_contra hne
-    apply hne
-    rw [hsmooth_eq]
-    by_contra hne_f
-    apply hz
-    have hne_f' : (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) ((extChartAt I α).symm w) *
-        v.toFun ((extChartAt I α).symm w) ≠ 0 := by
-      intro hzero
-      apply hne_f
-      rw [h_eq]; exact hzero
-    have h_in_tsupp : (extChartAt I α).symm w ∈ tsupport
-        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x) := by
-      apply subset_tsupport
-      exact hne_f'
-    have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-      (extChartAt I α).right_inv hw_target
-    exact ⟨w, ⟨(extChartAt I α).symm w, h_in_tsupp, hext_right⟩, hwz⟩
-  · have h_notMem : (toEuclidean (E := E)).symm z ∉ (extChartAt I α).target := by
-      intro h_in
-      apply hz_target
-      refine ⟨(toEuclidean (E := E)).symm z, h_in, ?_⟩
-      simp
-    exact smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v h_notMem
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothChartExt_contDiff
+private lemma smoothChartExt_support_subset_image
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    ContDiff ℝ ∞ (smoothChartExt (I := I) (M := M) g α v) := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy_target : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-      (I := I) (M := M) α
-  · exact smoothChartExt_contDiffAt_of_mem_target (I := I) (M := M) g α v hy_target
-  · have hy_off : y ∉ (toEuclidean (E := E)) ''
+    Function.support (smoothChartExt (I := I) (M := M) g α v) ⊆
+      (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport
-          (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x))) := fun h_in =>
-      hy_target (image_toE_chart_support_subset_chartTarget (I := I) (M := M) g α v h_in)
-    exact smoothChartExt_contDiffAt_of_notMem (I := I) (M := M) g α v hy_off
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem smoothChartExt_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    HasCompactSupport (smoothChartExt (I := I) (M := M) g α v) := by
-  classical
-  have hK_compact : IsCompact ((toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport
-        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x)))) :=
-    image_toE_chart_support_isCompact (I := I) (M := M) g α v
-  apply HasCompactSupport.of_support_subset_isCompact hK_compact
+          (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x))) := by
   intro y hy_support
   by_contra hyK
   apply hy_support
-  by_cases hy_target : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-      (I := I) (M := M) α
+  by_cases hy_target : y ∈
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
   · obtain ⟨w, hw_target, hwy⟩ := hy_target
     have h_eq : (toEuclidean (E := E)).symm y = w := by
       rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
@@ -305,24 +238,103 @@ theorem smoothChartExt_hasCompactSupport
     rw [hsmooth_eq]
     by_contra hne_f
     apply hyK
-    have hne_f' : (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) ((extChartAt I α).symm w) *
-        v.toFun ((extChartAt I α).symm w) ≠ 0 := by
-      intro hzero
-      apply hne_f
-      rw [h_eq]; exact hzero
     have h_in_tsupp : (extChartAt I α).symm w ∈ tsupport
-        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x) := by
-      apply subset_tsupport
-      exact hne_f'
+        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x) :=
+      subset_tsupport _ (Function.mem_support.mpr (by simpa only [h_eq] using hne_f))
     have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
       (extChartAt I α).right_inv hw_target
     exact ⟨w, ⟨(extChartAt I α).symm w, h_in_tsupp, hext_right⟩, hwy⟩
   · have h_notMem : (toEuclidean (E := E)).symm y ∉ (extChartAt I α).target := by
       intro h_in
       apply hy_target
-      refine ⟨(toEuclidean (E := E)).symm y, h_in, ?_⟩
-      simp
+      exact ⟨(toEuclidean (E := E)).symm y, h_in,
+        (toEuclidean (E := E)).apply_symm_apply y⟩
     exact smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v h_notMem
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma smoothChartExt_tsupport_subset_chartTarget
+    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
+    tsupport (smoothChartExt (I := I) (M := M) g α v) ⊆
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
+  have hK_compact : IsCompact ((toEuclidean (E := E)) ''
+      ((extChartAt I α) '' (tsupport
+        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x)))) :=
+    image_toE_chart_support_isCompact (I := I) (M := M) g α v
+  have hK_subset : (toEuclidean (E := E)) ''
+      ((extChartAt I α) '' (tsupport
+        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x))) ⊆
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
+    image_toE_chart_support_subset_chartTarget (I := I) (M := M) g α v
+  exact (closure_minimal (smoothChartExt_support_subset_image
+    (I := I) (M := M) g α v) hK_compact.isClosed).trans hK_subset
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma smoothChartExt_indicator_eq
+    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
+    Set.indicator (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
+      (I := I) (M := M) α) (smoothChartExt (I := I) (M := M) g α v) =
+      smoothChartExt (I := I) (M := M) g α v := by
+  funext y
+  by_cases hy : y ∈
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  · rw [Set.indicator_of_mem hy]
+  · rw [Set.indicator_of_notMem hy]
+    have h_notMem : (toEuclidean (E := E)).symm y ∉ (extChartAt I α).target := by
+      intro h_in
+      apply hy
+      exact ⟨(toEuclidean (E := E)).symm y, h_in,
+        (toEuclidean (E := E)).apply_symm_apply y⟩
+    exact (smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v h_notMem).symm
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma smoothChartExt_extension
+    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
+    ∃ F : EuclN → ℝ, ContDiff ℝ ∞ F ∧ HasCompactSupport F ∧
+      F = smoothChartExt (I := I) (M := M) g α v := by
+  classical
+  have hU : IsOpen (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
+      (I := I) (M := M) α) :=
+    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hf : ContDiffOn ℝ ∞ (smoothChartExt (I := I) (M := M) g α v)
+      (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
+    rw [hU.contDiffOn_iff]
+    intro y hy
+    exact smoothChartExt_contDiffAt_of_mem_target (I := I) (M := M) g α v hy
+  have hK_compact : IsCompact ((toEuclidean (E := E)) ''
+      ((extChartAt I α) '' (tsupport
+        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x)))) :=
+    image_toE_chart_support_isCompact (I := I) (M := M) g α v
+  have htsuppK : tsupport (smoothChartExt (I := I) (M := M) g α v) ⊆
+      (toEuclidean (E := E)) ''
+        ((extChartAt I α) '' (tsupport
+          (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x))) :=
+    closure_minimal (smoothChartExt_support_subset_image (I := I) (M := M) g α v)
+      hK_compact.isClosed
+  have hsub : tsupport (smoothChartExt (I := I) (M := M) g α v) ⊆
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
+    smoothChartExt_tsupport_subset_chartTarget (I := I) (M := M) g α v
+  have hc : IsCompact (tsupport (smoothChartExt (I := I) (M := M) g α v)) :=
+    hK_compact.of_isClosed_subset (isClosed_tsupport _) htsuppK
+  obtain ⟨F, hF_contDiff, hF_cs, _hF_apply, hF_eq⟩ :=
+    DifferentialGeometry.Analysis.exists_contDiff_hasCompactSupport_extension hU hf hsub hc
+  exact ⟨F, hF_contDiff, hF_cs,
+    hF_eq.trans (smoothChartExt_indicator_eq (I := I) (M := M) g α v)⟩
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem smoothChartExt_contDiff
+    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
+    ContDiff ℝ ∞ (smoothChartExt (I := I) (M := M) g α v) := by
+  obtain ⟨F, hF_contDiff, _hF_cs, hF_eq⟩ :=
+    smoothChartExt_extension (I := I) (M := M) g α v
+  rwa [← hF_eq]
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem smoothChartExt_hasCompactSupport
+    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
+    HasCompactSupport (smoothChartExt (I := I) (M := M) g α v) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (image_toE_chart_support_isCompact (I := I) (M := M) g α v)
+    (smoothChartExt_support_subset_image (I := I) (M := M) g α v)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma smoothChartExt_zero_apply
@@ -576,58 +588,8 @@ theorem smoothChartExtPartial_memLp_chartWeighted_restrict
     have h_fderiv_support : tsupport (smoothChartExtPartial (I := I) (M := M) g α j v) ⊆
         tsupport (smoothChartExt (I := I) (M := M) g α v) :=
       tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single j 1)
-    set K_image : Set EuclN := (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport
-          (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x)))
-      with hK_image_def
-    have hK_image_compact : IsCompact K_image :=
-      image_toE_chart_support_isCompact (I := I) (M := M) g α v
-    have hK_image_in : K_image ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α :=
-      image_toE_chart_support_subset_chartTarget (I := I) (M := M) g α v
-    have h_support_in_K_image : Function.support (smoothChartExt (I := I) (M := M) g α v) ⊆
-        K_image := by
-      intro y hy_support
-      by_contra hyK
-      apply hy_support
-      by_cases hy_target : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α
-      · obtain ⟨w, hw_target, hwy⟩ := hy_target
-        have h_eq : (toEuclidean (E := E)).symm y = w := by
-          rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
-        have hsmooth_eq := smoothChartExt_apply_of_mem_target
-          (I := I) (M := M) g α v (h_eq ▸ hw_target)
-        by_contra hne
-        apply hne
-        rw [hsmooth_eq]
-        by_contra hne_f
-        apply hyK
-        have hne_f' : (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) ((extChartAt I α).symm w) *
-            v.toFun ((extChartAt I α).symm w) ≠ 0 := by
-          intro hzero
-          apply hne_f
-          rw [h_eq]
-          exact hzero
-        have h_in_tsupp : (extChartAt I α).symm w ∈ tsupport
-            (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v.toFun x) := by
-          apply subset_tsupport
-          exact hne_f'
-        have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-          (extChartAt I α).right_inv hw_target
-        exact ⟨w, ⟨(extChartAt I α).symm w, h_in_tsupp, hext_right⟩, hwy⟩
-      · have h_notMem : (toEuclidean (E := E)).symm y ∉ (extChartAt I α).target := by
-          intro h_in
-          apply hy_target
-          refine ⟨(toEuclidean (E := E)).symm y, h_in, ?_⟩
-          simp
-        exact smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v h_notMem
-    have h_smoothExt_support_in_chartTarget :
-        tsupport (smoothChartExt (I := I) (M := M) g α v) ⊆
-          DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
-      have h_tsupp_in_K : tsupport (smoothChartExt (I := I) (M := M) g α v) ⊆ K_image :=
-        closure_minimal h_support_in_K_image hK_image_compact.isClosed
-      exact h_tsupp_in_K.trans hK_image_in
-    exact h_fderiv_support.trans h_smoothExt_support_in_chartTarget
+    exact h_fderiv_support.trans
+      (smoothChartExt_tsupport_subset_chartTarget (I := I) (M := M) g α v)
   have h_dens_contOn :
       ContinuousOn (densityOnEuclid (I := I) g α) K_partial :=
     (densityOnEuclid_continuousOn (I := I) g α).mono hK_partial_in_chartTarget

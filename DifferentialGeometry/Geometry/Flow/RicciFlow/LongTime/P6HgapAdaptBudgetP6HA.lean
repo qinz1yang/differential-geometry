@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CapBirthSupplyP6JS
+import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 
 set_option autoImplicit false
 
@@ -22,29 +23,15 @@ theorem qsLoc_eq {c R ρT : ℝ} {n : ℕ} (hc : 0 < c) (hρ : 0 < ρT)
 theorem window_quarter {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c * Tn)
     (h2c : 2 * c < Tno) (hroom : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R) (hR1 : 1 ≤ R)
     (hτ : c * (σ - L / R) ≤ τ) : Tno ≤ 4 * τ := by
-  have hR0 : 0 < R := by linarith
-  have hL : L / R ≤ L ^ 2 / R + 1 := by
-    have h1 : L ≤ L ^ 2 + 1 := by nlinarith [sq_nonneg (L - 1 / 2)]
-    have h2 : L / R ≤ (L ^ 2 + 1) / R := div_le_div_of_nonneg_right h1 hR0.le
-    have h3 : 1 / R ≤ 1 := by rw [div_le_one hR0]; exact hR1
-    rw [add_div] at h2
-    linarith
-  have hσ : Tn - 3 / 2 ≤ σ - L / R := by nlinarith
-  have hcσ : c * (Tn - 3 / 2) ≤ c * (σ - L / R) := mul_le_mul_of_nonneg_left hσ hc.le
+  have h2 := DifferentialGeometry.Analysis.mul_le_two_mul_of_parabolic_window hc hTn h2c
+    (by simpa only [one_pow] using hroom) hR1 hτ
   nlinarith
 
 theorem deltaRho_le_window {p : CutoffParameters} (hpc : SurgeryParamCompat p 4)
     {τ T : ℝ} (hτ0 : 0 ≤ τ) (hT0 : 0 ≤ T) (hw : T ≤ 4 * τ) :
     p.delta τ * p.neckRadius τ ≤ p.neckRadius T := by
-  rcases le_or_gt τ T with h | h
-  · exact hpc.2 τ T hτ0 h hw
-  · have hδ1 := p.delta_lt_one τ hτ0
-    have hρ0 := p.neckRadius_pos τ hτ0
-    have hanti := hpc.1 (show T ∈ Ici (0 : ℝ) from hT0) (show τ ∈ Ici (0 : ℝ) from hτ0) h.le
-    have : p.delta τ * p.neckRadius τ ≤ p.neckRadius τ := by
-      have := mul_le_mul_of_nonneg_right hδ1.le hρ0.le
-      linarith
-    exact this.trans hanti
+  exact DifferentialGeometry.Analysis.delta_mul_le_of_antitone_of_window
+    hpc.1 p.neckRadius_pos p.delta_lt_one hpc.2 hτ0 hT0 hw
 
 theorem capBirthBudget_loc_of_paramCompat {Ho : ℕ → RetainedCoreHistory.{u}}
     {thr : ℕ → ℝ} {p : ℕ → CutoffParameters}

@@ -7,6 +7,9 @@ import DifferentialGeometry.Analysis.ODE.Uniqueness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ForcingFamilies
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.HigherForcingFamilies
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Reconstruction
+import DifferentialGeometry.Analysis.ODE.Continuation
+import DifferentialGeometry.Analysis.ODE.UniformTime
+import DifferentialGeometry.Topology.UniformSpace.CompactConvergence
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -277,43 +280,67 @@ theorem isOpen_setOf_exists_continuous_solution_family
           (∀ p, (solutions p).IsSolutionOn (I := I) B.family.metric (Icc a T)) ∧
           ∀ p z, solutions p z a = p.1.map z} := by
   let : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
-  rw [isOpen_iff_mem_nhds]
-  rintro T ⟨haT, hTb, U, hU, hc₀, f, hf, hsol, hinit⟩
-  obtain ⟨u, hTu, hub, V, hV, hpV, solutions, hcont, hsolutions, hagree, htrace⟩ :=
-    exists_continuous_solution_family_extension B hlocal huniq e haT hTb f hf hsol ⟨c₀, hc₀⟩
-  obtain ⟨W, hW, hWV⟩ := isOpen_induced_iff.mp hV
-  let Z := U ∩ W
-  have hZ : IsOpen Z := hU.inter hW
-  have hcZ : c₀ ∈ Z := by
-    refine ⟨hc₀, ?_⟩
-    have hcW : (⟨c₀, hc₀⟩ : U) ∈ Subtype.val ⁻¹' W := by
-      rw [hWV]
-      exact hpV
-    exact hcW
-  let inclusion : Z → U := fun p => ⟨p.1, p.2.1⟩
-  have hinclusion : Continuous inclusion := continuous_subtype_val.subtype_mk _
-  have hmem (p : Z) : inclusion p ∈ V := by
-    rw [← hWV]
-    exact p.2.2
-  let lift : Z → V := fun p => ⟨inclusion p, hmem p⟩
-  have hlift : Continuous lift := hinclusion.subtype_mk _
-  let extended : Z → CurveMap M := solutions ∘ lift
-  have hextended : @Continuous Z (CurveMap M) inferInstance
-      (smoothCylinderTopology e (Icc a u)) extended := by
-    let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a u)
-    exact hcont.comp hlift
-  have hextsol (p : Z) : (extended p).IsSolutionOn (I := I) B.family.metric (Icc a u) :=
-    hsolutions (lift p)
-  have hextinit (p : Z) (z : AddCircle (1 : ℝ)) : extended p z a = p.1.map z :=
-    (htrace (lift p) z).trans (hinit (inclusion p) z)
-  apply mem_of_superset (Ioo_mem_nhds haT hTu)
-  intro S hS
-  refine ⟨hS.1, hS.2.trans_le hub, Z, hZ, hcZ, extended, ?_, ?_, hextinit⟩
-  · exact smoothCylinderTopology_continuous_mono e (Icc_subset_Icc le_rfl hS.2.le)
-      (uniqueDiffOn_Icc hS.1) (uniqueDiffOn_Icc (haT.trans hTu)) hextended
-      (fun p => (hextsol p).smooth)
-  · intro p
-    exact (hextsol p).mono_Icc le_rfl hS.2.le hS.1
+  let Sol : (W : Set (SmoothImmersion (I := I) (M := M))) → (W → CurveMap M) →
+      Set ℝ → Prop := fun W g J =>
+    (@Continuous W (CurveMap M) inferInstance (smoothCylinderTopology e J) g) ∧
+      (∀ p : W, (g p).IsSolutionOn (I := I) B.family.metric J) ∧
+      ∀ p : W, ∀ z, g p z a = p.1.map z
+  let eval : CurveMap M → ℝ → AddCircle (1 : ℝ) → M := fun c t z => c z t
+  have hmono : ∀ {V : Set (SmoothImmersion (I := I) (M := M))} {f : V → CurveMap M}
+      {t u : ℝ}, a < t → t ≤ u → Sol V f (Icc a u) → Sol V f (Icc a t) := by
+    intro V f t u hat htu hsu
+    obtain ⟨hcont, hsol, hinit⟩ := hsu
+    refine ⟨?_, ?_, hinit⟩
+    · exact smoothCylinderTopology_continuous_mono e (Icc_subset_Icc le_rfl htu)
+        (uniqueDiffOn_Icc hat) (uniqueDiffOn_Icc (hat.trans_le htu)) hcont
+        (fun p => (hsol p).smooth)
+    · intro p
+      exact (hsol p).mono_Icc le_rfl htu hat
+  have hlocalGen : ∀ (V : Set (SmoothImmersion (I := I) (M := M))), IsOpen V →
+      ∀ (f : V → CurveMap M) (t : ℝ), a < t → t < b →
+      Sol V f (Icc a t) → ∀ p₀ : V,
+        ∃ u, t < u ∧ u ≤ b ∧ ∃ W : Set (SmoothImmersion (I := I) (M := M)),
+          IsOpen W ∧ p₀.1 ∈ W ∧ ∃ hWV : W ⊆ V, ∃ g : W → CurveMap M,
+            Sol W g (Icc a u) ∧
+              ∀ (p : SmoothImmersion (I := I) (M := M)) (hp : p ∈ W) (τ : ℝ),
+                τ ∈ Icc a t → eval (g ⟨p, hp⟩) τ = eval (f ⟨p, hWV hp⟩) τ := by
+    intro V hV f t hat htb hSol p₀
+    obtain ⟨hfcont, hfsol, hfinit⟩ := hSol
+    obtain ⟨u, htu, hub, Vset, hVset, hpVset, sols, hcont, hsol, hagree, hinit⟩ :=
+      exists_continuous_solution_family_extension B hlocal huniq e hat htb f hfcont hfsol p₀
+    obtain ⟨U, hU, hUV⟩ := isOpen_induced_iff.mp hVset
+    let W : Set (SmoothImmersion (I := I) (M := M)) := U ∩ V
+    have hW : IsOpen W := hU.inter hV
+    have hpW : p₀.1 ∈ W := by
+      have hp : p₀ ∈ Vset := hpVset
+      rw [← hUV] at hp
+      exact ⟨hp, p₀.2⟩
+    have hWV : W ⊆ V := inter_subset_right
+    let φ : W → Vset := fun p =>
+      ⟨⟨p.1, hWV p.2⟩, by rw [← hUV]; exact p.2.1⟩
+    have hφ : Continuous φ := by
+      apply Continuous.subtype_mk
+      apply Continuous.subtype_mk
+      exact continuous_subtype_val
+    let g : W → CurveMap M := fun p => sols (φ p)
+    have hgcont : @Continuous W (CurveMap M) inferInstance
+        (smoothCylinderTopology e (Icc a u)) g := by
+      let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a u)
+      exact hcont.comp hφ
+    refine ⟨u, htu, hub, W, hW, hpW, hWV, g, ⟨hgcont, ?_, ?_⟩, ?_⟩
+    · intro p
+      exact hsol (φ p)
+    · intro p z
+      exact (hinit (φ p) z).trans (hfinit ⟨p.1, hWV p.2⟩ z)
+    · intro p hp τ hτ
+      funext z
+      exact hagree (φ ⟨p, hp⟩) z τ hτ
+  have hgen := DifferentialGeometry.Analysis.ODE.exists_continuous_solution_family_extension
+    (P := SmoothImmersion (I := I) (M := M)) (X := CurveMap M)
+    (Y := AddCircle (1 : ℝ) → M) (V := Set.univ)
+    (p₀ := ⟨c₀, mem_univ c₀⟩) (Sol := Sol)
+    isOpen_univ eval hmono hlocalGen
+  simpa [Sol, eval] using hgen.1
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -623,46 +650,7 @@ private theorem exists_uniform_initial_time_neighborhood
           (∀ p : U, (pull p).1.val = p.val.1.val - t₀.val) ∧
           (∀ p : U, (pull p).2.val = p.val.2) ∧
           (∀ p : U, p.val.1.val + T ≤ b) ∧
-          ∀ p : U, -ρ ≤ (pull p).1.val ∧ (pull p).1.val + T ≤ ρ := by
-  let θ := min (ρ / 4) ((b - t₀.val) / 2)
-  have hθ : 0 < θ := lt_min (by linarith) (by linarith [t₀.property.2])
-  have hθρ : θ ≤ ρ / 4 := min_le_left _ _
-  have hθb : θ ≤ (b - t₀.val) / 2 := min_le_right _ _
-  let T := min T₀ θ
-  have hT : 0 < T := lt_min hT₀ hθ
-  have hTT₀ : T ≤ T₀ := min_le_left _ _
-  have hTθ : T ≤ θ := min_le_right _ _
-  let shift : ({t : ℝ // t ∈ Ico a b} × C) → ℝ := fun p => p.1.val - t₀.val
-  have hshift : Continuous shift := by fun_prop
-  let U : Set ({t : ℝ // t ∈ Ico a b} × C) :=
-    shift ⁻¹' Ioo (-θ) θ ∩ Prod.snd ⁻¹' V
-  have hU : IsOpen U :=
-    (isOpen_Ioo.preimage hshift).inter (hV.preimage continuous_snd)
-  have hmem : (t₀, c₀) ∈ U := by
-    refine ⟨?_, hc₀⟩
-    change -θ < t₀.val - t₀.val ∧ t₀.val - t₀.val < θ
-    constructor <;> linarith
-  let pull : U → Ioo (-ρ / 4) (ρ / 4) × V := fun p =>
-    (⟨shift p.val, by
-      have hp := p.property.1
-      change -θ < shift p.val ∧ shift p.val < θ at hp
-      constructor <;> linarith⟩,
-      ⟨p.val.2, p.property.2⟩)
-  have hpull : Continuous pull := by
-    apply Continuous.prodMk
-    · exact (hshift.comp continuous_subtype_val).subtype_mk _
-    · exact (continuous_snd.comp continuous_subtype_val).subtype_mk _
-  refine ⟨T, hT, hTT₀, hTθ.trans hθρ, U, hU, hmem, pull, hpull,
-    fun _ => rfl, fun _ => rfl, ?_, ?_⟩
-  · intro p
-    have hp := p.property.1.2
-    change p.val.1.val - t₀.val < θ at hp
-    linarith
-  · intro p
-    have hp := p.property.1
-    change -θ < p.val.1.val - t₀.val ∧ p.val.1.val - t₀.val < θ at hp
-    change -ρ ≤ p.val.1.val - t₀.val ∧ p.val.1.val - t₀.val + T ≤ ρ
-    constructor <;> linarith
+          ∀ p : U, -ρ ≤ (pull p).1.val ∧ (pull p).1.val + T ≤ ρ := DifferentialGeometry.Analysis.ODE.exists_uniform_time_neighborhood t₀ c₀ hρ hT₀ hV hc₀
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -1417,23 +1405,7 @@ private theorem continuousOn_of_tendstoUniformlyOn_compact_fst
     (hcont : ∀ p ∈ S, ContinuousOn (f p) (univ ×ˢ J))
     (hlim : ∀ p ∈ S, ∀ K : Set X, IsCompact K →
       TendstoUniformlyOn f (f p) (𝓝[S] p) (K ×ˢ J)) :
-    ContinuousOn (fun q : P × X × Y => f q.1 q.2) (S ×ˢ univ ×ˢ J) := by
-  rintro ⟨p, x, t⟩ ⟨hp, _, ht⟩
-  obtain ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
-  have hsame : 𝓝[K ×ˢ J] (x, t) = 𝓝[univ ×ˢ J] (x, t) := by
-    rw [nhdsWithin_prod_eq, nhdsWithin_prod_eq, nhdsWithin_univ,
-      nhdsWithin_eq_nhds.mpr hxK]
-  change Tendsto _ (𝓝[S ×ˢ univ ×ˢ J] (p, x, t)) _
-  rw [nhdsWithin_prod_eq]
-  have hunif : TendstoUniformlyOn (fun q : P × X × Y => f q.1) (f p)
-      (𝓝[S] p ×ˢ 𝓝[univ ×ˢ J] (x, t)) (K ×ˢ J) := by
-    intro u hu
-    exact tendsto_fst.eventually (hlim p hp K hK u hu)
-  apply hunif.tendsto_comp
-    ((hcont p hp).mono (prod_mono (subset_univ _) Subset.rfl) (x, t)
-      ⟨mem_of_mem_nhds hxK, ht⟩)
-  rw [hsame]
-  exact tendsto_snd
+    ContinuousOn (fun q : P × X × Y => f q.1 q.2) (S ×ˢ univ ×ˢ J) := DifferentialGeometry.Topology.continuousOn_of_tendstoUniformlyOn_compact hcont hlim
 
 private theorem continuousOn_iteratedDeriv_fst_of_tendstoUniformlyOn
     {P F : Type*} [TopologicalSpace P] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -1569,17 +1541,7 @@ private theorem tendstoUniformlyOn_of_continuousOn_prod
     {P X Y : Type*} [TopologicalSpace P] [TopologicalSpace X] [UniformSpace Y]
     {K : Set X} (hK : IsCompact K) {f : P → X → Y}
     (hf : ContinuousOn (Function.uncurry f) (univ ×ˢ K)) (p : P) :
-    TendstoUniformlyOn f (f p) (𝓝 p) K := by
-  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  let F : P → C(K, Y) := fun q =>
-    ⟨fun x => f q x, hf.comp_continuous
-      (continuous_const.prodMk continuous_subtype_val) (fun x => ⟨mem_univ q, x.2⟩)⟩
-  have hF : Continuous F := by
-    apply ContinuousMap.continuous_of_continuous_uncurry
-    exact hf.comp_continuous (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
-      (fun q => ⟨mem_univ q.1, q.2.2⟩)
-  exact tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.mpr
-    (ContinuousMap.tendsto_iff_tendstoUniformly.mp (hF.tendsto p))
+    TendstoUniformlyOn f (f p) (𝓝 p) K := DifferentialGeometry.Topology.tendstoUniformlyOn_of_continuousOn_prod hK hf p
 
 end DifferentialGeometry.Analysis
 

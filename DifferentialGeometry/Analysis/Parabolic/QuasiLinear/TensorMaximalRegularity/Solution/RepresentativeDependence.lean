@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
+import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousRepresentative
 
 noncomputable section
 
@@ -51,24 +52,12 @@ theorem norm_sub_le_of_continuousOn_duhamel_representatives
     (maximalRegularityDuhamelVectorField hT 0 G)
   rw [hsub] at hsubae
   have hbound := maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le hT (F - G)
-  have hae : ∀ᵐ t ∂timeMeasure T,
-      ‖W t - V t‖ ≤ Real.sqrt (1 + T) * ‖F - G‖ := by
-    filter_upwards [hWF, hVG, hsubae, hbound] with t hwt hvt hst ht
-    change ‖J (maximalRegularityDuhamelVectorField hT 0 (F - G) t)‖ ≤ _ at ht
-    change W t = J (maximalRegularityDuhamelVectorField hT 0 F t) at hwt
-    change V t = J (maximalRegularityDuhamelVectorField hT 0 G t) at hvt
-    simp only [Pi.sub_apply] at hst
-    rw [hwt, hvt, ← map_sub, ← hst]
-    exact ht
-  have hnorm : ContinuousOn (fun t => ‖W t - V t‖) (Icc (0 : ℝ) T) :=
-    (hW.sub hV).norm
-  have hmin : (fun t => min ‖W t - V t‖ (Real.sqrt (1 + T) * ‖F - G‖))
-      =ᵐ[timeMeasure T] fun t => ‖W t - V t‖ :=
-    hae.mono fun t ht => min_eq_left ht
-  intro t ht
-  exact min_eq_left_iff.mp
-    (Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) hT.ne hmin
-      (hnorm.inf continuousOn_const) hnorm ht)
+  refine DifferentialGeometry.Analysis.FunctionalAnalysis.norm_sub_le_of_continuousOn_of_ae_eq
+    hT hW hV hWF hVG ?_
+  filter_upwards [hsubae, hbound] with t hst ht
+  simp only [Pi.sub_apply] at hst
+  rw [← map_sub, ← hst]
+  exact ht
 
 theorem tendstoUniformlyOn_continuousOn_duhamel_representatives
     {P : Type*} {l : Filter P} (hT : 0 < T)

@@ -24,12 +24,12 @@ theorem exists_holder_bound_of_local_weak_energy_power_bound
       (∑ i, ∫ x in ball c s, ‖(hz i).weakGrad x‖ ^ 2) ≤ K * s ^ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ ball (0 : V) (R / 2), ∀ y ∈ ball (0 : V) (R / 2),
       ‖z x - z y‖ ≤ C * ‖x - y‖ ^ (q / 2) := by
-  apply exists_holder_bound_of_continuous_weak_gradient_power_bound hR
+  apply exists_holder_bound_of_continuous_weak_gradient_scaled_power_bound (d := 2) hR
     (by linarith : 0 < q / 2) (by linarith : q / 2 ≤ 1) hz hzc hK
   intro b
   have hb := hpower b.center (b.subset_ball (mem_ball_self b.radius_pos))
     b.radius b.radius_pos b.radius_le
-  have heq : 2 * (q / 2) = q := by ring
+  have heq : ((2 : ℕ) : ℝ) - 2 + 2 * (q / 2) = q := by ring
   simpa only [heq] using hb
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

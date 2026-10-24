@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.PartialForcing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.EigenProjectionDuhamel
+import DifferentialGeometry.Analysis.FunctionalAnalysis.FixedPoint.ProjectionStability
 
 noncomputable section
 
@@ -357,25 +358,15 @@ theorem projFix_dist_le
     (projN_single (I := I) (M := M) g₀ a N hsingle) hT hT1 fN fstar hSN hSs
   rw [hNfix, hbridge] at hcontr
   have hΛ := lamHalf (C₁ := C₁) (C₂ := C₂) (R := R) (T := T) hR.le hsmall hT1 hTlo
-  have hΛ0 : (0 : ℝ) ≤ (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T) := by
-    have := Real.sqrt_nonneg T
-    have h1 : (0 : ℝ) ≤ (C₁ : ℝ) * R * (1 + T) := by
-      have : (0 : ℝ) ≤ (C₁ : ℝ) * R := mul_nonneg C₁.coe_nonneg hR.le
-      exact mul_nonneg this (add_nonneg zero_le_one hT.le)
-    have h2 : (0 : ℝ) ≤ (C₂ : ℝ) * (2 * Real.sqrt T) := by positivity
+  have hL1 : (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T) < 1 := by
     linarith
-  have htri : ‖fN - fstar‖ ≤
-      ‖fN - timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar‖ +
-        ‖timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar - fstar‖ := by
-    calc ‖fN - fstar‖
-        = ‖(fN - timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar) +
-            (timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar - fstar)‖ := by
-          rw [sub_add_sub_cancel]
-      _ ≤ _ := norm_add_le _ _
-  have hpos : (0 : ℝ) <
-      1 - ((C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)) := by linarith
-  rw [inv_mul_eq_div, le_div_iff₀ hpos]
-  nlinarith only [htri, hcontr, norm_nonneg (fN - fstar)]
+  have hdist : dist fN (timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar) ≤
+      ((C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)) * dist fN fstar := by
+    rw [dist_eq_norm, dist_eq_norm]
+    exact hcontr
+  have hbound := DifferentialGeometry.Analysis.dist_projectedFixedPoint_le
+    (L := (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)) hL1 hdist
+  simpa [dist_eq_norm] using hbound
 
 omit [BoundarylessManifold I M] in
 theorem projFix_le_two

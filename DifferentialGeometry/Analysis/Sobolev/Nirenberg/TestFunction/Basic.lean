@@ -68,46 +68,6 @@ theorem nirenbergTestFunction_support_subset
       exact subset_tsupport η hηx
 
 omit [NeZero d] in
-theorem nirenbergTestFunction_tsupport_subset
-    (k : Fin d) (h : ℝ) {η : E → ℝ}
-    (u : E → ℝ) :
-    tsupport (nirenbergTestFunction k h η u) ⊆
-      tsupport η ∪
-        {x | x + (-h) • EuclideanSpace.single k 1 ∈ tsupport η} := by
-  have htrans_cont : Continuous
-      (fun x : E => x + (-h) • EuclideanSpace.single k 1) :=
-    continuous_id.add continuous_const
-  have h_pre_closed : IsClosed
-      {x : E | x + (-h) • EuclideanSpace.single k 1 ∈ tsupport η} :=
-    (isClosed_tsupport η).preimage htrans_cont
-  have h_rhs_closed : IsClosed
-      (tsupport η ∪
-        {x : E | x + (-h) • EuclideanSpace.single k 1 ∈ tsupport η}) :=
-    (isClosed_tsupport η).union h_pre_closed
-  refine closure_minimal ?_ h_rhs_closed
-  exact nirenbergTestFunction_support_subset (d := d) k h u
-
-omit [NeZero d] in
-theorem hasCompactSupport_nirenbergTestFunction
-    {η u : E → ℝ} (hη_support : HasCompactSupport η)
-    (k : Fin d) (h : ℝ) :
-    HasCompactSupport (nirenbergTestFunction k h η u) := by
-  unfold nirenbergTestFunction
-  have h_eta_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
-    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
-      funext y
-      ring
-    rw [heq]
-    exact hη_support.mul_right
-  have h_prod_support :
-      HasCompactSupport
-        (fun y : E => η y ^ 2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y) :=
-    h_eta_sq_support.mul_right
-  exact hasCompactSupport_diffQuot_of_hasCompactSupport
-    (d := d) h_prod_support k (-h)
-
-omit [NeZero d] in
 private lemma support_eta_sq_subset
     (η : E → ℝ) :
     Function.support (fun y : E => η y ^ 2) ⊆ Function.support η := by
@@ -148,93 +108,91 @@ private lemma tsupport_eta_sq_diffQuot_subset
   exact closure_mono (support_eta_sq_diffQuot_subset (d := d) η u k h)
 
 omit [NeZero d] in
+private theorem tsupport_nirenbergTestFunction_eq_diff
+    (η u : E → ℝ) (k : Fin d) {h : ℝ} (hh : h ≠ 0) :
+    tsupport (nirenbergTestFunction k h η u) =
+      tsupport (fun x : E =>
+        (fun y : E => η y ^ 2 *
+          DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y)
+          (x + (-h) • EuclideanSpace.single k 1) -
+        (fun y : E => η y ^ 2 *
+          DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y) x) := by
+  let F : E → ℝ := fun y => η y ^ 2 *
+    DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y
+  have hpoint : nirenbergTestFunction k h η u =
+      fun x : E => (-h)⁻¹ * (F (x + (-h) • EuclideanSpace.single k 1) - F x) := by
+    funext x
+    rw [nirenbergTestFunction_apply (d := d) k h η u x hh, div_eq_inv_mul, mul_comm]
+  have hsupp : Function.support
+        (fun x : E => (-h)⁻¹ * (F (x + (-h) • EuclideanSpace.single k 1) - F x)) =
+      Function.support
+        (fun x : E => F (x + (-h) • EuclideanSpace.single k 1) - F x) := by
+    ext x
+    simp only [Function.mem_support]
+    exact mul_ne_zero_iff_left (inv_ne_zero (neg_ne_zero.mpr hh))
+  rw [hpoint]
+  unfold tsupport
+  rw [hsupp]
+
+omit [NeZero d] in
+theorem nirenbergTestFunction_tsupport_subset
+    (k : Fin d) (h : ℝ) {η : E → ℝ}
+    (u : E → ℝ) :
+    tsupport (nirenbergTestFunction k h η u) ⊆
+      tsupport η ∪
+        {x | x + (-h) • EuclideanSpace.single k 1 ∈ tsupport η} := by
+  by_cases hh : h = 0
+  · subst hh
+    simp [nirenbergTestFunction_zero_h]
+  · let v : E := (-h) • EuclideanSpace.single k 1
+    let F : E → ℝ := fun y => η y ^ 2 *
+      DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y
+    rw [tsupport_nirenbergTestFunction_eq_diff η u k hh]
+    refine (tsupport_sub_shift_subset_union v F).trans ?_
+    intro x hx
+    rcases hx with hx | hx
+    · exact Or.inl (tsupport_eta_sq_diffQuot_subset η u k h hx)
+    · exact Or.inr (tsupport_eta_sq_diffQuot_subset η u k h hx)
+
+omit [NeZero d] in
+theorem hasCompactSupport_nirenbergTestFunction
+    {η u : E → ℝ} (hη_support : HasCompactSupport η)
+    (k : Fin d) (h : ℝ) :
+    HasCompactSupport (nirenbergTestFunction k h η u) := by
+  unfold nirenbergTestFunction
+  have h_eta_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
+    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
+      funext y
+      ring
+    rw [heq]
+    exact hη_support.mul_right
+  have h_prod_support :
+      HasCompactSupport
+        (fun y : E => η y ^ 2 *
+          DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y) :=
+    h_eta_sq_support.mul_right
+  exact hasCompactSupport_diffQuot_of_hasCompactSupport
+    (d := d) h_prod_support k (-h)
+
+omit [NeZero d] in
 theorem tsupport_nirenbergTestFunction_subset
     (η u : E → ℝ) (k : Fin d) (h : ℝ) :
     tsupport (nirenbergTestFunction k h η u) ⊆
       Metric.cthickening |h| (tsupport η) := by
-  unfold nirenbergTestFunction
-  set g : E → ℝ := fun y : E => η y ^ 2 *
-    DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y with hg_def
-  have h_thick_closed : IsClosed (Metric.cthickening |h| (tsupport η)) :=
-    isClosed_cthickening
-  have h_self_subset_thick : tsupport η ⊆ Metric.cthickening |h| (tsupport η) :=
-    self_subset_cthickening _
-  have h_shift_in_thick :
-      ∀ y₀ ∈ tsupport η,
-        y₀ - (-h) • EuclideanSpace.single k 1 ∈
-          Metric.cthickening |h| (tsupport η) := by
-    intro y₀ hy₀
-    refine Metric.mem_cthickening_of_dist_le _ y₀ |h| (tsupport η) hy₀ ?_
-    have hsing_norm :
-        ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 := by simp
-    have hdist_eq :
-        dist (y₀ - (-h) • EuclideanSpace.single k 1) y₀ =
-          ‖(-h) • EuclideanSpace.single k (1 : ℝ)‖ := by
-      rw [dist_eq_norm]
-      have :
-          (y₀ - (-h) • EuclideanSpace.single k 1) - y₀ =
-            -((-h) • EuclideanSpace.single k 1) := by
-        rw [sub_right_comm, sub_self, zero_sub]
-      rw [this, norm_neg]
-    rw [hdist_eq]
-    rw [norm_smul, hsing_norm, mul_one, Real.norm_eq_abs, abs_neg]
-  have h_support_subset :
-      Function.support
-          (DifferentialGeometry.Analysis.Sobolev.diffQuot k (-h) g) ⊆
-        Metric.cthickening |h| (tsupport η) := by
-    intro x hx
-    have hx_ne : DifferentialGeometry.Analysis.Sobolev.diffQuot k (-h) g x ≠ 0 :=
-      hx
-    by_cases hh : h = 0
-    · subst hh
-      exfalso
-      apply hx_ne
-      have hzeroNeg : (-(0 : ℝ)) = 0 := neg_zero
-      rw [hzeroNeg]
-      change DifferentialGeometry.Analysis.Sobolev.diffQuot k 0 g x = 0
-      rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_zero_h]
-      rfl
-    · have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
-      rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-        (d := d) k hnh g x] at hx_ne
-      have hnum_ne : g (x + (-h) • EuclideanSpace.single k 1) - g x ≠ 0 := by
-        intro hnum
-        apply hx_ne
-        rw [hnum, zero_div]
-      have h_or :
-          g (x + (-h) • EuclideanSpace.single k 1) ≠ 0 ∨ g x ≠ 0 := by
-        by_contra hboth
-        rw [not_or] at hboth
-        obtain ⟨hb1, hb2⟩ := hboth
-        have hb1' : g (x + (-h) • EuclideanSpace.single k 1) = 0 :=
-          not_not.mp hb1
-        have hb2' : g x = 0 := not_not.mp hb2
-        apply hnum_ne
-        rw [hb1', hb2', sub_zero]
-      cases h_or with
-      | inl h1 =>
-        have h_in_support_g :
-            x + (-h) • EuclideanSpace.single k 1 ∈ Function.support g :=
-          h1
-        have h_in_support_η :
-            x + (-h) • EuclideanSpace.single k 1 ∈ Function.support η :=
-          support_eta_sq_diffQuot_subset (d := d) η u k h h_in_support_g
-        have h_in_tsupp_η :
-            x + (-h) • EuclideanSpace.single k 1 ∈ tsupport η :=
-          subset_closure h_in_support_η
-        have h_x_eq :
-            x =
-              (x + (-h) • EuclideanSpace.single k 1) -
-                (-h) • EuclideanSpace.single k 1 := by
-          rw [add_sub_cancel_right]
-        rw [h_x_eq]
-        exact h_shift_in_thick _ h_in_tsupp_η
-      | inr h2 =>
-        have h_in_support_g : x ∈ Function.support g := h2
-        have h_in_support_η : x ∈ Function.support η :=
-          support_eta_sq_diffQuot_subset (d := d) η u k h h_in_support_g
-        have h_in_tsupp_η : x ∈ tsupport η := subset_closure h_in_support_η
-        exact h_self_subset_thick h_in_tsupp_η
-  exact (closure_minimal h_support_subset h_thick_closed)
+  by_cases hh : h = 0
+  · subst hh
+    simp [nirenbergTestFunction_zero_h]
+  · let v : E := (-h) • EuclideanSpace.single k 1
+    let F : E → ℝ := fun y => η y ^ 2 *
+      DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y
+    rw [tsupport_nirenbergTestFunction_eq_diff η u k hh]
+    have hnorm : ‖v‖ = |h| := by
+      rw [show v = (-h) • EuclideanSpace.single k 1 from rfl, norm_smul]
+      rw [show ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 from by simp, mul_one,
+        Real.norm_eq_abs, abs_neg]
+    refine (tsupport_sub_shift_subset_cthickening v F).trans ?_
+    rw [hnorm]
+    exact Metric.cthickening_subset_of_subset |h|
+      (tsupport_eta_sq_diffQuot_subset η u k h)
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

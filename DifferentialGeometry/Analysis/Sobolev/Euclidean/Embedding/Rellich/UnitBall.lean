@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
 import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
+import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
 noncomputable section
 
@@ -164,6 +165,37 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ} [NeZero d]
 
+omit [NeZero d] in
+private lemma tendsto_toLp_iff_tendsto_eLpNorm_two
+    {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    {u : ℕ → EuclideanSpace ℝ (Fin d) → ℝ} {v : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hu : ∀ n, MemLp (u n) 2 (volume.restrict Ω))
+    (hv : MemLp v 2 (volume.restrict Ω)) :
+    Tendsto (fun n => (hu n).toLp (u n)) atTop
+        (𝓝 (hv.toLp v)) ↔
+      Tendsto (fun n => eLpNorm (fun x => u n x - v x) 2
+        (volume.restrict Ω)) atTop (𝓝 0) := by
+  have hnorm_eq : ∀ n,
+      ‖(hu n).toLp (u n) - hv.toLp v‖ =
+        (eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω)).toReal := by
+    intro n
+    rw [← dist_eq_norm, Lp.dist_edist, Lp.edist_toLp_toLp]
+    rfl
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  constructor
+  · intro h
+    have hreal : Tendsto
+        (fun n => (eLpNorm (fun x => u n x - v x) 2
+          (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
+      Tendsto.congr' (Eventually.of_forall hnorm_eq) h
+    have hfin : ∀ n,
+        eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω) ≠ ∞ :=
+      fun n => ((hu n).sub hv).eLpNorm_lt_top.ne
+    exact (ENNReal.tendsto_toReal_zero_iff hfin).mp hreal
+  · intro h
+    have hreal := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
+    exact Tendsto.congr' (Eventually.of_forall fun n => (hnorm_eq n).symm) hreal
+
 private theorem rellich_kondrachov_W12_seq_unitBall_finset
     {ι : Type*} (s : Finset ι)
     (u : ι → ℕ → EuclideanSpace ℝ (Fin d) → ℝ)
@@ -179,19 +211,32 @@ private theorem rellich_kondrachov_W12_seq_unitBall_finset
         Tendsto (fun n => eLpNorm (fun x => u i (φ n) x - v x) 2
           (volume.restrict (Metric.ball 0 1))) atTop (𝓝 0) := by
   classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i s hi ih =>
-    obtain ⟨φ, hφ, hconv⟩ := ih
-    obtain ⟨ψ, v, hψ, hv, hlim⟩ := rellich_kondrachov_W12_seq_unitBall
-      (fun n => u i (φ n)) (fun n => hu i (φ n))
-      (fun n => hfun i (φ n)) (fun n => hgrad i (φ n))
-    refine ⟨φ ∘ ψ, hφ.comp hψ, ?_⟩
-    intro j hj
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact ⟨v, hv, hlim⟩
-    · obtain ⟨w, hw, hwlim⟩ := hconv j hj
-      exact ⟨w, hw, hwlim.comp hψ.tendsto_atTop⟩
+  let S : {i // i ∈ s} → ℕ → Lp ℝ 2 (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)) :=
+    fun i n => (hu i.1 n).memLp.toLp (u i.1 n)
+  have hS : ∀ (t : {i // i ∈ s}) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧
+        ∃ a : Lp ℝ 2 (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)),
+          Tendsto (fun n => S t (ψ (σ n))) atTop (𝓝 a) := by
+    intro t ψ hψ
+    obtain ⟨σ, v, hσ, hv, hlim⟩ :=
+      rellich_kondrachov_W12_seq_unitBall (fun n => u t.1 (ψ n))
+        (fun n => hu t.1 (ψ n)) (fun n => hfun t.1 (ψ n))
+        (fun n => hgrad t.1 (ψ n))
+    refine ⟨σ, hσ, hv.toLp v, ?_⟩
+    exact (tendsto_toLp_iff_tendsto_eLpNorm_two
+      (u := fun n => u t.1 (ψ (σ n))) (v := v)
+      (fun n => (hu t.1 (ψ (σ n))).memLp) hv).mpr hlim
+  obtain ⟨ψ, hψ, hconv⟩ :=
+    DifferentialGeometry.exists_strictMono_subseq_forall_tendsto (s := S) hS
+  refine ⟨ψ, hψ, ?_⟩
+  intro i hi
+  let t : {i // i ∈ s} := ⟨i, hi⟩
+  obtain ⟨a, ha⟩ := hconv t
+  refine ⟨a, Lp.memLp a, ?_⟩
+  exact (tendsto_toLp_iff_tendsto_eLpNorm_two
+    (u := fun n => u i (ψ n)) (v := a)
+    (fun n => (hu i (ψ n)).memLp) (Lp.memLp a)).mp (by
+      simpa [S, t] using ha)
 
 theorem rellich_kondrachov_W12_seq_unitBall_coordinates
     {ι : Type*} [Finite ι]

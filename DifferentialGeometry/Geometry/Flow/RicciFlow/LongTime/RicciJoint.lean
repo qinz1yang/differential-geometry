@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowC
 import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciJointContinuity
 
 set_option autoImplicit false
 
@@ -27,23 +28,9 @@ theorem slab_ricci_inner_jointCont {P : OrientedThreeStage.{u}} {D : RealTimeInt
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
       ricciTensor (S.base.metric q.1.1) q.2.proj q.2.2 q.2.2) ∧
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
-      (S.base.metric q.1.1).inner q.2.proj q.2.2 q.2.2) := by
-  refine ⟨?_, ?_⟩
-  · have hric := tensor0SFamilyContinuousOnSet.mono (I := ThreeModel) (M := P.Carrier) hS.ricciCont hJ
-    have h := tensor0SFamily_quadCont (I := ThreeModel) (M := P.Carrier) hric
-    refine h.congr (fun q => ?_)
-    have hv : (fun _ : Fin 2 => q.2.2) = vec2 q.2.2 q.2.2 := by
-      funext i
-      simp [vec2]
-    have h1 : quad02 (I := ThreeModel) (M := P.Carrier) (S.ricci q.1.1 q.2.proj) q.2.2 =
-        S.ricciAt q.1.1 q.2.proj (vec2 q.2.2 q.2.2) := by
-      unfold quad02
-      rw [hv]
-      rfl
-    rw [h1]
-    exact (metricRicciAt_apply_eq_ricciTensor (S.base.metric q.1.1) q.2.proj q.2.2 q.2.2)
-  · exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := ThreeModel) (M := P.Carrier)
-      (D := D) (K := J) _ hS.smoothMetric hJ
+      (S.base.metric q.1.1).inner q.2.proj q.2.2 q.2.2) :=
+  DifferentialGeometry.PDE.RicciFlow.continuous_ricci_inner_of_smooth_metricFamily
+    (I := ThreeModel) (M := P.Carrier) S hS hJ
 
 theorem ricci_jointly_continuous (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     {J : Set ℝ} (hJ : J ⊆ K.stageDomain j) (hlt : ∀ r ∈ J, r < K.horizon) :

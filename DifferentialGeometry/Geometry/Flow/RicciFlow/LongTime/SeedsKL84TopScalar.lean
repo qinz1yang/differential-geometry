@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
 
 set_option autoImplicit false
 
@@ -95,21 +96,26 @@ theorem top_scalar_le {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g
                 ((sliceTowerHistory s).activeStage u) u) z ρ) →
         metricScalarAt ((sliceTowerHistory s).stageMetric
           ((sliceTowerHistory s).activeStage u) u) x0 ≤ 4 * A / r0 ^ 2 := by
-  obtain ⟨A, hA, hS⟩ := scalar_le_of_almost_euclidean.{u} Hp.C1 Hp.C2
-  refine ⟨A, hA, fun s u hus x0 r0 hr0 hrad ε hε hEuc => ?_⟩
+  obtain ⟨L, hL, hdef⟩ := canonical_volume_deficit.{u} Hp.C1 Hp.C2
+  refine ⟨256 * L ^ 2 + 1, by nlinarith, fun s u hus x0 r0 hr0 hrad ε hε hEuc => ?_⟩
   have hg : RiemannianMetricComplete (I := I3) ((sliceTowerHistory s).stageMetric
       ((sliceTowerHistory s).activeStage u) u) :=
     RiemannianMetricComplete.of_compact _
-  have h := hS ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u)
-    hg Hp.epsilon_small
+  have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
+    (I := I3) (by simp [ThreeSpace]) L hL
+    ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) hg
     ((Hp.parameters.neckRadius u ^ 2)⁻¹)
-    (fun z hz => canonical_prefix_neck Hp s u hus z hz) hε x0 (half_pos hr0) hEuc x0
+    (fun z hz => by
+      obtain ⟨W, hW⟩ := canonical_prefix_neck Hp s u hus z hz
+      exact hdef ((sliceTowerHistory s).stageMetric
+        ((sliceTowerHistory s).activeStage u) u) hg Hp.epsilon_small W hW)
+    hε (x0 := x0) (r0 := r0 / 2) (half_pos hr0) hEuc x0
     (mem_riemannianBallOf_self _ _ (by positivity))
   refine h.trans (max_le ?_ ?_)
   · have hsq : r0 ^ 2 ≤ Hp.parameters.neckRadius u ^ 2 := pow_le_pow_left₀ hr0.le hrad 2
     calc (Hp.parameters.neckRadius u ^ 2)⁻¹ ≤ (r0 ^ 2)⁻¹ := inv_anti₀ (by positivity) hsq
       _ = 1 / r0 ^ 2 := by rw [one_div]
-      _ ≤ 4 * A / r0 ^ 2 := div_le_div_of_nonneg_right (by linarith) (by positivity)
+      _ ≤ 4 * (256 * L ^ 2 + 1) / r0 ^ 2 := div_le_div_of_nonneg_right (by nlinarith) (by positivity)
   · apply le_of_eq
     field_simp
     ring

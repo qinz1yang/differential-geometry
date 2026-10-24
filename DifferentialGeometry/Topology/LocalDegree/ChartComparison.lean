@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.LocalDegree.ChartParityGerm
 import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
 
-open Filter
+open Set Filter
 open scoped Topology Manifold
 
 namespace DifferentialGeometry.LocalDegree
@@ -46,5 +46,35 @@ theorem chartOrientationParity_comparison
   have hz : ∀ s : ZMod 2, s + s = 0 := by decide
   rw [← add_assoc, hz, zero_add] at hsum
   exact hpull.symm.trans (hchange.trans (hsum.trans (add_comm _ _)))
+
+theorem chartOrientationParity_eq_of_eqOn_open_of_isPreconnected {n : ℕ}
+    {A W : Set M} (hA : IsPreconnected A) (hW : IsOpen W) (hne : W.Nonempty) (hWA : W ⊆ A)
+    (H T R F : OpenPartialHomeomorph M N)
+    (c : OpenPartialHomeomorph N (EuclideanSpace ℝ (Fin (n + 1))))
+    (hAH : A ⊆ H.source) (hAT : A ⊆ T.source)
+    (hHc : MapsTo H A c.source) (hTc : MapsTo T A c.source)
+    (hWR : W ⊆ R.source) (hWF : W ⊆ F.source)
+    (hHR : EqOn H R W) (hTF : EqOn T F W) {σ : ZMod 2}
+    (hσ : ∀ x (hxR : x ∈ R.source) (hxF : x ∈ F.source)
+      (hRc : R x ∈ c.source) (hFc : F x ∈ c.source),
+      chartOrientationParity (R ≫ₕ c) (F ≫ₕ c) x ⟨hxR, hRc⟩ ⟨hxF, hFc⟩ = σ) :
+    ∀ x (hx : x ∈ A), chartOrientationParity (H ≫ₕ c) (T ≫ₕ c) x
+      ⟨hAH hx, hHc hx⟩ ⟨hAT hx, hTc hx⟩ = σ := by
+  obtain ⟨x₀, hx₀⟩ := hne
+  have hRc : R x₀ ∈ c.source := (hHR hx₀) ▸ hHc (hWA hx₀)
+  have hFc : F x₀ ∈ c.source := (hTF hx₀) ▸ hTc (hWA hx₀)
+  have hHRg : (H ≫ₕ c) =ᶠ[𝓝 x₀] (R ≫ₕ c) := by
+    filter_upwards [hW.mem_nhds hx₀] with y hy
+    exact congrArg c (hHR hy)
+  have hTFg : (T ≫ₕ c) =ᶠ[𝓝 x₀] (F ≫ₕ c) := by
+    filter_upwards [hW.mem_nhds hx₀] with y hy
+    exact congrArg c (hTF hy)
+  have hg := chartOrientationParity_congr (H ≫ₕ c) (T ≫ₕ c) (R ≫ₕ c) (F ≫ₕ c) x₀
+    ⟨hAH (hWA hx₀), hHc (hWA hx₀)⟩ ⟨hAT (hWA hx₀), hTc (hWA hx₀)⟩
+    ⟨hWR hx₀, hRc⟩ ⟨hWF hx₀, hFc⟩ hHRg hTFg
+  intro x hx
+  exact (chartOrientationParity_eq_of_isPreconnected (H ≫ₕ c) (T ≫ₕ c) hA
+    (fun _ hy => ⟨hAH hy, hHc hy⟩) (fun _ hy => ⟨hAT hy, hTc hy⟩) hx (hWA hx₀)).trans
+      (hg.trans (hσ x₀ (hWR hx₀) (hWF hx₀) hRc hFc))
 
 end DifferentialGeometry.LocalDegree

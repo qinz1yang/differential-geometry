@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.FiniteCover
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
 import DifferentialGeometry.Topology.Order.IntervalContinuation
+import DifferentialGeometry.Topology.Order.FiniteIntervalCover
 
 noncomputable section
 
@@ -286,29 +287,11 @@ private theorem exists_finite_short_time_cover {T δ : ℝ} (hT : 0 < T) (hδ : 
       (∀ i, 0 ≤ c i) ∧ (∀ i, d i ≤ T) ∧ (∀ i, c i ≤ d i) ∧
       (∀ i, d i - c i ≤ δ) ∧
       ∀ᵐ t ∂timeMeasure T, t ∈ ⋃ i : Fin (n + 1), Icc (c i) (d i) := by
-  let grid (i : ℕ) : ℝ := Set.Icc.addNSMul hT.le δ i
-  have hgrid0 : grid 0 = 0 := Set.Icc.addNSMul_zero hT.le
-  have hmono : Monotone grid := Set.Icc.monotone_addNSMul hT.le hδ.le
-  obtain ⟨n, hn⟩ := Set.Icc.addNSMul_eq_right hT.le hδ
-  have hgridN : grid (n + 1) = T := hn _ (Nat.le_succ n)
-  let c (i : Fin (n + 1)) := grid i.val
-  let d (i : Fin (n + 1)) := grid (i.val + 1)
-  have hc0 (i : Fin (n + 1)) : 0 ≤ c i := (Set.Icc.addNSMul hT.le δ i.val).property.1
-  have hdT (i : Fin (n + 1)) : d i ≤ T :=
-    (Set.Icc.addNSMul hT.le δ (i.val + 1)).property.2
-  have hcd (i : Fin (n + 1)) : c i ≤ d i := hmono (Nat.le_succ i.val)
-  have hlength (i : Fin (n + 1)) : d i - c i ≤ δ := by
-    have h := Set.Icc.abs_sub_addNSMul_le hT.le hδ.le
-      (t := Set.Icc.addNSMul hT.le δ (i.val + 1)) i.val
-      ⟨hmono (Nat.le_succ i.val), le_rfl⟩
-    exact (le_abs_self (d i - c i)).trans h
+  obtain ⟨n, c, d, hc0, hdT, hcd, hlength, hcover⟩ :=
+    DifferentialGeometry.Topology.exists_finite_Icc_cover_of_length_le hT hδ
   refine ⟨n, c, d, hc0, hdT, hcd, hlength, ?_⟩
   filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht
-  have ht' : t ∈ Icc (grid 0) (grid (n + 1)) := by
-    simpa only [hgrid0, hgridN] using ht
-  obtain ⟨i, hi, hti⟩ :=
-    (Set.mem_Icc_iff_exists_mem_Icc_adjacent hmono (Nat.succ_pos n)).mp ht'
-  exact mem_iUnion.mpr ⟨⟨i, hi⟩, hti⟩
+  exact hcover ht
 
 theorem exists_heat_vector_forcing_lift_of_l2_coefficients
     (hab : a ≤ b) (hT : 0 < T)

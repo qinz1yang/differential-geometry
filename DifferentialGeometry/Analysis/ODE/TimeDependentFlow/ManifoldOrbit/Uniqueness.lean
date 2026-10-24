@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Existence
 import DifferentialGeometry.Geometry.Bundle.TangentSpace
+import Mathlib.Analysis.ODE.ExistUnique
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -175,15 +176,14 @@ theorem integral_curves_eventuallyEq_zero_of_lipschitz
     fun t ht => Metric.ball_subset_closedBall (hc₁ t ⟨ht.1, le_of_lt ht.2⟩).2
   have hmem₂ : ∀ t ∈ Set.Ico (0:ℝ) δ', f₂ t ∈ Metric.closedBall x₀ (a:ℝ) :=
     fun t ht => Metric.ball_subset_closedBall (hc₂ t ⟨ht.1, le_of_lt ht.2⟩).2
-  have hdist := DifferentialGeometry.Analysis.ODE.forward_orbit_dist_le (E := E)
-    (f := fromZeroChartField (I := I) X α) (γ₁ := f₁) (γ₂ := f₂)
-    (S := Metric.closedBall x₀ (a:ℝ)) (K := K) (δ := δ')
-    hlip' hf₁cont hf₁deriv hmem₁ hf₂cont hf₂deriv hmem₂
+  have hEq : Set.EqOn f₁ f₂ (Set.Icc (0:ℝ) δ') :=
+    ODE_solution_unique_of_mem_Icc_right
+      (v := fromZeroChartField (I := I) X α)
+      (s := fun _ => Metric.closedBall x₀ (a:ℝ))
+      (K := K) (f := f₁) (g := f₂) (a := 0) (b := δ')
+      hlip' hf₁cont hf₁deriv hmem₁ hf₂cont hf₂deriv hmem₂ (by rw [hinit₁, hinit₂])
   intro t ht
-  have hd := hdist t ht
-  have hinit_dist : dist (f₁ 0) (f₂ 0) = 0 := by rw [hinit₁, hinit₂, dist_self]
-  rw [hinit_dist, zero_mul] at hd
-  have hfeq : f₁ t = f₂ t := dist_le_zero.mp hd
+  have hfeq : f₁ t = f₂ t := hEq ht
   have hsrc₁ : γ₁ t ∈ (extChartAt I α).source := (hc₁ t ht).1
   have hsrc₂ : γ₂ t ∈ (extChartAt I α).source := (hc₂ t ht).1
   have hpb : (extChartAt I α).symm (f₁ t) = (extChartAt I α).symm (f₂ t) := by rw [hfeq]

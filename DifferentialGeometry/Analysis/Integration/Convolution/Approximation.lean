@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Calculus.Taylor
 import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
 import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
 import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 noncomputable section
 open Set Filter MeasureTheory Metric
@@ -286,3 +287,59 @@ theorem DifferentialGeometry.Analysis.tendstoLocallyUniformly_convolution_rescal
     have heq : z = r • (r⁻¹ • z) := by simp only [smul_smul, mul_inv_cancel₀ hr'.ne', one_smul]
     rw [Metric.mem_ball, dist_zero_right, heq, norm_smul, Real.norm_of_nonneg hr'.le]
     exact (mul_le_mul_of_nonneg_left hz' hr'.le).trans_lt ((lt_div_iff₀ hR).mp hsmall)
+
+
+theorem DifferentialGeometry.Analysis.tendsto_integral_weight_mul_norm_convolution_sub
+    {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    (G : E → V) (hG : LocallyIntegrable G μ)
+    {B : ℝ} (hB : 0 ≤ B) (hbound : ∀ z, ‖G z‖ ≤ B)
+    (ρ : ℕ → ContDiffBump (0 : E))
+    (hρ : Tendsto (fun n => (ρ n).rOut) atTop (𝓝 0))
+    {K : ℝ} (hratio : ∀ n, (ρ n).rOut ≤ K * (ρ n).rIn)
+    (ψ : E → ℝ) (hψ : Integrable ψ μ) (hψnonneg : ∀ z, 0 ≤ ψ z) :
+    (∀ n, Integrable (fun z => ψ z *
+      ‖((ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] G) z - G z‖) μ) ∧
+    Tendsto (fun n => ∫ z, ψ z *
+      ‖((ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] G) z - G z‖ ∂μ)
+      atTop (𝓝 0) := by
+  let Q (n : ℕ) : E → V :=
+    (ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] G
+  let e (n : ℕ) (z : E) : ℝ := ψ z * ‖Q n z - G z‖
+  have hGm : AEStronglyMeasurable G μ := hG.aestronglyMeasurable
+  have hQ (n : ℕ) : Continuous (Q n) :=
+    (ρ n).hasCompactSupport_normed.continuous_convolution_left
+      (ContinuousLinearMap.lsmul ℝ ℝ) (ρ n).continuous_normed hG
+  have hQbound (n : ℕ) (z : E) : ‖Q n z‖ ≤ B := by
+    simpa only [dist_zero_right] using
+      (dist_convolution_le (x₀ := z) (z₀ := (0 : V)) hB
+        (ρ n).support_normed_eq.subset (ρ n).nonneg_normed
+        (ρ n).integral_normed hGm (fun y _ => by
+          simpa only [dist_zero_right] using hbound y))
+  have hem (n : ℕ) : AEStronglyMeasurable (e n) μ :=
+    hψ.aestronglyMeasurable.mul ((hQ n).aestronglyMeasurable.sub hGm).norm
+  have hmajor : Integrable (fun z : E => (2 * B) * ψ z) μ :=
+    hψ.const_mul (2 * B)
+  have hebound (n : ℕ) : ∀ᵐ z ∂μ, ‖e n z‖ ≤ (2 * B) * ψ z := by
+    apply Eventually.of_forall
+    intro z
+    rw [show e n z = ψ z * ‖Q n z - G z‖ from rfl,
+      Real.norm_of_nonneg (mul_nonneg (hψnonneg z) (norm_nonneg _))]
+    calc
+      _ ≤ ψ z * (B + B) := mul_le_mul_of_nonneg_left
+        ((norm_sub_le _ _).trans (add_le_add (hQbound n z) (hbound z))) (hψnonneg z)
+      _ = _ := by ring
+  have helim : ∀ᵐ z ∂μ, Tendsto (fun n => e n z) atTop (𝓝 0) := by
+    filter_upwards [ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
+      hρ (Eventually.of_forall hratio) hG] with z hz
+    have hz' : Tendsto (fun n => ‖Q n z - G z‖) atTop (𝓝 0) := by
+      simpa only [sub_self, norm_zero] using
+        (hz.sub (tendsto_const_nhds :
+          Tendsto (fun _ : ℕ => G z) atTop (𝓝 (G z)))).norm
+    simpa only [mul_zero] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ => ψ z) atTop (𝓝 (ψ z))).mul hz'
+  refine ⟨fun n => hmajor.mono' (hem n) (hebound n), ?_⟩
+  simpa only [integral_zero] using
+    (tendsto_integral_of_dominated_convergence (fun z : E => (2 * B) * ψ z)
+      hem hmajor hebound helim)

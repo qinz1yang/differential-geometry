@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Dual
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicReaction
+import DifferentialGeometry.Analysis.Calculus.VectorNorm
 
 open Set Filter
 open scoped Topology InnerProductSpace ContDiff
@@ -19,7 +20,7 @@ theorem norm_sq_parabolic_le_of_residual_bound
       L * (‖u x t‖ + ‖deriv (fun y => u y t) x‖)) :
     deriv (fun s => ‖u x s‖ ^ 2) t - a * deriv (deriv (fun y => ‖u y t‖ ^ 2)) x ≤
       (2 * L + L ^ 2 / δ) * ‖u x t‖ ^ 2 := by
-  rw [norm_sq_parabolic_eq hx hxx ht]
+  rw [DifferentialGeometry.Analysis.Calculus.deriv_norm_sq_sub_second_deriv_eq hx hxx ht]
   have hi := real_inner_le_norm (u x t)
     (deriv (fun s => u x s) t - a • deriv (deriv (fun y => u y t)) x)
   have hri := mul_le_mul_of_nonneg_left hres (norm_nonneg (u x t))
@@ -148,7 +149,8 @@ private theorem periodic_eq_zero_of_homogeneous_parabolic_equation_inner
         linarith
       have hres : deriv (w x) t - a x t • deriv (deriv (fun y => w y t)) x = 0 := by
         rw [(hwtime x t ht').deriv, hw t ⟨ht'.1.le, ht'.2.le⟩, sub_self]
-      have heq := norm_sq_parabolic_eq hxe hxx (hwtime x t ht').differentiableAt (a := a x t)
+      have heq := DifferentialGeometry.Analysis.Calculus.deriv_norm_sq_sub_second_deriv_eq hxe hxx
+        (hwtime x t ht').differentiableAt (a := a x t)
       simp only [hres, inner_zero_right, mul_zero, zero_sub] at heq
       have hmul := mul_nonpos_of_nonneg_of_nonpos (ha x t ht') hsecond
       have hgrad : 0 ≤ 2 * a x t * ‖deriv (fun y => w y t) x‖ ^ 2 :=

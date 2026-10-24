@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import DifferentialGeometry.Geometry.Bundle.TangentMap
 
 noncomputable section
 
@@ -21,18 +22,8 @@ theorem contMDiffOn_source_tangentMap {r : V → M} {U : Set V}
     ContMDiffOn (𝓘(ℝ, V).prod 𝓘(ℝ, V)) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) m
       (fun p : V × V =>
         TotalSpace.mk' E (r p.1) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) r p.1 p.2)) (U ×ˢ univ) := by
-  have htr := hr.contMDiffOn_tangentMapWithin hmn hU.uniqueMDiffOn
-  have hv : ContMDiff (𝓘(ℝ, V).prod 𝓘(ℝ, V)) (𝓘(ℝ, V).prod 𝓘(ℝ, V)) m
-      (fun p : V × V => (TotalSpace.mk' V p.1 p.2 : TangentBundle 𝓘(ℝ, V) V)) := by
-    intro p
-    rw [contMDiffAt_totalSpace]
-    refine ⟨contMDiffAt_fst, ?_⟩
-    simpa only [trivializationAt_model_space_apply] using
-      (contMDiffAt_snd : ContMDiffAt (𝓘(ℝ, V).prod 𝓘(ℝ, V)) 𝓘(ℝ, V) m
-        (fun q : V × V => q.2) p)
-  apply (htr.comp hv.contMDiffOn (fun p hp => hp.1)).congr
+  apply (contMDiffOn_source_tangentMapWithin hU.uniqueMDiffOn.uniqueDiffOn hr hmn).congr
   intro p hp
-  dsimp only [comp_apply, tangentMapWithin]
   rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]
 
 theorem contMDiffOn_source_partial {r : V → M} {U : Set V}

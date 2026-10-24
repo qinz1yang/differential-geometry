@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.FirstExit
 
 set_option autoImplicit false
 
@@ -31,46 +32,10 @@ theorem OrientedThreeStage.exists_first_touch_of_not_subset (P : OrientedThreeSt
   have hcomplete : RiemannianMetricComplete g := by
     refine ⟨?_⟩
     infer_instance
-  obtain ⟨z, hz, hzU⟩ := not_subset.mp hnot
-  have hK : IsCompact ((U : Set P.Carrier)ᶜ) := U.isOpen.isClosed_compl.isCompact
-  have hcont : Continuous fun q => riemannianEDistOf g y q :=
-    Geometry.Riemannian.continuous_riemannianEDist g y
-  obtain ⟨q, hqK, hmin⟩ := hK.exists_isMinOn ⟨z, hzU⟩ hcont.continuousOn
-  have hqz : riemannianEDistOf g y q < ENNReal.ofReal r := (hmin hzU).trans_lt hz
-  let _ : TopologicalSpace.MetrizableSpace P.Carrier :=
-    Manifold.metrizableSpace ThreeModel P.Carrier
-  let _ : RegularSpace P.Carrier := inferInstance
-  let _ : RiemannianBundle (fun x : P.Carrier => TangentSpace ThreeModel x) :=
-    ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace
-      (fun x : P.Carrier => TangentSpace ThreeModel x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  obtain ⟨c, hc, hball⟩ := setOfPred_riemannianEDist_lt_subset_nhds ThreeModel
-    (U.isOpen.mem_nhds hy)
-  have hcq : (c : ℝ≥0∞) ≤ riemannianEDistOf g y q := by
-    by_contra hlt
-    exact hqK (hball (not_le.mp hlt))
-  have hne : riemannianEDistOf g y q ≠ ⊤ := ne_top_of_lt hqz
-  set d := (riemannianEDistOf g y q).toReal with hd
-  have hdeq : riemannianEDistOf g y q = ENNReal.ofReal d := (ENNReal.ofReal_toReal hne).symm
-  have hdpos : 0 < d := by
-    have h0 : (0 : ℝ≥0∞) < riemannianEDistOf g y q :=
-      lt_of_lt_of_le (by exact_mod_cast hc) hcq
-    exact ENNReal.toReal_pos h0.ne' hne
-  have hdr : d < r := by
-    rw [hdeq] at hqz
-    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hdpos.le).mp hqz
-  have hsub : riemannianBallOf g y d ⊆ U := by
-    intro w hw
-    by_contra hwU
-    have h1 : riemannianEDistOf g y q ≤ riemannianEDistOf g y w := hmin hwU
-    have h2 : riemannianEDistOf g y w < ENNReal.ofReal d := hw
-    rw [hdeq] at h1
-    exact (not_lt_of_ge h1) h2
-  refine ⟨q, hqK, d, hdpos, hdr, hdeq, hsub, ?_⟩
-  rw [closure_riemannianBallOf g hcomplete y hdpos]
-  change riemannianEDistOf g y q ≤ ENNReal.ofReal d
-  exact hdeq.le
+  have hcompact : IsCompact (riemannianClosedBallOf g y r) :=
+    (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf g y r).isCompact
+  exact exists_nearest_complement_point_of_riemannianBall_not_subset g hcomplete U.isOpen hy
+    hcompact hnot
 
 namespace RetainedCoreHistory
 

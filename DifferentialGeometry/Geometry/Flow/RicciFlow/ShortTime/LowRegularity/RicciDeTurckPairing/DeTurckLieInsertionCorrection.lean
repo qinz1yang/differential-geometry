@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -21,7 +22,7 @@ open DifferentialGeometry.Analysis.Sobolev
     covariantJetNormSq_rsDomDomCongrSection deTurckLieCovariantDerivativeInsertionField
     domDomCongrSection_sub exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
     covariantJetNormSq_two_covGrad_le_three reindexCoefficientInputSlots_sub rsDomDomCongrSection
-    rsDomDomCongrSection_sub rsDomDomCongrSection_toSection)
+    rsDomDomCongrSection_sub rsDomDomCongrSection_toSection symmetrizedSlotInsertion)
 open DifferentialGeometry.Analysis.Spectral
   (ccOperatorFieldComp operatorFieldComposition_sub_left covGrad_sub lieCorrectionZeroInsertion nEndo_diff
     rsDomDomCongr toModel_rsDomDomCongr_apply)
@@ -45,17 +46,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def symmetrizedSlotInsertion
-    (g : SmoothRiemannianMetric I M)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    SmoothCcTensor g 2 2 :=
-  let X := slotInsertEndoCc (I := I) (M := M) g 1 Λ
-  X + reindexCoefficientInputSlots (I := I) (M := M) g 2 2
-    (rsDomDomCongrSection (I := I) (M := M) g 2 2
-      (Equiv.swap (0 : Fin 2) 1) X)
-    (Equiv.swap (0 : Fin 2) 1)
-
 private theorem covariantJetNormSq_symmetrizedSlotInsertion_le
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -65,39 +55,7 @@ private theorem covariantJetNormSq_symmetrizedSlotInsertion_le
       4 * (Module.finrank ℝ E : ℝ) *
         covariantJetNormSq (I := I) (M := M) g 2
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := by
-  let X : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1 Λ
-  let Y : SmoothCcTensor g 2 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g 2 2
-      (rsDomDomCongrSection (I := I) (M := M) g 2 2
-        (Equiv.swap (0 : Fin 2) 1) X)
-      (Equiv.swap (0 : Fin 2) 1)
-  have hY : covariantJetNormSq (I := I) (M := M) g 2 Y =
-      covariantJetNormSq (I := I) (M := M) g 2 X := by
-    dsimp only [Y]
-    rw [covariantJetNormSq_reindexCoefficientInputSlots, covariantJetNormSq_rsDomDomCongrSection]
-  have hX : covariantJetNormSq (I := I) (M := M) g 2 X ≤
-      (Module.finrank ℝ E : ℝ) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := by
-    simpa only [X, pow_one] using
-      RicciDeTurckPairing.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 2 Λ
-  change covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤ _
-  calc
-    covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
-        2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
-          covariantJetNormSq (I := I) (M := M) g 2 Y) :=
-      covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y
-    _ = 4 * covariantJetNormSq (I := I) (M := M) g 2 X := by
-      rw [hY]
-      ring
-    _ ≤ 4 * ((Module.finrank ℝ E : ℝ) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)) :=
-      mul_le_mul_of_nonneg_left hX (by norm_num)
-    _ = 4 * (Module.finrank ℝ E : ℝ) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := by ring
+  exact DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_symmetrizedSlotInsertion_le (I := I) (M := M) g 2 Λ
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem symmetrizedSlotInsertion_sub

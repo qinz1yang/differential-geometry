@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDi
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.SolutionDifferenceQuotient
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.TestFunction
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.UniformDifferenceQuotient
+import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
 
 noncomputable section
 
@@ -101,93 +102,24 @@ private theorem exists_smooth_metric_extension_with_density
   classical
   have hO : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
-  obtain ⟨δ, δ_pos, hδ_subset⟩ := hK.exists_cthickening_subset_open hO hK_target
-  set Ω' : Set EuclN := Metric.thickening δ K with hΩ'_def
-  set K' : Set EuclN := Metric.cthickening δ K with hK'_def
-  have hΩ'_open : IsOpen Ω' := Metric.isOpen_thickening
-  have hK'_compact : IsCompact K' := hK.cthickening (r := δ)
-  have h_K_in_Ω' : K ⊆ Ω' := Metric.self_subset_thickening δ_pos K
-  have h_Ω'_in_K' : Ω' ⊆ K' := Metric.thickening_subset_cthickening δ K
-  have h_K'_in_chart : K' ⊆ chartTargetEuclid (I := I) (M := M) α := hδ_subset
-  obtain ⟨χ, hχ_smooth, hχ_support, hχ_one_nhds, hχ_tsupp, hχ_range⟩ :=
-    DifferentialGeometry.Analysis.exists_bump_compact
-      (K := K) (U := Ω') hK hΩ'_open h_K_in_Ω'
-  have hχ_one : ∀ x ∈ K, χ x = 1 := fun _ hx =>
-    hχ_one_nhds.self_of_nhdsSet hx
-  have hχ_tsupp_chart : tsupport χ ⊆ chartTargetEuclid (I := I) (M := M) α := by
-    intro y hy
-    have h1 : y ∈ Ω' := hχ_tsupp hy
-    exact (h_Ω'_in_K'.trans h_K'_in_chart) h1
-  have hχ_tsupp_compact : IsCompact (tsupport χ) := hχ_support
-  obtain ⟨lamK0, hlamK0_pos, hlamK0_bound⟩ :=
-    exists_uniform_lower_bound_on_compact (I := I) g α hχ_tsupp_compact hχ_tsupp_chart
-  set lamK : ℝ := min 1 lamK0 with hlamK_def
-  have hlamK_pos : 0 < lamK := lt_min one_pos hlamK0_pos
-  have hlamK_le_one : lamK ≤ 1 := min_le_left _ _
-  have hlamK_le_lamK0 : lamK ≤ lamK0 := min_le_right _ _
-  have hlamK0_bound_for_lamK : ∀ y ∈ tsupport χ, ∀ ξ : EuclN,
-      lamK * ‖ξ‖ ^ 2 ≤
-        ⟪ξ, DeGiorgi.matMulE
-          (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-            weightedInvGramOnEuclid (I := I) g α i j y)) ξ⟫_ℝ := by
-    intro y hy ξ
-    have h0 := hlamK0_bound y hy ξ
-    have h_norm_sq_nn : 0 ≤ ‖ξ‖ ^ 2 := sq_nonneg _
-    have h_le : lamK * ‖ξ‖ ^ 2 ≤ lamK0 * ‖ξ‖ ^ 2 :=
-      mul_le_mul_of_nonneg_right hlamK_le_lamK0 h_norm_sq_nn
-    linarith
-  let aFun : EuclN → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-      extendedMatrix (I := I) g α χ i j y)
-  have h_a_smooth : ∀ i j : Fin (Module.finrank ℝ E),
-      ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => aFun y i j) := by
-    intro i j
-    change ContDiff ℝ (⊤ : ℕ∞) (extendedMatrix (I := I) g α χ i j)
-    exact extendedMatrix_contDiff (I := I) g α
-      (χ := χ) hχ_smooth hχ_tsupp_chart i j
-  have h_a_symm : ∀ y i j, aFun y i j = aFun y j i := by
-    intro y i j
-    change extendedMatrix (I := I) g α χ i j y =
-      extendedMatrix (I := I) g α χ j i y
-    exact extendedMatrix_symm (I := I) g α
-      (χ := χ) hχ_tsupp_chart i j y
-  have h_a_coercive : ∀ y ∈ (Set.univ : Set EuclN), ∀ ξ : EuclN,
-      lamK * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (aFun y) ξ⟫_ℝ := by
-    intro y _ ξ
-    change lamK * ‖ξ‖ ^ 2 ≤
-      ⟪ξ, DeGiorgi.matMulE
-        (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-          extendedMatrix (I := I) g α χ i j y)) ξ⟫_ℝ
-    exact extendedMatrix_coercive (I := I) g α
-      (χ := χ) hχ_range hχ_tsupp_chart hlamK_le_one
-      hlamK0_bound_for_lamK y ξ
-  let cFun : EuclN → ℝ := extendedDensity (I := I) g α χ
-  have h_c_smooth : ContDiff ℝ (⊤ : ℕ∞) cFun :=
-    extendedDensity_contDiff (I := I) g α hχ_smooth hχ_tsupp_chart
-  let B : SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN) :=
-    { a := aFun
-      c := cFun
-      symm := h_a_symm
-      smooth_a := h_a_smooth
-      smooth_c := h_c_smooth
-      lam := lamK
-      capLam := max lamK 1
-      ellipticity_pos := hlamK_pos
-      ellipticity_le_upper := le_max_left _ _
-      coercive := h_a_coercive }
-  have h_agree_a : ∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
-      B.a y i j = weightedInvGramOnEuclid (I := I) g α i j y := by
-    intro y hy i j
-    change extendedMatrix (I := I) g α χ i j y =
-      weightedInvGramOnEuclid (I := I) g α i j y
-    have hχ_y : χ y = 1 := hχ_one y hy
-    unfold extendedMatrix
-    rw [hχ_y]; ring
-  have h_agree_c : ∀ y ∈ K, B.c y = densityOnEuclid (I := I) g α y := by
-    intro y hy
-    change extendedDensity (I := I) g α χ y = densityOnEuclid (I := I) g α y
-    exact extendedDensity_eq_density_of_chi_one (I := I) g α (hχ_one y hy)
-  exact ⟨B, h_agree_a, h_agree_c⟩
+  obtain ⟨B, hBa, hBc, _⟩ :=
+    DifferentialGeometry.Analysis.exists_smoothEllipticBilinearForm_extension_of_compact_density
+      (d := Module.finrank ℝ E)
+      (Ω := chartTargetEuclid (I := I) (M := M) α) (K := K)
+      hO hK hK_target
+      (A := fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
+        weightedInvGramOnEuclid (I := I) g α i j y))
+      (c := densityOnEuclid (I := I) g α)
+      (fun i j => weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
+      (densityOnEuclid_contDiffOn (I := I) g α)
+      (fun y hy i j => weightedInvGramOnEuclid_symm_of_mem (I := I) g α i j hy)
+      (fun y hy => weightedInvGramOnEuclid_posDef (I := I) g α hy)
+      (fun y hy => densityOnEuclid_pos (I := I) g α hy)
+  refine ⟨B, ?_, ?_⟩
+  · intro y hy i j
+    exact congrFun (congrFun (hBa y hy) i) j
+  · intro y hy
+    exact hBc y hy
 
 theorem uniform_diffQuot_weakPartial_bound_quantitative
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
+import DifferentialGeometry.Geometry.Operator.Extensionality
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -87,49 +88,8 @@ private theorem cc22_ext_app
     (h : ∀ W : SmoothCcTensor g 0 2,
       operatorFieldApply (I := I) (M := M) g 2 2 C W =
         operatorFieldApply (I := I) (M := M) g 2 2 D W) :
-    C = D := by
-  classical
-  refine SmoothCcTensor.ext ?_
-  refine ContMDiffSection.ext (fun x => ?_)
-  refine tensorRSSpace_ext 2 2 x (fun u => ?_)
-  let V : TensorRSSpace 0 2 I x :=
-    (show TensorRSSpace 0 2 I x from
-      ((MixedSection.eval₀ (F := E) (E := TangentSpace I) x).smulRight u))
-  obtain ⟨sigmaW, hsigmaW⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (n := (⊤ : ℕ∞)) (F := TensorRSModel 0 2 Real E)
-    (V := fun y : M => TensorRSSpace 0 2 I y) x V
-  let W : SmoothCcTensor g 0 2 :=
-    { toSection := sigmaW
-      hasCompactSupport := HasCompactSupport.of_compactSpace _ }
-  have happ : (operatorFieldApply (I := I) (M := M) g 2 2 C W).toSection x =
-      (operatorFieldApply (I := I) (M := M) g 2 2 D W).toSection x := by
-    rw [h W]
-  have happ' :
-      (show Tensor0SSpace 2 I x →L[Real] Tensor0SSpace 2 I x
-          from C.toSection x)
-          ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x
-            from W.toSection x) (unitTensor (I := I) (M := M) x)) =
-        (show Tensor0SSpace 2 I x →L[Real] Tensor0SSpace 2 I x
-          from D.toSection x)
-          ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x
-            from W.toSection x) (unitTensor (I := I) (M := M) x)) := by
-    exact congrArg
-      (fun T : TensorRSSpace 0 2 I x =>
-        (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x from T)
-          (unitTensor (I := I) (M := M) x))
-      happ
-  have hW :
-      (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x
-          from W.toSection x) (unitTensor (I := I) (M := M) x) = u := by
-    rw [show W.toSection x = V from hsigmaW]
-    change
-      ((MixedSection.eval₀ (F := E) (E := TangentSpace I) x).smulRight u)
-          (ContinuousMultilinearMap.constOfIsEmpty Real
-            (fun _ : Fin 0 => TangentSpace I x) 1) = u
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [hW] at happ'
-  exact happ'
+    C = D :=
+  DifferentialGeometry.Geometry.Operator.operatorFieldApply_ext (g := g) h
 
 omit [SigmaCompactSpace M] in
 private theorem halfRiem_decomposition

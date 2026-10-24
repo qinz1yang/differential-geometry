@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Filter _root_.Manifold MeasureTheory Set
+open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow.Perelman

@@ -69,80 +69,6 @@ private theorem equicont_iteratedFDeriv
         mul_lt_mul_of_pos_right (lt_add_one _) (by positivity)
     _ = ε := by field_simp
 
-theorem exists_cInf_subseq
-    (Φ : ℕ → E → F) (hΦ : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (Φ k))
-    (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K →
-        ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
-    ∃ (φ : ℕ → ℕ) (Φinf : E → F),
-      StrictMono φ ∧ ContDiff ℝ (⊤ : ℕ∞) Φinf ∧
-        MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf := by
-  classical
-  let Fb : (r : ℕ) → ℕ → C(E, ContinuousMultilinearMap ℝ (fun _ : Fin r => E) F) :=
-    fun r k => ⟨iteratedFDeriv ℝ r (Φ k),
-      (contDiff_infty.mp (hΦ k) r).continuous_iteratedFDeriv'⟩
-  have hcpt : ∀ r : ℕ, IsCompact (closure (Set.range (Fb r))) := by
-    intro r
-    have := cmm_finiteDimensional (E := E) (F := F) r
-    refine arzelaAscoli_isCompact_closure (Fb r)
-      (equicont_iteratedFDeriv Φ hΦ hbdd r) (fun x => ?_)
-    obtain ⟨M, hM⟩ := hbdd r {x} isCompact_singleton
-    exact ⟨M, fun k => hM k x rfl⟩
-  have : ∀ r : ℕ, CompactSpace (closure (Set.range (Fb r))) :=
-    fun r => isCompact_iff_compactSpace.mp (hcpt r)
-  set xseq : ℕ → Π r : ℕ, closure (Set.range (Fb r)) :=
-    fun k r => ⟨Fb r k, subset_closure ⟨k, rfl⟩⟩ with hxseq
-  obtain ⟨a, -, φ, hφ, ha⟩ :=
-    (isCompact_univ :
-        IsCompact (Set.univ : Set (Π r : ℕ, closure (Set.range (Fb r))))).tendsto_subseq
-      (x := xseq) (fun k => Set.mem_univ _)
-  set G : (r : ℕ) → C(E, ContinuousMultilinearMap ℝ (fun _ : Fin r => E) F) :=
-    fun r => (a r : C(E, _)) with hG
-  have hGconv : ∀ r : ℕ, Tendsto (fun k => Fb r (φ k)) atTop (𝓝 (G r)) := by
-    intro r
-    have h1 : Tendsto (fun k => xseq (φ k) r) atTop (𝓝 (a r)) :=
-      (tendsto_pi_nhds.mp ha) r
-    have h2 := (continuous_subtype_val.tendsto (a r)).comp h1
-    simpa [hxseq, hG, Function.comp] using! h2
-  have hGuniform : ∀ r : ℕ, ∀ K : Set E, IsCompact K →
-      TendstoUniformlyOn (fun k => ⇑(Fb r (φ k))) (⇑(G r)) atTop K :=
-    fun r => ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp (hGconv r)
-  have hGderiv : ∀ (r : ℕ) (x₀ : E),
-      HasFDerivAt (⇑(G r)) (((G (r + 1)) x₀).curryLeft) x₀ := by
-    intro r x₀
-    have hball : IsCompact (Metric.closedBall x₀ 1) := isCompact_closedBall x₀ 1
-    have hf' : TendstoUniformlyOn (fun k y => ((Fb (r + 1) (φ k)) y).curryLeft)
-        (fun y => ((G (r + 1)) y).curryLeft) atTop (Metric.ball x₀ 1) := by
-      have h2 := ((continuousMultilinearCurryLeftEquiv ℝ
-          (fun _ : Fin (r + 1) => E) F).isometry.uniformContinuous).comp_tendstoUniformlyOn
-        ((hGuniform (r + 1) _ hball).mono Metric.ball_subset_closedBall)
-      simpa [Function.comp_def] using! h2
-    have hfd : ∀ k : ℕ, ∀ y ∈ Metric.ball x₀ 1,
-        HasFDerivAt (⇑(Fb r (φ k))) (((Fb (r + 1) (φ k)) y).curryLeft) y := fun k y _ =>
-      (contDiff_infty.mp (hΦ (φ k)) (r + 1)).ftaylorSeries.fderiv r
-        (by exact_mod_cast lt_add_one r) y
-    have hfg : ∀ y ∈ Metric.ball x₀ 1,
-        Tendsto (fun k => (Fb r (φ k)) y) atTop (𝓝 ((G r) y)) := fun y hy =>
-      (hGuniform r _ hball).tendsto_at (Metric.ball_subset_closedBall hy)
-    exact hasFDerivAt_of_tendstoUniformlyOn Metric.isOpen_ball hf' hfd hfg
-      (Metric.mem_ball_self one_pos)
-  have htaylor : HasFTaylorSeriesUpTo ((⊤ : ℕ∞) : WithTop ℕ∞)
-      (fun y => ((G 0) y).curry0) (fun y r => (G r) y) :=
-    ⟨fun _ => rfl, fun m _ y => hGderiv m y, fun m _ => (G m).continuous⟩
-  have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun y => ((G 0) y).curry0) := htaylor.contDiff
-  have hid : ∀ (r : ℕ) (y : E),
-      iteratedFDeriv ℝ r (fun z => ((G 0) z).curry0) y = (G r) y := fun r y =>
-    (htaylor.eq_iteratedFDeriv (by exact_mod_cast le_top) y).symm
-  refine ⟨φ, fun y => ((G 0) y).curry0, hφ, hsmooth, ?_⟩
-  intro K hK _ p
-  refine mapCPConvergenceOn_of_tendstoUniformly
-    (fun k => (hΦ (φ k)).of_le (by exact_mod_cast le_top))
-    (hsmooth.of_le (by exact_mod_cast le_top)) ?_
-  intro r _hr
-  have h := hGuniform r K hK
-  rw [show (⇑(G r)) = fun y => iteratedFDeriv ℝ r (fun z => ((G 0) z).curry0) y from
-    funext fun y => (hid r y).symm] at h
-  exact h
-
 omit [FiniteDimensional ℝ F] in
 private theorem equicontOn_iteratedFDerivWithin
     {U : Set E} (hU : IsOpen U) (Φ : ℕ → E → F)
@@ -331,6 +257,19 @@ theorem exists_cInf_subseq_on
     (Set.finite_Iic p).eventually_all.2 (fun r hr => key r (Set.mem_Iic.mp hr))
   obtain ⟨k0, hk0⟩ := eventually_atTop.mp hfin
   exact ⟨k0, fun k hk r hr x hx => hk0 k hk r (Set.mem_Iic.mpr hr) x hx⟩
+
+theorem exists_cInf_subseq
+    (Φ : ℕ → E → F) (hΦ : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (Φ k))
+    (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K →
+        ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
+    ∃ (φ : ℕ → ℕ) (Φinf : E → F),
+      StrictMono φ ∧ ContDiff ℝ (⊤ : ℕ∞) Φinf ∧
+        MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf := by
+  obtain ⟨φ, Φinf, hφ, hsmooth, hconv⟩ :=
+    exists_cInf_subseq_on (U := Set.univ) isOpen_univ Φ
+      (fun k => (hΦ k).contDiffOn)
+      (fun r K hK _ => hbdd r K hK)
+  exact ⟨φ, Φinf, hφ, contDiffOn_univ.mp hsmooth, hconv⟩
 
 end MapArzelaAscoli
 

@@ -18,11 +18,11 @@ variable {ε : ℝ}
 theorem isInvertible_of_injective_of_finrank_eq {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] (hEF : Module.finrank ℝ E = Module.finrank ℝ F) {A : E →L[ℝ] F}
-    (hA : Injective A) : A.IsInvertible := by
-  have hAs : Surjective A :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hEF (f := (A : E →ₗ[ℝ] F))).mp hA
-  exact ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
-    (LinearMap.range_eq_top.mpr hAs), rfl⟩
+    (hA : Injective A) : A.IsInvertible :=
+  ⟨ContinuousLinearEquiv.ofBijective A (LinearMap.ker_eq_bot.mpr hA)
+    (LinearMap.range_eq_top.mpr
+      ((LinearMap.injective_iff_surjective_of_finrank_eq_finrank hEF
+        (f := (A : E →ₗ[ℝ] F))).mp hA)), rfl⟩
 
 theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]

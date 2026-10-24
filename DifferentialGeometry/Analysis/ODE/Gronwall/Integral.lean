@@ -45,51 +45,6 @@ private lemma primitive_hasDerivAt {f₀ : ℝ → ℝ} (hf₀ : Continuous f₀
     hf₀.stronglyMeasurable.stronglyMeasurableAtFilter
     hf₀.continuousAt
 
-theorem gronwall_integral_le
-    {T A K : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
-    {f : ℝ → ℝ} (hf_cont : ContinuousOn f (Set.Icc 0 T))
-    (hf_int : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      f t ≤ A + K * ∫ τ in (0 : ℝ)..t, f τ) :
-    ∀ t ∈ Set.Icc (0:ℝ) T, f t ≤ A * Real.exp (K * t) := by
-  set f₀ : ℝ → ℝ := clamp T f with hf₀def
-  have hf₀_cont : Continuous f₀ := continuous_clamp hT hf_cont
-  have hf₀_int_eq : ∀ t ∈ Set.Icc (0:ℝ) T,
-      ∫ τ in (0:ℝ)..t, f₀ τ = ∫ τ in (0:ℝ)..t, f τ := fun _ ht => integral_clamp_eq ht
-  have hf₀_eq : ∀ t ∈ Set.Icc (0:ℝ) T, f₀ t = f t := fun _ ht => clamp_eq_of_mem ht
-  set g : ℝ → ℝ := fun t => A + K * ∫ τ in (0:ℝ)..t, f₀ τ with hgdef
-  have hg_cont : Continuous g :=
-    continuous_const.add (continuous_const.mul (primitive_continuous hf₀_cont))
-  have hg_deriv : ∀ t : ℝ, HasDerivAt g (K * f₀ t) t := fun t =>
-    ((primitive_hasDerivAt hf₀_cont t).const_mul K).const_add A
-  have hfg : ∀ t ∈ Set.Icc (0:ℝ) T, f t ≤ g t := by
-    intro t ht
-    have hbd := hf_int t ht
-    change f t ≤ A + K * ∫ τ in (0:ℝ)..t, f₀ τ
-    rw [hf₀_int_eq t ht]; exact hbd
-  have hslope :
-      ∀ t ∈ Set.Ico (0:ℝ) T, ∀ r, K * f₀ t < r →
-        ∃ᶠ z in 𝓝[>] t, (z - t)⁻¹ * (g z - g t) < r := by
-    intro t _ r hr
-    exact (hg_deriv t).hasDerivWithinAt.liminf_right_slope_le hr
-  have hbound : ∀ t ∈ Set.Ico (0:ℝ) T, K * f₀ t ≤ K * g t + 0 := by
-    intro t ht
-    have ht' : t ∈ Set.Icc (0:ℝ) T := ⟨ht.1, ht.2.le⟩
-    have hft : f₀ t ≤ g t := by rw [hf₀_eq t ht']; exact hfg t ht'
-    have := mul_le_mul_of_nonneg_left hft hK
-    linarith
-  have hg0 : g 0 ≤ A := by
-    change A + K * ∫ τ in (0:ℝ)..0, f₀ τ ≤ A
-    rw [intervalIntegral.integral_same, mul_zero, add_zero]
-  have hgB : ∀ t ∈ Set.Icc (0:ℝ) T, g t ≤ gronwallBound A K 0 (t - 0) :=
-    le_gronwallBound_of_liminf_deriv_right_le
-      (f' := fun t => K * f₀ t) hg_cont.continuousOn hslope hg0 hbound
-  intro t ht
-  have hfg_t : f t ≤ g t := hfg t ht
-  have hgt : g t ≤ gronwallBound A K 0 (t - 0) := hgB t ht
-  have hsim : gronwallBound A K 0 (t - 0) = A * Real.exp (K * t) := by
-    rw [gronwallBound_ε0, sub_zero]
-  linarith [hgt, hfg_t, hsim.le, hsim.ge]
-
 theorem integral_gronwall_le_affine
     {T A B K : ℝ} (hT : 0 ≤ T) (hB : 0 ≤ B) (hK : 0 ≤ K)
     {f : ℝ → ℝ} (hf_cont : ContinuousOn f (Set.Icc 0 T))
@@ -177,5 +132,19 @@ theorem integral_gronwall_le_affine
           = A * Real.exp (K * t) + B * t * Real.exp (K * t) := by ring
       linarith
   linarith [hgt, hfg_t, hbnd_le]
+
+
+theorem gronwall_integral_le
+    {T A K : ℝ} (hT : 0 ≤ T) (hK : 0 ≤ K)
+    {f : ℝ → ℝ} (hf_cont : ContinuousOn f (Set.Icc 0 T))
+    (hf_int : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      f t ≤ A + K * ∫ τ in (0 : ℝ)..t, f τ) :
+    ∀ t ∈ Set.Icc (0:ℝ) T, f t ≤ A * Real.exp (K * t) := by
+  have h := integral_gronwall_le_affine (A := A) (B := 0) (K := K) hT le_rfl hK hf_cont
+    (by
+      intro t ht
+      simpa only [zero_mul, add_zero] using hf_int t ht)
+  intro t ht
+  simpa only [zero_mul, add_zero] using h t ht
 
 end DifferentialGeometry.Analysis.ODE

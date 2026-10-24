@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciReaction
 
 set_option autoImplicit false
 
@@ -58,62 +59,9 @@ private theorem upper_bound_reaction_diagonal
         (((1 / 2 : ℝ) * metricTracePair0SAt g Ric) •
           metricTensorField g x - Ric)
         (vec2 (I := I) (basis 0) (basis 0)) =
-      2 * (r1 - r2) * (r1 - r3) := by
-  classical
-  let A : Tensor02At (I := I) (M := M) x :=
-    ((1 / 2 : ℝ) * metricTracePair0SAt g Ric) •
-      metricTensorField g x - Ric
-  have htraceA :
-      metricTracePair0SAt g A =
-        (1 / 2 : ℝ) * metricTracePair0SAt g Ric := by
-    dsimp only [A]
-    rw [metricTracePair0SAt_sub, metricTracePair0SAt_smul,
-      metricTrace_metric3 basis horth]
-    ring
-  have hrecover :
-      metricTracePair0SAt g A • metricTensorField g x - A = Ric := by
-    rw [htraceA]
-    dsimp only [A]
-    abel
-  have hcomponents :
-      (fun i j : Fin 3 =>
-        Ric (vec2 (I := I) (basis i) (basis j))) =
-          ricciDiag3 r1 r2 r3 := by
-    funext i j
-    exact hdiag i j
-  have hRm :
-      (fun a b c d : Fin 3 =>
-        rm04OfRic3At g Ric
-          (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) =
-        standardRmOfRic3 (ricciDiag3 r1 r2 r3) := by
-    funext a b c d
-    rw [rm04OfRic3At_comp_orthonormal basis horth Ric a b c d,
-      hcomponents]
-  have hnorm := ricciNorm3_comp_orthonormal basis horth Ric
-  rw [hcomponents] at hnorm
-  have htrace := metricTrace_comp_orthonormal basis horth Ric
-  rw [hcomponents] at htrace
-  have hreaction :=
-    ricciReaction3At_comp_orthonormal basis horth Ric 0 0
-  rw [hRm, hcomponents] at hreaction
-  have hmetric :
-      metricTensorField g x
-        (vec2 (I := I) (basis 0) (basis 0)) = 1 := by
-    simpa [metricTensorField_apply, vec2,
-      DifferentialGeometry.Geometry.Curvature.vec2, delta3]
-      using horth 0 0
-  change ricciUpperBoundReactAt g A
-    (vec2 (I := I) (basis 0) (basis 0)) = _
-  dsimp only [ricciUpperBoundReactAt]
-  rw [hrecover]
-  simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply]
-  rw [hnorm, htrace, hreaction, hmetric, hdiag 0 0]
-  norm_num [ricciNorm3, ricciScal3, ricciPresReact, ricciSq3,
-    standardRmOfRic3, ricciDiag3, delta3, Fin.sum_univ_three,
-    show (2 : Fin 3) ≠ 0 by decide,
-    show (0 : Fin 3) ≠ 2 by decide,
-    show (2 : Fin 3) ≠ 1 by decide]
-  ring
+      2 * (r1 - r2) * (r1 - r3) :=
+  DifferentialGeometry.Geometry.Curvature.ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
+    g x Ric basis horth r1 r2 r3 hdiag
 
 theorem ricci_upper_bound_reaction_in_eigenframe
     {D : RealTimeInterval} [T2Space M]

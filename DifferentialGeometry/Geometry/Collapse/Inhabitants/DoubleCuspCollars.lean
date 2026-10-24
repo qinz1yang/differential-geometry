@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroOnOpen
 
 set_option autoImplicit false
 
@@ -296,66 +297,17 @@ private theorem doubleCusp_nabla_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
     (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0)
-    {p : CuspHalfSpace} (hp : p ∈ U) : metricCovariantDerivative g s T p = 0 := by
-  let tensorTopology := tensor0SBundleTopology (𝕜 := ℝ) (I := halfCollarModel)
-    (M := CuspHalfSpace) (s + 1)
-  have he : tensor0SModelInChart (I := halfCollarModel) s p T =ᶠ[
-      𝓝 (extChartAt halfCollarModel p p)] (fun y => 0) := by
-    have hu : ∀ᶠ y in 𝓝 (extChartAt halfCollarModel p p),
-        (extChartAt halfCollarModel p).symm y ∈ U := by
-      apply (continuousAt_extChartAt_symm p).eventually
-      change U ∈ 𝓝 ((extChartAt halfCollarModel p).symm
-        (extChartAt halfCollarModel p p))
-      rw [extChartAt_to_inv]
-      exact hU.mem_nhds hp
-    filter_upwards [hu] with y hy
-    ext slots
-    rw [tensor0SModelInChart_apply, hT _ hy]
-    rfl
-  have hd : fderivWithin ℝ (tensor0SModelInChart (I := halfCollarModel) s p T)
-      (range halfCollarModel) (extChartAt halfCollarModel p p) = 0 := by
-    rw [he.fderivWithin_eq_of_nhds]
-    erw [fderivWithin_const]
-    rfl
-  have h0 : tensor0SModelAt (I := halfCollarModel) s p p (T p) = 0 := by
-    ext slots
-    rw [tensor0SModelAt_apply, hT p hp]
-    rfl
-  have hz : ∀ Γ, totalCovDerivTensor0SModelAt (𝕜 := ℝ)
-      (E := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
-        EuclideanSpace ℝ (Fin 1)) s 0 Γ 0 = 0 := by
-    intro Γ
-    ext slots
-    have hslot : slots = Fin.cons (slots 0) (fun j => slots j.succ) := by
-      exact (Fin.cons_self_tail slots).symm
-    rw [hslot, totalCovDeriv_tensor0SModelAt_apply_cons]
-    simp only [covariantDerivTensor0SModelAt, zero_apply, lieDerivCorrection, substituteArg,
-      zero_sub, neg_apply, sum_apply, ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      Finset.sum_const_zero, neg_zero]
-  unfold metricCovariantDerivative
-  rw [hd, h0, hz]
-  let e := trivializationAt (Tensor0SModel (s + 1) ℝ
-    ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)))
-    (fun q : CuspHalfSpace => Tensor0SSpace (s + 1) halfCollarModel q) p
-  change e.symm p 0 = 0
-  have hb : p ∈ e.baseSet := mem_baseSet_trivializationAt
-    (Tensor0SModel (s + 1) ℝ
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)))
-    (fun q : CuspHalfSpace => Tensor0SSpace (s + 1) halfCollarModel q) p
-  rw [← e.symmL_apply (R := ℝ) hb]
-  exact map_zero (e.symmL ℝ p)
+    {p : CuspHalfSpace} (hp : p ∈ U) : metricCovariantDerivative g s T p = 0 :=
+  DifferentialGeometry.Geometry.Connection.metricCovariantDerivative_eq_zero_of_eq_zero_on_open
+    g s T hU hT hp
 
 private theorem doubleCusp_iterated_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
     (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0) (k : ℕ) :
-    ∀ p ∈ U, iteratedMetricCovariantDerivative g s T k p = 0 := by
-  induction k with
-  | zero => exact hT
-  | succ k hk =>
-    intro p hp
-    exact doubleCusp_nabla_zero_on_open g (s + k)
-      (iteratedMetricCovariantDerivative g s T k) hU hk hp
+    ∀ p ∈ U, iteratedMetricCovariantDerivative g s T k p = 0 :=
+  DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
+    g s T hU hT k
 
 theorem doubleCuspMetricError_zero (a : ℝ) (ha : 0 < a) (i : Fin 2)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
@@ -372,12 +324,11 @@ theorem doubleCuspMetricError_iterated_zero (a : ℝ) (ha : 0 < a) (i : Fin 2)
     iteratedMetricCovariantDerivative (doubleCuspReference a ha).metric 2
       (cuspMetricError (W := annulusCircleCarrier.{u}) (doubleCuspMetric.{u} a ha)
         (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) k p = 0 :=
-  doubleCusp_iterated_zero_on_open (doubleCuspReference a ha).metric 2
+  DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
+    (doubleCuspReference a ha).metric 2
     (cuspMetricError (W := annulusCircleCarrier.{u}) (doubleCuspMetric.{u} a ha)
       (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) doubleCuspDomain_open
-    (fun q hq => show cuspMetricError (W := annulusCircleCarrier.{u})
-      (doubleCuspMetric.{u} a ha) (doubleCuspReference a ha)
-      (doubleCuspCollar.{u} i) q = 0 from doubleCuspMetricError_zero a ha i hq) k p hp
+    (fun _ hq => doubleCuspMetricError_zero a ha i hq) k p hp
 
 def doubleCuspEmbedding (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     CuspEmbedding annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K 0

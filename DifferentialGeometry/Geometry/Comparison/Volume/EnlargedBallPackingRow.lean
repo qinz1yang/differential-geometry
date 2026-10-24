@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
+import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 set_option autoImplicit false
 
@@ -16,35 +17,9 @@ theorem ratio_mem_Icc {X : Type*} [PseudoMetricSpace X] {ρ : X → ℝ} {Λ : N
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C : ℝ}
     (hbudget : (Λ : ℝ) * max R C ≤ 1 / 4) {c p : X} {S : Set X}
     (hS : S ⊆ closedBall c (C * ρ c)) (hmeet : (S ∩ ball p (R * ρ p)).Nonempty) :
-    ρ c / ρ p ∈ Icc (1 / 2 : ℝ) 2 := by
-  obtain ⟨y, hyS, hyD⟩ := hmeet
-  have hyc : dist y c ≤ C * ρ c := mem_closedBall.mp (hS hyS)
-  have hyp : dist y p < R * ρ p := mem_ball.mp hyD
-  have hd : dist c p ≤ R * ρ p + C * ρ c := by
-    have := dist_triangle c y p
-    rw [dist_comm c y] at this
-    linarith
-  have hL : |ρ c - ρ p| ≤ (Λ : ℝ) * dist c p := by
-    have := hρ.dist_le_mul c p
-    rwa [Real.dist_eq] at this
-  have hΛ0 : (0 : ℝ) ≤ Λ := NNReal.coe_nonneg Λ
-  have hΛR : (Λ : ℝ) * R ≤ 1 / 4 :=
-    (mul_le_mul_of_nonneg_left (le_max_left R C) hΛ0).trans hbudget
-  have hΛC : (Λ : ℝ) * C ≤ 1 / 4 :=
-    (mul_le_mul_of_nonneg_left (le_max_right R C) hΛ0).trans hbudget
-  have hpc := hρpos c
-  have hpp := hρpos p
-  have hb : (Λ : ℝ) * dist c p ≤ (Λ * R) * ρ p + (Λ * C) * ρ c := by
-    have := mul_le_mul_of_nonneg_left hd hΛ0
-    linarith
-  have h1 : (Λ * R) * ρ p ≤ 1 / 4 * ρ p := mul_le_mul_of_nonneg_right hΛR hpp.le
-  have h2 : (Λ * C) * ρ c ≤ 1 / 4 * ρ c := mul_le_mul_of_nonneg_right hΛC hpc.le
-  have habs := abs_le.mp (hL.trans hb)
-  constructor
-  · rw [le_div_iff₀ hpp]
-    linarith [habs.1]
-  · rw [div_le_iff₀ hpp]
-    linarith [habs.2]
+    ρ c / ρ p ∈ Icc (1 / 2 : ℝ) 2 :=
+  DifferentialGeometry.Geometry.Metric.scale_ratio_mem_Icc_of_lipschitz
+    hρ hρpos hbudget hS hmeet
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

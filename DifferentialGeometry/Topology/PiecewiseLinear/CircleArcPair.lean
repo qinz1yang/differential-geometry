@@ -84,7 +84,7 @@ private theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc_planar
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc
+private theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc_aux
     {S D A B : Set E} (hS : IsPLSphere 1 S) (hD : IsPLBall 1 D) (hDS : D ⊆ S)
     (hA : IsPLBall 1 A) (hAS : A ⊆ S) (hB : IsPLBall 1 B) (hBS : B ⊆ S)
     (hDA : Disjoint D A) (hDB : Disjoint D B) :
@@ -131,12 +131,21 @@ theorem exists_isPLHomeomorphOn_map_arc_pair_eqOn_arc
     apply disjoint_left.mpr
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, heq⟩
     exact disjoint_left.mp hdis hx (hf.bijOn.injOn (hD₁S hy) (hD₀S hx) heq ▸ hy)
-  obtain ⟨k, hk, hkA, hkfix⟩ := exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc
+  obtain ⟨k, hk, hkA, hkfix⟩ := exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc_aux
     hS' (hD₀.of_isPLHomeomorphOn hg) hD₀'S' hA hAS hD₁' hD₁'S' hDA hdis'
   refine ⟨k ∘ f, hf.trans hk, ?_, (image_comp k f D₁).trans hkA⟩
   intro x hx
   change k (f x) = g x
   exact (hkfix (hfD₀ ▸ mem_image_of_mem f hx)).trans (hfg hx)
+
+theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc
+    {S D A B : Set E} (hS : IsPLSphere 1 S) (hD : IsPLBall 1 D) (hDS : D ⊆ S)
+    (hA : IsPLBall 1 A) (hAS : A ⊆ S) (hB : IsPLBall 1 B) (hBS : B ⊆ S)
+    (hDA : Disjoint D A) (hDB : Disjoint D B) :
+    ∃ G : E → E, IsPLHomeomorphOn G S S ∧ G '' A = B ∧ EqOn G id D := by
+  obtain ⟨G, hG, hGfix, hGA⟩ := exists_isPLHomeomorphOn_map_arc_pair_eqOn_arc
+    hS hS hD hDS hA hAS hDA hB hBS hDB (g := id) hD.isPolyhedron.isPLHomeomorphOn_id hDS
+  exact ⟨G, hG, hGA, hGfix⟩
 
 open Classical in
 theorem exists_isPLHomeomorphOn_map_arc_pair_of_boundaryComplex

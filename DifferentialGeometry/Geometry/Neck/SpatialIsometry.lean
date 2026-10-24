@@ -30,7 +30,7 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N] [T2Space N]
 
-theorem SpatialNeck.exists_image_of_local_isometry
+theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
     {g : SmoothRiemannianMetric I3 M} {h : SmoothRiemannianMetric I3 N}
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (f : M → N) (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f)
@@ -38,8 +38,9 @@ theorem SpatialNeck.exists_image_of_local_isometry
       g.inner x v w = h.inner (f x) (mfderiv I3 I3 f x v) (mfderiv I3 I3 f x w)) :
     ∃ out : SpatialNeck h eps (f p), out.center = nk.center ∧
       (∀ z, out.map z = f (nk.map z)) ∧ out.map.source = nk.map.source := by
-  have hne : (univ : Set M).Nonempty := ⟨p,mem_univ _⟩
-  obtain ⟨F,hsource,_,hmap⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  have hne : (univ : Set M).Nonempty := ⟨p, mem_univ _⟩
+  obtain ⟨F, hsource, _, hmap⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (fun x : (univ : Set M) => hf x.val) isOpen_univ hne hinj.injOn
   let Φ := partialDiffeomorphTransMixed nk.map F
   have hΦ (z : Cylinder) : Φ z = f (nk.map z) := by
@@ -49,14 +50,14 @@ theorem SpatialNeck.exists_image_of_local_isometry
     ext z
     change (z ∈ nk.map.source ∧ nk.map z ∈ F.source) ↔ z ∈ nk.map.source
     rw [hsource]
-    simp only [mem_univ,and_true]
+    simp only [mem_univ, and_true]
   have hscalar : metricScalarAt g p = metricScalarAt h (f p) :=
     (curvature_of_injective_local_isometry g h f hf hinj hmetric p).1
   have hQ : 0 < metricScalarAt h (f p) := hscalar ▸ nk.Q_pos
   have hder (z : Cylinder) (hz : z ∈ nk.map.source) (v : TangentSpace IC z) :
       mfderiv IC I3 Φ z v = mfderiv I3 I3 f (nk.map z) (mfderiv IC I3 nk.map z v) := by
     have he : (Φ : Cylinder → N) = f ∘ nk.map := funext hΦ
-    rw [he,mfderiv_comp z ((hf _).mdifferentiableAt (by simp))
+    rw [he, mfderiv_comp z ((hf _).mdifferentiableAt (by simp))
       (nk.map.mdifferentiableAt (by simp) hz)]
     rfl
   let cmp : MetricComparisonOn (fun _ => nk.cylinder.metric 0)
@@ -75,7 +76,7 @@ theorem SpatialNeck.exists_image_of_local_isometry
           metricScalarAt h (f p) * h.inner (Φ z)
             (show ThreeSpace from mfderiv IC I3 Φ z (v 0))
             (show ThreeSpace from mfderiv IC I3 Φ z (v 1))
-        rw [hd0,hd1,hmetric,hscalar,hΦ]
+        rw [hd0, hd1, hmetric, hscalar, hΦ]
       jet := nk.comparison.jet
       jet_zero := nk.comparison.jet_zero
       jet_succ := nk.comparison.jet_succ
@@ -90,7 +91,17 @@ theorem SpatialNeck.exists_image_of_local_isometry
     center := nk.center
     center_eq := ?_
     domain := fun z hz => hsrc.symm ▸ nk.domain hz
-    comparison := cmp },rfl,hΦ,hsrc⟩
-  rw [hΦ,nk.center_eq]
+    comparison := cmp }, rfl, hΦ, hsrc⟩
+  rw [hΦ, nk.center_eq]
+
+theorem SpatialNeck.exists_image_of_local_isometry
+    {g : SmoothRiemannianMetric I3 M} {h : SmoothRiemannianMetric I3 N}
+    {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    (f : M → N) (hf : IsLocalDiffeomorph I3 I3 ∞ f) (hinj : Injective f)
+    (hmetric : ∀ (x : M) (v w : TangentSpace I3 x),
+      g.inner x v w = h.inner (f x) (mfderiv I3 I3 f x v) (mfderiv I3 I3 f x w)) :
+    ∃ out : SpatialNeck h eps (f p), out.center = nk.center ∧
+      (∀ z, out.map z = f (nk.map z)) ∧ out.map.source = nk.map.source := by
+  exact SpatialNeck.pushforwardOfInjectiveLocalIsometry nk f hf hinj hmetric
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

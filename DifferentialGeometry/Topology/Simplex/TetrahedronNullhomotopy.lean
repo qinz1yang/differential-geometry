@@ -19,7 +19,8 @@ theorem boundarySphereDesc_nullhomotopic_of_triangleGenLoop_relation
       ⟦Simplex.triangleGenLoop (g i) x (hg i)⟧
       q 0 * q 2 = q 1 * q 3) :
     (Simplex.boundarySphereDesc g hcompat).Nullhomotopic := by
-  obtain ⟨F, hF⟩ := exists_tetrahedron_extension_of_triangleGenLoop_relation g hg h
+  obtain ⟨F, hF⟩ :=
+    (exists_tetrahedron_extension_iff_triangleGenLoop_relation g hg).mpr h
   exact Simplex.boundarySphereDesc_nullhomotopic_of_extension g hcompat F hF
 
 end DifferentialGeometry.Topology

@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.V
 noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff
 open Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman

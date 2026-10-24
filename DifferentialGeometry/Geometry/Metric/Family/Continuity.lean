@@ -2,6 +2,9 @@ import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
+import Mathlib.Topology.Instances.ENNReal.Lemmas
+import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -591,3 +594,101 @@ theorem MetricFamilySmoothOn.metricCLMSection_continuousOn_carrier
   metricCLMSection_continuousOn_of_chartGram g D.carrier hg.chartGramMatrix_continuousOn_carrier
 
 end DifferentialGeometry.Geometry.Curvature
+
+
+namespace DifferentialGeometry
+
+open Set Filter
+
+open scoped _root_.Topology ContDiff ENNReal
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M]
+
+theorem continuousOn_min_riemannianEDist_of_uniform_equiv
+    (g : ℝ → SmoothRiemannianMetric I M) {a b c R : ℝ} {p : M}
+    (hlo : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x : M,
+      min (riemannianEDistOf (g t) p x) (ENNReal.ofReal R) ≤
+        ENNReal.ofReal (Real.exp (c * |s - t|)) *
+          min (riemannianEDistOf (g s) p x) (ENNReal.ofReal R))
+    (hhi : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x : M,
+      min (riemannianEDistOf (g s) p x) (ENNReal.ofReal R) ≤
+        ENNReal.ofReal (Real.exp (c * |s - t|)) *
+          min (riemannianEDistOf (g t) p x) (ENNReal.ofReal R)) :
+    ContinuousOn
+      (fun q : ℝ × M =>
+        min (riemannianEDistOf (g q.1) p q.2) (ENNReal.ofReal R))
+      (Icc a b ×ˢ (univ : Set M)) := by
+  intro q hq
+  let C : ℝ := max c 0
+  have hC : 0 ≤ C := le_max_right c 0
+  have hcle : c ≤ C := le_max_left c 0
+  have hlo' : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x : M,
+      min (riemannianEDistOf (g t) p x) (ENNReal.ofReal R) ≤
+        ENNReal.ofReal (Real.exp (C * |s - t|)) *
+          min (riemannianEDistOf (g s) p x) (ENNReal.ofReal R) := by
+    intro s hs t ht x
+    exact (hlo s hs t ht x).trans (mul_le_mul'
+      (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
+        (mul_le_mul_of_nonneg_right hcle (abs_nonneg _)))) le_rfl)
+  have hhi' : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x : M,
+      min (riemannianEDistOf (g s) p x) (ENNReal.ofReal R) ≤
+        ENNReal.ofReal (Real.exp (C * |s - t|)) *
+          min (riemannianEDistOf (g t) p x) (ENNReal.ofReal R) := by
+    intro s hs t ht x
+    exact (hhi s hs t ht x).trans (mul_le_mul'
+      (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
+        (mul_le_mul_of_nonneg_right hcle (abs_nonneg _)))) le_rfl)
+  let A : ℝ × M → ℝ := fun z => C * |z.1 - q.1|
+  let d : ℝ → M → ℝ≥0∞ := fun t x =>
+    min (riemannianEDistOf (g t) p x) (ENNReal.ofReal R)
+  let d₀ : ℝ × M → ℝ≥0∞ := fun z => d q.1 z.2
+  have hA : Continuous A :=
+    continuous_const.mul (continuous_fst.sub continuous_const).abs
+  have hd₀ : Continuous d₀ :=
+    ((DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
+      (g q.1) p).comp continuous_snd).min continuous_const
+  have hlow (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x : M) :
+      ENNReal.ofReal (Real.exp (-(C * |s - t|))) * d t x ≤ d s x := by
+    have hh := hhi' t ht s hs x
+    rw [abs_sub_comm t s] at hh
+    calc
+      _ ≤ ENNReal.ofReal (Real.exp (-(C * |s - t|))) *
+          (ENNReal.ofReal (Real.exp (C * |s - t|)) * d s x) :=
+        mul_le_mul' le_rfl hh
+      _ = d s x := by
+        rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add,
+          neg_add_cancel, Real.exp_zero, ENNReal.ofReal_one, one_mul]
+  have hhigh (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x : M) :
+      d s x ≤ ENNReal.ofReal (Real.exp (C * |s - t|)) * d t x := by
+    have hh := hlo' t ht s hs x
+    rw [abs_sub_comm t s] at hh
+    exact hh
+  have hloc : Continuous (fun z => ENNReal.ofReal (Real.exp (-A z)) * d₀ z) :=
+    (ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp hA.neg)).ennreal_mul hd₀
+      (fun _ => Or.inl (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne')
+      (fun _ => Or.inr ENNReal.ofReal_ne_top)
+  have hhic : Continuous (fun z => ENNReal.ofReal (Real.exp (A z)) * d₀ z) :=
+    (ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp hA)).ennreal_mul hd₀
+      (fun _ => Or.inl (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne')
+      (fun _ => Or.inr ENNReal.ofReal_ne_top)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (g := fun z => ENNReal.ofReal (Real.exp (-A z)) * d₀ z)
+    (h := fun z => ENNReal.ofReal (Real.exp (A z)) * d₀ z) ?_ ?_ ?_ ?_
+  · change Tendsto _ (𝓝 q ⊓ principal (Icc a b ×ˢ univ)) _
+    simpa only [A, d, d₀, sub_self, abs_zero, mul_zero, neg_zero,
+      Real.exp_zero, ENNReal.ofReal_one, one_mul] using
+      (hloc.tendsto q).mono_left inf_le_left
+  · change Tendsto _ (𝓝 q ⊓ principal (Icc a b ×ˢ univ)) _
+    simpa only [A, d, d₀, sub_self, abs_zero, mul_zero,
+      Real.exp_zero, ENNReal.ofReal_one, one_mul] using
+      (hhic.tendsto q).mono_left inf_le_left
+  · filter_upwards [self_mem_nhdsWithin] with z hz
+    exact hlow z.1 q.1 hz.1 hq.1 z.2
+  · filter_upwards [self_mem_nhdsWithin] with z hz
+    exact hhigh z.1 q.1 hz.1 hq.1 z.2
+
+end DifferentialGeometry

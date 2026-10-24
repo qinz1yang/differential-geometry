@@ -2,6 +2,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Logic.Equiv.Basic
 import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
 
 namespace DifferentialGeometry.Topology
 
@@ -87,13 +88,14 @@ theorem exists_homeomorph_extension_of_isClosedEmbedding {f : Y → X}
     have hk : f (k.symm x) = x := congrArg Subtype.val (k.apply_symm_apply x)
     change k (e (k.symm x)) = x
     rw [hfix (k.symm x) (hk.symm ▸ hx), k.apply_symm_apply]
-  refine ⟨extendHomeomorphClosed hf.isClosed_range e' he', ?_, ?_⟩
+  refine ⟨e'.extendById hf.isClosed_range he', ?_, ?_⟩
   · intro y
-    change extendHomeomorphClosed hf.isClosed_range e' he' (k y : range f) = _
-    rw [extendHomeomorphClosed_apply]
+    change e'.extendById hf.isClosed_range he' (k y : range f) = _
+    rw [Homeomorph.extendById_apply_of_mem e' hf.isClosed_range he' (k y).2]
     change f (e (k.symm (k y))) = f (e y)
     rw [k.symm_apply_apply]
-  · exact fun x hx => extendHomeomorphClosed_eq_self_of_not_mem_interior _ _ _ hx
+  · exact fun x hx =>
+      Homeomorph.extendById_eqOn_compl_interior e' hf.isClosed_range he' hx
 
 theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
     (hf : IsClosedEmbedding f) (hopen : IsOpen (f '' diskInterior n)) :

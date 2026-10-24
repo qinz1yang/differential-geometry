@@ -98,9 +98,7 @@ theorem heatSemigroup_in_laplacianDomainPow_succ_explicit
       u_h ∈ laplacianDomainPow (I := I) (M := M) g (k + 1) ∧
         H1ComplToLp (I := I) (M := M) g u_h =
           heatSemigroup (I := I) (M := M) g t u_0 :=
-  ⟨heatSemigroupExplicitLift (I := I) (M := M) g k t u_0,
-    heatSemigroupExplicitLift_mem (I := I) (M := M) g k t u_0,
-    H1ComplToLp_heatSemigroupExplicitLift (I := I) (M := M) g k ht u_0⟩
+  heatSemigroup_mem_laplacianDomainPow_all (I := I) (M := M) g ht u_0 (k + 1)
 
 end HeatEquation
 end Analysis

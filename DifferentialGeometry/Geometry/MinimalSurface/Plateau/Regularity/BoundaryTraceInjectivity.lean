@@ -1,6 +1,7 @@
 import Mathlib.Order.Hom.Set
 import Mathlib.Topology.Order.MonotoneContinuity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+import DifferentialGeometry.Topology.Circle.Lift
 
 set_option autoImplicit false
 
@@ -17,22 +18,8 @@ private theorem injective_circleMap_of_strictMono_lift
     (ha : Continuous a) (hmono : StrictMono a)
     (hperiod : ∀ t, a (t + 1) = a t + 1)
     (hlift : ∀ t : ℝ, (a t : loopCircle) = σ (t : loopCircle)) :
-    Function.Injective σ := by
-  let f : CircleDeg1Lift :=
-    { toFun := a
-      monotone' := hmono.monotone
-      map_add_one' := hperiod }
-  have hsur : Function.Surjective a :=
-    (CircleDeg1Lift.continuous_iff_surjective f).mp ha
-  let F : ℝ ≃ₜ ℝ := (hmono.orderIsoOfSurjective a hsur).toHomeomorph
-  let H : loopCircle ≃ₜ loopCircle := affineCircleHomeomorph F hperiod
-  have hH (θ : loopCircle) : H θ = σ θ := by
-    obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
-    change (a t : loopCircle) = σ (t : loopCircle)
-    exact hlift t
-  intro θ η h
-  apply H.injective
-  rw [hH, hH, h]
+    Function.Injective σ :=
+  DifferentialGeometry.Topology.injective_circleMap_of_strictMono_lift ha hmono hperiod hlift
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

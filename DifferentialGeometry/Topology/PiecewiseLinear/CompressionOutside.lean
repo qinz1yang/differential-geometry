@@ -8,6 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.CompressionReroute
 import DifferentialGeometry.Topology.PiecewiseLinear.CompressionShell
 import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTraceCarry
 import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
+import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
 open Set Topology
 
@@ -101,21 +102,28 @@ theorem finite_setOf_carrier_inter_nonempty (hctrl : CarrierControl U 𝒦 h η 
     {t' | t' ∈ 𝒦.complex.faces ∧ (H t' ∩ H t).Nonempty}.Finite := by
   obtain ⟨-, hHU, hlf, -, hcell, -⟩ := hctrl
   have hK : IsCompact (H t) := (hcell t ht).isCompact
-  have hloc : ∀ y ∈ H t, ∃ O : Set M₂, IsOpen O ∧ y ∈ O ∧
-      {t' | t' ∈ 𝒦.complex.faces ∧ (H t' ∩ O).Nonempty}.Finite := by
+  have hloc : ∀ y ∈ H t, ∃ O : Set M₂, O ∈ 𝓝 y ∧
+      {t' : {t' // t' ∈ 𝒦.complex.faces} | (H t'.1 ∩ O).Nonempty}.Finite := by
     intro y hy
     obtain ⟨V, hV, hfin⟩ := hlf y (hHU t ht hy)
     obtain ⟨O, hO, hyO, hOV⟩ := mem_nhdsWithin.mp hV
-    refine ⟨O, hO, hyO, hfin.subset ?_⟩
-    rintro t' ⟨ht', z, hzH, hzO⟩
-    exact ⟨ht', z, hzH, hOV ⟨hzO, hHU t' ht' hzH⟩⟩
-  choose! O hO hyO hOfin using hloc
-  obtain ⟨b, hbsub, hbfin, hbcover⟩ := hK.elim_finite_subcover_image (c := O) hO
-    fun y hy => mem_iUnion₂.mpr ⟨y, hy, hyO y hy⟩
-  refine (hbfin.biUnion fun y hy => hOfin y (hbsub hy)).subset ?_
-  rintro t' ⟨ht', z, hzt', hzt⟩
-  obtain ⟨y, hyb, hzy⟩ := mem_iUnion₂.mp (hbcover hzt)
-  exact mem_iUnion₂.mpr ⟨y, hyb, ht', z, hzt', hzy⟩
+    refine ⟨O, hO.mem_nhds hyO, ?_⟩
+    refine (hfin.preimage Subtype.val_injective.injOn).subset ?_
+    rintro t' ⟨z, hzH, hzO⟩
+    exact ⟨t'.2, z, hzH, hOV ⟨hzO, hHU t'.1 t'.2 hzH⟩⟩
+  have hfin := DifferentialGeometry.Topology.finite_setOf_inter_nonempty_of_isCompact_of_locallyFinite
+    (sc := fun t' : {t' // t' ∈ 𝒦.complex.faces} => H t'.1)
+    (Y := H t) (K := H t) hK subset_rfl hloc
+  have himg : Subtype.val '' {t' : {t' // t' ∈ 𝒦.complex.faces} | (H t'.1 ∩ H t).Nonempty}
+      = {t' | t' ∈ 𝒦.complex.faces ∧ (H t' ∩ H t).Nonempty} := by
+    ext t'
+    constructor
+    · rintro ⟨t'', ht'', rfl⟩
+      exact ⟨t''.2, ht''⟩
+    · rintro ⟨ht'face, ht'ne⟩
+      exact ⟨⟨t', ht'face⟩, ht'ne, rfl⟩
+  rw [← himg]
+  exact hfin.image Subtype.val
 
 omit [FiniteDimensional ℝ Ea] in
 theorem finite_setOf_faceBall_inter_nonempty (hcut : CutFrame U 𝒦 𝒦' src srcBd)

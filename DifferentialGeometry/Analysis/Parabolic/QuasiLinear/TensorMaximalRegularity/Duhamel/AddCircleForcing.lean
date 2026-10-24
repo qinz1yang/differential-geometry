@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivativeComposition
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.ForcingLift
 
 noncomputable section
 
@@ -253,12 +254,37 @@ theorem exists_timeL2_parabolic_forcing_lift
         Lh (U t i) + FH t i =
           mh (a t) (parameterSecondDerivativeHs g m (f₀ i + U t i)) + b t i := by
   intro J K ml mh Ll Lh heq
-  let H := fun t => WithLp.toLp 2 (fun i : ι =>
-    mh (a t) (parameterSecondDerivativeHs g m (f₀ i + U t i)) + b t i - Lh (U t i))
-  have hmem : MemLp H 2 (timeMeasure T) :=
-    memLp_nonlinear_parabolic_forcing g (hn.trans hnm) f₀ U a ha haC b
-  let FH := hmem.toLp H
-  have hFH : ∀ᵐ t ∂timeMeasure T, FH t = H t := MemLp.coeFn_toLp hmem
+  let JV : PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
+  let KV : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => K)
+  let LhV : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorScaleLaplacian (g := g) (r := 0) (s := 0) (m : ℝ))
+  let LlV : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorScaleLaplacian (g := g) (r := 0) (s := 0) (n : ℝ))
+  let QhV : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterSecondDerivativeHs g m)
+  let QlV : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterSecondDerivativeHs g n)
+  let mhV : PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) →
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) →
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) :=
+    fun z x => WithLp.toLp 2 (fun i : ι => mh (z i) (x i))
+  let mlV : PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) →
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) →
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) :=
+    fun z x => WithLp.toLp 2 (fun i : ι => ml (z i) (x i))
+  let aH : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) :=
+    fun t => WithLp.toLp 2 (fun _ : ι => a t)
+  let aL : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) := fun t => JV (aH t)
   have hL (v : TensorHs g 0 0 ((m : ℝ) + 2)) : J (Lh v) = Ll (K v) := by
     apply TensorHs.ext
     funext i
@@ -268,23 +294,42 @@ theorem exists_timeL2_parabolic_forcing_lift
     (parameterSecondDerivativeHs_tensorHsInclusion g hnm v).symm
   have hM (v w : TensorHs g 0 0 (m : ℝ)) : J (mh v w) = ml (J v) (J w) :=
     tensorHsInclusion_scalarHsMul g (by simpa using hn) hnm v w
-  refine ⟨FH, ?_, ?_⟩
-  · apply Lp.ext
-    filter_upwards [(ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)).coeFn_compLpL FH,
-      hFH, heq] with t hj hf he
-    rw [hj, hf]
+  have hLs : ∀ x, JV (LhV x) = LlV (KV x) := by
+    intro x
     apply PiLp.ext
     intro i
-    change J (mh (a t) (parameterSecondDerivativeHs g m (f₀ i + U t i)) + b t i -
-      Lh (U t i)) = F t i
-    rw [J.map_sub, J.map_add, hM, hQ, hL]
-    exact (eq_sub_of_add_eq' (he i)).symm
-  · filter_upwards [hFH] with t ht
+    exact hL (x i)
+  have hQs : ∀ x, JV (QhV x) = QlV (KV x) := by
+    intro x
+    apply PiLp.ext
     intro i
-    rw [ht]
-    change Lh (U t i) +
-      (mh (a t) (parameterSecondDerivativeHs g m (f₀ i + U t i)) + b t i - Lh (U t i)) = _
-    abel
+    exact hQ (x i)
+  have hMs : ∀ t x, JV (mhV (aH t) x) = mlV (aL t) (JV x) := by
+    intro t x
+    apply PiLp.ext
+    intro i
+    exact hM (a t) (x i)
+  have hlow : ∀ᵐ t ∂timeMeasure T,
+      LlV (KV (U t)) + F t = mlV (aL t) (QlV (KV (f₀ + U t))) + JV (b t) := by
+    filter_upwards [heq] with t ht
+    apply PiLp.ext
+    intro i
+    simpa only [JV, KV, LlV, QlV, mlV, aL, PiLp.add_apply,
+      ContinuousLinearMap.piLpMap_apply] using ht i
+  have hmem : MemLp (fun t => mhV (aH t) (QhV (f₀ + U t)) + b t - LhV (U t))
+      2 (timeMeasure T) := by
+    convert memLp_nonlinear_parabolic_forcing g (hn.trans hnm) f₀ U a ha haC b using 1
+    funext t
+    apply PiLp.ext
+    intro i
+    rfl
+  obtain ⟨FH, hFH, hhigh⟩ :=
+    DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_forcing_lift
+      JV KV LhV LlV QhV QlV mhV mlV aH aL f₀ U F b hLs hQs hMs hlow hmem
+  refine ⟨FH, hFH, ?_⟩
+  filter_upwards [hhigh] with t ht i
+  simpa only [LhV, QhV, mhV, PiLp.add_apply,
+    ContinuousLinearMap.piLpMap_apply] using congrArg (fun v => v i) ht
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

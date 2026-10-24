@@ -2,6 +2,7 @@ import Mathlib.Topology.MetricSpace.Completion
 import DifferentialGeometry.Geometry.Neck.Spatial
 import DifferentialGeometry.Topology.Manifold.ProductChartGluing
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.MetricSpace.CompletionTendsto
 
 set_option autoImplicit false
 noncomputable section
@@ -69,23 +70,13 @@ theorem global_product_chart_tendsto_endpoint
     ∀ delta : ℝ, 0 < delta → ∃ N : ℕ, ∀ p : Sphere 2, ∀ s : ℝ, (N : ℝ) + 1 ≤ s →
       dist (Q (p, s) : UniformSpace.Completion M) endpoint < delta := by
   intro delta hdelta
-  have hbt : Tendsto (fun n => B * t n) atTop (𝓝 0) := by
-    simpa only [mul_zero] using ht.const_mul B
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (hbt.eventually_lt_const hdelta)
-  refine ⟨N, ?_⟩
+  have hconv := DifferentialGeometry.Topology.tendsto_completion_of_floor_layered_map
+    endpoint (fun n (z : Sphere 2 × ℝ) => P n z) (fun z : Sphere 2 × ℝ => Q z)
+    D t B ht himage hbound (fun a s hs => hformula a s hs)
+  obtain ⟨R, hR⟩ := eventually_atTop.mp (hconv delta hdelta)
+  refine ⟨⌊R⌋₊, ?_⟩
   intro p s hs
-  have hspos : 0 < s := by have hh := Nat.cast_nonneg (α := ℝ) N; linarith
-  let n := ⌊s⌋₊
-  have hNs : (N : ℝ) ≤ s := by linarith
-  have hNn : N ≤ n := Nat.le_floor hNs
-  have hsrc : (p, s - (n : ℝ)) ∈ univ ×ˢ Icc (0 : ℝ) 1 :=
-    ⟨mem_univ _, sub_nonneg.mpr (Nat.floor_le hspos.le), by linarith [Nat.lt_floor_add_one s]⟩
-  have hmem : Q (p, s) ∈ D n := by
-    rw [hformula p s hspos, ← himage n]
-    exact mem_image_of_mem _ hsrc
-  have hupper := hbound n _ hmem
-  have hnN := hN (n + 1) (hNn.trans (Nat.le_succ n))
-  exact hupper.trans hnN
+  exact hR s (by linarith [Nat.lt_floor_add_one R]) p
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

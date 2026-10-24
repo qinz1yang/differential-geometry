@@ -33,6 +33,22 @@ private theorem eq_pair_of_subsets_of_union_eq_union
     · exact False.elim (hd.notMem_of_mem_left (h₀ hxA) hx)
     · exact hxA
 
+theorem IsConnected.subset_or_subset_of_isClosed_of_disjoint_inter
+    {X : Type*} [TopologicalSpace X] {S U V I : Set X}
+    (hS : IsConnected S) (hU : IsClosed U) (hV : IsClosed V)
+    (hcover : S ⊆ U ∪ V) (hinter : U ∩ V = I) (hdisjoint : Disjoint S I) :
+    S ⊆ U ∨ S ⊆ V := by
+  by_contra hside
+  rw [not_or] at hside
+  obtain ⟨x, hxS, hxU⟩ := Set.not_subset.mp hside.1
+  obtain ⟨y, hyS, hyV⟩ := Set.not_subset.mp hside.2
+  have hxV : x ∈ V := (hcover hxS).resolve_left hxU
+  have hyU : y ∈ U := (hcover hyS).resolve_right hyV
+  have hmeet := (isPreconnected_closed_iff.mp hS.isPreconnected)
+    U V hU hV hcover ⟨y, hyS, hyU⟩ ⟨x, hxS, hxV⟩
+  obtain ⟨z, hzS, hzU, hzV⟩ := hmeet
+  exact Set.disjoint_left.mp hdisjoint hzS (hinter ▸ ⟨hzU, hzV⟩)
+
 theorem eq_or_eq_of_two_preconnected_closed_partitions
     {X : Type*} [TopologicalSpace X] {A₀ A₁ B₀ B₁ : Set X}
     (hA₀ : IsPreconnected A₀) (hA₁ : IsPreconnected A₁)

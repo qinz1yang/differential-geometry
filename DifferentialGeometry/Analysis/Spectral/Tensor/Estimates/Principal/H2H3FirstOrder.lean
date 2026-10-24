@@ -2,7 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H4
 
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

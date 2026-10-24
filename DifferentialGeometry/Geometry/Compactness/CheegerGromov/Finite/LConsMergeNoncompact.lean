@@ -123,25 +123,33 @@ theorem exists_lcons_merge_noncompact
                   (fun x => (e x).fst) atTop C := by
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
     ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
-  obtain ⟨A', hA'pos, -, hA'⟩ := exists_uniform_curvature_bound_of_eventual K g hmetric p A hcurv
-  obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hvol.and hsec)
-  have hshift : Tendsto (fun i : ℕ => i + N₀) atTop atTop := tendsto_add_atTop_nat N₀
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
-      hcov, hsecG, W, m, w, hWp, hWc, -, e, he, hcoord⟩ :=
-    exists_finite_cheeger_gromov_limit_with_nonneg_splitting 3 K (by norm_num) (by omega) hr hv
-      A' (fun R _ => hA'pos R) (X := fun i => X (i + N₀)) (fun i => g (i + N₀))
-      (fun i => hmetric (i + N₀)) (fun i => p (i + N₀))
-      (fun i => (hN₀ (i + N₀) (Nat.le_add_left N₀ i)).1) (fun R hR i => hA' R hR (i + N₀))
-      (hη.comp hshift) (hL.comp hshift) (fun i => (hN₀ (i + N₀) (Nat.le_add_left N₀ i)).2)
-      (fun i => Φ (i + N₀)) (hδ.comp hshift)
-  refine ⟨fun i => φ i + N₀, fun a b hab => Nat.add_lt_add_right (hφ hab) N₀, N, mN, cN, hMN, G,
-    q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist, hcov, ?_, hsecG, W, m, w, hWp, hWc,
-    e, he, hcoord⟩
+      hcov, hsecG⟩ :=
+    exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 K
+      (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
+  let := mN
+  let := cN
+  have := hMN
+  have := hprop
+  have hinj : ∀ b : ℝ, ∀ᶠ i in atTop, InjOn (j i : N → X (φ i)) (ball q b) := fun b =>
+    (hexh _ (isCompact_closedBall q b)).mono fun i hi =>
+      (j i).toPartialEquiv.injOn.mono (ball_subset_closedBall.trans hi)
+  obtain ⟨ψ, hψ, W, m, w, hWp, hWc, e, he, hcoord⟩ :=
+    exists_coordinate_subsequence_of_comparison_maps q (fun i => p (φ i))
+      (fun i => (j i : N → X (φ i))) (fun i => (hpt i).2) hinj hdist hcov (fun i => Φ (φ i))
+      (hδ.comp hφ.tendsto_atTop)
+  have hψt : Tendsto ψ atTop atTop := hψ.tendsto_atTop
+  refine ⟨fun i => φ (ψ i), hφ.comp hψ, N, mN, cN, hMN, G, q, fun i => j (ψ i), hprop,
+    hconn, hRiem, hGH.subsequence hψ, fun i => hpt (ψ i), fun C hC => hψt.eventually (hexh C hC),
+    fun x L' hL hLt => (hconv x L' hL hLt).comp_tendsto_atTop hψt,
+    fun R ε hε => hψt.eventually (hdist R ε hε),
+    fun a' b' ha hab => hψt.eventually (hcov a' b' ha hab), ?_, hsecG, W, m, w, hWp, hWc, e, he,
+    hcoord⟩
   intro R ε hε
   rcases le_or_gt R 0 with hR0 | hR0
   · refine Eventually.of_forall fun i y hy => ?_
     exact absurd (mem_ball.mp hy) (not_lt.mpr (hR0.trans dist_nonneg))
-  · filter_upwards [hcov R (R + 1) hR0 (by linarith)] with i hi y hy
+  · filter_upwards [hψt.eventually (hcov R (R + 1) hR0 (by linarith))] with i hi y hy
     obtain ⟨x, hx, hxy⟩ := hi hy
     exact ⟨x, hx, by rw [hxy, dist_self]; exact hε⟩
 

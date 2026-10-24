@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 import DifferentialGeometry.Topology.GroupAction.Quotient
+import DifferentialGeometry.Topology.GroupAction.Saturation
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+
+open scoped Pointwise
 
 noncomputable section
 
@@ -31,84 +35,34 @@ theorem isClosed_saturation_of_subset_thinRegion (hA : IsClosed A)
     IsClosed (⋃ γ : Γ, (fun p => (poMulAction hn).smul (γ : PO n 1) p) '' A) := by
   let := poMulAction hn
   let := poBoundaryMulAction hn
-  let F (T : Set (BoundaryH n)) : Set (HUpper n) :=
-    ⋃ γ : Γ, ⋃ (_ : (fun ξ : BoundaryH n => (γ : PO n 1) • ξ) '' S = T),
-      (fun p => (γ : PO n 1) • p) '' A
-  have hFsub (T : Set (BoundaryH n)) : F T ⊆ thinRegion hn Γ r T := by
-    rintro p hp
-    obtain ⟨γ, hγ⟩ := Set.mem_iUnion.mp hp
-    obtain ⟨hγT, q, hq, rfl⟩ := Set.mem_iUnion.mp hγ
-    have h := smul_mem_thinRegion hn Γ r (hsub hq) γ
-    change (γ : PO n 1) • q ∈ thinRegion hn Γ r
-      ((fun ξ : BoundaryH n => (γ : PO n 1) • ξ) '' S) at h
-    exact hγT ▸ h
-  have hFclosed (T : Set (BoundaryH n)) : IsClosed (F T) := by
-    by_cases hex : ∃ γ : Γ, (fun ξ : BoundaryH n => (γ : PO n 1) • ξ) '' S = T
-    · obtain ⟨γ, hγ⟩ := hex
-      have he : F T = (fun p => (γ : PO n 1) • p) '' A := by
-        apply Set.Subset.antisymm
-        · rintro p hp
-          obtain ⟨δ, hδ⟩ := Set.mem_iUnion.mp hp
-          obtain ⟨hδT, q, hq, rfl⟩ := Set.mem_iUnion.mp hδ
-          have hfix : (fun ξ : BoundaryH n => ((γ⁻¹ * δ : Γ) : PO n 1) • ξ) '' S = S := by
-            simp only [Subgroup.coe_mul, Subgroup.coe_inv, mul_smul]
-            rw [← Set.image_image, hδT, ← hγ, Set.image_image]
-            simp only [inv_smul_smul, Set.image_id']
-          let a : P := ⟨γ⁻¹ * δ, (γ⁻¹ * δ).property,
-            (mem_setStabilizer hn S _).mpr hfix⟩
-          refine ⟨(a : PO n 1) • q, hinv a q hq, ?_⟩
-          change (γ : PO n 1) • (((γ : PO n 1)⁻¹ * (δ : PO n 1)) • q) = _
-          rw [mul_smul, smul_inv_smul]
-        · intro p hp
-          exact Set.mem_iUnion.mpr ⟨γ, Set.mem_iUnion.mpr ⟨hγ, hp⟩⟩
-      rw [he]
-      exact (interiorHomeomorph hn γ).isClosedMap _ hA
-    · have he : F T = ∅ := by
-        apply Set.eq_empty_iff_forall_notMem.mpr
-        intro p hp
-        obtain ⟨γ, hγ⟩ := Set.mem_iUnion.mp hp
-        obtain ⟨hγT, _⟩ := Set.mem_iUnion.mp hγ
-        exact hex ⟨γ, hγT⟩
-      rw [he]
-      exact isClosed_empty
-  have hfinite : LocallyFinite F := (locallyFinite_thinRegion hn Γ hΓ r).subset hFsub
-  have he : (⋃ γ : Γ, (fun p => (γ : PO n 1) • p) '' A) = ⋃ T, F T := by
-    ext p
-    constructor
-    · intro hp
-      obtain ⟨γ, hγ⟩ := Set.mem_iUnion.mp hp
-      exact Set.mem_iUnion.mpr ⟨(fun ξ : BoundaryH n => (γ : PO n 1) • ξ) '' S,
-        Set.mem_iUnion.mpr ⟨γ, Set.mem_iUnion.mpr ⟨rfl, hγ⟩⟩⟩
-    · intro hp
-      obtain ⟨T, hpT⟩ := Set.mem_iUnion.mp hp
-      obtain ⟨γ, hγT⟩ := Set.mem_iUnion.mp hpT
-      obtain ⟨_, hγ⟩ := Set.mem_iUnion.mp hγT
-      exact Set.mem_iUnion.mpr ⟨γ, hγ⟩
-  change IsClosed (⋃ γ : Γ, (fun p : HUpper n => (γ : PO n 1) • p) '' A)
-  rw [he]
-  exact hfinite.isClosed_iUnion hFclosed
+  let := EquivariantMap.subAction hn Γ
+  have hcont : ContinuousConstSMul Γ (HUpper n) :=
+    ⟨fun γ => (ContinuousAction.continuous_po_smul hn).comp
+      (continuous_const.prodMk continuous_id)⟩
+  refine @DifferentialGeometry.GroupAction.isClosed_saturation_of_subset_locallyFinite
+    Γ (HUpper n) (Set (BoundaryH n)) _ _ _ hcont _ (thinRegion hn Γ r)
+    (locallyFinite_thinRegion hn Γ hΓ r) ?_ A hA S hsub ?_
+  · intro γ T
+    exact image_thinRegion hn Γ r T γ
+  · intro γ hγ x hx
+    have hγS : (fun ξ : BoundaryH n => (poBoundaryMulAction hn).smul (γ : PO n 1) ξ) '' S = S := by
+      rw [MulAction.mem_stabilizer_iff] at hγ
+      rw [Subgroup.smul_def] at hγ
+      change (fun ξ : BoundaryH n => (poBoundaryMulAction hn).smul (γ : PO n 1) ξ) '' S = S at hγ
+      exact hγ
+    let a : P := ⟨γ, γ.property, (mem_setStabilizer hn S (γ : PO n 1)).mpr hγS⟩
+    change (poMulAction hn).smul (γ : PO n 1) x ∈ A
+    exact hinv a x hx
 
 include hΓ in
 theorem isClosed_quotient_of_subset_thinRegion (hA : IsClosed A)
     (hsub : A ⊆ thinRegion hn Γ r S)
     (hinv : ∀ γ : P, ∀ p ∈ A, (poMulAction hn).smul (γ : PO n 1) p ∈ A) :
     IsClosed (π '' A) := by
-  apply isQuotientMap_quotient_mk'.isCoinducing.isClosed_preimage.mp
-  change IsClosed (π ⁻¹' (π '' A))
-  have he : π ⁻¹' (π '' A) =
-      ⋃ γ : Γ, (fun p => (poMulAction hn).smul (γ : PO n 1) p) '' A := by
-    ext p
-    constructor
-    · rintro ⟨q, hq, he⟩
-      obtain ⟨γ, hγ⟩ := Quotient.exact he.symm
-      exact Set.mem_iUnion.mpr ⟨γ, q, hq, hγ⟩
-    · intro hp
-      obtain ⟨γ, q, hq, rfl⟩ := Set.mem_iUnion.mp hp
-      refine ⟨q, hq, ?_⟩
-      exact (show π ((poMulAction hn).smul (γ : PO n 1) q) = π q from
-        Quotient.sound ⟨γ, rfl⟩).symm
-  rw [he]
-  exact isClosed_saturation_of_subset_thinRegion hn Γ hΓ hA hsub hinv
+  let := poMulAction hn
+  let := EquivariantMap.subAction hn Γ
+  exact DifferentialGeometry.GroupAction.isClosed_orbitImage_of_isClosed_saturation A
+    (isClosed_saturation_of_subset_thinRegion hn Γ hΓ hA hsub hinv)
 
 end Saturation
 
@@ -164,9 +118,20 @@ theorem isClosedEmbedding_stabilizerQuotientInclusion (hΓ : IsDiscrete (SetLike
         exact hγ ▸ hinv γ q hq
       · exact Set.subset_preimage_image _ _
     have hPA : IsClosed (πP '' A) := by
-      apply isQuotientMap_quotient_mk'.isCoinducing.isClosed_preimage.mp
-      change IsClosed (πP ⁻¹' (πP '' A))
-      rwa [hpre]
+      let := EquivariantMap.subAction hn P
+      have hsat : IsClosed (⋃ γ : P, γ • A) := by
+        have hunion : (⋃ γ : P, γ • A) = A := by
+          apply Set.Subset.antisymm
+          · intro x hx
+            obtain ⟨γ, hx⟩ := Set.mem_iUnion.mp hx
+            obtain ⟨a, ha, rfl⟩ := Set.mem_smul_set.mp hx
+            change (poMulAction hn).smul (γ : PO n 1) a ∈ A
+            exact hinv γ a ha
+          · intro x hx
+            exact Set.mem_iUnion.mpr ⟨1, by simpa using hx⟩
+        rw [hunion]
+        exact hA
+      exact DifferentialGeometry.GroupAction.isClosed_orbitImage_of_isClosed_saturation A hsat
     let B : Set (HUpper n) := πP ⁻¹' (Subtype.val '' C)
     have hB : IsClosed B :=
       (hPA.isClosedMap_subtype_val C hC).preimage continuous_quotient_mk'

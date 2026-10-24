@@ -30,41 +30,25 @@ theorem exists_contDiffOn_one_representative_of_linear_energy_cubic_excess
       (∀ x ∈ ball a (R / 2), HasFDerivAt v (innerSL ℝ (G x)) x) ∧
       ∀ x ∈ ball a (R / 2), ∀ y ∈ ball a (R / 2),
         ‖G x - G y‖ ≤ C * ‖x - y‖ ^ (1 / 2 : ℝ) := by
-  obtain ⟨Cu, _, hcamp⟩ :=
-    Sobolev.Euclidean.exists_campanato_bound_of_weak_gradient_energy
-      (α := (1 / 2 : ℝ)) hu Subset.rfl hE (by
+  obtain ⟨v, G, C, hC, hvae, hGae, hdiff, hGc, hderiv, hholder⟩ :=
+    Sobolev.Euclidean.exists_contDiffOn_one_representative_of_campanato_gradient
+      (d := 2) hR hu hE hK
+      (by
         intro b
-        simpa using henergy b)
-  obtain ⟨v, hvae, hholderv⟩ := DeGiorgi.campanato_implies_holder
-    (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (1 / 2 : ℝ) ≤ 1) hR hcamp
-  let Cv := max (DeGiorgi.CCampanatoHolder 2 (1 / 2) * Cu) 0
-  have hvc : ContinuousOn v (ball a (R / 2)) := by
-    apply continuousOn_of_norm_sub_le_rpow (C := Cv) (le_max_right _ _)
-      (by norm_num : (0 : ℝ) < 1 / 2)
-    intro x hx y hy
-    rw [Real.norm_eq_abs]
-    exact (hholderv x hx y hy).trans (mul_le_mul_of_nonneg_right
-      (le_max_left _ _) (Real.rpow_nonneg (norm_nonneg _) _))
-  obtain ⟨Gs, Cs, hCs, hGs, hGsc, hGsh⟩ :=
-    Sobolev.Euclidean.exists_holder_representative_of_gradient_excess_bound
-      (G := fun _ : Fin 1 => hu.weakGrad) (α := (1 / 2 : ℝ)) hR
-      (by norm_num) (by norm_num) hK (fun _ => hu.weakGrad_memLp) (by
+        have h := henergy b
+        simpa only [show ((2 : ℕ) : ℝ) - 1 = 1 by norm_num, Real.rpow_one] using h)
+      (by
         intro b
-        simpa only [Fin.sum_univ_one,
-          show (2 : ℝ) + 2 * (1 / 2) = 3 by norm_num, Real.rpow_ofNat] using hexcess b)
+        have h := hexcess b
+        simpa only [show ((2 : ℕ) : ℝ) + 1 = 3 by norm_num, Real.rpow_ofNat] using h)
   let hv : DeGiorgi.MemW1pWitness 2 v (ball a R) :=
     { memLp := hu.memLp.ae_eq (Filter.EventuallyEq.symm hvae)
       weakGrad := hu.weakGrad
       weakGrad_component_memLp := hu.weakGrad_component_memLp
-      isWeakGrad := fun i => (hu.isWeakGrad i).congr_ae (Filter.EventuallyEq.symm hvae) EventuallyEq.rfl }
-  have hhalf : ball a (R / 2) ⊆ ball a R := ball_subset_ball (by linarith)
-  let hvh := hv.restrict isOpen_ball hhalf
-  have hGh : Gs 0 =ᵐ[volume.restrict (ball a (R / 2))] hvh.weakGrad :=
-    ae_restrict_of_ae_restrict_of_subset hhalf (hGs 0)
-  have hdiff : ContDiffOn ℝ 1 v (ball a (R / 2)) :=
-    hvh.contDiffOn_one_of_continuousOn_weakGrad isOpen_ball hvc (hGsc 0) hGh
-  refine ⟨v, Gs 0, Cs 0, hv, hCs 0, hvae, rfl, hGs 0, hdiff, hGsc 0, ?_, hGsh 0⟩
-  intro x hx
-  exact hvh.hasFDerivAt_of_continuousOn_weakGrad isOpen_ball hvc (hGsc 0) hGh hx
+      isWeakGrad := fun i =>
+        (hu.isWeakGrad i).congr_ae (Filter.EventuallyEq.symm hvae) EventuallyEq.rfl }
+  exact ⟨v, G, C, hv, hC, hvae, rfl, hGae, hdiff, hGc, hderiv, hholder⟩
 
 end DifferentialGeometry.Analysis
+
+end

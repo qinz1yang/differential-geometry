@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+import DifferentialGeometry.Topology.Homotopy.LoopFamily
 
 noncomputable section
 
@@ -28,19 +29,15 @@ theorem exists_contractible_regular_family_of_pathConnected
       projected t₀ = initial ∧
       ∀ t, FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp (projected t)) =
         FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp initial) := by
-  have hctr : ∀ t p, IsContractibleLoop (R (t, p)).toContinuousLoop := by
-    intro t p
-    have hj := (PathConnectedSpace.joined t₀ t).map
-      (regularLoopInclusion.continuous.comp
-        (R.continuous.comp (continuous_id.prodMk (continuous_const (y := p)))))
-    have hhom := (DifferentialGeometry.Topology.homotopic_iff_joined _ _).mpr hj
-    obtain ⟨q, hq⟩ := (initial p).2
-    refine ⟨q, hhom.symm.trans ?_⟩
-    change ContinuousMap.Homotopic (R (t₀, p)).toContinuousLoop (constantLoops q)
-    rw [hinit]
-    exact hq
+  have hcontr := DifferentialGeometry.Topology.isContractibleLoop_of_pathConnected_family
+    (regularLoopInclusion.comp R) t₀ (by
+      intro p
+      change DifferentialGeometry.RicciFlow.Surgery.Topology.IsContractibleLoop
+        (R (t₀, p)).toContinuousLoop
+      rw [hinit]
+      exact (initial p).2)
   let lifted : C(T × P, ContractibleRegularLoop (I := I) (Q := Q)) :=
-    ⟨fun q => ⟨R q, hctr q.1 q.2⟩, R.continuous.subtype_mk _⟩
+    ⟨fun q => ⟨R q, (hcontr q.1 q.2).1⟩, R.continuous.subtype_mk _⟩
   let projected : C(T, RegularFamily (I := I) (Q := Q) P) := lifted.curry
   have hat : projected t₀ = initial := by
     apply ContinuousMap.ext

@@ -40,23 +40,25 @@ theorem closure_space_sdiff_convexHull_eq_subcomplexGeneratedBy
     {t : Finset E} (ht : t ∈ K.faces) :
     closure (A.space \ convexHull ℝ (t : Set E)) =
       (subcomplexGeneratedBy A {s | ¬s ⊆ t}).space := by
-  let R := subcomplexGeneratedBy A {s | ¬s ⊆ t}
-  have : Finite R.faces := (subcomplexGeneratedBy_faces_finite A {s | ¬s ⊆ t}).to_subtype
-  apply Subset.antisymm
-  · apply closure_minimal ?_ (isPolyhedron_space R).isCompact.isClosed
-    rintro x ⟨hxA, hxt⟩
-    obtain ⟨s, hs, hxs⟩ := A.mem_space_iff.mp hxA
-    have hst : ¬s ⊆ t := fun h => hxt (convexHull_mono (Finset.coe_subset.mpr h) hxs)
-    exact R.convexHull_subset_space
-      ⟨s, ⟨hs, hst⟩, Finset.Subset.rfl, A.nonempty_of_mem_faces hs⟩ hxs
-  · intro x hx
-    obtain ⟨s, ⟨u, hu, hsu, -⟩, hxs⟩ := R.mem_space_iff.mp hx
-    have hxu : x ∈ convexHull ℝ (u : Set E) := convexHull_mono (Finset.coe_subset.mpr hsu) hxs
-    apply closure_mono (s := openSimplex u) ?_
-      (convexHull_subset_closure_openSimplex (A.nonempty_of_mem_faces hu.1) hxu)
-    intro y hy
-    exact ⟨A.convexHull_subset_space hu.1 (openSimplex_subset_convexHull u hy),
-      fun hyt => hu.2 (face_subset_of_mem_openSimplex_of_mem_convexHull K (hA hu.1) ht hy hyt)⟩
+  let B := subcomplexGeneratedBy K {t}
+  have hB : B.faces ⊆ K.faces := subcomplexGeneratedBy_faces_subset K {t}
+  have hBspace : B.space = convexHull ℝ (t : Set E) := by
+    simp [B, subcomplexGeneratedBy_space, ht]
+  have hgen : subcomplexGeneratedBy A B.facesᶜ = subcomplexGeneratedBy A {s | ¬s ⊆ t} := by
+    ext s
+    simp only [B, subcomplexGeneratedBy, Set.mem_ofPred_eq, Set.mem_inter_iff,
+      Set.mem_compl_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨u, ⟨huA, huB⟩, hsu, hsne⟩
+      refine ⟨u, ⟨huA, ?_⟩, hsu, hsne⟩
+      intro hut
+      exact huB ⟨t, ⟨ht, rfl⟩, hut, A.nonempty_of_mem_faces huA⟩
+    · rintro ⟨u, ⟨huA, hut⟩, hsu, hsne⟩
+      exact ⟨u, ⟨huA, by
+        rintro ⟨v, ⟨-, rfl⟩, huv, -⟩
+        exact hut huv⟩, hsu, hsne⟩
+  rw [← hBspace, ← hgen]
+  exact closure_space_sdiff_space_eq_subcomplexGeneratedBy K A B hA hB
 
 theorem IsPolyhedron.closure_sdiff {P Q : Set E} (hP : IsPolyhedron P)
     (hQ : IsPolyhedron Q) : IsPolyhedron (closure (P \ Q)) := by

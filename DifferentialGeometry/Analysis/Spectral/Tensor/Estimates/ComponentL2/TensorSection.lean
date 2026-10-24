@@ -2,6 +2,8 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+import DifferentialGeometry.Analysis.Estimates.WeightedSumBounds
+import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise
   tensorInnerPointwise_nonneg)
@@ -68,7 +70,6 @@ lemma tensorRSModel_norm_sq_le_sum_projection_sq (r s : ℕ)
           (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2 := by
   classical
   set V : Finset ((MIdxC E r) × (MIdxC E s)) := Finset.univ
-  set N : ℝ := (V.card : ℝ)
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s
   set P : (MIdxC E r) × (MIdxC E s) → ℝ := fun p =>
     tensorChartComponentProjection (E := E) r s p.1 p.2 T
@@ -76,42 +77,51 @@ lemma tensorRSModel_norm_sq_le_sum_projection_sq (r s : ℕ)
   have hprod : V = (Finset.univ : Finset (MIdxC E r)) ×ˢ
       (Finset.univ : Finset (MIdxC E s)) := Finset.univ_product_univ.symm
   have hrec_single : T = ∑ p ∈ V,
-      tensorChartComponentProjection (E := E) r s p.1 p.2 T •
-        tensorChartBasisElement (E := E) r s p.1 p.2 := by
+      P p • tensorChartBasisElement (E := E) r s p.1 p.2 := by
     conv_lhs => rw [tensorRSModel_eq_sum_basis (E := E) r s T]
     rw [hprod, Finset.sum_product
       (f := fun p : (MIdxC E r) × (MIdxC E s) =>
-        tensorChartComponentProjection (E := E) r s p.1 p.2 T •
-          tensorChartBasisElement (E := E) r s p.1 p.2)]
-  have h_norm_le : ‖T‖ ≤ (∑ p ∈ V, |P p|) * Bnorm := by
-    rw [Finset.sum_mul]
-    conv_lhs => rw [hrec_single]
-    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => ?_)
-    rw [norm_smul, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left
-      (tensorChartBasisElement_norm_le (E := E) r s p.1 p.2) (abs_nonneg _)
-  have hCS : (∑ p ∈ V, |P p|) ^ 2 ≤ N * ∑ p ∈ V, (P p) ^ 2 := by
-    have hbase := Finset.sum_mul_sq_le_sq_mul_sq V
-      (fun _ : _ × _ => (1 : ℝ)) (fun p => |P p|)
-    simp only [one_mul, one_pow] at hbase
-    rw [show (∑ _p ∈ V, (1 : ℝ)) = N from by simp [N, V],
-        show (∑ p ∈ V, |P p| ^ 2) = ∑ p ∈ V, (P p) ^ 2 from
-          Finset.sum_congr rfl (fun _ _ => by rw [sq_abs])] at hbase
-    exact hbase
-  have h_sq : ‖T‖ ^ 2 ≤ N * Bnorm ^ 2 * ∑ p ∈ V, (P p) ^ 2 := by
-    have h_norm_sq : ‖T‖ ^ 2 ≤ ((∑ p ∈ V, |P p|) * Bnorm) ^ 2 := by
-      have := mul_le_mul h_norm_le h_norm_le (norm_nonneg _)
-        (mul_nonneg (Finset.sum_nonneg (fun _ _ => abs_nonneg _)) hBnorm_nn)
-      simpa [sq] using this
-    nlinarith only [h_norm_sq, mul_le_mul_of_nonneg_right hCS (sq_nonneg Bnorm),
-      sq_nonneg Bnorm, sq_nonneg (∑ p ∈ V, |P p|),
-      Finset.sum_nonneg (s := V) (f := fun p => (P p) ^ 2)
-        (fun _ _ => sq_nonneg _)]
-  rw [show (∑ p ∈ V, (P p) ^ 2) =
+        P p • tensorChartBasisElement (E := E) r s p.1 p.2)]
+  have hsum_bound : ‖T‖ ^ 2 ≤ (V.card : ℝ) *
+      ∑ p ∈ V,
+        ‖P p • tensorChartBasisElement (E := E) r s p.1 p.2‖ ^ 2 := by
+    rw [hrec_single]
+    exact Finset.norm_sum_sq_le_card_mul_sum_norm_sq V _
+  have hterm : ∀ p ∈ V,
+      ‖P p • tensorChartBasisElement (E := E) r s p.1 p.2‖ ^ 2 ≤
+        P p ^ 2 * Bnorm ^ 2 := by
+    intro p _
+    have hb := tensorChartBasisElement_norm_le (E := E) r s p.1 p.2
+    calc
+      ‖P p • tensorChartBasisElement (E := E) r s p.1 p.2‖ ^ 2 =
+          (|P p| * ‖tensorChartBasisElement (E := E) r s p.1 p.2‖) ^ 2 := by
+            rw [norm_smul, Real.norm_eq_abs]
+      _ ≤ (|P p| * Bnorm) ^ 2 := by
+            exact pow_le_pow_left₀
+              (mul_nonneg (abs_nonneg (P p))
+                (norm_nonneg (tensorChartBasisElement (E := E) r s p.1 p.2)))
+              (mul_le_mul_of_nonneg_left hb (abs_nonneg (P p))) 2
+      _ = P p ^ 2 * Bnorm ^ 2 := by
+            rw [mul_pow, sq_abs]
+  have hVsum : (∑ p ∈ V, (P p) ^ 2) =
       ∑ Idx : MIdxC E r, ∑ Jdx : MIdxC E s,
-        (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2 from by
-    rw [hprod, Finset.sum_product (f := fun p => (P p) ^ 2)]] at h_sq
-  exact h_sq
+        (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2 := by
+    rw [hprod, Finset.sum_product]
+  calc
+    ‖T‖ ^ 2 ≤ (V.card : ℝ) *
+        ∑ p ∈ V,
+          ‖P p • tensorChartBasisElement (E := E) r s p.1 p.2‖ ^ 2 := hsum_bound
+    _ ≤ (V.card : ℝ) * ∑ p ∈ V, P p ^ 2 * Bnorm ^ 2 :=
+        mul_le_mul_of_nonneg_left (Finset.sum_le_sum hterm) (Nat.cast_nonneg _)
+    _ = (V.card : ℝ) * ((∑ p ∈ V, (P p) ^ 2) * Bnorm ^ 2) := by
+        rw [← Finset.sum_mul]
+    _ = midxPairCard (E := E) r s * Bnorm ^ 2 * (∑ p ∈ V, (P p) ^ 2) := by
+        rw [midxPairCard]
+        ring
+    _ = midxPairCard (E := E) r s * (tensorChartBasisNormConstant (E := E) r s) ^ 2 *
+          (∑ Idx : MIdxC E r, ∑ Jdx : MIdxC E s,
+            (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2) := by
+        rw [hVsum]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pou_sq_tensorInner_le_sum_scalar_sq
@@ -189,46 +199,26 @@ private lemma tensorInner_le_const_mul_sum_scalar_sq
   intro S b
   set Q : ℝ := tensorInnerPointwise g r s b (S.toFun b) (S.toFun b)
   have hQ_nn : 0 ≤ Q := tensorInnerPointwise_nonneg g r s b _
-  have h_CS : Q ≤ N * ∑ α ∈ Sf, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2 * Q := by
-    have hbase := Finset.sum_mul_sq_le_sq_mul_sq Sf (fun _ : M => (1 : ℝ))
-      (fun α : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b)
-    have h_sum_one : ∑ α ∈ Sf, (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b = 1 :=
-      chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b
-    have h_lhs : (∑ α ∈ Sf, (1 : ℝ) *
-        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2 = 1 := by
-      rw [show (∑ α ∈ Sf, (1 : ℝ) * (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) =
-          ∑ α ∈ Sf, (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b from
-        Finset.sum_congr rfl (fun α _ => by ring), h_sum_one]; ring
-    have h_rhs1 : (∑ α ∈ Sf, (1 : ℝ) ^ 2) = N := by simp [N, Sf]
-    rw [h_lhs, h_rhs1] at hbase
-    have h_mul := mul_le_mul_of_nonneg_right hbase hQ_nn
-    rw [show N * (∑ α ∈ Sf, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2) * Q =
-        N * ∑ α ∈ Sf, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2 * Q from by
-      rw [mul_assoc, Finset.sum_mul]] at h_mul
-    simpa [one_mul] using h_mul
-  set sumSS : ℝ := ∑ α ∈ Sf, sumScalarSq g r s S α b
-  have h_per_α :
-      (∑ α ∈ Sf, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2 * Q) ≤
-        Cmax * sumSS := by
-    rw [show (∑ α ∈ Sf, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2 * Q) =
-        ∑ α ∈ Sf.attach,
-          ((chartAtlasPOU I M α.val : C^∞⟮I, M; ℝ⟯) b) ^ 2 * Q from
-      (Finset.sum_attach _ _).symm,
-      show sumSS = ∑ α ∈ Sf.attach, sumScalarSq g r s S α.val b from
-        (Finset.sum_attach _ _).symm,
-      Finset.mul_sum]
-    refine Finset.sum_le_sum fun α _ => ?_
-    have hCα_le : Cα α.val α.property ≤ Cmax := by
-      change Cα α.val α.property ≤ ∑ β ∈ Sf.attach, Cα β.val β.property
-      rw [← Finset.sum_erase_add _ _ (Finset.mem_attach Sf α), add_comm]
-      linarith [Finset.sum_nonneg (s := (Sf.attach).erase α)
-        (f := fun β => Cα β.val β.property)
-        (fun β _ => hCα_nn β.val β.property)]
-    exact (hCα_bound α.val α.property S b).trans
-      (mul_le_mul_of_nonneg_right hCα_le (sumScalarSq_nonneg g r s S α.val b))
-  have h_combined : Q ≤ N * (Cmax * sumSS) :=
-    h_CS.trans (mul_le_mul_of_nonneg_left h_per_α hN_nn)
-  linarith [h_combined, (show N * (Cmax * sumSS) = N * Cmax * sumSS by ring)]
+  have hCα_le : ∀ α (hα : α ∈ Sf), Cα α hα ≤ Cmax := by
+    intro α hα
+    dsimp [Cmax]
+    simpa using Finset.single_le_sum
+      (fun β _ => hCα_nn β.val β.property)
+      (Finset.mem_attach Sf ⟨α, hα⟩)
+  have h_bound : ∀ α ∈ Sf,
+      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b) ^ 2 * Q ≤
+        Cmax * sumScalarSq g r s S α b := by
+    intro α hα
+    exact (hCα_bound α hα S b).trans
+      (mul_le_mul_of_nonneg_right (hCα_le α hα)
+        (sumScalarSq_nonneg g r s S α b))
+  simpa only [one_mul, N] using
+    Finset.weighted_sq_le_card_mul_sum Sf
+      (ρ := fun α => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b)
+      (q := fun α => sumScalarSq g r s S α b)
+      (a := 1) (v := Q) (C := Cmax)
+      (chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b)
+      (by norm_num) hQ_nn h_bound
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem fiber_sq_le_comps

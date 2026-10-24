@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.PouStrictCutoff
 
 noncomputable section
 

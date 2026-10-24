@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import DifferentialGeometry.Topology.Morse.Defs
 import Mathlib.Analysis.InnerProductSpace.NormDet
+import DifferentialGeometry.Geometry.Metric.MorseGradientNormalForm
 
 set_option autoImplicit false
 
@@ -867,51 +868,29 @@ theorem exists_openPartialHomeomorph_norm_sq_eq_normGradSqFun_of_hessFun_eq_smul
     ∃ e : OpenPartialHomeomorph M (EuclideanSpace Real (Fin 2)),
       p ∈ e.source ∧ e p = 0 ∧
       ∀ x ∈ e.source, ‖e x‖ ^ 2 = normGradSqFun (I := I) g f x := by
-  let L := modelToPlane (E := E) hdim
-  obtain ⟨φ, hφfun, hzsource, hφz⟩ :=
-    exists_choleskyGradientCoordinates_openPartialHomeomorph
-      (I := I) hdim g f p hcrit hc hhess
-  let χ : OpenPartialHomeomorph M E :=
-    { toPartialEquiv := extChartAt I p
-      open_source := isOpen_extChartAt_source p
-      open_target := isOpen_extChartAt_target p
-      continuousOn_toFun := continuousOn_extChartAt p
-      continuousOn_invFun := continuousOn_extChartAt_symm p }
-  let η : OpenPartialHomeomorph E Plane :=
-    L.toHomeomorph.toOpenPartialHomeomorph
-  let e : OpenPartialHomeomorph M Plane :=
-    χ.trans (η.trans φ)
-  have hpsource : p ∈ (extChartAt I p).source := mem_extChartAt_source p
-  have hpe : p ∈ e.source := by
-    change p ∈ (χ.trans (η.trans φ)).source
-    rw [OpenPartialHomeomorph.trans_source]
-    refine ⟨hpsource, ?_⟩
-    rw [OpenPartialHomeomorph.trans_source]
-    refine ⟨?_, ?_⟩
-    · simp only [η, Homeomorph.toOpenPartialHomeomorph_source, mem_univ]
-    · change L (extChartAt I p p) ∈ φ.source
-      exact hzsource
-  refine ⟨e, hpe, ?_, ?_⟩
-  · change φ (L (extChartAt I p p)) = 0
-    exact hφz
+  have hne : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  let _ : NeZero (Module.finrank ℝ E) := hne
+  obtain ⟨e, hpe, hep, hnorm⟩ :=
+    DifferentialGeometry.Topology.Morse.exists_openPartialHomeomorph_norm_sq_eq_normGradSq
+      (I := I) g f p hcrit hc hhess
+  let L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃ₗᵢ[ℝ]
+      EuclideanSpace ℝ (Fin 2) :=
+    LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hdim)
+  let e' : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 2)) :=
+    e.trans L.toHomeomorph.toOpenPartialHomeomorph
+  refine ⟨e', ?_, ?_, ?_⟩
+  · rw [show e'.source = e.source ∩ e ⁻¹' L.toHomeomorph.toOpenPartialHomeomorph.source from
+      OpenPartialHomeomorph.trans_source ..]
+    exact ⟨hpe, by simp⟩
+  · change L (e p) = 0
+    rw [hep]
+    simp
   · intro x hx
-    have hxsource : x ∈ (extChartAt I p).source := by
-      change x ∈ (χ.trans (η.trans φ)).source at hx
-      rw [OpenPartialHomeomorph.trans_source] at hx
-      exact hx.1
-    have hxtarget : L.symm (L (extChartAt I p x)) ∈
-        (extChartAt I p).target := by
-      simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-        (extChartAt I p).map_source hxsource
-    have hnorm := choleskyGradientCoordinates_norm_sq
-      (I := I) hdim g p f.contMDiff hxtarget
-    dsimp only [L] at hnorm
-    rw [ContinuousLinearEquiv.symm_apply_apply,
-      (extChartAt I p).left_inv hxsource] at hnorm
-    change ‖φ (L (extChartAt I p x))‖ ^ 2 =
-      normGradSqFun (I := I) g f x
-    rw [hφfun]
-    simpa only [L, ContinuousLinearEquiv.symm_apply_apply] using hnorm
+    rw [show e'.source = e.source ∩ e ⁻¹' L.toHomeomorph.toOpenPartialHomeomorph.source from
+      OpenPartialHomeomorph.trans_source ..] at hx
+    change ‖L (e x)‖ ^ 2 = normGradSqFun (I := I) g f x
+    rw [L.norm_map]
+    exact hnorm x hx.1
 
 omit [I.Boundaryless] in
 private lemma planeGram_det

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
 
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
@@ -114,13 +115,9 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_gradient_chartPullback_mul
       ((hW i).and hPae).mono fun t ht =>
         DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
           hΩ₀ i ((hgrad t).trans ht.2.symm) ht.1
-  have hvprod : ∃ v : Lp (H1ComplDirichlet q) 2 μ, ∀ᵐ t ∂μ,
-      (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[
-        riemannianVolumeMeasure (I := I_hs) (M := M) q]
-        chartPullback I_hs α (fun z => η z * P t z) :=
-    exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
+  obtain ⟨v, hv⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_Lp_H1_chartPullback_mul_of_weak_partials
       q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ P W hweak
-  obtain ⟨v, hv⟩ := hvprod
   refine ⟨v, ?_⟩
   filter_upwards [hv, hPae] with t ht hp
   have hfg : (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]

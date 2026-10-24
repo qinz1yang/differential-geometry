@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOv
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.BallVolume
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
 
 set_option autoImplicit false
 

@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Operator.Family.Basic
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 
 set_option autoImplicit false
 
@@ -15,7 +16,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
 
@@ -69,41 +70,6 @@ theorem chartGramOnE_contDiffOn_of_contMDiffOn
   have hcomp := hsmooth.comp hσ hmaps
   exact hcomp.contDiffOn.congr (fun _ _ => rfl)
 
-omit [FiniteDimensional Real E] [CompleteSpace E] in
-private theorem spatialJet_contDiffOn
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    {G : Real → E → F} {J : Set Real} {V : Set E}
-    (hJ : UniqueDiffOn Real J) (hV : IsOpen V)
-    (hG : ContDiffOn Real ∞ (Function.uncurry G) (J ×ˢ V))
-    (k : Nat) (hk : k ≤ 2) :
-    ContDiffOn Real ∞
-      (Function.uncurry (fun t y => iteratedFDeriv Real k (G t) y)) (J ×ˢ V) := by
-  interval_cases k
-  · refine ((continuousMultilinearCurryFin0 Real E F).symm.contDiff.comp_contDiffOn hG).congr ?_
-    rintro ⟨t, y⟩ _
-    rfl
-  · have hfd := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn hJ hV hG
-    refine ((continuousMultilinearCurryFin1 Real E F).symm.contDiff.comp_contDiffOn hfd).congr ?_
-    rintro ⟨t, y⟩ _
-    ext v
-    simp only [Function.comp_apply, Function.uncurry_apply_pair,
-      continuousMultilinearCurryFin1_symm_apply, iteratedFDeriv_one_apply]
-  · have hfd := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn hJ hV hG
-    have hfd2 := DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
-      (G := fun t y => fderiv Real (G t) y) hJ hV hfd
-    have hcurried :=
-      (continuousMultilinearCurryFin1 Real E (E →L[Real] F)).symm.contDiff.comp_contDiffOn hfd2
-    let :
-        NormedAddCommGroup
-          (ContinuousMultilinearMap Real (fun _ : Fin 1 => E) (E →L[Real] F)) :=
-      ContinuousMultilinearMap.normedAddCommGroup
-    refine ((continuousMultilinearCurryRightEquiv' Real 1 E F).symm.contDiff.comp_contDiffOn
-      hcurried).congr ?_
-    rintro ⟨t, y⟩ _
-    ext v
-    simp only [Function.comp_apply, Function.uncurry_apply_pair, iteratedFDeriv_two_apply]
-    rfl
-
 omit [CompleteSpace E] in
 theorem chartGram_jet_continuousOn_of_contMDiffOn
     (g : Real → SmoothRiemannianMetric I M) {J : Set Real}
@@ -119,10 +85,12 @@ theorem chartGram_jet_continuousOn_of_contMDiffOn
         iteratedFDeriv Real k
           (chartGramOnE (I := I) (g q.1) α i j)
           (extChartAt I α q.2)) S := by
+  have _ : UniqueDiffOn ℝ J := hJ
+  have _ : k ≤ 2 := hk
   have hF := chartGramOnE_contDiffOn_of_contMDiffOn (I := I) g hg α i j
-  have hcore := (spatialJet_contDiffOn
+  have hcore := (DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn
     (G := fun t y => chartGramOnE (I := I) (g t) α i j y)
-    hJ isOpen_interior hF k hk).continuousOn
+    isOpen_interior hF k).continuousOn
   have hΨcont : ContinuousOn (fun q : Real × M => (q.1, extChartAt I α q.2)) S :=
     continuous_fst.continuousOn.prodMk
       ((continuousOn_extChartAt (I := I) α).comp continuous_snd.continuousOn

@@ -74,8 +74,8 @@ private lemma trivToE_B_value_bound_on_pouTsupport
       ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
           (extChartAt I α b)‖) K_set :=
     hcont_u.comp hφ_cont hmaps
-  obtain ⟨Cu, hCu_mem⟩ := hK_compact.bddAbove_image hcont_u_M
-  refine ⟨max Cu 0, le_max_right _ _, ?_⟩
+  obtain ⟨C, hC⟩ := hK_compact.exists_bound_of_continuousOn hcont_u_M
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro b hb
   have hb_chart : b ∈ (chartAt H α).source := hK_sub hb
   have hb_extsrc : b ∈ (extChartAt I α).source := by
@@ -91,8 +91,10 @@ private lemma trivToE_B_value_bound_on_pouTsupport
     rw [hsymm_inv]
     rfl
   rw [h_eq]
-  have h1 := hCu_mem ⟨b, hb, rfl⟩
-  exact le_trans h1 (le_max_left _ _)
+  have h1 : ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
+      (extChartAt I α b)‖ ≤ C := by
+    simpa only [norm_norm] using hC b hb
+  exact h1.trans (le_max_left _ _)
 
 end Elliptic
 end Analysis

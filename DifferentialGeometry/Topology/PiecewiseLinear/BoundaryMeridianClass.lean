@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.FillingLongitudes
+import Mathlib.Algebra.Group.Int.TypeTags
+import DifferentialGeometry.Topology.FundamentalGroup.Torus
 
 open Set DifferentialGeometry.Topology
 
@@ -15,12 +17,13 @@ noncomputable def IsPLSphere.fundamentalGroupEquivInt
     ((FundamentalGroup.fundamentalGroupMulEquivOfPath q).trans fundamentalGroupCircleEquivInt)
 
 private theorem exists_cyclic_generator {G : Type*} [Group G] (e : G ≃* Multiplicative ℤ) :
-    ∃ g : G, g ≠ 1 ∧ ∀ a : G, ∃ n : ℤ, g ^ n = a := by
+    ∃ g : G, (∀ n : ℤ, g ^ n = 1 → n = 0) ∧ ∀ a : G, ∃ n : ℤ, g ^ n = a := by
   let g := e.symm (Multiplicative.ofAdd (1 : ℤ))
   refine ⟨g, ?_, fun a => ⟨(e a).toAdd, e.injective ?_⟩⟩
-  · intro h
-    have hbad := congrArg (fun a => (e a).toAdd) h
-    simp [g] at hbad
+  · intro n hn
+    have h := congrArg (fun a => (e a).toAdd) hn
+    rw [map_zpow, map_one, Int.toAdd_zpow] at h
+    simpa [g] using h
   · rw [map_zpow]
     apply Multiplicative.toAdd.injective
     simp [g]
@@ -56,29 +59,47 @@ theorem exists_meridian_class_of_surjective_longitude
         ∃ n : ℤ, (FundamentalGroup.map f (x, y) long) ^ n = a) ∧
       FundamentalGroup.map f (x, y) (transverse * long ^ k) = 1 ∧ transverse * long ^ k ≠ 1 := by
   obtain ⟨l, -, hl⟩ := exists_cyclic_generator (hJ.fundamentalGroupEquivInt x)
-  obtain ⟨m, hm, hmgen⟩ := exists_cyclic_generator (hQ.fundamentalGroupEquivInt y)
+  obtain ⟨m, hm_infinite, hmgen⟩ := exists_cyclic_generator (hQ.fundamentalGroupEquivInt y)
   let long := (fundamentalGroupProdEquiv x y).symm (l, 1)
   let transverse := (fundamentalGroupProdEquiv x y).symm (1, m)
-  have hgen : ∀ a : FundamentalGroup X (f (x, y)),
-      ∃ n : ℤ, (FundamentalGroup.map f (x, y) long) ^ n = a := by
+  let φ : FundamentalGroup J x × FundamentalGroup Q y →*
+      FundamentalGroup X (f (x, y)) :=
+    (FundamentalGroup.map f (x, y)).comp (fundamentalGroupProdEquiv x y).symm.toMonoidHom
+  have hsurj' : Function.Surjective (φ.comp (MonoidHom.inl _ _)) := by
     intro a
     obtain ⟨b, hb⟩ := hsurj a
-    obtain ⟨n, rfl⟩ := hl b
-    refine ⟨n, ?_⟩
-    rw [fundamentalGroup_map_continuousMap_comp, MonoidHom.comp_apply,
-      map_zpow, map_zpow, fundamentalGroup_map_first_factor] at hb
-    exact hb
-  obtain ⟨k, hk⟩ := hgen ((FundamentalGroup.map f (x, y) transverse)⁻¹)
-  refine ⟨l, m, k, hl, hmgen, hgen, ?_, ?_⟩
-  · change FundamentalGroup.map f (x, y) (transverse * long ^ k) = 1
-    rw [map_mul, map_zpow, hk, mul_inv_cancel]
+    refine ⟨b, ?_⟩
+    dsimp [φ]
+    change FundamentalGroup.map f (x, y)
+      ((fundamentalGroupProdEquiv x y).symm (b, 1)) = a
+    rw [← fundamentalGroup_map_first_factor x y b]
+    exact (DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp
+      (⟨fun z => (z, y), continuous_id.prodMk continuous_const⟩ : C(J, J × Q)) f x) b).symm.trans hb
+  obtain ⟨hgen, k, hk, hne⟩ :=
+    exists_nontrivial_relation_of_surjective_first_factor φ l m hl hmgen hm_infinite hsurj'
+  have hcomp : (fundamentalGroupProdEquiv x y) (transverse * long ^ k) = (l ^ k, m) := by
+    rw [map_mul, map_zpow]
+    simp only [transverse, long, MulEquiv.apply_symm_apply]
+    apply Prod.ext
+    · simp only [Prod.fst_mul]
+      change (1 : FundamentalGroup J x) * l ^ k = l ^ k
+      rw [one_mul]
+    · simp only [Prod.snd_mul]
+      change m * (1 : FundamentalGroup Q y) ^ k = m
+      rw [one_zpow, mul_one]
+  refine ⟨l, m, k, hl, hmgen, ?_, ?_, ?_⟩
+  · intro a
+    obtain ⟨n, hn⟩ := hgen a
+    exact ⟨n, by simpa [φ, long] using hn⟩
+  · change FundamentalGroup.map f (x, y)
+      ((fundamentalGroupProdEquiv x y).symm (l ^ k, m)) = 1 at hk
+    rw [← hcomp, MulEquiv.symm_apply_apply] at hk
+    exact hk
   · intro h
-    have hp := congrArg (fun a => ((fundamentalGroupProdEquiv x y) a).2) h
-    apply hm
-    simp only [map_mul, map_zpow, MulEquiv.apply_symm_apply, map_one] at hp
-    change m * (1 : FundamentalGroup Q y) ^ k = 1 at hp
-    rw [one_zpow, mul_one] at hp
-    exact hp
+    apply hne
+    have h' := congrArg (fundamentalGroupProdEquiv x y) h
+    rw [hcomp, map_one] at h'
+    exact h'
 
 theorem IsPLHomeomorphInto.exists_meridian_class_of_marked_boundary_product
     {M : Type*} [TopologicalSpace M] [T2Space M]

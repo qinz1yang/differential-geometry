@@ -55,3 +55,36 @@ theorem ConcaveOn.eq_affine_of_add_neg_nonneg {f : ℝ → ℝ}
   · exact hpos t ht
   · have h := hpos (-t) (by linarith)
     linarith [hsum t]
+
+theorem ConvexOn.affine_of_neg {f : ℝ → ℝ}
+    (hf : ConvexOn ℝ univ f) (hn : ConvexOn ℝ univ (fun x => -f x)) :
+    ∀ x, f x = f 0 + x * (f 1 - f 0) := by
+  have hseg (a b t : ℝ) (ht : 0 ≤ t) (ht1 : t ≤ 1) :
+      f ((1 - t) * a + t * b) = (1 - t) * f a + t * f b := by
+    have hp := hf.2 (mem_univ a) (mem_univ b) (sub_nonneg.mpr ht1) ht (sub_add_cancel 1 t)
+    have hm := hn.2 (mem_univ a) (mem_univ b) (sub_nonneg.mpr ht1) ht (sub_add_cancel 1 t)
+    simp only [smul_eq_mul] at hp hm
+    linarith
+  intro x
+  by_cases hx : 0 ≤ x
+  · by_cases hx1 : x ≤ 1
+    · have h := hseg 0 1 x hx hx1
+      simp only [mul_zero, mul_one, zero_add] at h
+      linarith
+    · have hx1' : 1 < x := lt_of_not_ge hx1
+      have hxpos : 0 < x := zero_lt_one.trans hx1'
+      have h := hseg 0 x (1 / x) (by positivity) ((div_le_one hxpos).mpr hx1'.le)
+      simp only [mul_zero, zero_add, one_div_mul_cancel (ne_of_gt hxpos)] at h
+      field_simp [ne_of_gt hxpos] at h
+      nlinarith
+  · have hxneg : x < 0 := lt_of_not_ge hx
+    have hden : 0 < 1 - x := by linarith
+    have ht : 0 ≤ -x / (1 - x) := div_nonneg (neg_nonneg.mpr hxneg.le) hden.le
+    have ht1 : -x / (1 - x) ≤ 1 := (div_le_one hden).mpr (by linarith)
+    have h := hseg x 1 (-x / (1 - x)) ht ht1
+    have harg : (1 - -x / (1 - x)) * x + (-x / (1 - x)) * 1 = 0 := by
+      field_simp [ne_of_gt hden]
+      ring
+    rw [harg] at h
+    field_simp [ne_of_gt hden] at h
+    nlinarith

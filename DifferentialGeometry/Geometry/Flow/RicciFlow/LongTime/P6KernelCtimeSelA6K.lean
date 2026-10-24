@@ -13,6 +13,6 @@ open DifferentialGeometry.RicciFlow.Surgery
 
 theorem fine_Ctime_le_p6Ctime {Γf Γ : ClosedBirthConstants} (h : FineOf.{u} Γf Γ) :
     Γf.Ctime ≤ p6Ctime.{u} Γ :=
-  h.2.2.2.trans (Ctime_le_p6Ctime.{u} Γ)
+  le_max_of_le_left h.2.2.2
 
 end DifferentialGeometry.RicciFlow.LongTime

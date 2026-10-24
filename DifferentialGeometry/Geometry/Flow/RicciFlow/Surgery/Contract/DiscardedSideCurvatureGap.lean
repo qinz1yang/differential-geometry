@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.DiscardedSideGeometry
 import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
 
 set_option autoImplicit false
 
@@ -17,47 +18,6 @@ open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCur
 
 universe u
 
-private theorem componentMap_cancel
-    {D D' : ClosedOrientedManifold.{u} 3} (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
-    (C : ConnectedComponents D.Carrier) :
-    e.1.symm.continuous.connectedComponentsMap (e.1.continuous.connectedComponentsMap C) = C := by
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe C
-  rw [Continuous.connectedComponentsMap_mk e.1.continuous x,
-    Continuous.connectedComponentsMap_mk e.1.symm.continuous (e.1 x),
-    Diffeomorph.symm_apply_apply]
-
-private theorem componentMap_mem
-    {D D' : ClosedOrientedManifold.{u} 3} (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
-    (C : ConnectedComponents D.Carrier) (x : (D.component C).Carrier) :
-    ConnectedComponents.mk (e.1 x.1) = e.1.continuous.connectedComponentsMap C :=
-  congrArg e.1.continuous.connectedComponentsMap x.2
-
-private theorem componentMap_inv_mem
-    {D D' : ClosedOrientedManifold.{u} 3} (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
-    (C : ConnectedComponents D.Carrier)
-    (y : (D'.component (e.1.continuous.connectedComponentsMap C)).Carrier) :
-    ConnectedComponents.mk (e.1.symm y.1) = C :=
-  (congrArg e.1.symm.continuous.connectedComponentsMap y.2).trans (componentMap_cancel e C)
-
-private noncomputable def componentDiffeomorph
-    {D D' : ClosedOrientedManifold.{u} 3} (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
-    (C : ConnectedComponents D.Carrier) :
-    (D.component C).Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯
-      (D'.component (e.1.continuous.connectedComponentsMap C)).Carrier where
-  toEquiv :=
-    { toFun := fun x => ⟨e.1 x.1, componentMap_mem e C x⟩
-      invFun := fun y => ⟨e.1.symm y.1, componentMap_inv_mem e C y⟩
-      left_inv := fun x => Subtype.ext (e.1.symm_apply_apply x.1)
-      right_inv := fun y => Subtype.ext (e.1.apply_symm_apply y.1) }
-  contMDiff_toFun := by
-    intro x
-    exact codRestr_contMDiffAt (V := D'.componentOpen (e.1.continuous.connectedComponentsMap C))
-      (componentMap_mem e C) ((e.1.contMDiff.comp contMDiff_subtype_val).contMDiffAt)
-  contMDiff_invFun := by
-    intro y
-    exact codRestr_contMDiffAt (V := D.componentOpen C)
-      (componentMap_inv_mem e C) ((e.1.symm.contMDiff.comp contMDiff_subtype_val).contMDiffAt)
-
 theorem admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorph
     {D D' : ClosedOrientedManifold.{u} 3}
     (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
@@ -68,7 +28,7 @@ theorem admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorp
       (M := (D'.component (e.1.continuous.connectedComponentsMap C)).Carrier) :=
   admitsConstantPositiveSectionalCurvature_of_diffeomorph
     (M := D'.component (e.1.continuous.connectedComponentsMap C)) (N := D.component C)
-    (componentDiffeomorph e C).symm h
+    (ClosedOrientedManifold.diffeomorphComponent e.1 C).symm h
 
 theorem admitsConstantPositiveSectionalCurvature_componentwise_of_orientedDiffeomorph
     {D D' : ClosedOrientedManifold.{u} 3}

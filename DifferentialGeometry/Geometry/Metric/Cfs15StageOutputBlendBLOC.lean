@@ -83,9 +83,16 @@ theorem chain3_level {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε₂ ε₃ cw
       (adjustmentMap Q₁ (fun y => Q₁.starProjection (O₁.ambient y)) ψ₁ u)) = c ∧
     J (adjustmentMap Q₃ (fun y => Q₃.starProjection (O₃.ambient y)) ψ₃
       (adjustmentMap Q₂ (fun y => Q₂.starProjection (O₂.ambient y)) ψ₂
+        (adjustmentMap Q₁ (fun y => Q₁.starProjection (O₁.ambient y)) ψ₁ u))) = c := by
+  have h₁' : J (adjustmentMap Q₁ (fun y => Q₁.starProjection (O₁.ambient y)) ψ₁ u) = c :=
+    O₁.adjustment_level Q₁ J hQ₁ ψ₁ hu h₁
+  have h₂' : J (adjustmentMap Q₂ (fun y => Q₂.starProjection (O₂.ambient y)) ψ₂
+      (adjustmentMap Q₁ (fun y => Q₁.starProjection (O₁.ambient y)) ψ₁ u)) = c :=
+    O₂.adjustment_level Q₂ J hQ₂ ψ₂ h₁' h₂
+  have h₃' : J (adjustmentMap Q₃ (fun y => Q₃.starProjection (O₃.ambient y)) ψ₃
+      (adjustmentMap Q₂ (fun y => Q₂.starProjection (O₂.ambient y)) ψ₂
         (adjustmentMap Q₁ (fun y => Q₁.starProjection (O₁.ambient y)) ψ₁ u))) = c :=
-  Analysis.chain3_level Q₁ Q₂ Q₃ J hQ₁ hQ₂ hQ₃ O₁.ambient O₂.ambient O₃.ambient ψ₁ ψ₂ ψ₃ u hu
-    (O₁.stage_value Q₁ ψ₁ J h₁) (fun _ => O₂.stage_value Q₂ ψ₂ J h₂)
-    (fun _ => O₃.stage_value Q₃ ψ₃ J h₃)
+    O₃.adjustment_level Q₃ J hQ₃ ψ₃ h₂' h₃
+  exact ⟨h₁', h₂', h₃'⟩
 
 end DifferentialGeometry.MetricGeometry

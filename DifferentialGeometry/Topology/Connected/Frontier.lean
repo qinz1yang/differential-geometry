@@ -94,6 +94,46 @@ theorem frontier_union_eq_iUnion_of_isClosed_of_isPreconnected
     frontier (A ∪ B) = ⋃ i ∈ {i | Disjoint (F i) B}, F i := by
   rw [frontier_union_eq_iUnion_of_isPreconnected F hF hfront hB, hclosed.closure_eq]
 
+theorem eq_of_isOpen_isPreconnected_of_frontier_eq
+    {X : Type*} [TopologicalSpace X] {A B : Set X}
+    (hA : IsOpen A) (hB : IsOpen B) (hcA : IsPreconnected A) (hcB : IsPreconnected B)
+    (hF : frontier A = frontier B) (hAB : (A ∩ B).Nonempty) : A = B := by
+  have hdisA : Disjoint A (frontier B) := by
+    rw [← hF]
+    simpa only [hA.interior_eq] using (disjoint_interior_frontier (s := A))
+  have hdisB : Disjoint B (frontier A) := by
+    rw [hF]
+    simpa only [hB.interior_eq] using (disjoint_interior_frontier (s := B))
+  have hAB' : (A ∩ interior B).Nonempty := by
+    simpa only [hB.interior_eq] using hAB
+  have hBA' : (B ∩ interior A).Nonempty := by
+    simpa only [inter_comm, hA.interior_eq] using hAB
+  have hsubA : A ⊆ B := by
+    simpa only [hB.interior_eq] using
+      subset_interior_of_isPreconnected_of_disjoint_frontier hcA hdisA hAB'
+  have hsubB : B ⊆ A := by
+    simpa only [hA.interior_eq] using
+      subset_interior_of_isPreconnected_of_disjoint_frontier hcB hdisB hBA'
+  exact subset_antisymm hsubA hsubB
+
+theorem isCompact_closure_of_incident_compact_filling
+    {X : Type*} [TopologicalSpace X] [T2Space X] {W K C : Set X}
+    (hK : IsCompact K) (hC : IsPreconnected C) (hCW : C ⊆ Wᶜ)
+    (hfront : frontier K ⊆ W)
+    (hmeet : (closure C ∩ interior (W ∪ K)).Nonempty) : IsCompact (closure C) := by
+  obtain ⟨x, hxC, hxU⟩ := hmeet
+  obtain ⟨z, hzU, hzC⟩ := mem_closure_iff.mp hxC _ isOpen_interior hxU
+  have hzK : z ∈ K := (interior_subset hzU).resolve_left (hCW hzC)
+  have havoid : Disjoint C (frontier K) := Set.disjoint_left.mpr
+    (fun y hyC hyK => hCW hyC (hfront hyK))
+  have hzint : z ∈ interior K := by
+    by_contra h
+    exact Set.disjoint_left.mp havoid hzC ⟨subset_closure hzK, h⟩
+  have hsub := subset_interior_of_isPreconnected_of_disjoint_frontier
+    hC havoid ⟨z, hzC, hzint⟩
+  exact hK.of_isClosed_subset isClosed_closure
+    ((closure_mono (hsub.trans interior_subset)).trans_eq hK.isClosed.closure_eq)
+
 variable {X : Type*} [TopologicalSpace X]
 
 theorem isClopen_preimage_of_frontier_union_subset
@@ -130,3 +170,40 @@ theorem connectedComponent_eq_preimage_of_frontier_union_subset
   exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
 
 end DifferentialGeometry.Topology
+
+open Set
+
+theorem IsPreconnected.subset_interior_or_disjoint
+    {X : Type*} [TopologicalSpace X] {A F : Set X}
+    (hA : IsPreconnected A) (hfr : Disjoint A (frontier F)) :
+    A ⊆ interior F ∨ Disjoint A F := by
+  by_cases hne : (A ∩ F).Nonempty
+  · left
+    have hmeet : (A ∩ interior F).Nonempty := by
+      obtain ⟨x, hxA, hxF⟩ := hne
+      exact ⟨x, hxA, (mem_interior_iff_notMem_frontier hxF).mpr
+        (fun hxfr => Set.disjoint_left.mp hfr hxA hxfr)⟩
+    exact DifferentialGeometry.Topology.subset_interior_of_isPreconnected_of_disjoint_frontier
+      hA hfr hmeet
+  · right
+    exact Set.disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp hne)
+
+theorem IsPreconnected.exists_mem_interior_inter_of_frontier_subset
+    {X : Type*} [TopologicalSpace X] {N P T : Set X}
+    (hN : IsPreconnected N) (hP : IsClosed P) (hT : IsOpen T)
+    (htrace : N ∩ frontier P ⊆ T) (hin : (N ∩ interior P).Nonempty)
+    (hout : (N \ P).Nonempty) : (N ∩ T ∩ interior P).Nonempty := by
+  by_contra hne
+  have hcover : N ⊆ interior P ∪ (Pᶜ ∪ T) := by
+    intro x hxN
+    by_cases hxP : x ∈ P
+    · by_cases hxI : x ∈ interior P
+      · exact Or.inl hxI
+      · exact Or.inr (Or.inr (htrace ⟨hxN, by rw [hP.frontier_eq]; exact ⟨hxP, hxI⟩⟩))
+    · exact Or.inr (Or.inl hxP)
+  obtain ⟨y, hyN, hyP⟩ := hout
+  obtain ⟨x, hxN, hxP, hx⟩ := hN (interior P) (Pᶜ ∪ T) isOpen_interior
+    (hP.isOpen_compl.union hT) hcover hin ⟨y, hyN, Or.inl hyP⟩
+  rcases hx with hx | hx
+  · exact hx (interior_subset hxP)
+  · exact hne ⟨x, ⟨hxN, hx⟩, hxP⟩

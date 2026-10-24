@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPlane
 
 set_option autoImplicit false
 
@@ -192,38 +193,13 @@ private theorem coefficientRm04_combo_fth {E : Type*} [NormedAddCommGroup E] [No
   rw [repr_add_smul]
   ring
 
-private theorem sq_det_of_antisymm {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (N : E → E → E → E → ℝ)
-    (h1 : ∀ (a c : ℝ) (p q Y Z W : E), N (a • p + c • q) Y Z W = a * N p Y Z W + c * N q Y Z W)
-    (h2 : ∀ (a c : ℝ) (p q X Z W : E), N X (a • p + c • q) Z W = a * N X p Z W + c * N X q Z W)
-    (h3 : ∀ (a c : ℝ) (p q X Y W : E), N X Y (a • p + c • q) W = a * N X Y p W + c * N X Y q W)
-    (h4 : ∀ (a c : ℝ) (p q X Y Z : E), N X Y Z (a • p + c • q) = a * N X Y Z p + c * N X Y Z q)
-    (hA : ∀ X Y Z W : E, N Y X Z W = -N X Y Z W) (hB : ∀ X Y Z W : E, N X Y W Z = -N X Y Z W)
-    (α β γ δ : ℝ) (v u : E) :
-    N (α • v + β • u) (γ • v + δ • u) (γ • v + δ • u) (α • v + β • u) =
-      (α * δ - β * γ) ^ 2 * N v u u v := by
-  have s1 : ∀ Z W : E,
-      N (α • v + β • u) (γ • v + δ • u) Z W = (α * δ - β * γ) * N v u Z W := by
-    intro Z W
-    have hvv : N v v Z W = 0 := by linarith [hA v v Z W]
-    have huu : N u u Z W = 0 := by linarith [hA u u Z W]
-    rw [h1, h2, h2, hvv, huu, hA v u Z W]
-    ring
-  have s2 : N v u (γ • v + δ • u) (α • v + β • u) = (α * δ - β * γ) * N v u u v := by
-    have hvv : N v u v v = 0 := by linarith [hB v u v v]
-    have huu : N v u u u = 0 := by linarith [hB v u u u]
-    rw [h3, h4, h4, hvv, huu, hB v u u v]
-    ring
-  rw [s1, s2]
-  ring
-
 theorem coefficientRm04_change_of_basis {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x))
     (α β γ δ : ℝ) (v u : E) :
     coefficientRm04 b x (α • v + β • u) (γ • v + δ • u) (γ • v + δ • u) (α • v + β • u) =
       (α * δ - β * γ) ^ 2 * coefficientRm04 b x v u u v :=
-  sq_det_of_antisymm (coefficientRm04 b x) (coefficientRm04_combo_fst b x)
+  DifferentialGeometry.Geometry.Curvature.sq_det_of_antisymm (coefficientRm04 b x) (coefficientRm04_combo_fst b x)
     (coefficientRm04_combo_snd b x) (coefficientRm04_combo_thd b x)
     (coefficientRm04_combo_fth b x) (coefficientRm04_swap_left b x)
     (coefficientRm04_swap_right hb hsymm hco) α β γ δ v u

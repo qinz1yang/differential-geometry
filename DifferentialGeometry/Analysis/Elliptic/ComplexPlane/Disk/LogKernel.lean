@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Complex.RealDeriv
+import DifferentialGeometry.Analysis.Calculus.LogNorm
 
 noncomputable section
 
@@ -37,15 +38,12 @@ theorem harmonicAt_diskImageLogKernel {w z : ℂ} (h : ‖w‖ * ‖z‖ < 1) :
 theorem hasDerivAt_log_norm_complex {f : ℝ → ℂ} {v : ℂ} {t : ℝ}
     (h : HasDerivAt f v t) (hne : f t ≠ 0) :
     HasDerivAt (fun r => Real.log ‖f r‖) (inner ℝ (f t) v / ‖f t‖ ^ 2) t := by
-  have hsq : ‖f t‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hne)
-  have hl := (h.norm_sq.log hsq).div_const 2
-  have heq : (fun r => Real.log (‖f r‖ ^ 2) / 2) = (fun r => Real.log ‖f r‖) := by
-    funext r
-    rw [Real.log_pow]
-    ring
-  rw [heq] at hl
-  have hd : 2 * inner ℝ (f t) v / ‖f t‖ ^ 2 / 2 = inner ℝ (f t) v / ‖f t‖ ^ 2 := by ring
-  rw [hd] at hl
-  exact hl
+  have h' : HasDerivAt (fun r => Real.log ‖f r‖)
+      (((‖f t‖ ^ 2)⁻¹ : ℝ) * inner ℝ (f t) v) t := by
+    simpa only [Function.comp_def, smul_apply, innerSL_apply_apply, smul_eq_mul,
+      ContinuousLinearMap.compSL_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.toSpanSingleton_apply, one_smul] using
+      ((hasFDerivAt_log_norm hne).comp t h.hasFDerivAt).hasDerivAt
+  simpa only [div_eq_inv_mul, mul_comm] using h'
 
 end DifferentialGeometry.Analysis

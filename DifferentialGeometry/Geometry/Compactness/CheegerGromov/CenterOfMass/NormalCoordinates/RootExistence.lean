@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseVelocityConvergence
+import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedInverseVelocity
 
 noncomputable section
 open Set
@@ -87,16 +88,10 @@ theorem invVelocitySum_hasFDerivAt_of_diagonal_derivative
     (hsum : ∑ i, mu i = 1) :
     HasFDerivAt (invVelocitySum e mu (fun _ => z))
       (-ContinuousLinearMap.id ℝ E) z := by
-  classical
-  have heq : invVelocitySum e mu (fun _ => z) = fun y => (e.symm (y, z)).2 := by
-    funext y
-    simp only [invVelocitySum, ← Finset.sum_smul, hsum, one_smul]
-  rw [heq]
-  have hpair : HasFDerivAt (fun y : E => (y, z))
-      ((ContinuousLinearMap.id ℝ E).prod 0) z := by
-    fun_prop
-  have hcomp := (hinv.comp z hpair (f := fun y : E => (y, z))).snd
-  convert hcomp using 1 <;> ext v <;> simp
+  change HasFDerivAt (fun y : E => ∑ i, mu i • (e.symm (y, z)).2)
+    (-ContinuousLinearMap.id ℝ E) z
+  exact DifferentialGeometry.Analysis.hasFDerivAt_weightedSum_invVelocity_of_diagonal
+    e mu hinv hsum
 
 omit [FiniteDimensional ℝ E] in
 theorem invVelocitySum_hasFDerivAt_of_zero_section_derivative

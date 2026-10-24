@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.JointGramJetBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.RawComponentJetBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
+import DifferentialGeometry.Analysis.Spectral.Eigenfunction.JointSmoothness
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
@@ -343,182 +344,32 @@ theorem eigenChartIncrementMode_iteratedFDerivWithin_summable_majorant
             (Set.Icc (0 : ℝ) T ×ˢ B) q‖ ≤ v i := by
   classical
   intro k
-  set O : Set E := interior (extChartAt I α).target with hO_def
-  set s : Set (ℝ × E) := Set.Icc (0 : ℝ) T ×ˢ B with hs_def
-  have hUD : UniqueDiffOn ℝ s := (uniqueDiffOn_Icc hT).prod hB_uniq
-  obtain ⟨Csp, pSp, hCsp_nn, hCsp⟩ :=
-    exists_eigenSpatialFactor_jet_le_lambda_pow (I := I) (M := M) g α i' j' k hB_compact hB
-  set sW : ℕ := weylSobolevExp (E := E) + 1 with hsW_def
-  set σ0 : ℝ := 2 * (pSp : ℝ) + 2 * (sW : ℝ) with hσ0_def
-  have hσ0_nn : (0 : ℝ) ≤ σ0 := by rw [hσ0_def]; positivity
-  have htime : ∀ a : ℕ, ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ, Summable Cm ∧
-      ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
-        tensorSobolevWeight (I := I) (M := M) i σ0 * (iteratedDeriv a (φ i) t) ^ 2 ≤ Cm i :=
-    fun a => hmodemass a σ0 hσ0_nn
-  choose Cmf hCmf_summable hCmf using htime
-  have hweyl : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      tensorSobolevWeight (I := I) (M := M) i (-(2 * (sW : ℝ)))) := by
-    refine tensorEigen_summable_negpow (I := I) (M := M) g (2 * (sW : ℝ)) ?_
-    rw [hsW_def]; push_cast; have := weylSobolevExp_gt_finrank (E := E)
-    have h0 : (0:ℝ) ≤ (weylSobolevExp (E := E) : ℝ) := by positivity
-    nlinarith [h0]
-  have hbase_pos : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
-      (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i := fun i => by
-    have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-  have htime_pt : ∀ (j : ℕ) (i : TensorEigenIdx (I := I) (M := M) g 0 2) (t : ℝ),
-      t ∈ Set.Icc (0 : ℝ) T →
-      |iteratedDeriv j (φ i) t| ≤
-        Real.sqrt (Cmf j i) * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
-          (-(((pSp : ℝ)) + (sW : ℝ))) := by
-    intro j i t ht
-    have hmm := hCmf j i t ht
-    have hw : tensorSobolevWeight (I := I) (M := M) i σ0 =
-        ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (((pSp : ℝ)) + (sW : ℝ))) ^ 2 := by
-      unfold tensorSobolevWeight
-      rw [hσ0_def, show 2 * (pSp : ℝ) + 2 * (sW : ℝ) = ((pSp : ℝ) + (sW : ℝ)) * 2 by ring,
-        Real.rpow_mul (hbase_pos i).le, Real.rpow_two]
-    rw [hw] at hmm
-    set W : ℝ := (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (((pSp : ℝ)) + (sW : ℝ)) with
-      hW_def
-    have hW_pos : 0 < W := Real.rpow_pos_of_pos (hbase_pos i) _
-    have habs : |iteratedDeriv j (φ i) t| ≤ Real.sqrt (Cmf j i) / W :=
-      eigenChartIncrement_weighted_sq_abs_le W (Cmf j i) (iteratedDeriv j (φ i) t) hW_pos hmm
-    rw [Real.rpow_neg (hbase_pos i).le]
-    rw [div_eq_mul_inv] at habs
-    rwa [← hW_def]
-  set Kconst : ℝ := (2 : ℝ) ^ k * (k.factorial : ℝ) * (k.factorial : ℝ) *
-    (‖ContinuousLinearMap.fst ℝ ℝ E‖ + 1) ^ k * (‖ContinuousLinearMap.snd ℝ ℝ E‖ + 1) ^ k *
-    Csp with hKconst_def
-  have hKconst_nn : 0 ≤ Kconst := by rw [hKconst_def]; positivity
-  set wfun : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) with hwfun_def
-  have hwfun_nn : ∀ i, 0 ≤ wfun i := fun i => by
-    rw [hwfun_def]; exact (tensorSobolevWeight_nonneg (I := I) (M := M) i _)
-  have hwfun_sq : ∀ i, wfun i ^ 2 = tensorSobolevWeight (I := I) (M := M) i (-(2 * (sW : ℝ))) := by
+  let w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+    fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  have hw : ∀ i, 1 ≤ w i := by
     intro i
-    rw [hwfun_def]
-    unfold tensorSobolevWeight
-    rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul (hbase_pos i).le]
-    congr 1; push_cast; ring
-  have hCm_nn : ∀ (a : ℕ) (i : TensorEigenIdx (I := I) (M := M) g 0 2), 0 ≤ Cmf a i := by
-    intro a i
-    have h := hCmf a i 0 (Set.left_mem_Icc.mpr hT.le)
-    exact le_trans
-      (mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ0)
-        (sq_nonneg (iteratedDeriv a (φ i) 0))) h
-  set termf : ℕ → TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun a i => Kconst * ((∑ j ∈ Finset.range (a + 1), Real.sqrt (Cmf j i)) * wfun i) with htermf_def
-  have hw2_summable : Summable (fun i => wfun i ^ 2) := by simp_rw [hwfun_sq]; exact hweyl
-  have hsqrt_summable : ∀ j, Summable (fun i => Real.sqrt (Cmf j i) * wfun i) := by
-    intro j
-    have hbound : ∀ i, Real.sqrt (Cmf j i) * wfun i ≤ (Cmf j i + wfun i ^ 2) / 2 :=
-      fun i => eigenChartIncrement_sqrt_mul_le (Cmf j i) (wfun i) (hCm_nn j i)
-    have hnn : ∀ i, 0 ≤ Real.sqrt (Cmf j i) * wfun i :=
-      fun i => mul_nonneg (Real.sqrt_nonneg _) (hwfun_nn i)
-    exact Summable.of_nonneg_of_le hnn hbound (((hCmf_summable j).add hw2_summable).div_const 2)
-  have htermf_summable : ∀ a, Summable (termf a) := by
-    intro a
-    refine Summable.mul_left Kconst ?_
-    have heq : (fun i => (∑ j ∈ Finset.range (a + 1), Real.sqrt (Cmf j i)) * wfun i) =
-        (fun i => ∑ j ∈ Finset.range (a + 1), Real.sqrt (Cmf j i) * wfun i) := by
-      funext i; rw [Finset.sum_mul]
-    rw [heq]
-    exact summable_sum (fun j _ => hsqrt_summable j)
-  refine ⟨fun i => ∑ a ∈ Finset.range (k + 1), termf a i, ?_, ?_⟩
-  · exact summable_sum (fun a _ => htermf_summable a)
-  · intro i q hq
-    have hqt : q.1 ∈ Set.Icc (0 : ℝ) T := hq.1
-    have hqB : q.2 ∈ B := hq.2
-    have hbase_nn : (0 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := (hbase_pos i).le
-    have hcd_fst : ContDiffOn ℝ ∞ (fun p : ℝ × E => φ i p.1) s :=
-      ((hφ_smooth i).contDiffOn).comp contDiffOn_fst (Set.mapsTo_fst_prod)
-    have hcd_snd : ContDiffOn ℝ ∞
-      (fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2) s := by
-      refine (eigenSpatialFactor_contDiffOn (I := I) (M := M) g α i' j' i).comp contDiffOn_snd ?_
-      intro p hp; exact hB hp.2
-    have heqmode : eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i =
-        (fun p : ℝ × E => φ i p.1) *
-          (fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2) := by
-      funext p; rw [eigenChartIncrementMode]; rfl
-    rw [heqmode]
-    have hleib := norm_iteratedFDerivWithin_mul_le (𝕜 := ℝ) (f := fun p : ℝ × E => φ i p.1)
-      (g := fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2)
-      hcd_fst hcd_snd hUD (x := q) hq (n := k) (by exact_mod_cast le_top)
-    refine le_trans hleib ?_
-    change _ ≤ ∑ a ∈ Finset.range (k + 1), termf a i
-    refine Finset.sum_le_sum (fun a ha => ?_)
-    have hak : a ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)
-    set Cφa : ℝ := (∑ j ∈ Finset.range (a + 1), Real.sqrt (Cmf j i)) *
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(((pSp : ℝ)) + (sW : ℝ))) with hCφa_def
-    have hCφa_nn : 0 ≤ Cφa := by
-      rw [hCφa_def]
-      exact mul_nonneg (Finset.sum_nonneg (fun j _ => Real.sqrt_nonneg _))
-        (Real.rpow_nonneg hbase_nn _)
-    have hfst_bnd := norm_iteratedFDerivWithin_compFst_le (φ i) (hφ_smooth i) hUD hT a q hq Cφa
-      (fun jj hjj => by
-        rw [Real.norm_eq_abs]
-        refine le_trans (htime_pt jj i q.1 hqt) ?_
-        rw [hCφa_def]
-        refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg hbase_nn _)
-        refine Finset.single_le_sum (f := fun j => Real.sqrt (Cmf j i))
-          (fun j _ => Real.sqrt_nonneg _) (Finset.mem_range.mpr (by omega)))
-    have hsnd_bnd := norm_iteratedFDerivWithin_compSnd_le
-      (eigenSpatialFactor (I := I) (M := M) g α i' j' i) isOpen_interior
-      (eigenSpatialFactor_contDiffOn (I := I) (M := M) g α i' j' i) hB hUD (k - a) q hq
-      (Csp * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp)
-      (fun jj hjj => hCsp jj (by omega) i q.2 hqB)
-    have hfn_nn : (0:ℝ) ≤ ‖iteratedFDerivWithin ℝ a (fun p : ℝ × E => φ i p.1) s q‖ := norm_nonneg _
-    have hgn_nn : (0:ℝ) ≤ ‖iteratedFDerivWithin ℝ (k - a)
-        (fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2) s q‖ := norm_nonneg
-          _
-    have hchoose_nn : (0:ℝ) ≤ (k.choose a : ℝ) := by positivity
-    have hF1 := hfst_bnd
-    have hG1 := hsnd_bnd
-    have hsp_nn : 0 ≤ Csp * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp :=
-      mul_nonneg hCsp_nn (pow_nonneg hbase_nn _)
-    have hprod : ‖iteratedFDerivWithin ℝ a (fun p : ℝ × E => φ i p.1) s q‖ *
-          ‖iteratedFDerivWithin ℝ (k - a)
-            (fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2) s q‖ ≤
-        ((a.factorial : ℝ) * Cφa * (‖ContinuousLinearMap.fst ℝ ℝ E‖ + 1) ^ a) *
-          (((k - a).factorial : ℝ) * (Csp * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp) *
-            (‖ContinuousLinearMap.snd ℝ ℝ E‖ + 1) ^ (k - a)) := by
-      refine mul_le_mul hF1 hG1 hgn_nn ?_
-      positivity
-    calc (k.choose a : ℝ) * ‖iteratedFDerivWithin ℝ a (fun p : ℝ × E => φ i p.1) s q‖ *
-            ‖iteratedFDerivWithin ℝ (k - a)
-              (fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2) s q‖
-        = (k.choose a : ℝ) * (‖iteratedFDerivWithin ℝ a (fun p : ℝ × E => φ i p.1) s q‖ *
-            ‖iteratedFDerivWithin ℝ (k - a)
-              (fun p : ℝ × E => eigenSpatialFactor (I := I) (M := M) g α i' j' i p.2) s q‖) :=
-                by ring
-      _ ≤ (k.choose a : ℝ) * (((a.factorial : ℝ) * Cφa * (‖ContinuousLinearMap.fst ℝ ℝ E‖ + 1) ^ a)
-        *
-            (((k - a).factorial : ℝ) * (Csp * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp)
-              *
-              (‖ContinuousLinearMap.snd ℝ ℝ E‖ + 1) ^ (k - a))) :=
-          mul_le_mul_of_nonneg_left hprod hchoose_nn
-      _ ≤ termf a i := by
-          simp only [htermf_def, hCφa_def, hKconst_def, hwfun_def]
-          have hcollapse : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
-            (-(((pSp : ℝ)) + (sW : ℝ))) *
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp =
-              tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) := by
-            unfold tensorSobolevWeight
-            rw [← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i) pSp,
-              ← Real.rpow_add (hbase_pos i)]
-            congr 1; ring
-          exact eigenChartIncrement_majorant_product_le k a hak
-            (‖ContinuousLinearMap.fst ℝ ℝ E‖ + 1)
-            (‖ContinuousLinearMap.snd ℝ ℝ E‖ + 1) Csp
-            (∑ j ∈ Finset.range (a + 1), Real.sqrt (Cmf j i))
-            ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
-              (-((pSp : ℝ) + (sW : ℝ))))
-            ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp)
-            (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))
-            (by linarith only [norm_nonneg (ContinuousLinearMap.fst ℝ ℝ E)])
-            (by linarith only [norm_nonneg (ContinuousLinearMap.snd ℝ ℝ E)])
-            hCsp_nn (Finset.sum_nonneg (fun j _ => Real.sqrt_nonneg _))
-            (tensorSobolevWeight_nonneg (I := I) (M := M) i _) hcollapse
+    dsimp [w]
+    linarith [tensor_lambda_nonneg (I := I) (M := M) i]
+  have hweyl : ∃ r : ℝ, 0 < r ∧ Summable (fun i => w i ^ (-r)) := by
+    refine ⟨(weylSobolevExp (E := E) : ℝ) + 1, by positivity, ?_⟩
+    have h := tensorEigen_summable_negpow (I := I) (M := M) g
+      ((weylSobolevExp (E := E) : ℝ) + 1) (by
+        have h0 : (0 : ℝ) ≤ (weylSobolevExp (E := E) : ℝ) := by positivity
+        linarith)
+    simpa [w, tensorSobolevWeight] using h
+  have hmajor := exists_iteratedFDerivWithin_summable_majorant_of_weighted_deriv_bounds
+    (w := w) hw hweyl φ (fun i => eigenSpatialFactor (I := I) (M := M) g α i' j' i)
+    hT isOpen_interior hB_uniq hB ∞ le_rfl hφ_smooth
+    (fun i => eigenSpatialFactor_contDiffOn (I := I) (M := M) g α i' j' i)
+    (fun j _ sigma hsigma => by
+      obtain ⟨Cmaj, hsum, hbound⟩ := hmodemass j sigma hsigma
+      exact ⟨Cmaj, hsum, fun i t ht => by
+        simpa [w, tensorSobolevWeight] using hbound i t ht⟩)
+    (fun j _ => by
+      obtain ⟨C, p, hC, hbound⟩ :=
+        exists_eigenSpatialFactor_jet_le_lambda_pow (I := I) (M := M) g α i' j' j hB_compact hB
+      exact ⟨C, p, hC, fun i y hy => by simpa [w] using hbound j le_rfl i y hy⟩)
+  exact hmajor k (by simp)
 
 end Spectral
 end Analysis

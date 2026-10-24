@@ -2,6 +2,7 @@ import Mathlib.Topology.Semicontinuity.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.UpperSupport.Semicontinuity
 
 noncomputable section
 
@@ -27,16 +28,18 @@ theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
       normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K) :
     UpperSemicontinuous (fun y : M ↦ lCost S T x y tau) := by
+  apply UpperSemicontinuous.of_forall_exists_upper_support
+  intro y
   by_cases hdim : Module.finrank ℝ E = 0
   · let _ : Subsingleton E := Module.finrank_zero_iff.mp hdim
     let _ : Subsingleton H := I.injective.subsingleton
     let _ : DiscreteTopology M := ChartedSpace.discreteTopology H M
-    exact continuous_of_discreteTopology.upperSemicontinuous
+    exact ⟨Set.univ, univ_mem, (fun z : M ↦ lCost S T x z tau),
+      continuous_of_discreteTopology.continuousOn, rfl, fun z _ ↦ le_refl _⟩
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : PseudoMetricSpace M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric M
   let _ : T2Space (TangentBundle I M) := inferInstance
-  intro y
   let b : ℝ := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hb2 : b ^ 2 = tau := Real.sq_sqrt htau.le
@@ -58,13 +61,7 @@ theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
       exact hcenter
     have hFy : F y = lCost S T x y tau := by
       simpa only [hExp] using hFcenter
-    intro A hA
-    have hFA : F y < A := by simpa only [hFy] using hA
-    have hFcont : ContinuousAt F y :=
-      hF.continuousOn.continuousAt (hUopen.mem_nhds hyU)
-    filter_upwards [hUopen.mem_nhds hyU,
-      hFcont.eventually (Iio_mem_nhds hFA)] with z hzU hzF
-    exact lt_of_le_of_lt (hupper z hzU) hzF
+    exact ⟨U, hUopen.mem_nhds hyU, F, hF.continuousOn, hFy, hupper⟩
   · have hregSq : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.regular := by
       intro s hs
       apply hreg
@@ -79,15 +76,20 @@ theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
     have hyCost : lCost S T x y tau = 0 := by
       rw [← hb2]
       exact lCost_zero_no_curve S T x y b hb hreach
-    intro A hA
-    have hcont := (continuousAt_extChartAt (I := I) y).eventually
-      (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hε))
-    filter_upwards [hcont, (isOpen_extChartAt_source (I := I) y).mem_nhds
-      (mem_extChartAt_source y)] with z hz hzs
-    have hzCost : lCost S T x z tau = 0 := by
-      rw [← (extChartAt I y).left_inv hzs, ← hb2]
-      exact lCost_zero_no_curve S T x ((extChartAt I y).symm (extChartAt I y z))
-        b hb (hnoBall (extChartAt I y z) hz)
-    simpa only [hyCost, hzCost] using hA
+    refine ⟨(extChartAt I y) ⁻¹' Metric.ball (extChartAt I y y) ε ∩
+        (extChartAt I y).source, ?_, (fun _ : M ↦ (0 : ℝ)),
+      continuous_const.continuousOn, ?_, ?_⟩
+    · exact inter_mem
+        ((continuousAt_extChartAt (I := I) y).preimage_mem_nhds
+          (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hε)))
+        ((isOpen_extChartAt_source (I := I) y).mem_nhds (mem_extChartAt_source y))
+    · simp only [hyCost]
+    · intro z hz
+      obtain ⟨hzball, hzsrc⟩ := hz
+      have hzCost : lCost S T x z tau = 0 := by
+        rw [← (extChartAt I y).left_inv hzsrc, ← hb2]
+        exact lCost_zero_no_curve S T x ((extChartAt I y).symm (extChartAt I y z))
+          b hb (hnoBall (extChartAt I y z) hzball)
+      simp only [hzCost, le_refl]
 
 end DifferentialGeometry.RicciFlow.Perelman

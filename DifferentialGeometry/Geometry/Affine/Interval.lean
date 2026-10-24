@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.AffineInterval
 
 open Set
 
@@ -9,21 +10,8 @@ namespace DifferentialGeometry.Geometry.Affine
 
 theorem exists_Icc_eq_preimage_affine (s c a b : ℝ) (hs : s ≠ 0) :
     ∃ l r : ℝ, (fun z ↦ s * z + c) ⁻¹' Icc a b = Icc l r ∧
-      r - l = (b - a) / |s| := by
-  have hpre : (fun z ↦ s * z + c) ⁻¹' Icc a b =
-      (fun z ↦ s * z) ⁻¹' Icc (a - c) (b - c) := by
-    ext z
-    change (a ≤ s * z + c ∧ s * z + c ≤ b) ↔ (a - c ≤ s * z ∧ s * z ≤ b - c)
-    constructor <;> intro h <;> constructor <;> linarith only [h.1, h.2]
-  rcases lt_or_gt_of_ne hs with hs | hs
-  · refine ⟨(b - c) / s, (a - c) / s, ?_, ?_⟩
-    · rw [hpre, preimage_const_mul_Icc_of_neg _ _ hs]
-    · rw [abs_of_neg hs]
-      ring
-  · refine ⟨(a - c) / s, (b - c) / s, ?_, ?_⟩
-    · rw [hpre, preimage_const_mul_Icc₀ _ _ hs]
-    · rw [abs_of_pos hs]
-      ring
+      r - l = (b - a) / |s| :=
+  DifferentialGeometry.Analysis.exists_Icc_eq_preimage_affine s c a b hs
 
 theorem exists_Icc_of_comparable_scales
     (α β a b B σ c : ℝ) (hβ : 0 < β)
@@ -34,8 +22,9 @@ theorem exists_Icc_of_comparable_scales
   have hα : 0 < α := by linarith only [hβ, hscale]
   have hs : σ * β ≠ 0 := by
     rcases hσ with rfl | rfl <;> simp [hβ.ne']
-  obtain ⟨l, r, heq, hlen⟩ := exists_Icc_eq_preimage_affine (σ * β) c
-    (α * a + B) (α * b - B) hs
+  obtain ⟨l, r, heq, hlen⟩ :=
+    DifferentialGeometry.Analysis.exists_Icc_eq_preimage_affine (σ * β) c
+      (α * a + B) (α * b - B) hs
   have habs : |σ * β| = β := by
     rcases hσ with rfl | rfl <;> simp [abs_of_pos hβ]
   refine ⟨l, r, ?_, ?_⟩

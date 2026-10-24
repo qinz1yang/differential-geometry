@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.PartialSolutionProjection
+import DifferentialGeometry.Analysis.FunctionalAnalysis.FixedPoint.ProjectionStability
 
 noncomputable section
 
@@ -286,32 +287,18 @@ theorem projFixTame_dist_le
   rw [hNfix, hbridge] at hcontr
   have hΛ := lamHalfTame (A := A) (B := B) (C := C) (R := R) (T := T) hR.le
     hsmallA hsmallC hT.le hT1 hTlo
-  have hΛ0 : (0 : ℝ) ≤ (A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
-      2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) := by
-    have hs := Real.sqrt_nonneg T
-    have hs1 := Real.sqrt_nonneg (1 + T)
-    have h1 : (0 : ℝ) ≤ (A : ℝ) * R * (1 + T) := by
-      have hAR : (0 : ℝ) ≤ (A : ℝ) * R := mul_nonneg A.coe_nonneg hR.le
-      nlinarith [hT.le]
-    have h2 : (0 : ℝ) ≤ (B : ℝ) * (2 * Real.sqrt T) := by positivity
-    have h3 : (0 : ℝ) ≤ 2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) := by
-      have hCR : (0 : ℝ) ≤ 2 * (C : ℝ) * (R / 4) := by positivity
-      have h1T : (0 : ℝ) ≤ 1 + T := by linarith [hT.le]
-      exact mul_nonneg (mul_nonneg hCR hs1) h1T
+  have hL1 : (A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
+      2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) < 1 := by
     linarith
-  have htri : ‖fN - fstar‖ ≤
-      ‖fN - timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar‖ +
-        ‖timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar - fstar‖ := by
-    calc ‖fN - fstar‖
-        = ‖(fN - timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar) +
-            (timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar - fstar)‖ := by
-          rw [sub_add_sub_cancel]
-      _ ≤ _ := norm_add_le _ _
-  have hpos : (0 : ℝ) <
-      1 - ((A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
-        2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T)) := by linarith
-  rw [inv_mul_eq_div, le_div_iff₀ hpos]
-  nlinarith only [hΛ, htri, hcontr, norm_nonneg (fN - fstar)]
+  have hdist : dist fN (timeL2EigenProj (I := I) (M := M) g₀ (a : ℝ) T N fstar) ≤
+      ((A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
+        2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T)) * dist fN fstar := by
+    rw [dist_eq_norm, dist_eq_norm]
+    exact hcontr
+  have hbound := DifferentialGeometry.Analysis.dist_projectedFixedPoint_le
+    (L := (A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
+      2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T)) hL1 hdist
+  simpa [dist_eq_norm] using hbound
 
 omit [BoundarylessManifold I M] in
 theorem projFixTame_le_two

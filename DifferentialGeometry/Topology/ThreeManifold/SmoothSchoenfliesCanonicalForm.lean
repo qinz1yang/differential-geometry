@@ -23,14 +23,11 @@ private noncomputable def jordanSides (e : S² → ℝ³)
 private theorem image_sphere_eq_range_of_image_ball_eq_compactSide (e : S² → ℝ³)
     (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) (Φ : ℝ³ ≃ₘ[ℝ] ℝ³)
     (hball : Φ '' ball (0 : ℝ³) 1 = (jordanSides e he).compactSide) :
-    Φ '' S² = Set.range e :=
-  calc Φ '' S² = Φ '' frontier (ball (0 : ℝ³) 1) := by rw [frontier_ball 0 one_ne_zero]
-    _ = frontier (Φ '' ball (0 : ℝ³) 1) := by
-        simpa only [Diffeomorph.coe_toHomeomorph] using
-          Φ.toHomeomorph.image_frontier (ball (0 : ℝ³) 1)
-    _ = frontier (jordanSides e he).compactSide := by rw [hball]
-    _ = Set.range e :=
-        SphereSeparation.SphereSides.frontier_compactSide (jordanSides e he).toSphereSides
+    Φ '' S² = Set.range e := by
+  rw [← SphereSeparation.SphereSides.frontier_compactSide (jordanSides e he).toSphereSides,
+    ← hball, ← frontier_ball (0 : ℝ³) one_ne_zero]
+  simpa only [Diffeomorph.coe_toHomeomorph] using
+    Φ.toHomeomorph.image_frontier (ball (0 : ℝ³) 1)
 
 theorem exists_ambient_diffeomorph_sphere_ball_endSide_of_smoothSchoenfliesThree
     (h : SphereSeparation.smoothSchoenfliesThree) (e : S² → ℝ³)

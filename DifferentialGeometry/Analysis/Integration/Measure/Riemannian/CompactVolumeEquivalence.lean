@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+import DifferentialGeometry.Topology.Compactness.UniformComparability
 
 noncomputable section
 
@@ -92,37 +93,13 @@ lemma density_ratio_bdd
       0 < chartDensity (I := I) q alpha p.2 := by
     intro p hp
     exact chartDensity_pos (I := I) q alpha (hrho_base hp.2)
-  let rgh : ℝ × M → ℝ := fun p =>
-    chartDensity (I := I) (g p.1) alpha p.2 /
-      chartDensity (I := I) q alpha p.2
-  let rhg : ℝ × M → ℝ := fun p =>
-    chartDensity (I := I) q alpha p.2 /
-      chartDensity (I := I) (g p.1) alpha p.2
-  have rgh_cont : ContinuousOn rgh K := by
-    exact hg_cont.div hq_cont (fun p hp => ne_of_gt (hq_pos p hp))
-  have rhg_cont : ContinuousOn rhg K := by
-    exact hq_cont.div hg_cont (fun p hp => ne_of_gt (hg_pos p hp))
-  by_cases hK_ne : K.Nonempty
-  · obtain ⟨pgh, _hpgh, hpgh_max⟩ :=
-      hK_compact.exists_isMaxOn hK_ne rgh_cont
-    obtain ⟨phg, _hphg, hphg_max⟩ :=
-      hK_compact.exists_isMaxOn hK_ne rhg_cont
-    let C : ℝ := max 1 (max (rgh pgh) (rhg phg))
-    refine ⟨C, le_max_left _ _, ?_⟩
-    intro t ht x hx
-    have htx : (t, x) ∈ K := ⟨ht, hx⟩
-    have hrgh : rgh (t, x) ≤ C :=
-      (hpgh_max htx).trans
-        ((le_max_left (rgh pgh) (rhg phg)).trans (le_max_right 1 _))
-    have hrhg : rhg (t, x) ≤ C :=
-      (hphg_max htx).trans
-        ((le_max_right (rgh pgh) (rhg phg)).trans (le_max_right 1 _))
-    constructor
-    · exact (div_le_iff₀ (hq_pos (t, x) htx)).mp hrgh
-    · exact (div_le_iff₀ (hg_pos (t, x) htx)).mp hrhg
-  · refine ⟨1, le_rfl, ?_⟩
-    intro t ht x hx
-    exact (hK_ne ⟨(t, x), ht, hx⟩).elim
+  obtain ⟨C, hC, hbound⟩ :=
+    DifferentialGeometry.Topology.exists_uniform_le_mul_of_continuous_pos_on_compact
+      hK_compact (fun t x => chartDensity (I := I) (g t) alpha x)
+      (fun t x => chartDensity (I := I) q alpha x) hg_cont hq_cont hg_pos hq_pos
+  refine ⟨C, hC, ?_⟩
+  intro t ht x hx
+  exact hbound (t, x) ⟨ht, hx⟩
 
 theorem volume_density_bdd
     (q : SmoothRiemannianMetric I M)

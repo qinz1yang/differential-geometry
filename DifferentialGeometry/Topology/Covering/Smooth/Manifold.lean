@@ -11,6 +11,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import DifferentialGeometry.Topology.Covering.CoveringMap
 import DifferentialGeometry.Topology.Covering.FundamentalGroup.Countability
+import DifferentialGeometry.Topology.FundamentalGroup.Countability
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold
@@ -387,10 +388,11 @@ theorem fundamentalGroup_countable_of_secondCountable
         (⟦γ⟧ : _root_.Path.Homotopic.Quotient y y) = ⟦_root_.Path.refl y⟧)
     (hBbasis : TopologicalSpace.IsTopologicalBasis (Set.range B)) :
     Countable (FundamentalGroup X x) := by
-  obtain ⟨S, hS, f, hf⟩ :=
-    fundamentalGroup_countable_surjection_of_nullHomotopic_basis
-      X x B hBopen hBpc hBnull hBbasis
-  exact Function.Surjective.countable hf
+  have _ := hBopen
+  have _ := hBpc
+  have _ := hBnull
+  have _ := hBbasis
+  exact DifferentialGeometry.Topology.fundamentalGroup_countable_of_secondCountableTopology X x
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem fibre_countable

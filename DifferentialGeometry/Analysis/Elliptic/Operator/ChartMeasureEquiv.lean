@@ -5,6 +5,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
+import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 
 noncomputable section
 
@@ -41,15 +42,9 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_of_hasCompactS
       ∫ y in (extChartAt I α).target,
         chartDensity g α ((extChartAt I α).symm y) *
           f ((extChartAt I α).symm y)
-        ∂(modelHaar (E := E)) := by
-  classical
-  have hf_int := integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
-    (I := I) (M := M) g α hf_cont hf_cs hf_support
-  have h_step1 :=
-    (integrable_riemannianVolumeMeasure_and_integral_eq_chartLocalMeasure
-      (I := I) (M := M) g α hf_int hf_cs hf_support).2
-  rw [h_step1]
-  exact integral_chartLocalMeasure (I := I) (M := M) g α f hf_cont.measurable
+        ∂(modelHaar (E := E)) :=
+  integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
+    (I := I) (M := M) g α hf_cs hf_support hf_cont.aestronglyMeasurable
 
 theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

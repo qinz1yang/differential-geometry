@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Closure
 
 set_option autoImplicit false
 noncomputable section
@@ -18,9 +19,8 @@ universe u
 theorem not_mem_closure_of_open_neg {X : Type*} [TopologicalSpace X] (S : X → ℝ)
     {O B : Set X} (hO : IsOpen O) (hneg : ∀ x ∈ O, S x < 0) (hB : ∀ p ∈ B, 1 / 2 ≤ S p)
     {x : X} (hx : x ∈ O) : x ∉ closure B := by
-  intro hcl
-  obtain ⟨p, hpO, hpB⟩ := mem_closure_iff.mp hcl O hO hx
-  linarith [hneg p hpO, hB p hpB]
+  exact Set.not_mem_closure_of_isOpen_of_lt_of_le (S := S) (O := O) (B := B)
+    (a := 0) (b := 1 / 2) hO (by norm_num) hneg hB hx
 
 theorem image_subset_interior_closure {D X : Type*} [TopologicalSpace D] (ι : D → X)
     {C D' : Set D} (hCD : C ⊆ D') (hD' : IsOpen D') :
@@ -73,8 +73,13 @@ theorem transported_not_mem_band (M : PrescribedCuspMeridianTop cores) {s : ℝ}
     (hR : ∀ b, ∀ p ∈ N b, |Z b p| < 20 → 1 / 2 ≤ metricScalarAt (postMetric F.observation s) p)
     (b : ι) (θ : loopCircle) :
     M.transported s hs θ ∉ closure {p | p ∈ N b ∧ |Z b p| < 20} :=
-  not_mem_closure_of_open_neg (metricScalarAt (postMetric F.observation s))
-    (isOpen_collar M.model (M.exterior.after_cores.trans hs)) hneg
-    (fun p hp => hR b p hp.1 hp.2) (transported_mem_collar M hs θ)
+  Set.not_mem_closure_of_isOpen_of_lt_of_le
+    (S := metricScalarAt (postMetric F.observation s))
+    (O := cores.map M.model s (M.exterior.after_cores.trans hs) ''
+      riemannianBallOf (cores.model M.model).metric (cores.model M.model).basepoint
+        (cores.accuracy s)⁻¹)
+    (B := {p | p ∈ N b ∧ |Z b p| < 20}) (a := 0) (b := 1 / 2)
+    (isOpen_collar M.model (M.exterior.after_cores.trans hs)) (by norm_num)
+    hneg (fun p hp => hR b p hp.1 hp.2) (transported_mem_collar M hs θ)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
 import DifferentialGeometry.Topology.PiecewiseLinear.TubePrism
+import DifferentialGeometry.Topology.Metric.Frontier
 
 open Set Topology Metric
 
@@ -56,35 +57,7 @@ theorem frontier_inter_ball_eq_of_flat {W : Set E3} {b nb : E3} {ρ : ℝ} (hWc 
 theorem exists_mem_frontier_eq_sub_smul {W : Set E3} {u d : E3}
     (hWb : Bornology.IsBounded W) (hWc : IsClosed W) (hu : u ∈ W) (hd : d ≠ 0) :
     ∃ f ∈ frontier W, ∃ t : ℝ, 0 ≤ t ∧ f = u - t • d := by
-  by_cases hfu : u ∈ frontier W
-  · exact ⟨u, hfu, 0, le_rfl, by simp⟩
-  have huint : u ∈ interior W := by
-    by_contra h
-    exact hfu ⟨subset_closure hu, h⟩
-  by_contra hno
-  push Not at hno
-  set R := (fun t : ℝ => u - t • d) '' Ici 0 with hR
-  have hRc : IsPreconnected R :=
-    isPreconnected_Ici.image _ (by fun_prop)
-  have hRsub : R ⊆ interior W ∪ Wᶜ := by
-    rintro _ ⟨t, ht, rfl⟩
-    by_cases hW : u - t • d ∈ W
-    · left
-      by_contra hint
-      exact hno _ ⟨subset_closure hW, hint⟩ t ht rfl
-    · exact Or.inr hW
-  have hRint : R ⊆ interior W := IsPreconnected.subset_left_of_subset_union isOpen_interior
-    hWc.isOpen_compl (disjoint_compl_right.mono_left interior_subset) hRsub
-    ⟨u, ⟨0, self_mem_Ici, by simp⟩, huint⟩ hRc
-  obtain ⟨D, hD⟩ := hWb.subset_closedBall u
-  have hdn : 0 < ‖d‖ := norm_pos_iff.mpr hd
-  set t := (|D| + 1) / ‖d‖ with ht
-  have ht0 : 0 ≤ t := div_nonneg (by positivity) hdn.le
-  have hmem := hD (interior_subset (hRint ⟨t, ht0, rfl⟩))
-  rw [mem_closedBall, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_eq_abs,
-    abs_of_nonneg ht0, ht, div_mul_cancel₀ _ hdn.ne'] at hmem
-  have := le_abs_self D
-  linarith
+  exact DifferentialGeometry.Topology.Metric.exists_mem_frontier_eq_sub_smul hWb hWc hu hd
 
 theorem frontier_inter_interior_nonempty_of_subset_ball {W Q : Set E3} {b : E3} {ρ : ℝ}
     (hW : IsPLBall 3 W) (hQc : IsClosed Q) (hQint : (interior W ∩ interior Q).Nonempty)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.PointedEndpoint
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Compactness.NeckClosedness
 
 noncomputable section
 
@@ -94,8 +95,8 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
     rw [hmin n t ⟨t.property.1, hn.le⟩ (ell n)
       ⟨t.property.1.trans hn.le, le_rfl⟩,
       abs_of_nonpos (sub_nonpos.mpr hn.le), neg_sub]
-  exact nonempty_spatial_neck_at_limit_of_endpoint_blowup C hcanonical halpha halphaSmall
-    (fun n => gamma n t) (fun n => gamma n (ell n)) (g t) t.property.1 t.property.2
-    hcompact ht (hconv t) hblow ell hell hdist hbase hsourceNecks
+  exact DifferentialGeometry.Geometry.SpatialNeck.nonempty_of_pointed_limit_blowup C hcanonical
+    halpha halphaSmall (fun n => gamma n t) (fun n => gamma n (ell n)) (g t)
+    t.property.1 t.property.2 hcompact ht (hconv t) hblow ell hell hdist hbase hsourceNecks
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

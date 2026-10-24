@@ -3,7 +3,7 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Glob
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -664,43 +664,6 @@ private theorem cutoffFlow_jointContMDiffOn
     simp only [sub_add_cancel]
   exact (hg_smooth.congr_of_eventuallyEq heq.symm).contMDiffWithinAt
 
-theorem global_flow_on_closed_interval_of_closed_manifold
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    (hX : ContMDiff (𝓘(ℝ,ℝ).prod I) (I.prod 𝓘(ℝ,E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)))
-    (T : ℝ) (hT : 0 < T) :
-    ∃ (Φ : ℝ → M → M) (lo hi : ℝ), lo < 0 ∧ T < hi ∧ (∀ x, Φ 0 x = x) ∧
-      ContMDiffOn (𝓘(ℝ,ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2) (Set.Ioo lo hi ×ˢ Set.univ) ∧
-      (∀ t ∈ Set.Ioo lo hi, ∀ x : M, HasMFDerivAt 𝓘(ℝ,ℝ) I (fun s => Φ s x) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (Φ t x)))) := by
-  set Xt : ℝ → ∀ x : M, TangentSpace I x :=
-    fun s x => fullIntervalBump (-1) (T + 1) s • X s x with hXt_def
-  have hXt_sm : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Xt q.1 q.2) : TangentBundle I M)) :=
-    cutoffField_contMDiff X hX (-1) (T + 1)
-  have hXtC1 : AutonomizedFieldJointC1 (I := I) Xt :=
-    autonomizedFieldJointC1_of_contMDiff Xt hXt_sm
-  have hXt_eq : ∀ s ∈ Set.Icc (-1 : ℝ) (T + 1), ∀ x : M, Xt s x = X s x := by
-    intro s hs x
-    rw [hXt_def]
-    simp only [fullIntervalBump_eq_one (-1) (T + 1) s hs, one_smul]
-  have hvanish : ∀ s : ℝ, s ∉ Set.Icc (-1 - 2 : ℝ) (T + 1 + 2) → ∀ x : M, Xt s x = 0 := by
-    intro s hs x
-    rw [hXt_def]
-    simp only [fullIntervalBump_eq_zero (-1) (T + 1) s hs, zero_smul]
-  obtain ⟨ε, hε, huniform⟩ :=
-    autonomized_uniform_localExistence Xt hXt_sm (-1) (T + 1) hvanish
-  obtain ⟨Φ, hΦ0, hΦbare⟩ :=
-    global_bareFlow_of_uniform_localExistence Xt hXtC1 hε huniform
-  refine ⟨Φ, -1, T + 1, by norm_num, by linarith, hΦ0, ?_, ?_⟩
-  · exact cutoffFlow_jointContMDiffOn Xt hXt_sm hXtC1 Φ hΦ0 hΦbare (-1) (T + 1)
-      (by norm_num) (by linarith)
-  · intro t ht x
-    have htIcc : t ∈ Set.Icc (-1 : ℝ) (T + 1) := ⟨le_of_lt ht.1, le_of_lt ht.2⟩
-    have hb := hΦbare t x
-    rw [hXt_eq t htIcc (Φ t x)] at hb
-    exact hb
-
 private theorem autonomizedFlow_slice_contMDiff
     (Xt : ℝ → ∀ x : M, TangentSpace I x)
     (hXt_sm : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
@@ -951,5 +914,18 @@ theorem global_flow_with_reverse_on_closed_interval_of_closed_manifold
       rw [hΦ_def]; rw [hψsx]
     rw [hstep1, ← hgroup (s, x) (-s) s]
     simp only [neg_add_cancel, hψ0 (s, x)]
+
+theorem global_flow_on_closed_interval_of_closed_manifold
+    (X : ℝ → ∀ x : M, TangentSpace I x)
+    (hX : ContMDiff (𝓘(ℝ,ℝ).prod I) (I.prod 𝓘(ℝ,E)) ∞
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)))
+    (T : ℝ) (hT : 0 < T) :
+    ∃ (Φ : ℝ → M → M) (lo hi : ℝ), lo < 0 ∧ T < hi ∧ (∀ x, Φ 0 x = x) ∧
+      ContMDiffOn (𝓘(ℝ,ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2) (Set.Ioo lo hi ×ˢ Set.univ) ∧
+      (∀ t ∈ Set.Ioo lo hi, ∀ x : M, HasMFDerivAt 𝓘(ℝ,ℝ) I (fun s => Φ s x) t
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (Φ t x)))) := by
+  obtain ⟨Φ, _, lo, hi, hlo, hhi, hΦ0, hΦsm, hΦbare, -, -, -⟩ :=
+    global_flow_with_reverse_on_closed_interval_of_closed_manifold X hX T hT
+  exact ⟨Φ, lo, hi, hlo, hhi, hΦ0, hΦsm, hΦbare⟩
 
 end DifferentialGeometry.Analysis.ODE

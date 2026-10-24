@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityInverse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
+import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
 
 set_option autoImplicit false
 
@@ -34,11 +35,12 @@ theorem perelman_bracket_eq_zero_of_hamilton_jacobi
         (gradientFun (I := I) (G.metric s) (perelmanPotential (Module.finrank ℝ E) s (u s)) x) +
       R s x) + perelmanPotential (Module.finrank ℝ E) s (u s) x -
         (Module.finrank ℝ E : ℝ) = 0 := by
-  have hpde := (potential_pde D G (fun r y => -R r y) u (Module.finrank ℝ E)
-    hu hs hspos hpos x).deriv
-  rw [hpde] at hHJ
-  field_simp [ne_of_gt hspos] at hHJ ⊢
-  nlinarith
+  exact DifferentialGeometry.Analysis.Parabolic.bracket_eq_zero_of_hamilton_jacobi
+    (V := fun r y => -R r y)
+    (f := fun r => perelmanPotential (Module.finrank ℝ E) r (u r))
+    G x hspos rfl
+    (potential_pde D G (fun r y => -R r y) u (Module.finrank ℝ E)
+      hu hs hspos hpos x) hHJ
 
 theorem perelman_bracket_eq_zero_of_conjugate_density_and_hamilton_jacobi
     (D : RealTimeInterval) (G : MetricConnectionFamily (I := I) (M := M) ℝ)

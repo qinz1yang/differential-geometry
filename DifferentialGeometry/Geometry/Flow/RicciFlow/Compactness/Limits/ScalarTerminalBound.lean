@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
 
 set_option autoImplicit false
 noncomputable section
@@ -33,14 +34,22 @@ theorem metricScalarAt_le_max_terminal_of_deriv_nonneg_above
   have hright :=
     (hterminal.tendstoUniformlyOn_metricScalarAt isCompact_singleton).tendsto_at
       (mem_singleton x)
-  apply le_of_tendsto_of_tendsto hleft (tendsto_const_nhds.max hright)
-  filter_upwards [hS, hslab, hq, hderiv] with n hn hslabn hqn hderivn
-  have hbound : (S n).scalar t x ≤ max (q n) ((S n).scalar b x) := by
-    apply DifferentialGeometry.Analysis.le_max_endpoint_of_deriv_nonneg_above
-      (fun s hs => (hn.scalarTime hs hslabn x).continuousWithinAt) ?_ ht
-    intro s hs hhigh
-    exact ⟨(hn.scalarTime hs (Ioo_subset_Icc_self.trans hslabn) x).differentiableAt
-      (Ioo_mem_nhds hs.1 hs.2), hderivn s hs hhigh⟩
-  exact hbound.trans (max_le_max hqn le_rfl)
+  exact DifferentialGeometry.Analysis.le_max_endpoint_of_tendsto_at_of_deriv_nonneg_above
+    (f := fun n s => (S n).scalar s x)
+    (a := a) (b := b) (q0 := q0) (u := metricScalarAt g x) (v := metricScalarAt r x)
+    (q := q)
+    (by
+      filter_upwards [hS, hslab] with n hn hslabn
+      intro s hs
+      exact (hn.scalarTime hs hslabn x).continuousWithinAt)
+    hq
+    (by
+      filter_upwards [hS, hslab, hderiv] with n hn hslabn hderivn
+      intro s hs hhigh
+      exact ⟨(hn.scalarTime hs (Ioo_subset_Icc_self.trans hslabn) x).differentiableAt
+        (Ioo_mem_nhds hs.1 hs.2), hderivn s hs hhigh⟩)
+    ht
+    (by simpa only [SolutionOn.scalar, SolutionFamily.scalar] using hleft)
+    (by simpa only [SolutionOn.scalar, SolutionFamily.scalar] using hright)
 
 end DifferentialGeometry.RicciFlow

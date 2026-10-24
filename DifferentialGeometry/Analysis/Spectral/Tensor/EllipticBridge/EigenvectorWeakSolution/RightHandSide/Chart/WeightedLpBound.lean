@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightDivergenceL2Bound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RotationL2Bounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.WeightedL2Bounds
+import DifferentialGeometry.Analysis.Integration.Lp.FiniteSum
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -38,53 +39,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-section Aggregation
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma eLpNorm_sum_le_const_mul_aggregate
-    {ι : Type*} [Fintype ι] {μ : Measure EuclN} (F : ι → EuclN → ℝ)
-    (A : ℝ≥0∞)
-    (hbd : ∀ j : ι, ∃ C : ℝ, 0 ≤ C ∧ eLpNorm (F j) 2 μ ≤ ENNReal.ofReal C * A) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      eLpNorm (fun y => ∑ j : ι, F j y) 2 μ ≤ ENNReal.ofReal C * A := by
-  classical
-  choose Cf hCf_nn hCf using hbd
-  refine ⟨(∑ j : ι, Cf j) * (Fintype.card ι : ℝ),
-    mul_nonneg (Finset.sum_nonneg (fun j _ => hCf_nn j)) (by positivity), ?_⟩
-  have h_fun : (fun y => ∑ j : ι, F j y) = ∑ j : ι, F j := by
-    funext y
-    exact (Finset.sum_apply y Finset.univ F).symm
-  rw [h_fun]
-  have h_tri : eLpNorm (∑ j : ι, F j) 2 μ ≤ ∑ j : ι, eLpNorm (F j) 2 μ :=
-    eLpNorm_sum_le (by norm_num)
-  have h_step : ∑ j : ι, eLpNorm (F j) 2 μ
-      ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A := by
-    refine Finset.sum_le_sum (fun j _ => ?_)
-    refine (hCf j).trans ?_
-    gcongr
-    exact Finset.single_le_sum (fun k _ => hCf_nn k) (Finset.mem_univ j)
-  have h_const : ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A
-      = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A) := by
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h_cast : (Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)
-      = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) := by
-    rw [mul_comm (∑ j : ι, Cf j), ENNReal.ofReal_mul (by positivity),
-      ENNReal.ofReal_natCast]
-  calc
-    eLpNorm (∑ j : ι, F j) 2 μ
-        ≤ ∑ j : ι, eLpNorm (F j) 2 μ := h_tri
-    _ ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A := h_step
-    _ = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A) := h_const
-    _ = ((Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)) * A := by
-        rw [mul_assoc]
-    _ = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) * A := by
-        rw [h_cast]
-
-end Aggregation
 
 section Aggregate
 
@@ -134,51 +88,6 @@ private lemma eigenIdx_val_pos
     (I := I) (M := M) g r s hu_in hu_ne).1
 
 end MainBound
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_sum_le_const_mul_aggregate_uniform
-    {ι : Type*} [Fintype ι] {ν : Type*} {μ : Measure EuclN}
-    (F : ι → ν → EuclN → ℝ) (A : ν → ℝ≥0∞)
-    (hbd : ∀ j : ι, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ n : ν, eLpNorm (F j n) 2 μ ≤ ENNReal.ofReal C * A n) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ n : ν,
-        eLpNorm (fun y => ∑ j : ι, F j n y) 2 μ ≤ ENNReal.ofReal C * A n := by
-  classical
-  choose Cf hCf_nn hCf using hbd
-  refine ⟨(∑ j : ι, Cf j) * (Fintype.card ι : ℝ),
-    mul_nonneg (Finset.sum_nonneg (fun j _ => hCf_nn j)) (by positivity),
-    fun n => ?_⟩
-  have h_fun : (fun y => ∑ j : ι, F j n y) = ∑ j : ι, F j n := by
-    funext y
-    exact (Finset.sum_apply y Finset.univ (fun j => F j n)).symm
-  rw [h_fun]
-  have h_tri : eLpNorm (∑ j : ι, F j n) 2 μ ≤ ∑ j : ι, eLpNorm (F j n) 2 μ :=
-    eLpNorm_sum_le (by norm_num)
-  have h_step : ∑ j : ι, eLpNorm (F j n) 2 μ
-      ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A n := by
-    refine Finset.sum_le_sum (fun j _ => ?_)
-    refine (hCf j n).trans ?_
-    gcongr
-    exact Finset.single_le_sum (fun k _ => hCf_nn k) (Finset.mem_univ j)
-  have h_const : ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A n
-      = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A n) := by
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h_cast : (Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)
-      = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) := by
-    rw [mul_comm (∑ j : ι, Cf j), ENNReal.ofReal_mul (by positivity),
-      ENNReal.ofReal_natCast]
-  calc
-    eLpNorm (∑ j : ι, F j n) 2 μ
-        ≤ ∑ j : ι, eLpNorm (F j n) 2 μ := h_tri
-    _ ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A n := h_step
-    _ = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A n) := h_const
-    _ = ((Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)) * A n := by
-        rw [mul_assoc]
-    _ = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) * A n := by
-        rw [h_cast]
 
 section TermMemLp
 
@@ -621,7 +530,7 @@ private lemma eigenvectorChartCrossLeftContraction_eLpNorm_le_uniform_unconditio
       (crossLeftLimitComponent_memLp_weighted (I := I) (M := M)
         g r s i α x.1) h_aezero) ?_
     gcongr
-  obtain ⟨C, hC_nn, hC_bd⟩ := eLpNorm_sum_le_const_mul_aggregate_uniform
+  obtain ⟨C, hC_nn, hC_bd⟩ := DifferentialGeometry.Analysis.Integration.Lp.exists_eLpNorm_sum_le_mul_uniform
     (μ := μw) F
     (fun i => eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀)
     hF_bd
@@ -706,7 +615,7 @@ private lemma eigenvectorChartCrossRightContraction_eLpNorm_le_uniform_unconditi
       (crossRightLimitComponent_memLp_weighted (I := I) (M := M)
         g r s i α x.1) h_aezero) ?_
     gcongr
-  obtain ⟨C, hC_nn, hC_bd⟩ := eLpNorm_sum_le_const_mul_aggregate_uniform
+  obtain ⟨C, hC_nn, hC_bd⟩ := DifferentialGeometry.Analysis.Integration.Lp.exists_eLpNorm_sum_le_mul_uniform
     (μ := μw) F
     (fun i => eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀)
     hF_bd
@@ -870,7 +779,7 @@ private lemma weightedGradCoeffDivLimit_sum_eLpNorm_le_uniform_unconditional :
             eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
           rw [← ENNReal.ofReal_ofNat 2, ← mul_assoc, ← ENNReal.ofReal_mul hC_nn,
             mul_comm C 2]
-  obtain ⟨C, hC_nn, hC_bd⟩ := eLpNorm_sum_le_const_mul_aggregate_uniform
+  obtain ⟨C, hC_nn, hC_bd⟩ := DifferentialGeometry.Analysis.Integration.Lp.exists_eLpNorm_sum_le_mul_uniform
     (μ := μw) F
     (fun i => eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀)
     hF_bd

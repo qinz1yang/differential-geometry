@@ -74,33 +74,6 @@ theorem mapCInf_comp_pair_dist_tail
         exact lt_of_lt_of_le hBkx (min_le_left _ _)
     _ = ε := by ring
 
-theorem mapCInfConvergenceOnCompacts_comp_prodMk_id {U : Set E'} {V : Set (P × Q)}
-    (hU : IsOpen U) (hV : IsOpen V) [ProperSpace (P × Q)]
-    {u : Nat → E' → P} {uinf : E' → P}
-    {v : Nat → E' → Q} {vinf : E' → Q} {Φ : P × Q → E'}
-    (hu : MapCInfConvergenceOnCompacts U u uinf)
-    (hv : MapCInfConvergenceOnCompacts U v vinf)
-    (huc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (u k) U)
-    (huinfc : ContDiffOn Real (∞ : WithTop ℕ∞) uinf U)
-    (hvc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (v k) U)
-    (hvinfc : ContDiffOn Real (∞ : WithTop ℕ∞) vinf U)
-    (hΦc : ContDiffOn Real (∞ : WithTop ℕ∞) Φ V)
-    (hmapk : ∀ k, Set.MapsTo (fun y => (u k y, v k y)) U V)
-    (hmap : Set.MapsTo (fun y => (uinf y, vinf y)) U V)
-    (hdiag : ∀ y ∈ U, Φ (uinf y, vinf y) = y) :
-    MapCInfConvergenceOnCompacts U (fun k y => Φ (u k y, v k y)) (fun y => y) := by
-  have hpair := mapCInfConvergence_prodMk hU hu hv huc huinfc hvc hvinfc
-  have hpairc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun y => (u k y, v k y)) U :=
-    fun k => (huc k).prodMk (hvc k)
-  have hpairinfc : ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun y => (uinf y, vinf y)) U :=
-    huinfc.prodMk hvinfc
-  have hcomp := MapCInfConvergenceOnCompacts.comp hU hV hpair
-    (mapCInfConvergence_const (U := V) Φ) hpairc hpairinfc
-    (fun _ => hΦc) hΦc hmap hmapk
-  exact hcomp.congr hU (fun _ => Set.eqOn_refl _ _) (fun y hy => (hdiag y hy).symm)
-
 theorem mapCInfConvergenceOnCompacts_comp_tendsto_atTop_id {F' : Type*}
     [NormedAddCommGroup F'] [NormedSpace Real F'] [ProperSpace F']
     {U : Set E'} {V : Set F'} (hU : IsOpen U) (hV : IsOpen V)
@@ -125,6 +98,35 @@ theorem mapCInfConvergenceOnCompacts_comp_tendsto_atTop_id {F' : Type*}
     (fun n => hBc (kn n)) hBinfc (fun n => hAc (ln n)) hAinfc
     hmap (fun n => hmapk (kn n))
   exact hcomp.congr hU (fun _ => Set.eqOn_refl _ _) (fun y hy => (hid y hy).symm)
+
+theorem mapCInfConvergenceOnCompacts_comp_prodMk_id {U : Set E'} {V : Set (P × Q)}
+    (hU : IsOpen U) (hV : IsOpen V) [ProperSpace (P × Q)]
+    {u : Nat → E' → P} {uinf : E' → P}
+    {v : Nat → E' → Q} {vinf : E' → Q} {Φ : P × Q → E'}
+    (hu : MapCInfConvergenceOnCompacts U u uinf)
+    (hv : MapCInfConvergenceOnCompacts U v vinf)
+    (huc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (u k) U)
+    (huinfc : ContDiffOn Real (∞ : WithTop ℕ∞) uinf U)
+    (hvc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (v k) U)
+    (hvinfc : ContDiffOn Real (∞ : WithTop ℕ∞) vinf U)
+    (hΦc : ContDiffOn Real (∞ : WithTop ℕ∞) Φ V)
+    (hmapk : ∀ k, Set.MapsTo (fun y => (u k y, v k y)) U V)
+    (hmap : Set.MapsTo (fun y => (uinf y, vinf y)) U V)
+    (hdiag : ∀ y ∈ U, Φ (uinf y, vinf y) = y) :
+    MapCInfConvergenceOnCompacts U (fun k y => Φ (u k y, v k y)) (fun y => y) := by
+  have hpair := mapCInfConvergence_prodMk hU hu hv huc huinfc hvc hvinfc
+  have hpairc : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞)
+      (fun y => (u k y, v k y)) U :=
+    fun k => (huc k).prodMk (hvc k)
+  have hpairinfc : ContDiffOn Real (∞ : WithTop ℕ∞)
+      (fun y => (uinf y, vinf y)) U :=
+    huinfc.prodMk hvinfc
+  exact mapCInfConvergenceOnCompacts_comp_tendsto_atTop_id
+    (F' := P × Q) (A := fun _ : ℕ => Φ) (Ainf := Φ)
+    (B := fun k y => (u k y, v k y)) (Binf := fun y => (uinf y, vinf y))
+    hU hV hpair (mapCInfConvergence_const (U := V) Φ)
+    hpairc hpairinfc (fun _ => hΦc) hΦc hmap hmapk hdiag
+    id id Filter.tendsto_id Filter.tendsto_id
 
 omit [NormedAddCommGroup P] [NormedSpace Real P]
     [NormedAddCommGroup Q] [NormedSpace Real Q] in

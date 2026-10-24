@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowExit
+import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
 
 open Set Filter
 
@@ -115,28 +116,9 @@ theorem b'_lt_f_cancellationFlow_neg_of_lt {x : M} {t s : ℝ} (h : b' ≤ f (k.
 theorem exists_alphaLimit_subset {C : Set M} (hC : IsCompact C) {x : M}
     (hcon : ∀ t, 0 ≤ t → k.cancellationFlow (-t) x ∈ C) :
     ∃ Ω : Set M, Ω.Nonempty ∧ IsCompact Ω ∧ Ω ⊆ C ∧ ∀ t, MapsTo (k.cancellationFlow t) Ω Ω := by
-  set ψ : Flow ℝ M := k.toFlow.reverse with hψ
-  have hψ' : ∀ t y, ψ t y = k.cancellationFlow (-t) y := fun t y => rfl
-  set Ω := omegaLimit atTop (⇑ψ) {x} with hΩ
-  have himage : closure (image2 (⇑ψ) (Ici 0) {x}) ⊆ C := by
-    refine closure_minimal ?_ hC.isClosed
-    rintro _ ⟨t, ht, y, hy, rfl⟩
-    rw [mem_singleton_iff] at hy
-    subst hy
-    rw [hψ']
-    exact hcon t ht
-  have hΩC : Ω ⊆ C :=
-    (omegaLimit_subset_closure_image2 atTop (⇑ψ) {x} (Ici_mem_atTop (0 : ℝ))).trans himage
-  have hΩne : Ω.Nonempty :=
-    nonempty_omegaLimit_of_isCompact_absorbing atTop (⇑ψ) {x} hC
-      ⟨Ici 0, Ici_mem_atTop 0, himage⟩ (singleton_nonempty x)
-  have hΩc : IsCompact Ω := hC.of_isClosed_subset (isClosed_omegaLimit _ _ _) hΩC
-  have hinv : ∀ t, MapsTo (ψ t) Ω Ω :=
-    Flow.isInvariant_omegaLimit atTop ψ {x} fun t => tendsto_add_atTop t
-  refine ⟨Ω, hΩne, hΩc, hΩC, fun t z hz => ?_⟩
-  have := hinv (-t) hz
-  change k.cancellationFlow (-(-t)) z ∈ Ω at this
-  rwa [neg_neg] at this
+  obtain ⟨Ω, hne, hc, hsub, hinv⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_compact_alphaLimit_subset (Φ := k.toFlow) hC hcon
+  exact ⟨Ω, hne, hc, hsub, hinv⟩
 
 theorem exists_b'_le_f_cancellationFlow_neg (hk : k.Good) {x : M} (hx : f x ∈ Icc a' b') :
     ∃ T, 0 ≤ T ∧ b' ≤ f (k.cancellationFlow (-T) x) := by

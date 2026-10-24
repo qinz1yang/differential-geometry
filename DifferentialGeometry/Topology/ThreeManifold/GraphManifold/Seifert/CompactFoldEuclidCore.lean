@@ -54,11 +54,8 @@ theorem det_pos_of_ne_zero {Q : ℂ → ℂ} (hQ : ContDiff ℝ ∞ Q)
     0 < (fderiv ℝ Q u).det := by
   have hc : Continuous fun v => (fderiv ℝ Q v).det :=
     ContinuousLinearMap.continuous_det.comp (hQ.continuous_fderiv (by simp))
-  by_contra hle
-  have hlt : (fderiv ℝ Q u).det < 0 := lt_of_le_of_ne (not_lt.1 hle) (hne u)
-  obtain ⟨w, -, hw⟩ := isPreconnected_univ.intermediate_value (mem_univ u) (mem_univ u₀)
-    hc.continuousOn ⟨hlt.le, h0.le⟩
-  exact hne w hw
+  exact isPreconnected_univ.lt_of_ne hc.continuousOn (fun x _ => hne x)
+    ⟨u₀, mem_univ u₀, h0⟩ (x := u) (mem_univ u)
 
 theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^ p ≤ 7) :
     ‖compactOuterGerm p z‖ = 7 / 2 - ‖z‖ ^ p / 2 := by

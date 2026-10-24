@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+import DifferentialGeometry.Analysis.ODE.GlobalExistence
 
 noncomputable section
 
@@ -385,57 +386,8 @@ theorem contMDiffAt_globalFlow_of_complete [FiniteDimensional ℝ E]
       (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
     (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v)
     (t₀ : ℝ) (x₀ : M) :
-    ContMDiffAt I I ∞ (fun x : M => curveAt v hcomplete x t₀) x₀ := by
-  by_cases ht₀ : 0 ≤ t₀
-  · exact contMDiffAt_curveAt_slice_nonneg v hv hcomplete ht₀ x₀
-  · have hneg : 0 ≤ -t₀ := by linarith
-    have hvneg : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x : M => (⟨x, -v x⟩ : TangentBundle I M)) :=
-      ContMDiff.neg_section hv
-    have hcompleteNeg : ∀ x : M, ∃ γ : ℝ → M,
-        γ 0 = x ∧ IsMIntegralCurve γ (-v) := by
-      intro x
-      obtain ⟨γ, hγ0, hγ⟩ := hcomplete x
-      refine ⟨fun s : ℝ => γ (-s), by simp [hγ0], ?_⟩
-      have hc := IsMIntegralCurve.comp_mul hγ (-1)
-      have hcurve : (γ ∘ fun s : ℝ => s * (-1)) = fun s : ℝ => γ (-s) := by
-        funext s
-        exact congrArg γ (mul_neg_one s)
-      have hfield : (-1 : ℝ) • v = -v := by
-        funext y
-        exact neg_one_smul ℝ (v y)
-      rw [hcurve, hfield] at hc
-      exact hc
-    have hnonneg := contMDiffAt_curveAt_slice_nonneg
-      (-v) hvneg hcompleteNeg hneg x₀
-    have hrefl : ∀ x : M, ∀ t : ℝ,
-        curveAt v hcomplete x t = curveAt (-v) hcompleteNeg x (-t) := by
-      intro x t
-      have hvneg1 : CMDiff 1 (fun x : M => (⟨x, -v x⟩ : TangentBundle I M)) :=
-        hvneg.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-      have hγ : IsMIntegralCurve (curveAt v hcomplete x) v :=
-        curveAt_integralCurve v hcomplete x
-      have hrev : IsMIntegralCurve (fun s : ℝ => curveAt v hcomplete x (-s)) (-v) := by
-        have hc := IsMIntegralCurve.comp_mul hγ (-1)
-        have hcurve : (curveAt v hcomplete x ∘ fun s : ℝ => s * (-1)) =
-            fun s : ℝ => curveAt v hcomplete x (-s) := by
-          funext s
-          exact congrArg (curveAt v hcomplete x) (mul_neg_one s)
-        have hfield : (-1 : ℝ) • v = -v := by
-          funext y
-          exact neg_one_smul ℝ (v y)
-        rw [hcurve, hfield] at hc
-        exact hc
-      have h0 : curveAt v hcomplete x (-0) = curveAt (-v) hcompleteNeg x 0 := by
-        simp [curveAt_zero v hcomplete x, curveAt_zero (-v) hcompleteNeg x]
-      have hEq := integralCurve_eq_of_agree (t₀ := 0) (-v) hvneg1 hrev
-        (curveAt_integralCurve (-v) hcompleteNeg x) h0
-      have hh := congrFun hEq (-t)
-      simpa [neg_neg] using hh
-    have hcongr : (fun x : M => curveAt v hcomplete x t₀) =ᶠ[𝓝 x₀]
-        (fun x : M => curveAt (-v) hcompleteNeg x (-t₀)) := by
-      exact Filter.Eventually.of_forall (fun x => hrefl x t₀)
-    exact hnonneg.congr_of_eventuallyEq hcongr
+    ContMDiffAt I I ∞ (fun x : M => curveAt v hcomplete x t₀) x₀ :=
+  contMDiffAt_curveAt_slice v hv hcomplete t₀ x₀
 
 theorem globalFlow_diffeomorph_of_complete [FiniteDimensional ℝ E]
     [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
@@ -475,109 +427,6 @@ theorem globalFlow_diffeomorph_of_complete [FiniteDimensional ℝ E]
     rfl
   · intro x
     rfl
-
-theorem contMDiffAt_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
-    [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-    (v : (x : M) → TangentSpace I x)
-    (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
-    (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v)
-    (t₀ : ℝ) (x₀ : M) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun p : ℝ × M => curveAt v hcomplete p.2 p.1) (t₀, x₀) := by
-  have hv1 : CMDiff 1 (fun x : M => (⟨x, v x⟩ : TangentBundle I M)) :=
-    hv.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-  have hX : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (⟨q.2, v q.2⟩ : TangentBundle I M)) := by
-    have hproj : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
-        (Prod.snd : ℝ × M → M) :=
-      contMDiff_snd (I := 𝓘(ℝ, ℝ)) (J := I) (n := ∞)
-    have hcomp : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-        ((fun x : M => (⟨x, v x⟩ : TangentBundle I M)) ∘
-          (Prod.snd : ℝ × M → M)) := hv.comp hproj
-    simpa [Function.comp_def] using hcomp
-  let y : M := curveAt v hcomplete x₀ t₀
-  obtain ⟨U, hUopen, hyU, T, hT, Ψ, hΨinit, hΨsm, hΨbare⟩ :=
-    local_flow_jointSmooth_and_integralCurve (E := E) (I := I) (M := M)
-      (X := fun _ : ℝ => v) hX t₀ y
-  have hz : ContMDiffAt I I ∞
-      (fun x : M => curveAt v hcomplete x t₀) x₀ :=
-    contMDiffAt_globalFlow_of_complete v hv hcomplete t₀ x₀
-  have hzU : {x : M | curveAt v hcomplete x t₀ ∈ U} ∈ 𝓝 x₀ := by
-    have hy : curveAt v hcomplete x₀ t₀ ∈ U := by
-      exact hyU
-    exact hz.continuousAt.preimage_mem_nhds (hUopen.mem_nhds hy)
-  let V : Set (ℝ × M) :=
-    Set.Ioo (t₀ - T) (t₀ + T) ×ˢ {x : M | curveAt v hcomplete x t₀ ∈ U}
-  have hVmem : (t₀, x₀) ∈ V := by
-    constructor
-    · exact ⟨by linarith, by linarith⟩
-    · exact hyU
-  have hVnhds : V ∈ 𝓝 (t₀, x₀) := by
-    exact prod_mem_nhds (isOpen_Ioo.mem_nhds ⟨by linarith, by linarith⟩) hzU
-  have hagree : ∀ p ∈ U, ∀ t ∈ Set.Ioo (t₀ - T) (t₀ + T),
-      curveAt v hcomplete p (t - t₀) = Ψ p t := by
-    intro p hp t ht
-    let γp : ℝ → M := fun s => curveAt v hcomplete p (s - t₀)
-    have hγp : IsMIntegralCurve γp v := by
-      have hcomp := (curveAt_integralCurve v hcomplete p).comp_add (-t₀)
-      simpa [γp, Function.comp_def, sub_eq_add_neg] using hcomp
-    have hγOn : IsMIntegralCurveOn γp v
-        (Set.Ioo (t₀ - T) (t₀ + T)) :=
-      hγp.isMIntegralCurveOn _
-    have hΨOn : IsMIntegralCurveOn (Ψ p) v
-        (Set.Ioo (t₀ - T) (t₀ + T)) := by
-      intro s hs
-      simpa using (hΨbare p hp s hs).hasMFDerivWithinAt
-    have ht₀ : t₀ ∈ Set.Ioo (t₀ - T) (t₀ + T) := by
-      constructor <;> linarith
-    have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless
-      (t₀ := t₀) (a := t₀ - T) (b := t₀ + T) ht₀ hv1 hγOn hΨOn
-      (by
-        change curveAt v hcomplete p (t₀ - t₀) = Ψ p t₀
-        rw [sub_self, curveAt_zero v hcomplete p]
-        exact (hΨinit p hp).symm)
-    have hval := heq ht
-    simpa [γp, sub_eq_add_neg] using hval
-  have hmain : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun p : ℝ × M => Ψ (curveAt v hcomplete p.2 t₀) p.1) (t₀, x₀) := by
-    have hpair : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-        (fun p : ℝ × M => (p.1, curveAt v hcomplete p.2 t₀)) (t₀, x₀) := by
-      exact (contMDiffAt_fst (p := (t₀, x₀))).prodMk
-        (hz.comp (t₀, x₀) (contMDiffAt_snd (p := (t₀, x₀))))
-    have hΨat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
-        (fun q : ℝ × M => Ψ q.2 q.1) (t₀, y) := by
-      exact (hΨsm (t₀, y) (by constructor <;> [exact ⟨by linarith, by linarith⟩; exact hyU])).contMDiffAt
-        (prod_mem_nhds (isOpen_Ioo.mem_nhds ⟨by linarith, by linarith⟩)
-          (hUopen.mem_nhds hyU))
-    have hcomp := hΨat.comp (t₀, x₀) hpair
-    simpa [Function.comp_def, y] using hcomp
-  have heq : (fun p : ℝ × M => curveAt v hcomplete p.2 p.1) =ᶠ[𝓝 (t₀, x₀)]
-      (fun p : ℝ × M => Ψ (curveAt v hcomplete p.2 t₀) p.1) := by
-    exact Filter.Eventually.mono hVnhds (fun p hp => by
-      have hstep := curveAt_add v hv1 hcomplete p.2 t₀ (p.1 - t₀)
-      have hstep' : curveAt v hcomplete p.2 p.1 =
-          curveAt v hcomplete (curveAt v hcomplete p.2 t₀) (p.1 - t₀) := by
-        rw [← hstep]
-        congr 1
-        ring
-      change curveAt v hcomplete p.2 p.1 = Ψ
-        (curveAt v hcomplete p.2 t₀) p.1
-      rw [hstep']
-      exact hagree (curveAt v hcomplete p.2 t₀) hp.2 p.1 hp.1)
-  exact hmain.congr_of_eventuallyEq heq
-
-theorem contMDiff_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
-    [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-    (v : (x : M) → TangentSpace I x)
-    (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
-    (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v) :
-    ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun p : ℝ × M => curveAt v hcomplete p.2 p.1) := by
-  intro p
-  rcases p with ⟨t₀, x₀⟩
-  exact contMDiffAt_globalFlow_joint_of_complete v hv hcomplete t₀ x₀
 
 private theorem continuousAt_globalFlow_of_compactSupport_nonneg [FiniteDimensional ℝ E]
     [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
@@ -827,6 +676,27 @@ theorem contMDiff_curveAt [FiniteDimensional ℝ E] [I.Boundaryless]
   exact contMDiffAt_curveAt_of_slice v hv hcomplete t₀ x₀
     (contMDiffAt_curveAt_slice v hv hcomplete t₀ x₀)
 
+theorem contMDiffAt_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
+    [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+    (v : (x : M) → TangentSpace I x)
+    (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
+    (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v)
+    (t₀ : ℝ) (x₀ : M) :
+    ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun p : ℝ × M => curveAt v hcomplete p.2 p.1) (t₀, x₀) :=
+  contMDiff_curveAt v hv hcomplete (t₀, x₀)
+
+theorem contMDiff_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
+    [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+    (v : (x : M) → TangentSpace I x)
+    (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
+    (hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v) :
+    ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun p : ℝ × M => curveAt v hcomplete p.2 p.1) :=
+  contMDiff_curveAt v hv hcomplete
+
 theorem contMDiffAt_globalFlow_of_compactSupport_nonneg [FiniteDimensional ℝ E]
     [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     (v : (x : M) → TangentSpace I x)
@@ -913,30 +783,10 @@ theorem exists_globalIntegralCurve_of_hasCompactSupport_sub_const
   have hlip : LipschitzWith K v := by
     refine LipschitzWith.of_dist_le_mul (fun a b => ?_)
     simpa only [dist_sub_right] using hK.dist_le_mul a b
-  obtain ⟨B, hB⟩ := hsupp.exists_bound_of_continuous (hv.continuous.sub continuous_const)
-  have hB₀ : 0 ≤ B := (norm_nonneg (v 0 - c)).trans (hB 0)
-  let L : NNReal := ⟨B + ‖c‖, add_nonneg hB₀ (norm_nonneg c)⟩
-  have hb : ∀ y : E, ‖v y‖ ≤ L := by
-    intro y
-    calc
-      ‖v y‖ = ‖(v y - c) + c‖ := by rw [sub_add_cancel]
-      _ ≤ ‖v y - c‖ + ‖c‖ := norm_add_le _ _
-      _ ≤ (L : ℝ) := add_le_add (hB y) le_rfl
-  have hlocal : ∀ y : E, ∃ γ : ℝ → E, γ 0 = y ∧
-      IsMIntegralCurveOn (I := 𝓘(ℝ, E)) γ v (Set.Ioo (-1) 1) := by
-    intro y
-    let t₀ : Set.Icc (-1 : ℝ) 1 := ⟨0, by norm_num⟩
-    have hp : IsPicardLindelof (fun _ : ℝ => v) t₀ y (L + 1) 0 L K :=
-      IsPicardLindelof.of_time_independent (fun z _ => hb z)
-        hlip.lipschitzOnWith (by simp [t₀])
-    obtain ⟨γ, hγ₀, hγ⟩ := hp.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
-    refine ⟨γ, hγ₀, ?_⟩
-    intro t ht
-    have hd : HasDerivAt γ (v (γ t)) t :=
-      (hγ t ⟨ht.1.le, ht.2.le⟩).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
-    exact hd.hasFDerivAt.hasMFDerivAt.hasMFDerivWithinAt
-  exact exists_isMIntegralCurve_of_isMIntegralCurveOn (I := 𝓘(ℝ, E))
-    (contMDiff_vectorSpace_iff_contDiff.mpr hv) zero_lt_one hlocal x
+  obtain ⟨γ, hγ0, hγ⟩ := exists_globalIntegralCurve_of_lipschitz hlip x
+  refine ⟨γ, hγ0, ?_⟩
+  intro t
+  exact (hγ t).hasFDerivAt.hasMFDerivAt
 
 end DifferentialGeometry.Analysis.ODE
 

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
 
 set_option autoImplicit false
 
@@ -15,11 +16,8 @@ theorem le_sub_dist_of_lipschitz_level_curve {X : Type*} [PseudoMetricSpace X] {
     {η : X → ℝ} {ε : ℝ≥0} (hlip : LipschitzWith ε (fun x => η x - dist p x)) {γ : ℝ → X}
     {L s t : ℝ} (hγ : dist (γ s) (γ t) ≤ L * (t - s)) (hs : η (γ s) = s)
     (ht : η (γ t) = t) :
-    (1 - ε * L) * (t - s) ≤ dist p (γ t) - dist p (γ s) := by
-  have h := hlip.dist_le_mul (γ t) (γ s)
-  rw [Real.dist_eq, ht, hs, dist_comm (γ t) (γ s)] at h
-  have h2 := (abs_le.mp (h.trans (mul_le_mul_of_nonneg_left hγ ε.2))).2
-  nlinarith
+    (1 - ε * L) * (t - s) ≤ dist p (γ t) - dist p (γ s) :=
+  DifferentialGeometry.Geometry.le_sub_dist_of_lipschitz_level_curve hlip hγ hs ht
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator

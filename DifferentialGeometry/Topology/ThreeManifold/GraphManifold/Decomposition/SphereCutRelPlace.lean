@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallRelocation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceBox
+import DifferentialGeometry.Topology.MetricSpace.CompactBall
 
 set_option autoImplicit false
 
@@ -123,15 +124,19 @@ theorem exists_boxSign (p₀ p₁ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E
 theorem exists_radius_lt_of_isCompact {K : Set solidSet.{u}} (hK : IsCompact K)
     (hKI : K ⊆ (𝓡∂ 3).interior solidSet.{u}) :
     ∃ R < (3 : ℝ), ∀ x ∈ K, ‖x.val.1.down‖ ≤ R := by
-  rcases K.eq_empty_or_nonempty with he | hne
-  · exact ⟨0, by norm_num, fun x hx => by rw [he] at hx; exact hx.elim⟩
-  · have hc : ContinuousOn (fun x : solidSet.{u} => ‖x.val.1.down‖) K :=
-      (continuous_norm.comp (continuous_uliftDown.comp
-        (continuous_fst.comp continuous_subtype_val))).continuousOn
-    obtain ⟨x₀, hx₀, hmax⟩ := hK.exists_isMaxOn hne hc
-    have hx₀I : (𝓡∂ 3).IsInteriorPoint x₀ := hKI hx₀
-    rw [solidSet_isInteriorPoint_iff] at hx₀I
-    exact ⟨‖x₀.val.1.down‖, hx₀I, fun x hx => hmax hx⟩
+  let f : solidSet.{u} → ℂ := fun x => x.val.1.down
+  have hf : Continuous f := continuous_uliftDown.comp (continuous_fst.comp continuous_subtype_val)
+  have hK' : IsCompact (f '' K) := hK.image hf
+  have hsub : f '' K ⊆ Metric.ball (0 : ℂ) 3 := by
+    rintro _ ⟨x, hx, rfl⟩
+    rw [Metric.mem_ball, dist_zero_right]
+    exact (solidSet_isInteriorPoint_iff x).mp (hKI hx)
+  obtain ⟨R, hR, hRK⟩ :=
+    DifferentialGeometry.IsCompact.exists_closedBall_subset_ball hK'
+      (by norm_num : (0 : ℝ) < 3) hsub
+  refine ⟨R, hR, fun x hx => ?_⟩
+  have hx' := hRK (mem_image_of_mem f hx)
+  rwa [Metric.mem_closedBall, dist_zero_right] at hx'
 
 def boxReflectionDiffeo : E3 ≃ₘ⟮𝓘(ℝ, E3), 𝓘(ℝ, E3)⟯ E3 where
   toEquiv := boxReflection.toEquiv

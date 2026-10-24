@@ -237,28 +237,6 @@ private lemma tensorChartComp_euclidPartial_hasCompactSupport
   exact hpartial _
     (tensorChartComp_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_finset_sum
-    {ι : Type*} {β : Type*} [AddCommMonoid β]
-    {s : Finset ι}
-    {f : ι → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → β}
-    (hf : ∀ i ∈ s, HasCompactSupport (f i)) :
-    HasCompactSupport (fun y => ∑ i ∈ s, f i y) := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact HasCompactSupport.zero
-  | insert a t ha ih =>
-    have hsum_eq : (fun y => ∑ i ∈ insert a t, f i y) =
-        (fun y => f a y + ∑ i ∈ t, f i y) := by
-      funext y
-      rw [Finset.sum_insert ha]
-    rw [hsum_eq]
-    refine HasCompactSupport.add ?_ ?_
-    · exact hf a (Finset.mem_insert_self a t)
-    · exact ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
 end TensorRegularity
 end Laplacian
 end Analysis

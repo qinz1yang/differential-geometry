@@ -41,9 +41,28 @@ theorem chartGramOnE_realize_delta_irrel
     chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) α a b =
       chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') α a b := by
   funext y
-  simp only [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-    tensorSectionRealizeMetric_inner (I := I) g_bg T hδ_lt hδ,
-    tensorSectionRealizeMetric_inner (I := I) g_bg T hδ'_lt hδ']
+  rw [← sub_eq_zero]
+  have hgen := DifferentialGeometry.Geometry.Metric.chartGramOnE_sub_eq_chartGramOnE_metricDifference
+    (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
+    (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') α a b (Set.mem_univ y)
+  refine hgen.trans ?_
+  have hzero : DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) ((extChartAt I α).symm y) -
+      DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') ((extChartAt I α).symm y) = 0 := by
+    apply ContinuousMultilinearMap.ext
+    intro v
+    change DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) ((extChartAt I α).symm y) v -
+      DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') ((extChartAt I α).symm y) v = 0
+    rw [DifferentialGeometry.Tensor0SBundle.metricTensorField_apply,
+      DifferentialGeometry.Tensor0SBundle.metricTensorField_apply,
+      tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner]
+    ring
+  dsimp only
+  rw [hzero]
+  rfl
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in

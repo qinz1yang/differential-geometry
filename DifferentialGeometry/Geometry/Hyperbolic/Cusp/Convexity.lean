@@ -508,37 +508,6 @@ end DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
 
-private theorem isCompact_collar_height_band
-    (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
-    (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
-    (l u : ℝ) (hl : -d.radius < l) (hu : u < d.radius) :
-    IsCompact {q : d.neighborhood | collarHeight H T i d q ∈ Icc l u} := by
-  let Φ := collarCoordinates H T i d
-  let C : Set (Torus × ℝ) := univ ×ˢ Icc l u
-  let S : Set (sourceStrip H T i d) := Subtype.val ⁻¹' C
-  have hC : IsCompact C := isCompact_univ.prod isCompact_Icc
-  have hCrange : C ⊆ range (Subtype.val : sourceStrip H T i d → Torus × ℝ) := by
-    intro p hp
-    exact ⟨⟨p, hl.trans_le hp.2.1, hp.2.2.trans_lt hu⟩, rfl⟩
-  have hS : IsCompact S :=
-    _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hC hCrange
-  have himage := hS.image Φ.contMDiff.continuous
-  have heq : Φ '' S = {q : d.neighborhood | collarHeight H T i d q ∈ Icc l u} := by
-    ext q
-    constructor
-    · rintro ⟨p, hp, rfl⟩
-      change collarHeight H T i d (collarCoordinates H T i d p) ∈ Icc l u
-      rw [collarHeight_coordinates]
-      exact hp.2
-    · intro hq
-      obtain ⟨p, rfl⟩ := Φ.surjective q
-      refine ⟨p, ⟨mem_univ _, ?_⟩, rfl⟩
-      change collarHeight H T i d (collarCoordinates H T i d p) ∈ Icc l u at hq
-      rw [collarHeight_coordinates] at hq
-      exact hq
-  rw [heq] at himage
-  exact himage
-
 theorem exists_compact_cusp_hessian_margin
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
@@ -574,34 +543,14 @@ theorem exists_compact_cusp_hessian_margin
       1 / 2 * (g.inner q v v + mvfderiv (𝓡 3) (collarHeight H T i d) q v *
         mvfderiv (𝓡 3) (collarHeight H T i d) q v) at hh
     nlinarith
-  obtain ⟨δ, hδ, hδd, hband⟩ :=
-    exists_uniform_hessian_lower_bound_on_closed_band d g hρ (1 / 4) hboundary
+  obtain ⟨δ, ε, hδ, hδd, hεpos, hε, hKgen, hband⟩ :=
+    exists_uniform_hessian_margin_and_gradient_bound d g hρ (1 / 4) hboundary
   let K : Set d.neighborhood := {q | |collarHeight H T i d q| ≤ δ}
   have hK : IsCompact K := by
-    have hc := isCompact_collar_height_band H T i d (-δ) δ (neg_lt_neg hδd) hδd
-    simpa only [K, abs_le, mem_ofPred_eq, mem_Icc] using hc
-  have hgrad : Continuous (fun q => Real.sqrt (normGradSqFun g ρ q)) :=
-    Real.continuous_sqrt.comp (normGradSqFun_continuous g hρ)
-  obtain ⟨b, hb⟩ := hK.bddAbove_image hgrad.continuousOn
-  let L : ℝ := max b 1
-  have hL : 1 ≤ L := le_max_right _ _
-  have hLpos : 0 < L := lt_of_lt_of_le zero_lt_one hL
-  let ε : ℝ := 1 / (96 * L)
-  have hden : 0 < (96 : ℝ) * L := mul_pos (by norm_num) hLpos
-  have hεpos : 0 < ε := one_div_pos.mpr hden
-  have hε : ε ≤ 1 / 2 := (div_le_iff₀ hden).mpr (by nlinarith)
-  have hεL : 12 * ε * L = (1 / 8 : ℝ) := by
-    dsimp only [ε]
-    field_simp [ne_of_gt hLpos]
-    norm_num
+    dsimp only [K]
+    simpa only [collarHeight] using hKgen
   refine ⟨δ, ε, hδ, hδd, hεpos, hε, hK, ?_⟩
   intro q hq v hv
-  refine ⟨hband q hq v hv, ?_⟩
-  have hgradL : Real.sqrt (normGradSqFun g ρ q) ≤ L :=
-    (hb (mem_image_of_mem _ hq)).trans (le_max_left _ _)
-  have hbound : 12 * ε * Real.sqrt (normGradSqFun g ρ q) ≤ (1 / 8 : ℝ) := by
-    rw [← hεL]
-    exact mul_le_mul_of_nonneg_left hgradL (mul_nonneg (by norm_num) hεpos.le)
-  exact mul_le_mul_of_nonneg_right hbound (metric_inner_self_nonneg g q v)
+  exact hband q (by simpa only [K, collarHeight] using hq) v hv
 
 end DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity

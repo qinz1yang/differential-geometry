@@ -57,7 +57,7 @@ private theorem derivative_uniform_cauchy
   rw [heq] at hest
   linarith
 
-private theorem differentiable_holder_of_tendstoUniformly
+theorem differentiable_holder_of_tendstoUniformly
     {E F ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {l : Filter ι} [NeBot l] {f : ι → E → F} {u : E → F} {C α : ℝ≥0}

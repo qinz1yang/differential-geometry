@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import DifferentialGeometry.Analysis.FiniteDimensional.MeasurableCoefficient
 
 set_option autoImplicit false
 
@@ -83,10 +84,7 @@ theorem exists_measurable_pair_coefficient {α : Type*} [MeasurableSpace α]
     {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ z, ‖w z‖ ≤ C * ‖ξ z‖) :
     ∃ A : α → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ),
       Measurable A ∧ (∀ z, A z (ξ z) = w z) ∧ (∀ z, ‖A z‖ ≤ C) := by
-  exact ⟨fun z => pairRankOneCoefficient (ξ z) (w z),
-    measurable_pairRankOneCoefficient hξ hw,
-    fun z => pairRankOneCoefficient_apply (hbound z),
-    fun z => norm_pairRankOneCoefficient_le hC (hbound z)⟩
+  exact DifferentialGeometry.Analysis.exists_measurable_bounded_coefficient hξ hw hC hbound
 
 theorem exists_measurable_pair_coefficient_on {α : Type*} [MeasurableSpace α]
     {s : Set α} (hs : MeasurableSet s) {ξ w : α → ℂ × ℂ}
@@ -96,33 +94,41 @@ theorem exists_measurable_pair_coefficient_on {α : Type*} [MeasurableSpace α]
       Measurable A ∧ (∀ z ∈ s, A z (ξ z) = w z) ∧
       (∀ z, ‖A z‖ ≤ C) ∧ (∀ z ∉ s, A z = 0) := by
   classical
+  obtain ⟨B, hBmeas, hBapply, hBnorm⟩ :=
+    DifferentialGeometry.Analysis.exists_measurable_bounded_coefficient
+      (ξ := fun z : s => ξ z) (w := fun z : s => w z) hξ hw hC
+      (fun z => hbound z z.2)
   let A : α → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
-    if z ∈ s then pairRankOneCoefficient (ξ z) (w z) else 0
-  have hA : Measurable A := by
+    if hz : z ∈ s then B ⟨z, hz⟩ else 0
+  have hAmeas : Measurable A := by
     apply measurable_of_restrict_of_restrict_compl hs
     · change Measurable (fun z : s => A (z : α))
-      have heq : (fun z : s => A (z : α)) =
-          (fun z : s => pairRankOneCoefficient (ξ z) (w z)) := by
+      have heq : (fun z : s => A (z : α)) = fun z : s => B z := by
         funext z
-        exact ite_eq_left z.property
+        simp only [A, dite_eq_left z.2]
       rw [heq]
-      exact measurable_pairRankOneCoefficient hξ hw
+      exact hBmeas
     · change Measurable (fun z : (sᶜ : Set α) => A (z : α))
       have heq : (fun z : (sᶜ : Set α) => A (z : α)) =
-          (fun _ => (0 : (ℂ × ℂ) →L[ℂ] (ℂ × ℂ))) := by
+          fun _ => (0 : (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)) := by
         funext z
-        exact ite_eq_right z.property
+        simp only [A, dite_eq_right z.2]
       rw [heq]
       exact measurable_const
-  refine ⟨A, hA, ?_, ?_, ?_⟩
+  refine ⟨A, hAmeas, ?_, ?_, ?_⟩
   · intro z hz
-    simpa [A, hz] using pairRankOneCoefficient_apply (hbound z hz)
+    simpa only [A, hz, dite_eq_left] using hBapply ⟨z, hz⟩
   · intro z
     by_cases hz : z ∈ s
-    · simpa [A, hz] using norm_pairRankOneCoefficient_le hC (hbound z hz)
-    · simpa [A, hz] using hC
+    · simpa only [A, hz, dite_eq_left] using hBnorm ⟨z, hz⟩
+    · have hAz : A z = 0 := by
+        simp only [A]
+        rw [dite_eq_right hz]
+      rw [hAz, norm_zero]
+      exact hC
   · intro z hz
-    simp [A, hz]
+    simp only [A]
+    rw [dite_eq_right hz]
 
 theorem exists_measurable_pair_dbar_coefficient
     {s : Set ℂ} (hs : IsOpen s) {ξ : ℂ → ℂ × ℂ}

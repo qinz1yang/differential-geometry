@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.DerivedData
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.InteriorH2
 
 noncomputable section
 
@@ -223,77 +224,45 @@ theorem twiceDerivedChartBilinear_memWkp_two_two_interior
       hη_smooth hη_support hη_range hN_nn h_fderiv_eta
       hΩ'_open h_closureΩ'_in_chart hΩ'_compact_closure
       hη_in_Ω' hR₀_pos hh_support_in_Ω' hη_one_on_Ω'' hΩ''_open.measurableSet
-  have h_h2 :=
-    exists_weak_second_partial_of_uniform_diffQuot_bound
-      (I := I) (M := M) (g := g) (α := α) D
-      hΩ''_open hΩ''_compact_closure hR₀_pos h_room
-      hM_nn h_uniform_bd
-  have h_uChart_memLp_vol_closureΩ'' :
-      MemLp D.uChart 2 (volume.restrict (closure Ω'')) :=
+  have h_closureΩ''_in_Ω' : closure Ω'' ⊆ Ω' := by
+    exact h_closureΩ''_sub.trans
+      (Metric.cthickening_subset_thickening' (by positivity)
+        (by linarith : 2 * ε < 8 * ε) K_α)
+  have h_uChart_memLp_vol_closureΩ' :
+      MemLp D.uChart 2 (volume.restrict (closure Ω')) :=
     memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
-      D.u_chart_memLp_weighted hΩ''_compact_closure
-      hΩ''_compact_closure.isClosed.measurableSet h_closureΩ''_in_chart
-  have h_uChart_memLp_vol_Ω'' :
-      MemLp D.uChart 2 (volume.restrict Ω'') :=
-    h_uChart_memLp_vol_closureΩ''.mono_measure
+      D.u_chart_memLp_weighted hΩ'_compact_closure
+      hΩ'_compact_closure.isClosed.measurableSet h_closureΩ'_in_chart
+  have h_uChart_memLp_vol_Ω' :
+      MemLp D.uChart 2 (volume.restrict Ω') :=
+    h_uChart_memLp_vol_closureΩ'.mono_measure
       (Measure.restrict_mono subset_closure le_rfl)
-  have h_dwp_memLp_Ω'' :
-      ∀ i, MemLp (D.weakPartial i) 2 (volume.restrict Ω'') := by
+  have h_dwp_memLp_Ω' : ∀ i, MemLp (D.weakPartial i) 2 (volume.restrict Ω') := by
     intro i
-    have h := D.weak_partial_locally_memLp i (closure Ω'') hΩ''_compact_closure
-      h_closureΩ''_in_chart
-    exact h.mono_measure (Measure.restrict_mono subset_closure le_rfl)
-  have h_dwp_weak_uChart_Ω'' :
-      ∀ i, DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (D.weakPartial i) D.uChart Ω'' := by
+    exact (D.weak_partial_locally_memLp i (closure Ω') hΩ'_compact_closure
+      h_closureΩ'_in_chart).mono_measure (Measure.restrict_mono subset_closure le_rfl)
+  have h_dwp_loc_Ω' : ∀ i,
+      LocallyIntegrable (D.weakPartial i) (volume.restrict Ω') := by
     intro i
-    have h_full : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (D.weakPartial i) D.uChart
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      D.weak_partial_isWeakPartial i
-    have hΩ''_in_chart : Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α :=
-      fun y hy => h_closureΩ''_in_chart (subset_closure hy)
-    exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ''_open hΩ''_in_chart h_full
-  have h_uChart_memW1p_Ω'' :
-      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 D.uChart Ω'' := by
-    refine ⟨h_uChart_memLp_vol_Ω'', ?_⟩
+    exact (h_dwp_memLp_Ω' i).locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+  have h_dwp_weak_Ω' : ∀ i,
+      DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
+        (D.weakPartial i) D.uChart Ω' := by
     intro i
-    exact ⟨D.weakPartial i, h_dwp_memLp_Ω'' i, h_dwp_weak_uChart_Ω'' i⟩
-  have h_wp_i_memW1p_Ω'' : ∀ i,
-      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 (D.weakPartial i) Ω'' := by
-    intro i
-    refine ⟨h_dwp_memLp_Ω'' i, ?_⟩
-    intro k
-    obtain ⟨g_ik, hg_ik_memLp, hg_ik_partial, _hg_ik_norm⟩ := h_h2 i k
-    exact ⟨g_ik, hg_ik_memLp, hg_ik_partial⟩
+    exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ'_open
+      (fun y hy => h_closureΩ'_in_chart (subset_closure hy))
+      (D.weak_partial_isWeakPartial i)
+  have h_uChart_memW1p_Ω' :
+      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 D.uChart Ω' :=
+    ⟨h_uChart_memLp_vol_Ω', fun i =>
+      ⟨D.weakPartial i, h_dwp_memLp_Ω' i, h_dwp_weak_Ω' i⟩⟩
   have h_uChart_memWkp_two_Ω'' :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' := by
-    refine ⟨h_uChart_memW1p_Ω'', ?_⟩
-    intro i
-    have h_chosen_partial : DeGiorgi.HasWeakPartialDeriv
-        (d := Module.finrank ℝ E) i
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 i D.uChart Ω'') D.uChart Ω'' :=
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-        h_uChart_memW1p_Ω'' i
-    have h_chosen_local : MeasureTheory.LocallyIntegrable
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 i D.uChart Ω'') (volume.restrict Ω'') :=
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-        h_uChart_memW1p_Ω'' i).locallyIntegrable
-          (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    have h_dwp_local : MeasureTheory.LocallyIntegrable (D.weakPartial i)
-        (volume.restrict Ω'') :=
-      (h_dwp_memLp_Ω'' i).locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    have h_ae :
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 i D.uChart Ω'' =ᵐ[volume.restrict Ω''] D.weakPartial i :=
-      DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ''_open h_chosen_partial
-        (h_dwp_weak_uChart_Ω'' i) h_chosen_local h_dwp_local
-    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
-    exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open h_ae.symm).mp (h_wp_i_memW1p_Ω'' i)
+        (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_two_two_of_uniform_diffQuot_bound
+      (d := Module.finrank ℝ E) hΩ'_open hΩ''_open hΩ''_compact_closure
+      h_closureΩ''_in_Ω' h_uChart_memW1p_Ω' h_dwp_weak_Ω' h_dwp_loc_Ω' hR₀_pos
+      ⟨MBound, hM_nn, h_uniform_bd⟩
   refine ⟨Ω'', hΩ''_open, hK_α_in_Ω'', hΩ''_compact_closure,
     h_closureΩ''_in_chart, ?_⟩
   exact h_uChart_memWkp_two_Ω''

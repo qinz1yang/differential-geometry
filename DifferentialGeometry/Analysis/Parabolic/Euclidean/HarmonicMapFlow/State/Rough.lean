@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
 
 noncomputable section
 open MeasureTheory Set
@@ -145,16 +146,7 @@ theorem linear_weighted_boundOn
     (hK : ∀ t x, 0 < t → t ≤ T → ‖B (t, x)‖ ≤ K)
     (hK0 : 0 ≤ K) (hd : GradientWeightedBound T C d) :
     GradientWeightedBound T (K * C) (fun z ↦ B z (d z)) := by
-  intro t x ht hT
-  calc
-    Real.sqrt t * ‖B (t, x) (d (t, x))‖
-        ≤ Real.sqrt t * (‖B (t, x)‖ * ‖d (t, x)‖) :=
-      mul_le_mul_of_nonneg_left ((B (t, x)).le_opNorm _) (Real.sqrt_nonneg _)
-    _ ≤ Real.sqrt t * (K * ‖d (t, x)‖) := by
-      gcongr
-      exact hK t x ht hT
-    _ = K * (Real.sqrt t * ‖d (t, x)‖) := by ring
-    _ ≤ K * C := mul_le_mul_of_nonneg_left (hd t x ht hT) hK0
+  exact linear_weighted_bound_on B hK hK0 hd
 
 theorem linear_carleson_boundOn
     (B : ℝ × V → G →L[ℝ] F)
@@ -165,46 +157,7 @@ theorem linear_carleson_boundOn
       (spaceTimeVolume : Measure (ℝ × V)))
     (hd : GradientCarlesonBound T C d) :
     GradientCarlesonBound T (ENNReal.ofReal (K ^ 2) * C) (fun z ↦ B z (d z)) := by
-  refine ⟨hae, ?_⟩
-  intro x R hR hRT
-  let μ : Measure (ℝ × V) :=
-    (spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)
-  have hmd : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d z‖ ^ 2)) μ :=
-    ((hd.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
-      Measure.restrict_le_self
-  have hpoint : ∀ᵐ z ∂μ,
-      ENNReal.ofReal (‖B z (d z)‖ ^ 2) ≤
-        ENNReal.ofReal (K ^ 2) * ENNReal.ofReal (‖d z‖ ^ 2) := by
-    filter_upwards [ae_restrict_mem
-      (measurableSet_Ioc.prod measurableSet_ball)] with z hz
-    have hzT : z.1 ≤ T := hz.1.2.trans hRT
-    have hlin : ‖B z (d z)‖ ≤ K * ‖d z‖ :=
-      (B z).le_opNorm (d z) |>.trans
-        (mul_le_mul_of_nonneg_right
-          (hK z.1 z.2 hz.1.1 hzT) (norm_nonneg _))
-    have hsq : ‖B z (d z)‖ ^ 2 ≤ (K * ‖d z‖) ^ 2 :=
-      (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hK0 (norm_nonneg _))).2 hlin
-    calc
-      ENNReal.ofReal (‖B z (d z)‖ ^ 2)
-          ≤ ENNReal.ofReal ((K * ‖d z‖) ^ 2) :=
-        ENNReal.ofReal_le_ofReal hsq
-      _ = ENNReal.ofReal (K ^ 2) * ENNReal.ofReal (‖d z‖ ^ 2) := by
-        rw [mul_pow, ENNReal.ofReal_mul (sq_nonneg K)]
-  change (∫⁻ z, ENNReal.ofReal (‖B z (d z)‖ ^ 2) ∂μ) ≤
-    (ENNReal.ofReal (K ^ 2) * C) *
-      ENNReal.ofReal (R ^ Module.finrank ℝ V)
-  calc
-    (∫⁻ z, ENNReal.ofReal (‖B z (d z)‖ ^ 2) ∂μ)
-        ≤ ∫⁻ z, ENNReal.ofReal (K ^ 2) *
-            ENNReal.ofReal (‖d z‖ ^ 2) ∂μ := lintegral_mono_ae hpoint
-    _ = ENNReal.ofReal (K ^ 2) * gradientCarlesonMass d x R := by
-      rw [lintegral_const_mul'' _ hmd]
-      rfl
-    _ ≤ ENNReal.ofReal (K ^ 2) *
-          (C * ENNReal.ofReal (R ^ Module.finrank ℝ V)) :=
-      mul_le_mul_right (hd.bound x R hR hRT) _
-    _ = (ENNReal.ofReal (K ^ 2) * C) *
-          ENNReal.ofReal (R ^ Module.finrank ℝ V) := by ring
+  exact linear_carleson_bound_on B hK hK0 hae hd
 
 omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
@@ -230,10 +183,10 @@ theorem harmonicMapFlowStateFluxTermsWeightedBounds
     add_nonneg h.eps0 (mul_nonneg h.L0 hR)
   have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
   constructor
-  · apply linear_weighted_boundOn (fun z ↦ A z (p₁ z))
+  · apply linear_weighted_bound_on (fun z ↦ A z (p₁ z))
       (fun t x ht hT ↦ stateCoeff_bound h (hp₁ t x ht hT))
       hcoef hdΔ
-  · apply linear_weighted_boundOn (fun z ↦ A z (p₁ z) - A z (p₂ z))
+  · apply linear_weighted_bound_on (fun z ↦ A z (p₁ z) - A z (p₂ z))
       (fun t x ht hT ↦ stateCoeff_sub h (hpΔ t x ht hT))
       hcoefD hd₂
 
@@ -262,10 +215,10 @@ theorem harmonicMapFlowStateFluxTermsCarlesonBounds
     add_nonneg h.eps0 (mul_nonneg h.L0 hR)
   have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
   constructor
-  · apply linear_carleson_boundOn (fun z ↦ A z (p₁ z))
+  · apply linear_carleson_bound_on (fun z ↦ A z (p₁ z))
       (fun t x ht hT ↦ stateCoeff_bound h (hp₁ t x ht hT))
       hcoef hae₁ hdΔ
-  · apply linear_carleson_boundOn (fun z ↦ A z (p₁ z) - A z (p₂ z))
+  · apply linear_carleson_bound_on (fun z ↦ A z (p₁ z) - A z (p₂ z))
       (fun t x ht hT ↦ stateCoeff_sub h (hpΔ t x ht hT))
       hcoefD hae₂ hd₂
 

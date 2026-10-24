@@ -362,44 +362,11 @@ lemma wkpChartFun_eq_finset_sum_pullback
             (chartPushed (I := I) (M := M)
               (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β
               (wkpChartFun u)) x := by
-  classical
   funext x
-  have h_eq : ∀ β ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-        (I := I) (M := M),
-      pullbackToManifold (I := I) β
-          (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β
-            (wkpChartFun u)) x =
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x *
-          wkpChartFun u x := by
-    intro β _
-    classical
-    by_cases hxβ : x ∈ (chartAt H β).source
-    · exact pullbackToManifold_chartPushed_apply_of_mem (I := I) β (wkpChartFun u) hxβ
-    · rw [pullbackToManifold_apply_of_notMem (I := I) (α := β) _ hxβ]
-      have h_subord :=
-        DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate (I := I) (M := M)
-      have h_tsupp : tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
-          I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ (chartAt H β).source := h_subord β
-      have h_x_notin : x ∉ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
-          I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) := fun h => hxβ (h_tsupp h)
-      have h_rho_zero :
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x = 0 :=
-        image_eq_zero_of_notMem_tsupport h_x_notin
-      rw [h_rho_zero]; ring
-  rw [Finset.sum_congr rfl h_eq]
-  have h_factor :
-      ∑ β ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-        (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x *
-          wkpChartFun u x =
-      (∑ β ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-        (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β : M → ℝ) x) *
-        wkpChartFun u x := by
-    rw [Finset.sum_mul]
-  rw [h_factor]
-  rw [chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x, one_mul]
+  rw [Finset.sum_congr rfl (fun β _ => congrFun
+    (pullbackToManifold_chartPushed_eq_pou_mul (I := I) β (wkpChartFun u)) x)]
+  simpa using congrFun
+    (fun_eq_finset_sum_pou_mul (I := I) (M := M) (wkpChartFun u)) x
 
 end
 

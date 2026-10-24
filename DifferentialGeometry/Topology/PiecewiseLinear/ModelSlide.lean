@@ -5,8 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+import DifferentialGeometry.Analysis.Calculus.CompactSupportShear
 
 open Set
+open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -75,20 +77,6 @@ theorem slideAmount_le_add {p q : ℝ × ℝ × ℝ} (hyz : p.2 = q.2) (hpq : p.
   refine max_le (by linarith [slideAmount_nonneg p]) ?_
   linarith
 
-theorem injective_slideMap : Function.Injective slideMap := by
-  intro p q hpq
-  have h2 : p.2 = q.2 := by
-    have h := congrArg Prod.snd hpq
-    exact h
-  have h1 : p.1 - slideAmount p = q.1 - slideAmount q := congrArg Prod.fst hpq
-  have hx : p.1 = q.1 := by
-    rcases le_total p.1 q.1 with h | h
-    · have hle := slideAmount_le_add h2 h
-      linarith
-    · have hle := slideAmount_le_add h2.symm h
-      linarith
-  exact Prod.ext hx h2
-
 theorem isPiecewiseAffineOn_slideMap : IsPiecewiseAffineOn slideMap univ := by
   have hid : IsPiecewiseAffineOn (id : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ) univ :=
     (IsLocallyPolyhedral.of_isOpen isOpen_univ).isPiecewiseAffineOn_id
@@ -127,27 +115,30 @@ theorem continuous_slideMap : Continuous slideMap := by
   rw [← continuousOn_univ]
   exact isPiecewiseAffineOn_slideMap.continuousOn
 
-theorem surjective_slideMap : Function.Surjective slideMap := by
-  intro w
-  have hcont : Continuous fun x : ℝ => (slideMap (x, w.2.1, w.2.2)).1 :=
-    continuous_fst.comp (continuous_slideMap.comp (by fun_prop))
-  rcases le_or_gt |w.1| 3 with hle | hgt
-  · have h3 : (slideMap ((3 : ℝ), w.2.1, w.2.2)).1 = 3 := by
-      rw [slideMap_eq_self_of_taper (p := ((3 : ℝ), w.2.1, w.2.2)) (by norm_num)]
-    have hm3 : (slideMap ((-3 : ℝ), w.2.1, w.2.2)).1 = -3 := by
-      rw [slideMap_eq_self_of_taper (p := ((-3 : ℝ), w.2.1, w.2.2)) (by norm_num)]
-    have hmem : w.1 ∈ Icc ((slideMap ((-3 : ℝ), w.2.1, w.2.2)).1)
-        ((slideMap ((3 : ℝ), w.2.1, w.2.2)).1) := by
-      rw [h3, hm3]
-      exact abs_le.mp hle
-    obtain ⟨x, -, hgx⟩ :=
-      intermediate_value_Icc (by norm_num : (-3 : ℝ) ≤ 3) hcont.continuousOn hmem
-    exact ⟨(x, w.2.1, w.2.2), Prod.ext hgx rfl⟩
-  · refine ⟨(w.1, w.2.1, w.2.2), ?_⟩
-    rw [slideMap_eq_self_of_taper (p := (w.1, w.2.1, w.2.2)) (by simpa using hgt.le)]
+theorem bijective_slideMap : Function.Bijective slideMap := by
+  have ha : Continuous slideAmount := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => p.1 - (slideMap p).1 :=
+      continuous_fst.sub (continuous_fst.comp continuous_slideMap)
+    refine hcont.congr fun p => ?_
+    simp only [slideMap]
+    ring
+  have hzero : ∀ x y, 3 ≤ |x| → slideAmount (x, y) = 0 := by
+    intro x y hx
+    exact slideAmount_eq_zero_of_taper hx
+  have hslope : ∀ p q y, p ≤ q →
+      slideAmount (q, y) ≤ slideAmount (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    exact slideAmount_le_add rfl hpq
+  have h := bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ) slideAmount 3
+    (by norm_num) ha hzero hslope
+  change Function.Bijective (fun p : ℝ × ℝ × ℝ => (p.1 - slideAmount p, p.2))
+  exact h
 
-theorem bijective_slideMap : Function.Bijective slideMap :=
-  ⟨injective_slideMap, surjective_slideMap⟩
+theorem injective_slideMap : Function.Injective slideMap :=
+  bijective_slideMap.1
+
+theorem surjective_slideMap : Function.Surjective slideMap :=
+  bijective_slideMap.2
 
 theorem inter_modelBandA_modelBandQ :
     modelBandA ∩ modelBandQ = {p : ℝ × ℝ × ℝ | p.2.1 = 0 ∧ p.2.2 = 0 ∧ p.1 ∈ Icc (1 / 2 : ℝ) 1} :=

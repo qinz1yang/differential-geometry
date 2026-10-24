@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.BasisEvaluation
+import DifferentialGeometry.Tensor.Multilinear.SlotBilinear
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -137,7 +138,10 @@ lemma unitModel4SlotBilin_apply
     (f : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ)
     (i j : Fin 4) (hij : i ≠ j) (base : Fin 4 → E) (c v : E) :
     quadrilinearMapSlotBilinearAt (E := E) f i j hij base c v =
-      f (Function.update (Function.update base i c) j v) := rfl
+      f (Function.update (Function.update base i c) j v) := by
+  change ContinuousMultilinearMap.slotBilinear f i j hij base c v =
+    f (Function.update (Function.update base i c) j v)
+  rw [ContinuousMultilinearMap.slotBilinear_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -577,11 +581,8 @@ lemma partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial
 private lemma sum_pi_fin_succ' {n : ℕ} {β : Type*} [AddCommMonoid β]
     {N : ℕ} (g : (Fin (N + 1) → Fin n) → β) :
     (∑ p : Fin (N + 1) → Fin n, g p)
-      = ∑ a : Fin n, ∑ q : Fin N → Fin n, g (Fin.cons a q) := by
-  classical
-  rw [← (Fin.consEquiv (fun _ : Fin (N + 1) => Fin n)).sum_comp g]
-  rw [Fintype.sum_prod_type]
-  rfl
+      = ∑ a : Fin n, ∑ q : Fin N → Fin n, g (Fin.cons a q) :=
+  sum_fin_succ_fun N g
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -759,17 +760,18 @@ private lemma sum_fin3_collapse_gen
       ∑ a0 : Fin (Module.finrank ℝ E), ∑ a1 : Fin (Module.finrank ℝ E),
         ∑ a2 : Fin (Module.finrank ℝ E), F a0 a1 a2 := by
   classical
-  rw [sum_pi_fin_succ']
-  refine Finset.sum_congr rfl (fun a0 _ => ?_)
-  rw [sum_pi_fin_succ']
-  refine Finset.sum_congr rfl (fun a1 _ => ?_)
-  refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin (Module.finrank ℝ E))) _ _ (fun q => ?_)
-  simp only [Equiv.funUnique_apply, Fin.cons_zero,
+  rw [sum_fin_succ_fun (Idx := Fin (Module.finrank ℝ E)) (α := ℝ) 2
+    (fun J' : Fin 3 → Fin (Module.finrank ℝ E) => F (J' 0) (J' 1) (J' 2))]
+  simp only [Fin.cons_zero,
     show ((1 : Fin 3) = (Fin.succ 0)) from rfl,
-    show ((2 : Fin 3) = (Fin.succ 1)) from rfl,
-    show ((1 : Fin 2) = (Fin.succ 0)) from rfl, Fin.cons_succ]
-  rw [show (default : Fin 1) = (0 : Fin 1) from rfl]
-
+    show ((2 : Fin 3) = (Fin.succ 1)) from rfl, Fin.cons_succ]
+  refine Finset.sum_congr rfl (fun a0 _ => ?_)
+  rw [sum_fin_succ_fun (Idx := Fin (Module.finrank ℝ E)) (α := ℝ) 1
+    (fun q : Fin 2 → Fin (Module.finrank ℝ E) => F a0 (q 0) (q 1))]
+  simp only [Fin.cons_zero, show ((1 : Fin 2) = (Fin.succ 0)) from rfl, Fin.cons_succ]
+  refine Finset.sum_congr rfl (fun a1 _ => ?_)
+  rw [sum_fin_one_fun (Idx := Fin (Module.finrank ℝ E)) (α := ℝ)
+    (fun t : Fin 1 → Fin (Module.finrank ℝ E) => F a0 a1 (t 0))]
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

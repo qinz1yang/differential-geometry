@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
 import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 import DifferentialGeometry.Topology.ThreeManifold.RadialTube
+import DifferentialGeometry.Topology.Ball.Preservation
 
 set_option autoImplicit false
 
@@ -29,16 +30,8 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 theorem norm_lt_one_of_diffeo {D : E3 ≃ₘ[ℝ] E3} (hfix : EqOn D id (sphere (0 : E3) 1))
     (hball : D '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1) {x : E3} (hx : ‖x‖ < 1) :
     ‖D x‖ < 1 := by
-  have hle : ‖D x‖ ≤ 1 := by
-    have : D x ∈ D '' closedBall (0 : E3) 1 := ⟨x, mem_closedBall_zero_iff.mpr hx.le, rfl⟩
-    rw [hball] at this
-    exact mem_closedBall_zero_iff.mp this
-  refine lt_of_le_of_ne hle fun h1 => ?_
-  have hs : D x ∈ sphere (0 : E3) 1 := mem_sphere_zero_iff_norm.mpr h1
-  have h2 : D (D x) = D x := hfix hs
-  have h3 := D.injective h2
-  rw [h3] at h1
-  exact absurd h1 (ne_of_lt hx)
+  simpa only [Diffeomorph.coe_toEquiv, mem_ball_zero_iff] using
+    MapsTo.ball_of_eqOn_sphere D.injective hfix hball (mem_ball_zero_iff.mpr hx)
 
 def poleS2 : S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
 

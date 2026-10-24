@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
 import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
+import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
 
 set_option autoImplicit false
 

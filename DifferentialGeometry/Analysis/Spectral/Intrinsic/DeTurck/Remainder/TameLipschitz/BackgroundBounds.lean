@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealizat
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
+import DifferentialGeometry.Geometry.Operator.Extensionality
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -189,41 +190,9 @@ private theorem eq_metricDifferenceCcTensor_of_inner_add (g₀ g₁ : SmoothRiem
       smoothCcTensorBilinForm (I := I) g₀ P x v w = smoothCcTensorBilinForm (I := I) g₀ P x w v) :
     P = DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
       (I := I) (M := M) g₀ g₁ := by
-  have hsymm : ccTensor02Symm (I := I) (M := M) g₀ P = P :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ P hPsymm
-  have hmd : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-      (I := I) (M := M) g₀ g₁ =
-      ccTensor02Symm (I := I) (M := M) g₀ P := by
-    refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
-    refine ContinuousMultilinearMap.ext (fun m => ?_)
-    rw [show DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-        (I := I) (M := M) g₀ g₁ =
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-          (M := M) g₀ g₁ -
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-          (M := M) g₀ g₀
-        from rfl]
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) (M := M) g₀ 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-        (M := M) g₀ g₁)
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-        (M := M) g₀ g₀) x]
-    rw [sub_apply]
-    rw [metricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₁ x m,
-      metricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₀ x m]
-    rw [show DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel (I := I)
-        (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x m =
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel (I := I) (M := M)
-          g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x ![m 0, m 1] from by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl]
-    rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀
-      (ccTensor02Symm (I := I) (M := M) g₀ P) x (m 0) (m 1)]
-    rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P x (m 0) (m 1)]
-    rw [htie x (m 0) (m 1)]
-    ring
-  rw [hmd, hsymm]
+  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor_eq_ccTensor02Symm
+    (I := I) (M := M) g₀ g₁ P htie,
+    ccTensor02Symm_eq_self (I := I) (M := M) g₀ P hPsymm]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -231,48 +200,9 @@ private theorem ccTensor22_ext_of_operatorFieldApplication (g₀ : SmoothRiemann
     (C D : SmoothCcTensor g₀ 2 2)
     (h : ∀ W : SmoothCcTensor g₀ 0 2,
       operatorFieldApply (I := I) (M := M) g₀ 2 2 C W = operatorFieldApply (I := I) (M := M) g₀ 2 2
-        D W) : C = D := by
-  classical
-  refine SmoothCcTensor.ext ?_
-  refine ContMDiffSection.ext (fun x => ?_)
-  refine tensorRSSpace_ext 2 2 x (fun u => ?_)
-  set V : TensorRSSpace 0 2 I x :=
-    (show TensorRSSpace 0 2 I x from
-      ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u))
-    with hV_def
-  obtain ⟨σW, hσW⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (n := (⊤ : ℕ∞)) (F := TensorRSModel 0 2 ℝ E)
-    (V := fun z : M => TensorRSSpace 0 2 I z) x V
-  set W₀ : SmoothCcTensor g₀ 0 2 :=
-    { toSection := σW
-      hasCompactSupport := HasCompactSupport.of_compactSpace _ } with hW₀_def
-  have h1 : (operatorFieldApply (I := I) (M := M) g₀ 2 2 C W₀).toSection x =
-      (operatorFieldApply (I := I) (M := M) g₀ 2 2 D W₀).toSection x := by
-    rw [h W₀]
-  have h2 : (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from C.toSection x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-          (M := M) x)) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from D.toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-            (M := M) x)) := by
-    have h1' := congrArg (fun (T : TensorRSSpace 0 2 I x) =>
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from T)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-          (M := M) x)) h1
-    exact h1'
-  have hWval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-        (M := M) x) = u := by
-    rw [show W₀.toSection x = V from hσW, hV_def]
-    change ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u)
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x)
-          (1 : ℝ)) = u
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [hWval] at h2
-  exact h2
+        D W) : C = D :=
+  DifferentialGeometry.Integral.L2.SmoothCcTensor.ext_of_operatorFieldApply
+    (I := I) (M := M) g₀ 2 2 h
 
 omit [SigmaCompactSpace M] in
 theorem half_ricciOrderZeroRiemannCoeff_difference_eq_residualFieldSum_add_kernelContraction

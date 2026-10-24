@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+import DifferentialGeometry.Geometry.Connection.SelfDerivative
 
 set_option autoImplicit false
 
@@ -18,16 +19,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem tsupport_leviCivita_self_subset
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x) :
-    tsupport (fun x => (LeviCivita (I := I) g).toFun X x (X x)) ⊆ tsupport X := by
-  apply closure_mono
-  intro x hx hxX
-  exact hx ((congrArg ((LeviCivita (I := I) g).toFun X x) hxX).trans (map_zero _))
+    tsupport (fun x => (LeviCivita (I := I) g).toFun X x (X x)) ⊆ tsupport X :=
+  Connection.tsupport_covariantDerivative_self_subset (LeviCivita (I := I) g) X
 
 theorem hasCompactSupport_leviCivita_self
     (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
     (hXc : HasCompactSupport X) :
     HasCompactSupport (fun x => (LeviCivita (I := I) g).toFun X x (X x)) :=
-  hXc.of_isClosed_subset (isClosed_tsupport _) (tsupport_leviCivita_self_subset g X)
+  Connection.hasCompactSupport_covariantDerivative_self (LeviCivita (I := I) g) X hXc
 
 variable [I.Boundaryless] [T2Space M]
 
@@ -36,11 +35,7 @@ theorem contMDiff_leviCivita_self
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x => (⟨x, X x⟩ : TangentBundle I M))) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x => (⟨x, (LeviCivita (I := I) g).toFun X x (X x)⟩ : TangentBundle I M)) := by
-  have hX' : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
-      (fun x => (⟨x, X x⟩ : TangentBundle I M)) := by
-    rw [ENat.coe_top_add_one]
-    exact hX
-  exact contMDiffOn_univ.mp (covApply_contMDiffOn (cov := LeviCivita (I := I) g) hX hX')
+      (fun x => (⟨x, (LeviCivita (I := I) g).toFun X x (X x)⟩ : TangentBundle I M)) :=
+  Connection.contMDiff_covariantDerivative_self (LeviCivita (I := I) g) X hX
 
 end DifferentialGeometry.Geometry

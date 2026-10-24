@@ -34,40 +34,6 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] {r : ℕ∞}
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-theorem inner_self_mfderiv_eq_of_l2_dist_sq
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (p : M) (v : TangentSpace I p),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner p v v)))
-    {u v : V → M} {a : V → F} {x : V} (hu : MDifferentiableAt 𝓘(ℝ, V) I u x)
-    (hv : MDifferentiableAt 𝓘(ℝ, V) I v x) (ha : DifferentiableAt ℝ a x)
-    (hdist : ∀ᶠ y in 𝓝 x,
-      dist (u x) (u y) ^ 2 = dist (v x) (v y) ^ 2 + dist (a x) (a y) ^ 2) (w : V) :
-    g.inner (u x) (mfderiv 𝓘(ℝ, V) I u x w) (mfderiv 𝓘(ℝ, V) I u x w) =
-      g.inner (v x) (mfderiv 𝓘(ℝ, V) I v x w) (mfderiv 𝓘(ℝ, V) I v x w) +
-        inner ℝ (fderiv ℝ a x w) (fderiv ℝ a x w) := by
-  have hline : Tendsto (fun t : ℝ => x + t⁻¹ • w) atTop (𝓝 x) := by
-    simpa only [zero_smul, add_zero] using tendsto_const_nhds.add
-      ((tendsto_inv_atTop_zero : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝 0)).smul
-        (tendsto_const_nhds (x := w)))
-  have hvector : Tendsto (fun t : ℝ => |t| * dist (a x) (a (x + t⁻¹ • w))) atTop
-      (𝓝 ‖fderiv ℝ a x w‖) := by
-    have h := (ha.hasFDerivAt.lim w tendsto_norm_atTop_atTop).norm
-    apply h.congr'
-    filter_upwards with t
-    simp only [norm_smul, Real.norm_eq_abs, dist_eq_norm']
-  have heq : (fun t : ℝ => (|t| * dist (u x) (u (x + t⁻¹ • w))) ^ 2) =ᶠ[atTop]
-      (fun t : ℝ => (|t| * dist (v x) (v (x + t⁻¹ • w))) ^ 2 +
-        (|t| * dist (a x) (a (x + t⁻¹ • w))) ^ 2) := by
-    filter_upwards [hline.eventually hdist] with t ht
-    rw [mul_pow, mul_pow, mul_pow, ht]
-    ring
-  have h := tendsto_nhds_unique (((tendsto_dist_ray g hr hnorm hu w).pow 2).congr' heq)
-    (((tendsto_dist_ray g hr hnorm hv w).pow 2).add (hvector.pow 2))
-  rw [Real.sq_sqrt (g.inner_self_nonneg' (u x) _),
-    Real.sq_sqrt (g.inner_self_nonneg' (v x) _), ← real_inner_self_eq_norm_sq] at h
-  exact h
-
 theorem inner_mfderiv_eq_of_l2_dist_sq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -85,8 +51,28 @@ theorem inner_mfderiv_eq_of_l2_dist_sq
   let A := fderiv ℝ a x
   let B₁ : E →L[ℝ] E →L[ℝ] ℝ := g.inner (u x)
   let B₂ : E →L[ℝ] E →L[ℝ] ℝ := g.inner (v x)
-  have hdiag (q : V) : B₁ (L₁ q) (L₁ q) = B₂ (L₂ q) (L₂ q) + inner ℝ (A q) (A q) :=
-    inner_self_mfderiv_eq_of_l2_dist_sq g hr hnorm hu hv ha hdist q
+  have hdiag (q : V) : B₁ (L₁ q) (L₁ q) = B₂ (L₂ q) (L₂ q) + inner ℝ (A q) (A q) := by
+    have hline : Tendsto (fun t : ℝ => x + t⁻¹ • q) atTop (𝓝 x) := by
+      simpa only [zero_smul, add_zero] using tendsto_const_nhds.add
+        ((tendsto_inv_atTop_zero : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝 0)).smul
+          (tendsto_const_nhds (x := q)))
+    have hvector : Tendsto (fun t : ℝ => |t| * dist (a x) (a (x + t⁻¹ • q))) atTop
+        (𝓝 ‖fderiv ℝ a x q‖) := by
+      have h := (ha.hasFDerivAt.lim q tendsto_norm_atTop_atTop).norm
+      apply h.congr'
+      filter_upwards with t
+      simp only [norm_smul, Real.norm_eq_abs, dist_eq_norm']
+    have heq : (fun t : ℝ => (|t| * dist (u x) (u (x + t⁻¹ • q))) ^ 2) =ᶠ[atTop]
+        (fun t : ℝ => (|t| * dist (v x) (v (x + t⁻¹ • q))) ^ 2 +
+          (|t| * dist (a x) (a (x + t⁻¹ • q))) ^ 2) := by
+      filter_upwards [hline.eventually hdist] with t ht
+      rw [mul_pow, mul_pow, mul_pow, ht]
+      ring
+    have h := tendsto_nhds_unique (((tendsto_dist_ray g hr hnorm hu q).pow 2).congr' heq)
+      (((tendsto_dist_ray g hr hnorm hv q).pow 2).add (hvector.pow 2))
+    rw [Real.sq_sqrt (g.inner_self_nonneg' (u x) _),
+      Real.sq_sqrt (g.inner_self_nonneg' (v x) _), ← real_inner_self_eq_norm_sq] at h
+    exact h
   have hw := hdiag w
   have hz := hdiag z
   have hsum := hdiag (w + z)
@@ -97,6 +83,20 @@ theorem inner_mfderiv_eq_of_l2_dist_sq
   change B₁ (L₁ w) (L₁ z) = B₂ (L₂ w) (L₂ z) + inner ℝ (A w) (A z)
   have hsymA : inner ℝ (A z) (A w) = inner ℝ (A w) (A z) := real_inner_comm _ _
   linarith only [hw, hz, hsum, hsymA]
+
+theorem inner_self_mfderiv_eq_of_l2_dist_sq
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (p : M) (v : TangentSpace I p),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner p v v)))
+    {u v : V → M} {a : V → F} {x : V} (hu : MDifferentiableAt 𝓘(ℝ, V) I u x)
+    (hv : MDifferentiableAt 𝓘(ℝ, V) I v x) (ha : DifferentiableAt ℝ a x)
+    (hdist : ∀ᶠ y in 𝓝 x,
+      dist (u x) (u y) ^ 2 = dist (v x) (v y) ^ 2 + dist (a x) (a y) ^ 2) (w : V) :
+    g.inner (u x) (mfderiv 𝓘(ℝ, V) I u x w) (mfderiv 𝓘(ℝ, V) I u x w) =
+      g.inner (v x) (mfderiv 𝓘(ℝ, V) I v x w) (mfderiv 𝓘(ℝ, V) I v x w) +
+        inner ℝ (fderiv ℝ a x w) (fderiv ℝ a x w) :=
+  inner_mfderiv_eq_of_l2_dist_sq g hr hnorm hu hv ha hdist w w
 
 open DifferentialGeometry.Geometry.ExactSplitting in
 theorem real_l2_metric_differential (x w z : ℝ) :

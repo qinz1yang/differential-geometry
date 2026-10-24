@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCompatibility
 
 set_option autoImplicit false
 
@@ -171,16 +172,8 @@ theorem ext_good_of_good_ext (R : (K'.restrict a).SamePresentation K)
     {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h : K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z') :
-    K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
-  refine ⟨(exists_spatialCanonicalWitness_iff_of_restrict R v v' hvv hz).mpr h.1, fun hage hlt => ?_⟩
-  have hlt' : (v' : ℝ) < K'.horizon := by
-    rw [hvv]
-    exact hlt.trans_le (ext_horizon_le R)
-  have h2 := h.2 (by rw [hvv, ← ext_time_active R v v' hvv]; exact hage) hlt'
-  rw [hvv] at h2
-  rw [ext_derivWithin R v v' hvv hage hz, ext_scalar R v v' hvv hage.le le_rfl hz]
-  rw [hvv]
-  exact h2
+    K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z :=
+  hasSpatialCanonicalTimeControl_of_samePresentation_restrict R hvv hz h
 
 theorem ext_good_ext_of_good_lt (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
@@ -188,18 +181,8 @@ theorem ext_good_ext_of_good_lt (R : (K'.restrict a).SamePresentation K)
     {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (h : K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
-    K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' := by
-  refine ⟨(exists_spatialCanonicalWitness_iff_of_restrict R v v' hvv hz).mp h.1, fun hage _ => ?_⟩
-  have hage' : K.time (K.activeStage v) < v := by
-    rw [ext_time_active R v v' hvv]
-    rw [hvv] at hage
-    exact hage
-  have h2 := h.2 hage' hlt
-  have e1 := ext_derivWithin R v v' hvv hage' hz
-  rw [hvv] at e1
-  have e2 := ext_scalar R v v' hvv hage'.le le_rfl hz
-  rw [hvv, ← e1, ← e2]
-  exact h2
+    K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' :=
+  (hasSpatialCanonicalTimeControl_restrict_iff R hvv hz hlt).mp h
 
 theorem ext_not_good_of_not_spatial (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
@@ -208,7 +191,7 @@ theorem ext_not_good_of_not_spatial (R : (K'.restrict a).SamePresentation K)
     (hbad : ¬ ∃ W : SpatialCanonicalWitness (K.stageMetric (K.activeStage v) v) eps C1 C2 z,
         W.capTubeHasNeckChart eps) :
     ¬ K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' :=
-  fun h => hbad ((exists_spatialCanonicalWitness_iff_of_restrict R v v' hvv hz).mpr h.1)
+  fun h => hbad (hasSpatialCanonicalTimeControl_of_samePresentation_restrict R hvv hz h).1
 
 theorem ext_exists_point (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
@@ -222,7 +205,7 @@ theorem ext_not_good_ext_of_not_good (R : (K'.restrict a).SamePresentation K)
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hbad : ¬ K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
     ¬ K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' :=
-  fun h => hbad (ext_good_of_good_ext R v v' hvv hz h)
+  fun h => hbad (hasSpatialCanonicalTimeControl_of_samePresentation_restrict R hvv hz h)
 
 theorem ext_good_of_good_interior (R : (K'.restrict a).SamePresentation K)
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -232,7 +215,7 @@ theorem ext_good_of_good_interior (R : (K'.restrict a).SamePresentation K)
     K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
   let v' : Icc (0 : ℝ) K'.horizon := ⟨v, v.2.1, v.2.2.trans (ext_horizon_le R)⟩
   obtain ⟨z', hz⟩ := ext_exists_point R v v' rfl z
-  exact ext_good_of_good_ext R v v' rfl hz (hint v' v.2.2 z')
+  exact hasSpatialCanonicalTimeControl_of_samePresentation_restrict R rfl hz (hint v' v.2.2 z')
 
 end Ident
 
@@ -253,9 +236,15 @@ theorem tower_good_of_good_succ (n : ℕ) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
       (T.history (n + 1)).toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z')
     (v : Icc (0 : ℝ) (T.history n).toHistory.horizon)
     (z : ((T.history n).toHistory.stageAt v).Carrier) :
-    (T.history n).toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z :=
-  ext_good_of_good_interior (T.successor n) (fun v' hv' z' => hint v' (by
-    simpa only [RetainedCoreHistory.toHistory, T.horizon_eq] using hv') z') v z
+    (T.history n).toHistory.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
+  have hbase : (T.history n).toHistory.horizon ≤ (n : ℝ) := by
+    simpa only [RetainedCoreHistory.toHistory] using (T.horizon_eq n).le
+  have hvle : (v : ℝ) ≤ (T.history (n + 1)).toHistory.horizon :=
+    v.2.2.trans (hbase.trans (tower_ext_lt_horizon T n).le)
+  let v' : Icc (0 : ℝ) (T.history (n + 1)).toHistory.horizon := ⟨v, v.2.1, hvle⟩
+  obtain ⟨z', hz⟩ := ext_exists_point (T.successor n) v v' rfl z
+  exact hasSpatialCanonicalTimeControl_of_samePresentation_restrict (T.successor n) rfl hz
+    (hint v' (by simpa only [RetainedCoreHistory.toHistory, T.horizon_eq] using v.2.2) z')
 
 end Tower
 

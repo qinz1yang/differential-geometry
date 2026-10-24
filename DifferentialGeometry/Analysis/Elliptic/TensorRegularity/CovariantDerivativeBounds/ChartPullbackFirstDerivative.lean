@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.Smoothness
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -35,8 +36,8 @@ private lemma reprT_contDiffOn_goodSet
     ContDiffOn ℝ ∞
       (tensorRSChartESectionRepr (I := I) r s α
           (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  exact R_contDiffOn_goodSet (I := I) (M := M) g r s α T
+      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  R_contDiffOn_goodSet (I := I) (M := M) g r s α T
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in

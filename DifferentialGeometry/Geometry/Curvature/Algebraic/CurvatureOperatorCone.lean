@@ -119,6 +119,22 @@ theorem algebraicCurvatureOperatorNonnegativeCone_le_sectionalNonnegativeCone
   exact mem_algebraicCurvatureOperatorNonnegativeCone.mp hA 1
     (fun _ => 1) (fun _ => v) (fun _ => w)
 
+theorem ricci_nonneg_of_curvatureOperator_nonneg {x : M}
+    {A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x}
+    (hA : A ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    {ι : Type*} [Fintype ι] (b : ι → TangentSpace I x) :
+    ∀ v : TangentSpace I x,
+      0 ≤ ∑ i, tensor04StandardAt (I := I) (M := M)
+        (A : Tensor04At (I := I) (M := M) x) (b i) v v (b i) := by
+  classical
+  intro v
+  apply Finset.sum_nonneg
+  intro i _
+  have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp hA)
+    1 (fun _ => 1) (fun _ => b i) (fun _ => v)
+  simpa only [algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one,
+    one_mul] using h
+
 @[simp]
 theorem algebraicCurvatureOperatorQuadraticEval_pullback {x y : M} {n : Nat}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)

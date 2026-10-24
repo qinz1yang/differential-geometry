@@ -5,6 +5,8 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanat
 import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProbeEnergy
 import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MetricTargetCampanato
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
 section
 
@@ -43,57 +45,34 @@ theorem exists_continuous_representative_of_minimizing_sequence_in_complete_targ
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : PseudoEMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
-  obtain ⟨N, B, θ, _, hB, hθ, hθ1, hprobe⟩ :=
+  obtain ⟨N, B₀, θ, _, _, hθ, hθ1, hprobe⟩ :=
     exists_memW1pWitness_bounded_probe_dyadic_energy_of_minimizing_sequence
       g hregular γ u (ι ∘ v) hu hmin hae
-  obtain ⟨α, hα, _, hHolder⟩ :=
-    Analysis.Sobolev.Euclidean.exists_uniform_local_holder_representative_of_dyadic_energy_bound
-      hθ.le hθ1
-  obtain ⟨a, ha⟩ := TopologicalSpace.exists_dense_seq X
-  let P : ℕ → M → ℝ := fun i p => (min (riemannianEDistOf g p (ι (a i))) 1).toReal
-  have hPLip (i : ℕ) : LipschitzWith 1 (P i) := EMetric.lipschitzWith_truncated_edist (ι (a i))
-  have hPBound (i : ℕ) (p : M) : ‖P i p‖ ≤ (1 : ℝ) := EMetric.norm_truncated_edist_le_one p _
-  have hPX (i : ℕ) (x : X) : P i (ι x) = min (dist x (a i)) 1 := by
-    change (min (riemannianEDistOf g (ι x) (ι (a i))) 1).toReal = _
-    rw [← hι, ENNReal.toReal_min (edist_ne_top _ _) (by simp),
-      ENNReal.toReal_one, ← dist_edist]
-  have hexists (i : ℕ) : ∃ hw : DeGiorgi.MemW1pWitness 2
-      (fun x => P i (ι (v (e x)))) (ball 0 1),
+  let B : ℝ := 2 * B₀
+  let e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
+  have hprobeX : ∀ a : X, ∃ hw : DeGiorgi.MemW1pWitness 2
+      (fun x => min (dist (v (e x)) a) 1) (ball 0 1),
       ∀ (b : EuclideanSpace ℝ (Fin 2)) (R : ℝ), 0 < R → ‖b‖ + R < 1 → ∀ k : ℕ,
-        (∫ x in ball b (R / 2 ^ (N + k)), ‖hw.weakGrad x‖ ^ 2) ≤ θ ^ k * (2 * B) := by
-    obtain ⟨hw, hbound⟩ := hprobe (P i) 1 1 (hPLip i).continuous (hPBound i) (hPLip i)
-    refine ⟨hw, ?_⟩
+        (∫ x in ball b (R / 2 ^ (N + k)), ‖hw.weakGrad x‖ ^ 2) ≤ θ ^ k * B := by
+    intro a
+    let P : M → ℝ := fun p => (min (riemannianEDistOf g p (ι a)) 1).toReal
+    have hPLip : LipschitzWith 1 P := EMetric.lipschitzWith_truncated_edist (ι a)
+    have hPBound (p : M) : ‖P p‖ ≤ (1 : ℝ) := EMetric.norm_truncated_edist_le_one p _
+    obtain ⟨hw, hbound⟩ := hprobe P 1 1 hPLip.continuous hPBound hPLip
+    have hfun : (fun x : EuclideanSpace ℝ (Fin 2) => P (ι (v (e x))))
+        =ᵐ[volume.restrict (ball 0 1)]
+        (fun x => min (dist (v (e x)) a) 1) := by
+      filter_upwards with x
+      dsimp only [P]
+      rw [← hι (v (e x)) a, ENNReal.toReal_min (edist_ne_top _ _) (by simp),
+        ENNReal.toReal_one, ← dist_edist]
+    refine ⟨hw.congr hfun, ?_⟩
     intro b R hR hbr k
     have hh := hbound b R hR hbr k
     norm_num only [NNReal.coe_one, one_pow, mul_one] at hh
-    exact hh.trans_eq (by ring)
-  choose hw hdec using hexists
-  apply MeasureTheory.exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq volume
-  intro x₀ hx₀
-  have hxnorm : ‖x₀‖ < 1 := mem_ball_zero_iff.mp hx₀
-  obtain ⟨r, H, hr, hH, hball, hHrep⟩ := hHolder N (2 * B) (by positivity) x₀ hxnorm
-  have hscalar (i : ℕ) : ∃ w : EuclideanSpace ℝ (Fin 2) → ℝ,
-      w =ᵐ[volume.restrict (ball x₀ r)] (fun x => P i (ι (v (e x)))) ∧
-      ∀ x ∈ ball x₀ (r / 2), ∀ y ∈ ball x₀ (r / 2),
-        |w x - w y| ≤ H * ‖x - y‖ ^ α := by
-    obtain ⟨w, hwae, _, hwh⟩ := hHrep _ (hw i) (hdec i)
-    exact ⟨w, hwae, fun x hx y hy => by simpa only [Real.norm_eq_abs] using hwh x hx y hy⟩
-  choose w hwae hwh using hscalar
-  let Ω := ball x₀ (r / 2)
-  have hsmall : Ω ⊆ ball x₀ r := _root_.Metric.ball_subset_ball (by linarith)
-  have hwae' (i : ℕ) : w i =ᵐ[volume.restrict Ω] (fun x => min (dist (v (e x)) (a i)) 1) := by
-    filter_upwards [ae_restrict_of_ae_restrict_of_subset hsmall (hwae i)] with x hx
-    exact hx.trans (hPX i (v (e x)))
-  have hω : Tendsto (fun s : ℝ => H * s ^ α) (𝓝 0) (𝓝 0) := by
-    have hc : ContinuousAt (fun s : ℝ => s ^ α) 0 :=
-      (continuousAt_id.rpow_const (Or.inr hα.le))
-    simpa only [Real.zero_rpow hα.ne', mul_zero] using hc.tendsto.const_mul H
-  obtain ⟨F, hF, hFae⟩ :=
-    DifferentialGeometry.Topology.exists_continuousOn_ae_eq_of_truncated_distance_modulus_on_open
-      (μ := volume) isOpen_ball ha (fun x => v (e x)) w hwae' hω
-      (fun i x hx y hy => by simpa only [dist_eq_norm] using hwh i x hx y hy)
-  exact ⟨Ω, F, isOpen_ball, mem_ball_self (half_pos hr), hsmall.trans hball, hF, hFae⟩
+    exact hh.trans_eq (by dsimp only [B]; ring)
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_continuousOn_ae_eq_of_uniform_dyadic_probe_energy
+    (v := fun x => v (e x)) hθ.le hθ1 hprobeX
 
 end DifferentialGeometry.Geometry
 

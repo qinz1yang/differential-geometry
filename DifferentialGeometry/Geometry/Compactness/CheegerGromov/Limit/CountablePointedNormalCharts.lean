@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
 import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Countable
+import DifferentialGeometry.Topology.Metric.SeparableCover
 
 set_option autoImplicit false
 noncomputable section
@@ -14,43 +15,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 universe u w
-
-private theorem exists_shell_centers
-    {X : Type*} [MetricSpace X] [TopologicalSpace.SeparableSpace X] (p : X) :
-    ∃ q : Option (ℕ × ℕ) → X,
-      q none = p ∧
-      (∀ s j : ℕ, q (some (s, j)) ∈ ball p ((s : ℝ) + 1)) ∧
-      ∀ b : ℕ → ℝ, (∀ s, 0 < b s) →
-        (⋃ j : Option (ℕ × ℕ), ball (q j) (b (j.elim 0 Prod.fst))) = univ := by
-  classical
-  have : Nonempty X := ⟨p⟩
-  obtain ⟨d, hd⟩ := TopologicalSpace.exists_dense_seq X
-  let q : Option (ℕ × ℕ) → X := fun j => j.elim p
-    (fun sj => if dist (d sj.2) p < (sj.1 : ℝ) + 1 then d sj.2 else p)
-  refine ⟨q, rfl, ?_, ?_⟩
-  · intro s j
-    change (if dist (d j) p < (s : ℝ) + 1 then d j else p) ∈ ball p ((s : ℝ) + 1)
-    split_ifs with h
-    · exact h
-    · exact mem_ball_self (by positivity)
-  · intro b hb
-    apply eq_univ_of_forall
-    intro x
-    obtain ⟨s, hs⟩ := exists_nat_gt (dist x p)
-    have hmargin : 0 < (s : ℝ) + 1 - dist x p := by linarith
-    have hδ : 0 < min (b s) ((s : ℝ) + 1 - dist x p) := lt_min (hb s) hmargin
-    obtain ⟨j, hj⟩ := hd.exists_dist_lt x hδ
-    have hjb : dist x (d j) < b s := hj.trans_le (min_le_left _ _)
-    have hjs : dist (d j) p < (s : ℝ) + 1 := by
-      have hsmall := hj.trans_le (min_le_right _ _)
-      have htri := dist_triangle (d j) x p
-      rw [dist_comm (d j) x] at htri
-      linarith
-    apply mem_iUnion.mpr
-    refine ⟨some (s, j), ?_⟩
-    change x ∈ ball (if dist (d j) p < (s : ℝ) + 1 then d j else p) (b s)
-    rw [ite_eq_left hjs]
-    exact hjb
 
 theorem exists_countable_pointed_limit_normal_charts_of_approximations
     (n K : ℕ) (hn : 2 ≤ n) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
@@ -204,7 +168,8 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
   change ∀ (Q : ∀ i, (P i).M → (E ≃ₗᵢ[ℝ] E)), _
   intro Q hvol hcurv X _ _ p R ε F hR hε
-  obtain ⟨q, hq0, hq, hcover⟩ := exists_shell_centers p
+  obtain ⟨q, hq0, hq, hcover⟩ :=
+    DifferentialGeometry.Topology.exists_countable_ball_cover_by_shells p
   have hqs (j : Option (ℕ × ℕ)) : q j ∈ ball p (((j.elim 0 Prod.fst : ℕ) : ℝ) + 1) := by
     cases j with
     | none =>

@@ -19,6 +19,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.Integration.WeightedIdentity
 
 set_option autoImplicit false
 
@@ -504,20 +505,18 @@ theorem lK_energy_eq
       MeasureTheory.volume 0 b) :
     lK S T alpha b =
       (lRegularizedAction S T alpha 0 b - b * lRegularizedLagrangian S T alpha b) / 2 := by
-  have hdiff : IntervalIntegrable
-      (fun s ↦ lRegularizedLagrangian S T alpha s - 4 * lHamSq S T alpha s)
-      MeasureTheory.volume 0 b := hLag.sub (hHam.const_mul 4)
-  have hFTC :
-      (∫ s in (0 : Real)..b,
-          (lRegularizedLagrangian S T alpha s - 4 * lHamSq S T alpha s)) =
-        b * lRegularizedLagrangian S T alpha b := by
-    exact intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (fun s hs ↦ lLagMul_deriv S hS T halpha hs) hdiff
-      |>.trans (by ring)
+  have hu : ContinuousOn
+      (fun s => s * lRegularizedLagrangian S T alpha s) (uIcc 0 b) :=
+    HasDerivAt.continuousOn (fun s hs => lLagMul_deriv S hS T halpha hs)
+  have hInt :=
+    DifferentialGeometry.Analysis.Calculus.Integration.integral_sub_four_mul_eq_boundary_of_hasDerivAt_mul
+      (L := lRegularizedLagrangian S T alpha) (H := lHamSq S T alpha)
+      hu hLag hHam (fun s hs => lLagMul_deriv S hS T halpha
+        (by simpa only [uIcc] using Ioo_subset_Icc_self hs))
   rw [intervalIntegral.integral_sub hLag (hHam.const_mul 4),
-    intervalIntegral.integral_const_mul] at hFTC
+    intervalIntegral.integral_const_mul, zero_mul, sub_zero] at hInt
   rw [lRegularizedAction, lK]
-  linarith
+  linarith only [hInt]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -651,24 +650,26 @@ theorem integral_lHamSq_eq_boundary_of_geodesic
     4 * ∫ r in a..b, lHamSq S T α r =
       lRegularizedAction S T α a b -
         (b * lRegularizedLagrangian S T α b - a * lRegularizedLagrangian S T α a) := by
-  have hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b :=
-    hcont.intervalIntegrable_of_Icc hab
   have hcurve : IsLRegularizedCurveOn S T α (Ioo a b) (α 0)
       ((1 / 2 : ℝ) • lVelocity (I := I) α 0) := by
     refine ⟨rfl, ?_, hgeo⟩
     rw [two_smul, ← add_smul]
     norm_num
-  have hderiv (r : ℝ) (hr : r ∈ Ioo a b) :
-      HasDerivAt (fun s : ℝ => s * lRegularizedLagrangian S T α s)
-        (lRegularizedLagrangian S T α r - 4 * lHamSq S T α r) r :=
-    lLagMul_deriv S hS T hcurve hr
-  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab
-    (continuousOn_id.mul hcont) hderiv (hLag.sub (hHam.const_mul 4))
+  have hu : ContinuousOn (fun s => s * lRegularizedLagrangian S T α s) (uIcc a b) := by
+    rw [uIcc_of_le hab]
+    exact continuousOn_id.mul hcont
+  have hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b :=
+    hcont.intervalIntegrable_of_Icc hab
+  have hInt :=
+    DifferentialGeometry.Analysis.Calculus.Integration.integral_sub_four_mul_eq_boundary_of_hasDerivAt_mul
+      (L := lRegularizedLagrangian S T α) (H := lHamSq S T α)
+      hu hLag hHam (fun r hr => by
+        rw [min_eq_left hab, max_eq_right hab] at hr
+        exact lLagMul_deriv S hS T hcurve hr)
   rw [intervalIntegral.integral_sub hLag (hHam.const_mul 4),
-    intervalIntegral.integral_const_mul] at hFTC
-  simp only [Pi.mul_apply, id_eq] at hFTC
-  dsimp only [lRegularizedAction]
-  linarith only [hFTC]
+    intervalIntegral.integral_const_mul] at hInt
+  rw [lRegularizedAction]
+  linarith only [hInt]
 
 end DifferentialGeometry.RicciFlow.Perelman
 end

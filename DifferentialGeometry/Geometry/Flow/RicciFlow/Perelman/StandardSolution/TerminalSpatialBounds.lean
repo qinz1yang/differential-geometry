@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointTimeExpressions
+import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
 
 set_option autoImplicit false
 noncomputable section
@@ -14,14 +15,7 @@ private theorem compact_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :
     DifferentialGeometry.Analysis.endpointTowerBound c K t A N ≤
       DifferentialGeometry.Analysis.endpointTowerBound c K T A N := by
-  have hT : 0 ≤ T := ht.trans htT
-  induction N with
-  | zero => exact le_rfl
-  | succ n ih =>
-      have hl := DifferentialGeometry.Analysis.endpointTowerBound_nonneg c K t A hc hK ht n
-      have hr := DifferentialGeometry.Analysis.endpointTowerBound_nonneg c K T A hc hK hT n
-      simp only [DifferentialGeometry.Analysis.endpointTowerBound]
-      gcongr
+  exact DifferentialGeometry.Analysis.endpointTowerBound_mono_time c K t T A hc hK ht htT N
 
 private theorem complete_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :

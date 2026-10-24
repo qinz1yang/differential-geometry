@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDiagonalP6D2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionCoeffP6M3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceSliceTerminal2Window_P6M
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 
 set_option autoImplicit false
 
@@ -38,9 +39,7 @@ theorem activeStage_eq_of_mem_slab (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
-  (K.toHistory.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
+  K.toHistory.activeStage_eq_of_mem_slab j τ h1 h2
 
 theorem mem_ball_of_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
+import DifferentialGeometry.Topology.PiecewiseLinear.ImageSubcomplex
 
 set_option autoImplicit false
 noncomputable section
@@ -144,28 +145,14 @@ def preparedImageComplex (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : �
 
 theorem preparedImageComplex_faces_subset (T : _root_.Geometry.SimplicialComplex ℝ ℂ)
     (φ : ℂ → F) (A : _root_.Geometry.SimplicialComplex ℝ F) :
-    (preparedImageComplex T φ A).faces ⊆ A.faces := fun _ ht => ht.1
+    (preparedImageComplex T φ A).faces ⊆ A.faces :=
+  _root_.Geometry.SimplicialComplex.imageSubcomplex_faces_subset T A φ
 
 theorem preparedImageComplex_space (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (φ : ℂ → F)
     (A : _root_.Geometry.SimplicialComplex ℝ F)
     (hface : ∀ s ∈ T.faces, ∃ t ∈ A.faces, (t : Set F) = φ '' (s : Set ℂ)) :
-    (preparedImageComplex T φ A).space = simplicialMap T φ '' T.space := by
-  classical
-  apply Subset.antisymm
-  · intro y hy
-    obtain ⟨t, ⟨-, s, hs, hts⟩, hyt⟩ :=
-      _root_.Geometry.SimplicialComplex.mem_space_iff.mp hy
-    have hy' : y ∈ convexHull ℝ (φ '' (s : Set ℂ)) := convexHull_mono hts hyt
-    rw [← Finset.coe_image, ← image_convexHull_simplicialMap_of_finiteDimensional T φ hs] at hy'
-    obtain ⟨x, hx, rfl⟩ := hy'
-    exact ⟨x, T.convexHull_subset_space hs hx, rfl⟩
-  · rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨s, hs, hxs⟩ := _root_.Geometry.SimplicialComplex.mem_space_iff.mp hx
-    obtain ⟨t, ht, hts⟩ := hface s hs
-    have hmem : simplicialMap T φ x ∈ convexHull ℝ (t : Set F) := by
-      rw [hts, ← Finset.coe_image, ← image_convexHull_simplicialMap_of_finiteDimensional T φ hs]
-      exact mem_image_of_mem _ hxs
-    exact (preparedImageComplex T φ A).convexHull_subset_space ⟨ht, s, hs, hts.subset⟩ hmem
+    (preparedImageComplex T φ A).space = simplicialMap T φ '' T.space :=
+  _root_.Geometry.SimplicialComplex.imageSubcomplex_space T A φ hface
 
 variable [FiniteDimensional ℝ F]
 

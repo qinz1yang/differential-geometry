@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
 import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance
+import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 set_option autoImplicit false
 noncomputable section
@@ -97,44 +98,12 @@ theorem continuousOn_min_edist_of_compact_protected_domain
       dsimp only [d]
       rw [min_eq_right (hlarge s hs), min_eq_right (hlarge t ht)]
       simpa only [one_mul] using mul_le_mul' hA (le_refl (ENNReal.ofReal R))
-  have hlower (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x : M) :
-      ENNReal.ofReal (Real.exp (-(c*|s-t|))) * d t x ≤ d s x := by
-    have hh := hupper t s ht hs x
-    rw [abs_sub_comm t s] at hh
-    calc
-      _ ≤ ENNReal.ofReal (Real.exp (-(c*|s-t|))) *
-          (ENNReal.ofReal (Real.exp (c*|s-t|)) * d s x) := mul_le_mul' le_rfl hh
-      _ = d s x := by
-        rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add,
-          neg_add_cancel, Real.exp_zero, ENNReal.ofReal_one, one_mul]
-  intro q hq
-  let A : ℝ × M → ℝ := fun z => c * |z.1-q.1|
-  let d₀ : ℝ × M → ℝ≥0∞ := fun z => d q.1 z.2
-  have hA : Continuous A := continuous_const.mul (continuous_fst.sub continuous_const).abs
-  have hd₀ : Continuous d₀ :=
-    ((Geometry.Riemannian.continuous_riemannianEDist (S.base.metric q.1) p.val).comp
-      continuous_snd).min continuous_const
-  have hlo : Continuous (fun z => ENNReal.ofReal (Real.exp (-A z)) * d₀ z) :=
-    (ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp hA.neg)).ennreal_mul hd₀
-      (fun _ => Or.inl (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne')
-      (fun _ => Or.inr ENNReal.ofReal_ne_top)
-  have hhi : Continuous (fun z => ENNReal.ofReal (Real.exp (A z)) * d₀ z) :=
-    (ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp hA)).ennreal_mul hd₀
-      (fun _ => Or.inl (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne')
-      (fun _ => Or.inr ENNReal.ofReal_ne_top)
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
-    (g := fun z => ENNReal.ofReal (Real.exp (-A z)) * d₀ z)
-    (h := fun z => ENNReal.ofReal (Real.exp (A z)) * d₀ z) ?_ ?_ ?_ ?_
-  · change Tendsto _ (𝓝 q ⊓ principal (Icc a b ×ˢ univ)) _
-    simpa only [A, d₀, d, sub_self, abs_zero, mul_zero, neg_zero,
-      Real.exp_zero, ENNReal.ofReal_one, one_mul] using (hlo.tendsto q).mono_left inf_le_left
-  · change Tendsto _ (𝓝 q ⊓ principal (Icc a b ×ˢ univ)) _
-    simpa only [A, d₀, d, sub_self, abs_zero, mul_zero,
-      Real.exp_zero, ENNReal.ofReal_one, one_mul] using (hhi.tendsto q).mono_left inf_le_left
-  · filter_upwards [self_mem_nhdsWithin] with z hz
-    exact hlower z.1 q.1 hz.1 hq.1 z.2
-  · filter_upwards [self_mem_nhdsWithin] with z hz
-    exact hupper z.1 q.1 hz.1 hq.1 z.2
+  apply continuousOn_min_riemannianEDist_of_uniform_equiv
+    (g := S.base.metric) (p := p.val) (c := c)
+  · intro s hs t ht x
+    simpa only [d, abs_sub_comm t s] using hupper t s ht hs x
+  · intro s hs t ht x
+    simpa only [d] using hupper s t hs ht x
 
 theorem continuousOn_min_edist_toReal_of_compact_protected_domain
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

@@ -231,7 +231,11 @@ theorem exists_realizesGerm_of_contDiffOn_det_pos {f : EuclideanSpace ℝ (Fin n
 
 theorem realizesGerm_scale {n : ℕ} (s : ℝ) (hs : 0 < s) :
     RealizesGerm (fun x : EuclideanSpace ℝ (Fin n) => s • x) (Metric.closedBall 0 2) := by
-  refine RealizesGerm.congr ?_ (realizesGerm_matEnd_diagonal_pos (fun _ : Fin n => s) (fun _ => hs))
+  have hdet : 0 < (Matrix.diagonal (fun _ : Fin n => s)).det := by
+    rw [Matrix.det_diagonal]
+    exact Finset.prod_pos (fun _ _ => hs)
+  refine RealizesGerm.congr ?_
+    (realizesGerm_matEnd_of_det_pos (Matrix.diagonal (fun _ : Fin n => s)) hdet)
   funext x
   rw [matEnd_apply]
   have h : (Matrix.diagonal (fun _ : Fin n => s)) *ᵥ WithLp.ofLp x

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRowsLink74
+import DifferentialGeometry.Topology.Fiber.Preimage
 
 set_option autoImplicit false
 
@@ -35,24 +36,8 @@ structure StageIdentU {k : ℕ} (ψ : X ≃ W.Carrier) (Q : StageProj74 W k) (q 
 theorem stageSetU {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
     {ι : Q.Base → Bs} {U : Set X} (h : StageIdentU ψ Q q ι U) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = ψ '' (U ∩ q ⁻¹' (ι '' S)) := by
-  ext x
-  constructor
-  · rintro ⟨hx, hS⟩
-    have hxU : x ∈ ψ '' U := h.parent_eq ▸ hx
-    obtain ⟨u, hu, rfl⟩ := hxU
-    refine ⟨u, ⟨hu, ?_⟩, rfl⟩
-    rw [mem_preimage, ← ψ.symm_apply_apply u, ← h.proj_eq ⟨ψ u, hx⟩]
-    exact ⟨_, hS, rfl⟩
-  · rintro ⟨u, ⟨hu, y, hy, hyu⟩, rfl⟩
-    have hpar : ψ u ∈ Q.parent := by
-      rw [← SetLike.mem_coe, h.parent_eq]
-      exact ⟨u, hu, rfl⟩
-    refine ⟨hpar, ?_⟩
-    have h1 := h.proj_eq ⟨ψ u, hpar⟩
-    rw [ψ.symm_apply_apply] at h1
-    have h2 : Q.proj ⟨ψ u, hpar⟩ = y := h.emb.injective (h1.trans hyu.symm)
-    rw [h2]
-    exact hy
+  exact preimage_subtype_eq_image_inter_preimage_of_isEmbedding (psi := ψ) (P := Q.parent)
+    (U := U) (proj := Q.proj) (q := q) (iota := ι) h.emb h.parent_eq h.proj_eq S
 
 section Edge
 

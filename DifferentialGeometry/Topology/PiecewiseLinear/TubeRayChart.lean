@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
+import DifferentialGeometry.Topology.Compactness.ContinuousCoordinates
 
 open Set Topology
 
@@ -20,52 +21,52 @@ theorem exists_continuousOn_rayCoordinates {Y M : Set E3} (hY : IsCompact Y)
     ∃ (β : E3 → E3) (τ : E3 → ℝ), ContinuousOn β M ∧ ContinuousOn τ M ∧
       ∀ z ∈ M, β z ∈ Y ∧ τ z ∈ Ico (0 : ℝ) 1 ∧ Φ (β z) (τ z) = z := by
   classical
-  have hDc : IsCompact (Y ×ˢ Icc (0 : ℝ) 1) := hY.prod isCompact_Icc
-  let _ : CompactSpace ↥(Y ×ˢ Icc (0 : ℝ) 1) := isCompact_iff_compactSpace.mp hDc
-  let F : ↥(Y ×ˢ Icc (0 : ℝ) 1) → E3 := fun q => Φ q.1.1 q.1.2
-  have hF : Continuous F := hΦc.domRestrict
-  let F' := M.restrictPreimage F
-  have hbij : Function.Bijective F' := by
-    constructor
-    · rintro ⟨⟨q, hq⟩, hqM⟩ ⟨⟨q', hq'⟩, hq'M⟩ heq
-      have h1 : q.2 < 1 := (hM q.1 hq.1 q.2 hq.2).mp hqM
-      have h2 : q'.2 < 1 := (hM q'.1 hq'.1 q'.2 hq'.2).mp hq'M
-      have hqq : q = q' := hinj ⟨hq.1, hq.2.1, h1⟩ ⟨hq'.1, hq'.2.1, h2⟩
-        (congrArg Subtype.val heq)
-      subst hqq
-      rfl
-    · rintro ⟨z, hz⟩
-      obtain ⟨b, hb, t, ht, rfl⟩ := hsurj z hz
-      exact ⟨⟨⟨(b, t), hb, ht.1, ht.2.le⟩, (hM b hb t ⟨ht.1, ht.2.le⟩).mpr ht.2⟩, rfl⟩
-  have hhom : IsHomeomorph F' := isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
-    ⟨hF.restrictPreimage, hF.isClosedMap.restrictPreimage M, hbij⟩
-  let ψ := (IsHomeomorph.homeomorph F' hhom).symm
-  have hψ : ∀ z : M, F' (ψ z) = z := fun z => (IsHomeomorph.homeomorph F' hhom).apply_symm_apply z
-  refine ⟨fun z => if hz : z ∈ M then ((ψ ⟨z, hz⟩).1 : E3 × ℝ).1 else z,
-    fun z => if hz : z ∈ M then ((ψ ⟨z, hz⟩).1 : E3 × ℝ).2 else 0, ?_, ?_, ?_⟩
-  · rw [continuousOn_iff_continuous_domRestrict]
-    have heq : M.domRestrict (fun z => if hz : z ∈ M then ((ψ ⟨z, hz⟩).1 : E3 × ℝ).1 else z) =
-        fun z : M => ((ψ z).1 : E3 × ℝ).1 := by
-      funext z
-      simp only [domRestrict_apply, dite_eq_left z.2]
-    rw [heq]
-    exact continuous_fst.comp (continuous_subtype_val.comp
-      (continuous_subtype_val.comp ψ.continuous))
-  · rw [continuousOn_iff_continuous_domRestrict]
-    have heq : M.domRestrict (fun z => if hz : z ∈ M then ((ψ ⟨z, hz⟩).1 : E3 × ℝ).2 else 0) =
-        fun z : M => ((ψ z).1 : E3 × ℝ).2 := by
-      funext z
-      simp only [domRestrict_apply, dite_eq_left z.2]
-    rw [heq]
-    exact continuous_snd.comp (continuous_subtype_val.comp
-      (continuous_subtype_val.comp ψ.continuous))
-  · intro z hz
-    simp only [dite_eq_left hz]
-    have hw := (ψ ⟨z, hz⟩).1.2
-    have hwM := (ψ ⟨z, hz⟩).2
-    have hF'eq := congrArg Subtype.val (hψ ⟨z, hz⟩)
-    refine ⟨hw.1, ⟨hw.2.1, ?_⟩, hF'eq⟩
-    exact (hM _ hw.1 _ hw.2).mp hwM
+  let _ : CompactSpace ↥Y := isCompact_iff_compactSpace.mp hY
+  by_cases hYne : Y.Nonempty
+  · let _ : Nonempty ↥Y := hYne.to_subtype
+    have hΦc' : ContinuousOn (fun q : ↥Y × ℝ => Φ q.1.1 q.2)
+        (Set.univ ×ˢ Icc (0 : ℝ) 1) := by
+      have hmap : ContinuousOn (fun q : ↥Y × ℝ => ((q.1 : E3), q.2))
+          (Set.univ ×ˢ Icc (0 : ℝ) 1) :=
+        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+      exact hΦc.comp hmap (fun q hq => ⟨q.1.2, hq.2⟩)
+    have hM' : ∀ b : ↥Y, ∀ t, t ∈ Icc (0 : ℝ) 1 → (Φ b.1 t ∈ M ↔ t < 1) :=
+      fun b t ht => hM b.1 b.2 t ht
+    have hinj' : InjOn (fun q : ↥Y × ℝ => Φ q.1.1 q.2)
+        (Set.univ ×ˢ Ico (0 : ℝ) 1) := by
+      intro q hq r hr heq
+      have hq' : ((q.1 : E3), q.2) ∈ Y ×ˢ Ico (0 : ℝ) 1 := ⟨q.1.2, hq.2⟩
+      have hr' : ((r.1 : E3), r.2) ∈ Y ×ˢ Ico (0 : ℝ) 1 := ⟨r.1.2, hr.2⟩
+      have heq' := hinj hq' hr' heq
+      exact Prod.ext (Subtype.ext (congrArg (fun p : E3 × ℝ => p.1) heq'))
+        (congrArg (fun p : E3 × ℝ => p.2) heq')
+    have hsurj' : ∀ z ∈ M, ∃ b : ↥Y, ∃ t, t ∈ Ico (0 : ℝ) 1 ∧ Φ b.1 t = z := by
+      intro z hz
+      obtain ⟨b, hb, t, ht, hbt⟩ := hsurj z hz
+      exact ⟨⟨b, hb⟩, t, ht, hbt⟩
+    obtain ⟨β', τ', hβ', hτ', hcoord⟩ :=
+      DifferentialGeometry.Topology.exists_continuousOn_ray_coordinates
+        (Y := ↥Y) (X := E3) (M := M) (Φ := fun b t => Φ b.1 t)
+        hΦc' hM' hinj' hsurj'
+    refine ⟨fun z => (β' z : E3), τ', ?_, ?_, ?_⟩
+    · exact continuous_subtype_val.comp_continuousOn hβ'
+    · exact hτ'
+    · intro z hz
+      obtain ⟨hτz, hΦz⟩ := hcoord z hz
+      exact ⟨(β' z).2, hτz, hΦz⟩
+  · have hMempty : M = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      intro z hz
+      obtain ⟨b, hb, t, ht, hbt⟩ := hsurj z hz
+      exact hYne ⟨b, hb⟩
+    refine ⟨fun _ => 0, fun _ => 0, ?_, ?_, ?_⟩
+    · rw [hMempty]
+      exact continuousOn_empty _
+    · rw [hMempty]
+      exact continuousOn_empty _
+    · intro z hz
+      rw [hMempty] at hz
+      exact hz.elim
 
 theorem IsTube.exists_rayChart {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3}
     {C : E3 → Set E3} {D Dbd : Finset E3 → Set E3} {h : E3 → E3}

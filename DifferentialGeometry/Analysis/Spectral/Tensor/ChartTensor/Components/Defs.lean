@@ -40,6 +40,7 @@ import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Calculus.ChartPushforward
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -516,7 +517,7 @@ lemma tensorChartComponentPou_support_subset_chart_source
   exact hsub.trans (chartAtlasPOU_isSubordinate (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
+    [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M] in
 private lemma contMDiff_of_tsupport_subset_of_contMDiffOn
     (f : M → ℝ) (U : Set M) (hU : IsOpen U)
     (hf_support : tsupport f ⊆ U)
@@ -575,117 +576,6 @@ theorem tensorChartComponentPou_hasCompactSupport
 end RawComponentSmoothness
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartPushedRaw_contMDiff_of_tsupport_subset
-    (α : M) (f : M → ℝ)
-    (hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f)
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
-      (𝓘(ℝ, ℝ)) ∞ (chartPushedRaw (I := I) (M := M) α f) := by
-  classical
-  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    (toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f)) with hK_def
-  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-  have hsub_target : tsupport f ⊆ (extChartAt I α).source := by
-    intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact hf_support hx
-  have hcont_chart : ContinuousOn (extChartAt I α) (tsupport f) :=
-    (continuousOn_extChartAt α).mono hsub_target
-  have hK_compact_M : IsCompact ((extChartAt I α) '' (tsupport f)) :=
-    hf_compact.image_of_continuousOn hcont_chart
-  have hK_compact : IsCompact K :=
-    hK_compact_M.image (toEuclidean (E := E)).continuous
-  have hK_closed : IsClosed K := hK_compact.isClosed
-  rw [contMDiff_iff_contDiff]
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy_target :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · have hOpen : IsOpen (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-        (I := I) (M := M) α
-    have hformula_smooth :
-        ContDiffOn ℝ ∞
-          (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α) := by
-      have hscalar : ContDiffOn ℝ ∞
-          (fun z : E => f ((extChartAt I α).symm z))
-          (extChartAt I α).target :=
-        DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
-          (I := I) α hf_smooth
-      have htoEuc_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-        ContinuousLinearEquiv.contDiff _
-      have hmaps : Set.MapsTo ((toEuclidean (E := E)).symm)
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α)
-          (extChartAt I α).target := by
-        intro z hz
-        rcases hz with ⟨w, hw_target, hwz⟩
-        have h_eq : (toEuclidean (E := E)).symm z = w := by
-          rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-        rw [h_eq]; exact hw_target
-      exact hscalar.comp htoEuc_symm_smooth.contDiffOn hmaps
-    have hwithin : ContDiffWithinAt ℝ ∞
-        (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α) y := hformula_smooth y hy_target
-    have hformula_at : ContDiffAt ℝ ∞
-        (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) y :=
-      hwithin.contDiffAt (hOpen.mem_nhds hy_target)
-    refine hformula_at.congr_of_eventuallyEq ?_
-    filter_upwards [hOpen.mem_nhds hy_target] with z hz
-    have h_apply :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-        (I := I) (M := M) α f hz
-    rw [h_apply]
-  · have hcarrier_subset_target :
-        K ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α := by
-      intro z hz_carrier
-      rcases hz_carrier with ⟨w, ⟨x, hx_support, hxw⟩, hwz⟩
-      have hx_source : x ∈ (extChartAt I α).source := hsub_target hx_support
-      have hw_target : w ∈ (extChartAt I α).target := by
-        rw [← hxw]; exact (extChartAt I α).map_source hx_source
-      exact ⟨w, hw_target, hwz⟩
-    have hy_off : y ∉ K := fun hy_in =>
-      hy_target (hcarrier_subset_target hy_in)
-    have hK_compl_open : IsOpen Kᶜ := hK_closed.isOpen_compl
-    apply ContDiffAt.congr_of_eventuallyEq
-      (f := fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => (0 : ℝ))
-      contDiffAt_const
-    filter_upwards [hK_compl_open.mem_nhds hy_off] with z hz
-    by_cases hz_target :
-        z ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α
-    · obtain ⟨w, hw_target, hwz⟩ := hz_target
-      have hz_target' :
-          z ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α := ⟨w, hw_target, hwz⟩
-      have h_eq : (toEuclidean (E := E)).symm z = w := by
-        rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-      have h_apply :=
-        DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-          (I := I) (M := M) α f hz_target'
-      rw [h_apply]
-      by_contra hne_f
-      apply hz
-      have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm z) ∈
-          tsupport f := subset_tsupport _ hne_f
-      rw [h_eq] at hin_support
-      have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-        (extChartAt I α).right_inv hw_target
-      refine ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwz⟩
-    · exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-        (I := I) (M := M) α f hz_target
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponent_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
@@ -694,11 +584,12 @@ theorem tensorChartComponent_contMDiff
     ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
       (𝓘(ℝ, ℝ)) ∞
       (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
-  exact chartPushedRaw_contMDiff_of_tsupport_subset (I := I) (M := M) α
-    (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx)
+  exact (DifferentialGeometry.Analysis.Calculus.contMDiff_chartPushedRaw_of_tsupport_subset
+    (I := I) (M := M) α
     (tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
+    (tensorChartComponentPou_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx)
     (tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx)
+      (I := I) (M := M) g r s S α Idx Jdx)).1
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponent_hasCompactSupport
@@ -708,52 +599,11 @@ theorem tensorChartComponent_hasCompactSupport
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     HasCompactSupport
       (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
-  classical
-  set f : M → ℝ := tensorChartComponentPou (I := I) (M := M)
-    g r s S α Idx Jdx with hf_def
-  have hf_support : tsupport f ⊆ (chartAt H α).source :=
-    tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    (toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f)) with hK_def
-  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-  have hsub_source : tsupport f ⊆ (extChartAt I α).source := by
-    intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact hf_support hx
-  have hcont_chart : ContinuousOn (extChartAt I α) (tsupport f) :=
-    (continuousOn_extChartAt α).mono hsub_source
-  have hK_compact_M : IsCompact ((extChartAt I α) '' (tsupport f)) :=
-    hf_compact.image_of_continuousOn hcont_chart
-  have hK_compact : IsCompact K :=
-    hK_compact_M.image (toEuclidean (E := E)).continuous
-  apply HasCompactSupport.of_support_subset_isCompact hK_compact
-  intro y hy_support
-  by_contra hyK
-  apply hy_support
-  by_cases hy_target :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · rcases hy_target with ⟨w, hw_target, hwy⟩
-    have h_eq : (toEuclidean (E := E)).symm y = w := by
-      rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
-    rw [tensorChartComponent_def]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α f ⟨w, hw_target, hwy⟩]
-    by_contra hne_f
-    apply hyK
-    have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-        tsupport f := by
-      apply subset_tsupport
-      exact hne_f
-    rw [h_eq] at hin_support
-    have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-      (extChartAt I α).right_inv hw_target
-    exact ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwy⟩
-  · rw [tensorChartComponent_def]
-    exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α f hy_target
+  exact DifferentialGeometry.Analysis.Calculus.hasCompactSupport_chartPushedRaw_of_tsupport_subset
+    (I := I) (M := M) α
+    (tensorChartComponentPou_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx)
+    (tensorChartComponentPou_support_subset_chart_source
+      (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

@@ -25,6 +25,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt
@@ -265,176 +266,72 @@ lemma tensorCovDerivPointwiseInner_nonneg
     (S : SmoothCcTensor g r s) (x : M) :
     0 ≤ tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x := by
   classical
-  set n := Module.finrank ℝ E with hn_def
-  set Ginv : Matrix (Fin n) (Fin n) ℝ :=
-    (gramMatrixAt (I := I) (M := M) g x)⁻¹ with hGinv
-  have hGinv_psd : Ginv.PosSemidef := by
-    simpa [hGinv] using gramMatrixAt_inv_posSemidef (I := I) (M := M) g x
-  have hGinv_herm : Ginv.IsHermitian := hGinv_psd.isHermitian
-  set vfam : Fin n → TensorRSModel r s ℝ E :=
-    fun i => TensorRSSpace.toModel
-      (tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-    with hvfam_def
-  have hspec := hGinv_herm.spectral_theorem
-  set U : Matrix (Fin n) (Fin n) ℝ :=
-    (hGinv_herm.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ) with hU_def
-  set μ : Fin n → ℝ := hGinv_herm.eigenvalues with hμ_def
-  have hμ_nonneg : ∀ k, 0 ≤ μ k := hGinv_psd.eigenvalues_nonneg
-  have hGinv_entry :
-      ∀ i j : Fin n,
-        Ginv i j = ∑ k : Fin n, μ k * (U i k * U j k) := by
-    intro i j
-    have hUDstar : Ginv = U * (Matrix.diagonal μ) * star U := by
-      have := hspec
-      simp only [Unitary.conjStarAlgAut_apply] at this
-      have hofReal : (RCLike.ofReal ∘ hGinv_herm.eigenvalues :
-          Fin n → ℝ) = hGinv_herm.eigenvalues := by
-        funext k
-        simp
-      rw [hofReal] at this
-      exact this
-    rw [hUDstar]
-    rw [Matrix.mul_apply]
-    have hUD_entry : ∀ k : Fin n,
-        (U * Matrix.diagonal μ) i k = U i k * μ k := by
-      intro k
-      rw [Matrix.mul_apply]
-      rw [Finset.sum_eq_single k]
-      · simp [Matrix.diagonal]
-      · intro l _ hl
-        simp [Matrix.diagonal, hl]
-      · intro hk
-        exact absurd (Finset.mem_univ k) hk
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    rw [hUD_entry k]
-    have hstar : (star U) k j = U j k := by
-      simp [Matrix.star_apply, star_trivial]
-    rw [hstar]
-    ring
-  unfold tensorCovDerivPointwiseInner
-  change 0 ≤ ∑ i : Fin n, ∑ j : Fin n,
-    Ginv i j * tensorInnerPointwise (I := I) (M := M) g r s x (vfam i) (vfam j)
-  have hrewrite :
-      ∑ i : Fin n, ∑ j : Fin n,
-        Ginv i j *
-          tensorInnerPointwise (I := I) (M := M) g r s x (vfam i) (vfam j)
-        = ∑ k : Fin n, μ k *
-          tensorInnerPointwise (I := I) (M := M) g r s x
-            (∑ i : Fin n, U i k • vfam i)
-            (∑ j : Fin n, U j k • vfam j) := by
-    have hsum_left :
-        ∀ (A : Finset (Fin n)) (a : Fin n → ℝ)
-          (φ : Fin n → TensorRSModel r s ℝ E)
-          (T₀ : TensorRSModel r s ℝ E),
-          tensorInnerPointwise (I := I) (M := M) g r s x
-              (∑ i ∈ A, a i • φ i) T₀
-              =
-            ∑ i ∈ A,
-              tensorInnerPointwise (I := I) (M := M) g r s x
-                (a i • φ i) T₀ := by
-      intro A a φ T₀
-      classical
-      induction A using Finset.induction with
-      | empty =>
-          simp [tensorInnerPointwise_zero_left]
-      | insert i A hi ih =>
-          rw [Finset.sum_insert hi]
-          rw [tensorInnerPointwise_add_left]
-          rw [ih]
-          rw [Finset.sum_insert hi]
-    have hsum_right :
-        ∀ (A : Finset (Fin n))
-          (S₀ : TensorRSModel r s ℝ E)
-          (a : Fin n → ℝ) (φ : Fin n → TensorRSModel r s ℝ E),
-          tensorInnerPointwise (I := I) (M := M) g r s x
-              S₀ (∑ j ∈ A, a j • φ j)
-              =
-            ∑ j ∈ A,
-              tensorInnerPointwise (I := I) (M := M) g r s x
-                S₀ (a j • φ j) := by
-      intro A S₀ a φ
-      classical
-      induction A using Finset.induction with
-      | empty =>
-          simp [tensorInnerPointwise_zero_right]
-      | insert j A hj ih =>
-          rw [Finset.sum_insert hj]
-          rw [tensorInnerPointwise_add_right]
-          rw [ih]
-          rw [Finset.sum_insert hj]
-    have hbilin :
-        ∀ k : Fin n,
-          tensorInnerPointwise (I := I) (M := M) g r s x
-              (∑ i : Fin n, U i k • vfam i)
-              (∑ j : Fin n, U j k • vfam j)
-            = ∑ i : Fin n, ∑ j : Fin n,
-              U i k * U j k *
-                tensorInnerPointwise (I := I) (M := M) g r s x
-                  (vfam i) (vfam j) := by
-      intro k
-      rw [hsum_left Finset.univ (fun i => U i k) vfam
-        (∑ j : Fin n, U j k • vfam j)]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [hsum_right Finset.univ (U i k • vfam i) (fun j => U j k) vfam]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-      ring
-    have hRHS :
-        ∑ k : Fin n, μ k *
-          tensorInnerPointwise (I := I) (M := M) g r s x
-            (∑ i : Fin n, U i k • vfam i)
-            (∑ j : Fin n, U j k • vfam j)
-          = ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (μ k * (U i k * U j k)) *
-                tensorInnerPointwise (I := I) (M := M) g r s x
-                  (vfam i) (vfam j) := by
-      refine Finset.sum_congr rfl ?_
-      intro k _
-      rw [hbilin k, Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      ring
-    rw [hRHS]
-    have hLHS :
-        ∑ i : Fin n, ∑ j : Fin n,
-          Ginv i j *
-            tensorInnerPointwise (I := I) (M := M) g r s x (vfam i) (vfam j)
-          = ∑ i : Fin n, ∑ j : Fin n,
-              ∑ k : Fin n,
-                (μ k * (U i k * U j k)) *
-                  tensorInnerPointwise (I := I) (M := M) g r s x
-                    (vfam i) (vfam j) := by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [hGinv_entry i j, Finset.sum_mul]
-    rw [hLHS]
-    have h_swap_inner :
-        ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
-            (μ k * (U i k * U j k)) *
-              tensorInnerPointwise (I := I) (M := M) g r s x
-                (vfam i) (vfam j)
-          = ∑ i : Fin n, ∑ k : Fin n, ∑ j : Fin n,
-            (μ k * (U i k * U j k)) *
-              tensorInnerPointwise (I := I) (M := M) g r s x
-                (vfam i) (vfam j) := by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.sum_comm]
-    rw [h_swap_inner, Finset.sum_comm]
-  rw [hrewrite]
-  refine Finset.sum_nonneg ?_
-  intro k _
-  refine mul_nonneg (hμ_nonneg k) ?_
-  exact tensorInnerPointwise_nonneg (I := I) (M := M) g r s x
-    (∑ i : Fin n, U i k • vfam i)
+  let n := Module.finrank ℝ E
+  let Ginv : Matrix (Fin n) (Fin n) ℝ :=
+    (gramMatrixAt (I := I) (M := M) g x)⁻¹
+  have hGinv : Ginv.PosSemidef := by
+    simpa [Ginv] using gramMatrixAt_inv_posSemidef (I := I) (M := M) g x
+  let v : Fin n → TensorRSModel r s ℝ E := fun i =>
+    TensorRSSpace.toModel
+      (tensorCovDerivAt (I := I) (M := M) g r s S x
+        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+  let B : Matrix (Fin n) (Fin n) ℝ :=
+    Matrix.of fun i j =>
+      tensorInnerPointwise (I := I) (M := M) g r s x (v i) (v j)
+  have hsum_left : ∀ (A : Finset (Fin n)) (a : Fin n → ℝ)
+      (φ : Fin n → TensorRSModel r s ℝ E) (T : TensorRSModel r s ℝ E),
+      tensorInnerPointwise (I := I) (M := M) g r s x
+          (∑ i ∈ A, a i • φ i) T =
+        ∑ i ∈ A, a i *
+          tensorInnerPointwise (I := I) (M := M) g r s x (φ i) T := by
+    intro A a φ T
+    induction A using Finset.induction with
+    | empty => simp [tensorInnerPointwise_zero_left]
+    | insert i A hi ih =>
+        rw [Finset.sum_insert hi, tensorInnerPointwise_add_left,
+          tensorInnerPointwise_smul_left, ih, Finset.sum_insert hi]
+  have hsum_right : ∀ (A : Finset (Fin n))
+      (T : TensorRSModel r s ℝ E) (φ : Fin n → TensorRSModel r s ℝ E)
+      (a : Fin n → ℝ),
+      tensorInnerPointwise (I := I) (M := M) g r s x T
+          (∑ j ∈ A, a j • φ j) =
+        ∑ j ∈ A, a j *
+          tensorInnerPointwise (I := I) (M := M) g r s x T (φ j) := by
+    intro A T φ a
+    induction A using Finset.induction with
+    | empty => simp [tensorInnerPointwise_zero_right]
+    | insert j A hj ih =>
+        rw [Finset.sum_insert hj, tensorInnerPointwise_add_right,
+          tensorInnerPointwise_smul_right, ih, Finset.sum_insert hj]
+  have hB : B.PosSemidef := by
+    refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
+    · exact Matrix.IsHermitian.ext fun i j => by
+        simp only [B, Matrix.of_apply, star_trivial]
+        exact tensorInnerPointwise_symm (I := I) (M := M) g r s x (v j) (v i)
+    · intro y
+      have hdot : star y ⬝ᵥ (B *ᵥ y) =
+          ∑ i : Fin n, ∑ j : Fin n,
+            y i * y j *
+              tensorInnerPointwise (I := I) (M := M) g r s x (v i) (v j) := by
+        simp only [dotProduct, Matrix.mulVec, B, Matrix.of_apply, star_trivial,
+          Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ =>
+          Finset.sum_congr rfl fun j _ => ?_
+        ring
+      have hinner : tensorInnerPointwise (I := I) (M := M) g r s x
+          (∑ i : Fin n, y i • v i) (∑ j : Fin n, y j • v j) =
+          ∑ i : Fin n, ∑ j : Fin n,
+            y i * y j *
+              tensorInnerPointwise (I := I) (M := M) g r s x (v i) (v j) := by
+        rw [hsum_left Finset.univ y v (∑ j : Fin n, y j • v j)]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hsum_right Finset.univ (v i) v y, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        ring
+      rw [hdot, ← hinner]
+      exact tensorInnerPointwise_nonneg (I := I) (M := M) g r s x _
+  have h := Matrix.sum_posSemidef_mul_posSemidef_nonneg hGinv hB
+  simpa [tensorCovDerivPointwiseInner, Ginv, B, v] using h
 
 noncomputable def tensorH1Inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

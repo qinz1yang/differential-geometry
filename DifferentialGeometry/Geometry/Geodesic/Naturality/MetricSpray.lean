@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
 import DifferentialGeometry.Geometry.Geodesic.Naturality.CoordinateChange
+import DifferentialGeometry.Analysis.ODE.SprayNaturality
 
 set_option autoImplicit false
 
@@ -22,13 +23,13 @@ theorem fderiv_tangent_lift_metricSpray
     {z : E × E} (hz : z.1 ∈ U) :
     fderiv ℝ (fun p : E × E => (φ p.1, fderiv ℝ φ p.1 p.2)) z (metricSpray b z) =
       metricSpray c (φ z.1, fderiv ℝ φ z.1 z.2) := by
-  apply Geometry.Connection.fderiv_tangent_lift_geodesic_spray
+  exact DifferentialGeometry.Analysis.ODE.fderiv_tangent_lift_of_second_order
     (A := fun x => raisedKoszulOp (b x) (fderiv ℝ b x))
     (C := fun x => raisedKoszulOp (c x) (fderiv ℝ c x))
-    (hφ.contDiffAt (hU.mem_nhds hz))
-  intro v
-  rw [Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
-    hU hV hc hcsymm hcco hφ hφUV hφinv hpull hz v v]
-  exact sub_add_cancel _ _
+    (f := φ) (z := z) (hφ.contDiffAt (hU.mem_nhds hz)) (by
+      intro v
+      rw [Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
+        hU hV hc hcsymm hcco hφ hφUV hφinv hpull hz v v]
+      exact sub_add_cancel _ _)
 
 end DifferentialGeometry.MetricKoszul

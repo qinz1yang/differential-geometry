@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Topology.MetricSpace.HolderNorm
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
+import DifferentialGeometry.Topology.Compactness.Product
 
 noncomputable section
 
@@ -20,13 +21,8 @@ variable {V : Type*}
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
   [BorelSpace V] [Nontrivial V] in
 theorem slice_compact (f : ℝ × V → ℝ) (hfc : HasCompactSupport f) (s : ℝ) :
-    HasCompactSupport (fun y : V ↦ f (s, y)) := by
-  let K : Set V := Prod.snd '' tsupport f
-  have hK : IsCompact K := hfc.image continuous_snd
-  refine HasCompactSupport.of_support_subset_isCompact hK ?_
-  intro y hy
-  refine ⟨(s, y), subset_tsupport f ?_, rfl⟩
-  exact hy
+    HasCompactSupport (fun y : V ↦ f (s, y)) :=
+  HasCompactSupport.slice hfc s
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in

@@ -35,8 +35,8 @@ theorem mfderivWithin_Icc_eq_mfderiv_of_mem_Ico {F : ℝ → Q} {a b t₀ : ℝ}
     (ht₀ : t₀ ∈ Ico a b) (hd : MDifferentiableAt 𝓘(ℝ, ℝ) I F t₀) :
     mfderivWithin 𝓘(ℝ, ℝ) I F (Icc a b) t₀ = mfderiv 𝓘(ℝ, ℝ) I F t₀ := by
   have hab : a < b := lt_of_le_of_lt ht₀.1 ht₀.2
-  have ht₀Icc : t₀ ∈ Icc a b := ⟨ht₀.1, ht₀.2.le⟩
-  exact mfderivWithin_eq_mfderiv ((uniqueDiffOn_Icc hab) t₀ ht₀Icc).uniqueMDiffWithinAt hd
+  exact mfderivWithin_eq_mfderiv
+    ((uniqueDiffOn_Icc hab) t₀ ⟨ht₀.1, ht₀.2.le⟩).uniqueMDiffWithinAt hd
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 theorem mfderivWithin_Icc_eq_mfderivWithin_of_isOpen {F : ℝ → Q} {a b t₀ : ℝ} {T : Set ℝ}

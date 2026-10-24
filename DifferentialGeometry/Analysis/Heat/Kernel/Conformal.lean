@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.HeatEquation
 
-open Bundle MeasureTheory
+open _root_.Bundle MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff

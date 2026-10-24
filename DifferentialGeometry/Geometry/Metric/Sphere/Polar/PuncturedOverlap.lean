@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.Connected.SphereComplement
 
 set_option autoImplicit false
 
@@ -17,57 +18,19 @@ variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
 theorem sphere_compl_two_points_isPreconnected
     (hn : 1 < n) (p q : sphere (0 : E) 1) (hpq : p ≠ q) :
     IsPreconnected {x : sphere (0 : E) 1 | x ≠ p ∧ x ≠ q} := by
-  classical
-  let U : Set (sphere (0 : E) 1) := {x | x ≠ p ∧ x ≠ q}
-  let e := stereographic' n p
-  let a : EuclideanSpace ℝ (Fin n) := e q
-  have hq_source : q ∈ e.source := by
-    simpa only [e, stereographic'_source, mem_compl_iff,
-      mem_singleton_iff] using hpq.symm
-  have hU_source : U ⊆ e.source := by
-    intro x hx
-    simpa only [e, stereographic'_source, mem_compl_iff,
-      mem_singleton_iff] using hx.1
-  have himage :
-      e '' U = ({a}ᶜ : Set (EuclideanSpace ℝ (Fin n))) := by
-    apply Set.Subset.antisymm
-    · rintro y ⟨x, hx, rfl⟩
-      simp only [mem_compl_iff, mem_singleton_iff, a]
-      intro heq
-      exact hx.2 (e.injOn (hU_source hx) hq_source heq)
-    · intro y hy
-      have hy_target : y ∈ e.target := by
-        simp only [e, stereographic'_target, mem_univ]
-      let x : sphere (0 : E) 1 := e.symm y
-      have hx_source : x ∈ e.source := e.map_target hy_target
-      have hxp : x ≠ p := by
-        simpa only [e, stereographic'_source, mem_compl_iff,
-          mem_singleton_iff, x] using hx_source
-      have hexy : e x = y := e.right_inv hy_target
-      have hxq : x ≠ q := by
-        intro hxq
-        have hya : y ≠ a := by
-          simpa only [mem_compl_iff, mem_singleton_iff] using hy
-        apply hya
-        calc
-          y = e x := hexy.symm
-          _ = e q := congrArg e hxq
-          _ = a := rfl
-      exact ⟨x, ⟨hxp, hxq⟩, hexy⟩
-  let h : U ≃ₜ ({a}ᶜ : Set (EuclideanSpace ℝ (Fin n))) :=
-    e.homeomorphOfImageSubsetSource hU_source himage
-  have hrank :
-      1 < Module.rank ℝ (EuclideanSpace ℝ (Fin n)) := by
-    apply Module.one_lt_rank_of_one_lt_finrank
-    simpa only [finrank_euclideanSpace_fin] using hn
-  have htarget :
-      IsPreconnected ({a}ᶜ : Set (EuclideanSpace ℝ (Fin n))) :=
-    (isPathConnected_compl_singleton_of_one_lt_rank hrank a).isConnected.isPreconnected
-  let : PreconnectedSpace ({a}ᶜ : Set (EuclideanSpace ℝ (Fin n))) :=
-    Subtype.preconnectedSpace htarget
-  have hsource : PreconnectedSpace U :=
-    h.symm.surjective.denseRange.preconnectedSpace h.symm.continuous
-  exact isPreconnected_iff_preconnectedSpace.mpr hsource
+  have _ : p ≠ q := hpq
+  have hdim : 2 < Module.finrank ℝ E := by
+    have hf : Module.finrank ℝ E = n + 1 := Fact.out
+    omega
+  have hfinite : ({p, q} : Set (sphere (0 : E) 1)).Finite := by
+    simp
+  have hpath := DifferentialGeometry.Topology.isPathConnected_sphere_compl_finite
+    (n := n) hdim ({p, q} : Set (sphere (0 : E) 1)) hfinite
+  have hset : ({p, q}ᶜ : Set (sphere (0 : E) 1)) = {x | x ≠ p ∧ x ≠ q} := by
+    ext x
+    simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or, mem_ofPred_eq]
+  rw [← hset]
+  exact hpath.isConnected.isPreconnected
 
 end Geometry
 end DifferentialGeometry

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.CoefficientFields
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.BackgroundDifference
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContraction
+import DifferentialGeometry.Geometry.Operator.Extensionality
+import DifferentialGeometry.Geometry.Curvature.RiemannTensor.CoefficientDifference
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -100,44 +102,8 @@ private theorem ccTensor22_ext_of_operatorFieldApply (g₀ : SmoothRiemannianMet
     (C D : SmoothCcTensor g₀ 2 2)
     (h : ∀ W : SmoothCcTensor g₀ 0 2,
       operatorFieldApply (I := I) (M := M) g₀ 2 2 C W = operatorFieldApply (I := I) (M := M) g₀ 2 2
-        D W) : C = D := by
-  classical
-  refine SmoothCcTensor.ext ?_
-  refine ContMDiffSection.ext (fun x => ?_)
-  refine tensorRSSpace_ext 2 2 x (fun u => ?_)
-  set V : TensorRSSpace 0 2 I x :=
-    (show TensorRSSpace 0 2 I x from
-      ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u))
-    with hV_def
-  obtain ⟨σW, hσW⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (n := (⊤ : ℕ∞)) (F := TensorRSModel 0 2 ℝ E)
-    (V := fun z : M => TensorRSSpace 0 2 I z) x V
-  set W₀ : SmoothCcTensor g₀ 0 2 :=
-    { toSection := σW
-      hasCompactSupport := HasCompactSupport.of_compactSpace _ } with hW₀_def
-  have h1 : (operatorFieldApply (I := I) (M := M) g₀ 2 2 C W₀).toSection x =
-      (operatorFieldApply (I := I) (M := M) g₀ 2 2 D W₀).toSection x := by
-    rw [h W₀]
-  have h2 : (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from C.toSection x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-        (unitTensor (I := I) (M := M) x)) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from D.toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-          (unitTensor (I := I) (M := M) x)) := by
-    have h1' := congrArg (fun (T : TensorRSSpace 0 2 I x) =>
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from T)
-        (unitTensor (I := I) (M := M) x)) h1
-    exact h1'
-  have hWval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-      (unitTensor (I := I) (M := M) x) = u := by
-    rw [show W₀.toSection x = V from hσW, hV_def]
-    change ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u)
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x)
-          (1 : ℝ)) = u
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [hWval] at h2
-  exact h2
+        D W) : C = D :=
+  DifferentialGeometry.Geometry.Operator.operatorFieldApply_ext (g := g₀) h
 
 omit [SigmaCompactSpace M] in
 private theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContraction
@@ -159,9 +125,12 @@ private theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelCo
   rw [hP]
   refine ccTensor22_ext_of_operatorFieldApply (I := I) (M := M) g₀ _ _ (fun W => ?_)
   have hprim :=
-    ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
+    DifferentialGeometry.Geometry.Curvature.riemannCoefficientDifference_eq_algebraic_add_curvatureAction_hessian
       (I := I) (M := M) g₀ g₁ P htie hPsymm W
   rw [hP] at hprim
+  simp only [DifferentialGeometry.Geometry.Curvature.riemannCoefficient,
+    DifferentialGeometry.Geometry.Curvature.algebraicCoefficient,
+    DifferentialGeometry.Geometry.Curvature.curvatureKernel] at hprim
   rw [operatorFieldApplication_smul_left (I := I) (M := M) g₀ 2 2, operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2]
   rw [hprim]
   rw [show (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2

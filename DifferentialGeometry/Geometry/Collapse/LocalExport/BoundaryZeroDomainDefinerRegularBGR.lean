@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerSmoothBGR
 import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
 
 set_option autoImplicit false
 
@@ -40,8 +41,7 @@ theorem mfderiv_eventually_mul_ne_zero {M : Type*} [TopologicalSpace M] [Charted
     (hr : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y) (ha : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) a y)
     (h0 : r y = 0) (hapos : a y ≠ 0) (hreg : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y ≠ 0) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F y ≠ 0 := by
-  rw [hev.mfderiv_eq, mfderiv_mul_of_eq_zero hr ha h0]
-  exact smul_ne_zero hapos hreg
+  exact mfderiv_mul_ne_zero_of_eventually_eq_mul hev hr ha h0 hapos hreg
 
 private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
     [TopologicalSpace M] [ChartedSpace E3 M] {F u v : M → ℝ} {y : M} {q R : ℝ}
@@ -177,6 +177,7 @@ theorem mfderiv_zspDefiner_ne_zero (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
   exact mfderiv_eventually_ratio_mul_ne_zero_BGR
     (C.zspDefiner_sub_eventually k y (by linarith only [hyη.1]) (by linarith only [hyη.2]))
     hvd hR hvpos hy.2 (C.zeroRatio_regular hεr k y hy)
+omit [ConnectedSpace W.Carrier] in
 private theorem mfderiv_comp_ne_zero_of_eq_comp_BGR {F : W.Carrier → ℝ}
     {H : W.pieceInterior ⊤ → ℝ} {φ : W.pieceInterior ⊤ → W.Carrier} {y : W.pieceInterior ⊤}
     (hfun : H = F ∘ φ) (hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) F (φ y))

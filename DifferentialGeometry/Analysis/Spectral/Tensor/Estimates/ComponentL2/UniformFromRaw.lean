@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
+import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)
@@ -244,11 +245,24 @@ theorem l2_le_of_raw_sum
         riemannianFiberNormSq (I := I) (M := M)
           g 0 (v i) x ((T i).toSection x) := by
     rw [hA_def]
-    have hcheb := sq_sum_le_card_mul_sum_sq (s := Finset.range N)
-      (f := fun i => Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
+    have hcheb := Finset.norm_sum_sq_le_card_mul_sum_norm_sq
+      (s := Finset.range N)
+      (x := fun i => Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
         g 0 (v i) x ((T i).toSection x)))
     rw [Finset.card_range] at hcheb
-    refine hcheb.trans (le_of_eq ?_)
+    have hsum_nn : 0 ≤ ∑ i ∈ Finset.range N,
+        Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
+          g 0 (v i) x ((T i).toSection x)) :=
+      Finset.sum_nonneg (fun i _ => Real.sqrt_nonneg _)
+    have hcheb' : (∑ i ∈ Finset.range N,
+        Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
+          g 0 (v i) x ((T i).toSection x))) ^ 2 ≤
+        (N : ℝ) * ∑ i ∈ Finset.range N,
+          (Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
+            g 0 (v i) x ((T i).toSection x))) ^ 2 := by
+      simpa [Real.norm_eq_abs, abs_of_nonneg hsum_nn,
+        abs_of_nonneg (Real.sqrt_nonneg _)] using hcheb
+    refine hcheb'.trans (le_of_eq ?_)
     congr 1
     refine Finset.sum_congr rfl fun i _ => ?_
     exact Real.sq_sqrt (riemannianFiberNormSq_nonneg

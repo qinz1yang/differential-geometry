@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialDeformation
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
+import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.NormalProjection
 
 noncomputable section
 
@@ -208,7 +209,7 @@ theorem not_isOpen_of_axial_maximum (hn : 1 ≤ n) (hdim : 2 ≤ n)
     linarith [ht.2]
   have hout : q s ∉ closure (fixedStratum hn Γ ε σ) := by
     intro hcl
-    have hgrowth := normalEnergy_normal_geod_ge hσ hclosed hsection ξ η hne hproj y hpy hs.le
+    have hgrowth := _root_.DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.cosh_sq_mul_normalEnergy_le_normalEnergy_geodFromTo hσ hclosed hsection ξ η hne hproj y hpy hs.le
     have hlow : normalEnergy σ x < normalEnergy σ y * Real.cosh s ^ 2 :=
       (div_lt_iff₀ hcspos).mp hyN.2
     have hupper := hmax (q s) hcl

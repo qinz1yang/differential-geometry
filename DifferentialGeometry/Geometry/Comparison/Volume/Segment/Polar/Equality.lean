@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -83,20 +84,48 @@ theorem transDens_eq_rigid
   have hR₁ : R 1 = 1 := by
     simp only [R, γ, V, d, ℓ]
     rw [heq, div_self hden₁.ne']
-  have hlim₁ : Tendsto R (𝓝[<] (1 : ℝ)) (𝓝 1) := by
-    have hc : ContinuousAt R 1 :=
-      (curveDensity_jacobiFrame_continuousAt (I := I) g hEnorm x v w 1).div
-        (hyperbolicDen_continuous (q * ℓ) d).continuousAt hden₁.ne'
-    simpa only [hR₁] using hc.continuousWithinAt.tendsto
-  have hratio : ∀ t ∈ Set.Ioo (0 : ℝ) 1, R t = 1 := by
+  have hwLI : LinearIndependent ℝ w := linIndep_of_ortho (E := E) (I := I) (M := M) g x w hON
+  have hLI : ∀ t ∈ Set.Ioo (0 : ℝ) 1, LinearIndependent ℝ fun i => V i t := by
     intro t ht
-    apply le_antisymm
-    · apply ge_of_tendsto hlim₀
-      filter_upwards [Ioo_mem_nhdsGT ht.1] with s hs
-      exact hanti ⟨hs.1, hs.2.trans ht.2⟩ ht hs.2.le
-    · apply le_of_tendsto hlim₁
-      filter_upwards [Ioo_mem_nhdsLT ht.2] with s hs
-      exact hanti ht ⟨ht.1.trans hs.1, hs.2⟩ hs.1.le
+    let L : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I
+      (fun z : E => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from z))
+      (t • (v : E))
+    have hLinj : Function.Injective L := by
+      unfold IsConjVec at hno
+      exact Classical.not_not.mp (hno t ht)
+    have hscaled : LinearIndependent ℝ fun i => t • w i := by
+      have hscaled' := hwLI.units_smul (fun _ => Units.mk0 t ht.1.ne')
+      change LinearIndependent ℝ (fun i => t • w i) at hscaled'
+      exact hscaled'
+    have hmapped := hscaled.map' L.toLinearMap (LinearMap.ker_eq_bot.mpr hLinj)
+    have he : (fun i => V i t) = fun i => L (t • (w i : E)) := by
+      funext i
+      with_unfolding_all exact
+        (intrinsic_jacobi_at (I := I) g hEnorm x (v : E) (w i : E) t)
+    rwa [he]
+  have hfcont : ContinuousOn
+      (fun t : ℝ => curveDensity (I := I) g γ V t) (Set.Ioc (0 : ℝ) 1) := by
+    intro t ht
+    exact (curveDensity_jacobiFrame_continuousAt (I := I) g hEnorm x v w t).continuousWithinAt
+  have hgcont : ContinuousOn
+      (fun t : ℝ => hyperbolicDensity (q * ℓ) d t) (Set.Ioc (0 : ℝ) 1) :=
+    (hyperbolicDen_continuous (q * ℓ) d).continuousOn
+  have hposdens : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+      0 < curveDensity (I := I) g γ V t ∧ 0 < hyperbolicDensity (q * ℓ) d t := by
+    intro t ht
+    exact ⟨curveDensity_pos (I := I) g γ V t (hLI t ht),
+      hyperbolicDensity_pos hqℓ ht.1⟩
+  have hdiv_one : curveDensity (I := I) g γ V 1 =
+      hyperbolicDensity (q * ℓ) d 1 :=
+    (div_eq_one_iff_eq hden₁.ne').mp (by simpa [R, γ, V, d, ℓ] using hR₁)
+  have hratio : ∀ t ∈ Set.Ioo (0 : ℝ) 1, R t = 1 := by
+    have h := eq_of_ratio_antitone_of_tendsto_one
+      (f := fun t : ℝ => curveDensity (I := I) g γ V t)
+      (g := fun t : ℝ => hyperbolicDensity (q * ℓ) d t)
+      hfcont hgcont hposdens (by simpa [R, γ, V, d, ℓ] using hanti)
+      (by simpa [R, γ, V, d, ℓ] using hlim₀) hdiv_one hden₁
+    intro t ht
+    exact (div_eq_one_iff_eq (ne_of_gt (hposdens t ht).2)).mpr (h t ht)
   refine ⟨hratio, ?_⟩
   have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := isGeodesic_contMDiff (I := I) g
     (intrinsicGeodesic_isGeodesic (I := I) g hEnorm x v)
@@ -130,25 +159,6 @@ theorem transDens_eq_rigid
       (fun s _ => hDVdiff s i) (fun s _ => hDVdiff s j)
       (fun s _ => hJ s i) (fun s _ => hJ s j) (by simp [V]) (by simp [V])
       t ⟨ht.1.le, ht.2.le⟩
-  have hwLI : LinearIndependent ℝ w := linIndep_of_ortho (E := E) (I := I) (M := M) g x w hON
-  have hLI : ∀ t ∈ Set.Ioo (0 : ℝ) 1, LinearIndependent ℝ fun i => V i t := by
-    intro t ht
-    let L : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from z))
-      (t • (v : E))
-    have hLinj : Function.Injective L := by
-      unfold IsConjVec at hno
-      exact Classical.not_not.mp (hno t ht)
-    have hscaled : LinearIndependent ℝ fun i => t • w i := by
-      have hscaled' := hwLI.units_smul (fun _ => Units.mk0 t ht.1.ne')
-      change LinearIndependent ℝ (fun i => t • w i) at hscaled'
-      exact hscaled'
-    have hmapped := hscaled.map' L.toLinearMap (LinearMap.ker_eq_bot.mpr hLinj)
-    have he : (fun i => V i t) = fun i => L (t • (w i : E)) := by
-      funext i
-      with_unfolding_all exact
-        (intrinsic_jacobi_at (I := I) g hEnorm x (v : E) (w i : E) t)
-    rwa [he]
   have hmean : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
       curveMean (I := I) g γ V t = hyperbolicMeanCurv (q * ℓ) d t := by
     intro t ht

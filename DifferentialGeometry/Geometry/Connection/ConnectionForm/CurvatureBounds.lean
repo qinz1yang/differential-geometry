@@ -54,13 +54,6 @@ private theorem norm_curvature_expression_le
         (norm_connectionForm_comp_apply_le P Q Y X u)
     _ = _ := by ring
 
-theorem norm_connectionFormCurvature_le
-    (A : V → V →L[ℝ] E →L[ℝ] E) (x X Y : V) (u : E) :
-    ‖connectionFormCurvature A x X Y u‖ ≤
-      (2 * ‖fderiv ℝ A x‖ + 2 * ‖A x‖ ^ 2) * ‖X‖ * ‖Y‖ * ‖u‖ := by
-  simpa only [connectionFormCurvature, pow_two, mul_assoc] using
-    norm_curvature_expression_le (fderiv ℝ A x) (A x) (A x) X Y u
-
 theorem norm_connectionFormCurvature_sub_le
     (A B : V → V →L[ℝ] E →L[ℝ] E) (x X Y : V) (u : E) :
     ‖connectionFormCurvature A x X Y u - connectionFormCurvature B x X Y u‖ ≤
@@ -89,5 +82,19 @@ theorem norm_connectionFormCurvature_sub_le
     _ = _ := by
       simp only [norm_zero, D, C]
       ring
+
+theorem norm_connectionFormCurvature_le
+    (A : V → V →L[ℝ] E →L[ℝ] E) (x X Y : V) (u : E) :
+    ‖connectionFormCurvature A x X Y u‖ ≤
+      (2 * ‖fderiv ℝ A x‖ + 2 * ‖A x‖ ^ 2) * ‖X‖ * ‖Y‖ * ‖u‖ := by
+  have hzero : connectionFormCurvature
+      (0 : V → V →L[ℝ] E →L[ℝ] E) x X Y u = 0 := by
+    simp [connectionFormCurvature, fderiv_zero]
+  have hf0 : fderiv ℝ (0 : V → V →L[ℝ] E →L[ℝ] E) x = 0 := by
+    simp [fderiv_zero]
+  have hz0 : (0 : V → V →L[ℝ] E →L[ℝ] E) x = 0 := rfl
+  have hsub := norm_connectionFormCurvature_sub_le A 0 x X Y u
+  rw [hzero, sub_zero, hf0, hz0] at hsub
+  simpa only [pow_two, mul_assoc, norm_zero, sub_zero, add_zero, zero_mul] using hsub
 
 end DifferentialGeometry.Geometry.Connection

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.ZeroDerivative
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
+import DifferentialGeometry.Geometry.MinimalSurface.ConformalCoefficient
 
 set_option autoImplicit false
 
@@ -27,30 +28,24 @@ theorem IsMorreyDisk.area_pos
       0 < diskMapConformalCoefficient g (diskExtension u) z := by
     by_contra hpos
     push Not at hpos
-    have hder : ∀ z ∈ Metric.ball (0 : ℂ) 1,
-        mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z = 0 := by
-      intro z hz
-      exact (hu.conformal z hz).coefficient_eq_zero_iff.mp
-        (le_antisymm (hpos z hz)
-          (diskMapConformalCoefficient_nonneg g (diskExtension u) z))
-    have h0 : (0 : ℂ) ∈ Metric.ball (0 : ℂ) 1 := by simp
-    have hconst : EqOn (diskExtension u) (fun _ => diskExtension u 0)
-        (Metric.ball (0 : ℂ) 1) := by
-      intro z hz
-      exact eq_of_mfderiv_eq_zero_on_convex g Metric.isOpen_ball hU
-        (Subset.refl _) (convex_ball (0 : ℂ) 1) hder hz h0
+    have hzero : ∀ z ∈ Metric.ball (0 : ℂ) 1,
+        diskMapConformalCoefficient g (diskExtension u) z = 0 := fun z hz =>
+      le_antisymm (hpos z hz)
+        (diskMapConformalCoefficient_nonneg g (diskExtension u) z)
+    obtain ⟨c, hconst⟩ := eq_of_conformalCoefficient_eq_zero g Metric.isOpen_ball
+      (convex_ball (0 : ℂ) 1) hU hu.conformal hzero
     have hcontinuous : Continuous (diskExtension u) :=
       u.continuous.comp diskRetraction_lipschitz.continuous
-    have hclosed : EqOn (diskExtension u) (fun _ => diskExtension u 0)
+    have hclosed : EqOn (diskExtension u) (fun _ => c)
         (Metric.closedBall (0 : ℂ) 1) :=
       hconst.of_subset_closure hcontinuous.continuousOn continuousOn_const
         Metric.ball_subset_closedBall
         (by rw [closure_ball (0 : ℂ) (by norm_num : (1 : ℝ) ≠ 0)])
-    have hcu : u = ContinuousMap.const closedDisk (diskExtension u 0) := by
+    have hcu : u = ContinuousMap.const closedDisk c := by
       apply ContinuousMap.ext
       intro z
       simpa only [diskExtension_coe, ContinuousMap.const_apply] using hclosed z.property
-    apply not_isMorreyDisk_const_of_isSmoothEmbeddedLoop hγ (diskExtension u 0)
+    apply not_isMorreyDisk_const_of_isSmoothEmbeddedLoop hγ c
     exact hcu ▸ hu
   obtain ⟨z, hz, hpos⟩ := hpos
   have hdensity : 0 < riemannianAreaDensity g (diskExtension u) z := by

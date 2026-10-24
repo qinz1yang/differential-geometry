@@ -1186,36 +1186,6 @@ private lemma covDerivUnitModel_prodUnitEval_gen (g : SmoothRiemannianMetric I M
   rw [← smul_add, covDerivUnitModel_prodUnitEval_frame_gen (I := I) g S T x i]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem unitModelProdSection_covGrad_unitModel_of_pos (g : SmoothRiemannianMetric I M) {p' q' : ℕ}
-    (S : SmoothCcTensor g 0 (p' + 1)) (T : SmoothCcTensor g 0 (q' + 1)) (x : M)
-    (v : Fin ((p' + 1) + (q' + 1) + 1) → E) :
-    unitModel (I := I) (M := M) g ((p' + 1) + (q' + 1) + 1)
-        (covGrad (I := I) (M := M) g 0 ((p' + 1) + (q' + 1)) (unitModelProdSection (I := I) g S T))
-        x v =
-      Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (p' + 1) (LeviCivita (I := I) g)
-              (factorUnitEval (I := I) g S) x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
-          (unitModel (I := I) (M := M) g (q' + 1) T x)
-          (Matrix.vecTail v) +
-        Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
-          (unitModel (I := I) (M := M) g (p' + 1) S x)
-          (Tensor0SSpace.toModel
-            (Tensor0SNabla.tensor0SCovariantDerivative I M (q' + 1) (LeviCivita (I := I) g)
-              (factorUnitEval (I := I) g T) x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
-          (Matrix.vecTail v) := by
-  classical
-  rw [unitModel_covGrad_eq_tensor0SCovariantDerivative (I := I) g
-    (unitModelProdSection (I := I) g S T) x v]
-  rw [show (factorUnitEval (I := I) g (unitModelProdSection (I := I) g S T)) =
-      prodUnitEval (I := I) g S T from rfl]
-  rw [covDerivUnitModel_prodUnitEval (I := I) g S T x
-    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
-  rw [add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem unitModelProdSection_covGrad_unitModel (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (v : Fin ((p + q) + 1) → E) :
@@ -1244,6 +1214,29 @@ theorem unitModelProdSection_covGrad_unitModel (g : SmoothRiemannianMetric I M) 
   rw [covDerivUnitModel_prodUnitEval_gen (I := I) g S T x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
   rw [add_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem unitModelProdSection_covGrad_unitModel_of_pos (g : SmoothRiemannianMetric I M) {p' q' : ℕ}
+    (S : SmoothCcTensor g 0 (p' + 1)) (T : SmoothCcTensor g 0 (q' + 1)) (x : M)
+    (v : Fin ((p' + 1) + (q' + 1) + 1) → E) :
+    unitModel (I := I) (M := M) g ((p' + 1) + (q' + 1) + 1)
+        (covGrad (I := I) (M := M) g 0 ((p' + 1) + (q' + 1)) (unitModelProdSection (I := I) g S T))
+        x v =
+      Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
+          (Tensor0SSpace.toModel
+            (Tensor0SNabla.tensor0SCovariantDerivative I M (p' + 1) (LeviCivita (I := I) g)
+              (factorUnitEval (I := I) g S) x
+                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
+          (unitModel (I := I) (M := M) g (q' + 1) T x)
+          (Matrix.vecTail v) +
+        Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) (p' + 1) (q' + 1)
+          (unitModel (I := I) (M := M) g (p' + 1) S x)
+          (Tensor0SSpace.toModel
+            (Tensor0SNabla.tensor0SCovariantDerivative I M (q' + 1) (LeviCivita (I := I) g)
+              (factorUnitEval (I := I) g T) x
+                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))))
+          (Matrix.vecTail v) := by
+  exact unitModelProdSection_covGrad_unitModel (I := I) (M := M) g (p := p' + 1) (q := q' + 1) S T x v
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma unitModel_unitModelProdSection_covGrad_right (g : SmoothRiemannianMetric I M)

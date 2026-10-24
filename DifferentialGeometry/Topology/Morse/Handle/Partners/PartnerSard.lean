@@ -59,16 +59,28 @@ theorem exists_angle_of_mem_leftModelSphere (D : GradientLikeStrip I f a b crit)
   refine ⟨Complex.arg z / (2 * Real.pi), ?_⟩
   have hang : 2 * Real.pi * (Complex.arg z / (2 * Real.pi)) = Complex.arg z := by
     field_simp
+  have hcos : ‖z‖ * Real.cos (Complex.arg z) = w (Fin.cast hk.symm 0) := by
+    have h := congrArg Complex.re (Complex.norm_mul_cos_add_sin_mul_I z)
+    rw [show (↑‖z‖ * (Complex.cos ↑(Complex.arg z) +
+        Complex.sin ↑(Complex.arg z) * Complex.I)).re =
+        ‖z‖ * Real.cos (Complex.arg z) by simp] at h
+    exact h
+  have hsin : ‖z‖ * Real.sin (Complex.arg z) = w (Fin.cast hk.symm 1) := by
+    have h := congrArg Complex.im (Complex.norm_mul_cos_add_sin_mul_I z)
+    rw [show (↑‖z‖ * (Complex.cos ↑(Complex.arg z) +
+        Complex.sin ↑(Complex.arg z) * Complex.I)).im =
+        ‖z‖ * Real.sin (Complex.arg z) by simp] at h
+    exact h
   have hwr : w = ‖z‖ • fun i => circ2 (Complex.arg z / (2 * Real.pi)) (Fin.cast hk i) := by
     funext i
     simp only [Pi.smul_apply, smul_eq_mul, circ2, hang]
     rcases hall i with h | h
     · subst h
       simp only [Fin.cast_cast, Fin.cast_eq_self, Matrix.cons_val_zero]
-      rw [Complex.cos_arg hz0, mul_div_cancel₀ _ hzn.ne']
+      exact hcos.symm
     · subst h
       simp only [Fin.cast_cast, Fin.cast_eq_self, Matrix.cons_val_one, Matrix.cons_val_zero]
-      rw [Complex.sin_arg, mul_div_cancel₀ _ hzn.ne']
+      exact hsin.symm
   have hne : (fun i => circ2 (Complex.arg z / (2 * Real.pi)) (Fin.cast hk i)) ≠ 0 := by
     intro h0
     apply hw0

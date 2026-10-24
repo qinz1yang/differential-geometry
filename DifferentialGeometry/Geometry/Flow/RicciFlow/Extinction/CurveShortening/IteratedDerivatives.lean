@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Choose.Sum
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.IteratedCovariantDerivative
 
 noncomputable section
 open Bundle Manifold Set
@@ -68,46 +69,37 @@ theorem iterated_ds_inner
     (c.ds g)^[m] (fun y τ => (g τ).inner (c.lift y τ) (V y τ) (W y τ)) x t =
       ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) *
         (g t).inner (c.lift x t) (c.iteratedDs g i V x t) (c.iteratedDs g (m - i) W x t) := by
-  let Vj := fun i => c.iteratedDs g i V
-  let Wj := fun i => c.iteratedDs g i W
-  let f := fun i j y τ => (g τ).inner (c.lift y τ) (Vj i y τ) (Wj j y τ)
-  have hVs (i : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun y => (⟨c.lift y t, Vj i y t⟩ : TangentBundle I M)) :=
-    c.iteratedDs_contMDiff g hc hi V t ht hV i
-  have hWs (i : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun y => (⟨c.lift y t, Wj i y t⟩ : TangentBundle I M)) :=
-    c.iteratedDs_contMDiff g hc hi W t ht hW i
-  have hd (i j : ℕ) (y : ℝ) : DifferentiableAt ℝ (fun z => f i j z t) y :=
-    c.differentiableAt_inner_slice g J hc (Vj i) (Wj j) y t ht (hVs i) (hWs j)
-  have hds (i j : ℕ) (y : ℝ) : c.ds g (f i j) y t = f (i + 1) j y t + f i (j + 1) y t := by
-    have hh := c.ds_inner g J hc (Vj i) (Wj j) y t ht (hVs i) (hWs j)
-    simpa only [f, Vj, Wj, iteratedDs, Function.iterate_succ_apply'] using hh
-  change (c.ds g)^[m] (f 0 0) x t =
-    ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * f i (m - i) x t
-  induction m generalizing x with
-  | zero => simp
-  | succ m ih =>
-    simp only [Function.iterate_succ_apply']
-    change (c.speed g x t)⁻¹ * deriv (fun y => (c.ds g)^[m] (f 0 0) y t) x = _
-    rw [funext ih, deriv_fun_sum (fun i _ => (hd i (m - i) x).const_mul (m.choose i : ℝ)), Finset.mul_sum]
-    calc
-      _ = ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * (c.ds g (f i (m - i)) x t) := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [deriv_const_mul_field]
-        dsimp only [ds]
-        ring
-      _ = ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * (f (i + 1) (m - i) x t + f i (m - i + 1) x t) := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [hds]
-      _ = _ := by
-        rw [Finset.sum_choose_succ_mul (fun i j => f i j x t) m, ← Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl
-        intro i hi
-        have hle : i ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-        rw [show m + 1 - i = m - i + 1 by omega]
-        ring
+  have hds_iter (m : ℕ) (F : ℝ → ℝ → ℝ) (x t : ℝ) :
+      (c.ds g)^[m] F x t =
+        iteratedArcDeriv (fun y => c.speed g y t) m (fun y => F y t) x := by
+    induction m generalizing F x with
+    | zero => rfl
+    | succ m ih =>
+        rw [Function.iterate_succ_apply']
+        simp only [CurveMap.ds]
+        rw [iteratedArcDeriv, Function.iterate_succ_apply']
+        congr 2
+        funext y
+        exact ih F y
+  have hDs_iter (m : ℕ) (V : c.Field (I := I)) (x t : ℝ) :
+      c.iteratedDs g m V x t =
+        iteratedCovDerivAlong (g t) (fun y => c.lift y t)
+          (fun y => c.speed g y t) m (fun y => V y t) x := by
+    induction m generalizing V x with
+    | zero => rfl
+    | succ m ih =>
+        rw [CurveMap.iteratedDs, Function.iterate_succ_apply']
+        simp only [CurveMap.Ds, CurveMap.Dx]
+        rw [iteratedCovDerivAlong, Function.iterate_succ_apply']
+        congr 2
+        funext y
+        simpa only [CurveMap.iteratedDs, iteratedCovDerivAlong] using ih V y
+  have h := iterated_covDerivAlong_inner (g := g t) (c := fun y => c.lift y t)
+    (V := fun y => V y t) (W := fun y => W y t) (σ := fun y => c.speed g y t)
+    hV hW (c.speed_contDiff g J hc hi t ht)
+    (fun y => (c.speed_pos g hi y t ht).ne') m x
+  rw [hds_iter]
+  simpa only [hDs_iter] using h
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [I.Boundaryless] [T2Space M] in
 theorem iterated_ds_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -133,57 +125,37 @@ theorem iteratedDs_smul
     c.iteratedDs g m (fun y τ => a y τ • V y τ) x t =
       ∑ i ∈ Finset.range (m + 1), ((m.choose i : ℝ) * (c.ds g)^[i] a x t) •
         c.iteratedDs g (m - i) V x t := by
-  let aj := fun i => (c.ds g)^[i] a
-  let Vj := fun i => c.iteratedDs g i V
-  have has (i : ℕ) : ContDiff ℝ ∞ (fun y => aj i y t) :=
-    c.iterated_ds_contDiff g hc hi a t ht ha i
-  have hVs (i : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun y => (⟨c.lift y t, Vj i y t⟩ : TangentBundle I M)) :=
-    c.iteratedDs_contMDiff g hc hi V t ht hV i
-  change c.iteratedDs g m (fun y τ => a y τ • V y τ) x t =
-    ∑ i ∈ Finset.range (m + 1), ((m.choose i : ℝ) * aj i x t) • Vj (m - i) x t
-  induction m generalizing x with
-  | zero => simp [aj, Vj, iteratedDs]
-  | succ m ih =>
-    have hcoeff (i : ℕ) : DifferentiableAt ℝ (fun y => (m.choose i : ℝ) * aj i y t) x :=
-      ((has i).differentiable (by simp) x).const_mul _
-    have hrep (i : ℕ) : DifferentiableAt ℝ
-        (chartRepAt (I := I) (fun y => c.lift y t) (fun y => Vj (m - i) y t) x) x :=
-      chartRep_diff (I := I) _ _ (hVs (m - i)) x
-    have hprod (i : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-        (fun y => (⟨c.lift y t, ((m.choose i : ℝ) * aj i y t) • Vj (m - i) y t⟩ : TangentBundle I M)) :=
-      ((contDiff_const.mul (has i)).contMDiff).smul_bundle (hVs (m - i))
-    have hsum := covDerivAlong_sum (g t) (fun y => c.lift y t) (Finset.range (m + 1))
-      (fun i y => ((m.choose i : ℝ) * aj i y t) • Vj (m - i) y t) x
-      (fun i _ => chartRep_diff (I := I) _ _ (hprod i) x)
-    rw [show c.iteratedDs g (m + 1) (fun y τ => a y τ • V y τ) =
-      c.Ds g (c.iteratedDs g m (fun y τ => a y τ • V y τ)) by
-        simp only [iteratedDs, Function.iterate_succ_apply']]
-    change (c.speed g x t)⁻¹ • covDerivAlong (g t) (fun y => c.lift y t)
-      (fun y => c.iteratedDs g m (fun z τ => a z τ • V z τ) y t) x = _
-    rw [funext ih, hsum, Finset.smul_sum]
-    calc
-      _ = ∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) •
-          (aj (i + 1) x t • Vj (m - i) x t + aj i x t • Vj (m - i + 1) x t) := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [covDerivAlong_smulFun (g t) (fun y => c.lift y t)
-          (fun y => (m.choose i : ℝ) * aj i y t) (fun y => Vj (m - i) y t) x (hcoeff i) (hrep i),
-          deriv_const_mul_field]
-        have hasucc : aj (i + 1) = c.ds g (aj i) := Function.iterate_succ_apply' _ _ _
-        have hVsucc : Vj (m - i + 1) = c.Ds g (Vj (m - i)) := Function.iterate_succ_apply' _ _ _
-        rw [hasucc, hVsucc]
-        dsimp only [ds, Ds, Dx]
-        module
-      _ = _ := by
-        have hrec := Finset.sum_choose_succ_nsmul (fun i j => aj i x t • Vj j x t) m
-        simp only [← Nat.cast_smul_eq_nsmul ℝ, smul_smul] at hrec
-        rw [hrec, ← Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl
-        intro i hi
-        have hle : i ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-        rw [show m + 1 - i = m - i + 1 by omega]
-        module
+  have hds_iter (m : ℕ) (F : ℝ → ℝ → ℝ) (x t : ℝ) :
+      (c.ds g)^[m] F x t =
+        iteratedArcDeriv (fun y => c.speed g y t) m (fun y => F y t) x := by
+    induction m generalizing F x with
+    | zero => rfl
+    | succ m ih =>
+        rw [Function.iterate_succ_apply']
+        simp only [CurveMap.ds]
+        rw [iteratedArcDeriv, Function.iterate_succ_apply']
+        congr 2
+        funext y
+        exact ih F y
+  have hDs_iter (m : ℕ) (V : c.Field (I := I)) (x t : ℝ) :
+      c.iteratedDs g m V x t =
+        iteratedCovDerivAlong (g t) (fun y => c.lift y t)
+          (fun y => c.speed g y t) m (fun y => V y t) x := by
+    induction m generalizing V x with
+    | zero => rfl
+    | succ m ih =>
+        rw [CurveMap.iteratedDs, Function.iterate_succ_apply']
+        simp only [CurveMap.Ds, CurveMap.Dx]
+        rw [iteratedCovDerivAlong, Function.iterate_succ_apply']
+        congr 2
+        funext y
+        simpa only [CurveMap.iteratedDs, iteratedCovDerivAlong] using ih V y
+  have h := iterated_covDerivAlong_smul (g := g t) (c := fun y => c.lift y t)
+    (a := fun y => a y t) (V := fun y => V y t) (σ := fun y => c.speed g y t)
+    ha hV (c.speed_contDiff g J hc hi t ht)
+    (fun y => (c.speed_pos g hi y t ht).ne') m x
+  rw [hDs_iter]
+  simpa only [hds_iter, hDs_iter] using h
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [I.Boundaryless] [T2Space M] in
 theorem iteratedDs_unitTangent_succ (c : CurveMap M)

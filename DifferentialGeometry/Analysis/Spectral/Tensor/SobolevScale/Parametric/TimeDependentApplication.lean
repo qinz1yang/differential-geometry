@@ -606,189 +606,6 @@ private theorem coeffRem0_move
         field_simp
   simpa only [heq, Real.dist_eq, sub_zero, abs_norm] using happ
 
-theorem exists_appHsDeriv
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ∃ dΦ : ℝ → SmoothCcTensor g b c,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-          (E := fun x : M => TensorRSSpace b c I x) p.1
-          ((dΦ p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
-      ∀ n : ℕ, ∀ t ∈ S,
-        ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
-        HasDerivAt
-          (fun τ => appHs g b c n (Φ τ) U)
-          (appHs g b c n (dΦ t) U) t := by
-  classical
-  obtain ⟨dΦ, hdjoint, hderiv⟩ :=
-    exists_timeDerivCc (I := I) (M := M) g b c Φ hS hjoint
-  refine ⟨dΦ, hdjoint, ?_⟩
-  intro n t ht U
-  rw [hasDerivAt_iff_tendsto_slope_zero]
-  have hrem := coeffRem0_apply (I := I) (M := M)
-    g b c n dΦ hS hdjoint ht U
-  have hrem' : Tendsto
-      (fun h => appHs g b c n
-        (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
-      (𝓝[≠] (0 : ℝ))
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
-    hrem.mono_left inf_le_left
-  have htarget : Tendsto
-      (fun h => appHs g b c n (dΦ t) U +
-        appHs g b c n
-          (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
-      (𝓝[≠] (0 : ℝ))
-      (𝓝 (appHs g b c n (dΦ t) U)) := by
-    simpa only [add_zero] using tendsto_const_nhds.add hrem'
-  have hseg : ∀ᶠ h in 𝓝[≠] (0 : ℝ), Set.uIcc t (t + h) ⊆ S :=
-    (segment_eventually (hS.mem_nhds ht)).filter_mono inf_le_left
-  have hslope : ∀ᶠ h in 𝓝[≠] (0 : ℝ),
-      h⁻¹ • (appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U) =
-        appHs g b c n (dΦ t) U +
-          appHs g b c n
-            (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U := by
-    filter_upwards [hseg, self_mem_nhdsWithin] with h hseg hh
-    have hh0 : h ≠ 0 := by
-      simpa only [Set.mem_compl_iff, Set.mem_singleton_iff] using hh
-    have hrem_eq :
-        coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h =
-          coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint t h hseg := by
-      simp only [coeffRem0, dite_eq_left hseg]
-    have hsec := coeff_secant (I := I) (M := M)
-      g b c Φ dΦ hS hdjoint hderiv t h hseg
-    have hact := congrArg
-      (fun Q : SmoothCcTensor g b c => appHs g b c n Q U) hsec
-    simp only [appHs_sub, appHs_smul] at hact
-    rw [← hrem_eq] at hact
-    have hdiff :
-        appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U =
-          h • (appHs g b c n (dΦ t) U +
-            appHs g b c n
-              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U) := by
-      calc
-        appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U =
-            h • appHs g b c n
-                (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U +
-              h • appHs g b c n (dΦ t) U :=
-          (sub_eq_iff_eq_add.mp hact)
-        _ = h • (appHs g b c n (dΦ t) U +
-            appHs g b c n
-              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U) := by
-          module
-    calc
-      h⁻¹ • (appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U) =
-          h⁻¹ • (h • (appHs g b c n (dΦ t) U +
-            appHs g b c n
-              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)) := by
-        rw [hdiff]
-      _ = appHs g b c n (dΦ t) U +
-          appHs g b c n
-            (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U :=
-        inv_smul_smul₀ hh0 _
-  exact htarget.congr' (hslope.mono fun _ hh => hh.symm)
-
-theorem exists_timeDerivative_appHs
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ∃ dΦ : ℝ → SmoothCcTensor g b c,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-          (E := fun x : M => TensorRSSpace b c I x) p.1
-          ((dΦ p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
-      (∀ t ∈ S, ∀ x : M, ∀ A : Tensor0SSpace b I x,
-        ∀ slots : Fin c → E,
-          HasDerivAt
-            (fun τ => Tensor0SSpace.toModel (((Φ τ).toSection x) A) slots)
-            (Tensor0SSpace.toModel (((dΦ t).toSection x) A) slots) t) ∧
-      ∀ n : ℕ, ∀ t ∈ S,
-        ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
-        HasDerivAt
-          (fun τ => appHs g b c n (Φ τ) U)
-          (appHs g b c n (dΦ t) U) t := by
-  classical
-  obtain ⟨dΦ, hdjoint, hderiv⟩ :=
-    exists_timeDerivCc (I := I) (M := M) g b c Φ hS hjoint
-  refine ⟨dΦ, hdjoint, hderiv, ?_⟩
-  intro n t ht U
-  rw [hasDerivAt_iff_tendsto_slope_zero]
-  have hrem := coeffRem0_apply (I := I) (M := M)
-    g b c n dΦ hS hdjoint ht U
-  have hrem' : Tendsto
-      (fun h => appHs g b c n
-        (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
-      (𝓝[≠] (0 : ℝ))
-      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
-    hrem.mono_left inf_le_left
-  have htarget : Tendsto
-      (fun h => appHs g b c n (dΦ t) U +
-        appHs g b c n
-          (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
-      (𝓝[≠] (0 : ℝ))
-      (𝓝 (appHs g b c n (dΦ t) U)) := by
-    simpa only [add_zero] using tendsto_const_nhds.add hrem'
-  have hseg : ∀ᶠ h in 𝓝[≠] (0 : ℝ), Set.uIcc t (t + h) ⊆ S :=
-    (segment_eventually (hS.mem_nhds ht)).filter_mono inf_le_left
-  have hslope : ∀ᶠ h in 𝓝[≠] (0 : ℝ),
-      h⁻¹ • (appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U) =
-        appHs g b c n (dΦ t) U +
-          appHs g b c n
-            (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U := by
-    filter_upwards [hseg, self_mem_nhdsWithin] with h hseg hh
-    have hh0 : h ≠ 0 := by
-      simpa only [Set.mem_compl_iff, Set.mem_singleton_iff] using hh
-    have hrem_eq :
-        coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h =
-          coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint t h hseg := by
-      simp only [coeffRem0, dite_eq_left hseg]
-    have hsec := coeff_secant (I := I) (M := M)
-      g b c Φ dΦ hS hdjoint hderiv t h hseg
-    have hact := congrArg
-      (fun Q : SmoothCcTensor g b c => appHs g b c n Q U) hsec
-    simp only [appHs_sub, appHs_smul] at hact
-    rw [← hrem_eq] at hact
-    have hdiff :
-        appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U =
-          h • (appHs g b c n (dΦ t) U +
-            appHs g b c n
-              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U) := by
-      calc
-        appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U =
-            h • appHs g b c n
-                (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U +
-              h • appHs g b c n (dΦ t) U :=
-          sub_eq_iff_eq_add.mp hact
-        _ = h • (appHs g b c n (dΦ t) U +
-            appHs g b c n
-              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U) := by
-          module
-    calc
-      h⁻¹ • (appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U) =
-          h⁻¹ • (h • (appHs g b c n (dΦ t) U +
-            appHs g b c n
-              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)) := by
-        rw [hdiff]
-      _ = appHs g b c n (dΦ t) U +
-          appHs g b c n
-            (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U :=
-        inv_smul_smul₀ hh0 _
-  exact htarget.congr' (hslope.mono fun _ hh => hh.symm)
-
 theorem exists_appHsDyn
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
@@ -942,6 +759,129 @@ theorem exists_appHsDyn
             (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h)
             (U (t + h)) := by
         module
+  exact htarget.congr' (hslope.mono fun _ hh => hh.symm)
+
+theorem exists_appHsDeriv
+    (g : SmoothRiemannianMetric I M) (b c : ℕ)
+    (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
+    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
+      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
+        (E := fun x : M => TensorRSSpace b c I x) p.1
+        ((Φ p.2).toSection p.1))
+      ((Set.univ : Set M) ×ˢ S)) :
+    ∃ dΦ : ℝ → SmoothCcTensor g b c,
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
+        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
+        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
+          (E := fun x : M => TensorRSSpace b c I x) p.1
+          ((dΦ p.2).toSection p.1))
+        ((Set.univ : Set M) ×ˢ S) ∧
+      ∀ n : ℕ, ∀ t ∈ S,
+        ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
+        HasDerivAt
+          (fun τ => appHs g b c n (Φ τ) U)
+          (appHs g b c n (dΦ t) U) t := by
+  obtain ⟨dΦ, hdjoint, hdyn⟩ :=
+    exists_appHsDyn (I := I) (M := M) g b c Φ hS hjoint
+  refine ⟨dΦ, hdjoint, ?_⟩
+  intro n t ht U
+  have h := hdyn n t ht (fun _ => U) 0
+    (hasDerivAt_const (x := t) (c := U))
+  simpa only [map_zero, add_zero] using h
+
+theorem exists_timeDerivative_appHs
+    (g : SmoothRiemannianMetric I M) (b c : ℕ)
+    (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
+    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
+      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
+        (E := fun x : M => TensorRSSpace b c I x) p.1
+        ((Φ p.2).toSection p.1))
+      ((Set.univ : Set M) ×ˢ S)) :
+    ∃ dΦ : ℝ → SmoothCcTensor g b c,
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
+        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
+        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
+          (E := fun x : M => TensorRSSpace b c I x) p.1
+          ((dΦ p.2).toSection p.1))
+        ((Set.univ : Set M) ×ˢ S) ∧
+      (∀ t ∈ S, ∀ x : M, ∀ A : Tensor0SSpace b I x,
+        ∀ slots : Fin c → E,
+          HasDerivAt
+            (fun τ => Tensor0SSpace.toModel (((Φ τ).toSection x) A) slots)
+            (Tensor0SSpace.toModel (((dΦ t).toSection x) A) slots) t) ∧
+      ∀ n : ℕ, ∀ t ∈ S,
+        ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
+        HasDerivAt
+          (fun τ => appHs g b c n (Φ τ) U)
+          (appHs g b c n (dΦ t) U) t := by
+  classical
+  obtain ⟨dΦ, hdjoint, hderiv⟩ :=
+    exists_timeDerivCc (I := I) (M := M) g b c Φ hS hjoint
+  refine ⟨dΦ, hdjoint, hderiv, ?_⟩
+  intro n t ht U
+  rw [hasDerivAt_iff_tendsto_slope_zero]
+  have hrem := coeffRem0_apply (I := I) (M := M)
+    g b c n dΦ hS hdjoint ht U
+  have hrem' : Tendsto
+      (fun h => appHs g b c n
+        (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
+      (𝓝[≠] (0 : ℝ))
+      (𝓝 (0 : TensorHs (I := I) (M := M) g 0 c (n : ℝ))) :=
+    hrem.mono_left inf_le_left
+  have htarget : Tendsto
+      (fun h => appHs g b c n (dΦ t) U +
+        appHs g b c n
+          (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)
+      (𝓝[≠] (0 : ℝ))
+      (𝓝 (appHs g b c n (dΦ t) U)) := by
+    simpa only [add_zero] using tendsto_const_nhds.add hrem'
+  have hseg : ∀ᶠ h in 𝓝[≠] (0 : ℝ), Set.uIcc t (t + h) ⊆ S :=
+    (segment_eventually (hS.mem_nhds ht)).filter_mono inf_le_left
+  have hslope : ∀ᶠ h in 𝓝[≠] (0 : ℝ),
+      h⁻¹ • (appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U) =
+        appHs g b c n (dΦ t) U +
+          appHs g b c n
+            (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U := by
+    filter_upwards [hseg, self_mem_nhdsWithin] with h hseg hh
+    have hh0 : h ≠ 0 := by
+      simpa only [Set.mem_compl_iff, Set.mem_singleton_iff] using hh
+    have hrem_eq :
+        coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h =
+          coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint t h hseg := by
+      simp only [coeffRem0, dite_eq_left hseg]
+    have hsec := coeff_secant (I := I) (M := M)
+      g b c Φ dΦ hS hdjoint hderiv t h hseg
+    have hact := congrArg
+      (fun Q : SmoothCcTensor g b c => appHs g b c n Q U) hsec
+    simp only [appHs_sub, appHs_smul] at hact
+    rw [← hrem_eq] at hact
+    have hdiff :
+        appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U =
+          h • (appHs g b c n (dΦ t) U +
+            appHs g b c n
+              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U) := by
+      calc
+        appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U =
+            h • appHs g b c n
+                (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U +
+              h • appHs g b c n (dΦ t) U :=
+          sub_eq_iff_eq_add.mp hact
+        _ = h • (appHs g b c n (dΦ t) U +
+            appHs g b c n
+              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U) := by
+          module
+    calc
+      h⁻¹ • (appHs g b c n (Φ (t + h)) U - appHs g b c n (Φ t) U) =
+          h⁻¹ • (h • (appHs g b c n (dΦ t) U +
+            appHs g b c n
+              (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U)) := by
+        rw [hdiff]
+      _ = appHs g b c n (dΦ t) U +
+          appHs g b c n
+            (coeffRem0 (I := I) (M := M) g b c dΦ S hS hdjoint t h) U :=
+        inv_smul_smul₀ hh0 _
   exact htarget.congr' (hslope.mono fun _ hh => hh.symm)
 
 theorem appHs_dyn_cont
@@ -1189,39 +1129,8 @@ theorem appHs_path_cd
       ((Set.univ : Set M) ×ˢ S))
     (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     ContDiffOn ℝ ∞ (fun t => appHs g b c n (Φ t) U) S := by
-  rw [contDiffOn_infty]
-  intro k
-  revert Φ
-  induction k with
-  | zero =>
-      intro Φ hjoint
-      obtain ⟨_, _, hderiv⟩ :=
-        exists_appHsDeriv (I := I) (M := M) g b c Φ hS hjoint
-      have hcont : ContinuousOn (fun t => appHs g b c n (Φ t) U) S := by
-        intro t ht
-        exact (hderiv n t ht U).continuousAt.continuousWithinAt
-      have hzero : ContDiffOn ℝ (0 : WithTop ℕ∞)
-          (fun t => appHs g b c n (Φ t) U) S :=
-        contDiffOn_zero.mpr hcont
-      exact hzero.of_le (by norm_num)
-  | succ k ih =>
-      intro Φ hjoint
-      obtain ⟨dΦ, hdjoint, hderiv⟩ :=
-        exists_appHsDeriv (I := I) (M := M) g b c Φ hS hjoint
-      have hdiff : DifferentiableOn ℝ
-          (fun t => appHs g b c n (Φ t) U) S := by
-        intro t ht
-        exact (hderiv n t ht U).differentiableAt.differentiableWithinAt
-      have hderiv_cd : ContDiffOn ℝ k
-          (deriv (fun t => appHs g b c n (Φ t) U)) S := by
-        refine (ih dΦ hdjoint).congr ?_
-        intro t ht
-        exact (hderiv n t ht U).deriv
-      simp only [Nat.cast_add, Nat.cast_one]
-      rw [contDiffOn_succ_iff_deriv_of_isOpen hS]
-      refine ⟨hdiff, ?_, hderiv_cd⟩
-      intro hk
-      norm_num at hk
+  exact appHs_dyn_cd (I := I) (M := M) g b c n Φ hS hjoint
+    (fun _ => U) contDiffOn_const
 
 end Spectral
 end Analysis

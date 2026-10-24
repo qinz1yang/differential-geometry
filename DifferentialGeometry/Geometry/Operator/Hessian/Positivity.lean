@@ -42,36 +42,57 @@ private theorem abstractHessian_contMDiff_section
   filter_upwards with y
   rfl
 
-theorem isOpen_hessFun_gt_mul_inner
-    (g : SmoothRiemannianMetric I M) {ρ : M → ℝ}
-    (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (c : ℝ) :
+omit [I.Boundaryless] in
+theorem isOpen_forall_pos_of_smooth_bilinear
+    (g : SmoothRiemannianMetric I M)
+    {B : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
+    (hB : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
+        (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
+        x (B x)))
+    (hsymm : ∀ (x : M) (v w : TangentSpace I x), B x v w = B x w v)
+    (c : ℝ) :
     IsOpen {x : M | ∀ v : TangentSpace I x, v ≠ 0 →
-      c * g.inner x v v < hessFun g ρ x v v} := by
+      c * g.inner x v v < B x v v} := by
   let b : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-    fun x => abstractHessian g ρ x - c • g.inner x
+    fun x => B x - c • g.inner x
   have hb : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
         x (b x)) :=
-    (abstractHessian_contMDiff_section g hρ).sub_section
-      (g.contMDiff.const_smul_section (a := c))
+    hB.sub_section (g.contMDiff.const_smul_section (a := c))
   have hval (x : M) (v w : TangentSpace I x) :
-      b x v w = hessFun g ρ x v w - c * g.inner x v w := by
-    change abstractHessian g ρ x v w - c * g.inner x v w = _
-    rw [hessFun_eq_abstract g hρ x v w]
-  have hsymm (x : M) (v w : TangentSpace I x) : b x v w = b x w v := by
-    rw [hval, hval, hessFun_symm_of_boundaryless g hρ x v w, g.symm x v w]
+      b x v w = B x v w - c * g.inner x v w := rfl
+  have hsymm' (x : M) (v w : TangentSpace I x) : b x v w = b x w v := by
+    rw [hval, hval, hsymm x v w, g.symm x v w]
   refine isOpen_iff_mem_nhds.mpr fun x hx => ?_
   have hpos (v : TangentSpace I x) (hv : v ≠ 0) : 0 < b x v v := by
     rw [hval]
     exact sub_pos.mpr (hx v hv)
   obtain ⟨V, hxV, gV, hV⟩ :=
-    Metric.exists_local_metric_of_bilinear_section b hb hsymm x hpos
+    Metric.exists_local_metric_of_bilinear_section b hb hsymm' x hpos
   apply Filter.mem_of_superset (V.isOpen.mem_nhds hxV)
   intro y hy v hv
   have hp : 0 < b y v v :=
     lt_of_lt_of_eq (gV.pos ⟨y, hy⟩ v hv) (hV ⟨y, hy⟩ v v)
   rw [hval] at hp
   exact sub_pos.mp hp
+
+theorem isOpen_hessFun_gt_mul_inner
+    (g : SmoothRiemannianMetric I M) {ρ : M → ℝ}
+    (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (c : ℝ) :
+    IsOpen {x : M | ∀ v : TangentSpace I x, v ≠ 0 →
+      c * g.inner x v v < hessFun g ρ x v v} := by
+  let B : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
+    fun x => abstractHessian g ρ x
+  have hB : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
+        (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
+        x (B x)) :=
+    abstractHessian_contMDiff_section g hρ
+  have hsymm : ∀ (x : M) (v w : TangentSpace I x), B x v w = B x w v :=
+    fun x v w => abstractHessian_symm g (hρ.contMDiffAt.of_le (by simp)) v w
+  have h := isOpen_forall_pos_of_smooth_bilinear g (B := B) hB hsymm c
+  simpa only [B, hessFun_eq_abstract g hρ] using h
 
 end DifferentialGeometry.Geometry.Operator

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
 import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
 
 set_option autoImplicit false
 
@@ -92,23 +93,49 @@ theorem whole_count_of_buffer
     rw [edist_dist, hmetric]
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
+  let ρ' : X → ℝ := fun x => Δc * ρ x
+  have hρ'pos : ∀ x, 0 < ρ' x := fun x => mul_pos hΔc (hρ x)
+  have hscale : LipschitzWith (Real.toNNReal Δc) (fun t : ℝ => Δc * t) := by
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    rw [Real.dist_eq, Real.dist_eq, ← mul_sub, abs_mul, abs_of_pos hΔc,
+      Real.coe_toNNReal Δc hΔc.le]
+  have hρ' : LipschitzWith (Real.toNNReal Δc * Real.toNNReal Λ) ρ' :=
+    hscale.comp L.lipschitz_scale
+  have hcoef : ((Real.toNNReal Δc * Real.toNNReal Λ : NNReal) : ℝ) = Λ * Δc := by
+    rw [NNReal.coe_mul, Real.coe_toNNReal Δc hΔc.le, Real.coe_toNNReal Λ hΛ]
+    ring
+  have hbudget' : ((Real.toNNReal Δc * Real.toNNReal Λ : NNReal) : ℝ) * max R C ≤ 1 / 4 := by
+    rw [hcoef]
+    calc
+      Λ * Δc * max R C = Λ * (max R C * Δc) := by ring
+      _ = Λ * max (R * Δc) (C * Δc) := by rw [max_mul_of_nonneg R C hΔc.le]
+      _ ≤ 1 / 4 := hbudget
   set Q : ℝ := 4 * (R + 2 * C + 1 / 3) * Δc with hQdef
   have hQΔ : Δc ≤ Q := by rw [hQdef]; nlinarith
   have hQpos : 0 < Q := hΔc.trans_le hQΔ
-  have hcore : ∀ x : X, 1 / 3 * Δc * ρ x = Δc * ρ x / 3 := fun x => by ring
-  have h := VolumeComparison.ncard_supports_meeting_ball_le_of_complete_scaled_ricci_bound g hEnorm
-    hJ.toFinset id S L.lipschitz_scale hρ (R := R) (C := C) (a := 1 / 3) (q := 1) hΔc hR hC
-    (by norm_num) zero_le_one (by rw [Real.coe_toNNReal _ hΛ]; exact hbudget)
-    (fun j hj => hS j (hJ.mem_toFinset.mp hj))
+  have hrow := ncard_supports_meeting_ball_le_and_scale_ratio (g := g) hEnorm hJ.toFinset id S hρ' hρ'pos
+    (R := R) (C := C) (a := 1 / 3) (κ := 1) hR hC (by norm_num) (by norm_num)
+    hbudget'
+    (by
+      intro j hj
+      simpa only [id, ρ', mul_assoc] using hS j (hJ.mem_toFinset.mp hj))
     (by
       intro i hi j hj hij
       have h := hdisj (hJ.mem_toFinset.mp hi) (hJ.mem_toFinset.mp hj) hij
-      simpa only [id, hcore] using h) p
+      have harg : ∀ x, (1 / 3 : ℝ) * ρ' x = Δc * ρ x / 3 := fun x => by
+        dsimp only [ρ']
+        ring
+      simpa only [id, harg] using h) p
     (by
       intro j hj _ x hx v
       have hrj := hρ j
-      have hsub : ball j (4 * (R + 2 * C + 1 / 3) * Δc * ρ j) ⊆ ball j (Q * ρ j) := by
-        rw [hQdef]
+      have hsub : ball j (4 * (R + 2 * C + 1 / 3) * ρ' j) ⊆ ball j (Q * ρ j) := by
+        have hEq : 4 * (R + 2 * C + 1 / 3) * ρ' j = Q * ρ j := by
+          rw [hQdef]
+          dsimp only [ρ']
+          ring
+        rw [hEq]
       have hsec := L.sectional_buffer Q hQpos hL j (hJU (hJ.mem_toFinset.mp hj)) x (hsub hx)
       have hlow := ricci_lower_of_sectionalBoundedBelowAt g x hsec v
       have hgv : 0 ≤ (g.inner x v v : ℝ) := by
@@ -116,18 +143,22 @@ theorem whole_count_of_buffer
         · subst hv
           simp
         · exact (g.pos x v hv).le
-      have hcmp : -(1 / (Δc * ρ j)) ^ 2 ≤ -((Q * ρ j) ^ 2)⁻¹ := by
+      have hcmp : -(1 / ρ' j) ^ 2 ≤ -((Q * ρ j) ^ 2)⁻¹ := by
         rw [one_div, neg_le_neg_iff, ← inv_pow]
-        have hpos : 0 < Δc * ρ j := mul_pos hΔc hrj
-        have hle : Δc * ρ j ≤ Q * ρ j := mul_le_mul_of_nonneg_right hQΔ hrj.le
+        have hpos : 0 < ρ' j := hρ'pos j
+        have hle : ρ' j ≤ Q * ρ j := by
+          dsimp only [ρ']
+          exact mul_le_mul_of_nonneg_right hQΔ hrj.le
         exact pow_le_pow_left₀ (inv_nonneg.mpr (mul_pos hQpos hrj).le) (inv_anti₀ hpos hle) 2
       have hn : (0 : ℝ) ≤ ((Module.finrank ℝ E3 - 1 : ℕ) : ℝ) := Nat.cast_nonneg _
-      calc ((Module.finrank ℝ E3 - 1 : ℕ) : ℝ) * -((1 / (Δc * ρ (id j))) ^ 2) * (g.inner x v v : ℝ)
+      calc ((Module.finrank ℝ E3 - 1 : ℕ) : ℝ) * -((1 / ρ' (id j)) ^ 2) * (g.inner x v v : ℝ)
           ≤ ((Module.finrank ℝ E3 - 1 : ℕ) : ℝ) * -((Q * ρ j) ^ 2)⁻¹ * (g.inner x v v : ℝ) := by
             apply mul_le_mul_of_nonneg_right _ hgv
             exact mul_le_mul_of_nonneg_left hcmp hn
         _ ≤ _ := hlow)
+  have h := hrow.1
   rw [hdim] at h
+  rw [show R * ρ' p = R * Δc * ρ p by dsimp only [ρ']; ring] at h
   have hset : {j | j ∈ J ∧ (S j ∩ ball p (R * Δc * ρ p)).Nonempty} =
       {j | j ∈ hJ.toFinset ∧ (S j ∩ ball p (R * Δc * ρ p)).Nonempty} := by
     ext j
@@ -172,27 +203,36 @@ theorem ncard_zeroMeetingListOn_le_one
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
     (zeroMeetingListOn Z p ℓ).ncard ≤ 1 := by
-  have hshell : ∀ k (hk : k ∈ Z.centres),
-      (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-        ((Z.zero k hk).radial y)) ∩ ball p (ℓ * ρ p)).Nonempty →
-      ∀ x ∈ ball p (ℓ * ρ p), 3 / 20 * (Z.zero k hk).radius < dist k x ∧
-        dist k x < 19 / 20 * (Z.zero k hk).radius := fun k hk hmeet =>
-    zero_support_shell_of_lipschitz hρL (hρ k) hℓ hT (Z.radius_mem k hk).1 hsmall
-      (fun x hx => zero_cutoff_tsupport_subset_annulus Z he hk hx) hmeet
-  have hp : p ∈ ball p (ℓ * ρ p) := mem_ball_self (mul_pos hℓ (hρ p))
+  let ι := {k : X // k ∈ Z.centres}
+  let z : ι → X := fun k => k.1
+  let R : ι → ℝ := fun k => (Z.zero k.1 k.2).radius
+  let S : ι → Set X := fun k => tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+    ((Z.zero k.1 k.2).radial y))
+  have hgen := DifferentialGeometry.Geometry.Metric.subsingleton_annular_supports_meeting_ball
+    (p := p) (ℓ := ℓ) (T := T) hρL hρ z R S hℓ hT
+    (by
+      intro k
+      exact (Z.radius_mem k.1 k.2).1)
+    (by simpa using hsmall)
+    (by
+      intro k x hx
+      dsimp only [S] at hx
+      have h := zero_cutoff_tsupport_subset_annulus Z he (k := k.1) k.2 hx
+      dsimp only [R, z]
+      constructor <;> linarith [h.1, h.2])
+    (by
+      intro i j hij
+      have h := Z.disjoint i.1 i.2 j.1 j.2 (fun h => hij (Subtype.ext h))
+      simpa only [R, z] using h)
   have hfin : (zeroMeetingListOn Z p ℓ).Finite :=
     Z.finite_centres.subset fun k hk => hk.choose
   refine (Set.ncard_le_one hfin).mpr ?_
   rintro k₁ ⟨hk₁, h₁⟩ k₂ ⟨hk₂, h₂⟩
-  by_contra hne
-  have hdisj := Z.disjoint k₁ hk₁ k₂ hk₂ hne
-  have hp₁ : p ∈ ball k₁ (Z.zero k₁ hk₁).radius := by
-    rw [mem_ball, dist_comm]
-    linarith [(hshell k₁ hk₁ h₁ p hp).2, (Z.zero k₁ hk₁).radius_pos]
-  have hp₂ : p ∈ ball k₂ (Z.zero k₂ hk₂).radius := by
-    rw [mem_ball, dist_comm]
-    linarith [(hshell k₂ hk₂ h₂ p hp).2, (Z.zero k₂ hk₂).radius_pos]
-  exact Set.disjoint_left.mp hdisj hp₁ hp₂
+  have h₁' : (S ⟨k₁, hk₁⟩ ∩ ball p (ℓ * ρ p)).Nonempty := by
+    simpa only [S] using h₁
+  have h₂' : (S ⟨k₂, hk₂⟩ ∩ ball p (ℓ * ρ p)).Nonempty := by
+    simpa only [S] using h₂
+  exact congrArg Subtype.val (hgen.1 h₁' h₂')
 
 end ZeroOn
 

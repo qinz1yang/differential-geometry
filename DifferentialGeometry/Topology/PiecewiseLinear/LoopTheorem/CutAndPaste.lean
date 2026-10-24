@@ -7,6 +7,7 @@ import Mathlib.Tactic.Group
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
 import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 
 open Set Topology
 
@@ -20,17 +21,8 @@ private theorem connected_subset_left_or_right_of_closed_union
     {X : Type*} [TopologicalSpace X] {S U V I : Set X}
     (hS : IsConnected S) (hU : IsClosed U) (hV : IsClosed V)
     (hcover : S ⊆ U ∪ V) (hinter : U ∩ V = I) (hdisjoint : Disjoint S I) :
-    S ⊆ U ∨ S ⊆ V := by
-  by_contra hside
-  rw [not_or] at hside
-  obtain ⟨x, hxS, hxU⟩ := Set.not_subset.mp hside.1
-  obtain ⟨y, hyS, hyV⟩ := Set.not_subset.mp hside.2
-  have hxV : x ∈ V := (hcover hxS).resolve_left hxU
-  have hyU : y ∈ U := (hcover hyS).resolve_right hyV
-  have hmeet := (isPreconnected_closed_iff.mp hS.isPreconnected)
-    U V hU hV hcover ⟨y, hyS, hyU⟩ ⟨x, hxS, hxV⟩
-  obtain ⟨z, hzS, hzU, hzV⟩ := hmeet
-  exact Set.disjoint_left.mp hdisjoint hzS (hinter ▸ ⟨hzU, hzV⟩)
+    S ⊆ U ∨ S ⊆ V :=
+  IsConnected.subset_or_subset_of_isClosed_of_disjoint_inter hS hU hV hcover hinter hdisjoint
 
 private theorem isCutPair_frontier_side_of_isCrosscut
     {M : Type u} [TopologicalSpace M]

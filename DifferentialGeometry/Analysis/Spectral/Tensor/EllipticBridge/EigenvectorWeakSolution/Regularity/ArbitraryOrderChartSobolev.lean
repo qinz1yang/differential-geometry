@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.CarrierExistence
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.SecondOrderRegularity
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.FirstOrderChartSobolev
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -154,9 +155,10 @@ private lemma eigenvector_chartComponent_memWkp_global
           (chartTargetEuclid (I := I) (M := M) α \ K)] 0 :=
     eigenvectorChartComponentFun_ae_zero_off_chartPouKernel
       (I := I) (M := M) g r s i α P₀
-  exact MemWkp_of_memWkp_precompact_of_ae_zero_off_compact
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.extend_of_ae_zero_off_compact
     (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    h_chart_open hΩ''_open hK_compact hK_in_Ω'' h_closureΩ''_in_chart
+    h_chart_open hΩ''_open hK_compact hK_in_Ω''
+    (subset_closure.trans h_closureΩ''_in_chart)
     h_ae_zero h_interior
 
 omit [CompleteSpace E] in

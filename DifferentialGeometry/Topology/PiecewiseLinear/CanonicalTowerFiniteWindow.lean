@@ -13,6 +13,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
 open Set Topology
 
@@ -168,19 +169,11 @@ theorem IsCanonicalTower.exists_finite_carrier_neighborhood
     ∃ (U : Set E3) (window : Finset ℤ), IsOpen U ∧ C ⊆ U ∧
       ∀ i : ℤ, (φ '' S i ∩ U).Nonempty → i ∈ window := by
   classical
-  have hlocal : ∀ x : C, ∃ U ∈ 𝓝 (x : E3), {i | (φ '' S i ∩ U).Nonempty}.Finite := by
-    intro x
-    exact htw.locallyFinite x (hCI x.property).1 (hCI x.property).2
-  choose U hU hfin using hlocal
-  obtain ⟨t, ht⟩ := hC.elim_finite_subcover (fun x : C => interior (U x))
-    (fun _ => isOpen_interior) (fun x hx =>
-      mem_iUnion.mpr ⟨⟨x, hx⟩, mem_interior_iff_mem_nhds.mpr (hU ⟨x, hx⟩)⟩)
-  let F : Set ℤ := ⋃ x ∈ t, {i | (φ '' S i ∩ U x).Nonempty}
-  have hF : F.Finite := t.finite_toSet.biUnion fun x _ => hfin x
-  refine ⟨⋃ x ∈ t, interior (U x), hF.toFinset,
-    isOpen_biUnion fun _ _ => isOpen_interior, ht, ?_⟩
-  rintro i ⟨y, hyS, hyU⟩
-  obtain ⟨x, hxt, hyx⟩ := mem_iUnion₂.mp hyU
-  exact hF.mem_toFinset.mpr (mem_biUnion hxt ⟨y, hyS, interior_subset hyx⟩)
+  have hlocal : ∀ x ∈ C, ∃ U ∈ 𝓝 x, {i | (φ '' S i ∩ U).Nonempty}.Finite := by
+    intro x hx
+    exact htw.locallyFinite x (hCI hx).1 (hCI hx).2
+  obtain ⟨U, hU, hCU, hfin⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_superset_finite_inter_of_isCompact hlocal hC
+  exact ⟨U, hfin.toFinset, hU, hCU, fun i hi => hfin.mem_toFinset.mpr hi⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

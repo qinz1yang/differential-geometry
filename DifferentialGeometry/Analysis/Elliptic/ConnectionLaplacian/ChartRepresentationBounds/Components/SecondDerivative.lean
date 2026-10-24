@@ -49,58 +49,9 @@ lemma tensorRepr_chart_pulled_component_contDiffAt
     {b : M} (hb_chart : b ∈ (chartAt H α).source) :
     ContDiffAt ℝ 2
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-        (extChartAt I α).symm) (extChartAt I α b) := by
-  classical
-  have hsmooth_on := tensorChartComponentRaw_contMDiffOn_chart_source
-    (I := I) (M := M) g r s T α Idx Jdx
-  have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
-      (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
-  have hmaps : Set.MapsTo (extChartAt I α).symm (extChartAt I α).target
-      (chartAt H α).source := by
-    intro y hy
-    have hsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-      (extChartAt I α).map_target hy
-    rwa [extChartAt_source] at hsrc
-  have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-        (extChartAt I α).symm) (extChartAt I α).target :=
-    hsmooth_on.comp hsymm hmaps
-  have hb_source : b ∈ (extChartAt I α).source :=
-    (extChartAt_source (I := I) α).symm ▸ hb_chart
-  have hb_target : extChartAt I α b ∈ (extChartAt I α).target :=
-    (extChartAt I α).map_source hb_source
-  have h_open_target : IsOpen (extChartAt I α).target :=
-    isOpen_extChartAt_target (I := I) α
-  have hcontDiffOn : ContDiffOn ℝ ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-        (extChartAt I α).symm) (extChartAt I α).target :=
-    hcomp.contDiffOn
-  have hcd_at_inf : ContDiffAt ℝ ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
         (extChartAt I α).symm) (extChartAt I α b) :=
-    hcontDiffOn.contDiffAt (h_open_target.mem_nhds hb_target)
-  have h2_le : (2 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) :=
-    WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)
-  exact hcd_at_inf.of_le h2_le
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma iteratedFDeriv_two_smul_const_norm_le
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (f : E → ℝ) (v : F) {y : E}
-    (hf : ContDiffAt ℝ 2 f y) :
-    ‖iteratedFDeriv ℝ 2 (fun z : E => f z • v) y‖ ≤
-      ‖iteratedFDeriv ℝ 2 f y‖ * ‖v‖ := by
-  rw [iteratedFDeriv_smul_const_apply (v := v) hf]
-  calc
-    ‖((ContinuousLinearMap.id ℝ ℝ).smulRight v).compContinuousMultilinearMap
-        (iteratedFDeriv ℝ 2 f y)‖
-        ≤ ‖(ContinuousLinearMap.id ℝ ℝ).smulRight v‖ *
-            ‖iteratedFDeriv ℝ 2 f y‖ :=
-      ContinuousLinearMap.norm_compContinuousMultilinearMap_le _ _
-    _ = ‖v‖ * ‖iteratedFDeriv ℝ 2 f y‖ := by
-        rw [ContinuousLinearMap.norm_smulRight_apply,
-            ContinuousLinearMap.norm_id, one_mul]
-    _ = ‖iteratedFDeriv ℝ 2 f y‖ * ‖v‖ := by rw [mul_comm]
+  tensorChartComponentRaw_chartPulled_contDiffAt
+    (I := I) (M := M) g r s T α Idx Jdx 2 hb_chart
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma iteratedFDeriv_two_tensorRepr_opNorm_le_sum_iteratedFDeriv_components
@@ -118,70 +69,48 @@ lemma iteratedFDeriv_two_tensorRepr_opNorm_le_sum_iteratedFDeriv_components
                 Idx Jdx ∘ (extChartAt I α).symm) (extChartAt I α b)‖ *
             ‖tensorChartBasisElement (E := E) r s Idx Jdx‖ := by
   classical
-  have hψ_eq :
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) =
-        fun y : E =>
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-                  (extChartAt I α).symm) y •
-                tensorChartBasisElement (E := E) r s Idx Jdx := by
-    funext y
-    set bb := (extChartAt I α).symm y
-    set R : TensorRSModel r s ℝ E := tensorRSChartESectionRepr (I := I)
-      r s α (fun z : M => T.toSection z) bb
-    have hR_recover : R =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            tensorChartComponentProjection (E := E) r s Idx Jdx R •
-              tensorChartBasisElement (E := E) r s Idx Jdx :=
-      tensorRSModel_eq_sum_basis (E := E) r s R
-    have hcomp_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        tensorChartComponentProjection (E := E) r s Idx Jdx R =
-          tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx bb := by
-      intro Idx Jdx
-      rw [tensorChartComponentRaw_def]
-      rfl
-    change R = _
-    rw [hR_recover]
-    refine Finset.sum_congr rfl ?_
-    intro Idx _
-    refine Finset.sum_congr rfl ?_
-    intro Jdx _
-    rw [hcomp_eq Idx Jdx]
-    rfl
-  rw [hψ_eq]
-  have hcd_each := fun Idx Jdx =>
-    tensorRepr_chart_pulled_component_contDiffAt
-      (I := I) (M := M) g r s T α Idx Jdx hb_chart
-  have hcd_summand : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-      ∀ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        ContDiffAt ℝ 2
-          (fun y : E =>
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-                (extChartAt I α).symm) y •
-              tensorChartBasisElement (E := E) r s Idx Jdx)
-          (extChartAt I α b) := fun Idx Jdx =>
-    (hcd_each Idx Jdx).smul_const _
-  have hcd_inner_sum : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-      ContDiffAt ℝ 2
-        (fun y : E => ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-              (extChartAt I α).symm) y •
-            tensorChartBasisElement (E := E) r s Idx Jdx)
-        (extChartAt I α b) := fun Idx =>
-    ContDiffAt.sum (fun Jdx _ => hcd_summand Idx Jdx)
-  rw [iteratedFDeriv_fun_sum_apply (fun Idx _ => hcd_inner_sum Idx)]
-  refine le_trans (norm_sum_le _ _) ?_
-  refine Finset.sum_le_sum ?_
-  intro Idx _
-  rw [iteratedFDeriv_fun_sum_apply (fun Jdx _ => hcd_summand Idx Jdx)]
-  refine le_trans (norm_sum_le _ _) ?_
-  refine Finset.sum_le_sum ?_
-  intro Jdx _
-  exact iteratedFDeriv_two_smul_const_norm_le _ _ (hcd_each Idx Jdx)
+  let bvec : TensorCompIdx r s → TensorRSModel r s ℝ E :=
+    fun p => tensorChartBasisElement (E := E) r s p.1 p.2
+  let c : TensorCompIdx r s → E → ℝ :=
+    fun p y => tensorChartComponentRaw (I := I) (M := M) g r s T α p.1 p.2
+      ((extChartAt I α).symm y)
+  have hrep : ∀ y : E,
+      tensorRSChartESectionRepr (I := I) r s α
+          (fun z : M => T.toSection z) ((extChartAt I α).symm y) =
+        ∑ p, c p y • bvec p := by
+    intro y
+    rw [Fintype.sum_prod_type]
+    change tensorRSChartESectionRepr (I := I) r s α
+        (fun z : M => T.toSection z) ((extChartAt I α).symm y) =
+      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+          tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+              ((extChartAt I α).symm y) •
+            tensorChartBasisElement (E := E) r s Idx Jdx
+    exact tensorRSModel_eq_sum_basis (E := E) r s _
+  have hc : ∀ p, ContDiffAt ℝ 2 (c p) (extChartAt I α b) :=
+    fun p => tensorChartComponentRaw_chartPulled_contDiffAt
+      (I := I) (M := M) g r s T α p.1 p.2 2 hb_chart
+  have h := DifferentialGeometry.Analysis.Calculus.norm_iteratedFDeriv_le_sum_norm_iteratedFDeriv_of_eq_sum_smul
+    (b := bvec)
+    (f := fun y : E => tensorRSChartESectionRepr (I := I) r s α
+      (fun z : M => T.toSection z) ((extChartAt I α).symm y))
+    (c := c) (N := 2) (x := extChartAt I α b) hrep hc
+  rw [Fintype.sum_prod_type] at h
+  change ‖iteratedFDeriv ℝ 2
+        (fun y : E =>
+          tensorRSChartESectionRepr (I := I) r s α
+            (fun z : M => T.toSection z) ((extChartAt I α).symm y))
+        (extChartAt I α b)‖ ≤
+      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+          ‖iteratedFDeriv ℝ 2
+            (fun y : E =>
+              tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+                ((extChartAt I α).symm y))
+            (extChartAt I α b)‖ *
+            ‖tensorChartBasisElement (E := E) r s Idx Jdx‖
+  simpa only [bvec, c] using h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem iteratedFDeriv_two_tensorRSChartE_section_repr_opNorm_le_sum

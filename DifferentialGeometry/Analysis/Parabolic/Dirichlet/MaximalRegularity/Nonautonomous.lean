@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Lp.Operator
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionFieldLink
+import DifferentialGeometry.Analysis.Parabolic.Semilinear
 
 noncomputable section
 
@@ -62,19 +63,6 @@ theorem nonautonomousMap_apply (hT : 0 < T)
           (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f) :=
   rfl
 
-private theorem nonautonomousMap_component_norm_sub_le
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (B : E →L[ℝ] F) {C r d : ℝ} (hB : ‖B‖ ≤ C) (hC : 0 ≤ C)
-    (x y : E) (hxy : ‖x - y‖ ≤ r * d) :
-    ‖B x - B y‖ ≤ C * r * d := by
-  rw [← map_sub]
-  calc
-    ‖B (x - y)‖ ≤ ‖B‖ * ‖x - y‖ := B.le_opNorm _
-    _ ≤ C * ‖x - y‖ := mul_le_mul_of_nonneg_right hB (norm_nonneg _)
-    _ ≤ C * (r * d) := mul_le_mul_of_nonneg_left hxy hC
-    _ = C * r * d := (mul_assoc C r d).symm
-
 theorem nonautonomousMap_dist_le
     (hT : 0 < T) (hT1 : T ≤ 1)
     (u₀ : DirichletHs g (a + 1))
@@ -91,35 +79,17 @@ theorem nonautonomousMap_dist_le
         A₁ hA₁ C₁ hC₁ f') ≤
       ((C₂ : ℝ) * (1 + T) + (C₁ : ℝ) * (2 * Real.sqrt T)) *
         dist f f' := by
-  let B₂ := Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-  let B₁ := Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-  let U₂ := maximalRegularityDuhamelSolField a hT u₀
-  let U₁ := maximalRegularityDuhamelSolFieldHa1 a hT u₀
-  have h₂ :
-      ‖B₂ (U₂ f) - B₂ (U₂ f')‖ ≤
-        (C₂ : ℝ) * (1 + T) * ‖f - f'‖ :=
-    nonautonomousMap_component_norm_sub_le B₂
-      (Lp.multiplicationOperator_norm_le (p := 2) A₂ hA₂ C₂ hC₂) C₂.coe_nonneg
-      (U₂ f) (U₂ f')
-      (maximalRegularityDuhamelSolField_norm_sub_le (a := a) hT u₀ f f')
-  have h₁ :
-      ‖B₁ (U₁ f) - B₁ (U₁ f')‖ ≤
-        (C₁ : ℝ) * (2 * Real.sqrt T) * ‖f - f'‖ :=
-    nonautonomousMap_component_norm_sub_le B₁
-      (Lp.multiplicationOperator_norm_le (p := 2) A₁ hA₁ C₁ hC₁) C₁.coe_nonneg
-      (U₁ f) (U₁ f')
-      (maximalRegularityDuhamelSolFieldHa1_norm_sub_le (a := a) hT hT1 u₀ f f')
-  rw [dist_eq_norm, dist_eq_norm]
-  change ‖(B₂ (U₂ f) + B₁ (U₁ f)) - (B₂ (U₂ f') + B₁ (U₁ f'))‖ ≤ _
-  rw [add_sub_add_comm]
-  calc
-    ‖(B₂ (U₂ f) - B₂ (U₂ f')) + (B₁ (U₁ f) - B₁ (U₁ f'))‖ ≤
-        ‖B₂ (U₂ f) - B₂ (U₂ f')‖ + ‖B₁ (U₁ f) - B₁ (U₁ f')‖ := norm_add_le _ _
-    _ ≤ (C₂ : ℝ) * (1 + T) * ‖f - f'‖ +
-        (C₁ : ℝ) * (2 * Real.sqrt T) * ‖f - f'‖ :=
-      add_le_add h₂ h₁
-    _ = ((C₂ : ℝ) * (1 + T) +
-          (C₁ : ℝ) * (2 * Real.sqrt T)) * ‖f - f'‖ := (add_mul _ _ _).symm
+  simpa only [nonautonomousMap] using
+    dist_semilinearForcingMap_le
+      (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂)
+      (Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁)
+      (maximalRegularityDuhamelSolField a hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1 a hT u₀)
+      (Lp.multiplicationOperator_norm_le (p := 2) A₂ hA₂ C₂ hC₂)
+      (Lp.multiplicationOperator_norm_le (p := 2) A₁ hA₁ C₁ hC₁)
+      (maximalRegularityDuhamelSolField_norm_sub_le (a := a) hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1_norm_sub_le (a := a) hT hT1 u₀)
+      f f'
 
 theorem nonautonomousMap_contractingWith
     (hT : 0 < T) (hT1 : T ≤ 1)
@@ -140,13 +110,23 @@ theorem nonautonomousMap_contractingWith
           (mul_nonneg C₁.coe_nonneg (by positivity))))
       (nonautonomousMap a hT u₀ A₂ hA₂ C₂ hC₂
         A₁ hA₁ C₁ hC₁) := by
-  refine ⟨?_, ?_⟩
-  · rw [← NNReal.coe_lt_coe]
-    simpa only [NNReal.coe_mk, NNReal.coe_one] using hsmall
-  · refine LipschitzWith.of_dist_le_mul (fun f f' => ?_)
-    simpa only [NNReal.coe_mk] using
-      nonautonomousMap_dist_le hT hT1 u₀ A₂ hA₂ C₂ hC₂
-        A₁ hA₁ C₁ hC₁ f f'
+  change ContractingWith _ (fun f =>
+    (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂)
+        (maximalRegularityDuhamelSolField a hT u₀ f) +
+      (Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁)
+        (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f))
+  exact
+    contractingWith_semilinearForcingMap
+      (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂)
+      (Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁)
+      (maximalRegularityDuhamelSolField a hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1 a hT u₀)
+      (Lp.multiplicationOperator_norm_le (p := 2) A₂ hA₂ C₂ hC₂)
+      (Lp.multiplicationOperator_norm_le (p := 2) A₁ hA₁ C₁ hC₁)
+      hT.le
+      (maximalRegularityDuhamelSolField_norm_sub_le (a := a) hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1_norm_sub_le (a := a) hT hT1 u₀)
+      hsmall
 
 theorem nonautonomous_forced_timeH1_exists
     (hT : 0 < T) (hT1 : T ≤ 1)
@@ -182,43 +162,37 @@ theorem nonautonomous_forced_timeH1_exists
       (fun t => dirichletHsInclusion (show a ≤ a + 1 by linarith)
           (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f t))
         =ᵐ[timeMeasure T] u.toFun := by
-  let K : NNReal :=
-    ⟨(C₂ : ℝ) * (1 + T) + (C₁ : ℝ) * (2 * Real.sqrt T),
-      add_nonneg
-        (mul_nonneg C₂.coe_nonneg (by linarith [hT.le]))
-        (mul_nonneg C₁.coe_nonneg (by positivity))⟩
-  let F : timeL2 (DirichletHs g a) T → timeL2 (DirichletHs g a) T :=
-    fun f => nonautonomousMap a hT u₀ A₂ hA₂ C₂ hC₂
-      A₁ hA₁ C₁ hC₁ f + f₀
-  have hbase := nonautonomousMap_contractingWith
-    (a := a) hT hT1 u₀ A₂ hA₂ C₂ hC₂
-      A₁ hA₁ C₁ hC₁ hsmall
-  have hcontr : ContractingWith K F := by
-    refine ⟨hbase.1, ?_⟩
-    refine LipschitzWith.of_dist_le_mul (fun f f' => ?_)
-    change dist
-      (nonautonomousMap a hT u₀ A₂ hA₂ C₂ hC₂
-          A₁ hA₁ C₁ hC₁ f + f₀)
-      (nonautonomousMap a hT u₀ A₂ hA₂ C₂ hC₂
-          A₁ hA₁ C₁ hC₁ f' + f₀) ≤
-        (K : ℝ) * dist f f'
-    rw [dist_add_right]
-    exact hbase.2.dist_le_mul f f'
-  set fstar := ContractingWith.fixedPoint F hcontr with hfstar_def
-  have hfix : F fstar = fstar :=
-    ContractingWith.fixedPoint_isFixedPt hcontr
-  have hfstar : fstar =
-      Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-          (maximalRegularityDuhamelSolField a hT u₀ fstar) +
-        Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-          (maximalRegularityDuhamelSolFieldHa1 a hT u₀ fstar) + f₀ := by
-    simpa only [F, nonautonomousMap] using hfix.symm
-  refine ⟨maximalRegularityDuhamelMap a hT u₀ fstar, fstar,
-    rfl, hfstar, maximalRegularityDuhamelMap_trace0 hT u₀ fstar, ?_,
-    maximalRegularityDuhamelSolField_toFun_ae hT u₀ fstar,
-    maximalRegularityDuhamelSolFieldHa1_toFun_ae hT hT1 u₀ fstar⟩
-  rw [maximalRegularityDuhamelMap_timeDeriv_eq hT u₀ fstar]
-  exact congrArg₂ (fun x y => x + y) rfl hfstar
+  obtain ⟨u, ⟨huinit, f, huf, hf, hdom₂, hdom₁, -⟩, -⟩ :=
+    exists_semilinear_timeH1_solution (T := T) hT
+      (dirichletHsLaplacian g a)
+      (dirichletHsInclusion (show a ≤ a + 2 by linarith))
+      (dirichletHsInclusion (show a ≤ a + 1 by linarith))
+      A₂ hA₂ C₂ hC₂ A₁ hA₁ C₁ hC₁
+      (maximalRegularityDuhamelSolField a hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1 a hT u₀)
+      (maximalRegularityDuhamelMap a hT u₀)
+      u₀ f₀
+      (maximalRegularityDuhamelMap_init hT u₀)
+      (fun f => by
+        rw [← TimeSobolev.timeH1.timeDeriv_apply,
+          maximalRegularityDuhamelMap_timeDeriv_eq]
+        rfl)
+      (maximalRegularityDuhamelSolField_norm_sub_le (a := a) hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1_norm_sub_le (a := a) hT hT1 u₀)
+      (maximalRegularityDuhamelSolField_toFun_ae (a := a) hT u₀)
+      (maximalRegularityDuhamelSolFieldHa1_toFun_ae (a := a) hT hT1 u₀)
+      hsmall
+  refine ⟨u, f, huf, hf, ?_, ?_, hdom₂, hdom₁⟩
+  · simpa only [TimeSobolev.timeH1.trace0_apply] using huinit
+  · have hderiv_eq : TimeSobolev.timeH1.timeDeriv _ T u =
+        timeDirichletHsLaplacian g a
+            (maximalRegularityDuhamelSolField a hT u₀ f) + f := by
+      rw [huf]
+      exact maximalRegularityDuhamelMap_timeDeriv_eq hT u₀ f
+    rw [hderiv_eq]
+    exact congrArg
+      (fun z => timeDirichletHsLaplacian g a
+        (maximalRegularityDuhamelSolField a hT u₀ f) + z) hf
 
 theorem nonautonomous_forcing_unique
     (hT : 0 < T) (hT1 : T ≤ 1)

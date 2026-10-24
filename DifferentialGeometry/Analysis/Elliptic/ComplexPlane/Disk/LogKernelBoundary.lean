@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
+import DifferentialGeometry.Analysis.Calculus.LogNorm
 
 noncomputable section
 

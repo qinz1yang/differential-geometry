@@ -12,6 +12,8 @@ import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import DifferentialGeometry.Topology.LoopSpace.Loops
+import DifferentialGeometry.Topology.FunctionSpace.JetTopology
+import DifferentialGeometry.Geometry.Geodesic.Curvature
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -69,90 +71,21 @@ theorem parabolic_gauge_velocity [I.Boundaryless] (g : ℝ → SmoothRiemannianM
     0 < (c.speed g x t) ^ (-2 : ℤ) ∧
     (c.speed g x t) ^ (-2 : ℤ) • c.Dx g c.X x t = c.curvatureVector g x t +
       (deriv (fun y => c.speed g y t) x / c.speed g x t ^ 3) • c.X x t := by
-  classical
   have hspos : 0 < c.speed g x t := c.speed_pos g hi x t ht
-  have hne : c.speed g x t ≠ 0 := ne_of_gt hspos
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun y : ℝ => c.lift y t) x :=
-    (c.smooth_slice hc ht).contMDiffAt
-  have hγ2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun y : ℝ => c.lift y t) x := by
-    refine hγ.of_le (m := 2) ?_
-    change ((2 : ℕ∞) : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω)
-    exact WithTop.coe_le_coe.mpr le_top
-  have hrep : DifferentiableAt ℝ
-      (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartRepAt
-        (I := I) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x) x := by
-    simpa only [CurveMap.X] using
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_curveVelocity
-        (I := I) hγ2
-  have hpair : HasDerivAt (fun s : ℝ => (g t).inner (c.lift s t) (c.X s t) (c.X s t))
-      ((g t).inner (c.lift x t)
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-            (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x) (c.X x t) +
-        (g t).inner (c.lift x t) (c.X x t)
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-            (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x)) x :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.inner_deriv_at (I := I) (n := ∞)
-      (by simp) (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t)
-      (fun s : ℝ => c.X s t) x hγ hrep hrep
-  have hF : HasDerivAt (fun s : ℝ => (g t).inner (c.lift s t) (c.X s t) (c.X s t))
-      (2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) x := by
-    have hval : (g t).inner (c.lift x t)
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-          (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x) (c.X x t) +
-      (g t).inner (c.lift x t) (c.X x t)
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-          (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x) =
-        2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) := by
-      rw [show c.Dx g c.X x t =
-        DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-          (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x from rfl]
-      rw [← (g t).symm (c.lift x t) (c.X x t)
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-          (g t) (fun y : ℝ => c.lift y t) (fun s : ℝ => c.X s t) x)]
-      ring
-    exact hval ▸ hpair
-  have hneF : (g t).inner (c.lift x t) (c.X x t) (c.X x t) ≠ 0 := by
-    intro h0
-    exact hne (by simp [CurveMap.speed, h0])
-  have hspeed : HasDerivAt (fun y : ℝ => c.speed g y t)
-      ((2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) /
-        (2 * c.speed g x t)) x := by
-    have := hF.sqrt hneF
-    simpa only [CurveMap.speed] using this
-  have hspd : deriv (fun y : ℝ => c.speed g y t) x =
-      (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) / c.speed g x t := by
-    rw [hspeed.deriv]
-    field_simp
-  have hinv : HasDerivAt (fun y : ℝ => (c.speed g y t)⁻¹)
-      (-(2 * ((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) /
-          (2 * c.speed g x t)) / c.speed g x t ^ 2) x :=
-    hspeed.inv hne
-  have hsmul := DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_smulFun
-    (g t) (fun y : ℝ => c.lift y t) (fun y : ℝ => (c.speed g y t)⁻¹)
-    (fun s : ℝ => c.X s t) x hinv.differentiableAt hrep
-  refine ⟨zpow_pos hspos _, ?_⟩
-  rw [show c.curvatureVector g x t = (c.speed g x t)⁻¹ •
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
-        (g t) (fun y : ℝ => c.lift y t)
-        (fun s : ℝ => (c.speed g s t)⁻¹ • c.X s t) x from rfl]
-  rw [hsmul, hinv.deriv, hspd]
-  have hz : c.speed g x t ^ (-2 : ℤ) = (c.speed g x t)⁻¹ * (c.speed g x t)⁻¹ := by
+  refine ⟨zpow_pos hspos (-2 : ℤ), ?_⟩
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 (fun y : ℝ => c.lift y t) :=
+    (c.smooth_slice hc ht).of_le (by norm_num)
+  have himm : ∀ x : ℝ, mfderiv 𝓘(ℝ, ℝ) I (fun y : ℝ => c.lift y t) x 1 ≠ 0 :=
+    fun x => hi x t ht
+  have h := DifferentialGeometry.Geometry.Riemannian.Geodesic.acceleration_eq_curvatureVector_add_tangent
+    (g t) hγ himm x
+  rw [show c.speed g x t ^ (-2 : ℤ) = (c.speed g x t)⁻¹ ^ 2 by
     rw [zpow_neg, zpow_ofNat, pow_two, mul_inv]
-  have hcoef : (c.speed g x t)⁻¹ *
-        (-(2 * ((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) /
-            (2 * c.speed g x t)) / c.speed g x t ^ 2) +
-      ((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
-        c.speed g x t / c.speed g x t ^ 3) = 0 := by
-    field_simp
-    ring
-  have hdi : (c.speed g x t)⁻¹ *
-        (-(2 * ((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) /
-            (2 * c.speed g x t)) / c.speed g x t ^ 2) =
-      -((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
-        c.speed g x t / c.speed g x t ^ 3) := by
-    linarith [hcoef]
-  rw [hz, smul_add, smul_smul, smul_smul, hdi, neg_smul]
-  abel
+    rw [pow_two]]
+  convert h using 2 <;>
+    simp only [CurveMap.speed, CurveMap.X, CurveMap.Dx, CurveMap.curvatureVector,
+      CurveMap.Ds, CurveMap.unitTangent, DifferentialGeometry.Geometry.curveSpeed,
+      DifferentialGeometry.Geometry.curveCurvature] <;> rfl
 
 @[instance_reducible] def smoothImmersionTopology {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
     TopologicalSpace (SmoothImmersion (I := I) (M := M)) :=
@@ -467,33 +400,36 @@ theorem continuous_smoothCylinderTopology_of_continuousOn_jets
         (fun v : ℝ × ℝ => e.map ((c q.1).lift v.1 v.2)) (univ ×ˢ J) q.2)
       (univ ×ˢ Icc (0 : ℝ) 1 ×ˢ J)) :
     @Continuous P (CurveMap M) inferInstance (smoothCylinderTopology e J) c := by
-  let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e J
-  apply continuous_iff_continuousAt.mpr
-  intro p
-  rw [ContinuousAt, TopologicalSpace.tendsto_nhds_generateFrom_iff]
-  rintro V ⟨d, m, ε, _, rfl⟩ ⟨ρ, hρε, hρ⟩
   let K : Set (ℝ × ℝ) := Icc (0 : ℝ) 1 ×ˢ J
-  let : CompactSpace K := isCompact_iff_compactSpace.mp (show IsCompact K from isCompact_Icc.prod hJ)
-  let jet (p : P) : C(K, (ℝ × ℝ) [×m]→L[ℝ] EuclideanSpace ℝ (Fin N)) :=
-    ⟨fun q => iteratedFDerivWithin ℝ m
-      (fun v : ℝ × ℝ => e.map ((c p).lift v.1 v.2)) (univ ×ˢ J) q.1,
-      (hjet m).comp_continuous (continuous_const.prodMk continuous_subtype_val)
-        (fun q => ⟨mem_univ _, q.2⟩)⟩
-  have hj : Continuous jet := ContinuousMap.continuous_of_continuous_uncurry _
-    ((hjet m).comp_continuous (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
-      (fun q => ⟨mem_univ _, q.2.2⟩))
-  have hu := ContinuousMap.tendsto_iff_tendstoUniformly.mp (hj.tendsto p)
-  have hb := (Metric.tendstoUniformly_iff.mp hu) ((ε - ρ) / 2) (by linarith)
-  filter_upwards [hb] with q hq
-  refine ⟨ρ + (ε - ρ) / 2, by linarith, ?_⟩
-  intro v hv
-  have hnear : ‖jet q ⟨v, hv⟩ - jet p ⟨v, hv⟩‖ < (ε - ρ) / 2 := by
-    rw [← dist_eq_norm, dist_comm]
-    exact hq ⟨v, hv⟩
-  have hbase := hρ v hv
-  change ‖jet q ⟨v, hv⟩ - _‖ ≤ _
-  exact (norm_sub_le_norm_sub_add_norm_sub _ (jet p ⟨v, hv⟩) _).trans
-    ((add_le_add hnear.le hbase).trans_eq (add_comm _ _))
+  have hKc : IsCompact (Set.univ : Set K) :=
+    isCompact_iff_isCompact_univ.mp
+      (show IsCompact K from isCompact_Icc.prod hJ)
+  let jet : (m : ℕ) → CurveMap M → K →
+      ((ℝ × ℝ) [×m]→L[ℝ] EuclideanSpace ℝ (Fin N)) :=
+    fun m d p => iteratedFDerivWithin ℝ m
+      (fun v : ℝ × ℝ => e.map (d.lift v.1 v.2)) (univ ×ˢ J) p.1
+  have htop : smoothCylinderTopology e J = TopologicalSpace.generateFrom
+      {U | ∃ m d0 ε, 0 < ε ∧ U = {d | ∃ ρ : ℝ, ρ < ε ∧
+        ∀ x : K, ‖jet m d x - jet m d0 x‖ ≤ ρ}} := by
+    unfold smoothCylinderTopology
+    congr 1
+    ext U
+    constructor
+    · rintro ⟨d0, m, ε, hε, rfl⟩
+      refine ⟨m, d0, ε, hε, ?_⟩
+      ext d
+      simp only [jet, K, Subtype.forall]
+    · rintro ⟨m, d0, ε, hε, rfl⟩
+      refine ⟨d0, m, ε, hε, ?_⟩
+      ext d
+      simp only [jet, K, Subtype.forall]
+  refine DifferentialGeometry.continuous_of_continuous_iteratedDeriv
+    (F := fun m => (ℝ × ℝ) [×m]→L[ℝ] EuclideanSpace ℝ (Fin N))
+    (hK := hKc) jet _ htop c ?_
+  intro m
+  exact (hjet m).comp_continuous
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (fun q => ⟨mem_univ _, q.2.2⟩)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 

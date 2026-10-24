@@ -40,6 +40,9 @@ import DifferentialGeometry.Topology.PlanarJordan.ClosedInterior
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
 import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
 import DifferentialGeometry.Topology.VectorField.Linearization
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.GraphDualCellDecomposition
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.TetraBuffer
+import DifferentialGeometry.Topology.PiecewiseLinear.PLBallThickening
 
 open Set Topology
 
@@ -55,69 +58,14 @@ theorem isPLBall_compactDualTetra_union_vertexCells
     let L := restrict K (section34CompactGraphSkeleton K)
     IsPLBall 3 (compactDualResidualCell M K t.1 ∪
       ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space) := by
-  let : DecidableEq E3 := Classical.decEq E3
   dsimp only
   let L := restrict K (section34CompactGraphSkeleton K)
-  let R := compactDualResidualCell M K t.1
-  have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
-  have hcard : ∀ e ∈ L.faces, e.card ≤ 2 :=
-    fun _ he => card_le_two_of_mem_restrict_section34CompactGraphSkeleton he
-  have hvK (v : E3) (hv : v ∈ t.1) : {v} ∈ K.faces :=
-    K.down_closed t.2.1 (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
-  have hvL (v : E3) (hv : v ∈ t.1) : {v} ∈ L.faces :=
-    ⟨hvK v hv, convexHull_subset_section34CompactGraphSkeleton (hvK v hv) (by simp)⟩
-  have hpair (v : E3) (hv : v ∈ t.1) (w : E3) (hw : w ∈ t.1) : {v, w} ⊆ t.1 := by
-    intro z hz
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
-    rcases hz with rfl | rfl
-    · exact hv
-    · exact hw
-  have heK (v : E3) (hv : v ∈ t.1) (w : E3) (hw : w ∈ t.1) : {v, w} ∈ K.faces :=
-    K.down_closed t.2.1 (hpair v hv w hw) (Finset.insert_nonempty _ _)
-  have heL (v : E3) (hv : v ∈ t.1) (w : E3) (hw : w ∈ t.1) (hne : v ≠ w) :
-      {v, w} ∈ L.faces :=
-    ⟨heK v hv w hw, convexHull_subset_section34CompactGraphSkeleton (heK v hv w hw)
-      (by rw [Finset.card_pair hne])⟩
-  have hV (v : E3) (hv : v ∈ t.1) : IsPLBall 3 (graphDualCell M L v).space :=
-    hM.isPLBall_graphDualCell M L hLM hcard (hvL v hv)
-  have hVR (v : E3) (hv : v ∈ t.1) : IsPLBall 2 ((graphDualCell M L v).space ∩ R) := by
-    let w : CompactVertexIndex K K :=
-      ⟨{v}, hvK v hv, by simp, (hvL v hv).2⟩
-    let p : CompactPatchIndex K K :=
-      ⟨(t, w), (Finset.coe_subset.mpr (Finset.singleton_subset_iff.mpr hv)).trans
-        (subset_convexHull ℝ _)⟩
-    simpa only [compactDualCutCell, compactDualVertexBall, p, w,
-      Finset.centroid_singleton, id_eq, inter_comm] using
-      isPLBall_compactDualCutCell_patch M K hKM p
-  have hVV (v : E3) (hv : v ∈ t.1) (w : E3) (hw : w ∈ t.1) (hne : v ≠ w) :
-      IsPLBall 2 ((graphDualCell M L v).space ∩ (graphDualCell M L w).space) := by
-    rw [graphDualCell_space_inter M L hLM hcard hne (heL v hv w hw hne)]
-    exact hM.isPLBall_splittingDisk M (hKM (heK v hv w hw))
-      (k := 1) (Finset.card_pair hne) (by decide)
-  have hVRV (v : E3) (hv : v ∈ t.1) (w : E3) (hw : w ∈ t.1) (hne : v ≠ w) :
-      IsPLBall 1 (((graphDualCell M L v).space ∩ R) ∩ (graphDualCell M L w).space) := by
-    let e : CompactEdgeIndex K K :=
-      ⟨{v, w}, heK v hv w hw, Finset.card_pair hne, (heL v hv w hw hne).2⟩
-    let i : CompactEdgeArcIndex K K :=
-      ⟨(t, e), (Finset.coe_subset.mpr (hpair v hv w hw)).trans (subset_convexHull ℝ _)⟩
-    obtain ⟨G, -, hG, hball⟩ := exists_subcomplex_compactDualEdgeArc M K hKM i
-    have hiBall : IsPLBall 1 (compactDualCutCell M K hKM (.edgeArc i)) := hG ▸ hball
-    change IsPLBall 1 (R ∩ (splittingDisk M {v, w} (hKM (heK v hv w hw))).space) at hiBall
-    have hI := graphDualCell_space_inter M L hLM hcard hne (heL v hv w hw hne)
-    have heq : ((graphDualCell M L v).space ∩ R) ∩ (graphDualCell M L w).space =
-        R ∩ (splittingDisk M {v, w} (hKM (heK v hv w hw))).space := by
-      calc
-        _ = R ∩ ((graphDualCell M L v).space ∩ (graphDualCell M L w).space) := by
-          ext x
-          simp only [mem_inter_iff]
-          tauto
-        _ = _ := congrArg (fun S : Set E3 => R ∩ S) hI
-    exact heq.symm ▸ hiBall
-  exact isPLBall_union_iUnion_of_disk_intersections
-    (isPLBall_compactDualResidualCell_tetrahedron M K hKM t) t.1
-    (fun v => (graphDualCell M L v).space) hV hVR hVV hVRV
-    (fun v hv w hw z hz hvw hvz hwz => graphDualCell_triple_inter_eq_empty M L hLM hcard
-      (hvL v hv) (hvL w hw) (hvL z hz) hvw hvz hwz)
+  have hR : compactDualResidualCell M K t.1 =
+      closure (convexHull ℝ (t.1 : Set E3) \ (derivedNeighborhood M L).space) := by
+    unfold compactDualResidualCell
+    rw [compactDualNeighborhood_eq_derivedNeighborhood M K hKM]
+  rw [hR]
+  exact isPLBall_residualCell_union_vertexCells M K hKM hM t.1 t.2.1 t.2.2
 
 open Classical in
 theorem compactDualTetra_union_vertexCells_eq
@@ -190,11 +138,8 @@ theorem exists_compactTetraExteriorBuffer
       have hvx : v ≠ x := fun h => hxF.2 (h ▸ hv)
       exact notMem_graphDualCell_space_of_ne L (hKM hvK) (hKM hxF.1) hvx hxv
   have hFfin : F.Finite := (SimplicialComplex.finite_vertices K).sdiff
-  have hFc : IsClosed F := hFfin.isClosed
-  obtain ⟨B, hB, hAB, hBU⟩ := hA.exists_isPLBall_subset_interior_of_isOpen
-    (isOpen_interior.sdiff hFc)
-    (fun x hx => ⟨hAint hx, fun hxF => Set.disjoint_left.mp hAF hx hxF⟩)
-  exact ⟨B, hB, hBU.trans sdiff_subset, hAB,
-    Set.disjoint_left.mpr (fun x hxB hxF => (hBU hxB).2 hxF)⟩
+  obtain ⟨B, hB, hAB, hBU, hBF⟩ :=
+    hA.exists_isPLBall_subset_interior_avoiding_finite isOpen_interior hAint hFfin hAF
+  exact ⟨B, hB, hBU, hAB, hBF⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

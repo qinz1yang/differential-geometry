@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction
 
 set_option autoImplicit false
 

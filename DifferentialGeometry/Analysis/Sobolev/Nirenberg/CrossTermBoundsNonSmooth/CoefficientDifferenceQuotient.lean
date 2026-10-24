@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsSummandContinuityIntegrability
+import DifferentialGeometry.Analysis.Integration.WeightedL2
+import DifferentialGeometry.Analysis.Integration.FiniteSum
 
 noncomputable section
 
@@ -15,26 +17,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private lemma two_abs_mul_le_eps_sq_add_cross2 (a b ε : ℝ) (hε : 0 < ε) :
-    2 * |a| * |b| ≤ ε * a^2 + (1/ε) * b^2 := by
-  have hsqrt_pos : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
-  have hsqrt_ne : Real.sqrt ε ≠ 0 := ne_of_gt hsqrt_pos
-  set u : ℝ := Real.sqrt ε * |a|
-  set v : ℝ := |b| / Real.sqrt ε
-  have huv : 2 * u * v = 2 * |a| * |b| := by
-    change 2 * (Real.sqrt ε * |a|) * (|b| / Real.sqrt ε) = 2 * |a| * |b|
-    field_simp
-  have hu_sq : u^2 = ε * a^2 := by
-    change (Real.sqrt ε * |a|)^2 = ε * a^2
-    rw [mul_pow, Real.sq_sqrt hε.le, sq_abs]
-  have hv_sq : v^2 = (1/ε) * b^2 := by
-    change (|b| / Real.sqrt ε)^2 = (1/ε) * b^2
-    rw [div_pow, Real.sq_sqrt hε.le, sq_abs]
-    field_simp
-  calc 2 * |a| * |b| = 2 * u * v := huv.symm
-    _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
-    _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
 
 private theorem cross_2_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -57,108 +39,97 @@ private theorem cross_2_pointwise_bound_nonsmooth
         (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
         ((g i) x)^2 := by
   classical
-  by_cases hx : x ∈ tsupport η
-  · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M :=
-      abs_diffQuot_a_le_of_bound_on_set (d := d)
-        (B.contDiff_a i j |>.of_le (by norm_cast)) k h
-        (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
-          subset_closure)
-    have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
-    have h_η_nn : 0 ≤ η x := h_η_in.1
-    have h_η_le : η x ≤ 1 := h_η_in.2
-    have h_η_sq_nn : 0 ≤ (η x)^2 := sq_nonneg _
-    set A : ℝ := η x * diffQuot k h (g j) x with hA_def
-    set B' : ℝ := M * η x * (g i) x with hB'_def
-    have h2ε_pos : 0 < 2 * ε := by linarith
-    have h_young := two_abs_mul_le_eps_sq_add_cross2 A B' (2 * ε) h2ε_pos
-    have h_AB_abs : |A * B'| ≤ ε * A^2 + (1/(4*ε)) * B'^2 := by
-      have h1 : |A * B'| = |A| * |B'| := abs_mul A B'
-      have h_double : 2 * (ε * A^2 + (1/(4*ε)) * B'^2) =
-          2 * ε * A^2 + (1/(2*ε)) * B'^2 := by
-        field_simp
-        ring
-      have h_ε_ne : ε ≠ 0 := ne_of_gt hε
-      linarith [h_young, h_double]
-    have h_lhs_bound :
-        |diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-            ((g i) x) *
-            diffQuot k h (g j) x| ≤
-          |A * B'| := by
-      have h_lhs_abs_eq : |diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-            ((g i) x) *
-            diffQuot k h (g j) x| =
-          |diffQuot k h (fun y => B.a y i j) x| * (η x)^2 *
-            |(g i) x| *
-            |diffQuot k h (g j) x| := by
-        rw [abs_mul, abs_mul, abs_mul]
-        rw [show |(η x)^2| = (η x)^2 from abs_of_nonneg h_η_sq_nn]
-      have h_AB_abs_eq : |A * B'| =
-          M * (η x)^2 * |(g i) x| *
-          |diffQuot k h (g j) x| := by
-        change |(η x * _) * (M * η x * _)| = _
-        rw [show η x * diffQuot k h (g j) x *
-            (M * η x * (g i) x) =
-          M * (η x)^2 * (g i) x *
-            diffQuot k h (g j) x from by
-              rw [sq]; ring]
-        rw [abs_mul, abs_mul, abs_mul]
-        rw [abs_of_nonneg hM_nn, abs_of_nonneg h_η_sq_nn]
-      rw [h_lhs_abs_eq, h_AB_abs_eq]
-      refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
-      refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
-      exact mul_le_mul_of_nonneg_right h_dq_a_bound h_η_sq_nn
-    refine h_lhs_bound.trans ?_
-    refine h_AB_abs.trans ?_
-    have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 := by
-      rw [Set.indicator_of_mem hx]
-    rw [h_indicator]
-    have hA_sq : A^2 = (η x)^2 *
-        (diffQuot k h (g j) x)^2 := by
-      change (η x * _)^2 = _; ring
-    have hB'_sq_le : B'^2 ≤ M^2 * (η x)^2 *
-        ((g i) x)^2 := by
-      change (M * η x * _)^2 ≤ _
-      exact le_of_eq (by ring)
-    have h_4ε_pos : 0 < 4 * ε := by linarith
-    have h_4ε_ne : (4 * ε) ≠ 0 := ne_of_gt h_4ε_pos
-    have h_inv_4ε_nn : 0 ≤ 1 / (4 * ε) :=
-      one_div_nonneg.mpr (by linarith)
-    have h_step :
-        (1/(4*ε)) * B'^2 ≤ (1/(4*ε)) * (M^2 * (η x)^2 *
-          ((g i) x)^2) :=
-      mul_le_mul_of_nonneg_left hB'_sq_le h_inv_4ε_nn
-    calc ε * A^2 + (1/(4*ε)) * B'^2
-        ≤ ε * A^2 + (1/(4*ε)) *
-            (M^2 * (η x)^2 *
-              ((g i) x)^2) := by linarith
-      _ = ε * (η x)^2 *
-              (diffQuot k h (g j) x)^2 +
-          (M^2 / (4 * ε)) * (η x)^2 * 1 *
-            ((g i) x)^2 := by
-            rw [hA_sq]
-            have h_div_eq : 1 / (4 * ε) * (M^2 * (η x)^2 *
-                ((g i) x)^2) =
-                M^2 / (4 * ε) * (η x)^2 * 1 *
-                  ((g i) x)^2 := by
-              field_simp
-            linarith [h_div_eq]
-  · have h_η_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-    have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 0 :=
-      Set.indicator_of_notMem hx _
-    rw [h_indicator]
-    have h_lhs_zero : diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-        ((g i) x) *
-        diffQuot k h (g j) x = 0 := by
-      rw [h_η_zero]; ring
-    rw [h_lhs_zero, abs_zero]
-    have h_t1_nn : 0 ≤ ε * (η x)^2 *
-        (diffQuot k h (g j) x)^2 := by
-      apply mul_nonneg
-      · apply mul_nonneg hε.le (sq_nonneg _)
-      · exact sq_nonneg _
-    have h_t2_zero : (M^2 / (4 * ε)) * (η x)^2 * 0 *
-        ((g i) x)^2 = 0 := by ring
-    linarith
+  let w : E → ℝ := fun y => (η y) ^ 2
+  let A : E → ℝ := fun y => (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y) *
+    (diffQuot k h (fun z => B.a z i j) y / 2)
+  let P : E → ℝ := diffQuot k h (g j)
+  let Q : E → ℝ := g i
+  have hw : ∀ y, 0 ≤ w y := by
+    intro y
+    dsimp only [w]
+    exact sq_nonneg _
+  have hη_sq_le_indicator : ∀ y, (η y) ^ 2 ≤
+      Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy]
+      have hy_range : η y ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨y, rfl⟩
+      nlinarith [hy_range.1, hy_range.2, sq_nonneg (η y - 1)]
+    · rw [Set.indicator_of_notMem hy, image_eq_zero_of_notMem_tsupport hy]
+      norm_num
+  have hη_sq_indicator_eq : ∀ y,
+      (η y) ^ 2 * Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y = (η y) ^ 2 := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy, mul_one]
+    · rw [Set.indicator_of_notMem hy, image_eq_zero_of_notMem_tsupport hy]
+      ring
+  have hA : ∀ y, |A y| ≤ M / 2 := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · have h_dq : |diffQuot k h (fun z => B.a z i j) y| ≤ M :=
+        abs_diffQuot_a_le_of_bound_on_set (d := d)
+          (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+          (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hy).trans
+            subset_closure)
+      dsimp only [A]
+      rw [show Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y = 1 by
+        rw [Set.indicator_of_mem hy]]
+      rw [one_mul, abs_div]
+      norm_num
+      exact div_le_div_of_nonneg_right h_dq (by norm_num : (0 : ℝ) ≤ 2)
+    · dsimp only [A]
+      rw [show Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y = 0 by
+        rw [Set.indicator_of_notMem hy]]
+      rw [zero_mul, abs_zero]
+      exact div_nonneg hM_nn (by norm_num : (0 : ℝ) ≤ 2)
+  have hLHS_eq :
+      |diffQuot k h (fun y => B.a y i j) x * (η x) ^ 2 *
+          ((g i) x) * diffQuot k h (g j) x| =
+        |2 * A x * w x * P x * Q x| := by
+    by_cases hx : x ∈ tsupport η
+    · have hind1 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 :=
+        Set.indicator_of_mem hx _
+      dsimp only [A, P, Q, w]
+      rw [hind1]
+      ring_nf
+    · have hη0 : η x = 0 := image_eq_zero_of_notMem_tsupport hx
+      have hind0 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 0 :=
+        Set.indicator_of_notMem hx _
+      dsimp only [A, P, Q, w]
+      rw [hind0, hη0]
+      simp
+  have hmain := DifferentialGeometry.Analysis.Integration.abs_mul_weight_sq_le
+    (A := A) (w := w) (P := P) (Q := Q) (div_nonneg hM_nn (by norm_num : (0 : ℝ) ≤ 2))
+    hε hw hA x
+  have hRHS_le : ε * w x * (P x) ^ 2 + ((M / 2) ^ 2 / ε) * w x * (Q x) ^ 2 ≤
+      ε * (η x) ^ 2 * (diffQuot k h (g j) x) ^ 2 +
+        (M ^ 2 / (4 * ε)) * (η x) ^ 2 *
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          ((g i) x) ^ 2 := by
+    have hcoef : (M / 2) ^ 2 / ε = M ^ 2 / (4 * ε) := by
+      field_simp
+      norm_num
+    have hsecond : ((M / 2) ^ 2 / ε) * w x * (Q x) ^ 2 ≤
+        (M ^ 2 / (4 * ε)) * (η x) ^ 2 *
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          ((g i) x) ^ 2 := by
+      rw [hcoef]
+      dsimp only [w, Q]
+      have hRHS_eq : M ^ 2 / (4 * ε) * η x ^ 2 *
+            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * (g i x) ^ 2 =
+          M ^ 2 / (4 * ε) * η x ^ 2 * (g i x) ^ 2 := by
+        calc
+          M ^ 2 / (4 * ε) * η x ^ 2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * (g i x) ^ 2 =
+            M ^ 2 / (4 * ε) * (η x ^ 2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x)) * (g i x) ^ 2 := by ring
+          _ = M ^ 2 / (4 * ε) * η x ^ 2 * (g i x) ^ 2 := by rw [hη_sq_indicator_eq x]
+      rw [hRHS_eq]
+    have hfirst : ε * w x * (P x) ^ 2 = ε * (η x) ^ 2 * (diffQuot k h (g j) x) ^ 2 := by
+      dsimp only [w, P]
+    linarith [hfirst]
+  exact (hLHS_eq.trans_le hmain).trans hRHS_le
 
 private lemma exists_bound_cross_2_coefficient
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -431,28 +402,8 @@ private lemma cross2_abs_sum_integral_bound
       (Fintype.card (Fin d) : ℝ) * (a * ∫ x, ∑ j : Fin d, P j x ∂μ) +
       (Fintype.card (Fin d) : ℝ) * (b * ∫ x, ∑ i : Fin d, Q i x ∂μ) := by
   classical
-  have hpair (i j : Fin d) :
-      |∫ x, F i j x ∂μ| ≤ ∫ x, (a * P j x + b * Q i x) ∂μ :=
-    (abs_integral_le_integral_abs).trans
-      (integral_mono (hF i j).abs ((hP j).const_mul a |>.add ((hQ i).const_mul b))
-        (hbound i j))
-  have hsplit (i j : Fin d) :
-      ∫ x, (a * P j x + b * Q i x) ∂μ =
-        a * (∫ x, P j x ∂μ) + b * (∫ x, Q i x ∂μ) := by
-    rw [integral_add ((hP j).const_mul a) ((hQ i).const_mul b),
-      integral_const_mul, integral_const_mul]
-  calc
-    |∑ i : Fin d, ∑ j : Fin d, ∫ x, F i j x ∂μ| ≤
-        ∑ i : Fin d, ∑ j : Fin d, |∫ x, F i j x ∂μ| :=
-      (Finset.abs_sum_le_sum_abs _ _).trans
-        (Finset.sum_le_sum (fun i _ => Finset.abs_sum_le_sum_abs _ _))
-    _ ≤ ∑ i : Fin d, ∑ j : Fin d, ∫ x, (a * P j x + b * Q i x) ∂μ :=
-      Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hpair i j))
-    _ = _ := by
-      rw [integral_finsetSum _ (fun j _ => hP j),
-        integral_finsetSum _ (fun i _ => hQ i)]
-      simp_rw [hsplit, Finset.sum_add_distrib]
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
+  exact DifferentialGeometry.Analysis.Integration.abs_sum_integral_le_of_pointwise_bound
+    μ F P Q hF hP hQ hbound
 
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

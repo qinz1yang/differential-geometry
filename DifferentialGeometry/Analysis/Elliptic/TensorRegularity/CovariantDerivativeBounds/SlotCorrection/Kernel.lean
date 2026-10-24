@@ -1040,10 +1040,12 @@ private lemma chart_pulled_le_uniform_on_pouTsupport (α : M) {f : E → ℝ}
     (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).continuousOn.mono hsource
   have hcomp : ContinuousOn (fun b : M => f (extChartAt I α b)) S :=
     hf.comp hchart (fun b hb => ⟨b, hgood hb, rfl⟩)
-  obtain ⟨C, hC⟩ := hcompact.bddAbove_image hcomp
+  obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuousOn hcomp
   refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro b hb
-  exact (hC ⟨b, hb.1, rfl⟩).trans (le_max_left _ _)
+  have h := hC b hb.1
+  rw [Real.norm_eq_abs] at h
+  exact (le_abs_self _).trans (h.trans (le_max_left _ _))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem inputSlotChartKernel_fderiv_opNorm_uniform_on_pouTsupport

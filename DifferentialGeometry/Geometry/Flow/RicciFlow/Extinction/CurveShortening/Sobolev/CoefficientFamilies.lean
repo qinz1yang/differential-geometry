@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Regularity
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
 open private
   CircleHsPi
@@ -2515,96 +2516,9 @@ private theorem reference_shifted_principalCoefficient_tendstoUniformlyOn
     (hbound₀ : ∀ t ∈ Icc 0 T, ‖w₀ t‖ ≤ ρ) :
     TendstoUniformlyOn (fun x t => alpha (f x) (σ x + t) (w x t))
       (fun t => alpha f₀ (σ₀ + t) (w₀ t)) l (Icc 0 T) := by
-  let A := scalarH1TimeCoordinate (ι := Fin n ⊕ Fin n) g₀
-  let Atime := A.comp (ContinuousLinearMap.inl ℝ ℝ _)
-  let Astate := A.comp (ContinuousLinearMap.inr ℝ ℝ _)
-  let q := fun x t => A (σ x + t, P (f x).val + J (w x t))
-  let q₀ := fun t => A (σ₀ + t, P f₀.val + J (w₀ t))
-  have hstate : TendstoUniformlyOn
-      (fun x t => P (f x).val + J (w x t))
-      (fun t => P f₀.val + J (w₀ t)) l (Icc 0 T) :=
-    (((P.continuous.tendsto f₀.val).comp hf).tendstoUniformlyOn_const (Icc 0 T)).add
-      (J.uniformContinuous.comp_tendstoUniformlyOn hw)
-  have hshift := ((Atime.continuous.tendsto σ₀).comp hσ).tendstoUniformlyOn_const (Icc 0 T)
-  have htime : TendstoUniformlyOn (fun (_ : X) t => Atime t)
-      (fun t => Atime t) l (Icc 0 T) := by
-    apply Metric.tendstoUniformlyOn_iff.mpr
-    intro ε hε
-    exact Eventually.of_forall fun _ _ _ => by simpa only [dist_self] using hε
-  have heq (s t : ℝ) (v : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) :
-      Atime s + Atime t + Astate v = A (s + t, v) := by
-    change A (s, 0) + A (t, 0) + A (0, v) = A (s + t, v)
-    rw [← map_add, ← map_add]
-    simp only [Prod.mk_add_mk, add_zero, zero_add]
-  have hq : TendstoUniformlyOn q q₀ l (Icc 0 T) := by
-    have h := (hshift.add htime).add (Astate.uniformContinuous.comp_tendstoUniformlyOn hstate)
-    change TendstoUniformlyOn
-      (fun x t => Atime (σ x) + Atime t + Astate (P (f x).val + J (w x t)))
-      (fun t => Atime σ₀ + Atime t + Astate (P f₀.val + J (w₀ t))) l (Icc 0 T) at h
-    simpa only [heq] using h
-  have hq₀ : ContinuousOn q₀ (Icc 0 T) :=
-    A.continuous.comp_continuousOn
-      ((continuousOn_const.add continuousOn_id).prodMk
-        (continuousOn_const.add (J.continuous.comp_continuousOn hw₀)))
-  have hcoords (s : ℝ) (v : CircleHsPi g₀ (Fin n ⊕ Fin n) 1) (z : AddCircle (1 : ℝ)) :
-      scalarH1PiToContinuous g₀ (A (s, v)) z =
-        (fun i => match i with | none => s | some i => scalarH1ToContinuous g₀ (v i) z) := by
-    funext i
-    cases i with
-    | none => exact scalarH1TimeCoordinate_eval_none g₀ _ _
-    | some i => rfl
-  let E := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-    (by norm_num : ((0 : ℕ) : ℝ) + 1 ≤ (1 : ℝ))
-  let R := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-    (by norm_num : (1 : ℝ) ≤ ((0 : ℕ) : ℝ) + 1)
-  let EP := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => E)
-  let RP := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => R)
-  have hRE (y : TensorHs g₀ 0 0 1) : R (E y) = y := by
-    apply TensorHs.ext
-    rfl
-  have hREP (y : PiLp 2 (fun _ : Option (Fin n ⊕ Fin n) => TensorHs g₀ 0 0 1)) :
-      RP (EP y) = y := by
-    apply PiLp.ext
-    intro i
-    exact hRE (y i)
-  have hRaw : TendstoUniformlyOn (fun x t => E (alpha (f x) (σ x + t) (w x t)))
-      (fun t => E (alpha f₀ (σ₀ + t) (w₀ t))) l (Icc 0 T) := by
-    apply AddCircle.tendstoUniformlyOn_scalarHs_composition_of_isCompact_image
-      g₀ 0 F hF hS (fun x t => EP (q x t)) (fun t => EP (q₀ t))
-      (fun x t => E (alpha (f x) (σ x + t) (w x t)))
-      (fun t => E (alpha f₀ (σ₀ + t) (w₀ t)))
-      (isCompact_Icc.image_of_continuousOn (EP.continuous.comp_continuousOn hq₀))
-      (EP.uniformContinuous.comp_tendstoUniformlyOn hq)
-    · intro t ht
-      change range (scalarH1PiToContinuous g₀ (RP (EP (q₀ t)))) ⊆ S
-      rw [hREP]
-      have htime₀ : σ₀ + t ∈ Icc (-ρ) ρ := by
-        constructor <;> linarith [ht.1, ht.2]
-      exact hcoeff.1 f₀ (σ₀ + t) htime₀ (w₀ t) (hbound₀ t ht)
-    · filter_upwards [hgood] with x hx t ht z
-      change scalarH1ToContinuous g₀ (R (E (alpha (f x) (σ x + t) (w x t)))) z =
-        F (scalarH1PiToContinuous g₀ (RP (EP (q x t))) z)
-      rw [hRE, hREP]
-      have htimeₓ : σ x + t ∈ Icc (-ρ) ρ := by
-        constructor <;> linarith [ht.1, ht.2, hx.1, hx.2.1]
-      change scalarH1ToContinuous g₀ (alpha (f x) (σ x + t) (w x t)) z =
-        F (scalarH1PiToContinuous g₀ (A (σ x + t, P (f x).val + J (w x t))) z)
-      rw [hcoords]
-      exact hcoeff.2.1 (f x) (σ x + t) htimeₓ (w x t) (hx.2.2 t ht) z
-    · intro t ht z
-      change scalarH1ToContinuous g₀ (R (E (alpha f₀ (σ₀ + t) (w₀ t)))) z =
-        F (scalarH1PiToContinuous g₀ (RP (EP (q₀ t))) z)
-      rw [hRE, hREP]
-      have htime₀ : σ₀ + t ∈ Icc (-ρ) ρ := by
-        constructor <;> linarith [ht.1, ht.2]
-      change scalarH1ToContinuous g₀ (alpha f₀ (σ₀ + t) (w₀ t)) z =
-        F (scalarH1PiToContinuous g₀ (A (σ₀ + t, P f₀.val + J (w₀ t))) z)
-      rw [hcoords]
-      exact hcoeff.2.1 f₀ (σ₀ + t) htime₀ (w₀ t) (hbound₀ t ht) z
-  have h := R.uniformContinuous.comp_tendstoUniformlyOn hRaw
-  change TendstoUniformlyOn (fun x t => R (E (alpha (f x) (σ x + t) (w x t))))
-    (fun t => R (E (alpha f₀ (σ₀ + t) (w₀ t)))) l (Icc 0 T) at h
-  simpa only [hRE] using h
+  exact DifferentialGeometry.Analysis.Parabolic.tendstoUniformlyOn_principalCoefficient
+    g₀ T P J σ σ₀ hσ fref f f₀ w w₀ hf hw₀ hw F G hF hS alpha reaction
+    ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hgood hσlo hσhi hbound₀
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -2659,11 +2573,9 @@ private theorem reference_shifted_principalCoefficient_tendsto_top
       (fun t => alpha (f x) (σ x + t) (w x t)))
     (haTop₀ : aTop₀ =ᵐ[timeMeasure T] (fun t => alpha f₀ (σ₀ + t) (w₀ t))) :
     Tendsto aTop l (𝓝 aTop₀) := by
-  exact Lp.tendsto_top_of_tendstoUniformlyOn (ae_restrict_mem measurableSet_Icc)
-    aTop aTop₀ (fun x t => alpha (f x) (σ x + t) (w x t))
-    (fun t => alpha f₀ (σ₀ + t) (w₀ t)) haTop haTop₀
-    (reference_shifted_principalCoefficient_tendstoUniformlyOn g₀ T P J σ σ₀ hσ
-      fref f f₀ w w₀ hf hw₀ hw F G hF hS alpha reaction hcoeff hgood hσlo hσhi hbound₀)
+  exact DifferentialGeometry.Analysis.Parabolic.tendsto_top_principalCoefficient
+    g₀ T P J σ σ₀ hσ fref f f₀ w w₀ hf hw₀ hw F G hF hS alpha reaction
+    ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hgood hσlo hσhi hbound₀ aTop aTop₀ haTop haTop₀
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -3593,163 +3505,10 @@ private theorem reference_exists_selected_coefficient_family
         TendstoUniformlyOn W (W x₀) l (Icc 0 T) →
         Tendsto (fun x => (a x, b x)) l (𝓝 (a x₀, b x₀)) := by
   intro R L K K₀ P₀ J₀ A₂ P₂ A U hcoeff hf hWU hgood ha₂physical hb₂physical
-  classical
-  let BF := circleHsPiInclusion g (Fin n)
-    (by push_cast; linarith :
-      ((k + 1 + 2 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-  let BV := circleHsPiInclusion g (Fin n)
-    (by push_cast; linarith :
-      ((k + 1 + 2 : ℕ) : ℝ) + 1 ≤ ((k + 2 : ℕ) : ℝ) + 2)
-  let BW := circleHsPiInclusion g (Fin n)
-    (by push_cast; linarith :
-      ((k + 1 + 1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
-  let Rr := circleHsPiInclusion g (Fin n)
-    (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-      ((1 : ℕ) : ℝ) + 2 ≤ ((k + 1 + 2 : ℕ) : ℝ) + 1)
-  let Lr := circleHsPiInclusion g (Fin n)
-    (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-      ((1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 1 : ℕ) : ℝ) + 1)
-  let Br := circleHsPiInclusion g (Fin n)
-    (by push_cast; linarith :
-      ((k + 1 + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 2 : ℕ) : ℝ) + 1)
-  let Ur := fun x => BV.compLpL 2 (timeMeasure T) (U x)
-  let Wr := fun x t => BW (W x t)
-  have hRF (v : CircleHsPi g (Fin n) (((k + 3 : ℕ) : ℝ) + 2)) : Rr (BF v) = R v := by
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  have hLW (v : CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) : Lr (BW v) = L v := by
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  have hWraw (x : X) : ContinuousOn (Wr x) (Icc 0 T) :=
-    BW.continuous.comp_continuousOn (hW x)
-  have hfraw (x : X) : Rr (BF (fHigh x)) = (f x).val := (hRF _).trans (hf x)
-  have hWVraw (x : X) : Wr x =ᵐ[timeMeasure T] fun t => Br (Ur x t) := by
-    filter_upwards [hWU x, BV.coeFn_compLpL (p := 2) (μ := timeMeasure T) (U x)]
-      with t hwt hvt
-    change BW (W x t) = Br (BV.compLpL 2 (timeMeasure T) (U x) t)
-    rw [hwt, hvt]
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  have hgoodraw (x : X) :
-      -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖Lr (Wr x t)‖ ≤ ρ := by
-    refine ⟨(hgood x).1, (hgood x).2.1, ?_⟩
-    intro t ht
-    change ‖Lr (BW (W x t))‖ ≤ ρ
-    rw [hLW]
-    exact (hgood x).2.2 t ht
-  have hex (x : X) := reference_exists_successor_coefficients_timeShift
-    g k T (σ x) fref (f x) (BF (fHigh x)) (Ur x) (Wr x) (hWraw x)
-    diffusion drift hdiffusion hdrift hS alpha reaction (a₂ x) (b₂ x) (ha₂ x) (hb₂ x)
-    hcoeff (hfraw x) (hWVraw x) (hgoodraw x).1 (hgoodraw x).2.1 (hgoodraw x).2.2
-    (by
-      change (fun t => A₂ (a₂ x t)) =ᵐ[timeMeasure T]
-        (fun t => alpha (f x) (σ x + t) (Lr (Wr x t)))
-      simpa only [Wr, hLW] using ha₂physical x)
-    (by
-      change (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ x t))
-        =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (Lr (Wr x t)))
-      simpa only [Wr, hLW] using hb₂physical x)
-  choose ar br har₂ hbr₂ har hbr using hex
-  let C := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
-  let CP := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => C)
-  let a := fun x => C.compLpL 2 (timeMeasure T) (ar x)
-  let b := fun x => CP.compLpL 2 (timeMeasure T) (br x)
-  refine ⟨a, b, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x
-    filter_upwards [C.coeFn_compLpL (p := 2) (μ := timeMeasure T) (ar x), har₂ x]
-      with t hct ht
-    change P₂ (C.compLpL 2 (timeMeasure T) (ar x) t) = a₂ x t
-    rw [hct]
-    convert ht using 1
-    apply TensorHs.ext
-    rfl
-  · intro x
-    filter_upwards [CP.coeFn_compLpL (p := 2) (μ := timeMeasure T) (br x), hbr₂ x]
-      with t hct ht
-    change (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂))
-      (CP.compLpL 2 (timeMeasure T) (br x) t) = b₂ x t
-    rw [hct]
-    convert ht using 1
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  · intro x
-    filter_upwards [C.coeFn_compLpL (p := 2) (μ := timeMeasure T) (ar x), har x]
-      with t hct ht
-    change A (C.compLpL 2 (timeMeasure T) (ar x) t) = _
-    rw [hct]
-    change _ = alpha (f x) (σ x + t) (Lr (Wr x t)) at ht
-    simp only [Wr, hLW] at ht
-    convert ht using 1
-    apply TensorHs.ext
-    rfl
-  · intro x
-    filter_upwards [CP.coeFn_compLpL (p := 2) (μ := timeMeasure T) (br x), hbr x]
-      with t hct ht
-    change (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A))
-      (CP.compLpL 2 (timeMeasure T) (br x) t) = _
-    rw [hct]
-    change _ = reaction (f x) (σ x + t) (Lr (Wr x t)) at ht
-    simp only [Wr, hLW] at ht
-    convert ht using 1
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  · intro l x₀ hσ hfHigh hforce hWlim
-    let D := maximalRegularityVectorFieldL
-      (ι := Fin n) (g := g) (r := 0) (s := 0) ((k + 2 : ℕ) : ℝ) hT.le
-    have hUlim : Tendsto U l (𝓝 (U x₀)) := by
-      have hD := (D.continuous.tendsto (force x₀)).comp hforce
-      have heq (v : timeL2 (CircleHsPi g (Fin n) ((k + 2 : ℕ) : ℝ)) T) :
-          D v = maximalRegularityDuhamelVectorField hT 0 v :=
-        maximalRegularityVectorFieldL_eq_duhamel hT v
-      simpa only [U, Function.comp_def, heq] using hD
-    have hUr : Tendsto Ur l (𝓝 (Ur x₀)) :=
-      ((BV.compLpL 2 (timeMeasure T)).continuous.tendsto (U x₀)).comp hUlim
-    have hfr : Tendsto (fun x => BF (fHigh x)) l (𝓝 (BF (fHigh x₀))) :=
-      (BF.continuous.tendsto (fHigh x₀)).comp hfHigh
-    have hWr : TendstoUniformlyOn Wr (Wr x₀) l (Icc 0 T) :=
-      BW.uniformContinuous.comp_tendstoUniformlyOn hWlim
-    have hraw := reference_selected_coefficients_tendsto_timeShift
-      g k T σ (σ x₀) hσ 0 (fun x => BF (fHigh x)) (BF (fHigh x₀)) hfr
-      fref f (f x₀) diffusion drift hdiffusion hdrift hS alpha reaction
-      Ur (Ur x₀) Wr (Wr x₀) ar (ar x₀) br (br x₀) hUr (hWraw x₀) hWr
-      hcoeff (by simpa only [zero_add] using hfraw)
-      (by simpa only [zero_add] using hfraw x₀) hWVraw (hWVraw x₀)
-      (Eventually.of_forall hgoodraw) (hgoodraw x₀).1 (hgoodraw x₀).2.1
-      (hgoodraw x₀).2.2 (Eventually.of_forall har) (har x₀)
-      (Eventually.of_forall hbr) (hbr x₀)
-    have harlim : Tendsto ar l (𝓝 (ar x₀)) :=
-      (continuous_fst.tendsto (ar x₀, br x₀)).comp hraw
-    have hbrlim : Tendsto br l (𝓝 (br x₀)) :=
-      (continuous_snd.tendsto (ar x₀, br x₀)).comp hraw
-    exact (((C.compLpL 2 (timeMeasure T)).continuous.tendsto (ar x₀)).comp harlim).prodMk_nhds
-      (((CP.compLpL 2 (timeMeasure T)).continuous.tendsto (br x₀)).comp hbrlim)
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
+  exact DifferentialGeometry.Analysis.Parabolic.exists_continuousOn_selected_coefficient_family
+    (X := X) (n := n) g k hT σ fref f fHigh force W hW diffusion drift hdiffusion hdrift hS
+    alpha reaction a₂ b₂ ha₂ hb₂ ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hf hWU hgood
+    ha₂physical hb₂physical
 
 private theorem reference_exists_selected_coefficient_family_nat
     {X : Type*} {n : ℕ}
@@ -3959,49 +3718,10 @@ private theorem reference_exists_continuousOn_principalCoefficient_timeShift
         ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (aTop₁ x t)‖ ≤ (1 / 4 : ℝ)) ∧
       (∀ x, ∀ᵐ t ∂timeMeasure T,
         ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (aTop₁ x t)‖ ≤ (1 / 4 : ℝ)) := by
-  classical
   intro K E₁ hWpin
-  have hmem (x : X) :
-      MemLp (fun t => alpha (f x) (σ x + t) (W₂ x t)) ∞ (timeMeasure T) := by
-    have ha := (reference_shifted_coefficients_continuousOn
-      g₀ T (σ x) fref (f x) P J (W₂ x) (hW₂ x) F G hF hG hS alpha reaction
-      hcoeff (hgood x).1 (hgood x).2.1 (hgood x).2.2).1
-    obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn ha
-    apply memLp_top_of_bound (memLp_of_continuousOn ha).aestronglyMeasurable C
-    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht
-    exact hC t ht
-  let aRaw := fun x => (hmem x).toLp (fun t => alpha (f x) (σ x + t) (W₂ x t))
-  have hRaw (x : X) :
-      aRaw x =ᵐ[timeMeasure T] fun t => alpha (f x) (σ x + t) (W₂ x t) :=
-    (hmem x).coeFn_toLp
-  have hRawCont : ContinuousOn aRaw U := by
-    intro x₀ hx₀
-    have hWlim := tendstoUniformlyOn_continuousOn_duhamel_representatives hT
-      (gforce x₀) gforce (W₂ x₀) W₂ (hW₂ x₀) hW₂ (hWpin x₀) hWpin
-      (hforce x₀ hx₀)
-    exact reference_shifted_principalCoefficient_tendsto_top
-      g₀ T P J σ (σ x₀) (hσ x₀ hx₀) fref f (f x₀) W₂ (W₂ x₀)
-      (hf x₀ hx₀) (hW₂ x₀) hWlim F G hF hS alpha reaction hcoeff
-      (Eventually.of_forall hgood) (hgood x₀).1 (hgood x₀).2.1 (hgood x₀).2.2
-      aRaw (aRaw x₀) hRaw (hRaw x₀)
-  let N := E₁.compLpL ∞ (timeMeasure T)
-  let aTop₁ := fun x => N (aRaw x)
-  have haTop₁ (x : X) :
-      aTop₁ x =ᵐ[timeMeasure T] fun t => E₁ (alpha (f x) (σ x + t) (W₂ x t)) := by
-    filter_upwards [E₁.coeFn_compLpL (p := ∞) (μ := timeMeasure T) (aRaw x), hRaw x]
-      with t hN hR
-    exact hN.trans (congrArg E₁ hR)
-  have hbound (x : X) : ∀ᵐ t ∂timeMeasure T,
-      ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (aTop₁ x t)‖ ≤ (1 / 4 : ℝ) ∧
-      ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (aTop₁ x t)‖ ≤ (1 / 4 : ℝ) := by
-    filter_upwards [haTop₁ x, ae_restrict_mem (μ := volume) measurableSet_Icc] with t hat ht
-    have htime : σ x + t ∈ Icc (-ρ) ρ := by
-      constructor <;> linarith [ht.1, ht.2, (hgood x).1, (hgood x).2.1]
-    rw [hat]
-    exact hprincipal (f x) (σ x + t) htime (W₂ x t) ((hgood x).2.2 t ht)
-  exact ⟨aTop₁, haTop₁, N.continuous.comp_continuousOn hRawCont,
-    fun x => (hbound x).mono fun _ h => h.1,
-    fun x => (hbound x).mono fun _ h => h.2⟩
+  exact DifferentialGeometry.Analysis.Parabolic.exists_continuousOn_principal_coefficient
+    (X := X) (n := n) g₀ hT P J σ hσ fref f hf gforce hforce W₂ hW₂ F G hF hG hS
+    alpha reaction ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hprincipal hgood hWpin
 
 end DifferentialGeometry.Analysis.Parabolic
 

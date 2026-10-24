@@ -8,6 +8,7 @@ import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import DifferentialGeometry.Topology.Handle.SmoothStage
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+import DifferentialGeometry.Topology.Handle.SmoothAttachment
 
 open Set Topology Manifold
 open scoped Manifold ContDiff
@@ -123,354 +124,63 @@ theorem exists_isManifold_of_isOpenEmbedding_of_ballChart
     have h2 := neg_abs_le ((κ x) 0)
     rw [mem_ball_zero_iff] at hb
     linarith
-  have hιU : IsOpen (ι '' U) := by
-    have h : range (fun p : U => ι p.val) = ι '' U := by
-      ext x
-      constructor
-      · rintro ⟨p, rfl⟩
-        exact ⟨p.val, p.2, rfl⟩
-      · rintro ⟨m, hm, rfl⟩
-        exact ⟨⟨m, hm⟩, rfl⟩
-    rw [← h]
-    exact hι.isOpen_range
-  let chartL : U → OpenPartialHomeomorph X (EuclideanHalfSpace 3) :=
-    fun p => (chartAt (EuclideanHalfSpace 3) p).lift_openEmbedding hι
-  let chartC : OpenPartialHomeomorph X (EuclideanHalfSpace 3) :=
-    κ.trans (halfSpaceShift (R + 1))
-  have hCsrc : ∀ x ∈ κ.source, x ∈ chartC.source := fun x hx => ⟨hx, hshift x hx⟩
-  let chartFn : X → OpenPartialHomeomorph X (EuclideanHalfSpace 3) := fun x =>
-    if hx : x ∈ ι '' U then chartL ⟨hx.choose, hx.choose_spec.1⟩ else chartC
-  let cs : ChartedSpace (EuclideanHalfSpace 3) X :=
-    { atlas := range chartL ∪ {chartC}
-      chartAt := chartFn
-      mem_chart_source := fun x => by
-        by_cases hx : x ∈ ι '' U
-        · simp only [chartFn, dite_eq_left hx]
-          exact ⟨_, mem_chart_source _ _, hx.choose_spec.2⟩
-        · simp only [chartFn, dite_eq_right hx]
-          exact hCsrc x ((hcov x).resolve_left hx)
-      chart_mem_atlas := fun x => by
-        by_cases hx : x ∈ ι '' U
-        · simp only [chartFn, dite_eq_left hx]
-          exact Or.inl ⟨_, rfl⟩
-        · simp only [chartFn, dite_eq_right hx]
-          exact Or.inr rfl }
-  refine ⟨cs, ?_, ?_⟩
-  · apply isManifold_of_contDiffOn (𝓡∂ 3) ∞ X
-    intro e e' he he'
-    have hT : ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞ (e.symm.trans e') (e.symm.trans e').source := by
-      change e ∈ range chartL ∪ {chartC} at he
-      change e' ∈ range chartL ∪ {chartC} at he'
-      rcases he with ⟨p, rfl⟩ | he
-      · rcases he' with ⟨q, rfl⟩ | he'
-        · change ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞
-            (((chartAt (EuclideanHalfSpace 3) p).lift_openEmbedding hι).symm.trans
-              ((chartAt (EuclideanHalfSpace 3) q).lift_openEmbedding hι))
-            (((chartAt (EuclideanHalfSpace 3) p).lift_openEmbedding hι).symm.trans
-              ((chartAt (EuclideanHalfSpace 3) q).lift_openEmbedding hι)).source
-          rw [OpenPartialHomeomorph.lift_openEmbedding_trans]
-          exact (contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas q)).comp
-            ((contMDiffOn_symm_of_mem_maximalAtlas
-              (IsManifold.chart_mem_maximalAtlas p)).mono fun z hz => hz.1)
-            fun z hz => hz.2
-        · rw [mem_singleton_iff] at he'
-          subst he'
-          intro y hy
-          apply ContMDiffAt.contMDiffWithinAt
-          have hy1 : y ∈ (chartAt (EuclideanHalfSpace 3) p).target := hy.1
-          have hmS : ι ((chartAt (EuclideanHalfSpace 3) p).symm y).val ∈ κ.source := hy.2.1
-          have h1 : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞ (chartAt (EuclideanHalfSpace 3) p).symm y :=
-            (contMDiffOn_symm_of_mem_maximalAtlas
-              (IsManifold.chart_mem_maximalAtlas p)).contMDiffAt
-              ((chartAt (EuclideanHalfSpace 3) p).open_target.mem_nhds hy1)
-          have h2 : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞ (Subtype.val : U → M)
-              ((chartAt (EuclideanHalfSpace 3) p).symm y) :=
-            contMDiff_subtype_val.contMDiffAt
-          have h3 := hfwd _ ((chartAt (EuclideanHalfSpace 3) p).symm y).2 hmS
-          have h4 : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞
-              (halfSpaceShift (R + 1)) (κ (ι ((chartAt (EuclideanHalfSpace 3) p).symm y).val)) :=
-            (halfSpaceShift_contMDiffOn _).contMDiffAt
-              ((halfSpaceShift (R + 1)).open_source.mem_nhds (hshift _ hmS))
-          have hc := h4.comp y (h3.comp y (h2.comp y h1))
-          exact hc
-      · rw [mem_singleton_iff] at he
-        subst he
-        rcases he' with ⟨q, rfl⟩ | he'
-        · intro y hy
-          apply ContMDiffAt.contMDiffWithinAt
-          have key : ∀ y' ∈ (chartC.symm.trans (chartL q)).source,
-              (halfSpaceShift (R + 1)).symm y' ∈ κ.target ∧
-                κ.symm ((halfSpaceShift (R + 1)).symm y') ∈ ι '' U := by
-            intro y' hy'
-            obtain ⟨p', -, hpe⟩ := hy'.2
-            exact ⟨hy'.1.2, ⟨p'.val, p'.2, hpe⟩⟩
-          let ΘU : EuclideanSpace ℝ (Fin 3) → U := fun w =>
-            if h : Θ w ∈ U then ⟨Θ w, h⟩ else q
-          have heq : ∀ᶠ y' in 𝓝 y, (chartC.symm.trans (chartL q)) y' =
-              ((chartAt (EuclideanHalfSpace 3) q) ∘ ΘU ∘ (halfSpaceShift (R + 1)).symm) y' := by
-            filter_upwards [(chartC.symm.trans (chartL q)).open_source.mem_nhds hy] with y' hy'
-            obtain ⟨hvt, hvU⟩ := key y' hy'
-            obtain ⟨hΘU, hκ, -⟩ := hbwd _ hvt hvU
-            have hk : ΘU ((halfSpaceShift (R + 1)).symm y') =
-                ⟨Θ ((halfSpaceShift (R + 1)).symm y'), hΘU⟩ := dite_eq_left hΘU
-            change (chartL q) (κ.symm ((halfSpaceShift (R + 1)).symm y')) = _
-            rw [hκ, Function.comp_apply, Function.comp_apply, hk]
-            exact OpenPartialHomeomorph.lift_openEmbedding_apply (chartAt (EuclideanHalfSpace 3) q)
-              hι (x := ⟨Θ ((halfSpaceShift (R + 1)).symm y'), hΘU⟩)
-          obtain ⟨hvt, hvU⟩ := key y hy
-          obtain ⟨hΘU, hκ, hΘs⟩ := hbwd _ hvt hvU
-          have hnbhd : ∀ᶠ w in 𝓝 ((halfSpaceShift (R + 1)).symm y), Θ w ∈ U := by
-            filter_upwards [(κ.isOpen_inter_preimage_symm hιU).mem_nhds ⟨hvt, hvU⟩] with w hw
-            exact (hbwd w hw.1 hw.2).1
-          have hΘUat : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞ ΘU
-              ((halfSpaceShift (R + 1)).symm y) := by
-            refine (ContMDiffAt.subtypeVal_comp_iff U ΘU _).mp ?_
-            apply hΘs.congr_of_eventuallyEq
-            filter_upwards [hnbhd] with w hw
-            simp only [Function.comp_apply, ΘU, dite_eq_left hw]
-          have hq' : ΘU ((halfSpaceShift (R + 1)).symm y) ∈
-              (chartAt (EuclideanHalfSpace 3) q).source := by
-            obtain ⟨p', hp', hpe⟩ := hy.2
-            have hp'eq : p' = ΘU ((halfSpaceShift (R + 1)).symm y) := by
-              rw [show ΘU ((halfSpaceShift (R + 1)).symm y) =
-                ⟨Θ ((halfSpaceShift (R + 1)).symm y), hΘU⟩ from dite_eq_left hΘU]
-              exact hι.injective (hpe.trans hκ)
-            rw [← hp'eq]
-            exact hp'
-          have hT3 : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞ (chartAt (EuclideanHalfSpace 3) q)
-              (ΘU ((halfSpaceShift (R + 1)).symm y)) :=
-            (contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas q)).contMDiffAt
-              ((chartAt (EuclideanHalfSpace 3) q).open_source.mem_nhds hq')
-          have hT1 : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
-              (halfSpaceShift (R + 1)).symm y := (halfSpaceShift_symm_contMDiff _).contMDiffAt
-          exact (hT3.comp y (hΘUat.comp y hT1)).congr_of_eventuallyEq heq
-        · rw [mem_singleton_iff] at he'
-          subst he'
-          exact contMDiffOn_id.congr fun y hy => chartC.right_inv hy.1
-    have hcoord := hT.comp ((𝓡∂ 3).contMDiffOn_symm.mono
-      (inter_subset_right : (𝓡∂ 3).symm ⁻¹' (e.symm.trans e').source ∩ range (𝓡∂ 3) ⊆
-        range (𝓡∂ 3))) (fun z hz => hz.1)
-    exact ((𝓡∂ 3).contMDiff.comp_contMDiffOn hcoord).contDiffOn
-  · ext x
-    by_cases hx : x ∈ ι '' U
-    · obtain ⟨m, hm, rfl⟩ := hx
-      let p : U := ⟨m, hm⟩
-      have hsrc : ι m ∈ (chartL p).source := ⟨p, mem_chart_source _ p, rfl⟩
-      have h1 := isBoundaryPoint_iff_any_chart_real (𝓡∂ 3) hsrc
-      have h2 := isBoundaryPoint_iff_any_chart_real (𝓡∂ 3)
-        (mem_chart_source (EuclideanHalfSpace 3) m)
-      have hval : (chartL p) (ι m) = chartAt (EuclideanHalfSpace 3) p p :=
-        OpenPartialHomeomorph.lift_openEmbedding_apply (chartAt (EuclideanHalfSpace 3) p) hι
-          (x := p)
-      have hval2 : chartAt (EuclideanHalfSpace 3) p p = chartAt (EuclideanHalfSpace 3) m m := rfl
-      change (𝓡∂ 3).IsBoundaryPoint (ι m) ↔ _
-      rw [h1, hval, hval2, ← h2]
-      constructor
-      · intro hb
-        exact ⟨m, ⟨hm, hb⟩, rfl⟩
-      · rintro ⟨m', ⟨hm', hb⟩, he⟩
-        have hmm : m' = m := congrArg Subtype.val
-          (hι.injective (show ι (⟨m', hm'⟩ : U).val = ι (⟨m, hm⟩ : U).val from he))
-        rwa [← hmm]
-    · have hxS : x ∈ κ.source := (hcov x).resolve_left hx
-      constructor
-      · intro hb
-        exfalso
-        have h1 := (isBoundaryPoint_iff_any_chart_real (𝓡∂ 3) (hCsrc x hxS)).mp hb
-        rw [frontier_range_modelWithCornersEuclideanHalfSpace] at h1
-        have h3 : (𝓡∂ 3) (chartC x) = κ x + EuclideanSpace.single 0 (R + 1) :=
-          halfSpaceShift_val (hshift x hxS)
-        have h5 : (0 : ℝ) = ((𝓡∂ 3) (chartC x)) 0 := h1
-        have h6 : (κ x + EuclideanSpace.single 0 (R + 1) : EuclideanSpace ℝ (Fin 3)) 0 =
-            κ x 0 + (R + 1) := by simp
-        rw [h3, h6] at h5
-        linarith [hshift x hxS]
-      · rintro ⟨m, ⟨hm, -⟩, rfl⟩
-        exact absurd ⟨m, hm, rfl⟩ hx
-
-theorem exists_capChart_of_radialCollar
-    {M : Type} [TopologicalSpace M] [T2Space M]
-    {A P : Type} [TopologicalSpace A] [TopologicalSpace P] [CompactSpace A] [T2Space P]
-    {i : A → P} (hi : IsClosedEmbedding i) {ψ : A → M}
-    (hψ : IsClosedEmbedding ψ) (Ext : P ≃ₜ ClosedCell 3)
-    (hExt : ∀ z, ‖(Ext z : EuclideanSpace ℝ (Fin 3))‖ = 1 ↔ z ∈ range i)
-    {a : ℝ} {V : Set M} {θ : M → EuclideanSpace ℝ (Fin 3)}
-    {Θ : EuclideanSpace ℝ (Fin 3) → M} (ha : 0 < a) (hV : IsOpen V)
-    (hθV : ∀ m ∈ V, 1 ≤ ‖θ m‖ ∧ ‖θ m‖ < 1 + a)
-    (hΘV : ∀ v, 1 ≤ ‖v‖ → ‖v‖ < 1 + a → Θ v ∈ V)
-    (hΘθ : ∀ m ∈ V, Θ (θ m) = m) (hθΘ : ∀ v, 1 ≤ ‖v‖ → ‖v‖ < 1 + a → θ (Θ v) = v)
-    (hΘi : ∀ z, Θ (Ext (i z)) = ψ z) (hθc : ContinuousOn θ V)
-    (hΘc : ContinuousOn Θ {v | 1 ≤ ‖v‖ ∧ ‖v‖ < 1 + a}) :
-    ∃ κ : OpenPartialHomeomorph (AdjunctionSpace i ψ) (EuclideanSpace ℝ (Fin 3)),
-      κ.target = Metric.ball 0 (1 + a) ∧
-      κ.source = range (adjunctionCell i ψ) ∪ adjunctionLower ψ '' V ∧
-      (∀ m, κ (adjunctionLower ψ m) = θ m) ∧
-      (∀ v, ‖v‖ ≤ 1 → κ.symm v ∈ range (adjunctionCell i ψ)) ∧
-      ∀ v, 1 < ‖v‖ → κ.symm v = adjunctionLower ψ (Θ v) := by
-  classical
-  have hExti : ∀ z, ‖(Ext (i z) : EuclideanSpace ℝ (Fin 3))‖ = 1 :=
-    fun z => (hExt _).mpr ⟨z, rfl⟩
-  have hθψ : ∀ z, θ (ψ z) = Ext (i z) := by
-    intro z
-    rw [← hΘi z]
-    exact hθΘ _ (hExti z).ge (by rw [hExti z]; linarith)
-  have hψV : ∀ z, ψ z ∈ V := by
-    intro z
-    rw [← hΘi z]
-    exact hΘV _ (hExti z).ge (by rw [hExti z]; linarith)
-  have hlowCE : IsClosedEmbedding (adjunctionLower (i := i) ψ) :=
-    isClosedEmbedding_adjunctionLower i ψ hi.injective hψ.injective hi.continuous hψ.continuous
-  have hcellCE : IsClosedEmbedding (adjunctionCell i ψ) :=
-    isClosedEmbedding_adjunctionCell i ψ hi.injective hψ.injective hi.continuous hψ.continuous
-  have hlowinj : Function.Injective (adjunctionLower (i := i) ψ) :=
-    adjunctionLower_injective i ψ hi.injective
-  have hcl : ∀ b m, adjunctionCell i ψ b = adjunctionLower ψ m → ∃ z, i z = b ∧ ψ z = m :=
-    fun b m h => (adjunctionCell_eq_lower_iff i ψ hi.injective b m).mp h
-  let C : Set (AdjunctionSpace i ψ) := range (adjunctionCell i ψ) ∪ adjunctionLower ψ '' V
-  have hClow : ∀ m, adjunctionLower (i := i) ψ m ∈ C ↔ m ∈ V := by
-    intro m
-    constructor
-    · rintro (⟨b, hb⟩ | ⟨m', hm', he⟩)
-      · obtain ⟨z, -, hz⟩ := hcl b m hb
-        rw [← hz]
-        exact hψV z
-      · rwa [hlowinj he] at hm'
-    · intro hm
-      exact Or.inr ⟨m, hm, rfl⟩
-  have hq := isQuotientMap_adjunctionMk i ψ
-  have hCopen : IsOpen C := by
-    rw [← hq.isOpen_preimage, isOpen_sum_iff]
-    constructor
-    · have h : Sum.inl ⁻¹' (adjunctionMk i ψ ⁻¹' C) = univ :=
-        eq_univ_of_forall fun b => Or.inl ⟨b, rfl⟩
-      rw [h]
-      exact isOpen_univ
-    · have h : Sum.inr ⁻¹' (adjunctionMk i ψ ⁻¹' C) = V := by
-        ext m
-        exact hClow m
-      rw [h]
-      exact hV
-  let κ : AdjunctionSpace i ψ → EuclideanSpace ℝ (Fin 3) :=
-    Quot.lift (Sum.elim (fun b => (Ext b : EuclideanSpace ℝ (Fin 3))) θ) (by
-      rintro _ _ ⟨z, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
-      · exact (hθψ z).symm
-      · exact hθψ z)
-  have hκc : ∀ b, κ (adjunctionCell i ψ b) = Ext b := fun b => rfl
-  let projCB : EuclideanSpace ℝ (Fin 3) → ClosedCell 3 := fun v =>
-    ⟨(max 1 ‖v‖)⁻¹ • v, by
-      have hpos : 0 < max 1 ‖v‖ := lt_of_lt_of_le one_pos (le_max_left _ _)
-      rw [norm_smul, norm_inv, Real.norm_of_nonneg hpos.le, inv_mul_le_iff₀ hpos, mul_one]
-      exact le_max_right _ _⟩
-  have hprojC : Continuous projCB :=
-    (((continuous_const.max continuous_norm).inv₀ fun v =>
-      (lt_of_lt_of_le one_pos (le_max_left _ _)).ne').smul continuous_id).subtype_mk _
-  have hproj1 : ∀ v : EuclideanSpace ℝ (Fin 3), ‖v‖ ≤ 1 →
-      (projCB v : EuclideanSpace ℝ (Fin 3)) = v := by
-    intro v hv
-    change (max 1 ‖v‖)⁻¹ • v = v
-    rw [max_eq_left hv, inv_one, one_smul]
-  let κinv : EuclideanSpace ℝ (Fin 3) → AdjunctionSpace i ψ := fun v =>
-    if ‖v‖ ≤ 1 then adjunctionCell i ψ (Ext.symm (projCB v)) else adjunctionLower ψ (Θ v)
-  have hseam : ∀ v : EuclideanSpace ℝ (Fin 3), ‖v‖ = 1 →
-      adjunctionCell i ψ (Ext.symm (projCB v)) = adjunctionLower ψ (Θ v) := by
-    intro v hv
-    have hE : (Ext (Ext.symm (projCB v)) : EuclideanSpace ℝ (Fin 3)) = v := by
-      rw [Homeomorph.apply_symm_apply, hproj1 v hv.le]
-    obtain ⟨z, hz⟩ := (hExt _).mp (by rw [hE, hv])
-    rw [← hz, adjunction_coherence i ψ z, ← hΘi z, hz, hE]
-  have hK1 : ∀ x ∈ C, κ x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (1 + a) := by
-    rintro _ (⟨b, rfl⟩ | ⟨m, hm, rfl⟩)
-    · rw [mem_ball_zero_iff]
-      exact lt_of_le_of_lt (Ext b).2 (by linarith)
-    · rw [mem_ball_zero_iff]
-      exact (hθV m hm).2
-  have hK2 : ∀ x ∈ C, κinv (κ x) = x := by
-    rintro _ (⟨b, rfl⟩ | ⟨m, hm, rfl⟩)
-    · have hle : ‖(Ext b : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := (Ext b).2
-      dsimp only [κinv]
-      rw [hκc, ite_eq_left hle]
-      have hp : projCB (Ext b) = Ext b := Subtype.ext (hproj1 _ hle)
-      rw [hp, Homeomorph.symm_apply_apply]
-    · dsimp only [κinv]
-      change (if ‖θ m‖ ≤ 1 then adjunctionCell i ψ (Ext.symm (projCB (θ m)))
-        else adjunctionLower ψ (Θ (θ m))) = adjunctionLower ψ m
-      split_ifs with h
-      · rw [hseam _ (le_antisymm h (hθV m hm).1), hΘθ m hm]
-      · rw [hΘθ m hm]
-  have hK3 : ∀ v ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (1 + a),
-      κinv v ∈ C ∧ κ (κinv v) = v := by
-    intro v hv
-    rw [mem_ball_zero_iff] at hv
-    dsimp only [κinv]
-    split_ifs with h
-    · refine ⟨Or.inl ⟨_, rfl⟩, ?_⟩
-      rw [hκc, Homeomorph.apply_symm_apply, hproj1 v h]
-    · have h1 : 1 ≤ ‖v‖ := (not_le.mp h).le
-      exact ⟨(hClow _).mpr (hΘV v h1 hv), hθΘ v h1 hv⟩
-  have hκcell : ContinuousOn κ (range (adjunctionCell i ψ)) := by
-    rw [← image_univ]
-    exact hcellCE.isInducing.continuousOn_image_iff.mpr
-      (continuous_subtype_val.comp Ext.continuous).continuousOn
-  have hκlow : ContinuousOn κ (adjunctionLower ψ '' V) :=
-    hlowCE.isInducing.continuousOn_image_iff.mpr hθc
-  have hK4 : ContinuousOn κ C := by
-    intro x hx
-    have h1 : ContinuousWithinAt κ (range (adjunctionCell i ψ)) x := by
-      by_cases hxc : x ∈ range (adjunctionCell i ψ)
-      · exact hκcell x hxc
-      · exact continuousWithinAt_of_notMem_closure (by rwa [hcellCE.isClosed_range.closure_eq])
-    have h2 : ContinuousWithinAt κ (adjunctionLower ψ '' V) x := by
-      by_cases hxl : x ∈ adjunctionLower ψ '' V
-      · exact hκlow x hxl
-      · apply continuousWithinAt_of_notMem_closure
-        intro hcl'
-        have hxr : x ∈ range (adjunctionLower (i := i) ψ) :=
-          hlowCE.isClosed_range.closure_subset (closure_mono (image_subset_range _ _) hcl')
-        obtain ⟨m, rfl⟩ := hxr
-        exact hxl ⟨m, (hClow m).mp hx, rfl⟩
-    exact h1.union h2
-  have hK5 : ContinuousOn κinv (Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (1 + a)) := by
-    have hset : {v : EuclideanSpace ℝ (Fin 3) | ‖v‖ ≤ 1} = Metric.closedBall 0 1 := by
-      ext v
-      simp
-    refine ContinuousOn.if (p := fun v => ‖v‖ ≤ 1)
-      (f := fun v => adjunctionCell i ψ (Ext.symm (projCB v)))
-      (g := fun v => adjunctionLower ψ (Θ v)) ?_ ?_ ?_
-    · intro v hv
-      have hv2 := hv.2
-      rw [hset, frontier_closedBall (0 : EuclideanSpace ℝ (Fin 3)) one_ne_zero] at hv2
-      exact hseam v (mem_sphere_zero_iff_norm.mp hv2)
-    · exact ((continuous_adjunctionCell i ψ).comp
-        (Ext.symm.continuous.comp hprojC)).continuousOn
-    · have hsub : Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (1 + a) ∩
-          closure {v : EuclideanSpace ℝ (Fin 3) | ¬ ‖v‖ ≤ 1} ⊆
-          {v | 1 ≤ ‖v‖ ∧ ‖v‖ < 1 + a} := by
-        intro v hv
-        have hcl' : closure {v : EuclideanSpace ℝ (Fin 3) | ¬ ‖v‖ ≤ 1} ⊆ {v | 1 ≤ ‖v‖} :=
-          closure_minimal (fun w hw => (not_le.mp hw).le)
-            (isClosed_le continuous_const continuous_norm)
-        exact ⟨hcl' hv.2, mem_ball_zero_iff.mp hv.1⟩
-      exact (continuous_adjunctionLower i ψ).comp_continuousOn (hΘc.mono hsub)
-  refine ⟨{ toFun := κ
-            invFun := κinv
-            source := C
-            target := Metric.ball 0 (1 + a)
-            map_source' := hK1
-            map_target' := fun v hv => (hK3 v hv).1
-            left_inv' := hK2
-            right_inv' := fun v hv => (hK3 v hv).2
-            open_source := hCopen
-            open_target := Metric.isOpen_ball
-            continuousOn_toFun := hK4
-            continuousOn_invFun := hK5 }, rfl, rfl, fun m => rfl, fun v hv => ?_,
-    fun v hv => ?_⟩
-  · change κinv v ∈ _
-    dsimp only [κinv]
-    rw [ite_eq_left hv]
-    exact ⟨_, rfl⟩
-  · change κinv v = _
-    dsimp only [κinv]
-    rw [ite_eq_right (not_le.mpr hv)]
+  let κ' : OpenPartialHomeomorph X (EuclideanHalfSpace 3) := κ.trans (halfSpaceShift (R + 1))
+  have hcov' : ∀ x, x ∈ ι '' U ∨ ∃ j : Unit, x ∈ ((fun _ => κ') j).source := by
+    intro x
+    rcases hcov x with hx | hx
+    · exact Or.inl hx
+    · exact Or.inr ⟨(), hx, hshift x hx⟩
+  have hκκ' : ∀ j k : Unit, ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞
+      (((fun _ => κ') j).symm.trans ((fun _ => κ') k))
+      ((((fun _ => κ') j).symm.trans ((fun _ => κ') k)).source) := by
+    intro j k
+    exact contMDiffOn_id.congr fun y hy => κ'.right_inv hy.1
+  have hfwd' : ∀ j : Unit, ∀ m ∈ U, ι m ∈ ((fun _ => κ') j).source →
+      ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞ (fun m => ((fun _ => κ') j) (ι m)) m := by
+    intro j m hm hmS
+    have h1 : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
+        (fun m => κ (ι m)) m := hfwd m hm hmS.1
+    have h2 : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞
+        (halfSpaceShift (R + 1)) (κ (ι m)) :=
+      (halfSpaceShift_contMDiffOn (R + 1)).contMDiffAt
+        ((halfSpaceShift (R + 1)).open_source.mem_nhds hmS.2)
+    have hcomp : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞
+        (fun m => halfSpaceShift (R + 1) (κ (ι m))) m :=
+      ContMDiffAt.comp (f := fun m => κ (ι m)) (g := halfSpaceShift (R + 1)) m h2 h1
+    simpa only [κ', OpenPartialHomeomorph.coe_trans, Function.comp_apply] using hcomp
+  have hbwd' : ∀ j : Unit, ∀ y ∈ ((fun _ => κ') j).target,
+      ((fun _ => κ') j).symm y ∈ ι '' U →
+      (fun _ : Unit => fun y : EuclideanHalfSpace 3 => Θ ((halfSpaceShift (R + 1)).symm y)) j y ∈ U ∧
+      ((fun _ => κ') j).symm y =
+        ι ((fun _ : Unit => fun y : EuclideanHalfSpace 3 => Θ ((halfSpaceShift (R + 1)).symm y)) j y) ∧
+      ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞
+        ((fun _ : Unit => fun y : EuclideanHalfSpace 3 => Θ ((halfSpaceShift (R + 1)).symm y)) j) y := by
+    intro j y hy hyU
+    have hyU' : κ.symm ((halfSpaceShift (R + 1)).symm y) ∈ ι '' U := hyU
+    obtain ⟨hU, heq, hs⟩ := hbwd _ hy.2 hyU'
+    refine ⟨hU, ?_, ?_⟩
+    · exact heq
+    · exact hs.comp y (halfSpaceShift_symm_contMDiff (R + 1)).contMDiffAt
+  obtain ⟨cs, hman, hbd⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_isManifold_of_isOpenEmbedding_of_chartFamily
+      (n := 3) U ι hι (fun _ : Unit => κ') hcov' hκκ' hfwd' _ hbwd'
+  refine ⟨cs, hman, ?_⟩
+  ext x
+  constructor
+  · intro hx
+    rcases hcov x with hxU | hxS
+    · obtain ⟨m, hm, rfl⟩ := hxU
+      exact ⟨m, ⟨hm, (hbd m hm).mp hx⟩, rfl⟩
+    · have hxS' : x ∈ κ'.source := ⟨hxS, hshift x hxS⟩
+      have hnb : ¬ (𝓡∂ 3).IsBoundaryPoint x := by
+        intro hb
+        rw [isBoundaryPoint_iff_any_chart_real (𝓡∂ 3) hxS'] at hb
+        rw [frontier_range_modelWithCornersEuclideanHalfSpace] at hb
+        have hpos : 0 < (κ' x).val 0 := (κ'.map_source hxS').1
+        exact (ne_of_gt hpos) hb.symm
+      exact absurd hx hnb
+  · rintro ⟨m, ⟨hm, hmb⟩, rfl⟩
+    exact (hbd m hm).mpr hmb
 
 theorem isSmoothHandleStage_adjunction_of_radialCollar
     {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
@@ -491,131 +201,142 @@ theorem isSmoothHandleStage_adjunction_of_radialCollar
     IsSmoothHandleStage (AdjunctionSpace i ψ)
       (adjunctionLower ψ '' ((𝓡∂ 3).boundary M \ range ψ)) := by
   classical
-  obtain ⟨κ, hκt, hκs, hκl, hκin, hκout⟩ := exists_capChart_of_radialCollar hi hψ Ext hExt
-    ha hV hθV hΘV hΘθ hθΘ hΘi hθs.continuousOn hΘs.continuousOn
-  have hExti : ∀ z, ‖(Ext (i z) : EuclideanSpace ℝ (Fin 3))‖ = 1 :=
-    fun z => (hExt _).mpr ⟨z, rfl⟩
-  have hθψ : ∀ z, θ (ψ z) = Ext (i z) := by
-    intro z
-    rw [← hΘi z]
-    exact hθΘ _ (hExti z).ge (by rw [hExti z]; linarith)
-  have hψV : ∀ z, ψ z ∈ V := by
-    intro z
-    rw [← hΘi z]
-    exact hΘV _ (hExti z).ge (by rw [hExti z]; linarith)
-  have hT2 : T2Space (AdjunctionSpace i ψ) :=
-    adjunction_t2Space i ψ hi.injective hψ.injective hi.continuous hψ.continuous
-  have hlowCE : IsClosedEmbedding (adjunctionLower (i := i) ψ) :=
-    isClosedEmbedding_adjunctionLower i ψ hi.injective hψ.injective hi.continuous hψ.continuous
-  have hlowinj : Function.Injective (adjunctionLower (i := i) ψ) :=
-    adjunctionLower_injective i ψ hi.injective
-  have hcl : ∀ b m, adjunctionCell i ψ b = adjunctionLower ψ m → ∃ z, i z = b ∧ ψ z = m :=
-    fun b m h => (adjunctionCell_eq_lower_iff i ψ hi.injective b m).mp h
-  have hcover : ∀ x : AdjunctionSpace i ψ,
-      x ∈ range (adjunctionCell i ψ) ∨ x ∈ range (adjunctionLower (i := i) ψ) := by
-    intro x
-    have hx : x ∈ range (adjunctionCell i ψ) ∪ range (adjunctionLower (i := i) ψ) := by
-      rw [adjunction_inclusions_cover i ψ]
-      trivial
-    exact hx
-  let Mc : TopologicalSpace.Opens M := ⟨(range ψ)ᶜ, hψ.isClosed_range.isOpen_compl⟩
-  have hLlow : ∀ m, adjunctionLower (i := i) ψ m ∈ adjunctionLower ψ '' (Mc : Set M) ↔
-      m ∉ range ψ := by
-    intro m
+  let shift : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 (1 + a)
+  let ExtZ : P → EuclideanSpace ℝ (Fin 3) := fun z => (Ext z : EuclideanSpace ℝ (Fin 3))
+  let O : Set (EuclideanSpace ℝ (Fin 3)) := {v | 1 ≤ ‖v‖ ∧ ‖v‖ < 1 + a}
+  have hExtRange : range ExtZ = {v : EuclideanSpace ℝ (Fin 3) | ‖v‖ ≤ 1} := by
+    ext v
     constructor
-    · rintro ⟨m', hm', he⟩
-      rw [hlowinj he] at hm'
-      exact hm'
-    · intro hm
-      exact ⟨m, hm, rfl⟩
-  have hLcell : ∀ b, adjunctionCell i ψ b ∉ adjunctionLower ψ '' (Mc : Set M) := by
-    rintro b ⟨m, hm, he⟩
-    obtain ⟨z, -, hz⟩ := hcl b m he.symm
-    exact hm ⟨z, hz⟩
-  have hLopen : IsOpen (adjunctionLower (i := i) ψ '' (Mc : Set M)) := by
-    rw [← (isQuotientMap_adjunctionMk i ψ).isOpen_preimage, isOpen_sum_iff]
-    constructor
-    · have h : Sum.inl ⁻¹' (adjunctionMk i ψ ⁻¹' (adjunctionLower ψ '' (Mc : Set M))) = ∅ :=
-        eq_empty_of_forall_notMem fun b hb => hLcell b hb
-      rw [h]
-      exact isOpen_empty
-    · have h : Sum.inr ⁻¹' (adjunctionMk i ψ ⁻¹' (adjunctionLower ψ '' (Mc : Set M))) =
-          (range ψ)ᶜ := by
-        ext m
-        exact hLlow m
-      rw [h]
-      exact hψ.isClosed_range.isOpen_compl
-  have hLE : IsOpenEmbedding (fun p : Mc => adjunctionLower (i := i) ψ p.val) := by
-    refine ⟨hlowCE.isEmbedding.comp IsEmbedding.subtypeVal, ?_⟩
-    have h : range (fun p : Mc => adjunctionLower (i := i) ψ p.val) =
-        adjunctionLower ψ '' (Mc : Set M) := by
-      ext x
-      constructor
-      · rintro ⟨p, rfl⟩
-        exact ⟨p.val, p.2, rfl⟩
-      · rintro ⟨m, hm, rfl⟩
-        exact ⟨⟨m, hm⟩, rfl⟩
-    rw [h]
-    exact hLopen
-  have hΘout : ∀ w : EuclideanSpace ℝ (Fin 3), 1 < ‖w‖ → ‖w‖ < 1 + a → Θ w ∉ range ψ := by
-    rintro w h1 h2 ⟨z, hz⟩
-    have h := hθΘ w h1.le h2
-    rw [← hz, hθψ z] at h
-    have hn := hExti z
-    rw [h] at hn
-    linarith
-  have hcov : ∀ x, x ∈ adjunctionLower ψ '' (Mc : Set M) ∨ x ∈ κ.source := by
-    intro x
-    rw [hκs]
-    rcases hcover x with ⟨b, rfl⟩ | ⟨m, rfl⟩
-    · exact Or.inr (Or.inl ⟨b, rfl⟩)
-    · by_cases hm : m ∈ range ψ
-      · obtain ⟨z, rfl⟩ := hm
-        exact Or.inr (Or.inr ⟨ψ z, hψV z, rfl⟩)
-      · exact Or.inl ⟨m, hm, rfl⟩
-  have hfwd : ∀ m ∈ Mc, adjunctionLower (i := i) ψ m ∈ κ.source →
+    · rintro ⟨z, rfl⟩
+      exact (Ext z).2
+    · intro hv
+      obtain ⟨z, hz⟩ := Ext.surjective (⟨v, hv⟩ : ClosedCell 3)
+      exact ⟨z, by change (Ext z : EuclideanSpace ℝ (Fin 3)) = v; rw [hz]⟩
+  have hExt' : IsClosedEmbedding ExtZ := by
+    refine Continuous.isClosedEmbedding ?_ ?_
+    · exact continuous_subtype_val.comp Ext.continuous
+    · intro x y h
+      exact Ext.injective (Subtype.ext h)
+  have hHO : ∀ p ∈ O, p ∈ range ExtZ → p ∈ range (ExtZ ∘ i) := by
+    rintro p ⟨hp1, -⟩ hpR
+    obtain ⟨b, rfl⟩ := hpR
+    have hb : (ExtZ b) ∈ {v : EuclideanSpace ℝ (Fin 3) | ‖v‖ ≤ 1} := by
+      rw [← hExtRange]
+      exact ⟨b, rfl⟩
+    have hn : ‖ExtZ b‖ = 1 := le_antisymm hb hp1
+    obtain ⟨z, hz⟩ := (hExt b).mp hn
+    exact ⟨z, by simp only [Function.comp_apply, hz]⟩
+  have hiO : ∀ z, ExtZ (i z) ∈ O := by
+    intro z
+    have hn : ‖ExtZ (i z)‖ = 1 := (hExt (i z)).mpr ⟨z, rfl⟩
+    exact ⟨hn.ge, by rw [hn]; linarith⟩
+  have hOcl : closure O ∩ range ExtZ ⊆ O := by
+    rintro p ⟨hpc, hpR⟩
+    rw [hExtRange] at hpR
+    have hcl : closure O ⊆ {v : EuclideanSpace ℝ (Fin 3) | 1 ≤ ‖v‖ ∧ ‖v‖ ≤ 1 + a} := by
+      refine closure_minimal ?_ ?_
+      · rintro v ⟨h1, h2⟩
+        exact ⟨h1, h2.le⟩
+      · exact (isClosed_le continuous_const continuous_norm).inter
+          (isClosed_le continuous_norm continuous_const)
+    obtain ⟨h1, -⟩ := hcl hpc
+    exact ⟨h1, lt_of_le_of_lt hpR (by linarith)⟩
+  have hθVO : MapsTo θ V O := hθV
+  have hΘOV : MapsTo Θ O V := fun p hp => hΘV p hp.1 hp.2
+  let D : Unit → Set (EuclideanSpace ℝ (Fin 3)) := fun _ => Metric.ball 0 (1 + a)
+  have hD : ∀ j : Unit, IsOpen (D j) := fun _ => Metric.isOpen_ball
+  let Tg : Unit → Set (EuclideanHalfSpace 3) := fun _ => {y | ‖y.val - shift‖ < 1 + a}
+  have hTg : ∀ j : Unit, IsOpen (Tg j) := by
+    intro j
+    exact isOpen_lt (continuous_norm.comp (continuous_subtype_val.sub continuous_const))
+      continuous_const
+  let ζ : Unit → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) :=
+    fun _ p => p + shift
+  let ζinv : Unit → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) :=
+    fun _ y => y - shift
+  have hcoord : ∀ p : EuclideanSpace ℝ (Fin 3), ‖p‖ < 1 + a → 0 ≤ (p + shift) 0 := by
+    intro p hp
+    have h1 : ‖p 0‖ ≤ ‖p‖ := PiLp.norm_apply_le p 0
+    rw [Real.norm_eq_abs] at h1
+    have h2 := neg_abs_le (p 0)
+    have h3 : 0 < p 0 + (1 + a) := by linarith
+    have h4 : (p + shift) 0 = p 0 + (1 + a) := by simp [shift]
+    rw [h4]
+    exact h3.le
+  have hζ : ∀ j : Unit, ∀ p ∈ D j, p ∈ range ExtZ ∪ O →
+      0 ≤ ζ j p 0 ∧ toHalfSpace (ζ j p) ∈ Tg j := by
+    intro j p hp _
+    have hp' : ‖p‖ < 1 + a := by simpa [D] using hp
+    have h0 := hcoord p hp'
+    refine ⟨by simpa [ζ] using h0, ?_⟩
+    have hval : (toHalfSpace (ζ j p)).val = p + shift :=
+      toHalfSpace_val (by simpa [ζ] using h0)
+    simp only [Tg, Set.mem_ofPred_eq]
+    rw [hval]
+    simpa [ζ] using hp'
+  have hζinv : ∀ j : Unit, ∀ y ∈ Tg j,
+      ζinv j y.val ∈ D j ∧ ζinv j y.val ∈ range ExtZ ∪ O := by
+    intro j y hy
+    have hy' : ‖y.val - shift‖ < 1 + a := hy
+    refine ⟨by simpa [D, ζinv] using hy', ?_⟩
+    by_cases hle : ‖y.val - shift‖ ≤ 1
+    · exact Or.inl (by rw [hExtRange]; simpa [ζinv] using hle)
+    · exact Or.inr ⟨(not_le.mp hle).le, by simpa [ζinv] using hy'⟩
+  have hleft : ∀ j : Unit, ∀ p ∈ D j, p ∈ range ExtZ ∪ O → ζinv j (ζ j p) = p := by
+    intro j p _ _
+    simp [ζ, ζinv]
+  have hright : ∀ j : Unit, ∀ y ∈ Tg j, ζ j (ζinv j y.val) = y.val := by
+    intro j y _
+    simp [ζ, ζinv]
+  have hζc : ∀ j : Unit, ContinuousOn (ζ j) (D j ∩ (range ExtZ ∪ O)) := by
+    intro j
+    exact (continuous_id.add continuous_const).continuousOn
+  have hζinvc : ∀ j : Unit,
+      ContinuousOn (fun y : EuclideanHalfSpace 3 => ζinv j y.val) (Tg j) := by
+    intro j
+    exact (continuous_subtype_val.sub continuous_const).continuousOn
+  have hA : ∀ j : Unit, ∀ y ∈ Tg j, ζinv j y.val ∉ (∅ : Set (EuclideanSpace ℝ (Fin 3))) →
       ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
-        (fun m => κ (adjunctionLower ψ m)) m := by
-    intro m _ hmS
-    rw [hκs] at hmS
-    have hmV : m ∈ V := by
-      rcases hmS with ⟨b, hb⟩ | ⟨m', hm', he⟩
-      · obtain ⟨z, -, hz⟩ := hcl b m hb
-        rw [← hz]
-        exact hψV z
-      · rwa [hlowinj he] at hm'
-    have hfun : (fun m => κ (adjunctionLower ψ m)) = θ := funext hκl
-    rw [hfun]
-    exact hθs.contMDiffAt (hV.mem_nhds hmV)
-  have hshellopen : IsOpen {w : EuclideanSpace ℝ (Fin 3) | 1 < ‖w‖ ∧ ‖w‖ < 1 + a} :=
-    (isOpen_lt continuous_const continuous_norm).inter
-      (isOpen_lt continuous_norm continuous_const)
-  have hbwd : ∀ v ∈ κ.target, κ.symm v ∈ adjunctionLower ψ '' (Mc : Set M) →
-      Θ v ∈ Mc ∧ κ.symm v = adjunctionLower ψ (Θ v) ∧
-        ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞ Θ v := by
-    intro v hv hvU
-    rw [hκt, mem_ball_zero_iff] at hv
-    have hv1 : 1 < ‖v‖ := by
-      by_contra hle
-      obtain ⟨b, hb⟩ := hκin v (not_lt.mp hle)
-      rw [← hb] at hvU
-      exact hLcell b hvU
-    refine ⟨hΘout v hv1 hv, hκout v hv1, ?_⟩
-    exact hΘs.contMDiffAt (Filter.mem_of_superset (hshellopen.mem_nhds ⟨hv1, hv⟩)
-      fun w hw => ⟨hw.1.le, hw.2⟩)
-  obtain ⟨cs, hman, hbd⟩ := exists_isManifold_of_isOpenEmbedding_of_ballChart Mc
-    (adjunctionLower ψ) hLE κ hκt hcov hfwd Θ hbwd
-  refine ⟨AdjunctionSpace i ψ, inferInstance, cs, hman, hT2, inferInstance,
-    Homeomorph.refl _, ?_⟩
-  have himg : ∀ s : Set (AdjunctionSpace i ψ), (Homeomorph.refl (AdjunctionSpace i ψ)) '' s = s :=
-    fun s => image_id s
-  rw [hbd, himg]
-  congr 1
-  ext m
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨h2, h1⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨h2, h1⟩
+        (fun y : EuclideanHalfSpace 3 => ζinv j y.val) y := by
+    intro j y _ _
+    have h : ContMDiff (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
+        (fun y : EuclideanHalfSpace 3 => y.val - shift) :=
+      (𝓡∂ 3).contMDiff.sub contMDiff_const
+    exact h.contMDiffAt
+  have hB : ∀ j : Unit, ∀ p ∈ D j, p ∈ range ExtZ ∪ O →
+      p ∉ (∅ : Set (EuclideanSpace ℝ (Fin 3))) → ContDiffAt ℝ ∞ (ζ j) p := by
+    intro j p _ _ _
+    exact (contDiff_id.add contDiff_const).contDiffAt
+  have hDcov : ∀ b, ExtZ b ∈ D () := by
+    intro b
+    have hb : ExtZ b ∈ {v : EuclideanSpace ℝ (Fin 3) | ‖v‖ ≤ 1} := by
+      rw [← hExtRange]
+      exact ⟨b, rfl⟩
+    simpa [D] using lt_of_le_of_lt hb (by linarith)
+  have hFr : ∀ j : Unit, ∀ b, ExtZ b ∈ D j →
+      (ζ j (ExtZ b) 0 = 0 ↔ b ∈ (∅ : Set P)) := by
+    intro j b _
+    have hb : ExtZ b ∈ {v : EuclideanSpace ℝ (Fin 3) | ‖v‖ ≤ 1} := by
+      rw [← hExtRange]
+      exact ⟨b, rfl⟩
+    have hle : |(ExtZ b) 0| ≤ 1 := by
+      have h1 : ‖(ExtZ b) 0‖ ≤ ‖ExtZ b‖ := PiLp.norm_apply_le (ExtZ b) 0
+      rw [Real.norm_eq_abs] at h1
+      exact le_trans h1 hb
+    have hpos : 0 < (ζ j (ExtZ b)) 0 := by
+      have h2 := neg_abs_le ((ExtZ b) 0)
+      have h3 : 0 < (ExtZ b) 0 + (1 + a) := by linarith
+      simpa [ζ, shift] using h3
+    constructor
+    · intro hzero
+      exact (ne_of_gt hpos) hzero
+    · intro hempty
+      exact absurd hempty (by simp)
+  simpa only [Set.image_empty, Set.union_empty] using
+    isSmoothHandleStage_adjunction_of_collared_boundaryEmbedding hi hψ hExt' hHO hiO hOcl
+    hV hθVO hΘOV hΘθ (fun p hp => hθΘ p hp.1 hp.2) hΘi hθs hΘs D hD Tg hTg ζ ζinv hζ hζinv hleft hright hζc hζinvc
+    (Rim := ∅) (by simp) hA hB (fun _ => ()) (by
+      intro j p _ hp
+      exact absurd hp (by simp)) (fun b => ⟨(), hDcov b⟩) (Fr := ∅) hFr
 
 end DifferentialGeometry.Topology.PiecewiseLinear

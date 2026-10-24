@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ theorem exists_circle_openGraph_straightening :
       rwa [Circle.norm_coe] at this
     have h2 := neg_abs_le ((z : ℂ)).re
     linarith
-  exact exists_openGraph_straightening (J := 𝓡 1) (a := 0) (c := 1 / 2) (r := 1)
-    (by norm_num) (by norm_num) _ hcont hlow
+  exact DifferentialGeometry.Topology.exists_partialDiffeomorph_openGraph_band
+    (J := 𝓡 1) (a := 0) (c := 1 / 2) (r := 1) (by norm_num) (by norm_num) _ hcont hlow
 
 end DifferentialGeometry.Geometry.Collapse

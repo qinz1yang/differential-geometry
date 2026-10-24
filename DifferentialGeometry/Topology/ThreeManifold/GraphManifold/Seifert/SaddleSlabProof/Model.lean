@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
+import DifferentialGeometry.Geometry.Coordinates.Saddle
 
 set_option autoImplicit false
 
@@ -53,67 +54,27 @@ theorem normSq_le_two_mul (y : MorseModel 2) :
 
 theorem eq_of_saddle_zero {y z : MorseModel 2} (hq : saddleQ y = saddleQ z)
     (hk : saddleK y = saddleK z) (h : 0 < y 0 * z 0) : y = z := by
-  unfold saddleQ at hq
-  unfold saddleK at hk
-  have hq' : y 1 ^ 2 - y 0 ^ 2 = z 1 ^ 2 - z 0 ^ 2 := by linarith
-  have hk2 : y 0 ^ 2 * y 1 ^ 2 = z 0 ^ 2 * z 1 ^ 2 := by
-    rw [← mul_pow, ← mul_pow, hk]
-  have hprod : (y 0 ^ 2 - z 0 ^ 2) * (y 0 ^ 2 + z 1 ^ 2) = 0 := by
-    linear_combination hk2 - y 0 ^ 2 * hq'
-  have hy0 : y 0 ≠ 0 := by
-    intro h0
-    rw [h0, zero_mul] at h
-    exact lt_irrefl 0 h
-  have hpos : 0 < y 0 ^ 2 + z 1 ^ 2 := by positivity
-  have hsq : y 0 ^ 2 = z 0 ^ 2 := by
-    have := (mul_eq_zero.mp hprod).resolve_right hpos.ne'
-    linarith
-  have h0 : y 0 = z 0 := by
-    have hsum : 0 < (y 0 + z 0) ^ 2 := by nlinarith [sq_nonneg (y 0), sq_nonneg (z 0)]
-    have hd : (y 0 - z 0) * (y 0 + z 0) = 0 := by linear_combination hsq
-    rcases mul_eq_zero.mp hd with hd | hd
-    · linarith
-    · rw [hd] at hsum
-      norm_num at hsum
-  have h1 : y 1 = z 1 := by
-    rw [← h0] at hk
-    exact mul_left_cancel₀ hy0 hk
-  ext i
-  fin_cases i
-  · exact h0
-  · exact h1
+  have hpair : (((y 1) ^ 2 - (y 0) ^ 2) / 2, y 0 * y 1) =
+      (((z 1) ^ 2 - (z 0) ^ 2) / 2, z 0 * z 1) := by
+    simpa only [saddleQ, saddleK] using Prod.ext hq hk
+  rcases mul_pos_iff.mp h with ⟨hy0, hz0⟩ | ⟨hy0, hz0⟩
+  · exact DifferentialGeometry.Geometry.injOn_saddle_invariants 0 1 (Or.inl rfl)
+      (by simpa using hy0) (by simpa using hz0) hpair
+  · exact DifferentialGeometry.Geometry.injOn_saddle_invariants 0 (-1) (Or.inr rfl)
+      (by simpa using neg_pos.mpr hy0) (by simpa using neg_pos.mpr hz0) hpair
+
 
 theorem eq_of_saddle_one {y z : MorseModel 2} (hq : saddleQ y = saddleQ z)
     (hk : saddleK y = saddleK z) (h : 0 < y 1 * z 1) : y = z := by
-  unfold saddleQ at hq
-  unfold saddleK at hk
-  have hq' : y 1 ^ 2 - y 0 ^ 2 = z 1 ^ 2 - z 0 ^ 2 := by linarith
-  have hk2 : y 0 ^ 2 * y 1 ^ 2 = z 0 ^ 2 * z 1 ^ 2 := by
-    rw [← mul_pow, ← mul_pow, hk]
-  have hprod : (y 1 ^ 2 - z 1 ^ 2) * (y 1 ^ 2 + z 0 ^ 2) = 0 := by
-    linear_combination hk2 + y 1 ^ 2 * hq'
-  have hy1 : y 1 ≠ 0 := by
-    intro h0
-    rw [h0, zero_mul] at h
-    exact lt_irrefl 0 h
-  have hpos : 0 < y 1 ^ 2 + z 0 ^ 2 := by positivity
-  have hsq : y 1 ^ 2 = z 1 ^ 2 := by
-    have := (mul_eq_zero.mp hprod).resolve_right hpos.ne'
-    linarith
-  have h1 : y 1 = z 1 := by
-    have hsum : 0 < (y 1 + z 1) ^ 2 := by nlinarith [sq_nonneg (y 1), sq_nonneg (z 1)]
-    have hd : (y 1 - z 1) * (y 1 + z 1) = 0 := by linear_combination hsq
-    rcases mul_eq_zero.mp hd with hd | hd
-    · linarith
-    · rw [hd] at hsum
-      norm_num at hsum
-  have h0 : y 0 = z 0 := by
-    rw [← h1, mul_comm (y 0), mul_comm (z 0)] at hk
-    exact mul_left_cancel₀ hy1 hk
-  ext i
-  fin_cases i
-  · exact h0
-  · exact h1
+  have hpair : (((y 1) ^ 2 - (y 0) ^ 2) / 2, y 0 * y 1) =
+      (((z 1) ^ 2 - (z 0) ^ 2) / 2, z 0 * z 1) := by
+    simpa only [saddleQ, saddleK] using Prod.ext hq hk
+  rcases mul_pos_iff.mp h with ⟨hy1, hz1⟩ | ⟨hy1, hz1⟩
+  · exact DifferentialGeometry.Geometry.injOn_saddle_invariants 1 1 (Or.inl rfl)
+      (by simpa using hy1) (by simpa using hz1) hpair
+  · exact DifferentialGeometry.Geometry.injOn_saddle_invariants 1 (-1) (Or.inr rfl)
+      (by simpa using neg_pos.mpr hy1) (by simpa using neg_pos.mpr hz1) hpair
+
 
 theorem modelField_one_apply_zero (r : ℝ) (y : MorseModel 2) :
     ModelField.modelField 1 r y 0 = ModelField.theta r y * y 0 := by

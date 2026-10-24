@@ -35,20 +35,8 @@ theorem contMDiff_pi :
     fun hf x => contMDiffWithinAt_pi.mpr (fun i => hf i x)⟩
 
 theorem contMDiff_pi_apply (i : ι) :
-    ContMDiff (ModelWithCorners.pi J) (J i) n (fun x : ∀ j, N j => x i) := by
-  intro x
-  apply contMDiffAt_iff.mpr
-  refine ⟨(continuous_apply i).continuousAt, ?_⟩
-  have hd := (contMDiffAt_iff.mp
-    (contMDiffAt_id (I := J i) (n := n) (x := x i))).2
-  have he : ContDiffWithinAt 𝕜 n (fun y : ∀ j, F j => y i)
-      (Set.range (ModelWithCorners.pi J)) (extChartAt (ModelWithCorners.pi J) x x) :=
-    (ContinuousLinearMap.proj i : (∀ j, F j) →L[𝕜] F i).contDiff.contDiffAt.contDiffWithinAt
-  have hm : Set.MapsTo (fun y : ∀ j, F j => y i)
-      (Set.range (ModelWithCorners.pi J)) (Set.range (J i)) := by
-    rintro y ⟨z, rfl⟩
-    exact ⟨z i, rfl⟩
-  have hc := hd.comp (extChartAt (ModelWithCorners.pi J) x x) he hm
-  exact hc
+    ContMDiff (ModelWithCorners.pi J) (J i) n (fun x : ∀ j, N j => x i) :=
+  (contMDiff_pi (I := ModelWithCorners.pi J) (M := (j : ι) → N j) (f := id)).mp
+    contMDiff_id i
 
 end

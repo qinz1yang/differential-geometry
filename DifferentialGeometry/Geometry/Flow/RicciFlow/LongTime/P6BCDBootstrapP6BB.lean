@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10DepthHstopCXJP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireStayProdP6JW
+import DifferentialGeometry.Analysis.ODE.GridBootstrap
 
 set_option autoImplicit false
 

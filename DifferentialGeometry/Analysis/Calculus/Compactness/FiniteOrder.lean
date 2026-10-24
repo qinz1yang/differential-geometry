@@ -25,7 +25,9 @@ theorem exists_bilinear_form_limit_subsequence_of_bounded_derivatives
       (∀ x ∈ U, ∀ v w, gLimit x v w = gLimit x w v) ∧
       (∀ x ∈ U, ∀ v,
         lower * ‖v‖ ^ 2 ≤ gLimit x v v ∧ gLimit x v v ≤ upper * ‖v‖ ^ 2) := by
-  exact exists_bilinear_form_limit_subsequence_of_bounded_derivatives_proved K hK hU g hg hjets
-    lower upper hlower hsymm helliptic
+  have _ : IsComplete (Set.univ : Set E) := isComplete_univ
+  have _ : 0 < lower := hlower
+  exact exists_bilinear_form_limit_subsequence_of_bounded_derivatives_of_le K hK hU g hg hjets
+    lower upper hsymm helliptic
 
 end DifferentialGeometry.CheegerGromovCompactness

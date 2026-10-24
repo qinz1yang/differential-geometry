@@ -11,31 +11,60 @@ namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+private theorem normal_coefficient_nonneg_of_isLocalMinOn
+    {F : ℝ × E → ℝ × E} {L : (ℝ × E) →L[ℝ] (ℝ × E)} {s : Set (ℝ × E)}
+    {p v : ℝ × E} (hF : HasFDerivWithinAt F L s p)
+    (hmin : IsLocalMinOn (fun q => (F q).1) s p)
+    (hv : v ∈ posTangentConeAt s p) :
+    0 ≤ (L v).1 := by
+  have hd : HasFDerivWithinAt (fun q => (F q).1)
+      ((ContinuousLinearMap.fst ℝ ℝ E).comp L) s p :=
+    (show HasFDerivAt (Prod.fst : ℝ × E → ℝ)
+      (ContinuousLinearMap.fst ℝ ℝ E) (F p) from hasFDerivAt_fst).comp_hasFDerivWithinAt p hF
+  exact hmin.hasFDerivWithinAt_nonneg hd hv
+
+private theorem normal_coefficient_nonneg_of_isLocalMaxOn
+    {F : ℝ × E → ℝ × E} {L : (ℝ × E) →L[ℝ] (ℝ × E)} {s : Set (ℝ × E)}
+    {p v : ℝ × E} (hF : HasFDerivWithinAt F L s p)
+    (hmax : IsLocalMaxOn (fun q => (F q).1) s p)
+    (hv : v ∈ posTangentConeAt s p) :
+    (L v).1 ≤ 0 := by
+  have hd : HasFDerivWithinAt (fun q => (F q).1)
+      ((ContinuousLinearMap.fst ℝ ℝ E).comp L) s p :=
+    (show HasFDerivAt (Prod.fst : ℝ × E → ℝ)
+      (ContinuousLinearMap.fst ℝ ℝ E) (F p) from hasFDerivAt_fst).comp_hasFDerivWithinAt p hF
+  exact hmax.hasFDerivWithinAt_nonpos hd hv
+
+private theorem nonneg_of_isLocalMinOn
+    {f : ℝ × E → ℝ} {L : (ℝ × E) →L[ℝ] ℝ} {s : Set (ℝ × E)}
+    {p v : ℝ × E} (hf : HasFDerivWithinAt f L s p)
+    (hmin : IsLocalMinOn f s p) (hv : v ∈ posTangentConeAt s p) :
+    0 ≤ L v :=
+  hmin.hasFDerivWithinAt_nonneg hf hv
+
 theorem normal_coefficient_nonneg_at_lower
     {a b : ℝ} (hab : a < b) (F : ℝ × E → ℝ × E)
     (L : (ℝ × E) →L[ℝ] (ℝ × E)) (z : E)
     (hF : HasFDerivWithinAt F L (Icc a b ×ˢ univ) (a, z))
     (hbound : ∀ q ∈ Icc a b ×ˢ (univ : Set E), (F q).1 ∈ Icc a b)
     (hface : (F (a, z)).1 = a) : 0 ≤ (L (1, 0)).1 := by
-  have hmin : IsLocalMinOn (fun q ↦ (F q).1) (Icc a b ×ˢ (univ : Set E)) (a, z) := by
+  have hmin : IsLocalMinOn (fun q => (F q).1) (Icc a b ×ˢ (univ : Set E)) (a, z) := by
     filter_upwards [self_mem_nhdsWithin] with q hq
-    change (F (a, z)).1 ≤ (F q).1
     rw [hface]
     exact (hbound q hq).1
-  have ht : (1, (0 : E)) ∈ posTangentConeAt (Icc a b ×ˢ (univ : Set E)) (a, z) := by
+  have hv : (1, (0 : E)) ∈ posTangentConeAt (Icc a b ×ˢ (univ : Set E)) (a, z) := by
     apply mem_posTangentConeAt_of_frequently_mem
-    have he : ∀ᶠ t : ℝ in 𝓝[>] 0, (a, z) + t • (1, (0 : E)) ∈ Icc a b ×ˢ univ := by
+    have he : ∀ᶠ t : ℝ in 𝓝[>] 0,
+        (a, z) + t • (1, (0 : E)) ∈ Icc a b ×ˢ univ := by
       filter_upwards [self_mem_nhdsWithin,
-        mem_nhdsWithin_of_mem_nhds (isOpen_Iio.mem_nhds (sub_pos.mpr hab))] with t hpos hsmall
-      change 0 < t at hpos
+        mem_nhdsWithin_of_mem_nhds (isOpen_Iio.mem_nhds (sub_pos.mpr hab))] with t ht hsmall
+      change 0 < t at ht
       change t < b - a at hsmall
       refine ⟨?_, mem_univ _⟩
       change a ≤ a + t * 1 ∧ a + t * 1 ≤ b
       constructor <;> linarith
     exact he.frequently
-  have hd := (show HasFDerivAt (Prod.fst : ℝ × E → ℝ)
-    (ContinuousLinearMap.fst ℝ ℝ E) (F (a, z)) from hasFDerivAt_fst).comp_hasFDerivWithinAt (a, z) hF
-  exact hmin.hasFDerivWithinAt_nonneg hd ht
+  exact normal_coefficient_nonneg_of_isLocalMinOn hF hmin hv
 
 theorem normal_coefficient_nonneg_at_upper
     {a b : ℝ} (hab : a < b) (F : ℝ × E → ℝ × E)
@@ -43,28 +72,24 @@ theorem normal_coefficient_nonneg_at_upper
     (hF : HasFDerivWithinAt F L (Icc a b ×ˢ univ) (b, z))
     (hbound : ∀ q ∈ Icc a b ×ˢ (univ : Set E), (F q).1 ∈ Icc a b)
     (hface : (F (b, z)).1 = b) : 0 ≤ (L (1, 0)).1 := by
-  have hmax : IsLocalMaxOn (fun q ↦ (F q).1) (Icc a b ×ˢ (univ : Set E)) (b, z) := by
+  have hmax : IsLocalMaxOn (fun q => (F q).1) (Icc a b ×ˢ (univ : Set E)) (b, z) := by
     filter_upwards [self_mem_nhdsWithin] with q hq
-    change (F q).1 ≤ (F (b, z)).1
     rw [hface]
     exact (hbound q hq).2
-  have ht : (-1, (0 : E)) ∈ posTangentConeAt (Icc a b ×ˢ (univ : Set E)) (b, z) := by
+  have hv : (-(1, (0 : E))) ∈ posTangentConeAt (Icc a b ×ˢ (univ : Set E)) (b, z) := by
     apply mem_posTangentConeAt_of_frequently_mem
-    have he : ∀ᶠ t : ℝ in 𝓝[>] 0, (b, z) + t • (-1, (0 : E)) ∈ Icc a b ×ˢ univ := by
+    have he : ∀ᶠ t : ℝ in 𝓝[>] 0,
+        (b, z) + t • (-(1, (0 : E))) ∈ Icc a b ×ˢ univ := by
       filter_upwards [self_mem_nhdsWithin,
-        mem_nhdsWithin_of_mem_nhds (isOpen_Iio.mem_nhds (sub_pos.mpr hab))] with t hpos hsmall
-      change 0 < t at hpos
+        mem_nhdsWithin_of_mem_nhds (isOpen_Iio.mem_nhds (sub_pos.mpr hab))] with t ht hsmall
+      change 0 < t at ht
       change t < b - a at hsmall
       refine ⟨?_, mem_univ _⟩
       change a ≤ b + t * (-1) ∧ b + t * (-1) ≤ b
       constructor <;> linarith
     exact he.frequently
-  have hd := (show HasFDerivAt (Prod.fst : ℝ × E → ℝ)
-    (ContinuousLinearMap.fst ℝ ℝ E) (F (b, z)) from hasFDerivAt_fst).comp_hasFDerivWithinAt (b, z) hF
-  have h := hmax.hasFDerivWithinAt_nonpos hd ht
-  change (L (-1, 0)).1 ≤ 0 at h
-  have heq : ((-1 : ℝ), (0 : E)) = -(1, (0 : E)) := by simp
-  rw [heq, map_neg] at h
+  have h := normal_coefficient_nonneg_of_isLocalMaxOn hF hmax hv
+  simp only [map_neg] at h
   exact neg_nonpos.mp h
 
 theorem horizontal_derivative_of_face_eq
@@ -153,7 +178,8 @@ theorem normal_derivative_pos_of_eventually_nonneg
       filter_upwards [self_mem_nhdsWithin] with t ht
       exact ⟨by change a ≤ a + t * 1; change 0 < t at ht; linarith, mem_univ _⟩
     exact he.frequently
-  have hnonneg : 0 ≤ L (1, 0) := hmin.hasFDerivWithinAt_nonneg hf.hasFDerivWithinAt ht
+  have hnonneg : 0 ≤ L (1, 0) :=
+    nonneg_of_isLocalMinOn hf.hasFDerivWithinAt hmin ht
   have hin : HasFDerivAt (fun y : E => (a, y)) (ContinuousLinearMap.inr ℝ ℝ E) x :=
     (hasFDerivAt_const a x).prodMk (hasFDerivAt_id x)
   have hder := ((hf.comp x hin).congr_of_eventuallyEq hface.symm).unique

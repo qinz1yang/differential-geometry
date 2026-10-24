@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 
 noncomputable section
 
@@ -24,10 +25,12 @@ theorem exists_contDiff_eq_near_closedBall_of_open
     (hf : ContDiffOn ℝ ∞ f s) (hDs : Metric.closedBall (0 : V) R ⊆ s) :
     ∃ F : V → ℝ, ContDiff ℝ ∞ F ∧ HasCompactSupport F ∧
       ∀ z ∈ Metric.closedBall (0 : V) R, F =ᶠ[𝓝 z] f := by
-  obtain ⟨δ, hδ, hδs⟩ := (isCompact_closedBall (0 : V) R).exists_cthickening_subset_open hs hDs
-  rw [cthickening_closedBall hδ.le hR] at hδs
-  exact exists_contDiff_compactSupport_eq_near_closedBall hR (by linarith : R < δ + R)
-    (hf.mono (Metric.ball_subset_closedBall.trans hδs))
+  have hR' : max R 0 = R := max_eq_left hR
+  obtain ⟨F, hF, hFc, hFeq⟩ :=
+    exists_contDiff_compactSupport_extension_on_isCompact
+      (isCompact_closedBall (0 : V) (max R 0)) hs (by rw [hR']; exact hDs) hf
+  rw [hR'] at hFeq
+  exact ⟨F, hF, hFc, fun z hz => hFeq.filter_mono (nhds_le_nhdsSet hz)⟩
 
 theorem integral_complexDivergence_closedBall_of_open {F G : ℂ → ℝ} {s : Set ℂ}
     (hs : IsOpen s) (hF : ContDiffOn ℝ ∞ F s) (hG : ContDiffOn ℝ ∞ G s)

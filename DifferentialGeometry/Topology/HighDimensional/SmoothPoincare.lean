@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Cobordism.HCobordism
 import DifferentialGeometry.Topology.Cobordism.HomotopySphere
 import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
 import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
 
 namespace DifferentialGeometry.Topology
 

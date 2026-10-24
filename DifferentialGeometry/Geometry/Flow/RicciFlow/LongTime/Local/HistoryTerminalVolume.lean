@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.ConvergenceBallCapture
 
 set_option autoImplicit false
 
@@ -25,36 +26,29 @@ private theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
     ∀ᶠ t in 𝓝[<] s,
       riemannianBallOf (G.flow.base.metric t) p.val ρ ⊆
         Subtype.val '' riemannianClosedBallOf L.metric p R := by
-  let B : ℝ := R / ρ
-  have hB : 1 < B := (lt_div_iff₀ hρ).mpr (by simpa only [one_mul] using hρR)
-  have heps : 0 < B ^ 2 - 1 := by nlinarith
-  obtain ⟨d, hd, hbound⟩ := L.exists_compact_quad_bound hcompact heps
-  let F := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
-    G.terminalRegularOpen ⟨p⟩
-  have hsource : riemannianClosedBallOf L.metric p R ⊆ F.source := subset_univ _
-  filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
-  have hlow : ∀ y ∈ riemannianClosedBallOf L.metric p R,
-      ∀ v : TangentSpace ThreeModel y, L.metric.inner y v v ≤
-        B ^ 2 * (G.flow.base.metric t).inner (F y)
-          (mfderiv ThreeModel ThreeModel F y v) (mfderiv ThreeModel ThreeModel F y v) := by
+  have hconv : ∀ eps > 0, ∀ᶠ t in 𝓝[<] s,
+      ∀ y ∈ riemannianClosedBallOf L.metric p R, ∀ v : TangentSpace ThreeModel y,
+        L.metric.inner y v v ≤ (1 + eps) *
+          (G.flow.base.metric t).inner (Subtype.val y)
+            (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
+            (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v) := by
+    intro eps heps
+    obtain ⟨d, hd, hbound⟩ := L.exists_compact_quad_bound hcompact heps
+    filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
     intro y hy v
     have hb := hbound t ht y hy v
-    change L.metric.inner y v v ≤ (1 + (B ^ 2 - 1)) *
+    change L.metric.inner y v v ≤ (1 + eps) *
       (G.flow.base.metric t).inner y.val v v at hb
-    have hdf : mfderiv ThreeModel ThreeModel F y v = v :=
+    have hdf : mfderiv ThreeModel ThreeModel
+        (Subtype.val : G.terminalRegularOpen → P.Carrier) y v = v :=
       DifferentialGeometry.mfderiv_subtype_val_apply G.terminalRegularOpen y v
     rw [hdf]
-    change L.metric.inner y v v ≤ B ^ 2 * (G.flow.base.metric t).inner y.val v v
-    convert hb using 1
-    ring
-  have hcapture :=
-    DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
-    L.metric (G.flow.base.metric t) F p (hρ.trans hρR) (zero_lt_one.trans hB) hcompact hsource hlow
-  have hradius : R / B = ρ := by
-    dsimp only [B]
-    field_simp [ne_of_gt (hρ.trans hρR)]
-  rw [hradius] at hcapture
-  exact hcapture
+    exact hb
+  exact DifferentialGeometry.Geometry.Metric.eventually_ball_subset_image_closedBall_of_tendsto_quadratic_form
+    (f := (Subtype.val : G.terminalRegularOpen → P.Carrier))
+    (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := ThreeModel)
+      G.terminalRegularOpen)
+    Subtype.val_injective hρ hρR hcompact hconv
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 

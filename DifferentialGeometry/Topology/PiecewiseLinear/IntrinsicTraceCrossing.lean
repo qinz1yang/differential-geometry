@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircles
+import DifferentialGeometry.Topology.LocallyFinite.DisjointCover
 
 open Set Topology
 
@@ -28,22 +29,8 @@ theorem eventually_polyhedral_trace_eq_circle
       (by rintro _ ⟨i, rfl⟩; exact hF i) hpair).subset
         ⟨hJ, by simpa only [sUnion_range] using hJU⟩
   obtain ⟨k, hk⟩ := hmem
-  let O := (⋃ i ∈ {i | i ≠ k}, F i)ᶜ
-  have hO : IsOpen O :=
-    ((Set.toFinite _).isClosed_biUnion fun i _ => (hF i).isCompact.isClosed).isOpen_compl
-  have hxO : x ∈ O := by
-    intro hbad
-    obtain ⟨i, hik, hxi⟩ := mem_iUnion₂.mp hbad
-    exact disjoint_left.mp (hdis hik) hxi (hk.symm ▸ hx)
-  filter_upwards [hO.mem_nhds hxO] with y hyO
-  constructor
-  · intro hy
-    obtain ⟨i, hyi⟩ := mem_iUnion.mp hy
-    by_cases hik : i = k
-    · exact hk ▸ hik ▸ hyi
-    · exact (hyO (mem_iUnion₂.mpr ⟨i, hik, hyi⟩)).elim
-  · intro hy
-    exact mem_iUnion.mpr ⟨k, hk.symm ▸ hy⟩
+  exact eventually_eq_of_mem_finite_disjoint_cover
+    (fun i => (hF i).isCompact) hdis ⟨k, hk.symm⟩ hx
 
 theorem OpenPartialHomeomorph.eventually_mem_image_inter_source_of_eventually
     {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]

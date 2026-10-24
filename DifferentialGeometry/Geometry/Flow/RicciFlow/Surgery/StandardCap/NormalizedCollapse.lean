@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
 import DifferentialGeometry.Geometry.Metric.DistancePullback
 import DifferentialGeometry.Geometry.Neck.InsertionChart
+import DifferentialGeometry.Topology.MetricSpace.Variation
 
 set_option autoImplicit false
 noncomputable section
@@ -129,8 +130,8 @@ private theorem eVariationOn_eq_mul_of_edist
     {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
     (f : ℝ → X) (h : ℝ → Y) (s : Set ℝ) (c : ℝ≥0∞)
     (he : ∀ t u, edist (f t) (f u) = c * edist (h t) (h u)) :
-    eVariationOn f s = c * eVariationOn h s := by
-  simp only [eVariationOn, he, ← Finset.mul_sum, ENNReal.mul_iSup]
+    eVariationOn f s = c * eVariationOn h s :=
+  DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist f h s c he
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

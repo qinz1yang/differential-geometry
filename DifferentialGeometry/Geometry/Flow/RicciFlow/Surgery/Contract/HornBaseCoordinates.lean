@@ -115,6 +115,7 @@ private theorem exists_pos_height_lower_on_neck_compact
     {δ : ℝ} (Θ : neckCentralOpen δ → positiveHornDomain)
     (hΘ : Continuous Θ) {R : ℝ} (hR : 0 ≤ R) (hfit : R < δ⁻¹) :
     ∃ m : ℝ, 0 < m ∧ ∀ q : neckCentralOpen δ, |q.val.2| ≤ R → m ≤ (Θ q).val.2 := by
+  have _ : 0 ≤ R := hR
   let S : Set NeckCylinder := univ ×ˢ Icc (-R) R
   have hS : IsCompact S := isCompact_univ.prod isCompact_Icc
   have hsub : S ⊆ neckCentralOpen δ := by
@@ -123,17 +124,10 @@ private theorem exists_pos_height_lower_on_neck_compact
   let K : Set (neckCentralOpen δ) := Subtype.val ⁻¹' S
   have hK : IsCompact K := _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hS
     (fun q hq => ⟨⟨q,hsub hq⟩,rfl⟩)
-  have hne : K.Nonempty := by
-    refine ⟨⟨(Geometry.Neck.spherePoint,0),mem_univ _,?_,?_⟩,?_,?_⟩
-    · linarith
-    · linarith
-    · exact mem_univ _
-    · exact ⟨by linarith, hR⟩
-  obtain ⟨p,hp,hmin⟩ := hK.exists_isMinOn hne
-    ((continuous_subtype_val.comp hΘ).snd.continuousOn)
-  refine ⟨(Θ p).val.2,(Θ p).property.2,?_⟩
-  intro q hq
-  exact hmin ⟨mem_univ _,(abs_le.mp hq).1,(abs_le.mp hq).2⟩
+  have hpos : ∀ q ∈ K, 0 < (Θ q).val.2 := fun q _ => (Θ q).property.2
+  obtain ⟨m, hm, hmle⟩ := hK.exists_forall_le'
+    ((continuous_subtype_val.comp hΘ).snd.continuousOn) (a := 0) hpos
+  exact ⟨m, hm, fun q hq => hmle q ⟨mem_univ _, (abs_le.mp hq).1, (abs_le.mp hq).2⟩⟩
 
 theorem exists_neck_coordinates_with_positive_height_of_base_scalar_bound
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)

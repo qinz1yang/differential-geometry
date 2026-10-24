@@ -6,7 +6,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter Set DifferentialGeometry.Geometry.Connection
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology
 

@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Neck.ModelWitness
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood Set MeasureTheory
-open Bundle Filter Function DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Function DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

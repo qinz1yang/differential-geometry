@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Manifold.CurveTransversality
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalar
+import DifferentialGeometry.Geometry.Metric.Convergence.TerminalComparison
 
 set_option autoImplicit false
 
@@ -61,69 +62,31 @@ theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
     ∀ᶠ t in 𝓝[<] s, Nonempty (MetricComparisonOn (fun _ => E.incoming.flow.base.metric t)
       (fun _ => E.outputMetric) J U {0} k δ) := by
   classical
-  have : SigmaCompactSpace E.incoming.terminalRegularOpen :=
+  let Ω := E.incoming.terminalRegularOpen
+  have : SigmaCompactSpace Ω :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-        E.incoming.terminalRegularOpen.isOpen)
+      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel Ω.isOpen)
   have : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  have hδ'0 : 0 < min δ (1 / 2) := lt_min hδ (by norm_num)
-  have hδ'1 : min δ (1 / 2) < 1 := (min_le_right _ _).trans_lt (by norm_num)
-  obtain ⟨η, hη, hη1, hηdim, hηbud⟩ :=
-    exists_metric_reference_change_delta (E := ThreeSpace) k hδ'0
-  let K' : Set E.incoming.terminalRegularOpen := Subtype.val ⁻¹' K
+  let K' : Set Ω := Subtype.val ⁻¹' K
   have hK' : IsCompact K' := by
     rw [Subtype.isCompact_iff]
     change IsCompact (Subtype.val '' (Subtype.val ⁻¹' K))
     rw [image_preimage_eq_of_subset (fun x hx => ⟨⟨x, hKΩ hx⟩, rfl⟩)]
     exact hK
-  have hconv : ∀ᶠ t in 𝓝[<] s, ∀ j : Fin (k + 1), ∀ y ∈ K',
-      metricDerivNorm j ((E.incoming.flow.base.metric t).restrictOpen
-        E.incoming.terminalRegularOpen) E.terminal.metric E.terminal.metric y < η := by
-    refine eventually_all.mpr fun j => ?_
-    obtain ⟨d, hd, hb⟩ := E.terminal.converges K' hK' j η hη
-    filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
-    exact hb t ht
-  obtain ⟨G, hG⟩ := exists_smooth_riemannian_metric_eq_pullback_on_compact (I := ThreeModel) J
-    hK hKJ E.outputMetric (E.incoming.flow.base.metric a)
-  filter_upwards [hconv] with t ht
-  have hderiv : ∀ j : ℕ, j ≤ k → ∀ x ∈ (U : Set P.Carrier),
-      metricDerivNorm j G (E.incoming.flow.base.metric t) (E.incoming.flow.base.metric t) x ≤
-        min δ (1 / 2) := by
-    intro j hj x hx
-    have hxΩ : x ∈ E.incoming.terminalRegularOpen := hKΩ (hUK hx)
-    let uu : Set E.incoming.terminalRegularOpen := Subtype.val ⁻¹' (U : Set P.Carrier)
-    have hu : IsOpen uu := U.isOpen.preimage continuous_subtype_val
-    have hxu : (⟨x, hxΩ⟩ : E.incoming.terminalRegularOpen) ∈ uu := hx
-    have href := metric_deriv_norm_reference_change_le (I := ThreeModel) hu E.terminal.metric
-      ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
-      E.terminal.metric k hη.le hη1.le hηdim hηbud
-      (fun y _ q _ => by rw [metricDerivNorm_self]; exact hη.le)
-      (fun y hy q hq => (ht ⟨q, Nat.lt_succ_of_le hq⟩ y (hUK hy)).le) ⟨x, hxΩ⟩ hxu j hj
-    have hloc : metricDerivNorm j (G.restrictOpen E.incoming.terminalRegularOpen)
-        ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
-        ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
-          ⟨x, hxΩ⟩ =
-        metricDerivNorm j E.terminal.metric
-        ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
-        ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
-          ⟨x, hxΩ⟩ := by
-      apply metricDerivNorm_eq_of_metric_eventuallyEq
-      filter_upwards [hu.mem_nhds hxu] with y hy v w
-      change G.inner y.val v w = E.terminal.metric.inner y v w
-      rw [hG y.val (hUK hy) v w]
-      exact hiso y.val y.property (hUK hy) v w
-    rw [← metricDerivNorm_restrictOpen G (E.incoming.flow.base.metric t)
-      (E.incoming.flow.base.metric t) E.incoming.terminalRegularOpen j ⟨x, hxΩ⟩, hloc]
-    exact href
-  have happly : ∀ x ∈ (U : Set P.Carrier), ∀ v : Fin 2 → TangentSpace ThreeModel x,
-      Tensor0SBundle.metricTensorField G x v = E.outputMetric.inner (J x)
-        (mfderiv ThreeModel ThreeModel J x (v 0)) (mfderiv ThreeModel ThreeModel J x (v 1)) := by
-    intro x hx v
-    rw [Tensor0SBundle.metricTensorField_apply]
-    exact hG x (hUK hx) (v 0) (v 1)
-  let D := MapMetricApproximationOn.ofMetricDerivNorm (K := (U : Set P.Carrier)) (p := k)
-    (F := (J : P.Carrier → Q.Carrier)) G (E.incoming.flow.base.metric t) E.outputMetric hδ'0 hδ'1
-    (J.contMDiffOn_toFun.mono (hUK.trans hKJ)) happly hderiv
+  have hconv : ∀ j : ℕ, j ≤ k → ∀ ε : ℝ, 0 < ε → ∃ d < s, ∀ t ∈ Ioo d s,
+      ∀ y : Ω, y ∈ Subtype.val ⁻¹' K →
+        metricDerivNorm j ((E.incoming.flow.base.metric t).restrictOpen Ω)
+          E.terminal.metric E.terminal.metric y < ε := by
+    intro j _hj ε hε
+    obtain ⟨d, hd, hb⟩ := E.terminal.converges K' hK' j ε hε
+    exact ⟨d, hd.2, fun t ht y hy => hb t ht y hy⟩
+  filter_upwards [
+    eventually_metricComparisonOn_of_tendsto_metricDerivNorm_of_isometryOn_compact
+      (I := ThreeModel) (M := P.Carrier) (N := Q.Carrier) (Ω := Ω)
+      (h := fun t => E.incoming.flow.base.metric t) (gbar := E.terminal.metric)
+      (gplus := E.outputMetric) (J := J) (U := U) (K := K) (s := s) (k := k)
+      hK hUK hKΩ hKJ hiso hconv hδ] with t ht
+  obtain ⟨D⟩ := ht
   exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
     (min_le_left _ _)⟩
 

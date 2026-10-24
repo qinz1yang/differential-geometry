@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.LoopSpace.InjectivePathReparam
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitness
+import DifferentialGeometry.Topology.Embedding.LiftPath
 
 open Set Topology
 
@@ -31,14 +32,13 @@ noncomputable def liftPath (hρ : IsEmbedding ρ) {a b : X} (γ : Path (ρ a) (�
 
 theorem liftPath_apply (hρ : IsEmbedding ρ) {a b : X} (γ : Path (ρ a) (ρ b))
     (hγ : ∀ t, γ t ∈ Set.range ρ) (t : unitInterval) : ρ (liftPath hρ γ hγ t) = γ t :=
-  Classical.choose_spec (Set.mem_range.mp (hγ t))
+  Topology.IsEmbedding.liftPath_apply hρ γ hγ t
 
 theorem range_liftPath (hρ : IsEmbedding ρ) {a b : X} (γ : Path (ρ a) (ρ b))
     (hγ : ∀ t, γ t ∈ Set.range ρ) {S : Set X} (hS : Set.range ⇑γ = ρ '' S) :
     Set.range ⇑(liftPath hρ γ hγ) = S := by
-  refine hρ.injective.image_injective ?_
-  rw [← hS, ← Set.range_comp]
-  exact congrArg Set.range (funext fun t => liftPath_apply hρ γ hγ t)
+  rw [← hρ.injective.preimage_image S, ← hS]
+  exact Topology.IsEmbedding.range_liftPath hρ γ hγ
 
 end Lift
 

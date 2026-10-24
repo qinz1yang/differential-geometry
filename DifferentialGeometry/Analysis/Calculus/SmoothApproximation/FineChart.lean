@@ -142,104 +142,6 @@ private theorem tsum_geometric_two_encode_le_two {κ : Type*} [Encodable κ] :
     (fun c _ => pow_nonneg (by norm_num) c) (fun _ => le_rfl)
     summable_geometric_two_encode summable_geometric_two).trans_eq tsum_geometric_two
 
-theorem exists_chart_smooth_fine_approximation_of_nonempty {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {ι : Type*} {r : ℕ}
-    (χ : ι → OpenPartialHomeomorph E E)
-    (hχ : ∀ a, ContDiffOn ℝ r (χ a) (χ a).source)
-    (hχsymm : ∀ a, ContDiffOn ℝ r (χ a).symm (χ a).target)
-    (htrans : ∀ a b,
-      ContDiffOn ℝ ∞ ((χ a).symm.trans (χ b)) ((χ a).symm.trans (χ b)).source)
-    {ε : E → ℝ} (hε : ContinuousOn ε (⋃ a, (χ a).source))
-    (hεpos : ∀ x ∈ ⋃ a, (χ a).source, 0 < ε x) (hne : Nonempty (chartUnionOpens χ)) :
-    ∃ h : E → E,
-      (∀ a, ContDiffOn ℝ ∞ (h ∘ (χ a).symm) (χ a).target) ∧
-      ContDiffOn ℝ r h (⋃ a, (χ a).source) ∧
-      ∀ x ∈ ⋃ a, (χ a).source, ∀ k, k ≤ r →
-        ‖iteratedFDeriv ℝ k (fun y => h y - y) x‖ ≤ ε x := by
-  let _ : ChartedSpace E (chartUnionOpens χ) := chartUnionChartedSpace χ hne
-  have hWo : IsOpen (chartUnionOpens χ : Set E) := (chartUnionOpens χ).isOpen
-  have hεW : ContinuousOn ε (chartUnionOpens χ : Set E) := hε
-  have hmemW : ∀ x ∈ ⋃ a, (χ a).source, x ∈ chartUnionOpens χ :=
-    fun x hx => mem_chartUnionOpens.mpr (mem_iUnion.mp hx)
-  have hmemU : ∀ x ∈ chartUnionOpens χ, x ∈ ⋃ a, (χ a).source :=
-    fun x hx => mem_iUnion.mpr (mem_chartUnionOpens.mp hx)
-  obtain ⟨κ, ⟨hκ⟩, a, U, ρ, hUo, hUlf, hρU, hρc, hUa⟩ :=
-    exists_chartUnion_partition χ hne htrans
-  choose p q hp hq hvan hqρ hbd hpm using fun i : κ =>
-    exists_chartUnion_piece χ hχ hχsymm htrans hne (a i) (U i) (hUo i) (hUa i) (ρ i)
-      (ρ i).contMDiff (hρU i) (hρc i)
-      (ε := fun x => (1 / 2 : ℝ) ^ (Encodable.encode i) * (ε x / 2))
-      (continuousOn_const.fun_mul (hεW.div_const 2))
-      (fun x hx => mul_pos (pow_pos (by norm_num) _) (half_pos (hεpos x (hmemU x hx))))
-  have hnotimg : ∀ i (z : chartUnionOpens χ), z ∉ U i → (z : E) ∉ Subtype.val '' U i := by
-    rintro i z hzU ⟨w, hw, hwz⟩
-    have hwz' : w = z := Subtype.ext hwz
-    rw [hwz'] at hw
-    exact hzU hw
-  have hsuppP : ∀ i, support (fun z : chartUnionOpens χ => p i z) ⊆ U i := by
-    intro i z hz
-    by_contra hzU
-    exact (Function.mem_support.mp hz) (hvan i z (hnotimg i z hzU)).1
-  have hsuppQ : ∀ i, support (fun z : chartUnionOpens χ => q i z) ⊆ U i := by
-    intro i z hz
-    by_contra hzU
-    exact (Function.mem_support.mp hz) (hvan i z (hnotimg i z hzU)).2
-  have hsuppPQ : ∀ i, support (fun z : chartUnionOpens χ => p i z - q i z) ⊆ U i := by
-    intro i z hz
-    by_contra hzU
-    have hne0 : p i z - q i z ≠ 0 := Function.mem_support.mp hz
-    rw [(hvan i z (hnotimg i z hzU)).1, (hvan i z (hnotimg i z hzU)).2, sub_self] at hne0
-    exact hne0 rfl
-  have hlocP : LocallyFinite fun i => support (fun z : chartUnionOpens χ => p i z) :=
-    hUlf.subset hsuppP
-  have hlocQ : LocallyFinite fun i => support (fun z : chartUnionOpens χ => q i z) :=
-    hUlf.subset hsuppQ
-  have hlocPQ : LocallyFinite fun i => support (fun z : chartUnionOpens χ => p i z - q i z) :=
-    hUlf.subset hsuppPQ
-  have hsumq : ∀ z : chartUnionOpens χ, ∑ᶠ i, q i z = (z : E) := by
-    intro z
-    have hfin : Function.HasFiniteSupport fun i => ρ i z := ρ.locallyFinite.point_finite z
-    calc ∑ᶠ i, q i z = ∑ᶠ i, ρ i z • (z : E) := finsum_congr fun i => hqρ i z
-      _ = (∑ᶠ i, ρ i z) • (z : E) := (finsum_smul' hfin (z : E)).symm
-      _ = (z : E) := by rw [ρ.sum_eq_one (mem_univ z), one_smul]
-  refine ⟨fun x => ∑ᶠ i, p i x, fun b => ?_, ?_, fun x hx k hk => ?_⟩
-  · have hH : letI := chartUnionChartedSpace χ hne
-        ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : chartUnionOpens χ => ∑ᶠ i, p i z) := by
-      have hpm' : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : chartUnionOpens χ => p i z) := hpm
-      exact contMDiff_finsum hpm' hlocP
-    refine (contDiffOn_comp_chartUnion_symm χ hne htrans _ hH b).congr fun y hy => ?_
-    change ∑ᶠ i, p i ((χ b).symm y) = ∑ᶠ i, p i (((χ b).subtypeRestr hne).symm y : E)
-    rw [chartUnion_symm_apply χ hne hy]
-  · have hc : ContDiffOn ℝ r (fun x => ∑ᶠ i, p i x) (chartUnionOpens χ : Set E) :=
-      contDiffOn_finsum_of_locallyFinite_restrict (f := p) hWo hlocP (r : ℕ∞ω)
-        fun i => (hp i).contDiffOn
-    exact hc
-  · have hxW : x ∈ (chartUnionOpens χ : Set E) := hmemW x hx
-    have hev : (fun y => ∑ᶠ i, p i y - y) =ᶠ[𝓝 x] (fun y => ∑ᶠ i, (p i y - q i y)) := by
-      filter_upwards [hWo.mem_nhds hxW] with y hy
-      have hfp : Function.HasFiniteSupport fun i => p i y := hlocP.point_finite ⟨y, hy⟩
-      have hfq : Function.HasFiniteSupport fun i => q i y := hlocQ.point_finite ⟨y, hy⟩
-      have hq' : ∑ᶠ i, q i y = y := hsumq ⟨y, hy⟩
-      rw [finsum_sub_distrib hfp hfq, hq']
-    have hjet : iteratedFDeriv ℝ k (fun y => ∑ᶠ i, p i y - y) x =
-        iteratedFDeriv ℝ k (fun y => ∑ᶠ i, (p i y - q i y)) x :=
-      (hev.iteratedFDeriv ℝ k).eq_of_nhds
-    have hk' : (k : ℕ∞ω) ≤ r := Nat.cast_le.mpr hk
-    have hbound := norm_iteratedFDeriv_finsum_le_of_locallyFinite_restrict
-      (f := fun i y => p i y - q i y) hWo hlocPQ k hxW
-      (fun i => ((hp i).sub (hq i)).contDiffAt.of_le hk')
-      (summable_geometric_two_encode.mul_right (ε x / 2))
-      (fun i => hbd i k hk x hxW)
-    have hfinal : ‖iteratedFDeriv ℝ k (fun y => ∑ᶠ i, (p i y - q i y)) x‖ ≤ ε x := by
-      refine hbound.trans ?_
-      rw [Summable.tsum_mul_right _ summable_geometric_two_encode]
-      calc (∑' i : κ, (1 / 2 : ℝ) ^ (Encodable.encode i)) * (ε x / 2) ≤ 2 * (ε x / 2) :=
-            mul_le_mul_of_nonneg_right tsum_geometric_two_encode_le_two
-              (half_pos (hεpos x hx)).le
-        _ = ε x := by ring
-    rw [← hjet] at hfinal
-    exact hfinal
-
 theorem exists_chart_smooth_fine_approximation {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {ι : Type*} {r : ℕ}
     (χ : ι → OpenPartialHomeomorph E E)
@@ -255,7 +157,106 @@ theorem exists_chart_smooth_fine_approximation {E : Type*} [NormedAddCommGroup E
       ∀ x ∈ ⋃ a, (χ a).source, ∀ k, k ≤ r →
         ‖iteratedFDeriv ℝ k (fun y => h y - y) x‖ ≤ ε x := by
   by_cases hne : Nonempty (chartUnionOpens χ)
-  · exact exists_chart_smooth_fine_approximation_of_nonempty χ hχ hχsymm htrans hε hεpos hne
+  · let _ : ChartedSpace E (chartUnionOpens χ) := chartUnionChartedSpace χ hne
+    have hWo : IsOpen (chartUnionOpens χ : Set E) := (chartUnionOpens χ).isOpen
+    have hεW : ContinuousOn ε (chartUnionOpens χ : Set E) := hε
+    have hmemW : ∀ x ∈ ⋃ a, (χ a).source, x ∈ chartUnionOpens χ :=
+      fun x hx => mem_chartUnionOpens.mpr (mem_iUnion.mp hx)
+    have hmemU : ∀ x ∈ chartUnionOpens χ, x ∈ ⋃ a, (χ a).source :=
+      fun x hx => mem_iUnion.mpr (mem_chartUnionOpens.mp hx)
+    obtain ⟨κ, ⟨hκ⟩, a, U, ρ, hUo, hUlf, hρU, hρc, hUa⟩ :=
+      exists_chartUnion_partition χ hne htrans
+    choose p q hp hq hvan hqρ hbd hpm using fun i : κ =>
+      exists_chartUnion_piece χ hχ hχsymm htrans hne (a i) (U i) (hUo i) (hUa i) (ρ i)
+        (ρ i).contMDiff (hρU i) (hρc i)
+        (ε := fun x => (1 / 2 : ℝ) ^ (Encodable.encode i) * (ε x / 2))
+        (continuousOn_const.fun_mul (hεW.div_const 2))
+        (fun x hx => mul_pos (pow_pos (by norm_num) _) (half_pos (hεpos x (hmemU x hx))))
+    have hnotimg : ∀ i (z : chartUnionOpens χ), z ∉ U i → (z : E) ∉ Subtype.val '' U i := by
+      rintro i z hzU ⟨w, hw, hwz⟩
+      have hwz' : w = z := Subtype.ext hwz
+      rw [hwz'] at hw
+      exact hzU hw
+    have hsuppP : ∀ i, support (fun z : chartUnionOpens χ => p i z) ⊆ U i := by
+      intro i z hz
+      by_contra hzU
+      exact (Function.mem_support.mp hz) (hvan i z (hnotimg i z hzU)).1
+    have hsuppQ : ∀ i, support (fun z : chartUnionOpens χ => q i z) ⊆ U i := by
+      intro i z hz
+      by_contra hzU
+      exact (Function.mem_support.mp hz) (hvan i z (hnotimg i z hzU)).2
+    have hsuppPQ : ∀ i, support (fun z : chartUnionOpens χ => p i z - q i z) ⊆ U i := by
+      intro i z hz
+      by_contra hzU
+      have hne0 : p i z - q i z ≠ 0 := Function.mem_support.mp hz
+      rw [(hvan i z (hnotimg i z hzU)).1, (hvan i z (hnotimg i z hzU)).2, sub_self] at hne0
+      exact hne0 rfl
+    have hlocP : LocallyFinite fun i => support (fun z : chartUnionOpens χ => p i z) :=
+      hUlf.subset hsuppP
+    have hlocQ : LocallyFinite fun i => support (fun z : chartUnionOpens χ => q i z) :=
+      hUlf.subset hsuppQ
+    have hlocPQ : LocallyFinite fun i => support (fun z : chartUnionOpens χ => p i z - q i z) :=
+      hUlf.subset hsuppPQ
+    have hsumq : ∀ z : chartUnionOpens χ, ∑ᶠ i, q i z = (z : E) := by
+      intro z
+      have hfin : Function.HasFiniteSupport fun i => ρ i z := ρ.locallyFinite.point_finite z
+      calc ∑ᶠ i, q i z = ∑ᶠ i, ρ i z • (z : E) := finsum_congr fun i => hqρ i z
+        _ = (∑ᶠ i, ρ i z) • (z : E) := (finsum_smul' hfin (z : E)).symm
+        _ = (z : E) := by rw [ρ.sum_eq_one (mem_univ z), one_smul]
+    refine ⟨fun x => ∑ᶠ i, p i x, fun b => ?_, ?_, fun x hx k hk => ?_⟩
+    · have hH : letI := chartUnionChartedSpace χ hne
+          ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : chartUnionOpens χ => ∑ᶠ i, p i z) := by
+        have hpm' : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : chartUnionOpens χ => p i z) := hpm
+        exact contMDiff_finsum hpm' hlocP
+      refine (contDiffOn_comp_chartUnion_symm χ hne htrans _ hH b).congr fun y hy => ?_
+      change ∑ᶠ i, p i ((χ b).symm y) = ∑ᶠ i, p i (((χ b).subtypeRestr hne).symm y : E)
+      rw [chartUnion_symm_apply χ hne hy]
+    · have hc : ContDiffOn ℝ r (fun x => ∑ᶠ i, p i x) (chartUnionOpens χ : Set E) :=
+        contDiffOn_finsum_of_locallyFinite_restrict (f := p) hWo hlocP (r : ℕ∞ω)
+          fun i => (hp i).contDiffOn
+      exact hc
+    · have hxW : x ∈ (chartUnionOpens χ : Set E) := hmemW x hx
+      have hev : (fun y => ∑ᶠ i, p i y - y) =ᶠ[𝓝 x] (fun y => ∑ᶠ i, (p i y - q i y)) := by
+        filter_upwards [hWo.mem_nhds hxW] with y hy
+        have hfp : Function.HasFiniteSupport fun i => p i y := hlocP.point_finite ⟨y, hy⟩
+        have hfq : Function.HasFiniteSupport fun i => q i y := hlocQ.point_finite ⟨y, hy⟩
+        have hq' : ∑ᶠ i, q i y = y := hsumq ⟨y, hy⟩
+        rw [finsum_sub_distrib hfp hfq, hq']
+      have hjet : iteratedFDeriv ℝ k (fun y => ∑ᶠ i, p i y - y) x =
+          iteratedFDeriv ℝ k (fun y => ∑ᶠ i, (p i y - q i y)) x :=
+        (hev.iteratedFDeriv ℝ k).eq_of_nhds
+      have hk' : (k : ℕ∞ω) ≤ r := Nat.cast_le.mpr hk
+      have hbound := norm_iteratedFDeriv_finsum_le_of_locallyFinite_restrict
+        (f := fun i y => p i y - q i y) hWo hlocPQ k hxW
+        (fun i => ((hp i).sub (hq i)).contDiffAt.of_le hk')
+        (summable_geometric_two_encode.mul_right (ε x / 2))
+        (fun i => hbd i k hk x hxW)
+      have hfinal : ‖iteratedFDeriv ℝ k (fun y => ∑ᶠ i, (p i y - q i y)) x‖ ≤ ε x := by
+        refine hbound.trans ?_
+        rw [Summable.tsum_mul_right _ summable_geometric_two_encode]
+        calc (∑' i : κ, (1 / 2 : ℝ) ^ (Encodable.encode i)) * (ε x / 2) ≤ 2 * (ε x / 2) :=
+              mul_le_mul_of_nonneg_right tsum_geometric_two_encode_le_two
+                (half_pos (hεpos x hx)).le
+          _ = ε x := by ring
+      rw [← hjet] at hfinal
+      exact hfinal
   · exact exists_chart_smooth_fine_approximation_of_not_nonempty χ hne
+
+theorem exists_chart_smooth_fine_approximation_of_nonempty {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {ι : Type*} {r : ℕ}
+    (χ : ι → OpenPartialHomeomorph E E)
+    (hχ : ∀ a, ContDiffOn ℝ r (χ a) (χ a).source)
+    (hχsymm : ∀ a, ContDiffOn ℝ r (χ a).symm (χ a).target)
+    (htrans : ∀ a b,
+      ContDiffOn ℝ ∞ ((χ a).symm.trans (χ b)) ((χ a).symm.trans (χ b)).source)
+    {ε : E → ℝ} (hε : ContinuousOn ε (⋃ a, (χ a).source))
+    (hεpos : ∀ x ∈ ⋃ a, (χ a).source, 0 < ε x) (hne : Nonempty (chartUnionOpens χ)) :
+    ∃ h : E → E,
+      (∀ a, ContDiffOn ℝ ∞ (h ∘ (χ a).symm) (χ a).target) ∧
+      ContDiffOn ℝ r h (⋃ a, (χ a).source) ∧
+      ∀ x ∈ ⋃ a, (χ a).source, ∀ k, k ≤ r →
+        ‖iteratedFDeriv ℝ k (fun y => h y - y) x‖ ≤ ε x :=
+  let _ : ChartedSpace E (chartUnionOpens χ) := chartUnionChartedSpace χ hne
+  exists_chart_smooth_fine_approximation χ hχ hχsymm htrans hε hεpos
 
 end DifferentialGeometry.Analysis

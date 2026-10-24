@@ -57,55 +57,25 @@ theorem exists_isotopy_eqOn_compl_planeOpenRect {a b c d : ℝ} (hab : a < b) (h
       Continuous (fun q : ℝ × Plane => (D q.1).symm q.2) ∧ D 0 = Homeomorph.refl Plane ∧
       D 1 = h ∧ ∀ t, EqOn (D t) id (planeOpenRect a b c d)ᶜ ∧
         EqOn (D t).symm id (planeOpenRect a b c d)ᶜ := by
-  set s := planeOpenRect a b c d with hs
-  have hso : IsOpen s := isOpen_planeOpenRect a b c d
+  let s : Set Plane := planeOpenRect a b c d
+  have hconv : Convex ℝ s := by
+    simpa [s] using convex_planeOpenRect a b c d
+  have hcompact : IsCompact (closure s) := by
+    refine IsCompact.of_isClosed_subset (isCompact_planeRect hab hcd) isClosed_closure ?_
+    exact closure_minimal (fun x hx =>
+      ⟨hx.1.le, hx.2.1.le, hx.2.2.1.le, hx.2.2.2.le⟩) (isClosed_planeRect a b c d)
   have hne : (interior s).Nonempty := by
+    have hso : IsOpen s := by simpa [s] using isOpen_planeOpenRect a b c d
     rw [hso.interior_eq]
     exact ⟨Plane.mk ((a + b) / 2) ((c + d) / 2),
       show a < (a + b) / 2 ∧ (a + b) / 2 < b ∧ c < (c + d) / 2 ∧ (c + d) / 2 < d from
         ⟨by linarith, by linarith, by linarith, by linarith⟩⟩
-  have hbd : Bornology.IsBounded s := (isCompact_planeRect hab hcd).isBounded.subset
-    fun x hx => ⟨hx.1.le, hx.2.1.le, hx.2.2.1.le, hx.2.2.2.le⟩
-  obtain ⟨Γ, hΓi, -, -⟩ :=
-    exists_homeomorph_image_interior_closure_frontier_eq_unitBall (convex_planeOpenRect a b c d)
-      hne hbd
-  rw [hso.interior_eq] at hΓi
-  have hout : ∀ y, y ∉ ball (0 : Plane) 1 → Γ.symm y ∉ s := by
-    intro y hy hs'
-    apply hy
-    rw [← hΓi]
-    exact ⟨Γ.symm y, hs', Γ.apply_symm_apply y⟩
-  have hin : ∀ x, x ∉ s → Γ x ∉ ball (0 : Plane) 1 := by
-    intro x hx hb
-    rw [← hΓi] at hb
-    obtain ⟨z, hz, hzx⟩ := hb
-    rw [Γ.injective hzx] at hz
-    exact hx hz
-  let f : Plane ≃ₜ Plane := Γ.symm.trans (h.trans Γ)
-  have hf : EqOn f id (ball (0 : Plane) 1)ᶜ := by
-    intro y hy
-    change Γ (h (Γ.symm y)) = y
-    rw [hh (hout y hy), id, Γ.apply_symm_apply]
-  obtain ⟨H, hHc, hHi, hH0, hH1, hHfix, -, -⟩ := Homeomorph.alexander_trick f zero_le_one hf
-  refine ⟨fun t => Γ.trans ((H t).trans Γ.symm), ?_, ?_, ?_, ?_,
-    fun t => ⟨fun x hx => ?_, fun x hx => ?_⟩⟩
-  · exact Γ.symm.continuous.comp
-      (hHc.comp (continuous_fst.prodMk (Γ.continuous.comp continuous_snd)))
-  · exact Γ.symm.continuous.comp
-      (hHi.comp (continuous_fst.prodMk (Γ.continuous.comp continuous_snd)))
-  · refine Homeomorph.ext fun x => ?_
-    change Γ.symm (H 0 (Γ x)) = x
-    rw [hH0]
-    exact Γ.symm_apply_apply x
-  · refine Homeomorph.ext fun x => ?_
-    change Γ.symm (H 1 (Γ x)) = h x
-    rw [hH1]
-    change Γ.symm (Γ (h (Γ.symm (Γ x)))) = h x
-    rw [Γ.symm_apply_apply, Γ.symm_apply_apply]
-  · change Γ.symm (H t (Γ x)) = x
-    rw [(hHfix t).1 (hin x hx), id, Γ.symm_apply_apply]
-  · change Γ.symm ((H t).symm (Γ x)) = x
-    rw [(hHfix t).2 (hin x hx), id, Γ.symm_apply_apply]
+  have hfix : EqOn h id sᶜ := by
+    simpa [s] using hh
+  obtain ⟨D, hDc, hDi, hD0, hD1, hDfix⟩ :=
+    DifferentialGeometry.Topology.Homeomorph.exists_isotopy_eqOn_compl_convexBody
+      hconv hcompact hne h hfix
+  exact ⟨D, hDc, hDi, hD0, hD1, by simpa [s] using hDfix⟩
 
 theorem exists_homeomorph_smooth_arc {e : Plane → Plane} {τa τb ρ₀ W : ℝ} (hρ₀ : 0 < ρ₀)
     (hW : 0 < W) (hab : τa + 2 * ρ₀ < τb - 2 * ρ₀)

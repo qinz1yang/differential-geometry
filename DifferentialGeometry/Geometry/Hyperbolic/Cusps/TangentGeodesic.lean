@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
 import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
 import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
+import DifferentialGeometry.Topology.ContinuousMap.IntervalModification
 
 noncomputable section
 
@@ -20,44 +21,6 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
 private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
-
-private theorem exists_continuous_extension_Icc {Y : Type*} [TopologicalSpace Y]
-    (γ : C(ℝ, Y)) {V : Set Y} (hV : IsOpen V)
-    (hγ : Set.MapsTo γ (Set.Icc (0 : ℝ) 1) V) :
-    ∃ γ' : C(ℝ, Y), (∀ t, γ' t ∈ V) ∧
-      ∀ t ∈ Set.Icc (0 : ℝ) 1, (γ' : ℝ → Y) =ᶠ[𝓝 t] γ := by
-  obtain ⟨a, b, hab, hsub₀⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    ((hV.preimage γ.continuous).mem_nhds (hγ (by simp : (0 : ℝ) ∈ Set.Icc 0 1)))
-  obtain ⟨c, d, hcd, hsub₁⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    ((hV.preimage γ.continuous).mem_nhds (hγ (by simp : (1 : ℝ) ∈ Set.Icc 0 1)))
-  let l := a / 2
-  let u := (1 + d) / 2
-  have hl : l < 0 := by dsimp only [l]; linarith [hab.1]
-  have hu : 1 < u := by dsimp only [u]; linarith [hcd.2]
-  have hlu : l ≤ u := by linarith
-  have hmaps : Set.MapsTo γ (Set.Icc l u) V := by
-    intro t ht
-    by_cases ht₀ : t < 0
-    · apply hsub₀
-      constructor
-      · have hat : a / 2 ≤ t := ht.1
-        linarith [hab.1]
-      · linarith [hab.2]
-    · by_cases ht₁ : 1 < t
-      · apply hsub₁
-        constructor
-        · linarith [hcd.1]
-        · have htd : t ≤ (1 + d) / 2 := ht.2
-          linarith [hcd.2]
-      · exact hγ ⟨le_of_not_gt ht₀, le_of_not_gt ht₁⟩
-  let τ : C(ℝ, ℝ) := ⟨fun t => (Set.projIcc l u hlu t : ℝ),
-    continuous_subtype_val.comp continuous_projIcc⟩
-  refine ⟨γ.comp τ, fun t => hmaps (Set.projIcc l u hlu t).property, ?_⟩
-  intro t ht
-  filter_upwards [Ioo_mem_nhds (show l < t by linarith [ht.1])
-    (show t < u by linarith [ht.2])] with s hs
-  change γ (Set.projIcc l u hlu s) = γ s
-  rw [Set.projIcc_of_mem hlu ⟨hs.1.le, hs.2.le⟩]
 
 section Obstruction
 
@@ -103,7 +66,9 @@ private theorem height_bound_of_inverse_cover
     Φ.contMDiffOn_invFun.continuousOn.isOpen_inter_preimage Φ.open_target χ.open_target
   have hγV : Set.MapsTo γ (Set.Icc (0 : ℝ) 1) V :=
     fun t ht => ⟨htarget t ht, hcusp t ht⟩
-  obtain ⟨γ', hγ'V, hgerm⟩ := exists_continuous_extension_Icc γ hV hγV
+  obtain ⟨γ', hγ'V, hgerm⟩ :=
+    _root_.Topology.exists_continuousMap_eq_nhds_on_Icc_of_mapsTo_isOpen γ hV
+      (by norm_num : (0 : ℝ) ≤ 1) hγV
   have hγ'sm (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
       ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ' t :=
     (hγ t ht).congr_of_eventuallyEq (hgerm t ht)

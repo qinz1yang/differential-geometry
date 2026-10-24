@@ -7,7 +7,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff _root_.Topology

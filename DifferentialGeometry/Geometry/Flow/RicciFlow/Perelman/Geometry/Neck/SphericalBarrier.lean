@@ -5,6 +5,8 @@ import DifferentialGeometry.Topology.Embedding.Factor
 import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
+import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
 
 open private exists_compactDomain_of_cylinder_slab from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 
@@ -26,21 +28,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 private theorem SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
     IsSmoothEmbedding I2 I3 ∞ (fun y : Sphere 2 => nk.map (y,t)) := by
-  let f : Sphere 2 → Cylinder := fun y => (y,t)
-  have hf : IsSmoothEmbedding I2 IC ∞ f :=
-    (IsSmoothEmbedding.id : IsSmoothEmbedding I2 I2 ∞ (Prod.fst ∘ f)).of_comp
-      (J := IC) (by simp) (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
-  have hs (y : Sphere 2) : f y ∈ nk.map.source := nk.domain ⟨mem_univ _,ht⟩
-  have hc : ContMDiff I2 I3 ∞ (nk.map ∘ f) := contMDiffOn_univ.mp
-    (nk.map.contMDiffOn_toFun.comp hf.contMDiff.contMDiffOn (fun y _ => hs y))
-  refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp) hc ?_,
-    (hc.continuous.isClosedEmbedding (fun a b h => congrArg Prod.fst (nk.map.injOn (hs a) (hs b) h))).isEmbedding⟩
-  intro y
-  have hl := nk.map.isLocalDiffeomorphAt IC I3 ∞ (hs y)
-  change Function.Injective (mfderiv I2 I3 (nk.map ∘ f) y)
-  rw [mfderiv_comp y (hl.contMDiffAt.mdifferentiableAt (by simp)) (hf.contMDiff.mdifferentiableAt (by simp))]
-  exact (hl.mfderivToContinuousLinearEquiv (by simp)).injective.comp
-    ((hf.isImmersion.isImmersionAt y).mfderiv_injective (by simp))
+  have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
+    (I := I2) (J := I3) (B := Sphere 2) (M := M) nk.map t
+    (fun y => nk.domain ⟨mem_univ y, ht.1, ht.2⟩)
+  exact (fun (_ : T2Space M) => h) inferInstance
 
 omit [T2Space M] in
 private theorem SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
@@ -48,11 +39,12 @@ private theorem SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
     ∃ c : SmoothTwoSidedCollar I2 I3 (fun y : Sphere 2 => nk.map (y,t)),
       c.radius < 1 ∧ ∀ q : Sphere 2 × symmetricOpenInterval c.radius,
         c.toFun q = nk.map (q.1,t+(q.2 : ℝ)) := by
-  have hm : ∀ y : Sphere 2, (y,t) ∈ nk.cylindricalChart.domain := fun y => ⟨mem_univ _,ht⟩
-  obtain ⟨c,hc,_,hcoord⟩ := exists_smoothTwoSidedCollar_of_product_chart_graph
-    nk.cylindricalChart.domain nk.cylindricalChart.target nk.cylindricalChart.chart
-    (fun _ => t) contMDiff_const hm (by norm_num : (0 : ℝ)<1)
-  exact ⟨c,hc,fun q => (hcoord q).choose_spec⟩
+  obtain ⟨c, hc, -, hcoord⟩ :=
+    exists_smoothTwoSidedCollar_of_signed_partialDiffeomorph_graph nk.map
+      (fun _ => t) contMDiff_const
+      (fun y => nk.domain ⟨mem_univ y, ht.1, ht.2⟩) 1 (Or.inl rfl)
+      (by norm_num : (0 : ℝ) < 1)
+  exact ⟨c, hc, fun q => by simpa only [one_mul] using hcoord q⟩
 
 theorem SpatialNeck.exists_short_spherical_barrier
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 8646)

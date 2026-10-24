@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 import DifferentialGeometry.Topology.Manifold.OpenTarget
+import DifferentialGeometry.Analysis.ODE.FlowBox
 
 set_option autoImplicit false
 
@@ -46,9 +47,13 @@ theorem LiftedBicollar.f_projection_flow {F : CircleFibration C U} (D : BaseMors
     D.f (F.projection (L.flow r x)) = D.f (F.projection x) + D.κ * r := by
   have h1 := L.lt_one_of_lt_width hc hs
   have h2 := L.lt_one_of_lt_width hc hsr
-  rw [L.projection_flow, hx, L.baseFlow_apply θ s r hs hsr, hf θ _ h2.1 h2.2,
-    hf θ _ h1.1 h1.2]
-  ring
+  have hf' : D.f (c (θ, s + r)) = D.f (c (θ, s)) + D.κ * r := by
+    rw [hf θ (s + r) h2.1 h2.2, hf θ s h1.1 h1.2]
+    ring
+  exact DifferentialGeometry.Analysis.f_projection_flow_of_baseFlow
+    (π := F.projection) (β := L.baseFlow) (Φ := fun r x => L.flow r x) (f := D.f)
+    (c := fun q : Circle × ℝ => c q) (θ := θ) (x := x) (s := s) (r := r) (κ := D.κ)
+    L.projection_flow hx (L.baseFlow_apply θ s r hs hsr) hf'
 
 theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : CircleFibration C U)
     (D : BaseMorseData F.base) {x : U} (hx : D.f (F.projection x) ≤ D.level 0) :

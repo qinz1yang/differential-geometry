@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
 import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+import DifferentialGeometry.Topology.PiecewiseLinear.OneManifold
 
 open Set Topology
 
@@ -103,13 +104,8 @@ theorem neighborSet_ncard_eq_one_or_two
     ((SimplicialComplex.edgeGraph T.complex).neighborSet v).ncard = 1 ∨
       ((SimplicialComplex.edgeGraph T.complex).neighborSet v).ncard = 2 := by
   let _ : Finite T.complex.faces := T.finite_faces.to_subtype
-  obtain ⟨hcard, hneighbors⟩ :=
-    (isCombinatorialManifoldWithBoundary_one_iff T.complex).mp
-      T.isManifoldWithBoundary
-  rw [SimplicialComplex.ncard_neighborSet_edgeGraph]
-  rcases hneighbors v v.property with ⟨a, ha⟩ | ⟨a, b, hab, habset⟩
-  · exact Or.inl (by rw [ha, Set.ncard_singleton])
-  · exact Or.inr (by rw [habset, Set.ncard_pair hab])
+  exact IsCombinatorialManifoldWithBoundary.edgeGraph_neighborSet_ncard_eq_one_or_two
+    T.complex T.isManifoldWithBoundary v
 
 open Classical in
 theorem neighborSet_ncard_eq_two_of_not_isBoundaryBranch

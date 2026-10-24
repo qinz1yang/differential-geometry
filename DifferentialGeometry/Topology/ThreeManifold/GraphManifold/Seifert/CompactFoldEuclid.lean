@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Analysis.Complex.Trigonometric
+import DifferentialGeometry.Analysis.Real.Reciprocal
 
 set_option autoImplicit false
 
@@ -893,52 +894,42 @@ def shape333 : EuclidShape where
   two_le_p₃ := by norm_num
   sum_inv := by norm_num
 
-theorem orders_nat_eq : σ.p₂ * σ.p₃ + σ.p₁ * σ.p₃ + σ.p₁ * σ.p₂ = σ.p₁ * σ.p₂ * σ.p₃ := by
-  have h := σ.sum_inv
-  have h1 : (σ.p₁ : ℝ) ≠ 0 := by have := σ.two_le_p₁; positivity
-  have h2 : (σ.p₂ : ℝ) ≠ 0 := by have := σ.two_le_p₂; positivity
-  have h3 : (σ.p₃ : ℝ) ≠ 0 := by have := σ.two_le_p₃; positivity
-  have hr : ((σ.p₂ * σ.p₃ + σ.p₁ * σ.p₃ + σ.p₁ * σ.p₂ : ℕ) : ℝ) =
-      ((σ.p₁ * σ.p₂ * σ.p₃ : ℕ) : ℝ) := by
-    push_cast
-    field_simp at h
-    linarith
-  exact_mod_cast hr
-
-theorem order_le_six {a b c : ℕ} (hb : 2 ≤ b) (hc : 2 ≤ c)
-    (e : b * c + a * c + a * b = a * b * c) : a ≤ 6 := by
-  by_contra h
-  have h7 : 7 ≤ a := by omega
-  rcases Nat.lt_or_ge b 3 with hb3 | hb3
-  · have hb2 : b = 2 := by omega
-    subst hb2
-    rcases Nat.lt_or_ge c 3 with hc3 | hc3
-    · have : c = 2 := by omega
-      subst this
-      omega
-    · nlinarith
-  · rcases Nat.lt_or_ge c 3 with hc3 | hc3
-    · have : c = 2 := by omega
-      subst this
-      nlinarith
-    · nlinarith [Nat.mul_le_mul_right (a * c) hb3, Nat.mul_le_mul_right (a * b) hc3,
-        Nat.mul_le_mul_right (b * c) h7, Nat.mul_le_mul hb3 hc3]
-
 theorem orders_mem :
     (σ.p₁, σ.p₂, σ.p₃) ∈ ({(2, 3, 6), (2, 6, 3), (3, 2, 6), (3, 6, 2), (6, 2, 3), (6, 3, 2),
       (2, 4, 4), (4, 2, 4), (4, 4, 2), (3, 3, 3)} : Finset (ℕ × ℕ × ℕ)) := by
-  have e := σ.orders_nat_eq
-  have h1 := σ.two_le_p₁
-  have h2 := σ.two_le_p₂
-  have h3 := σ.two_le_p₃
-  have b1 : σ.p₁ ≤ 6 := order_le_six h2 h3 e
-  have b2 : σ.p₂ ≤ 6 := order_le_six h1 h3 (by linarith [e])
-  have b3 : σ.p₃ ≤ 6 := order_le_six h1 h2 (by linarith [e])
-  generalize σ.p₁ = a at *
-  generalize σ.p₂ = b at *
-  generalize σ.p₃ = c at *
-  interval_cases a <;> interval_cases b <;> interval_cases c <;>
-    (first | decide | norm_num at e)
+  have hQ : (1 : ℚ) / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃ = 1 := by
+    apply (Rat.cast_injective (α := ℝ))
+    push_cast
+    exact σ.sum_inv
+  exact three_reciprocals_eq_one σ.two_le_p₁ σ.two_le_p₂ σ.two_le_p₃ hQ
+
+theorem order_le_six {a b c : ℕ} (hb : 2 ≤ b) (hc : 2 ≤ c)
+    (e : b * c + a * c + a * b = a * b * c) : a ≤ 6 := by
+  by_cases ha1 : a ≤ 1
+  · omega
+  have ha : 2 ≤ a := by omega
+  have ha0 : (a : ℚ) ≠ 0 := by positivity
+  have hb0 : (b : ℚ) ≠ 0 := by positivity
+  have hc0 : (c : ℚ) ≠ 0 := by positivity
+  have hcast : (a : ℚ) * b * c = (b : ℚ) * c + a * c + a * b := by
+    exact_mod_cast e.symm
+  have hQ : (1 : ℚ) / a + 1 / b + 1 / c = 1 := by
+    field_simp [ha0, hb0, hc0]
+    rw [show ((b : ℚ) + a) * c + a * b = (b : ℚ) * c + a * c + a * b by ring]
+    exact hcast.symm
+  have hmem := three_reciprocals_eq_one ha hb hc hQ
+  simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hmem
+  rcases hmem with h | h | h | h | h | h | h | h | h | h <;>
+    obtain ⟨h1, -, -⟩ := h <;> omega
+
+theorem orders_nat_eq : σ.p₂ * σ.p₃ + σ.p₁ * σ.p₃ + σ.p₁ * σ.p₂ = σ.p₁ * σ.p₂ * σ.p₃ := by
+  have hmem := σ.orders_mem
+  simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hmem
+  rcases hmem with h | h | h | h | h | h | h | h | h | h
+  all_goals
+    obtain ⟨h1, h2, h3⟩ := h
+    rw [h1, h2, h3]
+    try norm_num
 
 end EuclidShape
 

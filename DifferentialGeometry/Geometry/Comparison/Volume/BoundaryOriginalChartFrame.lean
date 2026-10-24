@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubt
 import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
 
 set_option autoImplicit false
 
@@ -181,9 +182,8 @@ theorem partialIsometry_preserves_parallel
     (hpar : covDerivAlong g γ V t = 0) :
     covDerivAlong h (fun s => Φ (γ s))
       (fun s => mfderiv I₁ I₂ Φ (γ s) (V s)) t = 0 := by
-  have hnat := mfderiv_covDerivAlong_partialDiffeomorph g h Φ hmet γ V ht hγ hV
-  rw [hpar] at hnat
-  simpa using hnat.symm
+  exact (DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_zero_iff_of_is_local_isometry
+    g h Φ hmet γ V ht hγ hV).mp hpar
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

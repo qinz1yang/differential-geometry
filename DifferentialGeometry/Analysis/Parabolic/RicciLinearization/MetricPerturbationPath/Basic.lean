@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Pa
 import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
 import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
+import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.RicciIntegral
 
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Analysis.Spectral.DeTurck
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -180,6 +182,27 @@ private lemma clamp_eq_of_mem_Icc {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     max 0 (min s 1) = s := by
   obtain ⟨hs0, hs1⟩ := hs
   rw [min_eq_left hs1, max_eq_right hs0]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+private lemma realizedMetricPath_eq_convexCombPathMetric (g₀ : SmoothRiemannianMetric I M)
+    (T T' : SmoothCcTensor g₀ 0 2)
+    {δ : ℝ} (hδ_lt : δ < 1)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ'_lt : δ' < 1)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+    realizedMetricPath (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs0 hs1 =
+      convexCombPathMetric (I := I) (M := M)
+        (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
+        (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) s := by
+  refine riemannianMetric_eq_of_inner _ _ (fun x v w => ?_)
+  rw [realizedMetricPath_inner, convexCombPathMetric, DifferentialGeometry.convexComb_inner,
+    tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
+    ccTensorBilinSymm_convexPerturbation]
+  have hclamp : max 0 (min s 1) = s := by rw [min_eq_left hs1, max_eq_right hs0]
+  rw [hclamp]
+  simp only [smul_eq_mul]
+  ring
 
 def realizedRicciPathValue (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -776,15 +799,28 @@ theorem realizedRicciPathValue_differentiableAt_Ioo (g₀ : SmoothRiemannianMetr
     (x : M) (v w : TangentSpace I x) {s₀ : ℝ} (hs₀ : s₀ ∈ Set.Ioo (0 : ℝ) 1) :
     DifferentiableAt ℝ
       (realizedRicciPathValue (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w) s₀ := by
+  have hmetric : ∀ s ∈ Set.Ioo (0 : ℝ) 1,
+      realizedRicciPathValue (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w s =
+        ricciTensor (I := I)
+          (convexCombPathMetric (I := I) (M := M)
+            (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
+            (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) s) x v w := by
+    intro s hs
+    rw [realizedRicciPathValue]
+    rw [realizedMetricPath_eq_convexCombPathMetric (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+      (le_max_left 0 (min s 1))
+      (max_le zero_le_one (le_trans (min_le_right s 1) (le_refl 1)))]
+    rw [show max 0 (min s 1) = s by rw [min_eq_left hs.2.le, max_eq_right hs.1.le]]
   have heq : realizedRicciPathValue (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w
-      =ᶠ[nhds s₀] realizedRicciChartSum (I := I) g₀ T T' hδ hδ' x v w := by
+      =ᶠ[nhds s₀] (fun s : ℝ => ricciTensor (I := I)
+        (convexCombPathMetric (I := I) (M := M)
+          (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
+          (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) s) x v w) := by
     filter_upwards [isOpen_Ioo.mem_nhds hs₀] with s hs
-    exact realizedRicciPathValue_eq_chartSum_on_Icc (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w
-      (Set.mem_Icc_of_Ioo hs)
-  have hmem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
-    abs_convex_smallConstant_lt_one hδ_lt hδ'_lt ⟨hs₀.1.le, hs₀.2.le⟩
-  exact ((realizedRicciChartSum_contDiffAt (I := I) g₀ T T' hδ hδ' x v w
-    hmem).differentiableAt (by simp)).congr_of_eventuallyEq heq
+    exact hmetric s hs
+  exact (differentiableAt_ricciTensor_convexCombPath (I := I) (M := M)
+    (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
+    (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) hs₀ x v w).congr_of_eventuallyEq heq
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

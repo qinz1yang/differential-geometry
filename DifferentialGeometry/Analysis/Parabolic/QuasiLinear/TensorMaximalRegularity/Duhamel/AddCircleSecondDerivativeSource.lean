@@ -17,21 +17,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem memLp_bilinear_of_continuousOn_right
-    {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (B : X →L[ℝ] Y →L[ℝ] Z) {T : ℝ} {f : ℝ → X} {w : ℝ → Y}
-    (hf : MemLp f 2 (timeMeasure T)) (hw : ContinuousOn w (Icc 0 T)) :
-    MemLp (fun t => B (f t) (w t)) 2 (timeMeasure T) := by
-  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hw
-  have hwm : AEStronglyMeasurable w (timeMeasure T) :=
-    hw.aestronglyMeasurable measurableSet_Icc
-  have hwb : ∀ᵐ t ∂timeMeasure T, ‖w t‖ ≤ C := by
-    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht
-    exact hC t ht
-  exact B.memLp_of_bilin 2 hf (memLp_top_of_bound hwm C hwb)
-
 def parameterSecondDerivativeSourceHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : TensorHs g 0 0 (((3 : ℕ) : ℝ) + 2))
@@ -70,8 +55,8 @@ theorem memLp_parameterSecondDerivativeSourceHs_of_continuousOn
     (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((3 : ℕ) : ℝ))
       (parameterSecondDerivativeHs g 3 f₀)
   let m := scalarHsMul g 1 (by norm_num)
-  have h₁ := memLp_bilinear_of_continuousOn_right m
-    ((Lp.memLp a).continuousLinearMap_comp Q) hv
+  have h₁ := m.memLp_of_bilin 2 ((Lp.memLp a).continuousLinearMap_comp Q)
+    (hv.memLp_top_of_isCompact isCompact_Icc measurableSet_Icc)
   have h₂ := ((Lp.memLp a).continuousLinearMap_comp
     ((m.flip (D q₀)).comp D)).const_smul (2 : ℝ)
   have h₃ := (Lp.memLp a).continuousLinearMap_comp ((m.flip (Q q₀)).comp K)

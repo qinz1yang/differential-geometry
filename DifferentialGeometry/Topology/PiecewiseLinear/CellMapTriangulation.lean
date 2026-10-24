@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Analysis.Convex.Caratheodory
 import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+import DifferentialGeometry.Topology.PiecewiseLinear.Star
 
 open Set
 
@@ -36,29 +37,6 @@ theorem isPolyhedron_convexHull_finset (s : Finset E) :
     isPolyhedron_convexHull_of_affineIndependent (t : Finset E) (Finset.mem_filter.mp t.2).2
 
 open Classical in
-theorem IsPolyhedron.image_affineMap {P : Set E} (hP : IsPolyhedron P) (A : E →ᵃ[ℝ] F) :
-    IsPolyhedron (A '' P) := by
-  obtain ⟨K, hfin, rfl⟩ := hP.exists_simplicialComplex
-  let _ : Finite K.faces := hfin.to_subtype
-  have heq : A '' K.space = ⋃ s : K.faces, convexHull ℝ (((s : Finset E).image A) : Set F) := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      obtain ⟨s, hs, hxs⟩ := K.mem_space_iff.mp hx
-      apply mem_iUnion.mpr
-      refine ⟨⟨s, hs⟩, ?_⟩
-      rw [Finset.coe_image, ← A.image_convexHull]
-      exact mem_image_of_mem A hxs
-    · intro hy
-      obtain ⟨s, hys⟩ := mem_iUnion.mp hy
-      rw [Finset.coe_image, ← A.image_convexHull] at hys
-      obtain ⟨x, hxs, rfl⟩ := hys
-      exact mem_image_of_mem A (K.convexHull_subset_space s.2 hxs)
-  rw [heq]
-  exact IsPolyhedron.iUnion fun s : K.faces =>
-    isPolyhedron_convexHull_finset ((s : Finset E).image A)
-
-open Classical in
 theorem IsPiecewiseAffineOn.isPolyhedron_image {P : Set E} {f : E → F}
     (hf : IsPiecewiseAffineOn f P) (hP : IsPolyhedron P) : IsPolyhedron (f '' P) := by
   obtain ⟨K, hfin, rfl⟩ := hP.exists_simplicialComplex
@@ -78,8 +56,17 @@ theorem IsPiecewiseAffineOn.isPolyhedron_image {P : Set E} {f : E → F}
       obtain ⟨s, x, hxs, rfl⟩ := mem_iUnion.mp hy
       exact ⟨x, K'.convexHull_subset_space s.2 hxs, hA s s.2 hxs⟩
   rw [heq]
-  exact IsPolyhedron.iUnion fun s : K'.faces =>
-    (isPolyhedron_convexHull_of_affineIndependent s (K'.indep s.2)).image_affineMap (A s s.2)
+  refine IsPolyhedron.iUnion fun s : K'.faces => ?_
+  rw [(A s s.2).image_convexHull, ← Finset.coe_image]
+  exact isPolyhedron_convexHull_finset ((s : Finset E).image (A s s.2))
+
+open Classical in
+theorem IsPolyhedron.image_affineMap {P : Set E} (hP : IsPolyhedron P) (A : E →ᵃ[ℝ] F) :
+    IsPolyhedron (A '' P) := by
+  obtain ⟨K, hfin, rfl⟩ := hP.exists_simplicialComplex
+  let _ : Finite K.faces := hfin.to_subtype
+  exact (isPiecewiseAffineOn_space_of_forall_face K
+    fun s _ => ⟨A, fun _ _ => rfl⟩).isPolyhedron_image hP
 
 section Arrangements
 

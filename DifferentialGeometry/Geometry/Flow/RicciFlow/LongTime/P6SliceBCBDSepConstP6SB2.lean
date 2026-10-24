@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
+import DifferentialGeometry.Analysis.Calculus.SeparationConstants
 
 set_option autoImplicit false
 
@@ -17,20 +18,15 @@ theorem sepSB_of_sepSN_real {θ₀ η R s Qb cs age : ℝ} (hθ₀ : 0 < θ₀) 
     (hs : 0 < s) (hQb : 0 < Qb) (hη4 : 4 * Qb * η ≤ 1) (hηT : θ₀ * η ≤ cs / Qb)
     (hage : age ≤ θ₀ * s⁻¹) (hSN : age ≤ s⁻¹ → R < η * s) :
     θ₀ * R ≤ cs / Qb * s ∧ 2 * (2 * (Qb * R)) < s := by
-  have hsi : 0 < s⁻¹ := inv_pos.mpr hs
-  have hage' : age ≤ s⁻¹ := hage.trans (by nlinarith)
-  have hR := hSN hage'
-  constructor
-  · have h1 : θ₀ * R ≤ θ₀ * (η * s) := mul_le_mul_of_nonneg_left hR.le hθ₀.le
-    have h2 : θ₀ * (η * s) ≤ cs / Qb * s := by
-      have := mul_le_mul_of_nonneg_right hηT hs.le
-      linarith [show θ₀ * (η * s) = θ₀ * η * s by ring]
-    linarith
-  · have h1 : 4 * Qb * R < 4 * Qb * (η * s) := mul_lt_mul_of_pos_left hR (by linarith)
-    have h2 : 4 * Qb * (η * s) ≤ s := by
-      have := mul_le_mul_of_nonneg_right hη4 hs.le
-      linarith [show 4 * Qb * (η * s) = 4 * Qb * η * s by ring]
-    linarith
+  have hage' : age ≤ θ₀ / s := by
+    rwa [div_eq_mul_inv]
+  have hSN' : age ≤ 1 / s → R < η * s := by
+    rw [div_eq_mul_inv, one_mul]
+    exact hSN
+  have h := DifferentialGeometry.separation_constants_of_young_window hθ₀ hθ1 hs hQb hη4 hηT
+    hage' hSN'
+  have h4 : 2 * (2 * (Qb * R)) = 4 * Qb * R := by ring
+  exact ⟨h.1, by simpa only [h4] using h.2⟩
 
 theorem sepSB_ev_of_sepSN {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}

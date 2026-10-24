@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Compactness.LocallyUniformBound
 
 set_option autoImplicit false
 
@@ -59,46 +60,23 @@ theorem terminalRegularRegion_eq_univ_of_hasTerminalCurvatureBound
 
 theorem hasTerminalCurvatureBound_of_terminalRegularRegion_eq_univ
     (h : G.terminalRegularRegion = univ) : G.HasTerminalCurvatureBound := by
-  classical
-  have hmem : ∀ x : P.Carrier, x ∈ G.terminalRegularRegion := fun x => by
-    rw [h]
-    exact mem_univ x
-  simp only [IncomingSlab.terminalRegularRegion, Set.mem_ofPred_eq] at hmem
-  have hmem' : ∀ x : P.Carrier, ∃ (U : Set P.Carrier) (a' K : ℝ),
-      IsOpen U ∧ x ∈ U ∧ a' ∈ Ico a s ∧ 0 ≤ K ∧
-        ∀ y ∈ U, ∀ t ∈ Ico a' s, G.riemannNorm t y ≤ K := by
+  have hloc : ∀ x : P.Carrier, ∃ U ∈ 𝓝 x, ∃ d ∈ Ico a s, ∃ K : ℝ,
+      ∀ t ∈ Ioo d s, ∀ y ∈ U, G.riemannNorm t y ≤ K := by
     intro x
-    obtain ⟨U, hU, hxU, a', ha', K, hK, hb⟩ := hmem x
-    exact ⟨U, a', K, hU, hxU, ha', hK, hb⟩
-  choose U a' K hU hxU ha' hK hbound using hmem'
-  have hcover : (Set.univ : Set P.Carrier) ⊆ ⋃ x, U x :=
-    fun y _ => Set.mem_iUnion.mpr ⟨y, hxU y⟩
-  obtain ⟨tcover, htcover⟩ := isCompact_univ.elim_finite_subcover U hU hcover
-  let S : Finset (Option P.Carrier) := insert none (tcover.image some)
-  have hSne : S.Nonempty := ⟨none, by simp [S]⟩
-  let A : Option P.Carrier → ℝ := fun o => o.elim a a'
-  let B : Option P.Carrier → ℝ := fun o => o.elim 0 K
-  have hA : ∀ o ∈ S, A o ∈ Ico a s := by
-    intro o _
-    rcases o with _ | x
-    · exact ⟨le_rfl, G.lt⟩
-    · exact ha' x
-  have hB : ∀ o ∈ S, 0 ≤ B o := by
-    intro o _
-    rcases o with _ | x
-    · exact le_rfl
-    · exact hK x
-  obtain ⟨oA, hoA, hAmax⟩ := S.exists_max_image A hSne
-  obtain ⟨oB, hoB, hBmax⟩ := S.exists_max_image B hSne
-  refine ⟨A oA, hA oA hoA, B oB, hB oB hoB, fun y t ht => ?_⟩
-  have hy : y ∈ ⋃ i ∈ tcover, U i := htcover (Set.mem_univ y)
-  rw [Set.mem_iUnion] at hy
-  obtain ⟨x, hy⟩ := hy
-  rw [Set.mem_iUnion] at hy
-  obtain ⟨hx, hyx⟩ := hy
-  have hsome : some x ∈ S := Finset.mem_insert_of_mem (Finset.mem_image_of_mem some hx)
-  exact (hbound x y hyx t ⟨(hAmax (some x) hsome).trans ht.1, ht.2⟩).trans
-    (hBmax (some x) hsome)
+    have hx : x ∈ G.terminalRegularRegion := by
+      rw [h]
+      exact mem_univ x
+    obtain ⟨U, hU, hxU, d, hd, K, _hK, hb⟩ := hx
+    exact ⟨U, hU.mem_nhds hxU, d, hd, K, fun t ht y hy => hb y hy t ⟨ht.1.le, ht.2⟩⟩
+  obtain ⟨d, hd, K, hK⟩ :=
+    DifferentialGeometry.Topology.exists_forall_le_of_locally_eventually_le
+      (X := P.Carrier) (f := fun t y => G.riemannNorm t y) (a := a) (s := s) G.lt hloc
+  let e : ℝ := (d + s) / 2
+  have hde : d < e := by dsimp [e]; linarith [hd.2]
+  have hes : e < s := by dsimp [e]; linarith [hd.2]
+  refine ⟨e, ⟨hd.1.trans hde.le, hes⟩, max K 0, le_max_right _ _, ?_⟩
+  intro y t ht
+  exact (hK t ⟨hde.trans_le ht.1, ht.2⟩ y).trans (le_max_left _ _)
 
 theorem terminalRegularRegion_eq_univ_iff_hasTerminalCurvatureBound :
     G.terminalRegularRegion = univ ↔ G.HasTerminalCurvatureBound :=

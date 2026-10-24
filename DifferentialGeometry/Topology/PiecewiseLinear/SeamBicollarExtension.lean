@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionGerm
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
 
 open Set
 

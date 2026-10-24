@@ -6,6 +6,7 @@ Authors: Bennett Chow, OpenAI
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 
 set_option autoImplicit false
 
@@ -81,5 +82,25 @@ theorem fundamentalGroupProdRightEquivOfSimplyConnected_symm_apply
   apply (fundamentalGroupProdRightEquivOfSimplyConnected x y).injective
   rw [MulEquiv.apply_symm_apply]
   exact (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x) q).symm
+
+theorem not_simplyConnectedSpace_prod_of_not_simplyConnectedSpace
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [SimplyConnectedSpace X] (hY : ¬ SimplyConnectedSpace Y) :
+    ¬ SimplyConnectedSpace (X × Y) := by
+  intro h
+  let _ : SimplyConnectedSpace (X × Y) := h
+  let _ : PathConnectedSpace Y :=
+    Function.Surjective.pathConnectedSpace (f := ContinuousMap.snd)
+      (fun y => ⟨(Classical.choice (inferInstance : Nonempty X), y), rfl⟩)
+      continuous_snd
+  let x : X := Classical.choice inferInstance
+  let y : Y := Classical.choice inferInstance
+  apply hY
+  apply (simplyConnectedSpace_iff_fundamentalGroup_eq_one y).mpr
+  intro q
+  let e := fundamentalGroupProdRightEquivOfSimplyConnected x y
+  have hq : e.symm q = 1 := Subsingleton.elim _ _
+  calc q = e (e.symm q) := (e.apply_symm_apply q).symm
+    _ = 1 := by rw [hq, map_one]
 
 end DifferentialGeometry.Topology

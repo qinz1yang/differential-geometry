@@ -312,7 +312,8 @@ theorem scaled_inv_velocity
     exact h
   intro x t ht
   simpa only [W, a] using
-    (symm_gauge_velocity (I := I) Ψ_fam W T hΨneg hjoint hsymm_joint t ht x)
+    (DifferentialGeometry.Analysis.ODE.inverseFamily_hasMFDerivWithinAt
+      (I := I) hΨneg hjoint hsymm_joint x t ht)
 
 omit [SigmaCompactSpace M] in
 omit [CompactSpace M] in

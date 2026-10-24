@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
 import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
+import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
 
 open Set Filter
 open scoped Topology Manifold
@@ -24,31 +25,85 @@ theorem embeddingOrientationParity_conj_homeomorph
       (fun y hy z hz hyz => c.symm.injective (hfi hy hz (c.injective hyz)))
       ⟨c x, by simpa only [mem_preimage, c.symm_apply_apply] using x.2⟩ =
       embeddingOrientationParity hU hf hfi x := by
-  obtain ⟨F, hFs, -, hF⟩ :=
-    DifferentialGeometry.Topology.exists_openPartialHomeomorph_of_continuousOn_injOn
-      («E» := E) hU hf hfi
-  let a := OpenPartialHomeomorph.refl E
-  let b := c.toOpenPartialHomeomorph
-  have hxF : (x : E) ∈ F.source := hFs ▸ x.2
-  have hrel := chartOrientationParity_relative_eq_of_isPreconnected F a b
-    isPreconnected_univ (fun _ _ => mem_univ _) (fun _ _ => mem_univ _)
-    x hxF (mem_univ _) (mem_univ _)
-  have hleft : chartOrientationParity a (F ≫ₕ a) x (mem_univ _)
-      ⟨hxF, mem_univ _⟩ = embeddingOrientationParity hU hf hfi x := by
-    unfold chartOrientationParity
-    exact embeddingOrientationParity_congr (a.symm ≫ₕ (F ≫ₕ a)).open_source hU
-      (a.symm ≫ₕ (F ≫ₕ a)).continuousOn (a.symm ≫ₕ (F ≫ₕ a)).injOn hf hfi _ x.2
-      (Filter.Eventually.of_forall hF)
-  have hright : chartOrientationParity b (F ≫ₕ b) x (mem_univ _)
-      ⟨hxF, mem_univ _⟩ =
-      embeddingOrientationParity (hU.preimage c.symm.continuous)
-        (c.continuous.comp_continuousOn
-          (hf.comp c.symm.continuous.continuousOn (fun _ hx => hx)))
+  let V : Set E := c.symm ⁻¹' U
+  have hV : IsOpen V := hU.preimage c.symm.continuous
+  have hxV : c x ∈ V := by simpa only [V, mem_preimage, c.symm_apply_apply] using x.2
+  have ha : ContinuousOn (fun y => f (c.symm y)) V :=
+    hf.comp c.symm.continuous.continuousOn (fun _ hx => hx)
+  have hia : InjOn (fun y => f (c.symm y)) V :=
+    fun y hy z hz hyz => c.symm.injective (hfi hy hz hyz)
+  have eA := embeddingOrientationParity_comp hV isOpen_univ ha hia
+    c.continuous.continuousOn c.injective.injOn (fun _ _ => mem_univ _) ⟨c x, hxV⟩
+  have eA' : embeddingOrientationParity hV
+        (c.continuous.comp_continuousOn ha)
         (fun y hy z hz hyz => c.symm.injective (hfi hy hz (c.injective hyz)))
-        ⟨c x, by simpa only [mem_preimage, c.symm_apply_apply] using x.2⟩ := by
-    unfold chartOrientationParity
-    apply embeddingOrientationParity_congr
-    exact Filter.Eventually.of_forall fun y => congrArg c (hF (c.symm y))
-  exact hright.symm.trans (hrel.symm.trans hleft)
+        ⟨c x, hxV⟩ =
+        embeddingOrientationParity hV ha hia ⟨c x, hxV⟩ +
+          embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+            c.injective.injOn ⟨f x, mem_univ _⟩ := by
+    simpa only [c.symm_apply_apply] using eA
+  have eB := embeddingOrientationParity_comp hV hU c.symm.continuous.continuousOn
+    c.symm.injective.injOn hf hfi (fun _ hy => hy) ⟨c x, hxV⟩
+  have eB' : embeddingOrientationParity hV ha hia ⟨c x, hxV⟩ =
+      embeddingOrientationParity hV c.symm.continuous.continuousOn
+          c.symm.injective.injOn ⟨c x, hxV⟩ +
+        embeddingOrientationParity hU hf hfi x := by
+    simpa only [c.symm_apply_apply] using eB
+  have eC : embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+        c.injective.injOn ⟨f x, mem_univ _⟩ =
+      embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+        c.injective.injOn ⟨x, mem_univ _⟩ :=
+    embeddingOrientationParity_eq_of_isPreconnected isOpen_univ c.continuous.continuousOn
+      c.injective.injOn isPreconnected_univ (subset_univ _) (mem_univ (f x)) (mem_univ x)
+  have eD := embeddingOrientationParity_comp hV isOpen_univ c.symm.continuous.continuousOn
+    c.symm.injective.injOn c.continuous.continuousOn c.injective.injOn
+    (fun _ _ => mem_univ _) ⟨c x, hxV⟩
+  have hD0 : embeddingOrientationParity hV
+      (c.continuous.comp_continuousOn c.symm.continuous.continuousOn)
+      (fun y hy z hz hyz => c.symm.injective (c.injective hyz))
+      ⟨c x, hxV⟩ = 0 := by
+    have hcc : (fun y => c (c.symm y)) =ᶠ[𝓝 (c x)] id :=
+      Filter.Eventually.of_forall fun y => c.apply_symm_apply y
+    rw [embeddingOrientationParity_congr hV isOpen_univ
+      (c.continuous.comp_continuousOn c.symm.continuous.continuousOn)
+      (fun y hy z hz hyz => c.symm.injective (c.injective hyz))
+      continuousOn_id (injOn_id univ) hxV (mem_univ (c x)) hcc]
+    exact embeddingOrientationParity_id hV ⟨c x, hxV⟩
+  have hD : embeddingOrientationParity hV c.symm.continuous.continuousOn
+        c.symm.injective.injOn ⟨c x, hxV⟩ +
+      embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+        c.injective.injOn ⟨x, mem_univ _⟩ = 0 := by
+    have hD' : embeddingOrientationParity hV
+        (c.continuous.comp_continuousOn c.symm.continuous.continuousOn)
+        (fun y hy z hz hyz => c.symm.injective (c.injective hyz))
+        ⟨c x, hxV⟩ =
+        embeddingOrientationParity hV c.symm.continuous.continuousOn
+          c.symm.injective.injOn ⟨c x, hxV⟩ +
+        embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+          c.injective.injOn ⟨x, mem_univ _⟩ := by
+      simpa only [c.symm_apply_apply] using eD
+    exact hD'.symm.trans hD0
+  calc
+    embeddingOrientationParity hV
+        (c.continuous.comp_continuousOn ha)
+        (fun y hy z hz hyz => c.symm.injective (hfi hy hz (c.injective hyz)))
+        ⟨c x, hxV⟩ =
+        embeddingOrientationParity hV ha hia ⟨c x, hxV⟩ +
+          embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+            c.injective.injOn ⟨f x, mem_univ _⟩ := eA'
+    _ = (embeddingOrientationParity hV c.symm.continuous.continuousOn
+          c.symm.injective.injOn ⟨c x, hxV⟩ +
+          embeddingOrientationParity hU hf hfi x) +
+          embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+            c.injective.injOn ⟨f x, mem_univ _⟩ := by rw [eB']
+    _ = (embeddingOrientationParity hV c.symm.continuous.continuousOn
+          c.symm.injective.injOn ⟨c x, hxV⟩ +
+          embeddingOrientationParity hU hf hfi x) +
+          embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+            c.injective.injOn ⟨x, mem_univ _⟩ := by rw [eC]
+    _ = embeddingOrientationParity hU hf hfi x := by
+      rw [add_assoc, add_comm (embeddingOrientationParity hU hf hfi x)
+        (embeddingOrientationParity isOpen_univ c.continuous.continuousOn
+          c.injective.injOn ⟨x, mem_univ _⟩), ← add_assoc, hD, zero_add]
 
 end DifferentialGeometry.LocalDegree

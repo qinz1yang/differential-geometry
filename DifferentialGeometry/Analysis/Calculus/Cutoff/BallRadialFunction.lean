@@ -73,25 +73,52 @@ theorem smul_add_mem_ball_iff {p u : E} {R t : ℝ}
     t • u + p ∈ ball 0 R ↔ t < ballRadialFunction p R u := by
   have hR : 0 < R := lt_of_le_of_lt (norm_nonneg p) hp
   have hb : 0 < R ^ 2 - ‖p‖ ^ 2 := by nlinarith [norm_nonneg p]
-  obtain ⟨_, hplus, hroot⟩ := positive_quadratic_root (a := ⟪p, u⟫_ℝ) hb
-  have hnorm : ‖t • u + p‖ ^ 2 = t ^ 2 + 2 * ⟪p, u⟫_ℝ * t + ‖p‖ ^ 2 := by
-    rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht, hu, mul_one,
+  let r := ballRadialFunction p R u
+  have hr : 0 < r := ballRadialFunction_pos hp u
+  have hnorm : ∀ s : ℝ, ‖s • u + p‖ ^ 2 = s ^ 2 + 2 * ⟪p, u⟫_ℝ * s + ‖p‖ ^ 2 := by
+    intro s
+    rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, hu, mul_one, sq_abs,
       real_inner_smul_left, real_inner_comm u p]
     ring
-  have hfactor : 0 < t + ⟪p, u⟫_ℝ + Real.sqrt (⟪p, u⟫_ℝ ^ 2 + (R ^ 2 - ‖p‖ ^ 2)) := by
-    linarith
-  have hid : ‖t • u + p‖ ^ 2 - R ^ 2 =
-      (t - ballRadialFunction p R u) *
-        (t + ⟪p, u⟫_ℝ + Real.sqrt (⟪p, u⟫_ℝ ^ 2 + (R ^ 2 - ‖p‖ ^ 2))) := by
-    dsimp [ballRadialFunction]
-    nlinarith [Real.sq_sqrt (show 0 ≤ ⟪p, u⟫_ℝ ^ 2 + (R ^ 2 - ‖p‖ ^ 2) by positivity)]
-  rw [mem_ball_zero_iff, ← sq_lt_sq₀ (norm_nonneg _) hR.le, ← sub_neg, hid,
-    mul_neg_iff]
+  have hrnorm : ‖r • u + p‖ = R := by
+    have hroot := (positive_quadratic_root (a := ⟪p, u⟫_ℝ) hb).2.2
+    have hsq : ‖r • u + p‖ ^ 2 = R ^ 2 := by
+      rw [hnorm r]
+      dsimp only [r, ballRadialFunction] at hroot ⊢
+      nlinarith
+    exact (sq_eq_sq₀ (norm_nonneg _) hR.le).mp hsq
+  have hclosed : t • u + p ∈ closedBall 0 R ↔ t ≤ r :=
+    smul_add_mem_closedBall_iff hp hu ht
   constructor
-  · rintro (⟨_, h⟩ | ⟨h, _⟩)
-    · exact False.elim (hfactor.not_ge h.le)
-    · exact sub_neg.mp h
-  · intro h
-    exact Or.inr ⟨sub_neg.mpr h, hfactor⟩
+  · intro hmem
+    have hle : t ≤ r := hclosed.mp (ball_subset_closedBall hmem)
+    refine lt_of_le_of_ne hle ?_
+    intro htr
+    have hlt : ‖t • u + p‖ < R := by
+      rw [mem_ball_zero_iff] at hmem
+      exact hmem
+    have htr' : t = r := htr
+    rw [htr', hrnorm] at hlt
+    exact lt_irrefl R hlt
+  · intro hlt
+    rw [mem_ball_zero_iff]
+    have hconv : t • u + p = (1 - t / r) • p + (t / r) • (r • u + p) := by
+      rw [smul_add, smul_smul]
+      have htr : (t / r) * r = t := by field_simp
+      rw [htr]
+      rw [show (1 - t / r) • p + (t • u + (t / r) • p) =
+        t • u + ((1 - t / r) • p + (t / r) • p) by abel]
+      rw [← add_smul, show (1 - t / r) + t / r = 1 by ring, one_smul]
+    have hcoef : 0 ≤ t / r := div_nonneg ht hr.le
+    have hcoef' : t / r < 1 := (div_lt_one hr).mpr hlt
+    have h1 : ‖t • u + p‖ ≤ (1 - t / r) * ‖p‖ + (t / r) * ‖r • u + p‖ := by
+      rw [hconv]
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
+        abs_of_nonneg (by linarith : 0 ≤ 1 - t / r), abs_of_nonneg hcoef]
+    have h2 : (1 - t / r) * ‖p‖ + (t / r) * ‖r • u + p‖ < R := by
+      rw [hrnorm]
+      nlinarith [hp, hcoef, hcoef']
+    exact lt_of_le_of_lt h1 h2
 
 end DifferentialGeometry.Analysis

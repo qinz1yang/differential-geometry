@@ -64,28 +64,8 @@ lemma nirenbergTestFunction_tsupport_in_thickening
     (u : EuclN → ℝ) :
     tsupport (nirenbergTestFunction k h η u) ⊆
       Metric.cthickening |h| K_0 := by
-  classical
-  have h_support := nirenbergTestFunction_tsupport_subset
-    (d := Module.finrank ℝ E) (η := η) k h u
-  refine h_support.trans ?_
-  intro x hx
-  rcases hx with hx_in | hx_trans
-  · have hx_K_0 : x ∈ K_0 := hη_support_in_K_0 hx_in
-    exact Metric.self_subset_cthickening _ hx_K_0
-  · have hy_K_0 : x + (-h) • EuclideanSpace.single k 1 ∈ K_0 :=
-      hη_support_in_K_0 hx_trans
-    have h_dist : dist x (x + (-h) • EuclideanSpace.single k 1) ≤ |h| := by
-      have h_norm_eq : dist x (x + (-h) • EuclideanSpace.single k 1) = |h| := by
-        rw [dist_eq_norm]
-        have h_step : x - (x + (-h) • EuclideanSpace.single k 1) =
-            h • EuclideanSpace.single k 1 := by
-          rw [sub_add_eq_sub_sub, sub_self, zero_sub, ← neg_smul, neg_neg]
-        rw [h_step]
-        rw [norm_smul]
-        simp [Real.norm_eq_abs]
-      rw [h_norm_eq]
-    refine Metric.mem_cthickening_of_dist_le _ _ |h| K_0 hy_K_0 ?_
-    exact h_dist
+  exact (tsupport_nirenbergTestFunction_subset (d := Module.finrank ℝ E) η u k h).trans
+    (Metric.cthickening_subset_of_subset |h| hη_support_in_K_0)
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma nirenbergTestFunction_tsupport_in_chartTarget

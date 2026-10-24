@@ -51,55 +51,44 @@ lemma tensorRepr_norm_le_sum_components
           |tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b| *
             tensorChartBasisNormConstant (E := E) r s := by
   classical
-  set R : TensorRSModel r s ℝ E := tensorRSChartESectionRepr (I := I)
-    r s α (fun y : M => T.toSection y) b with hR_def
-  have hR_recover : R =
+  let bvec : TensorCompIdx r s → TensorRSModel r s ℝ E :=
+    fun p => tensorChartBasisElement (E := E) r s p.1 p.2
+  let c : TensorCompIdx r s → M → ℝ :=
+    fun p y => tensorChartComponentRaw (I := I) (M := M) g r s T α p.1 p.2 y
+  have hrep : ∀ y : M,
+      tensorRSChartESectionRepr (I := I) r s α
+          (fun z : M => T.toSection z) y = ∑ p, c p y • bvec p := by
+    intro y
+    rw [Fintype.sum_prod_type]
+    change tensorRSChartESectionRepr (I := I) r s α
+        (fun z : M => T.toSection z) y =
       ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          tensorChartComponentProjection (E := E) r s Idx Jdx R •
-            tensorChartBasisElement (E := E) r s Idx Jdx :=
-    tensorRSModel_eq_sum_basis (E := E) r s R
-  have hcomp_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-      (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-      tensorChartComponentProjection (E := E) r s Idx Jdx R =
-        tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b := by
-    intro Idx Jdx
-    rw [tensorChartComponentRaw_def]
-    rfl
-  change ‖R‖ ≤ _
-  rw [hR_recover]
-  refine le_trans (norm_sum_le _ _) ?_
-  refine Finset.sum_le_sum ?_
-  intro Idx _
-  refine le_trans (norm_sum_le _ _) ?_
-  refine Finset.sum_le_sum ?_
-  intro Jdx _
-  rw [norm_smul, Real.norm_eq_abs, hcomp_eq Idx Jdx]
-  exact mul_le_mul_of_nonneg_left
-    (tensorChartBasisElement_norm_le (E := E) r s Idx Jdx)
-    (abs_nonneg _)
+          tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx y •
+            tensorChartBasisElement (E := E) r s Idx Jdx
+    exact tensorRSModel_eq_sum_basis (E := E) r s _
+  have h := DifferentialGeometry.Analysis.Calculus.norm_le_sum_norm_of_eq_sum_smul
+    (b := bvec)
+    (f := fun y : M => tensorRSChartESectionRepr (I := I) r s α
+      (fun z : M => T.toSection z) y) (c := c) (x := b) hrep
+  refine h.trans ?_
+  calc
+    ∑ p : TensorCompIdx r s, ‖c p b‖ * ‖bvec p‖
+        ≤ ∑ p : TensorCompIdx r s,
+            ‖c p b‖ * tensorChartBasisNormConstant (E := E) r s := by
+          refine Finset.sum_le_sum ?_
+          intro p _
+          exact mul_le_mul_of_nonneg_left
+            (tensorChartBasisElement_norm_le (E := E) r s p.1 p.2)
+            (norm_nonneg _)
+    _ = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+            |tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b| *
+              tensorChartBasisNormConstant (E := E) r s := by
+          rw [Fintype.sum_prod_type]
+          simp [c, Real.norm_eq_abs]
 
 
-private lemma norm_fderiv_sum_smul_const_le
-    {V W ι κ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup W] [NormedSpace ℝ W] [Fintype ι] [Fintype κ]
-    (f : ι → κ → V → ℝ) (v : ι → κ → W) (x : V)
-    (hf : ∀ i j, DifferentiableAt ℝ (f i j) x) :
-    ‖fderiv ℝ (fun y => ∑ i, ∑ j, f i j y • v i j) x‖ ≤
-      ∑ i, ∑ j, ‖fderiv ℝ (f i j) x‖ * ‖v i j‖ := by
-  classical
-  have hd : ∀ i j, DifferentiableAt ℝ (fun y => f i j y • v i j) x :=
-    fun i j => (hf i j).smul_const _
-  rw [fderiv_fun_sum (fun i _ =>
-    DifferentiableAt.fun_sum (fun j _ => hd i j))]
-  refine (norm_sum_le _ _).trans ?_
-  refine Finset.sum_le_sum ?_
-  intro i _
-  rw [fderiv_fun_sum (fun j _ => hd i j)]
-  refine (norm_sum_le _ _).trans ?_
-  refine Finset.sum_le_sum ?_
-  intro j _
-  rw [fderiv_smul_const (hf i j), ContinuousLinearMap.norm_smulRight_apply]
 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in

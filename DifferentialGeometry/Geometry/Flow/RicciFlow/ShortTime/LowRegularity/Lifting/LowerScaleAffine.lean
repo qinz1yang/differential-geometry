@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.CrossEstimate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.StaticForcing
+import DifferentialGeometry.Analysis.Integration.Lp.Isometry
 
 noncomputable section
 
@@ -120,15 +121,9 @@ theorem norm_congrLp (g : SmoothRiemannianMetric I M) {a b T : ℝ} (h : a = b)
     (u : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
     ‖(tensorHsCongrL (I := I) (M := M) g 0 2 h).compLpL 2 (timeMeasure T) u‖ =
       ‖u‖ := by
-  rw [MeasureTheory.Lp.norm_def, MeasureTheory.Lp.norm_def]
-  apply congrArg ENNReal.toReal
-  refine eLpNorm_congr_norm_ae
-    (Lp.aestronglyMeasurable
-      ((tensorHsCongrL (I := I) (M := M) g 0 2 h).compLpL 2 (timeMeasure T) u))
-    (Lp.aestronglyMeasurable u) ?_
-  filter_upwards [(tensorHsCongrL (I := I) (M := M) g 0 2 h).coeFn_compLpL
-    (p := 2) (μ := timeMeasure T) u] with t ht
-  rw [ht, tensorHsCongrL_apply, norm_tensorHsCongr]
+  exact ContinuousLinearMap.norm_compLpL_of_norm_map
+    (tensorHsCongrL (I := I) (M := M) g 0 2 h)
+    (fun x => by rw [tensorHsCongrL_apply, norm_tensorHsCongr]) u
 
 omit [BoundarylessManifold I M] in
 theorem norm_duhamelH3_le

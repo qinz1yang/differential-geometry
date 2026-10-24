@@ -6,51 +6,14 @@ namespace DifferentialGeometry.Topology.Handle
 
 open Set
 
-private theorem closure_closedBall_unit (n : ℕ) :
-    closure (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) =
-      Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 := by
-  exact Metric.isClosed_closedBall.closure_eq
-
-private theorem frontier_closedBall_unit (n : ℕ) :
-    frontier (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) =
-      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 := by
-  by_cases hn : n = 0
-  · subst n
-    have hball : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 0)) 1 =
-        (Set.univ : Set (EuclideanSpace ℝ (Fin 0))) := by
-      ext x
-      have hx0 : ‖x‖ = (0 : ℝ) := by
-        have hxeq : x = 0 := Subsingleton.elim x 0
-        rw [hxeq, norm_zero]
-      simp [Metric.closedBall, hx0]
-    have hsphere : Metric.sphere (0 : EuclideanSpace ℝ (Fin 0)) 1 =
-        (∅ : Set (EuclideanSpace ℝ (Fin 0))) := by
-      ext x
-      constructor
-      · intro hx
-        have hx1 : dist x 0 = (1 : ℝ) := by simpa [Metric.sphere] using hx
-        have hx0 : dist x 0 = (0 : ℝ) := by
-          have hxeq : x = 0 := Subsingleton.elim x 0
-          rw [hxeq, dist_self]
-        linarith
-      · intro hx
-        exact False.elim hx
-    rw [hball, hsphere]
-    exact frontier_univ
-  · have : Nontrivial (EuclideanSpace ℝ (Fin n)) := by
-      have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
-      infer_instance
-    exact frontier_closedBall' (0 : EuclideanSpace ℝ (Fin n)) 1
-
 theorem frontier_handleSet (k l : ℕ) :
     frontier (handleSet k l) = attachingSet k l ∪ beltSet k l := by
-  change frontier (Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ×ˢ
-    Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1) = attachingSet k l ∪ beltSet k l
-  rw [frontier_prod_eq]
-  rw [closure_closedBall_unit, frontier_closedBall_unit, frontier_closedBall_unit,
-    closure_closedBall_unit]
-  rw [Set.union_comm]
-  simp [attachingSet, beltSet]
+  rw [handleSet, frontier_prod_eq,
+    Metric.isClosed_closedBall.closure_eq, Metric.isClosed_closedBall.closure_eq,
+    frontier_closedBall (0 : EuclideanSpace ℝ (Fin k)) one_ne_zero,
+    frontier_closedBall (0 : EuclideanSpace ℝ (Fin l)) one_ne_zero]
+  change beltSet k l ∪ attachingSet k l = attachingSet k l ∪ beltSet k l
+  exact Set.union_comm _ _
 
 theorem range_toAmbient (k l : ℕ) :
     Set.range (toAmbient : StandardHandle k l →
@@ -145,34 +108,9 @@ theorem toAmbient_corner (k l : ℕ) :
 
 theorem attachingSet_inter_beltSet (k l : ℕ) :
     attachingSet k l ∩ beltSet k l = cornerSet k l := by
-  ext p
-  constructor
-  · intro hp
-    rcases (show p.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
-        p.2 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 from
-        by simpa [attachingSet, mem_prod] using hp.1)
-      with ⟨hp1, _⟩
-    rcases (show p.1 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
-        p.2 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin l)) 1 from
-        by simpa [beltSet, mem_prod] using hp.2)
-      with ⟨_, hp2⟩
-    simpa [cornerSet] using And.intro hp1 hp2
-  · intro hp
-    rcases (show p.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
-        p.2 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin l)) 1 from
-        by simpa [cornerSet, mem_prod] using hp)
-      with ⟨hp1, hp2⟩
-    have hp1' : ‖p.1‖ = (1 : ℝ) := by simpa [Metric.sphere, dist_zero_right] using hp1
-    have hp2' : ‖p.2‖ = (1 : ℝ) := by simpa [Metric.sphere, dist_zero_right] using hp2
-    constructor
-    · change p.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
-        p.2 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1
-      exact And.intro hp1 (Metric.mem_closedBall.mpr
-        (by simpa [dist_zero_right] using (le_of_eq hp2')))
-    · change p.1 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
-        p.2 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin l)) 1
-      exact And.intro (Metric.mem_closedBall.mpr
-        (by simpa [dist_zero_right] using (le_of_eq hp1'))) hp2
+  rw [attachingSet, beltSet, cornerSet, Set.prod_inter_prod,
+    Set.inter_eq_left.mpr Metric.sphere_subset_closedBall,
+    Set.inter_eq_right.mpr Metric.sphere_subset_closedBall]
 
 theorem frontier_range_toAmbient (k l : ℕ) :
     frontier (Set.range (toAmbient : StandardHandle k l →

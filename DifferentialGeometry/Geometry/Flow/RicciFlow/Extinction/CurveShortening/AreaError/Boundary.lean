@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaErrorBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
+import DifferentialGeometry.Geometry.Curve.Reparametrization
 
 section
 
@@ -63,6 +64,7 @@ theorem SmoothDisk.boundaryTangent_eq_deriv_lift_smul_loopVelocity
     u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle)) =
       deriv sigma.lift x • loopVelocity (I := 𝓘(ℝ, E)) gamma.toContinuousLoop (sigma.lift x) := by
   obtain ⟨hUeq, N, hN, hDN, hUN⟩ := hU
+  have hUext : SmoothDiskExtension u.map U := ⟨hUeq, N, hN, hDN, hUN⟩
   have hangle (y : ℝ) :
       (diskBoundary (y : Surgery.Topology.Circle) : ℂ) = circleMap 0 1 (2 * Real.pi * y) := by
     have h := diskBoundary_angle (2 * Real.pi * y)
@@ -75,43 +77,72 @@ theorem SmoothDisk.boundaryTangent_eq_deriv_lift_smul_loopVelocity
   have hboundary : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1)
       (2 * Real.pi * x) :=
     hUat.comp _ (differentiable_circleMap 0 1 _).mdifferentiableAt
-  have hscale : HasDerivAt (fun y : ℝ => 2 * Real.pi * y) (2 * Real.pi) x := by
-    simpa using (hasDerivAt_id x).const_mul (2 * Real.pi)
-  have hchain := congrArg (fun p : TangentBundle 𝓘(ℝ, E) Q => (p.2 : E))
-    (tangent_velocity_comp hboundary hscale.differentiableAt)
-  change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      ((U ∘ circleMap 0 1) ∘ (fun y : ℝ => 2 * Real.pi * y)) x 1 =
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1) (2 * Real.pi * x)
-      (deriv (fun y : ℝ => 2 * Real.pi * y) x) at hchain
-  rw [hscale.deriv] at hchain
-  have hfactor : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1) (2 * Real.pi * x)
-      (2 * Real.pi) = (2 * Real.pi) •
-        mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1) (2 * Real.pi * x) 1 := by
-    rw [← map_smul]
-    simp only [smul_eq_mul, mul_one]
-  rw [hfactor, mfderiv_diskMapBoundary hUat] at hchain
-  have hleft : u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle)) =
-      (2 * Real.pi) • diskMapPartial U (circleMap 0 1 (2 * Real.pi * x))
-        (Complex.I * circleMap 0 1 (2 * Real.pi * x)) := by
-    rw [SmoothDisk.boundaryTangent,
-      SmoothDisk.differential_eq_diskMapPartial u ⟨hUeq, N, hN, hDN, hUN⟩]
-    rw [diskMapPartial, map_smul, hangle]
-    rfl
   have hfun : ((U ∘ circleMap 0 1) ∘ (fun y : ℝ => 2 * Real.pi * y)) =
       loopLift gamma.toContinuousLoop ∘ sigma.lift := by
     funext y
     change U (circleMap 0 1 (2 * Real.pi * y)) = gamma (sigma.lift y : Surgery.Topology.Circle)
     rw [← hangle y, hUeq, htrace, sigma.lift_eq]
-  rw [hfun] at hchain
+  have hdisk : diskMapPartial U (circleMap 0 1 (2 * Real.pi * x))
+      (Complex.I * circleMap 0 1 (2 * Real.pi * x)) =
+      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1) (2 * Real.pi * x) 1 :=
+    (mfderiv_diskMapBoundary hUat).symm
+  have hleft : u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle)) =
+      (2 * Real.pi) • mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1)
+        (2 * Real.pi * x) 1 := by
+    rw [SmoothDisk.boundaryTangent, SmoothDisk.differential_eq_diskMapPartial u hUext]
+    rw [hangle]
+    rw [show diskMapPartial U (circleMap 0 1 (2 * Real.pi * x))
+        ((2 * Real.pi) • (Complex.I * circleMap 0 1 (2 * Real.pi * x))) =
+        (2 * Real.pi) • diskMapPartial U (circleMap 0 1 (2 * Real.pi * x))
+          (Complex.I * circleMap 0 1 (2 * Real.pi * x)) by
+      rw [diskMapPartial, diskMapPartial, map_smul]]
+    rw [hdisk]
+  have haff := DifferentialGeometry.Geometry.mfderivWithin_comp_affine_apply_one
+    (γ := U ∘ circleMap 0 1) (J := Set.univ) (K := Set.univ)
+    (c := 2 * Real.pi) (d := 0) (t := x)
+    (by intro y hy; exact Set.mem_univ y)
+    (uniqueDiffWithinAt_univ) (by simpa using hboundary.mdifferentiableWithinAt)
+  have haff' : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
+      (fun y : ℝ => U (circleMap 0 1 (2 * Real.pi * y))) x 1 =
+      (2 * Real.pi) • mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1)
+        (2 * Real.pi * x) 1 := by
+    have hz : (fun s : ℝ => (U ∘ circleMap 0 1) (2 * Real.pi * s + 0)) =
+        (fun s : ℝ => U (circleMap 0 1 (2 * Real.pi * s))) := by
+      funext s
+      rw [Function.comp_apply, add_zero]
+    have hx : 2 * Real.pi * x + 0 = 2 * Real.pi * x := by rw [add_zero]
+    rw [hz, hx] at haff
+    simpa only [mfderivWithin_univ, Function.comp_apply] using haff
+  have haffLoop : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
+      (loopLift gamma.toContinuousLoop ∘ sigma.lift) x 1 =
+      (2 * Real.pi) • mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1)
+        (2 * Real.pi * x) 1 := by
+    rw [← hfun]
+    exact haff'
   have hgamma := gamma.contMDiff_lift.mdifferentiable (by norm_num) (sigma.lift x)
   have hsigma := sigma.smooth_lift.differentiable (by simp) x
-  have htracechain := congrArg (fun p : TangentBundle 𝓘(ℝ, E) Q => (p.2 : E))
+  have hchainSigma := congrArg (fun p : TangentBundle 𝓘(ℝ, E) Q => (p.2 : E))
     (tangent_velocity_comp hgamma hsigma)
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (loopLift gamma.toContinuousLoop ∘ sigma.lift) x 1 =
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (loopLift gamma.toContinuousLoop) (sigma.lift x)
-      (deriv sigma.lift x) at htracechain
-  rw [hleft, ← hchain, htracechain, loopVelocity, ← map_smul]
-  simp only [smul_eq_mul, mul_one]
+      (deriv sigma.lift x) at hchainSigma
+  have hsmul : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (loopLift gamma.toContinuousLoop)
+      (sigma.lift x) (deriv sigma.lift x) =
+      deriv sigma.lift x • loopVelocity (I := 𝓘(ℝ, E)) gamma.toContinuousLoop
+        (sigma.lift x) := by
+    rw [loopVelocity, ← map_smul]
+    congr 1
+    simp
+  calc
+    u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle)) =
+        (2 * Real.pi) • mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1)
+          (2 * Real.pi * x) 1 := hleft
+    _ = mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
+        (loopLift gamma.toContinuousLoop ∘ sigma.lift) x 1 := haffLoop.symm
+    _ = mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (loopLift gamma.toContinuousLoop) (sigma.lift x)
+        (deriv sigma.lift x) := hchainSigma
+    _ = deriv sigma.lift x • loopVelocity (I := 𝓘(ℝ, E)) gamma.toContinuousLoop
+        (sigma.lift x) := hsmul
 
 theorem SmoothDisk.boundaryAreaError_isotopy_eq_curve_areaError [FiniteDimensional ℝ E]
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))

@@ -1,9 +1,10 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -34,41 +35,63 @@ theorem least_ricci_eigenpair_restrictOpen
     g.inner (x : M) u u = 1 ∧ ricciSharp g (x : M) u = μ • u ∧
       (∀ z, g.inner (x : M) z z = 1 → μ ≤ ricciTensor g (x : M) z z) ∧
       Module.End.eigenspace (ricciSharp g (x : M)).toLinearMap μ = Submodule.span ℝ {u} := by
-  let e : TangentSpace I x ≃L[ℝ] TangentSpace I (x : M) := ContinuousLinearEquiv.refl ℝ E
-  have he (z : TangentSpace I x) : e z = mfderiv I I (Subtype.val : U → M) x z := by
+  let e0 : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (x : M) :=
+    (ContinuousLinearEquiv.refl ℝ E).toLinearEquiv
+  have he0 (z : TangentSpace I x) :
+      e0 z = mfderiv I I (Subtype.val : U → M) x z := by
     rw [mfderiv_subtype_val]
     rfl
-  have hi (z : TangentSpace I x) :
-      e (ricciSharp (g.restrictOpen U) x z) = ricciSharp g (x : M) (e z) := by
-    simpa only [he] using ricciSharp_restrictOpen g U x z
-  have heu : ricciSharp g (x : M) (e w) = μ • e w := by rw [← hi, heigen, map_smul]
-  change g.inner (x : M) (mfderiv I I (Subtype.val : U → M) x w) (mfderiv I I (Subtype.val : U → M) x w) = 1 ∧ _
-  refine ⟨by rwa [← restrict_inner], ?_, ?_, ?_⟩
-  · simpa only [he] using heu
-  · intro z hz
-    obtain ⟨v, rfl⟩ := e.surjective z
-    have hv : (g.restrictOpen U).inner x v v = 1 := by
-      rwa [restrict_inner, ← he]
-    simpa only [ricciTensor_restrictOpen, ← he] using hmin v hv
-  · apply le_antisymm
-    · intro z hz
-      obtain ⟨v, rfl⟩ := e.surjective z
-      have hv : v ∈ Module.End.eigenspace
-          (ricciSharp (g.restrictOpen U) x).toLinearMap μ := by
-        apply Module.End.mem_eigenspace_iff.mpr
-        change ricciSharp (g.restrictOpen U) x v = μ • v
-        apply e.injective
-        rw [hi, map_smul]
-        exact Module.End.mem_eigenspace_iff.mp hz
-      rw [hsimple] at hv
-      obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hv
-      apply Submodule.mem_span_singleton.mpr
-      exact ⟨c, by simpa only [map_smul, he] using congrArg e hc⟩
-    · apply Submodule.span_le.mpr
+  let e : TangentSpace I (x : M) ≃ₗ[ℝ] TangentSpace I x := e0.symm
+  have he : ∀ v w : TangentSpace I (x : M),
+      ((g.restrictOpen U).inner x).toBilinForm (e v) (e w) =
+        (g.inner (x : M)).toBilinForm v w := by
+    intro v w
+    simp only [ContinuousLinearMap.toBilinForm_apply]
+    rw [restrict_inner, ← he0 (e v), ← he0 (e w)]
+    rw [e0.apply_symm_apply, e0.apply_symm_apply]
+  have hB : ∀ v : TangentSpace I (x : M),
+      ((ricciSharp (g.restrictOpen U) x).toLinearMap) (e v) =
+        e ((1 : ℝ) • ((ricciSharp g (x : M)).toLinearMap) v) := by
+    intro v
+    have h := ricciSharp_restrictOpen g U x (e v)
+    rw [← he0, ← he0] at h
+    have h2 : e0 (e v) = v := by
+      change e0 (e0.symm v) = v
+      exact e0.apply_symm_apply v
+    rw [h2] at h
+    have h3 := congrArg e0.symm h
+    rw [e0.symm_apply_apply] at h3
+    simpa [e] using h3
+  have h := leastEigenpair_map_linearIsometry_smul
+    (V := TangentSpace I (x : M)) (W := TangentSpace I x)
+    (A := (ricciSharp g (x : M)).toLinearMap) (c := 1) (by norm_num)
+    e ((g.inner (x : M)).toBilinForm) ((g.restrictOpen U).inner x).toBilinForm he
+    ((ricciSharp (g.restrictOpen U) x).toLinearMap) hB μ w (by simpa using hunit)
+    heigen (by
       intro z hz
-      obtain rfl := Set.mem_singleton_iff.mp hz
-      apply Module.End.mem_eigenspace_iff.mpr
-      change ricciSharp g (x : M) (mfderiv I I (Subtype.val : U → M) x w) = μ • mfderiv I I (Subtype.val : U → M) x w
-      simpa only [he] using heu
+      change (g.restrictOpen U).inner x z z = 1 at hz
+      change μ ≤ (g.restrictOpen U).inner x (ricciSharp (g.restrictOpen U) x z) z
+      rw [inner_ricciSharp]
+      exact hmin z hz) hsimple
+  obtain ⟨hunit', heigen', hmin', hsimple'⟩ := h
+  dsimp only
+  have hw' : e.symm w = mfderiv I I (Subtype.val : U → M) x w := by
+    change e0 w = mfderiv I I (Subtype.val : U → M) x w
+    exact he0 w
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change (g.inner (x : M)).toBilinForm (e.symm w) (e.symm w) = 1 at hunit'
+    rwa [hw'] at hunit'
+  · change ((ricciSharp g (x : M)).toLinearMap) (e.symm w) = (μ / 1) • e.symm w at heigen'
+    rw [hw', div_one] at heigen'
+    exact heigen'
+  · intro z hz
+    have hz' : ((g.inner (x : M)).toBilinForm) z z = 1 := by simpa using hz
+    have hz'' := hmin' z hz'
+    rw [div_one] at hz''
+    change μ ≤ (g.inner (x : M)).toBilinForm ((ricciSharp g (x : M)).toLinearMap z) z at hz''
+    change μ ≤ g.inner (x : M) (ricciSharp g (x : M) z) z at hz''
+    rwa [inner_ricciSharp] at hz''
+  · rw [div_one] at hsimple'
+    rwa [hw'] at hsimple'
 
 end DifferentialGeometry.Geometry.Curvature

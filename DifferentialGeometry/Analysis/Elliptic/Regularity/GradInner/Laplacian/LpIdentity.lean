@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Square
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -30,18 +31,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-private lemma sub_rearrange_three {α : Type*} [AddCommGroup α] {a b c d : α}
-    (h : a = b - c - d) : c = b - a - d := by
-  have hcomp : c = b - (b - c - d) - d := by abel
-  rw [← h] at hcomp
-  exact hcomp
-
-private lemma add_sub_rearrange {α : Type*} [AddCommGroup α] {a b c d : α}
-    (h : a + b = c - d) : a = c - b - d := by
-  have : a = c - d - b := by
-    rw [← h]; abel
-  rw [this]; abel
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -120,47 +109,6 @@ lemma H1ComplToLp_preimageLift
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothMulLp_preimage_in_image_laplacianDomain
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    smoothMulLp (I := I) (M := M) g φ
-        (laplacianDomain.preimage (I := I) (M := M) g
-          ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1 hu_h⟩) ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
-  classical
-  have hvH_mem := preimageLift_mem_laplacianDomain (I := I) (M := M) g hu_h
-  have h_sM_mem := smoothMulH1Compl_mem_laplacianDomain
-    (I := I) (M := M) g φ hvH_mem
-  refine ⟨smoothMulH1Compl (I := I) (M := M) g φ
-    (preimageLift (I := I) (M := M) g hu_h), ?_, ?_⟩
-  · exact h_sM_mem
-  · rw [H1ComplToLp_smoothMulH1Compl]
-    rw [H1ComplToLp_preimageLift]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothMulLp_DeltaPhi_in_image_laplacianDomain
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_dom : u_h ∈ laplacianDomain (I := I) (M := M) g) :
-    smoothMulLp (I := I) (M := M) g
-        (smoothLaplacianBundle (I := I) (M := M) g φ)
-        (H1ComplToLp (I := I) (M := M) g u_h) ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
-  classical
-  have h_sM_mem := smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g
-    (smoothLaplacianBundle (I := I) (M := M) g φ) hu_dom
-  refine ⟨smoothMulH1Compl (I := I) (M := M) g
-    (smoothLaplacianBundle (I := I) (M := M) g φ) u_h, ?_, ?_⟩
-  · exact h_sM_mem
-  · rw [H1ComplToLp_smoothMulH1Compl]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem smoothMulH1Compl_mem_pow_two_of_gradInnerCLM_mem_image
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -169,59 +117,9 @@ theorem smoothMulH1Compl_mem_pow_two_of_gradInnerCLM_mem_image
       Set.image (H1ComplToLp (I := I) (M := M) g)
         (laplacianDomain (I := I) (M := M) g : Set (H1Compl g))) :
     smoothMulH1Compl (I := I) (M := M) g φ u_h ∈
-      laplacianDomainPow (I := I) (M := M) g 2 := by
-  classical
-  have hu_dom := laplacianDomainPow_succ_subset_laplacianDomain
-    (I := I) (M := M) g 1 hu_h
-  have h_lp_identity :
-      laplacianDomain.preimage (I := I) (M := M) g
-          ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h,
-            smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g φ hu_dom⟩ =
-        smoothMulLp (I := I) (M := M) g φ
-            (laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_dom⟩) -
-          (2 : ℝ) • gradInnerCLM (I := I) (M := M) g φ u_h -
-          smoothMulLp (I := I) (M := M) g
-            (smoothLaplacianBundle (I := I) (M := M) g φ)
-            (H1ComplToLp (I := I) (M := M) g u_h) := by
-    have h := gradInnerCLM_eq_two_inv_preimageDiff
-      (I := I) (M := M) g φ hu_dom
-    exact sub_rearrange_three h
-  have h1 := smoothMulLp_preimage_in_image_laplacianDomain
-    (I := I) (M := M) g φ hu_h
-  obtain ⟨w1, hw1_dom, hw1_eq⟩ := h1
-  obtain ⟨w2, hw2_dom, hw2_eq⟩ := h_grad
-  have h3 := smoothMulLp_DeltaPhi_in_image_laplacianDomain
-    (I := I) (M := M) g φ hu_dom
-  obtain ⟨w3, hw3_dom, hw3_eq⟩ := h3
-  have h_in_image :
-      laplacianDomain.preimage (I := I) (M := M) g
-          ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h,
-            smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g φ hu_dom⟩ ∈
-        Set.image (H1ComplToLp (I := I) (M := M) g)
-          (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
-    refine ⟨w1 - (2 : ℝ) • w2 - w3, ?_, ?_⟩
-    · refine sub_mem (sub_mem hw1_dom ?_) hw3_dom
-      exact (laplacianDomain (I := I) (M := M) g).smul_mem (2 : ℝ) hw2_dom
-    · rw [map_sub, map_sub, map_smul]
-      rw [hw1_eq, hw2_eq, hw3_eq]
-      exact h_lp_identity.symm
-  obtain ⟨w, hw_dom, hw_eq⟩ := h_in_image
-  obtain ⟨f, hf⟩ := (laplacianDomain_mem_iff (I := I) (M := M) g).mp hw_dom
-  rw [show (2 : ℕ) = 1 + 1 from rfl]
-  rw [laplacianDomainPow_succ_mem_iff]
-  refine ⟨f, ?_⟩
-  rw [iteratedResolventL2_one]
-  have h1 : (smoothMulH1Compl (I := I) (M := M) g φ u_h : H1Compl g) =
-      resolvent (I := I) (M := M) g
-        (laplacianDomain.preimage (I := I) (M := M) g
-          ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h,
-            smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g φ hu_dom⟩) := by
-    rw [resolvent_laplacianDomain_preimage_eq]
-  rw [h1]
-  congr 1
-  rw [← hw_eq]
-  rw [hf]
-  rfl
+      laplacianDomainPow (I := I) (M := M) g 2 :=
+  (DifferentialGeometry.Analysis.smoothMul_mem_laplacianDomainPow_two_iff_gradInner_mem
+    (I := I) (M := M) g φ hu_h).mpr h_grad
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -233,38 +131,9 @@ theorem gradInnerCLM_mem_image_of_smoothMulH1Compl_mem_pow_two
       laplacianDomainPow (I := I) (M := M) g 2) :
     gradInnerCLM (I := I) (M := M) g φ u_h ∈
       Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
-  classical
-  have hu_dom := laplacianDomainPow_succ_subset_laplacianDomain
-    (I := I) (M := M) g 1 hu_h
-  have h_sM_dom := laplacianDomainPow_succ_subset_laplacianDomain
-    (I := I) (M := M) g 1 h_sM
-  have h_preimage_unique :
-      laplacianDomain.preimage (I := I) (M := M) g
-          ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h,
-            smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g φ hu_dom⟩ =
-        laplacianDomain.preimage (I := I) (M := M) g
-          ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h, h_sM_dom⟩ := by
-    rfl
-  have h_identity := gradInnerCLM_eq_two_inv_preimageDiff
-    (I := I) (M := M) g φ hu_dom
-  have h1 := smoothMulLp_preimage_in_image_laplacianDomain
-    (I := I) (M := M) g φ hu_h
-  obtain ⟨w1, hw1_dom, hw1_eq⟩ := h1
-  have w2_eq := H1ComplToLp_preimageLift (I := I) (M := M) g h_sM
-  have w2_dom := preimageLift_mem_laplacianDomain (I := I) (M := M) g h_sM
-  have h3 := smoothMulLp_DeltaPhi_in_image_laplacianDomain
-    (I := I) (M := M) g φ hu_dom
-  obtain ⟨w3, hw3_dom, hw3_eq⟩ := h3
-  refine ⟨(1/2 : ℝ) • (w1 - preimageLift (I := I) (M := M) g h_sM - w3), ?_, ?_⟩
-  · refine (laplacianDomain (I := I) (M := M) g).smul_mem (1/2 : ℝ) ?_
-    refine sub_mem (sub_mem hw1_dom w2_dom) hw3_dom
-  · rw [map_smul, map_sub, map_sub]
-    rw [hw1_eq, w2_eq, hw3_eq]
-    rw [h_preimage_unique.symm]
-    rw [← h_identity]
-    rw [smul_smul]
-    norm_num
+        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
+  (DifferentialGeometry.Analysis.smoothMul_mem_laplacianDomainPow_two_iff_gradInner_mem
+    (I := I) (M := M) g φ hu_h).mp h_sM
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -276,10 +145,8 @@ theorem smoothMulH1Compl_mem_pow_two_iff_gradInnerCLM_mem_image
       laplacianDomainPow (I := I) (M := M) g 2 ↔
     gradInnerCLM (I := I) (M := M) g φ u_h ∈
       Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
-  refine ⟨gradInnerCLM_mem_image_of_smoothMulH1Compl_mem_pow_two
-    (I := I) (M := M) g φ hu_h, ?_⟩
-  exact smoothMulH1Compl_mem_pow_two_of_gradInnerCLM_mem_image
+        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
+  DifferentialGeometry.Analysis.smoothMul_mem_laplacianDomainPow_two_iff_gradInner_mem
     (I := I) (M := M) g φ hu_h
 
 noncomputable def gradInnerSmoothBundle

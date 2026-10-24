@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePants
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+import DifferentialGeometry.Topology.VanKampen.Generation
 
 set_option autoImplicit false
 
@@ -278,27 +279,8 @@ private theorem subgroup_eq_top_of_openCover {X : Type*} [TopologicalSpace X]
     (hL : ∀ a, FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x) a ∈ S)
     (hR : ∀ a, FundamentalGroup.map (subsetToAmbient V) (interToRight U V x) a ∈ S) :
     S = ⊤ := by
-  let e := fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-  let φ := fundamentalGroupAmalgamation U V x.1 x.2
-  have hof : ∀ i a, e (Monoid.PushoutI.of (φ := φ) i a) ∈ S := by
-    intro i a
-    cases i
-    · have he := fundamentalGroupEquivAmalgamatedProduct_of_false U V hU hV hcover x a
-      exact he.symm ▸ hL a
-    · have he := fundamentalGroupEquivAmalgamatedProduct_of_true U V hU hV hcover x a
-      exact he.symm ▸ hR a
-  apply top_unique
-  intro g hg
-  clear hg
-  obtain ⟨w, rfl⟩ := e.surjective g
-  induction w using Monoid.PushoutI.induction_on with
-  | of i a => exact hof i a
-  | base a =>
-    rw [← Monoid.PushoutI.of_apply_eq_base φ false a]
-    exact hof false (φ false a)
-  | mul a b ha hb =>
-    rw [map_mul]
-    exact S.mul_mem ha hb
+  exact DifferentialGeometry.Topology.VanKampen.subgroup_eq_top_of_openCover
+    U V hU hV hcover x S hL hR
 
 theorem exists_closedPants_outerBoundaryPath :
     ∃ β : Path closedPantsBase.1 (closedPantsCircle 0 1),

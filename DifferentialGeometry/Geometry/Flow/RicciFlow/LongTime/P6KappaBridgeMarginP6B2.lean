@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaBridgeP6B
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 
 set_option autoImplicit false
 noncomputable section
@@ -16,23 +17,16 @@ universe u
 
 theorem eventually_window_of_margin {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n)
     (hmargin : Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop) :
-    ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n := by
-  intro T _
-  filter_upwards [hQ, hmargin.eventually_ge_atTop T] with n hq hm
-  have h : T / Q n ≤ s n - (t n - r n ^ 2 / 2) := by
-    rw [div_le_iff₀ hq]
-    linarith
-  linarith
+    ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n :=
+  (DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
+    (l := atTop) (t := t) (s := s) (r := r) (Q := Q) hQ).mp hmargin
 
 theorem tendsto_margin_of_eventually_window {t s r Q : ℕ → ℝ}
     (hQ : ∀ᶠ n in atTop, 0 < Q n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n) :
-    Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop := by
-  refine tendsto_atTop.2 fun b => ?_
-  filter_upwards [hQ, hwin (max b 1) (lt_max_of_lt_right one_pos)] with n hq hw
-  have h : max b 1 / Q n ≤ s n - (t n - r n ^ 2 / 2) := by linarith
-  rw [div_le_iff₀ hq] at h
-  linarith [le_max_left b 1]
+    Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop :=
+  (DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
+    (l := atTop) (t := t) (s := s) (r := r) (Q := Q) hQ).mpr hwin
 
 theorem tendsto_margin_iff_window {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n) :
     Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop ↔

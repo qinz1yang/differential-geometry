@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.Finit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapFilling
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
 
 noncomputable section
 open Set Manifold
@@ -495,14 +496,30 @@ private theorem NeckFrontierState.exists_boundaryAtlas (S : NeckFrontierState g 
       (lt_inv_comm₀ (by norm_num) (RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)).eps_pos).mpr
         (by linarith [(RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)).eps_small])
     exact (RecordedNeckSphere.bound (NeckFrontierState.sphere S i.val)).trans_lt hlen
-  obtain ⟨C, _⟩ := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels g
-    (fun i : J => (RecordedNeckSphere.point (NeckFrontierState.sphere S i.val))) (fun i => (RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)))
-    (fun i => (RecordedNeckSphere.level (NeckFrontierState.sphere S i.val))) hlevel (fun i => (RecordedNeckSphere.param (NeckFrontierState.sphere S i.val)))
-    (fun i j hij => (NeckFrontierState.disjoint S) i.property j.property (fun h => hij (Subtype.ext h)))
-    (NeckFrontierState.regular S) (by
-      intro x hx
-      obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp ((NeckFrontierState.frontier S) ▸ hx)
-      exact mem_iUnion.mpr ⟨⟨i, hi⟩, hxi⟩)
+  let face (i : J) : Sphere 2 → M :=
+    fun q => (RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)).map
+      (q, RecordedNeckSphere.level (NeckFrontierState.sphere S i.val))
+  have hfront : frontier (NeckFrontierState.region S) = ⋃ i : J, range (face i) := by
+    rw [NeckFrontierState.frontier S]
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
+      exact mem_iUnion.mpr ⟨⟨i, hi⟩,
+        (RecordedNeckSphere.range_map g eps (NeckFrontierState.sphere S i)).symm ▸ hxi⟩
+    · intro hx
+      obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
+      exact mem_iUnion₂.mpr ⟨i.val, i.property,
+        RecordedNeckSphere.range_map g eps (NeckFrontierState.sphere S i.val) ▸ hxi⟩
+  have hpair : Pairwise (fun i j : J => Disjoint (range (face i)) (range (face j))) := by
+    intro i j hij
+    have h := (NeckFrontierState.disjoint S) i.property j.property
+      (fun h => hij (Subtype.ext h))
+    simpa only [face, RecordedNeckSphere.range_map] using h
+  obtain ⟨C, _⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
+    face (NeckFrontierState.compact S) (NeckFrontierState.regular S) hfront
+    (fun i => (RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)).isSmoothEmbedding_level
+      (hlevel i)) hpair
   exact ⟨C⟩
 
 private theorem NeckFrontierState.locallyConnectedSpace (S : NeckFrontierState g eps ι) :

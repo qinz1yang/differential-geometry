@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvHI
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Spectral.OperatorTrace
 
 set_option autoImplicit false
 
@@ -19,24 +20,155 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem scalar_le_zero_of_defect (s : RegularSlice F.observation) (q : s.stage.Carrier)
     (h : NormalizedRicciDefect s q < 1) : metricScalarAt s.normalizedMetric q ≤ 0 := by
+  classical
   have hdim : Module.finrank ℝ (TangentSpace ThreeModel q) = 3 := finrank_euclideanSpace_fin
   obtain ⟨basis, -, -, -, horth, -⟩ := exists_orthonormal_curvature_eigenframe s.normalizedMetric q hdim
   have hON : ∀ i j, s.normalizedMetric.inner q (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     rw [horth i j]
     fin_cases i <;> fin_cases j <;> simp [delta3]
-  have hi : ∀ i, 2 * ricciTensor s.normalizedMetric q (basis i) (basis i) + 1 ≤ 1 * 1 := by
-    intro i
-    have h1 := defect_quad_le s.normalizedMetric q (basis i)
-    rw [hON i i] at h1
-    simp only [ite_true, mul_one] at h1
-    have h2 : sSup (defectSet s.normalizedMetric q) < 1 := h
-    have := (le_abs_self _).trans h1
+  let c : InnerProductSpace.Core ℝ (TangentSpace ThreeModel q) :=
+    s.normalizedMetric.toRiemannianMetric.toCore q
+  let : NormedAddCommGroup (TangentSpace ThreeModel q) :=
+    c.toNormedAddCommGroupOfTopology (s.normalizedMetric.toRiemannianMetric.continuousAt q)
+      (s.normalizedMetric.toRiemannianMetric.isVonNBounded q)
+  let : InnerProductSpace ℝ (TangentSpace ThreeModel q) :=
+    InnerProductSpace.ofCoreOfTopology c
+      (s.normalizedMetric.toRiemannianMetric.continuousAt q)
+      (s.normalizedMetric.toRiemannianMetric.isVonNBounded q)
+  have hinner : ∀ v w : TangentSpace ThreeModel q,
+      inner ℝ v w = s.normalizedMetric.inner q v w := fun v w => rfl
+  let coef : TangentSpace ThreeModel q → Fin 3 → ℝ := fun v i =>
+    2 * ricciTensor s.normalizedMetric q v (basis i) + s.normalizedMetric.inner q v (basis i)
+  let B₀ : TangentSpace ThreeModel q →ₗ[ℝ] TangentSpace ThreeModel q :=
+    { toFun := fun v => ∑ i, coef v i • basis i
+      map_add' := by
+        intro v w
+        simp only [coef, map_add, add_apply]
+        rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl (fun i _ => by module)
+      map_smul' := by
+        intro a v
+        simp only [coef, map_smul, smul_apply, smul_eq_mul, Finset.smul_sum]
+        exact Finset.sum_congr rfl (fun i _ => by
+          rw [smul_smul]
+          congr 1
+          simp only [RingHom.id_apply]
+          ring) }
+  let B : TangentSpace ThreeModel q →L[ℝ] TangentSpace ThreeModel q := B₀.toContinuousLinearMap
+  have hBapp : ∀ v w : TangentSpace ThreeModel q,
+      inner ℝ (B v) w = 2 * ricciTensor s.normalizedMetric q v w +
+        s.normalizedMetric.inner q v w := by
+    intro v w
+    have hw : w = ∑ i, basis.repr w i • basis i := (basis.sum_repr w).symm
+    have hBv : ∀ v : TangentSpace ThreeModel q, B v = ∑ j, coef v j • basis j := fun v => rfl
+    have hleft : inner ℝ (B v) w = ∑ i, basis.repr w i * coef v i := by
+      conv_lhs => rw [hw]
+      rw [inner_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [inner_smul_right, hBv, sum_inner]
+      congr 1
+      simp only [inner_smul_left]
+      rw [Finset.sum_eq_single i]
+      · rw [hinner, hON i i]
+        simp
+      · intro j _ hj
+        rw [hinner, hON j i]
+        simp [hj]
+      · intro hi
+        exact absurd (Finset.mem_univ i) hi
+    have hright : 2 * ricciTensor s.normalizedMetric q v w +
+        s.normalizedMetric.inner q v w = ∑ i, basis.repr w i * coef v i := by
+      conv_lhs => rw [hw]
+      simp only [map_sum, map_smul, smul_eq_mul]
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [coef]
+      ring
+    rw [hleft, hright]
+  have hBhyp : ∀ v w : TangentSpace ThreeModel q, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+      |inner ℝ (B v) w| < 1 := by
+    intro v w hv hw
+    have hvv : s.normalizedMetric.inner q v v ≤ 1 := by
+      have h1 : ‖v‖ ^ 2 = s.normalizedMetric.inner q v v := by
+        rw [← real_inner_self_eq_norm_sq, hinner]
+      rw [← h1]
+      nlinarith [norm_nonneg v]
+    have hww : s.normalizedMetric.inner q w w ≤ 1 := by
+      have h1 : ‖w‖ ^ 2 = s.normalizedMetric.inner q w w := by
+        rw [← real_inner_self_eq_norm_sq, hinner]
+      rw [← h1]
+      nlinarith [norm_nonneg w]
+    rw [hBapp]
+    have hmem : |2 * ricciTensor s.normalizedMetric q v w +
+        s.normalizedMetric.inner q v w| ∈ defectSet s.normalizedMetric q :=
+      ⟨v, w, hvv, hww, rfl⟩
+    have hle := le_csSup (defectSet_bddAbove s.normalizedMetric q) hmem
+    have hD : sSup (defectSet s.normalizedMetric q) < 1 := h
     linarith
-  rw [metricScalarAt_eq_orthonormal_trace s.normalizedMetric q basis hON, Fin.sum_univ_three]
-  have := hi 0
-  have := hi 1
-  have := hi 2
+  have hsa : ∀ v w : TangentSpace ThreeModel q, inner ℝ (B v) w = inner ℝ v (B w) := by
+    intro v w
+    have h1 : inner ℝ v (B w) = 2 * ricciTensor s.normalizedMetric q v w +
+        s.normalizedMetric.inner q v w := by
+      rw [← real_inner_comm v (B w), hBapp]
+      rw [ricciTensor_symm, s.normalizedMetric.symm]
+    rw [h1, hBapp]
+  have hnt : Nontrivial (TangentSpace ThreeModel q) :=
+    Module.nontrivial_of_finrank_pos (R := ℝ) (by rw [hdim]; norm_num)
+  have htrace_lt : LinearMap.trace ℝ (TangentSpace ThreeModel q) B <
+      (Module.finrank ℝ (TangentSpace ThreeModel q) : ℝ) :=
+    DifferentialGeometry.Analysis.Spectral.trace_lt_finrank_of_bilinear_norm_lt_one B hsa hBhyp
+  have htrace : LinearMap.trace ℝ (TangentSpace ThreeModel q) B =
+      2 * metricScalarAt s.normalizedMetric q + 3 := by
+    let ob := stdOrthonormalBasis ℝ (TangentSpace ThreeModel q)
+    have hONob : ∀ i j : Fin (Module.finrank ℝ (TangentSpace ThreeModel q)),
+        s.normalizedMetric.inner q (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : ℝ) else 0 := by
+      intro i j
+      simp only [OrthonormalBasis.coe_toBasis]
+      rw [← hinner]
+      by_cases hij : i = j
+      · subst hij
+        rw [real_inner_self_eq_norm_sq, ob.orthonormal.1 i]
+        simp
+      · rw [ob.orthonormal.2 hij]
+        simp [hij]
+    have hterm : ∀ i, inner ℝ (B (ob i)) (ob i) =
+        2 * ricciTensor s.normalizedMetric q (ob i) (ob i) + 1 := by
+      intro i
+      rw [hBapp]
+      congr 1
+      have h2 : (ob.toBasis i) = ob i := rfl
+      have h3 : s.normalizedMetric.inner q (ob i) (ob i) = 1 := by
+        rw [← h2, hONob i i]
+        simp
+      exact h3
+    have hsum : LinearMap.trace ℝ (TangentSpace ThreeModel q) B =
+        ∑ i, inner ℝ (B (ob i)) (ob i) := by
+      rw [LinearMap.trace_eq_sum_inner
+        (B : TangentSpace ThreeModel q →ₗ[ℝ] TangentSpace ThreeModel q) ob]
+      exact Finset.sum_congr rfl (fun i _ => (hsa (ob i) (ob i)).symm)
+    have hstep : (∑ i, inner ℝ (B (ob i)) (ob i)) =
+        ∑ i, (2 * ricciTensor s.normalizedMetric q (ob i) (ob i) + 1) :=
+      Finset.sum_congr rfl (fun i _ => hterm i)
+    have h1 : (∑ i, 2 * ricciTensor s.normalizedMetric q (ob i) (ob i)) =
+        2 * metricScalarAt s.normalizedMetric q := by
+      rw [← Finset.mul_sum]
+      congr 1
+      exact (metricScalarAt_eq_orthonormal_trace s.normalizedMetric q ob.toBasis hONob).symm
+    have h2 : (∑ _i : Fin (Module.finrank ℝ (TangentSpace ThreeModel q)), (1 : ℝ)) =
+        (Module.finrank ℝ (TangentSpace ThreeModel q) : ℝ) := by simp
+    calc LinearMap.trace ℝ (TangentSpace ThreeModel q) B
+        = ∑ i, inner ℝ (B (ob i)) (ob i) := hsum
+      _ = ∑ i, (2 * ricciTensor s.normalizedMetric q (ob i) (ob i) + 1) := hstep
+      _ = (∑ i, 2 * ricciTensor s.normalizedMetric q (ob i) (ob i)) +
+            ∑ _i : Fin (Module.finrank ℝ (TangentSpace ThreeModel q)), (1 : ℝ) :=
+          Finset.sum_add_distrib
+      _ = 2 * metricScalarAt s.normalizedMetric q + 3 := by rw [h1, h2, hdim]; norm_num
+  rw [htrace] at htrace_lt
+  rw [hdim] at htrace_lt
+  norm_num at htrace_lt
   linarith
 
 theorem ballSeeds (Hp : AnalyticSurgeryProfile F δ)

@@ -14,7 +14,7 @@ namespace RicciFlow
 namespace Perelman
 namespace KappaSolutions
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal

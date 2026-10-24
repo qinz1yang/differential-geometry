@@ -171,4 +171,63 @@ theorem immersionInducedMetric_inner [FiniteDimensional ℝ E] [I.Boundaryless] 
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
+namespace DifferentialGeometry.Geometry.Metric
+
+open Bundle Manifold Set
+open scoped _root_.Topology ContDiff Manifold
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+  {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX]
+  {HX : Type*} [TopologicalSpace HX] {IX : ModelWithCorners ℝ EX HX}
+  {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
+
+theorem inner_eq_of_isLocalIsometry
+    {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
+    {f : M → N} {φ : X → M} {ψ : X → N} {x : X}
+    (hf : IsLocalDiffeomorphAt I J ∞ f (φ x))
+    (hmetric : ∀ v w : TangentSpace I (φ x),
+      h.inner (f (φ x)) (mfderiv I J f (φ x) v) (mfderiv I J f (φ x) w) =
+        g.inner (φ x) v w)
+    (hφ : MDifferentiableAt IX I φ x)
+    (hψ : ψ =ᶠ[𝓝 x] f ∘ φ) :
+    ∀ v w : TangentSpace IX x,
+      h.inner (ψ x) (mfderiv IX J ψ x v) (mfderiv IX J ψ x w) =
+        g.inner (φ x) (mfderiv IX I φ x v) (mfderiv IX I φ x w) := by
+  intro v w
+  have hf' : MDifferentiableAt I J f (φ x) := hf.mdifferentiableAt (by simp)
+  have hd : mfderiv IX J ψ x =
+      (mfderiv I J f (φ x)).comp (mfderiv IX I φ x) := by
+    rw [hψ.mfderiv_eq, hψ.self_of_nhds, mfderiv_comp x hf' hφ]
+    apply ContinuousLinearMap.ext
+    intro v
+    rfl
+  rw [hd, hψ.self_of_nhds]
+  simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
+    hmetric (mfderiv IX I φ x v) (mfderiv IX I φ x w)
+
+theorem immersionInducedMetric_eq_of_isLocalIsometry
+    [FiniteDimensional ℝ EX] [IX.Boundaryless] [T2Space X] [IsManifold IX ∞ X]
+    {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
+    {f : M → N} {φ : X → M} {ψ : X → N}
+    (hf : ∀ x : X, IsLocalDiffeomorphAt I J ∞ f (φ x))
+    (hmetric : ∀ x : X, ∀ v w : TangentSpace I (φ x),
+      h.inner (f (φ x)) (mfderiv I J f (φ x) v) (mfderiv I J f (φ x) w) =
+        g.inner (φ x) v w)
+    (hψ : ψ = f ∘ φ)
+    (hφ : IsImmersion IX I ∞ φ) (hψi : IsImmersion IX J ∞ ψ) :
+    immersionInducedMetric g hφ = immersionInducedMetric h hψi := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [immersionInducedMetric_inner, immersionInducedMetric_inner]
+  exact (inner_eq_of_isLocalIsometry (hf x) (hmetric x)
+    (hφ.contMDiff.mdifferentiableAt (by simp)) (Filter.EventuallyEq.of_eq hψ) v w).symm
+
+end DifferentialGeometry.Geometry.Metric
+
 end

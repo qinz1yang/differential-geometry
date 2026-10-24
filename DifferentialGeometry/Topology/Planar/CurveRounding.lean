@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
 import DifferentialGeometry.Topology.Planar.InscribedPolygon
+import DifferentialGeometry.Analysis.Calculus.Periodic.ChordSeparation
 
 open Set
 open scoped ContDiff NNReal

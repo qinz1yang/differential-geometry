@@ -45,7 +45,8 @@ theorem exists_dense_euclidean_tangents_of_local_comparison_and_dimH
         (by omega : 1 ≤ n + 1) hdimlarger (fun z _ => hlocal z) (mem_univ q)
     let : ProperSpace (TangentCone q) := hproper
     intro v hopposite horthogonal
-    exact exists_pointed_euclidean_tangent_of_orthogonal_frame q hcomp hsegments
+    exact isometryEquiv_euclideanSpace_of_orthogonal_frame
+      (Y := SpaceOfDirections q) inferInstance hcomp hsegments
       (hpoints q).1.le v hopposite horthogonal
   rcases subsingleton_or_nontrivial X with hsub | hnontrivial
   · have hz : dimH (univ : Set X) = 0 :=

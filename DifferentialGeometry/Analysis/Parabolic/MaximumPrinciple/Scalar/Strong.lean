@@ -9,6 +9,7 @@ import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 import DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import DifferentialGeometry.Topology.ContinuousMap.Slab
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 
@@ -24,7 +25,7 @@ open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology Pointwise
+open scoped Manifold ContDiff _root_.Topology Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -437,33 +438,8 @@ private theorem exists_positive_terminal_cylinder
     {c : M} (hc : 0 < u T c) :
     ∃ delta eta : Real, 0 < delta ∧ 0 < eta ∧ ∃ V ∈ nhds c,
       ∀ t ∈ Set.Icc 0 T, T - delta < t → ∀ x ∈ V, eta ≤ u t x := by
-  let eta : Real := u T c / 2
-  have heta : 0 < eta := by
-    dsimp [eta]
-    linarith
-  have hp : (T, c) ∈ spacetimeSlab (M := M) T :=
-    ⟨⟨hT, le_rfl⟩, Set.mem_univ c⟩
-  have htarget : Set.Ioi eta ∈ nhds (u T c) := by
-    exact Ioi_mem_nhds (by dsimp [eta]; linarith)
-  have hpre : (fun p : Real × M => u p.1 p.2) ⁻¹' Set.Ioi eta ∈
-      nhdsWithin (T, c) (spacetimeSlab (M := M) T) :=
-    (hu_cont (T, c) hp).preimage_mem_nhdsWithin htarget
-  change (fun p : Real × M => u p.1 p.2) ⁻¹' Set.Ioi eta ∈
-      nhdsWithin (T, c) (Set.Icc 0 T ×ˢ Set.univ) at hpre
-  rcases mem_nhdsWithin_prod_iff.mp hpre with ⟨U, hU, V, hV, hUV⟩
-  rcases Metric.mem_nhdsWithin_iff.mp hU with ⟨delta, hdelta, hball⟩
-  have hV' : V ∈ nhds c := by simpa using hV
-  refine ⟨delta, eta, hdelta, heta, V, hV', ?_⟩
-  intro t ht htclose x hx
-  have htball : t ∈ Metric.ball T delta := by
-    change dist t T < delta
-    rw [Real.dist_eq]
-    rw [abs_of_nonpos (sub_nonpos.mpr ht.2)]
-    linarith
-  have htU : t ∈ U := hball ⟨htball, ht⟩
-  have htx : (t, x) ∈ U ×ˢ V := ⟨htU, hx⟩
-  have hpos := hUV htx
-  exact le_of_lt hpos
+  exact DifferentialGeometry.Topology.exists_pos_on_terminal_cylinder (X := M) hT
+    (by simpa only [spacetimeSlab] using hu_cont) hc
 
 private theorem fixed_metric_spatial_zero_drift
     [I.Boundaryless]
@@ -765,34 +741,8 @@ private theorem exists_positive_time_of_initial_value
       (spacetimeSlab (M := M) T))
     {x : M} (hx : 0 < u 0 x) :
     ∃ t ∈ Set.Ioc (0 : Real) T, 0 < u t x := by
-  let eta : Real := u 0 x / 2
-  have heta : 0 < eta := by dsimp [eta]; linarith
-  have hcurve : ContinuousOn (fun t : Real => u t x) (Set.Icc 0 T) := by
-    have hmap : Set.MapsTo (fun t : Real => (t, x)) (Set.Icc 0 T)
-        (spacetimeSlab (M := M) T) := by
-      intro t ht
-      exact ⟨ht, Set.mem_univ x⟩
-    rw [show (fun t : Real => u t x) =
-        (fun p : Real × M => u p.1 p.2) ∘ fun t : Real => (t, x) by
-      funext t
-      rfl]
-    exact hu_cont.comp (by fun_prop) hmap
-  have htarget : Set.Ioi eta ∈ nhds (u 0 x) :=
-    Ioi_mem_nhds (by dsimp [eta]; linarith)
-  have hpre : (fun t : Real => u t x) ⁻¹' Set.Ioi eta ∈
-      nhdsWithin 0 (Set.Icc 0 T) :=
-    (hcurve 0 ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin htarget
-  rcases Metric.mem_nhdsWithin_iff.mp hpre with ⟨epsilon, hepsilon, hball⟩
-  let t : Real := min (T / 2) (epsilon / 2)
-  have ht : 0 < t := lt_min (half_pos hT) (half_pos hepsilon)
-  have htT : t ≤ T := (min_le_left _ _).trans (half_le_self hT.le)
-  have htball : t ∈ Metric.ball (0 : Real) epsilon := by
-    change dist t 0 < epsilon
-    rw [Real.dist_eq, sub_zero]
-    rw [abs_of_nonneg ht.le]
-    exact (min_le_right _ _).trans_lt (half_lt_self hepsilon)
-  have hpos := hball ⟨htball, ⟨ht.le, htT⟩⟩
-  exact ⟨t, ⟨ht, htT⟩, heta.trans hpos⟩
+  exact DifferentialGeometry.Topology.exists_pos_time_of_pos_at_zero (X := M) hT
+    (by simpa only [spacetimeSlab] using hu_cont) hx
 
 private theorem scalar_strong_maximum_principle_fixed_metric_spatial_at
     [I.Boundaryless]
@@ -3202,31 +3152,19 @@ private theorem time_dependent_potential_exp_rescale_super
           (fun y => Real.exp (-L * t) * u t y) x := by
   let X : Real → (x : M) → TangentSpace I x := fun _ x => 0
   intro t ht htpos x
-  have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t :=
-    (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht
-  have hscale : DifferentiableWithinAt Real
-      (fun s => Real.exp (-L * s)) (Set.Icc 0 T) t := by
-    exact ((Real.hasDerivAt_exp (-L * t)).comp t
-      ((hasDerivAt_id t).const_mul (-L))).differentiableAt.differentiableWithinAt
-  have hident := parabolic_exp_rescale_identity (I := I)
-    G T L X u t huniq (hu_mdiff t ht htpos) x
-    (hu_grad t ht htpos x) (hu_time t ht htpos x) hscale
-  have hVu : 0 ≤ (V t x - L) * u t x :=
-    mul_nonneg (sub_nonneg.mpr (hV t ht x)) (hu_nonneg t ht x)
   have hop : parabolicOperatorWithDrift (I := I) G T X u t x =
       derivWithin (fun s => u s x) (Set.Icc 0 T) t -
         laplacianAt (I := I) G t (u t) x := by
     rw [parabolicOperatorWithDrift_eq]
     rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl]
     rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
-  have hbase : 0 ≤
-      parabolicOperatorWithDrift (I := I) G T X u t x - L * u t x := by
+  have hsuper : 0 ≤
+      parabolicOperatorWithDrift (I := I) G T X u t x - V t x * u t x := by
     rw [hop]
-    linarith [hu_super t ht htpos x]
-  have hzP : 0 ≤ parabolicOperatorWithDrift (I := I) G T X
-      (fun s y => Real.exp (-L * s) * u s y) t x := by
-    rw [hident]
-    exact mul_nonneg (Real.exp_pos _).le hbase
+    exact hu_super t ht htpos x
+  have hzP := parabolic_exp_rescale_nonneg_of_potential (I := I)
+    G T hT L X V u t ht (hu_mdiff t ht htpos) x (hu_grad t ht htpos x)
+    (hu_time t ht htpos x) (hu_nonneg t ht x) (hV t ht x) hsuper
   rw [parabolicOperatorWithDrift_eq] at hzP
   rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl] at hzP
   rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt] at hzP
@@ -3621,29 +3559,11 @@ private theorem potential_exp_rescale_super
   let G : MetricConnectionFamily (I := I) (M := M) Real :=
     globalStrongStaticMetricFamily (I := I) g
   intro t ht htpos x
-  have hscale_time : DifferentiableWithinAt Real
-      (fun s => Real.exp (-L * s)) (Set.Icc 0 T) t := by
-    exact ((Real.hasDerivAt_exp (-L * t)).comp t
-      ((hasDerivAt_id t).const_mul (-L))).differentiableAt.differentiableWithinAt
-  have hu_mdiff : ∀ y : M,
-      MDifferentiableAt I 𝓘(Real, Real) (u t) y := fun y =>
+  have hu_mdiff : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y := fun y =>
     (hu_space t ht htpos).mdifferentiable (by simp) y
   have hu_grad : MDiffAt
       (T% fun y : M => gradientFun (I := I) g (u t) y) x :=
     gradientFun_mdiffAt (I := I) g (hu_space t ht htpos) x
-  have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t :=
-    (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht
-  have hident := parabolic_exp_rescale_identity (I := I)
-    G T L X u t huniq hu_mdiff x (by simpa [G] using hu_grad)
-    (hu_time t ht htpos x) hscale_time
-  have hbase : 0 ≤
-      derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        (ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x +
-          g.inner x (X t x) (gradientFun (I := I) g (u t) x)) -
-        L * u t x := by
-    have hVu : 0 ≤ (V t x - L) * u t x :=
-      mul_nonneg (sub_nonneg.mpr (hV t ht x)) (hu_nonneg t ht x)
-    linarith [hu_super t ht htpos x]
   have hopEq := globalStrongStaticMetricFamily_parabolicOperator (I := I)
     g T X u (hu_space t ht htpos) x
   have hopEqG : parabolicOperatorWithDrift (I := I) G T X u t x =
@@ -3651,14 +3571,13 @@ private theorem potential_exp_rescale_super
         (ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x +
           g.inner x (X t x) (gradientFun (I := I) g (u t) x)) := by
     simpa only [G] using hopEq
-  have hoperator : 0 ≤
-      parabolicOperatorWithDrift (I := I) G T X u t x - L * u t x := by
+  have hsuperG : 0 ≤
+      parabolicOperatorWithDrift (I := I) G T X u t x - V t x * u t x := by
     rw [hopEqG]
-    exact hbase
-  have hzP : 0 ≤ parabolicOperatorWithDrift (I := I) G T X
-      (fun s y => Real.exp (-L * s) * u s y) t x := by
-    rw [hident]
-    exact mul_nonneg (Real.exp_pos _).le hoperator
+    exact hu_super t ht htpos x
+  have hzP := parabolic_exp_rescale_nonneg_of_potential (I := I)
+    G T hT L X V u t ht hu_mdiff x (by simpa [G] using hu_grad)
+    (hu_time t ht htpos x) (hu_nonneg t ht x) (hV t ht x) hsuperG
   have hopZ := globalStrongStaticMetricFamily_parabolicOperator (I := I)
     g T X (fun s y => Real.exp (-L * s) * u s y)
       (hz_space t ht htpos) x

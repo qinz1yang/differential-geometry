@@ -1,11 +1,12 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
+import DifferentialGeometry.Analysis.Calculus.StarShaped
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Bundle Manifold
-open scoped Manifold ENNReal
+open Set Bundle Manifold Filter
+open scoped Topology Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -47,125 +48,83 @@ theorem segmentInteriorRay_eq_Ioo_or_Ioi
     (∃ b : ℝ, 0 < b ∧ segmentInteriorRay (I := I) g hEnorm x u = Ioo 0 b) ∨
       segmentInteriorRay (I := I) g hEnorm x u = Ioi 0 := by
   classical
-  by_cases hu : u = 0
-  · subst u
-    right
-    ext t
-    change (0 < t ∧ t • (0 : TangentSpace I x) ∈ SegmentInt (I := I) g
+  let A : Set (TangentSpace I x) := SegmentInt (I := I) g
+    (show ∀ (y : M) (w : TangentSpace I y),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x
+  have hzeroA : (0 : TangentSpace I x) ∈ A := by
+    rw [show A = SegmentInt (I := I) g
       (show ∀ (y : M) (w : TangentSpace I y),
-        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x) ↔ 0 < t
-    simp only [smul_zero, and_iff_left_iff_imp]
-    intro _
-    rw [mem_segmentInt (I := I)]
+        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x from rfl,
+      mem_segmentInt]
     exact ⟨2, by norm_num, by simpa only [smul_zero] using segmentDom_zero g hEnorm x⟩
-  let A : Set ℝ := segmentInteriorRay (I := I) g hEnorm x u
-  let L : ℝ := Real.sqrt (g.inner x u u)
-  have hLpos : 0 < L := Real.sqrt_pos.mpr (g.pos x u hu)
   obtain ⟨ρ, hρpos, hsmall⟩ :=
     radial_riemannianEDist_eq_of_small (I := I) g hEnorm x
-  let δ : ℝ := ρ / (2 * L)
-  have hδpos : 0 < δ := div_pos hρpos (mul_pos (by norm_num) hLpos)
-  have hδlen : Real.sqrt (g.inner x (δ • u) (δ • u)) = δ * L := by
-    simpa only [L] using
-      sqrt_gInner_smul_self (I := I) g x hδpos.le u
-  have hδL : δ * L = ρ / 2 := by
-    dsimp only [δ]
-    field_simp [hLpos.ne']
-  have hδlt : Real.sqrt (g.inner x (δ • u) (δ • u)) < ρ := by
-    rw [hδlen, hδL]
-    linarith
-  let u₀ : TangentSpace I x := L⁻¹ • u
-  have hu₀ : g.inner x u₀ u₀ = 1 := by
-    simp only [u₀, map_smul, smul_apply, smul_eq_mul]
-    have hLsq : L ^ 2 = g.inner x u u := by
-      dsimp only [L]
-      exact Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x u)
-    field_simp [hLpos.ne']
-    exact hLsq.symm
-  have hδLpos : 0 ≤ δ * L := (mul_pos hδpos hLpos).le
-  have hδLlt : δ * L < ρ := by rw [hδL]; linarith
-  have hsmall' := hsmall hu₀ hδLpos hδLlt
-  have hδD : δ • u ∈ SegmentDom (I := I) g hEnorm x := by
-    rw [mem_segmentDom]
-    have hvec : (δ * L) • u₀ = δ • u := by
-      dsimp only [u₀]
-      rw [smul_smul]
+  have hball_sub : gBall (I := I) g x (ρ / 2) ⊆ A := by
+    intro v hv
+    by_cases hv0 : v = 0
+    · subst v
+      exact hzeroA
+    let L : ℝ := Real.sqrt (g.inner x v v)
+    have hLpos : 0 < L := Real.sqrt_pos.mpr (g.pos x v hv0)
+    have hvlt : L < ρ / 2 := by simpa [gBall, L] using hv
+    let u : TangentSpace I x := L⁻¹ • v
+    have hu : g.inner x u u = 1 := by
+      simp only [u, map_smul, smul_apply, smul_eq_mul]
+      have hLsq : L ^ 2 = g.inner x v v := by
+        dsimp only [L]
+        exact Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x v)
       field_simp [hLpos.ne']
-    rw [hvec] at hsmall'
-    rw [hsmall', ENNReal.toReal_ofReal hδLpos]
-    exact hδlen
-  have hAne : A.Nonempty := by
-    refine ⟨δ / 2, ?_, ?_⟩
-    · exact div_pos hδpos (by norm_num)
-    · rw [mem_segmentInt]
-      refine ⟨2, by norm_num, ?_⟩
-      convert hδD using 1
-      rw [smul_smul]
-      congr 1
-      ring
-  have hdown {s t : ℝ} (hs : 0 < s) (hst : s ≤ t) (ht : t ∈ A) :
-      s ∈ A := by
-    change 0 < t ∧ t • u ∈ SegmentInt (I := I) g (show ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x at ht
-    change 0 < s ∧ s • u ∈ SegmentInt (I := I) g (show ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x
-    refine ⟨hs, ?_⟩
-    have htpos : 0 < t := ht.1
-    have hratio0 : 0 ≤ s / t := div_nonneg hs.le htpos.le
-    have hratio1 : s / t ≤ 1 := (div_le_one htpos).2 hst
-    have hmem := segmentInt_smul (I := I) g
+      exact hLsq.symm
+    have hδpos : 0 < 2 * L := mul_pos two_pos hLpos
+    have hδlt : 2 * L < ρ := by linarith
+    have hδD : (2 * L) • u ∈ SegmentDom (I := I) g hEnorm x := by
+      rw [mem_segmentDom]
+      rw [hsmall hu hδpos.le hδlt]
+      rw [sqrt_gInner_smul_self (I := I) g x hδpos.le u, hu, Real.sqrt_one, mul_one,
+        ENNReal.toReal_ofReal hδpos.le]
+    have hLsmul : L • u = v := by
+      dsimp only [u]
+      rw [smul_smul, mul_inv_cancel₀ hLpos.ne', one_smul]
+    rw [show A = SegmentInt (I := I) g
+      (show ∀ (y : M) (w : TangentSpace I y),
+        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x from rfl,
+      mem_segmentInt]
+    refine ⟨2, by norm_num, ?_⟩
+    have h2v : (2 : ℝ) • v = (2 * L) • u := by
+      rw [← hLsmul, smul_smul]
+    rw [h2v]
+    exact hδD
+  have hAnhds : A ∈ 𝓝 0 := by
+    apply mem_of_superset ((isOpen_gBall (I := I) g x (ρ / 2)).mem_nhds ?_) hball_sub
+    simp [gBall, hρpos]
+  have hdown : ∀ a ∈ A, ∀ s : ℝ, 0 ≤ s → s ≤ 1 → s • a ∈ A := by
+    intro a ha s hs0 hs1
+    exact segmentInt_smul (I := I) g
       (show ∀ (y : M) (w : TangentSpace I y),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm)
-      ht.2 hratio0 hratio1
-    simpa only [smul_smul, div_mul_cancel₀ s htpos.ne'] using hmem
-  have hextend {t : ℝ} (ht : t ∈ A) : ∃ s ∈ A, t < s := by
-    change 0 < t ∧ t • u ∈ SegmentInt (I := I) g (show ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x at ht
-    obtain ⟨c, hc, hcD⟩ := (mem_segmentInt (I := I)).mp ht.2
+      ha hs0 hs1
+  have hext : ∀ a ∈ A, ∃ s : ℝ, 1 < s ∧ s • a ∈ A := by
+    intro a ha
+    rw [show A = SegmentInt (I := I) g
+      (show ∀ (y : M) (w : TangentSpace I y),
+        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x from rfl,
+      mem_segmentInt] at ha
+    obtain ⟨c, hc, hcD⟩ := ha
     let q : ℝ := (1 + c) / 2
-    have hq1 : 1 < q := by
-      dsimp only [q]
-      linarith
-    have hqc : q < c := by
-      dsimp only [q]
-      linarith
+    have hq1 : 1 < q := by dsimp only [q]; linarith
+    have hqc : q < c := by dsimp only [q]; linarith
     have hqpos : 0 < q := one_pos.trans hq1
-    have hfactor : 1 < c / q := (one_lt_div hqpos).2 hqc
-    have hmem : (q * t) • u ∈ SegmentInt (I := I) g (show ∀ (y : M) (w : TangentSpace I y), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x := by
-      rw [mem_segmentInt (I := I)]
-      refine ⟨c / q, hfactor, ?_⟩
-      have hscalar : (c / q) * (q * t) = c * t := by
-        field_simp [hqpos.ne']
-      simpa only [smul_smul, hscalar] using hcD
-    refine ⟨q * t, ⟨mul_pos hqpos ht.1, hmem⟩, ?_⟩
-    nlinarith [mul_pos (sub_pos.mpr hq1) ht.1]
-  by_cases hAbdd : BddAbove A
-  · left
-    obtain ⟨a, haA⟩ := hAne
-    refine ⟨sSup A, ?_, ?_⟩
-    · exact lt_of_lt_of_le haA.1 (le_csSup hAbdd haA)
-    · change A = Ioo 0 (sSup A)
-      ext t
-      simp only [mem_Ioo]
-      constructor
-      · intro ht
-        have htle : t ≤ sSup A := le_csSup hAbdd ht
-        have htne : t ≠ sSup A := by
-          intro heq
-          obtain ⟨s, hsA, hts⟩ := hextend ht
-          have hsle : s ≤ sSup A := le_csSup hAbdd hsA
-          linarith
-        exact ⟨ht.1, lt_of_le_of_ne htle htne⟩
-      · intro ht
-        obtain ⟨s, hsA, hts⟩ :=
-          (lt_csSup_iff hAbdd ⟨a, haA⟩).mp ht.2
-        exact hdown ht.1 hts.le hsA
-  · right
-    change A = Ioi 0
-    ext t
-    simp only [mem_Ioi]
-    constructor
-    · exact fun ht ↦ ht.1
-    · intro ht
-      obtain ⟨s, hsA, hts⟩ := (not_bddAbove_iff.mp hAbdd) t
-      exact hdown ht hts.le hsA
+    have hfactor : 1 < c / q := (one_lt_div hqpos).mpr hqc
+    refine ⟨q, hq1, ?_⟩
+    rw [show A = SegmentInt (I := I) g
+      (show ∀ (y : M) (w : TangentSpace I y),
+        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)) from hEnorm) x from rfl,
+      mem_segmentInt]
+    refine ⟨c / q, hfactor, ?_⟩
+    have hscalar : (c / q) * q = c := by field_simp [hqpos.ne']
+    simpa only [smul_smul, hscalar] using hcD
+  simpa only [segmentInteriorRay, A] using
+    starShaped_ray_eq_Ioo_or_Ioi (A := A) hAnhds hdown hext u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

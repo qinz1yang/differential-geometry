@@ -5,6 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
 
 open Set
 open scoped Manifold
@@ -21,17 +24,14 @@ theorem frontier_chart_symm_image_of_isPLBall
     (he : e ∈ atlas (EuclideanSpace ℝ (Fin (n + 1))) X)
     {C : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hC : IsPLBall (n + 1) C) (hCe : C ⊆ e.target) :
     frontier (e.symm '' C) = e.symm '' frontier C := by
-  classical
-  let _ : DecidableEq (EuclideanSpace ℝ (Fin (n + 1))) := Classical.decEq _
-  obtain ⟨K, hfin, hKspace⟩ := hC.isPolyhedron.exists_simplicialComplex
-  let _ : Finite K.faces := hfin.to_subtype
-  have hK : IsPLBall (n + 1) K.space := hKspace.symm ▸ hC
-  let T := chartPieceOfComplex e he K (hKspace.symm ▸ hCe)
-  have h := T.frontier_eq_image_boundaryComplex hK.isCombinatorialManifoldWithBoundary
-  change frontier (e.symm '' K.space) = e.symm '' (boundaryComplex (n + 1) K).space at h
-  rw [← frontier_space_eq_boundaryComplex_space
-      hK.isCombinatorialManifoldWithBoundary, hKspace] at h
-  exact h
+  have _ : e ∈ atlas (EuclideanSpace ℝ (Fin (n + 1))) X := he
+  have _ : HasGroupoid X (plGroupoid (n + 1)) := inferInstance
+  have hCclosed : IsClosed C := hC.isPolyhedron.isClosed
+  have hCcompact : IsCompact C := hC.isPolyhedron.isCompact
+  have himageCompact : IsCompact (e.symm '' C) :=
+    hCcompact.image_of_continuousOn (e.continuousOn_symm.mono hCe)
+  exact (OpenPartialHomeomorph.image_frontier_of_subset_source e.symm hCe hCclosed
+    himageCompact.isClosed).symm
 
 theorem IsPolyhedralBall.image_frontier_chart
     {C : Set X} (hC : IsPolyhedralBall (n := n + 1) (n + 1) C)

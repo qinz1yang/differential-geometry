@@ -20,6 +20,8 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Geodesic.MetricScaling
+import DifferentialGeometry.Geometry.Metric.CurveSpeed
 
 set_option autoImplicit false
 noncomputable section
@@ -57,40 +59,8 @@ theorem continuous_velocity (f : ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞
 theorem exists_speed_bound (g : SmoothRiemannianMetric I M) (f : ℝ → M)
     (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ f) (hper : ∀ s, f (s + 1) = f s) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ s : ℝ,
-      g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1) ≤ B := by
-  let sp : ℝ → ℝ := fun s =>
-    g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1)
-  have hcont : Continuous sp :=
-    continuous_speed g f (fun s => mfderiv 𝓘(ℝ, ℝ) I f s 1) (continuous_velocity f hf)
-  have hd : ∀ y : ℝ, mfderiv 𝓘(ℝ, ℝ) I f (y + 1) = mfderiv 𝓘(ℝ, ℝ) I f y := by
-    intro y
-    have htr : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun z : ℝ => z + 1) y = ContinuousLinearMap.id ℝ ℝ := by
-      rw [mfderiv_eq_fderiv]
-      exact ((hasFDerivAt_id y).add_const 1).fderiv
-    have hcomp := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I)
-      (f := fun z : ℝ => z + 1) (g := f) y
-      (hf.mdifferentiable (by simp) (y + 1))
-      ((contDiff_id.add contDiff_const : ContDiff ℝ 1 (fun z : ℝ => z + 1)).contMDiff.mdifferentiable
-        (by simp) y)
-    have hfun : (f ∘ fun z : ℝ => z + 1) = f := funext hper
-    rw [hfun, htr] at hcomp
-    exact hcomp.symm
-  have hsub : ∀ (a b : M), a = b → ∀ u : E, g.inner a u u = g.inner b u u := by
-    intro a b hab u; subst hab; rfl
-  have hp : Function.Periodic sp 1 := by
-    intro s
-    have h1 : (mfderiv 𝓘(ℝ, ℝ) I f (s + 1) 1 : E) = (mfderiv 𝓘(ℝ, ℝ) I f s 1 : E) := by
-      exact congrArg (fun L => (L 1 : E)) (hd s)
-    show g.inner (f (s + 1)) (mfderiv 𝓘(ℝ, ℝ) I f (s + 1) 1) (mfderiv 𝓘(ℝ, ℝ) I f (s + 1) 1) =
-      g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1)
-    rw [h1]
-    exact hsub _ _ (hper s) _
-  obtain ⟨B, hB⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).bddAbove_image hcont.continuousOn
-  refine ⟨max B 0, le_max_right _ _, fun s => ?_⟩
-  obtain ⟨t, ht, hst⟩ := hp.exists_mem_Ico₀ one_pos s
-  have : sp s ≤ B := by
-    rw [hst]; exact hB ⟨t, ⟨ht.1, ht.2.le⟩, rfl⟩
-  exact this.trans (le_max_left _ _)
+      g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1) ≤ B :=
+  DifferentialGeometry.Geometry.Metric.exists_speed_sq_le_of_periodic g f hf hper
 
 end Speed
 
@@ -134,20 +104,9 @@ theorem exists_scale_short_geodesic (g : SmoothRiemannianMetric torusModel Torus
         (scaleMetric c hc g) (loopLift γ) ∧
       ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ s : ℝ,
         let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift γ) s 1;
-        (scaleMetric c hc g).inner (loopLift γ s) v v ≤ L ^ 2 := by
-  obtain ⟨B, hB0, hB⟩ := exists_speed_bound g (loopLift γ) hsm
-    (fun s => by simpa using loopLift_add_intCast γ s 1)
-  refine ⟨1 / (4 * (B + 1)), by positivity, fun c hc hcle => ⟨?_, 1 / 2, by norm_num, by norm_num, ?_⟩⟩
-  · exact (DifferentialGeometry.Geometry.Collapse.isGeodesic_scaleMetric_iff c hc).mpr hgeo
-  · intro s
-    show (scaleMetric c hc g).inner (loopLift γ s) _ _ ≤ _
-    rw [scaleMetric_inner]
-    have h1 := hB s
-    have h2 : c * (B + 1) ≤ 1 / 4 := by
-      calc c * (B + 1) ≤ 1 / (4 * (B + 1)) * (B + 1) :=
-            mul_le_mul_of_nonneg_right hcle (by positivity)
-        _ = 1 / 4 := by field_simp
-    nlinarith [mul_le_mul_of_nonneg_left h1 hc.le]
+        (scaleMetric c hc g).inner (loopLift γ s) v v ≤ L ^ 2 :=
+  DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_scale_geodesic_speed_lt
+    g (loopLift γ) hsm hgeo
 
 end Scaling
 

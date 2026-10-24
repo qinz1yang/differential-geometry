@@ -355,9 +355,10 @@ private theorem chosenMthMixed_memWkp_two_two
         =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
         (fun _ : EuclN => (0 : ℝ)) :=
     chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h m h_parent_m dirs
-  exact MemWkp.extend_of_ae_zero_outside_compact (E := E) 2
-    hΩ_open hΩ''_open hΩ''_in_Ω hKα_compact hKα_in_Ω''
-    h_memWkp_22_Ω'' h_chosen_ae_zero
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.extend_of_ae_zero_off_compact
+    (d := Module.finrank ℝ E) (k := 2) (p := 2) (by norm_num)
+    hΩ_open hΩ''_open hKα_compact hKα_in_Ω'' hΩ''_in_Ω
+    h_chosen_ae_zero h_memWkp_22_Ω''
 
 theorem chartPushed_memWkp_succ_jump
     (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ)

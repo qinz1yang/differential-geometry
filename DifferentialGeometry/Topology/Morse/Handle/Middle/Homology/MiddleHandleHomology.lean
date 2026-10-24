@@ -11,6 +11,9 @@ import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHomology
+import DifferentialGeometry.Analysis.Calculus.RegularValue
+import DifferentialGeometry.Analysis.ODE.HittingTime
+import DifferentialGeometry.Topology.Flow.Deformation
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -37,31 +40,13 @@ theorem descend_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeSt
     {t : ℝ} {x : M} (hx : t ≤ f x) (hreach : ∃ s, 0 ≤ s ∧ f (D.flow s x) ≤ t) :
     f (D.descend t x) = t ∧ 0 ≤ D.hitTime t x ∧
       ∀ s, 0 ≤ s → s < D.hitTime t x → t < f (D.flow s x) := by
-  have hg : Continuous (fun s => f (D.flow s x)) := hf.continuous.comp (D.continuous_flow_curve x)
-  set S : Set ℝ := {s : ℝ | 0 ≤ s ∧ f (D.flow s x) ≤ t} with hS
-  have hSne : S.Nonempty := hreach
-  have hSbdd : BddBelow S := ⟨0, fun s hs => hs.1⟩
-  have hSclosed : IsClosed S :=
-    isClosed_le continuous_const continuous_id |>.inter (isClosed_le hg continuous_const)
-  have hmem : sInf S ∈ S := hSclosed.csInf_mem hSne hSbdd
-  have hht : D.hitTime t x = sInf S := rfl
-  have hlow : ∀ s, 0 ≤ s → s < D.hitTime t x → t < f (D.flow s x) := by
-    intro s hs0 hsh
-    by_contra hcon
-    have hsS : s ∈ S := ⟨hs0, not_lt.1 hcon⟩
-    have := csInf_le hSbdd hsS
-    rw [hht] at hsh
-    linarith
-  refine ⟨?_, hht ▸ hmem.1, hlow⟩
-  have hivt := intermediate_value_Icc' hmem.1 hg.continuousOn
-  have ht0 : f (D.flow 0 x) = f x := by rw [D.flow_zero]
-  obtain ⟨c, hc, hct⟩ := hivt ⟨hmem.2, ht0 ▸ hx⟩
-  have hcS : c ∈ S := ⟨hc.1, hct.le⟩
-  have hle := csInf_le hSbdd hcS
-  have hceq : c = sInf S := le_antisymm hc.2 hle
-  change f (D.flow (D.hitTime t x) x) = t
-  rw [hht, ← hceq]
-  exact hct
+  have hg : Continuous (fun s : ℝ => f (D.flow s x)) :=
+    hf.continuous.comp (D.continuous_flow_curve x)
+  obtain ⟨h0, hval, hlt⟩ :=
+    _root_.DifferentialGeometry.Analysis.hitTime_spec_of_continuous (Φ := D.flow) (g := f)
+      (x := x) (t := t) hg hx (D.flow_zero x) hreach
+  refine ⟨?_, h0, hlt⟩
+  simpa [GradientLikeStrip.descend, GradientLikeStrip.hitTime] using hval
 
 theorem continuousOn_hitTime (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {t : ℝ} (hat : a ≤ t) (htb : t ≤ b) (hreg : ∀ x ∈ crit, f x ≠ t) :
@@ -694,23 +679,15 @@ theorem isHomotopyEquivInclusion_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     intro s y hy
     change D.flow ((s : ℝ) * D.hitTime t y) y = y
     rw [hT0 y hy.2, mul_zero, flow_zero]
-  have hcont' : Continuous fun p : unitInterval × B => Hd (p.1, (p.2 : M)) :=
-    hc.comp_continuous (by fun_prop) fun p => ⟨mem_univ _, p.2.2⟩
-  let r : C(B, f ⁻¹' Icc a t) :=
-    ⟨fun x => ⟨Hd (1, x), h1 x x.2⟩,
-      (hcont'.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
-  let i : C(f ⁻¹' Icc a t, B) := ⟨fun a => ⟨a, hAB a.2⟩, by fun_prop⟩
-  refine ⟨⟨i, r, ?_, ?_⟩, fun _ => rfl⟩
-  · have : r.comp i = ContinuousMap.id (f ⁻¹' Icc a t) := by
-      ext a
-      exact hA 1 a a.2
-    rw [this]
-  · refine ContinuousMap.Homotopic.symm ⟨?_⟩
-    exact
-      { toFun := fun p => ⟨Hd (p.1, p.2), hB p.1 p.2 p.2.2⟩
-        continuous_toFun := hcont'.subtype_mk _
-        map_zero_left := fun x => Subtype.ext (h0 x x.2)
-        map_one_left := fun _ => rfl }
+  refine isHomotopyEquivInclusion_of_flow_deformation (A := f ⁻¹' Icc a t)
+    (B := f ⁻¹' Icc a t' \ D.slabCap τ) (Φ := D.flow) (T := D.hitTime t) hAB
+    D.continuous_flow_joint D.flow_zero (hcont.mono fun y hy => hW y hy) ?_ ?_ ?_
+  · intro y hy
+    simpa [Hd] using h1 y hy
+  · intro y hy s hs
+    exact hB ⟨s, hs⟩ y hy
+  · intro y hy
+    exact hT0 y (by simpa using hy.2)
 
 theorem isIso_inclPair_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
@@ -4847,6 +4824,7 @@ theorem sardZeros_finite (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
   have hqm := B.mem_upperIndexCriticalPoints.1 hq
   have hkq : (B.D.chart q hqc).k = ℓ + 1 := by rw [← (B.D.chart q hqc).hkidx]; exact hqm.2
   have hkp : (B.D.chart p hpc).k = ℓ := by rw [← (B.D.chart p hpc).hkidx]; exact hpm.2
+  have hkl : (B.D.chart q hqc).k = (B.D.chart p hpc).k + 1 := by rw [hkq, hkp]
   have hfp : f p = B.α := B.hP p hpc hpm.2
   have hfq : f q = B.β := B.hQ q hqc hqm.2
   have hlev' : ∀ y, f y ∈ Icc (f p + B.ε) (f q - B.ε) → ∀ p' hp', y ∉ B.D.smallBall p' hp' := by
@@ -4868,92 +4846,14 @@ theorem sardZeros_finite (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
   have hUopen : IsOpen U := GradientLikeStrip.isOpen_sardDom B.hε.le hεRq
   have hSdiff : DifferentiableOn ℝ S U :=
     GradientLikeStrip.differentiableOn_sardMap hf.smooth B.hε B.hε hεRq hηc hcq hlev'
-  have hray : ∀ v : Fin (B.D.chart q hqc).k → ℝ, v ≠ 0 → ∀ t : ℝ, 0 < t → S (t • v) = S v := by
-    intro v hv t ht
-    simp only [hS, GradientLikeStrip.sardMap]
-    rw [B.D.landing_smul p hqc B.ε B.c B.ε ht hv]
-  have hiso : ∀ w ∈ SardData.zeros S U, ∀ᶠ v in 𝓝 w, v ∈ SardData.zeros S U → v = w := by
-    rintro w ⟨hwU, hw1, hw0⟩
-    have hwne : w ≠ 0 := by rintro rfl; simp at hw1
-    have hL : HasFDerivAt S (fderiv ℝ S w) w :=
-      ((hSdiff w hwU).differentiableAt (hUopen.mem_nhds hwU)).hasFDerivAt
-    set L := fderiv ℝ S w with hLdef
-    have hsurj : Function.Surjective L := htr w hwU hw0
-    have hLw : L w = 0 := by
-      have hg : HasDerivAt (fun t : ℝ => t • w) ((1 : ℝ) • w) 1 := (hasDerivAt_id (1 : ℝ)).smul_const w
-      have hL1 : HasFDerivAt S L ((fun t : ℝ => t • w) 1) := by simpa using hL
-      have h1 := hL1.comp_hasDerivAt (1 : ℝ) hg
-      have h2 : HasDerivAt (S ∘ fun t : ℝ => t • w) 0 1 := by
-        refine (hasDerivAt_const (1 : ℝ) (S w)).congr_of_eventuallyEq ?_
-        filter_upwards [Ioi_mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with t ht
-        simp [hray w hwne t ht]
-      simpa using h1.unique h2
-    have hfin : Module.finrank ℝ (LinearMap.ker (L : (Fin (B.D.chart q hqc).k → ℝ) →ₗ[ℝ]
-        EuclideanSpace ℝ (Fin (B.D.chart p hpc).k))) = 1 := by
-      have h := LinearMap.finrank_range_add_finrank_ker (L : (Fin (B.D.chart q hqc).k → ℝ) →ₗ[ℝ]
-        EuclideanSpace ℝ (Fin (B.D.chart p hpc).k))
-      rw [LinearMap.range_eq_top.2 hsurj, finrank_top, finrank_euclideanSpace_fin,
-        Module.finrank_fin_fun] at h
-      omega
-    have hker : ∀ h, L h = 0 → ∃ c : ℝ, c • w = h := by
-      intro h hh
-      have hw' : (⟨w, LinearMap.mem_ker.2 hLw⟩ : LinearMap.ker (L : (Fin (B.D.chart q hqc).k → ℝ) →ₗ[ℝ]
-          EuclideanSpace ℝ (Fin (B.D.chart p hpc).k))) ≠ 0 := by
-        intro h0; apply hwne; simpa using congrArg Subtype.val h0
-      obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hw').1 hfin ⟨h, LinearMap.mem_ker.2 hh⟩
-      exact ⟨c, by simpa using congrArg Subtype.val hc⟩
-    obtain ⟨i, hi⟩ : ∃ i, w i ≠ 0 := by
-      by_contra h; push Not at h; exact hwne (funext h)
-    set φ : (Fin (B.D.chart q hqc).k → ℝ) →L[ℝ] ℝ := (w i)⁻¹ • ContinuousLinearMap.proj i with hφ
-    have hφapp : ∀ v, φ v = (w i)⁻¹ * v i := fun v => rfl
-    have hφw : φ w = 1 := by rw [hφapp]; exact inv_mul_cancel₀ hi
-    set T := L.prod φ with hT
-    have hTinj : LinearMap.ker (T : (Fin (B.D.chart q hqc).k → ℝ) →ₗ[ℝ]
-        EuclideanSpace ℝ (Fin (B.D.chart p hpc).k) × ℝ) = ⊥ := by
-      refine LinearMap.ker_eq_bot'.2 fun h hh => ?_
-      have hh' : L h = 0 ∧ φ h = 0 := by
-        have := Prod.ext_iff.1 hh
-        exact ⟨this.1, this.2⟩
-      obtain ⟨c, rfl⟩ := hker h hh'.1
-      have := hh'.2
-      rw [map_smul, hφw, smul_eq_mul, mul_one] at this
-      rw [this, zero_smul]
-    obtain ⟨K, hK0, hK⟩ := LinearMap.exists_antilipschitzWith _ hTinj
-    have hKpos : (0 : ℝ) < K := NNReal.coe_pos.2 hK0
-    have hKle : ∀ h, ‖h‖ ≤ K * ‖T h‖ := fun h => by simpa using hK.le_mul_dist h 0
-    have hLo := hL.isLittleO.def (c := 1 / (2 * K)) (by positivity)
-    have hrc : ContinuousAt (fun v => (φ v)⁻¹ • v) w :=
-      ((φ.continuous.continuousAt).inv₀ (by rw [hφw]; exact one_ne_zero)).smul continuousAt_id
-    have hrt : Tendsto (fun v => (φ v)⁻¹ • v) (𝓝 w) (𝓝 w) := by
-      simpa [hφw] using hrc.tendsto
-    filter_upwards [hrt.eventually hLo, (φ.continuous.tendsto w).eventually
-      (lt_mem_nhds (by rw [hφw]; exact zero_lt_one : (0 : ℝ) < φ w))] with v hv1 hv2 hvZ
-    obtain ⟨_, hvn, hv0⟩ := hvZ
-    have hvne : v ≠ 0 := by rintro rfl; simp at hvn
-    have hSr : S ((φ v)⁻¹ • v) = 0 := by rw [hray v hvne _ (inv_pos.2 hv2)]; exact hv0
-    set x := (φ v)⁻¹ • v - w with hx
-    have hφx : φ x = 0 := by
-      rw [hx, map_sub, map_smul, smul_eq_mul, inv_mul_cancel₀ hv2.ne', hφw, sub_self]
-    have hLx : ‖L x‖ ≤ 1 / (2 * K) * ‖x‖ := by
-      rw [hSr, hw0] at hv1; simpa using hv1
-    have hTx : ‖T x‖ = ‖L x‖ := by
-      rw [hT, ContinuousLinearMap.prod_apply, Prod.norm_def, hφx, norm_zero]
-      exact max_eq_left (norm_nonneg _)
-    have hx0 : x = 0 := by
-      have h1 := hKle x
-      rw [hTx] at h1
-      have h2 : (K : ℝ) * ‖L x‖ ≤ K * (1 / (2 * K) * ‖x‖) := mul_le_mul_of_nonneg_left hLx hKpos.le
-      have h3 : (K : ℝ) * (1 / (2 * K) * ‖x‖) = ‖x‖ / 2 := by field_simp
-      have h4 : ‖x‖ ≤ 0 := by linarith [norm_nonneg x]
-      exact norm_le_zero_iff.1 h4
-    have hvw : v = φ v • w := by
-      rw [hx, sub_eq_zero] at hx0
-      rw [← hx0, smul_smul, mul_inv_cancel₀ hv2.ne', one_smul]
-    have hφv : φ v = 1 := by
-      have := congrArg norm hvw
-      rw [norm_smul, hw1, hvn, mul_one, Real.norm_eq_abs, abs_of_pos hv2] at this
-      exact this.symm
-    rw [hvw, hφv, one_smul]
+  have hray : (∀ w ∈ U, w ≠ 0) ∧ ∀ w ∈ U, ∀ t : ℝ, 0 < t → t • w ∈ U ∧ S (t • w) = S w := by
+    refine ⟨fun w hw => hw.1, fun w hw t ht => ?_⟩
+    have hl := B.D.landing_smul p hqc B.ε B.c B.ε ht hw.1
+    refine ⟨⟨smul_ne_zero ht.ne' hw.1, ?_⟩, ?_⟩
+    · rw [Set.mem_preimage, hl]
+      exact hw.2
+    · simp only [hS, GradientLikeStrip.sardMap]
+      rw [hl]
   have hsub : B.D.landing p hqc B.ε B.c B.ε '' SardData.zeros S U ⊆
       (B.D.chart p hpc).χ '' (B.D.chart p hpc).rightModelSphere B.ε := by
     rintro _ ⟨z, ⟨⟨hzne, y, hyR, hyeq⟩, _, hz0⟩, rfl⟩
@@ -4994,15 +4894,7 @@ theorem sardZeros_finite (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
       rintro _ ⟨z, hz, rfl⟩; exact hz.2.2
     exact ⟨hwU, hw1, closure_minimal hsub0 isClosed_singleton
       (hScont.continuousWithinAt.mem_closure_image hw)⟩
-  have hcomp : IsCompact (SardData.zeros S U) :=
-    (isCompact_sphere (0 : Fin (B.D.chart q hqc).k → ℝ) 1).of_isClosed_subset hclosed
-      (fun z hz => by simpa using hz.2.1)
-  obtain ⟨t, -, ht⟩ := hcomp.elim_nhds_subcover
-    (fun w => {v | v ∈ SardData.zeros S U → v = w}) hiso
-  refine t.finite_toSet.subset fun z hz => ?_
-  obtain ⟨x, hx, hzx⟩ := mem_iUnion₂.1 (ht hz)
-  rw [hzx hz]
-  exact hx
+  exact _root_.DifferentialGeometry.Calculus.finite_zeros_of_rayInvariant hkl hUopen hray hSdiff htr hclosed
 
 theorem finite_sphereCap (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (htr : B.transverse) {q : M} (hq : q ∈ B.upperIndexCriticalPoints) :

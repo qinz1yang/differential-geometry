@@ -8,7 +8,7 @@ namespace DifferentialGeometry.Geometry.Riemannian
 
 open Set Filter Bundle
 open Geometry.Operator
-open scoped Manifold ContDiff _root_.Topology NNReal ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -143,7 +143,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian
 
 open Bundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

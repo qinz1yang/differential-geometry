@@ -33,7 +33,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Set Filter Bundle
+open Set Filter _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman

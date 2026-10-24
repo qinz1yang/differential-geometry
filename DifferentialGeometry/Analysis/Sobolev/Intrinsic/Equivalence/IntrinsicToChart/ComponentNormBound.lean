@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToCh
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.UnitFiber
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.ChartNorm
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -285,16 +286,39 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
         mfderiv I 𝓘(ℝ, ℝ) f x
           ((trivializationAt E (TangentSpace I) α).symm x v_E) := by
     rw [h_fderiv_eq_chain, h_mfderiv_eq]
-  have h_triv_symm_eq :
-      (trivializationAt E (TangentSpace I) α).symm x v_E =
-        chartTargetUnitFiber (I := I) α i x := rfl
-  rw [h_combined, h_triv_symm_eq]
-  rw [← DifferentialGeometry.Geometry.Operator.inner_gradFun
-    (I := I) g f x (chartTargetUnitFiber (I := I) α i x)]
-  exact SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g x
-    (DifferentialGeometry.Geometry.Operator.gradFun
-      (I := I) g f x)
-    (chartTargetUnitFiber (I := I) α i x)
+  have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    exact hxchart
+  have h_fiber : chartTargetUnitFiber (I := I) α i x =
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
+    unfold chartTargetUnitFiber DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply,
+      Trivialization.symmL_apply _ hbase]
+  have h_partial :
+      fderiv ℝ
+          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (I := I) (M := M) α f) y
+          (EuclideanSpace.single i (1 : ℝ)) =
+        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) α f)
+          (extChartAt I α x) := by
+    rw [h_combined]
+    change mfderiv I 𝓘(ℝ, ℝ) f x (chartTargetUnitFiber (I := I) α i x) = _
+    rw [h_fiber]
+    exact mfderiv_chartBasisVecFiber_of_mdifferentiableAt
+      (I := I) α hf_diff hxchart hx_int i
+  rw [h_partial]
+  have hterm :=
+    DifferentialGeometry.Geometry.Operator.sq_chartPartialDeriv_le_chartBasisVecFiber_inner_mul_gradFun_inner
+      (I := I) g α hf_diff hxchart i
+  have hG : g.inner x
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) =
+      g.inner x (chartTargetUnitFiber (I := I) α i x)
+        (chartTargetUnitFiber (I := I) α i x) := by
+    rw [h_fiber]
+  rw [hG] at hterm
+  simpa only [mul_comm] using hterm
 
 private lemma eLpNorm_chartPushed_le_const_mul_eLpNorm_u
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

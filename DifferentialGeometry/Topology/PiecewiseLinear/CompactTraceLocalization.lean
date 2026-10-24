@@ -29,6 +29,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
 import DifferentialGeometry.Topology.PiecewiseLinear.TransitionSubdivisionOnOverlap
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
+import DifferentialGeometry.Topology.Connected.FiniteUnion
 
 open Set Topology
 
@@ -67,10 +68,28 @@ theorem CompactCutFrame.exists_vertex_ball_of_connected_avoiding_split_disks
     obtain ⟨v, hvw, hxv⟩ := mem_iUnion₂.mp hxU
     obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ hvw hxv hxw
     exact Set.disjoint_left.mp (hAE e) hxA hxe
-  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hA.isPreconnected
-      (section34CompactVertexBallImage src f₁ w) U (hV w) hU hcover hdis with hw | hU'
-  · exact ⟨w, hw⟩
-  · exact (Set.notMem_empty p (hdis ▸ ⟨hp, hpw, hU' hp⟩)).elim
+  let F : Bool → Set E3 := fun b => if b then U else section34CompactVertexBallImage src f₁ w
+  have hcoverF : A ⊆ ⋃ b, F b := by
+    intro x hx
+    rcases hcover hx with hxw | hxU
+    · exact mem_iUnion.mpr ⟨false, by simpa [F] using hxw⟩
+    · exact mem_iUnion.mpr ⟨true, by simpa [F] using hxU⟩
+  have hdisjF : ∀ b b', b ≠ b' → Disjoint A (F b ∩ F b') := by
+    intro b b' hbb
+    cases b <;> cases b'
+    · exact (hbb rfl).elim
+    · simpa [F, disjoint_iff_inter_eq_empty] using hdis
+    · simpa [F, disjoint_iff_inter_eq_empty, Set.inter_comm] using hdis
+    · exact (hbb rfl).elim
+  obtain ⟨b, hb, -⟩ := exists_subset_of_isPreconnected_subset_iUnion_of_pairwiseDisjoint
+    (fun b => by
+      cases b
+      · simpa [F] using hV w
+      · simpa [F] using hU) hA.isPreconnected hA.nonempty hcoverF hdisjF
+  cases b
+  · exact ⟨w, by simpa [F] using hb⟩
+  · have hbU : A ⊆ U := by simpa [F] using hb
+    exact (Set.notMem_empty p (hdis ▸ ⟨hp, hpw, hbU hp⟩)).elim
 
 theorem CompactCutFrame.exists_vertex_boundary_of_arc_avoiding_split_disks
     (hcut : CompactCutFrame C K K' src srcBd)

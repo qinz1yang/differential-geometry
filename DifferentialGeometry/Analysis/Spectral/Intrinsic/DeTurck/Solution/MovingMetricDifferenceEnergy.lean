@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import DifferentialGeometry.Geometry.Metric.Family.NormDeriv
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -1083,85 +1084,19 @@ theorem movingMetricDifferenceNormSq_time_deriv {x : M} {t : Real}
           (metricDifference02Field (I := I) (g₁ t) (g₀ t) x) +
         2 * inner0S (I := I) (g₀ t) x 2 Wdot
           (metricDifference02Field (I := I) (g₁ t) (g₀ t) x)) t := by
-  classical
-  let basis : Module.Basis
-      (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x) :=
-    Module.finBasis Real (TangentSpace I x)
-  let gInv : Real →
-      Fin (Module.finrank Real (TangentSpace I x)) →
-      Fin (Module.finrank Real (TangentSpace I x)) → Real := fun r ↦
-    basisInvMetric (I := I) (g₀ r) x basis
-  let ric :
-      Fin (Module.finrank Real (TangentSpace I x)) →
-      Fin (Module.finrank Real (TangentSpace I x)) → Real := fun i j ↦
-    Q (fun a : Fin 2 => if a = 0 then basis i else basis j)
-  let gInvDt :
-      Fin (Module.finrank Real (TangentSpace I x)) →
-      Fin (Module.finrank Real (TangentSpace I x)) → Real := fun i j ↦
-    -(∑ p, ∑ q, gInv t i p * ((-2 : Real) * ric p q) * gInv t q j)
-  let T : Real → Tensor0SSpace 2 I x := fun r ↦
-    metricDifference02Field (I := I) (g₁ r) (g₀ r) x
-  let Tdt :
-      (Fin 2 → Fin (Module.finrank Real (TangentSpace I x))) → Real := fun I₀ ↦
-    tensor0SComponent (I := I) Wdot (fun i ↦ basis i) I₀
-  have hinvAll (r : Real) :
-      MetricInverseInBasis (I := I) (g₀ r) x basis (gInv r) := by
-    simpa only [gInv, MetricInverseInBasis, MetricInverseInBasis] using
-      basisInvMetric_isInverse (I := I) (g₀ r) x basis
-  have hgInv (i j : Fin (Module.finrank Real (TangentSpace I x))) :
-      HasDerivWithinAt (fun r : Real ↦ gInv r i j) (gInvDt i j) Set.univ t := by
-    simpa [gInv, gInvDt, ric] using
-      (hasDerivAt_basisInvMetric (I := I) g₀
-        (fun p q ↦ (-2 : Real) * ric p q) basis
-        (fun p q ↦ by simpa [ric] using hg (basis p) (basis q)) i j)
-  have hT (I₀ : Fin 2 → Fin (Module.finrank Real (TangentSpace I x))) :
-      HasDerivWithinAt
-        (fun r : Real ↦ tensor0SComponent (I := I) (T r) (fun i ↦ basis i) I₀)
-        (Tdt I₀) Set.univ t := by
-    have hslots :
-        (fun a : Fin 2 ↦ basis (I₀ a)) =
-          fun a : Fin 2 ↦ if a = 0 then basis (I₀ 0) else basis (I₀ 1) := by
-      funext a
-      fin_cases a <;> simp
-    change HasDerivWithinAt
-      (fun r : Real ↦
-        metricDifference02 (I := I) (g₁ r) (g₀ r) x (basis (I₀ 0)) (basis (I₀ 1)))
-      (Tensor0SSpace.toModel Wdot (fun a : Fin 2 ↦ basis (I₀ a))) Set.univ t
-    rw [hslots]
-    exact (hW (basis (I₀ 0)) (basis (I₀ 1))).hasDerivWithinAt
-  have hTdot (I₀ : Fin 2 → Fin (Module.finrank Real (TangentSpace I x))) :
-      tensor0SComponent (I := I) Wdot (fun i ↦ basis i) I₀ = Tdt I₀ := by
-    rfl
-  have hflow (i j : Fin (Module.finrank Real (TangentSpace I x))) :
-      gInvDt i j =
-        2 * (∑ p, ∑ q, gInv t i p * gInv t j q * ric p q) := by
-    have hterm :
-        (∑ p, ∑ q, gInv t i p * ((-2 : Real) * ric p q) * gInv t q j) =
-          ∑ p, ∑ q, (-2 : Real) *
-            (gInv t i p * gInv t j q * ric p q) := by
-      refine Finset.sum_congr rfl fun p _ ↦ ?_
-      refine Finset.sum_congr rfl fun q _ ↦ ?_
-      simp only [gInv]
-      rw [basisInvMetric_symm (I := I) (g₀ t) x basis q j]
-      ring
-    have hfactor :
-        (∑ p, ∑ q, (-2 : Real) *
-            (gInv t i p * gInv t j q * ric p q)) =
-          (-2 : Real) *
-            (∑ p, ∑ q, gInv t i p * gInv t j q * ric p q) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun p _ ↦ ?_
-      rw [Finset.mul_sum]
-    simp only [gInvDt]
-    rw [hterm, hfactor]
-    ring
-  have hbase :=
-    hasDerivWithinAt_normSq0S_of_metric_variation
-      (I := I) (s := 2) (u := Set.univ) (t := t)
-      g₀ gInv gInvDt ric T Tdt Wdot basis hinvAll hgInv hT hTdot hflow
-  have hat := hbase.hasDerivAt (by simp)
-  simpa only [movingMetricDifferenceNormSq, movingMetricReaction,
-    ricciReactionContractInBasis, T, gInv, ric] using hat
+  have h := DifferentialGeometry.Geometry.Metric.hasDerivAt_normSq_metricFamily (I := I) (x := x) (t := t)
+    g₀ (fun r ↦ metricDifference02Field (I := I) (g₁ r) (g₀ r) x) Wdot Q hg ?_
+  · simpa only [movingMetricDifferenceNormSq,
+      DifferentialGeometry.Geometry.Metric.metricVariationReaction,
+      metricVariationPairing0S, movingMetricReaction, ricciReactionContractInBasis] using h
+  · intro X Y
+    change HasDerivAt
+      (fun r : Real => Tensor0SSpace.eval
+        (metricDifference02Field (I := I) (g₁ r) (g₀ r) x)
+        (fun a : Fin 2 => if a = 0 then X else Y))
+      (Wdot (fun a : Fin 2 => if a = 0 then X else Y)) t
+    simp only [metricDifference02Field_eval_local]
+    simpa using hW X Y
 
 omit [NeZero (Module.finrank ℝ E)]
   [CompactSpace M]

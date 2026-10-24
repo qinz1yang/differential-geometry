@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Curvatur
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.LinearAlgebra.MatrixKernelLimit
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullReactionRank
 
 set_option autoImplicit false
 
@@ -10,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open CanonicalNeighborhood.FiniteHorn
@@ -149,15 +151,25 @@ theorem solution_uhlenbeckCurvatureKernel_endpoint
       (fun t x i j k l => tensor04StandardAt (S.base.rm04 t x)
         (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l))) t x
   intro K hfixed hdim hnull
-  refine ker_eq_and_reaction_ker_of_eventually_const_ker A b ?_ ?_ K hfixed hdim hnull
-  · exact solution_uhlenbeckCurvatureMatrix_continuousWithinAt_terminal
+  have hcont : ContinuousWithinAt A (Set.Iio b) b :=
+    solution_uhlenbeckCurvatureMatrix_continuousWithinAt_terminal
       S hS hab hslab hreg basisAt iota x hiota
-  · apply uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
+  have hself : (A b).IsHermitian := by
+    apply uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
       (I := I) (M := M) (basis := basisAt x)
       (A := ⟨uhlenbeckPulledRm04At S basisAt iota b x,
         uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule S basisAt iota b x⟩)
     intro i j k l
     exact (uhlenbeckPulledRm04At_apply_basis S basisAt iota b x i j k l).symm
+  have hR : Continuous hamiltonIveyMatrixReaction := by
+    unfold hamiltonIveyMatrixReaction
+    have hid : Continuous (fun A : Matrix (Fin 3) (Fin 3) ℝ => A) := continuous_id
+    have hc := ((hid.matrix_mul hid).add hid.matrix_adjugate).const_smul (2 : ℕ)
+    exact hc.congr fun _ => rfl
+  have hgen := DifferentialGeometry.Analysis.Matrix.ker_eq_of_eventually_const_ker_of_continuousWithinAt
+    (b := b) (A := A) (R := hamiltonIveyMatrixReaction) hcont hR K hfixed hdim hnull
+  exact ⟨hgen.1, hgen.2,
+    curvatureOperator_rank_trichotomy_of_null_reaction (A b) hself hgen.2⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

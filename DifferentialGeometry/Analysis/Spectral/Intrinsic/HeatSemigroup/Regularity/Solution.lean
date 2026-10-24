@@ -144,7 +144,6 @@ theorem galerkinPerMode_eq_perModeConvolution
           deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N p.1 i)) t := by
   classical
   set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nonneg : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
   set fForce : ℝ → ℝ :=
     Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) =>
       deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N p.1 i) with hfForce_def
@@ -155,48 +154,23 @@ theorem galerkinPerMode_eq_perModeConvolution
       fForce x = deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N x i := by
     intro x hx
     rw [hfForce_def, Set.IccExtend_of_mem hT.le _ hx]
-  set v : ℝ → ℝ → ℝ := fun s y => -lam * y + fForce s with hv_def
-  have hv_lip : ∀ s ∈ Set.Ico (0 : ℝ) T, LipschitzOnWith (⟨|lam|, abs_nonneg lam⟩ : ℝ≥0)
-      (v s) (Set.univ : Set ℝ) := by
-    intro s _
-    have hlip : LipschitzWith (⟨|lam|, abs_nonneg lam⟩ : ℝ≥0)
-        (fun y : ℝ => -lam * y + fForce s) := by
-      refine LipschitzWith.of_dist_le_mul (fun y₁ y₂ => ?_)
-      rw [Real.dist_eq, Real.dist_eq]
-      have heq : -lam * y₁ + fForce s - (-lam * y₂ + fForce s) = -lam * (y₁ - y₂) := by ring
-      rw [heq, abs_mul, abs_neg]
-      change |lam| * |y₁ - y₂| ≤ |lam| * |y₁ - y₂|
-      exact le_rfl
-    exact hlip.lipschitzOnWith
-  set gG : ℝ → ℝ := fun s => U N s i with hgG_def
-  set gP : ℝ → ℝ := fun s => perModeConvolution lam fForce s with hgP_def
-  have hgG_cont : ContinuousOn gG (Set.Icc (0 : ℝ) T) := hUcont i hi
-  have hgP_cont : ContinuousOn gP (Set.Icc (0 : ℝ) T) :=
-    (continuous_perModeConvolution lam hfForce_cont).continuousOn
-  have hgG_deriv : ∀ s ∈ Set.Ico (0 : ℝ) T, HasDerivWithinAt gG (v s (gG s)) (Set.Ici s) s := by
+  have hgG_cont : ContinuousOn (fun s => U N s i) (Set.Icc (0 : ℝ) T) := hUcont i hi
+  have hgG_deriv : ∀ s ∈ Set.Ico (0 : ℝ) T,
+      HasDerivWithinAt (fun r => U N r i)
+        (fForce s - lam * U N s i) (Set.Ici s) s := by
     intro s hs
     have hd := hUderiv s hs i hi
-    have hforce_eq : fForce s = deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N s i :=
+    have hforce_eq : fForce s =
+        deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N s i :=
       hfForce_mem ⟨hs.1, le_of_lt hs.2⟩
-    have hval : v s (gG s) =
-        -(lam) * U N s i + deTurckGalerkinForcing (I := I) (M := M) g₀ g_bg a U N s i := by
-      simp only [hv_def, hgG_def, hforce_eq]
-    rw [hval]
-    exact hd
-  have hgP_deriv : ∀ s ∈ Set.Ico (0 : ℝ) T, HasDerivWithinAt gP (v s (gP s)) (Set.Ici s) s := by
-    intro s _
-    have hd := (perModeConvolution_hasDerivAt lam hfForce_cont s).hasDerivWithinAt (s := Set.Ici s)
-    have hval : v s (gP s) = fForce s - lam * perModeConvolution lam fForce s := by
-      simp only [hv_def, hgP_def]; ring
-    rw [hval]
-    exact hd
-  have hinit : gG 0 = gP 0 := by
-    simp only [hgG_def, hgP_def, hUinit i hi, perModeConvolution_zero_left]
-  have heqOn : Set.EqOn gG gP (Set.Icc (0 : ℝ) T) :=
-    ODE_solution_unique_of_mem_Icc_right hv_lip hgG_cont
-      (fun s hs => hgG_deriv s hs) (fun s _ => Set.mem_univ _)
-      hgP_cont (fun s hs => hgP_deriv s hs) (fun s _ => Set.mem_univ _) hinit
-  exact heqOn ht
+    rw [hforce_eq]
+    convert hd using 1
+    ring
+  have h0 : (fun s => U N s i) 0 = 0 := hUinit i hi
+  have h := eq_perModeConvolution_of_hasDerivWithinAt (lam := lam) hT hfForce_cont.continuousOn
+    hgG_cont hgG_deriv h0 t ht
+  simpa [lam, fForce] using h
+
 
 theorem perModeConvolution_timeL2_sub (lam : ℝ) (f₁ f₂ : timeL2 ℝ T)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
@@ -3535,8 +3509,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Spectral
 
-open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open _root_.Bundle
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization

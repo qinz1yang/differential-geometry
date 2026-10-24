@@ -34,39 +34,8 @@ private theorem integral_mul_sum_norm_sq_le_of_timeH1_mass_dual
     c * (∫ s, ζ s * ∑ i, ‖D i (v (a + s))‖ ^ 2 ∂timeMeasure (b - a)) ≤
       (3 * (K : ℝ) / 2) * ∫ s, ‖J (v (a + s))‖ ^ 2 ∂timeMeasure (b - a) +
         ∫ s, ζ s * β (a + s) (v (a + s)) ∂timeMeasure (b - a) := by
-  let B : X →L[ℝ] X →L[ℝ] ℝ := (innerSL ℝ).bilinearComp J J
-  have hB (x y : X) : B x y = inner ℝ (J x) (J y) := rfl
-  have hBsymm : B.flip = B := by
-    ext x y
-    exact real_inner_comm _ _
-  have hBpos (x : X) : 0 ≤ B x x := real_inner_self_nonneg
-  have hwmass : w.toFun =ᵐ[timeMeasure (b - a)] fun s => B (v (a + s)) := by
-    filter_upwards [hmass] with s hs
-    ext z
-    exact hs z
-  have henergy := integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on hab μ hμ F hF hCF
-    B hBsymm hBpos v ℓ β w hwmass hderiv hpair
-    hζsmooth hζ hζpos hζlip hζ0 hζb
-  have hmassnorm : (∫ s, B (v (a + s)) (v (a + s)) ∂timeMeasure (b - a)) =
-      ∫ s, ‖J (v (a + s))‖ ^ 2 ∂timeMeasure (b - a) := by
-    simp only [hB, real_inner_self_eq_norm_sq]
-  rw [hmassnorm] at henergy
-  have hshift : MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a)) μ := by
-    rw [hμ]
-    have h := (measurePreserving_add_right volume a).restrict_image_emb
-      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
-    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
-  have hv : MemLp (fun s => v (a + s)) 2 (timeMeasure (b - a)) :=
-    (Lp.memLp v).comp_measurePreserving hshift
-  have hcoerc : ∀ᵐ s ∂timeMeasure (b - a),
-      c * ∑ i, ‖D i (v (a + s))‖ ^ 2 ≤ F (a + s) (v (a + s)) (v (a + s)) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
-    have htime : a + s ∈ Icc a b := by constructor <;> linarith [hs.1, hs.2]
-    exact hc (a + s) htime (v (a + s))
-  have hle := MeasureTheory.integral_mul_sum_norm_sq_le_bilinear D (fun s => F (a + s))
-    (fun x y => (hF x y).comp_quasiMeasurePreserving hshift.quasiMeasurePreserving)
-    (hshift.quasiMeasurePreserving.ae hCF) hv hcoerc (hζ.restrict _) (ae_restrict_of_ae hζpos)
-  exact hle.trans henergy
+  exact integral_coercive_form_energy_le hab μ hμ F hF hCF J D c hc v ℓ β w hmass
+    hderiv hpair hζsmooth hζ hζpos hζlip hζ0 hζb
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

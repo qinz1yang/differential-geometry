@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
 
 set_option autoImplicit false
 
@@ -26,30 +27,64 @@ theorem OrientedThreeStage.IncomingSlab.derivativeBoundBefore_rescale
     {Ctime : ℝ≥0} {qcan t₀ : ℝ} (h : G.DerivativeBoundBefore Ctime qcan t₀) :
     (G.rescale c hc).DerivativeBoundBefore Ctime (c * qcan) (t₀ / c) := by
   intro y t ht hq
-  have hs : ∀ v, (G.rescale c hc).flow.scalar v y = c * G.flow.scalar (c * v) y :=
-    fun v => RetainedCoreHistory.rescale_scalar G c hc v y
+  let f : ℝ → ℝ := fun u => G.flow.scalar u y
+  have hs : ∀ v, (G.rescale c hc).flow.scalar v y = c * f (c * v) := by
+    intro v
+    exact RetainedCoreHistory.rescale_scalar G c hc v y
   have hct : c * t ∈ Ioo a t₀ := by
     obtain ⟨h1, h2⟩ := ht
     rw [div_lt_iff₀ hc] at h1
     rw [lt_div_iff₀ hc] at h2
     exact ⟨by linarith, by linarith⟩
-  rw [hs] at hq
-  have hq' : qcan < G.flow.scalar (c * t) y := (mul_lt_mul_iff_right₀ hc).mp hq
-  have hD := h y (c * t) hct hq'
-  have hfun : (fun v => (G.rescale c hc).flow.scalar v y) =
-      fun v => c • (fun u => G.flow.scalar u y) (c * v) := by
+  have hq' : qcan < f (c * t) := by
+    rw [hs] at hq
+    exact (mul_lt_mul_iff_right₀ hc).mp hq
+  have hD : |derivWithin f (Iic (c * t)) (c * t)| ≤
+      (Ctime : ℝ) * f (c * t) ^ 2 := h y (c * t) hct hq'
+  have hfunG : (fun v => (G.rescale c hc).flow.scalar v y) = fun v => c * f (c * v) := by
     funext v
-    rw [hs, smul_eq_mul]
-  rw [hfun, derivWithin_fun_const_smul_field,
-    derivWithin_comp_mul_left c (fun u => G.flow.scalar u y),
-    LinearOrderedField.smul_Iic hc, hs, smul_eq_mul, smul_eq_mul]
-  set D := derivWithin (fun u => G.flow.scalar u y) (Iic (c * t)) (c * t)
-  set Rz := G.flow.scalar (c * t) y
-  have hc2 : 0 < c ^ 2 := by positivity
-  rw [show |c * (c * D)| = c ^ 2 * |D| by
-      rw [abs_mul, abs_mul, abs_of_pos hc]; ring,
-    show (Ctime : ℝ) * (c * Rz) ^ 2 = c ^ 2 * (Ctime * Rz ^ 2) by ring]
-  exact (mul_le_mul_iff_of_pos_left hc2).mpr hD
+    exact hs v
+  rw [hfunG, hs t]
+  by_cases hlt : c * t < s
+  · have hfd : DifferentiableAt ℝ f (c * t) :=
+      (G.equation.scalarTime (K := Ioo a s) ⟨hct.1, hlt⟩
+        (fun _ hh => Ioo_subset_Ico_self hh) y).differentiableAt
+        (Ioo_mem_nhds hct.1 hlt)
+    have hbase : 0 + t / c⁻¹ = c * t := by
+      rw [div_eq_mul_inv, show c⁻¹⁻¹ = c from inv_inv c]
+      ring
+    have hf : DifferentiableWithinAt ℝ f (Iic (0 + t / c⁻¹)) (0 + t / c⁻¹) := by
+      rw [hbase]
+      exact hfd.differentiableWithinAt
+    have hD' : |derivWithin f (Iic (0 + t / c⁻¹)) (0 + t / c⁻¹)| ≤
+        (Ctime : ℝ) * f (0 + t / c⁻¹) ^ 2 := by
+      rw [hbase]
+      exact hD
+    have hfun : (fun u => (c⁻¹)⁻¹ * f (0 + u / c⁻¹)) = fun v => c * f (c * v) := by
+      funext u
+      have hc' : (c⁻¹)⁻¹ = c := inv_inv c
+      have hu : 0 + u / c⁻¹ = c * u := by
+        rw [zero_add, div_eq_mul_inv, hc', mul_comm]
+      rw [hc', hu]
+    have hright := (DifferentialGeometry.Analysis.abs_derivWithin_le_sq_iff_comp_affine
+      (f := f) (T := 0) (Q := c⁻¹) (s := t) (C := (Ctime : ℝ)) (inv_pos.mpr hc) hf).mp hD'
+    rw [hfun, hbase, inv_inv] at hright
+    exact hright
+  · have hcomp : derivWithin (fun v => c * f (c * v)) (Iic t) t =
+        c ^ 2 * derivWithin f (Iic (c * t)) (c * t) := by
+      rw [show (fun v => c * f (c * v)) = fun v => c • f (c * v) by
+        funext v
+        rw [smul_eq_mul]]
+      rw [derivWithin_fun_const_smul_field, derivWithin_comp_mul_left,
+        LinearOrderedField.smul_Iic hc]
+      ring
+    rw [hcomp, abs_mul, abs_of_nonneg (sq_nonneg c)]
+    rw [show (c * f (c * t)) ^ 2 = c ^ 2 * f (c * t) ^ 2 by ring]
+    calc
+      c ^ 2 * |derivWithin f (Iic (c * t)) (c * t)| ≤
+          c ^ 2 * ((Ctime : ℝ) * f (c * t) ^ 2) :=
+        mul_le_mul_of_nonneg_left hD (sq_nonneg c)
+      _ = (Ctime : ℝ) * (c ^ 2 * f (c * t) ^ 2) := by ring_nf
 
 namespace RetainedCoreHistory
 

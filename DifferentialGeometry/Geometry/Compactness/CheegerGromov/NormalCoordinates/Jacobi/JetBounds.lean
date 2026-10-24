@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.ForceBounds
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
+import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ForceBounds
 
 set_option autoImplicit false
 

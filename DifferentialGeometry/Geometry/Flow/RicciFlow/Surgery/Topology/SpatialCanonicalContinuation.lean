@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Connected.IntervalContinuation
 
 set_option autoImplicit false
 
@@ -77,71 +78,65 @@ theorem canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τ
         G.CanonicalOn ε C1 C2 qcan τmin t₀ η ∧ G.SpatiallyCanonicalOn ε C1s C2s qs t₀ η) :
     G.CanonicalBefore ε C1 C2 qcan τmin s ∧ G.DerivativeBoundBefore Ctime qcan s ∧
       G.GradientBoundBefore Cgrad qcan s ∧ G.SpatiallyCanonicalBefore ε C1s C2s qs s := by
-  set A : Set ℝ := {τ | τ ∈ Icc a s ∧ G.CanonicalBefore ε C1 C2 qcan τmin τ ∧
-    G.DerivativeBoundBefore Ctime qcan τ ∧ G.GradientBoundBefore Cgrad qcan τ ∧
-    G.SpatiallyCanonicalBefore ε C1s C2s qs τ}
-  have hmemA : a ∈ A :=
-    ⟨⟨le_rfl, G.lt.le⟩, G.canonicalBefore_start ε C1 C2 qcan τmin,
-      G.derivativeBoundBefore_start Ctime qcan, G.gradientBoundBefore_start Cgrad qcan,
-      G.spatiallyCanonicalBefore_start ε C1s C2s qs⟩
-  have hne : A.Nonempty := ⟨_, hmemA⟩
-  have hbdd : BddAbove A := ⟨s, fun τ hτ => hτ.1.2⟩
-  have hTa : a ≤ sSup A := le_csSup hbdd hmemA
-  have hTs : sSup A ≤ s := csSup_le hne fun τ hτ => hτ.1.2
-  have hcanT : G.CanonicalBefore ε C1 C2 qcan τmin (sSup A) := by
-    intro y t ht hR hτ
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.1 y t ⟨ht.1, htτ⟩ hR hτ
-  have hderT : G.DerivativeBoundBefore Ctime qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hgradT : G.GradientBoundBefore Cgrad qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hspatT : G.SpatiallyCanonicalBefore ε C1s C2s qs (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2.2 y t ⟨ht.1, htτ⟩ hR
-  rcases hTs.lt_or_eq with hlt | heq
-  · exfalso
-    have hNT : N (sSup A) := by
-      rcases hTa.lt_or_eq with hlt' | heq'
-      · exact hN (sSup A) ⟨hlt', hlt⟩ hcanT hderT hgradT hspatT
-      · rw [← heq']
+  let P : ℝ → Prop := fun t =>
+    G.CanonicalBefore ε C1 C2 qcan τmin t ∧ G.DerivativeBoundBefore Ctime qcan t ∧
+      G.GradientBoundBefore Cgrad qcan t ∧ G.SpatiallyCanonicalBefore ε C1s C2s qs t
+  have hclosed : ∀ t ∈ Icc a s, (∀ u ∈ Ico a t, P u) → P t := by
+    intro t _ hprev
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y v hv hR hτ
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).1 y v ⟨hv.1, hvu⟩ hR hτ
+    · intro y v hv hR
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).2.1 y v ⟨hv.1, hvu⟩ hR
+    · intro y v hv hR w
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).2.2.1 y v ⟨hv.1, hvu⟩ hR w
+    · intro y v hv hR
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).2.2.2 y v ⟨hv.1, hvu⟩ hR
+  have hlocal : ∀ t ∈ Ico a s, P t →
+      ∃ ε > 0, ∀ u ∈ Icc t (min s (t + ε)), P u := by
+    intro t ht hPt
+    have hNt : N t := by
+      rcases lt_or_eq_of_le ht.1 with hat | heq
+      · exact hN t ⟨hat, ht.2⟩ hPt.1 hPt.2.1 hPt.2.2.1 hPt.2.2.2
+      · rw [← heq]
         exact hNa
     obtain ⟨η, hη, hder, hgrad, hcan, hspat⟩ :=
-      hcont (sSup A) ⟨hTa, hlt⟩ hcanT hderT hgradT hspatT hNT
-    have hmem : min (sSup A + η) s ∈ A := by
-      refine ⟨⟨le_min (hTa.trans (le_add_of_nonneg_right hη.le)) G.lt.le,
-        min_le_right _ _⟩, ?_, ?_, ?_, ?_⟩
-      · intro y t ht hR hτ
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hcanT y t ⟨ht.1, htT⟩ hR hτ
-        · exact hcan y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR hτ
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hderT y t ⟨ht.1, htT⟩ hR
-        · exact hder y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hgradT y t ⟨ht.1, htT⟩ hR
-        · exact hgrad y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hspatT y t ⟨ht.1, htT⟩ hR
-        · exact hspat y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-    have hle : min (sSup A + η) s ≤ sSup A := le_csSup hbdd hmem
-    have hgt : sSup A < min (sSup A + η) s :=
-      lt_min (lt_add_of_pos_right (sSup A) hη) hlt
-    exact absurd hle (not_le.mpr hgt)
-  · rw [heq] at hcanT hderT hgradT hspatT
-    exact ⟨hcanT, hderT, hgradT, hspatT⟩
+      hcont t ht hPt.1 hPt.2.1 hPt.2.2.1 hPt.2.2.2 hNt
+    refine ⟨η, hη, ?_⟩
+    intro u hu
+    have hltη : u ≤ t + η := hu.2.trans (min_le_right _ _)
+    have hlts : u ≤ s := hu.2.trans (min_le_left _ _)
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y v hv hR hτ
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.1 y v ⟨hv.1, hvt⟩ hR hτ
+      · exact hcan y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR hτ
+    · intro y v hv hR
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.2.1 y v ⟨hv.1, hvt⟩ hR
+      · exact hder y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR
+    · intro y v hv hR w
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.2.2.1 y v ⟨hv.1, hvt⟩ hR w
+      · exact hgrad y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR w
+    · intro y v hv hR
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.2.2.2 y v ⟨hv.1, hvt⟩ hR
+      · exact hspat y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR
+  have ha : P a :=
+    ⟨G.canonicalBefore_start ε C1 C2 qcan τmin,
+      G.derivativeBoundBefore_start Ctime qcan,
+      G.gradientBoundBefore_start Cgrad qcan,
+      G.spatiallyCanonicalBefore_start ε C1s C2s qs⟩
+  exact DifferentialGeometry.Topology.continuation_on_Icc (P := P) G.lt.le ha hclosed hlocal
 
 end OrientedThreeStage.IncomingSlab
 

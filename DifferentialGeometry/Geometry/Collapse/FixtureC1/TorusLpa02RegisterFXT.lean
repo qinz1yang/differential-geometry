@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusLpa02WitnessFXT
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterFamilyFXR
+import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 
 set_option autoImplicit false
 
@@ -18,19 +19,15 @@ attribute [local instance] torMS
 
 theorem torDiam_le (Λ : TorusPeriods) :
     Metric.diam (univ : Set (Tor Λ)) ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
-  have hL : 0 ≤ Λ.L 0 + Λ.L 1 + Λ.L 2 := by
-    have h0 := Λ.pos 0; have h1 := Λ.pos 1; have h2 := Λ.pos 2
-    linarith only [h0, h1, h2]
-  refine Metric.diam_le_of_forall_dist_le (by linarith only [hL]) fun x _ y _ => ?_
-  obtain ⟨a, ha, rfl⟩ := torPi_surjective Λ x
-  obtain ⟨y', rfl⟩ := torPi_surjective Λ y
-  obtain ⟨a', ha', ha'e⟩ := exists_mem_closedBall_torPi_eq Λ a
-  obtain ⟨b', hb', hb'e⟩ := exists_mem_closedBall_torPi_eq Λ y'
-  rw [← ha'e, ← hb'e]
-  refine (dist_le_of_edist_le Λ _ _ _ (norm_nonneg _) (edist_torPi_le Λ a' b')).trans ?_
-  rw [mem_closedBall, dist_zero_right] at ha' hb'
-  calc ‖a' - b'‖ ≤ ‖a'‖ + ‖b'‖ := norm_sub_le _ _
-    _ ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by linarith only [ha', hb']
+  have h := DifferentialGeometry.FlatTorus.diam_le_sum_periods
+    (ι := Fin 3) (X := Tor Λ) (L := Λ.L) Λ.pos (torPi Λ)
+    (fun x y => dist_le_of_edist_le Λ _ _ ‖x - y‖ (norm_nonneg _)
+      (edist_torPi_le Λ x y))
+    (fun x => by
+      obtain ⟨a, rfl⟩ := torPi_surjective Λ x
+      obtain ⟨y, hy, hya⟩ := exists_mem_closedBall_torPi_eq Λ a
+      exact ⟨y, by simpa [mem_closedBall, Fin.sum_univ_three] using hy, hya⟩)
+  simpa [Fin.sum_univ_three] using h
 
 def torFibre (β₂ w : ℝ) : ℝ := min β₂ (w / 4)
 

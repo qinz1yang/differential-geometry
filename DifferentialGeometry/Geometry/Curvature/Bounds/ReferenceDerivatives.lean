@@ -5,7 +5,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor (metricTraceFirstTwoField)
 open DifferentialGeometry.Geometry.Connection

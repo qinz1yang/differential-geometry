@@ -50,19 +50,7 @@ theorem conformal_disk_attains_exact_area_of_smoothDiskAreaDensity
     (hmin : ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
       (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map) :
     diskArea g u.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
-  have hplateau : PlateauDiskDensity (I := 𝓘(ℝ, E)) (Q := Q) g γ.toContinuousLoop :=
-    plateauDiskDensity_of_smoothDiskAreaDensity g γ.toContinuousLoop hdensity
-  apply le_antisymm
-  · apply le_csInf (competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
-    rintro _ ⟨v, rfl⟩
-    obtain ⟨w, htracew, hlim⟩ :=
-      smooth_exact_disk_density_of_plateauDiskDensity g γ hplateau v
-    exact ge_of_tendsto' hlim (fun j => hmin (w j) (htracew j))
-  · obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
-    have htracelip : ∀ θ, ulip.map (diskBoundary θ) = γ (σ.map θ) := by
-      simpa only [hulip] using htrace
-    obtain ⟨v, hv⟩ := zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
-    simpa only [hv, hulip] using hle
+  let _ := hdensity
+  exact conformal_disk_attains_exact_area g γ hγ hctr u σ htrace hmin
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

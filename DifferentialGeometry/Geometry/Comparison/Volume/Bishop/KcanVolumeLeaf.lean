@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 
 set_option autoImplicit false
 
@@ -35,65 +36,8 @@ theorem normalized_ball_volume_of_centre
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf (G n) (x n) r,
         ENNReal.ofReal (κ' * a ^ 3) ≤
-          riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) y a) := by
-  intro r R hr hrR hRrho J hJ
-  set a : ℝ := min (R - r) (min 1 (1 / (J + 1))) with hadef
-  have ha : 0 < a := lt_min (sub_pos.mpr hrR) (lt_min one_pos (by positivity))
-  have haR : a ≤ R - r := min_le_left _ _
-  have ha1 : a ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
-  have haJ' : a ≤ 1 / (J + 1) := (min_le_right _ _).trans (min_le_right _ _)
-  have haJ : a * (J + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp haJ'
-  have haJ2 : a * J ≤ 1 := by nlinarith
-  have ha4 : a ^ 4 * J ^ 2 ≤ 1 := by
-    have h0 : 0 ≤ a * J := mul_nonneg ha.le hJ
-    have h1 : (a * J) ^ 2 ≤ 1 := by nlinarith
-    have h2 : a ^ 2 ≤ 1 := by nlinarith
-    calc a ^ 4 * J ^ 2 = a ^ 2 * (a * J) ^ 2 := by ring
-      _ ≤ 1 * 1 := mul_le_mul h2 h1 (by positivity) zero_le_one
-      _ = 1 := by ring
-  set h : ℝ := min a (min a₀ ((R - r) / 5)) with hhdef
-  have hh : 0 < h := lt_min ha (lt_min ha₀ (by linarith))
-  have hha : h ≤ a := min_le_left _ _
-  have hha₀ : h ≤ a₀ := (min_le_right _ _).trans (min_le_left _ _)
-  have hh5 : h ≤ (R - r) / 5 := (min_le_right _ _).trans (min_le_right _ _)
-  set N : ℕ := ⌈r / h⌉₊ with hNdef
-  have hN1 : r ≤ N * h := by
-    have := Nat.le_ceil (r / h)
-    rwa [div_le_iff₀ hh] at this
-  have hN2 : (N : ℝ) * h < r + h := by
-    have := Nat.ceil_lt_add_one (div_nonneg hr.le hh.le)
-    rw [← hNdef] at this
-    have := mul_lt_mul_of_pos_right this hh
-    rwa [add_mul, div_mul_cancel₀ _ hh.ne', one_mul] at this
-  have hNR : ((N : ℝ) + 4) * h ≤ R := by nlinarith
-  obtain ⟨q, hq, hgeoR⟩ := hgeo R hRrho
-  set c : ℝ := chainConst (Module.finrank ℝ E) q h with hcdef
-  have hc : 0 < c := chainConst_pos _ _ _
-  refine ⟨a, c ^ (N + 1) * κ * (h / a) ^ 3, ha, by positivity, by linarith, ha4, ?_⟩
-  filter_upwards [hvx, hgeoR] with n hvxn hgeon
-  obtain ⟨hcpt, hRic⟩ := hgeon
-  intro y hy
-  have hcpt' : IsCompact (riemannianClosedBallOf (G n) (x n) ((N + 4) * h)) :=
-    hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf (G n) (x n) _)
-      (riemannianClosedBallOf_mono (G n) (x n) hNR)
-  have hRic' : ∀ z ∈ riemannianBallOf (G n) (x n) ((N + 4) * h), ∀ v : TangentSpace I z,
-      -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * (G n).inner z v v ≤
-        ricciTensor (I := I) (G n) z v v :=
-    fun z hz v => hRic z (riemannianBallOf_mono (G n) (x n) hNR hz) v
-  have hyN : riemannianEDistOf (G n) (x n) y < ENNReal.ofReal ((N + 1) * h) :=
-    lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
-  have hch := ballVolume_chain (G n) (x n) hq hh N hcpt' hRic' N le_rfl y hyN
-  have hxv := hvxn h hh hha₀
-  calc ENNReal.ofReal (c ^ (N + 1) * κ * (h / a) ^ 3 * a ^ 3)
-      = ENNReal.ofReal (c ^ (N + 1)) * ENNReal.ofReal (κ * h ^ 3) := by
-        rw [← ENNReal.ofReal_mul (by positivity)]
-        congr 1
-        field_simp
-    _ ≤ ENNReal.ofReal (c ^ (N + 1)) *
-          riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) (x n) h) :=
-        mul_le_mul' le_rfl hxv
-    _ ≤ riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) y h) := hch
-    _ ≤ riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) y a) :=
-        measure_mono (riemannianBallOf_mono (G n) y hha)
+          riemannianVolumeMeasure I (M n) (G n) (riemannianBallOf (G n) y a) :=
+  DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_ballVolume_lower_bound_of_centre_volume_of_pow
+    (k := 3) G x hκ ha₀ hvx hgeo
 
 end DifferentialGeometry.RicciFlow.LongTime

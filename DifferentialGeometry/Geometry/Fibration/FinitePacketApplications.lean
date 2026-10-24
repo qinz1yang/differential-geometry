@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Fibration.FinitePacketCalculus
 import DifferentialGeometry.Geometry.Fibration.FinitePacketCoverage
 import DifferentialGeometry.Geometry.Fibration.FinitePacketParameters
 import DifferentialGeometry.Geometry.Fibration.FinitePacketRank
+import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
 
 set_option autoImplicit false
 
@@ -41,10 +42,17 @@ theorem exists_dependent_small_packet_parameters {ι κ : Type*} [Finite ι]
     (upper : ι → Finset κ) (bound : ∀ i, (∀ j, r j i → ℝ) → κ → ℝ)
     (hbound : ∀ i v j, j ∈ upper i → 0 < bound i v j) :
     ∃ f : ι → ℝ, ∀ i, 0 < f i ∧ ∀ j ∈ upper i, f i < bound i (fun j _ => f j) j := by
-  obtain ⟨f, hf⟩ := finite_packet_parameters hacyclic (fun _ => 0) upper (fun _ => ∅)
-    bound (fun _ _ => 0) (fun _ _ => 1) (fun i _ v j hj => hbound i v j hj)
-    (by intro i hi; simp at hi)
-  exact ⟨f, fun i => (hf i).1 rfl⟩
+  obtain ⟨f, hf⟩ :=
+    DifferentialGeometry.Analysis.ParameterSelection.exists_positive_parameters_of_acyclic
+      hacyclic (fun i v => {x : ℝ | 0 < x ∧ ∀ j ∈ upper i, x < bound i v j}) (by
+        intro i v _
+        refine Or.inl ⟨(upper i).image (bound i v), ?_, ?_⟩
+        · intro b hb
+          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hb
+          exact hbound i v j hj
+        · intro x hx
+          exact ⟨hx.1, fun j hj => hx.2 (bound i v j) (Finset.mem_image_of_mem _ hj)⟩)
+  exact ⟨f, fun i => hf.2 i⟩
 
 end DifferentialGeometry.Geometry.Fibration
 noncomputable section

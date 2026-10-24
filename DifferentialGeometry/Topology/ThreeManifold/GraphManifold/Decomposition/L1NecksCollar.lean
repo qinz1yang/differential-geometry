@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollarDomain
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
+import DifferentialGeometry.Topology.Uniform.Tube
 
 set_option autoImplicit false
 
@@ -358,17 +359,10 @@ theorem exists_slab_subset {K : Set (EuclideanSpace ℝ (Fin 2))} (hK : IsCompac
     {V : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hV : IsOpen V)
     (hKV : ∀ z ∈ K, (z, (0 : ℝ)) ∈ V) :
     ∃ η : ℝ, 0 < η ∧ ∀ z ∈ K, ∀ s : ℝ, |s| < η → (z, s) ∈ V := by
-  have hK' : IsCompact (K ×ˢ ({0} : Set ℝ)) := hK.prod isCompact_singleton
-  have hKV' : K ×ˢ ({0} : Set ℝ) ⊆ V := by
-    rintro ⟨z, s⟩ ⟨hz, hs⟩
-    rw [mem_singleton_iff] at hs
-    subst hs
-    exact hKV z hz
-  obtain ⟨ε, hε, hεV⟩ := hK'.exists_cthickening_subset_open hV hKV'
-  refine ⟨ε, hε, fun z hz s hs => hεV ?_⟩
-  apply Metric.mem_cthickening_of_dist_le (z, s) (z, 0) ε (K ×ˢ ({0} : Set ℝ)) ⟨hz, rfl⟩
-  rw [Prod.dist_eq, dist_self, Real.dist_eq, sub_zero]
-  exact max_le hε.le hs.le
+  obtain ⟨η, hη, hηV⟩ :=
+    IsCompact.exists_slab_subset (E := EuclideanSpace ℝ (Fin 2)) (F := ℝ) hK hV hKV
+  exact ⟨η, hη,
+    fun z hz s hs => hηV z hz s (by simpa only [Real.norm_eq_abs] using hs)⟩
 
 theorem isOpen_bijective_inner_pos
     {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}

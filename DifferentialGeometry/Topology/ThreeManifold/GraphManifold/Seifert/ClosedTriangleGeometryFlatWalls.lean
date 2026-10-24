@@ -115,6 +115,8 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
+import Mathlib.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 
@@ -132,10 +134,10 @@ variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
 
 theorem im_f_of_wall {i : Fin 3} {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide i z = 0)
     (h0 : z ≠ 0) : (D.f z).im = 0 := by
-  have hV : z ∈ D.V i := foldWall_diff_subset_V' D i ⟨⟨hz, hw⟩, h0⟩
-  have h := f_refl' D i hV
-  rw [σ.refl_of_wallSide_eq_zero hw] at h
-  exact Complex.conj_eq_iff_im.1 h.symm
+  have hz' : z ∈ (σ.toCompactShape).foldWall i := by
+    rw [CompactShape.foldWall_flat (σ := σ.toCompactShape) (h := rfl)]
+    exact ⟨hz, hw⟩
+  exact CompactShape.FoldData.im_f_of_wall (σ := σ.toCompactShape) D hz' h0
 
 omit D in
 theorem vertexOne_ne_zero : σ.vertexOne ≠ 0 := by
@@ -159,20 +161,14 @@ theorem vertexOne_ne_vertexTwo : σ.vertexOne ≠ σ.vertexTwo := by
   exact σ.sin_θ₃_pos.ne' this.symm
 
 theorem f_vertexOne : D.f σ.vertexOne = 3 / 2 := by
-  have h : σ.vertexOne ∈ discOne D := by
-    change ‖σ.vertexOne - σ.vertexOne‖ < radOne D
-    rw [sub_self, norm_zero]; exact radOne_pos D
-  rw [(f_of_mem_discOne D h).2, EuclidShape.apexOne, σ.rotOne_vertexOne,
-    zero_pow (by have := σ.two_le_p₁; omega)]
-  ring
+  simpa only [CompactShape.vertexOne_flat (σ := σ.toCompactShape) (h := rfl),
+    toCompactShape_toEuclidShape] using
+    (CompactShape.FoldData.f_vertexOne (σ := σ.toCompactShape) D)
 
 theorem f_vertexTwo : D.f σ.vertexTwo = -(3 / 2) := by
-  have h : σ.vertexTwo ∈ discTwo D := by
-    change ‖σ.vertexTwo - σ.vertexTwo‖ < radTwo D
-    rw [sub_self, norm_zero]; exact radTwo_pos D
-  rw [(f_of_mem_discTwo D h).2, EuclidShape.apexTwo, σ.rotTwo_vertexTwo,
-    zero_pow (by have := σ.two_le_p₂; omega)]
-  ring
+  simpa only [CompactShape.vertexTwo_flat (σ := σ.toCompactShape) (h := rfl),
+    toCompactShape_toEuclidShape] using
+    (CompactShape.FoldData.f_vertexTwo (σ := σ.toCompactShape) D)
 
 theorem norm_f_lt {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) : ‖D.f z‖ < 7 / 2 :=
   ((bijOn_f' D).mapsTo ⟨hz, h0⟩).1
@@ -191,7 +187,18 @@ theorem wall_image_aux {S : Set ℂ} (hS : IsPreconnected S) (hsub : S ⊆ σ.tr
   have hc : ContinuousOn (fun w => (D.f w).re) S :=
     continuous_re.comp_continuousOn (D.contDiffOn_f.continuousOn.mono
       (fun w hw => triangle_diff_subset_U' D (hsub hw)))
-  exact preconnected_real_avoid hS hc ha hb hz₀ h₀
+  intro z hz
+  constructor
+  · by_contra h
+    obtain ⟨w, hw, hwa⟩ := hS.intermediate_value hz hz₀ hc
+      (show a ∈ Icc ((fun w => (D.f w).re) z) ((fun w => (D.f w).re) z₀)
+        from ⟨le_of_not_gt h, h₀.1.le⟩)
+    exact ha w hw hwa
+  · by_contra h
+    obtain ⟨w, hw, hwb⟩ := hS.intermediate_value hz₀ hz hc
+      (show b ∈ Icc ((fun w => (D.f w).re) z₀) ((fun w => (D.f w).re) z)
+        from ⟨h₀.2.le, le_of_not_gt h⟩)
+    exact hb w hw hwb
 
 omit D in
 theorem wallSide_smul_vertexOne (t : ℝ) :
@@ -340,229 +347,37 @@ theorem rotOne_segOne (τ : ℝ) :
 
 theorem re_f_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) : 3 / 2 < (D.f z).re ∧ (D.f z).re < 7 / 2 := by
-  set S : Set ℂ := (fun t : ℝ => (t : ℂ) * σ.vertexOne) '' Ioo 0 1 with hS
-  have hpc : IsPreconnected S := isPreconnected_Ioo.image _ (by fun_prop)
-  have hsub : S ⊆ σ.triangle \ {0} := by
-    rintro _ ⟨t, ht, rfl⟩
-    obtain ⟨e0, e1, e2⟩ := wallSide_smul_vertexOne (σ := σ) t
-    have p23 := mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos
-    have p12 := mul_pos σ.sin_θ₁_pos σ.sin_θ₂_pos
-    have g0 : 0 ≤ σ.wallSide 0 ((t : ℂ) * σ.vertexOne) := by rw [e0]; nlinarith [ht.1]
-    have g1 : 0 ≤ σ.wallSide 1 ((t : ℂ) * σ.vertexOne) := by rw [e1]
-    have g2 : 0 ≤ σ.wallSide 2 ((t : ℂ) * σ.vertexOne) := by rw [e2]; nlinarith [ht.2]
-    refine ⟨mem_triangle_of_sides g0 g1 g2, ?_⟩
-    simp only [mem_singleton_iff, mul_eq_zero, ofReal_eq_zero]
-    rintro (h | h)
-    · exact ht.1.ne' h
-    · exact vertexOne_ne_zero h
-  have hwall : ∀ w ∈ S, σ.wallSide 1 w = 0 := by
-    rintro _ ⟨t, -, rfl⟩
-    exact (wallSide_smul_vertexOne t).2.1
-  have hv1 : σ.vertexOne ∈ σ.triangle \ {0} := ⟨σ.vertexOne_mem_triangle, vertexOne_ne_zero⟩
-  have hres := wall_image_aux D hpc hsub (a := 3 / 2) (b := 7 / 2)
-    (fun w hw' heq => by
-      have him := im_f_of_wall D (hsub hw').1 (hwall w hw') (hsub hw').2
-      have hfw : D.f w = D.f σ.vertexOne := by
-        rw [f_vertexOne]; apply Complex.ext <;> simp [heq, him]
-      have := eq_of_f_eq D (hsub hw').1 (hsub hw').2 hv1.1 hv1.2 hfw
-      obtain ⟨t, ht, rfl⟩ := hw'
-      have this' : (t : ℂ) * σ.vertexOne = σ.vertexOne := this
-      have h' : ((t : ℂ) - 1) * σ.vertexOne = 0 := by rw [sub_mul, this', one_mul, sub_self]
-      rcases mul_eq_zero.mp h' with h'' | h''
-      · have : t = 1 := by exact_mod_cast sub_eq_zero.mp h''
-        exact ht.2.ne this
-      · exact vertexOne_ne_zero h'')
-    (fun w hw' heq => by
-      have := norm_f_lt D (hsub hw').1 (hsub hw').2
-      have := Complex.abs_re_le_norm (D.f w)
-      rw [heq] at this
-      norm_num at this
-      linarith)
-    (z₀ := ((radThree D / 2 : ℝ) : ℂ) * σ.vertexOne)
-    ⟨radThree D / 2, ⟨by linarith [radThree_pos D], by linarith [radThree_le_half D]⟩, rfl⟩
-    (by
-      have ht : 0 < radThree D / 2 := by linarith [radThree_pos D]
-      have hn : ‖((radThree D / 2 : ℝ) : ℂ) * σ.vertexOne‖ < radThree D := by
-        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le, σ.norm_vertexOne]
-        have := _root_.Real.sin_le_one σ.θ₂
-        nlinarith [radThree_pos D]
-      have hne : ((radThree D / 2 : ℝ) : ℂ) * σ.vertexOne ≠ 0 :=
-        mul_ne_zero (by exact_mod_cast ht.ne') vertexOne_ne_zero
-      rw [(f_of_mem_discThree D hn hne).2, outerGerm_smul_vertexOne ht, ofReal_re]
-      have hle : ‖((radThree D / 2 : ℝ) : ℂ) * σ.vertexOne‖ ^ σ.p₃ ≤ 1 :=
-        pow_le_one₀ (norm_nonneg _) (by linarith [radThree_le_half D])
-      have hpos : 0 < ‖((radThree D / 2 : ℝ) : ℂ) * σ.vertexOne‖ ^ σ.p₃ :=
-        pow_pos (norm_pos_iff.mpr hne) _
-      constructor <;> linarith)
-  obtain ⟨hzb, n0, n1⟩ := eq_smul_vertexOne_of_wallOne hz hw
-  apply hres z
-  refine ⟨σ.baryOne z, ⟨lt_of_le_of_ne n0 ?_, lt_of_le_of_ne n1 ?_⟩, hzb.symm⟩
-  · intro h
-    apply h0
-    rw [hzb, ← h, ofReal_zero, zero_mul]
-  · intro h
-    apply h1
-    rw [hzb, h, ofReal_one, one_mul]
+  have hz' : z ∈ (σ.toCompactShape).foldWall 1 := by
+    rw [CompactShape.foldWall_flat (σ := σ.toCompactShape) (h := rfl)]
+    exact ⟨hz, hw⟩
+  have h1' : z ≠ (σ.toCompactShape).vertexOne := by
+    rwa [CompactShape.vertexOne_flat (σ := σ.toCompactShape) (h := rfl),
+      toCompactShape_toEuclidShape]
+  exact CompactShape.FoldData.re_f_wallOne (σ := σ.toCompactShape) D hz' h0 h1'
 
 theorem re_f_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) (h0 : z ≠ 0)
     (h2 : z ≠ σ.vertexTwo) : -(7 / 2) < (D.f z).re ∧ (D.f z).re < -(3 / 2) := by
-  set S : Set ℂ := (fun t : ℝ => (t : ℂ) * σ.vertexTwo) '' Ioo 0 1 with hS
-  have hpc : IsPreconnected S := isPreconnected_Ioo.image _ (by fun_prop)
-  have hsub : S ⊆ σ.triangle \ {0} := by
-    rintro _ ⟨t, ht, rfl⟩
-    obtain ⟨e0, e1, e2⟩ := wallSide_smul_vertexTwo (σ := σ) t
-    have p13 := mul_pos σ.sin_θ₁_pos σ.sin_θ₃_pos
-    have p12 := mul_pos σ.sin_θ₁_pos σ.sin_θ₂_pos
-    have g0 : 0 ≤ σ.wallSide 0 ((t : ℂ) * σ.vertexTwo) := by rw [e0]
-    have g1 : 0 ≤ σ.wallSide 1 ((t : ℂ) * σ.vertexTwo) := by rw [e1]; nlinarith [ht.1]
-    have g2 : 0 ≤ σ.wallSide 2 ((t : ℂ) * σ.vertexTwo) := by rw [e2]; nlinarith [ht.2]
-    refine ⟨mem_triangle_of_sides g0 g1 g2, ?_⟩
-    simp only [mem_singleton_iff, mul_eq_zero, ofReal_eq_zero]
-    rintro (h | h)
-    · exact ht.1.ne' h
-    · exact vertexTwo_ne_zero h
-  have hwall : ∀ w ∈ S, σ.wallSide 0 w = 0 := by
-    rintro _ ⟨t, -, rfl⟩
-    exact (wallSide_smul_vertexTwo t).1
-  have hv2 : σ.vertexTwo ∈ σ.triangle \ {0} := ⟨σ.vertexTwo_mem_triangle, vertexTwo_ne_zero⟩
-  have hres := wall_image_aux D hpc hsub (a := -(7 / 2)) (b := -(3 / 2))
-    (fun w hw' heq => by
-      have := norm_f_lt D (hsub hw').1 (hsub hw').2
-      have := Complex.abs_re_le_norm (D.f w)
-      rw [heq] at this
-      norm_num at this
-      linarith)
-    (fun w hw' heq => by
-      have him := im_f_of_wall D (hsub hw').1 (hwall w hw') (hsub hw').2
-      have hfw : D.f w = D.f σ.vertexTwo := by
-        rw [f_vertexTwo]; apply Complex.ext <;> simp [heq, him]
-      have := eq_of_f_eq D (hsub hw').1 (hsub hw').2 hv2.1 hv2.2 hfw
-      obtain ⟨t, ht, rfl⟩ := hw'
-      have this' : (t : ℂ) * σ.vertexTwo = σ.vertexTwo := this
-      have h' : ((t : ℂ) - 1) * σ.vertexTwo = 0 := by rw [sub_mul, this', one_mul, sub_self]
-      rcases mul_eq_zero.mp h' with h'' | h''
-      · have : t = 1 := by exact_mod_cast sub_eq_zero.mp h''
-        exact ht.2.ne this
-      · exact vertexTwo_ne_zero h'')
-    (z₀ := ((radThree D / 2 : ℝ) : ℂ) * σ.vertexTwo)
-    ⟨radThree D / 2, ⟨by linarith [radThree_pos D], by linarith [radThree_le_half D]⟩, rfl⟩
-    (by
-      have ht : 0 < radThree D / 2 := by linarith [radThree_pos D]
-      have hn : ‖((radThree D / 2 : ℝ) : ℂ) * σ.vertexTwo‖ < radThree D := by
-        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le, σ.norm_vertexTwo]
-        have := _root_.Real.sin_le_one σ.θ₁
-        nlinarith [radThree_pos D]
-      have hne : ((radThree D / 2 : ℝ) : ℂ) * σ.vertexTwo ≠ 0 :=
-        mul_ne_zero (by exact_mod_cast ht.ne') vertexTwo_ne_zero
-      rw [(f_of_mem_discThree D hn hne).2, outerGerm_smul_vertexTwo ht, neg_re, ofReal_re]
-      have hle : ‖((radThree D / 2 : ℝ) : ℂ) * σ.vertexTwo‖ ^ σ.p₃ ≤ 1 :=
-        pow_le_one₀ (norm_nonneg _) (by linarith [radThree_le_half D])
-      have hpos : 0 < ‖((radThree D / 2 : ℝ) : ℂ) * σ.vertexTwo‖ ^ σ.p₃ :=
-        pow_pos (norm_pos_iff.mpr hne) _
-      constructor <;> linarith)
-  obtain ⟨hzb, n0, n1⟩ := eq_smul_vertexTwo_of_wallZero hz hw
-  apply hres z
-  refine ⟨σ.baryTwo z, ⟨lt_of_le_of_ne n0 ?_, lt_of_le_of_ne n1 ?_⟩, hzb.symm⟩
-  · intro h
-    apply h0
-    rw [hzb, ← h, ofReal_zero, zero_mul]
-  · intro h
-    apply h2
-    rw [hzb, h, ofReal_one, one_mul]
+  have hz' : z ∈ (σ.toCompactShape).foldWall 0 := by
+    rw [CompactShape.foldWall_flat (σ := σ.toCompactShape) (h := rfl)]
+    exact ⟨hz, hw⟩
+  have h2' : z ≠ (σ.toCompactShape).vertexTwo := by
+    rwa [CompactShape.vertexTwo_flat (σ := σ.toCompactShape) (h := rfl),
+      toCompactShape_toEuclidShape]
+  exact CompactShape.FoldData.re_f_wallZero (σ := σ.toCompactShape) D hz' h0 h2'
 
 theorem re_f_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 2 z = 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
     -(3 / 2) < (D.f z).re ∧ (D.f z).re < 3 / 2 := by
-  set S : Set ℂ := (fun t : ℝ => σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) ''
-    Ioo 0 1 with hS
-  have hpc : IsPreconnected S := isPreconnected_Ioo.image _ (by fun_prop)
-  have hzero : ∀ t ∈ Ioo (0 : ℝ) 1, σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo) ≠ 0 := by
-    intro t ht h
-    have := (wallSide_segTwo (σ := σ) t).2.1
-    rw [h, EuclidShape.wallSide_one_zero] at this
-    have := mul_pos σ.sin_θ₁_pos σ.sin_θ₃_pos
-    nlinarith [ht.2]
-  have hsub : S ⊆ σ.triangle \ {0} := by
-    rintro _ ⟨t, ht, rfl⟩
-    obtain ⟨e0, e1, e2⟩ := wallSide_segTwo (σ := σ) t
-    have p23 := mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos
-    have p13 := mul_pos σ.sin_θ₁_pos σ.sin_θ₃_pos
-    have g0 : 0 ≤ σ.wallSide 0 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) := by
-      rw [e0]; nlinarith [ht.1]
-    have g1 : 0 ≤ σ.wallSide 1 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) := by
-      rw [e1]; nlinarith [ht.2]
-    have g2 : 0 ≤ σ.wallSide 2 (σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo)) := by
-      rw [e2]
-    exact ⟨mem_triangle_of_sides g0 g1 g2, hzero t ht⟩
-  have hwall : ∀ w ∈ S, σ.wallSide 2 w = 0 := by
-    rintro _ ⟨t, -, rfl⟩
-    exact (wallSide_segTwo t).2.2
-  have hv1 : σ.vertexOne ∈ σ.triangle \ {0} := ⟨σ.vertexOne_mem_triangle, vertexOne_ne_zero⟩
-  have hv2 : σ.vertexTwo ∈ σ.triangle \ {0} := ⟨σ.vertexTwo_mem_triangle, vertexTwo_ne_zero⟩
-  have hsub' : σ.vertexOne - σ.vertexTwo ≠ 0 := sub_ne_zero.mpr vertexOne_ne_vertexTwo
-  have hres := wall_image_aux D hpc hsub (a := -(3 / 2)) (b := 3 / 2)
-    (fun w hw' heq => by
-      have him := im_f_of_wall D (hsub hw').1 (hwall w hw') (hsub hw').2
-      have hfw : D.f w = D.f σ.vertexTwo := by
-        rw [f_vertexTwo]; apply Complex.ext <;> simp [heq, him]
-      have := eq_of_f_eq D (hsub hw').1 (hsub hw').2 hv2.1 hv2.2 hfw
-      obtain ⟨t, ht, rfl⟩ := hw'
-      have this' : σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo) = σ.vertexTwo := this
-      have h' : (t : ℂ) * (σ.vertexOne - σ.vertexTwo) = 0 := by
-        linear_combination this'
-      rcases mul_eq_zero.mp h' with h'' | h''
-      · exact ht.1.ne' (by exact_mod_cast h'')
-      · exact hsub' h'')
-    (fun w hw' heq => by
-      have him := im_f_of_wall D (hsub hw').1 (hwall w hw') (hsub hw').2
-      have hfw : D.f w = D.f σ.vertexOne := by
-        rw [f_vertexOne]; apply Complex.ext <;> simp [heq, him]
-      have := eq_of_f_eq D (hsub hw').1 (hsub hw').2 hv1.1 hv1.2 hfw
-      obtain ⟨t, ht, rfl⟩ := hw'
-      have this' : σ.vertexTwo + (t : ℂ) * (σ.vertexOne - σ.vertexTwo) = σ.vertexOne := this
-      have h' : ((t : ℂ) - 1) * (σ.vertexOne - σ.vertexTwo) = 0 := by
-        linear_combination this'
-      rcases mul_eq_zero.mp h' with h'' | h''
-      · have : t = 1 := by exact_mod_cast sub_eq_zero.mp h''
-        exact ht.2.ne this
-      · exact hsub' h'')
-    (z₀ := σ.vertexTwo + ((1 - radOne D / 2 : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo))
-    ⟨1 - radOne D / 2, ⟨by linarith [radOne_le_half D], by linarith [radOne_pos D]⟩, rfl⟩
-    (by
-      have ht : 0 < radOne D / 2 := by linarith [radOne_pos D]
-      have hz₀ : σ.vertexTwo + ((1 - radOne D / 2 : ℝ) : ℂ) * (σ.vertexOne - σ.vertexTwo) =
-          σ.vertexOne + ((radOne D / 2 : ℝ) : ℂ) * (σ.vertexTwo - σ.vertexOne) := by
-        push_cast; ring
-      have hn : ‖σ.vertexOne + ((radOne D / 2 : ℝ) : ℂ) * (σ.vertexTwo - σ.vertexOne) -
-          σ.vertexOne‖ < radOne D := by
-        rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le,
-          norm_sub_rev, σ.norm_vertexOne_sub_vertexTwo]
-        have := _root_.Real.sin_le_one σ.θ₃
-        nlinarith [radOne_pos D]
-      rw [hz₀, (f_of_mem_discOne D hn).2, EuclidShape.apexOne, rotOne_segOne, mul_pow,
-        ← Complex.exp_nat_mul,
-        show (σ.p₁ : ℂ) * ((σ.θ₁ : ℂ) * I) = ((σ.θ₁ * σ.p₁ : ℝ) : ℂ) * I by push_cast; ring,
-        σ.θ₁_mul, Complex.exp_pi_mul_I, ← ofReal_pow]
-      have hpos : 0 < (radOne D / 2 * Real.sin σ.θ₃) ^ σ.p₁ :=
-        pow_pos (mul_pos ht σ.sin_θ₃_pos) _
-      have hle : (radOne D / 2 * Real.sin σ.θ₃) ^ σ.p₁ ≤ 1 := by
-        apply pow_le_one₀ (mul_pos ht σ.sin_θ₃_pos).le
-        have := _root_.Real.sin_le_one σ.θ₃
-        nlinarith [radOne_le_half D]
-      simp only [add_re, div_ofNat_re, mul_re, ofReal_re, ofReal_im, neg_re, one_re, neg_im,
-        one_im]
-      norm_num
-      constructor <;> linarith)
-  obtain ⟨hzb, n0, n1⟩ := eq_seg_of_wallTwo hz hw
-  apply hres z
-  refine ⟨σ.baryOne z, ⟨lt_of_le_of_ne n0 ?_, lt_of_le_of_ne n1 ?_⟩, hzb.symm⟩
-  · intro h
-    apply h2
-    rw [hzb, ← h, ofReal_zero, zero_mul, add_zero]
-  · intro h
-    apply h1
-    rw [hzb, h, ofReal_one, one_mul]
-    ring
+  have hz' : z ∈ (σ.toCompactShape).foldWall 2 := by
+    rw [CompactShape.foldWall_flat (σ := σ.toCompactShape) (h := rfl)]
+    exact ⟨hz, hw⟩
+  have h1' : z ≠ (σ.toCompactShape).vertexOne := by
+    rwa [CompactShape.vertexOne_flat (σ := σ.toCompactShape) (h := rfl),
+      toCompactShape_toEuclidShape]
+  have h2' : z ≠ (σ.toCompactShape).vertexTwo := by
+    rwa [CompactShape.vertexTwo_flat (σ := σ.toCompactShape) (h := rfl),
+      toCompactShape_toEuclidShape]
+  exact CompactShape.FoldData.re_f_wallTwo (σ := σ.toCompactShape) D hz' h1' h2'
 
 omit D in
 theorem ne_vertexOne_of_mem_intT {z : ℂ} (hz : z ∈ intT σ) : z ≠ σ.vertexOne := by
@@ -591,25 +406,15 @@ theorem map_nhds_f {z : ℂ} (hz : z ∈ D.U) (h1 : z ≠ σ.vertexOne) (h2 : z 
   exact hs.map_nhds_eq_of_surj hsurj
 
 theorem im_f_pos_of_intT {z : ℂ} (hz : z ∈ intT σ) : 0 < (D.f z).im := by
-  have hz0 := ne_zero_of_mem_intT hz
-  have hzT := intT_subset_triangle hz
-  rcases (im_f_nonneg D hzT hz0).lt_or_eq with h | h
-  · exact h
-  exfalso
-  have hmap := map_nhds_f D (intT_subset_U D hz) (ne_vertexOne_of_mem_intT hz)
-    (ne_vertexTwo_of_mem_intT hz)
-  have himg : D.f '' intT σ ∈ 𝓝 (D.f z) := by
-    rw [← hmap]
-    exact Filter.image_mem_map (isOpen_intT.mem_nhds hz)
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp himg
-  have hu : D.f z - ((ε / 2 : ℝ) : ℂ) * I ∈ Metric.ball (D.f z) ε := by
-    rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
-      mul_one, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
-    linarith
-  obtain ⟨w, hw, hfw⟩ := hball hu
-  have := im_f_nonneg D (intT_subset_triangle hw) (ne_zero_of_mem_intT hw)
-  rw [hfw, sub_im, mul_im, ofReal_re, ofReal_im, I_re, I_im, ← h] at this
-  linarith
+  have hzplane : z ∈ (σ.toCompactShape).plane := by
+    rw [CompactShape.plane_flat (σ := σ.toCompactShape) (h := rfl)]
+    exact mem_univ z
+  have hwall : ∀ i, 0 < (σ.toCompactShape).wallSide i z := by
+    intro i
+    rw [CompactShape.wallSide_flat (σ := σ.toCompactShape) (h := rfl),
+      toCompactShape_toEuclidShape]
+    exact hz i
+  exact CompactShape.FoldData.im_f_pos (σ := σ.toCompactShape) D hzplane hwall
 
 theorem im_f_neg_of_patchOne {z : ℂ} (hz : z ∈ patchOne D) (hT : z ∉ σ.triangle) :
     (D.f z).im < 0 := by

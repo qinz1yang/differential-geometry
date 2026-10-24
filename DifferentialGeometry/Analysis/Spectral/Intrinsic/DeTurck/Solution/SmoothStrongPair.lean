@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongU
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInjectivity
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.SmoothPaths
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
@@ -125,90 +126,94 @@ theorem smoothPath_strong
           (force : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
             =ᵐ[timeMeasure T] (fun t => Nfun (Fhi t)) ∧
           ∀ t ∈ Icc (0 : ℝ) T, u.toFun t = Flow t := by
-  have hNcont : ContinuousOn (fun t => Nfun (Fhi t)) (Icc (0 : ℝ) T) :=
-    hLip.continuous.comp_continuousOn hhi
-  let field : timeL2 (TensorHs (I := I) (M := M) g 0 2 (a + 2)) T :=
-    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ofContinuousOn hhi
-  let force : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T :=
-    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ofContinuousOn hNcont
-  let derivL2 : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T :=
-    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ofContinuousOn hD
-  let u : timeH1 (TensorHs (I := I) (M := M) g 0 2 a) T :=
-    timeH1.mk (Flow 0) derivL2
-  have htoFun : ∀ t ∈ Icc (0 : ℝ) T, u.toFun t = Flow t := by
-    intro t ht
-    have hzeroMem : (0 : ℝ) ∈ Icc (0 : ℝ) T :=
-      ⟨le_rfl, le_trans ht.1 ht.2⟩
-    have hrep : (derivL2 : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
-        =ᵐ[timeMeasure T] D := by
-      simpa only [derivL2] using
-        DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hD
-    have hrepVol : ∀ᵐ s ∂volume, s ∈ Icc (0 : ℝ) T → derivL2 s = D s :=
-      (ae_restrict_iff' measurableSet_Icc).1 hrep
-    have hintEq : (∫ s in (0 : ℝ)..t, derivL2 s) = ∫ s in (0 : ℝ)..t, D s := by
-      refine intervalIntegral.integral_congr_ae ?_
-      filter_upwards [hrepVol] with s hs hsI
-      exact hs ((Set.uIoc_subset_uIcc).trans
-        (uIcc_subset_Icc hzeroMem ht) hsI)
-    have hDint : IntegrableOn D (Icc (0 : ℝ) T) volume :=
-      (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.memLp_of_continuousOn
-        hD).integrable (by norm_num)
-    have hint : IntervalIntegrable D volume 0 t :=
-      MeasureTheory.IntegrableOn.intervalIntegrable
-        (hDint.mono_set (uIcc_subset_Icc hzeroMem ht))
-    have hFTC : (∫ s in (0 : ℝ)..t, D s) = Flow t - Flow 0 :=
-      intervalIntegral.integral_eq_sub_of_hasDerivAt
-        (fun s hs => hderiv s ((uIcc_subset_Icc hzeroMem ht) hs)) hint
-    simp only [u, timeH1.toFun_apply, timeH1.initial_mk, timeH1.deriv_mk]
-    rw [hintEq, hFTC]
-    abel
-  have hfieldRep : (field : ℝ → TensorHs (I := I) (M := M) g 0 2 (a + 2))
-      =ᵐ[timeMeasure T] Fhi := by
-    simpa only [field] using
-      DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hhi
-  have hforceRep : (force : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
-      =ᵐ[timeMeasure T] fun t => Nfun (Fhi t) := by
-    simpa only [force] using
-      DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hNcont
-  refine ⟨force, u, field, ?_, ?_, ?_, ?_, hfieldRep, hforceRep, htoFun⟩
-  · simpa only [u, timeH1.trace0_mk] using hzero
-  · refine Lp.ext ?_
-    have hinclAE :
-        ⇑(timeL2Inclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (show a ≤ a + 2 by linarith) field) =ᵐ[timeMeasure T]
-          fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (show a ≤ a + 2 by linarith) (field t) :=
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-        (show a ≤ a + 2 by linarith)).coeFn_compLpL
-          (p := 2) (μ := timeMeasure T) field
-    have huAE :
-        ⇑(timeH1.toTimeL2 (TensorHs (I := I) (M := M) g 0 2 a) T u)
-            =ᵐ[timeMeasure T] u.toFun := by
-      rw [timeH1.toTimeL2_apply, timeH1.toFunL2]
-      exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn
-        u.continuousOn_toFun
-    have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) T :=
-      ae_restrict_mem measurableSet_Icc
-    filter_upwards [hinclAE, hfieldRep, huAE, hmem] with t hit hft hut ht
-    rw [hit, hft, hut, hincl t ht, htoFun t ht]
-  · refine Lp.ext ?_
-    have hderivAE :
-        ⇑(timeH1.timeDeriv (TensorHs (I := I) (M := M) g 0 2 a) T u)
-            =ᵐ[timeMeasure T] D := by
-      simpa only [u, derivL2, timeH1.timeDeriv_mk] using
-        DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hD
-    have hLap := timeScaleLaplacian_coeFn (I := I) (M := M) (τ := a) field
-    have hadd := Lp.coeFn_add
-      (timeScaleLaplacian (I := I) (M := M) a field) force
-    have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) T :=
-      ae_restrict_mem measurableSet_Icc
-    filter_upwards [hderivAE, hfieldRep, hforceRep, hLap, hadd, hmem]
-      with t hdt hft hnft hLapt haddt ht
-    rw [hdt, haddt, Pi.add_apply, hLapt, hft, hnft, hpde t ht]
-  · refine Lp.ext ?_
-    have hNemy := nemytskii_coeFn (I := I) (M := M) hLip field
-    filter_upwards [hforceRep, hfieldRep, hNemy] with t hft hhit hNt
-    rw [hft, hNt, hhit]
+  by_cases hT : 0 < T
+  · let P : TensorHs (I := I) (M := M) g 0 2 (a + 2) →L[ℝ]
+        TensorHs (I := I) (M := M) g 0 2 a :=
+      tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (show a ≤ a + 2 by linarith)
+    let L : TensorHs (I := I) (M := M) g 0 2 (a + 2) →L[ℝ]
+        TensorHs (I := I) (M := M) g 0 2 a :=
+      tensorScaleLaplacian (I := I) (M := M) (r := 0) (s := 2) a
+    let J : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+        (I := I) (M := M) g 0 2 →
+        TensorHs (I := I) (M := M) g 0 2 a →L[ℝ] ℝ :=
+      fun i =>
+        (lp.evalCLM ℝ (fun _ : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (I := I) (M := M) g 0 2 => ℝ) 2 i).comp
+          (TensorHs.rescaleEquivL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+            (σ := a)).toContinuousLinearEquiv.toContinuousLinearMap
+    have hJ : Function.Injective
+        (fun x : TensorHs (I := I) (M := M) g 0 2 a => fun i => J i x) := by
+      intro x y hxy
+      apply (TensorHs.rescaleEquivL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (σ := a)).injective
+      apply lp.ext
+      funext i
+      exact congr_fun hxy i
+    have hderivJ : ∀ i t, t ∈ Icc (0 : ℝ) T →
+        HasDerivWithinAt (fun s => J i (P (Fhi s))) (J i (D t)) (Icc (0 : ℝ) T) t := by
+      intro i t ht
+      have h : HasDerivWithinAt (fun s => J i (Flow s)) (J i (D t))
+          (Icc (0 : ℝ) T) t :=
+        (J i).hasFDerivAt.comp_hasDerivWithinAt t (hderiv t ht).hasDerivWithinAt
+      refine h.congr (fun s hs => ?_) ?_
+      · simp only [P]
+        rw [hincl s hs]
+      · simpa only [P] using congrArg (J i) (hincl t ht)
+    obtain ⟨u, field, force, htrace, hrep, hfield, hforce, hlink, htime⟩ :=
+      exists_timeH1_lift_of_hasDerivWithinAt_separating
+        (X := TensorHs (I := I) (M := M) g 0 2 a) (Y := ℝ)
+        P L J hJ hT Fhi D hhi hD hderivJ
+    refine ⟨force, u, field, ?_, ?_, ?_, ?_, hfield, ?_, ?_⟩
+    · rw [htrace]
+      exact (hincl 0 ⟨le_rfl, hT.le⟩).trans hzero
+    · simpa only [P, timeL2Inclusion, timeH1.toTimeL2_apply] using hlink
+    · change timeH1.timeDeriv (TensorHs (I := I) (M := M) g 0 2 a) T u =
+        L.compLpL 2 (timeMeasure T) field + force
+      exact htime
+    · refine Lp.ext ?_
+      have hNemy := nemytskii_coeFn (I := I) (M := M) hLip field
+      filter_upwards [hforce, hfield, hNemy, ae_restrict_mem measurableSet_Icc]
+        with t hft hwt hnt ht
+      rw [hft, hnt, hwt, hpde t ht]
+      simp only [L]
+      abel
+    · filter_upwards [hforce, ae_restrict_mem measurableSet_Icc] with t hft ht
+      rw [hft, hpde t ht]
+      simp only [L]
+      abel
+    · intro t ht
+      exact (hrep ht).trans (hincl t ht)
+  · have hTnonpos : T ≤ 0 := le_of_not_gt hT
+    have hzeroM : timeMeasure T = 0 := timeMeasure_eq_zero_of_nonpos hTnonpos
+    let u : timeH1 (TensorHs (I := I) (M := M) g 0 2 a) T := 0
+    let field : timeL2 (TensorHs (I := I) (M := M) g 0 2 (a + 2)) T := 0
+    let force : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T := 0
+    refine ⟨force, u, field, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · simp [u]
+    · apply Lp.ext
+      change ∀ᵐ t ∂(timeMeasure T), (timeL2Inclusion (I := I) (M := M) (g := g)
+        (r := 0) (s := 2) (show a ≤ a + 2 by linarith) field : ℝ → _) t =
+          (timeH1.toTimeL2 (TensorHs (I := I) (M := M) g 0 2 a) T u : ℝ → _) t
+      rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · apply Lp.ext
+      change ∀ᵐ t ∂(timeMeasure T), (timeH1.timeDeriv (TensorHs (I := I) (M := M) g 0 2 a) T u : ℝ → _) t =
+          (timeScaleLaplacian (I := I) (M := M) (r := 0) (s := 2) a field + force : ℝ → _) t
+      rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · apply Lp.ext
+      change ∀ᵐ t ∂(timeMeasure T), (force : ℝ → _) t =
+          (nemytskii (I := I) (M := M) hLip field : ℝ → _) t
+      rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · intro t ht
+      have ht0 : t = 0 := le_antisymm (le_trans ht.2 hTnonpos) ht.1
+      simp [u, ht0, hzero]
 
 def deTurckRHSBase (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)

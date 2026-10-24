@@ -61,14 +61,20 @@ private theorem koszulScalar_product
     (mvfderiv_sum_factors x (hm Z X) (hn Z' X') (Y x.1, Y' x.2)) -
     (mvfderiv_sum_factors x (hm X Y) (hn X' Y') (Z x.1, Z' x.2))
 
-theorem leviCivita_productVectorField
+theorem leviCivita_productVectorField_apply
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (X Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (X' Y' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) (x : M × N) :
-    leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x
-        (productVectorField X X' x) =
-      (leviCivitaConnectionOfMetric g Y x.1 (X x.1),
-        leviCivitaConnectionOfMetric h Y' x.2 (X' x.2)) := by
+    (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
+    (Y' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _))
+    (x : M × N) (v : TangentSpace (I.prod J) x) :
+    leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x v =
+      (leviCivitaConnectionOfMetric g Y x.1 v.1,
+        leviCivitaConnectionOfMetric h Y' x.2 v.2) := by
+  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
+    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 v.1
+  obtain ⟨X', hX'⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
+    (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 v.2
+  have hv : productVectorField X X' x = v := Prod.ext hX hX'
+  rw [← hv]
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
   let m := g.prod h
@@ -106,22 +112,16 @@ theorem leviCivita_productVectorField
     ring
   exact DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq m htest
 
-theorem leviCivita_productVectorField_apply
+theorem leviCivita_productVectorField
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (Y' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _))
-    (x : M × N) (v : TangentSpace (I.prod J) x) :
-    leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x v =
-      (leviCivitaConnectionOfMetric g Y x.1 v.1,
-        leviCivitaConnectionOfMetric h Y' x.2 v.2) := by
-  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 v.1
-  obtain ⟨X', hX'⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
-    (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 v.2
-  have hv : productVectorField X X' x = v := Prod.ext hX hX'
-  have he := leviCivita_productVectorField g h X Y X' Y' x
-  rw [hv, hX, hX'] at he
-  exact he
+    (X Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
+    (X' Y' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) (x : M × N) :
+    leviCivitaConnectionOfMetric (g.prod h) (productVectorField Y Y') x
+        (productVectorField X X' x) =
+      (leviCivitaConnectionOfMetric g Y x.1 (X x.1),
+        leviCivitaConnectionOfMetric h Y' x.2 (X' x.2)) := by
+  exact leviCivita_productVectorField_apply g h Y Y' x
+    (productVectorField X X' x)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem leviCivita_prod

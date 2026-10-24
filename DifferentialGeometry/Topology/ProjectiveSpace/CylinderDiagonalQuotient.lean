@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
+import DifferentialGeometry.Topology.Quotient.OpenMap
 
 set_option autoImplicit false
 
@@ -37,16 +38,14 @@ theorem exists_homeomorph {M : Type*} [TopologicalSpace M]
     (hsurjective : Function.Surjective pi)
     (hfibres : ∀ p q : Cylinder, pi p = pi q ↔ q = p ∨ q = (-p.1, -p.2)) :
     ∃ d : CylinderDiagonalQuotient ≃ₜ M, ∀ p : Cylinder, d (proj p) = pi p := by
-  let f : C(Cylinder, M) := ⟨pi, hcontinuous⟩
-  have hquotient : _root_.Topology.IsQuotientMap f :=
-    hopen.isQuotientMap hcontinuous hsurjective
-  have hker (p q : Cylinder) : cylinderDiagonalSetoid p q ↔ Setoid.ker f p q := by
-    have hproj : cylinderDiagonalSetoid p q ↔ proj p = proj q :=
-      ⟨Quotient.sound, Quotient.exact⟩
-    exact hproj.trans ((proj_eq_iff p q).trans (hfibres p q).symm)
-  let e : CylinderDiagonalQuotient ≃ₜ Quotient (Setoid.ker f) :=
-    Homeomorph.Quotient.congrRight hker
-  exact ⟨e.trans hquotient.homeomorph, fun _ => rfl⟩
+  obtain ⟨e, he⟩ :=
+    DifferentialGeometry.Topology.exists_homeomorph_quotient_of_isOpenMap_sameFibers
+      cylinderDiagonalSetoid pi hcontinuous hopen hsurjective (by
+        intro p q
+        have hproj : cylinderDiagonalSetoid p q ↔ proj p = proj q :=
+          ⟨Quotient.sound, Quotient.exact⟩
+        exact (hfibres p q).trans ((proj_eq_iff p q).symm.trans hproj.symm))
+  exact ⟨e, he⟩
 
 end CylinderDiagonalQuotient
 

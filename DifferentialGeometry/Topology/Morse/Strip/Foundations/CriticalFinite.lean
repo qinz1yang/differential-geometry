@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+import DifferentialGeometry.Topology.Order.IntervalDistance
 
 namespace DifferentialGeometry.Topology
 
@@ -90,29 +91,28 @@ theorem exists_collar (hf : MorseStrip I f a b) :
   have hCrit : IsCompact (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=
     hf.compact.inter_right hclosed
   have hS : IsCompact (f '' (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x})) := hCrit.image hfc
-  have ha : a ∉ f '' (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) := by
-    rintro ⟨x, ⟨-, hx2⟩, hx3⟩; exact hf.regular x (Or.inl hx3) hx2
-  have hb : b ∉ f '' (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) := by
-    rintro ⟨x, ⟨-, hx2⟩, hx3⟩; exact hf.regular x (Or.inr hx3) hx2
-  obtain ⟨δ₁, hδ₁, h1⟩ := Metric.mem_nhds_iff.1 (hS.isClosed.isOpen_compl.mem_nhds ha)
-  obtain ⟨δ₂, hδ₂, h2⟩ := Metric.mem_nhds_iff.1 (hS.isClosed.isOpen_compl.mem_nhds hb)
-  have hab : 0 < b - a := sub_pos.mpr hf.lt
-  refine ⟨min (min δ₁ δ₂ / 2) (b - a), by positivity, min_le_right _ _,
-    fun x hx hx' hcrit => ?_⟩
-  have hmem : f x ∈ f '' (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) := ⟨x, ⟨hx, hcrit⟩, rfl⟩
-  have hm1 : min (min δ₁ δ₂ / 2) (b - a) ≤ δ₁ / 2 := by
-    refine (min_le_left _ _).trans ?_
-    exact div_le_div_of_nonneg_right (min_le_left _ _) zero_le_two
-  have hm2 : min (min δ₁ δ₂ / 2) (b - a) ≤ δ₂ / 2 := by
-    refine (min_le_left _ _).trans ?_
-    exact div_le_div_of_nonneg_right (min_le_right _ _) zero_le_two
-  rcases hx' with h | h
-  · refine h1 ?_ hmem
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [hx.1]
-  · refine h2 ?_ hmem
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [hx.2]
+  have hsub : f '' (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) ⊆ Ioo a b := by
+    rintro y ⟨x, ⟨hx, hxc⟩, rfl⟩
+    refine ⟨lt_of_le_of_ne hx.1 ?_, lt_of_le_of_ne hx.2 ?_⟩
+    · intro h
+      exact hf.regular x (Or.inl h.symm) hxc
+    · intro h
+      exact hf.regular x (Or.inr h) hxc
+  obtain ⟨δ, hδ, hKδ⟩ := exists_pos_subset_Icc_of_isCompact hf.lt hS hsub
+  refine ⟨min (δ / 2) ((b - a) / 2), lt_min (by linarith) (half_pos (sub_pos.mpr hf.lt)),
+    by
+      have h1 : min (δ / 2) ((b - a) / 2) ≤ (b - a) / 2 := min_le_right _ _
+      have h2 : (b - a) / 2 ≤ b - a := by linarith [sub_nonneg.mpr hf.lt.le]
+      linarith, ?_⟩
+  intro x hx hx' hcrit
+  have hmem : f x ∈ f '' (f ⁻¹' Icc a b ∩ {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=
+    ⟨x, ⟨hx, hcrit⟩, rfl⟩
+  have hb := hKδ hmem
+  have hδ' : min (δ / 2) ((b - a) / 2) < δ :=
+    (min_le_left _ _).trans_lt (by linarith)
+  have hlow : a + min (δ / 2) ((b - a) / 2) < f x := by linarith [hb.1]
+  have hhigh : f x < b - min (δ / 2) ((b - a) / 2) := by linarith [hb.2]
+  rcases hx' with h | h <;> linarith
 
 theorem finite_criticalValues (hf : MorseStrip I f a b) :
     (f '' {x | f x ∈ Icc a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}).Finite :=

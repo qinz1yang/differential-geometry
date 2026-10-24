@@ -1,5 +1,6 @@
 import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+import DifferentialGeometry.Topology.Quotient.OpenEmbedding
 
 set_option autoImplicit false
 
@@ -397,31 +398,26 @@ theorem isOpenEmbedding_restrictAlong_quotientMap
     (hU : ∀ x ∈ U, ∀ j, x ∉ (T.restrictAlongGluing S K hK).block j) :
     _root_.Topology.IsOpenEmbedding
       (fun x : U => (T.restrictAlongPairing S K hK).quotientMap x.val) := by
-  apply _root_.Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
-  · exact (T.restrictAlongPairing S K hK).quotientMap.continuous.comp continuous_subtype_val
-  · intro x y hxy
-    apply Subtype.ext
-    exact (T.restrictAlongGluing S K hK).eq_of_rel_of_notMem
-      (hU x.val x.property) (Quotient.exact hxy)
-  · intro A hA
-    have ho : IsOpen (Subtype.val '' A : Set (T.subCarrier S).Carrier) :=
-      U.isOpen.isOpenMap_subtype_val A hA
-    have hsat : ∀ x y, (T.restrictAlongGluing S K hK).setoid x y →
-        (x ∈ Subtype.val '' A ↔ y ∈ Subtype.val '' A) := by
-      intro x y hxy
-      constructor
-      · rintro ⟨z, hz, rfl⟩
-        have he := (T.restrictAlongGluing S K hK).eq_of_rel_of_notMem
-          (hU z.val z.property) hxy
-        exact ⟨z, hz, he⟩
-      · rintro ⟨z, hz, rfl⟩
-        have he := (T.restrictAlongGluing S K hK).eq_of_rel_of_notMem
-          (hU z.val z.property) ((T.restrictAlongGluing S K hK).setoid.symm hxy)
-        exact ⟨z, hz, he⟩
-    have hopen := isOpen_quotient_mk_image_of_saturated hsat ho
-    change IsOpen ((fun x : U =>
-      @Quotient.mk' _ (T.restrictAlongGluing S K hK).setoid x.val) '' A)
-    simpa only [Set.image_image, Function.comp_def] using hopen
+  let q : (T.subCarrier S).Carrier → (T.restrictAlongPairing S K hK).QuotientSpace :=
+    fun x => (T.restrictAlongPairing S K hK).quotientMap x
+  have hq : _root_.Topology.IsQuotientMap q := by
+    rw [show q = (Quotient.mk' (s := (T.restrictAlongGluing S K hK).setoid) :
+        (T.subCarrier S).Carrier → (T.restrictAlongPairing S K hK).QuotientSpace) from rfl]
+    exact isQuotientMap_quotient_mk'
+  have hqrel : ∀ x y, q x = q y ↔ (T.restrictAlongGluing S K hK).setoid x y := by
+    intro x y
+    exact Quotient.eq''
+  have hblock : ∀ x y, (T.restrictAlongGluing S K hK).setoid x y →
+      x = y ∨ ∃ j, x ∈ (T.restrictAlongGluing S K hK).block j ∧
+        y ∈ (T.restrictAlongGluing S K hK).block j := by
+    intro x y hxy
+    change (T.restrictAlongGluing S K hK).rel x y at hxy
+    rcases hxy with rfl | ⟨j, hx, hy⟩
+    · exact Or.inl rfl
+    · exact Or.inr ⟨j, hx,
+        hy ▸ (T.restrictAlongGluing S K hK).flip_mem_block hx⟩
+  exact DifferentialGeometry.Topology.isOpenEmbedding_quotientMap_restrict_of_notMem_blocks
+    q hq hqrel hblock U.isOpen hU
 
 private theorem alongCutMap_mem_seamSurface {k : Fin T.pairing.count}
     {x : T.cutCarrier.Carrier} (hx : x ∈ T.pairing.gluing.block k) :

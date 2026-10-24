@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnotLocalP6HN
+import DifferentialGeometry.Analysis.Estimates.FilterBounds
+import DifferentialGeometry.Analysis.Estimates.ProfileBounds
+import DifferentialGeometry.Analysis.Estimates.WindowBounds
 
 set_option autoImplicit false
 
@@ -29,28 +32,25 @@ theorem sepK_iff_orig {A B X S c : ℝ} (hc : 0 < c) :
 theorem late_of_window {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hwin : Tn - 1 ^ 2 / 2 ≤ σ - B / R) (hv : σ - B / R ≤ v) :
     3 * Tno / 4 < c * v := by
-  have hcTn : c * (Tn - 1 ^ 2 / 2) = Tno - c / 2 := by
-    rw [hTn, mul_sub, mul_div_cancel₀ Tno hc.ne']
-    ring
-  have h1 : c * (Tn - 1 ^ 2 / 2) ≤ c * v := mul_le_mul_of_nonneg_left (hwin.trans hv) hc.le
-  linarith
+  exact DifferentialGeometry.Analysis.three_quarters_mul_lt_mul_of_window hc hTn h2 hwin hv
 
 theorem late_mem_of_window {c Tno Tn σ R B v : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hwin : Tn - 1 ^ 2 / 2 ≤ σ - B / R) (hv : σ - B / R ≤ v) (hvT : v ≤ Tn) :
     c * v ∈ Ioc (3 * Tno / 4) Tno := by
-  refine ⟨late_of_window hc hTn h2 hwin hv, ?_⟩
-  have h := mul_le_mul_of_nonneg_left hvT hc.le
-  rwa [hTn, mul_div_cancel₀ Tno hc.ne'] at h
+  exact DifferentialGeometry.Analysis.mul_mem_Ioc_of_window hc hTn h2 hwin hv hvT
 
 theorem late_of_window_seq {c Tno Tn σ R : ℕ → ℝ} (hc : ∀ k, 0 < c k)
     (hTn : ∀ k, Tn k = Tno k / c k) (h2 : ∀ k, 2 * c k < Tno k)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, Tn k - 1 ^ 2 / 2 ≤ σ k - T / R k) :
     ∀ B : ℝ, 0 < B → ∀ᶠ k in atTop, ∀ v : ℝ, σ k - B / R k ≤ v → 3 * Tno k / 4 < c k * v :=
-  fun B hB => (hwin B hB).mono fun k hk _ hv => late_of_window (hc k) (hTn k) (h2 k) hk hv
+  fun B hB => (hwin B hB).mono fun k hk _ hv =>
+    DifferentialGeometry.Analysis.three_quarters_mul_lt_mul_of_window (hc k) (hTn k) (h2 k) hk hv
 
 theorem late_of_Ldomain {c Tno Tn σ R L t : ℝ} (hc : 0 < c) (hTn : Tn = Tno / c)
     (h2 : 2 * c < Tno) (hR : 1 ≤ R) (hL : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R)
     (ht : c * (σ - L / R) ≤ t) : Tno / 2 < t := by
+  have h := DifferentialGeometry.Analysis.three_quarters_mul_lt_mul_of_window
+    (B := L ^ 2) (v := σ - L ^ 2 / R) hc hTn h2 hL le_rfl
   have hR0 : 0 < R := lt_of_lt_of_le one_pos hR
   have hq : L / R - L ^ 2 / R ≤ 1 / 4 := by
     have hLL : L - L ^ 2 ≤ 1 / 4 := by nlinarith [sq_nonneg (L - 1 / 2)]
@@ -58,14 +58,7 @@ theorem late_of_Ldomain {c Tno Tn σ R L t : ℝ} (hc : 0 < c) (hTn : Tn = Tno /
     rw [h1]
     calc (L - L ^ 2) / R ≤ (1 / 4) / R := div_le_div_of_nonneg_right hLL hR0.le
       _ ≤ 1 / 4 := div_le_self (by norm_num) hR
-  have h3 : Tn - 3 / 4 ≤ σ - L / R := by
-    have : Tn - 1 / 2 ≤ σ - L ^ 2 / R := by simpa using hL
-    linarith
-  have h4 : c * (Tn - 3 / 4) ≤ c * (σ - L / R) := mul_le_mul_of_nonneg_left h3 hc.le
-  have h5 : c * (Tn - 3 / 4) = Tno - 3 * c / 4 := by
-    rw [hTn, mul_sub, mul_div_cancel₀ Tno hc.ne']
-    ring
-  linarith
+  nlinarith [mul_le_mul_of_nonneg_left hq hc.le, h, ht]
 
 theorem neck_scale_half_le_static {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
@@ -167,35 +160,12 @@ theorem sepRhoPlus'_of_construction {H : ObservedHistory.{u}} {i : Fin H.eventCo
       2 * (c * t) * p.delta t' ^ 4 * p.neckRadius t' ^ 2 ≤ p.neckRadius t ^ 2) :
     N * (p.neckRadius T ^ 2)⁻¹ ≤ (R.static b).neck.scale := by
   have hS := static_scale_gt_birth R b hΛδ
-  set ti := H.time i.succ with hti
-  have hti0 : 0 < ti := by linarith
-  have hρT := p.neckRadius_pos T hT.le
-  have hρi := p.neckRadius_pos ti hti0.le
-  have hδi := p.delta_pos ti hti0.le
-  set a := p.delta ti with ha
-  set ρi := p.neckRadius ti with hρidef
-  have hkey : (c * T) * (2 * (a ^ 2 * ρi) ^ 2) ≤ p.neckRadius T ^ 2 := by
-    rcases le_or_gt ti T with htT | htT
-    · have h := hPC ti T hti0 htT hlate.le
-      calc (c * T) * (2 * (a ^ 2 * ρi) ^ 2) = 2 * (c * T) * a ^ 4 * ρi ^ 2 := by ring
-        _ ≤ _ := h
-    · have h := hPC ti ti hti0 le_rfl (by linarith)
-      have hρle : ρi ≤ p.neckRadius T :=
-        hanti (mem_Ici.mpr hT.le) (mem_Ici.mpr hti0.le) htT.le
-      have hsq : ρi ^ 2 ≤ p.neckRadius T ^ 2 := pow_le_pow_left₀ hρi.le hρle 2
-      have hcT : c * T ≤ c * ti := mul_le_mul_of_nonneg_left htT.le hc.le
-      calc (c * T) * (2 * (a ^ 2 * ρi) ^ 2) ≤ (c * ti) * (2 * (a ^ 2 * ρi) ^ 2) :=
-            mul_le_mul_of_nonneg_right hcT (by positivity)
-        _ = 2 * (c * ti) * a ^ 4 * ρi ^ 2 := by ring
-        _ ≤ ρi ^ 2 := h
-        _ ≤ _ := hsq
-  have hN' : N * (2 * (a ^ 2 * ρi) ^ 2) ≤ p.neckRadius T ^ 2 := by
-    rcases le_or_gt 0 N with hN0 | hN0
-    · exact (mul_le_mul_of_nonneg_right hN (by positivity)).trans hkey
-    · have : N * (2 * (a ^ 2 * ρi) ^ 2) ≤ 0 :=
-        mul_nonpos_of_nonpos_of_nonneg hN0.le (by positivity)
-      linarith [sq_nonneg (p.neckRadius T)]
-  exact (mul_inv_sq_le_inv (by positivity) hρT hN').trans hS.le
+  have hti : 0 < H.time i.succ := by linarith
+  exact DifferentialGeometry.Analysis.mul_inv_sq_le_of_profile_bound
+    (ρ := p.neckRadius) (δ := p.delta) (c := c) (T := T) (N := N)
+    (S := (R.static b).neck.scale) (ti := H.time i.succ)
+    (p.neckRadius_pos T hT.le) (p.neckRadius_pos _ hti.le) (p.delta_pos _ hti.le)
+    hanti hc hT hti hlate.le hN hPC hS.le
 
 theorem c127c_of_accuracy {p : CutoffParameters} (hanti : AntitoneOn p.neckRadius (Ici 0))
     {c : ℝ} (hc : 0 < c)
@@ -203,32 +173,8 @@ theorem c127c_of_accuracy {p : CutoffParameters} (hanti : AntitoneOn p.neckRadiu
       p.delta u ^ 2 * p.neckRadius u < p.neckRadius (2 * u) / (c * u + 1)) :
     ∀ t' t : ℝ, 0 < t' → t' ≤ t → t ≤ 2 * t' →
       2 * (c * t) * p.delta t' ^ 4 * p.neckRadius t' ^ 2 ≤ p.neckRadius t ^ 2 := by
-  intro t' t ht' ht't htt'
-  have ht0 : 0 ≤ t := ht'.le.trans ht't
-  have hd : 0 < c * t' + 1 := by positivity
-  have hρ' := p.neckRadius_pos t' ht'.le
-  have hδ' := p.delta_pos t' ht'.le
-  have hρ2 : p.neckRadius (2 * t') ≤ p.neckRadius t :=
-    hanti (mem_Ici.mpr ht0) (mem_Ici.mpr (by linarith)) htt'
-  set A := p.delta t' ^ 2 * p.neckRadius t' with hA
-  have hApos : 0 < A := by positivity
-  have hAd : A * (c * t' + 1) ≤ p.neckRadius t := by
-    have h1 := hacc t' ht'.le
-    have h2 : A < p.neckRadius t / (c * t' + 1) :=
-      h1.trans_le (div_le_div_of_nonneg_right hρ2 hd.le)
-    rw [lt_div_iff₀ hd] at h2
-    exact h2.le
-  have hsq : (A * (c * t' + 1)) ^ 2 ≤ p.neckRadius t ^ 2 :=
-    pow_le_pow_left₀ (by positivity) hAd 2
-  have hct : 2 * (c * t) ≤ (c * t' + 1) ^ 2 := by
-    have h1 : c * t ≤ 2 * (c * t') := by nlinarith
-    nlinarith [sq_nonneg (c * t' - 1)]
-  calc 2 * (c * t) * p.delta t' ^ 4 * p.neckRadius t' ^ 2 = 2 * (c * t) * A ^ 2 := by
-        rw [hA]
-        ring
-    _ ≤ (c * t' + 1) ^ 2 * A ^ 2 := mul_le_mul_of_nonneg_right hct (sq_nonneg _)
-    _ = (A * (c * t' + 1)) ^ 2 := by ring
-    _ ≤ _ := hsq
+  exact DifferentialGeometry.Analysis.profile_sq_le_of_delta_sq_mul_lt
+    p.neckRadius_pos p.delta_pos hanti hc hacc
 
 theorem hacc_one {p : CutoffParameters}
     (hacc : ∀ u : ℝ, 0 ≤ u →
@@ -289,12 +235,7 @@ theorem hT₀_seed {Tn σ R : ℕ → ℝ} (hR : ∀ n, 0 < R n)
     (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ σ n - T / R n) :
     ∀ B : ℝ, ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ σ n - B / R n := by
   intro B
-  rcases lt_or_ge 0 B with hB | hB
-  · exact hwin B hB
-  · filter_upwards [hwin 1 one_pos] with n hn
-    have h1 : B / R n ≤ 1 / R n :=
-      div_le_div_of_nonneg_right (by linarith) (hR n).le
-    linarith
+  exact DifferentialGeometry.Analysis.eventually_sub_div_le_of_pos (a := 1 ^ 2 / 2) hR hwin B
 
 theorem hscaleK_of_accuracy {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}

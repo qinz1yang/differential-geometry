@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExterior
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Connected.Frontier
 
 noncomputable section
 
@@ -67,24 +68,6 @@ section
 
 omit [NoncompactSpace M]
 
-private theorem isCompact_closure_of_incident_compact_filling
-    {X : Type*} [TopologicalSpace X] [T2Space X] {W K C : Set X}
-    (hK : IsCompact K) (hC : IsPreconnected C) (hCW : C ⊆ Wᶜ)
-    (hfront : frontier K ⊆ W)
-    (hmeet : (closure C ∩ interior (W ∪ K)).Nonempty) : IsCompact (closure C) := by
-  obtain ⟨x, hxC, hxU⟩ := hmeet
-  obtain ⟨z, hzU, hzC⟩ := mem_closure_iff.mp hxC _ isOpen_interior hxU
-  have hzK : z ∈ K := (interior_subset hzU).resolve_left (hCW hzC)
-  have havoid : Disjoint C (frontier K) := disjoint_left.mpr
-    (fun y hyC hyK => hCW hyC (hfront hyK))
-  have hzint : z ∈ interior K := by
-    by_contra h
-    exact disjoint_left.mp havoid hzC ⟨subset_closure hzK, h⟩
-  have hsub := DifferentialGeometry.Topology.subset_interior_of_isPreconnected_of_disjoint_frontier
-    hC havoid ⟨z, hzC, hzint⟩
-  exact hK.of_isClosed_subset isClosed_closure
-    ((closure_mono (hsub.trans interior_subset)).trans_eq hK.isClosed.closure_eq)
-
 theorem CanonicalWitness.isCompact_closure_component_compl_of_cap_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
@@ -109,8 +92,8 @@ theorem CanonicalWitness.isCompact_closure_component_compl_of_cap_on_finite_spat
     exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scalar_lt
       alive point neck level hlevel hdisjoint heps i hi q hy witness cap hdepth
       hcompact hW hconn hfront anchor hanchor hscalar
-  apply isCompact_closure_of_incident_compact_filling hK isPreconnected_connectedComponentIn
-    (connectedComponentIn_subset Wᶜ x)
+  apply DifferentialGeometry.Topology.isCompact_closure_of_incident_compact_filling hK
+    isPreconnected_connectedComponentIn (connectedComponentIn_subset Wᶜ x)
   · intro z hz
     exact hcompact.isClosed.frontier_subset (hfront.symm ▸
       mem_iUnion₂.mpr ⟨i, hi, hKfront ▸ hz⟩)

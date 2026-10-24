@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckScalarTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorCurvature
+import DifferentialGeometry.Topology.Order.FiniteMonotone
 
 set_option autoImplicit false
 
@@ -22,27 +23,13 @@ private theorem exists_event_of_mem_Ioo_not_mem_range
     (hne : t ∉ Set.range H.time) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.castSucc ≤ i.castSucc ∧
       t ∈ Ioo (H.time j.castSucc) (H.time j.succ) := by
-  let tH : Icc (0 : ℝ) H.horizon :=
-    ⟨t, (H.time_nonneg first).trans ht.1.le, ht.2.le.trans (H.time_le_horizon_at i.succ)⟩
-  let k := H.activeStage tH
-  have hk : k < i.succ := by
-    apply H.time_strictMono.lt_iff_lt.mp
-    exact (H.activeStage_time_le tH).trans_lt ht.2
-  have hkfirst : first ≤ k := H.le_activeStage tH first ht.1.le
-  let j : Fin H.eventCount := ⟨k.val, by
-    have := i.isLt
-    change k.val < H.eventCount
-    have hkv : k.val < i.val + 1 := hk
-    omega⟩
-  refine ⟨j, hkfirst, ?_, ?_⟩
-  · change k.val ≤ i.val
-    have hkv : k.val < i.val + 1 := hk
-    omega
-  · refine ⟨lt_of_le_of_ne (H.activeStage_time_le tH) ?_, ?_⟩
-    · intro he
-      apply hne
-      exact ⟨j.castSucc, he⟩
-    · exact H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)
+  have hfirst_le_i : first ≤ i.castSucc := by
+    rcases Fin.succ_le_or_le_castSucc first i with h | h
+    · have htle : H.time i.succ ≤ H.time first := H.time_strictMono.monotone h
+      linarith [ht.1, ht.2, htle]
+    · exact h
+  exact DifferentialGeometry.Topology.exists_fin_succ_between_of_strictMono
+    H.time_strictMono hfirst_le_i ht hne
 
 private local instance {H : ObservedHistory.{u}}
     {first : Fin (H.eventCount + 1)} {i : Fin H.eventCount} {hle : first ≤ i.castSucc}

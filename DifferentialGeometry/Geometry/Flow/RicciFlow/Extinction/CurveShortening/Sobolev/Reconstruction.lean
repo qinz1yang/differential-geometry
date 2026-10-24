@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialJetEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
+import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
 
 noncomputable section
 
@@ -27,17 +28,6 @@ open private
   DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem continuousOn_scalar_jet_slice
-    {P F : Type*} [TopologicalSpace P] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {S : Set P} {a b : ℝ} {G : P → ℝ → ℝ → F} {j : ℕ}
-    (hjets : ContinuousOn
-      (fun q : P × ℝ × ℝ => iteratedDeriv j (G q.1 q.2.1) q.2.2)
-      (S ×ˢ Icc a b ×ˢ univ)) {p : P} (hp : p ∈ S) :
-    ContinuousOn (fun q : ℝ × ℝ => iteratedDeriv j (G p q.1) q.2)
-      (Icc a b ×ˢ univ) :=
-  hjets.comp (continuous_const.prodMk continuous_id).continuousOn
-    (fun _ hq => ⟨hp, hq⟩)
 
 private theorem ambient_mixed_full_jets_of_chart_equation
     {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
@@ -92,8 +82,6 @@ private theorem ambient_mixed_full_jets_of_chart_equation
       hfirst.contDiffOn (fun _ h => h)).smul hsecond.contDiffOn).add
         ((contDiffOn_curveShorteningParametricChartReaction hgambient β).comp
           hfirst.contDiffOn (fun _ h => h))
-  have hGs (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Icc 0 T) :
-      ContDiffOn ℝ ∞ (G p t) (univ : Set ℝ) := (hspace p hp t ht).contDiffOn
   have hmap (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Icc 0 T)
       (x : ℝ) :
       (σ p + t, x, fun i : Fin 3 => iteratedDeriv i.val (G p t) x) ∈ Ω := by
@@ -109,27 +97,10 @@ private theorem ambient_mixed_full_jets_of_chart_equation
         (σ p + t, iteratedDeriv 0 (G p t) x, iteratedDeriv 1 (G p t) x,
           iteratedDeriv 2 (G p t) x)) t
     simpa only [iteratedDeriv_succ, iteratedDeriv_zero] using hpde p hp t ht x
-  have hG (p : P) (hp : p ∈ S) :
-      ContDiffOn ℝ ∞ (Function.uncurry (G p)) (Icc 0 T ×ˢ univ) := by
-    apply Analysis.contDiffOn_of_scalar_jet_equation
-      (G := G p) (σ := σ p) (Φ := Φ) hT isOpen_univ hΩ hΦ (hGs p hp)
-    · intro j
-      exact continuousOn_scalar_jet_slice (hjets j) hp
-    · exact fun t ht x _ => hmap p hp t ht x
-    · exact fun t ht x _ => hpde' p hp t ht x
-  have hmixed (k j : ℕ) : ContinuousOn
-      (fun q : P × ℝ × ℝ => iteratedDerivWithin k
-        (fun t => iteratedDeriv j (G q.1 t) q.2.2) (Icc 0 T) q.2.1)
-      (S ×ˢ Icc 0 T ×ˢ univ) :=
-    Analysis.continuousOn_iteratedDerivWithin_iteratedDeriv_of_jet_equation
-      hT isOpen_univ hσ Φ hΩ hΦ
-      (fun p hp t ht x _ => hmap p hp t ht x) hGs hjets
-      (fun p hp t ht x _ => hpde' p hp t ht x) k j
-  refine ⟨hG, hmixed, ?_⟩
-  intro n
-  apply Analysis.continuousOn_iteratedFDerivWithin_of_mixed_derivatives
-    (uniqueDiffOn_Icc hT) ?_ isOpen_univ hG hmixed n
-  rw [interior_Icc, closure_Ioo hT.ne]
+  exact DifferentialGeometry.Analysis.contDiffOn_uncurry_of_parabolic_jet_equation
+    hT hσ hΩ hΦ hspace hjets
+      (fun p hp t ht x => hmap p hp t ht x)
+      (fun p hp t ht x => hpde' p hp t ht x)
 
 private theorem reference_ambient_mixed_full_jets
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

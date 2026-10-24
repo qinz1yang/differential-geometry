@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothRightInverse
 
 set_option autoImplicit false
 noncomputable section
@@ -8,43 +9,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-
-private theorem exists_inverse_germ_of_smooth_rightInverse
-    {f r : ℂ → ℂ} {s O : Set ℂ} (hs : IsOpen s) (hO : IsOpen O)
-    (hf : ContDiffOn ℝ ∞ f s) (hr : ContDiffOn ℝ ∞ r O)
-    (hmaps : MapsTo r O s) (hright : ∀ y ∈ O, f (r y) = y)
-    {y : ℂ} (hy : y ∈ O) :
-    ∃ e : OpenPartialHomeomorph ℂ ℂ,
-      r y ∈ e.source ∧ e.source ⊆ s ∧ (e : ℂ → ℂ) = f ∧
-      ContDiffOn ℝ ∞ e.symm e.target ∧ y ∈ e.target ∧ e.symm =ᶠ[𝓝 y] r := by
-  have hfd := (hf.contDiffAt (hs.mem_nhds (hmaps hy))).differentiableAt (by simp)
-  have hrd := (hr.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
-  have hnear : f ∘ r =ᶠ[𝓝 y] id := by
-    filter_upwards [hO.mem_nhds hy] with q hq using hright q hq
-  have hder : (fderiv ℝ f (r y)).comp (fderiv ℝ r y) =
-      ContinuousLinearMap.id ℝ ℂ := by
-    rw [← fderiv_comp y hfd hrd, hnear.fderiv_eq, fderiv_id]
-  have hsurj : Function.Surjective (fderiv ℝ f (r y)) := by
-    intro v
-    exact ⟨fderiv ℝ r y v, congrArg (fun L : ℂ →L[ℝ] ℂ => L v) hder⟩
-  have hbij : Function.Bijective (fderiv ℝ f (r y)) :=
-    ⟨(LinearMap.injective_iff_surjective (f := (fderiv ℝ f (r y)).toLinearMap)).mpr hsurj,
-      hsurj⟩
-  let L : ℂ ≃L[ℝ] ℂ :=
-    (LinearEquiv.ofBijective (fderiv ℝ f (r y)).toLinearMap hbij).toContinuousLinearEquiv
-  have hL : (L : ℂ →L[ℝ] ℂ) = fderiv ℝ f (r y) := by ext v; rfl
-  obtain ⟨e, hre, hes, he, hei⟩ := Analysis.exists_smooth_localInverse hs hf (hmaps hy) L
-    (by rw [hL]; exact hfd.hasFDerivAt)
-  have hyTarget : y ∈ e.target := by
-    rw [← hright y hy, ← he]
-    exact e.map_source hre
-  have hnearSource : ∀ᶠ q in 𝓝 y, r q ∈ e.source :=
-    hrd.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds hre)
-  refine ⟨e, hre, hes, he, hei, hyTarget, ?_⟩
-  filter_upwards [hO.mem_nhds hy, hnearSource] with q hq hqs
-  have h := e.left_inv hqs
-  rw [he, hright q hq] at h
-  exact h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -104,7 +68,7 @@ theorem chartLeadingPlaneProjection_graph_equation_of_source_section
   refine ⟨hh, ?_⟩
   intro y hy
   obtain ⟨e, _, hes, he, hei, hye, hnear⟩ :=
-    exists_inverse_germ_of_smooth_rightInverse hs hO hf hr hmaps hright hy
+    Analysis.exists_smoothLocalInverse_of_rightInverse hs hO hf hr hmaps hright rfl hy
   let h₀ : ℂ → ℝ := fun q => Q N (X (e.symm q) - X a)
   have hheightNear : h₀ =ᶠ[𝓝 y] h := by
     filter_upwards [hO.mem_nhds hy, hnear] with q hq heq

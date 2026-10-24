@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentationPortHGI
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.FixedPoint
 import DifferentialGeometry.Geometry.Metric.Isometry.Covering
+import DifferentialGeometry.Geometry.Metric.Covering.DeckGroup
 
 noncomputable section
 
@@ -16,6 +17,32 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+
+private theorem isCancelSMul_subgroup_of_isCoveringMap
+    {X B : Type*} [PseudoEMetricSpace X] [TopologicalSpace B] [PreconnectedSpace X]
+    {p : X → B} (hp : IsCoveringMap p) (Γ : Subgroup (X ≃ᵢ X))
+    (hΓ : ∀ g : Γ, ∀ x, p ((g : X ≃ᵢ X) x) = p x) :
+    IsCancelSMul Γ X := by
+  refine isCancelSMul_iff_eq_one_of_smul_eq.mpr ?_
+  intro b z hz
+  apply Subtype.ext
+  apply IsometryEquiv.ext
+  have heq : ((b : X ≃ᵢ X) : X → X) = id :=
+    hp.eq_of_comp_eq (b : X ≃ᵢ X).continuous continuous_id
+      (funext (hΓ b)) z hz
+  exact congrFun heq
+
+private theorem exists_fixed_of_isOfFinOrder
+    {G : Type*} [Group G] [MulAction G (Hyperboloid E₃)]
+    [IsIsometricSMul G (Hyperboloid E₃)] (g : G) (hg : IsOfFinOrder g) :
+    ∃ x : Hyperboloid E₃, g • x = x := by
+  let _ : Finite (Subgroup.zpowers g) :=
+    Finite.of_equiv (Fin (orderOf g)) (finEquivZPowers hg)
+  let _ : IsIsometricSMul (Subgroup.zpowers g) (Hyperboloid E₃) :=
+    ⟨fun h => isometry_smul (Hyperboloid E₃) (h : G)⟩
+  obtain ⟨p, hp⟩ := Hyperboloid.fixedPoints_nonempty_of_finite (E := E₃)
+    (Subgroup.zpowers g)
+  exact ⟨p, hp ⟨g, Subgroup.mem_zpowers g⟩⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -81,7 +108,16 @@ theorem discreteTopology_range_normalizedUniversalCoverDeckRepresentation (g : S
     obtain ⟨γ, hγ⟩ := a.property
     rw [← hγ]
     exact proj_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i γ z
-  exact IsometryEquiv.discreteTopology_subgroup_of_isCoveringMap hpH ρ.range hρ
+  let : IsIsometricSMul ρ.range (Hyperboloid E₃) :=
+    ⟨fun b => (b : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃).isometry⟩
+  let : ContinuousSMul ρ.range (Hyperboloid E₃) :=
+    ⟨(IsometryEquiv.instContinuousSMul (X := Hyperboloid E₃)).continuous_smul.comp
+      (continuous_subtype_val.prodMap continuous_id)⟩
+  obtain ⟨hdisc, -⟩ :=
+    DifferentialGeometry.Geometry.Metric.discreteTopology_and_torsionFree_of_covering_action
+      hpH hρ (isCancelSMul_subgroup_of_isCoveringMap hpH ρ.range hρ)
+      (fun a ha => exists_fixed_of_isOfFinOrder a ha)
+  exact hdisc
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -150,15 +186,13 @@ theorem normalizedUniversalCoverDeckRepresentation_range_isOfFinOrder_iff_eq_one
     exact proj_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i γ z
   let : IsIsometricSMul ρ.range (Hyperboloid E₃) :=
     ⟨fun b => (b : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃).isometry⟩
-  let : IsCancelSMul ρ.range (Hyperboloid E₃) :=
-    isCancelSMul_iff_eq_one_of_smul_eq.mpr (by
-      intro b z hz
-      apply Subtype.ext
-      apply IsometryEquiv.ext
-      have heq : ((b : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) : Hyperboloid E₃ → Hyperboloid E₃) = id :=
-        hpH.eq_of_comp_eq (b : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃).continuous
-          continuous_id (funext (hρ b)) z hz
-      exact congrFun heq)
-  exact Hyperboloid.isOfFinOrder_iff_eq_one (E := E₃) ρ.range a
+  let : ContinuousSMul ρ.range (Hyperboloid E₃) :=
+    ⟨(IsometryEquiv.instContinuousSMul (X := Hyperboloid E₃)).continuous_smul.comp
+      (continuous_subtype_val.prodMap continuous_id)⟩
+  obtain ⟨-, htors⟩ :=
+    DifferentialGeometry.Geometry.Metric.discreteTopology_and_torsionFree_of_covering_action
+      hpH hρ (isCancelSMul_subgroup_of_isCoveringMap hpH ρ.range hρ)
+      (fun b hb => exists_fixed_of_isOfFinOrder b hb)
+  exact ⟨fun h => htors a h, fun h => h ▸ IsOfFinOrder.one⟩
 
 end DifferentialGeometry.Geometry.Hyperbolic

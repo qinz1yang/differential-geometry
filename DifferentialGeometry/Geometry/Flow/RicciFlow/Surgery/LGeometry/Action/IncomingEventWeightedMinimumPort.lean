@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWeightedContinuationPort
+import DifferentialGeometry.Analysis.Calculus.Semicontinuity
 
 set_option autoImplicit false
 noncomputable section
@@ -337,33 +338,17 @@ theorem traced_physical_weighted_minimum_right_control_of_event_window_data
     have harg : ContinuousAt (fun v : ℝ => -C * v ^ 2 / r ^ 2 - 32 * v / r) k := by
       fun_prop
     exact (Real.continuous_exp.continuousAt.comp harg).div continuousAt_id hk.ne'
-  have hrewrite (v : ℝ) :
-      Real.exp (-C * v ^ 2 / r ^ 2 - 32 * v / r) * m v / v = g v * m v := by
+  have hfun : (fun v : ℝ =>
+      Real.exp (-C * v ^ 2 / r ^ 2 - 32 * v / r) * m v / v) =
+      fun v => g v * m v := by
+    funext v
     dsimp only [g]
     ring
-  intro upper hupper
-  replace hupper : Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k / k < upper := hupper
-  rw [hrewrite k] at hupper
-  let η : ℝ := (upper - g k * m k) / (2 * g k)
-  have hη : 0 < η := div_pos (sub_pos.mpr hupper) (mul_pos (by norm_num) hgk)
-  have hnearAt : g k * (m k + η) < upper := by
-    have heq : g k * (m k + η) = g k * m k + (upper - g k * m k) / 2 := by
-      dsimp only [η]
-      field_simp [hgk.ne']
-    rw [heq]
-    linarith only [hupper]
+  rw [hfun]
+  apply DifferentialGeometry.Analysis.upperSemicontinuousWithinAt_mul_of_right_le hgcont hgk
+  intro η hη
   obtain ⟨d, hkd, _, hrightη⟩ := hright η hη
-  have hnear : ∀ᶠ v in 𝓝 k, g v * (m k + η) < upper :=
-    (hgcont.mul continuousAt_const).eventually (Iio_mem_nhds hnearAt)
-  have hpos : ∀ᶠ v in 𝓝 k, 0 < v := Ioi_mem_nhds hk
-  have hlt : ∀ᶠ v in 𝓝 k, v < d := Iio_mem_nhds hkd
-  filter_upwards [hnear.filter_mono nhdsWithin_le_nhds,
-    hpos.filter_mono nhdsWithin_le_nhds, hlt.filter_mono nhdsWithin_le_nhds,
-    self_mem_nhdsWithin] with v hnearv hvpos hvd hvk
-  rw [hrewrite v]
-  rcases eq_or_lt_of_le (Set.mem_Ici.mp hvk) with heq | hltv
-  · simpa only [← heq] using hupper
-  · have hm := (hrightη v ⟨hltv, hvd⟩).2.2.2.2.2.2
-    exact (mul_lt_mul_of_pos_left hm (div_pos (Real.exp_pos _) hvpos)).trans hnearv
+  filter_upwards [Ioo_mem_nhdsGT hkd] with v hv
+  exact (hrightη v hv).2.2.2.2.2.2
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

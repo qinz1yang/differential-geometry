@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
+import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -305,82 +306,6 @@ private lemma covChartMetricGramMatrix_entry_contDiffOn
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma covChartMetricGramMatrix_det_contDiffOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
-    ContDiffOn ℝ ∞
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        (covChartMetricGramMatrix (I := I) (M := M) g r s α y).det)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hexp :
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (covChartMetricGramMatrix (I := I) (M := M) g r s α y).det)
-        = fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            ∑ σ : Equiv.Perm (CompIdx E r s),
-              (Equiv.Perm.sign σ : ℝ) *
-                ∏ P : CompIdx E r s,
-                  covChartMetricGramMatrix (I := I) (M := M) g r s α y (σ P) P := by
-    funext y
-    rw [Matrix.det_apply]
-    simp [Units.smul_def]
-  rw [hexp]
-  refine ContDiffOn.sum (fun σ _ => ?_)
-  refine ContDiffOn.mul contDiffOn_const ?_
-  refine contDiffOn_prod (fun P _ => ?_)
-  exact covChartMetricGramMatrix_entry_contDiffOn (I := I) (M := M) g r s α
-    (σ P) P
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma covChartMetricGramMatrix_adjugate_entry_contDiffOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P Q : CompIdx E r s) :
-    ContDiffOn ℝ ∞
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        (covChartMetricGramMatrix (I := I) (M := M) g r s α y).adjugate P Q)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hexp :
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (covChartMetricGramMatrix (I := I) (M := M) g r s α y).adjugate P Q)
-        = fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            ∑ σ : Equiv.Perm (CompIdx E r s),
-              (Equiv.Perm.sign σ : ℝ) *
-                ∏ K : CompIdx E r s,
-                  (covChartMetricGramMatrix (I := I) (M := M) g r s α y).updateRow Q
-                    (Pi.single P (1 : ℝ)) (σ K) K := by
-    funext y
-    rw [Matrix.adjugate_apply, Matrix.det_apply]
-    simp [Units.smul_def]
-  rw [hexp]
-  refine ContDiffOn.sum (fun σ _ => ?_)
-  refine ContDiffOn.mul contDiffOn_const ?_
-  refine contDiffOn_prod (fun K _ => ?_)
-  by_cases hσK : σ K = Q
-  · have heq :
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            (covChartMetricGramMatrix (I := I) (M := M) g r s α y).updateRow Q
-              (Pi.single P (1 : ℝ)) (σ K) K)
-          = fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-              (Pi.single (M := fun _ : CompIdx E r s => ℝ) P (1 : ℝ)) K := by
-      funext y
-      rw [hσK, Matrix.updateRow_self]
-    rw [heq]
-    exact contDiffOn_const
-  · have heq :
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            (covChartMetricGramMatrix (I := I) (M := M) g r s α y).updateRow Q
-              (Pi.single P (1 : ℝ)) (σ K) K)
-          = fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-              covChartMetricGramMatrix (I := I) (M := M) g r s α y (σ K) K := by
-      funext y
-      rw [Matrix.updateRow_ne hσK]
-    rw [heq]
-    exact covChartMetricGramMatrix_entry_contDiffOn (I := I) (M := M) g r s α
-      (σ K) K
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem covChartMetricGramInv_entry_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P Q : CompIdx E r s) :
@@ -389,30 +314,14 @@ theorem covChartMetricGramInv_entry_contDiffOn
         covChartMetricGramInv (I := I) (M := M) g r s α y P Q)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hcongr : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
-      covChartMetricGramInv (I := I) (M := M) g r s α y P Q =
-        ((covChartMetricGramMatrix (I := I) (M := M) g r s α y).det)⁻¹ *
-          (covChartMetricGramMatrix (I := I) (M := M) g r s α y).adjugate P Q := by
-    intro y hy
-    rw [covChartMetricGramInv, Matrix.inv_def]
-    rw [Matrix.smul_apply, smul_eq_mul]
-    congr 1
-    exact Ring.inverse_eq_inv _
-  refine ContDiffOn.congr ?_ hcongr
-  refine ContDiffOn.mul ?_
-    (covChartMetricGramMatrix_adjugate_entry_contDiffOn (I := I) (M := M)
+  have h := contDiffOn_inv_of_entries
+    (U := chartTargetEuclid (I := I) (M := M) α)
+    (N := fun y => covChartMetricGramMatrix (I := I) (M := M) g r s α y)
+    (fun P Q => covChartMetricGramMatrix_entry_contDiffOn (I := I) (M := M)
       g r s α P Q)
-  intro y hy
-  have hdet_pos := covChartMetricGramMatrix_det_pos (I := I) (M := M) g r s α hy
-  have hdet_ne :
-      (covChartMetricGramMatrix (I := I) (M := M) g r s α y).det ≠ 0 :=
-    ne_of_gt hdet_pos
-  have hsmooth_inv : ContDiffAt ℝ ∞ (fun u : ℝ => u⁻¹)
-      (covChartMetricGramMatrix (I := I) (M := M) g r s α y).det :=
-    contDiffAt_inv _ hdet_ne
-  have h_at := covChartMetricGramMatrix_det_contDiffOn (I := I) (M := M)
-    g r s α y hy
-  exact hsmooth_inv.comp_contDiffWithinAt y h_at
+    (fun y hy => ne_of_gt (covChartMetricGramMatrix_det_pos (I := I) (M := M)
+      g r s α hy)) P Q
+  simpa only [covChartMetricGramInv] using h
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

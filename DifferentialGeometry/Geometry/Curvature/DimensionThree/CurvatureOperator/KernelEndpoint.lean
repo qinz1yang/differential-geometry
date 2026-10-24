@@ -1,5 +1,6 @@
 import Mathlib.Topology.Instances.Matrix
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullReactionRank
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.RankStability
 
 set_option autoImplicit false
 
@@ -46,8 +47,28 @@ theorem ker_eq_and_reaction_ker_of_eventually_const_ker
     change A b *ᵥ v = 0
     exact tendsto_nhds_unique hlim
       (tendsto_const_nhds.congr' (Filter.EventuallyEq.symm hzero))
-  have hkernel : K = LinearMap.ker (A b).mulVecLin :=
-    Submodule.eq_of_le_of_finrank_eq hle hdim
+  have hfin_ker_le : Module.finrank ℝ (LinearMap.ker (A b).mulVecLin) ≤
+      Module.finrank ℝ K := by
+    have hstable := matrix_rank_le_eventually_of_tendsto hA
+    obtain ⟨t, htrank, htker⟩ := (hstable.and hfixed).exists
+    have htK : Module.finrank ℝ (LinearMap.ker (A t).mulVecLin) =
+        Module.finrank ℝ K := by
+      rw [htker]
+    have hb := LinearMap.finrank_range_add_finrank_ker (A b).mulVecLin
+    have ht := LinearMap.finrank_range_add_finrank_ker (A t).mulVecLin
+    have hb3 : Module.finrank ℝ (LinearMap.range (A b).mulVecLin) +
+        Module.finrank ℝ (LinearMap.ker (A b).mulVecLin) = 3 := by
+      simpa [Fintype.card_fin] using hb
+    have ht3 : Module.finrank ℝ (LinearMap.range (A t).mulVecLin) +
+        Module.finrank ℝ (LinearMap.ker (A t).mulVecLin) = 3 := by
+      simpa [Fintype.card_fin] using ht
+    have hrank : Module.finrank ℝ (LinearMap.range (A b).mulVecLin) ≤
+        Module.finrank ℝ (LinearMap.range (A t).mulVecLin) := by
+      simpa only [Matrix.rank] using htrank
+    omega
+  have hkernel : K = LinearMap.ker (A b).mulVecLin := by
+    refine Submodule.eq_of_le_of_finrank_eq hle ?_
+    exact le_antisymm (Submodule.finrank_mono hle) hfin_ker_le
   have hQ : ContinuousWithinAt (fun t => hamiltonIveyMatrixReaction (A t))
       (Set.Iio b) b :=
     curvature_reaction_continuous.continuousAt.comp_continuousWithinAt hA

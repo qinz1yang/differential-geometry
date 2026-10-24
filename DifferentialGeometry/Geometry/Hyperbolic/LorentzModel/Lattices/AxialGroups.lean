@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+import DifferentialGeometry.Topology.Algebra.Group.VirtualCyclic
 
 noncomputable section
 
@@ -103,25 +104,12 @@ theorem exists_finiteIndex_zpowers_of_finite_ker_cyclic_range
     {G G' : Type*} [Group G] [Group G'] (f : G →* G')
     [Finite f.ker] [IsCyclic f.range] :
     ∃ a : G, (Subgroup.zpowers a).FiniteIndex := by
-  obtain ⟨b, hb⟩ := IsCyclic.exists_generator (α := f.range)
-  obtain ⟨a, ha⟩ := b.property
-  let C := Subgroup.zpowers a
-  have hsurj : Function.Surjective (fun k : f.ker => (QuotientGroup.mk (k : G) : G ⧸ C)) := by
-    intro q
-    induction q using Quotient.inductionOn with
-    | h g =>
-      obtain ⟨j, hj⟩ := hb (f.rangeRestrict g)
-      have hj' : f (a ^ j) = f g := by
-        rw [map_zpow, ha]
-        exact congrArg Subtype.val hj
-      let k : f.ker := ⟨g * (a ^ j)⁻¹, by
-        rw [MonoidHom.mem_ker, map_mul, map_inv, hj', mul_inv_cancel]⟩
-      refine ⟨k, QuotientGroup.eq.mpr ?_⟩
-      change (g * (a ^ j)⁻¹)⁻¹ * g ∈ C
-      simpa only [_root_.mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one] using
-        (Subgroup.zpowers a).zpow_mem (Subgroup.mem_zpowers a) j
-  let : Finite (G ⧸ C) := Finite.of_surjective _ hsurj
-  exact ⟨a, Subgroup.finiteIndex_of_finite_quotient⟩
+  let : Group.IsVirtuallyCyclic G :=
+    DifferentialGeometry.Group.isVirtuallyCyclic_of_finite_ker_of_isCyclic_range f
+  obtain ⟨C, hC, hfi⟩ :=
+    Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex G
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  exact ⟨a, by simpa [ha] using hfi⟩
 
 theorem exists_finiteIndex_zpowers_of_two_fixed (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hΓ : IsDiscrete (SetLike.coe Γ)) (ξ η : BoundaryH n) (hne : ξ ≠ η)
@@ -135,41 +123,41 @@ theorem exists_finiteIndex_zpowers_of_two_fixed (hn : 1 ≤ n) (Γ : Subgroup (P
 theorem exists_finiteIndex_zpowers_of_mulEquiv {G G' : Type*} [Group G] [Group G']
     (e : G ≃* G') (h : ∃ a : G, (Subgroup.zpowers a).FiniteIndex) :
     ∃ a : G', (Subgroup.zpowers a).FiniteIndex := by
-  obtain ⟨a, ha⟩ := h
-  refine ⟨e a, ⟨?_⟩⟩
-  change (Subgroup.zpowers (e.toMonoidHom a)).index ≠ 0
-  rw [← MonoidHom.map_zpowers e.toMonoidHom a,
-    Subgroup.index_map_of_bijective (f := e.toMonoidHom) e.bijective]
-  exact ha.index_ne_zero
+  let : Group.IsVirtuallyCyclic G := by
+    obtain ⟨a, ha⟩ := h
+    exact ⟨Subgroup.zpowers a, inferInstance, ha⟩
+  let : Group.IsVirtuallyCyclic G' :=
+    Group.IsVirtuallyCyclic.of_injective e.symm.toMonoidHom e.symm.injective
+  obtain ⟨C, hC, hfi⟩ := Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex G'
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  exact ⟨a, by simpa [ha] using hfi⟩
 
 theorem exists_finiteIndex_zpowers_of_finiteIndex_subgroup
     {G : Type*} [Group G] (H : Subgroup G) [H.FiniteIndex]
     (h : ∃ a : H, (Subgroup.zpowers a).FiniteIndex) :
     ∃ a : G, (Subgroup.zpowers a).FiniteIndex := by
-  obtain ⟨a, ha⟩ := h
+  let : Group.IsVirtuallyCyclic H := by
+    obtain ⟨a, ha⟩ := h
+    exact ⟨Subgroup.zpowers a, inferInstance, ha⟩
+  obtain ⟨C, hC, hfi⟩ := Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex H
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  have hfi' : (Subgroup.zpowers a).FiniteIndex := by simpa [ha] using hfi
   refine ⟨a, ⟨?_⟩⟩
   change (Subgroup.zpowers (H.subtype a)).index ≠ 0
   rw [← MonoidHom.map_zpowers H.subtype a, Subgroup.index_map_subtype]
-  exact mul_ne_zero ha.index_ne_zero Subgroup.FiniteIndex.index_ne_zero
+  exact mul_ne_zero hfi'.index_ne_zero Subgroup.FiniteIndex.index_ne_zero
 
 theorem exists_finiteIndex_zpowers_subgroup {G : Type*} [Group G]
     (H : Subgroup G) (h : ∃ a : G, (Subgroup.zpowers a).FiniteIndex) :
     ∃ a : H, (Subgroup.zpowers a).FiniteIndex := by
-  obtain ⟨a, ha⟩ := h
-  let := ha
-  let C := (Subgroup.zpowers a).subgroupOf H
-  let j : C →* Subgroup.zpowers a :=
-    (H.subtype.comp C.subtype).codRestrict _ (fun c => c.property)
-  have hj : Function.Injective j := by
-    intro c d hcd
-    apply Subtype.ext
-    apply Subtype.ext
-    exact congrArg (fun z : Subgroup.zpowers a => (z : G)) hcd
-  let : IsCyclic C := isCyclic_of_injective j hj
-  obtain ⟨b, hb⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp inferInstance
-  refine ⟨b, ?_⟩
-  rw [hb]
-  exact inferInstanceAs (((Subgroup.zpowers a).subgroupOf H).FiniteIndex)
+  let : Group.IsVirtuallyCyclic G := by
+    obtain ⟨a, ha⟩ := h
+    exact ⟨Subgroup.zpowers a, inferInstance, ha⟩
+  let : Group.IsVirtuallyCyclic H :=
+    Group.IsVirtuallyCyclic.of_injective H.subtype H.subtype_injective
+  obtain ⟨C, hC, hfi⟩ := Group.IsVirtuallyCyclic.exists_isCyclic_and_finiteIndex H
+  obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top C).mp hC
+  exact ⟨a, by simpa [ha] using hfi⟩
 
 theorem exists_finiteIndex_zpowers_of_pair (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hΓ : IsDiscrete (SetLike.coe Γ)) (ξ η : BoundaryH n) (hne : ξ ≠ η)

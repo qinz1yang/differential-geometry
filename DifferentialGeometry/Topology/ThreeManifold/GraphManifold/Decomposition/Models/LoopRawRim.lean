@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+import DifferentialGeometry.Geometry.Boundary.Corner
 
 set_option autoImplicit false
 noncomputable section
@@ -74,11 +75,22 @@ theorem loopRaw_rimCenter_notInterior (b : Bool) (θ : Circle) :
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).source := by
     apply (standardLoopBallHandleCycle.rim_source _ b).mpr
     constructor <;> norm_num
+  have hnot : ((0 : ℝ), (0 : ℝ)) ∉
+      interior ({v : ℝ × ℝ | (ContinuousLinearMap.fst ℝ ℝ ℝ) v ≤ 0} ∪
+        {v : ℝ × ℝ | (ContinuousLinearMap.snd ℝ ℝ ℝ) v ≤ 0}) := by
+    rw [DifferentialGeometry.Geometry.Boundary.interior_union_setOf_le_eq
+      (l1 := ContinuousLinearMap.fst ℝ ℝ ℝ)
+      (l2 := ContinuousLinearMap.snd ℝ ℝ ℝ)
+      (hpos := ⟨(1, 1), by norm_num, by norm_num⟩)]
+    simp
+  have heq : ((Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ))ᶜ : Set (ℝ × ℝ)) =
+      {v : ℝ × ℝ | (ContinuousLinearMap.fst ℝ ℝ ℝ) v ≤ 0} ∪
+        {v : ℝ × ℝ | (ContinuousLinearMap.snd ℝ ℝ ℝ) v ≤ 0} := by
+    ext v
+    simp only [mem_compl_iff, mem_prod, mem_Ioi, mem_union, mem_ofPred_eq, not_and_or, not_lt,
+      ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd']
   have hi := ((rawRim_image b).interior hs).mp hp
-  rw [interior_prod_eq,interior_univ] at hi
-  have hzero := hi.2
-  rw [interior_eq_compl_closure_compl,compl_compl,closure_prod_eq,closure_Ioi]
-    at hzero
-  exact hzero (by simp only [mem_prod,mem_Ici]; exact ⟨le_rfl,le_rfl⟩)
+  rw [interior_prod_eq, interior_univ] at hi
+  exact hnot (heq ▸ hi.2)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

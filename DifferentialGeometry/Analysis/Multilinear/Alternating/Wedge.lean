@@ -2267,22 +2267,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 open Fin
 
 lemma domDomCongr_finAddFlip_wedge_self (g : M [⋀^Fin m]→L[𝕜] 𝕜) :
-    domDomCongr finAddFlip (g∧[𝕜]g) = (g∧[𝕜]g) := by
-  ext x
-  rw[wedge_product_mul, uncurryFinAdd, domDomCongr_apply, domDomCongr_apply, uncurrySum_apply,
-    _root_.sum_apply, wedge_product_mul, uncurryFinAdd, domDomCongr_apply,
-    uncurrySum_apply, _root_.sum_apply]
-  conv_rhs => rw[← Equiv.sum_comp Equiv.Perm.finAddFlipEquivEqFin]
-  apply Finset.sum_congr rfl
-  rintro σ -
-  refine Quotient.inductionOn' σ fun σ₁ => ?_
-  rw [show Equiv.Perm.finAddFlipEquivEqFin (Quotient.mk'' σ₁) =
-      Quotient.mk'' (Equiv.Perm.sumCommPermEqFin σ₁) from rfl]
-  rw[uncurrySum_summand_eval]
-  rw[uncurrySum_summand_eval]
-  simp only [Equiv.Perm.sign_sumCommPerm_eqFin, Units.smul_def,
-    ContinuousLinearMap.compContinuousAlternatingMap₂_apply, ContinuousLinearMap.mul_apply']
-  simp [Function.comp_def, finAddFlip, mul_comm]
+    domDomCongr finAddFlip (g∧[𝕜]g) = (g∧[𝕜]g) :=
+  (wedge_product_swap g g).symm
 
 theorem wedge_self_odd_zero (g : M [⋀^Fin m]→L[𝕜] 𝕜) (m_odd : Odd m) (h2 : (2 : 𝕜) ≠ 0) :
     (g ∧[𝕜] g) = 0 := by

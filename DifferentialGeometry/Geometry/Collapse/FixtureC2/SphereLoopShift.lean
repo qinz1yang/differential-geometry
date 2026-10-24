@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
+import DifferentialGeometry.Geometry.Metric.Product.Circle
 
 set_option autoImplicit false
 noncomputable section
@@ -173,30 +174,98 @@ theorem loopDist_le_cylS (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
   rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul, cyl_edist] at h
   exact ENNReal.toReal_le_of_le_ofReal dist_nonneg h
 
+
+theorem loopDist_eq_iInf_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
+    loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
+      ⨅ y' : {y' : sphereCylinder // loopCoverS ℓ a y' = loopCoverS ℓ a y},
+        dist x y'.val := by
+  have hbdd : BddBelow (Set.range fun y' :
+      {y' : sphereCylinder // loopCoverS ℓ a y' = loopCoverS ℓ a y} =>
+      dist x y'.val) :=
+    ⟨0, by rintro _ ⟨y', rfl⟩; exact dist_nonneg⟩
+  have hne : Nonempty {y' : sphereCylinder //
+      loopCoverS ℓ a y' = loopCoverS ℓ a y} := ⟨⟨y, rfl⟩⟩
+  refine le_antisymm ?_ ?_
+  · refine @le_ciInf ℝ {y' : sphereCylinder //
+        loopCoverS ℓ a y' = loopCoverS ℓ a y} _ hne _ _ ?_
+    intro y'
+    simpa only [y'.property] using loopDist_le_cylS ℓ a hℓ x y'.val
+  · have h := le_edistOf_of_coveringMap_localPullMetric slimSphereMetric (loopMetric ℓ hℓ)
+      (loopCoverS_isLocalDiffeomorph ℓ a hℓ)
+      (loopCoverS_isCoveringMap ℓ a hℓ).1 (localPull_loopMetricS ℓ a hℓ)
+      (r := ENNReal.ofReal (⨅ y' : {y' : sphereCylinder //
+        loopCoverS ℓ a y' = loopCoverS ℓ a y}, dist x y'.val))
+      x (loopCoverS ℓ a y) (fun x' hx' => by
+        rw [cyl_edist]
+        exact ENNReal.ofReal_le_ofReal (ciInf_le hbdd ⟨x', hx'⟩))
+    have hfin := riemannianEDistOf_ne_top (loopMetric ℓ hℓ)
+      (loopCoverS ℓ a x) (loopCoverS ℓ a y)
+    exact (ENNReal.ofReal_le_iff_le_toReal hfin).mp h
+
+theorem loopDist_eq_iInf_round_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
+    loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
+      ⨅ n : ℤ, Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2 - n * ℓ) ^ 2) := by
+  have hdistX : ∀ x y : sphereCylinder, dist x y =
+      Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2) ^ 2) := by
+    intro x y
+    rw [← Real.sqrt_sq (dist_nonneg (x := x) (y := y)), cyl_sq_dist]
+    congr 1
+    ring
+  have hcover : ∀ x y : sphereCylinder, loopCoverS ℓ a x = loopCoverS ℓ a y ↔
+      x.1 = y.1 ∧ ∃ n : ℤ, y.2 = x.2 + n * ℓ := fun x y => loopCoverS_eq_iff_FXC2 a hℓ
+  have hdist : ∀ x y : sphereCylinder,
+      loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
+        ⨅ y' : {y' : sphereCylinder //
+          loopCoverS ℓ a y' = loopCoverS ℓ a y}, dist x y'.val :=
+    loopDist_eq_iInf_FXC2 ℓ a hℓ
+  have h := dist_eq_iInf_of_covering_cylinder (l := ℓ) hℓ
+    (dZ := sphereDist) (dY := loopDist ℓ hℓ)
+    (fst := Prod.fst) (snd := Prod.snd) (mk := Prod.mk) (cover := loopCoverS ℓ a)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) hdistX hcover hdist x y
+  simpa only [Prod.fst, Prod.snd] using h
+
+theorem loopDist_eq_cylS_of_round_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
+    loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
+      dist x (y.1, y.2 + round ((x.2 - y.2) / ℓ) * ℓ) := by
+  rw [loopDist_eq_iInf_round_FXC2 ℓ a hℓ x y]
+  have hbdd : BddBelow (Set.range fun n : ℤ =>
+      Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2 - n * ℓ) ^ 2)) :=
+    ⟨0, by rintro _ ⟨n, rfl⟩; exact Real.sqrt_nonneg _⟩
+  have h0 : (⨅ n : ℤ, Real.sqrt (sphereDist x.1 y.1 ^ 2 +
+      (x.2 - y.2 - n * ℓ) ^ 2)) =
+      Real.sqrt (sphereDist x.1 y.1 ^ 2 +
+        (x.2 - y.2 - round ((x.2 - y.2) / ℓ) * ℓ) ^ 2) := by
+    refine le_antisymm ?_ ?_
+    · simpa using ciInf_le hbdd (round ((x.2 - y.2) / ℓ))
+    · refine le_ciInf fun n => ?_
+      refine Real.sqrt_le_sqrt ?_
+      exact add_le_add (le_refl _) (AddCircle.sq_sub_round_le hℓ x.2 y.2 n)
+  rw [h0]
+  apply (sq_eq_sq₀ (Real.sqrt_nonneg _) dist_nonneg).mp
+  rw [Real.sq_sqrt (by positivity), cyl_sq_dist]
+  ring
+
 theorem loopDist_eq_cylS_of_close (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder)
     (hxy : |x.2 - y.2| ≤ ℓ / 2) :
     loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) = dist x y := by
-  apply le_antisymm (loopDist_le_cylS ℓ a hℓ x y)
-  have hcov := (loopCoverS_isCoveringMap ℓ a hℓ).1
-  have h := le_edistOf_of_coveringMap_localPullMetric slimSphereMetric (loopMetric ℓ hℓ)
-    (loopCoverS_isLocalDiffeomorph ℓ a hℓ) hcov (localPull_loopMetricS ℓ a hℓ)
-    (r := ENNReal.ofReal (dist x y)) x (loopCoverS ℓ a y) (fun x' hx' => by
-      obtain ⟨h1, n, hn⟩ := (loopCoverS_eq_iff_FXC2 a hℓ).mp hx'
-      rw [cyl_edist]
-      apply ENNReal.ofReal_le_ofReal
-      have hs := cyl_sq_dist x y
-      have hs' := cyl_sq_dist x x'
-      have hsq := sq_le_sq_sub_int ℓ (x.2 - y.2) hℓ hxy (-n)
-      rw [← h1] at hs
-      have h6 : (x.2 - x'.2) ^ 2 = (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 := by
-        have : x'.2 = y.2 - n * ℓ := by linarith
-        rw [this]
-        push_cast
-        ring
-      have h7 : dist x y ^ 2 ≤ dist x x' ^ 2 := by nlinarith
-      exact le_of_sq_le_sq h7 dist_nonneg)
-  have hne := riemannianEDistOf_ne_top (loopMetric ℓ hℓ) (loopCoverS ℓ a x)
-    (loopCoverS ℓ a y)
-  exact (ENNReal.ofReal_le_iff_le_toReal hne).mp h
+  rw [loopDist_eq_iInf_round_FXC2 ℓ a hℓ x y]
+  have hmin : ∀ n : ℤ, (x.2 - y.2) ^ 2 ≤ (x.2 - y.2 - n * ℓ) ^ 2 :=
+    fun n => sq_le_sq_sub_int ℓ (x.2 - y.2) hℓ hxy n
+  have hbdd : BddBelow (Set.range fun n : ℤ =>
+      Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2 - n * ℓ) ^ 2)) :=
+    ⟨0, by rintro _ ⟨n, rfl⟩; exact Real.sqrt_nonneg _⟩
+  have h0 : (⨅ n : ℤ, Real.sqrt (sphereDist x.1 y.1 ^ 2 +
+      (x.2 - y.2 - n * ℓ) ^ 2)) =
+      Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2) ^ 2) := by
+    refine le_antisymm ?_ ?_
+    · simpa using ciInf_le hbdd 0
+    refine le_ciInf fun n => ?_
+    refine Real.sqrt_le_sqrt ?_
+    exact add_le_add (le_refl _) (hmin n)
+  rw [h0]
+  rw [show sphereDist x.1 y.1 ^ 2 + (x.2 - y.2) ^ 2 = dist x y ^ 2 by
+    rw [cyl_sq_dist]
+    ring]
+  exact Real.sqrt_sq dist_nonneg
 
 end DifferentialGeometry.Geometry.Collapse

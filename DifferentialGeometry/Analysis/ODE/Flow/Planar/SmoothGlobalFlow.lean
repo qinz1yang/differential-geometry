@@ -1,6 +1,8 @@
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Calculus.Deriv.Add
 import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+import DifferentialGeometry.Analysis.ODE.Flow.Complete
 
 noncomputable section
 open Set Filter Topology
@@ -15,44 +17,35 @@ theorem contDiff_globalIntegralCurveFamily
     (hzero : ∀ x, Γ x 0 = x)
     (hderiv : ∀ x t, HasDerivAt (Γ x) (v (Γ x t)) t) :
     ContDiff ℝ ∞ (Function.uncurry Γ) := by
-  have hcont (x : E) : Continuous (Γ x) := continuous_iff_continuousAt.mpr
-    (fun t ↦ (hderiv x t).continuousAt)
-  have hslice (t : ℝ) : ContDiff ℝ ∞ (fun x ↦ Γ x t) := by
-    let R := |t| + 1
-    have hR : 0 < R := by dsimp [R]; positivity
-    apply contDiffOn_univ.mp
-    apply DifferentialGeometry.Analysis.ODE.Flow.flow_slice_smooth hv isOpen_univ
-      (a := -R) (b := R) (t₀ := 0) ⟨by linarith, hR⟩
-      (fun x _ ↦ hzero x) (fun x _ ↦ (hcont x).continuousOn)
-      (fun x _ t _ ↦ hderiv x t) t
-    exact ⟨by dsimp [R]; linarith [neg_abs_le t], by dsimp [R]; linarith [le_abs_self t]⟩
-  apply contDiff_iff_contDiffAt.mpr
-  rintro ⟨x, t⟩
-  have hjoint : ContDiffOn ℝ ∞ (Function.uncurry Γ) (univ ×ˢ Icc (t - 1) (t + 1)) :=
-    DifferentialGeometry.Analysis.ODE.Flow.flow_joint_right_on isOpen_univ hv.contDiffOn
-      isOpen_univ (hslice (t - 1)).contDiffOn
-      (fun y _ ↦ ⟨rfl, fun s _ ↦ (hderiv y s).hasDerivWithinAt⟩)
-      (fun _ _ _ _ ↦ mem_univ _)
-  exact hjoint.contDiffAt (prod_mem_nhds Filter.univ_mem (Icc_mem_nhds (by linarith) (by linarith)))
-
-omit [FiniteDimensional ℝ E] in
-private theorem integralCurveFamily_add
-    {v : E → E} (hv : ContDiff ℝ ∞ v) {Γ : E → ℝ → E}
-    (hzero : ∀ x, Γ x 0 = x)
-    (hderiv : ∀ x t, HasDerivAt (Γ x) (v (Γ x t)) t)
-    (x : E) (s t : ℝ) : Γ x (s + t) = Γ (Γ x s) t := by
-  let R := |t| + 1
-  have hR : 0 < R := by dsimp [R]; positivity
-  have hshift (r : ℝ) : HasDerivAt (fun r ↦ Γ x (s + r))
-      (v (Γ x (s + r))) r := by
-    simpa only [one_smul, zero_add, Pi.add_apply, id_eq, Function.comp_def] using
-      (hderiv x (s + r)).scomp r
-      ((hasDerivAt_const r s).add (hasDerivAt_id r))
-  have heq := DifferentialGeometry.Analysis.ODE.Flow.orbit_unique_smooth
-    (hv.of_le (by norm_num)) (a := -R) (b := R) (t₀ := 0)
-    ⟨by linarith, hR⟩ (fun r _ ↦ hshift r) (fun r _ ↦ hderiv (Γ x s) r)
-    (by simp [hzero])
-  exact heq ⟨by dsimp [R]; linarith [neg_abs_le t], by dsimp [R]; linarith [le_abs_self t]⟩
+  let V : (x : E) → TangentSpace 𝓘(ℝ, E) x := v
+  have hV : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).tangent) ∞
+      (fun x : E ↦ (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, E) E)) := by
+    exact contMDiff_vectorSpace_iff_contDiff.mpr (by simpa [V] using hv)
+  have hΓM (x : E) : IsMIntegralCurve (Γ x) V := by
+    exact isMIntegralCurve_iff_isMIntegralCurveOn.mpr
+      (isMIntegralCurveOn_iff_isIntegralCurveOn.mpr (fun t _ ↦ (hderiv x t).hasDerivWithinAt))
+  let hcompleteM : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧ IsMIntegralCurve γ V :=
+    fun x ↦ ⟨Γ x, hzero x, hΓM x⟩
+  have hflow := DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_complete
+    V hV hcompleteM
+  rw [← modelWithCornersSelf_prod] at hflow
+  rw [chartedSpaceSelf_prod] at hflow
+  have hEq (x : E) :
+      DifferentialGeometry.Analysis.ODE.curveAt V hcompleteM x = Γ x := by
+    apply DifferentialGeometry.Analysis.ODE.integralCurve_eq_of_agree_zero V
+      (hV.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞))
+      (DifferentialGeometry.Analysis.ODE.curveAt_integralCurve V hcompleteM x) (hΓM x)
+    simp [DifferentialGeometry.Analysis.ODE.curveAt_zero, hzero]
+  have hcomp : ContDiff ℝ ∞ (fun p : E × ℝ ↦
+      DifferentialGeometry.Analysis.ODE.curveAt V hcompleteM p.1 p.2) :=
+    hflow.contDiff.comp (contDiff_snd.prodMk contDiff_fst)
+  have hcur : (fun p : E × ℝ ↦
+      DifferentialGeometry.Analysis.ODE.curveAt V hcompleteM p.1 p.2) =
+      Function.uncurry Γ := by
+    funext p
+    exact congrFun (hEq p.1) p.2
+  rw [hcur] at hcomp
+  exact hcomp
 
 theorem exists_smoothFlow_of_globalIntegralCurves
     {v : E → E} (hv : ContDiff ℝ ∞ v)
@@ -63,29 +56,34 @@ theorem exists_smoothFlow_of_globalIntegralCurves
       D 0 = Diffeomorph.refl 𝓘(ℝ, E) E ∞ ∧
       (∀ s t, D (s + t) = (D s).trans (D t)) ∧
       ∀ t, (D t).symm = D (-t) := by
-  choose Γ hzero hderiv using hcomplete
-  have hsmooth := contDiff_globalIntegralCurveFamily hv hzero hderiv
-  have hadd := integralCurveFamily_add hv hzero hderiv
-  let D (t : ℝ) : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
-    { toEquiv :=
-        { toFun := fun x ↦ Γ x t
-          invFun := fun x ↦ Γ x (-t)
-          left_inv := fun x ↦ by
-            change Γ (Γ x t) (-t) = x
-            rw [← hadd, add_neg_cancel, hzero]
-          right_inv := fun x ↦ by
-            change Γ (Γ x (-t)) t = x
-            rw [← hadd, neg_add_cancel, hzero] }
-      contMDiff_toFun := (hsmooth.comp (contDiff_id.prodMk contDiff_const)).contMDiff
-      contMDiff_invFun := (hsmooth.comp (contDiff_id.prodMk contDiff_const)).contMDiff }
-  refine ⟨D, hsmooth.comp (contDiff_snd.prodMk contDiff_fst), hderiv, ?_, ?_, ?_⟩
-  · apply Diffeomorph.ext
-    exact hzero
+  let V : (x : E) → TangentSpace 𝓘(ℝ, E) x := v
+  have hV : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).tangent) ∞
+      (fun x : E ↦ (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, E) E)) := by
+    exact contMDiff_vectorSpace_iff_contDiff.mpr (by simpa [V] using hv)
+  have hcompleteM : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧ IsMIntegralCurve γ V := by
+    intro x
+    obtain ⟨γ, h0, hd⟩ := hcomplete x
+    exact ⟨γ, h0, isMIntegralCurve_iff_isMIntegralCurveOn.mpr
+      (isMIntegralCurveOn_iff_isIntegralCurveOn.mpr (fun t _ ↦ (hd t).hasDerivWithinAt))⟩
+  let D : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
+    fun t ↦ DifferentialGeometry.Analysis.ODE.curveAtDiffeomorph V hV hcompleteM t
+  have hflow := DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_complete
+    V hV hcompleteM
+  rw [← modelWithCornersSelf_prod] at hflow
+  rw [chartedSpaceSelf_prod] at hflow
+  refine ⟨D, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa [D] using hflow.contDiff
+  · intro x t
+    have h := DifferentialGeometry.Analysis.ODE.curveAt_integralCurve V hcompleteM x
+    have hInt : IsIntegralCurve
+        (fun r ↦ DifferentialGeometry.Analysis.ODE.curveAt V hcompleteM x r) (fun _ ↦ V) :=
+      isIntegralCurveOn_univ.mp
+        (isMIntegralCurveOn_iff_isIntegralCurveOn.mp (h.isMIntegralCurveOn univ))
+    simpa [D] using hInt t
+  · exact DifferentialGeometry.Analysis.ODE.curveAtDiffeomorph_zero V hV hcompleteM
   · intro s t
-    apply Diffeomorph.ext
-    exact fun x ↦ hadd x s t
+    exact DifferentialGeometry.Analysis.ODE.curveAtDiffeomorph_add V hV hcompleteM s t
   · intro t
-    apply Diffeomorph.ext
-    exact fun _ ↦ rfl
+    exact DifferentialGeometry.Analysis.ODE.curveAtDiffeomorph_symm V hV hcompleteM t
 
 end DifferentialGeometry.Analysis

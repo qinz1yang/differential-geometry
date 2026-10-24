@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
 
 noncomputable section
 
-open scoped ContDiff
+open scoped ContDiff Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -41,6 +41,40 @@ theorem contDiffAt_inv_of_entries (N : X → Matrix (Fin n) (Fin n) ℝ)
   rw [hcongr]
   exact ((contDiff_det_of_entries N hN).contDiffAt.inv hx₀).mul
     (contDiff_adjugate_of_entries N hN k l).contDiffAt
+
+theorem contDiffOn_inv_of_entries
+    {ι X : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {U : Set X} {N : X → Matrix ι ι ℝ}
+    (hN : ∀ i j : ι, ContDiffOn ℝ ∞ (fun x => N x i j) U)
+    (hdet : ∀ x ∈ U, (N x).det ≠ 0) (i j : ι) :
+    ContDiffOn ℝ ∞ (fun x => (N x)⁻¹ i j) U := by
+  classical
+  have hmatrix : ContDiffOn ℝ ∞ (fun x => N x) U :=
+    contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr (hN a)
+  have hdetcd : ContDiffOn ℝ ∞ (fun x => (N x).det) U :=
+    (Matrix.contDiff_det (𝕜 := ℝ) (n := ∞)).comp_contDiffOn hmatrix
+  have hadj : ContDiffOn ℝ ∞ (fun x => (N x).adjugate i j) U := by
+    have hupd : ∀ a b : ι,
+        ContDiffOn ℝ ∞
+          (fun x => (N x).updateRow j (Pi.single i 1) a b) U := by
+      intro a b
+      rcases eq_or_ne a j with h | h
+      · subst h
+        simp only [Matrix.updateRow_self]
+        exact contDiffOn_const
+      · simp only [Matrix.updateRow_ne h]
+        exact hN a b
+    have hdetupd : ContDiffOn ℝ ∞
+        (fun x => ((N x).updateRow j (Pi.single i 1)).det) U :=
+      (Matrix.contDiff_det (𝕜 := ℝ) (n := ∞)).comp_contDiffOn
+        (contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr (hupd a))
+    simpa only [Matrix.adjugate_apply] using hdetupd
+  refine ContDiffOn.congr ((hdetcd.inv hdet).mul hadj) ?_
+  intro x hx
+  rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
+  simp only [Pi.inv_apply]
+
 
 end Analysis
 end DifferentialGeometry

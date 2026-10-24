@@ -50,22 +50,8 @@ theorem hasTwoComplementComponents_of_alexanderDualityH0Certificate
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (𝓘(ℝ, EuclideanThree)) ∞ e)
     (hAD : HasAlexanderDualityH0Certificate e) :
     HasTwoComplementComponents e := by
-  have hcompact : IsCompact (Set.range e) :=
-    isCompact_range he.contMDiff.continuous
-  have hne : Set.range e ≠ (Set.univ : Set EuclideanThree) := by
-    intro hrange
-    have huniv : IsCompact (Set.univ : Set EuclideanThree) := by
-      rw [← hrange]
-      exact hcompact
-    exact (not_compactSpace_iff.mpr (inferInstance : NoncompactSpace EuclideanThree))
-      (isCompact_univ_iff.mp huniv)
-  let X := ({x : EuclideanThree | x ∉ Set.range e} : Set EuclideanThree)
-  let _ : Nonempty X :=
-    Set.Nonempty.to_subtype (Set.nonempty_compl.mpr hne)
-  let _ : LocallyPathConnectedSpace X :=
-    hcompact.isClosed.isOpen_compl.locallyPathConnectedSpace
-  exact connectedComponents_equiv_fin_two_of_reducedSingularH0_iso_int
-    (TopCat.of X) hAD
+  exact hasTwoComplementComponents_of_isCompact_of_alexanderDualityH0Certificate e
+    (isCompact_range he.contMDiff.continuous) hAD
 
 noncomputable def BothComponentsApproachSphere
     (e : SphereTwo → EuclideanThree)

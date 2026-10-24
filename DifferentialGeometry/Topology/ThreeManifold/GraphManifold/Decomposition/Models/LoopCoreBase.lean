@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreFace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
 
 set_option autoImplicit false
 noncomputable section
@@ -66,13 +67,10 @@ theorem loopCoreBaseCircle_embedding : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ l
   have hd : ContMDiffAt (𝓡 2) (𝓡 1) ∞ coreBaseInverse (loopCoreBaseCircle θ) :=
     (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hne)).comp
       (loopCoreBaseCircle θ) hzSmooth.contMDiffAt
-  have he := mfderiv_comp θ (hd.mdifferentiableAt (by simp))
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_leftInverse
     (loopCoreBaseCircle_smooth.mdifferentiableAt (by simp))
-  rw [hc, mfderiv_id] at he
-  intro v w hvw
-  have hh := congrArg (mfderiv (𝓡 2) (𝓡 1) coreBaseInverse (loopCoreBaseCircle θ)) hvw
-  rw [← ContinuousLinearMap.comp_apply, ← he, ← ContinuousLinearMap.comp_apply, ← he] at hh
-  exact hh
+    (hd.mdifferentiableAt (by simp))
+    (Filter.EventuallyEq.of_eq hc)
 
 theorem loopCoreBaseCircle_image : Subtype.val '' Set.range loopCoreBaseCircle =
     {z : EuclideanSpace ℝ (Fin 2) | ‖z‖ ^ 2 = 1 / 8} := by

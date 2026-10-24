@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.RadiusScaling
 
 set_option autoImplicit false
 
@@ -16,43 +17,75 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
+private local instance instMeasurableCarrier (P : OrientedThreeStage.{u}) :
+    MeasurableSpace P.Carrier := borel P.Carrier
+
+private local instance instBorelCarrier (P : OrientedThreeStage.{u}) :
+    BorelSpace P.Carrier := ⟨rfl⟩
+
 theorem controlledBallVolumeFromReducedVolume_holds (θ : ℝ) (hθ : 0 < θ) :
     ControlledBallVolumeFromReducedVolume.{u} θ := by
   obtain ⟨C₀, hC₀, hupper⟩ := historyReducedVolumeLocalUpperBound_holds.{u}
   intro η hη
   obtain ⟨σ, hσ, hσ1, hU⟩ := hupper η hη
-  set lam : ℝ := min 1 (Real.sqrt θ) with hlam
+  let lam : ℝ := min 1 (Real.sqrt θ)
   have hlam0 : 0 < lam := lt_min one_pos (Real.sqrt_pos.2 hθ)
   have hlam1 : lam ≤ 1 := min_le_left _ _
   have hlamθ : lam ^ 2 ≤ θ := by
     have h := pow_le_pow_left₀ hlam0.le (min_le_right 1 (Real.sqrt θ)) 2
     rwa [Real.sq_sqrt hθ.le] at h
-  refine ⟨(σ * lam) ^ 2, C₀ / (σ * lam) ^ 3, by positivity, by positivity, ?_⟩
+  let C : ℝ := C₀ / σ ^ 3
+  have hC : 0 < C := div_pos hC₀ (pow_pos hσ 3)
+  have hσ2 : 0 < σ ^ 2 := pow_pos hσ 2
+  have hσ2le : σ ^ 2 ≤ 1 := pow_le_one₀ hσ.le hσ1
+  refine ⟨(σ * lam) ^ 2, C / lam ^ 3, by positivity, div_pos hC (pow_pos hlam0 3), ?_⟩
   intro R t x ϱ r hϱ hϱr hball
-  have hsmall : R.toHistory.isParabolicallyRmControlledBall t x (lam * ϱ) :=
-    hball.mono_radius R.toHistory (mul_pos hlam0 hϱ) (mul_le_of_le_one_left hϱ.le hlam1)
-  have h := hU R t x (lam * ϱ) hsmall
-  have hprod : 0 ≤ σ * (lam * ϱ) := by positivity
-  have hsqrt : Real.sqrt ((σ * lam) ^ 2 * ϱ ^ 2) = σ * (lam * ϱ) := by
-    rw [show (σ * lam) ^ 2 * ϱ ^ 2 = (σ * (lam * ϱ)) ^ 2 by ring]
-    exact Real.sqrt_sq hprod
-  constructor
-  · unfold redVolTau
+  let μ : Measure (R.toHistory.stageAt t).Carrier :=
+    riemannianVolumeMeasure ThreeModel (R.toHistory.stageAt t).Carrier
+      (R.toHistory.stageMetric (R.toHistory.activeStage t) t)
+  let V : ℝ → ℝ≥0∞ := fun τ => redVolTau R t x τ
+  let ball : (R.toHistory.stageAt t).Carrier → ℝ → Set (R.toHistory.stageAt t).Carrier :=
+    fun _ s => riemannianBallOf (R.toHistory.stageMetric (R.toHistory.activeStage t) t) x s
+  let P : (R.toHistory.stageAt t).Carrier → ℝ → Prop :=
+    fun _ s => R.toHistory.isParabolicallyRmControlledBall t x s
+  have hmono : ∀ u : (R.toHistory.stageAt t).Carrier, ∀ {s s' : ℝ}, s ≤ s' → ball u s ⊆ ball u s' := by
+    intro u s s' hss'
+    dsimp [ball]
+    exact riemannianBallOf_mono _ x hss'
+  have hP : ∀ u : (R.toHistory.stageAt t).Carrier,
+      ∀ {s s' : ℝ}, 0 < s → s ≤ s' → P u s' → P u s := by
+    intro u s s' hs hss' hPs
+    dsimp [P] at hPs ⊢
+    exact ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hPs hs hss'
+  have h : ∀ u : (R.toHistory.stageAt t).Carrier, ∀ s : ℝ, 0 < s → P u s →
+      V (σ ^ 2 * s ^ 2) ≤
+        ENNReal.ofReal (C / s ^ 3) * μ (ball u s) + ENNReal.ofReal η := by
+    intro u s hs hPs
+    have hU' := hU R t x s hPs
+    have harg : σ ^ 2 * s ^ 2 = (σ * s) ^ 2 := by ring
+    change redVolTau R t x (σ ^ 2 * s ^ 2) ≤
+      ENNReal.ofReal (C / s ^ 3) * μ (ball u s) + ENNReal.ofReal η
+    rw [harg]
+    have hsqrt : Real.sqrt ((σ * s) ^ 2) = σ * s :=
+      Real.sqrt_sq (mul_nonneg hσ.le hs.le)
+    unfold redVolTau
     rw [hsqrt]
-    refine h.trans ?_
-    have hcoef : C₀ / (σ * (lam * ϱ)) ^ 3 = C₀ / (σ * lam) ^ 3 / ϱ ^ 3 := by
+    have hcoef : C₀ / (σ * s) ^ 3 = C / s ^ 3 := by
+      dsimp [C]
       field_simp
-    rw [hcoef]
-    gcongr
-    exact measure_mono (riemannianBallOf_mono _ _ (mul_le_of_le_one_left hϱ.le hlam1))
-  · calc
-      (σ * lam) ^ 2 * ϱ ^ 2 ≤ 1 * θ * r ^ 2 := by
-        have hσ2 : σ ^ 2 ≤ 1 := by nlinarith
-        have hϱ2 : ϱ ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ hϱ.le hϱr 2
-        calc
-          (σ * lam) ^ 2 * ϱ ^ 2 = σ ^ 2 * lam ^ 2 * ϱ ^ 2 := by ring
-          _ ≤ 1 * θ * r ^ 2 := by gcongr
-      _ = θ * r ^ 2 := by ring
+    rw [hcoef] at hU'
+    exact hU'
+  obtain ⟨σx, Cx, hσx, hCx, hσeq, hCeq, hbound⟩ :=
+    DifferentialGeometry.Analysis.exists_scaled_radius_volume_bound
+      (μ := μ) (V := V) (ball := ball) (P := P) hmono hP hθ hσ2 hσ2le hC h
+  have hσeq' : σx = (σ * lam) ^ 2 := by
+    rw [hσeq]
+    dsimp [lam]
+    ring
+  have hCeq' : Cx = C / lam ^ 3 := by
+    simpa only [lam] using hCeq
+  rw [hσeq', hCeq'] at hbound
+  simpa only [V, μ, ball, P, ballVolume] using hbound x ϱ r hϱ hϱr hball
 
 theorem localKappaWide_of_seedReducedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}

@@ -5,6 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+import Mathlib.Analysis.ODE.ExistUnique
 
 noncomputable section
 
@@ -505,6 +506,105 @@ theorem perModeConvolution_hasDerivWithinAt (lam : ℝ) (hf : Continuous f) (T t
     HasDerivWithinAt (perModeConvolution lam f)
       (f t - lam * perModeConvolution lam f t) (Set.Icc (0 : ℝ) T) t :=
   (perModeConvolution_hasDerivAt lam hf t).hasDerivWithinAt
+
+private theorem continuousOn_perModeConvolution_of_continuousOn
+    (lam : ℝ) {T : ℝ} (hT : 0 ≤ T) {f : ℝ → ℝ}
+    (hf : ContinuousOn f (Set.Icc (0 : ℝ) T)) :
+    ContinuousOn (perModeConvolution lam f) (Set.Icc (0 : ℝ) T) := by
+  let F : ℝ → ℝ := Set.IccExtend hT (fun p : Set.Icc (0 : ℝ) T => f p.1)
+  have hFcont : Continuous F :=
+    Continuous.Icc_extend' hf.domRestrict
+  have hF_eq : ∀ x ∈ Set.Icc (0 : ℝ) T, F x = f x := by
+    intro x hx
+    exact Set.IccExtend_of_mem hT (fun p : Set.Icc (0 : ℝ) T => f p.1) hx
+  refine ((continuous_perModeConvolution lam hFcont).continuousOn).congr ?_
+  intro t ht
+  rw [perModeConvolution]
+  refine intervalIntegral.integral_congr (fun s hs => ?_)
+  have hsI : s ∈ Set.Icc (0 : ℝ) T := by
+    rw [Set.uIcc_of_le ht.1] at hs
+    exact ⟨hs.1, le_trans hs.2 ht.2⟩
+  rw [hF_eq s hsI]
+
+private theorem hasDerivWithinAt_perModeConvolution_of_continuousOn
+    (lam : ℝ) {T : ℝ} (hT : 0 < T) {f : ℝ → ℝ}
+    (hf : ContinuousOn f (Set.Icc (0 : ℝ) T)) {t : ℝ}
+    (ht : t ∈ Set.Ico (0 : ℝ) T) :
+    HasDerivWithinAt (perModeConvolution lam f)
+      (f t - lam * perModeConvolution lam f t) (Set.Ici t) t := by
+  let F : ℝ → ℝ := Set.IccExtend hT.le (fun p : Set.Icc (0 : ℝ) T => f p.1)
+  have hFcont : Continuous F :=
+    Continuous.Icc_extend' hf.domRestrict
+  have hF_eq : ∀ x ∈ Set.Icc (0 : ℝ) T, F x = f x := by
+    intro x hx
+    exact Set.IccExtend_of_mem hT.le (fun p : Set.Icc (0 : ℝ) T => f p.1) hx
+  have hconv_eq_on : ∀ x ∈ Set.Icc (0 : ℝ) T,
+      perModeConvolution lam F x = perModeConvolution lam f x := by
+    intro x hx
+    rw [perModeConvolution]
+    refine intervalIntegral.integral_congr (fun s hs => ?_)
+    have hsI : s ∈ Set.Icc (0 : ℝ) T := by
+      rw [Set.uIcc_of_le hx.1] at hs
+      exact ⟨hs.1, le_trans hs.2 hx.2⟩
+    rw [hF_eq s hsI]
+  have htI : t ∈ Set.Icc (0 : ℝ) T := ⟨ht.1, le_of_lt ht.2⟩
+  have hconv_event : perModeConvolution lam f =ᶠ[𝓝[Set.Ici t] t]
+      perModeConvolution lam F := by
+    rw [EventuallyEq, eventually_nhdsWithin_iff]
+    filter_upwards [Iio_mem_nhds ht.2] with s hsT hst
+    have hsI : s ∈ Set.Icc (0 : ℝ) T := ⟨le_trans ht.1 hst, le_of_lt hsT⟩
+    exact (hconv_eq_on s hsI).symm
+  have hd := (perModeConvolution_hasDerivAt lam hFcont t).hasDerivWithinAt
+    (s := Set.Ici t)
+  have hd' := hd.congr_of_eventuallyEq hconv_event ((hconv_eq_on t htI).symm)
+  simpa [hF_eq t htI, hconv_eq_on t htI] using hd'
+
+theorem eq_perModeConvolution_of_hasDerivWithinAt {lam T : ℝ} (hT : 0 < T)
+    {u f : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc (0 : ℝ) T))
+    (hu : ContinuousOn u (Set.Icc (0 : ℝ) T))
+    (hderiv : ∀ t ∈ Set.Ico (0 : ℝ) T,
+      HasDerivWithinAt u (f t - lam * u t) (Set.Ici t) t)
+    (h0 : u 0 = 0) : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      u t = perModeConvolution lam f t := by
+  set g : ℝ → ℝ := perModeConvolution lam f
+  have hg_cont : ContinuousOn g (Set.Icc (0 : ℝ) T) :=
+    continuousOn_perModeConvolution_of_continuousOn lam hT.le hf
+  have hg_deriv : ∀ t ∈ Set.Ico (0 : ℝ) T,
+      HasDerivWithinAt g (-lam * g t + f t) (Set.Ici t) t := by
+    intro t ht
+    have hd := hasDerivWithinAt_perModeConvolution_of_continuousOn lam hT hf ht
+    convert hd using 1
+    ring
+  have hu_deriv : ∀ t ∈ Set.Ico (0 : ℝ) T,
+      HasDerivWithinAt u (-lam * u t + f t) (Set.Ici t) t := by
+    intro t ht
+    have hd := hderiv t ht
+    convert hd using 1
+    ring
+  have hv_lip : ∀ t ∈ Set.Ico (0 : ℝ) T, LipschitzOnWith
+      (⟨|lam|, abs_nonneg lam⟩ : NNReal) (fun y : ℝ => -lam * y + f t)
+      (Set.univ : Set ℝ) := by
+    intro t _
+    have hlip : LipschitzWith (⟨|lam|, abs_nonneg lam⟩ : NNReal)
+        (fun y : ℝ => -lam * y + f t) := by
+      refine LipschitzWith.of_dist_le_mul (fun y₁ y₂ => ?_)
+      rw [Real.dist_eq, Real.dist_eq]
+      have heq : (-lam * y₁ + f t) - (-lam * y₂ + f t) = -lam * (y₁ - y₂) := by
+        ring
+      rw [heq, abs_mul, abs_neg]
+      change |lam| * |y₁ - y₂| ≤ |lam| * |y₁ - y₂|
+      exact le_rfl
+    exact hlip.lipschitzOnWith
+  have hinit : u 0 = g 0 := by
+    change u 0 = perModeConvolution lam f 0
+    rw [h0, perModeConvolution_zero_left]
+  have heqOn : Set.EqOn u g (Set.Icc (0 : ℝ) T) :=
+    ODE_solution_unique_of_mem_Icc_right
+      (v := fun t y => -lam * y + f t) (s := fun _ => Set.univ)
+      hv_lip hu hu_deriv (fun _ _ => Set.mem_univ _)
+      hg_cont hg_deriv (fun _ _ => Set.mem_univ _) hinit
+  intro t ht
+  exact heqOn ht
 
 theorem continuous_perModeConvolution_deriv (lam : ℝ) (hf : Continuous f) :
     Continuous (fun t => f t - lam * perModeConvolution lam f t) :=

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
 import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 
 set_option autoImplicit false
 
@@ -34,11 +35,15 @@ private theorem riemannOp_bound_of_sectionalCurvature_eq_neg
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
+  have hdiag : ∀ a b : TangentSpace I x,
+      metricRm04StandardAt G x a b b a =
+        (-κ) * (G.inner x a a * G.inner x b b - (G.inner x a b) ^ 2) := by
+    intro a b
+    simpa only [pow_two] using
+      metricRm04StandardAt_eq_of_sectionalCurvature_eq G (-κ) x hsec a b
   have hR : riemannOp (LeviCivita G) x u v w =
-      (-κ) • (G.inner x v w • u - G.inner x u w • v) := by
-    apply riemannOp_of_rm G x (-κ) _ u v w
-    apply metricRm_of_sec G x (-κ)
-    exact metricRm04StandardAt_eq_of_sectionalCurvature_eq G (-κ) x hsec
+      (-κ) • (G.inner x v w • u - G.inner x u w • v) :=
+    riemannOp_eq_of_constant_sectional_numerator G x (-κ) hdiag u v w
   have htri := sqrt_inner_add_le G x (G.inner x v w • u) (-(G.inner x u w) • v)
   rw [sqrt_inner_smul, sqrt_inner_smul, abs_neg] at htri
   simp only [neg_smul, ← sub_eq_add_neg] at htri
@@ -67,7 +72,7 @@ end
 
 universe uE uH uM
 
-theorem exists_pos_sectional_pinching_of_metricDerivNorm_le
+theorem exists_negatively_pinched_metric_of_metricDerivNorm_le
     {κ η : ℝ} (hκ : 0 < κ) (hη : 0 < η) :
     ∃ ε > 0,
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -129,5 +134,22 @@ theorem exists_pos_sectional_pinching_of_metricDerivNorm_le
   have hcoef := mul_le_mul_of_nonneg_right (show -(κ - θ) ≤ -(κ - η) by linarith)
     hden.le
   exact (hhi u v).trans (by simpa only [neg_mul] using hcoef)
+
+theorem exists_pos_sectional_pinching_of_metricDerivNorm_le
+    {κ η : ℝ} (hκ : 0 < κ) (hη : 0 < η) :
+    ∃ ε > 0,
+      ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
+        [FiniteDimensional ℝ E] (H : Type uH) [TopologicalSpace H]
+        (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+        (M : Type uM) [TopologicalSpace M] [ChartedSpace H M]
+        [IsManifold I ∞ M] [T2Space M]
+        (g G : SmoothRiemannianMetric I M) (x : M),
+        (∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ ε) →
+        (∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
+          sectionalCurvature G x u v = -κ) →
+        SectionalBoundedBelowAt g x (-(κ + η)) ∧
+          ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
+            sectionalCurvature g x u v ≤ -(κ - η) :=
+  exists_negatively_pinched_metric_of_metricDerivNorm_le hκ hη
 
 end DifferentialGeometry.Geometry.Curvature

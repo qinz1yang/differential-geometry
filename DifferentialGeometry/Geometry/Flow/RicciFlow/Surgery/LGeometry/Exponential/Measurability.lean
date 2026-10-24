@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.Fatou
+import DifferentialGeometry.Topology.Semicontinuity
 
 set_option autoImplicit false
 
@@ -129,91 +131,53 @@ private theorem lowerSemicontinuousAt_integral_pieceLagrangian
     LowerSemicontinuousAt (fun Z => ∫ r in Ioo (H.regularizedStageStart T 0 j.val)
       (H.regularizedStageEnd T v j.val), H.pieceLagrangian hle T v p j Z r) Z₀ := by
   classical
-  set I := Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) with hI
-  set U : Set ThreeSpace := H.historyLExpOpenDomain hle T v p with hUdef
-  have hU : U ∈ 𝓝 Z₀ := (isOpen_historyLExpOpenDomain hv).mem_nhds hZ₀
-  have hab := regularizedStage_le_of_mem_historyLExpDomain hv
-    (⟨Z₀, historyLExpOpenDomain_subset_historyLExpDomain hZ₀⟩ : H.historyLExpDomain hle T v p) j
-  have hint : ∀ Z ∈ U, Integrable (H.pieceLagrangian hle T v p j Z) (volume.restrict I) := by
-    intro Z hZ
-    have hd := historyLExpOpenDomain_subset_historyLExpDomain hZ
-    have h := intervalIntegrable_stageRegularizedLagrangian_historyLCurve hv ⟨Z, hd⟩ j
-    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hab] at h
-    exact h.congr_fun (fun r _ => (pieceLagrangian_of_mem j hd r).symm) measurableSet_Ioo
-  have h2 : Integrable (fun r : ℝ => 2 * B * r ^ 2) (volume.restrict I) :=
-    (Continuous.integrableOn_Icc (by fun_prop)).mono_set Ioo_subset_Icc_self
-  have hnn : ∀ Z ∈ U, ∀ r ∈ I, 0 ≤ H.pieceLagrangian hle T v p j Z r + 2 * B * r ^ 2 := by
-    intro Z hZ r hr
-    have hd := historyLExpOpenDomain_subset_historyLExpDomain hZ
-    rw [pieceLagrangian_of_mem j hd r]
-    linarith [neg_le_stageRegularizedLagrangian hfloor j
-      (H.historyLCurve hle T v p ⟨Z, hd⟩ j) hr]
-  set c := ∫ r in I, 2 * B * r ^ 2 with hc
-  set Φ : ThreeSpace → ℝ := fun Z => ∫ r in I, H.pieceLagrangian hle T v p j Z r with hΦ
-  have he : ∀ Z ∈ U, Φ Z + c = ∫ r in I, (H.pieceLagrangian hle T v p j Z r + 2 * B * r ^ 2) :=
-    fun Z hZ => (integral_add (hint Z hZ) h2).symm
-  have hlin : ∀ Z ∈ U, ∫⁻ r in I, ENNReal.ofReal (H.pieceLagrangian hle T v p j Z r +
-      2 * B * r ^ 2) = ENNReal.ofReal (Φ Z + c) := by
-    intro Z hZ
-    rw [he Z hZ, ofReal_integral_eq_lintegral_ofReal
-      (f := fun r => H.pieceLagrangian hle T v p j Z r + 2 * B * r ^ 2) ((hint Z hZ).add h2)]
-    filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-    exact hnn Z hZ r hr
-  have hsum : ∀ Z ∈ U, 0 ≤ Φ Z + c := by
-    intro Z hZ
-    rw [he Z hZ]
-    refine integral_nonneg_of_ae ?_
-    filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-    exact hnn Z hZ r hr
-  set g : ThreeSpace → ℝ → ℝ≥0∞ := fun Z r =>
-    if Z ∈ U then ENNReal.ofReal (H.pieceLagrangian hle T v p j Z r + 2 * B * r ^ 2) else 0
-    with hg
-  have hmeas : ∀ Z, AEMeasurable (g Z) (volume.restrict I) := by
+  set I : Set ℝ := Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)
+    with hI
+  have hIfin : (volume : Measure ℝ) I ≠ ⊤ := by
+    have h : (volume : Measure ℝ) (Icc (H.regularizedStageStart T 0 j.val)
+        (H.regularizedStageEnd T v j.val)) < ⊤ := isCompact_Icc.measure_lt_top
+    exact ne_of_lt (lt_of_le_of_lt (measure_mono Ioo_subset_Icc_self) h)
+  have hneg : Integrable (fun r : ℝ => -(2 * B * r ^ 2)) (volume.restrict I) := by
+    have h : Integrable (fun r : ℝ => 2 * B * r ^ 2) (volume.restrict I) :=
+      (Continuous.integrableOn_Icc (by fun_prop)).mono_set Ioo_subset_Icc_self
+    change Integrable (-(fun r : ℝ => 2 * B * r ^ 2)) (volume.restrict I)
+    exact h.neg
+  have hg : Integrable (fun r : ℝ => (0 : ℝ) ⊓ (-(2 * B * r ^ 2))) (volume.restrict I) := by
+    change Integrable ((fun _ : ℝ => (0 : ℝ)) ⊓ fun r : ℝ => -(2 * B * r ^ 2))
+      (volume.restrict I)
+    exact (integrable_const (0 : ℝ)).inf hneg
+  have hfint : ∀ Z : ThreeSpace,
+      Integrable (H.pieceLagrangian hle T v p j Z) (volume.restrict I) := by
     intro Z
-    by_cases hZ : Z ∈ U
-    · simp only [hg, ite_eq_left hZ]
-      exact ((hint Z hZ).add h2).aemeasurable.ennreal_ofReal
-    · simp only [hg, ite_eq_right hZ]
-      exact aemeasurable_const
-  have hF := lintegral_liminf_le' (μ := volume.restrict I) (u := 𝓝 Z₀) hmeas
-  have hlim : ∀ r ∈ I, liminf (fun Z => g Z r) (𝓝 Z₀) = g Z₀ r := by
-    intro r hr
-    have hcont := continuousAt_pieceLagrangian hv hZ₀ j hr
-    have ht : Tendsto (fun Z => ENNReal.ofReal (H.pieceLagrangian hle T v p j Z r +
-        2 * B * r ^ 2)) (𝓝 Z₀) (𝓝 (g Z₀ r)) := by
-      have hval : g Z₀ r = ENNReal.ofReal (H.pieceLagrangian hle T v p j Z₀ r + 2 * B * r ^ 2) :=
-        ite_eq_left hZ₀
-      have hc2 : ContinuousAt (fun Z => ENNReal.ofReal (H.pieceLagrangian hle T v p j Z r +
-          2 * B * r ^ 2)) Z₀ :=
-        ENNReal.continuous_ofReal.continuousAt.comp (hcont.add continuousAt_const)
-      rw [hval]
-      exact hc2.tendsto
-    refine (ht.congr' ?_).liminf_eq
-    filter_upwards [hU] with Z hZ
-    simp only [hg, ite_eq_left hZ]
-  have hΨ0 : ∫⁻ r in I, g Z₀ r = ∫⁻ r in I, liminf (fun Z => g Z r) (𝓝 Z₀) := by
-    refine lintegral_congr_ae ?_
+    by_cases hZ : Z ∈ H.historyLExpDomain hle T v p
+    · have hab := regularizedStage_le_of_mem_historyLExpDomain hv ⟨Z, hZ⟩ j
+      have h := intervalIntegrable_stageRegularizedLagrangian_historyLCurve hv ⟨Z, hZ⟩ j
+      rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hab] at h
+      exact h.congr_fun (fun r _ => (pieceLagrangian_of_mem j hZ r).symm) measurableSet_Ioo
+    · have hzero : H.pieceLagrangian hle T v p j Z = fun _ => (0 : ℝ) := by
+        funext r
+        simp only [pieceLagrangian, dite_eq_right hZ]
+      rw [hzero]
+      exact integrable_zero ℝ ℝ (volume.restrict I)
+  have hbound : ∀ Z : ThreeSpace, ∀ᵐ r ∂(volume.restrict I),
+      (0 : ℝ) ⊓ (-(2 * B * r ^ 2)) ≤ H.pieceLagrangian hle T v p j Z r := by
+    intro Z
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-    exact (hlim r hr).symm
-  have hgU : ∀ Z ∈ U, ∫⁻ r in I, g Z r = ENNReal.ofReal (Φ Z + c) := fun Z hZ => by
-    simp only [hg, ite_eq_left hZ]
-    exact hlin Z hZ
-  intro a ha
-  change a < Φ Z₀ at ha
-  by_cases hac : a + c < 0
-  · filter_upwards [hU] with Z hZ
-    change a < Φ Z
-    linarith [hsum Z hZ]
-  rw [not_lt] at hac
-  have hpos : 0 < Φ Z₀ + c := by linarith
-  have h1 : ENNReal.ofReal (a + c) < ∫⁻ r in I, g Z₀ r := by
-    rw [hgU Z₀ hZ₀]
-    exact (ENNReal.ofReal_lt_ofReal_iff hpos).2 (by linarith)
-  have h3 := eventually_lt_of_lt_liminf (h1.trans_le (hΨ0 ▸ hF))
-  filter_upwards [h3, hU] with Z hZ hZU
-  rw [hgU Z hZU] at hZ
-  change a < Φ Z
-  linarith [((ENNReal.ofReal_lt_ofReal_iff').1 hZ).1]
+    by_cases hZ : Z ∈ H.historyLExpDomain hle T v p
+    · rw [pieceLagrangian_of_mem j hZ r]
+      exact (inf_le_right : (0 : ℝ) ⊓ (-(2 * B * r ^ 2)) ≤ -(2 * B * r ^ 2)).trans
+        (neg_le_stageRegularizedLagrangian hfloor j
+          (H.historyLCurve hle T v p ⟨Z, hZ⟩ j) hr)
+    · have hzero : H.pieceLagrangian hle T v p j Z r = 0 := by
+        simp only [pieceLagrangian, dite_eq_right hZ]
+      rw [hzero]
+      exact inf_le_left
+  have hcont : ∀ᵐ r ∂(volume.restrict I),
+      ContinuousAt (fun Z => H.pieceLagrangian hle T v p j Z r) Z₀ := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
+    exact continuousAt_pieceLagrangian hv hZ₀ j hr
+  exact MeasureTheory.lowerSemicontinuousAt_integral_of_continuousAt_of_integrable_le
+    (X := ThreeSpace) (x₀ := Z₀) (μ := volume) (s := I) measurableSet_Ioo hIfin hg hbound hfint hcont
 
 private theorem historyLCurve_last_zero (Z : H.historyLExpDomain hle T v p) :
     H.historyLCurve hle T v p Z ⟨last, hle, le_rfl⟩ 0 = p := by
@@ -282,16 +246,10 @@ private theorem measurableSet_historyMinDomain_of_isOpen
     · rintro ⟨hZU, hnO⟩
       exact (hchar Z hZU).2 (not_lt.1 fun h => hnO ⟨hZU, h⟩)
   have hO : IsOpen O := by
-    rw [isOpen_iff_mem_nhds]
-    rintro Z₀ ⟨hZ₀U, hlt⟩
-    obtain ⟨z, hz1, hz2⟩ := exists_between hlt
-    lift z to ℝ using hz2.ne_top with a
-    have hcost := (upperSemicontinuous_regularizedCost (hle := hle) (p := p) hv hfloor)
-      (f Z₀) (a : WithTop ℝ) hz1
-    have hfc : ContinuousAt f Z₀ := (hf Z₀ hZ₀U).continuousAt (hU.mem_nhds hZ₀U)
-    filter_upwards [hfc.eventually hcost, hL Z₀ hZ₀U a (WithTop.coe_lt_coe.1 hz2),
-      hU.mem_nhds hZ₀U] with Z h1 h2 h3
-    exact ⟨h3, h1.trans (WithTop.coe_lt_coe.2 h2)⟩
+    rw [hOdef]
+    exact DifferentialGeometry.Topology.isOpen_setOf_upperSemicontinuous_comp_lt_lowerSemicontinuous
+      hU hf (upperSemicontinuous_regularizedCost (hle := hle) (p := p) hv hfloor)
+      (fun Z hZ => (hL Z hZ).lowerSemicontinuousWithinAt U)
   rw [hKeq]
   have hUm : @MeasurableSet ThreeSpace (borel ThreeSpace) U :=
     MeasurableSpace.measurableSet_generateFrom hU

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.OperatorScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingPullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorPinching
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingScaling
 
 set_option autoImplicit false
 noncomputable section
@@ -53,20 +54,14 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
     (hmetric : ∀ s ∈ Icc (-θ) 0,
       S.base.metric s = scaleMetric Q hQ (G (H.time i.succ + s / Q))) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
-  intro s hs x
-  have hlo : -(θ / Q) ≤ s / Q := by
-    simpa only [neg_div] using div_le_div_of_nonneg_right hs.1 hQ.le
-  have hhi : s / Q ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs.2 hQ.le
-  have ht : H.time i.succ + s / Q ∈ Icc (H.time first) (H.time i.succ) := by
-    constructor <;> linarith
-  have hp := H.curvatureOperatorLowerBoundAt_backwardSurvivorFootprint first i hle K G
-    hslabs hlast hPhi hpinch ht x
-  change curvatureOperatorLowerBoundAt (S.base.metric s) x
-    (metricAlgebraicCurvatureTensorAt (S.base.metric s) x)
-    (Perelman.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric s) x))
-  rw [hmetric s hs, curvatureOperatorLowerBoundAt_scaleMetric_iff,
-    metricScalarAt_scaleMetric, Perelman.rescalePinchingFunction]
-  simpa only [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul] using hp
+  let U : SolutionOn (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K) D :=
+    { base.metric := G }
+  have hU : Perelman.PhiAlmostNonnegative U (Icc (H.time first) (H.time i.succ)) Phi := by
+    intro t ht x
+    exact H.curvatureOperatorLowerBoundAt_backwardSurvivorFootprint first i hle K G
+      hslabs hlast hPhi hpinch ht x
+  exact DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U) (S' := S) hQ hU hstart hmetric
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -113,7 +108,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint_localPullback
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (Perelman.rescalePinchingFunction Q Phi) := by
   let U : SolutionOn (I := ThreeModel)
       (M := H.backwardSurvivorFootprintInterior first i hle K) D :=
-    { base.metric := fun s => scaleMetric Q hQ (G (H.time i.succ + s / Q)) }
+    { base.metric := fun t => scaleMetric Q hQ (G (H.time i.succ + t / Q)) }
   have hp := (H.phiAlmostNonnegative_parabolic_backwardSurvivorFootprint first i hle K G
     hslabs hlast hPhi hpinch hQ hstart U (fun _ _ => rfl)).localPullback f hf
   intro s hs x

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Eucl
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -82,75 +83,7 @@ private theorem metricNorm_le_basis_comp
         (Real.sqrt
           (Fintype.card
             (Fin (2 + a) → Fin (Module.finrank Real E)) : Real) * B) := by
-  classical
-  dsimp only
-  let frame : Fin (Module.finrank Real E) →
-      (y : V) → TangentSpace 𝓘(Real, E) y := fun i _ ↦ e i
-  let hframe : IsLocalFrameOn 𝓘(Real, E) E (1 : WithTop ℕ∞)
-      frame Set.univ := constantBasis_isLocalFrameOn V e
-  obtain ⟨b, hbON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (I := 𝓘(Real, E)) g z
-  have hbinv : Tensor0SBundle.MetricInverseInBasis
-      (I := 𝓘(Real, E)) g z b
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace 𝓘(Real, E) z)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := 𝓘(Real, E)) g b hbON
-    with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
-        (I := modelWithCornersSelf Real E) g z b
-          (fun a k => if a = k then 1 else 0)
-    exact h
-  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a b hbinv]
-  apply Tensor0SBundle.sqrt_normSq0S_le_of_component_bound_of_coercive
-    (I := 𝓘(Real, E)) g z (2 + a) e
-      (c := (1 / 2 : Real)) (B := B) (by norm_num) hlow _ hB
-  intro slots
-  with_unfolding_all
-    change
-      |iterCov (I := modelWithCornersSelf Real E) g 2
-        (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) G -
-          Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) g)
-        a z (fun q ↦ e (slots q))| ≤ B
-  have ht := iterCovComp_eq_iterCov (I := 𝓘(Real, E)) g
-    (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-      Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
-    frame hframe isOpen_univ a (Set.mem_univ z) slots
-  have ht' :
-      iterCovComp (I := 𝓘(Real, E)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
-              (I := 𝓘(Real, E)) g) frame hframe y)
-          (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
-          a z slots =
-        iterCov (I := 𝓘(Real, E)) g 2
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
-          a z (fun q ↦ e (slots q)) := by
-    have htuple : frameTuple (I := modelWithCornersSelf Real E) frame z slots =
-        fun q ↦ e (slots q) := by
-      funext q
-      with_unfolding_all
-        rfl
-    rw [htuple] at ht
-    exact ht
-  calc
-    |iterCov (I := 𝓘(Real, E)) g 2
-        (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-          Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
-        a z (fun q ↦ e (slots q))| =
-        |iterCovComp (I := 𝓘(Real, E)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
-              (I := 𝓘(Real, E)) g) frame hframe y)
-          (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
-          a z slots| := congrArg abs ht'.symm
-    _ ≤ B := by simpa only [frame, hframe] using hcomp slots
+  exact metricDerivNorm_le_of_basis_component_le V G g a z e hB hlow hcomp
 
 private noncomputable def quarterPull
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :

@@ -59,6 +59,32 @@ def diffNumeratorAggregate
         ((volume : Measure EuclN).restrict
           (chartPouKernel (I := I) (M := M) α))
 
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma eLpNorm_restrict_chartPouKernel_le_wkpNorm
+    (k : ℕ) (α : M) (u : EuclN → ℝ) :
+    eLpNorm u 2 ((volume : Measure EuclN).restrict
+        (chartPouKernel (I := I) (M := M) α))
+      ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2 u
+          (chartTargetEuclid (I := I) (M := M) α) := by
+  classical
+  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
+    chartPouKernel_measurableSet (I := I) (M := M) α
+  have hK_in : chartPouKernel (I := I) (M := M) α ⊆
+      chartTargetEuclid (I := I) (M := M) α :=
+    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+  have h_eq : (volume : Measure EuclN).restrict
+        (chartPouKernel (I := I) (M := M) α) =
+      ((volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α)).restrict
+        (chartPouKernel (I := I) (M := M) α) := by
+    rw [Measure.restrict_restrict hK_meas,
+      Set.inter_eq_self_of_subset_left hK_in]
+  rw [h_eq]
+  exact le_trans (eLpNorm_mono_measure _ (Measure.restrict_le_self))
+    (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) k 2
+      (chartTargetEuclid (I := I) (M := M) α) u)
+
 section AtomBounds
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -77,24 +103,7 @@ lemma eLpNorm_iteratedPartial_succ_le
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
           (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : chartPouKernel (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_eq : (volume : Measure EuclN).restrict
-        (chartPouKernel (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict
-        (chartPouKernel (I := I) (M := M) α) := by
-    rw [Measure.restrict_restrict hK_meas,
-      Set.inter_eq_self_of_subset_left hK_in]
-  rw [h_eq]
-  refine le_trans (eLpNorm_mono_measure _
-    (Measure.restrict_le_self)) ?_
-  exact eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 2 2
-    (chartTargetEuclid (I := I) (M := M) α) _
+  exact eLpNorm_restrict_chartPouKernel_le_wkpNorm (I := I) (M := M) 2 α _
 
 omit [CompleteSpace E] in
 lemma eLpNorm_iteratedPartial_le :
@@ -106,24 +115,7 @@ lemma eLpNorm_iteratedPartial_le :
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m (Fin.init l))
           (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : chartPouKernel (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_eq : (volume : Measure EuclN).restrict
-        (chartPouKernel (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict
-        (chartPouKernel (I := I) (M := M) α) := by
-    rw [Measure.restrict_restrict hK_meas,
-      Set.inter_eq_self_of_subset_left hK_in]
-  rw [h_eq]
-  refine le_trans (eLpNorm_mono_measure _
-    (Measure.restrict_le_self)) ?_
-  exact eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 2 2
-    (chartTargetEuclid (I := I) (M := M) α) _
+  exact eLpNorm_restrict_chartPouKernel_le_wkpNorm (I := I) (M := M) 2 α _
 
 omit [CompleteSpace E] in
 lemma eLpNorm_chosenWeakPartial_iteratedPartial_succ_le
@@ -138,22 +130,8 @@ lemma eLpNorm_chosenWeakPartial_iteratedPartial_succ_le
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
           (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : chartPouKernel (I := I) (M := M) α ⊆ Ω :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_eq : (volume : Measure EuclN).restrict
-        (chartPouKernel (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict Ω).restrict
-        (chartPouKernel (I := I) (M := M) α) := by
-    rw [Measure.restrict_restrict hK_meas,
-      Set.inter_eq_self_of_subset_left hK_in]
-  rw [h_eq]
-  refine le_trans (eLpNorm_mono_measure _ (Measure.restrict_le_self)) ?_
-  refine le_trans (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 1 2 Ω _) ?_
+  refine le_trans (eLpNorm_restrict_chartPouKernel_le_wkpNorm
+    (I := I) (M := M) 1 α _) ?_
   exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) 1 _ b
 
 end AtomBounds

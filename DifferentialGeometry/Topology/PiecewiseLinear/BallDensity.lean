@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.Connected.Dense
 import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
 
 open Set
 
@@ -102,9 +103,17 @@ theorem IsPLBall.nontrivial {n : ℕ} {P : Set E} (hP : IsPLBall (n + 1) P) : P.
 
 theorem IsPLBall.closure_sdiff_of_finite {n : ℕ} {P A : Set E}
     (hP : IsPLBall (n + 1) P) (hA : A.Finite) : closure (P \ A) = P := by
-  apply Subset.antisymm (closure_minimal sdiff_subset hP.isPolyhedron.isClosed)
-  exact Topology.IsPreconnected.subset_closure_sdiff_finite
-    hP.isConnected.isPreconnected hP.nontrivial hA
+  classical
+  have hfin : (A ∩ P).Finite := hA.subset inter_subset_left
+  have hcover : A ∩ P = ⋃ x ∈ hfin.toFinset, ({x} : Set E) := by
+    ext y
+    simp [hfin.mem_toFinset]
+  have hsdiff : P \ A = P \ (A ∩ P) := (Set.sdiff_inter_self_eq_sdiff (s := P) (t := A)).symm
+  rw [hsdiff, hcover]
+  exact hP.closure_sdiff_iUnion_eq hfin.toFinset (fun x => {x}) (fun _ => 0)
+    (fun x _ => isPLBall_zero_singleton x)
+    (fun x hx => singleton_subset_iff.mpr (hfin.mem_toFinset.mp hx).2)
+    (fun _ _ => Nat.succ_pos n)
 
 theorem IsPLHomeomorphOn.closure_image_prod_Ioc_sdiff {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ} {P A Q : Set E} {W : Set F}

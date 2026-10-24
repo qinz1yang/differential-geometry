@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreComp
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
 import DifferentialGeometry.Topology.Connected.Sum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Estimates.Telescoping
 
 set_option autoImplicit false
 noncomputable section
@@ -56,21 +57,8 @@ theorem ObservedHistory.eventCount_le_card_initial_add_two_mul_sum_card_cut
       2 * ∑ i : Fin H.eventCount, Nat.card (H.event i).transition.trace.tubes.Index := by
   have htel : ∀ n : ℕ, ∀ c : Fin (n + 1) → ℕ, ∀ d k : Fin n → ℕ,
       (∀ i, c i.succ + d i ≤ c i.castSucc + k i) →
-      c (Fin.last n) + ∑ i, d i ≤ c 0 + ∑ i, k i := by
-    intro n
-    induction n with
-    | zero => intro c d k h; simp
-    | succ n ih =>
-      intro c d k h
-      have hp := ih (fun i => c i.castSucc) (fun i => d i.castSucc) (fun i => k i.castSucc)
-        (fun i => h i.castSucc)
-      have hl := h (Fin.last n)
-      rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc]
-      change c (Fin.last n).castSucc + ∑ i : Fin n, d i.castSucc ≤
-        c 0 + ∑ i : Fin n, k i.castSucc at hp
-      change c (Fin.last (n + 1)) + d (Fin.last n) ≤
-        c (Fin.last n).castSucc + k (Fin.last n) at hl
-      omega
+      c (Fin.last n) + ∑ i, d i ≤ c 0 + ∑ i, k i :=
+    fun n => DifferentialGeometry.Analysis.sum_le_of_succ_add_le (n := n)
   let c := fun i : Fin (H.eventCount + 1) => Nat.card (ConnectedComponents (H.stage i).Carrier)
   let d := fun i : Fin H.eventCount => Nat.card (ConnectedComponents (H.event i).discarded.Carrier)
   let k := fun i : Fin H.eventCount => Nat.card (H.event i).transition.trace.tubes.Index

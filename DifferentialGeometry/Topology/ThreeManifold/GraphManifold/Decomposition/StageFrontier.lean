@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageTubes74
+import DifferentialGeometry.Topology.Maps.ClosedMap
 
 set_option autoImplicit false
 
@@ -47,27 +48,52 @@ theorem mem_cbase_iff_fibre_subset :
 
 theorem exists_frontier_fibre_point {c : R.circle.Base} (hc : c ∈ frontier R.circle.cbase) :
     ∃ x ∈ R.circle.fibre c, x ∉ interior D.M₃ := by
-  by_contra hcon0
-  have hcon : ∀ x ∈ R.circle.fibre c, x ∈ interior D.M₃ := fun x hx => by
-    by_contra h
-    exact hcon0 ⟨x, hx, h⟩
-  have hcl : IsClosedMap R.circle.proj := isClosedMap_circleBundle74 R.circleFacts
-  let Z : Set R.circle.domain := Subtype.val ⁻¹' (interior D.M₃)ᶜ
-  have hZ : IsClosed Z := isOpen_interior.isClosed_compl.preimage continuous_subtype_val
-  have hU : IsOpen (R.circle.proj '' Z)ᶜ := (hcl _ hZ).isOpen_compl
-  have hcU : c ∈ (R.circle.proj '' Z)ᶜ := by
-    rintro ⟨x, hx, hxc⟩
-    exact hx (hcon x ⟨x, hxc, rfl⟩)
-  have hsub : (R.circle.proj '' Z)ᶜ ⊆ R.circle.cbase := by
-    intro b hb
-    rw [StageCutRows74.mem_cbase_iff_fibre_subset (R := R)]
-    rintro _ ⟨x, hx, rfl⟩
-    by_contra hxM
-    apply hb
-    refine ⟨x, ?_, hx⟩
-    intro hxi
-    exact hxM (interior_subset hxi)
-  exact hc.2 (mem_interior.2 ⟨_, hsub, hU, hcU⟩)
+  let M : Set R.circle.domain := R.circle.proj ⁻¹' R.circle.cbase
+  have hreg : R.circle.region = D.M₃ := D.region_circleBundle74_eq_M₃ R.circleFacts
+  have hMclosed : IsClosed M :=
+    R.circle.cbase_compact.isClosed.preimage R.circle.proj.continuous
+  have hsurj : Surjective R.circle.proj := R.circle.proj_surjective
+  have hsat : R.circle.proj ⁻¹' (R.circle.proj '' M) = M := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, hxy⟩
+      change R.circle.proj x ∈ R.circle.cbase
+      change R.circle.proj y ∈ R.circle.cbase at hy
+      rw [← hxy]
+      exact hy
+    · intro hx
+      exact ⟨x, hx, rfl⟩
+  have himg : R.circle.proj '' M = R.circle.cbase := by
+    ext b
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact hx
+    · intro hb
+      obtain ⟨x, hx⟩ := hsurj b
+      exact ⟨x, by simpa [M, hx] using hb, hx⟩
+  have hfr : c ∈ frontier (R.circle.proj '' M) := by
+    simpa [himg] using hc
+  obtain ⟨x, hxfr, hxc⟩ :=
+    DifferentialGeometry.Topology.frontier_image_subset_image_frontier_of_isClosedMap
+      R.circle.proj.continuous (isClosedMap_circleBundle74 R.circleFacts) hsurj
+      hMclosed hsat hfr
+  refine ⟨x, ?_, ?_⟩
+  · exact ⟨x, hxc, rfl⟩
+  · intro hxInt
+    have hxrel : x ∈ interior M := by
+      rw [mem_interior_iff_mem_nhds]
+      have hopen : (R.circle.domain : Set W.Carrier) ∩ interior D.M₃ ∈
+          𝓝 (x : W.Carrier) :=
+        (R.circle.domain.isOpen.inter isOpen_interior).mem_nhds
+          ⟨x.property, hxInt⟩
+      refine (mem_nhds_subtype _ _ _).2 ⟨_, hopen, ?_⟩
+      rintro ⟨y, hyD⟩ ⟨_, hyIntM⟩
+      have hyM3 : y ∈ D.M₃ := interior_subset hyIntM
+      rw [← hreg] at hyM3
+      obtain ⟨z, hz, hzy⟩ := hyM3
+      have hzEq : z = ⟨y, hyD⟩ := Subtype.ext hzy
+      simpa [M, hzEq] using hz
+    exact hxfr.2 hxrel
 
 theorem relInt_edgeSet_eq (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
     (hsub : D.edgeSet ⊆ D.M₂) :

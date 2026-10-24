@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZFaceStandardOCX
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainHderBGR
 import DifferentialGeometry.Topology.Embedding.CrossModelPartialOCX
+import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 
 set_option autoImplicit false
 
@@ -41,16 +42,14 @@ theorem isImmersion_carrier_partialDiffeomorph_comp {W : CompactCarrier.{u}}
 theorem not_compactSpace_pieceInterior_top {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] (x₀ : W.pieceInterior ⊤) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) : ¬ CompactSpace (W.pieceInterior ⊤) := by
-  intro hc
-  have hK : IsCompact ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) :=
-    isCompact_iff_compactSpace.mpr hc
-  have hclopen : IsClopen ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) :
-      Set W.Carrier) := ⟨hK.isClosed, (W.pieceInterior ⊤).isOpen⟩
-  have huniv := hclopen.eq_univ ⟨x₀.1, x₀.2⟩
-  have hyI : y ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top W, huniv]
-    exact mem_univ y
-  exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint y).mp hyI) hy
+  have hx : x₀.1 ∈ W.model.interior W.Carrier := by
+    rw [← coe_pieceInterior_top]
+    exact x₀.2
+  have h := not_compactSpace_interior_of_isBoundaryPoint (I := W.model) (M := W.Carrier)
+    ⟨x₀.1, hx⟩ hy
+  change ¬ CompactSpace ↥((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier)
+  rw [coe_pieceInterior_top]
+  exact h
 
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior

@@ -46,16 +46,20 @@ theorem ancientKappa_positive_or_null_plane {kappa : ℝ}
       CurvatureOperatorPositiveAt (F.S.family.metric t) x at hpositive
     push Not at hpositive
     obtain ⟨t, ht, x, hx⟩ := hpositive
-    have hplanes := (not_congr
-      (curvatureOperatorPositiveAt_iff_sectional (F.S.family.metric t) x hdim)).mp hx
-    push Not at hplanes
-    obtain ⟨a, b, hgram, hnonpos⟩ := hplanes
+    have hR : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M)
+        (F.S.base.metric t) x ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
+      apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
+      intro n c v w
+      simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
+        tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using
+        hF.nonnegativeCurvatureOperator t (by simpa using ht) x n c v w
+    obtain ⟨a, b, hgram, hzero⟩ :=
+      (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_or_exists_nullPlane
+        (I := I) (M := F.M) (F.S.base.metric t) x hdim hR).resolve_left hx
     refine ⟨t, ht, x, a, b, hgram, ?_⟩
-    have hnonneg : 0 ≤ F.S.base.rm04 t x (vec4 (I := I) a b b a) := by
-      have h := hF.nonnegativeCurvatureOperator t (by simpa using ht)
-      simpa only [Fin.sum_univ_one, one_mul] using
-        (h x 1 (fun _ => 1) (fun _ => a) (fun _ => b))
-    exact le_antisymm hnonpos hnonneg
+    simpa only [SolutionFamily.rm04, metricRm04_apply] using hzero
+
 
 omit [I.Boundaryless] in
 theorem ancientPositiveCurvatureOperator_not_null_plane

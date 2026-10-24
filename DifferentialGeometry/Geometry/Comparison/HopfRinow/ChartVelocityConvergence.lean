@@ -4,6 +4,8 @@ import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Topology.UniformSpace.Cauchy
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+import DifferentialGeometry.Analysis.Calculus.BoundedDerivative
+import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -43,52 +45,8 @@ theorem velocity_converges_of_bounded_accel
     (hbound : ∀ s : ℝ, s < b → ‖P' s‖ ≤ C) :
     ∃ w : E, Tendsto P (𝓝[<] b) (𝓝 w) := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hNB : (𝓝[<] b).NeBot := nhdsLT_neBot b
-  suffices hcauchy : Cauchy (Filter.map P (𝓝[<] b)) by
-    exact cauchy_map_iff_exists_tendsto.mp hcauchy
-  refine Metric.cauchy_iff.mpr ⟨Filter.map_neBot, ?_⟩
-  have hC_nn : 0 ≤ C := by
-    obtain ⟨s, hs⟩ := exists_lt b
-    exact le_trans (norm_nonneg _) (hbound s hs)
-  intro ε hε
-  have hCC_pos : 0 < C + 1 := by linarith
-  set η : ℝ := ε / (C + 1) with hη_def
-  have hη_pos : 0 < η := div_pos hε hCC_pos
-  have hIoo_mem : P '' Set.Ioo (b - η) b ∈ Filter.map P (𝓝[<] b) :=
-    Filter.image_mem_map (Ioo_mem_nhdsLT (by linarith : b - η < b))
-  refine ⟨P '' Set.Ioo (b - η) b, hIoo_mem, ?_⟩
-  rintro x ⟨sx, hsx, rfl⟩ y ⟨sy, hsy, rfl⟩
-  set s : ℝ := min sx sy with hs_def
-  set t : ℝ := max sx sy with ht_def
-  have hst : s ≤ t := min_le_max
-  have ht_hi : t < b := max_lt hsx.2 hsy.2
-  have hs_lo : b - η < s := lt_min hsx.1 hsy.1
-  have ht_sub_s_lt : t - s < η := by
-    rcases le_total sx sy with h | h
-    · rw [hs_def, ht_def, min_eq_left h, max_eq_right h]; linarith [hsy.2, hsx.1]
-    · rw [hs_def, ht_def, min_eq_right h, max_eq_left h]; linarith [hsx.2, hsy.1]
-  have hmvt : ‖P t - P s‖ ≤ C * (t - s) := by
-    have hIcc_sub : Set.Icc s t ⊆ Set.Iio b := fun τ hτ => lt_of_le_of_lt hτ.2 ht_hi
-    have hderivW : ∀ x ∈ Set.Icc s t, HasDerivWithinAt P (P' x) (Set.Icc s t) x :=
-      fun x hx => (hderiv x (hIcc_sub hx)).hasDerivWithinAt
-    have hboundW : ∀ x ∈ Set.Ico s t, ‖P' x‖ ≤ C :=
-      fun x hx => hbound x (lt_of_lt_of_le hx.2 ht_hi.le)
-    exact norm_image_sub_le_of_norm_deriv_le_segment' hderivW hboundW t
-      (right_mem_Icc.mpr hst)
-  have h_dist_eq : dist (P sx) (P sy) = ‖P t - P s‖ := by
-    rcases le_total sx sy with h | h
-    · rw [hs_def, ht_def, min_eq_left h, max_eq_right h, dist_eq_norm, norm_sub_rev]
-    · rw [hs_def, ht_def, min_eq_right h, max_eq_left h, dist_eq_norm]
-  rw [h_dist_eq]
-  calc ‖P t - P s‖ ≤ C * (t - s) := hmvt
-    _ ≤ C * η := mul_le_mul_of_nonneg_left ht_sub_s_lt.le hC_nn
-    _ < ε := by
-        rw [hη_def]
-        have hrw : C * (ε / (C + 1)) = ε * (C / (C + 1)) := by ring
-        rw [hrw]
-        have hfrac : C / (C + 1) < 1 := by rw [div_lt_one hCC_pos]; linarith
-        have := mul_lt_mul_of_pos_left hfrac hε
-        rwa [mul_one] at this
+  exact DifferentialGeometry.Analysis.tendsto_of_norm_deriv_le hderiv hbound
+
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem velocity_converges_of_bounded_accel_Ioo
@@ -97,61 +55,59 @@ theorem velocity_converges_of_bounded_accel_Ioo
     (hbound : ∀ s : ℝ, s ∈ Set.Ioo a b → ‖P' s‖ ≤ C) :
     ∃ w : E, Tendsto P (𝓝[<] b) (𝓝 w) := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hNB : (𝓝[<] b).NeBot := nhdsLT_neBot b
-  suffices hcauchy : Cauchy (Filter.map P (𝓝[<] b)) by
-    exact cauchy_map_iff_exists_tendsto.mp hcauchy
-  refine Metric.cauchy_iff.mpr ⟨Filter.map_neBot, ?_⟩
-  have hC_nn : 0 ≤ C := by
-    have hmid : (a + b) / 2 ∈ Set.Ioo a b := by
-      constructor <;> [linarith; linarith]
-    exact le_trans (norm_nonneg _) (hbound _ hmid)
-  intro ε hε
-  have hCC_pos : 0 < C + 1 := by linarith
-  set η : ℝ := ε / (C + 1) with hη_def
-  have hη_pos : 0 < η := div_pos hε hCC_pos
-  set lo : ℝ := max a (b - η) with hlo_def
-  have hlo_lt_b : lo < b := max_lt hab (by linarith)
-  have ha_le_lo : a ≤ lo := le_max_left _ _
-  have hsub : Set.Ioo lo b ⊆ Set.Ioo a b :=
-    fun τ hτ => ⟨lt_of_le_of_lt ha_le_lo hτ.1, hτ.2⟩
-  have hIoo_mem : P '' Set.Ioo lo b ∈ Filter.map P (𝓝[<] b) :=
-    Filter.image_mem_map (Ioo_mem_nhdsLT hlo_lt_b)
-  refine ⟨P '' Set.Ioo lo b, hIoo_mem, ?_⟩
-  rintro x ⟨sx, hsx, rfl⟩ y ⟨sy, hsy, rfl⟩
-  set s : ℝ := min sx sy with hs_def
-  set t : ℝ := max sx sy with ht_def
-  have hst : s ≤ t := min_le_max
-  have ht_hi : t < b := max_lt hsx.2 hsy.2
-  have hs_lo : lo < s := lt_min hsx.1 hsy.1
-  have ht_sub_s_lt : t - s < η := by
-    have hlo_ge : b - η ≤ lo := le_max_right _ _
-    rcases le_total sx sy with h | h
-    · rw [hs_def, ht_def, min_eq_left h, max_eq_right h]; linarith [hsy.2, hsx.1]
-    · rw [hs_def, ht_def, min_eq_right h, max_eq_left h]; linarith [hsx.2, hsy.1]
-  have hmvt : ‖P t - P s‖ ≤ C * (t - s) := by
-    have hIcc_sub : Set.Icc s t ⊆ Set.Ioo a b := by
-      intro τ hτ
-      exact hsub ⟨lt_of_lt_of_le hs_lo hτ.1, lt_of_le_of_lt hτ.2 ht_hi⟩
-    have hderivW : ∀ x ∈ Set.Icc s t, HasDerivWithinAt P (P' x) (Set.Icc s t) x :=
-      fun x hx => (hderiv x (hIcc_sub hx)).hasDerivWithinAt
-    have hboundW : ∀ x ∈ Set.Ico s t, ‖P' x‖ ≤ C :=
-      fun x hx => hbound x (hIcc_sub (Set.Ico_subset_Icc_self hx))
-    exact norm_image_sub_le_of_norm_deriv_le_segment' hderivW hboundW t
-      (right_mem_Icc.mpr hst)
-  have h_dist_eq : dist (P sx) (P sy) = ‖P t - P s‖ := by
-    rcases le_total sx sy with h | h
-    · rw [hs_def, ht_def, min_eq_left h, max_eq_right h, dist_eq_norm, norm_sub_rev]
-    · rw [hs_def, ht_def, min_eq_right h, max_eq_left h, dist_eq_norm]
-  rw [h_dist_eq]
-  calc ‖P t - P s‖ ≤ C * (t - s) := hmvt
-    _ ≤ C * η := mul_le_mul_of_nonneg_left ht_sub_s_lt.le hC_nn
-    _ < ε := by
-        rw [hη_def]
-        have hrw : C * (ε / (C + 1)) = ε * (C / (C + 1)) := by ring
-        rw [hrw]
-        have hfrac : C / (C + 1) < 1 := by rw [div_lt_one hCC_pos]; linarith
-        have := mul_lt_mul_of_pos_left hfrac hε
-        rwa [mul_one] at this
+  let m : ℝ := (a + b) / 2
+  have ham : a < m := by dsimp [m]; linarith
+  have hmb : m < b := by dsimp [m]; linarith
+  let Q : ℝ → E := fun s => if s ≤ m then P m + (s - m) • P' m else P s
+  let Q' : ℝ → E := fun s => if s ≤ m then P' m else P' s
+  have hm_bound : ‖P' m‖ ≤ C := hbound m ⟨ham, hmb⟩
+  have hQderiv : ∀ s : ℝ, s < b → HasDerivAt Q (Q' s) s := by
+    intro s hs
+    by_cases hsm : s < m
+    · have hlin : HasDerivAt (fun t : ℝ => P m + (t - m) • P' m) (P' m) s := by
+        simpa using
+          ((hasDerivAt_id s).sub_const m).smul_const (P' m) |>.const_add (P m)
+      have hEq : Q =ᶠ[𝓝 s] (fun t : ℝ => P m + (t - m) • P' m) := by
+        filter_upwards [Iio_mem_nhds hsm] with t ht
+        simp [Q, le_of_lt (show t < m from ht)]
+      simpa [Q', le_of_lt hsm] using hlin.congr_of_eventuallyEq hEq
+    · have hms : m ≤ s := le_of_not_gt hsm
+      by_cases hseq : s = m
+      · subst hseq
+        rw [hasDerivAt_iff_tendsto_slope_left_right]
+        constructor
+        · have hconst : slope Q m =ᶠ[𝓝[<] m] fun _ => P' m := by
+            filter_upwards [self_mem_nhdsWithin] with t ht
+            have htm : t < m := ht
+            rw [slope, vsub_eq_sub]
+            rw [show Q t = P m + (t - m) • P' m from by simp [Q, le_of_lt htm]]
+            rw [show Q m = P m from by simp [Q]]
+            simp only [add_sub_cancel_left]
+            exact inv_smul_smul₀ (sub_ne_zero.mpr (ne_of_lt htm)) (P' m)
+          simpa [Q'] using (tendsto_const_nhds (x := P' m)).congr' hconst.symm
+        · have hright : slope Q m =ᶠ[𝓝[>] m] slope P m := by
+            filter_upwards [self_mem_nhdsWithin] with t ht
+            have hmt : m < t := ht
+            simp [slope, Q, not_le.mpr hmt]
+          simpa [Q'] using (hderiv m ⟨ham, hmb⟩).tendsto_slope.mono_left
+            (nhdsWithin_mono _ (fun t ht => ne_of_gt (show m < t from ht))) |>.congr' hright.symm
+      · have hms' : m < s := lt_of_le_of_ne hms (Ne.symm hseq)
+        have hEq : Q =ᶠ[𝓝 s] P := by
+          filter_upwards [Ioi_mem_nhds hms'] with t ht
+          simp [Q, not_le.mpr (show m < t from ht)]
+        simpa [Q', not_le.mpr hms'] using
+          (hderiv s ⟨lt_trans ham hms', hs⟩).congr_of_eventuallyEq hEq
+  have hQbound : ∀ s : ℝ, s < b → ‖Q' s‖ ≤ C := by
+    intro s hs
+    by_cases hsm : s ≤ m
+    · simp [Q', hsm, hm_bound]
+    · simp [Q', hsm, hbound s ⟨lt_trans ham (lt_of_not_ge hsm), hs⟩]
+  obtain ⟨w, hw⟩ := DifferentialGeometry.Analysis.tendsto_of_norm_deriv_le hQderiv hQbound
+  refine ⟨w, hw.congr' ?_⟩
+  have hmem : Set.Ioi m ∈ 𝓝[<] b := nhdsWithin_le_nhds (Ioi_mem_nhds hmb)
+  filter_upwards [hmem] with s hs
+  simp only [Q, ite_eq_right (not_le.mpr (show m < s from hs))]
+
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
@@ -371,54 +327,31 @@ private lemma exists_chartGramQuad_lower_bound
     (hS_ne : S.Nonempty) :
     ∃ m : ℝ, 0 < m ∧ ∀ z ∈ S, ∀ V : E, m * ‖V‖ ^ 2 ≤ chartGramQuad (I := I) g y z V := by
   classical
-  have hfin_pos : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
-  have : Nontrivial E := Module.nontrivial_of_finrank_pos hfin_pos
-  set T : Set (E × E) := S ×ˢ Metric.sphere (0 : E) 1 with hT_def
-  have hsphere_compact : IsCompact (Metric.sphere (0 : E) 1) :=
-    isCompact_sphere (0 : E) 1
-  have hT_compact : IsCompact T := hS_compact.prod hsphere_compact
-  have hsphere_ne : (Metric.sphere (0 : E) 1).Nonempty :=
-    NormedSpace.sphere_nonempty.mpr zero_le_one
-  have hT_ne : T.Nonempty := hS_ne.prod hsphere_ne
-  have hQcont : ContinuousOn (fun p : E × E => chartGramQuad (I := I) g y p.1 p.2) T := by
-    refine (chartGramQuad_continuousOn (I := I) g y).mono ?_
-    intro p hp
-    exact ⟨hS_sub hp.1, Set.mem_univ _⟩
-  obtain ⟨p₀, hp₀_mem, hp₀_min⟩ :=
-    hT_compact.exists_isMinOn hT_ne hQcont
-  set m : ℝ := chartGramQuad (I := I) g y p₀.1 p₀.2 with hm_def
-  have hp₀1_mem : p₀.1 ∈ S := hp₀_mem.1
-  have hp₀2_sphere : p₀.2 ∈ Metric.sphere (0 : E) 1 := hp₀_mem.2
-  have hp₀2_ne : p₀.2 ≠ 0 := by
-    intro hz
-    rw [Metric.mem_sphere, hz, dist_self] at hp₀2_sphere
-    exact one_ne_zero hp₀2_sphere.symm
-  have hm_pos : 0 < m :=
-    chartGramQuad_pos (I := I) g y (hS_sub hp₀1_mem) hp₀2_ne
-  refine ⟨m, hm_pos, ?_⟩
-  intro z hz V
-  rcases eq_or_ne V 0 with hV | hV
-  · subst hV; simp [chartGramQuad]
-  · set r : ℝ := ‖V‖ with hr_def
-    have hr_pos : 0 < r := by rw [hr_def]; exact norm_pos_iff.mpr hV
-    set Vhat : E := r⁻¹ • V with hVhat_def
-    have hVhat_unit : Vhat ∈ Metric.sphere (0 : E) 1 := by
-      rw [Metric.mem_sphere, dist_zero_right, hVhat_def, norm_smul, norm_inv,
-        Real.norm_eq_abs, abs_of_pos hr_pos, hr_def]
-      field_simp
-    have hmem_T : ((z, Vhat) : E × E) ∈ T := ⟨hz, hVhat_unit⟩
-    have hmin : m ≤ chartGramQuad (I := I) g y z Vhat :=
-      isMinOn_iff.mp hp₀_min ((z, Vhat) : E × E) hmem_T
-    have hV_eq : V = r • Vhat := by
-      rw [hVhat_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hr_pos), one_smul]
-    have hscale : chartGramQuad (I := I) g y z V = r ^ 2 * chartGramQuad (I := I) g y z Vhat := by
-      conv_lhs => rw [hV_eq]
-      rw [chartGramQuad_smul]
-    rw [hscale, hr_def]
-    have hr2_nn : (0 : ℝ) ≤ ‖V‖ ^ 2 := sq_nonneg _
-    calc m * ‖V‖ ^ 2 = ‖V‖ ^ 2 * m := by ring
-      _ ≤ ‖V‖ ^ 2 * chartGramQuad (I := I) g y z Vhat :=
-          mul_le_mul_of_nonneg_left hmin hr2_nn
+  have _ : 0 < Module.finrank ℝ E := NeZero.pos _
+  have _ : S.Nonempty := hS_ne
+  let A : E → E →L[ℝ] E →L[ℝ] ℝ := fun z =>
+    ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+      chartGramOnE (I := I) g y i j z •
+        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
+          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)
+  have hAeval : ∀ z : E, ∀ V : E,
+      A z V V = chartGramQuad (I := I) g y z V := by
+    intro z V
+    simp [A, chartGramQuad, chartCoord, Module.Basis.coord_apply, mul_assoc]
+  have hAcont : ContinuousOn A S := by
+    dsimp [A]
+    refine continuousOn_finsetSum _ (fun i _ => continuousOn_finsetSum _ (fun j _ => ?_))
+    exact ((chartGramOnE_contDiffOn (I := I) g y i j).continuousOn.mono hS_sub).smul
+      continuousOn_const
+  have hApos : ∀ z ∈ S, ∀ V : E, V ≠ 0 → 0 < A z V V := by
+    intro z hz V hV
+    rw [hAeval]
+    exact chartGramQuad_pos (I := I) g y (hS_sub hz) hV
+  obtain ⟨m, hm_pos, hm_bound⟩ :=
+    DifferentialGeometry.exists_pos_mul_norm_sq_le_bilinear_of_isCompact
+      hS_compact A hAcont hApos
+  exact ⟨m, hm_pos, fun z hz V => by simpa only [hAeval] using hm_bound z hz V⟩
+
 
 omit
   [T2Space M] [SigmaCompactSpace M]

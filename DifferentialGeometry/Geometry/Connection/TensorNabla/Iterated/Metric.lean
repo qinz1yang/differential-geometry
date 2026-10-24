@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Telescoping
 
 set_option autoImplicit false
 noncomputable section
@@ -32,5 +33,58 @@ def iteratedMetricCovariantDerivative (g : SmoothRiemannianMetric I M) (s : ℕ)
     (k : ℕ) → (x : M) → Tensor0SSpace (s + k) I x
   | 0 => T
   | k + 1 => metricCovariantDerivative g (s + k) (iteratedMetricCovariantDerivative g s T k)
+
+omit [SigmaCompactSpace M] [CompleteSpace E] in
+theorem covariantDerivativeStep_metricTensorField_eq_zero
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
+      (∞ : WithTop ℕ∞))
+    (g : SmoothRiemannianMetric I M)
+    (hmc : IsMetricCompatible cov g) :
+    covariantDerivativeStep cov hcov 2 (metricTensorField g) = 0 := by
+  refine DFunLike.ext _ _ (fun x => ?_)
+  refine Tensor0SBundle.tensor0SSpace_ext (I := I) 3 x (fun slots => ?_)
+  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
+    (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (slots 0)
+  have hslots : slots = Fin.cons (X x) (Fin.tail slots) := by
+    rw [hX]
+    exact (Fin.cons_self_tail slots).symm
+  rw [hslots, covariantDerivativeStep_apply,
+    Tensor0SBundle.totalNabla0SFun_apply_section]
+  rw [Tensor0SBundle.nabla_metric_zero (I := I) cov g hmc X x]
+  rfl
+
+omit [SigmaCompactSpace M] [CompleteSpace E] in
+theorem covariantDerivativeStep_zero
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
+      (∞ : WithTop ℕ∞))
+    (s : ℕ) :
+    covariantDerivativeStep cov hcov s
+        (0 : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          (n := (∞ : WithTop ℕ∞)) s) = 0 := by
+  have h := (covariantDerivativeStep_add (I := I) cov hcov s 0 0).symm
+  rw [add_zero] at h
+  have h2 : covariantDerivativeStep (I := I) cov hcov s 0 +
+      covariantDerivativeStep (I := I) cov hcov s 0 =
+      covariantDerivativeStep (I := I) cov hcov s 0 + 0 := by
+    rw [add_zero]
+    exact h
+  exact add_left_cancel h2
+
+omit [SigmaCompactSpace M] [CompleteSpace E] in
+theorem iteratedCovariantDerivative_metricTensorField_succ_eq_zero
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
+      (∞ : WithTop ℕ∞))
+    (g : SmoothRiemannianMetric I M) (hmc : IsMetricCompatible cov g) (a : ℕ) :
+    iteratedCovariantDerivative cov hcov 2 (metricTensorField g) (a + 1) = 0 := by
+  induction a with
+  | zero =>
+      rw [show (0 + 1 : ℕ) = 1 from rfl, iteratedCovariantDerivative_succ]
+      simpa using covariantDerivativeStep_metricTensorField_eq_zero cov hcov g hmc
+  | succ a ih =>
+      rw [show a + 1 + 1 = (a + 1) + 1 by omega,
+        iteratedCovariantDerivative_succ, ih, covariantDerivativeStep_zero]
 
 end DifferentialGeometry.Geometry.Connection

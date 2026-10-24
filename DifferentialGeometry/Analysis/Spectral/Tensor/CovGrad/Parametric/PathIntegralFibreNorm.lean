@@ -20,6 +20,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.Integr
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+import DifferentialGeometry.Analysis.Integration.Bochner.Contraction
 
 open DifferentialGeometry.TensorMetric (abs_tensorInnerPointwise_le_mul riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise
@@ -251,23 +252,17 @@ private theorem sq_intervalIntegral_le_intervalIntegral_sq
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter, Real.volume_Ioc]
     norm_num
-  have hcontIoc : ContinuousOn h (Set.Ioc (0 : ℝ) 1) := hcont.mono Set.Ioc_subset_Icc_self
   have hint : Integrable h (volume.restrict (Set.Ioc (0:ℝ) 1)) :=
     (hcont.integrableOn_Icc).mono_set Set.Ioc_subset_Icc_self
   have hintsq : Integrable (fun t => (h t) ^ 2) (volume.restrict (Set.Ioc (0:ℝ) 1)) :=
     (((continuous_pow 2).comp_continuousOn hcont).integrableOn_Icc).mono_set
       Set.Ioc_subset_Icc_self
-  have hconvex : ConvexOn ℝ (Set.univ : Set ℝ) (fun x : ℝ => x ^ 2) :=
-    Even.convexOn_pow (by decide)
-  have hjensen :
-      (∫ t, h t ∂(volume.restrict (Set.Ioc (0:ℝ) 1))) ^ 2 ≤
-        ∫ t, (h t) ^ 2 ∂(volume.restrict (Set.Ioc (0:ℝ) 1)) := by
-    have := hconvex.map_integral_le (f := h) (by fun_prop) isClosed_univ
-      (Filter.Eventually.of_forall (fun _ => Set.mem_univ _)) hint hintsq
-    simpa using this
+  have hjensen := DifferentialGeometry.Analysis.norm_sq_integral_le_integral_norm_sq
+    (μ := volume.restrict (Set.Ioc (0:ℝ) 1)) (f := h) hint
+    (by simpa only [Real.norm_eq_abs, sq_abs] using hintsq)
   rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1),
     intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)]
-  exact hjensen
+  simpa only [Real.norm_eq_abs, sq_abs] using hjensen
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_pathIntegralCoeffField_le_intervalIntegral

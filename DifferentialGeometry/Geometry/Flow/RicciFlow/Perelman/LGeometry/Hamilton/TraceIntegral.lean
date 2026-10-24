@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.InnerProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.Basic
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.IntervalIntegral.Truncation
 
 set_option autoImplicit false
 
@@ -99,115 +100,17 @@ theorem lKTail_tendsto
       (fun a ↦ lKTail S T (lRegularizedCurve S T x Z) a b)
       (𝓝[>] 0)
       (𝓝 (lK S T (lRegularizedCurve S T x Z) b)) := by
-  let alpha : Real → M := lRegularizedCurve S T x Z
-  let H : Real → Real := fun s ↦ lHamSq S T alpha s
-  let F : Real → Real → Real := fun a s ↦
-    if a < s then ((s - a) / s) ^ 2 * H s else 0
-  have hHint : IntervalIntegrable H volume 0 b := by
-    simpa only [H, alpha] using lRayHam_int S hS T x Z hb hbdom
-  have hFmeas (a : Real) :
-      AEStronglyMeasurable (F a) (volume.restrict (Set.uIoc 0 b)) := by
-    have hcoef : Measurable (fun s : Real ↦ ((s - a) / s) ^ 2) :=
-      ((measurable_id.sub measurable_const).div measurable_id).pow_const 2
-    have hprod : AEStronglyMeasurable
-        (fun s : Real ↦ ((s - a) / s) ^ 2 * H s)
-        (volume.restrict (Set.uIoc 0 b)) :=
-      hcoef.aestronglyMeasurable.mul hHint.def'.aestronglyMeasurable
-    change AEStronglyMeasurable
-      ((Set.Ioi a).indicator (fun s : Real ↦ ((s - a) / s) ^ 2 * H s))
-      (volume.restrict (Set.uIoc 0 b))
-    rw [aestronglyMeasurable_indicator_iff measurableSet_Ioi]
-    exact hprod.mono_measure Measure.restrict_le_self
-  have hFbound {a s : Real} (ha : 0 < a) (hs : s ∈ Set.uIoc 0 b) :
-      ‖F a s‖ ≤ |H s| := by
-    have hsI : s ∈ Set.Ioc (0 : Real) b := by
-      simpa only [Set.uIoc_of_le hb.le] using hs
-    simp only [F]
-    split_ifs with has
-    · have hq0 : 0 ≤ (s - a) / s :=
-        div_nonneg (sub_nonneg.mpr has.le) hsI.1.le
-      have hq1 : (s - a) / s ≤ 1 :=
-        (div_le_one hsI.1).2 (by linarith)
-      have hq2 : ((s - a) / s) ^ 2 ≤ 1 :=
-        (sq_le_one_iff₀ hq0).2 hq1
-      rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg _)]
-      simpa only [one_mul] using
-        mul_le_mul_of_nonneg_right hq2 (abs_nonneg (H s))
-    · simpa only [norm_zero] using abs_nonneg (H s)
-  have hfixed : Tendsto
-      (fun a ↦ ∫ s in (0 : Real)..b, F a s)
-      (𝓝[>] 0) (𝓝 (∫ s in (0 : Real)..b, H s)) := by
-    refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence
-      (μ := volume) (fun s : Real ↦ |H s|) ?_ ?_ hHint.abs ?_
-    · filter_upwards with a
-      exact hFmeas a
-    · filter_upwards [Ioo_mem_nhdsGT hb] with a ha
-      exact ae_of_all _ fun s hs ↦ hFbound ha.1 hs
-    · exact ae_of_all _ fun s hs ↦ by
-        have hsI : s ∈ Set.Ioc (0 : Real) b := by
-          simpa only [Set.uIoc_of_le hb.le] using hs
-        have ha0 : Tendsto (fun a : Real ↦ a) (𝓝[>] 0) (𝓝 0) :=
-          tendsto_inf_left tendsto_id
-        have hcoef : Tendsto (fun a : Real ↦ ((s - a) / s) ^ 2)
-            (𝓝[>] 0) (𝓝 1) := by
-          simpa only [sub_zero, div_self hsI.1.ne', one_pow] using
-            (((tendsto_const_nhds (x := s)).sub ha0).div_const s).pow 2
-        have hprod : Tendsto
-            (fun a : Real ↦ ((s - a) / s) ^ 2 * H s)
-            (𝓝[>] 0) (𝓝 (H s)) := by
-          simpa only [one_mul] using hcoef.mul tendsto_const_nhds
-        apply hprod.congr'
-        filter_upwards [Ioo_mem_nhdsGT hsI.1] with a ha
-        simp only [F, ite_eq_left ha.2]
-  have hEq :
-      (fun a ↦ lKTail S T alpha a b) =ᶠ[𝓝[>] 0]
-        (fun a ↦ 2 * ∫ s in (0 : Real)..b, F a s) := by
-    filter_upwards [Ioo_mem_nhdsGT hb] with a ha
-    have hFint : IntervalIntegrable (F a) volume 0 b := by
-      apply hHint.mono_fun (hFmeas a)
-      rw [Filter.EventuallyLE, ae_restrict_iff' measurableSet_uIoc]
-      exact ae_of_all _ fun s hs ↦ by
-        simpa only [Real.norm_eq_abs] using hFbound ha.1 hs
-    have haI : a ∈ Set.uIcc (0 : Real) b := by
-      simpa only [Set.uIcc_of_le hb.le] using ⟨ha.1.le, ha.2.le⟩
-    have hparts := (IntervalIntegrable.trans_iff (f := F a) haI).1 hFint
-    have hzero : ∫ s in (0 : Real)..a, F a s = 0 := by
-      calc
-        (∫ s in (0 : Real)..a, F a s) = ∫ _s in (0 : Real)..a, 0 := by
-          apply intervalIntegral.integral_congr
-          intro s hs
-          have hsI : s ∈ Set.Icc (0 : Real) a := by
-            simpa only [Set.uIcc_of_le ha.1.le] using hs
-          simp only [F, ite_eq_right (not_lt.mpr hsI.2)]
-        _ = 0 := intervalIntegral.integral_zero
-    have htail :
-        (∫ s in a..b, F a s) =
-          ∫ s in a..b, ((s - a) / s) ^ 2 * H s := by
-      apply intervalIntegral.integral_congr
-      intro s hs
-      have hsI : s ∈ Set.Icc a b := by
-        simpa only [Set.uIcc_of_le ha.2.le] using hs
-      by_cases has : a < s
-      · simp only [F, ite_eq_left has]
-      · have hsa : s = a := le_antisymm (not_lt.mp has) hsI.1
-        subst s
-        simp only [F, lt_self_iff_false, ite_false, sub_self, zero_div]
-        ring
-    rw [lKTail]
-    congr 1
-    calc
-      (∫ s in a..b, ((s - a) / s) ^ 2 * H s) =
-          (∫ s in a..b, F a s) := htail.symm
-      _ = (∫ s in (0 : Real)..a, F a s) + ∫ s in a..b, F a s := by
-        rw [hzero, zero_add]
-      _ = ∫ s in (0 : Real)..b, F a s :=
-        intervalIntegral.integral_add_adjacent_intervals hparts.1 hparts.2
-  have hscaled : Tendsto
-      (fun a ↦ 2 * ∫ s in (0 : Real)..b, F a s)
-      (𝓝[>] 0) (𝓝 (2 * ∫ s in (0 : Real)..b, H s)) :=
-    tendsto_const_nhds.mul hfixed
-  have htailLim := hscaled.congr' hEq.symm
-  simpa only [alpha, H, lK] using htailLim
+  have hHam : IntervalIntegrable (lHamSq S T (lRegularizedCurve S T x Z))
+      volume 0 b := lRayHam_int S hS T x Z hb hbdom
+  have h := DifferentialGeometry.Analysis.Integration.tendsto_intervalIntegral_weighted_truncation
+    (H := lHamSq S T (lRegularizedCurve S T x Z)) hb hHam
+  have h2 : Tendsto
+      (fun a => 2 * ∫ s in a..b,
+        ((s - a) / s) ^ 2 * lHamSq S T (lRegularizedCurve S T x Z) s)
+      (𝓝[>] 0)
+      (𝓝 (2 * ∫ s in 0..b, lHamSq S T (lRegularizedCurve S T x Z) s)) :=
+    tendsto_const_nhds.mul h
+  simpa only [lKTail, lK] using h2
 
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Span
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.LowerBound
+import DifferentialGeometry.Analysis.Calculus.IntervalChaining
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
@@ -14,11 +15,11 @@ namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open Bundle Filter MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
@@ -207,43 +208,16 @@ theorem w_span_uniform
       simpa only [G, hGq, hG0, volumeMeasureFamily, metricFamilyForMeasure,
         riemannianMeasureFamily, add_zero, sub_zero, htq, hscalar0, hu0fun] using hW
     exact hlower.trans hWflow
-  have hgrid : ∀ n : Nat, ∀ t ∈ Set.Icc a b,
-      t ≤ a + (n : Real) * delta → Good t := by
-    intro n
-    induction n with
-    | zero =>
-        intro t ht hta
-        have hta' : t = a := by
-          norm_num at hta
-          exact le_antisymm hta ht.1
-        subst t
-        exact hbase
-    | succ n ih =>
-        intro t ht htn
-        let s : Real := max a (t - delta)
-        have hsA : a ≤ s := le_max_left _ _
-        have hst : s ≤ t := by
-          apply max_le ht.1
-          linarith [hdelta.le]
-        have hsB : s ≤ b := hst.trans ht.2
-        have hsn : s ≤ a + (n : Real) * delta := by
-          apply max_le
-          · have hn0 : 0 ≤ (n : Real) * delta :=
-              mul_nonneg (Nat.cast_nonneg n) hdelta.le
-            linarith
-          · norm_num [Nat.cast_succ] at htn ⊢
-            linarith
-        have hgap : t - s ≤ delta := by
-          have hsLower : t - delta ≤ s := le_max_right _ _
-          linarith
-        exact hstep s t ⟨hsA, hsB⟩ ht hst hgap (ih s ⟨hsA, hsB⟩ hsn)
+  have hchain := DifferentialGeometry.Analysis.prop_of_step_of_le_add_nat_mul
+    (P := Good) hdelta hbase
+    (fun s hs t ht hst hgap hgood => hstep s t hs ht hst hgap hgood)
   obtain ⟨N : Nat, hN⟩ := exists_nat_gt ((b - a) / delta)
   have hcover : b ≤ a + (N : Real) * delta := by
     have hmul : b - a < (N : Real) * delta :=
       (div_lt_iff₀ hdelta).mp hN
     linarith
   intro t ht theta htheta hbudget v hv hpos hmass
-  have hgood := hgrid N t ht (ht.2.trans hcover)
+  have hgood := hchain N t ht (ht.2.trans hcover)
   exact hgood theta htheta hbudget v hv hpos hmass
 
 theorem w_span

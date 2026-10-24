@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Back
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceSecondDerivativePairingBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
+import DifferentialGeometry.Analysis.Integration.Integral.IntervalAverage
 
 set_option autoImplicit false
 
@@ -142,37 +143,9 @@ private theorem hs_two_norm_le_of_low_jet
     {A : ℝ} (hA : 0 ≤ A)
     (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ A ^ 2) :
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-      3 * hsTwoJetC (Module.finrank ℝ E) * A := by
-  let C : ℝ := hsTwoJetC (Module.finrank ℝ E)
-  have hC : 0 ≤ C := hsTwoJetC_nonneg _
-  have hterm : ∀ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ A := by
-    intro j hj
-    have hsingle :
-        ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ^ 2 ≤
-          ∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2 :=
-      Finset.single_le_sum
-        (f := fun i => ‖iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2)
-        (fun i _ => sq_nonneg _) hj
-    nlinarith [hsingle.trans hY,
-      norm_nonneg (iteratedCovGrad (I := I) g 0 2 j Y)]
-  have hsum :
-      ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ 3 * A := by
-    calc
-      _ ≤ ∑ _j ∈ Finset.range 3, A :=
-        Finset.sum_le_sum fun j hj => hterm j hj
-      _ = 3 * A := by norm_num
-  calc
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
-        C * ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j Y‖ := by
-      simpa only [C] using hs_two_le_jet (I := I) (M := M) g 2 Y
-    _ ≤ C * (3 * A) := mul_le_mul_of_nonneg_left hsum hC
-    _ = 3 * hsTwoJetC (Module.finrank ℝ E) * A := by
-      simp only [C]
-      ring
+      3 * hsTwoJetC (Module.finrank ℝ E) * A :=
+  DifferentialGeometry.Analysis.Spectral.hs_two_norm_le_of_covariantJetNormSq_le
+    (I := I) (M := M) g Y hA hY
 
 theorem rhs_self_bg_correction_action_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -1258,12 +1231,8 @@ theorem ricciDeTurck_remainder_path_pairing_h4_uniform_bound
     simpa only [f, Cb, Js, Crosss, V, LT, HT, HLT, K0,
       SmoothCcTensor.inner_def] using
       hpointG T hTsymm hdelta_le hdelta0 hdelta hdeltaZ hs hR hRle hT2
-  have habs := intervalIntegral.abs_integral_le_integral_abs
-    (μ := volume) (f := f) (a := (0 : ℝ)) (b := 1) (by norm_num)
-  have hmono : (∫ s in (0 : ℝ)..1, 2 * |f s|) ≤
-      ∫ _s in (0 : ℝ)..1, Cb := by
-    exact intervalIntegral.integral_mono_on (by norm_num)
-      (hfInt'.abs.const_mul 2) _root_.intervalIntegrable_const hpointwise
+  have hmain : 2 * |∫ s in (0 : ℝ)..1, f s| ≤ Cb :=
+    DifferentialGeometry.Analysis.Integral.two_mul_abs_intervalIntegral_le_of_pointwise_bound hfInt' hpointwise
   change 2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
       (B02 + operatorFieldApply (I := I) (M := M) g 2 2 K0 LT).toFun| ≤ Cb
   calc
@@ -1276,14 +1245,7 @@ theorem ricciDeTurck_remainder_path_pairing_h4_uniform_bound
         at hpair ⊢
       generalize hright : (∫ s in (0 : ℝ)..1, f s) = rhs at hpair ⊢
       exact congrArg (fun z : ℝ => 2 * |z|) hpair
-    _ ≤ 2 * (∫ s in (0 : ℝ)..1, |f s|) :=
-      mul_le_mul_of_nonneg_left habs (by norm_num)
-    _ = ∫ s in (0 : ℝ)..1, 2 * |f s| := by
-      rw [intervalIntegral.integral_const_mul]
-    _ ≤ ∫ _s in (0 : ℝ)..1, Cb := hmono
-    _ = Cb := by
-      rw [intervalIntegral.integral_const]
-      norm_num
+    _ ≤ Cb := hmain
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 

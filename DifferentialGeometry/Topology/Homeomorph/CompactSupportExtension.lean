@@ -3,6 +3,7 @@ import Mathlib.Topology.ContinuousOn
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Logic.Equiv.Basic
+import Mathlib.Topology.Order
 
 namespace DifferentialGeometry.Topology
 
@@ -79,12 +80,11 @@ theorem extendHomeomorphOpen_symm {U K : Set X}
     (extendHomeomorphOpen hU hK hKU e hfix).symm =
       extendHomeomorphOpen hU hK hKU e.symm hinvfix := rfl
 
-theorem exists_homeomorph_extension_of_isOpenEmbedding [T2Space X] {j : Y → X}
+private theorem exists_homeomorph_extension_of_isOpenEmbedding_aux [T2Space X] {j : Y → X}
     (hj : IsOpenEmbedding j) (e : Y ≃ₜ Y) {K : Set Y} (hK : IsCompact K)
     (hfix : ∀ y ∉ K, e y = y) :
     ∃ H : X ≃ₜ X, (∀ y, H (j y) = j (e y)) ∧
-      (∀ x ∉ j '' K, H x = x) ∧
-      (∀ s : Set Y, H '' (j '' s) = j '' (e '' s)) := by
+      (∀ x ∉ j '' K, H x = x) := by
   let k : Y ≃ₜ range j := hj.isEmbedding.toHomeomorph
   let e' : range j ≃ₜ range j := (k.symm.trans e).trans k
   have he' (x : range j) (hx : (x : X) ∉ j '' K) : e' x = x := by
@@ -98,20 +98,7 @@ theorem exists_homeomorph_extension_of_isOpenEmbedding [T2Space X] {j : Y → X}
     rw [extendHomeomorphOpen_apply]
     change j (e (k.symm (k y))) = j (e y)
     rw [k.symm_apply_apply]
-  refine ⟨H, hH, fun x hx => extendHomeomorphOpen_eq_self _ _ _ _ _ hx, ?_⟩
-  intro s
-  rw [image_image, image_image]
-  exact image_congr (fun y _ => hH y)
-
-theorem exists_homeomorph_extension_of_compact_moved_closure [T2Space X] {j : Y → X}
-    (hj : IsOpenEmbedding j) (e : Y ≃ₜ Y) (he : IsCompact (closure {y | e y ≠ y})) :
-    ∃ H : X ≃ₜ X, (∀ y, H (j y) = j (e y)) ∧
-      (∀ x ∉ j '' closure {y | e y ≠ y}, H x = x) ∧
-      (∀ s : Set Y, H '' (j '' s) = j '' (e '' s)) := by
-  apply exists_homeomorph_extension_of_isOpenEmbedding hj e he
-  intro y hy
-  by_contra hne
-  exact hy (subset_closure hne)
+  exact ⟨H, hH, fun x hx => extendHomeomorphOpen_eq_self _ _ _ _ _ hx⟩
 
 private theorem continuous_open_chart_extension_family {T : Type*} [TopologicalSpace T]
     [T2Space X] {j : Y → X} (hj : IsOpenEmbedding j) {K : Set Y} (hK : IsCompact K)
@@ -148,8 +135,8 @@ theorem exists_homeomorph_extension_family_of_isOpenEmbedding
       Continuous (fun p : T × X => (H p.1).symm p.2) ∧
       (∀ t, e t = Homeomorph.refl Y → H t = Homeomorph.refl X) := by
   classical
-  choose H hH hHfix hHimage using
-    (fun t => exists_homeomorph_extension_of_isOpenEmbedding hj (e t) hK (hfix t))
+  choose H hH hHfix using
+    (fun t => exists_homeomorph_extension_of_isOpenEmbedding_aux hj (e t) hK (hfix t))
   refine ⟨H, hH, hHfix, continuous_open_chart_extension_family hj hK e H he hH hHfix, ?_, ?_⟩
   · apply continuous_open_chart_extension_family hj hK (fun t => (e t).symm)
       (fun t => (H t).symm) heinv
@@ -166,5 +153,35 @@ theorem exists_homeomorph_extension_family_of_isOpenEmbedding
       rw [hH, ht]
       rfl
     · exact hHfix t x (fun hm => hx ((image_subset_range _ _) hm))
+
+theorem exists_homeomorph_extension_of_isOpenEmbedding [T2Space X] {j : Y → X}
+    (hj : IsOpenEmbedding j) (e : Y ≃ₜ Y) {K : Set Y} (hK : IsCompact K)
+    (hfix : ∀ y ∉ K, e y = y) :
+    ∃ H : X ≃ₜ X, (∀ y, H (j y) = j (e y)) ∧
+      (∀ x ∉ j '' K, H x = x) ∧
+      (∀ s : Set Y, H '' (j '' s) = j '' (e '' s)) := by
+  obtain ⟨H, hH, hHfix, -, -, -⟩ :=
+    exists_homeomorph_extension_family_of_isOpenEmbedding
+      (T := PUnit.{1}) hj (fun _ => e) hK (fun _ y hy => hfix y hy)
+      (e.continuous.comp continuous_snd)
+      (e.symm.continuous.comp continuous_snd)
+  refine ⟨H PUnit.unit, ?_, ?_, ?_⟩
+  · intro y
+    exact hH PUnit.unit y
+  · intro x hx
+    exact hHfix PUnit.unit x hx
+  · intro s
+    rw [image_image, image_image]
+    exact image_congr (fun y _ => hH PUnit.unit y)
+
+theorem exists_homeomorph_extension_of_compact_moved_closure [T2Space X] {j : Y → X}
+    (hj : IsOpenEmbedding j) (e : Y ≃ₜ Y) (he : IsCompact (closure {y | e y ≠ y})) :
+    ∃ H : X ≃ₜ X, (∀ y, H (j y) = j (e y)) ∧
+      (∀ x ∉ j '' closure {y | e y ≠ y}, H x = x) ∧
+      (∀ s : Set Y, H '' (j '' s) = j '' (e '' s)) := by
+  apply exists_homeomorph_extension_of_isOpenEmbedding hj e he
+  intro y hy
+  by_contra hne
+  exact hy (subset_closure hne)
 
 end DifferentialGeometry.Topology

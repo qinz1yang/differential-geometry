@@ -31,8 +31,9 @@ theorem circleChart_differentials_surjective {f : M → H} {σ : E2 → H} {φ :
     intro i
     have h1 : ContDiffAt ℝ ∞ (ψ i) (σ 0) := (hψ i).contDiffAt (hO.mem_nhds (hσ0 ▸ hyO))
     exact (h1.comp (0 : E2) hσ.contDiffAt).differentiableAt (by simp)
-  exact surjective_base_differential (fun i q => ψ i (f q)) (fun i x => ψ i (σ x)) φ hφ hdim 0
-    z₀ hΨ (fun i x z => by simp only [hf]) hsurj
+  exact DifferentialGeometry.Geometry.surjective_fderiv_of_surjective_mfderiv_comp
+    (fun i q => ψ i (f q)) (fun i x => ψ i (σ x)) φ hφ hdim 0 z₀ hΨ
+    (fun i x z => by simp only [hf]) hsurj
 
 theorem exists_halfChart_of_circleCorner {f : M → H} {B₀ Γ : Set H} {y : H} {σ : E2 → H}
     {φ : E2 × Circle → M} {Oσ : Set H} (hσ0 : σ 0 = y) (hσ : ContDiff ℝ ∞ σ)

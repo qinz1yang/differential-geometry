@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDeepMinimizers
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.MetricSpace.MinimizingHull
 
 set_option autoImplicit false
 noncomputable section
@@ -23,48 +24,11 @@ theorem finiteHorn_exists_compact_near_minimizing_hull
     ∃ eps : ℝ, 0 < eps ∧ ∃ K : Set W, IsCompact K ∧
       ∀ x ∈ A, ∀ y ∈ B, ∀ z ∈ H.subend i,
         dist x z + dist z y ≤ dist x y + eps → z ∈ K := by
-  by_cases hAne : A.Nonempty
-  · by_cases hBne : B.Nonempty
-    · let radial (x : W) : ℝ := dist (x : UniformSpace.Completion W) H.endpoint
-      let gap (q : W × W) : ℝ := radial q.1 + radial q.2 - dist q.1 q.2
-      have hc : Continuous radial :=
-        (UniformSpace.Completion.continuous_coe W).dist continuous_const
-      have hgapCont : Continuous gap :=
-        ((hc.comp continuous_fst).add (hc.comp continuous_snd)).sub
-          (continuous_fst.dist continuous_snd)
-      obtain ⟨q, hq, hmin⟩ := (hA.prod hB).exists_isMinOn
-        (hAne.prod hBne) hgapCont.continuousOn
-      have hqpos : 0 < gap q := sub_pos.mpr (hgap q.1 hq.1 q.2 hq.2)
-      let eps : ℝ := gap q / 2
-      let a : ℝ := gap q / 4
-      have heps : 0 < eps := half_pos hqpos
-      have ha : 0 < a := by dsimp only [a]; positivity
-      let K : Set W := {z : W |
-        (z : UniformSpace.Completion W) ∈
-          closure ((fun w : W => (w : UniformSpace.Completion W)) '' H.subend i) ∧
-        a ≤ radial z}
-      refine ⟨eps, heps, K, finiteHorn_isCompact_radial_annulus g H i ha, ?_⟩
-      intro x hx y hy z hz hsegment
-      refine ⟨subset_closure ⟨z, hz, rfl⟩, ?_⟩
-      have hxy : gap q ≤ gap (x, y) := hmin ⟨hx, hy⟩
-      have hxz := dist_triangle (x : UniformSpace.Completion W)
-        (z : UniformSpace.Completion W) H.endpoint
-      have hyz := dist_triangle (y : UniformSpace.Completion W)
-        (z : UniformSpace.Completion W) H.endpoint
-      rw [UniformSpace.Completion.dist_eq] at hxz hyz
-      rw [dist_comm y z] at hyz
-      change radial x ≤ dist x z + radial z at hxz
-      change radial y ≤ dist z y + radial z at hyz
-      dsimp only [gap] at hxy
-      dsimp only [eps] at hsegment
-      dsimp only [a]
-      linarith
-    · refine ⟨1, zero_lt_one, ∅, isCompact_empty, ?_⟩
-      intro x hx y hy
-      exact (hBne ⟨y, hy⟩).elim
-  · refine ⟨1, zero_lt_one, ∅, isCompact_empty, ?_⟩
-    intro x hx
-    exact (hAne ⟨x, hx⟩).elim
+  exact DifferentialGeometry.Topology.exists_compact_near_minimizing_hull
+    H.endpoint (H.subend i) (fun a ha => by
+      simpa only [DifferentialGeometry.Topology.completion_coe_mem_closure_image_iff]
+        using finiteHorn_isCompact_radial_annulus g H i ha)
+    hA hB hgap
 
 variable [SigmaCompactSpace W]
 

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartGlue
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 
 open Set Topology
 open scoped Manifold
@@ -98,27 +99,17 @@ private theorem isPolyhedron_of_isCompact_of_eventuallyEq
     {Q : Set F} (hQ : IsCompact Q)
     (hlocal : ∀ x ∈ Q, ∃ P : Set F, IsPolyhedron P ∧ Q =ᶠ[𝓝 x] P) :
     IsPolyhedron Q := by
-  choose P hP hQP using fun x : Q => hlocal x x.property
-  choose C hC hCsub hCnhds using fun x : Q =>
-    exists_isHPolytope_subset_mem_nhds (hQP x)
-  have hcover : Q ⊆ ⋃ x : Q, interior (C x) := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨⟨x, hx⟩, mem_interior_iff_mem_nhds.mpr (hCnhds ⟨x, hx⟩)⟩
-  obtain ⟨t, ht⟩ := hQ.elim_finite_subcover (fun x : Q => interior (C x))
-    (fun _ => isOpen_interior) hcover
-  let R : t → Set F := fun x => P x ∩ C x
-  have hR : ∀ x : t, IsPolyhedron (R x) := fun x =>
-    (hP x).inter (hC x).isPolyhedron
-  rw [show Q = ⋃ x : t, R x by
-    apply Subset.antisymm
-    · intro y hy
-      obtain ⟨x, hxt, hyC⟩ := mem_iUnion₂.mp (ht hy)
-      have hyP : y ∈ P x := (hCsub x (interior_subset hyC)).mp hy
-      exact mem_iUnion.mpr ⟨⟨x, hxt⟩, hyP, interior_subset hyC⟩
-    · refine iUnion_subset fun x => ?_
-      rintro y ⟨hyP, hyC⟩
-      exact (hCsub x hyC).mpr hyP]
-  exact IsPolyhedron.iUnion hR
+  apply IsLocallyPolyhedral.isPolyhedron_of_isCompact _ hQ
+  intro x hx
+  obtain ⟨P, hP, hQP⟩ := hlocal x hx
+  obtain ⟨C, hC, hCsub, hCnhds⟩ := exists_isHPolytope_subset_mem_nhds hQP
+  refine ⟨P ∩ C, hP.inter hC.isPolyhedron, ?_, ?_⟩
+  · rintro y ⟨hyP, hyC⟩
+    exact (hCsub hyC).mpr hyP
+  · refine Filter.mem_of_superset
+      (Filter.inter_mem (mem_nhdsWithin_of_mem_nhds hCnhds) self_mem_nhdsWithin) ?_
+    rintro y ⟨hyC, hyQ⟩
+    exact ⟨(hCsub hyC).mp hyQ, hyC⟩
 
 open Classical in
 theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.UnitVectorBound
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormPerturbation
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -177,52 +178,72 @@ theorem metricCauchySchwarzBound_between_of_reference_bounds
     (ccTensorBilinSymm_symm (I := I) g₀
       (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁))
   intro x u hu
-  let qu : Real := q.inner x u u
-  have hqu : 0 ≤ qu := by
+  let qu : ℝ := q.inner x u u
+  have hqu_nonneg : 0 ≤ qu := by
     dsimp only [qu]
-    exact DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) q x u
+    exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) q x u
   have hsqrt : Real.sqrt qu * Real.sqrt qu = qu := by
-    rw [← Real.sqrt_mul hqu, Real.sqrt_mul_self hqu]
-  have h₀u := h₀ x u u
-  have h₁u := h₁ x u u
-  rw [metricDifference_symVal (I := I) (M := M)] at h₀u h₁u
-  have h₀u' : |g₀.inner x u u - q.inner x u u| ≤ ε * qu := by
+    rw [← Real.sqrt_mul hqu_nonneg, Real.sqrt_mul_self hqu_nonneg]
+  have h0u := h₀ x u u
+  have h1u := h₁ x u u
+  rw [metricDifference_symVal (I := I) (M := M)] at h0u h1u
+  have h0u' : |g₀.inner x u u - q.inner x u u| ≤ ε * qu := by
     calc
       |g₀.inner x u u - q.inner x u u| ≤
-          ε * Real.sqrt qu * Real.sqrt qu := by simpa only [qu] using h₀u
+          ε * Real.sqrt qu * Real.sqrt qu := by simpa [qu] using h0u
       _ = ε * qu := by nlinarith [hsqrt]
-  have h₁u' : |g₁.inner x u u - q.inner x u u| ≤ ε * qu := by
+  have h1u' : |g₁.inner x u u - q.inner x u u| ≤ ε * qu := by
     calc
       |g₁.inner x u u - q.inner x u u| ≤
-          ε * Real.sqrt qu * Real.sqrt qu := by simpa only [qu] using h₁u
+          ε * Real.sqrt qu * Real.sqrt qu := by simpa [qu] using h1u
       _ = ε * qu := by nlinarith [hsqrt]
+  have h0fun : ∀ v : TangentSpace I x,
+      |g₀.inner x v v - q.inner x v v| ≤ ε * q.inner x v v := by
+    intro v
+    let qv : ℝ := q.inner x v v
+    have hqv_nonneg : 0 ≤ qv := by
+      dsimp only [qv]
+      exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) q x v
+    have hsqrtv : Real.sqrt qv * Real.sqrt qv = qv := by
+      rw [← Real.sqrt_mul hqv_nonneg, Real.sqrt_mul_self hqv_nonneg]
+    have hv := h₀ x v v
+    rw [metricDifference_symVal (I := I) (M := M)] at hv
+    calc
+      |g₀.inner x v v - q.inner x v v| ≤
+          ε * Real.sqrt qv * Real.sqrt qv := by simpa [qv] using hv
+      _ = ε * qv := by nlinarith [hsqrtv]
+  have h1fun : ∀ v : TangentSpace I x,
+      |g₁.inner x v v - q.inner x v v| ≤ ε * q.inner x v v := by
+    intro v
+    let qv : ℝ := q.inner x v v
+    have hqv_nonneg : 0 ≤ qv := by
+      dsimp only [qv]
+      exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) q x v
+    have hsqrtv : Real.sqrt qv * Real.sqrt qv = qv := by
+      rw [← Real.sqrt_mul hqv_nonneg, Real.sqrt_mul_self hqv_nonneg]
+    have hv := h₁ x v v
+    rw [metricDifference_symVal (I := I) (M := M)] at hv
+    calc
+      |g₁.inner x v v - q.inner x v v| ≤
+          ε * Real.sqrt qv * Real.sqrt qv := by simpa [qv] using hv
+      _ = ε * qv := by nlinarith [hsqrtv]
   have hqcarrier : (1 - ε) * qu ≤ g₀.inner x u u := by
-    have hneg := neg_le_of_abs_le h₀u'
+    have hneg := neg_le_of_abs_le h0u'
     dsimp only [qu] at hneg ⊢
     linarith
   have hqone : qu ≤ 1 / (1 - ε) := by
     apply (le_div_iff₀ hden).2
     simpa only [hu, mul_comm] using hqcarrier
-  have htri :
-      |g₁.inner x u u - g₀.inner x u u| ≤
-        |g₁.inner x u u - q.inner x u u| +
-          |g₀.inner x u u - q.inner x u u| := by
-    rw [show g₁.inner x u u - g₀.inner x u u =
-      (g₁.inner x u u - q.inner x u u) -
-        (g₀.inner x u u - q.inner x u u) by ring]
-    exact abs_sub _ _
+  have hclose :=
+    DifferentialGeometry.Analysis.InnerProductSpace.quadraticForm_sub_le_of_close_mul
+      (q.inner x) (g₀.inner x) (g₁.inner x) h0fun h1fun
   rw [metricDifference_symVal (I := I) (M := M)]
   calc
-    |g₁.inner x u u - g₀.inner x u u| ≤ 2 * ε * qu := by
-      calc
-        _ ≤ |g₁.inner x u u - q.inner x u u| +
-            |g₀.inner x u u - q.inner x u u| := htri
-        _ ≤ ε * qu + ε * qu := add_le_add h₁u' h₀u'
-        _ = 2 * ε * qu := by ring
-    _ ≤ 2 * ε * (1 / (1 - ε)) :=
-      mul_le_mul_of_nonneg_left hqone (mul_nonneg (by norm_num) hε₀)
+    |g₁.inner x u u - g₀.inner x u u| ≤ 2 * ε * qu := hclose u
+    _ ≤ 2 * ε * (1 / (1 - ε)) := by
+      exact mul_le_mul_of_nonneg_left hqone (mul_nonneg (by norm_num) hε₀)
     _ = 2 * ε / (1 - ε) := by ring
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem metricDifference_pair_smallC0

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Convexity
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GridTameBound
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -49,131 +51,6 @@ private theorem reindexCoefficientInputSlots_refl_local (g : SmoothRiemannianMet
   rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply]
   congr 1
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem covariantJetGrid_h1_tame_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (C : ℕ → ℝ)
-    (hC : ∀ i, 0 ≤ C i) :
-    ∃ B0 B1 : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B0 R) ∧
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
-      ∀ (P : SmoothCcTensor g 0 2) (Φ : SmoothCcTensor g r s)
-        (R A : ℝ), 0 ≤ R → 0 ≤ A →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-        ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ A →
-        (∀ (i : ℕ), i < 2 → ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-              ((iteratedCovGrad (I := I) g r s i Φ).toSection x) ≤
-            C i * ∑ k ∈ Finset.range (i + 3),
-              lowJetGrid (I := I) (M := M) g P k x) →
-        (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
-          (B0 R + B1 R * A) ^ 2 := by
-  classical
-  obtain ⟨K0, hK0, hgrid0⟩ := h2_grid_int (I := I) (M := M) hDim g
-  obtain ⟨K3, hK3, hgrid3⟩ := h3_top_grid_int (I := I) (M := M) hDim g
-  let L : ℝ → ℕ → ℝ := fun R i ↦
-    ∑ k ∈ Finset.range (i + 3), if k = 3 then 0 else K0 R k
-  let T : ℝ → ℕ → ℝ := fun R i ↦
-    ∑ k ∈ Finset.range (i + 3), if k = 3 then K3 R else 0
-  let Q0 : ℝ → ℝ := fun R ↦
-    ∑ i ∈ Finset.range 2, C i * L R i
-  let Q1 : ℝ → ℝ := fun R ↦
-    ∑ i ∈ Finset.range 2, C i * T R i
-  let B0 : ℝ → ℝ := fun R ↦ Real.sqrt (Q0 R)
-  let B1 : ℝ → ℝ := fun R ↦ Real.sqrt (Q1 R)
-  have hL : ∀ R : ℝ, 0 ≤ R → ∀ i, 0 ≤ L R i := by
-    intro R hR i
-    exact Finset.sum_nonneg fun k _ ↦ by
-      by_cases hk : k = 3
-      · simp [hk]
-      · simp only [ite_eq_right hk]
-        exact hK0 R hR k
-  have hT : ∀ R : ℝ, 0 ≤ R → ∀ i, 0 ≤ T R i := by
-    intro R hR i
-    exact Finset.sum_nonneg fun k _ ↦ by
-      by_cases hk : k = 3
-      · simp only [hk, ite_eq_left]
-        exact hK3 R hR
-      · simp [hk]
-  have hQ0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ Q0 R := by
-    intro R hR
-    exact Finset.sum_nonneg fun i _ ↦ mul_nonneg (hC i) (hL R hR i)
-  have hQ1 : ∀ R : ℝ, 0 ≤ R → 0 ≤ Q1 R := by
-    intro R hR
-    exact Finset.sum_nonneg fun i _ ↦ mul_nonneg (hC i) (hT R hR i)
-  refine ⟨B0, B1, fun R _ ↦ Real.sqrt_nonneg _,
-    fun R _ ↦ Real.sqrt_nonneg _, ?_⟩
-  intro P Φ R A hR hA hP2 htop hΦ
-  let Km : ℕ → ℝ := fun k ↦ if k = 3 then K3 R * A ^ 2 else K0 R k
-  have hKm : ∀ k, 0 ≤ Km k := by
-    intro k
-    by_cases hk : k = 3
-    · simp only [Km, hk, ite_eq_left]
-      exact mul_nonneg (hK3 R hR) (sq_nonneg A)
-    · simp only [Km, ite_eq_right hk]
-      exact hK0 R hR k
-  have hgr : ∀ k : ℕ, k ≤ 3 →
-      MeasureTheory.Integrable (lowJetGrid (I := I) (M := M) g P k)
-        (riemannianVolumeMeasure (I := I) (M := M) g) ∧
-      (∫ x, lowJetGrid (I := I) (M := M) g P k x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤ Km k := by
-    intro k hk
-    have hlow : lowJetGrid (I := I) (M := M) g P k = fun x =>
-        ∑ n ∈ Finset.range (k + 1),
-          ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-            ∏ m, riemannianFiberNormSq (I := I) (M := M) g 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g 0 2 (e m) P).toSection x) := by
-      rfl
-    rw [hlow]
-    by_cases hk3 : k = 3
-    · subst k
-      simpa only [Km, ite_eq_left, Nat.reduceAdd] using
-        hgrid3 P R A hR hA hP2 htop
-    · have hk2 : k ≤ 2 := by omega
-      simpa only [Km, ite_eq_right hk3] using
-        hgrid0 P R hR hP2 k hk2
-  have hle := grid_h1_le (I := I) (M := M) g P Km C
-    hgr hC Φ hΦ
-  have hsplit : ∀ i : ℕ,
-      (∑ k ∈ Finset.range (i + 3), Km k) = L R i + T R i * A ^ 2 := by
-    intro i
-    simp only [L, T]
-    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro k _
-    by_cases hk : k = 3
-    · simp only [Km, hk, ite_eq_left]
-      ring
-    · simp only [Km, ite_eq_right hk]
-      ring
-  have hQeq :
-      (∑ i ∈ Finset.range 2,
-        C i * ∑ k ∈ Finset.range (i + 3), Km k) =
-        Q0 R + Q1 R * A ^ 2 := by
-    calc
-      _ = ∑ i ∈ Finset.range 2,
-          (C i * L R i + (C i * T R i) * A ^ 2) := by
-            apply Finset.sum_congr rfl
-            intro i _
-            rw [hsplit i]
-            ring
-      _ = (∑ i ∈ Finset.range 2, C i * L R i) +
-          ∑ i ∈ Finset.range 2, (C i * T R i) * A ^ 2 := by
-            rw [Finset.sum_add_distrib]
-      _ = Q0 R + Q1 R * A ^ 2 := by
-            simp only [Q0, Q1, Finset.sum_mul]
-  rw [hQeq] at hle
-  calc
-    _ ≤ Q0 R + Q1 R * A ^ 2 := hle
-    _ = (B0 R) ^ 2 + (B1 R * A) ^ 2 := by
-      simp only [B0, B1, mul_pow, Real.sq_sqrt (hQ0 R hR),
-        Real.sq_sqrt (hQ1 R hR)]
-    _ ≤ (B0 R + B1 R * A) ^ 2 := by
-      nlinarith [mul_nonneg (Real.sqrt_nonneg (Q0 R))
-        (mul_nonneg (Real.sqrt_nonneg (Q1 R)) hA)]
-
 theorem convex_h2_jet (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2) (R : ℝ), 0 ≤ R →
@@ -184,47 +61,9 @@ theorem convex_h2_jet (g₀ : SmoothRiemannianMetric I M) :
             ‖iteratedCovGrad (I := I) g₀ 0 2 j
               (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤
             (C * R) ^ 2 := by
-  classical
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g₀ 2 2
-  refine ⟨C, hC, ?_⟩
-  intro T T' R hR hT hT' s hs
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
-  have hpath :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
-          (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
-    rw [show convexPerturbation (I := I) g₀ T T' s =
-        (1 - s) • T' + s • T from rfl,
-      ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
-    calc
-      ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T' +
-          s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
-          ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-            ‖s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ :=
-            norm_add_le _ _
-      _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-            s * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-        add_le_add (mul_le_mul_of_nonneg_left hT' h1ms)
-          (mul_le_mul_of_nonneg_left hT hs0)
-      _ = R := by ring
-  have hsum : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (convexPerturbation (I := I) g₀ T T' s)‖) ≤ C * R := by
-    exact (hjet (convexPerturbation (I := I) g₀ T T' s)).trans
-      (mul_le_mul_of_nonneg_left hpath hC)
-  exact (Finset.sum_sq_le_sq_sum_of_nonneg
-    (fun j _ ↦ norm_nonneg
-      (iteratedCovGrad (I := I) g₀ 0 2 j
-        (convexPerturbation (I := I) g₀ T T' s)))).trans
-    (pow_le_pow_left₀
-      (Finset.sum_nonneg fun j _ ↦ norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T T' s)))
-      hsum 2)
+  obtain ⟨C, hC, hjet⟩ :=
+    exists_convexPerturbation_covariantJetNormSq_le (I := I) (M := M) g₀ 2
+  exact ⟨C, hC, hjet⟩
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem jet_add
@@ -384,7 +223,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_tame_bound
     riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenceOrder0Coeff_diagGrid_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨B0, B1, hB0, hB1, hgrid⟩ :=
-    covariantJetGrid_h1_tame_bound (I := I) (M := M) (r := 2) (s := 2) hDim g₀ C hC
+    exists_covariantJet_h1_bound_of_lowJetGrid (I := I) (M := M) (r := 2) (s := 2) hDim g₀ C hC
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 htop
   exact hgrid P
@@ -418,7 +257,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
     deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_bound
       (I := I) (M := M) g₀ g_bg hδ₀
   obtain ⟨B0, B1, hB0, hB1, hgrid⟩ :=
-    covariantJetGrid_h1_tame_bound (I := I) (M := M) (r := 2) (s := 2) hDim g₀ C hC
+    exists_covariantJet_h1_bound_of_lowJetGrid (I := I) (M := M) (r := 2) (s := 2) hDim g₀ C hC
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 htop
   exact hgrid P
@@ -453,7 +292,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
   obtain ⟨C, hC, hpt⟩ :=
     palatiniEndoTermDiff_pointwise_gridWindow (I := I) (M := M) g₀ g_bg hδ₀
   obtain ⟨B0, B1, hB0, hB1, hgrid⟩ :=
-    covariantJetGrid_h1_tame_bound (I := I) (M := M) (r := 2) (s := 2) hDim g₀ C hC
+    exists_covariantJet_h1_bound_of_lowJetGrid (I := I) (M := M) (r := 2) (s := 2) hDim g₀ C hC
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 htop
   have hpt' : ∀ (i : ℕ), i < 2 → ∀ x : M,

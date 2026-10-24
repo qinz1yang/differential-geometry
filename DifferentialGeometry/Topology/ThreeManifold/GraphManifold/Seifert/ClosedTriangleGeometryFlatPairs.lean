@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj
+import DifferentialGeometry.Topology.Algebra.Group.BezoutShift
 
 set_option autoImplicit false
 
@@ -96,28 +97,21 @@ theorem foldRel_vertex_fibre (S : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ Mo
       rw [h2', h2k]
       push_cast
       ring
-  set r := (n * a) % (p : ℤ) with hr
-  set Q := (n * a) / (p : ℤ) with hQ
-  have hr0 : 0 ≤ r := Int.emod_nonneg _ (by exact_mod_cast hp.ne')
-  have hdiv : n * a = p * Q + r := by
-    have := Int.mul_ediv_add_emod (n * a) p
-    linarith
-  obtain ⟨hrel, hv, h2k⟩ := hit r.toNat
-  have hcast : ((r.toNat : ℕ) : ℝ) = (r : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hr0
-  have hy'eq : y' = K.deck (n * b - Q * q) (S^[r.toNat] y) := by
+  obtain ⟨r, hrp, Q, hkey⟩ :=
+    DifferentialGeometry.Topology.Algebra.Group.exists_mod_mul_sub p hp hb n
+  obtain ⟨hrel, hv, h2k⟩ := hit r
+  have hy'eq : y' = K.deck (n * b - Q * q) (S^[r] y) := by
     apply K.eq_deck_of (by rw [hv, hy'])
-    rw [h2k, hcast, h2]
+    rw [h2k, h2]
     have hℓ := K.ℓ_ne
     have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
-    have hb' : (p : ℝ) * b - a * q = 1 := by exact_mod_cast hb
-    have hdiv' : (n : ℝ) * a = p * Q + r := by exact_mod_cast hdiv
-    have key : (n : ℝ) = -(r : ℝ) * q + p * (n * b - Q * q) := by
-      linear_combination (-(n : ℝ)) * hb' - (q : ℝ) * hdiv'
+    have hkey' : (n : ℝ) = -(r : ℝ) * q + p * (n * b - Q * q) := by
+      exact_mod_cast hkey
     have e1 : (y 2 - (r : ℝ) * (K.ℓ * q / p)) / K.ℓ = y 2 / K.ℓ - (r : ℝ) * q / p := by
       field_simp
     have e2 : (n : ℝ) / p = -(r : ℝ) * q / p + (n * b - Q * q) := by
       field_simp
-      linear_combination key
+      linear_combination hkey'
     rw [e1]
     push_cast
     linear_combination e2

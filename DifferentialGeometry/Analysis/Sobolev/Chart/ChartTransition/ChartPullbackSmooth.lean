@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+import DifferentialGeometry.Analysis.Calculus.BumpFunction.Gluing
 
 noncomputable section
 
@@ -329,10 +330,9 @@ lemma chartTransitionExtended_eq_const_off_tsupport
     {η : EuclN → ℝ}
     (c : EuclN) {y : EuclN} (hy : y ∉ tsupport η) :
     chartTransitionExtended (I := I) (M := M) γ α η c y = c := by
-  have hη_zero : η y = 0 := image_eq_zero_of_notMem_tsupport hy
-  unfold chartTransitionExtended
-  rw [hη_zero]
-  simp
+  simpa only [chartTransitionExtended] using
+    (DifferentialGeometry.Analysis.smul_add_const_eq_const_of_notMem_tsupport (T := chartTransitionEuclid (I := I) (M := M) γ α)
+      (η := η) (c := c) hy)
 
 omit [IsManifold I ∞ M] in
 lemma chartTransitionExtended_eq_chartTransition_on_eta_eq_one
@@ -546,25 +546,18 @@ lemma chartTransitionExtensionSubC_contDiff
     (hη_support : tsupport η ⊆ chartOverlapEuclid (I := I) (M := M) γ α)
     (c : EuclN) :
     ContDiff ℝ (⊤ : ℕ∞) (chartTransitionCutoffShifted (I := I) (M := M) γ α η c) := by
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy_support : y ∈ tsupport η
-  · have hy_overlap : y ∈ chartOverlapEuclid (I := I) (M := M) γ α := hη_support hy_support
-    have h_overlap_open : IsOpen (chartOverlapEuclid (I := I) (M := M) γ α) :=
-      chartOverlapEuclid_isOpen (I := I) (M := M) γ α
-    have h_smooth_on : ContDiffOn ℝ (⊤ : ℕ∞)
-        (chartTransitionCutoffShifted (I := I) (M := M) γ α η c)
-        (chartOverlapEuclid (I := I) (M := M) γ α) :=
-      chartTransitionExtensionSubC_contDiffOn_overlap (I := I) (M := M) γ α
-        hη_smooth c
-    exact h_smooth_on.contDiffAt (h_overlap_open.mem_nhds hy_overlap)
-  · have h_open : IsOpen ((tsupport η)ᶜ) := (isClosed_tsupport _).isOpen_compl
-    have hy_in : y ∈ ((tsupport η)ᶜ) := hy_support
-    have h_smooth_on : ContDiffOn ℝ (⊤ : ℕ∞)
-        (chartTransitionCutoffShifted (I := I) (M := M) γ α η c)
-        ((tsupport η)ᶜ) :=
-      chartTransitionExtensionSubC_contDiffOn_off_tsupport (I := I) (M := M) γ α c
-    exact h_smooth_on.contDiffAt (h_open.mem_nhds hy_in)
+  have hT : ContDiffOn ℝ (⊤ : ℕ∞)
+      (fun y => chartTransitionEuclid (I := I) (M := M) γ α y - c)
+      (chartOverlapEuclid (I := I) (M := M) γ α) :=
+    (chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) γ α).sub contDiffOn_const
+  have h := (DifferentialGeometry.Analysis.contDiff_smul_add_const_of_contDiffOn_of_tsupport_subset
+    (U := chartOverlapEuclid (I := I) (M := M) γ α)
+    (chartOverlapEuclid_isOpen (I := I) (M := M) γ α) hT hη_smooth hη_support
+    (0 : EuclN)).1
+  unfold chartTransitionCutoffShifted
+  change ContDiff ℝ (⊤ : ℕ∞) (fun y => η y •
+    (chartTransitionEuclid (I := I) (M := M) γ α y - c))
+  simpa only [smul_zero, add_zero] using h
 
 lemma chartTransitionExtended_contDiff
     [I.Boundaryless]
@@ -574,17 +567,14 @@ lemma chartTransitionExtended_contDiff
     (hη_support : tsupport η ⊆ chartOverlapEuclid (I := I) (M := M) γ α)
     (c : EuclN) :
     ContDiff ℝ (⊤ : ℕ∞) (chartTransitionExtended (I := I) (M := M) γ α η c) := by
-  have h_eq : chartTransitionExtended (I := I) (M := M) γ α η c =
-      fun y => c + chartTransitionCutoffShifted (I := I) (M := M) γ α η c y := by
-    funext y
-    have h_sub := chartTransitionExtended_sub_const (I := I) (M := M) γ α η c y
-    rw [show (chartTransitionExtended (I := I) (M := M) γ α η c) y =
-        c + (chartTransitionExtended (I := I) (M := M) γ α η c y - c) by abel]
-    rw [h_sub]
-    rfl
-  rw [h_eq]
-  exact contDiff_const.add (chartTransitionExtensionSubC_contDiff (I := I) (M := M)
-    γ α hη_smooth hη_support c)
+  change ContDiff ℝ (⊤ : ℕ∞) (fun y => η y •
+    chartTransitionEuclid (I := I) (M := M) γ α y + (1 - η y) • c)
+  exact (DifferentialGeometry.Analysis.contDiff_smul_add_const_of_contDiffOn_of_tsupport_subset
+      (U := chartOverlapEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid_isOpen (I := I) (M := M) γ α)
+      (T := chartTransitionEuclid (I := I) (M := M) γ α)
+      (chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) γ α)
+      hη_smooth hη_support c).1
 
 omit [IsManifold I ∞ M] in
 lemma chartTransitionExtended_hasCompactSupport_sub

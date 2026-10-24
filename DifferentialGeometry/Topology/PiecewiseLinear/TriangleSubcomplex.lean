@@ -89,23 +89,60 @@ theorem eraseTriangleComplex_space_eq_triangleSubcomplexIn_union
     {t : Finset E} (htB : Disjoint (convexHull ℝ (t : Set E)) B) :
     (eraseTriangleComplex K t).space =
       (eraseTriangleComplex (triangleSubcomplexIn K U) t).space ∪ (K.space ∩ B) := by
-  rw [eraseTriangleComplex_space K t, eraseTriangleComplex_space (triangleSubcomplexIn K U) t]
-  apply Subset.antisymm
-  · intro x hx
-    obtain ⟨u, ⟨hu, hucard, hut⟩, hxu⟩ := mem_iUnion₂.mp hx
-    rcases hcover u hu hucard with huU | huB
-    · exact Or.inl (mem_iUnion₂.mpr ⟨u,
-        ⟨(mem_triangleSubcomplexIn_triangle_iff K U hucard).mpr ⟨hu, huU⟩, hucard, hut⟩, hxu⟩)
-    · exact Or.inr ⟨K.convexHull_subset_space hu hxu, huB hxu⟩
-  · intro x hx
-    rcases hx with hx | hx
-    · obtain ⟨u, ⟨hu, hucard, hut⟩, hxu⟩ := mem_iUnion₂.mp hx
-      exact mem_iUnion₂.mpr ⟨u, ⟨triangleSubcomplexIn_faces_subset K U hu, hucard, hut⟩, hxu⟩
-    · obtain ⟨u, hu, hxu⟩ := K.mem_space_iff.mp hx.1
-      obtain ⟨v, hv, huv, hvcard⟩ := hpure u hu
-      have hxv := convexHull_mono (Finset.coe_subset.mpr huv) hxu
-      refine mem_iUnion₂.mpr ⟨v, ⟨hv, hvcard, ?_⟩, hxv⟩
-      intro hvt
-      exact Set.disjoint_left.mp htB (hvt ▸ hxv) hx.2
+  classical
+  have hgen : triangleSubcomplexIn (eraseTriangleComplex K t) U =
+      eraseTriangleComplex (triangleSubcomplexIn K U) t := by
+    ext s
+    constructor
+    · rintro ⟨u, ⟨huErase, hucard, huU⟩, hsu, hsne⟩
+      have huK : u ∈ K.faces := eraseTriangleComplex_faces_subset K t huErase
+      have hut : u ≠ t := by
+        rintro rfl
+        obtain ⟨v, -, hvcard, hvt, huv, -⟩ :=
+          (mem_eraseTriangleComplex_faces_iff).mp huErase
+        have huvEq : u = v := Finset.eq_of_subset_of_card_le huv (by omega)
+        exact hvt (huvEq ▸ rfl)
+      exact ⟨u, (mem_triangleSubcomplexIn_triangle_iff K U hucard).mpr ⟨huK, huU⟩,
+        hucard, hut, hsu, hsne⟩
+    · rintro ⟨u, huT, hucard, hut, hsu, hsne⟩
+      have huGen := (mem_subcomplexGeneratedBy_faces_of_card K
+        {v | v.card = 3 ∧ convexHull ℝ (v : Set E) ⊆ U} (by
+          intro v hv
+          exact hv.2.1) hucard).mp (by
+            simpa only [triangleSubcomplexIn] using huT)
+      have huK : u ∈ K.faces := huGen.1
+      have huU : convexHull ℝ (u : Set E) ⊆ U := huGen.2.2
+      exact ⟨u, ⟨(mem_eraseTriangleComplex_faces_iff).mpr
+        ⟨u, huK, hucard, hut, Finset.Subset.rfl, K.nonempty_of_mem_faces huK⟩,
+        hucard, huU⟩, hsu, hsne⟩
+  have hpureErase : ∀ u ∈ (eraseTriangleComplex K t).faces,
+      ∃ v ∈ (eraseTriangleComplex K t).faces, u ⊆ v ∧ v.card = 3 := by
+    intro u hu
+    obtain ⟨v, hvK, hvcard, hvt, huv, -⟩ :=
+      (mem_eraseTriangleComplex_faces_iff).mp hu
+    exact ⟨v, (mem_eraseTriangleComplex_faces_iff).mpr
+      ⟨v, hvK, hvcard, hvt, Finset.Subset.rfl, K.nonempty_of_mem_faces hvK⟩,
+      huv, hvcard⟩
+  have hcoverErase : ∀ u ∈ (eraseTriangleComplex K t).faces, u.card = 3 →
+      convexHull ℝ (u : Set E) ⊆ U ∨ convexHull ℝ (u : Set E) ⊆ B :=
+    fun u hu hucard => hcover u (eraseTriangleComplex_faces_subset K t hu) hucard
+  have hinter : (eraseTriangleComplex K t).space ∩ B = K.space ∩ B := by
+    apply Subset.antisymm
+    · exact inter_subset_inter_left _ (space_mono_of_faces_subset
+        (eraseTriangleComplex_faces_subset K t))
+    · rintro x ⟨hxK, hxB⟩
+      obtain ⟨u, huK, hxu⟩ := K.mem_space_iff.mp hxK
+      obtain ⟨v, hvK, huv, hvcard⟩ := hpure u huK
+      have hvt : v ≠ t := by
+        intro hvt
+        exact Set.disjoint_left.mp htB (hvt ▸ convexHull_mono
+          (Finset.coe_subset.mpr huv) hxu) hxB
+      refine ⟨?_, hxB⟩
+      exact (eraseTriangleComplex K t).convexHull_subset_space
+        ((mem_eraseTriangleComplex_faces_iff).mpr
+          ⟨v, hvK, hvcard, hvt, Finset.Subset.rfl, K.nonempty_of_mem_faces hvK⟩)
+        (convexHull_mono (Finset.coe_subset.mpr huv) hxu)
+  rw [space_eq_triangleSubcomplexIn_union (eraseTriangleComplex K t) U B
+    hpureErase hcoverErase, hgen, hinter]
 
 end DifferentialGeometry.Topology.PiecewiseLinear

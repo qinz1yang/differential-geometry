@@ -253,3 +253,44 @@ theorem exists_tendstoUniformlyOn_left_endpoint_of_time_modulus
   simpa only [Real.dist_eq] using hbound st.1 hst.1 st.2 hst.2 x hx
 
 end DifferentialGeometry.Analysis
+
+namespace TendstoUniformlyOn
+
+variable {E ι : Type*} [UniformSpace E] [Finite ι]
+  {S : Set E} {points : ℕ → E → ι → E}
+
+theorem eventually_graph_mem_of_isCompact
+    (hpts : TendstoUniformlyOn points (fun x _ => x) atTop S)
+    {K : Set (E × E)} (hK : IsCompact K) (hfst : MapsTo Prod.fst K S)
+    {V : Set (E × E)} (hV : IsOpen V)
+    (hlim : MapsTo (fun q => (q.2, q.1)) K V) :
+    ∀ᶠ m in atTop, ∀ q ∈ K, ∀ i, (q.2, points m q.1 i) ∈ V := by
+  have hcoord : ∀ i : ι, TendstoUniformlyOn (fun m (q : E × E) => points m q.1 i)
+      (fun q => q.1) atTop K := by
+    intro i
+    have hcomp : TendstoUniformlyOn (fun m (q : E × E) => points m q.1)
+        (fun q => fun _ : ι => q.1) atTop (Prod.fst ⁻¹' S) :=
+      hpts.comp Prod.fst
+    have hcompK : TendstoUniformlyOn (fun m (q : E × E) => points m q.1)
+        (fun q => fun _ : ι => q.1) atTop K :=
+      hcomp.mono fun q hq => hfst hq
+    exact (Pi.uniformContinuous_proj (fun _ : ι => E) i).comp_tendstoUniformlyOn hcompK
+  have hpair : ∀ i : ι, TendstoUniformlyOn
+      (fun m (q : E × E) => (q.2, points m q.1 i))
+      (fun q => (q.2, q.1)) atTop K := by
+    intro i W hW
+    rw [uniformity_prod_eq_comap_prod] at hW
+    obtain ⟨t, ht, htW⟩ := mem_comap.mp hW
+    obtain ⟨U, hU, U', hU', hUt⟩ := mem_prod_iff.mp ht
+    have hUU' : U ∩ U' ∈ uniformity E := inter_mem hU hU'
+    filter_upwards [hcoord i (U ∩ U') hUU'] with m hm q hq
+    exact htW (hUt ⟨refl_mem_uniformity hU, (hm q hq).2⟩)
+  have hmap : ∀ i : ι, ∀ᶠ m in atTop,
+      MapsTo (fun q : E × E => (q.2, points m q.1 i)) K V := by
+    intro i
+    exact (hpair i).eventually_mapsTo_of_isCompact hK
+      (continuous_snd.prodMk continuous_fst).continuousOn hV hlim
+  filter_upwards [Filter.eventually_all.mpr hmap] with m hm q hq i
+  exact hm i hq
+
+end TendstoUniformlyOn

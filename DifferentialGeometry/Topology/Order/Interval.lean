@@ -123,3 +123,60 @@ theorem ContinuousWithinAt.exists_mapsTo_Icc_prod_open
     · exact ⟨(le_max_left _ _).trans hq.1, hq.2.trans (lt_min_iff.mp hr'rb).2.le⟩
 
 end
+
+namespace DifferentialGeometry.Topology
+
+theorem exists_Icc_superset_subset_of_isOpen {U : Set ℝ} {a b : ℝ} (hab : a < b)
+    (hU : IsOpen U) (hsub : Set.Icc a b ⊆ U) :
+    ∃ alpha omega : ℝ, alpha < a ∧ b < omega ∧ Set.Icc alpha omega ⊆ U := by
+  obtain ⟨l, u, ha, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.mp
+    (hU.mem_nhds (hsub ⟨le_rfl, hab.le⟩))
+  obtain ⟨v, w, hb, hvw⟩ := mem_nhds_iff_exists_Ioo_subset.mp
+    (hU.mem_nhds (hsub ⟨hab.le, le_rfl⟩))
+  refine ⟨(l + a) / 2, (b + w) / 2, by linarith [ha.1], by linarith [hb.2], ?_⟩
+  intro t ht
+  by_cases hta : t < a
+  · apply hlu
+    constructor <;> linarith [ht.1, ha.1, ha.2]
+  by_cases hbt : b < t
+  · apply hvw
+    constructor <;> linarith [ht.2, hb.1, hb.2]
+  exact hsub ⟨le_of_not_gt hta, le_of_not_gt hbt⟩
+
+theorem exists_Ioo_subset_compl_of_isClosed {F : Set ℝ} (hF : IsClosed F)
+    (h0 : 0 ∈ F) (h1 : 1 ∈ F) (hne : ¬ Set.Icc (0 : ℝ) 1 ⊆ F) :
+    ∃ a b : ℝ, a ∈ F ∧ b ∈ F ∧ a < b ∧ Set.Ioo a b ⊆ Fᶜ := by
+  obtain ⟨x, hxI, hxF⟩ := Set.not_subset.mp hne
+  have hx0 : 0 < x := lt_of_le_of_ne hxI.1 (fun h => hxF (h ▸ h0))
+  have hx1 : x < 1 := lt_of_le_of_ne hxI.2 (fun h => hxF (h.symm ▸ h1))
+  have hleft : IsCompact (Set.Icc 0 x ∩ F) :=
+    isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter hF) inter_subset_left
+  have hright : IsCompact (Set.Icc x 1 ∩ F) :=
+    isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter hF) inter_subset_left
+  obtain ⟨a, ha, hmax⟩ := hleft.exists_isGreatest
+    ⟨0, ⟨⟨le_rfl, hx0.le⟩, h0⟩⟩
+  obtain ⟨b, hb, hmin⟩ := hright.exists_isLeast
+    ⟨1, ⟨⟨hx1.le, le_rfl⟩, h1⟩⟩
+  have hax : a < x := lt_of_le_of_ne ha.1.2 (fun h => hxF (h ▸ ha.2))
+  have hxb : x < b := lt_of_le_of_ne hb.1.1 (fun h => hxF (h.symm ▸ hb.2))
+  refine ⟨a, b, ha.2, hb.2, hax.trans hxb, ?_⟩
+  intro y hy hyF
+  rcases le_or_gt y x with hyx | hxy
+  · have hyL : y ∈ Set.Icc 0 x ∩ F :=
+      ⟨⟨ha.1.1.trans hy.1.le, hyx⟩, hyF⟩
+    exact (not_le_of_gt hy.1) (hmax hyL)
+  · have hyR : y ∈ Set.Icc x 1 ∩ F :=
+      ⟨⟨hxy.le, hy.2.le.trans hb.1.2⟩, hyF⟩
+    exact (not_le_of_gt hy.2) (hmin hyR)
+
+theorem isOpen_setOf_pos_Icc_subset {U : Set ℝ} (hU : IsOpen U) :
+    IsOpen {t : ℝ | 0 < t ∧ Set.Icc 0 t ⊆ U} := by
+  rw [isOpen_iff_mem_nhds]
+  intro t ht
+  obtain ⟨alpha, omega, halpha, htomega, hsub⟩ :=
+    exists_Icc_superset_subset_of_isOpen ht.1 hU ht.2
+  refine mem_nhds_iff.mpr ⟨Set.Ioo 0 omega, ?_, isOpen_Ioo, ⟨ht.1, htomega⟩⟩
+  intro s hs
+  exact ⟨hs.1, (Set.Icc_subset_Icc halpha.le hs.2.le).trans hsub⟩
+
+end DifferentialGeometry.Topology

@@ -37,7 +37,7 @@ theorem bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
     Function.Bijective (FundamentalGroup.map f x) := by
   have hi := fundamentalGroup_mapOfEq_leftInverse f e.toFun hf x
   have he := fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv e (f x) x (hf x)
-  refine ⟨hi.injective, ?_⟩
+  refine ⟨injective_fundamentalGroup_map_of_leftInverse f e.toFun hf x, ?_⟩
   intro a
   exact ⟨FundamentalGroup.mapOfEq e.toFun (hf x) a, he.1 (hi _)⟩
 

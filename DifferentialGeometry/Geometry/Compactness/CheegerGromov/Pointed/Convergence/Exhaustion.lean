@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 import DifferentialGeometry.Topology.ConnectedExhaustion
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Topology.Exhaustion
 
 set_option autoImplicit false
 noncomputable section
@@ -39,31 +40,25 @@ theorem PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_event
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   let _ : LocallyConnectedSpace H := I.toHomeomorph.locallyConnectedSpace
   let _ : LocallyConnectedSpace P.M := ChartedSpace.locallyConnectedSpace H P.M
-  obtain ⟨U, hU, hcompact, hconn, hp⟩ :=
-    (default : CompactExhaustion P.M).exists_connected_open_exhaustion P.basepoint
-  have hN : ∀ n, ∃ N, ∀ i ≥ N, U n ⊆ (Phi i).source := by
-    intro n
-    obtain ⟨N, hN⟩ := eventually_atTop.mp (hsource (closure (U n)) (hcompact n))
-    exact ⟨N, fun i hi => subset_closure.trans (hN i hi)⟩
-  choose N hN using hN
-  let sigma : ℕ → ℕ := Nat.rec (N 0) (fun n j => max (j + 1) (N (n + 1)))
-  have hsigma : StrictMono sigma := strictMono_nat_of_lt_succ fun n =>
-    (Nat.lt_succ_self (sigma n)).trans_le (le_max_left _ _)
-  have hge : ∀ n, N n ≤ sigma n := by
-    intro n
-    cases n with
-    | zero => exact le_rfl
-    | succ n => exact le_max_right _ _
+  obtain ⟨sigma, hsigma, V, hVmono, hV, hVcover⟩ :=
+    DifferentialGeometry.exists_strictMono_and_connected_compact_exhaustion_subset
+      (fun i => (Phi i).source) hsource P.basepoint
   let Psi := fun i => DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    (Phi (sigma i)) (U i) (hU.isOpen i)
-  have hPsi : ∀ i, (Psi i).source = U i := by
+    (Phi (sigma i)) (V i) (hV i).1
+  have hPsi : ∀ i, (Psi i).source = V i := by
     intro i
-    change (Phi (sigma i)).source ∩ U i = U i
-    exact inter_eq_right.mpr (hN i (sigma i) (hge i))
+    change (Phi (sigma i)).source ∩ V i = V i
+    exact inter_eq_right.mpr (hV i).2.2.2.2
   let F : PointedRiemannianConvergenceMaps X P (f ∘ sigma) := {
     partialDiffeomorph := Psi
-    source_exhausts := by simpa only [hPsi] using hU
-    base_mem := fun i => by rw [hPsi]; exact hp i
+    source_exhausts := by
+      have hVex : ExhaustsByOpen V := by
+        refine ⟨fun i => (hV i).1, fun i => hVmono (Nat.le_succ i), ?_⟩
+        intro K hK
+        obtain ⟨n, hn⟩ := hVcover K hK
+        exact ⟨n, fun m hm => hn.trans (hVmono hm)⟩
+      simpa only [hPsi] using hVex
+    base_mem := fun i => by rw [hPsi]; exact (hV i).2.2.2.1
     basepoint_map := fun i => hbase (sigma i) }
   refine ⟨sigma, hsigma, F, fun _ => rfl, fun _ => rfl, ?_, ?_, ?_⟩
   · intro i
@@ -71,11 +66,11 @@ theorem PointedRiemannianConvergenceMaps.exists_subsequence_restriction_of_event
   · intro i
     change IsCompact (closure (Psi i).source)
     rw [hPsi]
-    exact hcompact i
+    exact (hV i).2.2.1
   · intro i
     change IsConnected (Psi i).source
     rw [hPsi]
-    exact hconn i
+    exact (hV i).2.1
 
 theorem PointedRiemannianConvergenceMaps.exists_subsequence_of_eventually_contains_compacts
     {X : PointedRiemannianSeq.{u, uE, uH} I}

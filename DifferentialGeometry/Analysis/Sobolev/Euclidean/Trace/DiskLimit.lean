@@ -44,6 +44,52 @@ private theorem memLp_fderiv_snd_diskRegion {K : ℝ≥0} {f : ℝ × ℝ → �
   rw [hn, mul_one] at h
   exact h.trans (norm_fderiv_le_of_lipschitz ℝ hf)
 
+private theorem memLp_restrict_Ioo_of_continuousOn
+    {h : ℝ → ℝ} (hh : ContinuousOn h (Icc (-1 : ℝ) 1)) :
+    MemLp h 2 (volume.restrict (Ioo (-1 : ℝ) 1)) := by
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hh
+  exact MemLp.of_bound ((hh.mono Ioo_subset_Icc_self).aestronglyMeasurable measurableSet_Ioo) C (by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+    exact hC x (Ioo_subset_Icc_self hx))
+
+private theorem tendsto_eLpNorm_two_of_tendstoUniformlyOn_Icc
+    {f : ℕ → ℝ → ℝ} {η : ℝ → ℝ}
+    (hf : ∀ n, ContinuousOn (f n) (Icc (-1 : ℝ) 1))
+    (h : TendstoUniformlyOn f η atTop (Icc (-1 : ℝ) 1)) :
+    Tendsto (fun n => eLpNorm (fun x => f n x - η x) 2
+      (volume.restrict (Ioo (-1 : ℝ) 1))) atTop (𝓝 0) := by
+  have hη : ContinuousOn η (Icc (-1 : ℝ) 1) :=
+    h.continuousOn (Frequently.of_forall hf)
+  have hWtop : volume (Ioo (-1 : ℝ) 1) ^ (2 : ℝ≥0∞).toReal⁻¹ ≠ ∞ :=
+    ENNReal.rpow_ne_top_of_nonneg (by norm_num) (measure_Ioo_lt_top).ne
+  rw [ENNReal.tendsto_nhds_zero]
+  intro ε hε
+  by_cases hεtop : ε = ∞
+  · simp [hεtop]
+  have hε0 : 0 < ε.toReal := ENNReal.toReal_pos hε.ne' hεtop
+  let W : ℝ≥0∞ := volume (Ioo (-1 : ℝ) 1) ^ (2 : ℝ≥0∞).toReal⁻¹
+  let C : ℝ := ε.toReal / (W.toReal + 1)
+  have hC0 : 0 < C := div_pos hε0 (by positivity)
+  have hW0 : 0 ≤ W.toReal := by positivity
+  have hCW : C * W.toReal < ε.toReal := by
+    dsimp only [C]
+    rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+    nlinarith
+  have hbound : W * ENNReal.ofReal C < ε := by
+    rw [← ENNReal.toReal_lt_toReal (by
+      exact ENNReal.mul_ne_top hWtop ENNReal.ofReal_ne_top) hεtop]
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC0.le]
+    simpa only [mul_comm] using hCW
+  filter_upwards [Metric.tendstoUniformlyOn_iff.mp h C hC0] with n hn
+  have hm : AEStronglyMeasurable (fun x => f n x - η x)
+      (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    ((hf n).mono Ioo_subset_Icc_self).aestronglyMeasurable measurableSet_Ioo |>.sub
+      ((hη.mono Ioo_subset_Icc_self).aestronglyMeasurable measurableSet_Ioo)
+  apply (eLpNorm_le_of_ae_bound (p := 2) hm (C := C) ?_).trans ?_
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+    simpa only [dist_comm, dist_eq_norm] using (hn x (Ioo_subset_Icc_self hx)).le
+  · simpa only [W, Measure.restrict_apply_univ] using hbound.le
+
 theorem integral_mul_weak_deriv_snd_add_unit_disk_eq_boundary_of_uniform_limit
     {K : ℕ → ℝ≥0} {f : ℕ → ℝ × ℝ → ℝ} (hf : ∀ n, LipschitzWith (K n) (f n))
     {v G : ℝ × ℝ → ℝ} (hv : MemLp v 2 μ) (hG : MemLp G 2 μ)
@@ -61,41 +107,42 @@ theorem integral_mul_weak_deriv_snd_add_unit_disk_eq_boundary_of_uniform_limit
     (∫ p in diskRegion, G p * g p + v p * fderiv ℝ g p (0, 1)) =
       ∫ x in Ioo (-1 : ℝ) 1,
         ηb x * g (x, Real.sqrt (1 - x ^ 2)) - ηa x * g (x, -Real.sqrt (1 - x ^ 2)) := by
-  apply integral_mul_weak_deriv_snd_add_eq_boundary_of_tendsto hf
-    (by fun_prop) (by fun_prop) measurableSet_Ioo
+  have hfa (n : ℕ) : MemLp (fun x : ℝ => f n (x, -Real.sqrt (1 - x ^ 2))) 2
+      (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    memLp_restrict_Ioo_of_continuousOn
+      (((hf n).continuous.comp (by fun_prop)).continuousOn)
+  have hfb (n : ℕ) : MemLp (fun x : ℝ => f n (x, Real.sqrt (1 - x ^ 2))) 2
+      (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    memLp_restrict_Ioo_of_continuousOn
+      (((hf n).continuous.comp (by fun_prop)).continuousOn)
+  have hηa : MemLp ηa 2 (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    memLp_restrict_Ioo_of_continuousOn
+      (haLim.continuousOn (Frequently.of_forall fun n =>
+        ((hf n).continuous.comp (by fun_prop)).continuousOn))
+  have hηb : MemLp ηb 2 (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    memLp_restrict_Ioo_of_continuousOn
+      (hbLim.continuousOn (Frequently.of_forall fun n =>
+        ((hf n).continuous.comp (by fun_prop)).continuousOn))
+  have hga : MemLp (fun x : ℝ => g (x, -Real.sqrt (1 - x ^ 2))) 2
+      (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    memLp_restrict_Ioo_of_continuousOn
+      ((hg.continuous.comp (by fun_prop)).continuousOn)
+  have hgb : MemLp (fun x : ℝ => g (x, Real.sqrt (1 - x ^ 2))) 2
+      (volume.restrict (Ioo (-1 : ℝ) 1)) :=
+    memLp_restrict_Ioo_of_continuousOn
+      ((hg.continuous.comp (by fun_prop)).continuousOn)
+  exact integral_mul_weak_deriv_snd_add_eq_boundary_of_tendsto_L2_boundary
+    (a := fun x : ℝ => -Real.sqrt (1 - x ^ 2))
+    (b := fun x : ℝ => Real.sqrt (1 - x ^ 2)) (s := Ioo (-1 : ℝ) 1)
+    hf (by fun_prop) (by fun_prop) measurableSet_Ioo
     (fun x _ => by linarith [Real.sqrt_nonneg (1 - x ^ 2)])
     (fun n => memLp_diskRegion_of_continuous (hf n).continuous)
     (fun n => memLp_fderiv_snd_diskRegion (hf n)) hv hG hlim hweak hg
     (memLp_diskRegion_of_continuous hg.continuous) (memLp_fderiv_snd_diskRegion hg)
-  have hfa (n : ℕ) : Continuous (fun x : ℝ => f n (x, -Real.sqrt (1 - x ^ 2))) := by
-    exact (hf n).continuous.comp (by fun_prop)
-  have hfb (n : ℕ) : Continuous (fun x : ℝ => f n (x, Real.sqrt (1 - x ^ 2))) := by
-    exact (hf n).continuous.comp (by fun_prop)
-  have hga : Continuous (fun x : ℝ => g (x, -Real.sqrt (1 - x ^ 2))) := hg.continuous.comp (by fun_prop)
-  have hgb : Continuous (fun x : ℝ => g (x, Real.sqrt (1 - x ^ 2))) := hg.continuous.comp (by fun_prop)
-  have htop := tendsto_integral_mul_of_tendstoUniformlyOn_Icc (by norm_num : (-1 : ℝ) ≤ 1)
-    (fun n => (hfb n).continuousOn) hgb.continuousOn hbLim
-  have hbot := tendsto_integral_mul_of_tendstoUniformlyOn_Icc (by norm_num : (-1 : ℝ) ≤ 1)
-    (fun n => (hfa n).continuousOn) hga.continuousOn haLim
-  have hηa := haLim.continuousOn (Frequently.of_forall (fun n => (hfa n).continuousOn))
-  have hηb := hbLim.continuousOn (Frequently.of_forall (fun n => (hfb n).continuousOn))
-  have heq (n : ℕ) :
-      (∫ x in Ioo (-1 : ℝ) 1, f n (x, Real.sqrt (1 - x ^ 2)) * g (x, Real.sqrt (1 - x ^ 2))) -
-      (∫ x in Ioo (-1 : ℝ) 1, f n (x, -Real.sqrt (1 - x ^ 2)) * g (x, -Real.sqrt (1 - x ^ 2))) =
-      ∫ x in Ioo (-1 : ℝ) 1,
-        f n (x, Real.sqrt (1 - x ^ 2)) * g (x, Real.sqrt (1 - x ^ 2)) -
-        f n (x, -Real.sqrt (1 - x ^ 2)) * g (x, -Real.sqrt (1 - x ^ 2)) := by
-    exact (integral_sub
-      (((hfb n).mul hgb).continuousOn.integrableOn_Icc.mono_set Ioo_subset_Icc_self)
-      (((hfa n).mul hga).continuousOn.integrableOn_Icc.mono_set Ioo_subset_Icc_self)).symm
-  have heqLim :
-      (∫ x in Ioo (-1 : ℝ) 1, ηb x * g (x, Real.sqrt (1 - x ^ 2))) -
-      (∫ x in Ioo (-1 : ℝ) 1, ηa x * g (x, -Real.sqrt (1 - x ^ 2))) =
-      ∫ x in Ioo (-1 : ℝ) 1,
-        ηb x * g (x, Real.sqrt (1 - x ^ 2)) - ηa x * g (x, -Real.sqrt (1 - x ^ 2)) := by
-    exact (integral_sub
-      ((hηb.mul hgb.continuousOn).integrableOn_Icc.mono_set Ioo_subset_Icc_self)
-      ((hηa.mul hga.continuousOn).integrableOn_Icc.mono_set Ioo_subset_Icc_self)).symm
-  simpa only [heq, heqLim] using htop.sub hbot
+    hfa hfb hηa hηb hga hgb
+    (tendsto_eLpNorm_two_of_tendstoUniformlyOn_Icc
+      (fun n => ((hf n).continuous.comp (by fun_prop)).continuousOn) haLim)
+    (tendsto_eLpNorm_two_of_tendstoUniformlyOn_Icc
+      (fun n => ((hf n).continuous.comp (by fun_prop)).continuousOn) hbLim)
 
 end DifferentialGeometry.Analysis

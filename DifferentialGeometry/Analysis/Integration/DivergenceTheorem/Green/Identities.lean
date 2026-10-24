@@ -363,64 +363,55 @@ theorem expNegLap_eq_gradSq
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
-  let expNeg : M → ℝ := fun x => Real.exp (-(f x))
-  have hexp : ContMDiff I 𝓘(ℝ, ℝ) ∞ expNeg := by
-    exact contMDiff_exp_neg hf
-  have hgreen :=
-    green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
-      (I := I) g (f := expNeg) (h := f) hexp hf
-      (HasCompactSupport.of_compactSpace f)
-  have hleft :
-      ∫ x, g.inner x ((gradG (I := I) g ⟨_, hexp⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, -(Real.exp (-(f x)) *
-          g.inner x ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    apply integral_congr_ae
-    refine Filter.Eventually.of_forall ?_
+  let expNeg : M → ℝ := fun y => Real.exp (-(f y))
+  let G : M → ℝ := fun x =>
+    g.inner x ((gradG (I := I) g ⟨f, hf⟩ :
+        Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
+      ((gradG (I := I) g ⟨f, hf⟩ :
+        Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
+  have hexp : ContMDiff I 𝓘(ℝ, ℝ) ∞ expNeg := contMDiff_exp_neg hf
+  have hfin : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  have hzero : ∫ x, ΔG (I := I) g ⟨expNeg, hexp⟩ x
+      ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
+    integral_laplacian_eq_zero_of_hasCompactSupport (I := I) g hexp
+      (HasCompactSupport.of_compactSpace expNeg)
+  have hpoint : ∀ x : M, ΔG (I := I) g ⟨expNeg, hexp⟩ x =
+      -(expNeg x * ΔG (I := I) g ⟨f, hf⟩ x) + expNeg x * G x := by
     intro x
-    have hfx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x :=
-      hf.mdifferentiable (by simp) x
-    change
-      g.inner x ((gradG (I := I) g ⟨_, hexp⟩ :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g ⟨_, hf⟩ :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) =
-        -(Real.exp (-(f x)) *
-          g.inner x ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x))
-    rw [grad_g_apply (I := I) g ⟨_, hexp⟩ x, grad_g_apply (I := I) g ⟨_, hf⟩ x]
-    dsimp [expNeg]
-    change
-      g.inner x (gradFun (I := I) g (fun y : M => Real.exp (-(f y))) x)
-          (gradFun (I := I) g f x) =
-        -(Real.exp (-(f x)) *
-          g.inner x (gradFun (I := I) g f x)
-            (gradFun (I := I) g f x))
-    rw [gradFun_exp_neg (I := I) g hfx]
-    rw [map_smul]
-    rw [smul_apply]
-    rw [smul_eq_mul]
-    ring_nf
-  have hneg :
-      -∫ x, Real.exp (-(f x)) *
-          g.inner x ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g ⟨_, hf⟩ :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        -∫ x, Real.exp (-(f x)) * ΔG (I := I) g ⟨_, hf⟩ x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    simpa [integral_neg, expNeg] using hleft.symm.trans hgreen
-  exact (neg_injective hneg).symm
+    have h := expNegLap (I := I) g hf x
+    simp only [expNeg] at h ⊢
+    rw [h]
+    simp only [G]
+    ring
+  have hΔInt : Integrable (fun x => ΔG (I := I) g ⟨expNeg, hexp⟩ x)
+      (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    (Δ_g_contMDiff (I := I) g ⟨expNeg, hexp⟩).continuous.integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have hLInt : Integrable (fun x => expNeg x * ΔG (I := I) g ⟨f, hf⟩ x)
+      (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    (hexp.continuous.mul
+      (Δ_g_contMDiff (I := I) g ⟨f, hf⟩).continuous).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have hnegInt : Integrable (fun x => -(expNeg x * ΔG (I := I) g ⟨f, hf⟩ x))
+      (riemannianVolumeMeasure (I := I) (M := M) g) := hLInt.neg
+  have hsumInt : Integrable (fun x =>
+      -(expNeg x * ΔG (I := I) g ⟨f, hf⟩ x) + expNeg x * G x)
+      (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    hΔInt.congr (Filter.Eventually.of_forall hpoint)
+  have hRInt : Integrable (fun x => expNeg x * G x)
+      (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    refine (hsumInt.add hLInt).congr ?_
+    filter_upwards with x
+    simp only [Pi.add_apply]
+    ring
+  have hsum : ∫ x, (-(expNeg x * ΔG (I := I) g ⟨f, hf⟩ x) + expNeg x * G x)
+      ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
+    rw [← hzero]
+    exact integral_congr_ae (Filter.Eventually.of_forall (fun x => (hpoint x).symm))
+  rw [integral_add hnegInt hRInt, integral_neg] at hsum
+  simp only [expNeg, G] at hsum ⊢
+  linarith
 
 theorem expNegIBP
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -472,29 +463,9 @@ theorem laplacian_integral_eq_zero
     (g : SmoothRiemannianMetric I M)
     {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h) :
     ∫ x, ΔG (I := I) g ⟨h, hh⟩ x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
-  classical
-  have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (1 : ℝ)) := contMDiff_const
-  have hgreen := green_second_integral_smul_laplacian_sub_eq_zero g hf hh
-  have hΔf : ∀ x, ΔG (I := I) g ⟨fun _ : M => (1 : ℝ), hf⟩ x = 0 := by
-    intro x
-    exact Δ_g_const (I := I) g (c := 1) x
-  have hpointwise : ∀ x : M,
-      (1 : ℝ) * ΔG (I := I) g ⟨h, hh⟩ x -
-          h x * ΔG (I := I) g ⟨fun _ : M => (1 : ℝ), hf⟩ x =
-        ΔG (I := I) g ⟨h, hh⟩ x := by
-    intro x
-    rw [hΔf x]
-    ring
-  calc
-    (∫ x, ΔG (I := I) g ⟨h, hh⟩ x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-        ∫ x, ((1 : ℝ) * ΔG (I := I) g ⟨h, hh⟩ x -
-          h x * ΔG (I := I) g ⟨fun _ : M => (1 : ℝ), hf⟩ x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      apply MeasureTheory.integral_congr_ae
-      exact Filter.Eventually.of_forall (fun x => (hpointwise x).symm)
-    _ = 0 := hgreen
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
+  integral_laplacian_eq_zero_of_hasCompactSupport (I := I) g hh
+    (HasCompactSupport.of_compactSpace h)
 
 end DivergenceTheorem
 end Integral

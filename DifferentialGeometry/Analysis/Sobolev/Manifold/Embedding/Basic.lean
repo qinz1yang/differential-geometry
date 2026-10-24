@@ -199,6 +199,35 @@ theorem volume_chartImage_tsupport_lt_top
   have hK := chartImage_tsupport_isCompact_toEuclidean (I := I) (M := M) ρ hρ α
   exact hK.measure_lt_top
 
+private theorem chartPushed_ae_eq_indicator
+    [T2Space M] [SigmaCompactSpace M] [I.Boundaryless] (α : M) (u : M → ℝ) :
+    chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+      =ᵐ[MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
+      (toEuclidean ''
+        ((extChartAt I α) ''
+          (tsupport
+            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))).indicator
+        (chartPushed (I := I) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u) := by
+  classical
+  have hmeas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+  filter_upwards [MeasureTheory.ae_restrict_mem hmeas] with y hy
+  by_cases h_in : y ∈ toEuclidean ''
+      ((extChartAt I α) ''
+        (tsupport
+          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))
+  · rw [Set.indicator_of_mem]
+    exact h_in
+  · have hf_zero : chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y = 0 :=
+      chartPushed_eq_zero_off_image_tsupport (I := I) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u hy h_in
+    rw [Set.indicator_of_notMem]
+    · exact hf_zero
+    · exact h_in
+
 theorem chartPushed_memLp_of_memWkpChart_subexp
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {p q : ℝ≥0∞} (hqp : q ≤ p) {u : M → ℝ}
@@ -209,61 +238,42 @@ theorem chartPushed_memLp_of_memWkpChart_subexp
       q
       (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  have h_memLp : MeasureTheory.MemLp
-      (chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-      p
-      (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) := by
-    have h := hu α
-    exact h.memLp
-  set ρ := DifferentialGeometry.Integral.Measure.chartAtlasPOU I M
-  set Sα : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    toEuclidean '' ((extChartAt I α) '' (tsupport (ρ α : M → ℝ)))
-  have hSα_subset_target : Sα ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    image_chartPOU_subset_chartTargetEuclid (I := I) (M := M) ρ
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α
-  have hSα_compact : IsCompact Sα :=
-    chartImage_tsupport_isCompact_toEuclidean (I := I) (M := M) ρ
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α
-  have hSα_meas : MeasurableSet Sα := hSα_compact.measurableSet
-  set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    chartPushed (I := I) (M := M) ρ α u with hf_def
-  let fclean : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    Set.indicator Sα f
-  have hae : f =ᵐ[MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
-    fclean := by
-    have hae_in_target : ∀ᵐ y ∂(MeasureTheory.volume.restrict
-          (chartTargetEuclid (I := I) (M := M) α)),
-          y ∈ chartTargetEuclid (I := I) (M := M) α := by
-      have hmeas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-        (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-      exact MeasureTheory.ae_restrict_mem hmeas
-    filter_upwards [hae_in_target] with y hy_in_target
-    by_cases h_in_Sα : y ∈ Sα
-    · simp [fclean, Set.indicator_of_mem h_in_Sα]
-    · have hf_zero : f y = 0 :=
-        chartPushed_eq_zero_off_image_tsupport (I := I) (M := M) ρ α u hy_in_target h_in_Sα
-      have hfclean_zero : fclean y = 0 := Set.indicator_of_notMem h_in_Sα _
-      rw [hf_zero, hfclean_zero]
-  have h_fclean_memLp_p : MeasureTheory.MemLp fclean p
+  let Sα : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
+    toEuclidean '' ((extChartAt I α) '' (tsupport
+      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))
+  let f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+    chartPushed (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+  have hae : f =ᵐ[MeasureTheory.volume.restrict
+      (chartTargetEuclid (I := I) (M := M) α)] Sα.indicator f := by
+    change chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+      =ᵐ[MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
+      (toEuclidean ''
+        ((extChartAt I α) ''
+          (tsupport
+            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))).indicator
+        (chartPushed (I := I) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
+    exact chartPushed_ae_eq_indicator (I := I) (M := M) α u
+  have h_memLp_p : MeasureTheory.MemLp f p
       (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
-    (MeasureTheory.memLp_congr_ae hae).mp h_memLp
-  have hfclean_zero_off : ∀ y, y ∉ Sα → fclean y = 0 := by
-    intro y hy
-    exact Set.indicator_of_notMem hy _
+    (hu α).memLp
+  have h_indicator_p : MeasureTheory.MemLp (Sα.indicator f) p
+      (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
+    (MeasureTheory.memLp_congr_ae hae).mp h_memLp_p
   have hSα_meas_lt_top : MeasureTheory.volume.restrict
         (chartTargetEuclid (I := I) (M := M) α) Sα < ⊤ := by
     have h1 : MeasureTheory.volume.restrict
         (chartTargetEuclid (I := I) (M := M) α) Sα ≤
       MeasureTheory.volume Sα :=
       MeasureTheory.Measure.restrict_le_self _
-    exact lt_of_le_of_lt h1 (volume_chartImage_tsupport_lt_top (I := I) (M := M) ρ
+    exact lt_of_le_of_lt h1 (volume_chartImage_tsupport_lt_top (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α)
-  have h_fclean_memLp_q : MeasureTheory.MemLp fclean q
-      (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
-    h_fclean_memLp_p.mono_exponent_of_measure_support_ne_top
-      (s := Sα) hfclean_zero_off (ne_of_lt hSα_meas_lt_top) hqp
-  exact (MeasureTheory.memLp_congr_ae hae.symm).mp h_fclean_memLp_q
+  have h_indicator_q := h_indicator_p.mono_exponent_of_measure_support_ne_top
+    (fun y hy => Set.indicator_of_notMem hy _) (ne_of_lt hSα_meas_lt_top) hqp
+  exact (MeasureTheory.memLp_congr_ae hae).mpr h_indicator_q
 
 theorem eLpNorm_chartPushed_q_le_chartPushed_p_subexp
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -287,81 +297,61 @@ theorem eLpNorm_chartPushed_q_le_chartPushed_p_subexp
                   ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))))
             ^ (1 / q.toReal - 1 / p.toReal) := by
   classical
-  set ρ := DifferentialGeometry.Integral.Measure.chartAtlasPOU I M
-  set Sα : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    toEuclidean '' ((extChartAt I α) '' (tsupport (ρ α : M → ℝ)))
-  set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    chartPushed (I := I) (M := M) ρ α u with hf_def
-  let fclean : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    Set.indicator Sα f
-  have hae : f =ᵐ[MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
-    fclean := by
-    have hae_in_target : ∀ᵐ y ∂(MeasureTheory.volume.restrict
-          (chartTargetEuclid (I := I) (M := M) α)),
-          y ∈ chartTargetEuclid (I := I) (M := M) α := by
-      have hmeas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-        (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-      exact MeasureTheory.ae_restrict_mem hmeas
-    filter_upwards [hae_in_target] with y hy_in_target
-    by_cases h_in_Sα : y ∈ Sα
-    · simp [fclean, Set.indicator_of_mem h_in_Sα]
-    · have hf_zero : f y = 0 :=
-        chartPushed_eq_zero_off_image_tsupport (I := I) (M := M) ρ α u hy_in_target h_in_Sα
-      have hfclean_zero : fclean y = 0 := Set.indicator_of_notMem h_in_Sα _
-      rw [hf_zero, hfclean_zero]
-  have heq_q : eLpNorm f q
-        (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α))
-      = eLpNorm fclean q
-        (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
-    eLpNorm_congr_ae hae
-  have heq_p : eLpNorm f p
-        (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α))
-      = eLpNorm fclean p
-        (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
-    eLpNorm_congr_ae hae
-  rw [heq_q, heq_p]
-  set μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α) with hμ_def
+  let Sα : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
+    toEuclidean '' ((extChartAt I α) '' (tsupport
+      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))
+  let f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+    chartPushed (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+  have hae : f =ᵐ[MeasureTheory.volume.restrict
+      (chartTargetEuclid (I := I) (M := M) α)] Sα.indicator f := by
+    change chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
+      =ᵐ[MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
+      (toEuclidean ''
+        ((extChartAt I α) ''
+          (tsupport
+            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α : M → ℝ)))).indicator
+        (chartPushed (I := I) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
+    exact chartPushed_ae_eq_indicator (I := I) (M := M) α u
+  have hq_lt_top : q < ⊤ := lt_of_le_of_lt hqp (lt_top_iff_ne_top.mpr hp_top)
+  have hq_pos_real : 0 < q.toReal := ENNReal.toReal_pos hq_pos hq_lt_top.ne
   have hSα_meas : MeasurableSet Sα :=
-    (chartImage_tsupport_isCompact_toEuclidean (I := I) (M := M) ρ
+    (chartImage_tsupport_isCompact_toEuclidean (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α).measurableSet
-  have heq_q' : eLpNorm fclean q μ = eLpNorm f q (μ.restrict Sα) := by
-    rw [show fclean = Set.indicator Sα f from rfl]
-    exact eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas
-  have heq_p' : eLpNorm fclean p μ = eLpNorm f p (μ.restrict Sα) := by
-    rw [show fclean = Set.indicator Sα f from rfl]
-    exact eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas
-  rw [heq_q', heq_p']
-  have h_memLp_f_p_μ : MeasureTheory.MemLp f p μ := (hu α).memLp
-  have h_aesm_f : MeasureTheory.AEStronglyMeasurable f μ :=
-    h_memLp_f_p_μ.aestronglyMeasurable
-  have h_aesm_f_restrict : MeasureTheory.AEStronglyMeasurable f (μ.restrict Sα) :=
-    h_aesm_f.restrict
-  have h_le : eLpNorm f q (μ.restrict Sα)
-      ≤ eLpNorm f p (μ.restrict Sα) *
-        (μ.restrict Sα Set.univ) ^ (1 / q.toReal - 1 / p.toReal) :=
-    eLpNorm_le_eLpNorm_mul_rpow_measure_univ hqp h_aesm_f_restrict
-  have hμSα_le : μ.restrict Sα Set.univ ≤ MeasureTheory.volume Sα := by
-    rw [MeasureTheory.Measure.restrict_apply_univ]
-    exact MeasureTheory.Measure.restrict_le_self _
-  have hexp_nonneg : 0 ≤ 1 / q.toReal - 1 / p.toReal := by
-    have hq_le_p_real : q.toReal ≤ p.toReal := ENNReal.toReal_mono hp_top hqp
-    have hq_pos_real : 0 < q.toReal := by
-      have hq_lt_top : q < ⊤ := lt_of_le_of_lt hqp (lt_top_iff_ne_top.mpr hp_top)
-      exact ENNReal.toReal_pos hq_pos hq_lt_top.ne
-    have hp_pos_real : 0 < p.toReal := lt_of_lt_of_le hq_pos_real hq_le_p_real
-    rw [sub_nonneg]
-    rw [one_div, one_div, inv_le_inv₀ hp_pos_real hq_pos_real]
-    exact hq_le_p_real
-  have h_rpow : (μ.restrict Sα Set.univ) ^ (1 / q.toReal - 1 / p.toReal) ≤
-      MeasureTheory.volume Sα ^ (1 / q.toReal - 1 / p.toReal) :=
-    ENNReal.rpow_le_rpow hμSα_le hexp_nonneg
-  have h_step1 : eLpNorm f p (μ.restrict Sα) *
-        ((μ.restrict Sα) Set.univ) ^ (1 / q.toReal - 1 / p.toReal) ≤
-      eLpNorm f p (μ.restrict Sα) *
-        MeasureTheory.volume Sα ^ (1 / q.toReal - 1 / p.toReal) := by
-    gcongr
-  exact h_le.trans h_step1
+  have hSα_subset : Sα ⊆ chartTargetEuclid (I := I) (M := M) α :=
+    image_chartPOU_subset_chartTargetEuclid (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α
+  have h_eq (r : ℝ≥0∞) :
+      eLpNorm f r (MeasureTheory.volume.restrict
+          (chartTargetEuclid (I := I) (M := M) α)) =
+        eLpNorm f r (MeasureTheory.volume.restrict Sα) := by
+    calc eLpNorm f r (MeasureTheory.volume.restrict
+          (chartTargetEuclid (I := I) (M := M) α))
+        = eLpNorm (Sα.indicator f) r (MeasureTheory.volume.restrict
+            (chartTargetEuclid (I := I) (M := M) α)) := eLpNorm_congr_ae hae
+      _ = eLpNorm f r ((MeasureTheory.volume.restrict
+            (chartTargetEuclid (I := I) (M := M) α)).restrict Sα) :=
+          eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas
+      _ = eLpNorm f r (MeasureTheory.volume.restrict Sα) := by
+          rw [Measure.restrict_restrict hSα_meas,
+            Set.inter_eq_left.mpr hSα_subset]
+  rw [h_eq q, h_eq p]
+  have h_memLp_p : MeasureTheory.MemLp f p
+      (MeasureTheory.volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
+    (hu α).memLp
+  have h_memLp_p_S : MeasureTheory.MemLp f p
+      (MeasureTheory.volume.restrict Sα) := by
+    rw [MeasureTheory.memLp_iff, ← h_eq p]
+    exact h_memLp_p.eLpNorm_lt_top
+  have h_aesm_f : MeasureTheory.AEStronglyMeasurable f
+      (MeasureTheory.volume.restrict Sα) := h_memLp_p_S.aestronglyMeasurable
+  have h_le := eLpNorm_le_eLpNorm_mul_rpow_measure_univ hqp h_aesm_f
+  rw [show (MeasureTheory.volume.restrict Sα) Set.univ = MeasureTheory.volume Sα by simp] at h_le
+  exact h_le
 
 theorem eLpNorm_chartPushed_q_le_wkpNorm_one_subexp
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]

@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
 import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.CuspVolume
+import DifferentialGeometry.Geometry.Metric.VolumeGrowth
 
 set_option autoImplicit false
 
@@ -13,6 +15,44 @@ open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
 universe u
+
+noncomputable def hyperbolicCuspEnd {H : FiniteVolumeHyperbolicModel.{u}}
+    (Tr : HyperbolicTruncation H) (i : Fin Tr.count) :
+    DifferentialGeometry.Geometry.Metric.ExponentialCylindricalEnd.{0, 0, u, 0, 0, 0}
+      H.metric := by
+  letI : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1))
+      (EuclideanSpace ℝ (Fin 1))) Topology.Torus := inferInstance
+  letI : IsManifold torusModel ∞ Topology.Torus := inferInstance
+  exact {
+  F := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
+  normedF := inferInstanceAs (NormedAddCommGroup
+    (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)))
+  spaceF := inferInstanceAs (NormedSpace ℝ
+    (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)))
+  finiteF := inferInstanceAs (FiniteDimensional ℝ
+    (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)))
+  G := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
+  topG := inferInstance
+  J := torusModel
+  C := Topology.Torus
+  topC := inferInstance
+  chartedC := inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) Topology.Torus)
+  smoothC := inferInstance
+  compactC := inferInstance
+  t2C := inferInstance
+  h := (Tr.cusp i).torusMetric
+  κ := 1 / 2
+  κ_pos := by norm_num
+  rate := 1
+  rate_pos := one_pos
+  rate_ge_one := le_rfl
+  toFun := Tr.cuspMap i
+  embedding := Tr.cuspEmbedding i
+  isometry := by
+    intro p v w
+    simpa only [HyperbolicCusp.metric_eq_exponentialWarpedEnd] using Tr.cuspIsometry i p v w
+  }
+
 
 private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) {a : ℝ} (ha : 0 ≤ a) :

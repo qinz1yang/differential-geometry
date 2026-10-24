@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Cove
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
 import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 
 set_option autoImplicit false
 
@@ -61,23 +62,8 @@ theorem universalCover_tensor_noncollapsed
       riemannianVolumeMeasure (I := I) (M := UniversalCover M)
         (UniversalCover.liftedMetric (I := I) g)
         (riemannianBallOf (I := I) (UniversalCover.liftedMetric (I := I) g) x r) := by
-  let _ : SecondCountableTopology M := coverNoncollapseSecondCountable (M := M) I
-  have himage := universalCover_image_ball_liftedMetric g x r hr
-  have hbase : ∀ y ∈ riemannianBallOf (I := I) g (UniversalCover.proj x) r,
-      r ^ 4 * normSq0S (I := I) g y 4 (metricRm04At (I := I) g y) ≤ 1 := by
-    intro y hy
-    rw [← himage] at hy
-    obtain ⟨y', hy', rfl⟩ := hy
-    simpa only [UniversalCover.normSq0S_metricRm04At_liftedMetric] using hcurvature y' hy'
-  have hopen : IsOpen
-      (riemannianBallOf (I := I) (UniversalCover.liftedMetric (I := I) g) x r) :=
-    isOpen_lt
-      (continuous_riemannianEDist (I := I) (UniversalCover.liftedMetric (I := I) g) x)
-      continuous_const
-  have hvolume := universalCover_volume_image_le g
-    (riemannianBallOf (I := I) (UniversalCover.liftedMetric (I := I) g) x r) hopen
-  rw [himage] at hvolume
-  exact (hnoncollapse (UniversalCover.proj x) r hr hbase).trans hvolume
+  exact DifferentialGeometry.Geometry.Comparison.Volume.noncollapsed_universalCover
+    (I := I) (M := M) g kappa hnoncollapse x r hr hcurvature
 
 theorem universalCover_solution_slice_noncollapsed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (kappa : ℝ)

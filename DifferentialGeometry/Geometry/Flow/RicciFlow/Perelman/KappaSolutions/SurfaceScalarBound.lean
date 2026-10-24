@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u uE uH
@@ -29,7 +29,7 @@ end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure CanonicalNeighborhood

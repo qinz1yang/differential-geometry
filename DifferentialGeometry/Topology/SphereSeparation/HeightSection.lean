@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 import DifferentialGeometry.Topology.PlanarJordan.CutPair
 import DifferentialGeometry.Topology.PlanarJordan.Innermost
 import DifferentialGeometry.Topology.SphereSeparation.HeightStraightening
+import DifferentialGeometry.Topology.PlanarJordan.FiniteFamily
 
 open Set Manifold
 open scoped ContDiff Manifold
@@ -83,28 +84,17 @@ theorem exists_isOpen_inter_height_level_eq_of_isJordanCurve
       ((fun y : Schoenflies.Plane => (EuclideanSpace.equivProdLast 2).symm (y, a)) ⁻¹'
         range e) = C := by
   obtain ⟨hfinite, γ, hγ, hdisj, hcover⟩ := exists_planar_height_level_circles he a hr
-  let _ := hfinite
+  have : Finite (ConnectedComponents {x : SphereTwo // e x 2 = a}) := hfinite
   have hγC (j) : Schoenflies.IsJordanCurve (range (γ j)) :=
     PlanarJordan.isJordanCurve_range_of_isEmbedding_addCircle one_ne_zero (hγ j).isEmbedding
   obtain ⟨i, hCi, _⟩ := hC.isConnected.exists_unique_subset_of_iUnion_disjoint_closed
     (fun j => (hγC j).isClosed) hdisj (by rw [hcover]; exact hsub)
   have hCi' : C = range (γ i) := hC.eq_of_subset (hγC i) hCi
-  let V := ⋃ j : {j // j ≠ i}, range (γ j.val)
-  have hV : IsClosed V := isClosed_iUnion_of_finite (fun j => (hγC j.val).isClosed)
-  refine ⟨Vᶜ, hV.isOpen_compl, ?_⟩
+  obtain ⟨O, hO, hOeq⟩ :=
+    Schoenflies.exists_isOpen_inter_iUnion_range_eq γ (fun j => (hγ j).isEmbedding) hdisj i
+  refine ⟨O, hO, ?_⟩
   rw [← hcover, hCi']
-  ext x
-  constructor
-  · rintro ⟨hx, hxlevel⟩
-    obtain ⟨j, hj⟩ := mem_iUnion.mp hxlevel
-    by_cases hji : j = i
-    · exact hji ▸ hj
-    · exact False.elim (hx (mem_iUnion.mpr ⟨⟨j, hji⟩, hj⟩))
-  · intro hx
-    refine ⟨?_, mem_iUnion.mpr ⟨i, hx⟩⟩
-    intro hxV
-    obtain ⟨j, hj⟩ := mem_iUnion.mp hxV
-    exact disjoint_left.mp (hdisj j.property) hj hx
+  exact hOeq
 
 theorem exists_innermost_height_level_circle {e : SphereTwo → EuclideanThree}
     (he : IsSmoothEmbedding 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, EuclideanThree) ∞ e)

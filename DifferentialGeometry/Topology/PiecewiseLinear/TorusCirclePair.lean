@@ -25,6 +25,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
+import DifferentialGeometry.Topology.PiecewiseLinear.TorusCircleDichotomy
 
 open Set Topology
 

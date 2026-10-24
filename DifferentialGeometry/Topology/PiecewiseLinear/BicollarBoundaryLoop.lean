@@ -7,6 +7,11 @@ import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
 import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 import DifferentialGeometry.Topology.PiecewiseLinear.PLLevelCircles
+import DifferentialGeometry.Topology.Homotopy.DiskFilling
+import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
 
 open Set Topology
 
@@ -21,36 +26,181 @@ theorem exists_continuousOn_mapsTo_closure_inside_of_forall_isNullHomotopic {Y :
     (hGX : MapsTo G (closure (Schoenflies.inside J)) X) (hGB : MapsTo G J B) :
     ∃ G' : Schoenflies.Plane → Y, ContinuousOn G' (closure (Schoenflies.inside J)) ∧
       MapsTo G' (closure (Schoenflies.inside J)) B ∧ EqOn G' G J := by
-  have hJJ : Schoenflies.IsJordanCurve J := isJordanCurve_of_isPLSphere_one hJ
-  have hJD : J ⊆ closure (Schoenflies.inside J) := by
-    intro z hz
-    rw [← (Schoenflies.jordan_curve_theorem hJJ).frontier_inside] at hz
-    exact frontier_subset_closure hz
-  obtain ⟨a⟩ := nonempty_homeomorph_loopCircle_of_isPLSphere_one hJ
-  have hGJ : ContinuousOn G J := hG.mono hJD
-  let bB : C(J, B) := ⟨fun z => ⟨G z, hGB z.2⟩, hGJ.domRestrict.subtype_mk _⟩
-  let bX : C(J, X) := ⟨fun z => ⟨G z, hGX (hJD z.2)⟩, hGJ.domRestrict.subtype_mk _⟩
-  have hbX : bX.Nullhomotopic :=
-    (isPLBall_closure_inside_of_isPLSphere_one hJ).nullhomotopic_of_continuousOn hJD hG hGX bX
-      fun _ => rfl
-  have heqX : (⟨Set.inclusion hBX, continuous_inclusion hBX⟩ : C(B, X)).comp
-      (bB.comp (a : C(loopCircle, J))) = bX.comp (a : C(loopCircle, J)) :=
-    ContinuousMap.ext fun _ => Subtype.ext rfl
-  have hγX : IsNullHomotopic ((⟨Set.inclusion hBX, continuous_inclusion hBX⟩ : C(B, X)).comp
-      (bB.comp (a : C(loopCircle, J)))) := by
-    rw [heqX]
-    exact hbX.comp_left (a : C(loopCircle, J))
-  have hγ : (bB.comp (a : C(loopCircle, J))).Nullhomotopic := hinj _ hγX
-  have heqB : (bB.comp (a : C(loopCircle, J))).comp (a.symm : C(J, loopCircle)) = bB :=
-    ContinuousMap.ext fun z => Subtype.ext (by
-      change G (a (a.symm z)) = G z
-      rw [a.apply_symm_apply])
-  have hbB : bB.Nullhomotopic := by
-    rw [← heqB]
-    exact hγ.comp_left (a.symm : C(J, loopCircle))
-  obtain ⟨G', hG'c, hG'B, hG'eq⟩ :=
-    exists_continuousOn_mapsTo_closure_inside_of_nullhomotopic hJJ bB hbB
-  exact ⟨G', hG'c, hG'B, fun z hz => hG'eq ⟨z, hz⟩⟩
+  classical
+  let P : Set Schoenflies.Plane := closure (Schoenflies.inside J)
+  let Tp : Set (Fin 2 → ℝ) := {x | 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ x 0 + x 1 ≤ 1}
+  let Tri : Set (ℝ × ℝ) := {z | 0 ≤ z.1 ∧ 0 ≤ z.2 ∧ z.1 + z.2 ≤ 1}
+  let proj : (Fin 3 → ℝ) → ℝ × ℝ := fun x => (x 1, x 2)
+  let S : Set (Fin 3 → ℝ) := Convexity.StdSimplex.coordinateSet ℝ (Fin 3)
+  obtain ⟨f, hf⟩ := isPLBall_closure_inside_of_isPLSphere_one hJ
+  have hproj : IsPLHomeomorphOn proj S Tri := isPLHomeomorphOn_triangle_coordinate_projection
+  let finMap : (Fin 2 → ℝ) → ℝ × ℝ := fun x => (x 0, x 1)
+  have hfin : IsPLHomeomorphOn finMap Tp Tri := by
+    let π : (Fin 2 → ℝ) →ₗ[ℝ] ℝ × ℝ :=
+      { toFun := finMap
+        map_add' := by intro x y; ext <;> rfl
+        map_smul' := by intro a x; ext <;> rfl }
+    apply isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn
+      isPLBall_coordinate_triangle.isPolyhedron
+    · exact (isPiecewiseAffineOn_of_affine π.toAffineMap isOpen_univ).mono_of_isPolyhedron
+        isPLBall_coordinate_triangle.isPolyhedron (subset_univ Tp)
+    · refine ⟨?_, ?_, ?_⟩
+      · intro x hx
+        exact hx
+      · intro x hx y hy hxy
+        ext i
+        fin_cases i
+        · exact congrArg Prod.fst hxy
+        · exact congrArg Prod.snd hxy
+      · intro z hz
+        refine ⟨![z.1, z.2], ?_, ?_⟩
+        · exact hz
+        · exact Prod.ext rfl rfl
+  let Φ : (Fin 2 → ℝ) → EuclideanSpace ℝ (Fin 2) :=
+    fun x => f (Function.invFunOn proj S (finMap x))
+  have hΦ : IsPLHomeomorphOn Φ Tp P := by
+    change IsPLHomeomorphOn ((f ∘ Function.invFunOn proj S) ∘ finMap) Tp P
+    exact hfin.trans (hproj.symm.trans hf)
+  have hTp : IsCompact Tp := isPLBall_coordinate_triangle.isPolyhedron.isCompact
+  have hconvTp : Convex ℝ Tp := by
+    intro x hx y hy a b ha hb hab
+    refine ⟨?_, ?_, ?_⟩
+    · exact add_nonneg (mul_nonneg ha hx.1) (mul_nonneg hb hy.1)
+    · exact add_nonneg (mul_nonneg ha hx.2.1) (mul_nonneg hb hy.2.1)
+    · have h := add_le_add (mul_le_mul_of_nonneg_left hx.2.2 ha)
+          (mul_le_mul_of_nonneg_left hy.2.2 hb)
+      calc
+        (a • x + b • y) 0 + (a • x + b • y) 1
+            = a * (x 0 + x 1) + b * (y 0 + y 1) := by
+              simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+              ring
+        _ ≤ a * 1 + b * 1 := h
+        _ = 1 := by rw [mul_one, mul_one, hab]
+  have hintTp : (interior Tp).Nonempty := by
+    let U : Set (Fin 2 → ℝ) := {x | 0 < x 0 ∧ 0 < x 1 ∧ x 0 + x 1 < 1}
+    have hUopen : IsOpen U := by
+      dsimp [U]
+      exact (isOpen_lt continuous_const (continuous_apply 0)).inter
+        ((isOpen_lt continuous_const (continuous_apply 1)).inter
+          (isOpen_lt ((continuous_apply 0).add (continuous_apply 1)) continuous_const))
+    have hUT : U ⊆ Tp := by
+      intro x hx
+      exact ⟨hx.1.le, hx.2.1.le, hx.2.2.le⟩
+    exact ⟨![1/3, 1/3], interior_maximal hUT hUopen
+      (show (![1/3, 1/3] : Fin 2 → ℝ) ∈ U by norm_num [U])⟩
+  have hPclosed : IsClosed P :=
+    (isPLBall_closure_inside_of_isPLSphere_one hJ).isPolyhedron.isCompact.isClosed
+  have hPfront : frontier P = J := frontier_closure_inside_of_isPLSphere_one hJ
+  have hΦfront : Φ '' frontier Tp = frontier P :=
+    hΦ.image_frontier (by simp) hTp.isClosed hPclosed
+  let eW : EuclideanSpace ℝ (Fin 2) ≃ₜ (Fin 2 → ℝ) :=
+    PiLp.homeomorph 2 (fun _ : Fin 2 => ℝ)
+  let Te : Set (EuclideanSpace ℝ (Fin 2)) := eW ⁻¹' Tp
+  have hTe : IsCompact Te := eW.isCompact_preimage.mpr hTp
+  have hconvTe : Convex ℝ Te := by
+    change Convex ℝ ((WithLp.linearEquiv (2 : ENNReal) ℝ (Fin 2 → ℝ)) ⁻¹' Tp)
+    exact hconvTp.linear_preimage _
+  have hintTe : (interior Te).Nonempty := by
+    have hpre : eW ⁻¹' interior Tp = interior Te := eW.preimage_interior Tp
+    exact hpre ▸ hintTp.preimage eW.surjective
+  let eT : Te ≃ₜ P := (eW.sets (show Te = eW ⁻¹' Tp from rfl)).trans hΦ.homeomorph
+  have heWTe : eW '' Te = Tp := by
+    change eW '' eW ⁻¹' Tp = Tp
+    exact eW.image_preimage Tp
+  have heWfront : eW '' frontier Te = frontier Tp := by
+    rw [← heWTe]
+    exact eW.image_frontier Te
+  have heTfront : ∀ (x : EuclideanSpace ℝ (Fin 2)) (hx : x ∈ frontier Te),
+      ((eT ⟨x, frontier_subset_closure.trans hTe.isClosed.closure_eq.le hx⟩ : P) :
+        EuclideanSpace ℝ (Fin 2)) ∈ frontier P := by
+    intro x hx
+    have hxTe : x ∈ Te := frontier_subset_closure.trans hTe.isClosed.closure_eq.le hx
+    have hxe : eW x ∈ frontier Tp := by
+      rw [← heWfront]
+      exact ⟨x, hx, rfl⟩
+    have hΦx : Φ (eW x) ∈ frontier P := by
+      rw [← hΦfront]
+      exact ⟨eW x, hxe, rfl⟩
+    change ((eT ⟨x, hxTe⟩ : P) : EuclideanSpace ℝ (Fin 2)) ∈ frontier P
+    change Φ (eW x) ∈ frontier P
+    exact hΦx
+  let G₀ : EuclideanSpace ℝ (Fin 2) → Y := fun x =>
+    if hx : x ∈ Te then G ((eT ⟨x, hx⟩ : P) : EuclideanSpace ℝ (Fin 2)) else G x
+  have hG₀c : ContinuousOn G₀ Te := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hEq : Te.domRestrict G₀ = fun x : Te =>
+        G ((eT x : P) : EuclideanSpace ℝ (Fin 2)) := by
+      funext x
+      simp [G₀]
+    rw [hEq]
+    exact hG.comp_continuous (continuous_subtype_val.comp eT.continuous) (fun x => (eT x).2)
+  have hG₀X : MapsTo G₀ Te X := by
+    intro x hx
+    change (if h : x ∈ Te then G ((eT ⟨x, h⟩ : P) : EuclideanSpace ℝ (Fin 2)) else G x) ∈ X
+    rw [dite_eq_left hx]
+    exact hGX (eT ⟨x, hx⟩).2
+  have hG₀B : MapsTo G₀ (frontier Te) B := by
+    intro x hx
+    change (if h : x ∈ Te then G ((eT ⟨x, h⟩ : P) : EuclideanSpace ℝ (Fin 2)) else G x) ∈ B
+    rw [dite_eq_left (frontier_subset_closure.trans hTe.isClosed.closure_eq.le hx)]
+    have hxfr := heTfront x hx
+    rw [hPfront] at hxfr
+    exact hGB hxfr
+  obtain ⟨G₀', hG₀'c, hG₀'B, hG₀'eq⟩ :=
+    exists_continuousMap_mapsTo_of_forall_isNullHomotopic hBX hinj hTe hconvTe hintTe
+      hG₀c hG₀X hG₀B
+  let G' : Schoenflies.Plane → Y := fun y =>
+    if hy : y ∈ P then
+      G₀' ((eT.symm ⟨y, hy⟩ : Te) : EuclideanSpace ℝ (Fin 2))
+    else G y
+  have hG'c : ContinuousOn G' P := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hEq : P.domRestrict G' = fun y : P =>
+        G₀' ((eT.symm y : Te) : EuclideanSpace ℝ (Fin 2)) := by
+      funext y
+      simp [G']
+    rw [hEq]
+    exact continuousOn_univ.mp (hG₀'c.comp
+      ((continuous_subtype_val.comp eT.symm.continuous).continuousOn)
+      (fun y _ => (eT.symm y).2))
+  have hG'B : MapsTo G' P B := by
+    intro y hy
+    change (if h : y ∈ P then
+      G₀' ((eT.symm ⟨y, h⟩ : Te) : EuclideanSpace ℝ (Fin 2)) else G y) ∈ B
+    rw [dite_eq_left hy]
+    exact hG₀'B (eT.symm ⟨y, hy⟩).2
+  have hsurj : ∀ y ∈ frontier P, ∃ (x : EuclideanSpace ℝ (Fin 2)) (hx : x ∈ Te),
+      x ∈ frontier Te ∧ (eT ⟨x, hx⟩ : EuclideanSpace ℝ (Fin 2)) = y := by
+    intro y hy
+    have hy' : y ∈ Φ '' frontier Tp := by
+      rwa [hΦfront]
+    obtain ⟨z, hzfront, hzy⟩ := hy'
+    have hz' : z ∈ eW '' frontier Te := by
+      rwa [heWfront]
+    obtain ⟨x, hxfront, hxz⟩ := hz'
+    have hxTe : x ∈ Te := frontier_subset_closure.trans hTe.isClosed.closure_eq.le hxfront
+    refine ⟨x, hxTe, hxfront, ?_⟩
+    change Φ (eW x) = y
+    rw [hxz, hzy]
+  have hG'eq : EqOn G' G J := by
+    intro y hy
+    have hyf : y ∈ frontier P := by
+      rwa [hPfront]
+    have hyP : y ∈ P := hPclosed.frontier_subset hyf
+    change (if h : y ∈ P then
+      G₀' ((eT.symm ⟨y, h⟩ : Te) : EuclideanSpace ℝ (Fin 2)) else G y) = G y
+    rw [dite_eq_left hyP]
+    obtain ⟨x, hxTe, hxfront, hxy⟩ := hsurj y hyf
+    have hxy' : eT ⟨x, hxTe⟩ = ⟨y, hyP⟩ := Subtype.ext hxy
+    have hs : eT.symm ⟨y, hyP⟩ = ⟨x, hxTe⟩ := by
+      rw [← hxy', eT.symm_apply_apply]
+    change G₀' ((eT.symm ⟨y, hyP⟩ : Te) : EuclideanSpace ℝ (Fin 2)) = G y
+    rw [hs, hG₀'eq hxfront]
+    change (if h : x ∈ Te then
+      G ((eT ⟨x, h⟩ : P) : EuclideanSpace ℝ (Fin 2)) else G x) = G y
+    rw [dite_eq_left hxTe]
+    rw [hxy]
+  exact ⟨G', hG'c, hG'B, hG'eq⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 

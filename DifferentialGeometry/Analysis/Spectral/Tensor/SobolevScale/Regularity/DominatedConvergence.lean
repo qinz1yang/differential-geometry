@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Group.Tannery
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+import DifferentialGeometry.Analysis.Integration.L2.WeightedConvergence
 
 open DifferentialGeometry.Geometry.Curvature
 open Manifold Set Filter
@@ -24,22 +25,12 @@ theorem tendsto_of_coeff_of_summable_bound {α : Type*} {l : Filter α}
     (hbound : ∀ᶠ x in l, ∀ i,
       tensorSobolevWeight (I := I) (M := M) i σ * ((f x).coeff i) ^ 2 ≤ B i) :
     Tendsto f l (𝓝 v) := by
-  have hsum := (hB.mul_left 2).add (v.weighted_summable.mul_left 2)
   have hlim : Tendsto
       (fun x => ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-        ((f x).coeff i - v.coeff i) ^ 2) l (𝓝 (0 : ℝ)) := by
-    have hlim := tendsto_tsum_of_dominated_convergence hsum
-      (fun i => ((hcoeff i).sub_const (v.coeff i)).pow 2 |>.const_mul
-        (tensorSobolevWeight (I := I) (M := M) i σ))
-    simp only [sub_self, zero_pow (by decide : 2 ≠ 0), mul_zero, tsum_zero] at hlim
-    apply hlim
-    filter_upwards [hbound] with x hx i
-    have hw := tensorSobolevWeight_nonneg (I := I) (M := M) i σ
-    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hw (sq_nonneg _))]
-    have hsq : ((f x).coeff i - v.coeff i) ^ 2 ≤
-        2 * ((f x).coeff i) ^ 2 + 2 * (v.coeff i) ^ 2 := by
-      nlinarith [sq_nonneg ((f x).coeff i + v.coeff i)]
-    nlinarith [mul_le_mul_of_nonneg_left hsq hw, hx i]
+        ((f x).coeff i - v.coeff i) ^ 2) l (𝓝 (0 : ℝ)) :=
+    DifferentialGeometry.Analysis.tendsto_tsum_weighted_sq_of_coeff_of_summable_bound
+      (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) hcoeff hB hbound
+      v.weighted_summable
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   have hroot := (Real.continuous_sqrt.tendsto 0).comp hlim
   have hsub : ∀ x i, (f x - v).coeff i = (f x).coeff i - v.coeff i := by

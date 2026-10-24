@@ -9,6 +9,7 @@ import Mathlib.Topology.Instances.ENat
 import Mathlib.Topology.LocalAtTarget
 import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
+import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTubeRestriction
 
 open Set Topology
 
@@ -81,37 +82,12 @@ theorem crossSeamTubeCore_crossingProductTubeChart {r : ℝ} (hr : 0 < r) (hr1 :
       (crossingProductCell '' crossingProductCell.domain)
       (doublePointSet crossingProductCell crossingProductCell.domain)
       (spliceEmbedding '' spliceCore) (spliceEmbedding '' tubeWitnessTube) := by
-  have hbase := crossSeamTubeCore_crossingProductCell
-  have hcyl : crossingProductTubeChart r hr.ne' '' spliceCylinder ⊆
-      spliceEmbedding '' spliceCylinder := by
-    rintro _ ⟨p, hp, rfl⟩
-    exact ⟨_, crossingProductTubeScale_mapsTo_cylinder hr hr1 hp, rfl⟩
-  refine ⟨hbase.isOpen_tube, (crossingProductTubeChart r hr.ne').continuous.continuousOn,
-    (crossingProductTubeChart r hr.ne').injective.injOn,
-    hcyl.trans hbase.image_subset_tube, ?_, ?_, hbase.double_inter_tube⟩
-  · apply Subset.antisymm
-    · rintro _ ⟨p, hp, rfl⟩
-      exact ⟨_, (crossingProductTubeScale_image_core hr.ne').subset ⟨p, hp, rfl⟩, rfl⟩
-    · rintro _ ⟨p, hp, rfl⟩
-      obtain ⟨q, hq, hqp⟩ := (crossingProductTubeScale_image_core hr.ne').symm.subset hp
-      refine ⟨q, hq, ?_⟩
-      change spliceEmbedding (crossingProductTubeScale r hr.ne' q) = spliceEmbedding p
-      rw [hqp]
-  · apply Subset.antisymm
-    · rintro _ ⟨p, hp, rfl⟩
-      have hfig := ((crossingProductTubeScale_image_crossingFigure hr hr1).subset
-        ⟨p, hp, rfl⟩).1
-      exact ⟨(hbase.image_crossingFigure.subset ⟨_, hfig, rfl⟩).1,
-        p, (crossingFigure_mem_iff.mp hp).1, rfl⟩
-    · rintro z ⟨hz, p, hp, rfl⟩
-      obtain ⟨q, hq, hqp⟩ := hbase.image_crossingFigure.symm.subset
-        ⟨hz, hcyl ⟨p, hp, rfl⟩⟩
-      have hfig : crossingProductTubeScale r hr.ne' p ∈ crossingFigure :=
-        spliceEmbedding.injective hqp ▸ hq
-      obtain ⟨q, hq, hqp⟩ := (crossingProductTubeScale_image_crossingFigure hr hr1).symm.subset
-        ⟨hfig, p, hp, rfl⟩
-      have heq : q = p := (crossingProductTubeScale r hr.ne').injective hqp
-      exact ⟨q, hq, heq ▸ rfl⟩
+  exact crossSeamTubeCore_crossingProductCell.precomp
+    (crossingProductTubeScale r hr.ne').continuous.continuousOn
+    (crossingProductTubeScale r hr.ne').injective.injOn
+    (crossingProductTubeScale_mapsTo_cylinder hr hr1)
+    (crossingProductTubeScale_image_core hr.ne')
+    (crossingProductTubeScale_image_crossingFigure hr hr1)
 
 theorem crossingProductTubeChart_side {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
     crossingProductTubeChart r hr.ne' '' spliceCylinder ⊆ crossingProductSide := by

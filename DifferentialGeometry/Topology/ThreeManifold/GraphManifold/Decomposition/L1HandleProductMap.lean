@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Instances.Icc
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProductRotation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
+import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
 
 set_option autoImplicit false
 
@@ -74,36 +75,9 @@ end Mix
 theorem handleDiskMap_surjOn (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
     {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ P) (hP1 : P 1 = 1) :
     SurjOn (handleDiskMap A P) (closedBall 0 1) (closedBall 0 1) := by
-  intro w hw
-  rw [mem_closedBall_zero_iff] at hw
-  set u := A.symm w with hu
-  have hun : ‖u‖ = ‖w‖ := by rw [hu, LinearIsometryEquiv.norm_map]
-  have hcont : ContinuousOn (fun r : ℝ => r * P (r ^ 2)) (Icc 0 1) :=
-    (continuous_id.mul (hP.continuous.comp (continuous_pow 2))).continuousOn
-  have hivt := intermediate_value_Icc (zero_le_one' ℝ) hcont
-  have h01 : ‖u‖ ∈ Icc ((fun r : ℝ => r * P (r ^ 2)) 0) ((fun r : ℝ => r * P (r ^ 2)) 1) := by
-    simp only [zero_mul, one_pow, hP1, mul_one]
-    exact ⟨norm_nonneg u, hun ▸ hw⟩
-  obtain ⟨r, hr, hr'⟩ := hivt h01
-  simp only at hr'
-  rcases eq_or_ne u 0 with h0 | h0
-  · refine ⟨0, by simp, ?_⟩
-    have hw0 : w = 0 := by
-      have : A u = w := by rw [hu, LinearIsometryEquiv.apply_symm_apply]
-      rw [← this, h0, map_zero]
-    rw [hw0, handleDiskMap, smul_zero, map_zero]
-  · have hnu : 0 < ‖u‖ := norm_pos_iff.mpr h0
-    refine ⟨(r / ‖u‖) • u, ?_, ?_⟩
-    · rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_div, abs_norm,
-        abs_of_nonneg hr.1, div_mul_cancel₀ _ hnu.ne']
-      exact hr.2
-    · have hz : ‖(r / ‖u‖) • u‖ = r := by
-        rw [norm_smul, Real.norm_eq_abs, abs_div, abs_norm, abs_of_nonneg hr.1,
-          div_mul_cancel₀ _ hnu.ne']
-      rw [handleDiskMap, hz, smul_smul]
-      have hc : P (r ^ 2) * (r / ‖u‖) = 1 := by
-        rw [mul_div_assoc', mul_comm, hr', div_self hnu.ne']
-      rw [hc, one_smul, hu, LinearIsometryEquiv.apply_symm_apply]
+  change SurjOn (fun z : EuclideanSpace ℝ (Fin 2) => A (P (‖z‖ ^ 2) • z))
+    (closedBall 0 1) (closedBall 0 1)
+  exact DifferentialGeometry.Analysis.surjOn_radial_disk A hP hP1
 
 def handleProductMap (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (α : ℝ)
     (P₀ P₁ β φ : ℝ → ℝ) (p : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 2) × ℝ :=
@@ -114,6 +88,19 @@ section Ambient
 
 variable (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (α : ℝ)
   {P₀ P₁ β φ : ℝ → ℝ}
+
+private def handleProductRotation
+    (A₀ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (α b : ℝ) :
+    EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+  (handlePlaneRot (b * α)).trans A₀
+
+private theorem handleProductMap_eq_radial :
+    handleProductMap A₀ α P₀ P₁ β φ =
+      fun p : EuclideanSpace ℝ (Fin 2) × ℝ =>
+        (handleProductRotation A₀ α (β p.2)
+          (((1 - β p.2) * P₀ (‖p.1‖ ^ 2) + β p.2 * P₁ (‖p.1‖ ^ 2)) • p.1),
+          φ p.2) :=
+  rfl
 
 theorem handleProductMap_fst (p : EuclideanSpace ℝ (Fin 2) × ℝ) :
     (handleProductMap A₀ α P₀ P₁ β φ p).1 =
@@ -144,48 +131,13 @@ theorem bijective_fderiv_handleProductMap (hP₀ : ContDiff ℝ ∞ P₀) (hP₁
     (hβ : ContDiff ℝ ∞ β) (hφ : ContDiff ℝ ∞ φ) {p : EuclideanSpace ℝ (Fin 2) × ℝ}
     (hp : ‖p.1‖ ≤ 1) (hb0 : 0 ≤ β p.2) (hb1 : β p.2 ≤ 1) (hφp : deriv φ p.2 ≠ 0) :
     Bijective (fderiv ℝ (handleProductMap A₀ α P₀ P₁ β φ) p) := by
-  set F := handleProductMap A₀ α P₀ P₁ β φ with hFdef
-  have hFd : HasFDerivAt F (fderiv ℝ F p) p :=
-    ((contDiff_handleProductMap A₀ α hP₀ hP₁ hβ hφ).differentiable (by simp) p).hasFDerivAt
-  set D := fderiv ℝ F p with hD
-  have h2 : HasFDerivAt (fun q => (F q).2)
-      ((ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ).comp D) p :=
-    hasFDerivAt_snd.comp p hFd
-  have h2' : HasFDerivAt (fun q : EuclideanSpace ℝ (Fin 2) × ℝ => φ q.2)
-      (deriv φ p.2 • ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ) p :=
-    ((hφ.differentiable (by simp) p.2).hasDerivAt).comp_hasFDerivAt p hasFDerivAt_snd
-  have e2 := h2.unique h2'
-  set A := (handlePlaneRot (β p.2 * α)).trans A₀
-  set P := handleProfileMix P₀ P₁ (β p.2)
-  have hP : ContDiff ℝ ∞ P := contDiff_handleProfileMix hP₀ hP₁ _
-  have hin := hasFDerivAt_prodMk_left (𝕜 := ℝ) p.1 p.2
-  have hF' : HasFDerivAt F D (p.1, p.2) := hFd
-  have h1 := hasFDerivAt_fst.comp p.1 (hF'.comp p.1 hin)
-  have hfun : (Prod.fst ∘ F ∘ fun z => (z, p.2)) = handleDiskMap A P := rfl
-  rw [hfun] at h1
-  have h1' : HasFDerivAt (handleDiskMap A P) (fderiv ℝ (handleDiskMap A P) p.1) p.1 :=
-    ((contDiff_handleDiskMap A hP).differentiable (by simp) p.1).hasFDerivAt
-  have e1 := h1.unique h1'
-  have hslice := bijective_fderiv_handleDiskMap A hP
-    (handleProfileMix_pos hb0 hb1 hP₀pos hP₁pos)
-    (handleProfileMix_mono hP₀ hP₁ hb0 hb1 hP₀mono hP₁mono) hp
-  have hinj : Injective D := by
-    rw [injective_iff_map_eq_zero]
-    rintro ⟨v, s⟩ hv
-    have hs : s = 0 := by
-      have h := DFunLike.congr_fun e2 (v, s)
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd'] at h
-      rw [hv, Prod.snd_zero] at h
-      change 0 = deriv φ p.2 * s at h
-      exact (mul_eq_zero.mp h.symm).resolve_left hφp
-    subst hs
-    have h := DFunLike.congr_fun e1 v
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply,
-      ContinuousLinearMap.coe_fst'] at h
-    rw [hv, Prod.fst_zero] at h
-    have hv0 : v = 0 := hslice.1 (by rw [← h, map_zero])
-    rw [hv0, Prod.mk_zero_zero]
-  exact ⟨hinj, (LinearMap.injective_iff_surjective (f := D.toLinearMap)).mp hinj⟩
+  rw [handleProductMap_eq_radial]
+  exact DifferentialGeometry.Analysis.bijective_fderiv_radial_profile_cylinder_of_differentiableAt
+    (rot := handleProductRotation A₀ α)
+    hP₀ hP₁ hP₀pos hP₁pos hP₀mono hP₁mono ⟨hb0, hb1⟩ hφ hp hφp
+    (by
+      rw [← handleProductMap_eq_radial]
+      exact (contDiff_handleProductMap A₀ α hP₀ hP₁ hβ hφ).differentiable (by simp) p)
 
 theorem handleProductMap_mapsTo (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1)
@@ -195,12 +147,11 @@ theorem handleProductMap_mapsTo (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDif
     (hβ0 : ∀ t, 0 ≤ β t) (hβ1 : ∀ t, β t ≤ 1) (hφ : MapsTo φ (Icc 0 1) (Icc 0 1)) :
     MapsTo (handleProductMap A₀ α P₀ P₁ β φ) (closedBall 0 1 ×ˢ Icc 0 1)
       (closedBall 0 1 ×ˢ Icc 0 1) := by
-  rintro ⟨z, t⟩ ⟨hz, ht⟩
-  refine ⟨?_, hφ ht⟩
-  rw [mem_closedBall_zero_iff] at hz ⊢
-  exact norm_handleDiskMap_le_one _ (contDiff_handleProfileMix hP₀ hP₁ _)
-    (handleProfileMix_one hP₀1 hP₁1 _) (handleProfileMix_pos (hβ0 t) (hβ1 t) hP₀pos hP₁pos)
-    (handleProfileMix_mono hP₀ hP₁ (hβ0 t) (hβ1 t) hP₀mono hP₁mono) hz
+  rw [handleProductMap_eq_radial]
+  exact DifferentialGeometry.Analysis.mapsTo_radial_profile_cylinder
+      (rot := handleProductRotation A₀ α)
+      hP₀ hP₁ hP₀1 hP₁1 hP₀pos hP₁pos hP₀mono hP₁mono
+      (fun t => ⟨hβ0 t, hβ1 t⟩) hφ
 
 theorem handleProductMap_injOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s) (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s)
@@ -208,25 +159,21 @@ theorem handleProductMap_injOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff
     (hP₁mono : ∀ r, 0 ≤ r → r ≤ 1 → 0 < deriv (fun r : ℝ => r * P₁ (r ^ 2)) r)
     (hβ0 : ∀ t, 0 ≤ β t) (hβ1 : ∀ t, β t ≤ 1) (hφ : StrictMonoOn φ (Icc 0 1)) :
     InjOn (handleProductMap A₀ α P₀ P₁ β φ) (closedBall 0 1 ×ˢ Icc 0 1) := by
-  rintro ⟨z, t⟩ ⟨hz, ht⟩ ⟨z', t'⟩ ⟨hz', ht'⟩ h
-  have htt : t = t' := hφ.injOn ht ht' (congrArg Prod.snd h)
-  subst htt
-  have hzz : z = z' := handleDiskMap_injOn _ (contDiff_handleProfileMix hP₀ hP₁ _)
-    (handleProfileMix_pos (hβ0 t) (hβ1 t) hP₀pos hP₁pos)
-    (handleProfileMix_mono hP₀ hP₁ (hβ0 t) (hβ1 t) hP₀mono hP₁mono) hz hz' (congrArg Prod.fst h)
-  rw [hzz]
+  rw [handleProductMap_eq_radial]
+  exact DifferentialGeometry.Analysis.injOn_radial_profile_cylinder
+      (rot := handleProductRotation A₀ α)
+      hP₀ hP₁ hP₀pos hP₁pos hP₀mono hP₁mono
+      (fun t => ⟨hβ0 t, hβ1 t⟩) hφ
 
 theorem handleProductMap_surjOn (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
     (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1) (hφ : ContinuousOn φ (Icc 0 1)) (hφ0 : φ 0 = 0)
     (hφ1 : φ 1 = 1) :
     SurjOn (handleProductMap A₀ α P₀ P₁ β φ) (closedBall 0 1 ×ˢ Icc 0 1)
       (closedBall 0 1 ×ˢ Icc 0 1) := by
-  rintro ⟨w, u⟩ ⟨hw, hu⟩
-  obtain ⟨t, ht, htu⟩ := intermediate_value_Icc (zero_le_one' ℝ) hφ
-    (by rw [hφ0, hφ1]; exact hu)
-  obtain ⟨z, hz, hzw⟩ := handleDiskMap_surjOn ((handlePlaneRot (β t * α)).trans A₀)
-    (contDiff_handleProfileMix hP₀ hP₁ (β t)) (handleProfileMix_one hP₀1 hP₁1 _) hw
-  exact ⟨(z, t), ⟨hz, ht⟩, Prod.ext hzw htu⟩
+  rw [handleProductMap_eq_radial]
+  exact DifferentialGeometry.Analysis.surjOn_radial_profile_cylinder
+      (rot := handleProductRotation A₀ α)
+      hP₀ hP₁ hP₀1 hP₁1 hφ hφ0 hφ1
 
 end Ambient
 

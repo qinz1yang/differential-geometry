@@ -10,6 +10,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Data.Matrix.Mul
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+import DifferentialGeometry.Analysis.Matrix.SmoothInverse
 
 noncomputable section
 
@@ -279,23 +280,11 @@ lemma boundaryGramMatrix_det_contMDiffOn
     (α₀ : BoundaryManifold I M) :
     ContMDiffOn hI.boundaryI 𝓘(ℝ) ∞
       (fun α => (boundaryGramMatrix (M := M) g α₀ α).det)
-      (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet := by
-  classical
-  have hexp :
-      (fun α : BoundaryManifold I M => (boundaryGramMatrix (M := M) g α₀ α).det)
-        = (fun α : BoundaryManifold I M =>
-            ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ hI.boundaryE)),
-              (Equiv.Perm.sign σ : ℝ) *
-                ∏ i, boundaryGramMatrix (M := M) g α₀ α (σ i) i) := by
-    funext α
-    rw [Matrix.det_apply]
-    simp [Units.smul_def]
-  rw [hexp]
-  refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul
-    (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
-  refine contMDiffOn_finsetProd (fun i _ => ?_)
-  exact boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ (σ i) i
+      (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet :=
+  DifferentialGeometry.Analysis.contMDiffOn_matrix_det
+    (A := fun α => boundaryGramMatrix (M := M) g α₀ α)
+    (s := (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet)
+    (fun i j => boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ i j)
 
 def boundaryInvGramMatrix (g : SmoothRiemannianMetric I M)
     (α₀ : BoundaryManifold I M) (α : BoundaryManifold I M) :
@@ -337,51 +326,11 @@ lemma boundaryGramMatrix_adjugate_entry_contMDiffOn
     ContMDiffOn hI.boundaryI 𝓘(ℝ) ∞
       (fun α : BoundaryManifold I M =>
         (boundaryGramMatrix (M := M) g α₀ α).adjugate i j)
-      (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet := by
-  classical
-  have hexp : (fun α : BoundaryManifold I M =>
-        (boundaryGramMatrix (M := M) g α₀ α).adjugate i j) =
-      (fun α : BoundaryManifold I M =>
-        ((boundaryGramMatrix (M := M) g α₀ α).updateRow j
-          (Pi.single i (1 : ℝ))).det) := by
-    funext α
-    exact Matrix.adjugate_apply _ _ _
-  rw [hexp]
-  have hexp2 : (fun α : BoundaryManifold I M =>
-        ((boundaryGramMatrix (M := M) g α₀ α).updateRow j
-          (Pi.single i (1 : ℝ))).det) =
-      (fun α : BoundaryManifold I M =>
-        ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ hI.boundaryE)),
-          (Equiv.Perm.sign σ : ℝ) *
-            ∏ k, (boundaryGramMatrix (M := M) g α₀ α).updateRow j
-                (Pi.single i (1 : ℝ)) (σ k) k) := by
-    funext α
-    rw [Matrix.det_apply]
-    simp [Units.smul_def]
-  rw [hexp2]
-  refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
-  refine contMDiffOn_finsetProd (fun k _ => ?_)
-  by_cases hσk : σ k = j
-  · have heq : (fun α : BoundaryManifold I M =>
-        (boundaryGramMatrix (M := M) g α₀ α).updateRow j
-          (Pi.single i (1 : ℝ)) (σ k) k) =
-        (fun _ : BoundaryManifold I M =>
-          (Pi.single (M := fun _ : Fin (Module.finrank ℝ hI.boundaryE) => ℝ) i
-            (1 : ℝ)) k) := by
-      funext α
-      rw [hσk, Matrix.updateRow_self]
-    rw [heq]
-    exact contMDiffOn_const
-  · have heq : (fun α : BoundaryManifold I M =>
-        (boundaryGramMatrix (M := M) g α₀ α).updateRow j
-          (Pi.single i (1 : ℝ)) (σ k) k) =
-        (fun α : BoundaryManifold I M =>
-          boundaryGramMatrix (M := M) g α₀ α (σ k) k) := by
-      funext α
-      rw [Matrix.updateRow_ne hσk]
-    rw [heq]
-    exact boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ (σ k) k
+      (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet :=
+  DifferentialGeometry.Analysis.contMDiffOn_matrix_adjugate_entry
+    (A := fun α => boundaryGramMatrix (M := M) g α₀ α)
+    (s := (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet)
+    (fun i j => boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ i j) i j
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInvGramMatrix_entry_contMDiffOn
@@ -392,39 +341,12 @@ theorem boundaryInvGramMatrix_entry_contMDiffOn
       (fun α : BoundaryManifold I M =>
         boundaryInvGramMatrix (M := M) g α₀ α i j)
       (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet := by
-  classical
-  have hcongr : ∀ α ∈ (trivializationAt hI.boundaryE
-      (TangentSpace hI.boundaryI) α₀).baseSet,
-      boundaryInvGramMatrix (M := M) g α₀ α i j =
-        ((boundaryGramMatrix (M := M) g α₀ α).det)⁻¹ *
-          (boundaryGramMatrix (M := M) g α₀ α).adjugate i j := by
-    intro α hα
-    have hdet_pos := boundaryGramMatrix_det_pos (M := M) g α₀ hα
-    have hdet_ne : (boundaryGramMatrix (M := M) g α₀ α).det ≠ 0 := ne_of_gt hdet_pos
-    unfold boundaryInvGramMatrix
-    rw [Matrix.inv_def]
-    change (Ring.inverse (boundaryGramMatrix (M := M) g α₀ α).det •
-            (boundaryGramMatrix (M := M) g α₀ α).adjugate) i j =
-      ((boundaryGramMatrix (M := M) g α₀ α).det)⁻¹ *
-          (boundaryGramMatrix (M := M) g α₀ α).adjugate i j
-    rw [Matrix.smul_apply, smul_eq_mul]
-    congr 1
-    exact Ring.inverse_eq_inv _
-  refine ContMDiffOn.congr ?_ hcongr
-  refine ContMDiffOn.mul ?_ ?_
-  · have hdet_smooth : ContMDiffOn hI.boundaryI 𝓘(ℝ) ∞
-        (fun α : BoundaryManifold I M =>
-          (boundaryGramMatrix (M := M) g α₀ α).det)
-        (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet :=
-      boundaryGramMatrix_det_contMDiffOn (M := M) g α₀
-    intro α hα
-    have hdet_pos := boundaryGramMatrix_det_pos (M := M) g α₀ hα
-    have hdet_ne : (boundaryGramMatrix (M := M) g α₀ α).det ≠ 0 := ne_of_gt hdet_pos
-    have hsmooth_inv : ContDiffAt ℝ ∞ (fun y : ℝ => y⁻¹)
-        (boundaryGramMatrix (M := M) g α₀ α).det := contDiffAt_inv _ hdet_ne
-    have h_at := hdet_smooth α hα
-    exact hsmooth_inv.contMDiffAt.comp_contMDiffWithinAt α h_at
-  · exact boundaryGramMatrix_adjugate_entry_contMDiffOn (M := M) g α₀ i j
+  simpa [boundaryInvGramMatrix] using
+    DifferentialGeometry.Analysis.contMDiffOn_matrix_inv_entry
+      (A := fun α => boundaryGramMatrix (M := M) g α₀ α)
+      (s := (trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) α₀).baseSet)
+      (fun i j => boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ i j)
+      (fun α hα => boundaryGramMatrix_posDef (M := M) g α₀ hα) i j
 
 end WithBoundary
 end DivergenceTheorem

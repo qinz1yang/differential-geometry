@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.MorreySecondDerivative
+import DifferentialGeometry.Geometry.Metric.Volume.Comparison
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -59,7 +60,7 @@ theorem volumeReal_cross
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) gBase
   have : IsFiniteMeasure μg :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have hmeas := volumeMeasure_cross_le (I := I) (M := M) gBase g hEq
+  have hmeas := volumeMeasure_le_smul_of_uniformly_equivalent (I := I) (M := M) gBase g hEq
   constructor
   · have hle : μg Set.univ ≤ ENNReal.ofReal L * μBase Set.univ := by
       have h := hmeas.1 Set.univ

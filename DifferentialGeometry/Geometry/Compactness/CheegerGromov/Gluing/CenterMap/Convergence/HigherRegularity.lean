@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.TransitionLimits
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+import DifferentialGeometry.Topology.Compactness.FiniteSubsequence
 
 set_option autoImplicit false
 
@@ -734,73 +735,58 @@ private theorem trans_fin
             (y i (phi k)) (x i (phi k))) Jbarinf ∧
         (∀ z ∈ U i, Jinf z ∈ V i → Jbarinf (Jinf z) = z) ∧
         (∀ z ∈ V i, Jbarinf z ∈ U i → Jinf (Jbarinf z) = z) := by
-  classical
-  revert hU hV hUa hVa hUanorm hVanorm hUarad hVarad
-    hovlJ hovlJbar hmapJ hmapJbar
-  induction s using Finset.induction with
-  | empty =>
-      intro hU hV hUa hVa hUanorm hVanorm hUarad hVarad
-        hovlJ hovlJbar hmapJ hmapJbar
-      exact ⟨id, strictMono_id, fun i hi => by simp at hi⟩
-  | @insert a s ha ih =>
-      intro hU hV hUa hVa hUanorm hVanorm hUarad hVarad
-        hovlJ hovlJbar hmapJ hmapJbar
-      obtain ⟨phi0, hphi0, hprev⟩ :=
-        ih
-          (fun i hi => hU i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hV i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hUa i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hVa i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hUanorm i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hVanorm i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hUarad i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hVarad i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hovlJ i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hovlJbar i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hmapJ i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hmapJbar i (Finset.mem_insert_of_mem hi))
-      let d0 := d.subseq phi0
-      obtain ⟨phi1, Jinf, Jbarinf, hphi1, hJinf, hJbarinf,
-          hJ, hJbar, hleft, hright⟩ :=
-        d0.exists_transition_limit_subsequence
-          (fun k => x a (phi0 k)) (fun k => y a (phi0 k))
-          (hU a (Finset.mem_insert_self a s))
-          (hV a (Finset.mem_insert_self a s))
-          (hUa a (Finset.mem_insert_self a s))
-          (hVa a (Finset.mem_insert_self a s))
-          (hUanorm a (Finset.mem_insert_self a s))
-          (hVanorm a (Finset.mem_insert_self a s))
-          (fun k => by
-            with_unfolding_all
-              exact hUarad a (Finset.mem_insert_self a s) (phi0 k))
-          (fun k => by
-            with_unfolding_all
-              exact hVarad a (Finset.mem_insert_self a s) (phi0 k))
-          (fun k => by
-            with_unfolding_all
-              exact hovlJ a (Finset.mem_insert_self a s) (phi0 k))
-          (fun k => by
-            with_unfolding_all
-              exact hovlJbar a (Finset.mem_insert_self a s) (phi0 k))
-          (fun k => by
-            with_unfolding_all
-              exact hmapJ a (Finset.mem_insert_self a s) (phi0 k))
-          (fun k => by
-            with_unfolding_all
-              exact hmapJbar a (Finset.mem_insert_self a s) (phi0 k))
-      refine ⟨phi0 ∘ phi1, hphi0.comp hphi1, fun i hi => ?_⟩
-      rcases Finset.mem_insert.mp hi with rfl | his
-      · refine ⟨Jinf, Jbarinf, hJinf, hJbarinf, ?_, ?_, hleft, hright⟩
-        · with_unfolding_all
-            exact hJ
-        · with_unfolding_all
-            exact hJbar
-      · obtain ⟨Jprev, Jbarprev, hJprev, hJbarprev, hconv, hconvbar,
-            hleftprev, hrightprev⟩ := hprev i his
-        refine ⟨Jprev, Jbarprev, hJprev, hJbarprev, ?_, ?_,
-          hleftprev, hrightprev⟩
-        · simpa only [Function.comp_apply] using hconv.comp_subseq hphi1
-        · simpa only [Function.comp_apply] using hconvbar.comp_subseq hphi1
+  let P : ι → (ℕ → ℕ) → Prop := fun i φ =>
+    ∃ Jinf : E → E, ∃ Jbarinf : E → E,
+      ContDiffOn Real (⊤ : ℕ∞) Jinf (U i) ∧
+      ContDiffOn Real (⊤ : ℕ∞) Jbarinf (V i) ∧
+      MapCInfConvergenceOnCompacts (U i)
+        (fun k => d.chartTransition (φ k) (x i (φ k)) (y i (φ k))) Jinf ∧
+      MapCInfConvergenceOnCompacts (V i)
+        (fun k => d.chartTransition (φ k) (y i (φ k)) (x i (φ k))) Jbarinf ∧
+      (∀ z ∈ U i, Jinf z ∈ V i → Jbarinf (Jinf z) = z) ∧
+      (∀ z ∈ V i, Jbarinf z ∈ U i → Jinf (Jbarinf z) = z)
+  have hsub : ∀ i ∈ s, ∀ φ ψ : ℕ → ℕ,
+      P i φ → StrictMono ψ → P i (φ ∘ ψ) := by
+    intro i hi φ ψ hP hψ
+    rcases hP with ⟨Jinf, Jbarinf, hJinf, hJbarinf, hconv, hconvbar, hleft, hright⟩
+    refine ⟨Jinf, Jbarinf, hJinf, hJbarinf, ?_, ?_, hleft, hright⟩
+    · simpa only [Function.comp_apply] using hconv.comp_subseq hψ
+    · simpa only [Function.comp_apply] using hconvbar.comp_subseq hψ
+  have hstep : ∀ i ∈ s, ∀ φ : ℕ → ℕ, StrictMono φ →
+      ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ P i (φ ∘ ψ) := by
+    intro i hi φ hφ
+    let d0 := d.subseq φ
+    obtain ⟨ψ, Jinf, Jbarinf, hψ, hJinf, hJbarinf, hJ, hJbar, hleft, hright⟩ :=
+      d0.exists_transition_limit_subsequence
+        (fun k => x i (φ k)) (fun k => y i (φ k))
+        (hU i hi) (hV i hi) (hUa i hi) (hVa i hi)
+        (hUanorm i hi) (hVanorm i hi)
+        (fun k => by
+          with_unfolding_all
+            exact hUarad i hi (φ k))
+        (fun k => by
+          with_unfolding_all
+            exact hVarad i hi (φ k))
+        (fun k => by
+          with_unfolding_all
+            exact hovlJ i hi (φ k))
+        (fun k => by
+          with_unfolding_all
+            exact hovlJbar i hi (φ k))
+        (fun k => by
+          with_unfolding_all
+            exact hmapJ i hi (φ k))
+        (fun k => by
+          with_unfolding_all
+            exact hmapJbar i hi (φ k))
+    refine ⟨ψ, hψ, Jinf, Jbarinf, hJinf, hJbarinf, ?_, ?_, hleft, hright⟩
+    · with_unfolding_all
+        exact hJ
+    · with_unfolding_all
+        exact hJbar
+  obtain ⟨φ, hφ, hP⟩ :=
+    DifferentialGeometry.Topology.exists_strictMono_forall_of_finset s P hsub hstep
+  exact ⟨φ, hφ, fun i hi => hP i hi⟩
 
 omit [CompleteSpace E] in
 theorem seqAtomOn_eq_gluingBump_chartTransition_norm_sq

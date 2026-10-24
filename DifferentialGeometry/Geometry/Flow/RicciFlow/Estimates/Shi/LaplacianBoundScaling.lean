@@ -16,7 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -89,8 +89,8 @@ end DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
-open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology Pointwise
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology Pointwise
 
 theorem sSup_image_const_mul {c : Real} (hc : 0 ≤ c) (A : Set Real) :
     sSup ((fun a : Real => c * a) '' A) = c * sSup A := by

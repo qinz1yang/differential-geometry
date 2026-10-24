@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
+import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction
 
 set_option autoImplicit false
 
@@ -6,6 +7,7 @@ noncomputable section
 
 open MeasureTheory Filter Set
 open scoped ENNReal Topology RealInnerProductSpace InnerProductSpace ContDiff
+open DifferentialGeometry.Analysis.Spectral.Dirichlet
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -140,7 +142,8 @@ theorem exists_positive_first_eigenfunction_complex
     rw [e1, e2]
     exact h
   obtain ⟨ũ, μ, hu0, hũ, hpos, hμ, hN, hEq, hmin⟩ :=
-    exists_positive_first_eigenfunction hΩ' hΩb' hΩc' hne' hU' hcl hρ's hW's hρ'pos hstab'
+    _root_.DifferentialGeometry.Analysis.Spectral.Dirichlet.exists_positive_first_eigenfunction (d := 2) hΩ' hΩb' hΩc' hne' hU' hcl
+      hρ's hW's hρ'pos hstab'
   have hΩ'mem : ∀ z ∈ Ω, T z ∈ Ω' := fun z hz => ⟨z, hz, rfl⟩
   have hũT : (ũ ∘ T) ∘ T.symm = ũ := by
     ext x

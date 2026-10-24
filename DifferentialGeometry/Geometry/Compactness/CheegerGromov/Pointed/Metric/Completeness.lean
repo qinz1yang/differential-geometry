@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Topology.MetricSpace.Completeness
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -52,6 +53,7 @@ theorem complete_of_lower
       Y.riemBundle_cont (I := I)
     letI : EMetricSpace X.M := EMetricSpace.ofRiemannianMetric I X.M
     CompleteSpace X.M := by
+  intro h c hc hlower
   let : TopologicalSpace X.M := X.topology
   let : ChartedSpace H X.M := X.charted
   let : IsManifold I ∞ X.M := X.smooth
@@ -63,61 +65,37 @@ theorem complete_of_lower
   let : TopologicalSpace.MetrizableSpace X.M :=
     Manifold.metrizableSpace I X.M
   let : T3Space X.M := inferInstance
-  intro h c hc hlower
   let Y : PointedRiemannianManifold.{u, uE, uH} (I := I) :=
     { X with metric := h }
-  let : RiemannianBundle (fun x : X.M => TangentSpace I x) :=
-    Y.riemBundle (I := I)
-  let : (x : X.M) → InnerProductSpace Real (TangentSpace I x) :=
-    Y.riemInner (I := I)
-  let : IsContinuousRiemannianBundle E
-      (fun x : X.M => TangentSpace I x) :=
-    Y.riemBundle_cont (I := I)
-  let : EMetricSpace X.M := EMetricSpace.ofRiemannianMetric I X.M
-  let a : ENNReal := ENNReal.ofReal (Real.sqrt c)
-  have ha0 : a ≠ 0 := by
-    exact ne_of_gt (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.2 hc))
-  have hatop : a ≠ (⊤ : ENNReal) := ENNReal.ofReal_ne_top
+  let dS : PseudoEMetricSpace X.M := X.emetricSpace.toPseudoEMetricSpace
+  let dT : PseudoEMetricSpace X.M := Y.emetricSpace.toPseudoEMetricSpace
+  have htop : dS.toUniformSpace.toTopologicalSpace =
+      dT.toUniformSpace.toTopologicalSpace := by
+    change X.topology = X.topology
+    rfl
+  have hScomplete : @CompleteSpace X.M dS.toUniformSpace := by
+    let : EMetricSpace X.M := X.emetricSpace
+    simpa [MetricComplete, dS] using hX
+  have hc0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 :=
+    ne_of_gt (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.2 hc))
+  have hctop : ENNReal.ofReal (Real.sqrt c) ≠ (⊤ : ENNReal) := ENNReal.ofReal_ne_top
   have hdist : ∀ x y : X.M,
-      a * riemannianEDistOf (I := I) X.metric x y ≤
-        riemannianEDistOf (I := I) h x y := by
+      ENNReal.ofReal (Real.sqrt c) * @edist X.M dS.toEDist x y ≤
+        @edist X.M dT.toEDist x y := by
     intro x y
-    rw [← edistOf_scale (I := I) c hc X.metric x y]
-    exact edistOf_mono (I := I) _ _ (by
-      intro z v
-      simpa only [scaleMetric_inner] using hlower z v) x y
-  refine EMetric.complete_of_cauchySeq_tendsto fun s hs => ?_
-  have hsTarget : ∀ ε > (0 : ENNReal), ∃ N,
-      ∀ m, N ≤ m → ∀ n, N ≤ n →
-        riemannianEDistOf (I := I) h (s m) (s n) < ε := by
-    intro ε hε
-    obtain ⟨N, hN⟩ := EMetric.cauchySeq_iff.mp hs ε hε
-    refine ⟨N, fun m hm n hn => ?_⟩
-    change Manifold.riemannianEDist I (s m) (s n) < ε
-    have hmn := hN m hm n hn
-    change Manifold.riemannianEDist I (s m) (s n) < ε at hmn
-    exact hmn
-  change ∃ x, Filter.Tendsto s Filter.atTop (@nhds X.M X.topology x)
-  let : RiemannianBundle (fun x : X.M => TangentSpace I x) :=
-    X.riemBundle (I := I)
-  let : (x : X.M) → InnerProductSpace Real (TangentSpace I x) :=
-    X.riemInner (I := I)
-  let : IsContinuousRiemannianBundle E
-      (fun x : X.M => TangentSpace I x) :=
-    X.riemBundle_cont (I := I)
-  let : EMetricSpace X.M := EMetricSpace.ofRiemannianMetric I X.M
-  let : CompleteSpace X.M := by
-    simpa [MetricComplete] using hX
-  have hsSource : CauchySeq s := EMetric.cauchySeq_iff.mpr (by
-    intro ε hε
-    have haε : 0 < a * ε := ENNReal.mul_pos ha0 (ne_of_gt hε)
-    obtain ⟨N, hN⟩ := hsTarget (a * ε) haε
-    refine ⟨N, fun m hm n hn => ?_⟩
-    change riemannianEDistOf (I := I) X.metric (s m) (s n) < ε
-    apply (ENNReal.mul_lt_mul_iff_right ha0 hatop).mp
-    exact lt_of_le_of_lt (hdist (s m) (s n)) (hN m hm n hn))
-  obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete hsSource
-  exact ⟨x, hx⟩
+    have hlower' : ENNReal.ofReal (Real.sqrt c) *
+        riemannianEDistOf (I := I) X.metric x y ≤
+        riemannianEDistOf (I := I) h x y := by
+      rw [← edistOf_scale (I := I) c hc X.metric x y]
+      exact edistOf_mono (I := I) _ _ (by
+        intro z v
+        simpa only [scaleMetric_inner] using hlower z v) x y
+    change ENNReal.ofReal (Real.sqrt c) *
+      (letI : EMetricSpace X.M := X.emetricSpace; edist x y) ≤
+      (letI : EMetricSpace X.M := Y.emetricSpace; edist x y)
+    exact hlower'
+  let : @CompleteSpace X.M dS.toUniformSpace := hScomplete
+  exact EMetric.completeSpace_of_edist_lower dS dT htop hc0 hctop hdist
 
 end MetricComplete
 end CheegerGromovCompactness

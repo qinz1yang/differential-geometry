@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+import DifferentialGeometry.Geometry.Metric.Path.ConstantSpeed
 
 set_option autoImplicit false
 
@@ -41,18 +42,15 @@ theorem pathELength_proj_geodesicFlow (hr : 1 ≤ r)
     (hsub : ∀ τ ∈ Icc s t, (p, τ) ∈ g.geodesicFlowDomain) :
     pathELength I (fun τ => (g.geodesicFlow p τ).proj) s t =
       ENNReal.ofReal (Real.sqrt (g.inner p.proj p.snd p.snd) * (t - s)) := by
-  rw [pathELength_eq_lintegral_mfderiv_Icc]
-  have hconst : ∀ τ ∈ Icc s t,
-      ‖mfderiv 𝓘(ℝ, ℝ) I (fun σ => (g.geodesicFlow p σ).proj) τ 1‖ₑ =
-        ENNReal.ofReal (Real.sqrt (g.inner p.proj p.snd p.snd)) := by
-    intro τ hτ
-    have h1 : (mfderiv 𝓘(ℝ, ℝ) I (fun σ => (g.geodesicFlow p σ).proj) τ 1 :
+  apply DifferentialGeometry.Geometry.Metric.pathELength_eq_of_const_speed
+    (γ := fun τ => (g.geodesicFlow p τ).proj) (s := s) (t := t)
+    (c := Real.sqrt (g.inner p.proj p.snd p.snd)) (Real.sqrt_nonneg _)
+  · intro τ hτ
+    have h1 : (mfderiv 𝓘(ℝ, ℝ) I (fun σ => (g.geodesicFlow p σ).proj) τ (1 : ℝ) :
         TangentSpace I (g.geodesicFlow p τ).proj) = (g.geodesicFlow p τ).snd := by
       rw [(g.hasMFDerivAt_geodesicFlow_proj hr (hsub τ hτ)).mfderiv]
       exact one_smul ℝ _
     rw [h1, hnorm, g.inner_geodesicFlow_eq hr p τ (hsub τ hτ)]
-  rw [setLIntegral_congr_fun measurableSet_Icc hconst, setLIntegral_const, Real.volume_Icc,
-    ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
 theorem dist_proj_geodesicFlow_le (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))

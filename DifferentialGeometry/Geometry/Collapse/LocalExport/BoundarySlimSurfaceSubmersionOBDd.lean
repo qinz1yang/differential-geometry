@@ -77,7 +77,6 @@ theorem isCompact_preimage_slimF (dec : BoundaryDecompositionV2b C.toChain)
     dec.bases.proper 2 Kc hKB hKc
   have hsub : C.toChain.stageMap 2 ⁻¹' Kc ⊆ dec.bases.source 2 := fun p hp =>
     C.mem_source_of_stageMap_mem_base dec (hKB hp)
-  refine Topology.IsInducing.subtypeVal.isCompact_iff.2 ?_
   have h2 : Subtype.val '' (C.slimF ⁻¹' Kc : Set (W.pieceInterior ⊤)) =
       dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Kc := by
     ext p
@@ -86,7 +85,12 @@ theorem isCompact_preimage_slimF (dec : BoundaryDecompositionV2b C.toChain)
       exact ⟨hsub hx, hx⟩
     · rintro ⟨hp, hpK⟩
       exact ⟨⟨p, C.source_two_subset_pieceInterior dec hp⟩, hpK, rfl⟩
-  exact h2.symm ▸ h1
+  have hpre : (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹'
+      (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Kc) = C.slimF ⁻¹' Kc := by
+    rw [← h2, Set.preimage_image_eq _ Subtype.val_injective]
+  rw [← hpre]
+  exact Topology.IsInducing.subtypeVal.isCompact_preimage' h1 fun p hp =>
+    ⟨⟨p, C.source_two_subset_pieceInterior dec hp.1⟩, rfl⟩
 
 theorem mfderiv_slimF_ne_zero (dec : BoundaryDecompositionV2b C.toChain)
     {x : W.pieceInterior ⊤} (hx : x.1 ∈ dec.bases.source 2) :

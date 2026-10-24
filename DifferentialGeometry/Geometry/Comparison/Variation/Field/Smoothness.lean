@@ -27,6 +27,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -47,107 +48,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-private lemma velocity_smoothAt
-    (f : ℝ → ℝ → M)
-    {p₀ : ℝ × ℝ}
-    (hf : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-      (fun p : ℝ × ℝ => f p.1 p.2) p₀) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I.tangent ∞
-      (fun p : ℝ × ℝ =>
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (f p.1 p.2)
-          (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)) :
-            TangentBundle I M)) p₀ := by
-  classical
-  rw [contMDiffAt_infty]
-  intro n
-  rw [Bundle.contMDiffAt_totalSpace]
-  refine ⟨hf.of_le
-    (by exact_mod_cast le_top :
-      (n : WithTop ℕ∞) ≤ ∞), ?_⟩
-  have hF_smooth : ContMDiffAt
-      ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) I
-      ((n : WithTop ℕ∞) + 1)
-      (Function.uncurry (fun q : ℝ × ℝ => fun u : ℝ => f q.1 u))
-      (p₀, p₀.2) := by
-    have hfun :
-        (Function.uncurry (fun q : ℝ × ℝ => fun u : ℝ => f q.1 u)) =
-          fun r : (ℝ × ℝ) × ℝ => f r.1.1 r.2 := rfl
-    rw [hfun]
-    have hproj : ContMDiffAt
-        ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ))
-        (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ((n : WithTop ℕ∞) + 1)
-        (fun r : (ℝ × ℝ) × ℝ => (r.1.1, r.2)) (p₀, p₀.2) :=
-      contMDiffAt_fst.fst.prodMk contMDiffAt_snd
-    exact (hf.of_le
-      (by exact_mod_cast le_top :
-        (n : WithTop ℕ∞) + 1 ≤ ∞)).comp (p₀, p₀.2) hproj
-  have hg_smooth : ContMDiffAt
-      (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (n : WithTop ℕ∞)
-      (fun q : ℝ × ℝ => q.2) p₀ :=
-    contMDiffAt_snd
-  have hg₁_smooth : ContMDiffAt
-      (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
-      (n : WithTop ℕ∞) (id : ℝ × ℝ → ℝ × ℝ) p₀ :=
-    contMDiffAt_id
-  have hg₂_smooth : ContMDiffAt
-      (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (n : WithTop ℕ∞)
-      (fun _ : ℝ × ℝ => (1 : ℝ)) p₀ :=
-    contMDiffAt_const
-  have h_smooth_mfd := ContMDiffAt.mfderiv_apply
-    (I := 𝓘(ℝ, ℝ)) (I' := I)
-    (f := fun q : ℝ × ℝ => fun u : ℝ => f q.1 u)
-    (g := fun q : ℝ × ℝ => q.2)
-    (g₁ := id) (g₂ := fun _ : ℝ × ℝ => (1 : ℝ))
-    (x₀ := p₀) (n := (n : WithTop ℕ∞) + 1)
-    (m := (n : WithTop ℕ∞))
-    hF_smooth hg_smooth hg₁_smooth hg₂_smooth le_rfl
-  have hp₀_in : p₀ ∈
-      (fun p : ℝ × ℝ => f p.1 p.2) ⁻¹'
-        (trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)).baseSet :=
-    mem_baseSet_trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)
-  have h_nhds : ((fun p : ℝ × ℝ => f p.1 p.2) ⁻¹'
-      (trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)).baseSet) ∈
-      nhds p₀ :=
-    hf.continuousAt.preimage_mem_nhds
-      ((Trivialization.open_baseSet _).mem_nhds hp₀_in)
-  have h_eq : ∀ᶠ p in nhds p₀,
-      (trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)
-          ⟨f p.1 p.2,
-            mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)⟩).2 =
-        inTangentCoordinates 𝓘(ℝ, ℝ) I
-          (fun q : ℝ × ℝ => q.2)
-          (fun q : ℝ × ℝ => f q.1 q.2)
-          (fun q : ℝ × ℝ =>
-            mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f q.1 u) q.2)
-          p₀ p (1 : ℝ) := by
-    filter_upwards [h_nhds] with p hp
-    symm
-    unfold inTangentCoordinates
-    change
-      ((trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)).continuousLinearMapAt ℝ
-          (f p.1 p.2) ∘L
-        mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f p.1 u) p.2 ∘L
-        ((trivializationAt ℝ
-          (TangentSpace (𝓘(ℝ, ℝ) : ModelWithCorners ℝ ℝ ℝ)) p₀.2).symmL ℝ p.2 :
-            ℝ →L[ℝ] ℝ)) (1 : ℝ) = _
-    rw [TangentBundle.symmL_model_space]
-    change
-      ((trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)).continuousLinearMapAt ℝ
-          (f p.1 p.2))
-        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)) = _
-    change
-      ((trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)).linearMapAt ℝ
-          (f p.1 p.2))
-        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)) = _
-    rw [Trivialization.coe_linearMapAt_of_mem _ hp]
-  change ContMDiffAt _ 𝓘(ℝ, E) (n : WithTop ℕ∞)
-      (fun p : ℝ × ℝ =>
-        (trivializationAt E (TangentSpace I) (f p₀.1 p₀.2)
-          ⟨f p.1 p.2,
-            mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f p.1 u) p.2 (1 : ℝ)⟩).2) p₀
-  exact h_smooth_mfd.congr_of_eventuallyEq h_eq
-
 theorem varField_smoothAt
     (f : ℝ → ℝ → M)
     {t : ℝ}
@@ -163,7 +63,21 @@ theorem varField_smoothAt
   have hswap : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
       (fun p : ℝ × ℝ => fSwap p.1 p.2) (t, 0) := by
     exact hf.comp (t, 0) (contMDiffAt_snd.prodMk contMDiffAt_fst)
-  have hvel := velocity_smoothAt (I := I) fSwap hswap
+  have hw : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ)).tangent ∞
+      (fun p : ℝ × ℝ => (⟨p.2, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) (t, 0) := by
+    rw [contMDiffAt_totalSpace]
+    refine ⟨contMDiffAt_snd, ?_⟩
+    convert (contMDiffAt_const (c := (1 : ℝ)) :
+      ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+        (fun _ : ℝ × ℝ => (1 : ℝ)) (t, 0)) using 1
+    funext p
+    simp only [TangentBundle.trivializationAt_apply, mfld_simps, chartAt_self_eq,
+      fderivWithin_univ, fderiv_id]
+    rfl
+  have hvel := _root_.ContMDiffAt.partial_mfderiv_apply
+    (IP := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ)) (I := I) (P := ℝ) (N := ℝ) (m := ∞) (n := ∞)
+    (Φ := fun (p : ℝ) (u : ℝ) => fSwap p u) (w := fun (p : ℝ × ℝ) => (1 : ℝ))
+    hswap hw (by simp)
   have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
       (fun t : ℝ => (t, (0 : ℝ))) t :=
     contMDiffAt_id.prodMk contMDiffAt_const

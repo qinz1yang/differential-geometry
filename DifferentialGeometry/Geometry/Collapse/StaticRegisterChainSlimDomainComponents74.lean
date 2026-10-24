@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomainBCF
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Topology.Connected.Components
 
 set_option autoImplicit false
 
@@ -63,33 +64,12 @@ theorem isClosed_others74 (i : Fin D.m ⊕ Fin D.l) :
 
 theorem connectedComponentIn_piece74 {i : Fin D.m ⊕ Fin D.l} {x : H} (hx : x ∈ D.piece74 i) :
     connectedComponentIn D.carrier x = D.piece74 i := by
-  have hsub : D.piece74 i ⊆ D.carrier := by
-    rw [D.carrier_eq_iUnion_piece74]
-    exact subset_iUnion _ i
-  refine Subset.antisymm ?_ ((D.isPreconnected_piece74 i).subset_connectedComponentIn hx hsub)
-  have hcc := isPreconnected_connectedComponentIn (F := D.carrier) (x := x)
-  have hccD : connectedComponentIn D.carrier x ⊆ D.carrier := connectedComponentIn_subset _ _
-  have hcover : connectedComponentIn D.carrier x ⊆
-      D.piece74 i ∪ ⋃ i' ∈ ({i}ᶜ : Set (Fin D.m ⊕ Fin D.l)), D.piece74 i' := by
-    intro z hz
-    have hz' := hccD hz
-    rw [D.carrier_eq_iUnion_piece74] at hz'
-    obtain ⟨i', hi'⟩ := mem_iUnion.mp hz'
-    by_cases hii : i' = i
-    · exact Or.inl (hii ▸ hi')
-    · exact Or.inr (mem_biUnion (show i' ∈ ({i}ᶜ : Set _) from hii) hi')
-  have hx_cc : x ∈ connectedComponentIn D.carrier x := mem_connectedComponentIn (by
-    rw [D.carrier_eq_iUnion_piece74]; exact mem_iUnion.mpr ⟨i, hx⟩)
-  by_contra hns
-  obtain ⟨z, hz, hzn⟩ := not_subset.mp hns
-  have hzo : z ∈ ⋃ i' ∈ ({i}ᶜ : Set (Fin D.m ⊕ Fin D.l)), D.piece74 i' :=
-    (hcover hz).resolve_left hzn
-  obtain ⟨w, hw⟩ := (isPreconnected_closed_iff.mp hcc) (D.piece74 i)
-    (⋃ i' ∈ ({i}ᶜ : Set (Fin D.m ⊕ Fin D.l)), D.piece74 i') (D.isCompact_piece74 i).isClosed
-    (D.isClosed_others74 i) hcover ⟨x, hx_cc, hx⟩ ⟨z, hz, hzo⟩
-  obtain ⟨hwcc, hwi, hwo⟩ := hw
-  obtain ⟨i', hmem, hw'⟩ := mem_iUnion₂.mp hwo
-  exact Set.disjoint_left.mp (D.disjoint_piece74 (Ne.symm hmem)) hwi hw'
+  apply DifferentialGeometry.Topology.connectedComponentIn_eq_of_finite_disjoint_closed_cover
+    D.carrier_eq_iUnion_piece74
+  · exact fun i i' h => D.disjoint_piece74 h
+  · exact fun i => (D.isCompact_piece74 i).isClosed
+  · exact D.isPreconnected_piece74
+  · exact hx
 
 def componentEquiv74 : (Fin D.m ⊕ Fin D.l) ≃ Component D.carrier :=
   Equiv.ofBijective

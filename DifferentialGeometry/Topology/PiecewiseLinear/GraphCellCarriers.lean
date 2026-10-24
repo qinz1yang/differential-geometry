@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactImageNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphNeighborhoodSubdivision
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellNeighborhood
 
 open Set Topology
 
@@ -58,12 +59,26 @@ theorem exists_section34_graph_cell_carrier_neighborhoods
       intro s t hst
       exact Subtype.ext (congrArg (fun r : 𝒦.complex.faces => r.1) hst)
     exact (locallyFinite_simplexBody_subtype 𝒦).comp_injective (g := f) hf
-  have hclosed : ∀ s : SimplexIndex 𝒦 3,
+  have hclosedSub : ∀ s : SimplexIndex 𝒦 3,
       IsClosed ((Subtype.val : U → M₁) ⁻¹' simplexBody 𝒦 s.1) := by
     intro s
     exact ((s.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
       (𝒦.continuousOn.mono (𝒦.complex.convexHull_subset_space s.2.1))).isClosed.preimage
         continuous_subtype_val
+  have hclosed : ∀ s : SimplexIndex 𝒦 3, IsClosed (simplexBody 𝒦 s.1) := by
+    intro s
+    exact ((s.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
+      (𝒦.continuousOn.mono (𝒦.complex.convexHull_subset_space s.2.1))).isClosed
+  have hSlf : ∀ x ∈ U, ∃ V ∈ 𝓝 x,
+      {s : SimplexIndex 𝒦 3 | (simplexBody 𝒦 s.1 ∩ V).Nonempty}.Finite := by
+    intro x hxU
+    obtain ⟨t, ht, hfin⟩ := hlf ⟨x, hxU⟩
+    refine ⟨Subtype.val '' t,
+      (hU.isOpenEmbedding_subtypeVal.image_mem_nhds (x := ⟨x, hxU⟩)).mpr ht,
+      hfin.subset ?_⟩
+    rintro s ⟨y, hyS, yt⟩
+    obtain ⟨z, hzt, rfl⟩ := yt
+    exact ⟨z, hyS, hzt⟩
   suffices hlocal : ∀ w : VertexIndex 𝒦 𝒦', ∃ Q : Set M₂,
       IsOpen Q ∧ h '' C w ⊆ Q ∧ Q ⊆ V w ∧ Q ⊆ H (car w) ∧
       (∀ x ∈ C w, ∀ y ∈ Q, ∀ z ∈ Q, dist y z < ψ x) ∧
@@ -90,7 +105,7 @@ theorem exists_section34_graph_cell_carrier_neighborhoods
     change IsOpen ((Subtype.val : U → M₁) ⁻¹' ⋃ s : F, simplexBody 𝒦 s.1.1)ᶜ
     rw [preimage_iUnion]
     exact ((hlf.comp_injective (g := fun s : F => s.1) Subtype.val_injective).isClosed_iUnion
-      (fun s => hclosed s.1)).isOpen_compl
+      (fun s => hclosedSub s.1)).isOpen_compl
   have hCB : C w ⊆ B := by
     intro x hx
     refine ⟨hCU w hx, ?_⟩
@@ -105,30 +120,24 @@ theorem exists_section34_graph_cell_carrier_neighborhoods
   let T : Set M₂ := ((h '' B ∩ interior (H (car w))) ∩ J) ∩ V w
   have hT : IsOpen T := by
     have him : IsOpen (h '' B) :=
-      isOpen_image_of_continuousOn_injOn (E := EuclideanSpace ℝ (Fin 3)) hB
-        (hhc.mono sdiff_subset) (hhi.mono sdiff_subset)
+      isOpen_image_of_continuousOn_injOn (E := EuclideanSpace ℝ (Fin 3))
+        (M₁ := M₁) (M₂ := M₂) hB (hhc.mono sdiff_subset) (hhi.mono sdiff_subset)
     exact ((him.inter isOpen_interior).inter hJ).inter (hV w)
   have hCT : h '' C w ⊆ T := by
     intro y hy
     exact ⟨⟨⟨image_mono hCB hy, hH _ (hcar w) (image_mono (hCcar w) hy)⟩,
       hCJ hy⟩, hCV w hy⟩
-  obtain ⟨Q, hQ, hCQ, hQT, hQsmall⟩ :=
-    (hCc w).exists_isOpen_image_neighborhood_dist_lt (hhc.mono (hCU w))
-      (hψc.mono (hCU w)) (hsmall w) hT hCT
-  refine ⟨Q, hQ, hCQ, fun y hy => (hQT hy).2,
-    fun y hy => interior_subset (hQT hy).1.1.2, hQsmall, ?_, ?_⟩
+  obtain ⟨Q, hQ, hCQ, hQV, hQinc, hQsmall⟩ :=
+    exists_open_neighborhood_of_compact_PLCell (M₁ := M₁) (M₂ := M₂)
+      (ι := SimplexIndex 𝒦 3) (U := U) (h := h) (C := C w)
+      (S := fun s => simplexBody 𝒦 s.1) (I := I)
+      hU (hCc w) (hCU w) hh (fun s => hbodyU s.1 s.2.1) hclosed hSlf (hCinc w)
+      hT hCT ψ hψc (hsmall w)
+  refine ⟨Q, hQ, hCQ, fun y hy => (hQV hy).2,
+    fun y hy => interior_subset (hQV hy).1.1.2, hQsmall, ?_, ?_⟩
   · intro s
-    constructor
-    · intro hs
-      by_contra hnot
-      obtain ⟨y, hyQ, a, ha, hay⟩ := hs
-      obtain ⟨b, hb, hby⟩ := (hQT hyQ).1.1.1
-      have hab : a = b := hhi (hbodyU _ s.2.1 ha) hb.1 (hay.trans hby.symm)
-      exact hb.2 (mem_iUnion.mpr ⟨⟨s, hnot⟩, hab ▸ ha⟩)
-    · intro hs
-      obtain ⟨x, hxC, hxs⟩ := (hCinc w s).mpr hs
-      exact ⟨h x, hCQ (mem_image_of_mem h hxC), mem_image_of_mem h hxs⟩
+    exact hQinc s
   · intro s hs y hy
-    exact mem_iInter₂.mp (hQT hy).1.2 s hs
+    exact mem_iInter₂.mp (hQV hy).1.2 s hs
 
 end DifferentialGeometry.Topology.PiecewiseLinear

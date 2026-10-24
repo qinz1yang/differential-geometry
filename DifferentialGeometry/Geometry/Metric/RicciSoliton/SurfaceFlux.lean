@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
+import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 
 set_option autoImplicit false
 
@@ -62,114 +63,27 @@ theorem normalizedGradientRicciSoliton_regularized_gradient_divergence
     exact ne_of_gt (by simpa [d, U] using hpos)
   have hphi_smooth : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => (d y)⁻¹) := by
     exact hd_smooth.inv₀ hd_ne
-  have hU_eq : ∀ y : M,
-      U y = f y - metricScalarAt (I := I) (M := M) g y := by
-    intro y
-    have hpotential := normalizedGradientRicciSoliton_potential_equation (I := I) h y
-    change normGradSqFun (I := I) g (f : M → Real) y =
-      f y - metricScalarAt (I := I) (M := M) g y
-    rw [normGradSqFun_def]
-    linarith
-  have hU_grad : ∀ y : M,
-      gradientFun (I := I) g U y =
-        (1 - metricScalarAt (I := I) (M := M) g y) •
-          gradientFun (I := I) g f y := by
-    intro y
-    have hU_fun : U = fun z : M => f z - metricScalarAt (I := I) (M := M) g z :=
-      funext hU_eq
-    rw [hU_fun, gradientFun_sub (I := I) g
-      ((f.contMDiff y).mdifferentiableAt (by simp))
-      ((metricScalar_smooth (I := I) (M := M) g y).mdifferentiableAt (by simp))]
-    have hscalar := normalizedGradientRicciSoliton_gradient_scalar_of_finrank_eq_two
-      (I := I) h hdim y
-    have hscalar' : gradientFun (I := I) g
-        (fun z : M => metricScalarAt (I := I) (M := M) g z) y =
-        metricScalarAt (I := I) (M := M) g y • gradientFun (I := I) g f y := by
-      calc
-        gradientFun (I := I) g
-              (fun z : M => metricScalarAt (I := I) (M := M) g z) y =
-            gradFun (I := I) g
-              (fun z : M => metricScalarAt (I := I) (M := M) g z) y :=
-          Connection.gradient_eq_gradFun (I := I) g
-            (fun z : M => metricScalarAt (I := I) (M := M) g z) y
-        _ = metricScalarAt (I := I) (M := M) g y •
-            gradFun (I := I) g f y := hscalar
-        _ = metricScalarAt (I := I) (M := M) g y •
-            gradientFun (I := I) g f y := by
-          rw [Connection.gradient_eq_gradFun]
-    rw [hscalar']
-    calc
-      gradientFun (I := I) g f y -
-          metricScalarAt (I := I) (M := M) g y • gradientFun (I := I) g f y =
-        (1 : Real) • gradientFun (I := I) g f y -
-          metricScalarAt (I := I) (M := M) g y • gradientFun (I := I) g f y := by
-            rw [one_smul]
-      _ = (1 - metricScalarAt (I := I) (M := M) g y) •
-          gradientFun (I := I) g f y := by
-            rw [sub_smul]
-  have hd_grad : ∀ y : M,
-      gradientFun (I := I) g d y =
-        (1 - metricScalarAt (I := I) (M := M) g y) •
-          gradientFun (I := I) g f y := by
-    intro y
-    dsimp [d]
-    have hUy : MDifferentiableAt I 𝓘(Real, Real) U y :=
-      (hU_smooth y).mdifferentiableAt (by simp)
-    rw [gradientFun_add (I := I) g
-      hUy
-      (mdifferentiableAt_const (c := ε)), gradientFun_const, add_zero]
-    exact hU_grad y
-  have hphi_grad : ∀ y : M,
-      gradientFun (I := I) g (fun z : M => (d z)⁻¹) y =
-        -(d y ^ 2)⁻¹ •
-          ((1 - metricScalarAt (I := I) (M := M) g y) •
-            gradientFun (I := I) g f y) := by
-    intro y
-    have hdy : MDifferentiableAt I 𝓘(Real, Real) d y :=
-      (hd_smooth y).mdifferentiableAt (by simp)
-    have hcomp := gradientFun_comp (I := I) g
-      (hasDerivAt_inv (hd_ne y)).differentiableAt hdy
-    rw [hcomp, deriv_inv, hd_grad]
-  have hinner : ∀ y : M,
-      g.inner y (gradientFun (I := I) g f y)
-          (gradientFun (I := I) g f y) = U y := by
-    intro y
-    change g.inner y (gradFun (I := I) g (f : M → Real) y)
-        (gradFun (I := I) g (f : M → Real) y) =
-      normGradSqFun (I := I) g (f : M → Real) y
-    rfl
-  have hdiv := divergence_g_smoothSmul (I := I) g
-    (fun y : M => (d y)⁻¹) hphi_smooth (gradG (I := I) g f) x
-  rw [hdiv]
-  rw [← Δ_g_def (I := I) g f x]
-  rw [normalizedGradientRicciSoliton_laplacian_potential_of_finrank_eq_two
-    (I := I) h hdim x]
-  rw [tangentSectionAction_grad_g_eq_inner (I := I) g hphi_smooth
-    (gradG (I := I) g f) x]
-  have hgradphi_section :
-      (gradG (I := I) g
-          ⟨(fun y : M => (d y)⁻¹), hphi_smooth⟩) x =
-        gradientFun (I := I) g (fun y : M => (d y)⁻¹) x :=
-    grad_g_apply (I := I) g
-      ⟨(fun y : M => (d y)⁻¹), hphi_smooth⟩ x
-  have hgradf_section :
-      (gradG (I := I) g f) x = gradientFun (I := I) g f x :=
-    grad_g_apply (I := I) g f x
-  rw [hgradf_section, hgradphi_section, hphi_grad]
-  have hinner_nested :
-      ((g.inner x) (gradientFun (I := I) g f x))
-          ((-(d x ^ 2)⁻¹) •
-            ((1 - metricScalarAt (I := I) (M := M) g x) •
-              gradientFun (I := I) g f x)) =
-        -(d x ^ 2)⁻¹ * (1 - metricScalarAt (I := I) (M := M) g x) * U x := by
-    rw [map_smul, map_smul, smul_eq_mul, smul_eq_mul, hinner]
-    ring
-  change (d x)⁻¹ * (1 - metricScalarAt (I := I) (M := M) g x) +
-      ((g.inner x) (gradientFun (I := I) g f x))
-        ((-(d x ^ 2)⁻¹) •
-          ((1 - metricScalarAt (I := I) (M := M) g x) •
-            gradientFun (I := I) g f x)) = _
-  rw [hinner_nested]
+  have hphi : ContDiffAt Real 1 (fun u : Real => (u + ε)⁻¹) (U x) := by
+    have hne : U x + ε ≠ 0 := by simpa [d] using hd_ne x
+    exact (contDiffAt_id.add contDiffAt_const).inv hne
+  have hgen := divergence_comp_normGradSq_smul_gradientFun (I := I) g
+    (f := (f : M → Real)) f.contMDiff (fun u : Real => (u + ε)⁻¹) hphi_smooth x hphi
+  have hf_eta : (⟨(f : M → Real), f.contMDiff⟩ : C^∞⟮I, M; Real⟯) = f := rfl
+  rw [hf_eta] at hgen
+  rw [hgen]
+  rw [normalizedGradientRicciSoliton_laplacian_potential_of_finrank_eq_two (I := I) h hdim x]
+  rw [normalizedGradientRicciSoliton_hessFun_of_finrank_eq_two (I := I) h hdim x
+    (gradientFun (I := I) g f x) (gradientFun (I := I) g f x)]
+  have hderiv : deriv (fun u : Real => (u + ε)⁻¹) (U x) = -((U x + ε) ^ 2)⁻¹ := by
+    change deriv (fun u : Real => (id u + ε)⁻¹) (U x) = -((U x + ε) ^ 2)⁻¹
+    rw [deriv_fun_inv'' (differentiableAt_id.add_const ε) (by
+      have hne : U x + ε ≠ 0 := by simpa [d] using hd_ne x
+      exact hne)]
+    simp
+    field_simp
+  rw [hderiv]
+  have hUval : g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g f x) = U x := rfl
+  rw [hUval]
   dsimp [d, U]
   field_simp [hd_ne x]
   ring

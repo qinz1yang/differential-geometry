@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
 import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
 import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
+import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
 
 set_option autoImplicit false
 
@@ -34,22 +35,9 @@ theorem exists_halfSpace_tangent_flow {G : Type*} [NormedAddCommGroup G] [Normed
       (∀ x, ψ 0 x = x) ∧
       (∀ x t, HasDerivAt (fun s => ψ s x) (g (ψ t x)) t) ∧
       ∀ t x, 0 ≤ x.1 → 0 ≤ (ψ t x).1 := by
-  let V : (z : ℝ × G) → TangentSpace 𝓘(ℝ, ℝ × G) z := g
-  have hV : ContMDiff 𝓘(ℝ, ℝ × G) (𝓘(ℝ, ℝ × G)).tangent ∞
-      (fun z : ℝ × G => (⟨z, V z⟩ : TangentBundle 𝓘(ℝ, ℝ × G) (ℝ × G))) :=
-    contMDiff_tangentSection_of_contDiff hg
-  have hsupp : IsCompact (tsupport V) := hgK
-  refine ⟨fun t x => Diffeomorph.compactSupportFlow V hV hsupp t x,
-    Diffeomorph.contMDiff_compactSupportFlow V hV hsupp, ?_, ?_, ?_⟩
-  · intro x
-    change (Diffeomorph.compactSupportFlow V hV hsupp 0) x = x
-    rw [Diffeomorph.compactSupportFlow_zero]
-    rfl
-  · intro x t
-    have h := Diffeomorph.isMIntegralCurve_compactSupportFlow V hV hsupp x t
-    exact hasDerivAt_iff_hasFDerivAt.mpr (hasMFDerivAt_iff_hasFDerivAt.mp h)
-  · intro t x hx
-    exact ((Diffeomorph.compactSupportFlow_halfSpace_mem_iff V hV hsupp htan t x).2.1).mpr hx
+  obtain ⟨ψ, hψ, hψ0, _, _, hψd, hψH⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_half_space_tangent_flow g hg hgK htan
+  exact ⟨ψ, hψ, hψ0, hψd, hψH⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]

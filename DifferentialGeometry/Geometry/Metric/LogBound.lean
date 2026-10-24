@@ -5,6 +5,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
+import DifferentialGeometry.Geometry.Metric.CurveLength.Reparameterization
 
 set_option autoImplicit false
 
@@ -34,60 +35,23 @@ theorem edist_curve_log {M : Type u} [TopologicalSpace M]
       Real.sqrt (g.inner (c σ) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c σ 1) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c σ 1)) ≤ K / σ) :
     riemannianEDistOf g (c s1) (c s2) ≤ ENNReal.ofReal (K * Real.log (s2 / s1)) := by
   have hs2 : 0 < s2 := hs1.trans_le h12
-  have hmaps : MapsTo Real.exp (Icc (Real.log s1) (Real.log s2)) (Icc s1 s2) := by
-    intro u hu
-    refine ⟨?_, ?_⟩
-    · calc s1 = Real.exp (Real.log s1) := (Real.exp_log hs1).symm
-        _ ≤ Real.exp u := Real.exp_le_exp.mpr hu.1
-    · calc Real.exp u ≤ Real.exp (Real.log s2) := Real.exp_le_exp.mpr hu.2
-        _ = s2 := Real.exp_log hs2
-  have hexp : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1 Real.exp :=
-    (Real.contDiff_exp.of_le (by exact_mod_cast le_top)).contMDiff
-  have hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 (c ∘ Real.exp) (Icc (Real.log s1) (Real.log s2)) :=
-    hc.comp hexp.contMDiffOn hmaps
-  have hlog : Real.log s1 ≤ Real.log s2 := Real.log_le_log hs1 h12
-  have key := riemannianEDistOf_le_of_curve_speed_bound g (γ := c ∘ Real.exp) (C := K) hlog hγ ?_
-  · have h1 : (c ∘ Real.exp) (Real.log s1) = c s1 := by simp [Function.comp, Real.exp_log hs1]
-    have h2 : (c ∘ Real.exp) (Real.log s2) = c s2 := by simp [Function.comp, Real.exp_log hs2]
-    rw [h1, h2] at key
-    refine key.trans ?_
-    rw [← ENNReal.ofReal_mul hK0, ← Real.log_div hs2.ne' hs1.ne']
-  · intro u hu
-    have hexpu : Real.exp u ∈ Ioo s1 s2 := by
-      refine ⟨?_, ?_⟩
-      · calc s1 = Real.exp (Real.log s1) := (Real.exp_log hs1).symm
-          _ < Real.exp u := Real.exp_lt_exp.mpr hu.1
-      · calc Real.exp u < Real.exp (Real.log s2) := Real.exp_lt_exp.mpr hu.2
-          _ = s2 := Real.exp_log hs2
-    have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) :=
-      (hc.contMDiffAt (Icc_mem_nhds hexpu.1 hexpu.2)).mdifferentiableAt (by simp)
-    have hed : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) Real.exp u :=
-      (hexp.contMDiffAt).mdifferentiableAt (by simp)
-    have hder : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) Real.exp u 1 = Real.exp u := by
-      rw [mfderiv_eq_fderiv, (Real.hasDerivAt_exp u).hasFDerivAt.fderiv]
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-        ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul]
-      change (1 : ℝ) * Real.exp u = Real.exp u
-      rw [one_mul]
-    have hcomp : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (c ∘ Real.exp) u 1 =
-        Real.exp u • mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1 := by
-      rw [mfderiv_comp u hcd hed]
-      change mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) Real.exp u 1) = _
-      rw [hder]
-      exact lin_apply (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u)) (Real.exp u)
-    rw [hcomp]
-    have hσ := hK _ hexpu
-    have hnn : 0 ≤ g.inner (c (Real.exp u)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1) := metric_inner_self_nonneg _ _ _
-    have hq : g.inner (c (Real.exp u)) (Real.exp u • mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1)
-        (Real.exp u • mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1) =
-        Real.exp u ^ 2 * g.inner (c (Real.exp u)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1)
-          (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c (Real.exp u) 1) := by
-      exact bil_smul (g.inner (c (Real.exp u))) (Real.exp u) _
-    change Real.sqrt (g.inner (c (Real.exp u)) _ _) ≤ K
-    rw [hq, Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_pos u).le]
-    calc Real.exp u * _ ≤ Real.exp u * (K / Real.exp u) :=
-          mul_le_mul_of_nonneg_left hσ (Real.exp_pos u).le
-      _ = K := by field_simp
+  have hlog : ContDiffOn ℝ 1 Real.log (Icc s1 s2) :=
+    Real.contDiffOn_log.mono fun x hx => ne_of_gt (lt_of_lt_of_le hs1 hx.1)
+  have hmono : StrictMonoOn Real.log (Icc s1 s2) :=
+    Real.strictMonoOn_log.mono fun x hx => lt_of_lt_of_le hs1 hx.1
+  have hderiv : ∀ x ∈ Ioo s1 s2, 0 < deriv Real.log x := by
+    intro x hx
+    rw [Real.deriv_log]
+    exact inv_pos.mpr (lt_trans hs1 hx.1)
+  have hspeed : ∀ σ ∈ Ioo s1 s2,
+      Real.sqrt (g.inner (c σ) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c σ 1)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c σ 1)) ≤ K * deriv Real.log σ := by
+    intro σ hσ
+    have h := hK σ hσ
+    simpa only [Real.deriv_log, div_eq_mul_inv] using h
+  have h := DifferentialGeometry.Geometry.riemannianEDistOf_le_of_speed_le_mul_deriv
+    (I := 𝓡 3) g (c := c) (φ := Real.log) (a := s1) (b := s2) (K := K)
+    hK0 h12 hc hlog hmono hderiv hspeed
+  simpa [Real.log_div hs2.ne' hs1.ne'] using h
 
 end DifferentialGeometry.RicciFlow.LongTime

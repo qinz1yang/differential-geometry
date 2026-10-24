@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
+import DifferentialGeometry.Topology.Proper.SignedFunction
 
 set_option autoImplicit false
 
@@ -278,10 +281,15 @@ theorem slim_interval_data {Bs : Bases C.toChain}
   let a₀ : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ := fun z =>
     if z ∈ Va' then -(ℓa (z - Kc.arc j ta)) else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0
   have ha₀a : ∀ z ∈ Va', a₀ z = -(ℓa (z - Kc.arc j ta)) := fun z hz => by
-    exact if_pos hz
+    change (if z ∈ Va' then -(ℓa (z - Kc.arc j ta))
+      else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0) = -(ℓa (z - Kc.arc j ta))
+    exact ite_eq_left hz
   have ha₀b : ∀ z ∈ Vb', a₀ z = ℓb (z - Kc.arc j tb) := fun z hz => by
     have hnz : z ∉ Va' := fun h => Set.disjoint_left.mp hdisj h hz
-    simp only [a₀, if_neg hnz, if_pos hz]
+    change (if z ∈ Va' then -(ℓa (z - Kc.arc j ta))
+      else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0) = ℓb (z - Kc.arc j tb)
+    rw [ite_eq_right hnz]
+    exact ite_eq_left hz
   have hcda : ContDiffOn ℝ ∞ a₀ Va' :=
     ((contDiff_linear_sub_BG4 ℓa (Kc.arc j ta)).neg.contDiffOn).congr ha₀a
   have hcdb : ContDiffOn ℝ ∞ a₀ Vb' :=
@@ -430,7 +438,7 @@ theorem exists_slimIntervalFun {Bs : Bases C.toChain}
         rcases hq' with hqR | hqP
         · exact h1 (hq3 ▸ hqR)
         · exact h2 (hq3 ▸ hqP)
-  obtain ⟨h, hcont, hsgn, hsm⟩ := exists_signed_function (X := Bs.source 1)
+  obtain ⟨h, hcont, hsgn, hsm⟩ := exists_continuous_signed_function_of_proper (X := Bs.source 1)
     (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)
     (R := R) (P := P) hR hRP hdisj hdich (O := C.toChain.stageMap 2 ⁻¹' Ω₀)
     (hΩo.preimage hf₃)

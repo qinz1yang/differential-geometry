@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10TopCeilingCXJF2
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.DistanceContinuity
 
 set_option autoImplicit false
 
@@ -17,28 +18,8 @@ universe u
 theorem edist_lt_near_left_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (p q : P.Carrier) {X : ℝ≥0∞}
     (hX : riemannianEDistOf (G.flow.base.metric b) p q < X) :
-    ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.base.metric s) p q < X := by
-  have hcar : Icc a b ⊆ (RealTimeInterval.closed a b G.lt.le).carrier := subset_rfl
-  have hreg : Ioo a b ⊆ (RealTimeInterval.closed a b G.lt.le).regular := subset_rfl
-  obtain ⟨K, -, hric⟩ := exists_abs_ricci_bound G.flow G.equation (a := a) (b := b) hcar
-  have hpde := metricPDE_Icc G.flow G.equation hcar hreg
-  have hd : riemannianEDistOf (G.flow.base.metric b) p q ≠ ⊤ := ne_top_of_lt hX
-  have hcont : Continuous fun s : ℝ => ENNReal.ofReal (Real.exp (K * |s - b|)) :=
-    ENNReal.continuous_ofReal.comp
-      (Real.continuous_exp.comp (continuous_const.mul (continuous_id.sub continuous_const).abs))
-  have hT := ENNReal.Tendsto.mul_const (hcont.tendsto b) (Or.inr hd)
-  have h1 : ENNReal.ofReal (Real.exp (K * |b - b|)) = 1 := by simp
-  rw [h1, one_mul] at hT
-  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 (hT.eventually_lt_const hX)
-  refine ⟨max a (b - ε / 2), max_lt G.lt (sub_lt_self b (half_pos hε)), fun s hs => ?_⟩
-  have hsI : s ∈ Icc a b := ⟨(le_max_left _ _).trans hs.1, hs.2⟩
-  have hb : b ∈ Icc a b := ⟨G.lt.le, le_rfl⟩
-  have hexp := (riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le
-    G.flow.base.metric (fun r hr z v => hpde r hr z v v) hric hsI hb p q).2
-  refine lt_of_le_of_lt hexp (hball ?_)
-  have h2 : b - ε / 2 ≤ s := (le_max_right _ _).trans hs.1
-  rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hs.2)]
-  linarith only [h2, hε]
+    ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.base.metric s) p q < X :=
+  edist_lt_near_right_of_regular G.flow G.equation G.lt subset_rfl subset_rfl p q hX
 
 theorem hUSCtop_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {σ : ℝ} (hσ : σ = b) (p q : P.Carrier) (X' : ℝ≥0∞)

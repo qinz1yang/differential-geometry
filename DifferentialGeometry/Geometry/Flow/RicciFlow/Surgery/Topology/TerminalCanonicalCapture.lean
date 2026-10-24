@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingRec
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Compactness.SublevelCapture
 
 noncomputable section
 
@@ -27,37 +28,23 @@ theorem exists_compact_subset_terminalRegularRegion_containing_scalar_sublevels
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x : P.Carrier,
         G.flow.scalar t x ≤ A → x ∈ K := by
   classical
-  let S := G.terminalRegularRegionᶜ
-  have hS : IsCompact S := G.terminalRegularRegion_isOpen.isClosed_compl.isCompact
-  have hlocal (x : S) : ∃ U : Set P.Carrier, IsOpen U ∧ x.1 ∈ U ∧
-      ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ y ∈ U, A < G.flow.scalar t y :=
-    G.exists_nhds_scalar_lower_bound_of_not_mem_terminalRegularRegion
-      hq hbound hPhi hpinch x.2 A
-  choose U hU hxU d hd hscalar using hlocal
-  have hcover : S ⊆ ⋃ x : S, U x := fun x hx =>
-    mem_iUnion.mpr ⟨⟨x, hx⟩, hxU ⟨x, hx⟩⟩
-  obtain ⟨F, hF⟩ := hS.elim_finite_subcover U hU hcover
-  let O : Set P.Carrier := ⋃ x ∈ F, U x
-  have hO : IsOpen O := isOpen_iUnion fun x => isOpen_iUnion fun _ => hU x
-  have hSO : S ⊆ O := hF
-  have hregular : Oᶜ ⊆ G.terminalRegularRegion := by
+  have hloc : ∀ x ∉ G.terminalRegularRegion, ∃ V : Set P.Carrier, IsOpen V ∧ x ∈ V ∧
+      ∀ᶠ t in 𝓝[<] s, ∀ y ∈ V, A < G.flow.scalar t y := by
     intro x hx
-    by_contra h
-    exact hx (hSO h)
-  let T : Finset (Option S) := insert none (F.image some)
-  let time : Option S → ℝ := fun x => x.elim a d
-  have htime (x : Option S) : time x ∈ Ico a s := by
-    cases x with
-    | none => exact ⟨le_rfl, G.lt⟩
-    | some x => exact hd x
-  obtain ⟨z, hz, hmax⟩ := T.exists_max_image time ⟨none, by simp [T]⟩
-  refine ⟨Oᶜ, hO.isClosed_compl.isCompact, hregular, time z, htime z, ?_⟩
-  intro t ht x hx hmem
-  obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp hmem
-  have hsome : some y ∈ T :=
-    Finset.mem_insert_of_mem (Finset.mem_image_of_mem some hy)
-  have hhigh := hscalar y t ⟨(hmax (some y) hsome).trans_lt ht.1, ht.2⟩ x hxy
-  exact (not_lt_of_ge hx) hhigh
+    obtain ⟨V, hVopen, hxV, d, hd, hscalar⟩ :=
+      G.exists_nhds_scalar_lower_bound_of_not_mem_terminalRegularRegion
+        hq hbound hPhi hpinch hx A
+    exact ⟨V, hVopen, hxV,
+      mem_nhdsLT_iff_exists_Ioo_subset.mpr ⟨d, hd.2, fun t ht y hy => hscalar t ht y hy⟩⟩
+  obtain ⟨K, hK, hKU, hsub⟩ :=
+    DifferentialGeometry.Topology.exists_compact_superset_eventual_sublevel
+      (X := P.Carrier) (U := G.terminalRegularRegion) G.terminalRegularRegion_isOpen
+      (f := fun t x => G.flow.scalar t x) (s := s) (A := A) hloc
+  obtain ⟨d, hd, hds⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp hsub
+  refine ⟨K, hK, hKU, max d a, ⟨le_max_right _ _, max_lt hd G.lt⟩, ?_⟩
+  intro t ht x hx
+  exact hds ⟨(le_max_left d a).trans_lt ht.1, ht.2⟩ hx
+
 
 theorem TerminalLimitMetric.isCompact_scalar_sublevel_of_time_derivative_bound
     (L : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)

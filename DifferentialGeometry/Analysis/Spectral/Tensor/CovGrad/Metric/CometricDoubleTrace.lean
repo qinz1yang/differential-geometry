@@ -14,6 +14,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
 import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+import DifferentialGeometry.Geometry.Metric.TensorInner.CometricTraceFrame
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
@@ -737,116 +738,105 @@ theorem cometric_dualTrace_eq_orthoFrame_diag (g₀ : SmoothRiemannianMetric I M
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
               (smoothOrthoFrame (I := I) g₀ x i y)) mm)) := by
   classical
-  have hsharp : ∀ (k : Fin (Module.finrank ℝ E)) (u : TangentSpace I y),
-      g₀.inner y ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
-        (cometricLmodel (I := I) g₀ y
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-            ((Module.finBasis ℝ E).cDualBasis k)))) u =
-        (Module.finBasis ℝ E).repr
-          (tangentSpaceModelContinuousLinearEquiv (I := I) y u) k :=
-    fun k u => cometricLmodel_dualBasis_inner (I := I) g₀ y k u
-  have hexp : ∀ k : Fin (Module.finrank ℝ E),
-      (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
-        (cometricLmodel (I := I) g₀ y
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-            ((Module.finBasis ℝ E).cDualBasis k))) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ((Module.finBasis ℝ E).repr
-              (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                (smoothOrthoFrame (I := I) g₀ x i y)) k) •
-            smoothOrthoFrame (I := I) g₀ x i y := by
-    intro k
-    conv_lhs => rw [smoothOrthoFrame_expansion_at (I := I) g₀ x hy
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
-        (cometricLmodel (I := I) g₀ y
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k))))]
-    exact Finset.sum_congr rfl fun i _ => by
-      rw [hsharp k (smoothOrthoFrame (I := I) g₀ x i y)]
-  have hexp_model : ∀ k : Fin (Module.finrank ℝ E),
+  let τ : TangentSpace I y ≃L[Real] E := tangentSpaceModelContinuousLinearEquiv (I := I) y
+  let B : LinearMap.BilinForm Real E :=
+    (g₀.inner y).toBilinForm.comp τ.symm.toLinearMap τ.symm.toLinearMap
+  have hB : B.Nondegenerate := by
+    constructor
+    · intro u hu
+      by_contra hu0
+      have hτ : τ.symm u ≠ 0 := by
+        intro h
+        exact hu0 (τ.symm.injective (by simpa using h))
+      have hpos : 0 < B u u := by
+        simpa [B] using g₀.pos y (τ.symm u) hτ
+      have hzero : B u u = 0 := hu u
+      linarith
+    · intro v hv
+      by_contra hv0
+      have hτ : τ.symm v ≠ 0 := by
+        intro h
+        exact hv0 (τ.symm.injective (by simpa using h))
+      have hpos : 0 < B v v := by
+        simpa [B] using g₀.pos y (τ.symm v) hτ
+      have hzero : B v v = 0 := hv v
+      linarith
+  let b : Module.Basis (Fin (Module.finrank Real E)) Real E := Module.finBasis Real E
+  let D : Module.Basis (Fin (Module.finrank Real E)) Real E := B.dualBasis hB b
+  have hD : ∀ k, D k =
       cometricLmodel (I := I) g₀ y
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ((Module.finBasis ℝ E).repr
-              (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                (smoothOrthoFrame (I := I) g₀ x i y)) k) •
-            tangentSpaceModelContinuousLinearEquiv (I := I) y
-              (smoothOrthoFrame (I := I) g₀ x i y) := by
+        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
+          ((Module.finBasis Real E).cDualBasis k)) := by
     intro k
-    simpa only [ContinuousLinearEquiv.apply_symm_apply, map_sum, map_smul, RingHom.id_apply] using
-      congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) y) (hexp k)
-  calc ∑ k : Fin (Module.finrank ℝ E),
+    let v : E := cometricLmodel (I := I) g₀ y
+      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
+        ((Module.finBasis Real E).cDualBasis k))
+    have hv : ∀ j, B v (b j) = if j = k then 1 else 0 := by
+      intro j
+      have h := cometricLmodel_dualBasis_inner (I := I) g₀ y k (τ.symm (b j))
+      have h' : B v (b j) =
+          (Module.finBasis Real E).repr ((Module.finBasis Real E) j) k := by
+        simpa [B, v, b, τ] using h
+      rw [h', Module.Basis.repr_self, Finsupp.single_apply]
+    have hDk : ∀ j, B (D k) (b j) = if j = k then 1 else 0 := by
+      intro j
+      simpa only [D] using
+        (LinearMap.BilinForm.apply_dualBasis_left hB b k j)
+    have hdiff : B (v - D k) = 0 := by
+      apply b.ext
+      intro j
+      simp only [map_sub, LinearMap.sub_apply, hv j, hDk j, sub_self,
+        LinearMap.zero_apply]
+    have hz : v - D k = 0 :=
+      hB.1 (v - D k) (fun w => by rw [hdiff]; rfl)
+    exact (sub_eq_zero.mp hz).symm
+  let U : ContinuousMultilinearMap Real (fun _ : Fin (s + 2) => E) Real :=
+    (T : ContinuousMultilinearMap Real (fun _ : Fin (s + 2) => E) Real).domDomCongr
+      (Equiv.swap (0 : Fin (s + 2)) 1)
+  have hU : ∀ (a c : E) (mm : Fin s → E),
+      U (Fin.cons a (Fin.cons c mm)) = T (Fin.cons c (Fin.cons a mm)) := by
+    intro a c mm
+    apply congrArg T
+    funext i
+    refine Fin.cases ?_ ?_ i
+    · simp
+    · intro j
+      refine Fin.cases ?_ ?_ j
+      · simp
+      · intro k
+        have hk0 : k.succ.succ ≠ (0 : Fin (s + 2)) := Fin.succ_ne_zero _
+        have hk1 : k.succ.succ ≠ (1 : Fin (s + 2)) := by
+          intro h
+          change k.succ.succ = Fin.succ (0 : Fin (s + 1)) at h
+          exact Fin.succ_ne_zero k (Fin.succ_injective (s + 1) h)
+        simp [Fin.cons, Equiv.swap_apply_of_ne_of_ne hk0 hk1]
+  have hstd : (∑ k : Fin (Module.finrank Real E),
       T (Fin.cons (cometricLmodel (I := I) g₀ y
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-          (Fin.cons ((Module.finBasis ℝ E) k) mm))
-      = ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-          ((Module.finBasis ℝ E).repr
-              (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                (smoothOrthoFrame (I := I) g₀ x i y)) k) *
-            T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y))
-                (Fin.cons ((Module.finBasis ℝ E) k) mm)) := by
-        refine Finset.sum_congr rfl fun k _ => ?_
-        rw [hexp_model k, model_cons_slot0_sum (E := E)]
-        exact Finset.sum_congr rfl fun i _ => model_cons_slot0_smul (E := E) _ _ T _
-    _ = ∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-          ((Module.finBasis ℝ E).repr
-              (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                (smoothOrthoFrame (I := I) g₀ x i y)) k) *
-            T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y))
-                (Fin.cons ((Module.finBasis ℝ E) k) mm)) := Finset.sum_comm
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-          T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                (smoothOrthoFrame (I := I) g₀ x i y))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                (smoothOrthoFrame (I := I) g₀ x i y)) mm)) := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        have hcurry : ∀ z : E,
-            T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y))
-                (Fin.cons z mm)) =
-            ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 2) => E) ℝ) T
-                (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y)))
-              (Fin.cons z mm) := by
-          intro z
-          rw [continuousMultilinearCurryLeftEquiv_apply]
-        calc ∑ k : Fin (Module.finrank ℝ E),
-            ((Module.finBasis ℝ E).repr
-                (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y)) k) *
-              T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                    (smoothOrthoFrame (I := I) g₀ x i y))
-                  (Fin.cons ((Module.finBasis ℝ E) k) mm))
-            = ∑ k : Fin (Module.finrank ℝ E),
-                ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 2) => E) ℝ) T
-                    (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                      (smoothOrthoFrame (I := I) g₀ x i y)))
-                  (Fin.cons (((Module.finBasis ℝ E).repr
-                      (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                        (smoothOrthoFrame (I := I) g₀ x i y)) k) •
-                    ((Module.finBasis ℝ E) k)) mm) := by
-              refine Finset.sum_congr rfl fun k _ => ?_
-              rw [model_cons_slot0_smul (E := E), ← hcurry]
-          _ = ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 2) => E) ℝ) T
-                  (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                    (smoothOrthoFrame (I := I) g₀ x i y)))
-                (Fin.cons (∑ k : Fin (Module.finrank ℝ E),
-                  ((Module.finBasis ℝ E).repr
-                      (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                        (smoothOrthoFrame (I := I) g₀ x i y)) k) •
-                    ((Module.finBasis ℝ E) k)) mm) :=
-              (model_cons_slot0_sum (E := E) Finset.univ _ _ mm).symm
-          _ = T (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y))
-                (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y)) mm)) := by
-              rw [(Module.finBasis ℝ E).sum_repr
-                (tangentSpaceModelContinuousLinearEquiv (I := I) y
-                  (smoothOrthoFrame (I := I) g₀ x i y)), ← hcurry]
+            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := Real) (E := E)
+              ((Module.finBasis Real E).cDualBasis k)))
+          (Fin.cons ((Module.finBasis Real E) k) mm))) =
+      DifferentialGeometry.TensorMetric.cometricDoubleTrace B hB U mm := by
+    rw [DifferentialGeometry.TensorMetric.cometricDoubleTrace_eq_sum_dualBasis B hB b U mm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [hU, hD k]
+  obtain ⟨bse, hbse⟩ := smoothOrthoFrame_basis_at (I := I) g₀ x hy
+  let e : Module.Basis (Fin (Module.finrank Real E)) Real E := bse.map τ
+  have he : ∀ i, e i = tangentSpaceModelContinuousLinearEquiv (I := I) y
+      (smoothOrthoFrame (I := I) g₀ x i y) := by
+    intro i
+    simp only [e, Module.Basis.map_apply, hbse]
+    rfl
+  have horth : ∀ i j, B (e i) (e j) = if i = j then 1 else 0 := by
+    intro i j
+    have hτ : τ = tangentSpaceModelContinuousLinearEquiv (I := I) y := rfl
+    dsimp [B]
+    rw [hτ, he i, he j, ContinuousLinearEquiv.symm_apply_apply,
+      ContinuousLinearEquiv.symm_apply_apply]
+    exact smoothOrthoFrame_orthonormal (I := I) g₀ x hy i j
+  rw [hstd, DifferentialGeometry.TensorMetric.cometricDoubleTrace_eq_orthonormalFrame_sum
+    B hB e horth U mm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [hU, he i]
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1118,6 +1108,7 @@ private theorem orthoFrame_corrections_sum_eq_zero (g₀ : SmoothRiemannianMetri
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem orthoFrame_curriedSection_contMDiff (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (s + 1) I y)
     (hw : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)) ∞
@@ -1217,6 +1208,7 @@ private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M
     add_apply]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem covDeriv_cometricDoubleTrace_apply (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
     (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (p + 2) I y)
     (hw : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)) ∞

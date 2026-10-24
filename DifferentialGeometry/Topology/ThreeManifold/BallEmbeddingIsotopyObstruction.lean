@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SupportedIsotopy
 
 set_option autoImplicit false
 
@@ -19,21 +20,16 @@ theorem not_supportedBallEmbeddingIsotopy_swap {ι : Type u} [DecidableEq ι]
     (hne : (e i).chart (0 : ThreeSpace) ≠ (e j).chart (0 : ThreeSpace)) :
     ¬ SupportedBallEmbeddingIsotopy ι U o e
       (fun k => if k = i then e j else if k = j then e i else e k) := by
-  rintro ⟨J, V, r, -, -, -, -, -, hVfix, hr, -, hJ1, havoid⟩
+  rintro ⟨J, V, r, -, -, -, -, hVd, hVfix, hr, -, hJ1, havoid⟩
   have hmem : (0 : ThreeSpace) ∈ Metric.closedBall (0 : ThreeSpace) r :=
     Metric.mem_closedBall_self hr.le
-  have havoid' : (e i).chart (0 : ThreeSpace) ∉ V j := havoid i j hij (0 : ThreeSpace) hmem
-  have hfix : J j 1 ((e i).chart (0 : ThreeSpace)) = (e i).chart (0 : ThreeSpace) :=
-    hVfix j 1 havoid'
-  have hJ1' : J j 1 ((e j).chart (0 : ThreeSpace)) = (e i).chart (0 : ThreeSpace) := by
-    have h := hJ1 j (0 : ThreeSpace) hmem
-    simpa [hij.symm] using h
-  have hEq : J j 1 ((e j).chart (0 : ThreeSpace)) = J j 1 ((e i).chart (0 : ThreeSpace)) := by
-    rw [hJ1', hfix]
-  have hval : (e j).chart (0 : ThreeSpace) = (e i).chart (0 : ThreeSpace) := by
-    have h := congrArg (fun x : U => (J j 1).symm x) hEq
-    simpa using h
-  exact hne hval.symm
+  exact DifferentialGeometry.Topology.Manifold.not_supported_equiv_swap
+    (fun k => (J k 1).toEquiv) V (fun k => (e k).chart 0) hij hne
+    (fun k y hy => by simpa using hVfix k 1 hy)
+    hVd
+    (fun k l hkl => havoid k l hkl 0 hmem)
+    ⟨by simpa [hij] using hJ1 i 0 hmem,
+      by simpa [hij.symm] using hJ1 j 0 hmem⟩
 
 theorem disjoint_chart_image_closedBall_affine
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}

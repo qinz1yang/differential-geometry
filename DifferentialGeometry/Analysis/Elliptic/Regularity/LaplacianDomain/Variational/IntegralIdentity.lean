@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
 import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
+import DifferentialGeometry.Analysis.Elliptic.GreenIdentity
 
 noncomputable section
 

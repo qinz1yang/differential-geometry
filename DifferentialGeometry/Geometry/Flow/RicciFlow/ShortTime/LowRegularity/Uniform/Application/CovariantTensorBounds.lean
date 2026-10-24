@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Firs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
 
 noncomputable section
 
@@ -78,8 +79,15 @@ theorem exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
       (∫ x in Ω, inner ℝ (hu.weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0) :
     ∃ v : E → ℝ, ContDiffOn ℝ (∞ : WithTop ℕ∞) v V ∧
       u =ᵐ[volume.restrict V] v := by
-  exact EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hV
-    (fun k => memWkp_of_integral_inner_weakGrad_smoothGrad_eq_zero
-      k hΩ hV hV_compact hV_sub hu hweak)
+  have _ : IsOpen V := hV
+  have _ : IsCompact (closure V) := hV_compact
+  have hVΩ : V ⊆ Ω := subset_closure.trans hV_sub
+  have hsol : DeGiorgi.IsSolution (laplaceCoeff Ω) u :=
+    isSolution_laplaceCoeff_of_integral_inner_weakGrad_smoothGrad_eq_zero hΩ hu hweak
+  obtain ⟨v, hv, huv⟩ :=
+    DeGiorgi.IsSolution.exists_contDiffOn_ae_eq (A := laplaceCoeff Ω) (u := u) hΩ hsol
+      laplaceForm (by intro x hx; rfl)
+  exact ⟨v, hv.mono hVΩ,
+    huv.filter_mono (MeasureTheory.ae_mono (Measure.restrict_mono hVΩ le_rfl))⟩
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

@@ -22,23 +22,23 @@ namespace Measure
 
 variable (ν : Measure E) [IsAddHaarMeasure ν]
 
-theorem map_add_smul_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) :
-    ν.map (fun x => b + r • x) =
-      ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν := by
-  change ν.map ((b + ·) ∘ (r • ·)) = _
-  rw [← Measure.map_map (measurable_const_add b) (measurable_const_smul r),
-    map_addHaar_smul ν hr, Measure.map_smul _ (measurable_const_add b).aemeasurable,
-    map_add_left_eq_self ν b]
-
 theorem map_add_smul_restrict_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
     (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)).map (fun x => b + r • x) =
       ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν.restrict Ω := by
   let e : E ≃ᵐ E :=
     (MeasurableEquiv.smul₀ r hr).trans (MeasurableEquiv.addLeft b)
+  have hmap : ν.map e = ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν := by
+    change ν.map ((b + ·) ∘ (r • ·)) = _
+    rw [← Measure.map_map (measurable_const_add b) (measurable_const_smul r),
+      map_addHaar_smul ν hr, Measure.map_smul _ (measurable_const_add b).aemeasurable,
+      map_add_left_eq_self ν b]
   change (ν.restrict (e ⁻¹' Ω)).map e = _
-  rw [← e.restrict_map, show ν.map e = _ from map_add_smul_addHaar ν b hr,
-    Measure.restrict_smul]
-  rfl
+  rw [← e.restrict_map, hmap, Measure.restrict_smul]
+
+theorem map_add_smul_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) :
+    ν.map (fun x => b + r • x) =
+      ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν := by
+  simpa using map_add_smul_restrict_addHaar ν b hr univ
 
 theorem map_prod_add_smul_restrict_addHaar
     {T : Type*} [MeasurableSpace T] (μ : Measure T) [SFinite μ]

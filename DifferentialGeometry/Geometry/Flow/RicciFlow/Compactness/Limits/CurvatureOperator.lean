@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Spectral.RayleighContinuity
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -48,6 +49,25 @@ def RmPullbackTendsto
       (nhds (metricRm04StandardAt (I := I) (L.S.family.metric t) x U V W Z))
 
 namespace SmoothCGHConverges
+
+open DifferentialGeometry.Analysis.Spectral
+
+private theorem iInf_rayleigh_smul_one {a g : ℝ} (hg : 0 < g) :
+    (⨅ v : {v : ℝ // v ≠ 0},
+      ⟪(a • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
+        ⟪(g • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫) = a / g := by
+  let f : {v : ℝ // v ≠ 0} → ℝ := fun v =>
+    ⟪(a • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
+      ⟪(g • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫
+  have hf : ∀ v, f v = a / g := by
+    intro v
+    dsimp only [f]
+    simp only [smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+    field_simp [v.2]
+  have hbdd : BddBelow (Set.range f) := ⟨a / g, by rintro y ⟨v, rfl⟩; rw [hf v]⟩
+  change (⨅ v, f v) = a / g
+  exact le_antisymm ((ciInf_le hbdd ⟨1, one_ne_zero⟩).trans_eq (hf _))
+    (@le_ciInf ℝ {v : ℝ // v ≠ 0} _ ⟨⟨1, one_ne_zero⟩⟩ f (a / g) (fun v => by rw [hf v]))
 
 theorem rm_converges
     {X : PointedFlowSeq (I := I)}
@@ -232,26 +252,6 @@ theorem algebraicCurvatureOperatorQuadraticEval_converges
   exact (tendsto_const_nhds.mul tendsto_const_nhds).mul
     (h.rm_converges hdim t ht x (v i) (w i) (w j) (v j))
 
-private theorem eventually_lt_add_of_rayleigh_bounds
-    {u v eigenvalue : Nat → Real} {a b l ε : Real}
-    (hu : Tendsto u atTop (nhds a))
-    (hv : Tendsto v atTop (nhds b))
-    (ha : a = l) (hb : b = 1) (hε : 0 < ε)
-    (hle : ∀ k, 0 < v k → eigenvalue k ≤ u k / v k) :
-    ∀ᶠ k in atTop, eigenvalue k < l + ε := by
-  subst a
-  subst b
-  have hquotient := hu.div hv (one_ne_zero : (1 : Real) ≠ 0)
-  rw [div_one] at hquotient
-  have hquotientTendsto : Tendsto (fun k => u k / v k) atTop (nhds l) :=
-    hquotient.congr' (Eventually.of_forall (fun k => rfl))
-  have hpositive : ∀ᶠ k in atTop, 0 < v k :=
-    hv (Ioi_mem_nhds zero_lt_one)
-  have hquotientLt : ∀ᶠ k in atTop, u k / v k < l + ε :=
-    hquotientTendsto (Iio_mem_nhds (lt_add_of_pos_right _ hε))
-  filter_upwards [hpositive, hquotientLt] with k hk hlt
-  exact (hle k hk).trans_lt hlt
-
 theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     {X : PointedFlowSeq (I := I)}
     {L : PointedFlowData (I := I) X.D}
@@ -364,9 +364,60 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   have hoperatorTendsto : Tendsto operatorSeq atTop
       (nhds (algebraicCurvatureOperatorQuadraticEval (I := I) A c v w)) := by
     exact h.algebraicCurvatureOperatorQuadraticEval_converges hdim t ht x c v w
-  apply eventually_lt_add_of_rayleigh_bounds hoperatorTendsto hidentityTendsto
-    hoperator' hidentity' hε
-  intro k hkIdentity
+  let G : ℕ → ℝ →L[ℝ] ℝ := fun k => identitySeq k • (1 : ℝ →L[ℝ] ℝ)
+  let Aop : ℕ → ℝ →L[ℝ] ℝ := fun k => operatorSeq k • (1 : ℝ →L[ℝ] ℝ)
+  have hGconv : ∀ u v : ℝ, Tendsto (fun k => ⟪G k u, v⟫) atTop
+      (nhds ⟪(1 : ℝ →L[ℝ] ℝ) u, v⟫) := by
+    intro u v
+    have hfun : (fun k => ⟪G k u, v⟫) = fun k => identitySeq k * (v * u) := by
+      funext k
+      simp only [G, smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+      ring
+    rw [hfun]
+    simpa [hidentity', one_mul] using hidentityTendsto.mul_const (v * u)
+  have hAconv : ∀ u v : ℝ, Tendsto (fun k => ⟪Aop k u, v⟫) atTop
+      (nhds ⟪(leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ)) u, v⟫) := by
+    intro u v
+    have hfun : (fun k => ⟪Aop k u, v⟫) = fun k => operatorSeq k * (v * u) := by
+      funext k
+      simp only [Aop, smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+      ring
+    rw [hfun]
+    have h := hoperatorTendsto.mul_const (v * u)
+    rw [hoperator'] at h
+    convert h using 1
+    congr 1
+    simp only [smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+    ring
+  have hidentityTendsto_one : Tendsto identitySeq atTop (nhds 1) := by
+    simpa only [hidentity'] using hidentityTendsto
+  have hGpos : ∀ᶠ k in atTop, ∀ u : ℝ, u ≠ 0 → 0 < ⟪G k u, u⟫ := by
+    filter_upwards [hidentityTendsto_one.eventually (Ioi_mem_nhds zero_lt_one)] with k hk
+    intro u hu
+    have hu2 : 0 < u ^ 2 := sq_pos_of_ne_zero hu
+    calc
+      0 < identitySeq k * u ^ 2 := mul_pos hk hu2
+      _ = ⟪G k u, u⟫ := by
+        simp only [G, smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+        ring
+  have hGinfpos : ∀ u : ℝ, u ≠ 0 → 0 < ⟪(1 : ℝ →L[ℝ] ℝ) u, u⟫ := by
+    intro u hu
+    simpa only [one_apply_eq_self, Real.inner_apply, pow_two] using sq_pos_of_ne_zero hu
+  have hgen := leastEigenvalue_eventually_lt_add_of_tendsto (W := ℝ)
+    G Aop (1 : ℝ →L[ℝ] ℝ)
+    (leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ))
+    hGconv hAconv hGpos hGinfpos hε
+  filter_upwards [hgen, hGpos] with k hk hkG
+  have hkIdentity : 0 < identitySeq k := by
+    simpa [G] using hkG 1 one_ne_zero
+  have hlim : (⨅ v : {v : ℝ // v ≠ 0},
+      ⟪(leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
+        ⟪(1 : ℝ →L[ℝ] ℝ) v.1, v.1⟫) =
+      leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
+    simpa using iInf_rayleigh_smul_one
+      (a := leastCurvatureOperatorEigenvalueAt (I := I) g x A) (g := 1) zero_lt_one
+  rw [iInf_rayleigh_smul_one (a := operatorSeq k) (g := identitySeq k) hkIdentity,
+    hlim] at hk
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -396,10 +447,9 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   have hrayleigh := leastCurvatureOperatorEigenvalueAt_mul_identity_le
     (I := I) gk xk basisk horthk Ak c vk wk
   have hleastLe : leastCurvatureOperatorEigenvalueAt (I := I) gk xk Ak ≤
-      algebraicCurvatureOperatorQuadraticEval (I := I) Ak c vk wk /
-        algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk :=
+      operatorSeq k / identitySeq k :=
     (le_div_iff₀ hkIdentity).2 hrayleigh
-  exact hleastLe
+  exact hleastLe.trans_lt hk
 
 end SmoothCGHConverges
 

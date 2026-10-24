@@ -3,11 +3,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.EnergyComparison
 
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Bundle Set MeasureTheory
+open _root_.Bundle Set MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
@@ -175,49 +176,26 @@ private theorem curveEnergy_le_action
     curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
       2 * lRegularizedAction F.S 0 alpha 0 b := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
-    obtain ⟨C, hC⟩ := hF.globalScalarBound
-    exact (hC _ (by change (0 : ℝ) - r ^ 2 ≤ 0; nlinarith [sq_nonneg r]) _).1
-  have hlag (r : ℝ) : 0 ≤ lRegularizedLagrangian F.S 0 alpha r := by
-    change 0 ≤ (1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
-      2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r)
-    exact add_nonneg (mul_nonneg (by norm_num) (lRegularizedSpeedSq_nonneg F.S 0 alpha r))
-      (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg r)) (hscalar r))
-  have hcont : ContinuousOn (lRegularizedLagrangian F.S 0 alpha) (Icc 0 b) := by
-    apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
-      (continuous_const.prodMk continuous_id).continuousOn
-    intro r _
-    change (0 : ℝ) - r ^ 2 ≤ 0
-    nlinarith [sq_nonneg r]
-  have hLag : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
-    hcont.intervalIntegrable_of_Icc (ha.trans hab)
-  have hLagTail : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume a b :=
-    (hcont.mono (Icc_subset_Icc ha le_rfl)).intervalIntegrable_of_Icc hab
-  have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-      (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (F.S.base.metric (-(a ^ 2))) alpha halpha a b
-  have hpoint : ∀ r ∈ Icc a b,
-      (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
-      2 * lRegularizedLagrangian F.S 0 alpha r := by
-    intro r hr
-    have hm := ancientModel_metric_inner_antitoneOn F hF (alpha r) (lVelocity alpha r)
+  obtain ⟨C, hC⟩ := hF.globalScalarBound
+  have hscalar : ∀ r ∈ Icc 0 b, ∀ x : F.M, 0 ≤ F.S.scalar (0 - r ^ 2) x := by
+    intro r _hr x
+    exact (hC (0 - r ^ 2) (by
+      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+        neg_nonpos.mpr (sq_nonneg r)) x).1
+  have hmono : ∀ r ∈ Icc a b, ∀ (x : F.M) (v : TangentSpace I x),
+      (F.S.base.metric (-(a ^ 2))).inner x v v ≤
+        (F.S.base.metric (-(r ^ 2))).inner x v v := by
+    intro r hr x v
+    exact ancientModel_metric_inner_antitoneOn F hF x v
       (neg_nonpos.mpr (sq_nonneg r)) (neg_nonpos.mpr (sq_nonneg a))
       (neg_le_neg ((sq_le_sq₀ ha (ha.trans hr.1)).mpr hr.1))
-    change (F.S.base.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
-      2 * ((1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
-        2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r))
-    have hm' : (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity alpha r) (lVelocity alpha r) ≤ lRegularizedSpeedSq F.S 0 alpha r := by
-      simpa only [lRegularizedSpeedSq, zero_sub] using hm
-    nlinarith [mul_nonneg (sq_nonneg r) (hscalar r)]
-  have hint := intervalIntegral.integral_mono_on hab hEint (hLagTail.const_mul 2) hpoint
-  rw [intervalIntegral.integral_const_mul] at hint
-  have haction : lRegularizedAction F.S 0 alpha a b ≤ lRegularizedAction F.S 0 alpha 0 b :=
-    intervalIntegral.integral_mono_interval ha hab le_rfl (Filter.Eventually.of_forall hlag) hLag
-  exact hint.trans (mul_le_mul_of_nonneg_left haction (by norm_num))
+  have hdom : ∀ r ∈ Icc 0 b, (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier := by
+    intro r _hr
+    change (0 : ℝ) - r ^ 2 ≤ 0
+    nlinarith [sq_nonneg r]
+  exact DifferentialGeometry.PDE.RicciFlow.Perelman.curveEnergy_le_two_mul_lRegularizedAction
+    F.S F.isSolution alpha halpha ha hab hdom hmono (by
+      simpa only [zero_sub] using hscalar)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

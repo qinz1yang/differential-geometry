@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.InnerProductSpace.Completion
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
 
@@ -26,42 +27,15 @@ theorem contMDiff_partial_deriv_snd
     (F : C^∞⟮I.prod 𝓘(ℝ, ℝ), M × ℝ; ℝ⟯) :
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
       (fun p : M × ℝ => deriv (fun s => F (p.1, s)) p.2) := by
-  have hrw : (fun p : M × ℝ => deriv (fun s => F (p.1, s)) p.2) =
-      fun p : M × ℝ => tangentLinearMapToModel
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s => F (p.1, s)) p.2) (1 : ℝ) := by
-    funext p
-    rw [mfderiv_eq_fderiv]
-    exact (fderiv_apply_one_eq_deriv (f := fun s => F (p.1, s)) (x := p.2)).symm
-  rw [hrw, contMDiff_infty]
-  intro n p₀
-  have harg : ContMDiff ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun q : (M × ℝ) × ℝ => (q.1.1, q.2)) :=
-    ContMDiff.prodMk contMDiff_fst.fst contMDiff_snd
-  have hF : ContMDiff ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (fun q : (M × ℝ) × ℝ => F (q.1.1, q.2)) := F.contMDiff.comp harg
-  have h_apply :=
-    ContMDiffAt.mfderiv_apply
-      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
-      (f := fun (p : M × ℝ) (t : ℝ) => F (p.1, t))
-      (g := fun p : M × ℝ => p.2) (g₁ := fun p : M × ℝ => p)
-      (g₂ := fun _ : M × ℝ => (1 : ℝ)) (x₀ := p₀) (m := (n : WithTop ℕ∞))
-      ((hF.of_le (by exact_mod_cast le_top : ((n : WithTop ℕ∞) + 1) ≤ ∞)).contMDiffAt)
-      contMDiffAt_snd contMDiffAt_id contMDiffAt_const le_rfl
-  rw [← hrw]
-  convert h_apply using 1
-  funext p
-  simp only [inTangentCoordinates, mfderiv_eq_fderiv]
-  dsimp only [ContinuousLinearMap.inCoordinates]
-  simp only [TangentBundle.continuousLinearMapAt_model_space,
-    TangentBundle.symmL_model_space]
-  change deriv (fun s => F (p.1, s)) p.2 =
-    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (F (p.1, p.2)))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (F (p.1, p.2))).symm
-        (fderiv ℝ (fun s => F (p.1, s)) p.2
-          ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.2)
-            ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.2).symm 1))))
-  simp only [ContinuousLinearEquiv.apply_symm_apply]
-  rfl
+  rw [contMDiff_infty]
+  intro N
+  have hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+      (fun p : M × ℝ => F (p.1, p.2)) ((Set.univ : Set M) ×ˢ Set.univ) := by
+    simpa only [Set.univ_prod_univ] using F.contMDiff.contMDiffOn
+  have h := partialSnd_contMDiffOn (I := I) (M := M) (s := Set.univ)
+    uniqueMDiffOn_univ N (fun x t => F (x, t))
+    (hF.of_le (by exact_mod_cast le_top : ((N : WithTop ℕ∞) + 1) ≤ ∞))
+  simpa only [← contMDiffOn_univ, Set.univ_prod_univ, derivWithin_univ] using h
 
 section ParamIntegral
 
@@ -177,61 +151,11 @@ theorem partialSnd_contMDiffOn_Icc
         exact not_neBot.mpr rfl
       exact derivWithin_zero_of_not_accPt hnacc
     exact (contMDiffOn_const (c := (0 : ℝ))).congr hzero
-  have hUM : UniqueMDiffOn 𝓘(ℝ, ℝ) (Set.Icc (0 : ℝ) T) :=
-    (uniqueDiffOn_Icc hT0).uniqueMDiffOn
-  have hrw : (fun p : M × ℝ => derivWithin (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2) =
-      fun p : M × ℝ =>
-        tangentLinearMapToModel
-          (mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s => f p.1 s)
-            (Set.Icc (0 : ℝ) T) p.2) (1 : ℝ) := by
-    funext p
-    rw [mfderivWithin_eq_fderivWithin]
-    exact (fderivWithin_derivWithin (𝕜 := ℝ) (f := fun s => f p.1 s)
-      (s := Set.Icc (0 : ℝ) T) (x := p.2)).symm
-  rw [hrw, contMDiffOn_infty]
-  intro n p₀ hp₀
-  have hf' : ContMDiffWithinAt ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (n + 1 : WithTop ℕ∞)
-      (Function.uncurry (fun (p : M × ℝ) (s : ℝ) => f p.1 s))
-      (((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ×ˢ Set.Icc (0 : ℝ) T) (p₀, p₀.2) := by
-    have harg : ContMDiffWithinAt ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞
-        (fun q : (M × ℝ) × ℝ => (q.1.1, q.2))
-        (((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ×ˢ Set.Icc (0 : ℝ) T) (p₀, p₀.2) :=
-      (contMDiffWithinAt_fst.fst).prodMk contMDiffWithinAt_snd
-    have hmaps : Set.MapsTo (fun q : (M × ℝ) × ℝ => (q.1.1, q.2))
-        (((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ×ˢ Set.Icc (0 : ℝ) T)
-        ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-      fun q hq => ⟨Set.mem_univ _, hq.2⟩
-    have hcomp := (hf (p₀.1, p₀.2) ⟨Set.mem_univ _, hp₀.2⟩).comp (p₀, p₀.2) harg hmaps
-    exact hcomp.of_le (by exact_mod_cast le_top : ((n : WithTop ℕ∞) + 1) ≤ ∞)
-  have h_apply :=
-    ContMDiffWithinAt.mfderivWithin_apply
-      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
-      (f := fun (p : M × ℝ) (s : ℝ) => f p.1 s)
-      (g := fun p : M × ℝ => p.2) (g₁ := fun p : M × ℝ => p)
-      (g₂ := fun _ : M × ℝ => (1 : ℝ))
-      (t := (Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)
-      (u := Set.Icc (0 : ℝ) T)
-      (v := (Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)
-      (x₀ := p₀) (n := (n : WithTop ℕ∞) + 1) (m := (n : WithTop ℕ∞))
-      hf'
-      contMDiffWithinAt_snd contMDiffWithinAt_id contMDiffWithinAt_const le_rfl
-      (Set.mapsTo_id _) hp₀
-      (fun q hq => hq.2) hUM
-  rw [← hrw]
-  convert h_apply using 1
-  funext p
-  simp only [inTangentCoordinates, mfderivWithin_eq_fderivWithin]
-  dsimp only [ContinuousLinearMap.inCoordinates]
-  simp only [TangentBundle.continuousLinearMapAt_model_space,
-    TangentBundle.symmL_model_space]
-  change derivWithin (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2 =
-    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f p.1 p.2))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (f p.1 p.2)).symm
-        (fderivWithin ℝ (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2
-          ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.2)
-            ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.2).symm 1))))
-  simp only [ContinuousLinearEquiv.apply_symm_apply]
-  rfl
+  · rw [contMDiffOn_infty]
+    intro N
+    exact partialSnd_contMDiffOn (I := I) (M := M) (s := Set.Icc (0 : ℝ) T)
+      (uniqueDiffOn_Icc hT0).uniqueMDiffOn N f
+      (hf.of_le (by exact_mod_cast le_top : ((N : WithTop ℕ∞) + 1) ≤ ∞))
 
 theorem hasDerivWithinAt_integral_of_jointContMDiffOn_Icc
     (μ : Measure M) [IsFiniteMeasure μ] (f : M → ℝ → ℝ) {T : ℝ} (hT : 0 < T)

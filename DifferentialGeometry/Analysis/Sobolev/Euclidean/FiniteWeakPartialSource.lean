@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication
 
 noncomputable section
 
@@ -115,13 +116,25 @@ theorem ae_memWkp_of_finite_sum_weak_partial_trees
     memWkp_mul_of_finite_weak_partial_trees hp hΩ K
       (fun n α x => A j n α (t, x)) (fun n α x => Y j n α (t, x))
       (hAt j) (hYt j) (hAst j) (hDAt j) (hYwt j)
-  have hsum (s : Finset ι) : MemWkp K p (fun x => ∑ j ∈ s,
-      A j 0 (fun i => Fin.elim0 i) (t, x) * Y j 0 (fun i => Fin.elim0 i) (t, x)) Ω := by
-    induction s using Finset.induction_on with
-    | empty => simpa only [Finset.sum_empty] using (MemWkp_zero_fun (k := K) hp hΩ)
-    | @insert j s hj ih =>
-        simpa only [Finset.sum_insert hj] using MemWkp.add hp hΩ (hterm j) ih
-  exact hsum Finset.univ
+  have hsum : MemWkp K p (fun x => ∑ j, (1 : ℝ) *
+      (A j 0 (fun i => Fin.elim0 i) (t, x) * Y j 0 (fun i => Fin.elim0 i) (t, x))) Ω := by
+    apply MemWkp.finset_sum_mul_of_contDiffOn (K := K) (p := p) (ι := ι)
+      (A := fun _ : ι => fun _ : E => (1 : ℝ))
+      (Y := fun j x => A j 0 (fun i => Fin.elim0 i) (t, x) *
+        Y j 0 (fun i => Fin.elim0 i) (t, x)) hp hΩ
+    · intro j
+      exact contDiffOn_const
+    · intro j k hk
+      refine ⟨1, zero_le_one, ?_⟩
+      intro x hx
+      by_cases hk0 : k = 0
+      · subst k
+        simp
+      · rw [iteratedFDeriv_const_of_ne hk0]
+        simp
+    · intro j
+      exact hterm j
+  simpa only [one_mul] using hsum
 
 private theorem hasWeakPartialDeriv_sum
     {ι : Type*} [Fintype ι] {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E}

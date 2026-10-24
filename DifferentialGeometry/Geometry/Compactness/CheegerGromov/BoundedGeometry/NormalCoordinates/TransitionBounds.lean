@@ -3,6 +3,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Coercive
+import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -18,6 +20,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Analysis
+open DifferentialGeometry.Analysis.Calculus.QuadraticForm
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace Real E]
@@ -40,11 +43,17 @@ theorem norm_apply_le_two
     (hiso : forall v : E, h (L v) (L v) = g v v)
     (v : E) :
     ‖L v‖ <= 2 * ‖v‖ := by
-  have hquad : (1 / 2 : Real) * ‖L v‖ ^ 2 <= 2 * ‖v‖ ^ 2 :=
-    (hh (L v)).trans ((hiso v).trans_le (hg v))
-  have hsq : ‖L v‖ ^ 2 <= (2 * ‖v‖) ^ 2 := by
-    nlinarith
-  exact le_of_sq_le_sq hsq (mul_nonneg (by norm_num) (norm_nonneg v))
+  have hL : ‖L‖ <= 2 := by
+    have h := quadraticForm_isometry_opNorm_le (E := E) (F := F)
+      (α := (1 / 2 : Real)) (β := (2 : Real)) g h L
+      (by norm_num) (by norm_num) hg hh hiso
+    have hcoef : Real.sqrt ((2 : Real) / (1 / 2)) = 2 := by
+      rw [Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num : (0 : Real) < 2)]
+      norm_num
+    rw [hcoef] at h
+    exact h
+  exact (ContinuousLinearMap.le_opNorm L v).trans
+    (mul_le_mul_of_nonneg_right hL (norm_nonneg v))
 
 theorem op_norm_le_two
     (g : E →L[Real] E →L[Real] Real)
@@ -54,8 +63,14 @@ theorem op_norm_le_two
     (hh : forall w : F, (1 / 2 : Real) * ‖w‖ ^ 2 <= h w w)
     (hiso : forall v : E, h (L v) (L v) = g v v) :
     ‖L‖ <= 2 := by
-  refine ContinuousLinearMap.opNorm_le_bound L (by norm_num) ?_
-  exact norm_apply_le_two g h L hg hh hiso
+  have h := quadraticForm_isometry_opNorm_le (E := E) (F := F)
+    (α := (1 / 2 : Real)) (β := (2 : Real)) g h L
+    (by norm_num) (by norm_num) hg hh hiso
+  have hcoef : Real.sqrt ((2 : Real) / (1 / 2)) = 2 := by
+    rw [Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num : (0 : Real) < 2)]
+    norm_num
+  rw [hcoef] at h
+  exact h
 
 theorem isom_first_bound
     (B : E →L[Real] E →L[Real] Real)
@@ -227,28 +242,12 @@ theorem lowered_norm_le
     (heinv : ‖(e.symm : F0 →L[Real] E0)‖ <= 2)
     (hpair : forall w : E0, C T (e w) = R w) :
     ‖T‖ <= 4 * ‖R‖ := by
-  let w : E0 := e.symm T
-  have hew : e w = T := e.apply_symm_apply T
-  have hRw : ‖R w‖ <= 2 * ‖R‖ * ‖T‖ := by
-    calc
-      ‖R w‖ <= ‖R‖ * ‖w‖ := ContinuousLinearMap.le_opNorm R w
-      _ <= ‖R‖ * (2 * ‖T‖) := by
-        gcongr
-        exact (ContinuousLinearMap.le_opNorm (e.symm : F0 →L[Real] E0) T).trans <| by
-          gcongr
-      _ = 2 * ‖R‖ * ‖T‖ := by ring
-  have hsq : (1 / 2 : Real) * ‖T‖ ^ 2 <= 2 * ‖R‖ * ‖T‖ := by
-    calc
-      (1 / 2 : Real) * ‖T‖ ^ 2 <= C T T := hClower T
-      _ = C T (e w) := by rw [hew]
-      _ = R w := hpair w
-      _ <= ‖R w‖ := by simpa only [Real.norm_eq_abs] using le_abs_self (R w)
-      _ <= 2 * ‖R‖ * ‖T‖ := hRw
-  by_cases hT : ‖T‖ = 0
-  · rw [hT]
-    exact mul_nonneg (by norm_num) (norm_nonneg R)
-  · have hTpos : 0 < ‖T‖ := lt_of_le_of_ne (norm_nonneg T) (Ne.symm hT)
-    nlinarith [norm_nonneg R]
+  have h := norm_le_of_coercive_bilin_eq (E := E0) (F := F0)
+    (α := (1 / 2 : Real)) (γ := (2 : Real)) C e T R
+    (by norm_num) hClower heinv hpair
+  have hcoef : (2 : Real) / (1 / 2) = 4 := by norm_num
+  rw [hcoef] at h
+  exact h
 
 variable {E0 F0 : Type*}
   [NormedAddCommGroup E0] [NormedSpace Real E0]

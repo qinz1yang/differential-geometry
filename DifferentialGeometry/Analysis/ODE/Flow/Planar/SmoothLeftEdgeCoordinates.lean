@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
+import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceExit
 
 open Set
 open scoped ContDiff
@@ -21,57 +22,133 @@ theorem exists_smooth_leftEdge_coordinates
         φ p (R (p, z)).2 ((R (p, z)).1 • Complex.I) = z ∧
         ∀ y t, φ p t (y • Complex.I) = z → (y, t) = R (p, z) := by
   let Q : Set (P × ℂ) := S ×ˢ Complex.reProdIm (Icc 0 1) (Icc 0 1)
-  let H : (P × ℂ) × ℝ → ℝ := fun q ↦ (φ q.1.1 q.2 q.1.2).re
-  have hH : ContDiff ℝ ∞ H := Complex.reCLM.contDiff.comp
-    (hφ.comp (contDiff_fst.fst.prodMk (contDiff_snd.prodMk contDiff_fst.snd)))
-  have hvs (p : P) : ContDiff ℝ ∞ (fun z ↦ v (p, z)) :=
+  have hvs (p : P) : ContDiff ℝ ∞ (fun z : ℂ => v (p, z)) :=
     hv.comp (contDiff_const.prodMk contDiff_id)
-  have hcoords (q : P × ℂ) (hq : q ∈ Q) :=
-    exists_leftEdge_flow_coordinates (φ q.1) (hvs q.1) (hnz q.1 hq.1)
-      (hderiv q.1 hq.1) (hfixed q.1 hq.1) hq.2.1 hq.2.2
-  have hback (p : P) (z : ℂ) (y t : ℝ) (he : φ p t (y • Complex.I) = z) :
-      φ p (-t) z = y • Complex.I := by
-    rw [← he, ← (φ p).map_add, neg_add_cancel, (φ p).map_zero_apply]
-  have hunique (q : P × ℂ) (hq : q ∈ Q) : ∃! t : ℝ, H (q, t) = 0 := by
-    obtain ⟨y, _, t, _, he, _⟩ := hcoords q hq
-    have ht : H (q, -t) = 0 := by
-      dsimp only [H]
-      rw [hback q.1 q.2 y t he]
-      simp [Complex.real_smul]
-    refine ⟨-t, ht, fun s hs ↦ ?_⟩
-    exact eq_of_integralCurve_constant_incoming_halfSpace_crossings (hvs q.1)
-      Complex.reCLM (1 : ℂ) (by simp)
-      (fun z hz ↦ hfixed q.1 hq.1 z (Or.inl hz)) (hderiv q.1 hq.1 q.2) hs ht
-  have htrans (q : P × ℂ) (hq : q ∈ Q) (t : ℝ) (ht : H (q, t) = 0) :
-      fderiv ℝ H (q, t) (0, 1) ≠ 0 := by
-    have hd : HasDerivAt (fun t ↦ H (q, t)) (1 : ℝ) t := by
-      have hd' := Complex.reCLM.hasFDerivAt.comp_hasDerivAt t (hderiv q.1 hq.1 q.2 t)
-      simpa only [H, Function.comp_def,
-        hfixed q.1 hq.1 _ (Or.inl ht.le), Complex.reCLM_apply, Complex.one_re] using hd'
-    have hdf : HasDerivAt (fun t ↦ H (q, t)) (fderiv ℝ H (q, t) (0, 1)) t :=
-      (hH.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt t
-        ((hasDerivAt_const t q).prodMk (hasDerivAt_id t))
-    exact (hdf.unique hd).trans_ne one_ne_zero
-  obtain ⟨θ, hθ, _, hθunique⟩ := exists_contDiffOn_transverse_hittingTime
-    (V := univ) isOpen_univ (subset_univ Q) hH.contDiffOn contDiffOn_const hunique htrans
-  let R : P × ℂ → ℝ × ℝ := fun q ↦ ((φ q.1 (θ q) q.2).im, -θ q)
-  have hR : ContDiffOn ℝ ∞ R Q :=
-    (Complex.imCLM.contDiff.comp_contDiffOn
-      (hφ.comp_contDiffOn (contDiffOn_fst.prodMk (hθ.prodMk contDiffOn_snd)))).prodMk hθ.neg
-  refine ⟨R, hR, fun p hp z hzre hzim ↦ ?_⟩
-  have hq : (p, z) ∈ Q := ⟨hp, hzre, hzim⟩
-  obtain ⟨y, hy, t, ht, he, huniq⟩ := hcoords (p, z) hq
-  have hroot : H ((p, z), -t) = 0 := by
-    dsimp only [H]
-    rw [hback p z y t he]
-    simp [Complex.real_smul]
-  have hθeq : θ (p, z) = -t := (hθunique (p, z) hq (-t) hroot).symm
-  have hReq : R (p, z) = (y, t) := by
+  let v' : (P × ℂ) × ℂ → ℂ := fun q => -v (q.1.1, q.2)
+  let γ' : (P × ℂ) × ℝ → ℂ := fun q => φ q.1.1 (1 - q.2) q.1.2
+  have hv' : ContDiff ℝ ∞ v' := by
+    dsimp only [v']
+    exact hv.neg.comp ((contDiff_fst.fst).prodMk contDiff_snd)
+  have hγ' : ContDiff ℝ ∞ γ' := by
+    have hmap : ContDiff ℝ ∞
+        (fun q : (P × ℂ) × ℝ => (q.1.1, 1 - q.2, q.1.2)) :=
+      (contDiff_fst.fst).prodMk ((contDiff_const.sub contDiff_snd).prodMk contDiff_fst.snd)
+    simpa only [γ', Function.comp_def] using hφ.comp hmap
+  have hfixed' : ∀ q ∈ Q, ∀ x : ℂ, 0 ≤ (-Complex.reCLM) x → v' (q, x) = -1 := by
+    rintro ⟨p, z⟩ ⟨hp, hz⟩ x hx
+    have hx' : 0 ≤ -x.re := by simpa using hx
+    have hxre : x.re ≤ 0 := by linarith
+    dsimp only [v']
+    rw [hfixed p hp x (Or.inl hxre)]
+  have hderiv' : ∀ q ∈ Q, ∀ s : ℝ,
+      HasDerivAt (fun s => γ' (q, s)) (v' (q, γ' (q, s))) s := by
+    rintro ⟨p, z⟩ ⟨hp, hz⟩ s
+    have htime : HasDerivAt (fun s : ℝ => 1 - s) (-1) s := by
+      simpa using (hasDerivAt_id s).const_sub (1 : ℝ)
+    have hcomp := (hderiv p hp z (1 - s)).scomp s htime
+    simpa only [γ', v', Function.comp_def, neg_one_smul] using hcomp
+  have hzero' : ∀ q ∈ Q, (-Complex.reCLM) (γ' (q, 0)) < 0 := by
+    rintro ⟨p, z⟩ ⟨hp, hz⟩
+    have hzre : 0 ≤ z.re := hz.1.1
+    have hfixed_inc : ∀ x : ℂ, x.re ≤ 0 → v (p, x) = 1 :=
+      fun x hx => hfixed p hp x (Or.inl hx)
+    have hge : 0 ≤ (φ p 1 z).re := by
+      have h := le_of_integralCurve_constant_incoming_halfSpace (hvs p) Complex.reCLM (1 : ℂ)
+        (b := 0) (by simp) hfixed_inc (hderiv p hp z) (by simpa using hzre)
+        (t := 1) zero_le_one
+      simpa only [Complex.reCLM_apply, Complex.one_re] using h
+    have hpos : 0 < (φ p 1 z).re := by
+      by_contra hnot
+      have hle : (φ p 1 z).re ≤ 0 := le_of_not_gt hnot
+      have hxre : (φ p 1 z).re = 0 := le_antisymm hle hge
+      let x : ℂ := φ p 1 z
+      have hbackderiv : ∀ t : ℝ,
+          HasDerivAt (fun s : ℝ => φ p (-s) x) (-(v (p, φ p (-t) x))) t := by
+        intro t
+        have hneg : HasDerivAt (fun s : ℝ => -s) (-1) t := by
+          simpa using hasDerivAt_neg t
+        have hcomp := (hderiv p hp x (-t)).scomp t hneg
+        simpa only [Function.comp_def, neg_one_smul] using hcomp
+      have hfixed_rev : ∀ y : ℂ, 0 ≤ (-Complex.reCLM) y → (-v (p, y)) = -1 := by
+        intro y hy
+        have hy' : 0 ≤ -y.re := by simpa using hy
+        have hyre : y.re ≤ 0 := by linarith
+        rw [hfixed p hp y (Or.inl hyre)]
+      have htrans := integralCurve_eq_translation_in_constant_halfSpace
+        (E := ℂ) ((hvs p).neg) (-Complex.reCLM) (-1 : ℂ) (b := 0)
+        (by simp) hfixed_rev hbackderiv (t := 0)
+        (by
+          have hx0 : φ p (-0) x = x := by simp
+          rw [hx0]
+          change (0 : ℝ) ≤ -x.re
+          rw [hxre]
+          norm_num)
+        (s := 1) zero_le_one
+      have hback : φ p (-1) x = x - 1 := by
+        rw [sub_eq_add_neg]
+        simpa only [zero_add, neg_zero, one_smul, (φ p).map_zero_apply] using htrans
+      have hgroup : φ p (-1) x = z := by
+        change φ p (-1) (φ p 1 z) = z
+        rw [← (φ p).map_add, neg_add_cancel, (φ p).map_zero_apply]
+      have hz_eq : z = x - 1 := by
+        rw [hgroup] at hback
+        exact hback
+      have hzneg : z.re = -1 := by
+        rw [hz_eq]
+        simp [x, hxre]
+      linarith
+    dsimp only [γ']
+    norm_num
+    linarith
+  have hcross' : ∀ q ∈ Q, ∃ s : ℝ, (-Complex.reCLM) (γ' (q, s)) = 0 := by
+    rintro ⟨p, z⟩ ⟨hp, hz⟩
+    obtain ⟨y, hy, t, ht, he, huniq⟩ :=
+      exists_leftEdge_flow_coordinates (φ p) (hvs p) (hnz p hp) (hderiv p hp)
+        (hfixed p hp) hz.1 hz.2
+    refine ⟨1 + t, ?_⟩
+    have hback : φ p (-t) z = y • Complex.I := by
+      calc
+        φ p (-t) z = φ p (-t) (φ p t (y • Complex.I)) := by rw [he]
+        _ = y • Complex.I := by
+          rw [← (φ p).map_add, neg_add_cancel, (φ p).map_zero_apply]
+    dsimp only [γ']
+    rw [show 1 - (1 + t) = -t by ring, hback]
+    simp [Complex.reCLM_apply, Complex.real_smul]
+  obtain ⟨τ, hτ, hτpos, hτroot, hτuniq, hτtrail⟩ :=
+    exists_smooth_exitTime_of_constant_halfSpace (P := P × ℂ) (E := ℂ)
+      (v := v') (γ := γ') (S := Q) hv' hγ' (-Complex.reCLM) (-1 : ℂ)
+      (b := 0) (by simp) hfixed' hderiv' hzero' hcross'
+  let R : P × ℂ → ℝ × ℝ := fun q => ((γ' (q, τ q)).im, τ q - 1)
+  have hγτ : ContDiffOn ℝ ∞ (fun q : P × ℂ => γ' (q, τ q)) Q := by
+    have hpair : ContDiffOn ℝ ∞ (fun q : P × ℂ => (q, τ q)) Q :=
+      contDiffOn_id.prodMk hτ
+    simpa only [Function.comp_def] using hγ'.comp_contDiffOn hpair
+  have hR : ContDiffOn ℝ ∞ R Q := by
     dsimp only [R]
-    rw [hθeq, hback p z y t he]
+    exact (Complex.imCLM.contDiff.comp_contDiffOn hγτ).prodMk
+      (hτ.sub contDiffOn_const)
+  refine ⟨R, hR, fun p hp z hzre hzim => ?_⟩
+  have hq : (p, z) ∈ Q := ⟨hp, hzre, hzim⟩
+  obtain ⟨y, hy, t, ht, he, huniq⟩ :=
+    exists_leftEdge_flow_coordinates (φ p) (hvs p) (hnz p hp) (hderiv p hp)
+      (hfixed p hp) hzre hzim
+  have hback : φ p (-t) z = y • Complex.I := by
+    calc
+      φ p (-t) z = φ p (-t) (φ p t (y • Complex.I)) := by rw [he]
+      _ = y • Complex.I := by
+        rw [← (φ p).map_add, neg_add_cancel, (φ p).map_zero_apply]
+  have hroot : (-Complex.reCLM) (γ' ((p, z), 1 + t)) = 0 := by
+    dsimp only [γ']
+    rw [show 1 - (1 + t) = -t by ring, hback]
+    simp [Complex.reCLM_apply, Complex.real_smul]
+  have hτeq : τ (p, z) = 1 + t := (hτuniq (p, z) hq (1 + t) hroot).symm
+  have hRq : R (p, z) = (y, t) := by
+    dsimp only [R]
+    rw [hτeq]
+    dsimp only [γ']
+    rw [show 1 - (1 + t) = -t by ring, hback]
     simp [Complex.real_smul]
-  rw [hReq]
-  refine ⟨hy, ht, he, fun y' t' he' ↦ ?_⟩
-  exact Prod.ext (huniq y' t' he').1 (huniq y' t' he').2
+  rw [hRq]
+  exact ⟨hy, ht, he, fun y' t' he' => Prod.ext (huniq y' t' he').1 (huniq y' t' he').2⟩
 
 end DifferentialGeometry.Analysis

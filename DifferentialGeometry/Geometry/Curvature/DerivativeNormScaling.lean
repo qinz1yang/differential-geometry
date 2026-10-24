@@ -1,6 +1,7 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
 import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Analysis.Real.SqrtBounds
 
 set_option autoImplicit false
 
@@ -25,8 +26,6 @@ theorem curvatureDerivativeNorm_le_of_capJets {M : Type*} [TopologicalSpace M]
     (hjet : CheegerGromovCompactness.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bk)
     (hqρ : q ≤ 4 * C₀ / ρ ^ 2) :
     curvatureDerivativeNorm g k y ≤ Real.sqrt Bk * (2 * Real.sqrt C₀) ^ (k + 2) * (ρ ^ (k + 2))⁻¹ := by
-  have hX0 : 0 ≤ curvatureDerivativeNorm g k y := curvatureDerivativeNorm_nonneg g k y
-  have hsq := curvatureDerivativeNorm_sq_eq_curvDerivNormSq g k y
   set K : ℝ := (2 * Real.sqrt C₀) ^ (k + 2) * (ρ ^ (k + 2))⁻¹ with hK
   have hK0 : 0 ≤ K := by positivity
   have hK2 : K ^ 2 = (4 * C₀ / ρ ^ 2) ^ (k + 2) := by
@@ -39,21 +38,17 @@ theorem curvatureDerivativeNorm_le_of_capJets {M : Type*} [TopologicalSpace M]
     rw [hK, mul_pow, e1, e2, div_pow, div_eq_mul_inv]
   have hqpow : q ^ (k + 2) ≤ (4 * C₀ / ρ ^ 2) ^ (k + 2) :=
     pow_le_pow_left₀ hq.le hqρ _
+  have hX0 : 0 ≤ curvatureDerivativeNorm g k y := curvatureDerivativeNorm_nonneg g k y
   have hX2 : curvatureDerivativeNorm g k y ^ 2 ≤ Bk * K ^ 2 := by
-    rw [hsq, hK2]
+    rw [curvatureDerivativeNorm_sq_eq_curvDerivNormSq, hK2]
     calc CheegerGromovCompactness.curvDerivNormSq k g y ≤ q ^ (k + 2) * Bk := hjet
       _ ≤ (4 * C₀ / ρ ^ 2) ^ (k + 2) * Bk := mul_le_mul_of_nonneg_right hqpow hB
       _ = Bk * (4 * C₀ / ρ ^ 2) ^ (k + 2) := mul_comm _ _
-  have hrhs : Real.sqrt Bk * (2 * Real.sqrt C₀) ^ (k + 2) * (ρ ^ (k + 2))⁻¹ = Real.sqrt Bk * K := by
+  have hle := DifferentialGeometry.Analysis.Real.le_sqrt_mul_of_sq_le_mul_sq hX0 hB hK0 hX2
+  have hrhs : Real.sqrt Bk * (2 * Real.sqrt C₀) ^ (k + 2) * (ρ ^ (k + 2))⁻¹ =
+      Real.sqrt Bk * K := by
     rw [hK]; ring
-  rw [hrhs]
-  by_contra hcon
-  have hcon := lt_of_not_ge hcon
-  have h1 : (Real.sqrt Bk * K) ^ 2 < curvatureDerivativeNorm g k y ^ 2 :=
-    pow_lt_pow_left₀ hcon (by positivity) (by norm_num)
-  have h2 : (Real.sqrt Bk * K) ^ 2 = Bk * K ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hB]
-  linarith
+  simpa only [hrhs] using hle
 
 theorem hptRight_of_capJets {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]

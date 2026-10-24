@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainERowsBGR
+import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 
 set_option autoImplicit false
 
@@ -45,17 +46,20 @@ theorem abs_mvfderiv_chainBoundaryU_sub_le {E' H' M : Type*} [NormedAddCommGroup
     (hη : ∀ᶠ y in 𝓝 x, (augmentedBoundaryCoord b (F y)).1 = η y) (v : TangentSpace I x) :
     |mvfderiv I (fun y => chainBoundaryU E b y - η y) x v| ≤
       ‖mvfderiv I E x v - mvfderiv I F x v‖ := by
-  have heq : (fun y => chainBoundaryU E b y - η y) =ᶠ[𝓝 x]
-      (chainBoundaryUCLM (ι := ι) b) ∘ fun y => E y - F y := by
-    filter_upwards [hη] with y hy
-    change (augmentedBoundaryCoord b (E y)).1 - η y =
-      chainBoundaryUCLM (ι := ι) b (E y - F y)
-    rw [map_sub, ← hy]
-    rfl
-  rw [mvfderiv_congr heq, mvfderiv_comp_apply_of_differentiableAt
-    (f := fun y => E y - F y) (hE.sub hF) (chainBoundaryUCLM (ι := ι) b).differentiableAt v,
-    ContinuousLinearMap.fderiv, mvfderiv_fun_sub hE hF]
-  exact abs_chainBoundaryUCLM_le b _
+  have hL : ‖chainBoundaryUCLM (ι := ι) b‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one ?_
+    intro w
+    rw [Real.norm_eq_abs, one_mul]
+    exact abs_chainBoundaryUCLM_le b w
+  have hLfun : ∀ y, chainBoundaryUCLM (ι := ι) b (E y) =
+      chainBoundaryU E b y := fun y => rfl
+  have hfun : (fun y => chainBoundaryUCLM (ι := ι) b (E y) - η y) =
+      fun y => chainBoundaryU E b y - η y := by
+    funext y
+    rw [hLfun]
+  simpa [hfun] using
+    DifferentialGeometry.Geometry.Manifold.abs_mvfderiv_sub_le_of_eventuallyEq
+      (I := I) (L := chainBoundaryUCLM (ι := ι) b) hL hE hF hη v
 
 theorem epsBoundary_lt {c₂ rd : ℝ} (hrd : 0 < rd) (hrdc : 20 * (c₂ + 1) * rd < 1 / 1000000) :
     20 * c₂ * rd < 1 / 1000000 := by

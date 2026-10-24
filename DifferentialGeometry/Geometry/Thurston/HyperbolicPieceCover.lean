@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Convex.Contractible
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+import DifferentialGeometry.Geometry.Curvature.Comparison.Nonpositive
 
 set_option autoImplicit false
 
@@ -22,12 +23,8 @@ theorem inner_riemannOp_le_zero_of_hyperbolic' (g : GeometricStructure (𝓡 3) 
     (hg : g.model = .hyperbolic) (x : N) (v Y : TangentSpace (𝓡 3) x) :
     g.metric.inner x (riemannOp (LeviCivita (I := 𝓡 3) g.metric) x v Y Y) v ≤ 0 := by
   have hA : HasThurstonAtlas g.metric .hyperbolic := hg ▸ g.atlas
-  have hsec := hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA
-  rw [riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x v Y Y]
-  simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul]
-  have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g.metric x v Y
-  rw [g.metric.symm x Y v]
-  nlinarith
+  exact inner_riemannOp_le_zero_of_hasConstantSectionalCurvature_nonpos
+    (hasConstantSectionalCurvature_of_hasThurstonAtlas_hyperbolic hA) (by norm_num) x v Y
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in

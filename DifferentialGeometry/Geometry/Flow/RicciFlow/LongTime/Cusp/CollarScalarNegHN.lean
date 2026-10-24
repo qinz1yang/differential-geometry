@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.ConnectionErrorBall
 import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.Dimension.ConstantSectional
 
 set_option autoImplicit false
 noncomputable section
@@ -22,12 +23,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
 theorem ricciSharp_eq_of_constSec {g : SmoothRiemannianMetric (𝓡 3) M} {κ : ℝ}
     (hg : DifferentialGeometry.Geometry.HasConstantSectionalCurvature g κ) (x : M) (v : TangentSpace (𝓡 3) x) :
     ricciSharp g x v = (2 * κ) • v := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq g
-  intro w
-  rw [inner_ricciSharp, ricci_of_op g x κ
-    (DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hg x) v w,
-    map_smul, smul_apply, smul_eq_mul, finrank_euclideanSpace_fin]
-  norm_num
+  have h := ricciSharp_eq_smul_of_hasConstantSectionalCurvature (I := 𝓡 3) (M := M) hg x v
+  rw [finrank_euclideanSpace_fin] at h
+  norm_num at h
+  exact h
 
 theorem ricciSharp_restrictOpen_eq_of_constSec {g : SmoothRiemannianMetric (𝓡 3) M} {κ : ℝ}
     (hg : DifferentialGeometry.Geometry.HasConstantSectionalCurvature g κ) (U : TopologicalSpace.Opens M) (x : U)

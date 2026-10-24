@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.R
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
+import DifferentialGeometry.Topology.Compactness.TubeLemma
 
 set_option autoImplicit false
 
@@ -107,21 +108,8 @@ theorem exists_tube_box {Z : Type*} [TopologicalSpace Z] (F : Circle × (ℝ × 
     {Ω : Set (Circle × (ℝ × ℝ))} (hΩ : IsOpen Ω) (hF : ContinuousOn F Ω) {T : Set Z}
     (hT : IsOpen T) (z₀ : ℝ × ℝ) (hz₀ : ∀ θ : Circle, (θ, z₀) ∈ Ω ∧ F (θ, z₀) ∈ T) :
     ∃ η : ℝ, 0 < η ∧ ∀ (θ : Circle) (X s : ℝ), |X - z₀.1| < η → |s - z₀.2| < η →
-      (θ, (X, s)) ∈ Ω ∧ F (θ, (X, s)) ∈ T := by
-  have hS : IsOpen (Ω ∩ F ⁻¹' T) := hF.isOpen_inter_preimage hΩ hT
-  have hsub : (univ : Set Circle) ×ˢ ({z₀} : Set (ℝ × ℝ)) ⊆ Ω ∩ F ⁻¹' T := by
-    rintro ⟨θ, z⟩ ⟨-, hz⟩
-    have hz' : z = z₀ := hz
-    rw [hz']
-    exact hz₀ θ
-  obtain ⟨U₁, V₁, -, hV₁, hsU, hzV, hUV⟩ := generalized_tube_lemma isCompact_univ
-    isCompact_singleton hS hsub
-  obtain ⟨η, hη, hball⟩ := Metric.isOpen_iff.mp hV₁ z₀ (hzV rfl)
-  refine ⟨η, hη, fun θ X s hX hs => ?_⟩
-  have hmem : (X, s) ∈ Metric.ball z₀ η := by
-    rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq]
-    exact ⟨hX, hs⟩
-  exact hUV ⟨hsU (mem_univ θ), hball hmem⟩
+      (θ, (X, s)) ∈ Ω ∧ F (θ, (X, s)) ∈ T :=
+  DifferentialGeometry.Topology.exists_box_subset_of_continuousOn hΩ hF hT z₀ hz₀
 
 theorem exists_endProfile_of_curve {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 1)) N] {γ : ℝ → N} {φ d : N → ℝ}

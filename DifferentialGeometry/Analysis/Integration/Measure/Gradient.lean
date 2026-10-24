@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
 import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
 
 noncomputable section
 
@@ -25,49 +26,8 @@ variable [LindelofSpace M]
 
 theorem measurable_inner_gradFun
     (g : SmoothRiemannianMetric I M) (f h : M → ℝ) :
-    Measurable (fun x => g.inner x (gradFun g f x) (gradFun g h x)) := by
-  borelize E
-  have hlocal (α : M) : Measurable (fun x : (chartAt H α).source =>
-      g.inner x (gradFun g f x) (gradFun g h x)) := by
-    have hc : Measurable (fun x : (chartAt H α).source => extChartAt I α x) :=
-      by
-        have hh := continuousOn_extChartAt (I := I) α
-        rw [extChartAt_source_eq_chartAt_source] at hh
-        exact hh.domRestrict.measurable
-    have hp (u : M → ℝ) (i : Fin (Module.finrank ℝ E)) :
-        Measurable (fun x : (chartAt H α).source =>
-          partialDeriv (E := E) i (scalarOnE (I := I) α u) (extChartAt I α x)) :=
-      (measurable_fderiv_apply_const ℝ (scalarOnE (I := I) α u) (chartModelBasis E i)).comp hc
-    have hg (i j : Fin (Module.finrank ℝ E)) :
-        Measurable (fun x : (chartAt H α).source => chartInvGramMatrix (I := I) g α x i j) := by
-      have hh := (chartInvGramMatrix_entry_contMDiffOn g α i j).continuousOn
-      rw [trivializationAt_baseSet_eq_chartAt_source] at hh
-      exact hh.domRestrict.measurable
-    have heq (x : (chartAt H α).source) := inner_gradFun_eq_chartInvGram_sum g α f h
-      (by simpa only [trivializationAt_baseSet_eq_chartAt_source] using x.property)
-      (by rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
-          exact (extChartAt I α).map_source (by simpa only [extChartAt_source_eq_chartAt_source] using x.property))
-    simp_rw [heq]
-    exact Finset.measurable_sum _ fun i _ => Finset.measurable_sum _ fun j _ =>
-      ((hg i j).mul (hp f i)).mul (hp h j)
-  obtain ⟨s, hs, hcover⟩ := countable_cover_nhds (fun x : M => chart_source_mem_nhds H x)
-  let _ := hs.toEncodable
-  intro B hB
-  have heq : (fun x => g.inner x (gradFun g f x) (gradFun g h x)) ⁻¹' B =
-      ⋃ α : s, Subtype.val '' ((fun x : (chartAt H (α : M)).source =>
-        g.inner x (gradFun g f x) (gradFun g h x)) ⁻¹' B) := by
-    ext x
-    constructor
-    · intro hx
-      have hc : x ∈ ⋃ α ∈ s, (chartAt H α).source := by rw [hcover]; trivial
-      obtain ⟨α, hα, hxα⟩ := mem_iUnion₂.mp hc
-      exact mem_iUnion.mpr ⟨⟨α, hα⟩, ⟨x, hxα⟩, hx, rfl⟩
-    · intro hx
-      obtain ⟨α, y, hy, rfl⟩ := mem_iUnion.mp hx
-      exact hy
-  rw [heq]
-  exact MeasurableSet.iUnion fun α : s =>
-    ((chartAt H (α : M)).open_source.measurableSet).subtype_image (hlocal α hB)
+    Measurable (fun x => g.inner x (gradFun g f x) (gradFun g h x)) :=
+  measurable_inner_gradientFun g f h
 
 end Static
 

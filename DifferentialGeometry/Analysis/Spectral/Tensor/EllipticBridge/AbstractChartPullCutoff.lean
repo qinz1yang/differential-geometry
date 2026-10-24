@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import DifferentialGeometry.Topology.MetricSpace.UniformInnerProduct
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -355,6 +357,29 @@ private lemma cutoffComponentEuclid_continuousOn
       (chartTargetEuclid (I := I) (M := M) α) :=
   (cutoffComponentEuclid_contDiffOn (I := I) (M := M) g r s S α Idx Jdx).continuousOn
 
+private noncomputable def chartTensorInnerPointwiseRsModelCLM
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
+    TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun T₀ =>
+        LinearMap.toContinuousLinearMap
+          { toFun := fun T₁ =>
+              chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T₀ T₁
+            map_add' := fun T₁ T₁' =>
+              chartTensorInnerPointwise_rs_model_add_right (I := I) (M := M)
+                g r s α b T₀ T₁ T₁'
+            map_smul' := fun c T₁ =>
+              chartTensorInnerPointwise_rs_model_smul_right (I := I) (M := M)
+                g r s α b c T₀ T₁ }
+      map_add' := fun T₀ T₀' => by
+        ext T₁
+        exact chartTensorInnerPointwise_rs_model_add_left (I := I) (M := M)
+          g r s α b T₀ T₀' T₁
+      map_smul' := fun c T₀ => by
+        ext T₁
+        exact chartTensorInnerPointwise_rs_model_smul_left (I := I) (M := M)
+          g r s α b c T₀ T₁ }
+
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma sq_norm_le_const_mul_chartTensorInner_on_compact
@@ -366,114 +391,31 @@ lemma sq_norm_le_const_mul_chartTensorInner_on_compact
         ‖T‖ ^ 2 ≤ K * chartTensorInnerPointwiseRsModel
           (I := I) (M := M) g r s α b T T := by
   classical
-  have : ProperSpace (TensorRSModel r s ℝ E) :=
-    FiniteDimensional.proper_real (TensorRSModel r s ℝ E)
-  set S_T : Set (TensorRSModel r s ℝ E) :=
-    Metric.sphere (0 : TensorRSModel r s ℝ E) 1 with hS_T_def
-  have hS_T_compact : IsCompact S_T :=
-    isCompact_sphere (0 : TensorRSModel r s ℝ E) 1
-  have hS_T_norm : ∀ T : TensorRSModel r s ℝ E, T ∈ S_T → ‖T‖ = 1 := by
-    intro T hT
-    rwa [hS_T_def, Metric.mem_sphere, dist_zero_right] at hT
-  have hS_T_ne_zero : ∀ T : TensorRSModel r s ℝ E, T ∈ S_T → T ≠ 0 := by
-    intro T hT hT0
-    have h1 : ‖T‖ = 1 := hS_T_norm T hT
-    rw [hT0, norm_zero] at h1
-    exact one_ne_zero h1.symm
-  set K : Set (M × TensorRSModel r s ℝ E) := K_M ×ˢ S_T with hK_def
-  have hK_compact : IsCompact K := hK_M_compact.prod hS_T_compact
-  set Q : M × TensorRSModel r s ℝ E → ℝ := fun bT =>
-    chartTensorInnerPointwiseRsModel (I := I) (M := M)
-      g r s α bT.1 bT.2 bT.2 with hQ_def
-  have hQ_contOn_full :
-      ContinuousOn Q
-        ((trivializationAt E (TangentSpace I) α).baseSet ×ˢ Set.univ) :=
-    chartTensorInnerPointwise_rs_model_quadratic_continuousOn
-      (I := I) (M := M) g r s α
-  have hK_sub_full :
-      K ⊆ ((trivializationAt E (TangentSpace I) α).baseSet ×ˢ Set.univ) :=
-    fun p hp => ⟨hK_M_sub hp.1, Set.mem_univ _⟩
-  have hQ_contOn : ContinuousOn Q K := hQ_contOn_full.mono hK_sub_full
-  obtain ⟨ε, hε_pos, h_lb⟩ :
-      ∃ ε : ℝ, 0 < ε ∧
-        ∀ b : M, b ∈ K_M → ∀ T : TensorRSModel r s ℝ E, ‖T‖ = 1 →
-          ε ≤ chartTensorInnerPointwiseRsModel (I := I) (M := M)
-            g r s α b T T := by
-    by_cases hK_ne : K.Nonempty
-    · obtain ⟨p₀, hp₀_mem, hp₀_min⟩ :=
-        hK_compact.exists_isMinOn hK_ne hQ_contOn
-      have hp₀_base : p₀.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-        hK_M_sub hp₀_mem.1
-      have hp₀_ne : p₀.2 ≠ 0 := hS_T_ne_zero p₀.2 hp₀_mem.2
-      have hp₀_pos : 0 < Q p₀ :=
-        chartTensorInnerPointwise_rs_model_pos_of_ne_zero
-          (I := I) (M := M) g r s α hp₀_base hp₀_ne
-      refine ⟨Q p₀, hp₀_pos, ?_⟩
-      intro b hb T hT_norm
-      have hT_mem : T ∈ S_T := by
-        rw [hS_T_def, Metric.mem_sphere, dist_zero_right]; exact hT_norm
-      exact hp₀_min (⟨hb, hT_mem⟩ : (b, T) ∈ K)
-    · refine ⟨1, one_pos, ?_⟩
-      intro b hb T hT_norm
-      have hT_mem : T ∈ S_T := by
-        rw [hS_T_def, Metric.mem_sphere, dist_zero_right]; exact hT_norm
-      exact absurd ⟨(b, T), ⟨hb, hT_mem⟩⟩ hK_ne
-  refine ⟨ε⁻¹, le_of_lt (inv_pos.mpr hε_pos), ?_⟩
+  have hcont : ContinuousOn
+      (fun p : M × TensorRSModel r s ℝ E =>
+        chartTensorInnerPointwiseRsModelCLM (I := I) (M := M)
+          g r s α p.1 p.2 p.2)
+      (K_M ×ˢ Set.univ) := by
+    have hsub : K_M ×ˢ (Set.univ : Set (TensorRSModel r s ℝ E)) ⊆
+        (trivializationAt E (TangentSpace I) α).baseSet ×ˢ Set.univ := by
+      intro p hp
+      exact ⟨hK_M_sub hp.1, hp.2⟩
+    have hbase :=
+      (chartTensorInnerPointwise_rs_model_quadratic_continuousOn
+        (I := I) (M := M) g r s α).mono hsub
+    simpa [chartTensorInnerPointwiseRsModelCLM] using hbase
+  obtain ⟨C, hC, hbound⟩ :=
+    DifferentialGeometry.Topology.exists_uniform_normSq_le_inner_of_isCompact
+      (K := M) (V := TensorRSModel r s ℝ E) hK_M_compact
+      (fun b => chartTensorInnerPointwiseRsModelCLM (I := I) (M := M) g r s α b)
+      hcont (by
+        intro b hb T hT
+        simpa [chartTensorInnerPointwiseRsModelCLM] using
+          chartTensorInnerPointwise_rs_model_pos_of_ne_zero
+            (I := I) (M := M) g r s α (T := T) (hK_M_sub hb) hT)
+  refine ⟨C, hC, ?_⟩
   intro b hb T
-  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    hK_M_sub hb
-  have hQ_nn : 0 ≤ chartTensorInnerPointwiseRsModel
-      (I := I) (M := M) g r s α b T T :=
-    chartTensorInnerPointwise_rs_model_nonneg
-      (I := I) (M := M) g r s α hb_base T
-  by_cases hT0 : T = 0
-  · subst hT0
-    have h_left : ‖(0 : TensorRSModel r s ℝ E)‖ ^ 2 = 0 := by simp
-    have h_right : chartTensorInnerPointwiseRsModel
-        (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E)
-          (0 : TensorRSModel r s ℝ E) = 0 := by
-      have h := chartTensorInnerPointwise_rs_model_smul_left
-        (I := I) (M := M) g r s α b 0 (0 : TensorRSModel r s ℝ E)
-        (0 : TensorRSModel r s ℝ E)
-      rwa [zero_smul, zero_mul] at h
-    rw [h_left, h_right, mul_zero]
-  · have hT_pos : 0 < ‖T‖ := norm_pos_iff.mpr hT0
-    let : NormSMulClass ℝ (TensorRSModel r s ℝ E) :=
-      NormedSpace.toNormSMulClass
-    set T' : TensorRSModel r s ℝ E := ‖T‖⁻¹ • T with hT'_def
-    have hT'_norm : ‖T'‖ = 1 := by
-      rw [hT'_def, norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hT_pos]
-      field_simp
-    have h_T' : ε ≤ chartTensorInnerPointwiseRsModel
-        (I := I) (M := M) g r s α b T' T' := h_lb b hb T' hT'_norm
-    have h_bilin :
-        chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T' T' =
-          (‖T‖⁻¹ * ‖T‖⁻¹) * chartTensorInnerPointwiseRsModel
-            (I := I) (M := M) g r s α b T T := by
-      rw [hT'_def,
-        chartTensorInnerPointwise_rs_model_smul_left
-          (I := I) (M := M) g r s α b ‖T‖⁻¹ T (‖T‖⁻¹ • T),
-        chartTensorInnerPointwise_rs_model_smul_right
-          (I := I) (M := M) g r s α b ‖T‖⁻¹ T T]
-      ring
-    rw [h_bilin] at h_T'
-    have h_sq_pos : 0 < ‖T‖ ^ 2 := by positivity
-    have h_mul : ε * ‖T‖ ^ 2 ≤
-        ((‖T‖⁻¹ * ‖T‖⁻¹) * chartTensorInnerPointwiseRsModel
-          (I := I) (M := M) g r s α b T T) * ‖T‖ ^ 2 :=
-      mul_le_mul_of_nonneg_right h_T' (le_of_lt h_sq_pos)
-    have h_rhs :
-        ((‖T‖⁻¹ * ‖T‖⁻¹) * chartTensorInnerPointwiseRsModel
-          (I := I) (M := M) g r s α b T T) * ‖T‖ ^ 2 =
-          chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T := by
-      rw [show ‖T‖ ^ 2 = ‖T‖ * ‖T‖ from by ring]
-      field_simp
-    rw [h_rhs] at h_mul
-    rw [show ε⁻¹ * chartTensorInnerPointwiseRsModel
-        (I := I) (M := M) g r s α b T T =
-        chartTensorInnerPointwiseRsModel
-          (I := I) (M := M) g r s α b T T / ε from by rw [div_eq_inv_mul]]
-    exact (le_div_iff₀ hε_pos).mpr (by linarith [h_mul])
+  simpa [chartTensorInnerPointwiseRsModelCLM] using hbound b hb T
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

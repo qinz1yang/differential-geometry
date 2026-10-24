@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Cu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.LocalRate
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.LocalRemainder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityTimeRegularity
+import DifferentialGeometry.Analysis.Parabolic.WeightedEnergy
 
 noncomputable section
 
@@ -120,20 +121,6 @@ theorem forward_uniqueness_cutoff_energy_deriv_le_of_flux_remainder_bounds
     simpa only [Function.comp_def] using hcomp
   have hRcont : Continuous R := hdotCont.add
     ((continuous_const.mul htraceCont).mul (dens_continuous (I := I) g₁ g₂ t))
-  have hi {f : M → ℝ} (hf : Continuous f) : Integrable (fun x => χ x ^ 2 * f x) μ := by
-    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
-      ((χ.contMDiff.continuous.pow 2).mul hf)
-    apply HasCompactSupport.mono hχ
-    intro x hx hzero
-    apply hx
-    simp [hzero]
-  have hiR := hi hRcont
-  have hiE := hi (dens_continuous (I := I) g₁ g₂ t)
-  have hiD := hi (normSq0S_continuous (I := I) (g₁ t) A)
-  have hiL := hi (inner0S_continuous (I := I) (g₁ t)
-    (roughLap0SField (I := I) (g₁ t) S) S)
-  have hiV := hi (inner0S_continuous (I := I) (g₁ t)
-    (covDiv0SField (I := I) (g₁ t) U) S)
   have hdec := forwardUniquenessSdec (I := I) g₁ g₂ hS₁ hS₂ hpde₁ hpde₂ t ht
   have hdecQ (x : M) :
       rmSpeed (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂) t x =
@@ -143,75 +130,37 @@ theorem forward_uniqueness_cutoff_energy_deriv_le_of_flux_remainder_bounds
     dsimp only [U, F]
     simp only [covDiv0SField_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
     abel
-  have hpoint (x : M) : χ x ^ 2 * R x ≤
-      2 * (χ x ^ 2 * inner0S (I := I) (g₁ t) x 4 (roughLap0SField (I := I) (g₁ t) S x) (S x)) +
-      2 * (χ x ^ 2 * inner0S (I := I) (g₁ t) x 4 (covDiv0SField (I := I) (g₁ t) U x) (S x)) +
-      (C_rest + C_rem + 1) * (χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ t x) +
-      (δ * C_A) * (χ x ^ 2 * normSq0S (I := I) (g₁ t) x 5 (A x)) := by
-    by_cases hx : x ∈ tsupport (χ : M → ℝ)
-    · have hr : rateRest (I := I) g₁ g₂ Adot t x ≤
-          C_rest * forwardUniqueDensity (I := I) g₁ g₂ t x +
-          δ * C_A * normSq0S (I := I) (g₁ t) x 5 (A x) :=
-        forward_uniqueness_rate_rest_le (I := I) g₁ g₂ hjoint₁ hjoint₂ hpde₁ hpde₂ ht x
-          hδ (hΛric x hx) hΛ0 (hΛ x hx) (hB₁ x hx) (hBRic21 x hx)
-      have hm : normSq0S (I := I) (g₁ t) x 4 (F x) ≤
-          C_rem * forwardUniqueDensity (I := I) g₁ g₂ t x := hRem x hx
-      have hpair := _root_.DifferentialGeometry.Tensor0SBundle.two_inner0S_le (I := I) (g₁ t) x 4 (F x) (S x)
-      have hs : normSq0S (I := I) (g₁ t) x 4 (S x) ≤ forwardUniqueDensity (I := I) g₁ g₂ t x :=
-        rmDiffSq_le_dens (I := I) g₁ g₂ t x
-      have heq : R x = rateRest (I := I) g₁ g₂ Adot t x +
-          2 * inner0S (I := I) (g₁ t) x 4 (roughLap0SField (I := I) (g₁ t) S x) (S x) +
-          2 * inner0S (I := I) (g₁ t) x 4 (covDiv0SField (I := I) (g₁ t) U x) (S x) +
-          2 * inner0S (I := I) (g₁ t) x 4 (F x) (S x) := by
-        dsimp only [R]
-        rw [rateIntegrand_eq]
-        change rateRest (I := I) g₁ g₂ Adot t x +
-          2 * inner0S (I := I) (g₁ t) x 4
-            (rmSpeed (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂) t x) (S x) = _
-        rw [hdecQ x, inner0S_add_left, inner0S_add_left]
-        ring
-      have hloc : R x ≤
-          2 * inner0S (I := I) (g₁ t) x 4 (roughLap0SField (I := I) (g₁ t) S x) (S x) +
-          2 * inner0S (I := I) (g₁ t) x 4 (covDiv0SField (I := I) (g₁ t) U x) (S x) +
-          (C_rest + C_rem + 1) * forwardUniqueDensity (I := I) g₁ g₂ t x +
+  have hRate : ∀ x ∈ tsupport (χ : M → ℝ),
+      rateRest (I := I) g₁ g₂ Adot t x ≤
+        C_rest * forwardUniqueDensity (I := I) g₁ g₂ t x +
           δ * C_A * normSq0S (I := I) (g₁ t) x 5 (A x) := by
-        rw [heq]
-        linarith only [hr, hm, hpair, hs]
-      simpa only [mul_add, mul_assoc, mul_left_comm, mul_comm] using
-        mul_le_mul_of_nonneg_left hloc (sq_nonneg (χ x))
-    · simp [image_eq_zero_of_notMem_tsupport hx]
-  have himono := integral_mono hiR
-    ((((hiL.const_mul 2).add (hiV.const_mul 2)).add (hiE.const_mul (C_rest + C_rem + 1))).add
-      (hiD.const_mul (δ * C_A))) hpoint
-  have heq₃ := integral_add
-    (((hiL.const_mul 2).add (hiV.const_mul 2)).add (hiE.const_mul (C_rest + C_rem + 1)))
-    (hiD.const_mul (δ * C_A))
-  have heq₂ := integral_add ((hiL.const_mul 2).add (hiV.const_mul 2))
-    (hiE.const_mul (C_rest + C_rem + 1))
-  have heq₁ := integral_add (hiL.const_mul 2) (hiV.const_mul 2)
-  simp only [Pi.add_apply] at himono heq₃ heq₂ heq₁
-  rw [heq₃, heq₂, heq₁, integral_const_mul, integral_const_mul,
-    integral_const_mul, integral_const_mul] at himono
-  have hprin := integral_sq_weighted_roughLap0SField_le_of_hasCompactSupport (I := I) (g₁ t) χ hχ S hη
-  have hflux := integral_sq_weighted_covDiv0SField_le_of_hasCompactSupport (I := I)
-    (g₁ t) χ hχ S U (dens_continuous (I := I) g₁ g₂ t) hε hFlux
-  have hder := forward_uniqueness_cutoff_energy_hasDerivAt (I := I) g₁ g₂ χ hχ hjoint₁ hjoint₂ hpde₁ hpde₂ ht
-  change deriv (fun s => ∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ s x
-      ∂riemannianMeasureFamily g₁ s) t ≤
-    (C_rest + C_rem + 1 + (ε⁻¹ + 2) * C_U) *
-      (∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ t x ∂μ) +
-    (δ * C_A + 2 * η + ε - 2) * (∫ x, χ x ^ 2 * normSq0S (I := I) (g₁ t) x 5 (A x) ∂μ) +
-    (2 * η⁻¹ + 2) * (∫ x, normSq0S (I := I) (g₁ t) x 5 (B x) ∂μ)
-  rw [hder.deriv]
-  change (∫ x, χ x ^ 2 * R x ∂μ) ≤ _
-  change (∫ x, χ x ^ 2 * inner0S (I := I) (g₁ t) x 4 (roughLap0SField (I := I) (g₁ t) S x) (S x) ∂μ) ≤
-    (η - 1) * (∫ x, χ x ^ 2 * normSq0S (I := I) (g₁ t) x 5 (A x) ∂μ) +
-    η⁻¹ * (∫ x, normSq0S (I := I) (g₁ t) x 5 (B x) ∂μ) at hprin
-  change 2 * (∫ x, χ x ^ 2 * inner0S (I := I) (g₁ t) x 4 (covDiv0SField (I := I) (g₁ t) U x) (S x) ∂μ) ≤
-    ε * (∫ x, χ x ^ 2 * normSq0S (I := I) (g₁ t) x 5 (A x) ∂μ) +
-    (ε⁻¹ + 2) * C_U * (∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ t x ∂μ) +
-    2 * (∫ x, normSq0S (I := I) (g₁ t) x 5 (B x) ∂μ) at hflux
-  nlinarith only [himono, hprin, hflux]
+    intro x hx
+    exact forward_uniqueness_rate_rest_le (I := I) g₁ g₂ hjoint₁ hjoint₂ hpde₁ hpde₂ ht x
+      hδ (hΛric x hx) hΛ0 (hΛ x hx) (hB₁ x hx) (hBRic21 x hx)
+  have hR : ∀ x : M,
+      R x = rateRest (I := I) g₁ g₂ Adot t x +
+        2 * inner0S (I := I) (g₁ t) x 4
+          (rmSpeed (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂) t x) (S x) := by
+    intro x
+    dsimp only [R]
+    rw [rateIntegrand_eq]
+    change rateRest (I := I) g₁ g₂ Adot t x +
+      2 * inner0S (I := I) (g₁ t) x 4
+        (rmSpeed (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂) t x) (S x) = _
+    rfl
+  have hder := forward_uniqueness_cutoff_energy_hasDerivAt (I := I)
+    g₁ g₂ χ hχ hjoint₁ hjoint₂ hpde₁ hpde₂ ht
+  have hmain := DifferentialGeometry.Analysis.Parabolic.cutoff_energy_deriv_le
+    (I := I) (M := M) (g := g₁ t) χ hχ S U F
+    (fun _ x => rmSpeed (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂) t x)
+    (fun s => ∫ x, χ x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ s x
+      ∂riemannianMeasureFamily g₁ s)
+    (fun _ x => forwardUniqueDensity (I := I) g₁ g₂ t x)
+    (fun _ x => rateRest (I := I) g₁ g₂ Adot t x)
+    (fun _ x => R x) hε hη
+    (fun x => hdecQ x) hR hRcont (dens_continuous (I := I) g₁ g₂ t)
+    hRate (fun x _ => rmDiffSq_le_dens (I := I) g₁ g₂ t x) hFlux hRem hder
+  simpa only [A, B, DifferentialGeometry.Analysis.Parabolic.cutoffGradientTerm] using hmain
 
 theorem forward_uniqueness_cutoff_energy_deriv_le
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)

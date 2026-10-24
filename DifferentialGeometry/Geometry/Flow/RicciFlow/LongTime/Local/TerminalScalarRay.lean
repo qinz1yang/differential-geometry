@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscape
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Comparison.MinimizingRayBlowup
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Curves
 
 set_option autoImplicit false
 noncomputable section
@@ -12,6 +14,63 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
+
+private theorem localGradientBound_P6L
+    (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
+    (G : ∀ n, (P n).IncomingSlab (a n) (s n))
+    (L : ∀ n, (G n).TerminalLimitMetric)
+    (Q : ℕ → ℝ) (hQ : ∀ n, 0 < Q n)
+    (q : ℕ → ℝ) (qbar : ℝ)
+    (C : ℝ≥0) (U : ∀ n, Set (P n).Carrier)
+    (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n),
+      q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
+      |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+    {rho : ℝ}
+    (gamma : ∀ n, Ico 0 rho → (G n).terminalRegularOpen)
+    (t : Ico 0 rho) (n : ℕ) (hqn : q n ≤ qbar * Q n)
+    (hUn : ∀ᶠ τ in 𝓝[<] s n,
+      riemannianBallOf ((G n).flow.base.metric τ) (gamma n t).val
+        (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
+    DifferentialGeometry.Geometry.Comparison.LocalGradientBound
+      (fun x y => riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) x y)
+      (fun x => metricScalarAt (L n).metric x / Q n) (gamma n t)
+      (localPropagationRadius C / 2) qbar := by
+  intro A hA hb y hy
+  have hA1 : 1 ≤ A := (le_max_left 1 qbar).trans hA
+  have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
+  have hqA : qbar ≤ A := (le_max_right 1 qbar).trans hA
+  have hqAQ : q n ≤ A * Q n := hqn.trans (mul_le_mul_of_nonneg_right hqA (hQ n).le)
+  have hbL : metricScalarAt (L n).metric (gamma n t) ≤ A * Q n :=
+    (div_le_iff₀ (hQ n)).mp hb
+  have hclosed : y ∈ riemannianClosedBallOf
+      (scaleMetric (Q n) (hQ n) (L n).metric) (gamma n t)
+      ((localPropagationRadius C / 2) / Real.sqrt (2 * A)) := hy.le
+  have hradius : (localPropagationRadius C / 2) / Real.sqrt (2 * A) =
+      Real.sqrt (Q n) *
+        (localPropagationRadius C / (2 * Real.sqrt (2 * (A * Q n)))) := by
+    rw [show 2 * (A * Q n) = (2 * A) * Q n by ring,
+      Real.sqrt_mul (by positivity : 0 ≤ 2 * A)]
+    field_simp [ne_of_gt (Real.sqrt_pos.mpr (hQ n)),
+      ne_of_gt (Real.sqrt_pos.mpr (by positivity : 0 < 2 * A))]
+  rw [hradius, DifferentialGeometry.riemannianClosedBallOf_scaleMetric] at hclosed
+  have hradle : 2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n))) ≤
+      2 * (localPropagationRadius C / Real.sqrt (2 * Q n)) := by
+    have hlpr : 0 ≤ localPropagationRadius C := (localPropagationRadius_pos C.coe_nonneg).le
+    have hsq : Real.sqrt (2 * Q n) ≤ Real.sqrt (2 * (A * Q n)) :=
+      Real.sqrt_le_sqrt (by nlinarith [hQ n, hA1])
+    have hdiv := div_le_div_of_nonneg_left hlpr
+      (Real.sqrt_pos.mpr (by linarith [hQ n])) hsq
+    linarith
+  have hUn' : ∀ᶠ τ in 𝓝[<] s n,
+      riemannianBallOf ((G n).flow.base.metric τ) (gamma n t).val
+        (2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n)))) ⊆ U n :=
+    hUn.mono fun τ hτ =>
+      (DifferentialGeometry.riemannianBallOf_mono _ _ hradle).trans hτ
+  have hlocal := (L n).scalar_le_on_small_ball_of_gradient_bound_P6L C
+    (mul_pos hApos (hQ n)) hqAQ (U n) (hgradient n) (gamma n t) hUn' hbL y hclosed
+  apply (div_le_iff₀ (hQ n)).mpr
+  nlinarith only [hlocal]
 
 theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
@@ -39,69 +98,19 @@ theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L
       riemannianBallOf ((G n).flow.base.metric τ) (γ n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
     Tendsto f (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
-  apply tendsto_atTop.mpr
-  intro B
-  let A := max qbar (max B 0) + 1
-  have hA1 : 1 ≤ A := by
-    have hb : (0 : ℝ) ≤ max qbar (max B 0) := (le_max_right B 0).trans (le_max_right _ _)
-    dsimp only [A]
-    linarith
-  have hA : 0 < A := by
-    have hb : (0 : ℝ) ≤ max qbar (max B 0) := (le_max_right B 0).trans (le_max_right _ _)
-    dsimp only [A]
-    linarith
-  have hqA : qbar ≤ A := by
-    dsimp only [A]
-    linarith [le_max_left qbar (max B 0)]
-  have hBA : B < A := by
-    dsimp only [A]
-    linarith [(le_max_left B 0).trans (le_max_right qbar (max B 0))]
-  let d := localPropagationRadius C / (2 * Real.sqrt (2 * A))
-  have hd : 0 < d := div_pos (localPropagationRadius_pos C.coe_nonneg) (by positivity)
-  have hgap : Tendsto (fun t : Ico 0 rho => rho - (t : ℝ))
-      (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (𝓝 0) := by
-    simpa only [sub_self] using (tendsto_const_nhds (x := rho)).sub
-      (tendsto_comap : Tendsto (Subtype.val : Ico 0 rho → ℝ) _ (𝓝 rho))
-  filter_upwards [hgap.eventually (Iio_mem_nhds hd)] with t ht
-  by_contra hnot
-  have hfB : f t < B := lt_of_not_ge hnot
-  have hbound : ∀ᶠ n in atTop, metricScalarAt (L n).metric (γ n t) ≤ A * Q n := by
-    filter_upwards [(hscalar t).eventually (Iio_mem_nhds (hfB.trans hBA))] with n hn
-    exact (div_le_iff₀ (hQ n)).mp hn.le
-  have hremain : ∀ᶠ n in atTop, ell n - (t : ℝ) < d :=
-    (hell.sub_const (t : ℝ)).eventually (Iio_mem_nhds ht)
-  have hhigh := hp.eventually_gt_atTop (6 * A)
-  obtain ⟨n, hn, hr, hb, hlarge, hqn, hUn⟩ :=
-    ((hdist t).and (hremain.and (hbound.and (hhigh.and (hq.and (hU t)))))).exists
-  have hscaled : p n ∈ riemannianClosedBallOf
-      (scaleMetric (Q n) (hQ n) (L n).metric) (γ n t) d :=
-    hn.trans (ENNReal.ofReal_le_ofReal hr.le)
-  have hradius : d = Real.sqrt (Q n) *
-      (localPropagationRadius C / (2 * Real.sqrt (2 * (A * Q n)))) := by
-    dsimp only [d]
-    rw [show 2 * (A * Q n) = (2 * A) * Q n by ring,
-      Real.sqrt_mul (by positivity : 0 ≤ 2 * A)]
-    field_simp [ne_of_gt (Real.sqrt_pos.mpr (hQ n)),
-      ne_of_gt (Real.sqrt_pos.mpr (by positivity : 0 < 2 * A))]
-  rw [hradius, DifferentialGeometry.riemannianClosedBallOf_scaleMetric] at hscaled
-  have hradle : 2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n))) ≤
-      2 * (localPropagationRadius C / Real.sqrt (2 * Q n)) := by
-    have hlpr : 0 ≤ localPropagationRadius C := (localPropagationRadius_pos C.coe_nonneg).le
-    have hsq : Real.sqrt (2 * Q n) ≤ Real.sqrt (2 * (A * Q n)) :=
-      Real.sqrt_le_sqrt (by nlinarith [hQ n])
-    have hdiv := div_le_div_of_nonneg_left hlpr (Real.sqrt_pos.mpr (by linarith [hQ n])) hsq
-    linarith
-  have hUn' : ∀ᶠ τ in 𝓝[<] s n, riemannianBallOf ((G n).flow.base.metric τ) (γ n t).val
-      (2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n)))) ⊆ U n :=
-    hUn.mono fun τ hτ =>
-      (DifferentialGeometry.riemannianBallOf_mono _ _ hradle).trans hτ
-  have hlocal := (L n).scalar_le_on_small_ball_of_gradient_bound_P6L C (mul_pos hA (hQ n))
-    (hqn.trans (mul_le_mul_of_nonneg_right hqA (hQ n).le)) (U n)
-    (hgradient n) (γ n t) hUn' hb (p n) hscaled
-  have hquot : metricScalarAt (L n).metric (p n) / Q n ≤ 6 * A := by
-    apply (div_le_iff₀ (hQ n)).mpr
-    nlinarith only [hlocal]
-  exact hlarge.not_ge hquot
+  apply DifferentialGeometry.Geometry.Comparison.tendsto_of_endpoint_blowup_along_minimizing_rays
+    (M := fun n => (G n).terminalRegularOpen)
+    (fun n x y => riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) x y)
+    (fun n x => metricScalarAt (L n).metric x / Q n)
+    (C := localPropagationRadius C / 2) (rho := rho) (qbar := qbar)
+    (hC := div_pos (localPropagationRadius_pos C.coe_nonneg) (by norm_num))
+    (p := p) ell hell γ f
+  · exact hdist
+  · exact hscalar
+  · exact hp
+  · intro t
+    filter_upwards [hq, hU t] with n hqn hUn
+    exact localGradientBound_P6L P a s G L Q hQ q qbar C U hgradient γ t n hqn hUn
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

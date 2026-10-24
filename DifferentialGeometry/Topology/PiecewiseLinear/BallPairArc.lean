@@ -121,6 +121,61 @@ theorem isPLBallPair_convexHull_arc_of_radial [FiniteDimensional ℝ E] {n : ℕ
   have h := isPLBallPair_coneSet_arc_of_radial hL hsph hvzL hvz hpv hpz hrad
   rwa [← coneComplex_space_eq_coneSet hL, coneComplex_simplexBoundary_space hT h2 hp] at h
 
+private theorem isRadiallyInjective_pair_of_not_sameRay {p x y : E}
+    (hxy : ¬ SameRay ℝ (x - p) (y - p))
+    (hyx : ¬ SameRay ℝ (y - p) (x - p)) :
+    IsRadiallyInjective p ({x, y} : Set E) := by
+  rintro a ha b hb t ht hab
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
+  rcases ha with ha | ha
+  · rw [ha] at hab ⊢
+    rcases hb with hb | hb
+    · rw [hb]
+    · rw [hb] at hab
+      exfalso
+      apply hxy
+      have h : y - p = t • (x - p) := by rw [hab, add_sub_cancel_left]
+      exact Or.inr (Or.inr ⟨t, 1, ht, one_pos, by rw [h, one_smul]⟩)
+  · rw [ha] at hab ⊢
+    rcases hb with hb | hb
+    · rw [hb] at hab
+      exfalso
+      apply hyx
+      have h : x - p = t • (y - p) := by rw [hab, add_sub_cancel_left]
+      exact Or.inr (Or.inr ⟨t, 1, ht, one_pos, by rw [h, one_smul]⟩)
+    · rw [hb]
+
+private theorem not_sameRay_of_eq_neg_smul {u v : E} {c : ℝ} (hc : c < 0) (hu : u ≠ 0)
+    (h : v = c • u) : ¬ SameRay ℝ u v := by
+  rintro (hzero | hzero | ⟨r₁, r₂, hr₁, hr₂, heq⟩)
+  · exact hu hzero
+  · rw [h, smul_eq_zero] at hzero
+    rcases hzero with hc0 | hu0
+    · linarith
+    · exact hu hu0
+  · rw [h, ← mul_smul] at heq
+    have hcoef : r₁ = r₂ * c := smul_left_injective ℝ hu heq
+    nlinarith
+
+private theorem not_sameRay_of_linearIndependent {p x y : E}
+    (h : LinearIndependent ℝ ![x - p, y - p]) :
+    ¬ SameRay ℝ (x - p) (y - p) := by
+  intro hs
+  have hx0 : x - p ≠ 0 := by simpa using h.ne_zero (0 : Fin 2)
+  have hy0 : y - p ≠ 0 := by simpa using h.ne_zero (1 : Fin 2)
+  obtain ⟨a, b, ha, hb, hab⟩ := hs.exists_pos hx0 hy0
+  have hrel : a • (x - p) + (-b) • (y - p) = 0 := by
+    rw [neg_smul, ← sub_eq_add_neg, hab, sub_self]
+  have hcoef := (LinearIndependent.pair_iff.mp h) a (-b) hrel
+  linarith [hcoef.1, ha]
+
+private theorem linearIndependent_swap_pair {u v : E}
+    (h : LinearIndependent ℝ ![u, v]) : LinearIndependent ℝ ![v, u] := by
+  rw [LinearIndependent.pair_iff] at h ⊢
+  intro a b hab
+  obtain ⟨ha, hb⟩ := h b a (by rw [← hab]; abel)
+  exact ⟨hb, ha⟩
+
 theorem isRadiallyInjective_pair_of_mem_openSegment {z d q : E} (hzd : z ≠ d)
     (hq : q ∈ openSegment ℝ z d) : IsRadiallyInjective q ({z, d} : Set E) := by
   obtain ⟨a, b, ha, hb, hab, rfl⟩ := hq
@@ -131,46 +186,22 @@ theorem isRadiallyInjective_pair_of_mem_openSegment {z d q : E} (hzd : z ≠ d)
   have hzq : z - (a • z + b • d) = (-b) • (d - z) := by
     rw [smul_sub]
     match_scalars <;> linarith
-  have hcancel : ∀ α β : ℝ, α • (d - z) = β • (d - z) → α = β := by
-    intro α β h
-    have h0 : (α - β) • (d - z) = 0 := by rw [sub_smul, h]; abel
-    rcases smul_eq_zero.mp h0 with h' | h'
-    · exact sub_eq_zero.mp h'
-    · exact absurd h' hsub
-  rintro x hx y hy t ht hxy
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
-  rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-  · rfl
-  · exfalso
-    have hstep : y - (a • x + b • y) = t • (x - (a • x + b • y)) := sub_eq_iff_eq_add'.mpr hxy
-    rw [hdq, hzq, ← mul_smul] at hstep
-    have hcoef : a = t * -b := hcancel _ _ hstep
-    nlinarith [mul_pos ht hb]
-  · exfalso
-    have hstep : y - (a • y + b • x) = t • (x - (a • y + b • x)) := sub_eq_iff_eq_add'.mpr hxy
-    rw [hzq, hdq, ← mul_smul] at hstep
-    have hcoef : -b = t * a := hcancel _ _ hstep
-    nlinarith [mul_pos ht ha]
-  · rfl
+  have hdq_ne : d - (a • z + b • d) ≠ 0 := by
+    rw [hdq]
+    exact smul_ne_zero ha.ne' hsub
+  have hzq_eq : z - (a • z + b • d) = (-(b / a)) • (d - (a • z + b • d)) := by
+    rw [hdq, hzq, ← mul_smul]
+    congr 1
+    field_simp [ha.ne']
+  have hneg : -(b / a) < 0 := neg_lt_zero.mpr (div_pos hb ha)
+  have hyx : ¬ SameRay ℝ (d - (a • z + b • d)) (z - (a • z + b • d)) :=
+    not_sameRay_of_eq_neg_smul hneg hdq_ne hzq_eq
+  exact isRadiallyInjective_pair_of_not_sameRay (fun h => hyx h.symm) hyx
 
 theorem isRadiallyInjective_pair_of_linearIndependent {p x y : E}
     (h : LinearIndependent ℝ ![x - p, y - p]) : IsRadiallyInjective p ({x, y} : Set E) := by
-  have hswap : ∀ {u v : E}, LinearIndependent ℝ ![u, v] → LinearIndependent ℝ ![v, u] := by
-    intro u v hind
-    rw [LinearIndependent.pair_iff] at hind ⊢
-    intro sc tc hst
-    obtain ⟨h1, h2⟩ := hind tc sc (by rw [← hst]; abel)
-    exact ⟨h2, h1⟩
-  have hcross : ∀ {u v : E}, LinearIndependent ℝ ![u, v] → ∀ t : ℝ, v ≠ t • u := by
-    intro u v hind t hv
-    have h0 : (-t) • u + (1 : ℝ) • v = 0 := by rw [hv]; module
-    exact one_ne_zero (LinearIndependent.pair_iff.mp hind (-t) 1 h0).2
-  rintro a ha b hb t ht hab
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
-  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-  · rfl
-  · exact absurd (by rw [hab]; abel : b - p = t • (a - p)) (hcross h t)
-  · exact absurd (by rw [hab]; abel : b - p = t • (a - p)) (hcross (hswap h) t)
-  · rfl
+  exact isRadiallyInjective_pair_of_not_sameRay
+    (not_sameRay_of_linearIndependent h)
+    (not_sameRay_of_linearIndependent (linearIndependent_swap_pair h))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

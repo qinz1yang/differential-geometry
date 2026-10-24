@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+import DifferentialGeometry.Topology.Connected.FiniteUnion
 
 open Set
 
@@ -12,9 +13,11 @@ theorem exists_embedding_of_isPLSphere_one_subfamily {ι κ : Type*} [Finite ι]
     (hCdis : Pairwise fun i j => Disjoint (C i) (C j))
     (hsub : ∀ k, C k ⊆ ⋃ i, J i) : ∃ a : κ ↪ ι, ∀ k, C k = J (a k) := by
   have hex (k : κ) : ∃ i, C k = J i := by
-    obtain ⟨i, hi⟩ := subset_of_isPreconnected_of_iUnion_isClosed
-      (fun i => (hJ i).isPolyhedron.isClosed) hJdis (hC k).isConnected.isPreconnected
-      (hC k).nonempty (hsub k)
+    obtain ⟨i, hi, -⟩ :=
+      exists_subset_of_isPreconnected_subset_iUnion_of_pairwiseDisjoint
+        (fun i => (hJ i).isPolyhedron.isClosed) (hC k).isConnected.isPreconnected
+        (hC k).nonempty (hsub k) (fun i j hij => disjoint_left.mpr fun y _ hy =>
+          disjoint_left.mp (hJdis hij) hy.1 hy.2)
     exact ⟨i, eq_of_subset_of_isPLSphere_one (hC k) (hJ i) hi⟩
   choose a ha using hex
   refine ⟨⟨a, ?_⟩, ha⟩

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Corner
 
 set_option autoImplicit false
 
@@ -44,15 +45,22 @@ variable (Rw : Rows W E)
 theorem exists_open_avoid (c : Rw.circle.Base) :
     ∃ V : Set Rw.circle.Base, IsOpen V ∧ c ∈ V ∧
       ∀ f : Rw.CircleFace, c ∉ Rw.baseTrace f → Disjoint (Rw.baseTrace f) V := by
-  have := Rw.finite_circleFace
-  refine ⟨(⋃ f ∈ {f : Rw.CircleFace | c ∉ Rw.baseTrace f}, Rw.baseTrace f)ᶜ, ?_, ?_, ?_⟩
-  · exact ((toFinite _).isClosed_biUnion fun f _ =>
-      (Rw.isCompact_baseTrace f).isClosed).isOpen_compl
-  · intro hc
-    obtain ⟨f, hf, hcf⟩ := mem_iUnion₂.1 hc
-    exact hf hcf
-  · intro f hf
-    exact Set.disjoint_left.2 fun c' hc' hc'V => hc'V (mem_iUnion₂.2 ⟨f, hf, hc'⟩)
+  classical
+  have hfin : (Set.univ : Set Rw.CircleFace).Finite :=
+    @Set.finite_univ Rw.CircleFace Rw.finite_circleFace
+  have hchoose : ∀ f : Rw.CircleFace, ∃ V : Set Rw.circle.Base, IsOpen V ∧ c ∈ V ∧
+      (c ∉ Rw.baseTrace f → Disjoint (Rw.baseTrace f) V) := by
+    intro f
+    by_cases hf : c ∉ Rw.baseTrace f
+    · obtain ⟨U, V, hU, hV, hsub, hcV, hdisj⟩ :=
+        (Rw.isCompact_baseTrace f).separation_of_notMem hf
+      exact ⟨V, hV, hcV, fun _ => hdisj.mono_left hsub⟩
+    · exact ⟨Set.univ, isOpen_univ, Set.mem_univ c, fun h => (hf h).elim⟩
+  choose V hV hcV hdisj using hchoose
+  refine ⟨⋂ f, V f, ?_, mem_iInter.2 hcV, ?_⟩
+  · simpa using hfin.isOpen_biInter (fun i _ => hV i)
+  intro f hf
+  exact (hdisj f hf).mono_right (Set.iInter_subset V f)
 
 variable {Rw} in
 theorem mem_cbase_iff_of_mem_base {e : Rw.edge.EdgeEnd} {c : Rw.circle.Base}
@@ -210,59 +218,12 @@ theorem false_of_single_label_at_corner (e : Rw.edge.EdgeEnd)
     (hφ0 : φ (Rw.junctions.rimBase e.1) = 0)
     (hdφ : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φ (Rw.junctions.rimBase e.1) ≠ 0)
     (hcb : ∀ c ∈ U, c ∈ Rw.circle.cbase ↔ φ c ≤ 0) : False := by
-  set c₀ := Rw.junctions.rimBase e.1 with hc₀
-  set κ := Rw.labelledTubes.chart e with hκ
-  let K := κ.toOpenPartialHomeomorph
-  have hsrc : c₀ ∈ K.source := by
-    change c₀ ∈ κ.source
-    rw [Rw.labelledTubes.chart_source e]
-    exact Rw.labelledTubes.rimBase_mem e
-  have hK0 : K c₀ = 0 := Rw.labelledTubes.chart_center e
-  have htgt : (0 : ℝ × ℝ) ∈ K.target := hK0 ▸ K.map_source hsrc
-  have hsymm0 : K.symm 0 = c₀ := by rw [← hK0]; exact K.left_inv hsrc
-  have hsymm : Tendsto K.symm (𝓝 0) (𝓝 c₀) := by
-    have h := K.continuousAt_symm htgt
-    rwa [ContinuousAt, hsymm0] at h
-  set g : ℝ × ℝ → ℝ := fun q => φ (K.symm q) with hg
-  have hQ : ∀ᶠ q in 𝓝 (0 : ℝ × ℝ), (g q ≤ 0 ↔ 0 ≤ q.1 ∧ 0 ≤ q.2) := by
-    have hev1 : ∀ᶠ q in 𝓝 (0 : ℝ × ℝ), q ∈ K.target := K.open_target.mem_nhds htgt
-    have hev2 : ∀ᶠ q in 𝓝 (0 : ℝ × ℝ), K.symm q ∈ (U : Set Rw.circle.Base) ∩ K.source :=
-      hsymm.eventually ((U.isOpen.inter K.open_source).mem_nhds ⟨hcU, hsrc⟩)
-    filter_upwards [hev1, hev2] with q hq1 hq2
-    have hqb : K.symm q ∈ Rw.labelledTubes.base e := by
-      have h := hq2.2
-      change _ ∈ κ.source at h
-      rw [Rw.labelledTubes.chart_source e] at h
-      exact h
-    rw [hg]
-    simp only
-    rw [← hcb _ hq2.1, mem_cbase_iff_of_mem_base hqb]
-    have hr : κ (K.symm q) = q := K.right_inv hq1
-    rw [hr]
-  have hφat : ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ φ c₀ := hφ.contMDiffAt (U.isOpen.mem_nhds hcU)
-  have hsymmat : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) (𝓡 2) ∞ K.symm 0 :=
-    (κ.symm.contMDiffOn 0 htgt).contMDiffAt (K.open_target.mem_nhds htgt)
-  have hgat : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ g 0 := by
-    have hφat' : ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ φ (K.symm 0) := by rw [hsymm0]; exact hφat
-    exact hφat'.comp 0 hsymmat
-  have hgd : DifferentiableAt ℝ g 0 :=
-    mdifferentiableAt_iff_differentiableAt.1 (hgat.mdifferentiableAt (by decide))
-  have hg0 : g 0 = 0 := by rw [hg]; simp only; rw [hsymm0]; exact hφ0
-  have hgne : fderiv ℝ g 0 ≠ 0 := by
-    intro h0
-    apply hdφ
-    have heq : φ =ᶠ[𝓝 c₀] g ∘ K := by
-      filter_upwards [K.open_source.mem_nhds hsrc] with c hc
-      simp only [hg, Function.comp_apply]
-      rw [K.left_inv hc]
-    have hKat : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ × ℝ) K c₀ :=
-      κ.mdifferentiableAt (by decide) hsrc
-    have hgat' : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) g (K c₀) := by
-      rw [hK0]
-      exact hgat.mdifferentiableAt (by decide)
-    rw [heq.mfderiv_eq, mfderiv_comp c₀ hgat' hKat, hK0, mfderiv_eq_fderiv, h0]
-    rfl
-  exact not_eventually_iff_quadrant_of_hasFDerivAt hgd.hasFDerivAt hg0 hgne hQ
+  exact DifferentialGeometry.Topology.Manifold.false_of_single_label_at_corner hcU hφ hφ0 hdφ hcb
+    (by rw [Rw.labelledTubes.chart_source e]; exact Rw.labelledTubes.rimBase_mem e)
+    (Rw.labelledTubes.chart_center e)
+    (fun y hy => by
+      rw [Rw.labelledTubes.chart_source e] at hy
+      exact mem_cbase_iff_of_mem_base hy)
 
 variable {Rw} in
 theorem mem_localFaces_iff_GTR {c : Rw.circle.Base} (hc : c ∈ frontier Rw.circle.cbase)

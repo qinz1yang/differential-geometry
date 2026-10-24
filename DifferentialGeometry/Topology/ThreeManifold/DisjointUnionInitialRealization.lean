@@ -13,6 +13,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
 import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
 import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStep
+import DifferentialGeometry.Topology.Connected.Sigma
 
 noncomputable section
 
@@ -41,24 +42,6 @@ private theorem disjoint_sigmaMk_image_of_eq {ι : Type u} {M : ι → Type u} {
     Disjoint (Sigma.mk i '' A) (Sigma.mk i' '' B) := by
   cases h
   exact disjoint_sigmaMk_image hd
-
-private theorem connectedComponents_mk_sigmaMk_eq_iff {ι : Type u} {M : ι → Type u}
-    [∀ i, TopologicalSpace (M i)] [∀ i, PreconnectedSpace (M i)]
-    {i i' : ι} (y : M i) (y' : M i') :
-    ConnectedComponents.mk (⟨i, y⟩ : Σ j, M j) = ConnectedComponents.mk (⟨i', y'⟩ : Σ j, M j) ↔
-      i = i' := by
-  constructor
-  · intro h
-    have hmem : (⟨i', y'⟩ : Σ j, M j) ∈ connectedComponent (⟨i, y⟩ : Σ j, M j) :=
-      (ConnectedComponents.coe_eq_coe').mp h.symm
-    obtain ⟨z, hz⟩ := isPreconnected_connectedComponent.subset_isClopen isClopen_range_sigmaMk
-      ⟨⟨i, y⟩, mem_connectedComponent, ⟨y, rfl⟩⟩ hmem
-    exact (Sigma.mk.inj_iff.mp hz).1
-  · rintro rfl
-    rw [ConnectedComponents.coe_eq_coe']
-    exact (isPreconnected_univ.image _
-        continuous_sigmaMk.continuousOn).subset_connectedComponent ⟨y', trivial, rfl⟩
-      ⟨y, trivial, rfl⟩
 
 end DifferentialGeometry.Topology
 

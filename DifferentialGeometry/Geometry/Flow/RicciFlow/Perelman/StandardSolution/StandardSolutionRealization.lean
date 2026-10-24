@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricFamilyRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarFamilyRegularity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartGramRegularity
 
 set_option autoImplicit false
 noncomputable section
@@ -19,27 +20,16 @@ theorem chartGram_contMDiffOn_of_cartesian
     (x₀ : E) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-      (K ×ˢ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet) := by
-  have hpair := (hg.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))).clm_apply
-    (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))
-  have hgram : ContDiffOn ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-      (K ×ˢ (univ : Set E)) := by
-    apply hpair.congr
-    intro p _
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, TangentBundle.symmL_model_space]
-    rfl
-  rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-  exact (hgram.mono (prod_mono Subset.rfl (subset_univ _))).contMDiffOn
+      (K ×ˢ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet) :=
+  DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric g K hg x₀ i j
 
 theorem rm04FamilyContinuous_of_cartesian
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hK : UniqueDiffOn ℝ K)
     (hg : ContDiffOn ℝ ∞ (cartesianMetricFamily g) (K ×ˢ (univ : Set E))) :
     tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 4 K
-      (fun t x => metricRm04 (g t) x) := by
-  have h := rm04Cont_of_joint g K hK (chartGram_contMDiffOn_of_cartesian g K hg)
-  exact h.congr (fun _ _ _ => by simp only [metricRm04_apply])
+      (fun t x => metricRm04 (g t) x) :=
+  DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOn_metricRm04 g K hK hg
 
 theorem PartialStandardSolution.rm04FamilyContinuous (S : PartialStandardSolution) :
     tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 4 S.domain

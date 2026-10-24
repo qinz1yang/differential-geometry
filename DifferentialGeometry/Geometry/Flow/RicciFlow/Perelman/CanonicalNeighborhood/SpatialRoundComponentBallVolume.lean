@@ -38,25 +38,22 @@ theorem sqrt_scalarAt_mul_le_three_of_rm_le {M : Type u} [TopologicalSpace M]
     Real.sqrt (metricScalarAt g x) * r ≤ 3 := by
   rcases lt_or_ge r 0 with hr | hr
   · nlinarith [Real.sqrt_nonneg (metricScalarAt g x)]
-  set N := normSq0S g x 4 (metricRm04At g x) with hNdef
-  have hN : 0 ≤ N := normSq0S_nonneg _ _ _ _
-  have hscalar : metricScalarAt g x ≤ 9 * Real.sqrt N := by
-    have hh := (le_abs_self (metricScalarAt g x)).trans (scalar_abs_le_rm g x)
-    change metricScalarAt g x ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * _ at hh
-    norm_num [ThreeSpace] at hh
-    exact hh
-  have hsN : Real.sqrt N * r ^ 2 ≤ 1 := by
-    have hsq : (r ^ 2 * Real.sqrt N) ^ 2 ≤ 1 := by
-      rw [mul_pow, ← pow_mul, Real.sq_sqrt hN]
-      exact hcurv
-    have hnn : 0 ≤ r ^ 2 * Real.sqrt N := by positivity
-    nlinarith
+  rcases eq_or_lt_of_le hr with rfl | hrpos
+  · simp
+  have hbound := scalar_abs_le_div_sq_of_rm_bound g x (ne_of_gt hrpos) hcurv
+  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+  rw [hdim] at hbound
+  norm_num at hbound
   rcases le_or_gt (metricScalarAt g x) 0 with hQ | hQ
   · rw [Real.sqrt_eq_zero'.mpr hQ, zero_mul]
     norm_num
   have hQr : (Real.sqrt (metricScalarAt g x) * r) ^ 2 ≤ 3 ^ 2 := by
     rw [mul_pow, Real.sq_sqrt hQ.le]
-    nlinarith [sq_nonneg r]
+    have hmul := mul_le_mul_of_nonneg_right
+      ((le_abs_self (metricScalarAt g x)).trans hbound) (sq_nonneg r)
+    have hdiv : (9 / r ^ 2) * r ^ 2 = 9 := by
+      field_simp [ne_of_gt (sq_pos_of_pos hrpos)]
+    nlinarith
   exact abs_le_of_sq_le_sq' hQr (by norm_num) |>.2
 
 theorem exists_ball_volume_of_spatialRoundComponent (C1 C2 : ℝ) :

@@ -6,7 +6,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Set _root_.MeasureTheory
+open _root_.Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
@@ -34,25 +34,17 @@ omit [I.Boundaryless] in
 private theorem curvature_controlled_point_scalar_le
     (hdim : Module.finrank ℝ E = 3) {r : ℝ} (hr : 0 < r) (x : F.M)
     (hcontrol : r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) : F.S.scalar 0 x ≤ 9 / r ^ 2 := by
-  have hq := pointedFlow_rmNormSq_nonneg F 0 x
-  have hsqrt := Real.sqrt_nonneg (F.rmNormSq (I := I) 0 x)
-  have hsquare := Real.sq_sqrt hq
-  have hproductSquare : (r ^ 2 * Real.sqrt (F.rmNormSq (I := I) 0 x)) ^ 2 ≤ 1 := by
-    calc
-      (r ^ 2 * Real.sqrt (F.rmNormSq (I := I) 0 x)) ^ 2 =
-          r ^ 4 * F.rmNormSq (I := I) 0 x := by rw [mul_pow, hsquare]; ring
-      _ ≤ 1 := hcontrol
-  have hproduct : r ^ 2 * Real.sqrt (F.rmNormSq (I := I) 0 x) ≤ 1 :=
-    (sq_le_sq₀ (mul_nonneg (sq_nonneg r) hsqrt) zero_le_one).mp (by simpa using hproductSquare)
-  have hscalar := scalar_abs_le_rm (F.S.base.metric 0) x
-  change |F.S.scalar 0 x| ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
-    Real.sqrt (F.rmNormSq (I := I) 0 x) at hscalar
-  rw [hdim] at hscalar
+  have hcontrol' : r ^ 4 * Tensor0SBundle.normSq0S (I := I) (F.S.family.metric 0) x 4
+      (metricRm04At (I := I) (F.S.family.metric 0) x) ≤ 1 := by
+    simpa only [PointedFlowData.rmNormSq, SolutionFamily.rm04,
+      SolutionOn.family_metric, metricRm04_apply] using hcontrol
+  have hscalar := scalar_abs_le_div_sq_of_rm_bound (I := I) (F.S.family.metric 0) x
+    (ne_of_gt hr) hcontrol'
+  have hdim' : (Module.finrank ℝ E : ℝ) = 3 := by exact_mod_cast hdim
+  rw [hdim'] at hscalar
   norm_num at hscalar
-  have hscalarUpper : F.S.scalar 0 x ≤ 9 * Real.sqrt (F.rmNormSq (I := I) 0 x) :=
-    (le_abs_self (F.S.scalar 0 x)).trans hscalar
-  apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
-  nlinarith [mul_le_mul_of_nonneg_right hscalarUpper (sq_nonneg r)]
+  simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.family_metric] using
+    (le_abs_self (metricScalarAt (I := I) (F.S.family.metric 0) x)).trans hscalar
 
 theorem ancientKappaThree_controlledBall_scalar_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)

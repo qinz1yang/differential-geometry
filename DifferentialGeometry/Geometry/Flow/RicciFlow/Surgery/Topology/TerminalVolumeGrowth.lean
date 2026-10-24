@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.VolumeGrowt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.VolumeGrowth
 
 set_option autoImplicit false
 noncomputable section
@@ -31,30 +32,24 @@ theorem volume_le_exp_mul_initial {K : ℝ}
     riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t) univ ≤
       ENNReal.ofReal (Real.exp (K * (t - a))) *
         riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ := by
-  obtain ⟨b, htb, hbs⟩ := exists_between ht.2
-  let S := G.closedPrefix b (ht.1.trans_lt htb) hbs
-  have hbound := S.exp_mul_volume_le_endpoint K
-    (fun u hu x => hscalar u ⟨hu.1, hu.2.trans_lt hbs⟩ x)
-    t ⟨ht.1, htb.le⟩
-  change Real.exp (-K * t) *
-      (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t) univ).toReal ≤
-    Real.exp (-K * a) *
-      (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ).toReal at hbound
-  have hmul := mul_le_mul_of_nonneg_left hbound (Real.exp_pos (K * t)).le
-  have hcancel : Real.exp (K * t) * Real.exp (-K * t) = 1 := by
-    rw [← Real.exp_add]
-    ring_nf
-    exact Real.exp_zero
-  have hweight : Real.exp (K * t) * Real.exp (-K * a) = Real.exp (K * (t - a)) := by
-    rw [← Real.exp_add]
-    congr 1
-    ring
-  rw [← mul_assoc, hcancel, one_mul, ← mul_assoc, hweight] at hmul
-  let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (G.flow.base.metric a)
-  let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (G.flow.base.metric t)
-  apply (ENNReal.toReal_le_toReal (measure_ne_top _ _) ?_).mp
-  · simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_pos _).le] using hmul
-  · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
+  let D := RealTimeInterval.closed a t ht.1
+  have hcar : D.carrier ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier := by
+    intro r hr
+    exact ⟨hr.1, lt_of_le_of_lt hr.2 ht.2⟩
+  have hreg : D.regular ⊆ (RealTimeInterval.closedOpen a s G.lt).regular := by
+    intro r hr
+    exact ⟨hr.1, lt_trans hr.2 ht.2⟩
+  have hflow : IsSolutionOn
+      ({ base := { metric := G.flow.base.metric } } :
+        SolutionOn (I := ThreeModel) (M := P.Carrier) D) := by
+    have h := isSolutionOn_timeRestrict (I := ThreeModel) (M := P.Carrier) G.equation hcar hreg
+    change IsSolutionOn
+      ({ base := { metric := G.flow.base.metric } } :
+        SolutionOn (I := ThreeModel) (M := P.Carrier) D) at h
+    exact h
+  exact DifferentialGeometry.PDE.RicciFlow.volume_le_exp_mul_volume_of_scalar_lower_bound
+    (I := ThreeModel) (M := P.Carrier) (g := G.flow.base.metric) (a := a) (t := t) (K := K)
+    ht.1 (fun r hr x => hscalar r ⟨hr.1, lt_of_le_of_lt hr.2 ht.2⟩ x) hflow
 
 theorem TerminalLimitMetric.volume_compact_le_exp_mul_initial
     (L : G.TerminalLimitMetric) {K : ℝ}

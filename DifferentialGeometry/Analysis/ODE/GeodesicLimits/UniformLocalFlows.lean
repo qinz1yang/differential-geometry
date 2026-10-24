@@ -2,6 +2,7 @@ import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
 
 set_option autoImplicit false
 
@@ -47,16 +48,10 @@ theorem _root_.DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow.mono_time
 
 theorem contDiff_smul_of_tsupport_subset {n : WithTop ℕ∞} {Ω : Set F} (hΩ : IsOpen Ω)
     {χ : F → ℝ} (hχ : ContDiff ℝ n χ) (hχΩ : tsupport χ ⊆ Ω) {V : F → F}
-    (hV : ContDiffOn ℝ n V Ω) : ContDiff ℝ n (fun z => χ z • V z) := by
-  rw [contDiff_iff_contDiffAt]
-  intro z
-  by_cases hz : z ∈ Ω
-  · exact hχ.contDiffAt.smul (hV.contDiffAt (hΩ.mem_nhds hz))
-  · have h0 : χ =ᶠ[𝓝 z] 0 := notMem_tsupport_iff_eventuallyEq.mp (fun h => hz (hχΩ h))
-    have hzero : (fun y => χ y • V y) =ᶠ[𝓝 z] fun _ => (0 : F) := by
-      filter_upwards [h0] with y hy
-      simp [hy]
-    exact contDiffAt_const.congr_of_eventuallyEq hzero
+    (hV : ContDiffOn ℝ n V Ω) : ContDiff ℝ n (fun z => χ z • V z) :=
+  contDiffOn_univ.mp
+    (DifferentialGeometry.Analysis.contDiffOn_cutoff_smul (S := univ) hΩ hχ hχΩ
+      (by simpa only [univ_inter] using hV))
 
 theorem exists_isLocalFlow_mapsTo_of_norm_le [CompleteSpace F] {w : F → F} {z₀ : F}
     {a r A M : ℝ≥0} {T : ℝ} (hT : 0 ≤ T) (hw : ∀ z, ‖w z‖ ≤ A)

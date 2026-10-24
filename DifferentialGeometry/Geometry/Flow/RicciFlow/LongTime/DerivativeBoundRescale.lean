@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.DerivWithinScaling
 
 set_option autoImplicit false
 
@@ -67,22 +68,12 @@ theorem derivativeBoundBefore_finalSlab_min_rescale {Ctime : ℝ≥0} {qcan tK :
   have hD := hG y (c * t) hct hq'
   have hfun : (fun v => (((K.rescale c hc).finalSlab hfin).restrictIncoming le_rfl hfin
       le_rfl).flow.scalar v y) =
-      fun v => c • (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
-        (c * v) := by
-    funext v
-    rw [hs, smul_eq_mul]
-  rw [hfun, derivWithin_fun_const_smul_field,
-    derivWithin_comp_mul_left c
-      (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y),
-    LinearOrderedField.smul_Iic hc, hs, smul_eq_mul, smul_eq_mul]
-  set D := derivWithin (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar
-    u y) (Iic (c * t)) (c * t)
-  set Rz := ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * t) y
-  have hc2 : 0 < c ^ 2 := by positivity
-  rw [show |c * (c * D)| = c ^ 2 * |D| by
-      rw [abs_mul, abs_mul, abs_of_pos hc]; ring,
-    show (Ctime : ℝ) * (c * Rz) ^ 2 = c ^ 2 * (Ctime * Rz ^ 2) by ring]
-  exact (mul_le_mul_iff_of_pos_left hc2).mpr hD
+      fun s => c * ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * s) y :=
+    funext fun v => hs v
+  simpa only [hfun, hs] using
+    (derivWithin_const_mul_comp_mul_le_sq
+      (f := fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
+      (C := (Ctime : ℝ)) hc hD)
 
 theorem eventSlabsDerivT_of_full {Ctime : ℝ≥0} {Q : ℝ}
     (h : K.EventSlabsDerivative Ctime Q (Fin.last K.eventCount)) (tK : ℝ) :

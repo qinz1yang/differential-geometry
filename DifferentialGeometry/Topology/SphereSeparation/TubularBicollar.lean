@@ -457,7 +457,21 @@ theorem exists_uniform_normal_bicollar_of_localDiffeomorphAt_zero
   exact isOpenEmbedding_normalFieldParametrization_restrict he hν hSopen
     (hUinj.mono hSU) (fun x ↦ hlocalV ⟨x.1, hSV x.2⟩)
 
-theorem exists_uniform_normal_bicollar
+private noncomputable def uniformNormalStripHomeomorph (a : ℝ) :
+    (Set.univ ×ˢ Ioo (-a) a : Set (SphereTwo × ℝ)) ≃ₜ
+      SphereTwo × (Ioo (-a) a : Set ℝ) :=
+  (Homeomorph.Set.prod (Set.univ : Set SphereTwo) (Ioo (-a) a)).trans
+    ((Homeomorph.Set.univ SphereTwo).prodCongr
+      (Homeomorph.refl (Ioo (-a) a : Set ℝ)))
+
+private noncomputable def uniformNormalStripHomeomorphSymm (a : ℝ) :
+    SphereTwo × (Ioo (-a) a : Set ℝ) ≃ₜ
+      (Set.univ ×ˢ Ioo (-a) a : Set (SphereTwo × ℝ)) :=
+  ((Homeomorph.Set.univ SphereTwo).symm.prodCongr
+    (Homeomorph.refl (Ioo (-a) a : Set ℝ))).trans
+      (Homeomorph.Set.prod (Set.univ : Set SphereTwo) (Ioo (-a) a)).symm
+
+private theorem isLocalDiffeomorphAt_normalFieldParametrization_zero
     {e ν : SphereTwo → EuclideanThree}
     (he : Manifold.IsSmoothEmbedding
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
@@ -465,66 +479,26 @@ theorem exists_uniform_normal_bicollar
     (hν : ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
       (modelWithCornersSelf ℝ EuclideanThree) ∞ ν)
     (hνnormal : ∀ p, ν p ∈ embeddedSphereNormalLine e p)
-    (hνne : ∀ p, ν p ≠ 0) :
-    ∃ a : ℝ, 0 < a ∧
-      Topology.IsOpenEmbedding
-        (fun z : (Set.univ ×ˢ Ioo (-a) a : Set (SphereTwo × ℝ)) ↦
-          normalFieldParametrization e ν z.1) := by
-  have hpoint : ∀ p : SphereTwo,
-      ∃ U ∈ 𝓝 (p, (0 : ℝ)), IsOpen U ∧
-        Topology.IsOpenEmbedding
-          (U.domRestrict (normalFieldParametrization e ν)) := by
-    intro p
-    exact
-      exists_nhds_isOpenEmbedding_domRestrict_of_contMDiffAt_of_bijective_mfderiv
-        ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod
-          (modelWithCornersSelf ℝ ℝ))
-        (modelWithCornersSelf ℝ EuclideanThree) (by simp)
-        (contMDiff_normalFieldParametrization he hν).contMDiffAt
-        (bijective_mfderiv_normalFieldParametrization_zero
-          he hν hνnormal hνne p)
-  choose U hUnhds hUopen hUemb using hpoint
-  let V : Set (SphereTwo × ℝ) := ⋃ p : SphereTwo, U p
-  have hVopen : IsOpen V := isOpen_iUnion hUopen
-  have hzeroV : normalZeroSection ⊆ V := by
-    rintro _ ⟨p, rfl⟩
-    exact mem_iUnion.mpr ⟨p, mem_of_mem_nhds (hUnhds p)⟩
-  have hlocalV : ∀ x ∈ V, ∃ W : Set (SphereTwo × ℝ),
-      IsOpen W ∧ x ∈ W ∧
-        Topology.IsOpenEmbedding
-          (W.domRestrict (normalFieldParametrization e ν)) := by
-    intro x hxV
-    rcases mem_iUnion.mp hxV with ⟨p, hxp⟩
-    exact ⟨U p, hUopen p, hxp, hUemb p⟩
-  have hzero_inj : Set.InjOn (normalFieldParametrization e ν)
-      normalZeroSection := by
-    rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ hpq
-    apply Prod.ext
-    · exact he.isEmbedding.injective (by simpa using hpq)
-    · rfl
-  have hFcont : Continuous (normalFieldParametrization e ν) :=
-    (contMDiff_normalFieldParametrization he hν).continuous
-  have hlocalinj : ∀ x ∈ normalZeroSection,
-      ∃ W ∈ 𝓝 x, Set.InjOn (normalFieldParametrization e ν) W := by
-    rintro _ ⟨p, rfl⟩
-    exact ⟨U p, hUnhds p,
-      Set.injOn_iff_injective.mpr (hUemb p).injective⟩
-  obtain ⟨G, hGopen, hzeroG, hGinj⟩ :=
-    hzero_inj.exists_isOpen_superset isCompact_normalZeroSection
-      (fun _ _ ↦ hFcont.continuousAt) hlocalinj
-  have hzeroGV : normalZeroSection ⊆ G ∩ V :=
-    fun _ hx ↦ ⟨hzeroG hx, hzeroV hx⟩
-  obtain ⟨a, ha, hstrip⟩ :=
-    exists_uniform_axial_interval_subset (hGopen.inter hVopen) hzeroGV
-  let S : Set (SphereTwo × ℝ) := Set.univ ×ˢ Ioo (-a) a
-  have hSopen : IsOpen S := isOpen_univ.prod isOpen_Ioo
-  have hSG : S ⊆ G := fun x hx ↦ (hstrip hx).1
-  have hSV : S ⊆ V := fun x hx ↦ (hstrip hx).2
-  refine ⟨a, ha, ?_⟩
-  change Topology.IsOpenEmbedding
-    (fun z : S ↦ normalFieldParametrization e ν z.1)
-  exact isOpenEmbedding_normalFieldParametrization_restrict_of_local
-    he hν hSopen (hGinj.mono hSG) (fun x hx ↦ hlocalV x (hSV hx))
+    (hνne : ∀ p, ν p ≠ 0) (p : SphereTwo) :
+    IsLocalDiffeomorphAt
+      ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod
+        (modelWithCornersSelf ℝ ℝ))
+      (modelWithCornersSelf ℝ EuclideanThree) ∞
+      (normalFieldParametrization e ν) (p, (0 : ℝ)) := by
+  have hF := contMDiff_normalFieldParametrization he hν
+  let T : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanThree :=
+    mfderiv
+      ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod
+        (modelWithCornersSelf ℝ ℝ))
+      (modelWithCornersSelf ℝ EuclideanThree)
+      (normalFieldParametrization e ν) (p, (0 : ℝ))
+  have hbij :=
+    bijective_mfderiv_normalFieldParametrization_zero he hν hνnormal hνne p
+  let A := ContinuousLinearEquiv.ofBijective T
+    (LinearMap.ker_eq_bot.mpr hbij.1) (LinearMap.range_eq_top.mpr hbij.2)
+  apply Manifold.isLocalDiffeomorphAt_of_hasMFDerivAt_equiv
+    (normalFieldParametrization e ν) hF (p, (0 : ℝ)) A
+  convert! (hF.mdifferentiable (by simp) (p, (0 : ℝ))).hasMFDerivAt using 1
 
 theorem exists_uniform_normal_bicollar_product
     {e ν : SphereTwo → EuclideanThree}
@@ -539,17 +513,41 @@ theorem exists_uniform_normal_bicollar_product
       Topology.IsOpenEmbedding
         (fun z : SphereTwo × (Ioo (-a) a : Set ℝ) ↦
           e z.1 + z.2.1 • ν z.1) := by
+  have hlocalzero : ∀ p : SphereTwo,
+      IsLocalDiffeomorphAt
+        ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod
+          (modelWithCornersSelf ℝ ℝ))
+        (modelWithCornersSelf ℝ EuclideanThree) ∞
+        (normalFieldParametrization e ν) (p, (0 : ℝ)) :=
+    fun p =>
+      isLocalDiffeomorphAt_normalFieldParametrization_zero he hν hνnormal hνne p
   obtain ⟨a, ha, hcollar⟩ :=
-    exists_uniform_normal_bicollar he hν hνnormal hνne
-  let domainEquiv :
-      SphereTwo × (Ioo (-a) a : Set ℝ) ≃ₜ
-        (Set.univ ×ˢ Ioo (-a) a : Set (SphereTwo × ℝ)) :=
-    (((Homeomorph.Set.univ SphereTwo).symm.prodCongr
-      (Homeomorph.refl (Ioo (-a) a : Set ℝ))).trans
-        (Homeomorph.Set.prod (Set.univ : Set SphereTwo) (Ioo (-a) a)).symm)
+    exists_uniform_normal_bicollar_of_localDiffeomorphAt_zero he hν hlocalzero
   refine ⟨a, ha, ?_⟩
-  have hcomp := hcollar.comp domainEquiv.isOpenEmbedding
-  simpa [domainEquiv, normalFieldParametrization, Function.comp_def] using hcomp
+  have hcomp := hcollar.comp (uniformNormalStripHomeomorphSymm a).isOpenEmbedding
+  simpa [uniformNormalStripHomeomorphSymm, normalFieldParametrization, Function.comp_def]
+    using hcomp
+
+theorem exists_uniform_normal_bicollar
+    {e ν : SphereTwo → EuclideanThree}
+    (he : Manifold.IsSmoothEmbedding
+      (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
+      (modelWithCornersSelf ℝ EuclideanThree) ∞ e)
+    (hν : ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin 2)))
+      (modelWithCornersSelf ℝ EuclideanThree) ∞ ν)
+    (hνnormal : ∀ p, ν p ∈ embeddedSphereNormalLine e p)
+    (hνne : ∀ p, ν p ≠ 0) :
+    ∃ a : ℝ, 0 < a ∧
+      Topology.IsOpenEmbedding
+        (fun z : (Set.univ ×ˢ Ioo (-a) a : Set (SphereTwo × ℝ)) ↦
+          normalFieldParametrization e ν z.1) := by
+  obtain ⟨a, ha, hproduct⟩ :=
+    exists_uniform_normal_bicollar_product he hν hνnormal hνne
+  refine ⟨a, ha, ?_⟩
+  have hcomp := hproduct.comp (uniformNormalStripHomeomorph a).isOpenEmbedding
+  convert hcomp using 1
+  funext z
+  rfl
 
 theorem exists_partialDiffeomorph_normalFieldParametrization
     {e ν : SphereTwo → EuclideanThree} (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
@@ -558,18 +556,10 @@ theorem exists_partialDiffeomorph_normalFieldParametrization
     ∃ Φ : _root_.PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3)
         (SphereTwo × ℝ) EuclideanThree ∞,
       normalZeroSection ⊆ Φ.source ∧ Φ.toFun = normalFieldParametrization e ν := by
-  have hF := contMDiff_normalFieldParametrization he hν
   have hlocal : IsLocalDiffeomorphOn ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) ∞
       (normalFieldParametrization e ν) normalZeroSection := by
     rintro ⟨_, p, rfl⟩
-    let T : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanThree :=
-      mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) (normalFieldParametrization e ν) (p, 0)
-    have hbij := bijective_mfderiv_normalFieldParametrization_zero he hν hνnormal hνne p
-    let A := ContinuousLinearEquiv.ofBijective T
-      (LinearMap.ker_eq_bot.mpr hbij.1) (LinearMap.range_eq_top.mpr hbij.2)
-    apply Manifold.isLocalDiffeomorphAt_of_hasMFDerivAt_equiv
-      (normalFieldParametrization e ν) hF (p, 0) A
-    convert! (hF.mdifferentiable (by simp) (p, 0)).hasMFDerivAt using 1
+    exact isLocalDiffeomorphAt_normalFieldParametrization_zero he hν hνnormal hνne p
   have hinj : InjOn (normalFieldParametrization e ν) normalZeroSection := by
     rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩ hpq
     exact Prod.ext (he.isEmbedding.injective (by simpa using hpq)) rfl

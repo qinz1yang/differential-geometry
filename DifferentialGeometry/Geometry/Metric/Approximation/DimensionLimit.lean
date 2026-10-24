@@ -133,25 +133,36 @@ theorem exists_geodesic_pointedGHConverges_dimH_le_of_eventual_polynomial_nets
   exact ⟨Y, m, q, φ, hφ, hproper, hconv, hdim,
     hconv.exists_metric_segment_of_source_curves (fun i => hcurves (φ i))⟩
 
-private theorem polynomial_nets_closedBall_of_ceil_covering
-    (h : PointedGHConverges p q) (n : ℕ) (B : ℝ → ℝ)
+private theorem polynomial_covering_of_ceil_covering (n : ℕ) (B : ℝ → ℝ)
     (hB : ∀ R : ℝ, 0 < R → 0 ≤ B R)
     (hcover : ∀ R : ℝ, 0 < R → ∀ η : ℝ, 0 < η → η ≤ 1 →
       ∀ᶠ i in atTop, ∃ F : Finset (X i), F.card ≤ (1 + Nat.ceil (B R / η)) ^ n ∧
         (∀ x ∈ F, dist x (p i) ≤ R) ∧
-        ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η)
-    {R : ℝ} (hR : 0 < R) :
-    ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ T : Finset Y,
-      (∀ y ∈ T, y ∈ Metric.closedBall q R) ∧
-      (T.card : ℝ) ≤ (2 + 4 * B (R + 1)) ^ n * δ ^ (-(n : ℝ)) ∧
-      ∀ y ∈ Metric.closedBall q R, ∃ z ∈ T, dist y z ≤ δ := by
-  intro δ hδ hδone
-  obtain ⟨T, hcard, hTin, hTnet⟩ :=
-    h.exists_internal_finset_net_of_ceil_covering n hR hδ hδone (hB (R + 1) (by linarith))
-      (hcover (R + 1) (by linarith) (δ / 4) (by positivity) (by linarith))
-  exact ⟨T, hTin, hcard, fun y hy => by
-    obtain ⟨z, hz, hyz⟩ := hTnet y hy
-    exact ⟨z, hz, hyz.le⟩⟩
+        ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η) :
+    ∀ R : ℝ, 0 < R → ∃ C : ℝ, 0 < C ∧
+      ∀ η : ℝ, 0 < η → η ≤ 1 →
+        ∀ᶠ i in atTop, ∃ F : Finset (X i), (F.card : ℝ) ≤ C * η ^ (-(n : ℝ)) ∧
+          (∀ x ∈ F, dist x (p i) ≤ R) ∧
+          ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η := by
+  intro R hR
+  refine ⟨(B R + 2) ^ n, pow_pos (by linarith [hB R hR]) n, fun η hη hηone => ?_⟩
+  filter_upwards [hcover R hR η hη hηone] with i hi
+  obtain ⟨F, hcard, hFin, hnet⟩ := hi
+  have hceil : (Nat.ceil (B R / η) : ℝ) < B R / η + 1 :=
+    Nat.ceil_lt_add_one (div_nonneg (hB R hR) hη.le)
+  have htwo : (2 : ℝ) ≤ 2 / η := by
+    rw [le_div_iff₀ hη]
+    linarith
+  have hbase : (1 + (Nat.ceil (B R / η) : ℝ)) ≤ (B R + 2) / η := by
+    rw [add_div]
+    linarith
+  have hpow : (1 + (Nat.ceil (B R / η) : ℝ)) ^ n ≤ ((B R + 2) / η) ^ n :=
+    pow_le_pow_left₀ (by positivity) hbase n
+  have hcast : (F.card : ℝ) ≤ (1 + (Nat.ceil (B R / η) : ℝ)) ^ n := by
+    exact_mod_cast hcard
+  have hrhs : ((B R + 2) / η) ^ n = (B R + 2) ^ n * η ^ (-(n : ℝ)) := by
+    rw [div_pow, Real.rpow_neg hη.le, Real.rpow_natCast, div_eq_mul_inv]
+  exact ⟨F, hcast.trans (hpow.trans_eq hrhs), hFin, hnet⟩
 
 theorem PointedGHConverges.hausdorffMeasure_univ_zero_of_ceil_covering
     [MeasurableSpace Y] [BorelSpace Y]
@@ -163,13 +174,8 @@ theorem PointedGHConverges.hausdorffMeasure_univ_zero_of_ceil_covering
         ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η)
     {s : ℝ} (hs : (n : ℝ) < s) :
     MeasureTheory.Measure.hausdorffMeasure s (univ : Set Y) = 0 := by
-  rw [← iUnion_closedBall_nat_add_one q]
-  apply MeasureTheory.Measure.hausdorffMeasure_iUnion_zero_of_polynomial_nets
-    (fun i : ℕ => Metric.closedBall q ((i : ℝ) + 1)) (Nat.cast_nonneg n) _ hs
-  intro i
-  have hBi := hB ((i : ℝ) + 1 + 1) (by positivity)
-  refine ⟨(2 + 4 * B ((i : ℝ) + 1 + 1)) ^ n, by positivity, ?_⟩
-  exact polynomial_nets_closedBall_of_ceil_covering h n B hB hcover (by positivity)
+  exact PointedGHConverges.hausdorffMeasure_univ_zero_of_polynomial_covering h
+    (Nat.cast_nonneg n) (polynomial_covering_of_ceil_covering n B hB hcover) hs
 
 theorem PointedGHConverges.dimH_le_of_ceil_covering
     (h : PointedGHConverges p q) (n : ℕ) (B : ℝ → ℝ)
@@ -179,14 +185,7 @@ theorem PointedGHConverges.dimH_le_of_ceil_covering
         (∀ x ∈ F, dist x (p i) ≤ R) ∧
         ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η) :
     dimH (univ : Set Y) ≤ n := by
-  rw [← iUnion_closedBall_nat_add_one q]
-  have hn : ENNReal.ofReal (n : ℝ) = n := by simp
-  rw [← hn]
-  apply dimH_iUnion_le_of_polynomial_nets
-    (fun i : ℕ => Metric.closedBall q ((i : ℝ) + 1)) (Nat.cast_nonneg n)
-  intro i
-  have hBi := hB ((i : ℝ) + 1 + 1) (by positivity)
-  refine ⟨(2 + 4 * B ((i : ℝ) + 1 + 1)) ^ n, by positivity, ?_⟩
-  exact polynomial_nets_closedBall_of_ceil_covering h n B hB hcover (by positivity)
+  simpa using PointedGHConverges.dimH_le_of_polynomial_covering h (Nat.cast_nonneg n)
+    (polynomial_covering_of_ceil_covering n B hB hcover)
 
 end DifferentialGeometry.MetricGeometry

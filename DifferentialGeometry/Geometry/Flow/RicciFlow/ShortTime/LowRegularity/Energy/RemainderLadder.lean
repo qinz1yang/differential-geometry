@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.TameBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderJetBounds
+import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameInterpolation
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -57,25 +59,8 @@ theorem operatorFieldApplication_cap_hs_affine_le
             εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ +
               Cop m * (1 + R₀) *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ := by
-  classical
-  obtain ⟨Clower, hCl_nn, hfam⟩ :=
-    exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_le
-      (I := I) (M := M) g₀ a ha εC hεC_nn Kc hKc_nn
-  refine ⟨Clower, hCl_nn, ?_⟩
-  intro R₀ hR₀ C₂ T₀ hball hsup hjets m
-  have h := hfam hR₀ C₂ T₀ hball hsup hjets m T₀ ⟨0, rfl⟩
-  have hshift : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m + 1 : ℕ) : ℝ) T₀‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-      (by push_cast; ring) T₀
-  rw [hshift] at h
-  have hmul : εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ ≤
-      εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ :=
-    mul_le_mul_of_nonneg_left
-      (smoothCcToTensorHs_rawTensorConnLapSmooth_le
-        (I := I) (M := M) g₀ (m : ℝ) T₀) hεC_nn
-  exact le_trans h (add_le_add hmul (le_refl _))
+  exact exists_operatorFieldApplication_tame_bound (I := I) (M := M)
+    g₀ a ha εC hεC_nn Kc hKc_nn
 
 theorem operatorFieldApplication_cap_hs_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -98,25 +83,13 @@ theorem operatorFieldApplication_cap_hs_le
             εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ +
               Cop m *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ := by
-  classical
-  obtain ⟨Clower, hCl_nn, hfam⟩ :=
-    exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_le
-      (I := I) (M := M) g₀ a ha hR₀ εC hεC_nn Kc hKc_nn
-  refine ⟨Clower, hCl_nn, ?_⟩
-  intro C₂ T₀ hball hsup hjets m
-  have h := hfam C₂ T₀ hball hsup hjets m T₀ ⟨0, rfl⟩
-  have hshift : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m + 1 : ℕ) : ℝ) T₀‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T₀‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-      (by push_cast; ring) T₀
-  rw [hshift] at h
-  have hmul : εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ ≤
-      εC * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ :=
-    mul_le_mul_of_nonneg_left
-      (smoothCcToTensorHs_rawTensorConnLapSmooth_le
-        (I := I) (M := M) g₀ (m : ℝ) T₀) hεC_nn
-  exact le_trans h (by linarith only [hmul])
+  obtain ⟨Cop, hCop_nn, hmain⟩ :=
+    exists_operatorFieldApplication_tame_bound (I := I) (M := M)
+      g₀ a ha εC hεC_nn Kc hKc_nn
+  refine ⟨fun m => Cop m * (1 + R₀), fun m => ?_, ?_⟩
+  · exact mul_nonneg (hCop_nn m) (by linarith)
+  · intro C₂ T₀ hball hsup hjets m
+    simpa only [mul_assoc] using hmain hR₀ C₂ T₀ hball hsup hjets m
 
 private lemma hsMono (g₀ : SmoothRiemannianMetric I M)
     {σ τ : ℝ} (hστ : σ ≤ τ) (w : SmoothCcTensor g₀ 0 2) :
@@ -340,42 +313,38 @@ theorem secondOrderAction_ladder_quadratic_background
                 ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 1) T‖ := by
   classical
   obtain ⟨K, hK, hsplit⟩ := lowData_split (I := I) (M := M) g g_bg
-  obtain ⟨Kc, hKc_nn, htower⟩ := secondOrderCoefficient_jet_tower_quadratic (I := I) (M := M) g g_bg
+  obtain ⟨Kc, hKc_nn, htower⟩ :=
+    secondOrderCoefficient_jet_tower_quadratic (I := I) (M := M) g g_bg
   refine ⟨K, hK, ?_⟩
   intro δ hδ0 hδ_le
-  have hεC_nn : (0 : ℝ) ≤ K * (δ / (1 - δ) ^ 2) :=
-    mul_nonneg hK (div_nonneg hδ0 (sq_nonneg _))
-  choose Cop hCop_nn hop using fun R : ℝ =>
-    operatorFieldApplication_cap_hs_le (I := I) (M := M) g 3 (by omega) (abs_nonneg R)
-      (K * (δ / (1 - δ) ^ 2)) hεC_nn Kc hKc_nn
-  refine ⟨Cop, hCop_nn, ?_⟩
-  intro T hT hδg hδZ R hR m
-  have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((3 : ℕ) : ℝ) + 2) T‖ ≤ |R| := by
-    refine le_trans (le_of_eq ?_) (le_trans hR (le_abs_self R))
+  have hgen := exists_secondOrderOperator_all_order_tame_ladder (I := I) (M := M)
+    g 3 (by rw [hDim]; norm_num) Kc hKc_nn K hK
+  obtain ⟨C, hC_nn, hmain⟩ := hgen δ hδ0 hδ_le
+  refine ⟨C, hC_nn, ?_⟩
+  intro T hT hδg hδZ R hR4 m
+  let A : SmoothCcTensor g 0 2 :=
+    (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+      (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction
+        (I := I) (M := M) T
+  let C₂ : SmoothCcTensor g 4 2 :=
+    (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
+      (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient
+  have hA : A = operatorFieldApply (I := I) (M := M) g 4 2 C₂
+      (iteratedCovGrad (I := I) g 0 2 2 T) := rfl
+  have hsup : ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g 4 2 x (C₂.toSection x) ≤
+        (K * (δ / (1 - δ) ^ 2)) ^ 2 :=
+    (hsplit T hT hδ_le hδ0 hδg hδZ).2
+  have hjets : ∀ i : ℕ,
+      ‖iteratedCovGrad (I := I) g 4 2 i C₂‖ ^ 2 ≤
+        Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
+    htower T hT hδ0 hδ_le hδg hδZ
+  have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((3 : ℕ) : ℝ) + 2) T‖ ≤ R := by
+    refine le_trans (le_of_eq ?_) hR4
     exact smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
       (by push_cast; norm_num) T
-  obtain ⟨A, hAdef, hc2pt, hc2jet⟩ :
-      ∃ A : LowerScaleActionCoefficients g,
-        lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
-            (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ = A ∧
-          (∀ x : M,
-            riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-              (A.secondOrderCoefficient.toSection x) ≤ (K * (δ / (1 - δ) ^ 2)) ^ 2) ∧
-          (∀ i : ℕ,
-            ‖iteratedCovGrad (I := I) g 4 2 i A.secondOrderCoefficient‖ ^ 2 ≤
-              Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) :=
-    ⟨lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
-        (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ, rfl,
-      (hsplit T hT hδ_le hδ0 hδg hδZ).2,
-      htower T hT hδ0 hδ_le hδg hδZ⟩
-  rw [hAdef]
-  clear hAdef
-  have hshape : A.secondOrderAction (I := I) (M := M) T =
-      operatorFieldApply (I := I) (M := M) g (2 + 2) 2 A.secondOrderCoefficient
-        (iteratedCovGrad (I := I) g 0 2 2 T) := rfl
-  rw [hshape]
-  exact le_trans (hop R A.secondOrderCoefficient T hball hc2pt hc2jet m) (le_of_eq (by ring))
+  exact hmain T A C₂ R hball hA hsup hjets m
 
 theorem secondOrderAction_ladder_quadratic
     (hDim : Module.finrank ℝ E = 3)
@@ -432,16 +401,35 @@ theorem secondOrderAction_ladder
               Clower m *
                 ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1) T‖ := by
   classical
-  obtain ⟨κ, hκ, hQ⟩ := secondOrderAction_ladder_quadratic (I := I) (M := M) hDim g₀
-  refine ⟨κ, hκ, ?_⟩
+  obtain ⟨K, hK, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
+  obtain ⟨Kc, hKc_nn, htower⟩ :=
+    secondOrderCoefficient_jet_tower_quadratic (I := I) (M := M) g₀ g₀
+  refine ⟨K, hK, ?_⟩
   intro δ hδ0 hδ_le
-  obtain ⟨C, hC_nn, hC⟩ := hQ hδ0 hδ_le
+  have hgen := exists_secondOrderOperator_all_order_tame_ladder (I := I) (M := M)
+    g₀ a (by omega) Kc hKc_nn K hK
+  obtain ⟨C, hC_nn, hmain⟩ := hgen δ hδ0 hδ_le
   refine ⟨fun m => C R₀ m, fun m => hC_nn R₀ m, ?_⟩
   intro T hT hδg hδZ hball m
-  refine hC T hT hδg hδZ ?_ m
-  refine le_trans (hsMono (I := I) (M := M) g₀ ?_ T) hball
-  have h3 : (3 : ℝ) ≤ (a : ℝ) := by exact_mod_cast ha
-  linarith
+  let A : SmoothCcTensor g₀ 0 2 :=
+    (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T
+      (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction
+        (I := I) (M := M) T
+  let C₂ : SmoothCcTensor g₀ 4 2 :=
+    (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T
+      (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderCoefficient
+  have hA : A = operatorFieldApply (I := I) (M := M) g₀ 4 2 C₂
+      (iteratedCovGrad (I := I) g₀ 0 2 2 T) := rfl
+  have hsup : ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (C₂.toSection x) ≤
+        (K * (δ / (1 - δ) ^ 2)) ^ 2 :=
+    (hsplit T hT hδ_le hδ0 hδg hδZ).2
+  have hjets : ∀ i : ℕ,
+      ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2 ≤
+        Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
+          ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) :=
+    htower T hT hδ0 hδ_le hδg hδZ
+  exact hmain T A C₂ R₀ hball hA hsup hjets m
 
 private theorem coeffCap
     (g₀ : SmoothRiemannianMetric I M) (b a : ℕ)

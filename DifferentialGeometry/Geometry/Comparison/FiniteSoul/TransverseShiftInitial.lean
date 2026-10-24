@@ -23,25 +23,34 @@ theorem fderiv_chart_comp_slice {F : ℝ × ℝ → M} {z : ℝ × ℝ} {x₀ : 
     fderiv ℝ (fun w => extChartAt I x₀ (F w)) z ((0 : ℝ), (1 : ℝ)) =
       mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (F z)
         (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (z.1, s)) z.2 1) := by
-  have hzs : F z ∈ (extChartAt I x₀).source := by rwa [extChartAt_source]
-  have hY : DifferentiableAt ℝ (fun w => extChartAt I x₀ (F w)) z := by
-    have h := (mdifferentiableAt_extChartAt hz).comp z hF
-    exact mdifferentiableAt_iff_differentiableAt.mp h
-  have hs1 : HasDerivAt (fun s : ℝ => (s, z.2)) ((1 : ℝ), (0 : ℝ)) z.1 :=
-    (hasDerivAt_id z.1).prodMk (hasDerivAt_const z.1 z.2)
-  have hs2 : HasDerivAt (fun s : ℝ => (z.1, s)) ((0 : ℝ), (1 : ℝ)) z.2 :=
-    (hasDerivAt_const z.2 z.1).prodMk (hasDerivAt_id z.2)
-  have hγ1 : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s => F (s, z.2)) z.1 :=
-    hF.comp z.1 hs1.differentiableAt.mdifferentiableAt
-  have hγ2 : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s => F (z.1, s)) z.2 :=
-    hF.comp z.2 hs2.differentiableAt.mdifferentiableAt
+  have hslice := mfderiv_apply_eq_slice (I := I) hF
+  have hcomp1 : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E)
+      (fun w => extChartAt I x₀ (F w)) z ((1 : ℝ), (0 : ℝ)) =
+      mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (F z)
+        (mfderiv 𝓘(ℝ, ℝ × ℝ) I F z ((1 : ℝ), (0 : ℝ))) :=
+    mfderiv_comp_apply z (I := 𝓘(ℝ, ℝ × ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
+      (f := F) (g := fun y => extChartAt I x₀ y)
+      (mdifferentiableAt_extChartAt (I := I) hz) hF _
+  have hcomp2 : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E)
+      (fun w => extChartAt I x₀ (F w)) z ((0 : ℝ), (1 : ℝ)) =
+      mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) (F z)
+        (mfderiv 𝓘(ℝ, ℝ × ℝ) I F z ((0 : ℝ), (1 : ℝ))) :=
+    mfderiv_comp_apply z (I := 𝓘(ℝ, ℝ × ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
+      (f := F) (g := fun y => extChartAt I x₀ y)
+      (mdifferentiableAt_extChartAt (I := I) hz) hF _
   constructor
-  · have h1 := hY.hasFDerivAt.comp_hasDerivAt z.1 hs1
-    have h2 := Bundle.ContMDiffRiemannianMetric.hasDerivAt_chart_comp_curve hγ1 hz
-    exact h1.unique h2
-  · have h1 := hY.hasFDerivAt.comp_hasDerivAt z.2 hs2
-    have h2 := Bundle.ContMDiffRiemannianMetric.hasDerivAt_chart_comp_curve hγ2 hz
-    exact h1.unique h2
+  · have hf : fderiv ℝ (fun w => extChartAt I x₀ (F w)) z ((1 : ℝ), (0 : ℝ)) =
+        mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) (fun w => extChartAt I x₀ (F w)) z
+          ((1 : ℝ), (0 : ℝ)) := by
+      rw [mfderiv_eq_fderiv]
+      rfl
+    rw [hf, hcomp1, hslice.1]
+  · have hf : fderiv ℝ (fun w => extChartAt I x₀ (F w)) z ((0 : ℝ), (1 : ℝ)) =
+        mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) (fun w => extChartAt I x₀ (F w)) z
+          ((0 : ℝ), (1 : ℝ)) := by
+      rw [mfderiv_eq_fderiv]
+      rfl
+    rw [hf, hcomp2, hslice.2]
 
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

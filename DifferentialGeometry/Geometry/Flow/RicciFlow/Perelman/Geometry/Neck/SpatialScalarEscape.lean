@@ -41,17 +41,12 @@ theorem eventually_disjoint_spatial_neck_window_of_center_scalar_tendsto_atTop
     (hscalar : Tendsto (fun n => metricScalarAt g (p n)) atTop atTop)
     {K : Set M} (hK : IsCompact K) :
     ∀ᶠ n in atTop, Disjoint K ((neck n).map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) := by
-  obtain ⟨B, hB⟩ := hK.bddAbove_image (metricScalar_smooth g).continuous.continuousOn
   have hpos : 0 < 1 - 4323 * eps := by linarith
-  filter_upwards [hscalar.eventually_ge_atTop ((B + 1) / (1 - 4323 * eps))] with n hn
-  apply disjoint_left.mpr
-  intro y hyK hy
-  have hl := ((neck n).scalar_bounds_on_image_window hy).1
-  have hlo : B + 1 ≤ (1 - 4323 * eps) * metricScalarAt g (p n) := by
-    have h := (div_le_iff₀ hpos).mp hn
-    simpa only [mul_comm] using h
-  have hup := hB ⟨y, hyK, rfl⟩
-  linarith
+  have hc : Tendsto (fun n => (1 - 4323 * eps) * metricScalarAt g (p n)) atTop atTop :=
+    hscalar.const_mul_atTop hpos
+  exact DifferentialGeometry.Topology.eventually_disjoint_of_isCompact_of_tendsto_atTop
+    (metricScalar_smooth g).continuous hK hc
+    (fun n y hy => ((neck n).scalar_bounds_on_image_window hy).1)
 
 theorem eventually_disjoint_spatial_neck_window_of_midpoint_avoids_earlier_band
     (heps : eps ≤ 1 / 156000) (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))

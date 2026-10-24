@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 
 open Set Topology
 
@@ -51,61 +52,6 @@ theorem eventually_preserves_strict_order
   filter_upwards [h] with f hf x hx y hy hxy
   exact hf ⟨x, hx⟩ ⟨y, hy⟩ hxy
 
-theorem exists_continuousLinearMap_injOn_preserving_strict_order_and_halfSpace
-    [FiniteDimensional ℝ E] {A B : Set E} (hA : A.Finite) (hB : B.Finite)
-    (ℓ m : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (T : Finset E) (p : E)
-    (hlevel : ∀ v ∈ T, ℓ v = ℓ p) (hside : ∀ v ∈ T, v ≠ p → m p < m v)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ f : E →L[ℝ] ℝ, dist f ℓ < ε ∧ f ≠ 0 ∧ InjOn f A ∧
-      (∀ x ∈ B, ∀ y ∈ B, ℓ x < ℓ y → f x < f y) ∧
-      ∀ x ∈ convexHull ℝ (T : Set E) \ {p}, f p < f x := by
-  have horder := eventually_preserves_strict_order hB ℓ
-  have hclose : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, dist f ℓ < ε := Metric.ball_mem_nhds ℓ hε
-  have hne : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, f ≠ 0 :=
-    isOpen_compl_singleton.mem_nhds hℓ
-  have hgood := hclose.and (hne.and horder)
-  have hcont : Filter.Tendsto (fun t : ℝ => ℓ + t • m) (𝓝 0) (𝓝 ℓ) := by
-    have h : Continuous (fun t : ℝ => ℓ + t • m) :=
-      continuous_const.add (continuous_id.smul continuous_const)
-    simpa only [zero_smul, add_zero] using (h.continuousAt (x := 0)).tendsto
-  obtain ⟨δ, hδ, hδgood⟩ := Metric.mem_nhds_iff.mp (hcont hgood)
-  let t := δ / 2
-  have ht : 0 < t := half_pos hδ
-  have htball : t ∈ Metric.ball (0 : ℝ) δ := by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht]
-    dsimp [t]
-    linarith
-  obtain ⟨hαclose, hαne, hαorder⟩ := hδgood htball
-  let α := ℓ + t • m
-  have hαside : ∀ v ∈ T, v ≠ p → α p < α v := by
-    intro v hv hvp
-    change ℓ p + t * m p < ℓ v + t * m v
-    rw [hlevel v hv]
-    linarith [mul_lt_mul_of_pos_left (hside v hv hvp) ht]
-  have hsideNear : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 α, ∀ v : T, (v : E) ≠ p → f p < f v := by
-    rw [Filter.eventually_all]
-    intro v
-    by_cases hvp : (v : E) = p
-    · exact Filter.Eventually.of_forall fun _ h => (h hvp).elim
-    · filter_upwards [(ContinuousLinearMap.apply ℝ ℝ p).continuous.continuousAt.eventually_lt
-        (ContinuousLinearMap.apply ℝ ℝ (v : E)).continuous.continuousAt (hαside v v.2 hvp)] with f
-            hf
-      exact fun _ => hf
-  have horderNear := eventually_preserves_strict_order hB α
-  have hcloseNear : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 α, dist f ℓ < ε :=
-    Metric.isOpen_ball.mem_nhds hαclose
-  have hneNear : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 α, f ≠ 0 :=
-    isOpen_compl_singleton.mem_nhds hαne
-  obtain ⟨η, hη, hηgood⟩ := Metric.mem_nhds_iff.mp
-    (hcloseNear.and (hneNear.and (horderNear.and hsideNear)))
-  obtain ⟨f, hfclose, hfinj⟩ := exists_continuousLinearMap_injOn hA α hη
-  obtain ⟨hfε, hfne, hforder, hfside⟩ := hηgood hfclose
-  refine ⟨f, hfε, hfne, hfinj, ?_, ?_⟩
-  · intro x hx y hy hxy
-    exact hforder x hx y hy (hαorder x hx y hy hxy)
-  · exact linearMap_lt_on_convexHull_sdiff_singleton f.toLinearMap T p
-      (fun v hv hvp => hfside ⟨v, hv⟩ hvp)
-
 theorem exists_continuousLinearMap_injOn_preserving_strict_order_and_halfSpace_of_isPolyhedron
     [FiniteDimensional ℝ E] {A B : Set E} (hA : A.Finite) (hB : B.Finite)
     (ℓ m : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) {D : Set E} (hD : IsPolyhedron D) (p : E)
@@ -127,8 +73,70 @@ theorem exists_continuousLinearMap_injOn_preserving_strict_order_and_halfSpace_o
     intro v hv
     rw [hT]
     exact K.down_closed hs (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
-  obtain ⟨f, hfε, hfne, hfinj, hforder, hfside⟩ :=
-    exists_continuousLinearMap_injOn_preserving_strict_order_and_halfSpace hA hB ℓ m hℓ T p
-      (fun v hv => hlevel v (hTD hv)) (fun v hv hvp => hside v ⟨hTD hv, hvp⟩) hε
-  exact ⟨f, hfε, hfne, hfinj, hforder, fun x hx => hfside x ⟨hDconv hx.1, hx.2⟩⟩
+  have horder := eventually_preserves_strict_order hB ℓ
+  have hclose : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, dist f ℓ < ε := Metric.ball_mem_nhds ℓ hε
+  have hne : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, f ≠ 0 :=
+    isOpen_compl_singleton.mem_nhds hℓ
+  have hgood := hclose.and (hne.and horder)
+  have hcont : Filter.Tendsto (fun t : ℝ => ℓ + t • m) (𝓝 0) (𝓝 ℓ) := by
+    have h : Continuous (fun t : ℝ => ℓ + t • m) :=
+      continuous_const.add (continuous_id.smul continuous_const)
+    simpa only [zero_smul, add_zero] using (h.continuousAt (x := 0)).tendsto
+  obtain ⟨δ, hδ, hδgood⟩ := Metric.mem_nhds_iff.mp (hcont hgood)
+  let t := δ / 2
+  have ht : 0 < t := half_pos hδ
+  have htball : t ∈ Metric.ball (0 : ℝ) δ := by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht]
+    dsimp [t]
+    linarith
+  obtain ⟨hαclose, hαne, hαorder⟩ := hδgood htball
+  let α := ℓ + t • m
+  have hαside : ∀ v ∈ T, v ≠ p → α p < α v := by
+    intro v hv hvp
+    change ℓ p + t * m p < ℓ v + t * m v
+    rw [hlevel v (hTD hv)]
+    linarith [mul_lt_mul_of_pos_left (hside v ⟨hTD hv, hvp⟩) ht]
+  have hsideNear : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 α, ∀ v : T, (v : E) ≠ p → f p < f v := by
+    rw [Filter.eventually_all]
+    intro v
+    by_cases hvp : (v : E) = p
+    · exact Filter.Eventually.of_forall fun _ h => (h hvp).elim
+    · filter_upwards [(ContinuousLinearMap.apply ℝ ℝ p).continuous.continuousAt.eventually_lt
+        (ContinuousLinearMap.apply ℝ ℝ (v : E)).continuous.continuousAt (hαside v v.2 hvp)] with f
+            hf
+      exact fun _ => hf
+  have horderNear := eventually_preserves_strict_order hB α
+  have hcloseNear : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 α, dist f ℓ < ε :=
+    Metric.isOpen_ball.mem_nhds hαclose
+  have hneNear : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 α, f ≠ 0 :=
+    isOpen_compl_singleton.mem_nhds hαne
+  obtain ⟨η, hη, hηgood⟩ := Metric.mem_nhds_iff.mp
+    (hcloseNear.and (hneNear.and (horderNear.and hsideNear)))
+  obtain ⟨f, hfclose, hfinj⟩ := exists_continuousLinearMap_injOn hA α hη
+  obtain ⟨hfε, hfne, hforder, hfside⟩ := hηgood hfclose
+  refine ⟨f, hfε, hfne, hfinj, ?_, ?_⟩
+  · intro x hx y hy hxy
+    exact hforder x hx y hy (hαorder x hx y hy hxy)
+  · intro x hx
+    have hvert : ∀ v ∈ T, v ≠ p → f p < f v := by
+      intro v hv hvp
+      exact hfside (Subtype.mk v hv) hvp
+    exact linearMap_lt_on_convexHull_sdiff_singleton f.toLinearMap T p hvert x
+      ⟨hDconv hx.1, hx.2⟩
+
+theorem exists_continuousLinearMap_injOn_preserving_strict_order_and_halfSpace
+    [FiniteDimensional ℝ E] {A B : Set E} (hA : A.Finite) (hB : B.Finite)
+    (ℓ m : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (T : Finset E) (p : E)
+    (hlevel : ∀ v ∈ T, ℓ v = ℓ p) (hside : ∀ v ∈ T, v ≠ p → m p < m v)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ f : E →L[ℝ] ℝ, dist f ℓ < ε ∧ f ≠ 0 ∧ InjOn f A ∧
+      (∀ x ∈ B, ∀ y ∈ B, ℓ x < ℓ y → f x < f y) ∧
+      ∀ x ∈ convexHull ℝ (T : Set E) \ {p}, f p < f x := by
+  classical
+  have hlevel' : ∀ x ∈ convexHull ℝ (T : Set E), ℓ x = ℓ p :=
+    convexHull_min (fun v hv => hlevel v hv) (convex_hyperplane ℓ.isLinear (ℓ p))
+  exact exists_continuousLinearMap_injOn_preserving_strict_order_and_halfSpace_of_isPolyhedron
+    hA hB ℓ m hℓ (isPolyhedron_convexHull_finset T) p hlevel'
+    (linearMap_lt_on_convexHull_sdiff_singleton m.toLinearMap T p hside) hε
+
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -39,22 +39,11 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma exists_bound_of_contDiff_compactSupport
     {η : EuclN → ℝ} (hη_cont : Continuous η) (hη_cs : HasCompactSupport η) :
     ∃ M_η : ℝ, 0 ≤ M_η ∧ ∀ x, |η x| ≤ M_η := by
-  classical
-  by_cases hSupport_empty : (tsupport η).Nonempty
-  · obtain ⟨xMax, _hxMax_in, hxMax_max⟩ :=
-      hη_cs.exists_isMaxOn hSupport_empty hη_cont.abs.continuousOn
-    refine ⟨|η xMax|, abs_nonneg _, ?_⟩
-    intro x
-    by_cases hx : x ∈ tsupport η
-    · exact hxMax_max hx
-    · have hηx : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hηx, abs_zero]; exact abs_nonneg _
-  · refine ⟨0, le_refl _, ?_⟩
-    intro x
-    by_cases hx : x ∈ tsupport η
-    · exact absurd ⟨x, hx⟩ hSupport_empty
-    · have hηx : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hηx, abs_zero]
+  obtain ⟨C, hC⟩ := hη_cont.bounded_above_of_compact_support hη_cs
+  refine ⟨max C 0, le_max_right _ _, fun x => ?_⟩
+  have hx : |η x| ≤ C := by
+    simpa only [Real.norm_eq_abs] using hC x
+  exact hx.trans (le_max_left _ _)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma exists_bound_partial_eta

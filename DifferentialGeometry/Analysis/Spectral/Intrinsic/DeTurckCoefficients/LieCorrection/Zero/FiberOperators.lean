@@ -3,6 +3,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficien
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.DeTurckLieBicontraction
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.RicciFlow
@@ -246,26 +248,58 @@ theorem lieCorrectionZero_ddc_section_contMDiff
         (E := fun z : M => Tensor0SSpace d I z) x
         (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
           (ContinuousMultilinearMap.domDomCongr ρ (Tensor0SSpace.toModel (Z x))))) := by
-  refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞))
-    (Module.finBasis ℝ E)
-    (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-        (ContinuousMultilinearMap.domDomCongr ρ (Tensor0SSpace.toModel (Z x))) :
-          Tensor0SSpace d I x))).mpr ?_
-  have hZcoord := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞))
-    (Module.finBasis ℝ E) (fun x => Z x)).mp hZ
-  intro τ x₀
-  refine (hZcoord (τ ∘ ρ) x₀).congr_of_eventuallyEq ?_
-  filter_upwards [Filter.univ_mem] with x _
-  rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
-  change (ContinuousMultilinearMap.domDomCongr ρ (Tensor0SSpace.toModel (Z x)))
-      (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
-          ((Module.finBasis ℝ E) (τ j)))) = _
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
+  let Zsec : MultilinearSection ℝ E I (TangentSpace I) ∞ d := ⟨Z, hZ⟩
+  refine (MultilinearSection.domDomCongr (IB := I) ∞ ρ Zsec).contMDiff.congr
+    (fun x => ?_)
+  refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel d ℝ E)
+    (E := fun z : M => Tensor0SSpace d I z) x t) ?_
+  ext v
+  rw [MultilinearSection.domDomCongr_apply]
+  change (Z x) (fun i => v (ρ i)) =
+    Tensor0SSpace.eval
+      (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (ContinuousMultilinearMap.domDomCongr ρ
+          (Tensor0SSpace.toModel (Z x)))) v
+  rw [Tensor0SSpace.eval_ofModel, ContinuousMultilinearMap.domDomCongr_apply,
+    Tensor0SSpace.toModel_apply]
   simp only [tangentSpaceModelContinuousLinearEquiv_apply]
-  rfl
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem productModel_eq_productFun {p q : ℕ}
+    (Y : ∀ x : M, Tensor0SSpace p I x) (K : ∀ x : M, Tensor0SSpace q I x)
+    (x : M) :
+    Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
+          (Tensor0SSpace.toModel (Y x)) (Tensor0SSpace.toModel (K x))) =
+      Bundle.continuousMultilinearMap.productFun (𝕜 := ℝ) (F := E)
+        (E := (TangentSpace I : M → Type _))
+        (Y x : Bundle.continuousMultilinearMap ℝ p E (TangentSpace I : M → Type _) x)
+        (K x : Bundle.continuousMultilinearMap ℝ q E (TangentSpace I : M → Type _) x) := by
+  ext v
+  change Tensor0SSpace.eval
+      (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
+          (Tensor0SSpace.toModel (Y x)) (Tensor0SSpace.toModel (K x)))) v =
+    Tensor0SSpace.eval
+      (Bundle.continuousMultilinearMap.productFun (𝕜 := ℝ) (F := E)
+        (E := (TangentSpace I : M → Type _))
+        (Y x : Bundle.continuousMultilinearMap ℝ p E (TangentSpace I : M → Type _) x)
+        (K x : Bundle.continuousMultilinearMap ℝ q E (TangentSpace I : M → Type _) x)) v
+  rw [Tensor0SSpace.eval_ofModel,
+    Bundle.continuousMultilinearMap.modelProduct_apply,
+    Tensor0SSpace.toModel_apply_model_vector, Tensor0SSpace.toModel_apply_model_vector]
+  have hprod := Bundle.continuousMultilinearMap.product_fun_apply (𝕜 := ℝ) (F := E)
+    (E := (TangentSpace I : M → Type _)) (x := x)
+    (Y x : Bundle.continuousMultilinearMap ℝ p E (TangentSpace I : M → Type _) x)
+    (K x : Bundle.continuousMultilinearMap ℝ q E (TangentSpace I : M → Type _) x) v
+  change _ = Bundle.continuousMultilinearMap.productFun (𝕜 := ℝ) (F := E)
+    (E := (TangentSpace I : M → Type _))
+    (Y x : Bundle.continuousMultilinearMap ℝ p E (TangentSpace I : M → Type _) x)
+    (K x : Bundle.continuousMultilinearMap ℝ q E (TangentSpace I : M → Type _) x) v
+  rw [hprod]
+  simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply,
+    tangentSpaceModelContinuousLinearEquiv_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -281,42 +315,19 @@ theorem lieCorrectionZero_prod_section_contMDiff
       (fun x : M => TotalSpace.mk' (Tensor0SModel (p + q) ℝ E)
         (E := fun z : M => Tensor0SSpace (p + q) I z) x
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (K x) (Y x))) := by
-  classical
+  let Ysec : MultilinearSection ℝ E I (TangentSpace I) ∞ p := ⟨Y, hY⟩
+  let Ksec : MultilinearSection ℝ E I (TangentSpace I) ∞ q := ⟨K, hK⟩
   have hbase : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (p + q) ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel (p + q) ℝ E)
         (E := fun z : M => Tensor0SSpace (p + q) I z) x
         (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
           (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
             (Tensor0SSpace.toModel (Y x)) (Tensor0SSpace.toModel (K x))))) := by
-    refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-      (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞))
-      (Module.finBasis ℝ E)
-      (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-            (Tensor0SSpace.toModel (Y x)) (Tensor0SSpace.toModel (K x))) :
-            Tensor0SSpace (p + q) I x))).mpr ?_
-    have hYc := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-      (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞))
-      (Module.finBasis ℝ E) (fun x => Y x)).mp hY
-    have hKc := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-      (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞))
-      (Module.finBasis ℝ E) (fun x => K x)).mp hK
-    intro τ x₀
-    refine (((contMDiffAt_const (I := I) (x := x₀) (n := (∞ : WithTop ℕ∞))
-      (c := ContinuousLinearMap.mul ℝ ℝ)).clm_apply
-        (hYc (τ ∘ Fin.castAdd q) x₀)).clm_apply
-          (hKc (τ ∘ Fin.natAdd p) x₀)).congr_of_eventuallyEq ?_
-    filter_upwards [Filter.univ_mem] with x _
-    rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr,
-      continuousMultilinearMap_basis_repr]
-    change (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-        (Tensor0SSpace.toModel (Y x)) (Tensor0SSpace.toModel (K x)))
-        (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
-            ((Module.finBasis ℝ E) (τ j)))) = _
-    rw [Bundle.continuousMultilinearMap.modelProduct_apply]
-    simp only [tangentSpaceModelContinuousLinearEquiv_apply]
-    rfl
+    refine (MultilinearSection.product (IB := I) ∞ Ysec Ksec).contMDiff.congr
+      (fun x => ?_)
+    refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel (p + q) ℝ E)
+      (E := fun z : M => Tensor0SSpace (p + q) I z) x t) ?_
+    exact productModel_eq_productFun (I := I) Y K x
   refine hbase.congr (fun x => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel (p + q) ℝ E)
     (E := fun z : M => Tensor0SSpace (p + q) I z) x t) ?_

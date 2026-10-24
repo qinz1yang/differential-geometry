@@ -114,6 +114,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
 set_option autoImplicit false
 
@@ -217,23 +218,8 @@ theorem norm_lt_one_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) : ‖z�
 
 theorem norm_sub_le_two_mul_mob {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) :
     ‖z - v‖ ≤ 2 * ‖HypFold.mob v z‖ := by
-  have hd := HypFold.one_sub_conj_mul_ne_zero hv hz
-  have e : z - v = HypFold.mob v z * (1 - conj v * z) := by
-    rw [HypFold.mob, div_mul_cancel₀ _ hd]
-  have hb : ‖1 - conj v * z‖ ≤ 2 := by
-    calc ‖1 - conj v * z‖ ≤ ‖(1 : ℂ)‖ + ‖conj v * z‖ := norm_sub_le _ _
-      _ ≤ 2 := by
-        rw [norm_one, norm_mul, Complex.norm_conj]
-        have hm : ‖v‖ * ‖z‖ ≤ 1 := by
-          calc
-            ‖v‖ * ‖z‖ ≤ 1 * ‖z‖ := mul_le_mul_of_nonneg_right hv.le (norm_nonneg z)
-            _ ≤ 1 := by simpa only [one_mul] using hz.le
-        linarith only [hm]
-  rw [e, norm_mul]
-  calc
-    ‖HypFold.mob v z‖ * ‖1 - conj v * z‖ ≤ ‖HypFold.mob v z‖ * 2 :=
-      mul_le_mul_of_nonneg_left hb (norm_nonneg _)
-    _ = 2 * ‖HypFold.mob v z‖ := mul_comm _ _
+  simpa only [HypFold.mob, Complex.diskMoebius] using
+    Complex.norm_sub_le_two_mul_diskMoebius hv hz
 
 variable {D}
 variable (hσ : σ.curv = .hyperbolic)

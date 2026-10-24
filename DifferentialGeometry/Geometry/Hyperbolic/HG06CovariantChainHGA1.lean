@@ -54,20 +54,12 @@ theorem covariantDerivative_comparison_chain
     (herr : ∀ a : ℕ, a ≤ N → ∀ p ∈ K, ckErr H H'.metric 1 f a p ≤ ε a) :
     DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn Φ K N H.metric H'.metric ≤
       ∑ a ∈ Finset.range (N + 1), ENNReal.ofReal (((a.factorial : ℝ))⁻¹ * ε a) := by
-  unfold DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn
-    CheegerGromovCompactness.metricCkENormOn
-  apply Finset.sum_le_sum
+  apply DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn_le_sum_of_metricDerivErrorOn_le Φ
   intro a ha
-  have h1 : ((a.factorial : ℝ≥0∞))⁻¹ * ENNReal.ofReal (ε a) =
-      ENNReal.ofReal (((a.factorial : ℝ))⁻¹ * ε a) := by
-    rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_inv_of_pos (by positivity),
-      ENNReal.ofReal_natCast]
-  rw [← h1]
-  gcongr
+  dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
   refine iSup₂_le fun x hx => ?_
   rw [covariantDerivative_comparison_pointwise H H' Φ f hΦf a x]
-  exact ENNReal.ofReal_le_ofReal
-    (herr a (Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)) (x : H.Carrier) hx)
+  exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
 
 theorem isMetricApproximationOn_of_ckErr_chain
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
@@ -79,13 +71,13 @@ theorem isMetricApproximationOn_of_ckErr_chain
     (herr : ∀ a : ℕ, a ≤ N → ∀ p ∈ K, ckErr H H'.metric 1 f a p ≤ ε a) :
     DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ K N ξ
       H.metric H'.metric := by
-  refine ⟨hK, (covariantDerivative_comparison_chain H H' Φ f hΦf K N ε herr).trans_lt ?_⟩
-  have hnn : ∀ a ∈ Finset.range (N + 1), 0 ≤ ((a.factorial : ℝ))⁻¹ * ε a := fun a ha =>
-    mul_nonneg (by positivity) (hε0 a (Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)))
-  rw [← ENNReal.ofReal_sum_of_nonneg hnn]
-  by_cases hξ : 0 < ξ
-  · exact (ENNReal.ofReal_lt_ofReal_iff hξ).2 hsum
-  · exact absurd (lt_of_le_of_lt (Finset.sum_nonneg hnn) hsum) hξ
+  apply DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn_of_metricCkErrorOn_le
+    Φ hK hε0 hsum
+  intro a ha
+  dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
+  refine iSup₂_le fun x hx => ?_
+  rw [covariantDerivative_comparison_pointwise H H' Φ f hΦf a x]
+  exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
 
 theorem isMetricApproximationOnBall_of_ckErr_chain
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v}) (o : H.Carrier)
@@ -117,37 +109,10 @@ theorem ckErr_le_of_isMetricApproximationOn
       H.metric H'.metric)
     (a : ℕ) (ha : a ≤ N) (p : H.Carrier) (hp : p ∈ K) :
     ckErr H H'.metric 1 f a p ≤ (a.factorial : ℝ) * ξ := by
-  obtain ⟨hKΦ, hlt⟩ := h
-  have hξ : 0 < ξ := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hlt)
-  have hx : (⟨p, hKΦ hp⟩ : (⟨Φ.source, Φ.open_source⟩ : Opens H.Carrier)) ∈
-      Subtype.val ⁻¹' K := hp
-  have h1 : ((a.factorial : ℝ≥0∞))⁻¹ * ENNReal.ofReal (ckErr H H'.metric 1 f a p) <
-      ENNReal.ofReal ξ := by
-    refine lt_of_le_of_lt ?_ hlt
-    unfold DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn
-      CheegerGromovCompactness.metricCkENormOn
-    refine le_trans ?_ (Finset.single_le_sum (f := fun a : ℕ => ((a.factorial : ℝ≥0∞))⁻¹ *
-      ⨆ x ∈ Subtype.val ⁻¹' K, ENNReal.ofReal (CheegerGromovCompactness.metricDerivNorm a
-        (DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn Φ
-          ⟨Φ.source, Φ.open_source⟩ Set.Subset.rfl H'.metric)
-        (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩)
-        (H.metric.restrictOpen ⟨Φ.source, Φ.open_source⟩) x))
-      (fun _ _ => zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le ha)))
-    gcongr
-    refine le_iSup₂_of_le ⟨p, hKΦ hp⟩ hx ?_
-    rw [covariantDerivative_comparison_pointwise H H' Φ f hΦf a ⟨p, hKΦ hp⟩]
-  have hfac0 : (a.factorial : ℝ≥0∞) ≠ 0 := by exact_mod_cast (Nat.factorial_pos a).ne'
-  have hfacT : (a.factorial : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
-  have h2 : ENNReal.ofReal (ckErr H H'.metric 1 f a p) ≤
-      (a.factorial : ℝ≥0∞) * ENNReal.ofReal ξ := by
-    calc ENNReal.ofReal (ckErr H H'.metric 1 f a p)
-        = (a.factorial : ℝ≥0∞) * (((a.factorial : ℝ≥0∞))⁻¹ *
-            ENNReal.ofReal (ckErr H H'.metric 1 f a p)) := by
-          rw [← mul_assoc, ENNReal.mul_inv_cancel hfac0 hfacT, one_mul]
-      _ ≤ (a.factorial : ℝ≥0∞) * ENNReal.ofReal ξ := mul_le_mul_right h1.le _
-  have h3 : (a.factorial : ℝ≥0∞) * ENNReal.ofReal ξ = ENNReal.ofReal ((a.factorial : ℝ) * ξ) := by
-    rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
-  rw [h3] at h2
-  exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h2
+  have hle :=
+    DifferentialGeometry.PartialDiffeomorph.metricDerivNorm_le_factorial_mul_of_isMetricApproximationOn
+      (Φ := Φ) (K := K) (k := N) (ξ := ξ) (g := H.metric) (h := H'.metric) h a ha hp
+  simpa only [covariantDerivative_comparison_pointwise H H' Φ f hΦf a
+    ⟨p, h.1 hp⟩] using hle
 
 end DifferentialGeometry.Geometry.Hyperbolic

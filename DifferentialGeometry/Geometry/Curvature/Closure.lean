@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
+import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 
 set_option autoImplicit false
 noncomputable section
@@ -19,14 +20,15 @@ theorem metricRm04StdAt_eq_of_eqOn_closure
     (x : M) (hx : x ∈ closure (U : Set M)) (u v w z : TangentSpace I x) :
     metricRm04StandardAt g x u v w z = metricRm04StandardAt h x u v w z := by
   classical
-  have hres : g.restrictOpen U = h.restrictOpen U := restrictOpen_eq_of_eqOn g h U heq
-  have hlocal (y : U) (a b c d : TangentSpace I y) :
+  have hlocal (y : U) (a b c d : TangentSpace I (y : M)) :
       metricRm04StandardAt g y.val a b c d = metricRm04StandardAt h y.val a b c d := by
-    have hg := metricRm04StandardAt_restrictOpen g U y a b c d
-    have hh := metricRm04StandardAt_restrictOpen h U y a b c d
-    simp only [mfderiv_subtype_val] at hg hh
-    exact hg.symm.trans ((congrArg (fun k : SmoothRiemannianMetric I U =>
-      metricRm04StandardAt k y a b c d) hres).trans hh)
+    have hy : ∀ᶠ z in 𝓝 y.val, ∀ v w : TangentSpace I z,
+        g.inner z v w = h.inner z v w :=
+      Filter.eventually_of_mem (U.isOpen.mem_nhds y.property) heq
+    have hAt := metricRm04At_eq_of_metric_eventuallyEq g h y.val hy
+    have hvec := congrArg (fun T => T (vec4 a b c d)) hAt
+    rw [metricRm04StandardAt_apply, metricRm04StandardAt_apply]
+    exact hvec
   let slots : Fin 4 → TangentSpace I x := vec4 u v w z
   let V : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
     fun i => (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)

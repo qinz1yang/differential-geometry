@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Module
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 

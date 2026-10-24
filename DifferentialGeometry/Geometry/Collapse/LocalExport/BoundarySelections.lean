@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
+import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
+import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 
 set_option autoImplicit false
 
@@ -28,28 +31,8 @@ theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact
     ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
       ∀ p ∈ E, ∃ i ∈ I, dist p i < 7 / 10 * Δ * ρ i ∧
         ρ p < 101 / 100 * ρ i ∧ ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i) := by
-  classical
-  rcases E.eq_empty_or_nonempty with hE | hE
-  · exact ⟨∅, empty_subset E, finite_empty, by simp, fun p hp => by simp [hE] at hp⟩
-  have hKne : K.Nonempty := hE.mono hEK
-  obtain ⟨pmin, _, hmin⟩ := hK.exists_isMinOn hKne hρ.continuous.continuousOn
-  obtain ⟨pmax, _, hmax⟩ := hK.exists_isMaxOn hKne hρ.continuous.continuousOn
-  obtain ⟨I, hIE, hfin, hdisj, hcover⟩ := exists_finite_disjoint_ball_selection
-    (hK.totallyBounded.subset hEK) (fun p => Δ * ρ p / 3) (R := Δ * ρ pmax / 3)
-    (show 0 < Δ * ρ pmin / 3 from div_pos (mul_pos hΔ (hρpos pmin)) (by norm_num))
-    (fun p hp => by nlinarith only [mul_le_mul_of_nonneg_left (hmin (hEK hp)) hΔ.le])
-    (fun p hp => by nlinarith only [mul_le_mul_of_nonneg_left (hmax (hEK hp)) hΔ.le])
-  refine ⟨I, hIE, hfin, hdisj, ?_⟩
-  intro p hp
-  obtain ⟨i, hi, hinter, _⟩ := hcover p hp
-  obtain ⟨hd, hr⟩ := estimates_of_intersecting_lipschitz_scale_balls hρ hΔ (hρpos i) hsmall hinter
-  refine ⟨i, hi, hd, hr, ?_⟩
-  intro x hx
-  have htri := dist_triangle x p i
-  change dist x p < Δ * ρ p at hx
-  change dist x i < 2 * Δ * ρ i
-  have hr' := mul_lt_mul_of_pos_left hr hΔ
-  nlinarith only [htri, hx, hd, hr', mul_pos hΔ (hρpos i)]
+  exact Metric.exists_finite_disjoint_lipschitz_scale_selection_of_compact_envelope
+    (K := K) (E := E) hK hEK hρ hρpos hΔ hsmall
 
 theorem exists_finite_strong_edge_selection_of_compact {K : Set X} (hK : IsCompact K)
     {E N W : Set X} (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ} (hρ : LipschitzWith Λ ρ)
@@ -58,25 +41,8 @@ theorem exists_finite_strong_edge_selection_of_compact {K : Set X} (hK : IsCompa
     ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
       (∀ p ∈ N ∪ W, ∃ i ∈ I, dist p i < 2 * Δ * ρ i) ∧
       ∀ q ∈ E, ∃ i ∈ I, dist q i < Δ * ρ i := by
-  have hΔpos : 0 < Δ := by linarith
-  obtain ⟨I, hIE, hfin, hdisj, hcov⟩ :=
-    exists_finite_disjoint_lipschitz_scale_selection_of_compact hK E hEK hρ hρpos hΔpos
-      hsmall
-  refine ⟨I, hIE, hfin, hdisj, ?_, ?_⟩
-  · have hnear (p : X) (q : X) (hq : q ∈ E) (hpq : dist p q < Δ * ρ q) :
-        ∃ i ∈ I, dist p i < 2 * Δ * ρ i := by
-      obtain ⟨i, hi, _, _, hball⟩ := hcov q hq
-      exact ⟨i, hi, hball hpq⟩
-    rintro p (hp | hp)
-    · obtain ⟨q, hq, hpq⟩ := hN p hp
-      exact hnear p q hq hpq
-    · obtain ⟨q, hq, hpq⟩ := hW p hp
-      exact hnear p q hq (hpq.trans_le (le_mul_of_one_le_left (hρpos q).le hΔ))
-  · intro q hq
-    obtain ⟨i, hi, hd, _, _⟩ := hcov q hq
-    refine ⟨i, hi, hd.trans_le ?_⟩
-    have := mul_pos hΔpos (hρpos i)
-    nlinarith
+  exact DifferentialGeometry.MetricGeometry.exists_finite_strong_edge_selection_of_compact_envelope
+    (K := K) (E := E) (N := N) (W := W) hK hEK hρ hρpos hΔ hsmall hN hW
 
 variable [MeasurableSpace X] [BorelSpace X]
 
@@ -92,33 +58,8 @@ theorem exists_finite_scale_cover_with_multiplicity_of_compact
     ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
       (∀ p ∈ E, ∃ i ∈ I, ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i)) ∧
       ∀ x : X, ((I ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤ b := by
-  classical
-  obtain ⟨I, hIE, hfin, hdisj, hcover⟩ :=
-    exists_finite_disjoint_lipschitz_scale_selection_of_compact hK E hEK hρ hρpos hΔ
-      hselection
-  refine ⟨I, hIE, hfin, hdisj, ?_, ?_⟩
-  · intro p hp
-    obtain ⟨i, hi, _, _, hc⟩ := hcover p hp
-    exact ⟨i, hi, hc⟩
-  · intro x
-    let T := I ∩ {i | x ∈ ball i (C * ρ i)}
-    have hT : T.Finite := hfin.subset inter_subset_left
-    have ht (i : X) : i ∈ hT.toFinset ↔ i ∈ I ∧ x ∈ ball i (C * ρ i) := by
-      simp only [Set.Finite.mem_toFinset, T, mem_inter_iff, mem_ofPred_eq]
-    have hid : ∀ i, (Δ / 3) * ρ i = Δ * ρ i / 3 := by intro i; ring
-    have hh := card_le_of_lipschitz_scale_ball_overlap μ hT.toFinset hρ
-      (fun i _ => hρpos i) (a := Δ / 3) (C := C) (b := b) (by positivity) hC hb hoverlap
-      (by
-        intro i hi j hj hij
-        simp only [hid]
-        exact hdisj (ht i |>.mp hi).1 (ht j |>.mp hj).1 hij)
-      (by intro i hi; rw [hid]; exact hpos i (hIE (ht i |>.mp hi).1))
-      (fun i hi => hfinite i (hIE (ht i |>.mp hi).1))
-      (by intro i hi; rw [hid]; exact hcomparison i (hIE (ht i |>.mp hi).1))
-      x (fun i hi => (ht i |>.mp hi).2)
-    change (T.ncard : ℝ) ≤ b
-    rw [Set.ncard_eq_toFinset_card T hT]
-    exact hh
+  exact DifferentialGeometry.MetricGeometry.exists_finite_scale_cover_with_multiplicity_of_compact_envelope
+    μ (K := K) (E := E) hK hEK hρ hρpos hΔ hC hb hselection hoverlap hpos hfinite hcomparison
 
 end Metric
 

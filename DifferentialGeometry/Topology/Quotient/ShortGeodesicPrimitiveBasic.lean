@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+import DifferentialGeometry.Topology.Quotient.SameFibers
 
 set_option autoImplicit false
 noncomputable section
@@ -23,8 +24,9 @@ theorem exists_homeo_of_same_fibres {P X Y : Type*} [TopologicalSpace P] [Topolo
     exact ((hfib _ _).mp h1)
   have hgc : Continuous g := by
     rw [hQ.continuous_iff]
-    have : g ∘ Q = F := funext hg
-    rw [this]; exact hF
+    have hcomp : g ∘ Q = F := funext hg
+    rw [hcomp]
+    exact hF
   have hinj : Injective g := by
     intro x x' hxx
     obtain ⟨y, rfl⟩ := hQs x
@@ -35,7 +37,14 @@ theorem exists_homeo_of_same_fibres {P X Y : Type*} [TopologicalSpace P] [Topolo
     intro w
     obtain ⟨y, rfl⟩ := hFs w
     exact ⟨Q y, hg y⟩
-  exact ⟨Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g ⟨hinj, hsurj⟩) hgc, hg⟩
+  have hgq : _root_.Topology.IsQuotientMap g :=
+    _root_.Topology.IsQuotientMap.of_surjective_continuous hsurj hgc
+  have hcomp : g ∘ Q = F := funext hg
+  have hFq : _root_.Topology.IsQuotientMap F := by
+    rw [← hcomp]
+    exact hgq.comp hQ
+  exact ⟨DifferentialGeometry.Topology.quotientHomeomorphOfSameFibers hQ hFq hfib,
+    DifferentialGeometry.Topology.quotientHomeomorphOfSameFibers_apply hQ hFq hfib⟩
 
 end Abstract
 

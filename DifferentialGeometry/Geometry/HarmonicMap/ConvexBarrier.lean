@@ -152,52 +152,6 @@ theorem laplacian_comp_of_planarTension_eq_zero
   dsimp [φ, X, p]
   ring
 
-private theorem le_of_laplacian_nonneg_above_boundary
-    {q : ℂ → ℝ} {s : Set ℂ} {C : ℝ}
-    (hs : IsCompact (closure s)) (hq : ContinuousOn q (closure s))
-    (hd : ∀ z ∈ interior s, C < q z → ContDiffAt ℝ 2 q z)
-    (hΔ : ∀ z ∈ interior s, C < q z → 0 ≤ Laplacian.laplacian q z)
-    (hb : ∀ z ∈ frontier s, q z ≤ C) : ∀ z ∈ closure s, q z ≤ C := by
-  intro x hx
-  by_contra! hbad
-  obtain ⟨R, hR, hbound⟩ := hs.isBounded.exists_pos_norm_le
-  let δ := (q x - C) / (2 * (R ^ 2 + 1))
-  have hδ : 0 < δ := div_pos (sub_pos.mpr hbad) (by positivity)
-  have hδeq : δ * (2 * (R ^ 2 + 1)) = q x - C :=
-    div_mul_cancel₀ _ (by positivity)
-  have hn (y : ℂ) : ContDiffAt ℝ 2 (fun z : ℂ => ‖z‖ ^ 2) y :=
-    contDiffAt_id.norm_sq ℝ
-  have hcont : ContinuousOn (fun z => q z + δ * ‖z‖ ^ 2) (closure s) :=
-    hq.add (continuousOn_const.mul (continuous_norm.pow 2).continuousOn)
-  obtain ⟨y, hy, hmax⟩ := hs.exists_isMaxOn ⟨x, hx⟩ hcont
-  have hyC : C < q y := by
-    have hnorm : ‖y‖ ^ 2 ≤ R ^ 2 :=
-      (sq_le_sq₀ (norm_nonneg _) hR.le).mpr (hbound y hy)
-    have hvalue := hmax hx
-    change q x + δ * ‖x‖ ^ 2 ≤ q y + δ * ‖y‖ ^ 2 at hvalue
-    have hxnon : 0 ≤ δ * ‖x‖ ^ 2 := mul_nonneg hδ.le (sq_nonneg _)
-    have hRnon : 0 ≤ δ * R ^ 2 := mul_nonneg hδ.le (sq_nonneg _)
-    have hybound := mul_le_mul_of_nonneg_left hnorm hδ.le
-    nlinarith
-  have hyi : y ∈ interior s := by
-    by_contra hyi
-    exact (not_lt_of_ge (hb y ⟨hy, hyi⟩)) hyC
-  have hlmax := hmax.isLocalMax
-    (mem_of_superset (isOpen_interior.mem_nhds hyi)
-      (interior_subset.trans subset_closure))
-  have hnon := DifferentialGeometry.Analysis.laplacian_nonpos_of_localMax
-    ((hd y hyi hyC).add (contDiffAt_const.mul (hn y))) hlmax
-  change Laplacian.laplacian (q + fun z : ℂ => δ * ‖z‖ ^ 2) y ≤ 0 at hnon
-  rw [(hd y hyi hyC).laplacian_add (contDiffAt_const.mul (hn y))] at hnon
-  have hscale : Laplacian.laplacian (fun z : ℂ => δ * ‖z‖ ^ 2) y =
-      δ * Laplacian.laplacian (fun z : ℂ => ‖z‖ ^ 2) y :=
-    laplacian_smul δ (hn y)
-  rw [hscale, InnerProductSpace.laplacian_norm_sq] at hnon
-  have hdim : (0 : ℝ) < Module.finrank ℝ ℂ := by
-    exact_mod_cast (Module.finrank_pos (R := ℝ) (M := ℂ))
-  have hstrict : 0 < δ * (2 * (Module.finrank ℝ ℂ : ℝ)) := by positivity
-  linarith [hΔ y hyi hyC]
-
 theorem le_boundary_of_planarTension_eq_zero_of_hessian_nonneg
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {U : ℂ → M} {s : Set ℂ} {C : ℝ}
@@ -208,11 +162,13 @@ theorem le_boundary_of_planarTension_eq_zero_of_hessian_nonneg
       ∀ v : TangentSpace I (U z), 0 ≤ hessFun g f (U z) v v)
     (hb : ∀ z ∈ frontier s, f (U z) ≤ C) :
     ∀ z ∈ closure s, f (U z) ≤ C := by
-  apply le_of_laplacian_nonneg_above_boundary hs
-    (hf.continuous.comp_continuousOn hU)
+  apply DifferentialGeometry.Analysis.le_of_laplacian_nonneg_on_superlevel_of_le_frontier
+    (q := fun z => f (U z)) (s := s) (C := C) hs
+  · exact hf.continuous.comp_continuousOn hU
   · intro z hz _
     exact ((hf.contMDiffAt.of_le (by simp)).comp z (hd z hz)).contDiffAt
   · intro z hz hC
+    change 0 ≤ Laplacian.laplacian (f ∘ U) z
     rw [laplacian_comp_of_planarTension_eq_zero g hf (hd z hz) (hτ z hz)]
     exact add_nonneg (hH z hz hC _) (hH z hz hC _)
   · exact hb

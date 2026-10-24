@@ -72,6 +72,44 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
+private theorem exists_contDiffOn_ae_eq_global
+    {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
+    (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
+    (hcoeff : EqOn A.a B.a Ω) :
+    ∃ v : V → ℝ, ContDiffOn ℝ ∞ v Ω ∧ u =ᵐ[volume.restrict Ω] v := by
+  have hlocal : ∀ x ∈ Ω, ∃ (U : Set V) (f : V → ℝ),
+      IsOpen U ∧ x ∈ U ∧ U ⊆ Ω ∧ ContDiffOn ℝ ∞ f U ∧ f =ᵐ[volume.restrict U] u := by
+    intro x hx
+    obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hΩ x hx
+    have hhalf : Metric.closedBall x (r / 2) ⊆ Ω :=
+      (Metric.closedBall_subset_ball (by linarith : r / 2 < r)).trans hsub
+    have hball : IsCompact (closure (Metric.ball x (r / 2))) := by
+      rw [closure_ball x (half_pos hr).ne']
+      exact isCompact_closedBall _ _
+    have hsubball : closure (Metric.ball x (r / 2)) ⊆ Ω := by
+      rw [closure_ball x (half_pos hr).ne']
+      exact hhalf
+    obtain ⟨f, hf, huf⟩ :=
+      EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
+        Metric.isOpen_ball (fun k => hu.memWkp k hΩ Metric.isOpen_ball hball hsubball B
+          (rho := 1) one_ne_zero (by intro y hy i j; rw [hcoeff hy, one_mul]))
+    exact ⟨Metric.ball x (r / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (half_pos hr),
+      Metric.ball_subset_closedBall.trans hhalf, hf, huf.symm⟩
+  obtain ⟨v, hvc, hvu⟩ := exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq volume
+    (fun x hx => by
+      obtain ⟨U, f, hU, hxU, hUΩ, hf, hfu⟩ := hlocal x hx
+      exact ⟨U, f, hU, hxU, hUΩ, hf.continuousOn, hfu⟩)
+  refine ⟨v, ?_, hvu.symm⟩
+  apply contDiffOn_of_locally_contDiffOn
+  intro x hx
+  obtain ⟨U, f, hU, hxU, hUΩ, hf, hfu⟩ := hlocal x hx
+  have hvuU : v =ᵐ[volume.restrict U] u :=
+    hvu.filter_mono (MeasureTheory.ae_mono (Measure.restrict_mono hUΩ le_rfl))
+  have heq : EqOn v f U := Measure.eqOn_open_of_ae_eq
+    (hvuU.trans hfu.symm) hU
+    (hvc.mono hUΩ) hf.continuousOn
+  exact ⟨U, hU, hxU, (hf.mono inter_subset_right).congr (fun y hy => heq hy.2)⟩
+
 theorem IsSolution.exists_smooth_representative_hasWeakDiv
     {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
     (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
@@ -80,16 +118,13 @@ theorem IsSolution.exists_smooth_representative_hasWeakDiv
     ∃ v : V → ℝ, ContDiffOn ℝ ∞ v (Metric.ball c r) ∧
       u =ᵐ[volume.restrict (Metric.ball c r)] v ∧
       HasWeakDiv 0 (fun x => matMulE (A.a x) (smoothGradField v x)) (Metric.ball c r) := by
-  obtain ⟨v, hv, huv⟩ := EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
-    Metric.isOpen_ball (fun k => hu.memWkp k hΩ Metric.isOpen_ball
-      (by rw [closure_ball c hr.ne']; exact isCompact_closedBall _ _)
-      (by rwa [closure_ball c hr.ne']) B (rho := 1) one_ne_zero
-      (by
-        intro x hx i j
-        rw [hcoeff hx, one_mul]))
-  have hsol := hu.restrict_ball hΩ hr hsub
-  exact ⟨v, hv, huv, hsol.hasWeakDiv_smooth_representative Metric.isOpen_ball
-    (hv.of_le (by norm_cast)) huv⟩
+  obtain ⟨v, hv, huv⟩ := exists_contDiffOn_ae_eq_global hΩ hu B hcoeff
+  have hball : Metric.ball c r ⊆ Ω := (Metric.ball_subset_closedBall).trans hsub
+  have huv_ball : u =ᵐ[volume.restrict (Metric.ball c r)] v :=
+    huv.filter_mono (MeasureTheory.ae_mono (Measure.restrict_mono hball le_rfl))
+  exact ⟨v, hv.mono hball, huv_ball,
+    (hu.restrict_ball hΩ hr hsub).hasWeakDiv_smooth_representative Metric.isOpen_ball
+      ((hv.mono hball).of_le (by norm_cast)) huv_ball⟩
 
 end DeGiorgi
 
@@ -113,31 +148,8 @@ theorem IsSolution.exists_contDiffOn_ae_eq
     {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
     (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
     (hcoeff : EqOn A.a B.a Ω) :
-    ∃ v : V → ℝ, ContDiffOn ℝ ∞ v Ω ∧ u =ᵐ[volume.restrict Ω] v := by
-  have hlocal : ∀ x ∈ Ω, ∃ (U : Set V) (f : V → ℝ),
-      IsOpen U ∧ x ∈ U ∧ U ⊆ Ω ∧ ContDiffOn ℝ ∞ f U ∧ f =ᵐ[volume.restrict U] u := by
-    intro x hx
-    obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hΩ x hx
-    have hhalf : Metric.closedBall x (r / 2) ⊆ Ω :=
-      (Metric.closedBall_subset_ball (by linarith : r / 2 < r)).trans hsub
-    obtain ⟨f, hf, huf, _⟩ := hu.exists_smooth_representative_hasWeakDiv hΩ B hcoeff
-      (half_pos hr) hhalf
-    exact ⟨Metric.ball x (r / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (half_pos hr),
-      Metric.ball_subset_closedBall.trans hhalf, hf, huf.symm⟩
-  obtain ⟨v, hvc, hvu⟩ := exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq volume
-    (fun x hx => by
-      obtain ⟨U, f, hU, hxU, hUΩ, hf, hfu⟩ := hlocal x hx
-      exact ⟨U, f, hU, hxU, hUΩ, hf.continuousOn, hfu⟩)
-  refine ⟨v, ?_, hvu.symm⟩
-  apply contDiffOn_of_locally_contDiffOn
-  intro x hx
-  obtain ⟨U, f, hU, hxU, hUΩ, hf, hfu⟩ := hlocal x hx
-  have hvuU : v =ᵐ[volume.restrict U] u :=
-    hvu.filter_mono (MeasureTheory.ae_mono (Measure.restrict_mono hUΩ le_rfl))
-  have heq : EqOn v f U := Measure.eqOn_open_of_ae_eq
-    (hvuU.trans hfu.symm) hU
-    (hvc.mono hUΩ) hf.continuousOn
-  exact ⟨U, hU, hxU, (hf.mono inter_subset_right).congr (fun y hy => heq hy.2)⟩
+    ∃ v : V → ℝ, ContDiffOn ℝ ∞ v Ω ∧ u =ᵐ[volume.restrict Ω] v :=
+  exists_contDiffOn_ae_eq_global hΩ hu B hcoeff
 
 end DeGiorgi
 

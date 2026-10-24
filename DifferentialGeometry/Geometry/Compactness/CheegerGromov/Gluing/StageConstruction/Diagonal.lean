@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Seed
+import DifferentialGeometry.Topology.Sequences.NestedSubsequence
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -33,67 +34,6 @@ private structure NestedSubseq where
   tau_strict : ∀ m, StrictMono (tau m)
   sigma_zero : sigma 0 = id
   sigma_succ : ∀ m, sigma (m + 1) = sigma m ∘ tau m
-
-namespace NestedSubseq
-
-private def diag (T : NestedSubseq) (m : Nat) : Nat := T.sigma (m + 1) m
-
-private def tailComp (T : NestedSubseq) (q : Nat) : Nat → (Nat → Nat)
-  | 0 => id
-  | n + 1 => T.tailComp q n ∘ T.tau (q + 1 + n)
-
-private def tailFactor (T : NestedSubseq) (q n : Nat) : Nat :=
-  T.tailComp q n (q + n)
-
-private theorem tailComp_strict (T : NestedSubseq) (q : Nat) :
-    ∀ n, StrictMono (T.tailComp q n) := by
-  intro n
-  induction n with
-  | zero => exact strictMono_id
-  | succ n ih =>
-      exact ih.comp (T.tau_strict (q + 1 + n))
-
-private theorem sigma_factor (T : NestedSubseq) (q n : Nat) :
-    T.sigma (q + n + 1) = T.sigma (q + 1) ∘ T.tailComp q n := by
-  induction n with
-  | zero =>
-      simp only [Nat.add_zero, tailComp, Function.comp_id]
-  | succ n ih =>
-      rw [show q + (n + 1) + 1 = (q + n + 1) + 1 by omega]
-      rw [T.sigma_succ (q + n + 1), ih]
-      ext x
-      simp only [tailComp, Function.comp_apply]
-      rw [show q + n + 1 = q + 1 + n by omega]
-
-private theorem tailFactor_strict (T : NestedSubseq) (q : Nat) :
-    StrictMono (T.tailFactor q) := by
-  apply strictMono_nat_of_lt_succ
-  intro n
-  dsimp only [tailFactor]
-  rw [tailComp]
-  simp only [Function.comp_apply]
-  apply T.tailComp_strict q n
-  have hlt : q + n < q + (n + 1) := by omega
-  have hle := (T.tau_strict (q + 1 + n)).id_le (q + (n + 1))
-  exact hlt.trans_le hle
-
-private theorem diag_strict (T : NestedSubseq) : StrictMono T.diag := by
-  apply strictMono_nat_of_lt_succ
-  intro n
-  rw [diag, diag, T.sigma_succ (n + 1)]
-  simp only [Function.comp_apply]
-  apply T.sigma_strict (n + 1)
-  have hle := (T.tau_strict (n + 1)).id_le (n + 1)
-  exact (Nat.lt_succ_self n).trans_le hle
-
-private theorem diag_step_factor (T : NestedSubseq) (q n : Nat) :
-    T.diag (q + n) =
-      T.sigma q (T.tau q (T.tailFactor q n)) := by
-  have hfactor := congrFun (T.sigma_factor q n) (q + n)
-  rw [T.sigma_succ q] at hfactor
-  simpa only [diag, tailFactor, Function.comp_apply] using hfactor
-
-end NestedSubseq
 
 structure StageConvergenceSelection
     (inp : MetricCompactnessAssumptions (I := I) X)
@@ -244,29 +184,31 @@ theorem HasStageSeed.exists_radius_diag
     ∃ (psi : Nat → Nat) (_hpsi : StrictMono psi),
       ∀ q : Nat, HasRadiusTail inp P L0 hseed psi q := by
   let T := stageNested inp P L0 hseed
-  let psi := L0.φ ∘ T.diag
-  have hpsi : StrictMono psi := L0.φ_mono.comp T.diag_strict
+  obtain ⟨d, hd, hdf⟩ :=
+    DifferentialGeometry.exists_strictMono_diagonal_of_nested T.sigma T.tau
+      T.sigma_strict T.tau_strict T.sigma_zero T.sigma_succ
+  let psi := L0.φ ∘ d
+  have hpsi : StrictMono psi := L0.φ_mono.comp hd
   refine ⟨psi, hpsi, ?_⟩
   intro q
   let S := stageSubsequence inp P L0 hseed q
-  let d := radiusConvergenceSelection inp P L0 hseed q
-  let rho := T.tailFactor q
-  have hrho : StrictMono rho := T.tailFactor_strict q
+  let dsel := radiusConvergenceSelection inp P L0 hseed q
+  obtain ⟨rho, hrho, hfactor⟩ := hdf q
   change ∃ (rho : Nat → Nat) (hrho : StrictMono rho),
     (∀ n,
       (((L0.subseq S.sigma_strict).subseq
-        (d.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
+        (dsel.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
     HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
-      (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
-      d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf
+      (Nat.cast_nonneg q) (dsel.phi ∘ rho) (dsel.phi_strict.comp hrho)
+      dsel.U dsel.C0 dsel.C1 dsel.aInf dsel.Jinf dsel.Jbarinf dsel.gInf
   refine ⟨rho, hrho, ?_, ?_⟩
   · intro n
-    have hfactor := congrArg L0.φ (T.diag_step_factor q n)
-    simpa only [NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, d,
-      rho, stageNested] using hfactor.symm
-  · exact d.convergence.subseq inp P (L0.subseq S.sigma_strict)
-      (Nat.cast_nonneg q) d.phi_strict d.U d.C0 d.C1 d.aInf
-      d.Jinf d.Jbarinf d.gInf hrho
+    have hstep := congrArg L0.φ (hfactor n)
+    simpa only [NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, dsel,
+      stageNested] using hstep.symm
+  · exact dsel.convergence.subseq inp P (L0.subseq S.sigma_strict)
+      (Nat.cast_nonneg q) dsel.phi_strict dsel.U dsel.C0 dsel.C1 dsel.aInf
+      dsel.Jinf dsel.Jbarinf dsel.gInf hrho
 
 private noncomputable def choosePayloadOn
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -356,29 +298,31 @@ theorem HasStageSeedOn.exists_radius_diag
     ∃ (psi : Nat → Nat) (_hpsi : StrictMono psi),
       ∀ q : Nat, HasRadiusTailOn inp P L0 chart hseed psi q := by
   let T := stageNestedOn inp P L0 chart hseed
-  let psi := L0.φ ∘ T.diag
-  have hpsi : StrictMono psi := L0.φ_mono.comp T.diag_strict
+  obtain ⟨d, hd, hdf⟩ :=
+    DifferentialGeometry.exists_strictMono_diagonal_of_nested T.sigma T.tau
+      T.sigma_strict T.tau_strict T.sigma_zero T.sigma_succ
+  let psi := L0.φ ∘ d
+  have hpsi : StrictMono psi := L0.φ_mono.comp hd
   refine ⟨psi, hpsi, ?_⟩
   intro q
   let S := stageSubsequenceOn inp P L0 chart hseed q
-  let d := radiusConvergenceSelectionOn inp P L0 chart hseed q
-  let rho := T.tailFactor q
-  have hrho : StrictMono rho := T.tailFactor_strict q
+  let dsel := radiusConvergenceSelectionOn inp P L0 chart hseed q
+  obtain ⟨rho, hrho, hfactor⟩ := hdf q
   change ∃ (rho : Nat → Nat) (hrho : StrictMono rho),
     (∀ n,
       (((L0.subseq S.sigma_strict).subseq
-        (d.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
+        (dsel.phi_strict.comp hrho)).φ n) = psi (q + n)) ∧
     HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
-      (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
-      chart d.V d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf
+      (Nat.cast_nonneg q) (dsel.phi ∘ rho) (dsel.phi_strict.comp hrho)
+      chart dsel.V dsel.U dsel.C0 dsel.C1 dsel.aInf dsel.Jinf dsel.Jbarinf dsel.gInf
   refine ⟨rho, hrho, ?_, ?_⟩
   · intro n
-    have hfactor := congrArg L0.φ (T.diag_step_factor q n)
-    simpa only [NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, d,
-      rho, stageNestedOn] using hfactor.symm
-  · exact d.convergence.subseq inp P (L0.subseq S.sigma_strict)
-      (Nat.cast_nonneg q) d.phi_strict chart d.V d.U d.C0 d.C1
-      d.aInf d.Jinf d.Jbarinf d.gInf hrho
+    have hstep := congrArg L0.φ (hfactor n)
+    simpa only [NetLimitData.subseq_phi, Function.comp_apply, psi, T, S, dsel,
+      stageNestedOn] using hstep.symm
+  · exact dsel.convergence.subseq inp P (L0.subseq S.sigma_strict)
+      (Nat.cast_nonneg q) dsel.phi_strict chart dsel.V dsel.U dsel.C0 dsel.C1
+      dsel.aInf dsel.Jinf dsel.Jbarinf dsel.gInf hrho
 
 theorem MetricCompactBase.exists_stage_diag
     (b : MetricCompactBase (I := I) X)

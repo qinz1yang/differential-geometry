@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
+import DifferentialGeometry.Topology.Algebra.Group.Generation
 
 set_option autoImplicit false
 noncomputable section
@@ -17,22 +18,9 @@ theorem closure_image_eq_top_of_surjective (f : G →* H) (hf : Function.Surject
 
 theorem closure_product_circle_generators (x : Fin 3 → G) (z : H)
     (hx : Subgroup.closure (Set.range x) = ⊤) (hz : ∀ a : H, ∃ n : ℤ, z ^ n = a) :
-    Subgroup.closure (Set.range (fun j => (x j, (1 : H))) ∪ {(1, z)}) = ⊤ := by
-  let K := Subgroup.closure (Set.range (fun j => (x j, (1 : H))) ∪ {(1, z)})
-  apply (Subgroup.eq_top_iff' _).mpr
-  intro a
-  have hle : Subgroup.closure (Set.range x) ≤ K.comap (MonoidHom.inl G H) := by
-    apply (Subgroup.closure_le _).mpr
-    rintro b ⟨j, rfl⟩
-    exact Subgroup.subset_closure (Or.inl ⟨j, rfl⟩)
-  have hl : (a.1, (1 : H)) ∈ K := hle (hx.symm ▸ Subgroup.mem_top a.1)
-  obtain ⟨n, hn⟩ := hz a.2
-  have hr : ((1 : G), a.2) ∈ K := by
-    have h := K.zpow_mem (Subgroup.subset_closure (Or.inr rfl)) n
-    change ((1 : G) ^ n, z ^ n) ∈ K at h
-    simpa only [one_zpow, hn] using h
-  have h := K.mul_mem hl hr
-  simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.mk.eta] using h
+    Subgroup.closure (Set.range (fun j => (x j, (1 : H))) ∪ {(1, z)}) = ⊤ :=
+  DifferentialGeometry.Topology.Algebra.Group.closure_range_prod_of_closure_range_of_zpowers_eq_top
+    x z hx hz
 
 end GroupGeneration
 

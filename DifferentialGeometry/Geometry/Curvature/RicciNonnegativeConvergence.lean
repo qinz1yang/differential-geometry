@@ -24,17 +24,17 @@ theorem ricciTensor_nonnegative_of_curvatureOperator_nonnegative
       algebraicCurvatureOperatorNonnegativeCone)
     (v : TangentSpace I q) : 0 ≤ ricciTensor g q v v := by
   classical
-  have hsec (u w : TangentSpace I q) : 0 ≤ metricRm04StandardAt g q u w w u := by
-    have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp hRm)
-      1 (fun _ => 1) (fun _ => u) (fun _ => w)
-    simpa only [algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one,
-      one_mul, metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using h
   obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g q
-  rw [ricciTensor_eq_orthonormal_trace g q v v B hB]
-  apply Finset.sum_nonneg
-  intro i _
-  rw [g.symm q _ _, ← metricRm04StandardAt_eq_inner_riemannOp]
-  exact hsec (B i) v
+  have htrace : ricciTensor g q v v =
+      ∑ i, metricRm04StandardAt g q (B i) v v (B i) := by
+    rw [ricciTensor_eq_orthonormal_trace g q v v B hB]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [g.symm q _ _, ← metricRm04StandardAt_eq_inner_riemannOp]
+  rw [htrace]
+  simpa only [tensor04StandardAt, metricRm04StandardAt,
+    metricAlgebraicCurvatureTensorAt_coe] using
+    ricci_nonneg_of_curvatureOperator_nonneg (I := I) (M := M) hRm B v
 
 end Trace
 

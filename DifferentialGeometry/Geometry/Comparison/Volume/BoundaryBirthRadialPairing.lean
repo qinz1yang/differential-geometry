@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePerpendicular
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
+import DifferentialGeometry.Geometry.Geodesic.Jacobi.RadialPairing
 
 set_option autoImplicit false
 

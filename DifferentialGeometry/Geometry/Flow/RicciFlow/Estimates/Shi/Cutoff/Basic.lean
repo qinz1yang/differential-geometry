@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Composition
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_smul_self)
@@ -34,67 +35,8 @@ private theorem cutoff_par_bound
     (hG0 : 0 ≤ G) (hG : G ≤ a ^ 2 * U ^ 2) :
     ep * (a * P) - epp * G ≤
       Cη * (2 * c * a ^ 2 * U ^ 2 + a * U * Q + a ^ 2 * U ^ 2) := by
-  have hE_sq : E ^ 2 ≤ U ^ 2 :=
-    (sq_le_sq₀ hE0 hU).2 hEU
-  have hinv : 1 / r ≤ a * E := by
-    exact (div_le_iff₀ hr).2 (by simpa [mul_assoc] using hactive)
-  have hAEdiv : a * E / r ≤ a ^ 2 * U ^ 2 := by
-    calc
-      a * E / r = a * E * (1 / r) := by ring
-      _ ≤ a * E * (a * E) :=
-        mul_le_mul_of_nonneg_left hinv (mul_nonneg ha0 hE0)
-      _ = a ^ 2 * E ^ 2 := by ring
-      _ ≤ a ^ 2 * U ^ 2 :=
-        mul_le_mul_of_nonneg_left hE_sq (sq_nonneg a)
-  have hA :
-      a * E * (2 * c / r + Q) ≤
-        2 * c * a ^ 2 * U ^ 2 + a * U * Q := by
-    calc
-      a * E * (2 * c / r + Q) =
-          2 * c * (a * E / r) + a * E * Q := by ring
-      _ ≤ 2 * c * (a ^ 2 * U ^ 2) + a * U * Q :=
-        add_le_add
-          (mul_le_mul_of_nonneg_left hAEdiv
-            (mul_nonneg (by norm_num) hc))
-          (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hEU ha0) hQ)
-      _ = 2 * c * a ^ 2 * U ^ 2 + a * U * Q := by ring
-  have hA0 : 0 ≤ a * E * (2 * c / r + Q) := by
-    positivity
-  have hPu :
-      -(a * E * (2 * c / r + Q)) ≤ a * P := by
-    have h := mul_le_mul_of_nonneg_left hP ha0
-    nlinarith
-  have hep_neg : -ep ≤ Cη := by
-    linarith [(abs_le.mp hep).1]
-  have hepp_neg : -epp ≤ Cη := by
-    linarith [(abs_le.mp hepp).1]
-  have hfirst :
-      ep * (a * P) ≤
-        Cη * (2 * c * a ^ 2 * U ^ 2 + a * U * Q) := by
-    calc
-      ep * (a * P) ≤
-          ep * (-(a * E * (2 * c / r + Q))) :=
-        mul_le_mul_of_nonpos_left hPu hep0
-      _ = (-ep) * (a * E * (2 * c / r + Q)) := by ring
-      _ ≤ Cη * (a * E * (2 * c / r + Q)) :=
-        mul_le_mul_of_nonneg_right hep_neg hA0
-      _ ≤ Cη * (2 * c * a ^ 2 * U ^ 2 + a * U * Q) :=
-        mul_le_mul_of_nonneg_left hA hCη
-  have hsecond : -epp * G ≤ Cη * (a ^ 2 * U ^ 2) := by
-    calc
-      -epp * G ≤ Cη * G :=
-        mul_le_mul_of_nonneg_right hepp_neg hG0
-      _ ≤ Cη * (a ^ 2 * U ^ 2) :=
-        mul_le_mul_of_nonneg_left hG hCη
-  calc
-    ep * (a * P) - epp * G =
-        ep * (a * P) + (-epp * G) := by ring
-    _ ≤ Cη * (2 * c * a ^ 2 * U ^ 2 + a * U * Q) +
-          Cη * (a ^ 2 * U ^ 2) :=
-      add_le_add hfirst hsecond
-    _ = Cη * (2 * c * a ^ 2 * U ^ 2 + a * U * Q + a ^ 2 * U ^ 2) := by
-      ring
+  exact DifferentialGeometry.Analysis.Parabolic.cutoff_profile_operator_bound
+    ha0 hU hc hQ hCη hE0 hEU hr hactive hP hep0 hep hepp hG0 hG
 
 section LowerSupport
 

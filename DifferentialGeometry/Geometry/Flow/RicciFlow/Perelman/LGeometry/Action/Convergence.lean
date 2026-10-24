@@ -480,7 +480,7 @@ end Geometric
 
 section Sobolev
 
-open Bundle Function
+open _root_.Bundle Function
 open scoped Interval
 
 open Analysis.Parabolic.TimeSobolev Geometry.Curvature DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman

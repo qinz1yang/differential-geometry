@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Calculus.Variation.ConstantTail
 
 set_option autoImplicit false
 
@@ -80,70 +81,99 @@ private theorem exists_constant_tail_action_lt
       IntervalIntegrable (lRegularizedLagrangian S T gamma) volume c v ∧
       IntervalIntegrable (lRegularizedLagrangian S T (fun _ => gamma c)) volume c v ∧
       lRegularizedAction S T (fun _ => gamma c) c v < lRegularizedAction S T gamma c v := by
-  let F : ℝ × ℝ → ℝ := fun q => lRegularizedLagrangian S T gamma q.2 -
-    2 * q.2 ^ 2 * S.scalar (T - q.2 ^ 2) (gamma q.1)
-  have hlag : ContinuousAt (fun r => lRegularizedLagrangian S T gamma r) v := by
-    have hsub : ContinuousOn (fun q : ℝ × ℝ => lRegularizedLagrangian S q.1 gamma q.2)
-        {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.regular} :=
-      (lRegularizedLagrangian_continuousOn_carrier S hS gamma hgamma).mono
-        (fun _ h => D.regular_subset h)
-    have hraw : ContinuousAt (fun q : ℝ × ℝ => lRegularizedLagrangian S q.1 gamma q.2) (T, v) :=
-      hsub.continuousAt
-      ((D.regular_isOpen.preimage (by fun_prop : Continuous (fun q : ℝ × ℝ =>
-        q.1 - q.2 ^ 2))).mem_nhds hreg)
-    exact hraw.comp (continuousAt_const.prodMk continuousAt_id)
-  have hscalar : ContinuousAt (fun q : ℝ × ℝ =>
-      S.scalar (T - q.2 ^ 2) (gamma q.1)) (v, v) := by
-    have hraw : ContinuousAt (fun q : ℝ × M => S.scalar q.1 q.2) (T - v ^ 2, gamma v) :=
-      (hS.scalarCont.mono
-      (prod_mono D.regular_subset (subset_refl univ))).continuousAt
-      ((D.regular_isOpen.prod isOpen_univ).mem_nhds ⟨hreg, mem_univ _⟩)
-    exact hraw.comp (f := fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) ((by fun_prop : ContinuousAt
-      (fun q : ℝ × ℝ => T - q.2 ^ 2) (v, v)).prodMk
-        (hgamma.continuous.continuousAt.comp continuousAt_fst))
-  have hF : ContinuousAt F (v, v) := by
-    exact (hlag.comp continuousAt_snd).sub
-      ((by fun_prop : ContinuousAt (fun q : ℝ × ℝ => 2 * q.2 ^ 2) (v, v)).mul hscalar)
-  have hFpos : 0 < F (v, v) := by
-    have hp := (S.base.metric (T - v ^ 2)).pos (gamma v) _ hvel
-    dsimp only [F, lRegularizedLagrangian]
+  classical
+  have hpre : (fun r : ℝ => T - r ^ 2) ⁻¹' D.regular ∈ 𝓝 v :=
+    (D.regular_isOpen.preimage (continuous_const.sub (continuous_id.pow 2))).mem_nhds hreg
+  obtain ⟨η, hη, hηball⟩ := Metric.mem_nhds_iff.mp hpre
+  have hηreg : ∀ r : ℝ, |r - v| < η → T - r ^ 2 ∈ D.regular := by
+    intro r hr
+    exact hηball (by rwa [Metric.mem_ball, Real.dist_eq])
+  set a' := max ((a + v) / 2) (v - η / 2) with ha'def
+  have ha'a : a < a' := by
+    by_cases h : v - η / 2 ≤ a
+    · have h1 : (a + v) / 2 ≤ a' := le_max_left _ _
+      have h2 : a < (a + v) / 2 := by linarith
+      linarith
+    · have h1 : v - η / 2 ≤ a' := le_max_right _ _
+      linarith
+  have ha'v : a' < v := max_lt (by linarith) (by linarith)
+  have hane : v - η / 2 ≤ a' := le_max_right _ _
+  have hmemreg : ∀ r ∈ Ioc a' v, T - r ^ 2 ∈ D.regular := by
+    intro r hr
+    exact hηreg r (by rw [abs_lt]; constructor <;> linarith [hr.1, hr.2])
+  have hcontOn : ContinuousOn (fun q : ℝ × ℝ => lRegularizedLagrangian S q.1 gamma q.2)
+      {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.regular} :=
+    (lRegularizedLagrangian_continuousOn_carrier S hS gamma hgamma).mono
+      (fun q hq => D.regular_subset hq)
+  have hopen : IsOpen {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.regular} :=
+    D.regular_isOpen.preimage (continuous_fst.sub (continuous_snd.pow 2))
+  have hL : ContinuousOn (fun s => lRegularizedLagrangian S T gamma s) (Ioc a' v) := by
+    intro s hs
+    have hmem : (T, s) ∈ {q : ℝ × ℝ | q.1 - q.2 ^ 2 ∈ D.regular} := hmemreg s hs
+    have hinner : ContinuousAt (fun s : ℝ => (T, s)) s :=
+      continuousAt_const.prodMk continuousAt_id
+    exact ((hcontOn.continuousAt (hopen.mem_nhds hmem)).comp hinner).continuousWithinAt
+  have hW : ContinuousOn
+      (fun q : ℝ × ℝ => 2 * q.2 ^ 2 * S.scalar (T - q.2 ^ 2) (gamma q.1))
+      (Ioc a' v ×ˢ Ioc a' v) := by
+    intro q hq
+    have hqreg : T - q.2 ^ 2 ∈ D.regular := hmemreg q.2 hq.2
+    have hraw : ContinuousAt (fun p : ℝ × M => S.scalar p.1 p.2) (T - q.2 ^ 2, gamma q.1) :=
+      (hS.scalarCont.mono (prod_mono D.regular_subset (subset_refl univ))).continuousAt
+        ((D.regular_isOpen.prod isOpen_univ).mem_nhds ⟨hqreg, mem_univ _⟩)
+    have hinner : ContinuousAt (fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) q := by
+      have h1 : ContinuousAt (fun q : ℝ × ℝ => T - q.2 ^ 2) q :=
+        (continuous_const (y := T)).continuousAt.sub ((continuous_snd.pow 2).continuousAt)
+      have h2 : ContinuousAt (fun q : ℝ × ℝ => gamma q.1) q :=
+        hgamma.continuous.continuousAt.comp continuous_fst.continuousAt
+      exact h1.prodMk h2
+    have h2 : ContinuousAt (fun q : ℝ × ℝ => 2 * q.2 ^ 2) q :=
+      (continuous_const.mul (continuous_snd.pow 2)).continuousAt
+    exact (h2.mul (hraw.comp (f := fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) hinner)).continuousWithinAt
+  have hpos : 0 < lRegularizedLagrangian S T gamma v -
+      2 * v ^ 2 * S.scalar (T - v ^ 2) (gamma v) := by
+    have hp := (S.base.metric (T - v ^ 2)).pos (gamma v) (lVelocity gamma v) hvel
+    dsimp only [lRegularizedLagrangian]
     linarith
-  obtain ⟨U, hU, V, hV, hUV⟩ := mem_nhds_prod_iff.mp
-    (hF.eventually (Ioi_mem_nhds hFpos))
-  have hnear : {r : ℝ | a < r ∧ r ∈ U ∧ r ∈ V ∧ T - r ^ 2 ∈ D.regular} ∈ 𝓝 v := by
-    filter_upwards [Ioi_mem_nhds hav, hU, hV,
-      (D.regular_isOpen.preimage (by fun_prop : Continuous (fun r : ℝ =>
-        T - r ^ 2))).mem_nhds hreg] with r hra hrU hrV hrD
-    exact ⟨hra, hrU, hrV, hrD⟩
-  obtain ⟨c, hcv, hc⟩ := mem_nhdsLE_iff_exists_Icc_subset.mp (nhdsWithin_le_nhds hnear)
-  have hca := (hc ⟨le_rfl, hcv.le⟩).1
-  have hclock (r : ℝ) (hr : r ∈ Icc c v) := (hc hr).2.2.2
-  have hcont (eta : ℝ → M) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta) :
-      ContinuousOn (lRegularizedLagrangian S T eta) (Icc c v) := by
-    exact (lRegularizedLagrangian_continuousOn_carrier S hS eta heta).comp
-      (f := fun r : ℝ => (T, r))
-      (continuousOn_const.prodMk continuousOn_id)
-      (fun r hr => D.regular_subset (hclock r hr))
+  obtain ⟨c₀, hc₀, hmain⟩ :=
+    _root_.DifferentialGeometry.Analysis.Calculus.Variation.exists_const_tail_action_lt_of_continuous
+      (L := fun s => lRegularizedLagrangian S T gamma s)
+      (W := fun c r => 2 * r ^ 2 * S.scalar (T - r ^ 2) (gamma c))
+      ha'v hL hW hpos
+  have hc₀lt : c₀ < v := hc₀.2
+  set c := (max c₀ a' + v) / 2 with hcdef
+  have hc'a : a' < c := by
+    have h1 : a' ≤ max c₀ a' := le_max_right _ _
+    simp only [hcdef]
+    linarith
+  have hcveq : c < v := by
+    have h1 : max c₀ a' < v := max_lt hc₀lt ha'v
+    simp only [hcdef]
+    linarith
+  have hc₀c : c₀ < c := by
+    have h1 : c₀ ≤ max c₀ a' := le_max_left _ _
+    simp only [hcdef]
+    linarith
+  obtain ⟨hintγ, hintc, hineq⟩ := hmain c ⟨hc₀c, hcveq⟩
+  have hreg' : ∀ r ∈ Icc c v, T - r ^ 2 ∈ D.regular := by
+    intro r hr
+    exact hηreg r (by rw [abs_lt]; constructor <;> linarith [hr.1, hr.2])
+  have hcvel (r : ℝ) : lVelocity (I := ThreeModel) (fun _ : ℝ => gamma c) r = 0 := by
+    simp only [lVelocity, mfderiv_const]
+    rfl
   have hconst (r : ℝ) : lRegularizedLagrangian S T (fun _ => gamma c) r =
       2 * r ^ 2 * S.scalar (T - r ^ 2) (gamma c) := by
-    have hv : lVelocity (I := ThreeModel) (fun _ : ℝ => gamma c) r = 0 := by
-      simp only [lVelocity, mfderiv_const]
-      rfl
-    simp only [lRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
-  have hstrict (r : ℝ) (hr : r ∈ Icc c v) :
-      lRegularizedLagrangian S T (fun _ => gamma c) r < lRegularizedLagrangian S T gamma r := by
-    have hh := hUV (show (c, r) ∈ U ×ˢ V from
-      ⟨(hc ⟨le_rfl, hcv.le⟩).2.1, (hc hr).2.2.1⟩)
-    change 0 < F (c, r) at hh
-    rw [hconst]
-    exact sub_pos.mp hh
-  refine ⟨c, ⟨hca, hcv⟩, hclock,
-    (hcont gamma hgamma).intervalIntegrable_of_Icc hcv.le,
-    (hcont (fun _ => gamma c) contMDiff_const).intervalIntegrable_of_Icc hcv.le, ?_⟩
-  exact intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt hcv
-    (hcont (fun _ => gamma c) contMDiff_const) (hcont gamma hgamma)
-    (fun r hr => (hstrict r (Ioc_subset_Icc_self hr)).le)
-    ⟨v, ⟨hcv.le, le_rfl⟩, hstrict v ⟨hcv.le, le_rfl⟩⟩
+    simp only [lRegularizedLagrangian, hcvel r, map_zero, mul_zero, zero_add]
+  have hcc : IntervalIntegrable (lRegularizedLagrangian S T (fun _ => gamma c)) volume c v :=
+    (intervalIntegrable_congr (f := fun r => 2 * r ^ 2 * S.scalar (T - r ^ 2) (gamma c))
+      (g := lRegularizedLagrangian S T (fun _ => gamma c))
+      (fun r _ => (hconst r).symm)).mp hintc
+  have hineq' : lRegularizedAction S T (fun _ => gamma c) c v <
+      lRegularizedAction S T gamma c v := by
+    rw [lRegularizedAction, lRegularizedAction]
+    rw [intervalIntegral.integral_congr (fun r _ => hconst r)]
+    exact hineq
+  exact ⟨c, ⟨lt_trans ha'a hc'a, hcveq⟩, hreg', hintγ, hcc, hineq'⟩
 
 theorem past_velocity_eq_zero_of_spatial_minimum
     (H : ObservedHistory.{u})

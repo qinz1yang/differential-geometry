@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.ExtremeValue
+import DifferentialGeometry.Geometry.Curvature.RmNormBound
 
 set_option autoImplicit false
 
@@ -27,30 +29,27 @@ theorem sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t ∈ W) (x : M) :
     Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤
       4 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (S.scalar t x) 1 := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hmax := le_max_left (S.scalar t x) 1
-  have hm1 := le_max_right (S.scalar t x) 1
-  have hP : 0 < max (S.scalar t x) 1 / 4 := by linarith
-  have hub : S.scalar t x ≤ 4 * (max (S.scalar t x) 1 / 4) := by linarith
-  have h := sqrt_rmNormSq_le_of_scalar_le (by positivity : (0 : ℝ) ≤ 2 * Real.sqrt 3)
-    (fun t y basis horth _ ha =>
-      sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le S t y basis horth ha)
-    hPhi hanc hdim ht x hP hub
-  have h4 : 4 * (max (S.scalar t x) 1 / 4) = max (S.scalar t x) 1 := by ring
-  rw [h4] at h
-  have hquot : Phi (max (S.scalar t x) 1) / max (S.scalar t x) 1 ≤ Phi 1 / 1 :=
-    hPhi.quotientAntitoneOn (mem_Ioi.2 one_pos) (mem_Ioi.2 (by linarith)) hm1
-  rw [div_one, div_le_iff₀ (by linarith)] at hquot
-  have hphi0 := hPhi.pos 0
-  have hkey : max (S.scalar t x) 1 / 4 + Phi (max (S.scalar t x) 1) + Phi 0 ≤
-      (1 + Phi 1 + Phi 0) * max (S.scalar t x) 1 := by
-    nlinarith
-  calc Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x)
-      ≤ 2 * (2 * Real.sqrt 3) *
-          (max (S.scalar t x) 1 / 4 + Phi (max (S.scalar t x) 1) + Phi 0) := h
-    _ ≤ 2 * (2 * Real.sqrt 3) * ((1 + Phi 1 + Phi 0) * max (S.scalar t x) 1) :=
-        mul_le_mul_of_nonneg_left hkey (by positivity)
-    _ = 4 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (S.scalar t x) 1 := by ring
+  have hquot₀ := hPhi.quotientAntitoneOn (mem_Ioi.2 one_pos)
+    (mem_Ioi.2 (zero_lt_one.trans_le (le_max_right (S.scalar t x) 1)))
+    (le_max_right (S.scalar t x) 1)
+  change Phi (max (S.scalar t x) 1) / max (S.scalar t x) 1 ≤ Phi 1 / 1 at hquot₀
+  rw [div_one] at hquot₀
+  have hquot : Phi (max (S.scalar t x) 1) ≤ Phi 1 * max (S.scalar t x) 1 :=
+    (div_le_iff₀ (zero_lt_one.trans_le (le_max_right (S.scalar t x) 1))).mp hquot₀
+  have hrm : S.base.rm04 t x = metricRm04At (S.base.metric t) x := by
+    simp [SolutionFamily.rm04, metricRm04_apply]
+  have hanc' : curvatureOperatorLowerBoundAt (I := I) (M := M) (S.base.metric t) x
+      (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x)
+      (Phi (S.scalar t x)) := by
+    simpa [PhiAlmostNonnegative, metricAlgebraicCurvatureTensorAt, hrm]
+      using hanc t ht x
+  have hmain := DifferentialGeometry.Geometry.Curvature.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
+    (g := S.base.metric t) (x := x) (Phi := Phi) hPhi.mono hPhi.pos hquot hanc' hdim
+  rw [FlowMetricBall.rmNormSq, hrm]
+  change Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x)) ≤
+    4 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (metricScalarAt (S.base.metric t) x) 1
+  exact hmain
+
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -90,30 +89,35 @@ theorem exists_noncanonical_point_with_canonical_above_double {ε C1 C2 q T η :
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y →
           ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε := by
   obtain ⟨x₀, t₀, hT₀, hη₀, hs₀, hq₀, hbad₀⟩ := hbad
-  obtain ⟨K, hK⟩ := G.exists_forall_Icc_scalar_le hs₀
-  set B : Set ℝ := {r | ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t ≤ t₀ ∧ q < G.flow.scalar t x ∧
-      (¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
-      G.flow.scalar t x = r} with hB
-  have hmem : G.flow.scalar t₀ x₀ ∈ B := by
-    rw [hB]
-    exact ⟨x₀, t₀, hT₀, le_rfl, hq₀, hbad₀, rfl⟩
-  have hbdd : BddAbove B := by
-    refine ⟨K, fun r hr => ?_⟩
-    rw [hB] at hr
-    obtain ⟨x, t, hTt, htt₀, -, -, rfl⟩ := hr
-    exact hK t ⟨hT.trans hTt, htt₀⟩ x
-  have hle : G.flow.scalar t₀ x₀ ≤ sSup B := le_csSup hbdd hmem
-  have hhalf : sSup B / 2 < sSup B := by linarith
-  obtain ⟨r, hrB, hr⟩ := exists_lt_of_lt_csSup ⟨_, hmem⟩ hhalf
-  rw [hB] at hrB
-  obtain ⟨x', t', hTt', ht't₀, hq', hbad', rfl⟩ := hrB
-  refine ⟨x', t', hTt', ht't₀.trans_lt hη₀, ht't₀.trans_lt hs₀, hq', hbad', ?_⟩
-  intro y t hTt htt' hdouble
-  by_contra hnc
-  have hyB : G.flow.scalar t y ∈ B := by
-    rw [hB]
-    exact ⟨y, t, hTt, htt'.trans ht't₀, by linarith, hnc, rfl⟩
-  have hyle := le_csSup hbdd hyB
-  linarith
+  let B := (t₀ + min (T + η) s) / 2
+  have ht₀B : t₀ < B := by
+    have hmin : t₀ < min (T + η) s := lt_min hη₀ hs₀
+    dsimp only [B]
+    linarith
+  have hBs : B < s := by
+    have hmin : min (T + η) s ≤ s := min_le_right _ _
+    dsimp only [B]
+    linarith
+  have hBη : B ≤ T + η := by
+    have hmin : min (T + η) s ≤ T + η := min_le_left _ _
+    dsimp only [B]
+    linarith
+  obtain ⟨K, hK⟩ := G.exists_forall_Icc_scalar_le hBs
+  have hbound : ∀ t ∈ Icc T (T + (B - T)), ∀ x : P.Carrier, G.flow.scalar t x ≤ K := by
+    intro t ht x
+    exact hK t ⟨hT.trans ht.1, by linarith [ht.2]⟩ x
+  obtain ⟨x', t', hTt', ht'B, hq', hbad', habove⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_maximal_bad_point_good_above_double
+      (u := fun x t => G.flow.scalar t x)
+      (Good := fun x t => ∃ W : CanonicalWitness G.flow ε C1 C2 x t,
+        W.capTubeHasNeckChart ε)
+      (q := q) (T := T) (η := B - T) (K := K) hq hbound
+      ⟨x₀, t₀, hT₀, by linarith [ht₀B], hq₀, hbad₀⟩
+  refine ⟨x', t', hTt', ?_, ?_, hq', hbad', habove⟩
+  · have h₁ : t' < B := by linarith [ht'B]
+    linarith [hBη]
+  · have h₁ : t' < B := by linarith [ht'B]
+    linarith [hBs]
+
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

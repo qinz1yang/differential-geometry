@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+import DifferentialGeometry.Geometry.Metric.UniformCollar
 
 set_option autoImplicit false
 
@@ -56,8 +57,9 @@ theorem outwardField_uniform_collar_on_annulus
       rw [dist_self] at this
       linarith
   obtain ⟨α, B, hα, hB, U, hU, hC₀U, hUc, hUsub, hbounds⟩ :=
-    exists_uniform_collar_of_strict_point_directions_of_radius (I := I) g hEnorm p hC₀ hC₀n
-      isOpen_univ (subset_univ _) (fun y => X y) X.contMDiff.continuous.continuousOn
+    DifferentialGeometry.Geometry.Metric.exists_uniform_collar_of_strict_point_directions
+      (I := I) g hEnorm p hC₀ hC₀n isOpen_univ (subset_univ _) (fun y => X y)
+      X.contMDiff.continuous.continuousOn
       (fun q hq v hv => (hX q hq.1 v hv.1 hv.2).trans_lt (by norm_num))
   exact ⟨R₁, hR₁, X, α, B, hα, hB, U, hU, hC₀U, hUc, fun q hq => (hUsub hq).1, hbounds⟩
 

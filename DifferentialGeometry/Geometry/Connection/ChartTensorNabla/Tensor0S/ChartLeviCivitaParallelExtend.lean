@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+import DifferentialGeometry.Geometry.Bundle.Section
 
 noncomputable section
 
@@ -30,32 +31,22 @@ lemma chartParallelExtend_repr_eventuallyEq_const
       =ᶠ[𝓝 (extChartAt I α b)]
       (fun _ : E => trivToE (I := I) α b v) := by
   classical
-  set U : Set M := (trivializationAt E (TangentSpace I) α).baseSet with hU_def
-  have hU_open : IsOpen U :=
-    (trivializationAt E (TangentSpace I) α).open_baseSet
-  have hb_U : b ∈ U :=
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
   have hb_source : b ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
-  have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
-    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
-  have hint_open : IsOpen (interior ((extChartAt I α).target : Set E)) :=
-    isOpen_interior
-  have hsymm_cont : ContinuousAt (extChartAt I α).symm (extChartAt I α b) :=
-    continuousAt_extChartAt_symm' hb_source
-  have hU_preim_nhds :
-      (extChartAt I α).symm ⁻¹' U ∈ 𝓝 (extChartAt I α b) := by
-    apply hsymm_cont.preimage_mem_nhds
-    have hxφ_inv : (extChartAt I α).symm (extChartAt I α b) = b :=
-      (extChartAt I α).left_inv hb_source
-    rw [hxφ_inv]
-    exact hU_open.mem_nhds hb_U
-  have hint_nhds : interior ((extChartAt I α).target : Set E) ∈ 𝓝 (extChartAt I α b) :=
-    hint_open.mem_nhds hb_int
-  filter_upwards [hU_preim_nhds, hint_nhds] with y hy_U hy_int
+  have hmem : (trivializationAt E (TangentSpace I) α).baseSet ∈
+      𝓝 ((extChartAt I α).symm (extChartAt I α b)) := by
+    rw [show (extChartAt I α).symm (extChartAt I α b) = b from
+      (extChartAt I α).left_inv hb_source]
+    exact (trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hb_base
+  have hpre : (extChartAt I α).symm ⁻¹'
+      (trivializationAt E (TangentSpace I) α).baseSet ∈ 𝓝 (extChartAt I α b) :=
+    (continuousAt_extChartAt_symm' hb_source).preimage_mem_nhds hmem
+  filter_upwards [hpre] with y hy
   change chartESectionRepr (I := I) α (chartParallelExtend (I := I) α b v)
       ((extChartAt I α).symm y) = trivToE (I := I) α b v
-  exact chartE_section_repr_chartParallelExtend (I := I) α b v hy_U
+  exact chartE_section_repr_chartParallelExtend (I := I) α b v hy
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -137,29 +128,21 @@ lemma chartParallelExtend_mdifferentiableAt
         (E := fun x : M => TangentSpace I x) b'
         (chartParallelExtend (I := I) α b v b')) b := by
   classical
-  set e := trivializationAt E (TangentSpace I) α with he_def
+  let e := trivializationAt E (TangentSpace I) α
   have hb_base : b ∈ e.baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  have hbase_open : IsOpen e.baseSet := e.open_baseSet
-  have hbase_nhds : e.baseSet ∈ 𝓝 b := hbase_open.mem_nhds hb_base
-  have hconst :
-      (fun b' : M => (e ⟨b', chartParallelExtend (I := I) α b v b'⟩).2) =ᶠ[𝓝 b]
-        (fun _ : M => trivToE (I := I) α b v) := by
-    filter_upwards [hbase_nhds] with b' hb'
-    have hcoe := e.coe_linearMapAt_of_mem (R := ℝ) (b := b') hb'
-    have happ := congrFun hcoe (chartParallelExtend (I := I) α b v b')
-    change (e ⟨b', chartParallelExtend (I := I) α b v b'⟩).2 = trivToE (I := I) α b v
-    rw [← happ]
-    change (trivToE (I := I) α b') (chartParallelExtend (I := I) α b v b') = trivToE (I := I) α b v
-    change (trivToE (I := I) α b') (trivFromE (I := I) α b' (trivToE (I := I) α b v)) =
-      trivToE (I := I) α b v
-    exact trivToE_trivFromE (I := I) α hb' _
-  have hrep_diff :
-      MDifferentiableAt I 𝓘(ℝ, E)
-        (fun b' : M => (e ⟨b', chartParallelExtend (I := I) α b v b'⟩).2) b :=
-    (mdifferentiableAt_const (c := trivToE (I := I) α b v)).congr_of_eventuallyEq hconst
-  exact (Trivialization.mdifferentiableAt_section_iff (IB := I) e
-    (fun b' : M => chartParallelExtend (I := I) α b v b') hb_base).mpr hrep_diff
+  have hcont : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x => (⟨x, e.symmL ℝ x (e.continuousLinearMapAt ℝ b v)⟩ :
+        TotalSpace E (TangentSpace I))) e.baseSet :=
+    Bundle.Trivialization.contMDiffOn_symmL_section
+      (I := I) (V := TangentSpace I) (e := e)
+      (w := e.continuousLinearMapAt ℝ b v)
+  have hdiff : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+      (fun x => (⟨x, e.symmL ℝ x (e.continuousLinearMapAt ℝ b v)⟩ :
+        TotalSpace E (TangentSpace I))) b :=
+    (hcont.mdifferentiableOn (by simp) b hb_base).mdifferentiableAt
+      (e.open_baseSet.mem_nhds hb_base)
+  simpa [chartParallelExtend, trivFromE, trivToE, e] using hdiff
 
 end Connection
 end Geometry

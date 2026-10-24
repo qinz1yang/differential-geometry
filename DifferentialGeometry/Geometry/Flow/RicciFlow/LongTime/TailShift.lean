@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResJ10JP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnotPrefixHNF
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Topology.Filter.AtTop
 
 set_option autoImplicit false
 
@@ -24,14 +25,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExten
 
 theorem eventually_add {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ n in atTop, P n) :
     ∀ᶠ n in atTop, P (n + N) :=
-  (tendsto_add_atTop_nat N).eventually h
+  (Filter.eventually_atTop_add_nat_iff N).2 h
 
 theorem eventually_of_add {P : ℕ → Prop} (N : ℕ) (h : ∀ᶠ n in atTop, P (n + N)) :
-    ∀ᶠ n in atTop, P n := by
-  obtain ⟨M, hM⟩ := Filter.eventually_atTop.1 h
-  refine Filter.eventually_atTop.2 ⟨M + N, fun n hn => ?_⟩
-  have h' := hM (n - N) (by omega)
-  rwa [Nat.sub_add_cancel (by omega : N ≤ n)] at h'
+    ∀ᶠ n in atTop, P n :=
+  (Filter.eventually_atTop_add_nat_iff N).1 h
 
 theorem shiftLe (n N : ℕ) : (n : ℝ) + 1 ≤ ((n + N : ℕ) : ℝ) + 1 := by
   have : (n : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right n N

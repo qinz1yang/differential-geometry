@@ -111,6 +111,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import Mathlib.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 
@@ -189,18 +190,15 @@ theorem wallSide_two_vertexOne' : σ.wallSide 2 σ.vertexOne = 0 := by
 theorem preconnected_real_avoid {S : Set ℂ} (hS : IsPreconnected S) {g : ℂ → ℝ}
     (hg : ContinuousOn g S) {a b : ℝ} (ha : ∀ z ∈ S, g z ≠ a) (hb : ∀ z ∈ S, g z ≠ b)
     {z₀ : ℂ} (hz₀ : z₀ ∈ S) (h₀ : a < g z₀ ∧ g z₀ < b) : ∀ z ∈ S, a < g z ∧ g z < b := by
-  have hI := hS.image g hg
   intro z hz
   constructor
   · by_contra h
-    push Not at h
-    have hsub := hI.Icc_subset (mem_image_of_mem g hz) (mem_image_of_mem g hz₀)
-    obtain ⟨w, hw, hwa⟩ := hsub ⟨h, h₀.1.le⟩
+    obtain ⟨w, hw, hwa⟩ := hS.intermediate_value hz hz₀ hg
+      (show a ∈ Icc (g z) (g z₀) from ⟨le_of_not_gt h, h₀.1.le⟩)
     exact ha w hw hwa
   · by_contra h
-    push Not at h
-    have hsub := hI.Icc_subset (mem_image_of_mem g hz₀) (mem_image_of_mem g hz)
-    obtain ⟨w, hw, hwb⟩ := hsub ⟨h₀.2.le, h⟩
+    obtain ⟨w, hw, hwb⟩ := hS.intermediate_value hz₀ hz hg
+      (show b ∈ Icc (g z₀) (g z) from ⟨h₀.2.le, le_of_not_gt h⟩)
     exact hb w hw hwb
 
 theorem vertexTwo_mem_triangle' (hθ : 0 < σ.θ₂) : σ.vertexTwo ∈ σ.triangle := by

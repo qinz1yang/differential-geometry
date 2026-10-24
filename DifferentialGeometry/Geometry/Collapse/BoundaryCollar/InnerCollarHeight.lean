@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Topology.Compactness.Tube
 
 set_option autoImplicit false
 
@@ -104,59 +105,41 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 theorem CuspEmbedding.exists_collar_subset (e : CuspEmbedding W g K δ X) {O : Set W.Carrier}
     (hO : IsOpen O) (hXO : X ⊆ O) :
     ∃ s₀ : ℝ, 0 < s₀ ∧ s₀ ≤ 1 ∧ ∀ p : CuspHalfSpace, p.2.val 0 ≤ s₀ → e.toFun p ∈ O := by
-  set φ : Topology.Torus × ℝ → W.Carrier := fun q => e.toFun (q.1, halfSpaceOneLift q.2) with hφdef
-  set D₀ : Set (Topology.Torus × ℝ) := univ ×ˢ Icc (0 : ℝ) 1 with hD₀
-  have hD₀c : IsCompact D₀ := isCompact_univ.prod isCompact_Icc
-  have hmem : ∀ q ∈ D₀, ((q.1, halfSpaceOneLift q.2) : CuspHalfSpace) ∈ cuspDomain := by
+  have hmem : ∀ q ∈ (univ : Set Topology.Torus) ×ˢ Icc (0 : ℝ) 1,
+      ((q.1, halfSpaceOneLift q.2) : CuspHalfSpace) ∈ cuspDomain := by
     intro q hq
     change (halfSpaceOneLift q.2).1 0 < cuspDepth
     rw [halfSpaceOneLift_val_zero, max_eq_left hq.2.1]
     exact hq.2.2.trans_lt (by norm_num [cuspDepth])
-  have hφc : ContinuousOn φ D₀ :=
+  have hφc : ContinuousOn (fun q : Topology.Torus × ℝ => e.toFun (q.1, halfSpaceOneLift q.2))
+      ((univ : Set Topology.Torus) ×ˢ Icc (0 : ℝ) 1) :=
     e.contMDiffOn.continuousOn.comp
-      (contMDiffOn_cuspVertical.continuousOn.mono (prod_mono subset_rfl fun s hs => hs.1))
-      hmem
+      (contMDiffOn_cuspVertical.continuousOn.mono (prod_mono subset_rfl fun s hs => hs.1)) hmem
   have hlift0 : halfSpaceOneLift 0 = halfZero := by
     apply Subtype.ext
     ext i
     fin_cases i
     simp [halfSpaceOneLift_val_zero, halfZero, halfSpacePoint]
-  have hφ0 : ∀ x : Topology.Torus, φ (x, 0) ∈ O := by
-    intro x
-    change e.toFun (x, halfSpaceOneLift 0) ∈ O
+  have hX0 : ∀ x ∈ (univ : Set Topology.Torus),
+      (fun q : Topology.Torus × ℝ => e.toFun (q.1, halfSpaceOneLift q.2)) (x, 0) ∈ X := by
+    intro x _
+    change e.toFun (x, halfSpaceOneLift 0) ∈ X
     rw [hlift0]
-    exact hXO ((Set.ext_iff.mp e.boundary_image _).mp ⟨x, rfl⟩)
-  set Kbad : Set (Topology.Torus × ℝ) := D₀ ∩ φ ⁻¹' Oᶜ with hKbad
-  have hKc : IsCompact Kbad := hD₀c.of_isClosed_subset
-    (hφc.preimage_isClosed_of_isClosed hD₀c.isClosed hO.isClosed_compl) inter_subset_left
-  have hfinal : ∀ s₀ : ℝ, s₀ ≤ 1 → (∀ q ∈ Kbad, s₀ < q.2) →
-      ∀ p : CuspHalfSpace, p.2.val 0 ≤ s₀ → e.toFun p ∈ O := by
-    intro s₀ hs₀ hK p hp
-    by_contra hpO
-    have hq : (p.1, p.2.val 0) ∈ Kbad := by
-      refine ⟨⟨mem_univ _, p.2.2, hp.trans hs₀⟩, ?_⟩
-      change e.toFun (p.1, halfSpaceOneLift (p.2.val 0)) ∈ Oᶜ
-      rw [halfSpaceOneLift_val_zero_self]
-      exact hpO
-    exact absurd (hK _ hq) (not_lt.mpr hp)
-  rcases Kbad.eq_empty_or_nonempty with hE | hNE
-  · refine ⟨1, one_pos, le_rfl, hfinal 1 le_rfl fun q hq => ?_⟩
-    rw [hE] at hq
-    exact hq.elim
-  · obtain ⟨q₀, hq₀, hmin⟩ := hKc.exists_isMinOn hNE continuous_snd.continuousOn
-    have hq₀pos : 0 < q₀.2 := by
-      rcases hq₀.1.2.1.lt_or_eq with h | h
-      · exact h
-      · exfalso
-        have hq₀eq : q₀ = (q₀.1, 0) := Prod.ext rfl h.symm
-        have h2 := hq₀.2
-        rw [hq₀eq] at h2
-        exact h2 (hφ0 q₀.1)
-    refine ⟨min (q₀.2 / 2) 1, lt_min (half_pos hq₀pos) one_pos, min_le_right _ _,
-      hfinal _ (min_le_right _ _) fun q hq => ?_⟩
-    have h1 : q₀.2 ≤ q.2 := hmin hq
-    have h2 : min (q₀.2 / 2) 1 ≤ q₀.2 / 2 := min_le_left _ _
-    linarith
+    exact (Set.ext_iff.mp e.boundary_image _).mp ⟨x, rfl⟩
+  have hO' : O ∈ 𝓝ˢ[univ] X := by
+    simpa using hO.mem_nhdsSet.mpr hXO
+  obtain ⟨s₀, hs₀, hs₀1, hsub⟩ := IsCompact.exists_image_prod_Icc_subset
+    (S := (univ : Set Topology.Torus)) isCompact_univ (a := (0 : ℝ)) (b := 1) (by norm_num)
+    (T := X) (V := univ) (O := O)
+    (f := fun q : Topology.Torus × ℝ => e.toFun (q.1, halfSpaceOneLift q.2))
+    hφc (mapsTo_univ _ _) hX0 hO'
+  refine ⟨s₀, hs₀, hs₀1, fun p hp => ?_⟩
+  have hpEq : ((p.1, halfSpaceOneLift (p.2.val 0)) : CuspHalfSpace) = p :=
+    Prod.ext rfl (halfSpaceOneLift_val_zero_self p.2)
+  have hmemc : (p.1, p.2.val 0) ∈ (univ : Set Topology.Torus) ×ˢ Icc (0 : ℝ) s₀ :=
+    ⟨mem_univ _, p.2.2, hp⟩
+  have hthis := hsub (mem_image_of_mem _ hmemc)
+  simpa only [hpEq] using hthis
 
 theorem exists_sqrt_inner_le_of_contMDiff {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]

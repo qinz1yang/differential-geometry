@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Co
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierGramContinuity
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.QuadraticContinuity
 
 set_option autoImplicit false
 
@@ -126,14 +127,8 @@ private theorem kinetic_integrable_chart_on_carrier [I.Boundaryless]
   have hAcont : ContinuousOn A (Icc (0 : ℝ) L) :=
     ((chartGramOp_continuousOn_carrier hMet hJ p hK).comp hpair
       (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)).const_smul (1 / 2 : ℝ)
-  have hA : AEStronglyMeasurable A (timeMeasure L) := by
-    simpa only [timeMeasure] using hAcont.aestronglyMeasurable measurableSet_Icc
-  obtain ⟨C₀, hC₀⟩ := isCompact_Icc.exists_bound_of_continuousOn hAcont
-  let C : ℝ≥0 := ⟨max C₀ 0, le_max_right _ _⟩
-  have hC : ∀ᵐ r ∂timeMeasure L, ‖A r‖ ≤ (C : ℝ) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    exact (hC₀ r hr).trans (le_max_left _ _)
-  have hquad := timeQuad_int A hA C hC hL u.deriv
+  have hquad := DifferentialGeometry.Analysis.Parabolic.TimeSobolev.intervalIntegrable_quadratic_of_continuousOn
+    (E := E) (L := L) hL hAcont u
   have hpoint := kinetic_eq_chart_ae S T alpha p a b hab u hsrc hrep
   have hpoint' :
       (fun r ↦ (1 / 2 : ℝ) *
@@ -176,38 +171,34 @@ theorem chartKin_tendsto_on_carrier
   have hJ : J ⊆ D.carrier := by
     rintro t ⟨r, hr, rfl⟩
     exact hback hr
-  let F : ℝ × E → E →L[ℝ] E := fun q ↦ (1 / 2 : ℝ) • chartGramOp G p q
+  let F : ℝ × E → E →L[ℝ] E := fun q ↦ chartGramOp G p q
   have hF : ContinuousOn F (J ×ˢ K) :=
-    (chartGramOp_continuousOn_carrier hG hJ p hK).const_smul (1 / 2 : ℝ)
+    chartGramOp_continuousOn_carrier hG hJ p hK
   let A : ℕ → ℝ → E →L[ℝ] E := fun n r ↦ F (tau r, (u n).toFun r)
   let ALim : ℝ → E →L[ℝ] E := fun r ↦ F (tau r, uLim.toFun r)
-  have hAcont (n : ℕ) : ContinuousOn (A n) (Icc (0 : ℝ) L) :=
-    hF.comp (htau.prodMk (u n).continuousOn_toFun)
-      (fun r hr ↦ ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩)
-  have hALimCont : ContinuousOn ALim (Icc (0 : ℝ) L) :=
-    hF.comp (htau.prodMk uLim.continuousOn_toFun)
-      (fun r hr ↦ ⟨⟨r, hr, rfl⟩, hLimK ⟨r, hr⟩⟩)
-  have hA : ∀ n, AEStronglyMeasurable (A n) (timeMeasure L) := fun n ↦ by
-    simpa only [timeMeasure] using (hAcont n).aestronglyMeasurable measurableSet_Icc
-  have hALim : AEStronglyMeasurable ALim (timeMeasure L) := by
-    simpa only [timeMeasure] using hALimCont.aestronglyMeasurable measurableSet_Icc
-  obtain ⟨C₀, hC₀⟩ := (hJc.prod hKc).exists_bound_of_continuousOn hF
-  let C : ℝ≥0 := ⟨max C₀ 0, le_max_right _ _⟩
-  have hC : ∀ n, ∀ᵐ r ∂timeMeasure L, ‖A n r‖ ≤ (C : ℝ) := fun n ↦ by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    exact (hC₀ (tau r, (u n).toFun r) ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩).trans
-      (le_max_left _ _)
-  have hCLim : ∀ᵐ r ∂timeMeasure L, ‖ALim r‖ ≤ (C : ℝ) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    exact (hC₀ (tau r, uLim.toFun r) ⟨⟨r, hr, rfl⟩, hLimK ⟨r, hr⟩⟩).trans
-      (le_max_left _ _)
-  have hposUnif := DifferentialGeometry.Analysis.timeH1_tendstoUniformly u uLim hu
-  have hpairUnif : TendstoUniformly
+  have hAcont (n : ℕ) :
+      ContinuousOn (fun q : ℝ × E ↦ A n q.1) (Icc (0 : ℝ) L ×ˢ K) :=
+    hF.comp
+      ((htau.comp continuousOn_fst (fun _ hq => hq.1)).prodMk
+        ((u n).continuousOn_toFun.comp continuousOn_fst (fun _ hq => hq.1)))
+      (by
+        rintro ⟨r, x⟩ ⟨hr, hx⟩
+        exact ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩)
+  have hALimCont :
+      ContinuousOn (fun q : ℝ × E ↦ ALim q.1) (Icc (0 : ℝ) L ×ˢ K) :=
+    hF.comp
+      ((htau.comp continuousOn_fst (fun _ hq => hq.1)).prodMk
+        (uLim.continuousOn_toFun.comp continuousOn_fst (fun _ hq => hq.1)))
+      (by
+        rintro ⟨r, x⟩ ⟨hr, hx⟩
+        exact ⟨⟨r, hr, rfl⟩, hLimK ⟨r, hr⟩⟩)
+  have hpairUnif := DifferentialGeometry.Analysis.timeH1_tendstoUniformly u uLim hu
+  have hpairUnif' : TendstoUniformly
       (fun n (r : Icc (0 : ℝ) L) ↦ (tau r.1, (u n).toFun r.1))
       (fun r ↦ (tau r.1, uLim.toFun r.1)) atTop := by
-    rw [Metric.tendstoUniformly_iff] at hposUnif ⊢
+    rw [Metric.tendstoUniformly_iff] at hpairUnif ⊢
     intro epsilon hepsilon
-    filter_upwards [hposUnif epsilon hepsilon] with n hn
+    filter_upwards [hpairUnif epsilon hepsilon] with n hn
     intro r
     simpa only [Prod.dist_eq, dist_self, max_eq_right dist_nonneg] using hn r
   have hFUnif : TendstoUniformly
@@ -216,26 +207,17 @@ theorem chartKin_tendsto_on_carrier
     apply ((hJc.prod hKc).uniformContinuousOn_of_continuous hF).comp_tendstoUniformly_eventually
     · exact Eventually.of_forall fun n r ↦ ⟨⟨r.1, r.2, rfl⟩, huK n r⟩
     · exact fun r ↦ ⟨⟨r.1, r.2, rfl⟩, hLimK r⟩
-    · exact hpairUnif
-  have hconv : ∀ delta : ℝ, 0 < delta → ∀ᶠ n in atTop,
-      ∀ᵐ r ∂timeMeasure L, ‖A n r - ALim r‖ ≤ delta := by
-    intro delta hdelta
-    filter_upwards [(Metric.tendstoUniformly_iff.mp hFUnif) delta hdelta] with n hn
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    have h := (hn ⟨r, hr⟩).le
-    simpa only [dist_eq_norm, norm_sub_rev] using h
-  have hdu : Tendsto (fun n ↦ (u n).deriv) atTop (𝓝 uLim.deriv) :=
-    ((timeH1.timeDeriv E L).continuous.tendsto uLim).comp hu
-  have hquad := timeQuad_strong A ALim hA hALim (fun _ ↦ C) C hC hCLim hconv
-    (fun n ↦ (u n).deriv) uLim.deriv hdu
-  have hlimEq := timeQuad_eq_integral ALim hALim C hCLim hL uLim.deriv
-  have hseqEq :
-      (fun n ↦ timeQuad (A n) (hA n) C (hC n) (u n).deriv) =
-      (fun n ↦ ∫ r in (0 : ℝ)..L, inner ℝ (A n r ((u n).deriv r)) ((u n).deriv r)) := by
-    funext n
-    exact timeQuad_eq_integral (A n) (hA n) C (hC n) hL (u n).deriv
-  rw [hlimEq, hseqEq] at hquad
-  simpa only [A, ALim, F, smul_apply, real_inner_smul_left] using hquad
+    · exact hpairUnif'
+  have hconv : TendstoUniformlyOn A ALim atTop (Icc (0 : ℝ) L) := by
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro epsilon hepsilon
+    filter_upwards [(Metric.tendstoUniformly_iff.mp hFUnif) epsilon hepsilon] with n hn
+    intro r hr
+    simpa only [A, ALim] using hn ⟨r, hr⟩
+  have hmain := tendsto_intervalIntegral_quadratic_of_tendsto_timeH1
+    (E := E) (K := K) (L := L) hL hKc hAcont hALimCont hconv
+    (fun n r hr ↦ huK n ⟨r, hr⟩) hu
+  simpa only [A, ALim, F, smul_apply] using hmain
 
 end Kinetic
 

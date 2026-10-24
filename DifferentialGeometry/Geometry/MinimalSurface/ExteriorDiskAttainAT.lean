@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskLiftDiffeoAT
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+import DifferentialGeometry.Topology.Disk.Diffeomorphism
+import DifferentialGeometry.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 noncomputable section
@@ -14,30 +16,7 @@ theorem exists_closedDisk_homeomorph_of_diffeomorph (Φ : ℂ ≃ₘ[ℝ] ℂ)
     (hΦ : Φ '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1) :
     ∃ φ : closedDisk ≃ₜ closedDisk, (∀ z : closedDisk, Φ z = (φ z : ℂ)) ∧
       (∃ K : ℝ≥0, LipschitzWith K φ) ∧ ∃ L : ℝ≥0, LipschitzWith L φ.symm := by
-  have hmem : ∀ z : ℂ, z ∈ Metric.closedBall (0 : ℂ) 1 → Φ z ∈ Metric.closedBall (0 : ℂ) 1 :=
-    fun z hz => hΦ ▸ mem_image_of_mem Φ hz
-  have hmem' : ∀ z : ℂ, z ∈ Metric.closedBall (0 : ℂ) 1 →
-      Φ.symm z ∈ Metric.closedBall (0 : ℂ) 1 := by
-    intro z hz
-    rw [← hΦ] at hz
-    obtain ⟨x, hx, rfl⟩ := hz
-    simpa using hx
-  have hlip : ∀ F : ℂ → ℂ, ContDiff ℝ ∞ F → ∃ K : ℝ≥0,
-      LipschitzOnWith K F (Metric.closedBall (0 : ℂ) 1) := fun F hF =>
-    hF.contDiffOn.exists_lipschitzOnWith (by simp) (convex_closedBall _ _)
-      (isCompact_closedBall _ _)
-  let φ : closedDisk ≃ₜ closedDisk :=
-    { toFun := fun z => ⟨Φ z, hmem z z.property⟩
-      invFun := fun z => ⟨Φ.symm z, hmem' z z.property⟩
-      left_inv := fun z => Subtype.ext (Φ.symm_apply_apply z)
-      right_inv := fun z => Subtype.ext (Φ.apply_symm_apply z)
-      continuous_toFun := (Φ.continuous.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (Φ.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
-  refine ⟨φ, fun z => rfl, ?_, ?_⟩
-  · obtain ⟨K, hK⟩ := hlip Φ Φ.contMDiff.contDiff
-    exact ⟨K, (hK.to_restrict).subtype_mk _⟩
-  · obtain ⟨L, hL⟩ := hlip Φ.symm Φ.symm.contMDiff.contDiff
-    exact ⟨L, (hL.to_restrict).subtype_mk _⟩
+  exact DifferentialGeometry.Topology.exists_closedDisk_homeomorph_of_diffeomorph Φ hΦ
 
 theorem mfderiv_diskBoundary_lift_ne_zero (t : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun s : ℝ => (diskBoundary (s : loopCircle) : ℂ)) t 1 ≠ 0 := by

@@ -43,25 +43,34 @@ theorem mfderiv_apply_eq_slice {F : ℝ × ℝ → M} {z : ℝ × ℝ}
       (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (s, z.2)) z.1 1)) ∧
     (@Eq E (mfderiv 𝓘(ℝ, ℝ × ℝ) I F z ((0 : ℝ), (1 : ℝ)))
       (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (z.1, s)) z.2 1)) := by
-  have hs1 : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) (fun s : ℝ => (s, z.2)) z.1
-      ((1 : ℝ →L[ℝ] ℝ).smulRight ((1 : ℝ), (0 : ℝ))) := by
-    have h := ((hasDerivAt_id z.1).prodMk (hasDerivAt_const z.1 z.2)).hasFDerivAt
-    exact h.hasMFDerivAt
-  have hs2 : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) (fun s : ℝ => (z.1, s)) z.2
-      ((1 : ℝ →L[ℝ] ℝ).smulRight ((0 : ℝ), (1 : ℝ))) := by
-    have h := ((hasDerivAt_const z.2 z.1).prodMk (hasDerivAt_id z.2)).hasFDerivAt
-    exact h.hasMFDerivAt
-  have hc1 := hF.hasMFDerivAt.comp z.1 hs1
-  have hc2 := hF.hasMFDerivAt.comp z.2 hs2
+  rw [← chartedSpaceSelf_prod, modelWithCornersSelf_prod] at hF ⊢
   constructor
-  · change _ = mfderiv 𝓘(ℝ, ℝ) I (F ∘ fun s : ℝ => (s, z.2)) z.1 1
-    rw [hc1.mfderiv]
-    change _ = mfderiv 𝓘(ℝ, ℝ × ℝ) I F z (((1 : ℝ →L[ℝ] ℝ) 1) • ((1 : ℝ), (0 : ℝ)))
-    rw [one_apply_eq_self, one_smul]
-  · change _ = mfderiv 𝓘(ℝ, ℝ) I (F ∘ fun s : ℝ => (z.1, s)) z.2 1
-    rw [hc2.mfderiv]
-    change _ = mfderiv 𝓘(ℝ, ℝ × ℝ) I F z (((1 : ℝ →L[ℝ] ℝ) 1) • ((0 : ℝ), (1 : ℝ)))
-    rw [one_apply_eq_self, one_smul]
+  · have h := mfderiv_prod_eq_add_apply (𝕜 := ℝ) (M := ℝ) (M' := ℝ) (M'' := M)
+      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I) (f := F) (p := z) hF
+      (v := ((1 : TangentSpace 𝓘(ℝ, ℝ) z.1), (0 : TangentSpace 𝓘(ℝ, ℝ) z.2)))
+    have hB : ((mfderiv% (fun z_1 : ℝ => F (z.1, z_1)) z.2)
+        (((1 : TangentSpace 𝓘(ℝ, ℝ) z.1),
+          (0 : TangentSpace 𝓘(ℝ, ℝ) z.2)) :
+            TangentSpace ((𝓘(ℝ, ℝ)).prod (𝓘(ℝ, ℝ))) z).2) = 0 := by
+      change ((mfderiv% (fun z_1 : ℝ => F (z.1, z_1)) z.2)
+        (0 : TangentSpace 𝓘(ℝ, ℝ) z.2)) = 0
+      exact map_zero _
+    rw [hB, add_zero] at h
+    simp only [TangentSpace] at h
+    exact h
+  · have h := mfderiv_prod_eq_add_apply (𝕜 := ℝ) (M := ℝ) (M' := ℝ) (M'' := M)
+      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I) (f := F) (p := z) hF
+      (v := ((0 : TangentSpace 𝓘(ℝ, ℝ) z.1), (1 : TangentSpace 𝓘(ℝ, ℝ) z.2)))
+    have hA : ((mfderiv% (fun z_1 : ℝ => F (z_1, z.2)) z.1)
+        (((0 : TangentSpace 𝓘(ℝ, ℝ) z.1),
+          (1 : TangentSpace 𝓘(ℝ, ℝ) z.2)) :
+            TangentSpace ((𝓘(ℝ, ℝ)).prod (𝓘(ℝ, ℝ))) z).1) = 0 := by
+      change ((mfderiv% (fun z_1 : ℝ => F (z_1, z.2)) z.1)
+        (0 : TangentSpace 𝓘(ℝ, ℝ) z.1)) = 0
+      exact map_zero _
+    rw [hA, zero_add] at h
+    simp only [TangentSpace] at h
+    exact h
 
 theorem mfderiv_transverseShift_snd (hr : 1 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) (ξ : ℝ → E) (z : ℝ × ℝ) :

@@ -2,6 +2,8 @@ import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import DifferentialGeometry.Geometry.Operator.Gradient
+import DifferentialGeometry.Geometry.Operator.Hessian
 
 set_option autoImplicit false
 noncomputable section
@@ -39,43 +41,7 @@ theorem exists_regular_band (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     (hreg : ∀ x, lo ≤ ρ x → ρ x ≤ hi → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0) :
     ∃ ε : ℝ, 0 < ε ∧ 2 * ε ≤ η ∧ ∀ x, lo - 2 * ε ≤ ρ x → ρ x ≤ hi + 2 * ε →
       0 < normGradSqFun G ρ x := by
-  let C : Set N := {x | ρ x ≤ hi + η} ∩ {x | normGradSqFun G ρ x = 0}
-  have hCc : IsCompact C :=
-    hcpt.inter_right (isClosed_eq (normGradSqFun_continuous G hρ) continuous_const)
-  have hK : IsCompact (ρ '' C) := hCc.image hρ.continuous
-  have hdisj : Icc lo hi ⊆ (ρ '' C)ᶜ := by
-    rintro s ⟨hs1, hs2⟩ ⟨x, ⟨_, hx0⟩, rfl⟩
-    exact hreg x hs1 hs2 (normGradSqFun_eq_zero_iff.mp hx0)
-  obtain ⟨δ₀, hδ₀, hsub⟩ :=
-    (isCompact_Icc (a := lo) (b := hi)).exists_cthickening_subset_open hK.isClosed.isOpen_compl
-      hdisj
-  refine ⟨min (η / 2) (δ₀ / 2), lt_min (by linarith) (by linarith),
-    by linarith [min_le_left (η / 2) (δ₀ / 2)], ?_⟩
-  intro x h1 h2
-  have hε1 : min (η / 2) (δ₀ / 2) ≤ η / 2 := min_le_left _ _
-  have hε2 : min (η / 2) (δ₀ / 2) ≤ δ₀ / 2 := min_le_right _ _
-  rcases (normGradSqFun_nonneg G ρ x).lt_or_eq with hpos | hzero
-  · exact hpos
-  · exfalso
-    have hxC : x ∈ C := ⟨by change ρ x ≤ hi + η; linarith, hzero.symm⟩
-    have hmem : ρ x ∈ cthickening δ₀ (Icc lo hi) := by
-      apply mem_cthickening_of_dist_le (ρ x) (max lo (min (ρ x) hi)) δ₀ (Icc lo hi)
-        ⟨le_max_left _ _, max_le hlohi (min_le_right _ _)⟩
-      rw [Real.dist_eq, abs_le]
-      constructor
-      · rcases le_total (ρ x) hi with h | h
-        · rw [min_eq_left h]
-          rcases le_total lo (ρ x) with h' | h'
-          · rw [max_eq_right h']; linarith
-          · rw [max_eq_left h']; linarith
-        · rw [min_eq_right h, max_eq_right hlohi]; linarith
-      · rcases le_total (ρ x) hi with h | h
-        · rw [min_eq_left h]
-          rcases le_total lo (ρ x) with h' | h'
-          · rw [max_eq_right h']; linarith
-          · rw [max_eq_left h']; linarith
-        · rw [min_eq_right h, max_eq_right hlohi]; linarith
-    exact hsub hmem ⟨x, hxC, rfl⟩
+  exact exists_pos_normGradSq_on_band (I := 𝓘(ℝ, E)) G hρ hlohi hη hcpt hreg
 
 theorem contMDiff_collarCoeff (G : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     {ρ : N → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {β : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β)
@@ -153,31 +119,12 @@ theorem lieDerivMetric_collarField [T2Space N] (x : N) (w : TangentSpace 𝓘(�
     (hw : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x w = 0) :
     RicciFlow.DeTurck.lieDerivMetric G (collarField G hρ hβ hsupp) x w w =
       2 * ((-β (ρ x) / normGradSqFun G ρ x) * hessFun G ρ x w w) := by
-  rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
-  set φ : N → ℝ := fun y => -β (ρ y) / normGradSqFun G ρ y with hφ
-  have hgrad : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
-      (fun y : N => TotalSpace.mk' E y (gradFun G ρ y)) x :=
-    ((Connection.gradFun_contMDiff_total_section G hρ) x).mdifferentiableAt (by simp)
-  have hφd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) φ x :=
-    ((contMDiff_collarCoeff G hρ hβ hsupp) x).mdifferentiableAt (by simp)
-  have hleib := (Connection.LeviCivita G).isCovariantDerivativeOnUniv.leibniz
-    (σ := fun y : N => gradFun G ρ y) (g := φ) (x := x) hgrad hφd
-  have hcov : (Connection.LeviCivita G)
-      (collarField G hρ hβ hsupp : (y : N) → TangentSpace 𝓘(ℝ, E) y) x w =
-      φ x • (Connection.LeviCivita G) (fun y : N => gradFun G ρ y) x w +
-        mvfderiv 𝓘(ℝ, E) φ x w • gradFun G ρ x := by
-    have h := congrArg (fun D => D w) hleib
-    simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply] at h
-    exact h
-  rw [hcov, G.symm x w, map_add, map_smul, map_smul]
-  change φ x * G.inner x ((Connection.LeviCivita G) (fun y : N => gradFun G ρ y) x w) w +
-      mvfderiv 𝓘(ℝ, E) φ x w * G.inner x (gradFun G ρ x) w +
-    (φ x * G.inner x ((Connection.LeviCivita G) (fun y : N => gradFun G ρ y) x w) w +
-      mvfderiv 𝓘(ℝ, E) φ x w * G.inner x (gradFun G ρ x) w) = _
-  rw [← Connection.hessFun_eq_cov_grad G hρ x w w, inner_gradFun, hw]
-  change φ x * hessFun G ρ x w w + mvfderiv 𝓘(ℝ, E) φ x w * 0 +
-    (φ x * hessFun G ρ x w w + mvfderiv 𝓘(ℝ, E) φ x w * 0) = _
-  ring
+  rw [show collarField G hρ hβ hsupp =
+      smulGradSection G ρ (fun y => -β (ρ y) / normGradSqFun G ρ y)
+        hρ (contMDiff_collarCoeff G hρ hβ hsupp) from rfl]
+  exact lieDerivMetric_gradField_eq_two_hess (I := 𝓘(ℝ, E)) G hρ
+    (fun y => -β (ρ y) / normGradSqFun G ρ y)
+    (contMDiff_collarCoeff G hρ hβ hsupp) x w hw
 
 end Field
 

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+import DifferentialGeometry.Topology.ChartDeformation
 
 open Set Topology
 
@@ -48,41 +49,8 @@ theorem exists_reroute_collapse {c : OpenPartialHomeomorph M E3} {Hs Obs Mk : Se
     ∃ r : M → M, ContinuousOn r (Hs \ Obs) ∧ MapsTo r (Hs \ Obs) (Hs \ (Obs ∪ c.symm '' Y)) ∧
       (∀ z ∈ frontier Hs, r z = z) ∧ (∀ y ∈ Mk, r y = y) ∧
       ∀ y ∈ Hs \ Obs, y ∉ c.symm '' Y → r y = y := by
-  classical
-  set Pk := c.symm '' Y with hPkdef
-  have hPkc : IsClosed Pk := (hY.image_of_continuousOn (c.continuousOn_symm.mono hYt)).isClosed
-  have hPkfr : frontier Pk ⊆ Obs := by
-    rw [hPkdef, ← c.symm.image_frontier_of_isCompact hY hYt]
-    exact hYfr
-  set r : M → M := fun y => if y ∈ Pk then p else y with hrdef
-  have hpPk : p ∉ Pk := fun h => Set.disjoint_left.mp hYH h hp
-  have hpObs : p ∉ Obs := fun h => Set.disjoint_left.mp hObsH h hp
-  have hpH : p ∈ Hs := hHs.frontier_subset hp
-  refine ⟨r, ?_, ?_, fun z hz => ?_, fun y hy => ?_, fun y _ hy => ?_⟩
-  · refine continuousOn_of_isClosed_cover hPkc (isOpen_interior (s := Pk)).isClosed_compl
-      (fun y hy => ?_) ?_ ?_
-    · by_cases hyP : y ∈ interior Pk
-      · exact Or.inl (interior_subset hyP)
-      · exact Or.inr hyP
-    · refine (continuousOn_const (c := p)).congr fun y hy => ?_
-      simp only [hrdef, ite_eq_left hy.2]
-    · refine continuousOn_id.congr fun y hy => ?_
-      have hyP : y ∉ Pk := by
-        intro h
-        have hyfr : y ∈ frontier Pk := ⟨subset_closure h, hy.2⟩
-        exact hy.1.2 (hPkfr hyfr)
-      simp only [hrdef, ite_eq_right hyP, id]
-  · intro y hy
-    by_cases hyP : y ∈ Pk
-    · simp only [hrdef, ite_eq_left hyP]
-      exact ⟨hpH, fun h => h.elim hpObs hpPk⟩
-    · simp only [hrdef, ite_eq_right hyP]
-      exact ⟨hy.1, fun h => h.elim hy.2 hyP⟩
-  · have hzP : z ∉ Pk := fun h => Set.disjoint_left.mp hYH h hz
-    simp only [hrdef, ite_eq_right hzP]
-  · have hyP : y ∉ Pk := fun h => Set.disjoint_left.mp hMk hy h
-    simp only [hrdef, ite_eq_right hyP]
-  · simp only [hrdef, ite_eq_right hy]
+  exact DifferentialGeometry.Topology.exists_continuousOn_collapse_of_isCompact
+    hY hYt hYfr hYH hMk hp hHs hObsH
 
 theorem exists_reroute_push {c : OpenPartialHomeomorph M E3} {Hs Obs Mk : Set M}
     {R Lr Bh T : Set E3} {g : E3 → E3} (hRo : IsOpen R) (hclR : closure R ⊆ R ∪ Bh ∪ Lr)
@@ -214,7 +182,8 @@ theorem exists_reroute_pocket_push {c : OpenPartialHomeomorph M E3} {Hs Obs Mk :
       (∀ z ∈ frontier Hs, r z = z) ∧ ∀ y ∈ Mk, r y = y := by
   obtain ⟨p, hp⟩ := hHne
   obtain ⟨r₁, hr₁c, hr₁m, hr₁fr, hr₁k, -⟩ :=
-    exists_reroute_collapse hY hYt hYfr hYH hMkY hp hHs hObsH
+    DifferentialGeometry.Topology.exists_continuousOn_collapse_of_isCompact
+      hY hYt hYfr hYH hMkY hp hHs hObsH
   obtain ⟨r₂, hr₂c, hr₂m, hr₂fr, hr₂k, hr₂id, hr₂in⟩ :=
     exists_reroute_push hRo hclR hclRc hclRt hLrt hTt hBh hgc hgLr hgR hgT hTR hRH hRobs hRfr
       hMkR

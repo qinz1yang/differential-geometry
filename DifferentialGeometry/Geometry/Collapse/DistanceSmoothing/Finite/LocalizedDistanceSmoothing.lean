@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Assembly
+import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
 
 set_option autoImplicit false
 
@@ -80,71 +81,11 @@ theorem mfderiv_le_neg_inner_add_finite [CompleteSpace M] {r : ℕ∞}
     (hlip : ∀ y, |(F y - Metric.infDist y Y) - (F x - Metric.infDist x Y)| ≤ L * dist y x)
     {v : TangentSpace I x} (hv : v ∈ finiteMinimizingDirectionsTo g Y x) (w : E) :
     mvfderiv (I := I) F x w ≤ -g.inner x v w + L * finiteMetricSeminormAt g x w := by
-  set φ := extChartAt I x with hφ
-  set N := finiteMetricSeminormAt g x with hN
-  set D := mvfderiv (I := I) F x w with hD
-  set γ : ℝ → M := fun t => φ.symm (φ x + t • w) with hγ
-  have hxs : x ∈ φ.source := by rw [hφ, extChartAt_source]; exact mem_chart_source H x
-  have hγ0 : γ 0 = x := by simp only [hγ, zero_smul, add_zero]; exact φ.left_inv hxs
-  have hvel := hasMFDerivAt_extChartAt_symm_line (I := I) x (mem_chart_source H x) w
-  rw [trivializationAt_symmL_self] at hvel
-  have hF' : HasMFDerivAt I 𝓘(ℝ, ℝ) F (γ 0) (mfderiv I 𝓘(ℝ, ℝ) F x) := by
-    rw [hγ0]; exact hF.hasMFDerivAt
-  have hcomp : HasFDerivAt (fun t => F (γ t))
-      (show ℝ →L[ℝ] ℝ from (mfderiv I 𝓘(ℝ, ℝ) F x).comp ((1 : ℝ →L[ℝ] ℝ).smulRight w)) 0 :=
-    hasMFDerivAt_iff_hasFDerivAt.mp (hF'.comp 0 hvel)
-  have hderiv : HasDerivAt (fun t => F (γ t)) D 0 := by
-    refine hcomp.hasDerivAt.congr_deriv ?_
-    change (mfderiv I 𝓘(ℝ, ℝ) F x) (((1 : ℝ →L[ℝ] ℝ).smulRight w) 1) =
-      mfderiv I 𝓘(ℝ, ℝ) F x w
-    rw [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
-  refine le_of_forall_pos_lt_add fun ε hε => ?_
-  set κ : ℝ := 1 + ε / (4 * (L * N w + 1)) with hκ
-  have hNw0 : 0 ≤ N w := apply_nonneg _ _
-  have hκ1 : 1 < κ := by
-    rw [hκ]
-    have : 0 < ε / (4 * (L * N w + 1)) := by positivity
-    linarith
-  have hκL : L * (κ * N w) ≤ L * N w + ε / 4 := by
-    have e : L * (κ * N w) = L * N w + L * N w * (ε / (4 * (L * N w + 1))) := by rw [hκ]; ring
-    have h1 : L * N w * (ε / (4 * (L * N w + 1))) ≤ ε / 4 := by
-      rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith [mul_nonneg hL hNw0]
-    linarith
-  obtain ⟨ρ, hρ, hρt, hK1⟩ := exists_ball_dist_chart_symm_le_finite g hnorm x hκ1
-  have hup := eventually_infDist_sub_le_finite_of_eq g hr hnorm hY hYne hγ0 hvel hx hv
-    (c := -g.inner x v w + ε / 4) (by linarith)
-  have hlo := (hasDerivAt_iff_isLittleO.mp hderiv).def (show 0 < ε / 4 by positivity)
-  have hball : ∀ᶠ t in 𝓝 (0 : ℝ), φ x + t • w ∈ Metric.ball (φ x) ρ := by
-    have hc : Continuous (fun t : ℝ => φ x + t • w) := continuous_const.add
-      (continuous_id.smul continuous_const)
-    have := hc.tendsto 0
-    simp only [zero_smul, add_zero] at this
-    exact this.eventually (Metric.ball_mem_nhds _ hρ)
-  have hlo' : ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖F (γ t) - F (γ 0) - (t - 0) • D‖ ≤ ε / 4 * ‖t - 0‖ :=
-    nhdsWithin_le_nhds hlo
-  have hball' : ∀ᶠ t in 𝓝[>] (0 : ℝ), φ x + t • w ∈ Metric.ball (φ x) ρ :=
-    nhdsWithin_le_nhds hball
-  have hpos' : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Ioi (0 : ℝ) := self_mem_nhdsWithin
-  obtain ⟨t, ⟨hupt, hlot, hballt⟩, htpos⟩ := ((hup.and (hlo'.and hball')).and hpos').exists
-  have htp : 0 < t := htpos
-  have hdist : dist (γ t) x ≤ κ * (t * N w) := by
-    have h := hK1 _ hballt _ (Metric.mem_ball_self hρ)
-    rw [φ.left_inv hxs, add_sub_cancel_left, map_smul_eq_mul, Real.norm_eq_abs,
-      abs_of_pos htp] at h
-    exact h
-  have h1 := (abs_le.mp (hlip (γ t))).2
-  rw [hγ0] at hlot
-  simp only [sub_zero, Real.norm_eq_abs, abs_of_pos htp, smul_eq_mul] at hlot
-  have h2 := (abs_le.mp hlot).1
-  have h3 : L * dist (γ t) x ≤ t * (L * N w + ε / 4) := by
-    have := mul_le_mul_of_nonneg_left hdist hL
-    have e : L * (κ * (t * N w)) = t * (L * (κ * N w)) := by ring
-    rw [e] at this
-    have := mul_le_mul_of_nonneg_left hκL htp.le
-    linarith
-  have h4 : t * D ≤ t * (-g.inner x v w + L * N w + 3 * ε / 4) := by nlinarith
-  have h5 := le_of_mul_le_mul_left h4 htp
+  have _ := hYne
+  have h := DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_add_inner_le_of_lipschitz_infDist
+    (g := g) (r := r) hr hnorm hY hx hF hL hlip hv (w := w)
+  have h1 := (abs_le.mp h).2
+  rw [finiteMetricSeminormAt_apply]
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -157,16 +98,9 @@ theorem abs_mfderiv_add_inner_le_of_lipschitz_finite [CompleteSpace M] {r : ℕ�
     (hlip : ∀ y, |(F y - Metric.infDist y Y) - (F x - Metric.infDist x Y)| ≤ L * dist y x)
     {v : TangentSpace I x} (hv : v ∈ finiteMinimizingDirectionsTo g Y x) (w : TangentSpace I x) :
     |mvfderiv (I := I) F x w + g.inner x v w| ≤ L * Real.sqrt (g.inner x w w) := by
-  have h1 := mfderiv_le_neg_inner_add_finite g hr hnorm hY hYne hx hF hL hlip hv w
-  have h2 := mfderiv_le_neg_inner_add_finite g hr hnorm hY hYne hx hF hL hlip hv (-w)
-  have e1 : mvfderiv (I := I) F x (-w) = -mvfderiv (I := I) F x w := map_neg _ w
-  have e2 : g.inner x v (-w) = -g.inner x v w := map_neg _ w
-  have e3 : finiteMetricSeminormAt g x (-w) = finiteMetricSeminormAt g x w := map_neg_eq_map _ w
-  rw [e1, e2, e3] at h2
-  rw [abs_le]
-  have e4 : finiteMetricSeminormAt g x w = Real.sqrt (g.inner x w w) := rfl
-  rw [← e4]
-  constructor <;> linarith
+  have _ := hYne
+  exact DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_add_inner_le_of_lipschitz_infDist
+    (g := g) (r := r) hr hnorm hY hx hF hL hlip hv w
 
 theorem exists_localized_distance_smoothing_lfr02 [CompleteSpace M] {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

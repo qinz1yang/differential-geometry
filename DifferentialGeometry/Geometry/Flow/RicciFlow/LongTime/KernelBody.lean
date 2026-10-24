@@ -271,7 +271,7 @@ theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : BodyCT.{u} ε C) :
     a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48
     a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68
     (fun φ hφ D T Kc hD hT _ _ =>
-      Filter.Eventually.filter_mono hφ.tendsto_atTop (a69 D T hD hT))
+      hφ.tendsto_atTop.eventually (a69 D T hD hT))
     a70 a71 a72 a73 a74 a75 a76 a77 a78 a79 a80 a81 a82
 
 def KernelExpCT : Prop :=
@@ -545,7 +545,7 @@ theorem finalKernelDecT_of_CT_P6FC (h : KernelDecCT.{u}) :
     a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68 a69 a70 a71
     a72 a73 a74 a75 a76 a77 a78 a79 a80
     (fun φ hφ D T Kc hD hT _ _ =>
-      Filter.Eventually.filter_mono hφ.tendsto_atTop (a81 D T hD hT))
+      hφ.tendsto_atTop.eventually (a81 D T hD hT))
     a82 a83 a84 a85 a86 a87 a88 a89 a90 a91 a92 a93 a94
 
 end ObservedHistory

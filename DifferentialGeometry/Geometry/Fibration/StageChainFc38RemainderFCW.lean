@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactEdgePiece
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
+import DifferentialGeometry.Topology.Compactness.RelativeFrontier
 
 set_option autoImplicit false
 
@@ -68,50 +69,19 @@ theorem remainder_compact {cadj : ℝ}
   have hc₂ : IsCompact M₂ := by
     subst hZ hM₁ hM₂
     exact h05.1
-  have : CompactSpace M₂ := isCompact_iff_compactSpace.mp hc₂
+  have hc₃ : IsCompact M₃ := by
+    rw [hM₃]
+    exact DifferentialGeometry.Topology.is_compact_diff_image_interior hc₂
+  refine ⟨hc₂, hc₃, fun hAc => ?_⟩
   have hAM : A ⊆ M₂ := by
     rw [hA]
     exact fun x hx => hx.1.1
-  have hM₃T : M₃ = Subtype.val '' (interior (Subtype.val ⁻¹' A : Set M₂))ᶜ := by
-    ext p
-    constructor
-    · intro hp
-      rw [hM₃] at hp
-      exact ⟨⟨p, hp.1⟩, fun h => hp.2 ⟨_, h, rfl⟩, rfl⟩
-    · rintro ⟨q, hq, rfl⟩
-      rw [hM₃]
-      refine ⟨q.2, ?_⟩
-      rintro ⟨q', hq', hqq⟩
-      exact hq (Subtype.ext hqq ▸ hq')
-  have hc₃ : IsCompact M₃ := by
-    rw [hM₃T]
-    exact (isOpen_interior.isClosed_compl.isCompact).image continuous_subtype_val
-  refine ⟨hc₂, hc₃, fun hAc => ?_⟩
-  obtain ⟨hU, hF, -⟩ := EdgeDisk.relativeRemoval_union_inter
-    (hAc.isClosed.preimage continuous_subtype_val : IsClosed (Subtype.val ⁻¹' A : Set M₂))
-  constructor
-  · ext p
-    constructor
-    · intro hp
-      have hq : (⟨p, hp⟩ : M₂) ∈ (Subtype.val ⁻¹' A : Set M₂) ∪
-          (interior (Subtype.val ⁻¹' A : Set M₂))ᶜ := by rw [hU]; trivial
-      rcases hq with hq | hq
-      · exact Or.inl hq
-      · exact Or.inr (hM₃T ▸ ⟨_, hq, rfl⟩)
-    · rintro (hp | hp)
-      · exact hAM hp
-      · rw [hM₃] at hp
-        exact hp.1
-  · ext p
-    constructor
-    · rintro ⟨hpA, hp3⟩
-      have hp3' := hp3
-      rw [hM₃T] at hp3'
-      obtain ⟨q, hq, rfl⟩ := hp3'
-      exact ⟨q, by rw [← hF]; exact ⟨hpA, hq⟩, rfl⟩
-    · rintro ⟨q, hq, rfl⟩
-      rw [← hF] at hq
-      exact ⟨hq.1, hM₃T ▸ ⟨q, hq.2, rfl⟩⟩
+  obtain ⟨-, hUnion, hFrontier⟩ :=
+    DifferentialGeometry.Topology.is_compact_diff_rel_interior hc₂
+      (hAc.isClosed.preimage continuous_subtype_val) hAM
+  refine ⟨?_, ?_⟩
+  · rwa [hM₃]
+  · rwa [hM₃]
 
 end Gaf02ChainEJA
 

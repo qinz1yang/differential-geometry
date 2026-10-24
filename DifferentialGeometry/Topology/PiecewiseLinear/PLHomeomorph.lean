@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
 open Set Topology
 
@@ -57,6 +58,19 @@ theorem IsPolyhedron.isPLHomeomorphOn_id {P : Set E} (hP : IsPolyhedron P) :
 namespace IsPLHomeomorphOn
 
 variable {f : E → F} {g : F → G} {P : Set E} {Q : Set F} {R : Set G}
+
+theorem preimage_frontier_of_subset [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    (h : IsPLHomeomorphOn f P Q) (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (hP : IsClosed P) (_hQ : IsClosed Q) {W : Set F} (hQW : Q ⊆ W) {x : E} (hx : x ∈ P)
+    (hxf : f x ∈ frontier W) : x ∈ frontier P := by
+  have hsub : f '' interior P ⊆ interior Q := by
+    refine interior_maximal (image_subset_iff.mpr (h.1.mapsTo.mono_left interior_subset)) ?_
+    exact invariance_of_domain_isOpen_image_of_finrank_eq hdim isOpen_interior
+      (h.2.1.continuousOn.mono interior_subset)
+      (h.1.injOn.mono interior_subset)
+  refine ⟨by simpa only [hP.closure_eq] using hx, ?_⟩
+  intro hxint
+  exact hxf.2 (interior_mono hQW (hsub ⟨x, hxint, rfl⟩))
 
 theorem bijOn (h : IsPLHomeomorphOn f P Q) : BijOn f P Q := h.1
 

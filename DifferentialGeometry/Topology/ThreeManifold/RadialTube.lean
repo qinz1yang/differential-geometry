@@ -31,12 +31,9 @@ private theorem tubeProjection_val_eventually {t : ℝ} (ht : t ∈ Ioo (-2 : �
   rw [projIcc_of_mem _ ⟨hs.1.le, hs.2.le⟩]
 
 private theorem tubeProjection_contMDiffAt {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
-    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ tubeProjection t := by
-  apply (ContMDiffAt.iff_comp_isImmersionAt
-    ((isSmoothEmbedding_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2) (n := ∞)).isImmersion.isImmersionAt
-      (tubeProjection t))).mpr
-  exact ⟨continuous_projIcc.continuousAt,
-    (tubeProjection_val_eventually ht).contMDiffAt_iff.mpr contMDiffAt_id⟩
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ tubeProjection t :=
+  (contMDiffOn_projIcc (x := (-2 : ℝ)) (y := 2) (n := ∞)).contMDiffAt
+    (Icc_mem_nhds ht.1 ht.2)
 
 private theorem tubeProjection_injective_mfderiv {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
     Injective (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) tubeProjection t) := by

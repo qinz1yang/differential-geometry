@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
 import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaceLineChart
 
 open Set Topology
 
@@ -19,45 +20,7 @@ theorem HasPLCrossingAt.exists_full_plane_coordinate_chart_of_local_ball_charts
     ∃ (U : Set E) (φ : E → ℝ × ℝ × ℝ) (ρ : ℝ),
       IsOpen U ∧ x ∈ U ∧ 0 < ρ ∧ IsPLHomeomorphOn φ U (Metric.ball 0 ρ) ∧ φ x = 0 ∧
         ∀ y ∈ U, (y ∈ A ↔ (φ y).2.2 = 0) ∧ (y ∈ B ↔ (φ y).2.1 = 0) := by
-  obtain ⟨U, φ, ρ, α, β, hU, hxU, hρ, hφ, hφx, hα, hβ, hloc⟩ :=
-    hcross.exists_coordinateChart
-  have hα0 : α = 0 := by
-    rcases hα with h | h
-    · exact h
-    · exact (false_of_ballChart_of_halfPlane hU hxU hφ hφx h
-        (fun y hy hyA => (hloc y hy).1.mp hyA)
-        hA).elim
-  let L : (ℝ × ℝ × ℝ) ≃ₗ[ℝ] (ℝ × ℝ × ℝ) :=
-    (LinearEquiv.refl ℝ ℝ).prodCongr (LinearEquiv.prodComm ℝ ℝ ℝ)
-  have hLn (z : ℝ × ℝ × ℝ) : ‖L z‖ = ‖z‖ := by
-    simp [L, Prod.norm_def, max_comm]
-  have hLB : L '' Metric.ball 0 ρ = Metric.ball 0 ρ := by
-    ext z
-    constructor
-    · rintro ⟨w, hw, rfl⟩
-      simpa only [mem_ball_zero_iff, hLn] using hw
-    · intro hz
-      refine ⟨L.symm z, ?_, L.apply_symm_apply z⟩
-      rw [mem_ball_zero_iff] at hz ⊢
-      calc
-        ‖L.symm z‖ = ‖L (L.symm z)‖ := (hLn _).symm
-        _ = ‖z‖ := congrArg norm (L.apply_symm_apply z)
-        _ < ρ := hz
-  have hLφ : IsPLHomeomorphOn (L ∘ φ) U (Metric.ball 0 ρ) := by
-    simpa only [hLB] using hφ.trans (isPLHomeomorphOn_linearEquiv L Metric.isOpen_ball)
-  have hβ0 : β = 0 := by
-    rcases hβ with h | h
-    · exact h
-    · let β' := β.comp L.symm.toLinearMap
-      have hβ' : β' (1, 0, 0) ≠ 0 := by simpa [β', L] using h
-      apply False.elim
-      apply false_of_ballChart_of_halfPlane hU hxU hLφ
-        (by simp only [Function.comp_apply, hφx, map_zero]) hβ'
-      · intro y hy hyB
-        simpa [β', L] using (hloc y hy).2.mp hyB
-      · exact hB
-  refine ⟨U, φ, ρ, hU, hxU, hρ, hφ, hφx, fun y hy => ?_⟩
-  simpa only [hα0, hβ0, LinearMap.zero_apply, le_refl, and_true] using hloc y hy
+  exact hcross.exists_lineChart_of_local_disks hA hB
 
 theorem HasPLCrossingAt.exists_isolated_circle_chart_of_local_ball_charts {A B J N : Set E} {x : E}
     (hcross : HasPLCrossingAt A B x)

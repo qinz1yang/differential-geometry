@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoOrientable
 import DifferentialGeometry.Topology.PiecewiseLinear.TameNestedCells
+import DifferentialGeometry.Topology.Combinatorics.WellFoundedDescent
 
 open Set Topology
 
@@ -60,26 +61,47 @@ theorem exists_embeddedDisk_of_stallings_induction_orientable_buffered
     (hproper : S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
       frontier S.sourceComplex.space) :
     Nonempty (NormalSystem.EmbeddedDisk S) := by
-  have inductionStatement :
-      ∀ k : ℕ, ∀ (M : ℕ) (R : NormalSystem (EuclideanSpace ℝ (Fin M))),
-        R.complexity = k → R.IsOrientableManifold →
-        R.sourceComplex.space ∩ R.singularMap ⁻¹' R.boundaryComplex.space =
-          frontier R.sourceComplex.space →
-        R.basepoint = R.boundaryLoop 0 → Nonempty (NormalSystem.EmbeddedDisk R) := by
-    intro k
-    induction k using Nat.strong_induction_on with
-    | h k inductionHypothesis =>
-        intro M R hcomplexity horR hproperR hbaseR
-        by_cases sphereBoundary : IsPLSphere 2 R.boundaryComponent
-        · exact R.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent sphereBoundary
-        · obtain ⟨M', T, reduction, hbaseT, hproperT, horT, hbufferT⟩ :=
-            coverStep R hproperR hbaseR horR sphereBoundary
-          refine lemmaTwo reduction horR hproperT hbaseT hbufferT ?_
-          exact inductionHypothesis T.complexity
-            (by simpa only [hcomplexity] using reduction.complexity_lt) M' T rfl horT hproperT
-              hbaseT
-  exact NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop
-    (inductionStatement S.atBoundaryLoop.complexity N S.atBoundaryLoop rfl hor hproper rfl)
+  classical
+  let State := Σ M : ℕ, NormalSystem (EuclideanSpace ℝ (Fin M))
+  let measure : State → ℕ := fun p =>
+    if IsPLSphere 2 p.2.boundaryComponent then 0 else p.2.complexity
+  let good : State → Prop := fun p =>
+    p.2.IsOrientableManifold ∧
+    p.2.sourceComplex.space ∩ p.2.singularMap ⁻¹' p.2.boundaryComplex.space =
+      frontier p.2.sourceComplex.space ∧
+    p.2.basepoint = p.2.boundaryLoop 0
+  let bad : State → Prop := fun p => ¬ Nonempty (NormalSystem.EmbeddedDisk p.2)
+  have descent : ∀ p : State, measure p ≠ 0 → good p ∧ bad p →
+      ∃ q, measure q < measure p ∧ good q ∧ bad q := by
+    rintro ⟨M, R⟩ hne ⟨⟨horR, hproperR, hbaseR⟩, hbadR⟩
+    have hnotsphere : ¬ IsPLSphere 2 R.boundaryComponent := by
+      intro hsphere
+      exact hne (by simp [measure, hsphere])
+    obtain ⟨M', T, reduction, hbaseT, hproperT, horT, hbufferT⟩ :=
+      coverStep R hproperR hbaseR horR hnotsphere
+    refine ⟨⟨M', T⟩, ?_, ⟨⟨horT, hproperT, hbaseT⟩, ?_⟩⟩
+    · have hlt : T.complexity < R.complexity := reduction.complexity_lt
+      have hR : measure ⟨M, R⟩ = R.complexity := by simp [measure, hnotsphere]
+      have hT : measure ⟨M', T⟩ ≤ T.complexity := by
+        by_cases hsphereT : IsPLSphere 2 T.boundaryComponent
+        · simp [measure, hsphereT]
+        · simp [measure, hsphereT]
+      omega
+    · intro hdiskT
+      exact hbadR (lemmaTwo reduction horR hproperT hbaseT hbufferT hdiskT)
+  by_contra hnotS
+  have hnotAt : ¬ Nonempty (NormalSystem.EmbeddedDisk S.atBoundaryLoop) := by
+    intro h
+    exact hnotS (NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop h)
+  obtain ⟨⟨_, T⟩, hzero, _, hbad⟩ :=
+    Combinatorics.exists_measure_eq_zero_of_step measure (fun p => good p ∧ bad p) descent
+      ⟨N, S.atBoundaryLoop⟩ ⟨⟨hor, hproper, rfl⟩, hnotAt⟩
+  by_cases hsphere : IsPLSphere 2 T.boundaryComponent
+  · exact hbad (T.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent hsphere)
+  · have hcomplexity : T.complexity = 0 := by
+      simpa [measure, hsphere] using hzero
+    exact hbad (T.exists_embeddedDisk_of_isNonsingular
+      (T.complexity_eq_zero_iff_isNonsingular.mp hcomplexity))
 
 theorem exists_embeddedDisk_of_stallings_induction_general_orientable_buffered
     (coverStep : OrientableCoverReductionStatement)
@@ -89,22 +111,52 @@ theorem exists_embeddedDisk_of_stallings_induction_general_orientable_buffered
     (hproper : S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
       frontier S.sourceComplex.space) :
     Nonempty (NormalSystem.EmbeddedDisk S) := by
-  have normalised : ∀ R : NormalSystem E, R.IsOrientableManifold →
-      R.sourceComplex.space ∩ R.singularMap ⁻¹' R.boundaryComplex.space =
-        frontier R.sourceComplex.space →
-      R.basepoint = R.boundaryLoop 0 → Nonempty (NormalSystem.EmbeddedDisk R) := by
-    intro R horR hproperR hbaseR
-    by_cases sphereBoundary : IsPLSphere 2 R.boundaryComponent
-    · exact R.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent sphereBoundary
-    · obtain ⟨M, T, reduction, hbaseT, hproperT, horT, hbufferT⟩ :=
-        coverStep R hproperR hbaseR horR sphereBoundary
-      exact lemmaTwo reduction horR hproperT hbaseT hbufferT
-        (exists_embeddedDisk_of_stallings_induction_orientable_buffered coverStep
-          (fun reduction' hor' hproper' hbase' hbuffer' hdisk' =>
-            lemmaTwo reduction' hor' hproper' hbase' hbuffer' hdisk')
-          T horT hproperT)
-  exact NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop
-    (normalised S.atBoundaryLoop hor hproper rfl)
+  classical
+  let State := Σ M : ℕ, NormalSystem (EuclideanSpace ℝ (Fin M))
+  let measure : State → ℕ := fun p =>
+    if IsPLSphere 2 p.2.boundaryComponent then 0 else p.2.complexity
+  let good : State → Prop := fun p =>
+    p.2.IsOrientableManifold ∧
+    p.2.sourceComplex.space ∩ p.2.singularMap ⁻¹' p.2.boundaryComplex.space =
+      frontier p.2.sourceComplex.space ∧
+    p.2.basepoint = p.2.boundaryLoop 0
+  let bad : State → Prop := fun p => ¬ Nonempty (NormalSystem.EmbeddedDisk p.2)
+  have descent : ∀ p : State, measure p ≠ 0 → good p ∧ bad p →
+      ∃ q, measure q < measure p ∧ good q ∧ bad q := by
+    rintro ⟨M, R⟩ hne ⟨⟨horR, hproperR, hbaseR⟩, hbadR⟩
+    have hnotsphere : ¬ IsPLSphere 2 R.boundaryComponent := by
+      intro hsphere
+      exact hne (by simp [measure, hsphere])
+    obtain ⟨M', T, reduction, hbaseT, hproperT, horT, hbufferT⟩ :=
+      coverStep R hproperR hbaseR horR hnotsphere
+    refine ⟨⟨M', T⟩, ?_, ⟨⟨horT, hproperT, hbaseT⟩, ?_⟩⟩
+    · have hlt : T.complexity < R.complexity := reduction.complexity_lt
+      have hR : measure ⟨M, R⟩ = R.complexity := by simp [measure, hnotsphere]
+      have hT : measure ⟨M', T⟩ ≤ T.complexity := by
+        by_cases hsphereT : IsPLSphere 2 T.boundaryComponent
+        · simp [measure, hsphereT]
+        · simp [measure, hsphereT]
+      omega
+    · intro hdiskT
+      exact hbadR (lemmaTwo reduction horR hproperT hbaseT hbufferT hdiskT)
+  by_cases hsphere : IsPLSphere 2 S.atBoundaryLoop.boundaryComponent
+  · exact NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop
+      (S.atBoundaryLoop.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent hsphere)
+  · obtain ⟨M, T, reduction, hbaseT, hproperT, horT, hbufferT⟩ :=
+      coverStep S.atBoundaryLoop hproper rfl hor hsphere
+    have hdiskT : Nonempty (NormalSystem.EmbeddedDisk T) := by
+      by_contra hbadT
+      obtain ⟨⟨_, T'⟩, hzero, _, hbad⟩ :=
+        Combinatorics.exists_measure_eq_zero_of_step measure (fun p => good p ∧ bad p) descent
+          ⟨M, T⟩ ⟨⟨horT, hproperT, hbaseT⟩, hbadT⟩
+      by_cases hsphereT : IsPLSphere 2 T'.boundaryComponent
+      · exact hbad (T'.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent hsphereT)
+      · have hcomplexity : T'.complexity = 0 := by
+          simpa [measure, hsphereT] using hzero
+        exact hbad (T'.exists_embeddedDisk_of_isNonsingular
+          (T'.complexity_eq_zero_iff_isNonsingular.mp hcomplexity))
+    exact NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop
+      (lemmaTwo reduction hor hproperT hbaseT hbufferT hdiskT)
 
 open Classical in
 theorem moise252_of_normalSystemDiskOfProperOfOrientable

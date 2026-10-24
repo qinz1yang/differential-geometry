@@ -53,7 +53,7 @@ end DiskBundle
 
 section LFR24
 
-open Bundle
+open _root_.Bundle
 open scoped ENNReal
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)

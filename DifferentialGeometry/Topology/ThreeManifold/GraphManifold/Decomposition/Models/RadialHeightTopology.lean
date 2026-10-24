@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundle
+import Mathlib.Topology.Maps.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -24,23 +25,28 @@ theorem height_no_interior_le (t : ℝ) (hlo : -1 < t) (hhi : t < 0)
   obtain ⟨q, hq⟩ := exists_negativeSeam_at p (hp.symm ▸ hlo) (hp.symm ▸ hhi)
   have hqt : q.val.2 = t :=
     (height_negativeSeam q).symm.trans ((congrArg height hq).trans hp)
-  let U : Set radialNegativeSeam := negativeSeamToCarrier ⁻¹'
-    interior {r : carrier.Carrier | height r ≤ t}
+  let U : Set radialNegativeSeam := negativeSeamToCarrier ⁻¹' interior {r : carrier.Carrier | height r ≤ t}
   have hU : IsOpen U := isOpen_interior.preimage negativeSeamToCarrier_smooth.continuous
   have hqU : q ∈ U := by
     change negativeSeamToCarrier q ∈ interior {r : carrier.Carrier | height r ≤ t}
     rw [hq]
     exact hint
-  have him : (fun q : radialNegativeSeam => q.val.2) '' U ⊆ Iic t := by
-    rintro s ⟨r, hr, rfl⟩
+  have hUsub : U ⊆ {r : radialNegativeSeam | r.val.2 ≤ t} := by
+    intro r hr
     have hm := interior_subset hr
     change height (negativeSeamToCarrier r) ≤ t at hm
     rw [height_negativeSeam] at hm
     exact hm
-  have ht : q.val.2 ∈ interior (Iic t) :=
-    interior_maximal him (negativeSeamTime_open U hU) (mem_image_of_mem _ hqU)
-  rw [interior_Iic, hqt] at ht
-  exact lt_irrefl t ht
+  have hqInt : q ∈ interior {r : radialNegativeSeam | r.val.2 ≤ t} :=
+    interior_maximal hUsub hU hqU
+  change q ∈ interior ((fun q : radialNegativeSeam => q.val.2) ⁻¹' Iic t) at hqInt
+  have hcont : Continuous (fun q : radialNegativeSeam => q.val.2) :=
+    continuous_snd.comp continuous_subtype_val
+  rw [← IsOpenMap.preimage_interior_eq_interior_preimage negativeSeamTime_open hcont (Iic t),
+    interior_Iic] at hqInt
+  change q.val.2 < t at hqInt
+  rw [hqt] at hqInt
+  exact lt_irrefl t hqInt
 
 theorem height_no_interior_ge (t : ℝ) (hlo : -1 < t) (hhi : t < 0)
     (p : carrier.Carrier) (hp : height p = t) :
@@ -49,23 +55,28 @@ theorem height_no_interior_ge (t : ℝ) (hlo : -1 < t) (hhi : t < 0)
   obtain ⟨q, hq⟩ := exists_negativeSeam_at p (hp.symm ▸ hlo) (hp.symm ▸ hhi)
   have hqt : q.val.2 = t :=
     (height_negativeSeam q).symm.trans ((congrArg height hq).trans hp)
-  let U : Set radialNegativeSeam := negativeSeamToCarrier ⁻¹'
-    interior {r : carrier.Carrier | t ≤ height r}
+  let U : Set radialNegativeSeam := negativeSeamToCarrier ⁻¹' interior {r : carrier.Carrier | t ≤ height r}
   have hU : IsOpen U := isOpen_interior.preimage negativeSeamToCarrier_smooth.continuous
   have hqU : q ∈ U := by
     change negativeSeamToCarrier q ∈ interior {r : carrier.Carrier | t ≤ height r}
     rw [hq]
     exact hint
-  have him : (fun q : radialNegativeSeam => q.val.2) '' U ⊆ Ici t := by
-    rintro s ⟨r, hr, rfl⟩
+  have hUsub : U ⊆ {r : radialNegativeSeam | t ≤ r.val.2} := by
+    intro r hr
     have hm := interior_subset hr
     change t ≤ height (negativeSeamToCarrier r) at hm
     rw [height_negativeSeam] at hm
     exact hm
-  have ht : q.val.2 ∈ interior (Ici t) :=
-    interior_maximal him (negativeSeamTime_open U hU) (mem_image_of_mem _ hqU)
-  rw [interior_Ici, hqt] at ht
-  exact lt_irrefl t ht
+  have hqInt : q ∈ interior {r : radialNegativeSeam | t ≤ r.val.2} :=
+    interior_maximal hUsub hU hqU
+  change q ∈ interior ((fun q : radialNegativeSeam => q.val.2) ⁻¹' Ici t) at hqInt
+  have hcont : Continuous (fun q : radialNegativeSeam => q.val.2) :=
+    continuous_snd.comp continuous_subtype_val
+  rw [← IsOpenMap.preimage_interior_eq_interior_preimage negativeSeamTime_open hcont (Ici t),
+    interior_Ici] at hqInt
+  change t < q.val.2 at hqInt
+  rw [hqt] at hqInt
+  exact lt_irrefl t hqInt
 
 theorem height_interior_le (t : ℝ) (hlo : -1 < t) (hhi : t < 0) :
     interior {p : carrier.Carrier | height p ≤ t} = {p | height p < t} := by

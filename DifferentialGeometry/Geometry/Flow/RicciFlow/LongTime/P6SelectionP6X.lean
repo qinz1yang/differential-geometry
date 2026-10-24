@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+import DifferentialGeometry.Topology.Sequences.Subsequence
 
 set_option autoImplicit false
 
@@ -200,11 +202,10 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
 
 theorem exists_strictMono_succ_lt_or_bdd (R : ℕ → ℝ) :
     (∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n : ℕ, (n : ℝ) + 1 < R (ψ n)) ∨
-      ∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M := by
-  by_cases h : ∀ M : ℝ, ∃ᶠ k in atTop, M < R k
-  · exact Or.inl (extraction_forall_of_frequently fun n => h ((n : ℝ) + 1))
-  · simp only [not_forall, Filter.not_frequently, not_lt] at h
-    exact Or.inr h
+      ∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M :=
+  DifferentialGeometry.Topology.Sequences.exists_strict_mono_lt_or_bdd R
+    (fun n : ℕ => (n : ℝ) + 1)
+    (tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop)
 
 end ObservedHistory
 
@@ -214,9 +215,7 @@ theorem activeStage_eq_of_mem_slab_P6X (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
-  (K.toHistory.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
+  K.toHistory.activeStage_eq_of_mem_slab j τ h1 h2
 
 theorem scalar_of_incoming_P6X (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)

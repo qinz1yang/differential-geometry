@@ -7,6 +7,7 @@ import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+import DifferentialGeometry.Topology.LocalHomeomorph.Global
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -66,20 +67,19 @@ theorem target_univ
   let : T2Space (X.term (subseq k)).M :=
     (X.term (subseq k)).t2
   let : ConnectedSpace (X.term (subseq k)).M := hconn
+  let : CompactSpace P.M := isCompact_univ_iff.mp hcompact
   let phi := Phi.partialDiffeomorph k
   have hsource' : phi.source = Set.univ := by
     simpa [phi, PointedCGHMaps.source] using hsource
-  have hsource_compact : IsCompact phi.source := by
-    rw [hsource']
-    exact hcompact
-  have htarget_compact : IsCompact phi.target := by
-    rw [← phi.toPartialEquiv.image_source_eq_target]
-    exact hsource_compact.image_of_continuousOn phi.contMDiffOn.continuousOn
-  have htarget_nonempty : phi.target.Nonempty := by
-    have hbase : P.basepoint ∈ phi.source := by simp [hsource']
-    exact ⟨phi P.basepoint, phi.map_source hbase⟩
-  have htarget_univ : phi.target = Set.univ :=
-    IsClopen.eq_univ ⟨htarget_compact.isClosed, phi.open_target⟩ htarget_nonempty
+  have hembedding : Topology.IsOpenEmbedding phi :=
+    phi.toOpenPartialHomeomorph.isOpenEmbedding (by simpa using hsource')
+  have hsurjective : Function.Surjective phi :=
+    surjective_of_isOpenMap_of_compact_of_preconnected hembedding.isOpenMap
+      hembedding.continuous ⟨phi P.basepoint, Set.mem_range_self _⟩
+  have hrange : Set.range phi = Set.univ := Set.range_eq_univ.mpr hsurjective
+  have htarget_univ : phi.target = Set.univ := by
+    rw [← phi.toPartialEquiv.image_source_eq_target, hsource', Set.image_univ]
+    exact hrange
   simpa [phi, PointedCGHMaps.target] using htarget_univ
 
 noncomputable def globalDiffeomorph

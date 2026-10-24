@@ -40,11 +40,14 @@ theorem IsMorreyDisk.area_eq_morreyLeastAreaS [T3Space M]
     (hu : IsMorreyDisk g γ u) (hW : Set.range u ⊆ W) :
     riemannianDiskArea g u = morreyLeastAreaS g W γ := by
   obtain ⟨U, hU⟩ := hu.exists_smooth_extension g hd hγ
-  apply le_antisymm
-  · refine le_csInf ⟨riemannianDiskArea g u, u, ⟨hU.smoothUpToBoundary, hu.trace, hW⟩, rfl⟩ ?_
-    rintro _ ⟨v, ⟨hv, hw, _⟩, rfl⟩
-    exact hu.minimizesLipschitz v hw (hv.exists_lipschitz g)
-  · exact morreyLeastAreaS_le g hU.smoothUpToBoundary hu.trace hW
+  have hS : morreyLeastAreaS g W γ ≤ riemannianDiskArea g u :=
+    morreyLeastAreaS_le g hU.smoothUpToBoundary hu.trace hW
+  have hL : morreyLeastArea g W γ ≤ morreyLeastAreaS g W γ := by
+    refine le_csInf ⟨riemannianDiskArea g u, u,
+      ⟨hU.smoothUpToBoundary, hu.trace, hW⟩, rfl⟩ ?_
+    rintro _ ⟨v, ⟨hv, hw, hWv⟩, rfl⟩
+    exact morreyLeastArea_le g hw hWv (hv.exists_lipschitz g)
+  exact le_antisymm ((hu.area_eq_morreyLeastArea_of_lipschitz hW (hU.lipschitz g)).trans_le hL) hS
 
 theorem morreyLeastAreaS_eq_morreyLeastArea [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {W : Set M} (hd : Module.finrank ℝ E = 3)

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRankTwoEFE
+import DifferentialGeometry.Topology.Manifold.Submersion.Descent
 
 set_option autoImplicit false
 
@@ -125,17 +126,22 @@ theorem edge_descended_mfderiv (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     exact ((hhN.contDiffAt (hN.mem_nhds hz)).contMDiffAt).comp z.1 (hblock z.1)
   have hbsm : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun cc => hh (Ĉ.edgeValB cc))
       (Ĉ.edgeProj z) :=
-    ((hhN.contDiffAt (hN.mem_nhds hz)).contMDiffAt).comp (Ĉ.edgeProj z)
-      (hval (Ĉ.edgeProj z))
+    contMDiffAt_comp_of_contDiffOn (q := Ĉ.edgeValB) (hh := hh) (N := N)
+      (x := Ĉ.edgeProj z) (hval (Ĉ.edgeProj z)) hhN hN hz
   refine ⟨hbsm, ?_⟩
   have h1 : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun w : Ĉ.edgeSource => F w.1) z =
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F z.1 :=
     mfderiv_comp_subtype_val Ĉ.edgeSource (fun _ => rfl) z
       (hFsm.mdifferentiableAt (by simp))
-  have h2 : (fun w : Ĉ.edgeSource => F w.1) =
-      (fun cc => hh (Ĉ.edgeValB cc)) ∘ Ĉ.edgeProj := funext fun w => hFeq w.1
-  rw [← h1, h2]
-  exact mfderiv_comp z (hbsm.mdifferentiableAt (by simp)) ((hproj z).mdifferentiableAt (by simp))
+  have hF' : ∀ y : Ĉ.edgeSource, F y.1 = hh (Ĉ.edgeValB (Ĉ.edgeProj y)) := by
+    intro y
+    exact (hFeq y.1).trans (congrArg hh (Ĉ.edgeValB_edgeProj y).symm)
+  have hchain := mfderiv_comp_eq_comp_of_comp (q := Ĉ.edgeProj) (e := Ĉ.edgeValB)
+    (hh := hh) (N := N) (F := fun y : Ĉ.edgeSource => F y.1) (x := z)
+    (hproj z) (hval (Ĉ.edgeProj z)) hhN hN
+    (by rwa [Ĉ.edgeValB_edgeProj z]) hF'
+  rw [← h1]
+  exact hchain
 
 theorem mem_closure_neg_of_mfderiv_ne_zero {EX HX : Type*} [NormedAddCommGroup EX]
     [NormedSpace ℝ EX] [TopologicalSpace HX] {I : ModelWithCorners ℝ EX HX} [I.Boundaryless]

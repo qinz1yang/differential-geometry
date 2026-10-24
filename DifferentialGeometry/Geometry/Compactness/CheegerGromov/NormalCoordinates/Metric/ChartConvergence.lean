@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
 import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
 
 set_option autoImplicit false
 
@@ -73,21 +74,19 @@ theorem metric_limit_symmetric_and_bounds
     (hconv : MapCInfConvergenceOnCompacts U (fun k => (c k).metric (g k)) B) :
     (∀ z ∈ U, ∀ v w : E, B z v w = B z w v) ∧
     ∀ z ∈ U, ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2 := by
-  have htend : ∀ z ∈ U, ∀ v w : E,
-      Tendsto (fun k => (c k).metric (g k) z v w) atTop (𝓝 (B z v w)) := by
-    intro z hz v w
-    have hc : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) := by fun_prop
-    exact (hc.tendsto _).comp (tendsto_of_cInf hconv hz)
-  constructor
-  · intro z hz v w
-    apply tendsto_nhds_unique (htend z hz v w)
-    convert htend z hz w v using 1
-    funext k
-    simp only [metric_apply]
-    exact (g k).symm _ _ _
-  · intro z hz v
-    exact ⟨ge_of_tendsto (htend z hz v v) (Eventually.of_forall fun k => (hell k z hz v).1),
-      le_of_tendsto (htend z hz v v) (Eventually.of_forall fun k => (hell k z hz v).2)⟩
+  have hpoint : ∀ z ∈ U, (∀ v w : E, B z v w = B z w v) ∧
+      ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2 := by
+    intro z hz
+    refine CheegerGromovCompactness.isSymm_and_two_sided_bound_of_tendsto
+      (l := atTop) (B := fun k => (c k).metric (g k) z) (Binf := B z) ?_ ?_ ?_ ?_
+    · intro v w
+      have hc : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) := by fun_prop
+      exact (hc.tendsto _).comp (tendsto_of_cInf hconv hz)
+    · exact Eventually.of_forall fun k v w => by
+        simpa only [metric_apply] using (g k).symm _ _ _
+    · exact Eventually.of_forall fun k v => (hell k z hz v).1
+    · exact Eventually.of_forall fun k v => (hell k z hz v).2
+  exact ⟨fun z hz => (hpoint z hz).1, fun z hz => (hpoint z hz).2⟩
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
 end

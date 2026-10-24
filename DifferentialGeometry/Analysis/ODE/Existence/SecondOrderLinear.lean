@@ -74,7 +74,7 @@ theorem forward_ode2_of_bound
     rw [dist_eq_norm, dist_eq_norm, h0, sub_zero, sub_zero] at this
     linarith
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound (f := f) hT (le_refl 0)
+    forward_solution_of_lipschitzWith_affine_bound (f := f) hT (le_refl 0)
       hlip hcont haff (toLp 2 (y₀, v₀))
   refine ⟨fun t => (γ t).fst, fun t => (γ t).snd, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change (γ 0).fst = y₀

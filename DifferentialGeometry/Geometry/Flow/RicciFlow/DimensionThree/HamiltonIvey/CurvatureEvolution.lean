@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Dim3Reaction
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators Matrix NNReal
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators Matrix NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

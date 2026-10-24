@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+import DifferentialGeometry.Topology.Compactness.UniformCover
 
 namespace DifferentialGeometry.Analysis.ODE
 
@@ -19,34 +20,13 @@ theorem compact_uniform_horizon_extraction
     (hS_pos : ∀ α : M, 0 < S α)
     (hP : ∀ α : M, ∀ x ∈ U α, ∀ s ∈ Set.Ico (0 : ℝ) (S α), P s x) :
     ∃ T : ℝ, 0 < T ∧ ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, P s x := by
-  have hCover : (Set.univ : Set M) ⊆ ⋃ α : M, U α := by
-    intro x _
-    exact Set.mem_iUnion.mpr ⟨x, hU_mem x⟩
-  obtain ⟨Sfin, hSfin⟩ :=
-    isCompact_univ.elim_finite_subcover U hU_open hCover
-  rcases Sfin.eq_empty_or_nonempty with hSempty | hSnonempty
-  · refine ⟨1, one_pos, ?_⟩
-    intro s _ x
-    have : x ∈ ⋃ α ∈ Sfin, U α := hSfin (Set.mem_univ x)
-    rw [hSempty] at this
-    simp at this
-  · let Tmin : ℝ := Sfin.image S |>.min' (by
-      rw [Finset.image_nonempty]; exact hSnonempty)
-    have hTmin_pos : 0 < Tmin := by
-      have hmem : Tmin ∈ Sfin.image S := Finset.min'_mem _ _
-      rcases Finset.mem_image.mp hmem with ⟨α₀, _, hα₀_eq⟩
-      rw [← hα₀_eq]; exact hS_pos α₀
-    have hTmin_le : ∀ α ∈ Sfin, Tmin ≤ S α := by
-      intro α hα
-      apply Finset.min'_le
-      exact Finset.mem_image.mpr ⟨α, hα, rfl⟩
-    refine ⟨Tmin, hTmin_pos, ?_⟩
-    intro s hs x
-    have hx_cover : x ∈ ⋃ α ∈ Sfin, U α := hSfin (Set.mem_univ x)
-    rcases Set.mem_iUnion₂.mp hx_cover with ⟨α, hαS, hxU⟩
-    have hs_α : s ∈ Set.Ico (0 : ℝ) (S α) :=
-      ⟨hs.1, lt_of_lt_of_le hs.2 (hTmin_le α hαS)⟩
-    exact hP α x hxU s hs_α
+  obtain ⟨T, hT, hcov⟩ :=
+    DifferentialGeometry.Topology.exists_pos_uniform_le_of_compact_open_cover
+      U S hU_open hU_mem hS_pos
+  refine ⟨T, hT, ?_⟩
+  intro s hs x
+  obtain ⟨α, hx, hTα⟩ := hcov x
+  exact hP α x hx s ⟨hs.1, lt_of_lt_of_le hs.2 hTα⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

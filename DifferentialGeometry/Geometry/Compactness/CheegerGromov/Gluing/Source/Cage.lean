@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
+import DifferentialGeometry.Topology.Compactness.Support
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -235,12 +236,11 @@ theorem hat_source_cage_compact_and_covers_ball_intersection
   have hScompact : IsCompact S := by
     simpa [S] using
       NetLimitData.hatSourceCompact (I := I) (X := X) hd P L r n
-  have hclosureS : closure (S ∩ H) ⊆ S := by
-    exact closure_minimal inter_subset_left hScompact.isClosed
-  have hcompact : IsCompact (closure (S ∩ H)) :=
-    hScompact.of_isClosed_subset isClosed_closure hclosureS
+  have hsupport := DifferentialGeometry.Topology.isCompact_closure_support
+    (support := S ∩ H) (cage := S) (f := id) (V := Set.univ)
+    hScompact inter_subset_left continuousOn_id isClosed_univ (fun _ _ => Set.mem_univ _)
   refine ⟨?_, ?_⟩
-  · simpa [NetLimitData.hatSourceCage, S, H] using hcompact
+  · simpa [NetLimitData.hatSourceCage, S, H] using hsupport.1
   · simpa [NetLimitData.hatSourceCage, S, H] using
       (subset_closure : S ∩ H ⊆ closure (S ∩ H))
 
@@ -434,16 +434,8 @@ private theorem compact_closure_support_properties
     (hf : ContinuousOn f cage) (hV : IsClosed V)
     (hSupportV : ∀ x ∈ support, f x ∈ V) :
     IsCompact (closure support) ∧ closure support ⊆ cage ∧
-      ∀ x ∈ closure support, f x ∈ V := by
-  have hsub : closure support ⊆ cage :=
-    closure_minimal hSupport hCage.isClosed
-  refine ⟨hCage.of_isClosed_subset isClosed_closure hsub, hsub, ?_⟩
-  have hclosed : IsClosed (cage ∩ f ⁻¹' V) :=
-    hf.preimage_isClosed_of_isClosed hCage.isClosed hV
-  have hsupp : support ⊆ cage ∩ f ⁻¹' V := fun x hx =>
-    ⟨hSupport hx, hSupportV x hx⟩
-  intro x hx
-  exact (closure_minimal hsupp hclosed hx).2
+      ∀ x ∈ closure support, f x ∈ V :=
+  DifferentialGeometry.Topology.isCompact_closure_support hCage hSupport hf hV hSupportV
 
 omit [Module.Finite ℝ E] in
 theorem exists_compact_source_cages_for_weight_support

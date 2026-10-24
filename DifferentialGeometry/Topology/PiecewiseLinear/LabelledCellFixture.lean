@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellWitness
+import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralIntersection
 
 open Set
 
@@ -99,89 +100,36 @@ theorem convexHull_image_inter_of_cross {w : Fin 5 → E} (hw : Function.Injecti
     convexHull ℝ (w '' (I : Set (Fin 5))) ∩ convexHull ℝ (w '' (J : Set (Fin 5))) =
       convexHull ℝ (w '' ((I ∩ J : Finset (Fin 5)) : Set (Fin 5))) := by
   classical
-  refine Subset.antisymm ?_ ?_
-  · rintro x ⟨hxI, hxJ⟩
-    have hxIT : x ∈ convexHull ℝ ((I.image w : Finset E) : Set E) := by
-      rwa [Finset.coe_image]
-    have hxJT : x ∈ convexHull ℝ ((J.image w : Finset E) : Set E) := by
-      rwa [Finset.coe_image]
-    have hIbase : ∀ i ∈ I, i ≠ 3 → φ (w i) = 0 := by
-      intro i hi hi3
-      have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by simpa using hI hi
+  have h4I : (4 : Fin 5) ∉ I := by
+    intro h
+    have h' := hI h
+    simp at h'
+  have h3J : (3 : Fin 5) ∉ J := by
+    intro h
+    have h' := hJ h
+    simp at h'
+  have hEraseSub : (((I ∪ J).erase 3).erase 4) ⊆ ({0, 1, 2, 3} : Finset (Fin 5)) := by
+    intro i hi
+    fin_cases i <;> simp_all
+  have hzero : ∀ i ∈ I ∪ J, i ≠ 3 → i ≠ 4 → φ (w i) = 0 := by
+    intro i hi hi3 hi4
+    rcases Finset.mem_union.mp hi with hiI | hiJ
+    · have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by simpa using hI hiI
       rcases hi' with rfl | rfl | rfl | rfl
       · exact hbase 0 (by decide)
       · exact hbase 1 (by decide)
       · exact hbase 2 (by decide)
       · exact absurd rfl hi3
-    have hJbase : ∀ i ∈ J, i ≠ 4 → φ (w i) = 0 := by
-      intro i hi hi4
-      have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 4 := by simpa using hJ hi
+    · have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 4 := by simpa using hJ hiJ
       rcases hi' with rfl | rfl | rfl | rfl
       · exact hbase 0 (by decide)
       · exact hbase 1 (by decide)
       · exact hbase 2 (by decide)
       · exact absurd rfl hi4
-    have hpos : 0 ≤ φ x := by
-      refine nonneg_apply_of_mem_convexHull φ (fun v hv => ?_) hxIT
-      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hv
-      rcases eq_or_ne i 3 with rfl | hi3
-      · exact h3.le
-      · exact (hIbase i hi hi3).ge
-    have hneg : φ x ≤ 0 := by
-      have hmap : 0 ≤ (-φ) x := by
-        refine nonneg_apply_of_mem_convexHull (-φ) (fun v hv => ?_) hxJT
-        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hv
-        rcases eq_or_ne i 4 with rfl | hi4
-        · simpa using h4.le
-        · simp [hJbase i hi hi4]
-      simpa using hmap
-    have hzero : φ x = 0 := le_antisymm hneg hpos
-    have hxI' : x ∈ convexHull ℝ (w '' ((I.erase 3 : Finset (Fin 5)) : Set (Fin 5))) := by
-      by_cases h3I : (3 : Fin 5) ∈ I
-      · have hkey := mem_convexHull_erase_of_apply_eq_zero (T := I.image w) (k := w 3)
-          (Finset.mem_image_of_mem w h3I) φ (fun v hv hvk => by
-            obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hv
-            exact hIbase i hi fun h => hvk (by rw [h])) h3.ne' hxIT hzero
-        rwa [← Finset.image_erase hw, Finset.coe_image] at hkey
-      · rwa [Finset.erase_eq_of_notMem h3I]
-    have hxJ' : x ∈ convexHull ℝ (w '' ((J.erase 4 : Finset (Fin 5)) : Set (Fin 5))) := by
-      by_cases h4J : (4 : Fin 5) ∈ J
-      · have hkey := mem_convexHull_erase_of_apply_eq_zero (T := J.image w) (k := w 4)
-          (Finset.mem_image_of_mem w h4J) φ (fun v hv hvk => by
-            obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hv
-            exact hJbase i hi fun h => hvk (by rw [h])) h4.ne hxJT hzero
-        rwa [← Finset.image_erase hw, Finset.coe_image] at hkey
-      · rwa [Finset.erase_eq_of_notMem h4J]
-    have hIsub : I.erase 3 ⊆ ({0, 1, 2, 3} : Finset (Fin 5)) :=
-      (Finset.erase_subset 3 I).trans hI
-    have hJsub : J.erase 4 ⊆ ({0, 1, 2, 3} : Finset (Fin 5)) := by
-      intro k hk
-      have hkJ : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 4 := by
-        simpa using hJ (Finset.mem_of_mem_erase hk)
-      have hk4 : k ≠ 4 := Finset.ne_of_mem_erase hk
-      rcases hkJ with rfl | rfl | rfl | rfl
-      · decide
-      · decide
-      · decide
-      · exact absurd rfl hk4
-    have hIJ : (I.erase 3) ∩ (J.erase 4) = I ∩ J := by
-      ext k
-      simp only [Finset.mem_inter, Finset.mem_erase]
-      constructor
-      · rintro ⟨⟨-, hkI⟩, -, hkJ⟩
-        exact ⟨hkI, hkJ⟩
-      · rintro ⟨hkI, hkJ⟩
-        refine ⟨⟨?_, hkI⟩, ?_, hkJ⟩
-        · rintro rfl
-          exact absurd (hJ hkJ) (by decide)
-        · rintro rfl
-          exact absurd (hI hkI) (by decide)
-    have hfin := convexHull_image_inter_of_subset hw hS hIsub hJsub
-    rw [hIJ] at hfin
-    exact hfin.subset ⟨hxI', hxJ'⟩
-  · exact subset_inter
-      (convexHull_mono (image_mono (Finset.coe_subset.mpr Finset.inter_subset_left)))
-      (convexHull_mono (image_mono (Finset.coe_subset.mpr Finset.inter_subset_right)))
+  have hind : AffineIndependent ℝ
+      (fun x : {x // x ∈ w '' (((I ∪ J).erase 3).erase 4)} => (x : E)) :=
+    hS.mono (image_mono (Finset.coe_subset.mpr hEraseSub))
+  exact convexHull_inter_of_opposite_sides hw φ h4I h3J h3 h4 hzero hind
 
 theorem convexHull_image_inter_of_bent {w : Fin 5 → E} (hw : Function.Injective w)
     (φ : E →ₗ[ℝ] ℝ)

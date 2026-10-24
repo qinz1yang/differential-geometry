@@ -57,14 +57,41 @@ private theorem gaussian_tail_factor {b theta : ℝ}
   rw [add_mul, div_mul_cancel₀ _ htheta.ne']
   nlinarith
 
-theorem collapsedVolumeTail_summable {theta : ℝ} (htheta : 0 < theta) :
+private theorem summable_cubic_gaussian_div {c theta : ℝ}
+    (hc : 0 < c) (htheta : 0 < theta) :
     Summable (fun j : ℕ => ((j : ℝ) + 2) ^ 3 *
-      Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) := by
-  have h := summable_cubic_gaussian (div_pos collapsedVolumeChi_pos htheta)
+      Real.exp (-c * ((j : ℝ) + 1) ^ 2 / theta)) := by
+  have h := summable_cubic_gaussian (div_pos hc htheta)
   convert h using 1
   ext j
   congr 2
   ring
+
+private theorem gaussianCubicTail_series_le {c theta : ℝ}
+    (hc : 0 < c) (htheta : 0 < theta) (htheta1 : theta ≤ 1) :
+    (∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
+      Real.exp (-c * ((j : ℝ) + 1) ^ 2 / theta)) ≤
+    Real.exp (-(c / 2) / theta) *
+      ∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
+        Real.exp (-(c / 2) * ((j : ℝ) + 1) ^ 2) := by
+  rw [← tsum_mul_left]
+  apply Summable.tsum_le_tsum _ (summable_cubic_gaussian_div hc htheta)
+    ((summable_cubic_gaussian (half_pos hc)).mul_left _)
+  intro j
+  calc
+    ((j : ℝ) + 2) ^ 3 * Real.exp (-c * ((j : ℝ) + 1) ^ 2 / theta) ≤
+        ((j : ℝ) + 2) ^ 3 * (Real.exp (-(c / 2) / theta) *
+          Real.exp (-(c / 2) * ((j : ℝ) + 1) ^ 2)) :=
+      mul_le_mul_of_nonneg_left
+        (gaussian_tail_factor hc htheta htheta1 j) (by positivity)
+    _ = Real.exp (-(c / 2) / theta) *
+        (((j : ℝ) + 2) ^ 3 * Real.exp (-(c / 2) * ((j : ℝ) + 1) ^ 2)) := by
+      ring
+
+theorem collapsedVolumeTail_summable {theta : ℝ} (htheta : 0 < theta) :
+    Summable (fun j : ℕ => ((j : ℝ) + 2) ^ 3 *
+      Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) :=
+  summable_cubic_gaussian_div collapsedVolumeChi_pos htheta
 
 def collapsedReducedVolumeTail (a theta : ℝ) : ℝ :=
   Real.exp (1 + a * theta / 3) * (4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) *
@@ -79,38 +106,22 @@ theorem collapsedReducedVolumeTail_nonneg (a : ℝ) {theta : ℝ} (htheta : 0 < 
   · positivity
   · exact tsum_nonneg (fun j => by positivity)
 
-private theorem collapsedVolumeTail_series_le {theta : ℝ}
-    (htheta : 0 < theta) (htheta1 : theta ≤ 1) :
-    (∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
-      Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) ≤
-    Real.exp (-(collapsedVolumeChi / 2) / theta) *
-      ∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
-        Real.exp (-(collapsedVolumeChi / 2) * ((j : ℝ) + 1) ^ 2) := by
-  rw [← tsum_mul_left]
-  apply Summable.tsum_le_tsum _ (collapsedVolumeTail_summable htheta)
-    ((summable_cubic_gaussian (half_pos collapsedVolumeChi_pos)).mul_left _)
-  intro j
-  calc
-    ((j : ℝ) + 2) ^ 3 * Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta) ≤
-        ((j : ℝ) + 2) ^ 3 * (Real.exp (-(collapsedVolumeChi / 2) / theta) *
-          Real.exp (-(collapsedVolumeChi / 2) * ((j : ℝ) + 1) ^ 2)) :=
-      mul_le_mul_of_nonneg_left
-        (gaussian_tail_factor collapsedVolumeChi_pos htheta htheta1 j) (by positivity)
-    _ = Real.exp (-(collapsedVolumeChi / 2) / theta) *
-        (((j : ℝ) + 2) ^ 3 * Real.exp (-(collapsedVolumeChi / 2) * ((j : ℝ) + 1) ^ 2)) := by
-      ring
-
-theorem collapsedReducedVolumeTail_tendsto_zero (a : ℝ) :
-    Tendsto (collapsedReducedVolumeTail a) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+theorem _root_.DifferentialGeometry.Analysis.tendsto_gaussianCubicTail_zero
+    (a c : ℝ) (hc : 0 < c) :
+    Tendsto (fun theta : ℝ =>
+      Real.exp (1 + a * theta / 3) * (4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) *
+        (4 * Real.pi / 3) *
+        ∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
+          Real.exp (-c * ((j : ℝ) + 1) ^ 2 / theta))
+      (𝓝[>] (0 : ℝ)) (𝓝 0) := by
   let K : ℝ := (4 * Real.pi) ^ (-(3 / 2 : ℝ)) * (4 * Real.pi / 3) *
     ∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
-      Real.exp (-(collapsedVolumeChi / 2) * ((j : ℝ) + 1) ^ 2)
+      Real.exp (-(c / 2) * ((j : ℝ) + 1) ^ 2)
   have hdecay : Tendsto
       (fun theta : ℝ => theta ^ (-(3 / 2 : ℝ)) *
-        Real.exp (-(collapsedVolumeChi / 2) / theta)) (𝓝[>] 0) (𝓝 0) := by
+        Real.exp (-(c / 2) / theta)) (𝓝[>] 0) (𝓝 0) := by
     have h := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (3 / 2)
-      (collapsedVolumeChi / 2) (half_pos collapsedVolumeChi_pos)).comp
-        tendsto_inv_nhdsGT_zero
+      (c / 2) (half_pos hc)).comp tendsto_inv_nhdsGT_zero
     apply h.congr
     intro theta
     dsimp only [Function.comp_def]
@@ -123,24 +134,40 @@ theorem collapsedReducedVolumeTail_tendsto_zero (a : ℝ) :
       (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
   have hupper : Tendsto
       (fun theta : ℝ => Real.exp (1 + a * theta / 3) *
-        (theta ^ (-(3 / 2 : ℝ)) * Real.exp (-(collapsedVolumeChi / 2) / theta)) * K)
+        (theta ^ (-(3 / 2 : ℝ)) * Real.exp (-(c / 2) / theta)) * K)
       (𝓝[>] 0) (𝓝 0) := by
     simpa only [mul_zero, zero_mul] using (hprefactor.mul hdecay).mul_const K
   apply squeeze_zero' _ _ hupper
   · filter_upwards [self_mem_nhdsWithin] with theta (htheta : 0 < theta)
-    exact collapsedReducedVolumeTail_nonneg a htheta
+    have hseries : 0 ≤ ∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
+        Real.exp (-c * ((j : ℝ) + 1) ^ 2 / theta) :=
+      tsum_nonneg (fun j => by positivity)
+    have hbase : 0 ≤ 4 * Real.pi * theta := by positivity
+    have hcoef : 0 ≤ Real.exp (1 + a * theta / 3) *
+        (4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) * (4 * Real.pi / 3) :=
+      mul_nonneg (mul_nonneg (Real.exp_pos _).le
+        (Real.rpow_nonneg hbase _)) (by positivity)
+    exact mul_nonneg hcoef hseries
   · filter_upwards [self_mem_nhdsWithin,
       mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))]
       with theta (htheta : 0 < theta) (htheta1 : theta < 1)
-    have hbound := mul_le_mul_of_nonneg_left (collapsedVolumeTail_series_le htheta htheta1.le)
-      (by positivity : 0 ≤ Real.exp (1 + a * theta / 3) *
-        (4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) * (4 * Real.pi / 3))
-    change collapsedReducedVolumeTail a theta ≤ _
-    unfold collapsedReducedVolumeTail
+    have hcoef : 0 ≤ Real.exp (1 + a * theta / 3) *
+        (4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) * (4 * Real.pi / 3) := by
+      have hbase : 0 ≤ 4 * Real.pi * theta := by positivity
+      exact mul_nonneg (mul_nonneg (Real.exp_pos _).le
+        (Real.rpow_nonneg hbase _)) (by positivity)
+    have hbound := mul_le_mul_of_nonneg_left
+      (gaussianCubicTail_series_le hc htheta htheta1.le) hcoef
     refine hbound.trans_eq ?_
     rw [Real.mul_rpow (by positivity : 0 ≤ 4 * Real.pi) htheta.le]
     dsimp only [K]
     ring
+
+theorem collapsedReducedVolumeTail_tendsto_zero (a : ℝ) :
+    Tendsto (collapsedReducedVolumeTail a) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  unfold collapsedReducedVolumeTail
+  exact _root_.DifferentialGeometry.Analysis.tendsto_gaussianCubicTail_zero a
+    collapsedVolumeChi collapsedVolumeChi_pos
 
 theorem exists_collapsedVolumeTail_small (a : ℝ) :
     ∃ theta : ℝ, 0 < theta ∧ theta ≤ 1 ∧

@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 
 noncomputable section
 
@@ -759,181 +760,19 @@ theorem chartLocalMeasure_lintegral_image_param_eq_t2
   exact lintegral_image_paramChartMap_mul_chartDensity_eq (I := I) g x₀ Ψ
     hs_meas hs_source hs_chart F
 
-theorem riemannianMeasure_param_summand_eq
-    [T2Space M]
+theorem riemannianVolumeMeasure_image_param_eq
+    [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
-    (ρ : SmoothPartitionOfUnity M I M univ)
-    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
-    (α : M) (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
+    (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     {B : Set E} (hB_meas : MeasurableSet B)
     (hB_source : B ⊆ Ψ.source) :
-    ∫⁻ x, ENNReal.ofReal (ρ α x) *
-        (Ψ '' B).indicator (fun _ : M => (1 : ℝ≥0∞)) x
-        ∂(chartLocalMeasure (I := I) g α) =
-      ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α).source,
-        ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-          ENNReal.ofReal (ρ α (Ψ w)) ∂(modelHaar (E := E)) := by
-  set S : Set E := B ∩ Ψ ⁻¹' (chartAt H α).source with hS_def
-  have hS_meas : MeasurableSet S := by
-    rw [hS_def]
-    exact measurableSet_param_chartPiece (I := I) α Ψ hB_meas hB_source
-  have hS_source : S ⊆ Ψ.source := by
-    rw [hS_def]
-    exact fun w hw => hB_source hw.1
-  have hS_chart :
-      ∀ w ∈ S, Ψ w ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro w hw
-    rw [hS_def] at hw
-    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I)] using hw.2
-  have hS_image_meas : MeasurableSet (Ψ '' S) :=
-    measurableSet_image_param (I := I) α Ψ hS_meas hS_source hS_chart
-  have hF_meas : Measurable (fun x : M => ENNReal.ofReal (ρ α x)) :=
-    measurable_ofReal_pou_weight (I := I) ρ α
-  have hpoint : ∀ x : M,
-      ENNReal.ofReal (ρ α x) *
-          (Ψ '' B).indicator (fun _ : M => (1 : ℝ≥0∞)) x =
-        (Ψ '' S).indicator (fun x : M => ENNReal.ofReal (ρ α x)) x := by
-    intro x
-    by_cases hxS : x ∈ Ψ '' S
-    · have hxB : x ∈ Ψ '' B := by
-        rcases hxS with ⟨w, hwS, rfl⟩
-        rw [hS_def] at hwS
-        exact ⟨w, hwS.1, rfl⟩
-      rw [Set.indicator_of_mem hxB, Set.indicator_of_mem hxS, mul_one]
-    · by_cases hxB : x ∈ Ψ '' B
-      · have hx_not_chart : x ∉ (chartAt H α).source := by
-          intro hxchart
-          rcases hxB with ⟨w, hwB, rfl⟩
-          exact hxS ⟨w, by
-            rw [hS_def]
-            exact ⟨hwB, hxchart⟩, rfl⟩
-        have hρx : ρ α x = 0 :=
-          pou_weight_eq_zero_of_notMem_chart (I := I) ρ hρ hx_not_chart
-        rw [Set.indicator_of_mem hxB, Set.indicator_of_notMem hxS, hρx,
-          ENNReal.ofReal_zero, zero_mul]
-      · rw [Set.indicator_of_notMem hxB, Set.indicator_of_notMem hxS, mul_zero]
-  calc
-    ∫⁻ x, ENNReal.ofReal (ρ α x) *
-        (Ψ '' B).indicator (fun _ : M => (1 : ℝ≥0∞)) x
-        ∂(chartLocalMeasure (I := I) g α)
-        = ∫⁻ x, (Ψ '' S).indicator
-            (fun x : M => ENNReal.ofReal (ρ α x)) x
-            ∂(chartLocalMeasure (I := I) g α) := by
-          exact MeasureTheory.lintegral_congr hpoint
-    _ = ∫⁻ x in Ψ '' S, ENNReal.ofReal (ρ α x)
-        ∂(chartLocalMeasure (I := I) g α) := by
-          rw [MeasureTheory.lintegral_indicator hS_image_meas]
-    _ = ∫⁻ w in S,
-        ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-          ENNReal.ofReal (ρ α (Ψ w)) ∂(modelHaar (E := E)) := by
-          exact chartLocalMeasure_lintegral_image_param_eq_t2
-            (I := I) g α Ψ hS_meas hS_source hS_chart hF_meas
-    _ = ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α).source,
-        ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-          ENNReal.ofReal (ρ α (Ψ w)) ∂(modelHaar (E := E)) := by
-          rw [hS_def]
-
-lemma param_pou_piece_zero
-    (g : SmoothRiemannianMetric I M)
-    (ρ : SmoothPartitionOfUnity M I M univ) (α : M)
-    (hα : Function.support (ρ α) = ∅)
-    (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
-    {B : Set E} :
-    ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α).source,
-        ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-          ENNReal.ofReal (ρ α (Ψ w)) ∂(modelHaar (E := E)) = 0 := by
-  have hzero : ∀ w : E, ρ α (Ψ w) = 0 := by
-    intro w
-    by_contra hne
-    have hx : Ψ w ∈ Function.support (ρ α) := hne
-    rw [hα] at hx
-    exact (Set.notMem_empty _) hx
-  simp [hzero]
-
-lemma tsum_param_pou_piece_eq_subtype
-    (g : SmoothRiemannianMetric I M)
-    (ρ : SmoothPartitionOfUnity M I M univ)
-    (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
-    {B : Set E} :
-    (∑' α : M, ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α).source,
-        ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-          ENNReal.ofReal (ρ α (Ψ w)) ∂(modelHaar (E := E))) =
-      ∑' α : {α : M | (Function.support (ρ α)).Nonempty},
-        ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α.val).source,
-          ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-            ENNReal.ofReal (ρ α.val (Ψ w)) ∂(modelHaar (E := E)) := by
-  classical
-  refine tsum_subtype_eq_of_support_subset
-    (s := {α : M | (Function.support (ρ α)).Nonempty}) ?_
-  intro α hα
-  simp only [Set.mem_ofPred_eq]
-  by_contra hne
-  rw [Set.not_nonempty_iff_eq_empty] at hne
-  exact hα (param_pou_piece_zero (I := I) g ρ α hne Ψ)
-
-lemma tsum_param_pou_piece_indicator_eq
-    (g : SmoothRiemannianMetric I M)
-    (ρ : SmoothPartitionOfUnity M I M univ)
-    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
-    (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
-    {B : Set E} (w : E) :
-    (∑' α : {α : M | (Function.support (ρ α)).Nonempty},
-        (B ∩ Ψ ⁻¹' (chartAt H α.val).source).indicator
-          (fun w =>
-            ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-              ENNReal.ofReal (ρ α.val (Ψ w))) w) =
-      B.indicator
-        (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w)) w := by
-  classical
-  by_cases hwB : w ∈ B
-  · rw [Set.indicator_of_mem hwB]
-    have hterm :
-        (fun α : {α : M | (Function.support (ρ α)).Nonempty} =>
-          (B ∩ Ψ ⁻¹' (chartAt H α.val).source).indicator
-            (fun w =>
-              ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-                ENNReal.ofReal (ρ α.val (Ψ w))) w)
-          =
-        fun α : {α : M | (Function.support (ρ α)).Nonempty} =>
-          ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-            ENNReal.ofReal (ρ α.val (Ψ w)) := by
-      funext α
-      by_cases hxchart : Ψ w ∈ (chartAt H α.val).source
-      · have hmem : w ∈ B ∩ Ψ ⁻¹' (chartAt H α.val).source := ⟨hwB, hxchart⟩
-        rw [Set.indicator_of_mem hmem]
-      · have hmem : w ∉ B ∩ Ψ ⁻¹' (chartAt H α.val).source := by
-          intro hw
-          exact hxchart hw.2
-        have hρw : ρ α.val (Ψ w) = 0 :=
-          pou_weight_eq_zero_of_notMem_chart (I := I) ρ hρ hxchart
-        rw [Set.indicator_of_notMem hmem, hρw, ENNReal.ofReal_zero, mul_zero]
-    rw [hterm, ENNReal.tsum_mul_left]
-    have hfull :
-        (∑' α : {α : M | (Function.support (ρ α)).Nonempty},
-            ENNReal.ofReal (ρ α.val (Ψ w))) =
-          ∑' α : M, ENNReal.ofReal (ρ α (Ψ w)) := by
-      symm
-      refine tsum_subtype_eq_of_support_subset
-        (s := {α : M | (Function.support (ρ α)).Nonempty})
-        (f := fun α => ENNReal.ofReal (ρ α (Ψ w))) ?_
-      intro α hα
-      simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le] at hα
-      refine Set.nonempty_iff_ne_empty.mpr ?_
-      intro h_empty
-      have : ρ α (Ψ w) = 0 := by
-        by_contra hne
-        have hx : Ψ w ∈ Function.support (ρ α) := hne
-        rw [h_empty] at hx
-        exact (Set.notMem_empty _) hx
-      linarith
-    rw [hfull, tsum_ofReal_pou_eq_one (I := I) ρ (Ψ w), mul_one]
-  · rw [Set.indicator_of_notMem hwB]
-    refine (ENNReal.tsum_eq_zero).mpr ?_
-    intro α
-    have hmem : w ∉ B ∩ Ψ ⁻¹' (chartAt H α.val).source := by
-      intro hw
-      exact hwB hw.1
-    rw [Set.indicator_of_notMem hmem]
+    riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
+      ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
+        ∂(modelHaar (E := E)) :=
+  riemannianVolumeMeasure_image_eq (I := I) (M := M) g Ψ.open_source hB_meas hB_source
+    Ψ.contMDiffOn_toFun
+    (fun _x hx _y hy hxy =>
+      Ψ.toPartialEquiv.injOn (hB_source hx) (hB_source hy) hxy)
 
 theorem riemannianMeasure_image_param_eq
     [T2Space M] [SigmaCompactSpace M]
@@ -946,84 +785,8 @@ theorem riemannianMeasure_image_param_eq
     riemannianMeasure (I := I) g ρ (Ψ '' B) =
       ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
         ∂(modelHaar (E := E)) := by
-  classical
-  have hB_image_meas : MeasurableSet (Ψ '' B) :=
-    measurableSet_image_param_global (I := I) Ψ hB_meas hB_source
-  have hInd_meas :
-      Measurable ((Ψ '' B).indicator (fun _ : M => (1 : ℝ≥0∞))) :=
-    (measurable_const).indicator hB_image_meas
-  calc
-    riemannianMeasure (I := I) g ρ (Ψ '' B)
-        = ∫⁻ x, (Ψ '' B).indicator (fun _ : M => (1 : ℝ≥0∞)) x
-            ∂(riemannianMeasure (I := I) g ρ) := by
-          change riemannianMeasure (I := I) g ρ (Ψ '' B) =
-            ∫⁻ x, (Ψ '' B).indicator (1 : M → ℝ≥0∞) x
-              ∂(riemannianMeasure (I := I) g ρ)
-          exact (MeasureTheory.lintegral_indicator_one
-            (μ := riemannianMeasure (I := I) g ρ) hB_image_meas).symm
-    _ = ∑' α : M, ∫⁻ x,
-          ENNReal.ofReal (ρ α x) *
-            (Ψ '' B).indicator (fun _ : M => (1 : ℝ≥0∞)) x
-          ∂(chartLocalMeasure (I := I) g α) := by
-          rw [riemannianMeasure_lintegral_eq (I := I) g ρ hInd_meas]
-    _ = ∑' α : M, ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α).source,
-          ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-            ENNReal.ofReal (ρ α (Ψ w)) ∂(modelHaar (E := E)) := by
-          refine tsum_congr (fun α => ?_)
-          exact riemannianMeasure_param_summand_eq (I := I) g ρ hρ α Ψ
-            hB_meas hB_source
-    _ = ∑' α : {α : M | (Function.support (ρ α)).Nonempty},
-        ∫⁻ w in B ∩ Ψ ⁻¹' (chartAt H α.val).source,
-          ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-            ENNReal.ofReal (ρ α.val (Ψ w)) ∂(modelHaar (E := E)) := by
-          exact tsum_param_pou_piece_eq_subtype (I := I) g ρ Ψ
-    _ = ∑' α : {α : M | (Function.support (ρ α)).Nonempty},
-        ∫⁻ w, (B ∩ Ψ ⁻¹' (chartAt H α.val).source).indicator
-          (fun w =>
-            ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-              ENNReal.ofReal (ρ α.val (Ψ w))) w
-          ∂(modelHaar (E := E)) := by
-          refine tsum_congr (fun α => ?_)
-          have hS_meas :
-              MeasurableSet (B ∩ Ψ ⁻¹' (chartAt H α.val).source) :=
-            measurableSet_param_chartPiece (I := I) α.val Ψ hB_meas hB_source
-          symm
-          rw [MeasureTheory.lintegral_indicator hS_meas]
-    _ = ∫⁻ w,
-        ∑' α : {α : M | (Function.support (ρ α)).Nonempty},
-          (B ∩ Ψ ⁻¹' (chartAt H α.val).source).indicator
-            (fun w =>
-              ENNReal.ofReal (paramDensity (I := I) g Ψ w) *
-                ENNReal.ofReal (ρ α.val (Ψ w))) w
-        ∂(modelHaar (E := E)) := by
-          have hCρ : Countable {α : M | (Function.support (ρ α)).Nonempty} :=
-            (countable_nonempty_support_of_pou (I := I) ρ).to_subtype
-          symm
-          exact MeasureTheory.lintegral_tsum (μ := modelHaar (E := E)) (fun α =>
-            aemeasurable_paramDensity_mul_pou_indicator_chartPiece
-              (I := I) g ρ α.val Ψ hB_meas hB_source)
-    _ = ∫⁻ w, B.indicator
-        (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w)) w
-        ∂(modelHaar (E := E)) := by
-          exact MeasureTheory.lintegral_congr
-            (fun w => tsum_param_pou_piece_indicator_eq (I := I) g ρ hρ Ψ w)
-    _ = ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
-          rw [MeasureTheory.lintegral_indicator hB_meas]
-
-theorem riemannianVolumeMeasure_image_param_eq
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
-    {B : Set E} (hB_meas : MeasurableSet B)
-    (hB_source : B ⊆ Ψ.source) :
-    riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
-      ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-        ∂(modelHaar (E := E)) := by
-  rw [← riemannianMeasure_eq_riemannianVolumeMeasure (I := I) g
-    (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M)]
-  exact riemannianMeasure_image_param_eq (I := I) g (chartAtlasPOU I M)
-    (chartAtlasPOU_isSubordinate I M) Ψ hB_meas hB_source
+  rw [riemannianMeasure_eq_riemannianVolumeMeasure (I := I) g ρ hρ]
+  exact riemannianVolumeMeasure_image_param_eq (I := I) g Ψ hB_meas hB_source
 
 omit [IsManifold I ∞ M] in
 private lemma param_measEmb

@@ -2,7 +2,12 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Variati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
 import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingInner
+import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingProduct
+import DifferentialGeometry.Analysis.LinearAlgebra.NeumannBound
+import DifferentialGeometry.Geometry.Metric.Comparison.GramPerturbation
 
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -72,20 +77,6 @@ private theorem inner_eq_sum_repr_right {Idx : Type} [Fintype Idx] {x : M}
   exact Finset.sum_congr rfl fun m _ => by rw [g.symm x (bas m) X]
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem repr_eq_inner_of_orthonormal {Idx : Type} [Finite Idx]
-    [DecidableEq Idx] {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ k l, g.inner x (bas k) (bas l) = if k = l then (1 : Real) else 0)
-    (X : TangentSpace I x) (l : Idx) :
-    bas.repr X l = g.inner x X (bas l) := by
-  classical
-  have := Fintype.ofFinite Idx
-  rw [inner_eq_sum_repr (I := I) g bas X (bas l)]
-  simp [hON]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem clm2_eq_sum_repr {Idx : Type} [Fintype Idx] {x : M}
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x)
@@ -128,170 +119,6 @@ private theorem inner_sum2_left {Idx : Type} [Fintype Idx] {x : M}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M] in
-private theorem exists_metricOrthonormalBasis
-    (g : SmoothRiemannianMetric I M) (y : M) :
-    ∃ b : Module.Basis (Fin (Module.finrank Real (TangentSpace I y))) Real
-        (TangentSpace I y),
-      ∀ i j, g.inner y (b i) (b j) = if i = j then (1 : Real) else 0 := by
-  classical
-  let Dat := (tangentMetricData (I := I) g y).metric
-  let _ : InnerProductSpace.Core Real (TangentSpace I y) := Dat.toCore
-  let _ : NormedAddCommGroup (TangentSpace I y) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I y) _ _ _ Dat.toCore
-  let _ : InnerProductSpace Real (TangentSpace I y) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I y) _ _ _ Dat.toCore.toCore
-  let ob := stdOrthonormalBasis Real (TangentSpace I y)
-  refine ⟨ob.toBasis, ?_⟩
-  intro i j
-  have hinner : Inner.inner Real (ob i) (ob j) = Dat.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner Dat (ob i) (ob j)
-  change g.inner y (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g y) (ob.toBasis i) (ob.toBasis j)]
-  change Dat.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← hinner]
-  exact ob.inner_eq_ite i j
-
-private theorem abs_le_two_mul_sum_of_absorb {Idx : Type} [Fintype Idx]
-    (alpha beta : Idx → Real) (dd : Idx → Idx → Real)
-    (hsplit : ∀ l, alpha l = beta l + ∑ m, alpha m * dd m l)
-    (hclose : (∑ m, ∑ l, |dd m l|) ≤ 1 / 2) (k : Idx) :
-    |alpha k| ≤ 2 * ∑ l, |beta l| := by
-  classical
-  set Phi : Real := ∑ l, |beta l| with hPhi
-  have hPhi0 : 0 ≤ Phi := Finset.sum_nonneg fun _ _ => abs_nonneg _
-  set n : Real := ∑ l, alpha l * alpha l with hn
-  have hn0 : 0 ≤ n := by
-    rw [hn]
-    exact Finset.sum_nonneg fun _ _ => mul_self_nonneg _
-  set q : Real := Real.sqrt n with hq
-  have hq0 : 0 ≤ q := Real.sqrt_nonneg _
-  have hqq : q * q = n := Real.mul_self_sqrt hn0
-  have habs : ∀ l, |alpha l| ≤ q := by
-    intro l
-    have hle : alpha l * alpha l ≤ n := by
-      rw [hn]
-      exact Finset.single_le_sum (f := fun m => alpha m * alpha m)
-        (fun m _ => mul_self_nonneg _) (Finset.mem_univ l)
-    have h2 : |alpha l| * |alpha l| ≤ n := by
-      rw [abs_mul_abs_self]
-      exact hle
-    nlinarith [abs_nonneg (alpha l), hq0, hqq]
-  have hkey : n = (∑ l, alpha l * beta l) + ∑ l, ∑ m, alpha l * (alpha m * dd m l) := by
-    rw [hn, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    calc alpha l * alpha l = alpha l * (beta l + ∑ m, alpha m * dd m l) := by
-          rw [← hsplit l]
-      _ = alpha l * beta l + ∑ m, alpha l * (alpha m * dd m l) := by
-          rw [mul_add, Finset.mul_sum]
-  have hb1 : |∑ l, alpha l * beta l| ≤ q * Phi := by
-    calc |∑ l, alpha l * beta l| ≤ ∑ l, |alpha l * beta l| :=
-          Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ l, q * |beta l| := by
-          refine Finset.sum_le_sum fun l _ => ?_
-          rw [abs_mul]
-          exact mul_le_mul_of_nonneg_right (habs l) (abs_nonneg _)
-      _ = q * Phi := by rw [hPhi, Finset.mul_sum]
-  have hb2 : |∑ l, ∑ m, alpha l * (alpha m * dd m l)| ≤ n * (1 / 2) := by
-    have hstep : |∑ l, ∑ m, alpha l * (alpha m * dd m l)| ≤
-        ∑ l, ∑ m, n * |dd m l| := by
-      calc |∑ l, ∑ m, alpha l * (alpha m * dd m l)|
-          ≤ ∑ l, |∑ m, alpha l * (alpha m * dd m l)| :=
-            Finset.abs_sum_le_sum_abs _ _
-        _ ≤ ∑ l, ∑ m, n * |dd m l| := by
-            refine Finset.sum_le_sum fun l _ => ?_
-            calc |∑ m, alpha l * (alpha m * dd m l)|
-                ≤ ∑ m, |alpha l * (alpha m * dd m l)| :=
-                  Finset.abs_sum_le_sum_abs _ _
-              _ ≤ ∑ m, n * |dd m l| := by
-                  refine Finset.sum_le_sum fun m _ => ?_
-                  rw [abs_mul, abs_mul]
-                  have hpos : 0 ≤ |alpha m| * |dd m l| :=
-                    mul_nonneg (abs_nonneg _) (abs_nonneg _)
-                  have hm : |alpha m| * |dd m l| ≤ q * |dd m l| :=
-                    mul_le_mul_of_nonneg_right (habs m) (abs_nonneg _)
-                  calc |alpha l| * (|alpha m| * |dd m l|)
-                      ≤ q * (|alpha m| * |dd m l|) :=
-                        mul_le_mul_of_nonneg_right (habs l) hpos
-                    _ ≤ q * (q * |dd m l|) := mul_le_mul_of_nonneg_left hm hq0
-                    _ = n * |dd m l| := by rw [← mul_assoc, hqq]
-    have hsum : (∑ l, ∑ m, n * |dd m l|) = n * ∑ m, ∑ l, |dd m l| := by
-      rw [Finset.sum_comm, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun m _ => by rw [Finset.mul_sum]
-    refine hstep.trans ?_
-    rw [hsum]
-    exact mul_le_mul_of_nonneg_left hclose hn0
-  have hfinal : n ≤ q * Phi + n * (1 / 2) := by
-    have h := abs_le.mp hb1
-    have h' := abs_le.mp hb2
-    rw [hkey]
-    linarith [h.2, h'.2]
-  have hqle : q ≤ 2 * Phi := by
-    rcases eq_or_lt_of_le hq0 with hz | hpos
-    · nlinarith [hPhi0]
-    · nlinarith [hqq, hpos]
-  exact (habs k).trans hqle
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem abs_inner_le_of_gram_close {Idx : Type} [Fintype Idx]
-    [DecidableEq Idx] {x : M}
-    (gs gr : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ k l, gs.inner x (bas k) (bas l) = if k = l then (1 : Real) else 0)
-    (hclose : (∑ k, ∑ m, |gs.inner x (bas k) (bas m) - gr.inner x (bas k) (bas m)|)
-      ≤ 1 / 2)
-    (X : TangentSpace I x) (k : Idx) :
-    |gs.inner x X (bas k)| ≤ 2 * ∑ l, |gr.inner x X (bas l)| := by
-  classical
-  have hrep : ∀ l, bas.repr X l = gs.inner x X (bas l) :=
-    fun l => repr_eq_inner_of_orthonormal (I := I) gs bas hON X l
-  have hsplit : ∀ l, gs.inner x X (bas l) =
-      gr.inner x X (bas l) +
-        ∑ m, gs.inner x X (bas m) *
-          (gs.inner x (bas m) (bas l) - gr.inner x (bas m) (bas l)) := by
-    intro l
-    have h1 : gs.inner x X (bas l) =
-        ∑ m, gs.inner x X (bas m) * gs.inner x (bas m) (bas l) := by
-      rw [inner_eq_sum_repr (I := I) gs bas X (bas l)]
-      exact Finset.sum_congr rfl fun m _ => by rw [hrep m]
-    have h2 : gr.inner x X (bas l) =
-        ∑ m, gs.inner x X (bas m) * gr.inner x (bas m) (bas l) := by
-      rw [inner_eq_sum_repr (I := I) gr bas X (bas l)]
-      exact Finset.sum_congr rfl fun m _ => by rw [hrep m]
-    have h3 : (∑ m, gs.inner x X (bas m) *
-          (gs.inner x (bas m) (bas l) - gr.inner x (bas m) (bas l))) =
-        (∑ m, gs.inner x X (bas m) * gs.inner x (bas m) (bas l)) -
-          ∑ m, gs.inner x X (bas m) * gr.inner x (bas m) (bas l) := by
-      rw [← Finset.sum_sub_distrib]
-      exact Finset.sum_congr rfl fun m _ => by ring
-    rw [h3, ← h1, ← h2]
-    ring
-  exact abs_le_two_mul_sum_of_absorb (fun l => gs.inner x X (bas l))
-    (fun l => gr.inner x X (bas l))
-    (fun a b => gs.inner x (bas a) (bas b) - gr.inner x (bas a) (bas b))
-    hsplit hclose k
-
-private theorem hasDerivWithinAt_zero_of_vanishing_product
-    {K : Set Real} {s : Real} {a c : Real → Real} {c' : Real}
-    (ha0 : a s = 0) (hc0 : c s = 0)
-    (ha : Tendsto a (nhdsWithin s K) (nhds 0))
-    (hc : HasDerivWithinAt c c' K s) :
-    HasDerivWithinAt (fun r : Real => a r * c r) 0 K s := by
-  have hslope : Tendsto (slope c s) (nhdsWithin s (K \ {s})) (nhds c') :=
-    hasDerivWithinAt_iff_tendsto_slope.mp hc
-  have ha' : Tendsto a (nhdsWithin s (K \ {s})) (nhds 0) :=
-    ha.mono_left (nhdsWithin_mono s Set.sdiff_subset)
-  have hmul : Tendsto (fun r : Real => a r * slope c s r)
-      (nhdsWithin s (K \ {s})) (nhds (0 * c')) := ha'.mul hslope
-  rw [zero_mul] at hmul
-  rw [hasDerivWithinAt_iff_tendsto_slope]
-  refine hmul.congr fun r => ?_
-  rw [slope_def_field, slope_def_field, ha0, hc0]
-  ring
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
-  [SigmaCompactSpace M] [T2Space M] in
 private theorem hasDerivWithinAt_initialMetric_pairing
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -308,162 +135,24 @@ private theorem hasDerivWithinAt_initialMetric_pairing
     HasDerivWithinAt (fun r : Real => (S.base.metric 0).inner x (V r) v)
       ((S.base.metric 0).inner x Z v) K s := by
   classical
-  obtain ⟨bas, hON⟩ := exists_metricOrthonormalBasis (I := I) (S.base.metric s) x
-  set mu : Fin (Module.finrank Real (TangentSpace I x)) → Real :=
-    fun l => (S.base.metric 0).inner x (bas l) v with hmu
-  have hkey : ∀ W : TangentSpace I x,
-      (S.base.metric 0).inner x W v =
-        ∑ l, mu l * (S.base.metric s).inner x W (bas l) := by
-    intro W
-    rw [inner_eq_sum_repr (I := I) (S.base.metric 0) bas W v]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    rw [repr_eq_inner_of_orthonormal (I := I) (S.base.metric s) bas hON W l, hmu]
-    ring
-  set alpha : Real → Fin (Module.finrank Real (TangentSpace I x)) → Real :=
-    fun r k => (S.base.metric s).inner x (V r) (bas k) with halpha
-  set dd : Real → Fin (Module.finrank Real (TangentSpace I x)) →
-      Fin (Module.finrank Real (TangentSpace I x)) → Real :=
-    fun r a b => (S.base.metric s).inner x (bas a) (bas b) -
-      (S.base.metric r).inner x (bas a) (bas b) with hdd
-  set gam : Real → Fin (Module.finrank Real (TangentSpace I x)) → Real :=
-    fun r k => ∑ l, mu l * dd r k l with hgam
-  have hdecomp : ∀ r : Real,
-      (S.base.metric 0).inner x (V r) v =
-        (∑ l, mu l * (S.base.metric r).inner x (V r) (bas l)) +
-          ∑ k, alpha r k * gam r k := by
-    intro r
-    have hexp : ∀ l,
-        (S.base.metric s).inner x (V r) (bas l) -
-            (S.base.metric r).inner x (V r) (bas l) =
-          ∑ k, alpha r k * dd r k l := by
-      intro l
-      have h1 := inner_eq_sum_repr (I := I) (S.base.metric s) bas (V r) (bas l)
-      have h2 := inner_eq_sum_repr (I := I) (S.base.metric r) bas (V r) (bas l)
-      have hrep : ∀ k, bas.repr (V r) k = alpha r k := fun k =>
-        repr_eq_inner_of_orthonormal (I := I) (S.base.metric s) bas hON (V r) k
-      rw [h1, h2, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [hrep k, hdd]
-      ring
-    have hswap : (∑ l, mu l * ∑ k, alpha r k * dd r k l) =
-        ∑ k, alpha r k * gam r k := by
-      have h1 : (∑ l, mu l * ∑ k, alpha r k * dd r k l)
-          = ∑ l, ∑ k, mu l * (alpha r k * dd r k l) :=
-        Finset.sum_congr rfl fun l _ => by rw [Finset.mul_sum]
-      rw [h1, Finset.sum_comm]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [hgam, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun l _ => by ring
-    rw [hkey (V r), ← hswap, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    rw [← mul_add, ← hexp l]
-    ring
-  have halpha0 : ∀ k, alpha s k = 0 := by
-    intro k
-    simp only [halpha, hV0]
-    simp
-  have hgam0 : ∀ k, gam s k = 0 := by
-    intro k
-    simp only [hgam, hdd]
-    simp
-  have hddDiff : ∀ a b, DifferentiableWithinAt Real (fun r : Real => dd r a b) K s := by
-    intro a b
-    simp only [hdd]
-    exact (differentiableWithinAt_const _).sub (hgram (bas a) (bas b))
-  have hgamDiff : ∀ k, DifferentiableWithinAt Real (fun r : Real => gam r k) K s := by
-    intro k
-    have hfun : (∑ l ∈ (Finset.univ :
-          Finset (Fin (Module.finrank Real (TangentSpace I x)))),
-          fun r : Real => mu l * dd r k l)
-        = fun r : Real => ∑ l, mu l * dd r k l := by
-      funext r
-      simp
-    have h := DifferentiableWithinAt.sum (u := (Finset.univ :
-      Finset (Fin (Module.finrank Real (TangentSpace I x)))))
-      (fun l _ => (hddDiff k l).const_mul (mu l))
-    rw [hfun] at h
-    simpa only [hgam] using h
-  have hddZero : ∀ a b, dd s a b = 0 := by
-    intro a b
-    simp only [hdd]
-    simp
-  have halphaTend : ∀ k, Tendsto (fun r : Real => alpha r k) (nhdsWithin s K) (nhds 0) := by
-    intro k
-    have hddTend : ∀ a b, Tendsto (fun r : Real => |dd r a b|) (nhdsWithin s K) (nhds 0) := by
-      intro a b
-      have hc : Tendsto (fun r : Real => dd r a b) (nhdsWithin s K) (nhds (dd s a b)) :=
-        (hddDiff a b).continuousWithinAt
-      rw [hddZero a b] at hc
-      simpa using hc.abs
-    have hGapTend : Tendsto (fun r : Real => ∑ a, ∑ b, |dd r a b|)
-        (nhdsWithin s K) (nhds 0) := by
-      have h1 : ∀ a, Tendsto (fun r : Real => ∑ b, |dd r a b|)
-          (nhdsWithin s K) (nhds 0) := by
-        intro a
-        have h := tendsto_finsetSum (Finset.univ) (fun b (_ : b ∈ Finset.univ) => hddTend a b)
-        simpa using h
-      have h := tendsto_finsetSum (Finset.univ) (fun a (_ : a ∈ Finset.univ) => h1 a)
-      simpa using h
-    have hnb : ∀ᶠ y : Real in nhds (0 : Real), y ≤ 1 / 2 := by
-      filter_upwards [gt_mem_nhds (show (0 : Real) < 1 / 2 by norm_num)] with y hy
-      exact le_of_lt hy
-    have hev : ∀ᶠ r in nhdsWithin s K, (∑ a, ∑ b, |dd r a b|) ≤ 1 / 2 :=
-      hGapTend.eventually hnb
-    have hPsiTend : Tendsto
-        (fun r : Real => 2 * ∑ l, |(S.base.metric r).inner x (V r) (bas l)|)
-        (nhdsWithin s K) (nhds 0) := by
-      have hcont : ∀ l, Tendsto
-          (fun r : Real => |(S.base.metric r).inner x (V r) (bas l)|)
-          (nhdsWithin s K) (nhds 0) := by
-        intro l
-        have hc : Tendsto (fun r : Real => (S.base.metric r).inner x (V r) (bas l))
-            (nhdsWithin s K) (nhds ((S.base.metric s).inner x (V s) (bas l))) :=
-          (hF (bas l)).continuousWithinAt
-        rw [hV0] at hc
-        simpa using hc.abs
-      have h := tendsto_finsetSum (Finset.univ) (fun l (_ : l ∈ Finset.univ) => hcont l)
-      have h2 : Tendsto (fun r : Real => ∑ l, |(S.base.metric r).inner x (V r) (bas l)|)
-          (nhdsWithin s K) (nhds 0) := by simpa using h
-      simpa using h2.const_mul (2 : Real)
-    refine squeeze_zero_norm' ?_ hPsiTend
-    filter_upwards [hev] with r hr
-    have hbound := abs_inner_le_of_gram_close (I := I) (S.base.metric s)
-      (S.base.metric r) bas hON (by simpa [hdd] using hr) (V r) k
-    simpa only [halpha, Real.norm_eq_abs] using hbound
-  have hH1 : HasDerivWithinAt
-      (fun r : Real => ∑ l, mu l * (S.base.metric r).inner x (V r) (bas l))
-      (∑ l, mu l * (S.base.metric s).inner x Z (bas l)) K s := by
-    have hfun : (∑ l ∈ (Finset.univ :
-          Finset (Fin (Module.finrank Real (TangentSpace I x)))),
-          fun r : Real => mu l * (S.base.metric r).inner x (V r) (bas l))
-        = fun r : Real => ∑ l, mu l * (S.base.metric r).inner x (V r) (bas l) := by
-      funext r
-      simp
-    have h := HasDerivWithinAt.sum (u := (Finset.univ :
-      Finset (Fin (Module.finrank Real (TangentSpace I x)))))
-      (fun l _ => (hF (bas l)).const_mul (mu l))
-    rwa [hfun] at h
-  have hH2 : HasDerivWithinAt (fun r : Real => ∑ k, alpha r k * gam r k) 0 K s := by
-    have hterm : ∀ k, HasDerivWithinAt (fun r : Real => alpha r k * gam r k) 0 K s := by
-      intro k
-      exact hasDerivWithinAt_zero_of_vanishing_product (halpha0 k) (hgam0 k)
-        (halphaTend k) (hgamDiff k).hasDerivWithinAt
-    have hfun : (∑ k ∈ (Finset.univ :
-          Finset (Fin (Module.finrank Real (TangentSpace I x)))),
-          fun r : Real => alpha r k * gam r k)
-        = fun r : Real => ∑ k, alpha r k * gam r k := by
-      funext r
-      simp
-    have h := HasDerivWithinAt.sum (u := (Finset.univ :
-      Finset (Fin (Module.finrank Real (TangentSpace I x)))))
-      (fun k _ => hterm k)
-    rw [hfun] at h
-    simpa using h
-  have hsum := hH1.add hH2
-  have hval : (∑ l, mu l * (S.base.metric s).inner x Z (bas l)) + 0
-      = (S.base.metric 0).inner x Z v := by
-    rw [add_zero, ← hkey Z]
-  exact (hsum.congr (fun r _ => hdecomp r) (hdecomp s)).congr_deriv hval
+  let g : ℝ → InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    fun r => (tangentMetricData (I := I) (S.base.metric r) x).metric.toCore
+  have hcore : ∀ (r : ℝ) (P Q : TangentSpace I x),
+      (g r).inner P Q = (S.base.metric r).inner x P Q := by
+    intro r P Q
+    exact TangentMetricData.inner_eq
+      (tangentMetricData (I := I) (S.base.metric r) x) P Q
+  have hFg : ∀ P : TangentSpace I x,
+      HasDerivWithinAt (fun r : ℝ => (g r).inner (V r) P) ((g s).inner Z P) K s := by
+    intro P
+    simpa only [hcore] using hF P
+  have hgramg : ∀ P Q : TangentSpace I x,
+      DifferentiableWithinAt ℝ (fun r : ℝ => (g r).inner P Q) K s := by
+    intro P Q
+    simpa only [hcore] using hgram P Q
+  have hmain := hasDerivWithinAt_inner_of_vanishing_family
+    (g := g) hV0 hFg hgramg v
+  simpa only [hcore] using hmain
 
 private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
     {K : Set Real} {s : Real} (f : J → Real → Real) (f' : J → Real)

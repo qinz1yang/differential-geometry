@@ -120,6 +120,8 @@ import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 import DifferentialGeometry.Topology.Morse.Defs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.ODE.Affine
+import DifferentialGeometry.Topology.Morse.RegularLevel.Bicollar
 
 set_option autoImplicit false
 
@@ -429,20 +431,10 @@ theorem exists_circle_of_level {H : Type*} [TopologicalSpace H]
 private theorem eq_affine_of_hasDerivAt {φ : ℝ → ℝ} {K : NNReal} (hφ : LipschitzWith K φ)
     {ℓ r κ : ℝ} (hκ : 0 < κ) (hφ1 : ∀ y, |y - ℓ| < r → φ y = κ) {h : ℝ → ℝ}
     (hh : ∀ s, HasDerivAt h (φ (h s)) s) (h0 : |h 0 - ℓ| < r) {s : ℝ}
-    (hs : |h 0 + κ * s - ℓ| < r) : h s = h 0 + κ * s := by
-  set a := (ℓ - r - h 0) / κ
-  set b := (ℓ + r - h 0) / κ
-  have hab (t : ℝ) : t ∈ Ioo a b ↔ |h 0 + κ * t - ℓ| < r := by
-    rw [mem_Ioo, div_lt_iff₀ hκ, lt_div_iff₀ hκ, abs_lt]
-    constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
-  have h0ab : (0 : ℝ) ∈ Ioo a b := (hab 0).mpr (by simpa using h0)
-  have hEq := ODE_solution_unique_of_mem_Ioo (v := fun _ y => φ y) (s := fun _ => univ) (K := K)
-    (f := h) (g := fun t => h 0 + κ * t) (fun _ _ => hφ.lipschitzOnWith) h0ab
-    (fun t _ => ⟨hh t, mem_univ _⟩)
-    (fun t ht => ⟨by
-      rw [hφ1 _ ((hab t).mp ht)]
-      simpa using ((hasDerivAt_id t).const_mul κ).const_add (h 0), mem_univ _⟩) (by simp)
-  exact hEq ((hab s).mpr hs)
+    (hs : |h 0 + κ * s - ℓ| < r) : h s = h 0 + κ * s :=
+  DifferentialGeometry.Analysis.ODE.eq_affine_of_hasDerivAt_of_eventually_eq
+    (φ := φ) (h := h) (K := K) (l := ℓ) (r := r) (κ := κ)
+    hφ hκ hφ1 hh h0 hs
 
 namespace BaseMorseData
 
@@ -471,177 +463,23 @@ theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B
       (∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = D.level i + D.κ * s) ∧
       ∀ t, IsMIntegralCurveOn (fun s => c (t, s)) (fun x => D.κ • D.field x) (Ioo (-1) 1) := by
   classical
-  set ℓ := D.level i
-  set κ := D.κ
-  have hκ : 0 < κ := D.κ_pos
-  have hℓ : 2 * κ < ℓ :=
-    D.two_κ_lt_level.trans_le (D.level_strictMono.monotone (Fin.zero_le i))
-  let ψ : ContDiffBump ℓ := ⟨3 * κ / 2, 2 * κ, by positivity, by linarith⟩
-  have hψ1 (y : ℝ) (hy : |y - ℓ| < 3 * κ / 2) : ψ y = 1 :=
-    ψ.one_of_mem_closedBall (by rw [mem_closedBall, Real.dist_eq]; exact hy.le)
-  have hψ0 (y : ℝ) (hy : ψ y ≠ 0) : |y - ℓ| < 2 * κ := by
-    have h : y ∈ support ψ := hy
-    rw [ψ.support_eq, mem_ball, Real.dist_eq] at h
-    exact h
-  let Y : (x : B.Carrier) → TangentSpace (SurfaceModel.model B.kind) x :=
-    fun x => (κ * ψ (D.f x)) • D.field x
-  have hψf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ (fun x => κ * ψ (D.f x)) :=
-    contMDiff_const.mul ((ψ.contDiff (n := (⊤ : ℕ∞))).contMDiff.comp D.smooth)
-  have hY : ContMDiff (SurfaceModel.model B.kind) (SurfaceModel.model B.kind).tangent ∞
-      (fun x => (⟨x, Y x⟩ : TangentBundle (SurfaceModel.model B.kind) B.Carrier)) :=
-    hψf.smul_section D.field_smooth
-  have hYrate (x : B.Carrier) :
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f x (Y x) = κ * ψ (D.f x) := by
-    change mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f x ((κ * ψ (D.f x)) • D.field x) =
-      κ * ψ (D.f x)
-    rw [map_smul]
-    by_cases h : ψ (D.f x) = 0
-    · rw [h, mul_zero, zero_smul]
-      rfl
-    · rw [D.field_unit i x (hψ0 _ h)]
-      change (κ * ψ (D.f x)) * (1 : ℝ) = κ * ψ (D.f x)
-      exact mul_one _
-  have hYsupp : tsupport Y ⊆ D.f ⁻¹' Icc (ℓ - 2 * κ) (ℓ + 2 * κ) := by
-    refine closure_minimal (fun x hx => ?_) (isClosed_Icc.preimage D.smooth.continuous)
-    have hψx : ψ (D.f x) ≠ 0 := fun h => hx (by
-      change (κ * ψ (D.f x)) • D.field x = 0
-      rw [h, mul_zero, zero_smul])
-    have h := hψ0 _ hψx
-    exact ⟨by linarith [(abs_lt.mp h).1], by linarith [(abs_lt.mp h).2]⟩
-  have hYc : IsCompact (tsupport Y) := (isClosed_tsupport Y).isCompact
-  have hYint : ∀ x ∈ tsupport Y, (SurfaceModel.model B.kind).IsInteriorPoint x := fun x hx =>
-    D.isInteriorPoint_of_pos (by linarith [(hYsupp hx).1])
-  obtain ⟨Φ, hΦs, hΦ0, hΦadd, hΦcurve⟩ := exists_flow_of_tsupport_interior Y hY hYc hYint
-  obtain ⟨K, hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport (𝕂 := ℝ) (n := 1)
-    (f := fun y : ℝ => κ * ψ y) (ψ.hasCompactSupport.mul_left)
-    (contDiff_const.mul ψ.contDiff) one_ne_zero
-  have hheight (x : B.Carrier) (hx : |D.f x - ℓ| < 3 * κ / 2) (s : ℝ)
-      (hs : |D.f x + κ * s - ℓ| < 3 * κ / 2) : D.f (Φ s x) = D.f x + κ * s := by
-    have hd (t : ℝ) : HasDerivAt (fun t => D.f (Φ t x)) (κ * ψ (D.f (Φ t x))) t := by
-      have h := DifferentialGeometry.Manifold.hasDerivWithinAt_scalar_comp_integralCurve
-        ((hΦcurve x).isMIntegralCurveOn univ) (mem_univ t) (D.smooth.mdifferentiableAt (by simp))
-      rw [hYrate] at h
-      exact h.hasDerivAt Filter.univ_mem
-    have h := eq_affine_of_hasDerivAt hK hκ (r := 3 * κ / 2) (ℓ := ℓ)
-      (fun y hy => by simp only [hψ1 y hy, mul_one]) hd (by rw [hΦ0]; exact hx)
-      (by rw [hΦ0]; exact hs)
-    rw [hΦ0] at h
-    exact h
-  have hlc : IsCompact (D.f ⁻¹' {ℓ}) :=
+  have hcompact : IsCompact (D.f ⁻¹' {D.level i}) :=
     (isClosed_singleton.preimage D.smooth.continuous).isCompact
-  have hli : ∀ x, D.f x = ℓ → (SurfaceModel.model B.kind).IsInteriorPoint x := fun x hx =>
-    D.isInteriorPoint_of_pos (by rw [hx]; linarith)
-  have hlr : ∀ x, D.f x = ℓ → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f x ≠ 0 := by
-    intro x hx hz
-    have hu := D.field_unit i x (by rw [hx, sub_self, abs_zero]; linarith)
-    rw [hz] at hu
-    have h01 : (0 : ℝ) = 1 := hu
-    norm_num at h01
-  obtain ⟨γ, hγ, hγinj, hγrange, ⟨W, hWo, hWe⟩, hfactor⟩ :=
-    exists_circle_of_level D.smooth hlc hli hlr hx₀
-  have hγℓ (t : Circle) : D.f (γ t) = ℓ := by
-    have h : γ t ∈ D.f ⁻¹' {ℓ} := connectedComponentIn_subset _ _ (hγrange ▸ mem_range_self t)
-    exact h
-  have hγW (t : Circle) : γ t ∈ W := by
-    have h : γ t ∈ W ∩ D.f ⁻¹' {ℓ} := hWe ▸ mem_range_self t
-    exact h.1
-  let cf : Circle × ℝ → B.Carrier := fun p => Φ p.2 (γ p.1)
-  have hcf : ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) ∞ cf :=
-    hΦs.comp (contMDiff_snd.prodMk (hγ.comp contMDiff_fst))
-  have hcfh (t : Circle) (s : ℝ) (hs : |s| < 3 / 2) : D.f (cf (t, s)) = ℓ + κ * s := by
-    have hks : |κ * s| < 3 * κ / 2 := by
-      rw [abs_mul, abs_of_pos hκ]
-      nlinarith [abs_nonneg s]
-    have h := hheight (γ t) (by rw [hγℓ, sub_self, abs_zero]; positivity) s
-      (by rw [hγℓ, add_sub_cancel_left]; exact hks)
-    rw [h, hγℓ]
-  let τ : B.Carrier → ℝ := fun x => (D.f x - ℓ) / κ
-  have hτ : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ τ :=
-    (D.smooth.sub contMDiff_const).div_const κ
-  let F : B.Carrier → B.Carrier := fun x => Φ (-τ x) x
-  have hF : ContMDiff (SurfaceModel.model B.kind) (SurfaceModel.model B.kind) ∞ F :=
-    hΦs.comp (hτ.neg.prodMk contMDiff_id)
-  have hFℓ (x : B.Carrier) (hx : |D.f x - ℓ| < κ) : D.f (F x) = ℓ := by
-    have hsum : D.f x + κ * -τ x = ℓ := by
-      simp only [τ]
-      field_simp
-      ring
-    have h := hheight x (by linarith) (-τ x) (by rw [hsum, sub_self, abs_zero]; positivity)
-    rw [h, hsum]
-  let T : Set B.Carrier := {x | |D.f x - ℓ| < κ ∧ F x ∈ W}
-  have hTo : IsOpen T :=
-    (isOpen_lt (continuous_abs.comp (D.smooth.continuous.sub continuous_const))
-      continuous_const).inter (hWo.preimage hF.continuous)
-  have hFT : MapsTo F T (range γ) := fun x hx => hWe ▸ ⟨hx.2, hFℓ x hx.1⟩
-  let inv : B.Carrier → Circle × ℝ := fun x => (invFun γ (F x), τ x)
-  have hinv : ContMDiffOn (SurfaceModel.model B.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ inv T :=
-    (hfactor T hTo F hF.contMDiffOn hFT).prodMk hτ.contMDiffOn
-  have hτcf (t : Circle) (s : ℝ) (hs : |s| < 3 / 2) : τ (cf (t, s)) = s := by
-    simp only [τ]
-    rw [hcfh t s hs]
-    field_simp
-    ring
-  have hFcf (t : Circle) (s : ℝ) (hs : |s| < 3 / 2) : F (cf (t, s)) = γ t := by
-    simp only [F]
-    rw [hτcf t s hs]
-    change Φ (-s) (Φ s (γ t)) = γ t
-    rw [hΦadd, add_neg_cancel, hΦ0]
-  have hcfF (x : B.Carrier) (hx : x ∈ T) : cf (inv x) = x := by
-    have hγx : γ (invFun γ (F x)) = F x := invFun_eq (hFT hx)
-    change Φ (τ x) (γ (invFun γ (F x))) = x
-    rw [hγx]
-    change Φ (τ x) (Φ (-τ x) x) = x
-    rw [hΦadd, neg_add_cancel, hΦ0]
-  have habs (p : Circle × ℝ) (hp : -1 < p.2 ∧ p.2 < 1) : |p.2| < 3 / 2 :=
-    abs_lt.mpr ⟨by linarith [hp.1], by linarith [hp.2]⟩
-  let c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
-      B.Carrier ∞ :=
-    { toFun := cf
-      invFun := inv
-      source := {p | -1 < p.2 ∧ p.2 < 1}
-      target := T
-      map_source' := fun p hp => by
-        refine ⟨?_, ?_⟩
-        · change |D.f (cf (p.1, p.2)) - ℓ| < κ
-          rw [hcfh p.1 p.2 (habs p hp), add_sub_cancel_left, abs_mul, abs_of_pos hκ]
-          have h1 : |p.2| < 1 := abs_lt.mpr hp
-          nlinarith [abs_nonneg p.2]
-        · change F (cf (p.1, p.2)) ∈ W
-          rw [hFcf p.1 p.2 (habs p hp)]
-          exact hγW p.1
-      map_target' := fun x hx => by
-        have h := abs_lt.mp hx.1
-        change -1 < τ x ∧ τ x < 1
-        constructor
-        · rw [lt_div_iff₀ hκ]
-          linarith
-        · rw [div_lt_iff₀ hκ]
-          linarith
-      left_inv' := fun p hp => by
-        change (invFun γ (F (cf (p.1, p.2))), τ (cf (p.1, p.2))) = p
-        rw [hFcf p.1 p.2 (habs p hp), hτcf p.1 p.2 (habs p hp), leftInverse_invFun hγinj p.1]
-      right_inv' := fun x hx => hcfF x hx
-      open_source := (isOpen_lt continuous_const continuous_snd).inter
-        (isOpen_lt continuous_snd continuous_const)
-      open_target := hTo
-      contMDiffOn_toFun := hcf.contMDiffOn
-      contMDiffOn_invFun := hinv }
-  refine ⟨c, rfl, ?_, fun t s hs1 hs2 => hcfh t s (abs_lt.mpr ⟨by linarith, by linarith⟩), ?_⟩
-  · rw [← hγrange]
-    congr 1
-    funext t
-    exact hΦ0 (γ t)
-  · intro t s hs
-    have h := hΦcurve (γ t) s
-    have hY1 : Y (Φ s (γ t)) = κ • D.field (Φ s (γ t)) := by
-      change (κ * ψ (D.f (Φ s (γ t)))) • D.field (Φ s (γ t)) = κ • D.field (Φ s (γ t))
-      have hsabs : |s| < 3 / 2 := abs_lt.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
-      have hval : D.f (Φ s (γ t)) = ℓ + κ * s := hcfh t s hsabs
-      rw [hψ1 _ (by
-        rw [hval, add_sub_cancel_left, abs_mul, abs_of_pos hκ]
-        nlinarith [abs_nonneg s]), mul_one]
-    rw [hY1] at h
-    exact h.hasMFDerivWithinAt
+  have hint : ∀ x, |D.f x - D.level i| ≤ 2 * D.κ →
+      (SurfaceModel.model B.kind).IsInteriorPoint x := by
+    intro x hx
+    apply D.isInteriorPoint_of_pos
+    have hx1 := (abs_le.mp hx).1
+    have h2κ : 2 * D.κ < D.level 0 := D.two_κ_lt_level
+    have hlev : D.level 0 ≤ D.level i := D.level_strictMono.monotone (Fin.zero_le i)
+    linarith
+  exact DifferentialGeometry.Topology.Morse.exists_level_bicollar
+    (f := D.f) (l := D.level i) (κ := D.κ) (x₀ := x₀) (X := D.field)
+    D.smooth D.κ_pos hcompact hint
+    (fun x hx => D.mfderiv_ne_zero_of_near_level i (by
+      rw [hx, sub_self, abs_zero]
+      linarith [D.κ_pos]))
+    hx₀ D.field_smooth (fun x hx => D.field_unit i x hx)
 
 end BaseMorseData
 

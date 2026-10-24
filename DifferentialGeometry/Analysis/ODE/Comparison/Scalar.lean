@@ -1,0 +1,69 @@
+import Mathlib.Analysis.ODE.Gronwall
+import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+
+set_option autoImplicit false
+noncomputable section
+
+open Filter Set
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis.ODE
+
+private lemma gronwallBound_le_exp_mul_add
+    {A a b t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    gronwallBound A a b t ≤ Real.exp (a * t) * (A + b * t) := by
+  rcases eq_or_lt_of_le ha with rfl | hapos
+  · rw [gronwallBound_K0]
+    simp
+  · rw [gronwallBound_of_K_ne_0 hapos.ne']
+    have hexp : 0 < Real.exp (a * t) := Real.exp_pos _
+    have hmain : (Real.exp (a * t) - 1) / a ≤ t * Real.exp (a * t) := by
+      rw [div_le_iff₀ hapos]
+      have h := Real.add_one_le_exp (-(a * t))
+      have hmul := mul_le_mul_of_nonneg_left h hexp.le
+      have he : Real.exp (a * t) * Real.exp (-(a * t)) = 1 := by
+        rw [← Real.exp_add]
+        ring_nf
+        exact Real.exp_zero
+      nlinarith [hmul, he]
+    calc
+      A * Real.exp (a * t) + b / a * (Real.exp (a * t) - 1)
+          = A * Real.exp (a * t) + b * ((Real.exp (a * t) - 1) / a) := by
+            field_simp
+      _ ≤ A * Real.exp (a * t) + b * (t * Real.exp (a * t)) := by
+            gcongr
+      _ = Real.exp (a * t) * (A + b * t) := by ring
+
+private lemma Icc_mem_nhdsWithin_Ici {T x : ℝ} (hx : x ∈ Ico 0 T) :
+    Icc 0 T ∈ 𝓝[Ici x] x := by
+  rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
+  refine ⟨Iio ((x + T) / 2), Iio_mem_nhds (by linarith [hx.2]), ?_⟩
+  intro z hz
+  simp only [mem_inter_iff, mem_Iio, mem_Ici] at hz
+  exact ⟨le_trans hx.1 hz.2, by linarith [hz.1, hx.2]⟩
+
+theorem le_exp_mul_add_of_derivWithin_le {y : ℝ → ℝ} {T a b A : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hy : ContinuousOn y (Icc 0 T)) (h0 : y 0 ≤ A)
+    (hderiv : ∀ t ∈ Ioo 0 T,
+      ∃ d, HasDerivWithinAt y d (Icc 0 T) t ∧ d ≤ a * y t + b) :
+    ∀ t ∈ Icc 0 T, y t ≤ Real.exp (a * t) * (A + b * t) := by
+  classical
+  let y' : ℝ → ℝ := fun t =>
+    if h : t ∈ Ioo 0 T then (hderiv t h).choose else 0
+  have hderivAt : ∀ t ∈ Ioo 0 T, HasDerivAt y (y' t) t := by
+    intro t ht
+    have hd : HasDerivWithinAt y ((hderiv t ht).choose) (Icc 0 T) t :=
+      (hderiv t ht).choose_spec.1
+    have hmem : Icc 0 T ∈ 𝓝 t := Icc_mem_nhds ht.1 ht.2
+    simpa only [y', dite_eq_left ht] using hd.hasDerivAt hmem
+  have hbound : ∀ t ∈ Ioo 0 T, y' t ≤ a * y t + b := by
+    intro t ht
+    simpa only [y', dite_eq_left ht] using (hderiv t ht).choose_spec.2
+  have hgr := le_gronwallBound_of_hasDerivAt_on_Ioo (a := (0 : ℝ)) (b := T)
+    (u := y) (u' := y') hy hderivAt h0 hbound
+  intro t ht
+  calc
+    y t ≤ gronwallBound A a b t := by simpa only [sub_zero] using hgr t ht
+    _ ≤ Real.exp (a * t) * (A + b * t) := gronwallBound_le_exp_mul_add ha hb
+
+end DifferentialGeometry.Analysis.ODE

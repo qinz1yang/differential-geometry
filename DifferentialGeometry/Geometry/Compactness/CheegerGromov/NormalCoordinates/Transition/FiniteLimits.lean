@@ -117,7 +117,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
 open Filter _root_.Topology
-open scoped ContDiff Manifold
+open scoped ContDiff _root_.Manifold
 open CheegerGromovCompactness
 
 universe u uE uH
@@ -238,7 +238,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
 open Filter _root_.Topology
-open scoped ContDiff Manifold
+open scoped ContDiff _root_.Manifold
 open CheegerGromovCompactness
 
 universe u uE uH

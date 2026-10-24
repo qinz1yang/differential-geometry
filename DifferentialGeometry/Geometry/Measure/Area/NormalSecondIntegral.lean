@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Measure.Area.NormalJacobiSecondVariation
 import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
+import DifferentialGeometry.Analysis.Integration.Measure.WithDensity
 
 set_option autoImplicit false
 noncomputable section
@@ -46,40 +47,12 @@ private theorem normalSecondIntegral_integral
     (hvol : μ = (Measure.comap (Subtype.val : D → ℂ) (volume : Measure ℂ)).withDensity
       (fun q => ENNReal.ofReal (J₀ q))) :
     Integrable J μ ∧ (∫ z in Metric.closedBall (0 : ℂ) 1, d₂ z) = ∫ q : D, J q ∂μ := by
-  let μD := Measure.comap (Subtype.val : D → ℂ) (volume : Measure ℂ)
   have hval : MeasurableEmbedding (Subtype.val : D → ℂ) :=
     (D : TopologicalSpace.Opens ℂ).isOpen.isOpenEmbedding_subtypeVal.measurableEmbedding
       (mα := borel D)
-  have hd₂intD : Integrable (fun q : D => d₂ q) μD := by
-    have hm := hval.integrable_map_iff (μ := μD) (g := d₂)
-    rw [hval.map_comap, Subtype.range_coe] at hm
-    exact hm.mp (hd₂int.mono_set Metric.ball_subset_closedBall)
-  have hJ₀m : Measurable (fun q => ENNReal.ofReal (J₀ q)) :=
-    ENNReal.measurable_ofReal.comp hJ₀c.measurable
-  have hJ₀finite : ∀ᵐ q ∂μD, ENNReal.ofReal (J₀ q) < (⊤ : ENNReal) :=
-    Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
-  have hJ₀real (q : D) : (ENNReal.ofReal (J₀ q)).toReal = J₀ q :=
-    ENNReal.toReal_ofReal (hJ₀nonneg q)
-  have hweighted : Integrable (fun q : D => J₀ q * (J q + T q)) μD :=
-    hd₂intD.congr (Eventually.of_forall hpoint)
-  have hsum : Integrable (fun q : D => J q + T q) μ := by
-    rw [hvol]
-    apply (integrable_withDensity_iff_integrable_smul' hJ₀m hJ₀finite).mpr
-    simpa only [hJ₀real, smul_eq_mul] using hweighted
-  have hJint : Integrable J μ := by
-    exact (hsum.sub hacc.1).congr (Eventually.of_forall fun q =>
-      add_sub_cancel_right (J q) (T q))
-  have hvolIntegral : (∫ q : D, J q + T q ∂μ) =
-      ∫ q : D, J₀ q * (J q + T q) ∂μD := by
-    rw [hvol, integral_withDensity_eq_integral_toReal_smul hJ₀m hJ₀finite]
-    simp only [hJ₀real, smul_eq_mul]
-  have hsubtype : (∫ q : D, d₂ q ∂μD) = ∫ z in Metric.ball (0 : ℂ) 1, d₂ z := by
-    have hmap := hval.integral_map (μ := μD) d₂
-    rw [hval.map_comap, Subtype.range_coe] at hmap
-    exact hmap.symm
-  have hnosphere : ∀ᵐ z : ℂ ∂volume, z ∉ Metric.sphere (0 : ℂ) 1 :=
-    measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
   have hsets : Metric.closedBall (0 : ℂ) 1 =ᵐ[volume] Metric.ball (0 : ℂ) 1 := by
+    have hnosphere : ∀ᵐ z : ℂ ∂volume, z ∉ Metric.sphere (0 : ℂ) 1 :=
+      measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) 1)
     filter_upwards [hnosphere] with z hz
     apply propext
     constructor
@@ -87,15 +60,21 @@ private theorem normalSecondIntegral_integral
       exact lt_of_le_of_ne hzclosed hz
     · intro hzball
       exact Metric.mem_closedBall.mpr (le_of_lt (Metric.mem_ball.mp hzball))
-  refine ⟨hJint, ?_⟩
+  have hd₂range : IntegrableOn d₂ (Set.range (Subtype.val : D → ℂ)) (volume : Measure ℂ) := by
+    rw [Subtype.range_coe]
+    exact hd₂int.mono_set Metric.ball_subset_closedBall
+  have h := DifferentialGeometry.Analysis.integral_eq_integral_withDensity_of_eq_mul_add
+    (ν := (volume : Measure ℂ)) (e := (Subtype.val : D → ℂ)) hval
+    (J0 := J₀) (J := J) (T := T) (d2 := d₂) (μ := μ)
+    hvol hacc (fun q => hpoint q) hJ₀c hJ₀nonneg hd₂range
+  refine ⟨h.1, ?_⟩
   calc
     (∫ z in Metric.closedBall (0 : ℂ) 1, d₂ z) =
         ∫ z in Metric.ball (0 : ℂ) 1, d₂ z := setIntegral_congr_set hsets
-    _ = ∫ q : D, d₂ q ∂μD := hsubtype.symm
-    _ = ∫ q : D, J₀ q * (J q + T q) ∂μD :=
-      integral_congr_ae (Eventually.of_forall hpoint)
-    _ = ∫ q : D, J q + T q ∂μ := hvolIntegral.symm
-    _ = ∫ q : D, J q ∂μ := by rw [integral_add hJint hacc.1, hacc.2, add_zero]
+    _ = ∫ z in Set.range (Subtype.val : D → ℂ), d₂ z := by
+      rw [Subtype.range_coe]
+      rfl
+    _ = ∫ q : D, J q ∂μ := h.2
 
 theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     (g : SmoothRiemannianMetric (𝓡 3) M)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
 import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
 set_option autoImplicit false
 
@@ -36,26 +37,20 @@ theorem inverse_metric_upper_of_metric_lower
     (v : TangentSpace I y) :
     h.inner (F.symm y) (mfderiv I I (F.symm : M → N) y v)
       (mfderiv I I (F.symm : M → N) y v) ≤ L ^ 2 * g.inner y v v := by
-  have hF : MDifferentiableAt I I (F : N → M) (F.symm y) :=
-    F.mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0) (F.map_target' hy)
-  have hInv : MDifferentiableAt I I (F.symm : M → N) y :=
-    F.symm.mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0) hy
-  have htarget : ∀ᶠ z in 𝓝 y, z ∈ F.target := F.open_target.mem_nhds hy
-  have heq : (F : N → M) ∘ (F.symm : M → N) =ᶠ[𝓝 y] id :=
-    htarget.mono fun _ hz => F.right_inv' hz
-  have hderiv : mfderiv I I (F : N → M) (F.symm y)
-      (mfderiv I I (F.symm : M → N) y v) = v := by
-    have hcomp := mfderiv_comp_apply y hF hInv v
-    have hmaps : mfderiv I I ((F : N → M) ∘ (F.symm : M → N)) y =
-        mfderiv I I (id : M → M) y := heq.mfderiv_eq
-    have hid := DFunLike.congr_fun hmaps v
-    rw [mfderiv_id] at hid
-    exact hcomp.symm.trans hid
-  have hbound := hlower (mfderiv I I (F.symm : M → N) y v)
-  rw [hderiv] at hbound
-  have hright : F (F.symm y) = y := F.right_inv' hy
-  rw [hright] at hbound
-  exact hbound
+  let V : Set N := {F.symm y}
+  have hsource : V ⊆ F.source := by
+    intro z hz
+    rw [Set.mem_singleton_iff] at hz
+    rw [hz]
+    exact F.map_target' hy
+  have hmem : y ∈ (F : N → M) '' V := by
+    refine ⟨F.symm y, Set.mem_singleton _, F.right_inv' hy⟩
+  exact DifferentialGeometry.PartialDiffeomorph.metric_upper_symm_of_metric_lower
+    F h g hsource (by
+      intro z hz w
+      rw [Set.mem_singleton_iff] at hz
+      rw [hz]
+      exact hlower w) y hmem v
 
 end Differential
 

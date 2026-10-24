@@ -46,3 +46,16 @@ theorem LocallyLipschitzOn.ae_differentiableAt
   filter_upwards [hf.ae_differentiableWithinAt hΩ.measurableSet,
     ae_restrict_mem hΩ.measurableSet] with x hx hxΩ
   exact hx.differentiableAt (hΩ.mem_nhds hxΩ)
+
+namespace DifferentialGeometry
+namespace Integral
+namespace Measure
+
+theorem locallyLipschitzOn_ae_differentiableWithinAt
+    {f : E → F} {s : Set E} (hf : LocallyLipschitzOn s f) :
+    ∀ᵐ x ∂μ, x ∈ s → DifferentiableWithinAt ℝ f s x :=
+  LocallyLipschitzOn.ae_differentiableWithinAt_of_mem hf
+
+end Measure
+end Integral
+end DifferentialGeometry

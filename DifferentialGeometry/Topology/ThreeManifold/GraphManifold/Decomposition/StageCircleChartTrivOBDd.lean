@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageOfBundlesTriv74
+import DifferentialGeometry.Bundle.SmoothSubmersionTrivialization
 
 set_option autoImplicit false
 
@@ -25,82 +26,25 @@ theorem exists_stageTrivialization_of_chart {W : CompactCarrier.{u}} (Q : StageP
       ∃ T : (TopologicalSpace.Opens.comap Q.proj N)
         ≃ₘ⟮W.model, (𝓡 2).prod (𝓡 1)⟯ (N × Circle), ∀ x, ((T x).1).val = Q.proj x.val := by
   classical
-  let Φ₀ : ℝ² × Circle → Q.parent := fun p => ⟨φ p, hmem p.1 p.2⟩
-  have hΦ₀ : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) W.model ∞ Φ₀ :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen _ _ Q.parent Φ₀ hφ
-  have hΦ₀proj : ∀ p, Q.proj (Φ₀ p) = σ' p.1 := fun p => hproj p.1 p.2 (hmem p.1 p.2)
-  have hcomp : (fun p : ℝ² × Circle => σ' p.1) = Q.proj ∘ Φ₀ :=
-    funext fun p => (hΦ₀proj p).symm
-  have hσs : ContMDiff (𝓡 2) (𝓡 2) ∞ σ' := by
-    have h1 : ContMDiff (𝓡 2) (W.model) ∞ (fun x : ℝ² => Φ₀ (x, (1 : Circle))) :=
-      hΦ₀.contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
-    have h2 := Q.proj_smooth.comp h1
-    exact h2.congr fun x => (hΦ₀proj (x, 1)).symm
-  have himm : ∀ x, Injective (mfderiv (𝓡 2) (𝓡 2) σ' x) := by
-    intro x
-    let p : ℝ² × Circle := (x, 1)
-    have hB : Bijective (mfderiv ((𝓡 2).prod (𝓡 1)) W.model Φ₀ p) :=
-      DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt _ _ Φ₀ p
-        (hΦ₀.isImmersion.isImmersionAt p) (by simp)
-    have hS : Surjective (mfderiv ((𝓡 2).prod (𝓡 1)) (𝓡 2) (Q.proj ∘ Φ₀) p) := by
-      rw [mfderiv_comp p (Q.proj_smooth.mdifferentiableAt (by simp))
-        (hΦ₀.contMDiff.mdifferentiableAt (by simp))]
-      exact (Q.proj_submersion (Φ₀ p)).comp hB.2
-    have hS2 : Surjective (mfderiv ((𝓡 2).prod (𝓡 1)) (𝓡 2) (fun p : ℝ² × Circle => σ' p.1) p) := by
-      rw [hcomp]
-      exact hS
-    have hfst : MDifferentiableAt ((𝓡 2).prod (𝓡 1)) (𝓡 2) (Prod.fst : ℝ² × Circle → ℝ²) p :=
-      (contMDiff_fst (I := 𝓡 2) (J := 𝓡 1) (n := ∞)).mdifferentiableAt (by simp)
-    have hS3 : Surjective (mfderiv (𝓡 2) (𝓡 2) σ' x) := by
-      have h := mfderiv_comp p (g := σ') (f := (Prod.fst : ℝ² × Circle → ℝ²))
-        (hσs.mdifferentiableAt (by simp)) hfst
-      have h' : mfderiv ((𝓡 2).prod (𝓡 1)) (𝓡 2) (fun p : ℝ² × Circle => σ' p.1) p =
-          (mfderiv (𝓡 2) (𝓡 2) σ' x).comp (mfderiv ((𝓡 2).prod (𝓡 1)) (𝓡 2) Prod.fst p) := h
-      rw [h'] at hS2
-      exact Surjective.of_comp hS2
-    exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).2 hS3
-  obtain ⟨N, Ψ, hNr, hΨ, hΨ'⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_diffeomorph_onto_range_of_injective_immersion
-      (I := 𝓡 2) (J := 𝓡 2) σ' hσs hσinj himm rfl
-  let Θ : (N × Circle) ≃ₘ⟮(𝓡 2).prod (𝓡 1), (𝓡 2).prod (𝓡 1)⟯ (ℝ² × Circle) :=
-    Ψ.symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
-  have hf' : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) W.model ∞ (Φ₀ ∘ Θ) :=
-    hΦ₀.comp_diffeomorph Θ
-  have hg' : IsSmoothEmbedding W.model W.model ∞
-      (Subtype.val : (TopologicalSpace.Opens.comap Q.proj N) → Q.parent) :=
-    IsSmoothEmbedding.of_opens (I := W.model) (n := ∞) (TopologicalSpace.Opens.comap Q.proj N)
-  have hR : range (Φ₀ ∘ Θ) = range
-      (Subtype.val : (TopologicalSpace.Opens.comap Q.proj N) → Q.parent) := by
+  let φ' : ℝ² × Circle → Q.parent := fun p => ⟨φ p, hmem p.1 p.2⟩
+  have hφ' : IsSmoothEmbedding ((𝓡 2).prod (𝓡 1)) W.model ∞ φ' :=
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen _ _ Q.parent φ' hφ
+  have hproj' : ∀ x z, Q.proj (φ' (x, z)) = σ' x :=
+    fun x z => hproj x z (hmem x z)
+  have hrange' : Q.proj ⁻¹' (Set.range σ') = Set.range φ' := by
     ext p
     constructor
-    · rintro ⟨y, rfl⟩
-      refine ⟨⟨Φ₀ (Θ y), ?_⟩, rfl⟩
-      change Q.proj (Φ₀ (Θ y)) ∈ N
-      rw [hΦ₀proj]
-      change σ' (Θ y).1 ∈ (N : Set Q.Base)
-      rw [hNr]
-      exact mem_range_self _
+    · intro hp
+      obtain ⟨q, hq⟩ := hrange p.val p.2 hp
+      exact ⟨q, Subtype.ext hq⟩
     · rintro ⟨q, rfl⟩
-      have hq : Q.proj q.val ∈ range σ' := by
-        have := q.2
-        change Q.proj q.val ∈ (N : Set Q.Base) at this
-        rwa [hNr] at this
-      obtain ⟨⟨x, z⟩, hxz⟩ := hrange q.val.1 q.val.2 hq
-      refine ⟨(Ψ x, z), ?_⟩
-      have hs : Ψ.symm (Ψ x) = x := Ψ.symm_apply_apply x
-      change Φ₀ (Ψ.symm (Ψ x), z) = q.val
-      rw [hs]
-      exact Subtype.ext hxz
-  let E := hf'.diffeomorphOfRangeEq hg' hR
-  refine ⟨N, hNr, E.symm, fun x => ?_⟩
-  have h1 := hf'.comp_diffeomorphOfRangeEq hg' hR (E.symm x)
-  rw [Diffeomorph.apply_symm_apply] at h1
-  have h2 : Q.proj x.val = σ' (Ψ.symm (E.symm x).1) := by
-    have h3 : x.val = Φ₀ (Θ (E.symm x)) := h1
-    rw [h3, hΦ₀proj]
-    rfl
-  rw [h2]
-  exact (hΨ' (E.symm x).1).symm
+      exact ⟨q.1, (hproj' q.1 q.2).symm⟩
+  obtain ⟨N, hN, ⟨Ψ, hΨ⟩, T, hT⟩ :=
+    DifferentialGeometry.exists_smoothTrivialization_of_prodChart
+      (U := ℝ²) (F := Circle) (B := Q.Base) (E := Q.parent)
+      (IU := 𝓡 2) (IF := 𝓡 1) (IB := W.model) (JB := 𝓡 2)
+      Q.proj Q.proj_smooth Q.proj_submersion φ' hφ' σ' hσinj hproj' hrange' rfl (by simp)
+  exact ⟨N, hN, T, hT⟩
 
 theorem exists_circleCutTriv_of_charts {W : CompactCarrier.{u}} (Q : StageProj74 W 2)
     (htriv : ∀ b : Q.Base, ∃ N : TopologicalSpace.Opens Q.Base, b ∈ N ∧

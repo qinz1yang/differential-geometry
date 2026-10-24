@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.Implicit
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 set_option autoImplicit false
 noncomputable section
@@ -65,6 +66,51 @@ theorem map_nhds_eq_of_mfderiv_surjective_at {f : M → M'} {x : M}
       rfl
     _ = map cN.symm (𝓝 (cN (f x))) := by rw [hgmap, hgm]
     _ = 𝓝 (f x) := cN.symm_map_nhds_eq hxN
+
+theorem exists_eq_and_gt_of_map_nhds_eq {F T : M → ℝ} {x : M}
+    (hmap : map (fun y => (F y, T y)) (𝓝 x) = 𝓝 (F x, T x))
+    {O : Set M} (hO : O ∈ 𝓝 x) :
+    ∃ y ∈ O, F y = F x ∧ T x < T y := by
+  have himg : (fun y => (F y, T y)) '' O ∈ 𝓝 (F x, T x) := by
+    rw [← hmap]
+    exact Filter.image_mem_map hO
+  have hc : Tendsto (fun t : ℝ => (F x, T x + t)) (𝓝 0) (𝓝 (F x, T x)) := by
+    have : Continuous (fun t : ℝ => (F x, T x + t)) := by fun_prop
+    simpa using this.tendsto 0
+  obtain ⟨t, ht, htp⟩ := (((hc.eventually himg).filter_mono nhdsWithin_le_nhds).and
+    (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
+  obtain ⟨y, hyO, hy⟩ := ht
+  have h1 : F y = F x := congrArg Prod.fst hy
+  have h2 : T y = T x + t := congrArg Prod.snd hy
+  exact ⟨y, hyO, h1, by rw [h2]; linarith [htp]⟩
+
+theorem exists_eq_and_gt_of_surjective_mfderiv_prod {F T : M → ℝ} {x : M}
+    (hF : ContMDiffAt I 𝓘(ℝ, ℝ) 1 F x) (hT : ContMDiffAt I 𝓘(ℝ, ℝ) 1 T x)
+    (hs : Function.Surjective fun v : TangentSpace I x =>
+      (mfderiv I 𝓘(ℝ, ℝ) F x v, mfderiv I 𝓘(ℝ, ℝ) T x v))
+    {O : Set M} (hO : O ∈ 𝓝 x) :
+    ∃ y ∈ O, F y = F x ∧ T x < T y := by
+  have hf : ContMDiffAt I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 1 (fun y => (F y, T y)) x :=
+    hF.prodMk hT
+  have hd : mfderiv I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (fun y => (F y, T y)) x =
+      (mfderiv I 𝓘(ℝ, ℝ) F x).prod (mfderiv I 𝓘(ℝ, ℝ) T x) :=
+    mfderiv_prodMk (hF.mdifferentiableAt one_ne_zero) (hT.mdifferentiableAt one_ne_zero)
+  have hsurj : Function.Surjective (mfderiv I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
+      (fun y => (F y, T y)) x) := by
+    rw [hd]
+    exact hs
+  exact exists_eq_and_gt_of_map_nhds_eq
+    (map_nhds_eq_of_mfderiv_surjective_at hf hsurj) hO
+
+theorem exists_ge_and_gt_of_surjective_mfderiv_prod {F T : M → ℝ} {x : M}
+    (hF : ContMDiffAt I 𝓘(ℝ, ℝ) 1 F x) (hT : ContMDiffAt I 𝓘(ℝ, ℝ) 1 T x)
+    (hs : Function.Surjective fun v : TangentSpace I x =>
+      (mfderiv I 𝓘(ℝ, ℝ) F x v, mfderiv I 𝓘(ℝ, ℝ) T x v))
+    {O : Set M} (hO : O ∈ 𝓝 x) :
+    ∃ y ∈ O, F x ≤ F y ∧ T x < T y := by
+  obtain ⟨y, hyO, hFy, hTy⟩ :=
+    exists_eq_and_gt_of_surjective_mfderiv_prod hF hT hs hO
+  exact ⟨y, hyO, hFy.ge, hTy⟩
 
 theorem isOpenMap_of_mfderiv_surjective {f : M → M'} {U : Set M}
     (hf : ContMDiffOn I I' 1 f U) (hU : IsOpen U)

@@ -186,50 +186,6 @@ theorem leviCivita_difference_hasDerivAt
   simp_rw [heq]
   exact (leviCivita_differentiableAt_of_metric_deriv g h t hderiv hsmooth X Y x).sub_const _
 
-theorem leviCivita_variation_koszul
-    (g : ℝ → SmoothRiemannianMetric I M)
-    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
-    (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
-    (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
-      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
-        (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
-    (x : M) (v w z : TangentSpace I x) :
-    2 * (g t).inner x (leviCivitaVariation g t x w v) z =
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons v (vec2 w z)) +
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons w (vec2 v z)) -
-      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons z (vec2 v w)) := by
-  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := TangentSpace I) x v
-  obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := TangentSpace I) x w
-  obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := TangentSpace I) x z
-  have heq (s : ℝ) :
-      CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x w v =
-        (LeviCivita (g s)) Y x (X x) - (LeviCivita (g t)) Y x (X x) := by
-    rw [← hY, ← hX]
-    change (IsCovariantDerivativeOn.difference _ _ x) (Y x) (X x) = _
-    rw [IsCovariantDerivativeOn.difference_apply _ _ (Set.mem_univ x) Y.mdifferentiableAt]
-    rfl
-  have hd := ((leviCivita_difference_hasDerivAt g h t hderiv hsmooth x).clm_apply
-    (hasDerivAt_const t w)).clm_apply (hasDerivAt_const t v)
-  simp only [ContinuousLinearMap.map_zero, add_zero, heq] at hd
-  have hg : DifferentiableAt ℝ (fun s => (g s).inner x) t := by
-    apply differentiableAt_clm_apply.mpr
-    intro a
-    apply differentiableAt_clm_apply.mpr
-    exact fun b => (hderiv x a b).differentiableAt
-  have hp := (hg.hasDerivAt.clm_apply hd).clm_apply (hasDerivAt_const t z)
-  simp only [sub_self, ContinuousLinearMap.map_zero, zero_add,
-    zero_apply, add_zero] at hp
-  have hc := metric_difference_pair_hasDerivAt g h t hderiv hsmooth X Y Z x
-  rw [hZ] at hc
-  have hv := hp.unique hc
-  rw [← hX, ← hY, ← hZ, totalNabla0SFun_apply_section,
-    totalNabla0SFun_apply_section, totalNabla0SFun_apply_section]
-  rw [← hX, ← hY, ← hZ] at hv
-  linarith
-
 theorem leviCivita_hasDerivAt_of_metric_deriv
     (g : ℝ → SmoothRiemannianMetric I M)
     (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
@@ -257,6 +213,55 @@ theorem leviCivita_hasDerivAt_of_metric_deriv
       (LeviCivita (g t)) Y x v) _ t at ha
   simpa only [sub_add_cancel] using ha
 
+theorem leviCivita_variation_koszul
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (h : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 2) (t : ℝ)
+    (hderiv : ∀ x v w, HasDerivAt (fun s => (g s).inner x v w) (h x (vec2 v w)) t)
+    (hsmooth : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
+      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
+        (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x))
+    (x : M) (v w z : TangentSpace I x) :
+    2 * (g t).inner x (leviCivitaVariation g t x w v) z =
+      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons v (vec2 w z)) +
+      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons w (vec2 v z)) -
+      totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons z (vec2 v w)) := by
+  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+    (F := E) (V := TangentSpace I) x v
+  obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+    (F := E) (V := TangentSpace I) x w
+  obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+    (F := E) (V := TangentSpace I) x z
+  have hd := (leviCivita_hasDerivAt_of_metric_deriv g h t hderiv hsmooth
+    (Y := Y) Y.mdifferentiableAt (X x)).sub_const ((LeviCivita (g t)) Y x (X x))
+  have hg : DifferentiableAt ℝ (fun s => (g s).inner x) t := by
+    apply differentiableAt_clm_apply.mpr
+    intro a
+    apply differentiableAt_clm_apply.mpr
+    exact fun b => (hderiv x a b).differentiableAt
+  have hp := (hg.hasDerivAt.clm_apply hd).clm_apply (hasDerivAt_const t z)
+  simp only [sub_self, ContinuousLinearMap.map_zero, zero_add,
+    zero_apply, add_zero] at hp
+  have hc := metric_difference_pair_hasDerivAt g h t hderiv hsmooth X Y Z x
+  rw [hZ] at hc
+  have hv := hp.unique hc
+  rw [← hX, ← hY, ← hZ, totalNabla0SFun_apply_section,
+    totalNabla0SFun_apply_section, totalNabla0SFun_apply_section]
+  rw [← hZ] at hv
+  linarith
+
+omit [T2Space M] [BoundarylessManifold I M] in
+private theorem pairSmoothAt_of_metricFamilySmoothOn
+    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t) :
+    ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
+      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
+        (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x) := by
+  intro Y Z y
+  simpa using (hg.pairSmoothAt (x := y) ht ![Y, Z]).of_le
+    (show (2 : WithTop ℕ∞) ≤ ∞ from by
+      change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
+      exact WithTop.coe_le_coe.mpr le_top)
+
 theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
@@ -267,11 +272,7 @@ theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
       (fun s => CovariantDerivative.difference (LeviCivita (g s)) (LeviCivita (g t)) x)
       (leviCivitaVariation g t x) t := by
   apply leviCivita_difference_hasDerivAt g h t hderiv
-  intro Y Z y
-  simpa using (hg.pairSmoothAt (x := y) ht ![Y, Z]).of_le
-    (show (2 : WithTop ℕ∞) ≤ ∞ from by
-      change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-      exact WithTop.coe_le_coe.mpr le_top)
+  exact pairSmoothAt_of_metricFamilySmoothOn hg ht
 
 theorem leviCivita_variation_koszul_of_metricFamilySmoothOn
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
@@ -284,10 +285,6 @@ theorem leviCivita_variation_koszul_of_metricFamilySmoothOn
       totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons w (vec2 v z)) -
       totalNabla0SFun 2 (LeviCivita (g t)) h x (Fin.cons z (vec2 v w)) := by
   apply leviCivita_variation_koszul g h t hderiv
-  intro Y Z y
-  simpa using (hg.pairSmoothAt (x := y) ht ![Y, Z]).of_le
-    (show (2 : WithTop ℕ∞) ≤ ∞ from by
-      change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-      exact WithTop.coe_le_coe.mpr le_top)
+  exact pairSmoothAt_of_metricFamilySmoothOn hg ht
 
 end DifferentialGeometry.Geometry.Connection

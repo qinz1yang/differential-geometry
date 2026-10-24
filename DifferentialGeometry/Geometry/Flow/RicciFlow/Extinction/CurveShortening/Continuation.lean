@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicUniqueness
+import DifferentialGeometry.Analysis.Parabolic.ContinuousDependence
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -7,22 +8,6 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-
-private theorem continuousAt_of_eq_subtype_val {X α : Type*} [TopologicalSpace X]
-    [TopologicalSpace α] {s : Set α} (hs : IsOpen s) (sol : s → X) (hcont : Continuous sol)
-    {y : α} (hy : y ∈ s) {F : α → X} (hFy : F y = sol ⟨y, hy⟩)
-    (hFs : ∀ (x : α) (hx : x ∈ s), F x = sol ⟨x, hx⟩) : ContinuousAt F y := by
-  rw [ContinuousAt, Filter.tendsto_def]
-  intro W hW
-  rw [hFy] at hW
-  have h1 : sol ⁻¹' W ∈ 𝓝 (⟨y, hy⟩ : s) := hcont.continuousAt.preimage_mem_nhds hW
-  rw [nhds_subtype] at h1
-  obtain ⟨Z, hZ, hZsub⟩ := Filter.mem_comap.mp h1
-  refine Filter.mem_of_superset (Filter.inter_mem hZ (hs.mem_nhds hy)) ?_
-  intro z hz
-  simp only [Set.mem_preimage] at hz ⊢
-  rw [hFs z hz.2]
-  exact hZsub (a := ⟨z, hz.2⟩) hz.1
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -132,42 +117,67 @@ theorem compact_family_solution_continuous
   letI instCyl : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a d)
   by
     classical
-    let φ : P → SmoothImmersion (I := I) (M := M) := fun p =>
-      SmoothImmersion.slice (solutions p) (hsol p).smooth (hsol p).immersed a ⟨le_rfl, had.le⟩
-    have hφinit : φ = initial := by
-      funext p
-      exact (SmoothImmersion.mk.injEq _ _ _ _ _ _).mpr (funext fun z => htrace p z)
-    have hφcont : Continuous φ := hφinit ▸ hinit
-    rw [continuous_iff_continuousAt]
-    intro p₀
-    obtain ⟨U, hUopen, hmem, sols, hcont, hprop⟩ :=
-      rfs_csf_family_dependence B had hdb (solutions p₀) (hsol p₀) e
-    have hmem0 : φ p₀ ∈ U := hmem
-    let T : SmoothImmersion (I := I) (M := M) → CurveMap M := fun x =>
-      if h : x ∈ U then sols ⟨x, h⟩ else sols ⟨φ p₀, hmem0⟩
-    let T' : P → CurveMap M := fun p => if h : φ p ∈ U then T (φ p) else solutions p
-    have hTat : ContinuousAt T (φ p₀) :=
-      continuousAt_of_eq_subtype_val hUopen sols hcont hmem0 (F := T)
-        (by simp only [T, dite_eq_left hmem0]) (fun x hx => by simp only [T, dite_eq_left hx])
-    have hT'at : ContinuousAt T' p₀ := by
-      have hbase : ContinuousAt (fun p : P => T (φ p)) p₀ := hTat.comp hφcont.continuousAt
-      have hev : ∀ᶠ p in 𝓝 p₀, T (φ p) = T' p := by
-        filter_upwards [hφcont.continuousAt.preimage_mem_nhds (hUopen.mem_nhds hmem0)]
-          with p hp
-        have hp' : φ p ∈ U := hp
-        simp only [T', dite_eq_left hp']
-      exact hbase.congr hev
-    have hagree : ∀ p z t, t ∈ Icc a d → T' p z t = solutions p z t := by
-      intro p z t ht
-      by_cases h : φ p ∈ U
-      · have hTp : T' p = sols ⟨φ p, h⟩ := by
-          simp only [T', T, dite_eq_left h]
-        rw [hTp]
-        refine local_solution_unique B (le_refl a) had had hdb hdb (sols ⟨φ p, h⟩) (solutions p)
-          (hprop ⟨φ p, h⟩).1 (hsol p) (fun z => (hprop ⟨φ p, h⟩).2 z) huniq z t ?_
-        simpa only [min_self] using ht
-      · simp only [T', dite_eq_right h]
-    exact smoothCylinderTopology_continuousAt_congr e hagree hT'at
+    let clamp : CurveMap M → CurveMap M := fun c z t => if t ∈ Icc a d then c z t else c z a
+    have ha : a ∈ Icc a d := ⟨le_rfl, had.le⟩
+    have hclamp_sol : ∀ c : CurveMap M, c.IsSolutionOn B.family.metric (Icc a d) →
+        (clamp c).IsSolutionOn B.family.metric (Icc a d) := by
+      intro c hc
+      exact CurveMap.isSolutionOn_congr (c' := clamp c) (c := c)
+        (g := B.family.metric) (J := Icc a d)
+        (fun x t ht => by simp only [CurveMap.lift, clamp, ht, ↓reduceIte]) hc
+    have hclamp_closed : ∀ c : CurveMap M,
+        ∀ z t, t ∉ Icc a d → clamp c z t = clamp c z a := by
+      intro c z t ht
+      simp only [clamp, ht, ha, ↓reduceIte]
+    have hclamp_cont : Continuous clamp := by
+      have h := smoothCylinderTopology_induced_eq_of_eqOn e (J := Icc a d)
+        id clamp
+        (fun c z t ht => by simp only [id_eq, clamp, ht, ↓reduceIte])
+      rw [induced_id] at h
+      exact continuous_iff_le_induced.mpr h.le
+    have hmain : Continuous (fun p : P => clamp (solutions p)) := by
+      refine DifferentialGeometry.Analysis.Parabolic.continuous_solution_family_of_continuous_initial_and_unique
+        (Solves := fun (x : SmoothImmersion (I := I) (M := M)) (_ : ℝ) (f : CurveMap M) =>
+          f.IsSolutionOn B.family.metric (Icc a d) ∧ ∀ z t, t ∉ Icc a d → f z t = f z a)
+        (Init := fun (f : CurveMap M) (x : SmoothImmersion (I := I) (M := M)) =>
+          ∀ z, f z a = x.map z)
+        d initial hinit ?_ ?_ (fun p => clamp (solutions p)) ?_
+      · intro p₀
+        obtain ⟨U, hUo, hmem, sols, hcont, hprop⟩ :=
+          rfs_csf_family_dependence B had hdb (solutions p₀) (hsol p₀) e
+        refine ⟨U, hUo.mem_nhds ?_, fun y => clamp (sols y), hclamp_cont.comp hcont, ?_⟩
+        · have hslice : SmoothImmersion.slice (solutions p₀) (hsol p₀).smooth
+              (hsol p₀).immersed a ⟨le_rfl, had.le⟩ = initial p₀ := by
+            exact (SmoothImmersion.mk.injEq _ _ _ _ _ _).mpr (funext fun z => htrace p₀ z)
+          simpa only [hslice] using hmem
+        · intro y
+          exact ⟨⟨hclamp_sol (sols y) (hprop y).1, hclamp_closed (sols y)⟩,
+            fun z => by
+              simp only [clamp, ha, ↓reduceIte]
+              exact (hprop y).2 z⟩
+      · intro x f g hf hg hif hig
+        funext z t
+        by_cases ht : t ∈ Icc a d
+        · exact local_solution_unique B le_rfl had had hdb hdb f g hf.1 hg.1
+            (fun z => by rw [hif z, hig z]) huniq z t (by simpa only [min_self] using ht)
+        · calc
+            f z t = f z a := hf.2 z t ht
+            _ = x.map z := hif z
+            _ = g z a := (hig z).symm
+            _ = g z t := (hg.2 z t ht).symm
+      · intro p
+        exact ⟨⟨hclamp_sol (solutions p) (hsol p), hclamp_closed (solutions p)⟩,
+          fun z => by
+            simp only [clamp, ha, ↓reduceIte]
+            exact htrace p z⟩
+    have htransfer : TopologicalSpace.induced solutions (smoothCylinderTopology e (Icc a d)) =
+        TopologicalSpace.induced (fun p : P => clamp (solutions p))
+          (smoothCylinderTopology e (Icc a d)) :=
+      smoothCylinderTopology_induced_eq_of_eqOn e (J := Icc a d)
+        solutions (fun p => clamp (solutions p))
+        (fun p z t ht => by simp only [clamp, ht, ↓reduceIte])
+    rw [continuous_iff_le_induced] at hmain ⊢
+    rwa [← htransfer] at hmain
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem compact_family_regular_homotopy

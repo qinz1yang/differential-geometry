@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
 import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
+import DifferentialGeometry.Analysis.Calculus.Lipschitz.Exp
 
 noncomputable section
 
@@ -9,23 +10,21 @@ open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
-private theorem locallyLipschitzOn_density_core (n : ℕ) :
-    LocallyLipschitzOn (Ioi (0 : ℝ) ×ˢ (univ : Set ℝ))
-      (fun q : ℝ × ℝ => perelmanDensityPrefactor n q.1 * Real.exp (-q.2)) := by
-  apply ContDiffOn.locallyLipschitzOn ((convex_Ioi 0).prod convex_univ)
-  intro q hq
-  apply ContDiffAt.contDiffWithinAt
-  apply ContDiffAt.mul
-  · exact (contDiffAt_const.mul contDiffAt_fst).rpow_const_of_ne
-      (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) (ne_of_gt hq.1))
-  · exact contDiffAt_snd.neg.exp
-
 theorem locallyLipschitzOn_perelmanDensity
     {X : Type*} [PseudoEMetricSpace X] {s : Set X} {t f : X → ℝ}
     (ht : LocallyLipschitzOn s t) (hf : LocallyLipschitzOn s f)
     (hpos : ∀ x ∈ s, 0 < t x) (n : ℕ) :
-    LocallyLipschitzOn s (fun x => perelmanDensity n (t x) f x) :=
-  (locallyLipschitzOn_density_core n).comp (ht.prodMk hf) (fun x hx => ⟨hpos x hx, mem_univ _⟩)
+    LocallyLipschitzOn s (fun x => perelmanDensity n (t x) f x) := by
+  have hpref : LocallyLipschitzOn (Ioi (0 : ℝ)) (fun τ => perelmanDensityPrefactor n τ) := by
+    apply ContDiffOn.locallyLipschitzOn (convex_Ioi 0)
+    intro τ hτ
+    apply ContDiffAt.contDiffWithinAt
+    exact (contDiffAt_const.mul contDiffAt_id).rpow_const_of_ne
+      (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) (ne_of_gt hτ))
+  have hcomp : LocallyLipschitzOn s (fun x => perelmanDensityPrefactor n (t x)) :=
+    hpref.comp ht (fun x hx => hpos x hx)
+  simpa only [perelmanDensity] using
+    DifferentialGeometry.Analysis.LocallyLipschitzOn.mul_exp_neg hcomp hf
 
 theorem locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

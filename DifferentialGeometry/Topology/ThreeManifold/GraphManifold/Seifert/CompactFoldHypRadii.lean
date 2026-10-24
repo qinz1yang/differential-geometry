@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 import Mathlib.Analysis.Complex.Trigonometric
+import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 set_option autoImplicit false
 
@@ -258,35 +259,11 @@ theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha
     (hb0 : 0 < b) (hb1 : b < 1) (hab : oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :
     (‖W‖ - a) / (1 - ‖W‖ * a) + (‖mob (t : ℂ) W‖ - b) / (1 - ‖mob (t : ℂ) W‖ * b) =
       W.im ^ 2 * pairCof t a b W := by
-  obtain ⟨hW1, h1, h2⟩ := hW
-  have hm1 := norm_mob_ofReal_lt_one ht0 ht1 hW1
-  have hne := one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
-  have hX : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
-  have hD : 0 < 1 - t * W.re := by nlinarith
-  have hN : 0 < (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by positivity
-  have hm := norm_mob_ofReal_sq hne
-  have hr : ‖W‖ ^ 2 = W.re ^ 2 + W.im ^ 2 := by
-    rw [Complex.sq_norm, normSq_apply]
-    ring
-  have e1 : 1 - ‖W‖ * a ≠ 0 := by nlinarith [norm_nonneg W]
-  have e2 : 1 - ‖mob (t : ℂ) W‖ * b ≠ 0 := by nlinarith [norm_nonneg (mob (t : ℂ) W)]
-  rw [canon_add_aux hab (by nlinarith) e1 e2, pairCof,
-    bracket_identity_real hr (by linear_combination hm) hN h1 h2]
-  ring
+  exact _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket ht0 ht1 ha0 ha1 hb0 hb1 hab hW
 
 theorem pairCof_pos {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1 : a < 1)
     (hb0 : 0 < b) (hb1 : b < 1) {W : ℂ} (hW : W ∈ pairDom t) : 0 < pairCof t a b W := by
-  obtain ⟨hW1, h1, h2⟩ := hW
-  have hm1 := norm_mob_ofReal_lt_one ht0 ht1 hW1
-  have hX : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
-  have hD : 0 < 1 - t * W.re := by nlinarith
-  have hN : 0 < (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by positivity
-  have e1 : 0 < 1 - ‖W‖ * a := by nlinarith [norm_nonneg W]
-  have e2 : 0 < 1 - ‖mob (t : ℂ) W‖ * b := by nlinarith [norm_nonneg (mob (t : ℂ) W)]
-  unfold pairCof
-  have := bracketCof_pos ht0 ht1 hX hm1 hN h1 h2
-  have : 0 < 1 + a * b := by positivity
-  positivity
+  exact _root_.DifferentialGeometry.Geometry.Hyperbolic.pairCof_pos ht0 ht1 ha0 ha1 hb0 hb1 hW
 
 theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1)
     (h1 : W.im ≠ 0 ∨ 0 < W.re) (h2 : W.im ≠ 0 ∨ W.re < t) : W ∈ pairDom t := by

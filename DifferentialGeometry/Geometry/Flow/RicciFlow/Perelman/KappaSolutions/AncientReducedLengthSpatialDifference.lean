@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Real.SqrtDifference
 
 noncomputable section
 
@@ -49,23 +50,21 @@ theorem abs_redLength_sub_le_of_ancient
         Real.sqrt 3 / (2 * Real.sqrt tau) *
           (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by
     exact abs_le.mpr ⟨by linarith, by linarith⟩
-  have hsum :
-      Real.sqrt (redLength F.S 0 p x tau) + Real.sqrt (redLength F.S 0 p y tau) ≤
-        2 * Real.sqrt U := by
-    linarith [Real.sqrt_le_sqrt hx, Real.sqrt_le_sqrt hy]
+  have hU : 0 ≤ U := (hnonneg x).trans hx
+  have hmain :=
+    DifferentialGeometry.Analysis.Real.abs_sub_le_two_mul_sqrt_mul_of_abs_sqrt_sub_le
+      (x := redLength F.S 0 p x tau) (y := redLength F.S 0 p y tau)
+      (U := U)
+      (C := Real.sqrt 3 / (2 * Real.sqrt tau) *
+        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal)
+      (hnonneg x) (hnonneg y) hU hx hy hdiff
   calc
-    |redLength F.S 0 p x tau - redLength F.S 0 p y tau| =
-        |(Real.sqrt (redLength F.S 0 p x tau) - Real.sqrt (redLength F.S 0 p y tau)) *
-          (Real.sqrt (redLength F.S 0 p x tau) + Real.sqrt (redLength F.S 0 p y tau))| := by
-      congr 1
-      nlinarith [Real.sq_sqrt (hnonneg x), Real.sq_sqrt (hnonneg y)]
-    _ = |Real.sqrt (redLength F.S 0 p x tau) - Real.sqrt (redLength F.S 0 p y tau)| *
-        (Real.sqrt (redLength F.S 0 p x tau) + Real.sqrt (redLength F.S 0 p y tau)) := by
-      rw [abs_mul, abs_of_nonneg (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
-    _ ≤ (Real.sqrt 3 / (2 * Real.sqrt tau) *
-        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal) * (2 * Real.sqrt U) :=
-      mul_le_mul hdiff hsum (by positivity) (by positivity)
-    _ = _ := by ring
+    |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
+        2 * Real.sqrt U *
+          (Real.sqrt 3 / (2 * Real.sqrt tau) *
+            (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal) := hmain
+    _ = (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
+        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by ring
 
 theorem abs_redLength_sub_le_of_time_lower_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcSmooth
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.Interval.Embedding
 
 set_option autoImplicit false
 noncomputable section
@@ -40,21 +42,18 @@ private theorem arcAmbient_embedding : IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) �
     (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) := by
   have hinj : Injective (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) :=
     fun _ _ he => loopBallArcBase_injective (Subtype.ext he)
-  refine ⟨isImmersion_Icc_of_injective_mfderiv arcAmbient_smooth ?_,
-    arcAmbient_smooth.continuous.isClosedEmbedding hinj |>.isEmbedding⟩
+  refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_Icc_of_injective_of_injective_mfderiv
+    arcAmbient_smooth hinj ?_
   intro t
   have hleft : arcRecover ∘ (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) =
       (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ) := funext arcRecover_left
-  have hc := mfderiv_comp t ((arcRecover_smooth t).mdifferentiableAt (by simp))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective
     (arcAmbient_smooth.mdifferentiableAt (by simp))
-  rw [hleft] at hc
-  have hv : Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ)
-      (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ) t) :=
-    ((isImmersionOfComplement_subtypeVal_Icc
-      (x := (0 : ℝ)) (y := 1) (n := ∞)).isImmersion.isImmersionAt t).mfderiv_injective
-      (by simp)
-  rw [hc] at hv
-  exact Function.Injective.of_comp hv
+    ((arcRecover_smooth t).mdifferentiableAt (by simp))
+    (Filter.EventuallyEq.of_eq hleft) ?_
+  exact ((isImmersionOfComplement_subtypeVal_Icc
+    (x := (0 : ℝ)) (y := 1) (n := ∞)).isImmersion.isImmersionAt t).mfderiv_injective
+    (by simp)
 
 private def arcRetarget : PartialDiffeomorph (𝓡 2) (𝓡 2)
     (EuclideanSpace ℝ (Fin 2)) loopCircleBase ∞ :=

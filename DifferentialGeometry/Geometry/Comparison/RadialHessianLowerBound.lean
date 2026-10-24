@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+import DifferentialGeometry.Analysis.ODE.JacobiComparison
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -579,116 +580,44 @@ private theorem intrinsicJacobi_endpoint_deriv_le_of_sectional_lower_bound
       DifferentialGeometry.Analysis.ODE.indexForm R 0 L d de d de := by
     rw [hindex_D, hindex_deriv] at hD_nonneg
     exact hD_nonneg
-  have hindex_le :
-      DifferentialGeometry.Analysis.ODE.indexForm R 0 L y v y v ≤
-        DifferentialGeometry.Analysis.ODE.indexForm R 0 L z dz z dz := by
-    exact hsol.indexForm_le hL.le hR_smooth.continuous.continuousOn
-      hR_symm
-      (fun t ht => (hz_deriv t).hasDerivWithinAt)
-      hdz_smooth.continuous.continuousOn hz0 hzL hsub
-  have hindex_y :
-      DifferentialGeometry.Analysis.ODE.indexForm R 0 L y v y v =
-        inner Real (v L) (y L) := by
-    rw [hsol.indexForm_eq_sub hL.le hR_smooth.continuous.continuousOn
-      hsol.deriv_fst hsol.contOn_snd, hy0]
-    simp
-  have hcurv_lower (t : Real) (ht : t ∈ Set.Icc (0 : Real) L) :
-      K * inner Real (z t) (z t) ≤ inner Real (R t (z t)) (z t) := by
-    have hZ : g.inner (γ t) (perpFrameLift (I := I) e z t)
-        (perpFrameLift (I := I) e z t) = inner Real (z t) (z t) :=
-      perpLift_inner (I := I) g e (z t) (z t) t (fun i j => hFON t ht i j)
-    rw [perpCurv_inner (I := I) g γ e (z t) (z t) t, ← hZ]
-    change K * g.inner (γ t) (perpFrameLift (I := I) e z t)
-        (perpFrameLift (I := I) e z t) ≤
+  have hcurv_c (t : Real) (ht : t ∈ Set.Icc (0 : Real) L) :
+      K * inner Real c c ≤ inner Real (R t c) c := by
+    have hZ : g.inner (γ t) (perpFrameLift (I := I) e (fun _ => c) t)
+        (perpFrameLift (I := I) e (fun _ => c) t) = inner Real c c :=
+      perpLift_inner (I := I) g e c c t (fun i j => hFON t ht i j)
+    rw [perpCurv_inner (I := I) g γ e c c t, ← hZ]
+    change K * g.inner (γ t) (perpFrameLift (I := I) e (fun _ => c) t)
+        (perpFrameLift (I := I) e (fun _ => c) t) ≤
       g.inner (γ t)
         ((riemannOp (LeviCivita (I := I) g) (γ t))
-          (perpFrameLift (I := I) e z t)
+          (perpFrameLift (I := I) e (fun _ => c) t)
           (curveVelocity (I := I) γ t)
           (curveVelocity (I := I) γ t))
-        (perpFrameLift (I := I) e z t)
+        (perpFrameLift (I := I) e (fun _ => c) t)
     rw [g.symm (γ t)
       ((riemannOp (LeviCivita (I := I) g) (γ t))
-        (perpFrameLift (I := I) e z t)
+        (perpFrameLift (I := I) e (fun _ => c) t)
         (curveVelocity (I := I) γ t)
         (curveVelocity (I := I) γ t))
-      (perpFrameLift (I := I) e z t)]
+      (perpFrameLift (I := I) e (fun _ => c) t)]
     rw [← eq_inner_riem (I := I) g (γ t)
-      (perpFrameLift (I := I) e z t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e z t)]
-    exact hsec t ht (perpFrameLift (I := I) e z t)
-  have hindex_z :
-      DifferentialGeometry.Analysis.ODE.indexForm R 0 L z dz z dz ≤
-        modelRadialLogDeriv K L * inner Real c c := by
-    have hint : IntervalIntegrable
-        (DifferentialGeometry.Analysis.ODE.indexIntegrand R z dz z dz)
-        MeasureTheory.volume 0 L :=
-      DifferentialGeometry.Analysis.ODE.intInt_indexIntegrand
-        (by simpa [Set.uIcc_of_le hL.le] using
-          hR_smooth.continuous.continuousOn)
-        (by simpa [Set.uIcc_of_le hL.le] using
-          hz_smooth.continuous.continuousOn)
-        (by simpa [Set.uIcc_of_le hL.le] using
-          hdz_smooth.continuous.continuousOn)
-        (by simpa [Set.uIcc_of_le hL.le] using
-          hz_smooth.continuous.continuousOn)
-        (by simpa [Set.uIcc_of_le hL.le] using
-          hdz_smooth.continuous.continuousOn)
-    have hcmp_cont : Continuous (fun t : Real =>
-        (modelRadialDeriv K t ^ 2 - K * modelRadial K t ^ 2) *
-          (inner Real c c / modelRadial K L ^ 2)) :=
-      (((continuous_modelRadialDeriv K).pow 2).sub
-        (continuous_const.mul ((continuous_modelRadial K).pow 2))).mul continuous_const
-    have hpoint : ∀ t ∈ Set.Icc (0 : Real) L,
-        DifferentialGeometry.Analysis.ODE.indexIntegrand R z dz z dz t ≤
-          (modelRadialDeriv K t ^ 2 - K * modelRadial K t ^ 2) *
-            (inner Real c c / modelRadial K L ^ 2) := by
-      intro t ht
-      have hzz : inner Real (z t) (z t) =
-          (modelRadial K t / modelRadial K L) ^ 2 * inner Real c c := by
-        dsimp only [z]
-        rw [real_inner_smul_left, real_inner_smul_right]
-        ring
-      have hdzdz : inner Real (dz t) (dz t) =
-          (modelRadialDeriv K t / modelRadial K L) ^ 2 * inner Real c c := by
-        dsimp only [dz]
-        rw [real_inner_smul_left, real_inner_smul_right]
-        ring
-      have hlow := hcurv_lower t ht
-      rw [hzz] at hlow
-      have hrhs : (modelRadialDeriv K t ^ 2 - K * modelRadial K t ^ 2) *
-          (inner Real c c / modelRadial K L ^ 2) =
-            (modelRadialDeriv K t / modelRadial K L) ^ 2 * inner Real c c -
-              K * ((modelRadial K t / modelRadial K L) ^ 2 * inner Real c c) := by
-        ring
-      rw [DifferentialGeometry.Analysis.ODE.indexIntegrand, hdzdz, hrhs]
-      linarith [hlow]
-    have hmono := intervalIntegral.integral_mono_on hL.le hint
-      (hcmp_cont.intervalIntegrable 0 L) hpoint
-    have hpow : modelRadial K L * (modelRadial K L ^ 2)⁻¹ =
-        (modelRadial K L)⁻¹ := by
-      rw [pow_two, mul_inv, ← mul_assoc, mul_inv_cancel₀ hsLne, one_mul]
-    have hval : modelRadial K L * modelRadialDeriv K L *
-        (inner Real c c / modelRadial K L ^ 2) =
-          modelRadialLogDeriv K L * inner Real c c := by
-      rw [modelRadialLogDeriv, div_eq_mul_inv, div_eq_mul_inv]
-      calc
-        modelRadial K L * modelRadialDeriv K L *
-            (inner Real c c * (modelRadial K L ^ 2)⁻¹) =
-              modelRadialDeriv K L * inner Real c c *
-                (modelRadial K L * (modelRadial K L ^ 2)⁻¹) := by
-          ring
-        _ = modelRadialDeriv K L * inner Real c c * (modelRadial K L)⁻¹ := by
-          rw [hpow]
-        _ = modelRadialDeriv K L * (modelRadial K L)⁻¹ * inner Real c c := by
-          ring
-    rw [DifferentialGeometry.Analysis.ODE.indexForm_def]
-    refine hmono.trans (le_of_eq ?_)
-    rw [intervalIntegral.integral_mul_const,
-      integral_modelRadialDeriv_sq_sub hK L, hval]
+      (perpFrameLift (I := I) e (fun _ => c) t) (curveVelocity (I := I) γ t)
+      (curveVelocity (I := I) γ t) (perpFrameLift (I := I) e (fun _ => c) t)]
+    exact hsec t ht (perpFrameLift (I := I) e (fun _ => c) t)
   have hcoeff_le :
       inner Real (v L) (y L) ≤ modelRadialLogDeriv K L * inner Real c c := by
-    rw [← hindex_y]
-    exact hindex_le.trans hindex_z
+    have hcmp :=
+      DifferentialGeometry.Analysis.ODE.IsJacobiFieldOn.endpoint_deriv_le_of_curvature_lower_bound
+        (R := R) (K := K) (L := L) (hL := hL)
+        (hR := hR_smooth.continuous.continuousOn) (hR_symm := hR_symm)
+        (hy := hsol) (hy0 := hy0)
+        (hcurv := by simpa only [c, real_inner_self_eq_norm_sq] using hcurv_c)
+        (m := modelRadial K) (m' := modelRadialDeriv K)
+        (hm0 := modelRadial_zero K) (hmL := modelRadial_pos hK hL)
+        (hm := fun t _ => hasDerivAt_modelRadial hK t)
+        (hm' := fun t _ => hasDerivAt_modelRadialDeriv hK t)
+        (hindex := by simpa only [d, de, z, dz, c] using hsub)
+    simpa only [modelRadialLogDeriv, c, real_inner_self_eq_norm_sq] using hcmp
   have hJLperp :
       g.inner (γ L) (J L) (curveVelocity (I := I) γ L) = 0 :=
     hJperp L

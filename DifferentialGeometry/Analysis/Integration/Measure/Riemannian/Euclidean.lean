@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Geometry.Metric.Euclidean
+import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 
 noncomputable section
 
@@ -92,40 +93,21 @@ theorem addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
       (Matrix.det (Matrix.of fun i j => inner ℝ (b i) (b j))))) =
       (volume : Measure E) := by
   classical
-  have hu : (stdOrthonormalBasis ℝ E).toBasis.addHaar = (volume : Measure E) :=
-    (stdOrthonormalBasis ℝ E).addHaar_eq_volume
-  have hterm : ∀ (k i : Fin (Module.finrank ℝ E)),
-      ((stdOrthonormalBasis ℝ E).toBasis.repr (b i)) k =
-        inner ℝ (b i) ((stdOrthonormalBasis ℝ E) k) := by
-    intro k i
-    rw [OrthonormalBasis.coe_toBasis_repr_apply, OrthonormalBasis.repr_apply_apply,
-      real_inner_comm]
-  have hgram : (Matrix.of fun i j => inner ℝ (b i) (b j)) =
-      ((stdOrthonormalBasis ℝ E).toBasis.toMatrix b)ᵀ *
-        ((stdOrthonormalBasis ℝ E).toBasis.toMatrix b) := by
+  have hgram : LinearMap.BilinForm.toMatrix b (innerₗ E) =
+      Matrix.of (fun i j => inner ℝ (b i) (b j)) := by
     ext i j
-    rw [Matrix.of_apply, Matrix.mul_apply]
-    simp only [Matrix.transpose_apply, Basis.toMatrix_apply, hterm]
-    rw [← OrthonormalBasis.sum_inner_mul_inner (stdOrthonormalBasis ℝ E) (b i) (b j)]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [real_inner_comm (b j) ((stdOrthonormalBasis ℝ E) k)]
-  have hdet : Matrix.det (Matrix.of fun i j => inner ℝ (b i) (b j)) =
-      ((stdOrthonormalBasis ℝ E).toBasis.det b) ^ 2 := by
-    rw [hgram, Matrix.det_mul, Matrix.det_transpose, sq]
-    rw [Basis.det_apply]
-  have hc : ENNReal.ofReal (Real.sqrt
-      (Matrix.det (Matrix.of fun i j => inner ℝ (b i) (b j)))) =
-      ENNReal.ofReal |((stdOrthonormalBasis ℝ E).toBasis.det b)| := by
-    rw [hdet, Real.sqrt_sq_eq_abs]
-  have hvol : (volume : Measure E) (b.parallelepiped : Set E) =
-      ENNReal.ofReal |((stdOrthonormalBasis ℝ E).toBasis.det b)| := by
-    rw [← hu]
-    exact Measure.addHaar_parallelepiped (stdOrthonormalBasis ℝ E).toBasis b
-  have huniq : (volume : Measure E) =
-      ENNReal.ofReal |((stdOrthonormalBasis ℝ E).toBasis.det b)| • b.addHaar := by
-    rw [Basis.addHaar_def, Measure.addHaarMeasure_unique (volume : Measure E) b.parallelepiped,
-      hvol]
-  rw [withDensity_const, hc, huniq]
+    rw [LinearMap.BilinForm.toMatrix_apply]
+    rfl
+  have horth : LinearMap.BilinForm.toMatrix
+      ((stdOrthonormalBasis ℝ E).toBasis) (innerₗ E) = 1 := by
+    ext i j
+    rw [LinearMap.BilinForm.toMatrix_apply, Matrix.one_apply]
+    exact (stdOrthonormalBasis ℝ E).inner_eq_ite i j
+  have h := LinearMap.BilinForm.sqrt_det_smul_addHaar_eq
+    (B := innerₗ E) b ((stdOrthonormalBasis ℝ E).toBasis)
+  rw [hgram, horth, Matrix.det_one, Real.sqrt_one, ENNReal.ofReal_one,
+    one_smul, (stdOrthonormalBasis ℝ E).addHaar_eq_volume] at h
+  rw [← h, withDensity_const]
 
 theorem chartLocalMeasure_euclideanMetric (x₀ : E) :
     chartLocalMeasure (I := 𝓘(ℝ, E)) (M := E) (euclideanMetric (E := E)) x₀ =

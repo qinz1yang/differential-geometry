@@ -180,6 +180,36 @@ theorem metricRm04StandardAt_lower_bound_of_riemannOp_sub_le
     (LinearMap.id : TangentSpace I x →ₗ[ℝ] TangentSpace I x) Function.injective_id
     hdelta hc' hL hmetric hdiff hmodel hupper hlower hsmall
 
+theorem metricRm04StandardAt_lower_bound_on_of_metric_and_riemannOp_bounds
+    (g G : SmoothRiemannianMetric I M) {U : Set M} {δ R K c c' L : ℝ}
+    (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
+    (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace I y,
+      |g.inner y u v - G.inner y u v| ≤
+        δ * Real.sqrt (G.inner y u u) * Real.sqrt (G.inner y v v))
+    (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace I y,
+      let d := riemannOp (LeviCivita g) y u v w -
+        riemannOp (LeviCivita G) y u v w
+      Real.sqrt (G.inner y d d) ≤
+        R * Real.sqrt (G.inner y u u) * Real.sqrt (G.inner y v v) *
+          Real.sqrt (G.inner y w w))
+    (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace I y,
+      let r := riemannOp (LeviCivita G) y u v w
+      Real.sqrt (G.inner y r r) ≤
+        K * Real.sqrt (G.inner y u u) * Real.sqrt (G.inner y v v) *
+          Real.sqrt (G.inner y w w))
+    (hupper : ∀ y ∈ U, ∀ u : TangentSpace I y,
+      g.inner y u u ≤ L * G.inner y u u)
+    (hlower : ∀ y ∈ U, ∀ u v : TangentSpace I y,
+      c * (G.inner y u u * G.inner y v v - (G.inner y u v) ^ 2) ≤
+        metricRm04StandardAt G y u v v u)
+    (hsmall : ((1 + δ) * R + δ * K) + c' * L ^ 2 ≤ c) :
+    ∀ y ∈ U, ∀ u v : TangentSpace I y,
+      c' * (g.inner y u u * g.inner y v v - (g.inner y u v) ^ 2) ≤
+        metricRm04StandardAt g y u v v u := by
+  intro y hy u v
+  exact metricRm04StandardAt_lower_bound_of_riemannOp_sub_le g G y hδ hc' hL
+    (hmetric y hy) (hdiff y hy) (hmodel y hy) (hupper y hy) (hlower y hy) hsmall u v
+
 theorem metricRm04StandardAt_lower_bound_on_range_of_small_metric_derivatives
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (g G : SmoothRiemannianMetric I M) (x : M)

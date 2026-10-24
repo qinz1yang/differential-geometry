@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Conformal
 import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+import DifferentialGeometry.Tensor.Curvature.KulkarniNomizu
 
 set_option autoImplicit false
 noncomputable section
@@ -9,28 +10,8 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curv
 open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace BigOperators
+open DifferentialGeometry.Tensor.Curvature
 namespace DifferentialGeometry.Geometry.Curvature
-
-private def kulkarni {V : Type*} (G S : V → V → ℝ) (u v w z : V) : ℝ :=
-  S v w * G u z + S u z * G v w - S u w * G v z - S v z * G u w
-
-private theorem kulkarni_isAlg {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (G S : V → V → ℝ)
-    (hGa : ∀ u v w, G (u + v) w = G u w + G v w)
-    (hGs : ∀ (a : ℝ) u v, G (a • u) v = a * G u v)
-    (hGsym : ∀ u v, G u v = G v u)
-    (hSa : ∀ u v w, S (u + v) w = S u w + S v w)
-    (hSs : ∀ (a : ℝ) u v, S (a • u) v = a * S u v)
-    (hSsym : ∀ u v, S u v = S v u) : IsAlgCurvForm (kulkarni G S) where
-  add_left := by intros; simp only [kulkarni, hGa, hSa]; ring
-  smul_left := by intros; simp only [kulkarni, hGs, hSs]; ring
-  anti_first := by intros; simp only [kulkarni]; ring
-  anti_last := by intros; simp only [kulkarni]; ring
-  bianchi := by
-    intro u v w z
-    simp only [kulkarni]
-    rw [hGsym w v, hGsym w u, hGsym v u, hSsym w v, hSsym w u, hSsym v u]
-    ring
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -96,16 +77,44 @@ private theorem full_conformal_curvature (g : SmoothRiemannianMetric I M)
   let G := fun a b : TangentSpace I x => g.inner x a b
   let S := conformalCorrection g F x
   have hK : IsAlgCurvForm (kulkarni G S) := by
-    apply kulkarni_isAlg
-    · intro a b c; simp only [G, map_add, add_apply]
-    · intro a b c; simp only [G, map_smul, smul_apply, smul_eq_mul]
-    · exact g.symm x
-    · intro a b c; simp only [S, conformalCorrection, map_add, add_apply, LinearMap.add_apply]; ring
-    · intro a b c; simp only [S, conformalCorrection, map_smul, smul_apply, LinearMap.smul_apply, smul_eq_mul]; ring
-    · intro a b
-      dsimp only [S, conformalCorrection]
+    let Gb : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+      LinearMap.mk₂ ℝ (fun a b => g.inner x a b)
+        (by intro a b c; simp only [map_add, add_apply])
+        (by intro a b c; simp only [map_smul, smul_apply, smul_eq_mul])
+        (by intro a b c; simp only [map_add])
+        (by intro a b c; simp only [map_smul, smul_eq_mul])
+    let Sb : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+      LinearMap.mk₂ ℝ (conformalCorrection g F x)
+        (by
+          intro a b c
+          simp only [conformalCorrection, map_add, add_apply, LinearMap.add_apply]
+          ring)
+        (by
+          intro a b c
+          simp only [conformalCorrection, map_smul, smul_apply, LinearMap.smul_apply, smul_eq_mul]
+          ring)
+        (by
+          intro a b c
+          simp only [conformalCorrection, map_add]
+          ring)
+        (by
+          intro a b c
+          simp only [conformalCorrection, map_smul, smul_eq_mul]
+          ring)
+    have hGb : Gb.IsSymm := by
+      refine ⟨fun a b => ?_⟩
+      simp only [Gb, LinearMap.mk₂_apply]
+      exact g.symm x a b
+    have hSb : Sb.IsSymm := by
+      refine ⟨fun a b => ?_⟩
+      simp only [Sb, LinearMap.mk₂_apply, conformalCorrection]
       rw [hessFun_symm_of_boundaryless g hF x a b, g.symm x a b]
       ring
+    have hKb : IsAlgCurvForm (fun u v w z =>
+        Sb v w * Gb u z + Sb u z * Gb v w - Sb u w * Gb v z - Sb v z * Gb u w) :=
+      kulkarni_isAlgCurvForm Gb Sb hGb hSb
+    change IsAlgCurvForm (fun u v w z => kulkarni G S u v w z)
+    simpa only [kulkarni, G, S, Gb, Sb, LinearMap.mk₂_apply] using hKb
   have hR : IsAlgCurvForm (metricRm04StandardAt g x) :=
     mem_algebraicCurvatureTensorSubmodule.mp (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)
   have hR' : IsAlgCurvForm (metricRm04StandardAt (conformalMetricOfContDiff g F hF) x) :=

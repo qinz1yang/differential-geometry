@@ -35,10 +35,8 @@ theorem subsingleton_integralSingularHomology_compl_singleton_of_homeomorph_punc
     (e : ({x}ᶜ : Set M) ≃ₜ ({y}ᶜ : Set M))
     (h : Subsingleton (integralSingularHomology n ({x}ᶜ : Set M))) :
     Subsingleton (integralSingularHomology n ({y}ᶜ : Set M)) :=
-  @Function.Injective.subsingleton (integralSingularHomology n ({y}ᶜ : Set M))
-    (integralSingularHomology n ({x}ᶜ : Set M))
-    (integralSingularHomologyHomotopyEquiv n e.toHomotopyEquiv).symm
-    (integralSingularHomologyHomotopyEquiv n e.toHomotopyEquiv).symm.injective h
+  @Function.Surjective.subsingleton _ _ _ h
+    (integralSingularHomologyHomotopyEquiv n e.toHomotopyEquiv).surjective
 
 theorem puncturedThreeManifoldTopHomologyVanishing_of_puncturedVanishing_of_punctureHomeomorph
     {M : Type u} [TopologicalSpace M] (x₀ : M)

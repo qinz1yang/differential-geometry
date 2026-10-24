@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
+import DifferentialGeometry.Analysis.Elliptic.Barrier.ExpBarrier
 
 set_option autoImplicit false
 noncomputable section

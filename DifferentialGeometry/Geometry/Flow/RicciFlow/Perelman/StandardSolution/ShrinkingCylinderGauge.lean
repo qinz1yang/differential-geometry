@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 import DifferentialGeometry.Geometry.Metric.CylinderRotation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 
 set_option autoImplicit false
 noncomputable section
@@ -38,38 +39,10 @@ theorem localPullMetric_shrinkingCylinderMetric_of_initial
       (shrinkingCylinderMetric (E := E) 0).restrictOpen U)
     {t : ℝ} (ht : t < 1) :
     localPullMetric ((shrinkingCylinderMetric (E := E) t).restrictOpen V) f hf =
-      (shrinkingCylinderMetric (E := E) t).restrictOpen U := by
-  let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) U.isOpen)
-  let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen ((𝓡 2).prod 𝓘(ℝ)) V.isOpen)
-  have hric (x : U) (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x) :
-      ricciTensor (shrinkingCylinderMetric (E := E) 0)
-          (f x : Metric.sphere (0 : E) 1 × ℝ)
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)) f x v)
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)) f x w) =
-        ricciTensor (shrinkingCylinderMetric (E := E) 0)
-          (x : Metric.sphere (0 : E) 1 × ℝ) v w := by
-    have h := ricciTensor_localPullMetric
-      ((shrinkingCylinderMetric (E := E) 0).restrictOpen V) f hf x v w
-    rw [hzero, DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen, DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen] at h
-    simpa only [mfderiv_subtype_val_apply] using h.symm
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  have hz := congrArg
-    (fun g : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) U => g.inner x v w) hzero
-  rw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-    SmoothRiemannianMetric.restrictOpen_inner] at hz
-  have ha := shrinkingCylinderMetric_affine_eval ht
-    (f x : Metric.sphere (0 : E) 1 × ℝ)
-    (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)) f x v)
-    (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)) f x w)
-  have hb := shrinkingCylinderMetric_affine_eval ht
-    (x : Metric.sphere (0 : E) 1 × ℝ) v w
-  have hc := congrArg₂ (fun a b : ℝ => a - (2 * t) * b) hz (hric x v w)
-  rw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner,
-    SmoothRiemannianMetric.restrictOpen_inner]
-  exact ha.trans (hc.trans hb.symm)
+      (shrinkingCylinderMetric (E := E) t).restrictOpen U :=
+  DifferentialGeometry.Geometry.Curvature.localPullMetric_affineRicci_of_initial
+    (G := fun s => shrinkingCylinderMetric (E := E) s) (t := t)
+    (fun x v w => shrinkingCylinderMetric_affine_eval ht x v w) U V f hf hzero
 
 theorem pullback_shrinkingCylinderMetric_of_initial
     (U V : Opens (Metric.sphere (0 : E) 1 × ℝ))

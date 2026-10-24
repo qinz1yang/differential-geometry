@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+import DifferentialGeometry.Analysis.Integration.Lp.DualRepresentative
 
 noncomputable section
 
@@ -305,18 +306,6 @@ theorem dualRepresentative_aestronglyMeasurable_of_apply_continuousOn
   unfold timeMeasure
   exact (hF y).aestronglyMeasurable measurableSet_Icc
 
-theorem dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound
-    [TopologicalSpace.SeparableSpace Y]
-    (F : ℝ → Y →L[ℝ] ℝ)
-    (hF : ∀ y, AEStronglyMeasurable (fun t => F t y) (timeMeasure T))
-    {C : ℝ} (hC : ∀ᵐ t ∂(timeMeasure T), ‖F t‖ ≤ C) :
-    MemLp (fun t => (InnerProductSpace.toDual ℝ Y).symm (F t)) 2
-      (timeMeasure T) := by
-  refine MemLp.of_bound
-    (dualRepresentative_aestronglyMeasurable_of_apply_aestronglyMeasurable F hF) C ?_
-  filter_upwards [hC] with t ht
-  simpa using ht
-
 theorem dualRepresentative_memLp_of_apply_continuousOn_of_bound
     [TopologicalSpace.SeparableSpace Y]
     (F : ℝ → Y →L[ℝ] ℝ)
@@ -324,7 +313,7 @@ theorem dualRepresentative_memLp_of_apply_continuousOn_of_bound
     {C : ℝ} (hC : ∀ t ∈ Set.Icc (0 : ℝ) T, ‖F t‖ ≤ C) :
     MemLp (fun t => (InnerProductSpace.toDual ℝ Y).symm (F t)) 2
       (timeMeasure T) := by
-  apply dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound F
+  apply DifferentialGeometry.Analysis.dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound F
   · intro y
     unfold timeMeasure
     exact (hF y).aestronglyMeasurable measurableSet_Icc
@@ -348,8 +337,12 @@ theorem bilinear_left_representative_memLp
       (B t)
   have hA : ∀ x, AEStronglyMeasurable (fun t => A t x) (timeMeasure T) := by
     intro x
-    exact dualRepresentative_aestronglyMeasurable_of_apply_aestronglyMeasurable
-      (fun t => B t x) (hB x)
+    have hCx : ∀ᵐ t ∂(timeMeasure T), ‖B t x‖ ≤ max 0 C * ‖x‖ := by
+      filter_upwards [hC] with t ht
+      exact ((B t).le_opNorm x).trans
+        (mul_le_mul_of_nonneg_right (ht.trans (le_max_right 0 C)) (norm_nonneg x))
+    exact (DifferentialGeometry.Analysis.dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound
+      (fun t => B t x) (hB x) hCx).aestronglyMeasurable
   have hmeas : AEStronglyMeasurable (fun t => A t (u t)) (timeMeasure T) :=
     AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
       A hA u (Lp.aestronglyMeasurable u)
@@ -401,7 +394,7 @@ theorem tendsto_integral_apply_of_weakly_tendsto_of_apply_aestronglyMeasurable
     {C : ℝ} (hC : ∀ᵐ t ∂(timeMeasure T), ‖F t‖ ≤ C) :
     Tendsto (fun m => ∫ t in Set.Icc (0 : ℝ) T, F t (U m t)) atTop
       (𝓝 (∫ t in Set.Icc (0 : ℝ) T, F t (u t))) := by
-  let hz := dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound F hF hC
+  let hz := DifferentialGeometry.Analysis.dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound F hF hC
   let z : timeL2 Y T := hz.toLp
     (fun t => (InnerProductSpace.toDual ℝ Y).symm (F t))
   have hinner : ∀ v : timeL2 Y T,
@@ -445,7 +438,7 @@ theorem integrable_weighted_bilinear_of_apply_aestronglyMeasurable
         gcongr
         · exact hct.trans (le_max_right 0 K)
         · exact hBt.trans (le_max_right 0 C)
-  let hv := dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound
+  let hv := DifferentialGeometry.Analysis.dualRepresentative_memLp_of_apply_aestronglyMeasurable_of_bound
     F hF hFbound
   let v : timeL2 Y T := hv.toLp
     (fun t ↦ (InnerProductSpace.toDual ℝ Y).symm (F t))

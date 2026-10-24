@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricFibreBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.CovariantDerivativeFrameSum
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
   riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -109,32 +110,6 @@ private theorem exists_orthoFrame_basis_local (g : SmoothRiemannianMetric I M) (
   refine ⟨e, basisOfLinearIndependentOfCardEqFinrank he_li hcard, fun i => ?_, horth⟩
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_le_of_orthonormalFrame_componentSumSq_le
-    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (S : TensorRSSpace r s I x)
-    (C : ℝ)
-    (hKsum : ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x),
-      (∀ a b : Fin (Module.finrank ℝ E),
-        g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) →
-      ∀ (K : Fin r → Fin (Module.finrank ℝ E)),
-        (∑ J : Fin s → Fin (Module.finrank ℝ E),
-          (fiberNormSqComponent (I := I) (M := M) g₀ x r s S (Module.finrank ℝ E) e K J) ^ 2)
-          ≤ C ^ 2) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ r s x S
-      ≤ ((Module.finrank ℝ E : ℝ) ^ r) * C ^ 2 := by
-  classical
-  obtain ⟨e, bse, hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ r s x S e bse rfl hbse
-    horth]
-  calc (∑ K : Fin r → Fin (Module.finrank ℝ E), ∑ J : Fin s → Fin (Module.finrank ℝ E),
-          (fiberNormSqComponent (I := I) (M := M) g₀ x r s S (Module.finrank ℝ E) e K J) ^ 2)
-      ≤ ∑ _K : Fin r → Fin (Module.finrank ℝ E), C ^ 2 :=
-        Finset.sum_le_sum (fun K _ => hKsum e horth K)
-    _ = ((Module.finrank ℝ E : ℝ) ^ r) * C ^ 2 := by
-        rw [Finset.sum_const]
-        simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul,
-          Nat.cast_pow]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -607,16 +582,26 @@ theorem riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le
         (show TensorRSSpace 4 2 I x from
           TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
       ≤ ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ))) ^ 2 := by
-  have hbound := riemannianFiberNormSq_le_of_orthonormalFrame_componentSumSq_le (I := I) (M := M) g₀
-    4 2 x
+  set S : TensorRSSpace 4 2 I x :=
     (show TensorRSSpace 4 2 I x from
       TensorRSSpace.ofCLM (ricciDeTurckPrincipalCoefficientAtPoint (I := I) g₁ x))
-    ((Module.finrank ℝ E : ℝ) * (1 / (1 - δ)))
-    (fun e horth K =>
-      ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le (I := I) (M := M) g₀ g₁ h htie hδ_lt
-        hδ_nn hδ x e horth K)
-  refine hbound.trans (le_of_eq ?_)
-  simp only [mul_pow, ← pow_mul, ← mul_assoc, ← pow_add]
+  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
+  rw [DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
+    (I := I) (M := M) g₀ 4 2 x S e rfl horth]
+  calc (∑ K : Fin 4 → Fin (Module.finrank ℝ E),
+        ∑ J : Fin 2 → Fin (Module.finrank ℝ E),
+          (fiberNormSqComponent (I := I) (M := M) g₀ x 4 2 S
+            (Module.finrank ℝ E) e K J) ^ 2)
+      ≤ ∑ _K : Fin 4 → Fin (Module.finrank ℝ E),
+          ((Module.finrank ℝ E : ℝ) * (1 / (1 - δ))) ^ 2 :=
+        Finset.sum_le_sum (fun K _ =>
+          ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le
+            (I := I) (M := M) g₀ g₁ h htie hδ_lt hδ_nn hδ x e horth K)
+    _ = ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ))) ^ 2 := by
+        rw [Finset.sum_const]
+        simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+        push_cast
+        ring
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -804,15 +789,25 @@ theorem riemannianFiberNormSq_traceHessianFib_le
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         (show TensorRSSpace 4 2 I x from traceHessianFib (I := I) g₁ x)
       ≤ ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ))) ^ 2 := by
-  have hbound := riemannianFiberNormSq_le_of_orthonormalFrame_componentSumSq_le (I := I) (M := M) g₀
-    4 2 x
+  set S : TensorRSSpace 4 2 I x :=
     (show TensorRSSpace 4 2 I x from traceHessianFib (I := I) g₁ x)
-    ((Module.finrank ℝ E : ℝ) * (1 / (1 - δ)))
-    (fun e horth K =>
-      traceHessianFib_fiberComponent_Ksum_sq_le (I := I) (M := M) g₀ g₁ h htie hδ_lt
-        hδ_nn hδ x e horth K)
-  refine hbound.trans (le_of_eq ?_)
-  simp only [mul_pow, ← pow_mul, ← mul_assoc, ← pow_add]
+  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
+  rw [DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
+    (I := I) (M := M) g₀ 4 2 x S e rfl horth]
+  calc (∑ K : Fin 4 → Fin (Module.finrank ℝ E),
+        ∑ J : Fin 2 → Fin (Module.finrank ℝ E),
+          (fiberNormSqComponent (I := I) (M := M) g₀ x 4 2 S
+            (Module.finrank ℝ E) e K J) ^ 2)
+      ≤ ∑ _K : Fin 4 → Fin (Module.finrank ℝ E),
+          ((Module.finrank ℝ E : ℝ) * (1 / (1 - δ))) ^ 2 :=
+        Finset.sum_le_sum (fun K _ =>
+          traceHessianFib_fiberComponent_Ksum_sq_le
+            (I := I) (M := M) g₀ g₁ h htie hδ_lt hδ_nn hδ x e horth K)
+    _ = ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ))) ^ 2 := by
+        rw [Finset.sum_const]
+        simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+        push_cast
+        ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -959,12 +954,25 @@ lemma riemannianFiberNormSq_cometricDoubleTraceFib_le
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
         (show TensorRSSpace 3 1 I x from cometricDoubleTraceFib (I := I) g₁ 1 x)
       ≤ ((Module.finrank ℝ E : ℝ) ^ 3) * (1 / (1 - δ)) ^ 2 := by
-  exact riemannianFiberNormSq_le_of_orthonormalFrame_componentSumSq_le (I := I) (M := M) g₀ 3 1 x
+  set S : TensorRSSpace 3 1 I x :=
     (show TensorRSSpace 3 1 I x from cometricDoubleTraceFib (I := I) g₁ 1 x)
-    (1 / (1 - δ))
-    (fun e horth K =>
-      cometricDoubleTraceFib_fiberComponent_Ksum_sq_le (I := I) g₀ g₁ h htie hδ_lt
-        hδ_nn hδ x e horth K)
+  obtain ⟨e, _bse, _hbse, horth⟩ := exists_orthoFrame_basis_local (I := I) (M := M) g₀ x
+  rw [DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
+    (I := I) (M := M) g₀ 3 1 x S e rfl horth]
+  calc (∑ K : Fin 3 → Fin (Module.finrank ℝ E),
+        ∑ J : Fin 1 → Fin (Module.finrank ℝ E),
+          (fiberNormSqComponent (I := I) (M := M) g₀ x 3 1 S
+            (Module.finrank ℝ E) e K J) ^ 2)
+      ≤ ∑ _K : Fin 3 → Fin (Module.finrank ℝ E),
+          (1 / (1 - δ)) ^ 2 :=
+        Finset.sum_le_sum (fun K _ =>
+          cometricDoubleTraceFib_fiberComponent_Ksum_sq_le
+            (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x e horth K)
+    _ = ((Module.finrank ℝ E : ℝ) ^ 3) * (1 / (1 - δ)) ^ 2 := by
+        rw [Finset.sum_const]
+        simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+        push_cast
+        ring
 
 end TensorSpectral
 end Parabolic

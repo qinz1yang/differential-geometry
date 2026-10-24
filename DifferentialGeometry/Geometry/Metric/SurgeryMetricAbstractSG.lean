@@ -20,7 +20,7 @@ theorem continuous_tangentMap_family [IsManifold I ∞ M] (f : ℝ × M → M)
         (mfderiv I I (fun x => f (p.1, x)) p.2.proj p.2.2) : TangentBundle I M)) := by
   exact DifferentialGeometry.Geometry.Metric.continuous_tangentMap_family f hf
 
-variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
+variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
 theorem exists_near_id_quadratic (h : SmoothRiemannianMetric I M) (f : ℝ × M → M)
     (hf : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ f) (σ₀ : ℝ) (hid : ∀ x, f (σ₀, x) = x)

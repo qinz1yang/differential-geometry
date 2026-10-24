@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
 import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
 import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
 
 noncomputable section
 
@@ -637,51 +638,6 @@ theorem caccioppoli_positive_rpow_of_supersolution
   rw [hleft, ← herror]
   simpa only [μ] using hraw
 
-private theorem weighted_caccioppoli_of_differential_inequality
-    {mass dissipation source weight dweight : ℝ → ℝ} {a b : ℝ}
-    (hab : a ≤ b)
-    (hdweight : ContinuousOn dweight (Icc a b))
-    (hweight : ∀ t ∈ Icc a b, HasDerivAt weight (dweight t) t)
-    (hweight_nonneg : ∀ t ∈ Icc a b, 0 ≤ weight t)
-    (hmass : ContDiff ℝ ∞ mass)
-    (hdissipation : ContinuousOn dissipation (Icc a b))
-    (hsource : ContinuousOn source (Icc a b))
-    (hpointwise : ∀ t ∈ Icc a b, dissipation t ≤ deriv mass t + source t) :
-    weight a * mass a - weight b * mass b +
-        (∫ t in a..b, weight t * dissipation t) ≤
-      ∫ t in a..b, (-dweight t) * mass t + weight t * source t := by
-  let negMass : ℝ → ℝ := fun t => -mass t
-  have hnegMass : ContDiff ℝ ∞ negMass := hmass.neg
-  have hdnegMass : ContinuousOn (deriv negMass) (Icc a b) :=
-    (hnegMass.continuous_deriv (by simp)).continuousOn
-  have hnegMass_deriv : ∀ t ∈ Icc a b, HasDerivAt negMass (deriv negMass t) t :=
-    fun t _ => (hnegMass.differentiable (by simp) t).hasDerivAt
-  have hweight_cont : ContinuousOn weight (Icc a b) :=
-    fun t ht => (hweight t ht).continuousAt.continuousWithinAt
-  have hrhs : ContinuousOn
-      (fun t => dweight t * negMass t + weight t * source t) (Icc a b) :=
-    (hdweight.mul hnegMass.continuous.continuousOn).add (hweight_cont.mul hsource)
-  have hpointwise' : ∀ t ∈ Icc a b,
-      dweight t * negMass t + weight t * deriv negMass t +
-          weight t * dissipation t ≤
-        dweight t * negMass t + weight t * source t := by
-    intro t ht
-    have hneg_deriv : deriv negMass t = -deriv mass t :=
-      ((hmass.differentiable (by simp) t).hasDerivAt.neg).deriv
-    have hbase : deriv negMass t + dissipation t ≤ source t := by
-      rw [hneg_deriv]
-      calc
-        -deriv mass t + dissipation t ≤ -deriv mass t + (deriv mass t + source t) :=
-          add_le_add (le_refl _) (hpointwise t ht)
-        _ = source t := by rw [← add_assoc, neg_add_cancel, zero_add]
-    have hmul := mul_le_mul_of_nonneg_left hbase (hweight_nonneg t ht)
-    simpa only [mul_add, add_assoc] using
-      add_le_add (le_refl (dweight t * negMass t)) hmul
-  have hresult := weight_mul_energy_inequality hab hdweight hweight
-    hdnegMass hnegMass_deriv (hweight_cont.mul hdissipation) hrhs hpointwise'
-  simpa only [Pi.mul_apply, negMass, mul_neg, neg_mul, sub_neg_eq_add, sub_eq_add_neg, neg_neg,
-    add_comm] using hresult
-
 theorem weighted_caccioppoli_positive_rpow_of_supersolution
     (g : SmoothRiemannianMetric I M)
     (cutoff : SmoothScalar g)
@@ -755,8 +711,9 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
   change weight a * mass a - weight b * mass b +
       (∫ t in a..b, weight t * (c * dirichlet t)) ≤
     ∫ t in a..b, (-dweight t) * mass t + weight t * (e * error t)
-  refine weighted_caccioppoli_of_differential_inequality hab hdweight hweight
-    hweight_nonneg hmass_smooth (continuousOn_const.mul hdirichlet_cont)
+  refine DifferentialGeometry.Analysis.Calculus.weighted_energy_inequality
+    hab hdweight hweight hweight_nonneg (hmass_smooth.of_le (by simp))
+    (continuousOn_const.mul hdirichlet_cont)
     (continuousOn_const.mul herror_cont) ?_
   intro t ht
   rw [hmass_eq]

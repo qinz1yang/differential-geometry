@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
+import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise
   tensorInnerPointwise_nonneg)
@@ -281,24 +282,6 @@ lemma tensorChartComponentRaw_sq_le_const_mul_tensorInner
             (S.toFun b) (S.toFun b) := by ring
   linarith [h_chain_sq, h_rhs_rearr.le, h_rhs_rearr.symm.le]
 
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
 private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
     x ≤ y ^ ((1 : ℝ) / 2) := by
   have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
@@ -346,55 +329,36 @@ private lemma sq_eLpNorm_two_le_const_mul_tensorL2Inner
   set f : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
     g r s S α Idx Jdx
   set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  have h_pt_enn : ∀ b : M,
-      (‖f b‖ₑ : ℝ≥0∞) ^ 2 ≤
-        ENNReal.ofReal (C * tensorInnerPointwise (I := I) (M := M)
-          g r s b (S.toFun b) (S.toFun b)) := by
-    intro b
-    rw [show (‖f b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((f b) ^ 2) by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
-        sq_abs]]
-    exact ENNReal.ofReal_le_ofReal (h_pt S Idx Jdx b)
-  have h_inner_int := SmoothCcTensor.integrable_inner_cross
-    (I := I) (M := M) (g := g) (r := r) (s := s) S S
-  have h_C_smul_int :
-      Integrable (fun b : M => C *
-        tensorInnerPointwise (I := I) (M := M) g r s b
-          (S.toFun b) (S.toFun b)) μ :=
-    h_inner_int.const_mul C
-  have h_C_smul_nn :
-      0 ≤ᵐ[μ] (fun b : M => C * tensorInnerPointwise
-        (I := I) (M := M) g r s b (S.toFun b) (S.toFun b)) := by
-    refine Filter.Eventually.of_forall ?_
-    intro b
-    exact mul_nonneg hC_nn
-      (tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
   have hf_meas : AEStronglyMeasurable f μ :=
     (tensorChartComponentScalar_contMDiff
       (I := I) (M := M) g r s S α Idx Jdx).continuous.aestronglyMeasurable
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ f hf_meas]
-  have h_lint_le :
-      ∫⁻ b, (‖f b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
-        ∫⁻ b, ENNReal.ofReal (C * tensorInnerPointwise
-          (I := I) (M := M) g r s b (S.toFun b) (S.toFun b)) ∂μ := by
-    refine lintegral_mono_ae ?_
-    filter_upwards with b using h_pt_enn b
-  have h_lint_eq :
-      ∫⁻ b, ENNReal.ofReal (C * tensorInnerPointwise
-        (I := I) (M := M) g r s b (S.toFun b) (S.toFun b)) ∂μ =
-        ENNReal.ofReal (∫ b, C * tensorInnerPointwise
-          (I := I) (M := M) g r s b (S.toFun b) (S.toFun b) ∂μ) :=
-    (MeasureTheory.ofReal_integral_eq_lintegral_ofReal
-      h_C_smul_int h_C_smul_nn).symm
-  rw [h_lint_eq] at h_lint_le
-  have h_int_const_mul :
-      ∫ b, C * tensorInnerPointwise (I := I) (M := M) g r s b
-        (S.toFun b) (S.toFun b) ∂μ =
-        C * tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
-    unfold tensorL2Inner
-    rw [integral_const_mul]
-  rw [h_int_const_mul] at h_lint_le
-  exact h_lint_le
+  have h_inner_int := SmoothCcTensor.integrable_inner_cross
+    (I := I) (M := M) (g := g) (r := r) (s := s) S S
+  have h_inner_nn :
+      0 ≤ tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun :=
+    tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
+  have h_norm_sq :
+      tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun =
+        (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    unfold tensorL2Norm
+    rw [sq, Real.mul_self_sqrt h_inner_nn]
+  have h_int_le :
+      ∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
+          (S.toFun b) (S.toFun b) ∂μ ≤
+        (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    rw [show (∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
+        (S.toFun b) (S.toFun b) ∂μ) =
+        tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun from rfl, h_norm_sq]
+  have hCeq :
+      C * tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun =
+        C * (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    rw [h_norm_sq]
+  rw [hCeq]
+  exact sq_eLpNorm_two_le_ofReal_mul_of_sq_le_mul hC_nn
+    (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun) hf_meas
+    h_inner_int
+    (fun b => tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
+    (fun b => h_pt S Idx Jdx b) h_int_le
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentScalar_eLpNorm_le_uniform

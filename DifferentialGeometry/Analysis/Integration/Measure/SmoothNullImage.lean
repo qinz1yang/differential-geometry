@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
+import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 
 section
 
@@ -17,14 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem volume_image_eq_zero_of_lipschitzOn {f : E → E} {K : ℝ≥0} {s : Set E}
     (hf : LipschitzOnWith K f s) (hs : volume s = 0) : volume (f '' s) = 0 := by
-  let H : Measure E := Measure.hausdorffMeasure (Module.finrank ℝ E)
-  have hHv : H ≪ volume := Measure.absolutelyContinuous_isAddHaarMeasure H volume
-  have hvH : volume ≪ H := Measure.absolutelyContinuous_isAddHaarMeasure volume H
-  apply hvH
-  have hh := hf.hausdorffMeasure_image_le (d := (Module.finrank ℝ E : ℝ)) (Nat.cast_nonneg _)
-  change H (f '' s) ≤ _ at hh
-  rw [show H s = 0 from hHv hs, mul_zero] at hh
-  exact le_zero_iff.mp hh
+  have hf' : LocallyLipschitzOn s f := fun x hx => ⟨K, s, self_mem_nhdsWithin, hf⟩
+  exact hf'.addHaar_image_eq_zero rfl hs
 
 theorem volume_image_compact_eq_zero_of_contDiffOn
     {f : E → E} {Ω K : Set E} (hΩ : IsOpen Ω) (hf : ContDiffOn ℝ 1 f Ω)

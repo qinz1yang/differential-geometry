@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Algebra.Order.Chebyshev
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+import DifferentialGeometry.Analysis.Estimates.LpNormEquivalence
 
 noncomputable section
 
@@ -435,26 +436,17 @@ theorem wkpNormL2_le_wkpNorm
     exact (iterWeakPartial_memLp_of_memWkp (d := d) (p := (2 : ℝ≥0∞)) h_uWj β).eLpNorm_lt_top
   let fR : multiIndexUpToOrder k d → ℝ := fun a => (f a).toReal
   have hfR_nonneg : ∀ a : multiIndexUpToOrder k d, 0 ≤ fR a := fun a => ENNReal.toReal_nonneg
-  have h_real : Real.sqrt (∑ a : multiIndexUpToOrder k d, fR a ^ 2) ≤ ∑ a : multiIndexUpToOrder k d,
-    fR a := by
-    have h_aux : ∀ a ∈ (Finset.univ : Finset (multiIndexUpToOrder k d)), fR a ^ 2 ≤ fR a *
-      (∑ b, fR b) := by
-      intro a _
-      rw [sq]
-      apply mul_le_mul_of_nonneg_left _ (hfR_nonneg a)
-      exact Finset.single_le_sum (f := fR) (fun b _ => hfR_nonneg b) (Finset.mem_univ _)
-    have h_sq_le : ∑ a : multiIndexUpToOrder k d, fR a ^ 2 ≤ (∑ a : multiIndexUpToOrder k d, fR a) ^
-      2 := by
-      calc ∑ a : multiIndexUpToOrder k d, fR a ^ 2
-          ≤ ∑ a : multiIndexUpToOrder k d, fR a * (∑ b, fR b) := Finset.sum_le_sum h_aux
-        _ = (∑ a : multiIndexUpToOrder k d, fR a) * (∑ b, fR b) := by rw [← Finset.sum_mul]
-        _ = (∑ a : multiIndexUpToOrder k d, fR a) ^ 2 := by rw [sq]
-    have h_sum_nonneg : 0 ≤ ∑ a : multiIndexUpToOrder k d, fR a :=
-      Finset.sum_nonneg (fun a _ => hfR_nonneg a)
+  have h_real : Real.sqrt (∑ a : multiIndexUpToOrder k d, fR a ^ 2) ≤
+      ∑ a : multiIndexUpToOrder k d, fR a := by
+    have h := DifferentialGeometry.Analysis.sqrt_sum_sq_norm_le_sum
+      (fun a : multiIndexUpToOrder k d => fR a)
     calc Real.sqrt (∑ a : multiIndexUpToOrder k d, fR a ^ 2)
-        ≤ Real.sqrt ((∑ a : multiIndexUpToOrder k d, fR a) ^ 2) := Real.sqrt_le_sqrt h_sq_le
-      _ = |∑ a : multiIndexUpToOrder k d, fR a| := Real.sqrt_sq_eq_abs _
-      _ = ∑ a : multiIndexUpToOrder k d, fR a := abs_of_nonneg h_sum_nonneg
+        = Real.sqrt (∑ a : multiIndexUpToOrder k d, ‖fR a‖ ^ 2) := by
+          congr 1
+          exact Finset.sum_congr rfl (fun a _ => by rw [Real.norm_eq_abs, sq_abs])
+      _ ≤ ∑ a : multiIndexUpToOrder k d, ‖fR a‖ := h
+      _ = ∑ a : multiIndexUpToOrder k d, fR a :=
+          Finset.sum_congr rfl (fun a _ => Real.norm_of_nonneg (hfR_nonneg a))
   have hSq_finite : wkpNormL2Sq (d := d) k u Ω ≠ ∞ :=
     (wkpNormL2Sq_lt_top_of_memWkp (d := d) hu).ne
   have hLin_finite : iteratedWeakSobolevNorm (d := d) k 2 u Ω ≠ ∞ :=
@@ -499,23 +491,18 @@ theorem wkpNorm_le_sqrt_card_mul_wkpNormL2
   have h_real : (∑ a : multiIndexUpToOrder k d, fR a) ≤
       Real.sqrt (Fintype.card (multiIndexUpToOrder k d) : ℝ) * Real.sqrt
         (∑ a : multiIndexUpToOrder k d, fR a ^ 2) := by
-    have h_CS : (∑ a : multiIndexUpToOrder k d, fR a) ^ 2 ≤
-        (Fintype.card (multiIndexUpToOrder k d) : ℝ) * ∑ a : multiIndexUpToOrder k d, fR a ^ 2 := by
-      have h := @sq_sum_le_card_mul_sum_sq (multiIndexUpToOrder k d) ℝ _ _ _ _ Finset.univ fR
-      rw [Finset.card_univ] at h
-      exact h
-    have h_card_nonneg : 0 ≤ (Fintype.card (multiIndexUpToOrder k d) : ℝ) := Nat.cast_nonneg _
-    have h_sum_sq_nonneg : 0 ≤ ∑ a : multiIndexUpToOrder k d, fR a ^ 2 :=
-      Finset.sum_nonneg (fun a _ => sq_nonneg _)
-    have h_sum_nonneg : 0 ≤ ∑ a : multiIndexUpToOrder k d, fR a :=
-      Finset.sum_nonneg (fun a _ => hfR_nonneg a)
-    have h_RHS_nonneg : 0 ≤ Real.sqrt (Fintype.card (multiIndexUpToOrder k d) : ℝ) * Real.sqrt
-      (∑ a : multiIndexUpToOrder k d, fR a ^ 2) :=
-      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    nlinarith [Real.sq_sqrt h_card_nonneg, Real.sq_sqrt h_sum_sq_nonneg,
-      h_CS, h_sum_nonneg, h_RHS_nonneg, sq_nonneg ((∑ a : multiIndexUpToOrder k d, fR a) -
-        (Real.sqrt (Fintype.card (multiIndexUpToOrder k d) : ℝ) * Real.sqrt
-          (∑ a : multiIndexUpToOrder k d, fR a ^ 2)))]
+    have h := DifferentialGeometry.Analysis.sum_norm_le_sqrt_card_mul_sqrt_sum_sq
+      (fun a : multiIndexUpToOrder k d => fR a)
+    calc (∑ a : multiIndexUpToOrder k d, fR a)
+        = ∑ a : multiIndexUpToOrder k d, ‖fR a‖ :=
+          Finset.sum_congr rfl (fun a _ => (Real.norm_of_nonneg (hfR_nonneg a)).symm)
+      _ ≤ Real.sqrt (Fintype.card (multiIndexUpToOrder k d) : ℝ) *
+            Real.sqrt (∑ a : multiIndexUpToOrder k d, ‖fR a‖ ^ 2) := h
+      _ = Real.sqrt (Fintype.card (multiIndexUpToOrder k d) : ℝ) *
+            Real.sqrt (∑ a : multiIndexUpToOrder k d, fR a ^ 2) := by
+          rw [show (∑ a : multiIndexUpToOrder k d, ‖fR a‖ ^ 2) =
+              ∑ a : multiIndexUpToOrder k d, fR a ^ 2 from
+            Finset.sum_congr rfl (fun a _ => by rw [Real.norm_eq_abs, sq_abs])]
   have hSq_finite : wkpNormL2Sq (d := d) k u Ω ≠ ∞ :=
     (wkpNormL2Sq_lt_top_of_memWkp (d := d) hu).ne
   have hLin_finite : iteratedWeakSobolevNorm (d := d) k 2 u Ω ≠ ∞ :=

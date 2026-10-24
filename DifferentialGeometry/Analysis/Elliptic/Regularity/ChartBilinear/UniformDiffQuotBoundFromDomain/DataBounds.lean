@@ -117,12 +117,10 @@ private lemma memLp_cutoff_mul
     (hχ_aesm : AEStronglyMeasurable χ μ)
     (hv : MemLp v 2 μ) :
     MemLp (fun x => χ x * v x) 2 μ := by
-  have h_pt_le : ∀ᵐ x ∂μ, ‖χ x * v x‖ ≤ ‖M_χ * v x‖ := by
-    refine Filter.Eventually.of_forall (fun x => ?_)
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul,
-      abs_of_nonneg hM_χ_nn]
-    exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _)
-  exact MemLp.mono (hv.const_mul M_χ) (hχ_aesm.mul hv.aestronglyMeasurable) h_pt_le
+  exact MemLp.of_le_mul (c := |M_χ|) hv (hχ_aesm.mul hv.aestronglyMeasurable) (by
+    filter_upwards with x
+    rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+    exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
 
 theorem cutoff_energy_le_data_eLpNorm_sq
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import DifferentialGeometry.Geometry.Operator.GradientPerturbation
 import DifferentialGeometry.Geometry.Operator.JetComparison
 import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+import DifferentialGeometry.Geometry.Operator.MetricComparison
 
 set_option autoImplicit false
 noncomputable section

@@ -187,6 +187,22 @@ theorem timeModeCoeff_timeScaleLaplacian
   filter_upwards [hlhs, hΔ, hsmul, hvcoe] with t ht hΔt hsmt hvt
   rw [ht, hΔt, tensorScaleLaplacian_coeff, hsmt, Pi.smul_apply, hvt, smul_eq_mul]
 
+private noncomputable def maximalRegularitySpectralData (a : ℝ) {T : ℝ}
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s)) :
+    SpectralMaximalRegularity (TensorEigenIdx (I := I) (M := M) g r s)
+      (TensorHs (I := I) (M := M) g r s a)
+      (TensorHs (I := I) (M := M) g r s (a + 2)) T where
+  lam := fun i => TensorEigenIdx.lambda (I := I) (M := M) i
+  hlam := fun i => tensor_lambda_nonneg (I := I) (M := M) i
+  domain := tensorSpectralFrame (I := I) (M := M) (g := g) (r := r) (s := s)
+    (a := a) (T := T) h_compact
+  target := tensorSpectralFrame (I := I) (M := M) (g := g) (r := r) (s := s)
+    (a := a + 2) (T := T) h_compact
+  lap := timeScaleLaplacian (I := I) (M := M) (g := g) (r := r) (s := s) a
+  lap_coeff := fun v i => timeModeCoeff_timeScaleLaplacian (I := I) (M := M)
+    (g := g) (r := r) (s := s) (τ := a) v i
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_solves_perMode {a : ℝ} (hT : 0 ≤ T)
     (h_compact : IsCompactOperator (tensorResolventL2
@@ -199,12 +215,16 @@ theorem maximalRegularityOp_solves_perMode {a : ℝ} (hT : 0 ≤ T)
           timeModeCoeff (I := I) (M := M)
             (maximalRegularitySolutionField (I := I) (M := M) a hT f) i +
         timeModeCoeff (I := I) (M := M) f i := by
-  rw [maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT f i,
-    maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT f i]
-  rw [derivModeCoeff, perModeConvolutionDerivL2_apply, solutionModeCoeff, neg_smul,
-    ← sub_eq_neg_add]
+  let D := maximalRegularitySpectralData (I := I) (M := M) (g := g) (r := r) (s := s)
+    (a := a) (T := T) h_compact
+  have hsum := summable_solutionModeCoeff_of_compact (I := I) (M := M) (a := a)
+    (T := T) hT h_compact f
+  have h := D.spectralOp_solves_perMode hT f hsum i
+  simpa [D, maximalRegularitySpectralData, SpectralMaximalRegularity.spectralOp,
+    SpectralMaximalRegularity.spectralDeriv, SpectralMaximalRegularity.derivMode,
+    SpectralMaximalRegularity.spectralSolution, SpectralMaximalRegularity.solutionMode,
+    maximalRegularityDerivField, maximalRegularitySolutionField, derivModeCoeff,
+    solutionModeCoeff, tensorSpectralFrame] using h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_solves {a : ℝ}
@@ -217,14 +237,17 @@ theorem maximalRegularityOp_solves {a : ℝ}
       timeScaleLaplacian (I := I) (M := M) a
           (maximalRegularitySolutionField (I := I) (M := M) a hT.le f) +
         f := by
-  rw [maximalRegularityOp_timeDeriv (I := I) (M := M)
-    (a := a) hT f]
-  refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
-  rw [timeModeCoeff_add (I := I) (M := M),
-    timeModeCoeff_timeScaleLaplacian (I := I) (M := M) (τ := a)
-      (maximalRegularitySolutionField (I := I) (M := M) a hT.le f) i]
-  exact maximalRegularityOp_solves_perMode (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT.le f i
+  let D := maximalRegularitySpectralData (I := I) (M := M) (g := g) (r := r) (s := s)
+    (a := a) (T := T) h_compact
+  have hsum := summable_solutionModeCoeff_of_compact (I := I) (M := M) (a := a)
+    (T := T) hT.le h_compact f
+  have h := D.spectralOp_solves hT.le f hsum
+  simpa [D, maximalRegularitySpectralData, SpectralMaximalRegularity.spectralOp,
+    SpectralMaximalRegularity.spectralDeriv, SpectralMaximalRegularity.derivMode,
+    SpectralMaximalRegularity.spectralSolution, SpectralMaximalRegularity.solutionMode,
+    SpectralMaximalRegularity.spectralLaplacian, maximalRegularityOp,
+    maximalRegularityDerivField, maximalRegularitySolutionField, derivModeCoeff,
+    solutionModeCoeff, tensorSpectralFrame] using h
 
 end MaximalRegularity
 end Parabolic

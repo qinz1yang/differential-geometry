@@ -13,6 +13,31 @@ namespace DifferentialGeometry.Analysis
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
+theorem comp_eq_comp_of_rightInverse_of_range_le
+    {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (P : E →L[ℝ] V) (L₁ L₂ : V →L[ℝ] E) (R₁ R₂ : V →L[ℝ] V)
+    (h₁ : P.comp (L₁.comp R₁) = ContinuousLinearMap.id ℝ V)
+    (h₂ : P.comp (L₂.comp R₂) = ContinuousLinearMap.id ℝ V)
+    (hrange : LinearMap.range L₂.toLinearMap ≤ LinearMap.range L₁.toLinearMap) :
+    L₁.comp R₁ = L₂.comp R₂ := by
+  have hsurj : Function.Surjective (P.comp L₁) := by
+    intro v
+    exact ⟨R₁ v, congrArg (fun A : V →L[ℝ] V => A v) h₁⟩
+  have hinj : Function.Injective (P.comp L₁) :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mpr hsurj
+  ext v
+  obtain ⟨w, hw⟩ := hrange (LinearMap.mem_range_self L₂.toLinearMap (R₂ v))
+  change L₁ w = L₂ (R₂ v) at hw
+  have heq : R₁ v = w := by
+    apply hinj
+    change P (L₁ (R₁ v)) = P (L₁ w)
+    rw [hw]
+    exact (congrArg (fun A : V →L[ℝ] V => A v) h₁).trans
+      (congrArg (fun A : V →L[ℝ] V => A v) h₂).symm
+  change L₁ (R₁ v) = L₂ (R₂ v)
+  rw [heq, hw]
+
 private theorem invertible_comp_of_range_le
     (P : E →L[ℝ] V) (L₁ L₂ : V →L[ℝ] E)
     (h₁ : (P.comp L₁).IsInvertible) (h₂ : Function.Injective L₂)

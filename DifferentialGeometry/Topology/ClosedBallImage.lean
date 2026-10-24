@@ -77,6 +77,58 @@ theorem frontier_eq_image_sphere_of_homeomorphClosedBall {C : Set E}
     ← univ_sdiff_preimage_ball (E := E),
     Set.image_sdiff (injective_closedBallParam φ), image_univ, range_closedBallParam φ]
 
+theorem closedBallHomeomorph_maps_ball_and_sphere
+    (γ : closedBall (0 : E) 1 ≃ₜ closedBall (0 : E) 1)
+    (x : closedBall (0 : E) 1) :
+    (‖(γ x).val‖ < 1 ↔ ‖x.val‖ < 1) ∧
+      (‖(γ x).val‖ = 1 ↔ ‖x.val‖ = 1) := by
+  have hmap (δ : closedBall (0 : E) 1 ≃ₜ closedBall (0 : E) 1)
+      (y : E) (hy : y ∈ sphere (0 : E) 1) :
+      ‖(δ ⟨y, sphere_subset_closedBall hy⟩).val‖ = 1 := by
+    have himage : y ∈ closedBallParam δ ''
+        ((Subtype.val : closedBall (0 : E) 1 → E) ⁻¹' sphere (0 : E) 1) := by
+      rw [← frontier_eq_image_sphere_of_homeomorphClosedBall δ,
+        frontier_closedBall (0 : E) one_ne_zero]
+      exact hy
+    rcases himage with ⟨b, hb, hby⟩
+    have hbval : ‖(b : E)‖ = 1 := by
+      simpa only [mem_preimage, mem_sphere_zero_iff_norm] using hb
+    have hbδ : b = δ ⟨y, sphere_subset_closedBall hy⟩ := by
+      apply δ.symm.injective
+      rw [δ.symm_apply_apply]
+      apply Subtype.ext
+      exact hby
+    rw [← hbδ]
+    exact hbval
+  have hsphere : ∀ y : closedBall (0 : E) 1,
+      ‖(γ y).val‖ = 1 ↔ ‖y.val‖ = 1 := by
+    intro y
+    constructor
+    · intro hy
+      have hy' : (γ y).val ∈ sphere (0 : E) 1 := by
+        simpa only [mem_sphere_zero_iff_norm] using hy
+      have h := hmap γ.symm (γ y).val hy'
+      have hsub : (⟨(γ y).val, sphere_subset_closedBall hy'⟩ :
+          closedBall (0 : E) 1) = γ y := Subtype.ext rfl
+      simpa [hsub, γ.symm_apply_apply] using h
+    · intro hy
+      exact hmap γ y.val (by simpa only [mem_sphere_zero_iff_norm] using hy)
+  constructor
+  · constructor
+    · intro hx
+      by_contra hge
+      have hxeq : ‖x.val‖ = 1 :=
+        le_antisymm (mem_closedBall_zero_iff.mp x.2) (not_lt.mp hge)
+      have hγeq : ‖(γ x).val‖ = 1 := (hsphere x).mpr hxeq
+      linarith
+    · intro hx
+      by_contra hge
+      have hγeq : ‖(γ x).val‖ = 1 :=
+        le_antisymm (mem_closedBall_zero_iff.mp (γ x).2) (not_lt.mp hge)
+      have hxeq : ‖x.val‖ = 1 := (hsphere x).mp hγeq
+      linarith
+  · exact hsphere x
+
 theorem isConnected_frontier_of_homeomorphClosedBall (hrank : 1 < Module.rank ℝ E)
     {C : Set E} (φ : C ≃ₜ closedBall (0 : E) 1) : IsConnected (frontier C) := by
   have hsp : IsConnected (sphere (0 : E) 1) := isConnected_sphere hrank 0 zero_le_one

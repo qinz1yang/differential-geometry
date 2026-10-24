@@ -75,45 +75,6 @@ theorem exists_approximating_centers {X : Type*} [MetricSpace X]
     rw [hzi]
     exact (hex i hi).choose_spec.2.2.trans hiε
 
-theorem exists_radial_ball_homeomorph {E X : Type*} [NormedAddCommGroup E]
-    [MetricSpace X] {a : ℝ} (ha : 0 < a) (q : X)
-    (g : closedBall (0 : E) (a / 8) → X)
-    (hlip : LipschitzWith 2 g) (hanti : AntilipschitzWith 2 g)
-    (hzero : g ⟨0, mem_closedBall_self (div_nonneg ha.le (by norm_num))⟩ = q)
-    (hrad : ∀ w, dist (g w) q = ‖(w : E)‖)
-    (hcov : ball q (a / 8) ⊆ range g) :
-    ∃ e : ball (0 : E) (a / 16) ≃ₜ ball q (a / 16),
-      (e ⟨0, mem_ball_self (div_pos ha (by norm_num))⟩ : X) = q ∧
-      LipschitzWith 2 e ∧ AntilipschitzWith 2 e ∧
-      ∀ w, (e w : X) = g ⟨w, closedBall_subset_closedBall (by linarith [ha])
-        (ball_subset_closedBall w.property)⟩ := by
-  let j : ball (0 : E) (a / 16) → closedBall (0 : E) (a / 8) :=
-    fun w => ⟨w, closedBall_subset_closedBall (by linarith [ha])
-      (ball_subset_closedBall w.property)⟩
-  let f : ball (0 : E) (a / 16) → ball q (a / 16) := fun w =>
-    ⟨g (j w), by
-      rw [mem_ball, hrad]
-      exact mem_ball_zero_iff.mp w.property⟩
-  have hf : LipschitzWith 2 f := by
-    apply LipschitzWith.of_dist_le_mul
-    intro x y
-    exact hlip.dist_le_mul (j x) (j y)
-  have hf' : AntilipschitzWith 2 f := by
-    apply AntilipschitzWith.of_le_mul_dist
-    intro x y
-    exact hanti.le_mul_dist (j x) (j y)
-  have hsurj : Function.Surjective f := by
-    intro y
-    obtain ⟨w, hw⟩ := hcov (ball_subset_ball (by linarith [ha]) y.property)
-    have hw' : (w : E) ∈ ball (0 : E) (a / 16) := by
-      rw [mem_ball_zero_iff, ← hrad, hw]
-      exact y.property
-    refine ⟨⟨w, hw'⟩, ?_⟩
-    apply Subtype.ext
-    exact hw
-  let e := (hf'.isEmbedding hf.continuous).toHomeomorphOfSurjective hsurj
-  exact ⟨e, hzero, hf, hf', fun _ => rfl⟩
-
 private theorem range_restrict_eq_ball_of_radial {E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
     {R ρ : ℝ} (hρR : ρ ≤ R) (q : X)
     (g : closedBall (0 : E) R → X)
@@ -185,6 +146,47 @@ theorem exists_radial_openPartialHomeomorph_of_closedBall {E X : Type*} [NormedA
     intro x y
     rw [hmap x, hmap y]
     exact hgi.le_mul_dist (inc x) (inc y)
+
+theorem exists_radial_ball_homeomorph {E X : Type*} [NormedAddCommGroup E]
+    [MetricSpace X] {a : ℝ} (ha : 0 < a) (q : X)
+    (g : closedBall (0 : E) (a / 8) → X)
+    (hlip : LipschitzWith 2 g) (hanti : AntilipschitzWith 2 g)
+    (hzero : g ⟨0, mem_closedBall_self (div_nonneg ha.le (by norm_num))⟩ = q)
+    (hrad : ∀ w, dist (g w) q = ‖(w : E)‖)
+    (hcov : ball q (a / 8) ⊆ range g) :
+    ∃ e : ball (0 : E) (a / 16) ≃ₜ ball q (a / 16),
+      (e ⟨0, mem_ball_self (div_pos ha (by norm_num))⟩ : X) = q ∧
+      LipschitzWith 2 e ∧ AntilipschitzWith 2 e ∧
+      ∀ w, (e w : X) = g ⟨w, closedBall_subset_closedBall (by linarith [ha])
+        (ball_subset_closedBall w.property)⟩ := by
+  have hρ : 0 < a / 16 := by positivity
+  have hρR : a / 16 ≤ a / 8 := by linarith [ha]
+  have hcov' : ball q (a / 16) ⊆ range g := fun x hx => hcov (ball_subset_ball hρR hx)
+  obtain ⟨e, hsrc, htgt, helip, heanti, heval⟩ :=
+    exists_radial_openPartialHomeomorph_of_closedBall (R := a / 8) (ρ := a / 16)
+      (L := 2) (C := 2) hρ hρR q g hlip hanti hrad hcov'
+  let ee : ball (0 : E) (a / 16) ≃ₜ ball q (a / 16) :=
+    (Homeomorph.setCongr hsrc.symm).trans
+      (e.toHomeomorphSourceTarget.trans (Homeomorph.setCongr htgt))
+  have hcoe (w : ball (0 : E) (a / 16)) : ee w = e (w : E) := by
+    simp [ee, Homeomorph.setCongr, Set.equivOfEq_apply,
+      OpenPartialHomeomorph.toHomeomorphSourceTarget_apply_coe]
+  have hcenter : (ee ⟨0, mem_ball_self (div_pos ha (by norm_num))⟩ : X) = q := by
+    rw [hcoe, heval]
+    exact hzero
+  refine ⟨ee, hcenter, ?_, ?_, ?_⟩
+  · apply LipschitzWith.of_dist_le_mul
+    intro x y
+    change dist (ee x : X) (ee y : X) ≤ 2 * dist x y
+    rw [hcoe x, hcoe y]
+    exact helip.dist_le_mul x y
+  · apply AntilipschitzWith.of_le_mul_dist
+    intro x y
+    change dist x y ≤ 2 * dist (ee x : X) (ee y : X)
+    rw [hcoe x, hcoe y]
+    exact heanti.le_mul_dist x y
+  · intro w
+    rw [hcoe, heval]
 
 theorem dist_eq_norm_of_radial_chart_limit {E X : Type*} [NormedAddCommGroup E]
     [MetricSpace X] {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] {a : ℝ}

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CrossScaleCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.StaticForcing
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Lift
 
 noncomputable section
 
@@ -211,23 +212,44 @@ theorem hiN_incl
       (lowRadialH3 (I := I) (M := M) g ρ u)
     simp only [ContinuousLinearMap.comp_apply] at h
     rw [h, hradlo]
-  rw [show lowerScaleNonlinearityWithFirstOrderOperator (I := I) (M := M) g hρ.le hδ0 hδ_le hreal FLo u =
-      lowerScaleForce (I := I) (M := M) g +
-        lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (show (2 : ℝ) ≤ (3 : ℝ) by norm_num) u)
-          (lowRadialH3 (I := I) (M := M) g ρ u) +
-        FLo u
-          (lowRadialHs (I := I) (M := M) g ρ
-            (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-              (show (2 : ℝ) ≤ (3 : ℝ) by norm_num) u)) from rfl,
-    show liftHiN (I := I) (M := M) g hρ.le hδ0 hδ_le hreal FHi v =
-      staticForce (I := I) (M := M) g g (2 : ℝ) +
-        lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal w
-          (radialCLM (I := I) (M := M) g
-            (show (0 : ℝ) ≤ (4 : ℝ) by norm_num) ρ w v) +
-        FHi u (lowRadialH3 (I := I) (M := M) g ρ u) from rfl,
-    map_add, map_add, hstat, hA2, hA1]
+  let rHi : TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) :=
+    radialCLM (I := I) (M := M) g (show (0 : ℝ) ≤ (4 : ℝ) by norm_num) ρ w v
+  let rLo : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) :=
+    lowRadialH3 (I := I) (M := M) g ρ u
+  have hrad : tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      (show (3 : ℝ) ≤ (4 : ℝ) by norm_num) rHi = rLo :=
+    hrad4.trans hrad3
+  have hA2' : tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)
+        (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal w rHi) =
+      lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal w
+        (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+          (show (3 : ℝ) ≤ (4 : ℝ) by norm_num) rHi) := by
+    rw [hrad]
+    simpa only [rHi, rLo, hwu] using hA2
+  have hF : tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (show (1 : ℝ) ≤ (2 : ℝ) by norm_num) (FHi u rLo) =
+      FLo u (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (show (2 : ℝ) ≤ (3 : ℝ) by norm_num) rLo) := by
+    rw [hradlo]
+    simpa only [rLo] using hA1
+  have hmain := liftSecondOrderNonlinearity_inclusion
+    (i21 := tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      (show (1 : ℝ) ≤ (2 : ℝ) by norm_num))
+    (i32 := tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      (show (2 : ℝ) ≤ (3 : ℝ) by norm_num))
+    (i43 := tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      (show (3 : ℝ) ≤ (4 : ℝ) by norm_num))
+    (A2Hi := fun a b =>
+      lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal a b)
+    (A2Lo := fun a b =>
+      lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal a b)
+    (FHi := fun a b => FHi a b) (FLo := fun a b => FLo a b)
+    (statHi := staticForce (I := I) (M := M) g g (2 : ℝ))
+    (statLo := lowerScaleForce (I := I) (M := M) g)
+    hstat w u rHi rLo hA2' hF hrad
+  simpa only [liftHiN, lowerScaleNonlinearityWithFirstOrderOperator, rHi, rLo,
+    hwu, hradlo] using hmain
 
 theorem deTurck_remainder_lower_scale_eq_included_higher_order_forcing
     (hDim : Module.finrank ℝ E = 3)

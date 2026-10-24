@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.Ite
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.RankZeroInner
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
 import DifferentialGeometry.Geometry.TensorField.RankZero
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Pointwise
 
 open DifferentialGeometry.TensorMetric (norm_eq_sqrt_tensorInnerPointwise
   riemannianFiberNormSq
@@ -15,7 +16,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Spectral
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -71,45 +72,9 @@ theorem hsC0_fiber_sq
       riemannianFiberNormSq (I := I) (M := M) g 0 s x (T.toSection x) ≤
         C ^ 2 * ‖ccTensorToHs (I := I) (M := M) g s
           ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) T‖ ^ 2 := by
-  classical
-  obtain ⟨Cpt, hCpt, hpt⟩ :=
-    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
-      (I := I) (M := M) g 0 s
-  obtain ⟨Chs, hChs, hhs⟩ := hsJet_le
-    (I := I) (M := M) g s (Module.finrank ℝ E / 2 + 1)
-  refine ⟨Cpt * Chs, mul_nonneg hCpt hChs, ?_⟩
-  intro T x
-  have hsq :
-      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤
-        (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
-    Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
-  have hsum :
-      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖ ≤
-        Chs * ‖ccTensorToHs (I := I) (M := M) g s
-          ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) T‖ := by
-    simpa [Nat.add_assoc] using hhs T
-  calc
-    riemannianFiberNormSq (I := I) (M := M) g 0 s x (T.toSection x)
-        ≤ Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 := hpt T x
-    _ ≤ Cpt ^ 2 *
-          (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
-      mul_le_mul_of_nonneg_left hsq (sq_nonneg Cpt)
-    _ ≤ Cpt ^ 2 *
-          (Chs * ‖ccTensorToHs (I := I) (M := M) g s
-            ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) T‖) ^ 2 :=
-      mul_le_mul_of_nonneg_left
-        (pow_le_pow_left₀
-          (Finset.sum_nonneg (fun j _ => norm_nonneg _)) hsum 2)
-        (sq_nonneg Cpt)
-    _ = (Cpt * Chs) ^ 2 *
-          ‖ccTensorToHs (I := I) (M := M) g s
-            ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) T‖ ^ 2 := by
-      ring
+  simpa only using
+    exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq (I := I) (M := M) g s
+      (Module.finrank ℝ E / 2 + 1) le_rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -140,7 +105,9 @@ theorem scalar0_abs_le_hs
       |TensorRSField.scalar0 T.toSection x| ≤
         C * ‖ccTensorToHs (I := I) (M := M) g 0
           ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) T‖ := by
-  obtain ⟨C, hC, hbound⟩ := hsC0_fiber_sq (I := I) (M := M) g 0
+  obtain ⟨C, hC, hbound⟩ :=
+    exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq (I := I) (M := M) g 0
+      (Module.finrank ℝ E / 2 + 1) le_rfl
   refine ⟨C, hC, ?_⟩
   intro T x
   have hsq :
@@ -163,41 +130,10 @@ theorem hs2_fiber_sq
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : SmoothCcTensor g 0 s) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 s x (T.toSection x) ≤
         C ^ 2 * ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) T‖ ^ 2 := by
-  classical
-  obtain ⟨Cpt, hCpt, hpt⟩ :=
-    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
-      (I := I) (M := M) g 0 s
-  obtain ⟨Chs, hChs, hhs⟩ := hsJet_le (I := I) (M := M) g s 2
-  refine ⟨Cpt * Chs, mul_nonneg hCpt hChs, ?_⟩
-  intro T x
-  have hrange : Finset.range (Module.finrank ℝ E / 2 + 2) = Finset.range 3 := by
+  have hk : Module.finrank ℝ E / 2 + 1 ≤ 2 := by
     rw [hDim]
-  have hpt' := hpt T x
-  rw [hrange] at hpt'
-  have hsq :
-      ∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤
-        (∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
-    Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
-  have hsum :
-      ∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 s j T‖ ≤
-        Chs * ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) T‖ := by
-    simpa using hhs T
-  calc
-    riemannianFiberNormSq (I := I) (M := M) g 0 s x (T.toSection x)
-        ≤ Cpt ^ 2 * ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 := hpt'
-    _ ≤ Cpt ^ 2 *
-          (∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
-      mul_le_mul_of_nonneg_left hsq (sq_nonneg Cpt)
-    _ ≤ Cpt ^ 2 *
-          (Chs * ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) T‖) ^ 2 :=
-      mul_le_mul_of_nonneg_left
-        (pow_le_pow_left₀
-          (Finset.sum_nonneg (fun j _ => norm_nonneg _)) hsum 2)
-        (sq_nonneg Cpt)
-    _ = (Cpt * Chs) ^ 2 *
-          ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) T‖ ^ 2 := by
-      ring
+  simpa only [Nat.cast_ofNat] using
+    exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq (I := I) (M := M) g s 2 hk
 
 theorem hs2_low2
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
@@ -231,11 +167,16 @@ theorem hs_grad_low2
           ((Module.finrank ℝ E / 2 + 2 : ℕ) : ℝ) T‖) ^ 2 := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
-      (I := I) (M := M) g 0 (s + 1)
-  obtain ⟨Chs, hChs, hhs⟩ := hsJet_le (I := I) (M := M) g s (Module.finrank ℝ E / 2 + 2)
-  let C : ℝ := Cpt * Chs + Chs + 1
+    exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq (I := I) (M := M) g (s + 1)
+      (Module.finrank ℝ E / 2 + 1) le_rfl
+  obtain ⟨Cgrad, hCgrad, hgrad⟩ :=
+    ccGrad_le (I := I) (M := M) g s 1 (Module.finrank ℝ E / 2 + 1)
+  obtain ⟨Cjet, hCjet, hjet⟩ :=
+    hsJet_le (I := I) (M := M) g s (Module.finrank ℝ E / 2 + 2)
+  let C : ℝ := max (Cpt * Cgrad) Cjet + 1
   have hC : 0 ≤ C := by dsimp [C]; positivity
+  have hCptC : Cpt * Cgrad ≤ C := by dsimp [C]; nlinarith [le_max_left (Cpt * Cgrad) Cjet]
+  have hCjetC : Cjet ≤ C := by dsimp [C]; nlinarith [le_max_right (Cpt * Cgrad) Cjet]
   refine ⟨C, hC, ?_⟩
   intro T
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g s
@@ -243,68 +184,78 @@ theorem hs_grad_low2
   let V : SmoothCcTensor g 0 (s + 1) :=
     covGrad (I := I) (M := M) g 0 s T
   have hN : 0 ≤ N := norm_nonneg _
-  have hCptChs : Cpt * Chs ≤ C := by dsimp [C]; nlinarith
-  have hChsC : Chs ≤ C := by dsimp [C]; nlinarith [mul_nonneg hCpt hChs]
-  have hlin :
-      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖ ≤ Chs * N := by
-    simpa [N] using hhs T
+  have hkcast : (((Module.finrank ℝ E / 2 + 1) + 1 : ℕ) : ℝ) =
+      ((Module.finrank ℝ E / 2 + 2 : ℕ) : ℝ) := by congr 1
+  have hgradT : ‖ccTensorToHs (I := I) (M := M) g (s + 1)
+      ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
+        (iteratedCovGrad (I := I) g 0 s 1 T)‖ ≤ Cgrad * N := by
+    have h := hgrad T
+    rw [hkcast] at h
+    simpa only [N] using h
+  have hptT : ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x (V.toSection x) ≤
+        (C * N) ^ 2 := by
+    intro x
+    calc
+      riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x (V.toSection x)
+          ≤ Cpt ^ 2 * ‖ccTensorToHs (I := I) (M := M) g (s + 1)
+              ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) V‖ ^ 2 := hpt V x
+      _ = Cpt ^ 2 * ‖ccTensorToHs (I := I) (M := M) g (s + 1)
+              ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
+                (iteratedCovGrad (I := I) g 0 s 1 T)‖ ^ 2 := by rfl
+      _ ≤ Cpt ^ 2 * (Cgrad * N) ^ 2 :=
+        mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hgradT 2) (sq_nonneg Cpt)
+      _ = (Cpt * Cgrad * N) ^ 2 := by ring
+      _ ≤ (C * N) ^ 2 := by
+        exact pow_le_pow_left₀ (mul_nonneg (mul_nonneg hCpt hCgrad) hN)
+          (mul_le_mul_of_nonneg_right hCptC hN) 2
   have hshift :
-      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 ≤
+      (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) =
+        ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ ^ 2 := by
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [show V = covGrad (I := I) (M := M) g 0 s T from rfl,
+      grad_jet_norm (I := I) (M := M) g s j T]
+  have hwin :
+      (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ ^ 2) ≤
         ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
           ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 := by
-    have hreindex :
-        ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 =
-          ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ ^ 2 := by
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [show V = covGrad (I := I) (M := M) g 0 s T from rfl,
-        grad_jet_norm (I := I) (M := M) g s j T]
-    rw [hreindex,
-      Finset.sum_range_succ' (fun i => ‖iteratedCovGrad (I := I) g 0 s i T‖ ^ 2)
-        (Module.finrank ℝ E / 2 + 2)]
+    rw [Finset.sum_range_succ'
+      (fun i => ‖iteratedCovGrad (I := I) g 0 s i T‖ ^ 2)
+      (Module.finrank ℝ E / 2 + 2)]
     exact le_add_of_nonneg_right (sq_nonneg _)
-  have hsqsum :
-      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤
+  have hsq :
+      (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
+          ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2) ≤
         (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
           ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 :=
     Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
-  have hlin_sq :
+  have hlin :
       (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 ≤
-        (Chs * N) ^ 2 :=
-    pow_le_pow_left₀ (Finset.sum_nonneg (fun j _ => norm_nonneg _)) hlin 2
-  have hVjet :
-      ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-          ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 ≤
-        (C * N) ^ 2 := by
+          ‖iteratedCovGrad (I := I) g 0 s j T‖) ≤ Cjet * N := by
+    have h := hjet T
+    simpa only [N] using h
+  have hjetT :
+      (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+          ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ (C * N) ^ 2 := by
     calc
+      _ = ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
+            ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ ^ 2 := hshift
+      _ ≤ ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
+            ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 := hwin
       _ ≤ (∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
-          ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 := hshift.trans hsqsum
-      _ ≤ (Chs * N) ^ 2 := hlin_sq
+            ‖iteratedCovGrad (I := I) g 0 s j T‖) ^ 2 := hsq
+      _ ≤ (Cjet * N) ^ 2 :=
+        pow_le_pow_left₀ (Finset.sum_nonneg (fun j _ => norm_nonneg _)) hlin 2
       _ ≤ (C * N) ^ 2 :=
-        pow_le_pow_left₀ (mul_nonneg hChs hN)
-          (mul_le_mul_of_nonneg_right hChsC hN) 2
+        pow_le_pow_left₀ (mul_nonneg hCjet hN)
+          (mul_le_mul_of_nonneg_right hCjetC hN) 2
   constructor
   · intro x
-    have hpt' := hpt V x
-    calc
-      riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-          (V.toSection x)
-          ≤ Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-              ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 := hpt'
-      _ ≤ Cpt ^ 2 * (Chs * N) ^ 2 :=
-        mul_le_mul_of_nonneg_left
-          (hshift.trans (hsqsum.trans hlin_sq)) (sq_nonneg Cpt)
-      _ = (Cpt * Chs * N) ^ 2 := by ring
-      _ ≤ (C * N) ^ 2 :=
-        pow_le_pow_left₀
-          (mul_nonneg (mul_nonneg hCpt hChs) hN)
-          (mul_le_mul_of_nonneg_right hCptChs hN) 2
-  · exact hVjet
+    simpa only [V, N] using hptT x
+  · simpa only [V, N] using hjetT
 
 theorem hs3_grad_low2
     (hDim : Module.finrank ℝ E = 3)

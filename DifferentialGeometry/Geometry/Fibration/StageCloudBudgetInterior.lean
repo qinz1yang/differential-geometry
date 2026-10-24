@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
 import DifferentialGeometry.Geometry.Fibration.StageClouds
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+import DifferentialGeometry.Geometry.Metric.CloudCoverBudget
 
 set_option autoImplicit false
 
@@ -42,30 +43,8 @@ theorem stage_selection_budget_kernel (k : ℕ) (bb : ℝ) :
             ∀ x ∈ S, ∀ y ∈ ball x (8 * bb * r x),
               (∑ i ∈ hI.toFinset, ‖fderiv ℝ (fun y' => ballCutoff i (40 * bb * r i)
                   (2 * (40 * bb * r i)) y' / (∑ a ∈ hI.toFinset,
-                    ballCutoff a (40 * bb * r a) (2 * (40 * bb * r a)) y')) y‖) ≤ cw / r x)) := by
-  classical
-  by_cases hbb : 1 ≤ bb
-  swap
-  · exact ⟨0, le_rfl, fun h => (hbb h).elim⟩
-  obtain ⟨cw, hcw, hW⟩ :=
-    exists_selection_weight_deriv_bound.{0} k bb (5 / 3) hbb (by norm_num)
-  refine ⟨cw, hcw, fun _ => ?_⟩
-  intro H _ _ _ S St hSSt r hr plane hdim hscale δc hδ hint hcloud I hI hIS hdisj
-  refine ⟨fun x hx => ?_, fun htube x hx y hy => ?_⟩
-  · have hgeo := large_cloud_selected_center_geometry S St hSSt r (fun x : S => plane x) k
-      (fun x => hdim x x.2) I hIS hI hdisj hr bb (5 / 3) δc hbb (by norm_num) hδ hint hscale
-      (fun x => hcloud x x.2) ⟨x, hx⟩
-    have hrx := hr x hx
-    refine ⟨hgeo.1.trans ?_, fun i hi hmeet => ?_⟩
-    · have hbase : (1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * bb : ℝ) ≤
-          1 + 2 * (5 / 3) * 165 * bb := by linarith
-      have h0 : (0 : ℝ) ≤ 1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * bb := by linarith
-      exact (pow_le_pow_left₀ h0 hbase k).trans (Nat.le_ceil _)
-    · obtain ⟨h1, h2, h3, -⟩ := hgeo.2 i ⟨hi, hmeet⟩
-      refine ⟨h1, h2, h3.trans_le ?_⟩
-      have h0 : 0 ≤ bb * r x := by positivity
-      nlinarith
-  · exact hW H S St hSSt r plane hdim hr δc hδ hint hscale hcloud I hI hIS hdisj htube x hx y hy
+                    ballCutoff a (40 * bb * r a) (2 * (40 * bb * r a)) y')) y‖) ≤ cw / r x)) :=
+  DifferentialGeometry.Geometry.Metric.exists_selection_cutoff_budget.{0} k bb
 
 local instance instMetricNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -142,7 +121,8 @@ theorem nb_cw_stage_selection :
                   (2 * (40 * bb * (sg * ρ (sel i)))) y' / (∑ a ∈ hI.toFinset,
                     ballCutoff a (40 * bb * (sg * ρ (sel a))) (2 * (40 * bb * (sg * ρ (sel a))))
                       y')) y‖) ≤ cw st bb / (sg * ρ (sel x))) := by
-  have hex := fun (st : Fin 3) (bb : ℝ) => stage_selection_budget_kernel (gafStageDim st) bb
+  have hex := fun (st : Fin 3) (bb : ℝ) =>
+    DifferentialGeometry.Geometry.Metric.exists_selection_cutoff_budget (gafStageDim st) bb
   choose cw hcw using hex
   refine ⟨cw, fun st bb hbb => ⟨(hcw st bb).1, ?_⟩⟩
   have hK := (hcw st bb).2 hbb

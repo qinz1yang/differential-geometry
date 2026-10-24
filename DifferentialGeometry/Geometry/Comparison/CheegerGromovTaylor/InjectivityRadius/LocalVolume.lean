@@ -7,13 +7,13 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open Bundle Set Manifold MeasureTheory
+open Bundle Set _root_.Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 

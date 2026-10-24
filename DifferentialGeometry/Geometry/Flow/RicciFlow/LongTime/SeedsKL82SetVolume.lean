@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Geometry.Measure.MetricComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.VolumeComparison
 
 set_option autoImplicit false
 
@@ -29,34 +30,13 @@ theorem inner_le_exp_of_ricci_lower
       -k * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v) :
     (S.base.metric b).inner x v v ≤
       Real.exp (2 * k * (b - a)) * (S.base.metric a).inner x v v := by
-  let f : ℝ → ℝ := fun t => (S.base.metric t).inner x v v
-  have hpde := metricPDE_Icc S hS hcar hreg
-  have hd (t : ℝ) (ht : t ∈ Icc a b) :
-      HasDerivWithinAt (fun r => Real.exp (-2 * k * r) * f r)
-        (Real.exp (-2 * k * t) *
-          (-2 * ricciTensor (S.base.metric t) x v v - 2 * k * f t)) (Icc a b) t := by
-    convert (((hasDerivAt_id t).const_mul (-2 * k)).exp.hasDerivWithinAt.mul
-      (hpde t ht x v v)) using 1 <;> first | rfl | (dsimp [f]; ring)
-  have hanti : AntitoneOn (fun r => Real.exp (-2 * k * r) * f r) (Icc a b) := by
-    apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a b)
-    · intro t ht
-      exact (hd t ht).continuousWithinAt
-    · intro t ht
-      exact (hd t (interior_subset ht)).mono interior_subset
-    · intro t ht
-      apply mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le
-      have hh := hRic t (interior_subset ht)
-      dsimp [f]
-      linarith
-  have hh := mul_le_mul_of_nonneg_left
-    (hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab) (Real.exp_pos (2 * k * b)).le
-  have he (r : ℝ) : Real.exp (2 * k * b) * (Real.exp (-2 * k * r) * f r) =
-      Real.exp (2 * k * (b - r)) * f r := by
-    rw [← mul_assoc, ← Real.exp_add]
-    congr 2
-    ring
-  rw [he, he, sub_self, mul_zero, Real.exp_zero, one_mul] at hh
-  exact hh
+  let _ : CompleteSpace ThreeSpace := FiniteDimensional.complete ℝ ThreeSpace
+  exact DifferentialGeometry.RicciFlow.metric_inner_le_exp_mul_of_ricci_lower_bound
+    (I := ThreeModel) (M := M) S hS hab hcar hreg x v
+    (fun t ht => by
+      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
+        metricRicciAt_apply_eq_ricciTensor] using
+        hRic t (Ioo_subset_Icc_self ht))
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -70,17 +50,10 @@ theorem setVolume_le_exp_of_ricci_lower [SigmaCompactSpace M]
     riemannianVolumeMeasure ThreeModel M (S.base.metric b) A ≤
       ENNReal.ofReal (Real.exp (3 * k * (b - a))) *
         riemannianVolumeMeasure ThreeModel M (S.base.metric a) A := by
-  have hh := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-    (S.base.metric a) (S.base.metric b) (Real.exp_pos (2 * k * (b - a))) hA
-    (fun x hx v => inner_le_exp_of_ricci_lower S hS hab hcar hreg x v
-      (fun t ht => hRic t ht x hx v))
-  have he : Real.sqrt (Real.exp (2 * k * (b - a)) ^ Module.finrank ℝ ThreeSpace) =
-      Real.exp (3 * k * (b - a)) := by
-    rw [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]]
-    rw [← Real.exp_nat_mul, ← Real.exp_half]
-    congr 1
-    ring
-  rwa [he] at hh
+  have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  convert DifferentialGeometry.PDE.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
+    (I := ThreeModel) (M := M) S hS hab hcar hreg hA hRic using 2
+  norm_num [hfin]
 
 theorem setVolume_ge_exp_of_ricci_lower [SigmaCompactSpace M]
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)

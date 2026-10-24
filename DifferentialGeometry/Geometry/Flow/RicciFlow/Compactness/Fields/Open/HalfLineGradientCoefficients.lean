@@ -6,7 +6,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Set
+open _root_.Bundle Set
 open Geometry.Curvature Geometry.Operator Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology
 

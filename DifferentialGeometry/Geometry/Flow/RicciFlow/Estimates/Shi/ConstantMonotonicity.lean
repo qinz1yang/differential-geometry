@@ -10,9 +10,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 section ScalarMonotonicity
 

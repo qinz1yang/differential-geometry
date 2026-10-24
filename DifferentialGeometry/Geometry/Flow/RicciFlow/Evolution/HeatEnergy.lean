@@ -24,6 +24,7 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.DirichletEnergy
 
 set_option autoImplicit false
 
@@ -151,84 +152,59 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
       (-2 * ∫ x, ut x * laplacian (I := I)
           (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
+  have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_integral_normGradSqFun_of_ricciFlow
+    S hS ht hu hut htime
+  refine hgen.congr_deriv ?_
   have hslice (s : ℝ) (hs : s ∈ D.regular) :
       ContMDiff I 𝓘(ℝ, ℝ) ∞ (u s) := by
     intro x
     exact (hu.contMDiffAt
       ((D.regular_isOpen.prod isOpen_univ).mem_nhds ⟨hs, mem_univ x⟩)).comp x
         (contMDiffAt_const.prodMk contMDiffAt_id)
-  have hswap := DifferentialGeometry.fixedBaseOnRegularity_of_timeDerivWithin
-    (I := I) (timeSet := D.regular) (regularSet := {t}) (u := (univ : Set M))
-    (F := u) (Ft := fun _ => ut)
-    (by intro s hs; rcases mem_singleton_iff.mp hs with rfl; exact ht)
-    (by intro s hs; rcases mem_singleton_iff.mp hs with rfl
-        exact D.regular_isOpen.mem_nhds ht)
-    (by
-      intro s hs x _
-      rcases mem_singleton_iff.mp hs with rfl
-      exact (hu.contMDiffAt
-        ((D.regular_isOpen.prod isOpen_univ).mem_nhds ⟨ht, mem_univ x⟩)).of_le
-          (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
-    (fun s hs x _ => (hslice s hs).mdifferentiable (by simp) x)
-    (fun _ _ x _ => hut.mdifferentiable (by simp) x)
-    (by intro s hs x; rcases mem_singleton_iff.mp hs with rfl
-        exact (htime x).hasDerivWithinAt)
-  have hgram := fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn
-    (Set.Subset.rfl) α i j
-  have hgrad := gradSq_joint (I := I) S.family.metric D.regular_isOpen hgram u hu
-  have hfirst := first_var_joint (I := I) (M := M)
-    (f := fun s x => (S.family.metric s).inner x
-      (gradientFun (I := I) (S.family.metric s) (u s) x)
-      (gradientFun (I := I) (S.family.metric s) (u s) x))
-    D.regular_isOpen ht hgram hgrad
-  change HasDerivAt
-    (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
-      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s))) _ t at hfirst
-  have hpde (x : M) (v w : TangentSpace I x) :
-      HasDerivAt (fun s => (S.family.metric s).inner x v w)
-        (-2 * ricciTensor (I := I) (S.family.metric t) x v w) t := by
-    have h := metricDerivAt S hS ⟨t, ht⟩ x v w
-    change HasDerivAt _
-      (-2 * metricRicciAt (I := I) (S.family.metric t) x (vec2 v w)) t at h
-    simpa only [DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor] using h
-  have htrace := traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
-    (I := I) S.family.metric hpde
-  refine hfirst.congr_deriv ?_
+  have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
+    (I := I) (S.family.metric t) hut (hslice t ht) (HasCompactSupport.of_compactSpace _)
+  change (∫ x, (S.family.metric t).inner x
+      (gradientFun (I := I) (S.family.metric t) ut x)
+      (gradientFun (I := I) (S.family.metric t) (u t) x)
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
+    -∫ x, ut x * ΔG (I := I) (S.family.metric t) ⟨u t, hslice t ht⟩ x
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) at hgreen
   calc
-    _ = ∫ x, 2 * (S.family.metric t).inner x
+    (∫ x, 2 * (S.family.metric t).inner x
         (gradientFun (I := I) (S.family.metric t) ut x)
-        (gradientFun (I := I) (S.family.metric t) (u t) x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
+        (gradientFun (I := I) (S.family.metric t) (u t) x) +
+        2 * ricciTensor (I := I) (S.family.metric t) x
+          (gradientFun (I := I) (S.family.metric t) (u t) x)
+          (gradientFun (I := I) (S.family.metric t) (u t) x) -
+        S.scalar t x * normGradSqFun (I := I) (S.family.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
+        ∫ x, 2 * (S.family.metric t).inner x
+          (gradientFun (I := I) (S.family.metric t) ut x)
+          (gradientFun (I := I) (S.family.metric t) (u t) x)
+          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
       apply integral_congr_ae
       filter_upwards [] with x
-      have hdf (v : TangentSpace I x) :
-          HasDerivAt (fun s => mvfderiv (I := I) (u s) x v)
-            (mvfderiv (I := I) ut x v) t :=
-        (hswap t (mem_singleton t) x (mem_univ x) v).hasDerivAt
-          (D.regular_isOpen.mem_nhds ht)
-      have hnorm := normGradSq_time (I := I) S.family.metric u ut (S.ricciAt t x)
-        (metricDerivAt S hS ⟨t, ht⟩ x) hdf
-      rw [hnorm.deriv, htrace x]
-      change 2 * metricRicciAt (I := I) (S.family.metric t) x
-          (fun a : Fin 2 => if a = 0 then _ else _) + _ + _ = _
-      rw [metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
-        (S.family.metric t) hdim x, Tensor0SSpace.smul_apply, metricTensor0S_apply]
-      simp only [ite_self, smul_eq_mul]
-      ring
+      have hzero : 2 * ricciTensor (I := I) (S.family.metric t) x
+            (gradientFun (I := I) (S.family.metric t) (u t) x)
+            (gradientFun (I := I) (S.family.metric t) (u t) x) -
+          S.scalar t x * normGradSqFun (I := I) (S.family.metric t) (u t) x = 0 := by
+        rw [ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two
+          (S.family.metric t) hdim x]
+        rw [show (S.family.metric t).inner x
+            (gradientFun (I := I) (S.family.metric t) (u t) x)
+            (gradientFun (I := I) (S.family.metric t) (u t) x) =
+          normGradSqFun (I := I) (S.family.metric t) (u t) x from rfl]
+        rw [show S.scalar t x = metricScalarAt (I := I) (S.family.metric t) x from rfl]
+        ring
+      linarith
     _ = 2 * ∫ x, (S.family.metric t).inner x
         (gradientFun (I := I) (S.family.metric t) ut x)
         (gradientFun (I := I) (S.family.metric t) (u t) x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) :=
       integral_const_mul _ _
-    _ = _ := by
-      have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
-        (I := I) (S.family.metric t) hut (hslice t ht) (HasCompactSupport.of_compactSpace _)
-      change (∫ x, (S.family.metric t).inner x
-          (gradientFun (I := I) (S.family.metric t) ut x)
-          (gradientFun (I := I) (S.family.metric t) (u t) x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
-        -∫ x, ut x * ΔG (I := I) (S.family.metric t) ⟨u t, hslice t ht⟩ x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) at hgreen
+    _ = -2 * ∫ x, ut x * laplacian (I := I)
+          (LeviCivita (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
       rw [hgreen]
       simp_rw [laplacian_levi_eq (S.family.metric t) (hslice t ht)]
       ring

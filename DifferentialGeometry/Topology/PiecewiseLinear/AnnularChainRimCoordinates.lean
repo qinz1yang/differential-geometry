@@ -233,7 +233,7 @@ private theorem revolutionOf_singleton_eq_range_rotatePoint (q : EuclideanSpace 
   · rintro ⟨c, rfl⟩
     exact mem_revolutionOf_rotatePoint hhalf ⟨q, by simp⟩ c
 
-private theorem exists_revolution_segment_homeomorph
+theorem exists_revolution_segment_homeomorph
     {p q : EuclideanSpace ℝ (Fin 3)} (hpq : p ≠ q)
     (hhalf : ∀ r ∈ segment ℝ p q, r 2 = 0 ∧ 0 < r 0) :
     ∃ e : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × unitInterval) ≃ₜ

@@ -8,6 +8,7 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Morse.NormalForm.Local
+import DifferentialGeometry.Analysis.Calculus.LocalExtremum
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology
@@ -72,8 +73,6 @@ theorem exists_isLocalMin_of_eqOn_cubic_compl_ball {r : ℝ}
   have hzout : z ∈ (Metric.ball (0 : MorseModel 2) r)ᶜ := by
     simp only [mem_compl_iff, Metric.mem_ball, dist_zero_right, hznorm, lt_self_iff_false,
       not_false_eq_true]
-  have hz : z ∈ Metric.closedBall (0 : MorseModel 2) (3 / 2) := by
-    simpa only [Metric.mem_closedBall, dist_zero_right, hznorm] using hr'.le
   have hzvalue : g z = r ^ 3 / 3 - r := by
     simpa only [z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       zero_pow (by decide : 2 ≠ 0), add_zero] using heq hzout
@@ -82,15 +81,13 @@ theorem exists_isLocalMin_of_eqOn_cubic_compl_ball {r : ℝ}
     have hproduct : 0 < (3 / 2 - r) * (r ^ 2 + 3 / 2 * r - 3 / 4) :=
       mul_pos (sub_pos.mpr hr') (by nlinarith [sq_nonneg (r - 1)])
     nlinarith
-  apply Metric.exists_isLocalMin_mem_ball hg.continuousOn hz
-  intro y hy
-  have hynorm : ‖y‖ = (3 / 2 : ℝ) := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using hy
-  have hyout : y ∈ (Metric.ball (0 : MorseModel 2) r)ᶜ := by
-    simp only [mem_compl_iff, Metric.mem_ball, dist_zero_right, hynorm]
-    exact not_lt.mpr hr'.le
-  rw [heq hyout]
-  exact hzlt.trans_le (cubic_suspension_sphere_lower_bound hy)
+  refine DifferentialGeometry.Analysis.exists_isLocalMin_of_eqOn_compl_ball
+    (g0 := fun x => x 0 ^ 3 / 3 - x 0 + x 1 ^ 2) (x0 := 0) (R := 3 / 2) hg
+    ⟨z, ?_, fun y hy => ?_⟩ ?_
+  · simpa only [Metric.mem_ball, dist_zero_right, hznorm] using hr'
+  · exact hzlt.trans_le (cubic_suspension_sphere_lower_bound
+      (by simpa [Metric.mem_sphere, dist_eq_norm] using hy))
+  · exact heq.mono (compl_subset_compl.mpr (Metric.ball_subset_ball hr'.le))
 
 theorem not_exists_regular_cubic_perturbation_supported_in_ball {r : ℝ}
     (hr : 1 ≤ r) (hr' : r < 3 / 2) :

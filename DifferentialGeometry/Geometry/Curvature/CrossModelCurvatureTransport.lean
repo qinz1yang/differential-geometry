@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 
 noncomputable section
 
@@ -82,16 +83,8 @@ theorem metricCurvatureOperatorNonnegative_pullbackCross
       algebraicCurvatureOperatorNonnegativeCone (I := J)) :
     metricAlgebraicCurvatureTensorAt (I := I)
         (Diffeomorph.pullbackMetricCross g Phi) x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := I) := by
-  apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-    (I := I) (Diffeomorph.pullbackMetricCross g Phi) x).mpr
-  intro n c v w
-  have htest :=
-    (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := J) g (Phi x)).mp hR n c
-        (fun i => mfderiv I J (Phi : M → N) x (v i))
-        (fun i => mfderiv I J (Phi : M → N) x (w i))
-  simpa only [metricRm04Standard_pullbackCross] using htest
+      algebraicCurvatureOperatorNonnegativeCone (I := I) :=
+  (metricAlgebraicCurvatureTensorAt_pullbackMetricCross_mem_nonnegativeCone_iff g Phi x).mpr hR
 
 end CurvatureOperator
 

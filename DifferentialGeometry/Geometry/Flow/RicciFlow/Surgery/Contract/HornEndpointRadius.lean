@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCylinde
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 import DifferentialGeometry.Geometry.Metric.Distance.ConnectedLevel
 import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+import DifferentialGeometry.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 noncomputable section
@@ -32,22 +33,21 @@ theorem exists_outer_horn_point_at_distance_in_side
   have htpos : 0 < t := (le_max_right T 0).trans_lt hT
   let b : positiveHornDomain := ⟨(y, t), mem_univ _, htpos⟩
   have hb : b ∈ U := htail b ((le_max_left T 0).trans_lt hT)
-  have hmap : Continuous (P.positiveHornMap c e) :=
-    (P.positiveHornMap_local c e).contMDiff.continuous
+  have hcont : ContinuousOn (fun z : positiveHornDomain =>
+      riemannianEDistOf D.terminal.metric (P.horn c e (y, s))
+        (P.positiveHornMap c e z)) (closure U) :=
+    ((continuous_riemannianEDist D.terminal.metric
+      (P.horn c e (y, s))).comp
+        (P.positiveHornMap_local c e).contMDiff.continuous).continuousOn
   have hnear : riemannianEDistOf D.terminal.metric (P.horn c e (y, s))
       (P.positiveHornMap c e ⟨(y, s), mem_univ _, hs⟩) < ENNReal.ofReal A := by
     change riemannianEDistOf D.terminal.metric (P.horn c e (y, s))
       (P.horn c e (y, s)) < ENNReal.ofReal A
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hA
-  have haimage : P.positiveHornMap c e ⟨(y, s), mem_univ _, hs⟩ ∈
-      closure (P.positiveHornMap c e '' U) :=
-    hmap.continuousOn.image_closure ⟨_, hcenter, rfl⟩
-  obtain ⟨z, ⟨w, hw, rfl⟩, hdist⟩ :=
-    exists_riemannianEDistOf_eq_of_isPreconnected_of_closure D.terminal.metric
-      (P.horn c e (y, s)) (hU.image (P.positiveHornMap c e) hmap.continuousOn)
-      haimage (mem_image_of_mem _ hb) hnear hfar.le
-  exact ⟨w, hw, hdist⟩
+  obtain ⟨z, hz, hdist⟩ :=
+    IsPreconnected.exists_eq_of_mem_closure hU hcont hcenter hb hnear hfar.le
+  exact ⟨z, hz, hdist⟩
 
 theorem exists_inner_horn_point_at_distance_in_side
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
@@ -82,22 +82,19 @@ theorem exists_inner_horn_point_at_distance_in_side
   obtain ⟨t, hfarT, htpos, htT⟩ := (hfarEvent.and (hpositive.and hbelow)).exists
   let b : positiveHornDomain := ⟨(y, t), mem_univ _, htpos⟩
   have hb : b ∈ U := hside b htT
-  have hmap : Continuous (P.positiveHornMap c e) :=
-    (P.positiveHornMap_local c e).contMDiff.continuous
+  have hcont : ContinuousOn (fun z : positiveHornDomain =>
+      riemannianEDistOf D.terminal.metric (P.horn c e (y, s))
+        (P.positiveHornMap c e z)) (closure U) :=
+    (hdist.comp (P.positiveHornMap_local c e).contMDiff.continuous).continuousOn
   have hnear : riemannianEDistOf D.terminal.metric (P.horn c e (y, s))
       (P.positiveHornMap c e ⟨(y, s), mem_univ _, hs⟩) < ENNReal.ofReal A := by
     change riemannianEDistOf D.terminal.metric (P.horn c e (y, s))
       (P.horn c e (y, s)) < ENNReal.ofReal A
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hA
-  have haimage : P.positiveHornMap c e ⟨(y, s), mem_univ _, hs⟩ ∈
-      closure (P.positiveHornMap c e '' U) :=
-    hmap.continuousOn.image_closure ⟨_, hcenter, rfl⟩
-  obtain ⟨z, ⟨w, hw, rfl⟩, hlevel⟩ :=
-    exists_riemannianEDistOf_eq_of_isPreconnected_of_closure D.terminal.metric
-      (P.horn c e (y, s)) (hU.image (P.positiveHornMap c e) hmap.continuousOn)
-      haimage (mem_image_of_mem _ hb) hnear hfarT.le
-  exact ⟨w, hw, hlevel⟩
+  obtain ⟨z, hz, hlevel⟩ :=
+    IsPreconnected.exists_eq_of_mem_closure hU hcont hcenter hb hnear hfarT.le
+  exact ⟨z, hz, hlevel⟩
 
 theorem exists_horn_side_points_at_distance
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)

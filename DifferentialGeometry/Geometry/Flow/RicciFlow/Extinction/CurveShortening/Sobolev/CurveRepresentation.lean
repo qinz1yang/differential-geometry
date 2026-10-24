@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.CurveSobolevRepresentation
 
 open private
   ambientCoordinate
@@ -61,17 +62,8 @@ private theorem continuous_fixedAmbientSobolev_slice
     (hc : c.SmoothOn (I := I) (Icc a b)) (hi : c.ImmersedOn (I := I) (Icc a b)) :
     Continuous (fun t : Icc a b =>
       fixedAmbientSobolev e g₀ (slice c hc hi t.val t.property)) := by
-  let : TopologicalSpace (SmoothImmersion (I := I) (M := M)) := smoothImmersionTopology e
-  let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a b)
-  have hconst : @Continuous Unit (CurveMap M) inferInstance
-      (smoothCylinderTopology e (Icc a b)) (fun _ => c) := continuous_const
-  have hpair : Continuous (fun q : Unit × Icc a b =>
-      slice c hc hi q.2.val q.2.property) :=
-    continuous_iff_continuousAt.mpr fun q =>
-      continuousAt_slice_smoothImmersion e hab hconst (fun _ => hc) (fun _ => hi) q
-  have hslice : Continuous (fun t : Icc a b => slice c hc hi t.val t.property) :=
-    hpair.comp ((continuous_const : Continuous (fun _ : Icc a b => ())).prodMk continuous_id)
-  exact (continuous_fixedAmbientSobolev e g₀).comp hslice
+  exact DifferentialGeometry.Geometry.CurveShortening.continuousOn_fixedAmbientSobolev_slice
+    e g₀ hab hc hi
 
 private theorem exists_continuousOn_fixedAmbientSobolev_curve
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -95,8 +87,8 @@ private theorem exists_continuousOn_fixedAmbientSobolev_curve
       W t = fixedAmbientSobolev e g₀ (slice c hc hi t ht) := dite_eq_left ht
   refine ⟨W, ?_, hW, ?_⟩
   · apply continuousOn_iff_continuous_domRestrict.mpr
-    exact (continuous_fixedAmbientSobolev_slice e g₀ hab hc hi).congr
-      (fun t => (hW t.val t.property).symm)
+    exact (DifferentialGeometry.Geometry.CurveShortening.continuousOn_fixedAmbientSobolev_slice
+      e g₀ hab hc hi).congr (fun t => (hW t.val t.property).symm)
   · intro t ht z
     rw [hW t ht]
     exact scalarH1PiToContinuous_fixedAmbientSobolev e g₀ (slice c hc hi t ht) z

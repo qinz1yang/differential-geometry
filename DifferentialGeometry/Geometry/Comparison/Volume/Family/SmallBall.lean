@@ -26,7 +26,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry.Integral.Measure
-open Bundle MeasureTheory Metric Set
+open Bundle MeasureTheory _root_.Metric Set
 
 universe u uE uH
 

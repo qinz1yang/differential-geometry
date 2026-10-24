@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
+import Mathlib.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 
@@ -99,16 +100,15 @@ end SquareShift
 theorem mem_Ioo_of_forall_ne {f : ℝ → ℝ} {I : Set ℝ} (hI : IsPreconnected I)
     (hf : ContinuousOn f I) {a b : ℝ} (hne : ∀ y ∈ I, f y ≠ a ∧ f y ≠ b) {y₀ : ℝ}
     (hy₀ : y₀ ∈ I) (hab : f y₀ ∈ Ioo a b) : ∀ y ∈ I, f y ∈ Ioo a b := by
-  have himg : IsPreconnected (f '' I) := hI.image f hf
   intro y hy
-  by_contra hn
-  rw [mem_Ioo, not_and_or, not_lt, not_lt] at hn
-  rcases hn with hn | hn
-  · obtain ⟨x, hx, hxa⟩ := himg.Icc_subset (mem_image_of_mem f hy) (mem_image_of_mem f hy₀)
-      ⟨hn, hab.1.le⟩
+  constructor
+  · by_contra h
+    obtain ⟨x, hx, hxa⟩ := hI.intermediate_value hy hy₀ hf
+      (show a ∈ Icc (f y) (f y₀) from ⟨le_of_not_gt h, hab.1.le⟩)
     exact (hne x hx).1 hxa
-  · obtain ⟨x, hx, hxb⟩ := himg.Icc_subset (mem_image_of_mem f hy₀) (mem_image_of_mem f hy)
-      ⟨hab.2.le, hn⟩
+  · by_contra h
+    obtain ⟨x, hx, hxb⟩ := hI.intermediate_value hy₀ hy hf
+      (show b ∈ Icc (f y₀) (f y) from ⟨hab.2.le, le_of_not_gt h⟩)
     exact (hne x hx).2 hxb
 
 theorem lift_add_int_of_eq_one {φ : TDiff} (h : torusMatrix φ = 1) {Φ : ℝ × ℝ → ℝ × ℝ}

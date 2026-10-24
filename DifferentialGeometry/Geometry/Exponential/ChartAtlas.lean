@@ -156,17 +156,20 @@ theorem contMDiff_scaledExp_fam (X : ∀ y : M, TangentSpace I y)
 
 theorem fderiv_injective_of_close {L : E →L[ℝ] E}
     (hLb : ‖L - ContinuousLinearMap.id ℝ E‖ ≤ 1 / 2) : Function.Injective L := by
-  rw [injective_iff_map_eq_zero]
-  intro v hv
-  have h1 : ‖v‖ ≤ 1 / 2 * ‖v‖ := by
-    have : (L - ContinuousLinearMap.id ℝ E) v = -v := by
-      have hv' : L v = 0 := hv
-      simp [hv']
-    calc ‖v‖ = ‖(L - ContinuousLinearMap.id ℝ E) v‖ := by rw [this, norm_neg]
-      _ ≤ ‖L - ContinuousLinearMap.id ℝ E‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
-      _ ≤ 1 / 2 * ‖v‖ := mul_le_mul_of_nonneg_right hLb (norm_nonneg _)
-  have : ‖v‖ ≤ 0 := by linarith
-  exact norm_le_zero_iff.mp this
+  have hnorm : ‖ContinuousLinearMap.id ℝ E - L‖ < 1 := by
+    rw [norm_sub_rev]
+    exact lt_of_le_of_lt hLb (by norm_num)
+  obtain ⟨u, hu⟩ := IsUnit.one_sub_of_norm_lt_one hnorm
+  have huL : (↑u : E →L[ℝ] E) = L := by
+    simpa only [ContinuousLinearMap.one_def, sub_sub_cancel] using hu
+  have hleft : Function.LeftInverse (fun v : E => (↑u⁻¹ : E →L[ℝ] E) v) L := by
+    intro v
+    have h : (↑u⁻¹ : E →L[ℝ] E) * L = 1 := by
+      rw [← huL]
+      exact u.inv_mul
+    have hv := congrArg (fun f : E →L[ℝ] E => f v) h
+    simpa using hv
+  exact hleft.injective
 
 theorem scaledExp_immersion (c : M) (X : ∀ y : M, TangentSpace I y)
     (hX : ContMDiff I I.tangent ∞ (secBundle X)) (μ : ℝ) {x : E}
@@ -264,30 +267,16 @@ theorem lebesgue_riemannian [RegularSpace M] {ι : Type*} {D : Set M} (hD : IsCo
     {U : ι → Set M} (hU : ∀ i, IsOpen (U i)) (hDU : D ⊆ ⋃ i, U i) :
     ∃ δ : ℝ≥0∞, 0 < δ ∧ ∀ p ∈ D, ∀ q : M, Manifold.riemannianEDist I p q < δ →
       ∃ i, p ∈ U i ∧ q ∈ U i := by
-  have hc : ∀ x ∈ D, ∃ c : ℝ≥0∞, 0 < c ∧ ∃ i, {y | Manifold.riemannianEDist I x y < c} ⊆ U i := by
-    intro x hx
-    obtain ⟨i, hi⟩ := mem_iUnion.mp (hDU hx)
-    obtain ⟨c, hc, hsub⟩ := setOfPred_riemannianEDist_lt_subset_nhds' I ((hU i).mem_nhds hi)
-    exact ⟨c, hc, i, hsub⟩
-  choose! c hcpos hci using hc
-  have hnb : ∀ x ∈ D, {y | Manifold.riemannianEDist I x y < c x / 2} ∈ 𝓝 x := by
-    intro x hx
-    exact eventually_riemannianEDist_lt I x (ENNReal.half_pos (hcpos x hx).ne')
-  obtain ⟨t, htcov⟩ := hD.elim_nhds_subcover' (fun x _ => {y | Manifold.riemannianEDist I x y < c x / 2})
-    (fun x hx => hnb x hx)
-  refine ⟨t.inf (fun x : D => c x / 2), ?_, ?_⟩
-  · exact (Finset.lt_inf_iff ENNReal.zero_lt_top).mpr (fun x _ => ENNReal.half_pos (hcpos x x.2).ne')
-  · intro p hp q hpq
-    obtain ⟨x, hxt, hpx⟩ := mem_iUnion₂.mp (htcov hp)
-    have hle : t.inf (fun x : D => c x / 2) ≤ c x / 2 := Finset.inf_le hxt
-    obtain ⟨i, hi⟩ := hci x x.2
-    refine ⟨i, hi ?_, hi ?_⟩
-    · exact lt_of_lt_of_le hpx (ENNReal.half_le_self)
-    · calc Manifold.riemannianEDist I (x : M) q
-          ≤ Manifold.riemannianEDist I (x : M) p + Manifold.riemannianEDist I p q :=
-            Manifold.riemannianEDist_triangle
-        _ < c x / 2 + c x / 2 := ENNReal.add_lt_add hpx (lt_of_lt_of_le hpq hle)
-        _ = c x := ENNReal.add_halves _
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
+  let : EMetricSpace M := EMetricSpace.ofT0PseudoEMetricSpace M
+  obtain ⟨δ, hδ, hleb⟩ := lebesgue_number_lemma_of_emetric (γ := M) hD hU hDU
+  refine ⟨δ, hδ, ?_⟩
+  intro p hp q hpq
+  obtain ⟨i, hi⟩ := hleb p hp
+  refine ⟨i, hi ?_, hi ?_⟩
+  · exact Metric.mem_eball_self hδ
+  · rw [Metric.mem_eball, edist_comm]
+    exact hpq
 
 theorem exists_pos_forall_le_fin (n : ℕ) (e : Fin n → ℝ) (he : ∀ i, 0 < e i) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ i, ρ ≤ e i := by

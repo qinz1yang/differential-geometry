@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Exponent
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTimeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.FixedPoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
+import DifferentialGeometry.Analysis.Integration.Lp.Const
 
 noncomputable section
 
@@ -50,12 +51,8 @@ theorem norm_timeConstL2_le (T : ℝ) (x : X) :
 omit [CompleteSpace X] [CompleteSpace Y] in
 theorem compLpL_timeConstL2 (L : X →L[ℝ] Y) (T : ℝ) (x : X) :
     L.compLpL 2 (timeMeasure T) (timeConstL2 T x) = timeConstL2 T (L x) := by
-  refine Lp.ext ?_
-  have h1 := L.coeFn_compLpL (p := 2) (μ := timeMeasure T) (timeConstL2 T x)
-  have h2 := timeConstL2_coeFn (X := X) T x
-  have h3 := timeConstL2_coeFn (X := Y) T (L x)
-  filter_upwards [h1, h2, h3] with t ht1 ht2 ht3
-  rw [ht1, ht2, ht3]
+  simpa [timeConstL2] using
+    ContinuousLinearMap.compLpL_const (μ := timeMeasure T) L x
 
 end TimeConst
 

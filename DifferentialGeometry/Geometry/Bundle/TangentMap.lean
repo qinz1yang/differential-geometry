@@ -3,6 +3,38 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 open Bundle Manifold Set
 open scoped Bundle Manifold Topology
 
+namespace ContinuousOn
+
+variable {E F H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+  [TopologicalSpace X]
+
+theorem mfderiv_apply_tangentFamily {O : Set M} {G : M → F} {S : Set X}
+    {φ : X → M} {v : (y : X) → TangentSpace I (φ y)}
+    (hO : IsOpen O) (hG : ContMDiffOn I 𝓘(ℝ, F) 1 G O)
+    (hφO : MapsTo φ S O)
+    (hv : ContinuousOn (fun y : X => (⟨φ y, v y⟩ : TangentBundle I M)) S) :
+    ContinuousOn (fun y : X => mfderiv I 𝓘(ℝ, F) G (φ y) (v y)) S := by
+  have h1 := hG.continuousOn_tangentMapWithin le_rfl hO.uniqueMDiffOn
+  have h2 : ContinuousOn (fun y : X => tangentMapWithin I 𝓘(ℝ, F) G O
+      (⟨φ y, v y⟩ : TangentBundle I M)) S :=
+    h1.comp hv (fun y hy => hφO hy)
+  have h3 : ContinuousOn (fun y : X => (tangentBundleModelSpaceHomeomorph
+      𝓘(ℝ, F) (tangentMapWithin I 𝓘(ℝ, F) G O
+      (⟨φ y, v y⟩ : TangentBundle I M))).2) S :=
+    continuous_snd.comp_continuousOn
+      ((tangentBundleModelSpaceHomeomorph 𝓘(ℝ, F)).continuous.comp_continuousOn h2)
+  refine h3.congr fun y hy => ?_
+  change _ = ((tangentBundleModelSpaceHomeomorph 𝓘(ℝ, F))
+    (tangentMapWithin I 𝓘(ℝ, F) G O (⟨φ y, v y⟩ : TangentBundle I M))).2
+  rw [tangentMapWithin_eq_tangentMap (hO.uniqueMDiffOn _ (hφO hy))
+    ((hG.contMDiffAt (hO.mem_nhds (hφO hy))).mdifferentiableAt (by simp))]
+  rfl
+
+end ContinuousOn
+
 namespace ContMDiffOn
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

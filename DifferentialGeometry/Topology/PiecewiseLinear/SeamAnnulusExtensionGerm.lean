@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionMatching
+import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
 
 open Set Topology
 
@@ -85,7 +86,7 @@ theorem IsPLHomeomorphOn.exists_annulus_map_matching_short_core_charts
   have hsmall₁ : ρ₁ '' (S ×ˢ Icc (0 : ℝ) e) ⊆ ρ₁ '' (S ×ˢ Icc (0 : ℝ) e₁) :=
     image_mono (prod_mono_right (Icc_subset_Icc le_rfl (min_le_right e₀ e₁)))
   obtain ⟨F, hF, hFzero, hFtop, hFmatch⟩ :=
-    hφ.exists_annulus_map_matching_rim_collars he hδ₀ hδ₁ hz₀ hz₁
+    exists_annulus_homeomorph_matching_rim_collars hφ hδ₀ hδ₁ hz₀ hz₁
       ((image_mono hsmall).trans hρ₀.image_eq.subset |>.trans hW₀A)
       ((image_mono hsmall).trans hρ₁.image_eq.subset |>.trans hW₁A)
       (disjoint_left.mpr fun z hz hz' => he₀O (hsmall₀ hz) hz')

@@ -113,11 +113,9 @@ theorem regularLeastArea_metric_bounds
     (γ : regularContractibleLoop E M) :
     a ^ 2 * regularLeastArea g γ ≤ regularLeastArea h γ ∧
       regularLeastArea h γ ≤ b ^ 2 * regularLeastArea g γ := by
-  refine ⟨?_, regularLeastArea_metric_upper g h (sq_pos_of_pos hb) hhi γ⟩
-  have hl := regularLeastArea_metric_upper h g (inv_pos.mpr (sq_pos_of_pos ha))
-    (metric_lower_inverse_upper g h (sq_pos_of_pos ha) hlo) γ
-  rw [← div_eq_inv_mul] at hl
-  simpa only [mul_comm] using (le_div_iff₀ (sq_pos_of_pos ha)).mp hl
+  have h := leastSpanningArea_metric_bounds g h ha hb hlo hhi
+    (regularContractibleToLipschitz g γ) (regularContractibleToLipschitz h γ) rfl
+  simpa only [regularLeastArea] using h
 
 theorem regularLeastArea_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (c : ℝ) (hc : 0 < c) (γ : regularContractibleLoop E M) :

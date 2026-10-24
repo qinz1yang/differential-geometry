@@ -42,7 +42,7 @@ theorem tensor04StdAt_eq_zero_of_sectional_eq_zero_of_curvatureOperator_nonnegat
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero
+private theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux
     (g : SmoothRiemannianMetric I M) (x : M)
     (hR : (⟨metricRm04At g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :
@@ -105,22 +105,16 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero
   rw [hupd] at hw
   exact hw
 
-theorem mem_curvatureOperatorImageAnnihilatorAt_iff_ricciSharp_eq_zero
+private theorem ricciSharp_eq_zero_of_ricciTensor_self_eq_zero_aux
     (g : SmoothRiemannianMetric I M) (x : M)
     (hR : (⟨metricRm04At g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (v : TangentSpace I x) :
-    v ∈ curvatureOperatorImageAnnihilatorAt g x
-      ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ ↔
-      ricciSharp g x v = 0 := by
-  constructor
-  · exact ricciSharp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt g x
-  · intro hv
-    apply mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero g x hR
-    rw [← inner_ricciSharp, hv]
-    simp
+    {v : TangentSpace I x} (hv : ricciTensor g x v v = 0) :
+    ricciSharp g x v = 0 := by
+  exact ricciSharp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt g x
+    (mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux g x hR hv)
 
 theorem curvatureOperatorImageAnnihilatorAt_eq_ker_ricciSharp
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -132,6 +126,39 @@ theorem curvatureOperatorImageAnnihilatorAt_eq_ker_ricciSharp
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ =
       (ricciSharp g x).ker := by
   ext v
-  exact mem_curvatureOperatorImageAnnihilatorAt_iff_ricciSharp_eq_zero g x hR v
+  constructor
+  · intro hv
+    exact ricciSharp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt g x hv
+  · intro hv
+    rw [LinearMap.mem_ker] at hv
+    have hv' : (ricciSharp g x) v = 0 := by simpa using hv
+    apply mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux g x hR
+    rw [← inner_ricciSharp, hv']
+    simp
+
+theorem mem_curvatureOperatorImageAnnihilatorAt_iff_ricciSharp_eq_zero
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hR : (⟨metricRm04At g x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :
+        algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    (v : TangentSpace I x) :
+    v ∈ curvatureOperatorImageAnnihilatorAt g x
+      ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ ↔
+      ricciSharp g x v = 0 := by
+  rw [curvatureOperatorImageAnnihilatorAt_eq_ker_ricciSharp g x hR]
+  exact LinearMap.mem_ker
+
+theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hR : (⟨metricRm04At g x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :
+        algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    {v : TangentSpace I x} (hv : ricciTensor g x v v = 0) :
+    v ∈ curvatureOperatorImageAnnihilatorAt g x
+      ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ :=
+  (mem_curvatureOperatorImageAnnihilatorAt_iff_ricciSharp_eq_zero g x hR v).mpr
+    (ricciSharp_eq_zero_of_ricciTensor_self_eq_zero_aux g x hR hv)
 
 end DifferentialGeometry.Geometry.Curvature

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+import DifferentialGeometry.Topology.Order.IntervalDistance
 
 namespace DifferentialGeometry.Topology
 
@@ -274,18 +275,23 @@ theorem exists_critical_gap (I : ModelWithCorners ℝ (Fin n → ℝ) H) {a' b' 
     (hcol : ∀ x, f x ∈ Icc a b → (f x ≤ a' ∨ b' ≤ f x) → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) :
     ∃ g > 0, ∀ p ∈ crit, g ≤ f p - a' ∧ g ≤ b' - f p := by
   classical
-  have hpos : ∀ p ∈ crit, 0 < min (f p - a') (b' - f p) := by
-    intro p hp
+  have hsub : f '' (crit : Set M) ⊆ Ioo a' b' := by
+    rintro y ⟨p, hp, rfl⟩
     obtain ⟨hpo, hpc⟩ := (hcrit p).1 hp
-    have h := hcol p (Ioo_subset_Icc_self hpo)
-    refine lt_min (sub_pos.2 (lt_of_not_ge fun h' => h (Or.inl h') hpc))
-      (sub_pos.2 (lt_of_not_ge fun h' => h (Or.inr h') hpc))
-  rcases crit.eq_empty_or_nonempty with hne | hne
-  · exact ⟨1, one_pos, fun p hp => by simp [hne] at hp⟩
-  · refine ⟨crit.inf' hne fun p => min (f p - a') (b' - f p), (Finset.lt_inf'_iff hne).2 hpos,
-      fun p hp => ?_⟩
-    have := Finset.inf'_le (fun p => min (f p - a') (b' - f p)) hp
-    exact ⟨this.trans (min_le_left _ _), this.trans (min_le_right _ _)⟩
+    have hx : f p ∈ Icc a b := Ioo_subset_Icc_self hpo
+    refine ⟨lt_of_not_ge fun h => ?_, lt_of_not_ge fun h => ?_⟩
+    · exact (hcol p hx (Or.inl h)) hpc
+    · exact (hcol p hx (Or.inr h)) hpc
+  rcases crit.eq_empty_or_nonempty with h | hne
+  · exact ⟨1, one_pos, fun p hp => by simp [h] at hp⟩
+  obtain ⟨p, hp⟩ := hne
+  have hpI := hsub ⟨p, hp, rfl⟩
+  have hab : a' < b' := hpI.1.trans hpI.2
+  have hK : IsCompact (f '' (crit : Set M)) := (crit.finite_toSet.image f).isCompact
+  obtain ⟨g, hg, hKg⟩ := exists_pos_subset_Icc_of_isCompact hab hK hsub
+  refine ⟨g, hg, fun p hp => ?_⟩
+  have hb := hKg ⟨p, hp, rfl⟩
+  exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
 
 theorem MorseStrip.connectedSpace_substrip [T2Space M] [I.Boundaryless] [SigmaCompactSpace M]
     (hf : MorseStrip I f a b) (hconn : ConnectedSpace (f ⁻¹' Icc a b)) {a' b' : ℝ}

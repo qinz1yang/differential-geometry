@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.ClosedCell.LipschitzRegularity
 import DifferentialGeometry.Topology.Handle.ClosedCell.ChartNeighborhood
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
 
 noncomputable section
 

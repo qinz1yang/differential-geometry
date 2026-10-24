@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
+import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
 
 open Set
 
@@ -122,11 +123,16 @@ theorem exists_geometricLink_boundary_pair_of_isPLBall
     (boundaryComplex_faces_finite 2 M).to_subtype
   let _ : Finite G.faces :=
     (Set.toFinite G.faces).to_subtype
-  have hman : IsCombinatorialManifoldWithBoundary 2 M :=
-    hM.isCombinatorialManifoldWithBoundary
   have hlinkBall : IsPLBall 1 (SimplicialComplex.geometricLink M {q}).space := by
-    have h := ((hman.mem_boundaryComplex_faces_iff M).mp hqB).2.2
-    simpa only [Finset.card_singleton, Nat.reduceSub] using h
+    obtain ⟨f, hf⟩ := hM
+    have hqM : {q} ∈ M.faces := boundaryComplex_faces_subset 2 M hqB
+    have hqImage : q ∈ f '' (simplexBoundary (stdVertices 1)
+        (stdVertices_affineIndependent 1)).space := by
+      rw [← boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex (n := 1) M hf]
+      exact (boundaryComplex 2 M).convexHull_subset_space hqB
+        (subset_convexHull ℝ _ (Finset.mem_singleton_self q))
+    exact (isPLBall_geometricLink_iff_of_isPLHomeomorphOn_stdSimplex (n := 1) M
+      (f := f) hf hqM).mpr hqImage
   have hsphere : IsPLSphere 0 G.space := by
     rw [show G = SimplicialComplex.geometricLink (boundaryComplex 2 M) {q} from rfl,
       geometricLink_boundaryComplex (n := 1) M q]

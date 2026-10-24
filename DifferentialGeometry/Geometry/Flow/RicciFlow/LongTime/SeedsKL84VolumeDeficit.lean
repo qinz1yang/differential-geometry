@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
 
 set_option autoImplicit false
 
@@ -146,37 +147,7 @@ theorem ballVolume_le_modelVolume_component (g : SmoothRiemannianMetric I3 M)
     (hg : RiemannianMetricComplete (I := I3) g) (x : M) {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
     (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
     ballVolume g x s ≤ ENNReal.ofReal (VolumeComparison.modelVolume (-κ) 3 s) := by
-  let C := connectedComponentOpen (I := I3) x
-  have : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := I3) x
-  have : SigmaCompactSpace C :=
-    (show IsClosed (C : Set M) from isClosed_connectedComponent).sigmaCompactSpace
-  let xC : C := ⟨x, mem_connectedComponent⟩
-  have hgC := Geometry.Metric.riemannianMetricComplete_restrictOpen_connCompOpen g x hg
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hballC : (Subtype.val : C → M) ⁻¹' riemannianBallOf g x s =
-      riemannianBallOf (g.restrictOpen C) xC s := by
-    ext q
-    change riemannianEDistOf g x q < _ ↔ riemannianEDistOf (g.restrictOpen C) xC q < _
-    rw [Geometry.Metric.edistOf_restrictOpen_connCompOpen]
-  have hsecC : ∀ q ∈ riemannianBallOf (g.restrictOpen C) xC s,
-      SectionalBoundedBelowAt (g.restrictOpen C) q (-κ) := by
-    intro q hq
-    rw [sectionalBoundedBelowAt_restrictOpen_iff]
-    rw [← hballC] at hq
-    exact hsec q hq
-  have hBG := ballVolume_le_modelVolume_of_sectional_three (g.restrictOpen C) hgC hdim xC
-    hκ hs hsecC
-  have hsub : riemannianBallOf g x s ⊆ (C : Set M) :=
-    Geometry.Metric.edistOf_ball_subset_connCompOpen g x s
-  let : MeasurableSpace M := borel M
-  have : BorelSpace M := ⟨rfl⟩
-  have hmeas : MeasurableSet (riemannianBallOf g x s) :=
-    (isOpen_riemannianBallOf g x s).measurableSet
-  have hvol := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
-    hmeas hsub
-  unfold ballVolume at hBG ⊢
-  rw [← hvol, hballC]
-  exact hBG
+  exact DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_le_modelVolume_of_sectional_lower_on_ball g hg (by simp [ThreeSpace]) x hκ hs hsec
 
 private theorem component_case_O10 {g : SmoothRiemannianMetric I3 M}
     (hg : RiemannianMetricComplete (I := I3) g) {eps C1 C2 L : ℝ} {x : M}

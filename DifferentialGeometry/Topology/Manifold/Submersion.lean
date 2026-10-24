@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Submersion
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 set_option autoImplicit false
 noncomputable section
@@ -12,34 +13,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem isSubmersionAt_of_hasFDerivAt_hasRightInverse
-    {f : E → F} {U : Set E} {x₀ : E} {f' : E →L[ℝ] F}
-    (hf : ContDiffOn ℝ ∞ f U) (hU : IsOpen U) (hx₀ : x₀ ∈ U)
-    (hdf : HasFDerivAt f f' x₀) (hsplit : f'.HasRightInverse) :
-    Manifold.IsSubmersionAt 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f x₀ := by
-  obtain ⟨e, hxe, _, he, heinv, _, hproj⟩ :=
-    DifferentialGeometry.Analysis.exists_localProjection_of_hasRightInverse hf hU hx₀ hdf hsplit
-  let A := ContinuousLinearEquiv.equivOfRightInverse f' hsplit.rightInverse
-    hsplit.rightInverse_rightInverse
-  let φ := e.trans A.symm.toHomeomorph.toOpenPartialHomeomorph
-  let ψ := OpenPartialHomeomorph.refl F
-  apply Manifold.IsSubmersionAtOfComplement.isSubmersionAt (F := f'.ker)
-  apply Manifold.IsSubmersionAtOfComplement.mk_of_continuousAt
-    (hf.contDiffAt (hU.mem_nhds hx₀)).continuousAt A φ ψ
-  · exact ⟨hxe, Set.mem_univ _⟩
-  · exact Set.mem_univ _
-  · apply φ.mem_maximalAtlas_of_contMDiffOn
-    · rw [contMDiffOn_iff_contDiffOn]
-      exact A.symm.contDiff.comp_contDiffOn (he.mono (fun _ hx ↦ hx.1))
-    · rw [contMDiffOn_iff_contDiffOn]
-      exact heinv.comp A.contDiff.contDiffOn (fun _ hx ↦ hx.2)
-  · apply ψ.mem_maximalAtlas_of_contMDiffOn
-    · exact contMDiffOn_id
-    · exact contMDiffOn_id
-  · intro z hz
-    have hzφ : z ∈ φ.target := by simpa using hz
-    exact hproj (A z) hzφ.2
 
 private def openExtChart
     {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -58,38 +31,47 @@ variable {H H' M N : Type*} [TopologicalSpace H] [TopologicalSpace H']
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-theorem isSubmersionAt_of_mfderiv_hasRightInverse
-    (f : M → N) (hf : ContMDiff I J ∞ f) (x₀ : M)
+private theorem isSubmersionAt_of_contMDiffOn_mfderiv_hasRightInverse
+    {f : M → N} {U : Set M} {x₀ : M} (hf : ContMDiffOn I J ∞ f U)
+    (hU : IsOpen U) (hxU : x₀ ∈ U)
     (hsplit : (mfderiv I J f x₀).HasRightInverse) :
     Manifold.IsSubmersionAt I J ∞ f x₀ := by
   let cM := openExtChart I x₀
   let cN := openExtChart J (f x₀)
   let g : E → F := cN ∘ f ∘ cM.symm
-  let U := cM.target ∩ cM.symm ⁻¹' (f ⁻¹' cN.source)
-  have hU : IsOpen U := cM.isOpen_inter_preimage_symm
-    (cN.open_source.preimage hf.continuous)
+  let U' := cM.target ∩ cM.symm ⁻¹' (U ∩ f ⁻¹' cN.source)
+  have hU' : IsOpen U' :=
+    cM.isOpen_inter_preimage_symm (hf.continuousOn.isOpen_inter_preimage hU cN.open_source)
   have hxM : x₀ ∈ cM.source := mem_extChartAt_source x₀
   have hxN : f x₀ ∈ cN.source := mem_extChartAt_source (f x₀)
-  have hxU : cM x₀ ∈ U := by
+  have hxU' : cM x₀ ∈ U' := by
     refine ⟨cM.map_source hxM, ?_⟩
-    change f (cM.symm (cM x₀)) ∈ cN.source
+    change cM.symm (cM x₀) ∈ U ∩ f ⁻¹' cN.source
     rw [cM.left_inv hxM]
-    exact hxN
-  have hg : ContDiffOn ℝ ∞ g U := by
+    exact ⟨hxU, hxN⟩
+  have hg : ContDiffOn ℝ ∞ g U' := by
     rw [← contMDiffOn_iff_contDiffOn]
-    exact (contMDiffOn_extChartAt (I := J) (x := f x₀)).comp
-      (hf.comp_contMDiffOn ((contMDiffOn_extChartAt_symm x₀).mono Set.inter_subset_left))
-      (fun z hz ↦ by
-        have hm : f (cM.symm z) ∈ (extChartAt J (f x₀)).source := hz.2
+    have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ cM.symm U' :=
+      (contMDiffOn_extChartAt_symm (I := I) (x := x₀)).mono Set.inter_subset_left
+    have hfS : ContMDiffOn I J ∞ f (cM.symm '' U') := by
+      refine hf.mono ?_
+      rintro y ⟨z, hz, rfl⟩
+      exact hz.2.1
+    have hfs : ContMDiffOn 𝓘(ℝ, E) J ∞ (f ∘ cM.symm) U' :=
+      hfS.comp hsymm (fun z hz => ⟨z, hz, rfl⟩)
+    exact (contMDiffOn_extChartAt (I := J) (x := f x₀)).comp hfs
+      (fun z hz => by
+        have hm : f (cM.symm z) ∈ (extChartAt J (f x₀)).source := hz.2.2
         change f (cM.symm z) ∈ (chartAt H' (f x₀)).source
         simpa only [extChartAt_source] using hm)
   let L : E →L[ℝ] F := mfderiv I J f x₀
   have hL : HasFDerivAt g L (cM x₀) := by
-    have hd := ((hf x₀).mdifferentiableAt (by simp)).hasMFDerivAt
+    have hd := (((hf x₀ hxU).contMDiffAt (hU.mem_nhds hxU)).mdifferentiableAt
+      (by simp)).hasMFDerivAt
     have hw : HasFDerivWithinAt g L (Set.range I) (cM x₀) := hd.2
     exact hw.hasFDerivAt (by rw [I.range_eq_univ]; exact Filter.univ_mem)
   obtain ⟨e, hxe, _, he, heinv, _, hproj⟩ :=
-    DifferentialGeometry.Analysis.exists_localProjection_of_hasRightInverse hg hU hxU hL hsplit
+    DifferentialGeometry.Analysis.exists_localProjection_of_hasRightInverse hg hU' hxU' hL hsplit
   let A := ContinuousLinearEquiv.equivOfRightInverse L hsplit.rightInverse
     hsplit.rightInverse_rightInverse
   let φ := ((cM.trans e).trans A.symm.toHomeomorph.toOpenPartialHomeomorph).trans
@@ -101,21 +83,21 @@ theorem isSubmersionAt_of_mfderiv_hasRightInverse
   have hφ : ContMDiffOn I I ∞ φ φ.source := by
     have hc : ContMDiffOn I 𝓘(ℝ, E) ∞ cM φ.source :=
       (contMDiffOn_extChartAt (I := I) (x := x₀)).mono
-        (fun z hz ↦ by
+        (fun z hz => by
           have hm : z ∈ (extChartAt I x₀).source := hz.1.1.1
           simpa only [extChartAt_source] using hm)
     exact hIsymm.comp_contMDiffOn
       (A.symm.contDiff.contMDiff.comp_contMDiffOn
-        (he.contMDiffOn.comp hc (fun _ hz ↦ hz.1.1.2)))
+        (he.contMDiffOn.comp hc (fun _ hz => hz.1.1.2)))
   have hφinv : ContMDiffOn I I ∞ φ.symm φ.target := by
-    have hA : ContMDiff I 𝓘(ℝ, F × L.ker) ∞ (fun z ↦ A (I z)) :=
+    have hA : ContMDiff I 𝓘(ℝ, F × L.ker) ∞ (fun z => A (I z)) :=
       A.contDiff.contMDiff.comp (I.contMDiff (n := ∞))
-    have heI := heinv.contMDiffOn.comp hA.contMDiffOn (fun z (hz : z ∈ φ.target) ↦ hz.2.2.1)
+    have heI := heinv.contMDiffOn.comp hA.contMDiffOn (fun z (hz : z ∈ φ.target) => hz.2.2.1)
     exact (contMDiffOn_extChartAt_symm (I := I) x₀).comp heI
-      (fun _ hz ↦ hz.2.2.2)
+      (fun _ hz => hz.2.2.2)
   apply Manifold.IsSubmersionAtOfComplement.isSubmersionAt (F := L.ker)
   apply Manifold.IsSubmersionAtOfComplement.mk_of_continuousAt
-    hf.continuous.continuousAt A φ ψ
+    (hf.continuousOn.continuousAt (hU.mem_nhds hxU)) A φ ψ
   · exact ⟨⟨⟨hxM, hxe⟩, Set.mem_univ _⟩, Set.mem_univ _⟩
   · exact mem_chart_source H' (f x₀)
   · exact φ.mem_maximalAtlas_of_contMDiffOn hφ hφinv
@@ -130,6 +112,32 @@ theorem isSubmersionAt_of_mfderiv_hasRightInverse
     change g (e.symm (A (I (I.symm z)))) = (A z).1
     rw [hIz]
     exact hproj (A z) hze
+
+theorem isSubmersionAt_of_hasFDerivAt_hasRightInverse
+    {f : E → F} {U : Set E} {x₀ : E} {f' : E →L[ℝ] F}
+    (hf : ContDiffOn ℝ ∞ f U) (hU : IsOpen U) (hx₀ : x₀ ∈ U)
+    (hdf : HasFDerivAt f f' x₀) (hsplit : f'.HasRightInverse) :
+    Manifold.IsSubmersionAt 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f x₀ := by
+  have hfm : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f U := by
+    rw [contMDiffOn_iff_contDiffOn]
+    exact hf
+  have hmf : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f x₀ =
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x₀)).symm.toContinuousLinearMap ∘L
+        f' ∘L (NormedSpace.fromTangentSpace (𝕜 := ℝ) x₀).toContinuousLinearMap := by
+    rw [mfderiv_eq_fderiv, hdf.fderiv]
+  have hsplitM : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f x₀).HasRightInverse := by
+    rw [hmf]
+    exact (hsplit.continuousLinearEquivalence_comp
+      (g := (NormedSpace.fromTangentSpace (𝕜 := ℝ) (f x₀)).symm)).comp_continuousLinearEquivalence
+        (f₀ := NormedSpace.fromTangentSpace (𝕜 := ℝ) x₀)
+  exact isSubmersionAt_of_contMDiffOn_mfderiv_hasRightInverse hfm hU hx₀ hsplitM
+
+theorem isSubmersionAt_of_mfderiv_hasRightInverse
+    (f : M → N) (hf : ContMDiff I J ∞ f) (x₀ : M)
+    (hsplit : (mfderiv I J f x₀).HasRightInverse) :
+    Manifold.IsSubmersionAt I J ∞ f x₀ :=
+  isSubmersionAt_of_contMDiffOn_mfderiv_hasRightInverse hf.contMDiffOn isOpen_univ
+    (Set.mem_univ x₀) hsplit
 
 theorem isSubmersionAt_of_surjective_mfderiv [FiniteDimensional ℝ F]
     (f : M → N) (hf : ContMDiff I J ∞ f) (x₀ : M)

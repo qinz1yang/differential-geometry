@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Locality
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
@@ -39,13 +40,7 @@ theorem covGrad_toSection_apply_congr_of_eventuallyEq
     (hagree : ∀ᶠ y in 𝓝 x, G₁.toSection y = G₂.toSection y) :
     (covGrad (I := I) (M := M) g r s G₁).toSection x =
       (covGrad (I := I) (M := M) g r s G₂).toSection x := by
-  rw [covGrad_toSection_apply, covGrad_toSection_apply]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) r s x) ?_
-  exact tensorRSCovariantDerivative_congr_of_eventuallyEq (I := I) g r s
-    (σ := fun y : M => G₁.toSection y) (σ' := fun y : M => G₂.toSection y) (x := x)
-    hagree
-    (G₁.toSection.contMDiff.mdifferentiableAt (by simp))
-    (G₂.toSection.contMDiff.mdifferentiableAt (by simp))
+  exact DifferentialGeometry.Geometry.Connection.covGrad_toSection_apply_congr_of_eventuallyEq (I := I) (M := M) g r s hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -56,9 +51,7 @@ theorem covGrad_toSection_eventuallyEq_of_eventuallyEq
     ∀ᶠ y in 𝓝 x,
       (covGrad (I := I) (M := M) g r s G₁).toSection y =
         (covGrad (I := I) (M := M) g r s G₂).toSection y := by
-  filter_upwards [hagree.eventually_nhds] with y hy
-  exact covGrad_toSection_apply_congr_of_eventuallyEq (I := I) g r s
-    (G₁ := G₁) (G₂ := G₂) (x := y) hy
+  exact DifferentialGeometry.Geometry.Connection.covGrad_toSection_eventuallyEq_of_eventuallyEq (I := I) (M := M) g r s hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -69,22 +62,7 @@ theorem iteratedCovGrad_toSection_apply_congr_of_eventuallyEq
     ∀ k : ℕ,
       (iteratedCovGrad g r s k G₁).toSection x =
         (iteratedCovGrad g r s k G₂).toSection x := by
-  have hev : ∀ k : ℕ,
-      ∀ᶠ y in 𝓝 x,
-        (iteratedCovGrad g r s k G₁).toSection y =
-          (iteratedCovGrad g r s k G₂).toSection y := by
-    intro k
-    induction k with
-    | zero =>
-        change ∀ᶠ y in 𝓝 x, G₁.toSection y = G₂.toSection y
-        exact hagree
-    | succ k ih =>
-        simp only [iteratedCovGrad_succ]
-        exact covGrad_toSection_eventuallyEq_of_eventuallyEq (I := I) g r (s + k)
-          (G₁ := iteratedCovGrad g r s k G₁)
-          (G₂ := iteratedCovGrad g r s k G₂) ih
-  intro k
-  exact (hev k).self_of_nhds
+  exact DifferentialGeometry.Geometry.Connection.iteratedCovGrad_congr_of_eventuallyEq (I := I) (M := M) g r s hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

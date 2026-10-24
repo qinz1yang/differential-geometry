@@ -240,14 +240,28 @@ theorem periodic_circle_coe_of_sub_one {ψ : ℝ → ℝ}
 theorem circleMapOfLift {ψ : ℝ → ℝ} (hψ : Continuous ψ)
     (hper : Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1) :
     ∃ σ : C(Surgery.Topology.Circle, Surgery.Topology.Circle),
-      ∀ t : ℝ, σ (t : Surgery.Topology.Circle) = (ψ t : Surgery.Topology.Circle) :=
-  ⟨{ toFun := hper.lift, continuous_toFun := by
-      apply isQuotientMap_quotient_mk'.continuous_iff.mpr
-      change Continuous (fun x : ℝ => hper.lift (x : Surgery.Topology.Circle))
-      have hc : Continuous (fun x : ℝ => (ψ x : Surgery.Topology.Circle)) :=
-        (AddCircle.continuous_mk' (1 : ℝ)).comp hψ
-      simpa only [Function.Periodic.lift_coe] using hc }, fun t =>
-    Function.Periodic.lift_coe hper t⟩
+      ∀ t : ℝ, σ (t : Surgery.Topology.Circle) = (ψ t : Surgery.Topology.Circle) := by
+  let f : ℝ → Surgery.Topology.Circle := fun t => (ψ t : Surgery.Topology.Circle)
+  have hf : ContinuousOn f (Icc 0 1) :=
+    ((AddCircle.continuous_mk' (1 : ℝ)).comp hψ).continuousOn
+  have h0 : f 0 = f 1 := by
+    simpa only [f, zero_add] using (hper 0).symm
+  have hlift : Continuous (AddCircle.liftIco (p := 1) 0 f) :=
+    AddCircle.liftIco_zero_continuous h0 hf
+  have hEq : hper.lift = AddCircle.liftIco (p := 1) 0 f := by
+    funext x
+    calc
+      hper.lift x = f (AddCircle.equivIco (p := 1) 0 x : ℝ) := by
+        conv_lhs => rw [← AddCircle.coe_equivIco (p := 1) (a := 0) (y := x)]
+        rw [Function.Periodic.lift_coe]
+      _ = AddCircle.liftIco (p := 1) 0 f x := by
+        conv_rhs => rw [← AddCircle.coe_equivIco (p := 1) (a := 0) (y := x)]
+        have hy : (AddCircle.equivIco (p := 1) 0 x : ℝ) ∈ Ico 0 1 := by
+          simpa only [zero_add] using (AddCircle.equivIco (p := 1) 0 x).coe_prop
+        rw [AddCircle.liftIco_zero_coe_apply (p := 1) (f := f) hy]
+  refine ⟨⟨hper.lift, ?_⟩, fun t => hper.lift_coe t⟩
+  rw [hEq]
+  exact hlift
 
 theorem isSignedWeaklyMonotoneTrace_iff_diskWeakJordanTrace (u : C(Disk, Q))
     (γ : ContinuousFreeLoop Q) :
@@ -326,24 +340,8 @@ theorem smooth_exact_disk_density_stdModel
     (v : DiskCompetitor g γ.toContinuousLoop) :
     ∃ w : ℕ → SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
       (∀ j θ, (w j).map (diskBoundary θ) = γ θ) ∧
-      Filter.Tendsto (fun j => diskArea g (w j).map) Filter.atTop (𝓝 (diskArea g v.1.map)) := by
-  have hv : v.1.map ∈ Geometry.spanningDiskCompetitors g γ.toContinuousLoop :=
-    mem_spanningDiskCompetitors_of_diskCompetitor g γ.toContinuousLoop v
-  obtain ⟨vj, Uj, hdata, htend⟩ :=
-    Geometry.exists_smooth_spanning_disks_smooth_extension_tendsto_area g hγ hv
-  refine ⟨fun j => smoothDiskOfSmoothDiskExtension (E := E) (hdata j).1, ?_, ?_⟩
-  · intro j θ
-    have h1 : (smoothDiskOfSmoothDiskExtension (E := E) (hdata j).1).map = vj j := rfl
-    rw [h1]
-    exact (diskTrace_eq_iff (vj j) γ.toContinuousLoop).mp (hdata j).2 θ
-  · have hfun : (fun j => diskArea g
-        (smoothDiskOfSmoothDiskExtension (E := E) (hdata j).1).map) =
-        fun j => Geometry.riemannianDiskArea g (vj j) := by
-      funext j
-      rw [diskArea_eq_riemannianDiskArea]
-      rfl
-    rw [hfun, diskArea_eq_riemannianDiskArea g v.1.map]
-    exact htend
+      Filter.Tendsto (fun j => diskArea g (w j).map) Filter.atTop (𝓝 (diskArea g v.1.map)) :=
+  smooth_exact_disk_density g γ hγ v
 
 end StandardDensity
 

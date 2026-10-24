@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
 import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
+import DifferentialGeometry.Geometry.Manifold.Sublevel
 
 set_option autoImplicit false
 
@@ -407,48 +408,15 @@ theorem isPreconnected_lt_interior {f : W.Carrier → ℝ} {X : Set W.Carrier} {
     (hXW : ∀ y ∈ X, ¬ W.model.IsInteriorPoint y)
     (hbd : ∀ y, f y ≤ r → ¬ W.model.IsInteriorPoint y → y ∈ X) :
     IsPreconnected {x : W.pieceInterior ⊤ | f x < c} := by
-  have har : a ≤ r := hac.le.trans hcr
-  rw [← Topology.IsInducing.subtypeVal.isPreconnected_image]
-  have himage : (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ''
-      {x : W.pieceInterior ⊤ | f x < c} =
-      (fun q : Topology.Torus × ℝ => (D (q.1, Set.projIcc a r har q.2) : W.Carrier)) ''
-        (univ ×ˢ Ioo a c) := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      have hx' : f (x : W.Carrier) < c := hx
-      obtain ⟨p, hp⟩ := hDs ⟨x, hx'.le.trans hcr⟩
-      have hfp : f (x : W.Carrier) = p.2 := by rw [← hDF p, hp]
-      have hnX : (D p : W.Carrier) ∉ X := by
-        rw [hp]
-        exact fun h => hXW _ h (isInteriorPoint_of_mem_interior x)
-      have hpa : (p.2 : ℝ) ≠ a := fun h => hnX ((hDX p).mpr h)
-      refine ⟨(p.1, (p.2 : ℝ)), ⟨mem_univ _, lt_of_le_of_ne p.2.2.1 (Ne.symm hpa),
-        by rw [← hfp]; exact hx'⟩, ?_⟩
-      change (D (p.1, Set.projIcc a r har (p.2 : ℝ)) : W.Carrier) = x
-      rw [Set.projIcc_val, Prod.mk.eta, hp]
-    · rintro ⟨q, ⟨-, hq1, hq2⟩, rfl⟩
-      have hp2 : ((Set.projIcc a r har q.2 : Icc a r) : ℝ) = q.2 := by
-        rw [Set.projIcc_of_mem har ⟨hq1.le, hq2.le.trans hcr⟩]
-      have hint : W.model.IsInteriorPoint (D (q.1, Set.projIcc a r har q.2) : W.Carrier) := by
-        by_contra h
-        have hX := (hDX _).mp (hbd _ (D (q.1, Set.projIcc a r har q.2)).2 h)
-        change ((Set.projIcc a r har q.2 : Icc a r) : ℝ) = a at hX
-        rw [hp2] at hX
-        exact (ne_of_gt hq1) hX
-      refine ⟨⟨_, mem_pieceInterior_of_isInteriorPoint hint⟩, ?_, rfl⟩
-      change f (D (q.1, Set.projIcc a r har q.2) : W.Carrier) < c
-      rw [hDF]
-      change ((Set.projIcc a r har q.2 : Icc a r) : ℝ) < c
-      rw [hp2]
-      exact hq2
-  have hcont : Continuous fun q : Topology.Torus × ℝ => (D (q.1, Set.projIcc a r har q.2) : W.Carrier) :=
-    continuous_subtype_val.comp (hDc.comp (continuous_fst.prodMk
-      (continuous_projIcc.comp continuous_snd)))
-  have h := (isPreconnected_univ.prod (isPreconnected_Ioo (a := a) (b := c))).image _
-    hcont.continuousOn
-  rw [← himage] at h
-  exact h
+  have hset : (W.pieceInterior ⊤ : Set W.Carrier) = {x | W.model.IsInteriorPoint x} := by
+    ext x
+    simp [CompactCarrier.pieceInterior, CompactCarrier.interior, Manifold.intrinsicInterior,
+      ModelWithCorners.interior]
+  change IsPreconnected {x : {x : W.Carrier // x ∈ (W.pieceInterior ⊤ : Set W.Carrier)} |
+    f x < c}
+  rw [hset]
+  exact DifferentialGeometry.Geometry.Manifold.isPreconnected_sublevel_interior_of_product
+    (I := W.model) (W := W.Carrier) (T := Topology.Torus) D hDc hDs hDF hDX hac hcr hXW hbd
 
 theorem cuspCore_relative_move (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))

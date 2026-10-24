@@ -2,8 +2,12 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Tactic.Linarith
+import Mathlib.Basic.ENNReal.Real
+import Mathlib.Topology.MetricSpace.Basic
 
 set_option autoImplicit false
+
+open scoped ENNReal
 
 namespace DifferentialGeometry
 
@@ -69,6 +73,59 @@ theorem exists_first_exit_frontier
   · subst s
     exact hK.closure_eq ▸ frontier_subset_closure hfront
   · exact interior_subset (hbefore s ⟨hs.1, lt_of_le_of_ne hs.2 hst⟩)
+
+theorem exists_first_exit_edist_ge
+    {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsClosed K)
+    {p : X} {R T : ℝ} (hR : 0 < R) (hT : 0 < T)
+    (edist : X → X → ℝ≥0∞)
+    (hball : {x : X | edist p x < ENNReal.ofReal R} ⊆ interior K)
+    (htri : ∀ x y z : X, edist x z ≤ edist x y + edist y z)
+    {γ : ℝ → X} (hγ : ContinuousOn γ (Set.Icc 0 T))
+    (hstart : edist p (γ 0) < ENNReal.ofReal (R / 2))
+    (hexit : γ T ∉ K) :
+    ∃ τ ∈ Set.Ioc 0 T, (∀ t ∈ Set.Icc 0 τ, γ t ∈ K) ∧
+      γ τ ∈ frontier K ∧ ENNReal.ofReal (R / 2) ≤ edist (γ 0) (γ τ) := by
+  have hstartR : edist p (γ 0) < ENNReal.ofReal R :=
+    hstart.trans_le (ENNReal.ofReal_le_ofReal (half_le_self hR.le))
+  obtain ⟨τ, hτ, hstay, hfront⟩ :=
+    exists_first_exit_frontier hK hT hγ (hball hstartR) hexit
+  refine ⟨τ, hτ, hstay, hfront, ?_⟩
+  apply le_of_not_gt
+  intro hdist
+  have hnear : edist p (γ τ) < ENNReal.ofReal R := by
+    calc
+      edist p (γ τ) ≤ edist p (γ 0) + edist (γ 0) (γ τ) := htri p (γ 0) (γ τ)
+      _ < ENNReal.ofReal (R / 2) + ENNReal.ofReal (R / 2) :=
+        ENNReal.add_lt_add hstart hdist
+      _ = ENNReal.ofReal R := by
+        rw [← ENNReal.ofReal_add (half_pos hR).le (half_pos hR).le, add_halves]
+  exact hfront.2 (hball hnear)
+
+theorem exists_first_exit_dist_ge
+    {X : Type*} [PseudoMetricSpace X] {K : Set X} (hK : IsClosed K)
+    {p : X} {R T : ℝ} (hR : 0 < R) (hT : 0 < T)
+    (hball : Metric.ball p R ⊆ K)
+    {γ : ℝ → X} (hγ : ContinuousOn γ (Set.Icc 0 T))
+    (hstart : γ 0 ∈ Metric.ball p (R / 2)) (hexit : γ T ∉ K) :
+    ∃ τ ∈ Set.Ioc 0 T, (∀ t ∈ Set.Icc 0 τ, γ t ∈ K) ∧
+      γ τ ∈ frontier K ∧ R / 2 ≤ dist (γ 0) (γ τ) := by
+  have hballInt : {x : X | ENNReal.ofReal (dist p x) < ENNReal.ofReal R} ⊆ interior K := by
+    intro x hx
+    exact interior_maximal hball Metric.isOpen_ball
+      (Metric.mem_ball'.mpr ((ENNReal.ofReal_lt_ofReal_iff hR).mp hx))
+  have htri : ∀ x y z : X, ENNReal.ofReal (dist x z) ≤
+      ENNReal.ofReal (dist x y) + ENNReal.ofReal (dist y z) := by
+    intro x y z
+    rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg]
+    exact ENNReal.ofReal_le_ofReal (dist_triangle x y z)
+  have hstart' : ENNReal.ofReal (dist p (γ 0)) < ENNReal.ofReal (R / 2) :=
+    (ENNReal.ofReal_lt_ofReal_iff (half_pos hR)).mpr (Metric.mem_ball'.mp hstart)
+  obtain ⟨τ, hτ, hstay, hfront, hdist⟩ :=
+    exists_first_exit_edist_ge hK hR hT (fun x y => ENNReal.ofReal (dist x y))
+      hballInt htri hγ hstart' hexit
+  have hdistReal := hdist
+  rw [ENNReal.ofReal_le_ofReal_iff (dist_nonneg)] at hdistReal
+  exact ⟨τ, hτ, hstay, hfront, hdistReal⟩
 
 open Set
 

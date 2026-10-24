@@ -134,28 +134,16 @@ theorem isMetricApproximationOnBall_of_ckErr
     DifferentialGeometry.Topology.Manifold.partialDiffeomorph_of_open_smooth_embedding
       U f hcm hemb
   have hKsrc : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ Φ.source := hsrc ▸ hball
-  refine ⟨inv_pos.mpr hξ, hball, Φ, ⟨hKsrc, ?_⟩, fun y _ => congrFun hΦf y⟩
-  have hsum : DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn Φ
-      (riemannianClosedBallOf H.metric o ξ⁻¹) N H.metric H'.metric ≤
-      ∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ≥0∞))⁻¹ * ENNReal.ofReal c := by
-    unfold DifferentialGeometry.PartialDiffeomorph.metricCkErrorOn
-      CheegerGromovCompactness.metricCkENormOn
-    apply Finset.sum_le_sum
-    intro a ha
-    gcongr
+  refine ⟨inv_pos.mpr hξ, hball, Φ, ?_, fun y _ => congrFun hΦf y⟩
+  refine DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn_of_metricCkErrorOn_le
+    (Φ := Φ) (K := riemannianClosedBallOf H.metric o ξ⁻¹) (k := N) (ε := fun _ => c)
+    (ξ := ξ) (g := H.metric) (h := H'.metric) hKsrc (fun _ _ => hc0) ?_ ?_
+  · simpa only [Finset.sum_mul] using hc
+  · intro a ha
+    dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
     refine iSup₂_le fun x hx => ?_
     rw [metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA H H' Φ f hΦf a x]
-    exact ENNReal.ofReal_le_ofReal
-      (herr a (Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)) (x : H.Carrier) hx)
-  refine hsum.trans_lt ?_
-  have h1 : ∀ a ∈ Finset.range (N + 1), ((a.factorial : ℝ≥0∞))⁻¹ * ENNReal.ofReal c =
-      ENNReal.ofReal (((a.factorial : ℝ))⁻¹ * c) := by
-    intro a _
-    rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_inv_of_pos (by positivity),
-      ENNReal.ofReal_natCast]
-  rw [Finset.sum_congr rfl h1, ← ENNReal.ofReal_sum_of_nonneg (fun a _ => by positivity),
-    ← Finset.sum_mul]
-  exact (ENNReal.ofReal_lt_ofReal_iff hξ).2 hc
+    exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
 
 theorem sum_inv_factorial_lt_three (N : ℕ) :
     ∑ a ∈ Finset.range (N + 1), ((a.factorial : ℝ))⁻¹ < 3 := by

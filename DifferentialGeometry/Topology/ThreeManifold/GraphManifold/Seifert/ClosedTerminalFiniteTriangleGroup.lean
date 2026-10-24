@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Conj
 import Mathlib.Tactic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.Coxeter.Basic
+import DifferentialGeometry.Topology.Algebra.Group.FiniteNormalForm
 
 set_option autoImplicit false
 
@@ -72,60 +73,22 @@ theorem finite_of_sphericalTriangleNormalWords (p q r : ℕ) (hp : 0 < p) (hq : 
     (hstep : ∀ i (a : Fin 2), ∃ j,
       sphericalTriangleWord p q r (words i) * sphericalTriangleGenerator p q r a =
         sphericalTriangleWord p q r (words j)) : Finite (SphericalTriangleGroup p q r) := by
-  obtain ⟨i₀, hi₀⟩ := hzero
-  have hword : ∀ w : List (Fin 2), ∀ i, ∃ j,
-      sphericalTriangleWord p q r (words i) * sphericalTriangleWord p q r w =
-        sphericalTriangleWord p q r (words j) := by
-    intro w
+  have hgen : Subgroup.closure (Set.range (sphericalTriangleGenerator p q r)) = ⊤ := by
+    apply (Subgroup.eq_top_iff' _).mpr
+    intro g
+    obtain ⟨w, rfl⟩ := PresentedGroup.mk_surjective (sphericalTriangleRelators p q r) g
     induction w with
-    | nil => intro i; exact ⟨i, mul_one _⟩
-    | cons a w ih =>
-      intro i
-      obtain ⟨j, hj⟩ := hstep i a
-      obtain ⟨k, hk⟩ := ih j
-      refine ⟨k, ?_⟩
-      change sphericalTriangleWord p q r (words i) *
-        (sphericalTriangleGenerator p q r a * sphericalTriangleWord p q r w) = _
-      rw [← mul_assoc, hj, hk]
-  have heval : ∀ w, ∃ i, sphericalTriangleWord p q r w =
-      sphericalTriangleWord p q r (words i) := by
-    intro w
-    obtain ⟨i, hi⟩ := hword w i₀
-    rw [hi₀] at hi
-    exact ⟨i, (one_mul _).symm.trans hi⟩
-  have hmul : ∀ a b, (∃ i, a = sphericalTriangleWord p q r (words i)) →
-      (∃ i, b = sphericalTriangleWord p q r (words i)) →
-      ∃ i, a * b = sphericalTriangleWord p q r (words i) := by
-    rintro a b ⟨i, rfl⟩ ⟨j, rfl⟩
-    exact hword (words j) i
-  have hinv : ∀ i : Fin 2, ∃ j,
-      (sphericalTriangleGenerator p q r i)⁻¹ = sphericalTriangleWord p q r (words j) := by
-    intro i
-    fin_cases i
-    · have he : (sphericalTriangleX p q r)⁻¹ = sphericalTriangleX p q r ^ (p - 1) := by
-        rw [pow_sub _ (by omega), sphericalTriangleX_pow, pow_one, one_mul]
-      obtain ⟨j, hj⟩ := heval (List.replicate (p - 1) 0)
-      exact ⟨j, he.trans (by simpa [sphericalTriangleWord] using hj)⟩
-    · have he : (sphericalTriangleY p q r)⁻¹ = sphericalTriangleY p q r ^ (q - 1) := by
-        rw [pow_sub _ (by omega), sphericalTriangleY_pow, pow_one, one_mul]
-      obtain ⟨j, hj⟩ := heval (List.replicate (q - 1) 1)
-      exact ⟨j, he.trans (by simpa [sphericalTriangleWord] using hj)⟩
-  apply Finite.of_surjective (fun i => sphericalTriangleWord p q r (words i))
-  intro g
-  obtain ⟨w, rfl⟩ := PresentedGroup.mk_surjective (sphericalTriangleRelators p q r) g
-  have hall : ∀ w : FreeGroup (Fin 2), ∃ i,
-      PresentedGroup.mk (sphericalTriangleRelators p q r) w =
-        sphericalTriangleWord p q r (words i) := by
-    intro w
-    induction w with
-    | one => exact ⟨i₀, by simp [hi₀, sphericalTriangleWord]⟩
-    | of a => simpa only [sphericalTriangleWord_singleton, sphericalTriangleGenerator,
-        PresentedGroup.of] using heval [a]
-    | inv_of a ha =>
-      simpa only [map_inv, sphericalTriangleGenerator, PresentedGroup.of] using hinv a
-    | mul a b ha hb => simpa only [map_mul] using hmul _ _ ha hb
-  obtain ⟨i, hi⟩ := hall w
-  exact ⟨i, hi.symm⟩
+    | one => simp
+    | of a => exact Subgroup.subset_closure (Set.mem_range_self a)
+    | inv_of a ha => simp
+    | mul a b ha hb => simp
+  have hord : ∀ s : Fin 2, ∃ n : ℕ, 0 < n ∧ sphericalTriangleGenerator p q r s ^ n = 1 := by
+    intro s
+    fin_cases s
+    · exact ⟨p, hp, sphericalTriangleX_pow p q r⟩
+    · exact ⟨q, hq, sphericalTriangleY_pow p q r⟩
+  exact DifferentialGeometry.Topology.Algebra.Group.finite_of_finite_generator_normalForms
+    (sphericalTriangleGenerator p q r) hgen hord words hzero hstep
 
 private abbrev TW3 (w : List (Fin 2)) := sphericalTriangleWord 2 3 3 w
 

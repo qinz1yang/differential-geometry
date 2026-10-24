@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositiv
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
 
 noncomputable section
 
@@ -175,39 +176,6 @@ theorem exists_uhlenbeck_isometry_with_constant_curvatureOperator_kernel_and_ran
   exact traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_constant_rank
     S hS hdim ι hreg hι hmetric (fun t ht x v => hode x v t ht) hR q hrank hs ht x
 
-private theorem kernel_eq_of_continuousOn_constant_rank_and_interior
-    {W Z : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
-    [FiniteDimensional ℝ W] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    {A : ℝ → W →L[ℝ] Z} {a b : ℝ} (hab : a < b)
-    (hA : ContinuousOn A (Icc a b))
-    (hrank : ∀ t ∈ Icc a b, Module.finrank ℝ (A t).range =
-      Module.finrank ℝ (A a).range)
-    (hinterior : ∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, (A s).ker = (A t).ker) :
-    (A a).ker = (A b).ker := by
-  let c := (a + b) / 2
-  have hc : c ∈ Ioo a b := ⟨by dsimp [c]; linarith, by dsimp [c]; linarith⟩
-  have hcle (r : ℝ) (hr : r ∈ Icc a b) : (A c).ker ≤ (A r).ker := by
-    intro v hv
-    apply LinearMap.mem_ker.mpr
-    have hzero : (Ioo a b).EqOn (fun t => A t v) (fun _ => (0 : Z)) := by
-      intro t ht
-      apply LinearMap.mem_ker.mp
-      rw [← hinterior c hc t ht]
-      exact hv
-    have hzero' := hzero.of_subset_closure (hA.clm_apply continuousOn_const)
-      continuousOn_const Ioo_subset_Icc_self (by rw [closure_Ioo (ne_of_lt hab)])
-    exact hzero' hr
-  have hdim (r : ℝ) (hr : r ∈ Icc a b) :
-      Module.finrank ℝ (A c).ker = Module.finrank ℝ (A r).ker := by
-    have hcRank := hrank c ⟨hc.1.le, hc.2.le⟩
-    have hrRank := hrank r hr
-    have hcDim := (A c).toLinearMap.finrank_range_add_finrank_ker
-    have hrDim := (A r).toLinearMap.finrank_range_add_finrank_ker
-    omega
-  have heq (r : ℝ) (hr : r ∈ Icc a b) : (A c).ker = (A r).ker :=
-    Submodule.eq_of_le_of_finrank_eq (hcle r hr) (hdim r hr)
-  exact (heq a ⟨le_rfl, hab.le⟩).symm.trans (heq b ⟨hab.le, le_rfl⟩)
-
 theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_on_interval
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ F = 3)
@@ -267,15 +235,15 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_on_int
       (R a x).ker = (R b x).ker := by
     have hcc := hJ.out ha hb
     have hoo : Ioo a b ⊆ J := Ioo_subset_Icc_self.trans hcc
-    apply kernel_eq_of_continuousOn_constant_rank_and_interior hab (hcont.mono hcc)
-    · intro r hr
-      exact (hArank r (hcc hr)).trans (hArank a ha).symm
-    · intro u hu v hv
-      exact (traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_constant_rank
+    exact DifferentialGeometry.Analysis.ContinuousLinearMap.ker_eq_of_continuousOn_const_finrank
+      (A := fun r => R r x) hab (hcont.mono hcc)
+      (fun r hr => (hArank r (hcc hr)).trans (hArank a ha).symm)
+      (fun u hu v hv =>
+        (traceNormalizedCurvatureEndomorphism_pullback_kernel_and_range_eq_of_constant_rank
         S hS hdim ι (hoo.trans hreg) (hι.mono (Set.prod_mono hoo Set.Subset.rfl))
         (fun r hr => hmetric r (hoo hr))
         (fun r hr x v => (hode r (hoo hr) x v).mono hoo)
-        (fun r hr => hR r (hoo hr)) q (fun r hr => hrank r (hoo hr)) hu hv x).1
+        (fun r hr => hR r (hoo hr)) q (fun r hr => hrank r (hoo hr)) hu hv x).1)
   have hker : (R s x).ker = (R t x).ker := by
     rcases lt_trichotomy s t with hst | rfl | hts
     · exact hordered s t hs ht hst

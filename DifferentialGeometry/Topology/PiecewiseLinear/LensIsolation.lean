@@ -5,32 +5,11 @@ Authors: Bennett Chow
 -/
 import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexScales
+import DifferentialGeometry.Topology.EMetricSpace.ThickeningSeparation
 
 open Set Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem exists_pos_cthickening_inter_cthickening_subset {X : Type*}
-    [PseudoEMetricSpace X] {A B O : Set X} (hA : IsCompact A) (hB : IsClosed B)
-    (hO : IsOpen O) (hAB : A ∩ B ⊆ O) :
-    ∃ δ : ℝ, 0 < δ ∧ cthickening δ A ∩ cthickening δ B ⊆ O := by
-  have hd : Disjoint (A \ O) B := by
-    rw [Set.disjoint_left]
-    exact fun x hxA hxB => hxA.2 (hAB ⟨hxA.1, hxB⟩)
-  obtain ⟨r, hr, hdr⟩ := hd.exists_cthickenings (hA.diff hO) hB
-  have hAO : A ⊆ O ∪ (cthickening r B)ᶜ := by
-    intro x hxA
-    by_cases hxO : x ∈ O
-    · exact Or.inl hxO
-    · exact Or.inr (Set.disjoint_left.mp hdr
-        (self_subset_cthickening (A \ O) ⟨hxA, hxO⟩))
-  obtain ⟨s, hs, hAs⟩ := hA.exists_cthickening_subset_open
-    (hO.union isClosed_cthickening.isOpen_compl) hAO
-  refine ⟨min s r, lt_min hs hr, ?_⟩
-  intro x hx
-  rcases hAs (cthickening_mono (min_le_left s r) A hx.1) with hxO | hxB
-  · exact hxO
-  · exact (hxB (cthickening_mono (min_le_right s r) B hx.2)).elim
 
 theorem exists_locallyFinite_disjoint_cthickening_intersections {X V E : Type*} [MetricSpace X]
     (A : V → Set X) (ends : E → V × V) (hA : ∀ v, IsCompact (A v))
@@ -67,7 +46,7 @@ theorem exists_locallyFinite_disjoint_cthickening_intersections {X V E : Type*} 
     simpa only [O, preimage_image_eq _ Subtype.val_injective] using hVlf
   have hOd : ∀ e d, e ≠ d → Disjoint (O e) (O d) := fun e d hed =>
     (Set.disjoint_image_iff Subtype.val_injective).mpr (hVd hed)
-  choose δ hδ hδO using fun e => exists_pos_cthickening_inter_cthickening_subset
+  choose δ hδ hδO using fun e => DifferentialGeometry.Topology.exists_pos_cthickening_inter_cthickening_subset_of_isCompact_isClosed
     (hA (ends e).1) (hA (ends e).2).isClosed (hOo e) (hAO e)
   refine ⟨O, δ, hOo, hOlf, hAO, ?_, hOd, hδ, hδO⟩
   rintro e x ⟨y, -, rfl⟩

@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Calculus.P6DepthR4DiagP6DP4E2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageStabP6ST
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Sequences.UniformEventually
 
 set_option autoImplicit false
 
@@ -52,11 +53,11 @@ theorem false_of_depthExtendable_of_bad {Hs : ℕ → ObservedHistory.{u}}
     (hbad : ∀ n, ¬ (Hs n).isTracedRegion (ts n) (ys n) (r / Real.sqrt (R n)) (T / R n)
       ((n : ℝ) * R n)) : False := by
   obtain ⟨K₀, hK₀, hev⟩ := hDE r hr
-  obtain ⟨N, hN⟩ := exists_nat_ge K₀
-  obtain ⟨i, hTR, hi⟩ := (hev.and (eventually_ge_atTop N)).exists
-  have hσi : (N : ℝ) ≤ (σ i : ℝ) := by exact_mod_cast hi.trans (hσ.id_le i)
-  exact hbad (σ i) (hTR.mono_bound (mul_nonneg hK₀ (hR _).le)
-    (mul_le_mul_of_nonneg_right (hN.trans hσi) (hR _).le))
+  exact Filter.false_of_eventually_mono_of_not_le_mul
+    (P := fun n K => (Hs n).isTracedRegion (ts n) (ys n)
+      (r / Real.sqrt (R n)) (T / R n) K)
+    (fun n {K K'} hK hKK' hP => hP.mono_bound hK hKK') hR hσ
+    ⟨K₀, hK₀, hev⟩ hbad
 
 theorem exists_R4_center_family_of_notTR :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧

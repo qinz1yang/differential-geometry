@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
+import DifferentialGeometry.Analysis.Estimates.ProductBounds
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -28,25 +29,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private lemma sq_add_le_two_mul_sq_add_sq (a b : ℝ) :
-    (a + b) ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by
-  have h : (a + b) ^ 2 + (a - b) ^ 2 = 2 * a ^ 2 + 2 * b ^ 2 := by ring
-  have hsq : 0 ≤ (a - b) ^ 2 := sq_nonneg _
-  linarith
-
-private lemma norm_add_sq_le_two_mul_sq_add_sq
-    {F : Type*} [SeminormedAddCommGroup F] (u v : F) :
-    ‖u + v‖ ^ 2 ≤ 2 * ‖u‖ ^ 2 + 2 * ‖v‖ ^ 2 := by
-  have htri : ‖u + v‖ ≤ ‖u‖ + ‖v‖ := norm_add_le u v
-  have hsum_nn : 0 ≤ ‖u‖ + ‖v‖ := by positivity
-  have huv_nn : 0 ≤ ‖u + v‖ := norm_nonneg _
-  have hsq : ‖u + v‖ ^ 2 ≤ (‖u‖ + ‖v‖) ^ 2 := by
-    have := mul_self_le_mul_self huv_nn htri
-    have h_lhs : ‖u + v‖ * ‖u + v‖ = ‖u + v‖ ^ 2 := by rw [sq]
-    have h_rhs : (‖u‖ + ‖v‖) * (‖u‖ + ‖v‖) = (‖u‖ + ‖v‖) ^ 2 := by rw [sq]
-    linarith [this, h_lhs.symm.le, h_lhs.le, h_rhs.symm.le, h_rhs.le]
-  exact hsq.trans (sq_add_le_two_mul_sq_add_sq _ _)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -195,7 +177,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
   rw [h_split]
   rw [((trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b).map_add]
-  exact norm_add_sq_le_two_mul_sq_add_sq _ _
+  exact DifferentialGeometry.Analysis.norm_sq_add_le _ _
 
 private lemma sq_apply_le_two_term_of_norm_sq_le
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

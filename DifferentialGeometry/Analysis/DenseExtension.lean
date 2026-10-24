@@ -145,14 +145,36 @@ private theorem lipBalls_of_pair {ι X Y : Type*} [SeminormedAddCommGroup X]
   exact (hK v w hvR hwR).trans
     (mul_le_mul_of_nonneg_right (le_max_left K 0) (norm_nonneg _))
 
+theorem exists_extend_pair {ι X Y : Type*} [SeminormedAddCommGroup X]
+    [NormedAddCommGroup Y] [CompleteSpace Y] {j : ι → X} (hj : DenseRange j)
+    (f : ι → Y)
+    (hpair : ∀ R : ℝ, ∃ K : ℝ, ∀ v w : ι, ‖j v‖ ≤ R → ‖j w‖ ≤ R →
+      ‖f v - f w‖ ≤ K * ‖j v - j w‖) :
+    ∃ F : X → Y, Continuous F ∧ ∀ v : ι, F (j v) = f v := by
+  classical
+  let F : ↥(Set.range j) → Y := f ∘ Set.rangeSplitting j
+  have hval : ∀ v : ι, F ⟨j v, ⟨v, rfl⟩⟩ = f v := by
+    intro v
+    exact eq_of_lipPair hpair (Set.apply_rangeSplitting j ⟨j v, ⟨v, rfl⟩⟩)
+  have hball := lipBalls_of_pair F f hval hpair
+  have hFcont : Continuous F := cont_of_lipBalls F 0 hball
+  refine ⟨Dense.extend hj F, cont_extend_lip hj F 0 hball, ?_⟩
+  intro v
+  exact (Dense.extend_eq hj hFcont ⟨j v, ⟨v, rfl⟩⟩).trans (hval v)
+
 theorem cont_extend_pair {ι X Y : Type*} [SeminormedAddCommGroup X]
     [NormedAddCommGroup Y] [CompleteSpace Y] {j : ι → X} (hj : DenseRange j)
     (F : ↥(Set.range j) → Y) (f : ι → Y)
     (hval : ∀ v : ι, F ⟨j v, ⟨v, rfl⟩⟩ = f v)
     (hpair : ∀ R : ℝ, ∃ K : ℝ, ∀ v w : ι, ‖j v‖ ≤ R → ‖j w‖ ≤ R →
       ‖f v - f w‖ ≤ K * ‖j v - j w‖) :
-    Continuous (Dense.extend hj F) :=
-  cont_extend_lip hj F 0 (lipBalls_of_pair F f hval hpair)
+    Continuous (Dense.extend hj F) := by
+  obtain ⟨G, hGc, hGv⟩ := exists_extend_pair hj f hpair
+  have hFG : ∀ x : ↥(Set.range j), G x = F x := by
+    rintro ⟨x, ⟨v, rfl⟩⟩
+    exact (hGv v).trans (hval v).symm
+  rw [Dense.extend_unique hj hFG hGc]
+  exact hGc
 
 theorem extend_pair_apply {ι X Y : Type*} [SeminormedAddCommGroup X]
     [NormedAddCommGroup Y] {j : ι → X} (hj : DenseRange j)
@@ -163,20 +185,6 @@ theorem extend_pair_apply {ι X Y : Type*} [SeminormedAddCommGroup X]
     (v : ι) : Dense.extend hj F (j v) = f v :=
   (Dense.extend_eq hj (cont_of_lipBalls F 0 (lipBalls_of_pair F f hval hpair))
     ⟨j v, ⟨v, rfl⟩⟩).trans (hval v)
-
-theorem exists_extend_pair {ι X Y : Type*} [SeminormedAddCommGroup X]
-    [NormedAddCommGroup Y] [CompleteSpace Y] {j : ι → X} (hj : DenseRange j)
-    (f : ι → Y)
-    (hpair : ∀ R : ℝ, ∃ K : ℝ, ∀ v w : ι, ‖j v‖ ≤ R → ‖j w‖ ≤ R →
-      ‖f v - f w‖ ≤ K * ‖j v - j w‖) :
-    ∃ F : X → Y, Continuous F ∧ ∀ v : ι, F (j v) = f v := by
-  classical
-  have hval : ∀ v : ι, (f ∘ Set.rangeSplitting j) ⟨j v, ⟨v, rfl⟩⟩ = f v := by
-    intro v
-    exact eq_of_lipPair hpair (Set.apply_rangeSplitting j ⟨j v, ⟨v, rfl⟩⟩)
-  exact ⟨Dense.extend hj (f ∘ Set.rangeSplitting j),
-    cont_extend_pair hj _ f hval hpair,
-    fun v => extend_pair_apply hj _ f hval hpair v⟩
 
 theorem norm_extend_le {ι X Y : Type*} [SeminormedAddCommGroup X]
     [SeminormedAddCommGroup Y] {j : ι → X} (hj : DenseRange j) {f : ι → Y}

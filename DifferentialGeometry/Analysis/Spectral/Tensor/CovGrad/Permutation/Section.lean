@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_add_le_sq_sqrt riemannianFiberNormSq_nonneg)
@@ -87,6 +88,45 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
     rw [Real.sqrt_mul (by positivity) A, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   rw [hs]
   nlinarith [Real.sq_sqrt hA0, Real.sqrt_nonneg A]
+
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem exists_iteratedCovGrad_rsDomDomCongrSection
+    (g : SmoothRiemannianMetric I M) {r s : ℕ} (σ : Equiv.Perm (Fin s))
+    (S : SmoothCcTensor g r s) (i : ℕ) :
+    ∃ σ' : Equiv.Perm (Fin (s + i)),
+      ∀ x : M,
+        ((iteratedCovGrad (I := I) g r s i
+            (rsDomDomCongrSection (I := I) (M := M) g r s σ S)).toSection x :
+          Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + i) I x) =
+        tensorRSDomDomCongr (I := I) (M := M) σ'
+          ((iteratedCovGrad (I := I) g r s i S).toSection x) := by
+  induction i with
+  | zero =>
+      refine ⟨σ, fun x => ?_⟩
+      rw [iteratedCovGrad_zero, iteratedCovGrad_zero]
+      rfl
+  | succ i ih =>
+      obtain ⟨σ', hσ'⟩ := ih
+      refine ⟨Equiv.Perm.decomposeFin.symm (0, σ'), fun x => ?_⟩
+      rw [iteratedCovGrad_succ, iteratedCovGrad_succ]
+      apply ContinuousLinearMap.ext
+      intro d
+      apply Tensor0SSpace.toModel_injective
+      apply ContinuousMultilinearMap.ext
+      intro v
+      have hL := covGrad_rs_toModel_domDomCongr (I := I) (M := M) g r (s + i) σ'
+        (iteratedCovGrad (I := I) g r s i S)
+        (iteratedCovGrad (I := I) g r s i
+          (rsDomDomCongrSection (I := I) (M := M) g r s σ S))
+        (fun y d' => by
+          rw [hσ' y]
+          exact toModel_rsDomDomCongr_apply (I := I) (M := M) σ' _ d') x d v
+      refine hL.trans ?_
+      exact (congrArg (fun f => f v) (toModel_rsDomDomCongr_apply (I := I) (M := M)
+        (Equiv.Perm.decomposeFin.symm (0, σ'))
+        ((covGrad (I := I) (M := M) g r (s + i)
+          (iteratedCovGrad (I := I) g r s i S)).toSection x) d)).symm
 
 end Spectral
 end Analysis

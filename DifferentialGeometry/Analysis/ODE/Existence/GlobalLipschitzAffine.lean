@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-theorem forward_solution_of_lipschitzWith_affineBound
+theorem forward_solution_of_lipschitzWith_affine_bound
     {f : ℝ → E → E} {T : ℝ} (hT : 0 < T) {K : ℝ≥0} {C : ℝ} (hC : 0 ≤ C)
     (hlip : ∀ t ∈ Icc (0 : ℝ) T, LipschitzWith K (f t))
     (hcont : ∀ x : E, ContinuousOn (fun t => f t x) (Icc (0 : ℝ) T))
@@ -110,5 +110,15 @@ theorem forward_solution_of_lipschitzWith_affineBound
     rw [hretγ]
   have := hγderiv_g t ht
   rwa [hgeq] at this
+
+theorem forward_solution_of_lipschitzWith_affineBound
+    {f : ℝ → E → E} {T : ℝ} (hT : 0 < T) {K : ℝ≥0} {C : ℝ} (hC : 0 ≤ C)
+    (hlip : ∀ t ∈ Icc (0 : ℝ) T, LipschitzWith K (f t))
+    (hcont : ∀ x : E, ContinuousOn (fun t => f t x) (Icc (0 : ℝ) T))
+    (haff : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : E, ‖f t x‖ ≤ C + (K : ℝ) * ‖x‖)
+    (x₀ : E) :
+    ∃ γ : ℝ → E, γ 0 = x₀ ∧ ContinuousOn γ (Icc (0 : ℝ) T) ∧
+      ∀ t ∈ Ico (0 : ℝ) T, HasDerivWithinAt γ (f t (γ t)) (Ici (0 : ℝ)) t :=
+  forward_solution_of_lipschitzWith_affine_bound hT hC hlip hcont haff x₀
 
 end DifferentialGeometry.Analysis.ODE

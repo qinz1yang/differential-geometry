@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
+import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
 
 set_option autoImplicit false
 noncomputable section
@@ -101,43 +102,37 @@ private theorem dihedralCylinder_chart_ball_edist_eq
     (hxx : riemannianEDistOf gM n x < ((3 * r : ℝ≥0) / 3 : ℝ≥0))
     (hyy : riemannianEDistOf gM n y < ((3 * r : ℝ≥0) / 3 : ℝ≥0)) :
     riemannianEDistOf gM x y = riemannianEDistOf gQ (jm x) (jm y) := by
-  let U : TopologicalSpace.Opens sphereCylinderRechart := ⟨jm.source, jm.open_source⟩
-  let V : TopologicalSpace.Opens
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
-    ⟨(jm : sphereCylinderRechart → _) '' (U : Set sphereCylinderRechart),
-      DifferentialGeometry.image_opens_isOpen jm Subset.rfl⟩
-  let D := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo jm (U := U) Subset.rfl
-  have hmet : gM.restrictOpen U = Diffeomorph.pullbackMetricCross (gQ.restrictOpen V) D := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro z v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, Diffeomorph.pullbackMetricCross_inner,
-      SmoothRiemannianMetric.restrictOpen_inner]
-    have hm := congrArg (fun g : SmoothRiemannianMetric (𝓡 3) sphereCylinderRechart =>
-      g.inner (z : sphereCylinderRechart) v w) hmetric
-    rw [localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3)
-      gQ jm hjm (z : sphereCylinderRechart) v w] at hm
-    rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z v,
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z w]
-    exact hm.symm
-  let xu : U := ⟨x, hxr⟩
-  let yu : U := ⟨y, hyr⟩
-  have hqx : riemannianEDistOf gQ (jm n) (jm x) < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
-    have h := (edistOf_localPullMetric_le gQ jm hjm n x)
-    rw [hmetric] at h
-    exact h.trans_lt hxx
-  have hqy : riemannianEDistOf gQ (jm n) (jm y) < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
-    have h := (edistOf_localPullMetric_le gQ jm hjm n y)
-    rw [hmetric] at h
-    exact h.trans_lt hyy
-  calc
-    _ = riemannianEDistOf (gM.restrictOpen U) xu yu :=
-      (DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset
-        gM U n (3 * r) hsource xu yu hxx hyy).symm
-    _ = riemannianEDistOf (gQ.restrictOpen V) (D xu) (D yu) := by
-      rw [hmet, DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross]
-    _ = riemannianEDistOf gQ (jm x) (jm y) :=
-      DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset
-        gQ V (jm n) (3 * r) htarget (D xu) (D yu) hqx hqy
+  have hxr_mem : x ∈ jm.source := hxr
+  have hyr_mem : y ∈ jm.source := hyr
+  have hcoe : ENNReal.ofReal (3 * (r : ℝ)) = ((3 * r : ℝ≥0) : ℝ≥0∞) := by
+    rw [← ENNReal.ofReal_coe_nnreal]
+    congr 1
+  have hthird : ((3 * r : ℝ≥0) / 3 : ℝ≥0) = r := by
+    ext
+    rw [NNReal.coe_div]
+    push_cast
+    field_simp
+  have hsource' : {z | riemannianEDistOf gM n z < ENNReal.ofReal (3 * (r : ℝ))} ⊆
+      jm.source := by
+    rw [hcoe]
+    exact hsource
+  have htarget' : {q | riemannianEDistOf gQ (jm n) q < ENNReal.ofReal (3 * (r : ℝ))} ⊆
+      (jm : sphereCylinderRechart → _) '' jm.source := by
+    rw [hcoe]
+    exact htarget
+  have hx' : riemannianEDistOf gM n x < ENNReal.ofReal (r : ℝ) := by
+    rw [ENNReal.ofReal_coe_nnreal, ← hthird]
+    exact hxx
+  have hy' : riemannianEDistOf gM n y < ENNReal.ofReal (r : ℝ) := by
+    rw [ENNReal.ofReal_coe_nnreal, ← hthird]
+    exact hyy
+  by_cases hr : 0 < r
+  · exact DifferentialGeometry.Geometry.Metric.riemannianEDistOf_eq_of_localPullMetric_of_ball_subset
+      gM gQ jm hjm hmetric n x y (r : ℝ) (by exact_mod_cast hr) hsource' htarget' hx' hy'
+  · have h0 : r = 0 := le_antisymm (le_of_not_gt hr) r.property
+    subst h0
+    simp only [mul_zero, zero_div, ENNReal.coe_zero] at hxx
+    exact absurd hxx (not_lt.mpr bot_le)
 
 theorem dihedralCylinder_ball_edist_eq (ε L s : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (r : ℝ≥0) (hr : 0 < r) (hrs : 3 * (r : ℝ) ≤ s) (hrLs : 3 * (r : ℝ) ≤ L - s)

@@ -301,46 +301,8 @@ private lemma sharpGradKoszul_grid_convolution_bound
       (∑ u ∈ Finset.range (i + 1), c1 u *
         ∑ w ∈ Finset.range (i + 1 - u),
           c2 w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
-        Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
-  classical
-  have hsum : (∑ u ∈ Finset.range (i + 1),
-      p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
-      ∑ u ∈ Finset.range (i + 1),
-        (c1 u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1)) *
-          ∑ w ∈ Finset.range (i + 1 - u),
-            c2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
-    refine Finset.sum_le_sum fun u hu => ?_
-    rw [Finset.mem_range] at hu
-    refine mul_le_mul (hp u (by omega)) (Finset.sum_le_sum fun w hw => ?_)
-      (Finset.sum_nonneg fun w _ => hq_nn w)
-      (mul_nonneg (hc1 u) (Combinatorics.boundedFactorGridWindow_nonneg b hb _ _))
-    rw [Finset.mem_range] at hw
-    exact hq w (by omega)
-  refine le_trans hsum ?_
-  rw [Finset.sum_mul]
-  refine Finset.sum_le_sum fun u hu => ?_
-  rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_le_sum fun w hw => ?_
-  rw [Finset.mem_range] at hu hw
-  calc c1 u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
-        (c2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
-      = (c1 u * c2 w) *
-          (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
-            Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
-    _ ≤ (c1 u * c2 w) *
-          (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
-            Combinatorics.boundedFactorGridWindow b (i + 1) ((u + 1) + (w + 3) - 1)) := by
-        refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hc1 u) (hc2 w))
-        exact Combinatorics.boundedFactorGridWindow_mul_le b hb (i + 1) (u + 1)
-          (w + 3) (by omega) (by omega)
-    _ ≤ (c1 u * c2 w) *
-          (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
-            Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
-        refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hc1 u) (hc2 w))
-        refine mul_le_mul_of_nonneg_left ?_ (Combinatorics.windowPairCellCount_nonneg _ _)
-        exact Combinatorics.boundedFactorGridWindow_mono b hb (le_refl _) (by omega)
-    _ = c1 u * (c2 w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
-          Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
+        Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) :=
+  Combinatorics.boundedFactorGridWindow_convolution_le b c1 c2 p q i hb hc1 hc2 hp hq hq_nn
 
 private lemma sharpGradKoszul_four_weight_norm_bound
     (g₀ : SmoothRiemannianMetric I M) (w : ℕ) (x : M)

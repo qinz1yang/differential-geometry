@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoub
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import DifferentialGeometry.Geometry.TensorField.RankZero
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
 
 section
 
@@ -123,11 +124,12 @@ theorem covGrad_scalar0_apply
   rw [covGrad_toSection_apply_natural (I := I) (M := M) g 0 0 S x
     (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
   rw [tensorCovDerivAt_def, tensorRSCovariantDerivative_zeroS_unit_eval,
-    hsection, Tensor0SNabla.tensor0SCovariantDerivative_apply_zero, hscalar]
-  change Tensor0SNabla.tensor0Iso I M x
-      ((Tensor0SNabla.tensor0Iso I M x).symm (mvfderiv (I := I) f x X)) = _
-  rw [ContinuousLinearEquiv.apply_symm_apply]
-  rfl
+    hsection, (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
+  have hvec : Matrix.vecTail (fun _ : Fin 1 => X) = (fun i : Fin 0 => Fin.elim0 i) := by
+    funext i
+    exact i.elim0
+  rw [hvec]
+  rw [tensor0SCovariantDerivative_zero_eval_apply, hscalar]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem scalar0_covectorEvaluationCcTensor_covGrad

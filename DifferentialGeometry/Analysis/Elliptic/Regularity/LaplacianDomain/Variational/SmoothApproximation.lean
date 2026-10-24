@@ -16,6 +16,7 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multipl
 import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+import DifferentialGeometry.Analysis.Elliptic.GreenIdentity
 
 open DifferentialGeometry.Geometry.Operator
 

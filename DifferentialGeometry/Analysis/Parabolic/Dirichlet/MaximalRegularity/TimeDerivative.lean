@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeDerivativeEquation
+import DifferentialGeometry.Analysis.Parabolic.Semilinear
 
 noncomputable section
 
@@ -70,25 +71,7 @@ theorem maximalRegularityDuhamelMap_exists_timeH1_deriv_of_nonautonomous_equatio
         congrArg (fun z : timeL2 (DirichletHs g a) T => timeDirichletHsLaplacian g a
           (maximalRegularityDuhamelSolField a hT u₀ f) + z) hf
       _ = _ := by rw [← add_assoc, hop, ← hv]
-  have hderiv : ∃ w : timeH1 (DirichletHs g a) T,
-      w.toFunL2 = u.deriv ∧
-      (∀ t ∈ Icc (0 : ℝ) T, w.toFun t = B t (v.toFun t) + F.toFun t) ∧
-      (w.deriv =ᵐ[timeMeasure T] fun t =>
-        _root_.deriv B t (v.toFun t) + B t (v.deriv t) + F.deriv t) ∧
-      ContDiffOn ℝ 1 u.toFun (Icc (0 : ℝ) T) ∧
-      (∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt u.toFun
-        (B t (v.toFun t) + F.toFun t) (Icc (0 : ℝ) T) t) :=
-    u.exists_timeH1_deriv_of_eq_timeOp v F B hB hBm D hD heq
-  obtain ⟨w, hw, hwp, hwd, hC1, hpoint⟩ := hderiv
-  refine ⟨w, hw, ?_, ?_, hC1, ?_⟩
-  · intro t ht
-    exact hwp t ht
-  · filter_upwards [hwd] with t ht
-    rw [ht]
-    simp only [B, deriv_const_add, add_apply]
-    dsimp only [L]
-    abel
-  · intro t ht
-    exact hpoint t ht
+  exact exists_timeH1_deriv_of_semilinear_equation u v F L A B hB hBm D hD
+    (fun t => rfl) heq
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity

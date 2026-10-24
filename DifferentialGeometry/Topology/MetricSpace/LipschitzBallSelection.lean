@@ -1,5 +1,7 @@
 import Mathlib.Topology.MetricSpace.Lipschitz
 import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 open Set
@@ -32,6 +34,48 @@ theorem estimates_of_intersecting_lipschitz_scale_balls
     nlinarith only [hlip, hs, hr, hq]
   exact ⟨hdist, hratio⟩
 
+theorem abs_div_sub_one_le_of_dist_lt {ρ : X → ℝ} (hρ : ∀ x, 0 < ρ x)
+    {Λ D : ℝ} (hΛ : 0 ≤ Λ) (hlip : ∀ x y, |ρ x - ρ y| ≤ Λ * dist x y)
+    {p j : X} (hp : dist p j < D * ρ j) :
+    |ρ p / ρ j - 1| ≤ D * Λ := by
+  have hρj := hρ j
+  have hrw : ρ p / ρ j - 1 = (ρ p - ρ j) / ρ j := by field_simp
+  rw [hrw, abs_div, abs_of_pos hρj, div_le_iff₀ hρj]
+  calc
+    |ρ p - ρ j| ≤ Λ * dist p j := hlip p j
+    _ ≤ Λ * (D * ρ j) := mul_le_mul_of_nonneg_left hp.le hΛ
+    _ = D * Λ * ρ j := by ring
+
+theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact_envelope
+    {K E : Set X} (hK : IsCompact K) (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
+    (hΔ : 0 < Δ) (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100) :
+    ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
+      ∀ p ∈ E, ∃ i ∈ I, dist p i < 7 / 10 * Δ * ρ i ∧
+        ρ p < 101 / 100 * ρ i ∧ ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i) := by
+  classical
+  rcases E.eq_empty_or_nonempty with hE | hE
+  · exact ⟨∅, empty_subset E, finite_empty, by simp, fun p hp => by simp [hE] at hp⟩
+  have hKne : K.Nonempty := hE.mono hEK
+  obtain ⟨pmin, _, hmin⟩ := hK.exists_isMinOn hKne hρ.continuous.continuousOn
+  obtain ⟨pmax, _, hmax⟩ := hK.exists_isMaxOn hKne hρ.continuous.continuousOn
+  obtain ⟨I, hIE, hfin, hdisj, hcover⟩ := exists_finite_disjoint_ball_selection
+    (hK.totallyBounded.subset hEK) (fun p => Δ * ρ p / 3) (R := Δ * ρ pmax / 3)
+    (show 0 < Δ * ρ pmin / 3 from div_pos (mul_pos hΔ (hρpos pmin)) (by norm_num))
+    (fun p hp => by nlinarith only [mul_le_mul_of_nonneg_left (hmin (hEK hp)) hΔ.le])
+    (fun p hp => by nlinarith only [mul_le_mul_of_nonneg_left (hmax (hEK hp)) hΔ.le])
+  refine ⟨I, hIE, hfin, hdisj, ?_⟩
+  intro p hp
+  obtain ⟨i, hi, hinter, _⟩ := hcover p hp
+  obtain ⟨hd, hr⟩ := estimates_of_intersecting_lipschitz_scale_balls hρ hΔ (hρpos i) hsmall hinter
+  refine ⟨i, hi, hd, hr, ?_⟩
+  intro x hx
+  have htri := dist_triangle x p i
+  change dist x p < Δ * ρ p at hx
+  change dist x i < 2 * Δ * ρ i
+  have hr' := mul_lt_mul_of_pos_left hr hΔ
+  nlinarith only [htri, hx, hd, hr', mul_pos hΔ (hρpos i)]
+
 theorem exists_finite_disjoint_lipschitz_scale_selection [CompactSpace X]
     (E : Set X) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ}
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
@@ -39,29 +83,7 @@ theorem exists_finite_disjoint_lipschitz_scale_selection [CompactSpace X]
     ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
       ∀ p ∈ E, ∃ i ∈ I, dist p i < 7 / 10 * Δ * ρ i ∧
         ρ p < 101 / 100 * ρ i ∧ ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i) := by
-  classical
-  by_cases hX : Nonempty X
-  · let := hX
-    obtain ⟨pmin, _, hmin⟩ := isCompact_univ.exists_isMinOn
-      (Set.univ_nonempty : (Set.univ : Set X).Nonempty) hρ.continuous.continuousOn
-    obtain ⟨pmax, _, hmax⟩ := isCompact_univ.exists_isMaxOn
-      (Set.univ_nonempty : (Set.univ : Set X).Nonempty) hρ.continuous.continuousOn
-    obtain ⟨I, hIE, hfin, hdisj, hcover⟩ := exists_finite_disjoint_ball_selection
-      (isCompact_univ.totallyBounded.subset (subset_univ E)) (fun p => Δ * ρ p / 3) (R := Δ * ρ pmax / 3)
-      (show 0 < Δ * ρ pmin / 3 from div_pos (mul_pos hΔ (hρpos pmin)) (by norm_num))
-      (fun p _ => by nlinarith only [mul_le_mul_of_nonneg_left (hmin (mem_univ p)) hΔ.le])
-      (fun p _ => by nlinarith only [mul_le_mul_of_nonneg_left (hmax (mem_univ p)) hΔ.le])
-    refine ⟨I, hIE, hfin, hdisj, ?_⟩
-    intro p hp
-    obtain ⟨i, hi, hinter, _⟩ := hcover p hp
-    obtain ⟨hd, hr⟩ := estimates_of_intersecting_lipschitz_scale_balls hρ hΔ (hρpos i) hsmall hinter
-    refine ⟨i, hi, hd, hr, ?_⟩
-    intro x hx
-    have htri := dist_triangle x p i
-    change dist x p < Δ * ρ p at hx
-    change dist x i < 2 * Δ * ρ i
-    have hr' := mul_lt_mul_of_pos_left hr hΔ
-    nlinarith only [htri, hx, hd, hr', mul_pos hΔ (hρpos i)]
-  · exact ⟨∅, empty_subset E, finite_empty, by simp, fun p _ => (hX ⟨p⟩).elim⟩
+  simpa using exists_finite_disjoint_lipschitz_scale_selection_of_compact_envelope
+    (K := univ) isCompact_univ (subset_univ E) hρ hρpos hΔ hsmall
 
 end Metric

@@ -6,6 +6,7 @@ import Mathlib.Topology.Algebra.Module.Determinant
 import Mathlib.Data.Set.Card
 import DifferentialGeometry.Topology.LocalDegree.ComplexPower
 import DifferentialGeometry.Topology.PuncturedConnected
+import DifferentialGeometry.Topology.LocalDegree.ComplexPowerCovering
 
 set_option autoImplicit false
 
@@ -83,87 +84,15 @@ theorem exists_nsheeted_covering_of_complex_power_expansion
       _ < (1 / (2 * (n : ℝ))) * r ^ n :=
         mul_lt_mul_of_pos_right hcoef (pow_pos hr _)
       _ = δ := by dsimp [δ]; ring
-  have hgap (z : ℂ) (hz : z ∈ sphere a r) : δ < ‖F z - F a‖ := by
-    have hnorm : ‖z - a‖ = r := mem_sphere_iff_norm.mp hz
-    have htri := norm_le_norm_sub_add ((z - a) ^ n / (n : ℂ)) (F z - F a)
-    rw [norm_sub_rev, norm_div, norm_pow, Complex.norm_natCast, hnorm] at htri
-    have htwo : r ^ n / (n : ℝ) = 2 * δ := by dsimp [δ]; ring
-    linarith [hsphere_error z hz]
-  let f : closedBall a r → ℂ := fun z => F z.val
-  let S : Set ℂ := ball (F a) δ \ {F a}
-  have hf : Continuous f := (hF.continuousOn.mono hclosed).domRestrict
-  have hpre (z : closedBall a r) (hz : f z ∈ S) : z.val ∈ ball a r ∧ z.val ≠ a := by
-    have hnval : ‖F z.val - F a‖ < δ := mem_ball_iff_norm.mp hz.1
-    have hstrict : dist z.val a < r := by
-      have hle := mem_closedBall.mp z.property
-      by_contra hnot
-      have hs : z.val ∈ sphere a r := mem_sphere.mpr (le_antisymm hle (le_of_not_gt hnot))
-      exact (hgap z.val hs).not_ge hnval.le
-    refine ⟨hstrict, ?_⟩
-    intro hza
-    apply hz.2
-    change F z.val = F a
-    rw [hza]
-  have hlocal : IsLocalHomeomorphOn f (f ⁻¹' S) := by
-    apply (isLocalHomeomorphOn_iff_isOpenEmbedding_restrict (f ⁻¹' S)).mpr
-    intro z hz
-    obtain ⟨hzball, hza⟩ := hpre z hz
-    have hzR := hclosed z.property
-    have hcz : ContDiffAt ℝ 1 F z.val := hF.contDiffAt (isOpen_ball.mem_nhds hzR)
-    obtain ⟨A, hA⟩ := hreg z.val hzR hza
-    have hd : HasFDerivAt F (A : ℂ →L[ℝ] ℂ) z.val := by
-      rw [hA]
-      exact (hcz.differentiableAt (by norm_num)).hasFDerivAt
-    let e := hcz.toOpenPartialHomeomorph F hd (by norm_num)
-    have hze : z.val ∈ e.source := hcz.mem_toOpenPartialHomeomorph_source hd (by norm_num)
-    let V : Set (closedBall a r) := {w | w.val ∈ ball a r ∩ e.source}
-    have hV : IsOpen V := (isOpen_ball.inter e.open_source).preimage continuous_subtype_val
-    let j : V → e.source := fun w => ⟨w.val.val, w.property.2⟩
-    have hj : _root_.Topology.IsEmbedding j :=
-      (_root_.Topology.IsEmbedding.subtypeVal.comp
-        _root_.Topology.IsEmbedding.subtypeVal).codRestrict e.source (fun w => w.property.2)
-    have hjrange : Set.range j = {w : e.source | w.val ∈ ball a r} := by
-      ext w
-      constructor
-      · rintro ⟨v, rfl⟩
-        exact v.property.1
-      · intro hw
-        refine ⟨⟨⟨w.val, ball_subset_closedBall hw⟩, hw, w.property⟩, ?_⟩
-        rfl
-    have hjopen : _root_.Topology.IsOpenEmbedding j := ⟨hj, by
-      rw [hjrange]
-      exact isOpen_ball.preimage continuous_subtype_val⟩
-    refine ⟨V, hV.mem_nhds ⟨hzball, hze⟩, ?_⟩
-    exact e.isOpenEmbedding_restrict.comp hjopen
-  have hcover : IsCoveringMapOn f S := IsCoveringMapOn.of_isLocalHomeomorphOn hf hlocal
-  let D : Set ℂ := ball a R0 \ {a}
-  let dF : ℂ → ℝ := fun z => LinearMap.det (fderiv ℝ F z).toLinearMap
-  have hdet (z : ℂ) (hz : z ∈ D) : dF z ≠ 0 := by
-    obtain ⟨A, hA⟩ := hreg z hz.1 hz.2
-    dsimp only [dF]
-    rw [← hA]
-    exact A.toLinearEquiv.isUnit_det'.ne_zero
-  have hdetcont : ContinuousOn dF (ball a R0) :=
-    ContinuousLinearMap.continuous_det.comp_continuousOn
-      (hF.continuousOn_fderiv_of_isOpen isOpen_ball le_rfl)
-  have hsigncont : ContinuousOn (fun z => SignType.sign (dF z)) D := by
-    intro z hz
-    exact ((continuousAt_sign_of_ne_zero (hdet z hz)).comp
-      (hdetcont.continuousAt (isOpen_ball.mem_nhds hz.1))).continuousWithinAt
-  have hconn : IsPathConnected D := Metric.isPathConnected_ball_sdiff_singleton
-    (by rw [← Module.finrank_eq_rank, Complex.finrank_real_complex]; norm_num) a hR0
-  obtain ⟨b, hb⟩ := hconn.isConnected.nonempty
-  have hsign (z : ℂ) (hz : z ∈ D) : SignType.sign (dF z) = SignType.sign (dF b) :=
-    hconn.isConnected.isPreconnected.constant hsigncont hz hb
-  refine ⟨r, δ, hr, hrR, hδ, hcenter, hgap, hcover, ?_⟩
-  intro y hy
-  have hfinite : (f ⁻¹' {y}).Finite :=
-    (isClosed_singleton.preimage hf).isCompact.finite
-      ⟨(hcover y hy).discreteTopology_fiber⟩
-  let := hfinite.fintype
   let V := EuclideanSpace ℝ (Fin 2)
   let e : ℂ ≃ₗᵢ[ℝ] V := Complex.orthonormalBasisOneI.repr
-  let G : V → V := fun x => e (F (e.symm x) - y)
+  have hzero : isolatedZero (fun z : ℂ => F z - F a) a := by
+    refine ⟨r, hr, ?_, ?_⟩
+    · exact (hF.continuousOn.mono hclosed).sub continuousOn_const
+    · intro z hz
+      rw [sub_eq_zero]
+      exact hcenter z hz
+  let G : V → V := fun x => e (F (e.symm x) - F a)
   have hcoord (x : V) : dist (e.symm x) a = dist x (e a) := by
     simpa only [LinearIsometryEquiv.symm_apply_apply] using e.symm.dist_map x (e a)
   have hGc : ContinuousOn G (closedBall (e a) r) := by
@@ -173,6 +102,24 @@ theorem exists_nsheeted_covering_of_complex_power_expansion
     exact (e.continuous.continuousAt.comp
       (((hF.contDiffAt (isOpen_ball.mem_nhds (hclosed hz))).continuousAt.comp
         e.symm.continuous.continuousAt).sub continuousAt_const)).continuousWithinAt
+  have hRG : IsolatingRadius G (e a) r :=
+    { pos := hr
+      continuousOn := hGc
+      zero_iff := by
+        intro x hx
+        change e (F (e.symm x) - F a) = 0 ↔ x = e a
+        rw [e.map_eq_zero_iff, sub_eq_zero]
+        have hx' : e.symm x ∈ closedBall a r := by
+          simpa only [mem_closedBall, hcoord] using hx
+        rw [hcenter (e.symm x) hx']
+        constructor
+        · intro h
+          calc
+            x = e (e.symm x) := (e.apply_symm_apply x).symm
+            _ = e a := by rw [h]
+        · intro h
+          subst x
+          simp }
   let gc : C(closedBall (e a) r, V) := ⟨fun x => G x.val, hGc.domRestrict⟩
   let model := (normalizedComplexPower a n).restrict (closedBall (e a) r)
   obtain ⟨hbmodel, hdegmodel⟩ := euclideanBallDegree_normalizedComplexPower a n hn r hr
@@ -182,104 +129,86 @@ theorem exists_nsheeted_covering_of_complex_power_expansion
     have hz : e.symm x.val ∈ sphere a r := by
       simpa only [mem_sphere, hcoord] using hx
     have hnorm : ‖e.symm x.val - a‖ = r := mem_sphere_iff_norm.mp hz
-    change ‖e (F (e.symm x.val) - y) - e ((e.symm x.val - a) ^ n / (n : ℂ))‖ <
+    change ‖e (F (e.symm x.val) - F a) - e ((e.symm x.val - a) ^ n / (n : ℂ))‖ <
       ‖e ((e.symm x.val - a) ^ n / (n : ℂ))‖
     rw [← map_sub, LinearIsometryEquiv.norm_map, LinearIsometryEquiv.norm_map,
       norm_div, norm_pow, Complex.norm_natCast, hnorm]
-    calc
-      _ = ‖(F (e.symm x.val) - F a - (e.symm x.val - a) ^ n / (n : ℂ)) +
-          (F a - y)‖ := by congr 1; ring
-      _ ≤ ‖F (e.symm x.val) - F a - (e.symm x.val - a) ^ n / (n : ℂ)‖ +
-          ‖F a - y‖ := norm_add_le _ _
-      _ < δ + δ := add_lt_add (hsphere_error _ hz) (by
-        rw [norm_sub_rev]
-        exact mem_ball_iff_norm.mp hy.1)
-      _ = r ^ n / (n : ℝ) := by dsimp [δ]; ring
+    have hhalf : δ < r ^ n / (n : ℝ) := by
+      have htwo : r ^ n / (n : ℝ) = 2 * δ := by dsimp [δ]; ring
+      rw [htwo]
+      linarith
+    exact lt_trans (hsphere_error (e.symm x.val) hz) hhalf
   obtain ⟨hbG, hcmp⟩ := euclideanBallDegree_eq_of_norm_sub_lt hr model hbmodel gc hclose
   have hdegree : euclideanBallDegree (d := 1) hr gc hbG = (n : ℤ) :=
     hcmp.symm.trans hdegmodel
-  let Z : Set V := {x | x ∈ closedBall (e a) r ∧ G x = 0}
-  let rootEquiv : (f ⁻¹' {y}) ≃ Z :=
-    { toFun := fun x => ⟨e x.val.val, by
-        constructor
-        · simpa only [mem_closedBall, e.dist_map] using x.val.property
-        · change e (F (e.symm (e x.val.val)) - y) = 0
-          rw [e.symm_apply_apply, e.map_eq_zero_iff, sub_eq_zero]
-          exact x.property⟩
-      invFun := fun x => ⟨⟨e.symm x.val, by
-        simpa only [mem_closedBall, hcoord] using x.property.1⟩, by
-          change F (e.symm x.val) = y
-          exact sub_eq_zero.mp (e.map_eq_zero_iff.mp x.property.2)⟩
-      left_inv := fun x => by
-        apply Subtype.ext
-        apply Subtype.ext
-        exact e.symm_apply_apply x.val.val
-      right_inv := fun x => by
-        apply Subtype.ext
-        exact e.apply_symm_apply x.val }
-  let : Finite Z := Finite.of_equiv (f ⁻¹' {y}) rootEquiv
-  let : Fintype Z := Fintype.ofFinite Z
-  have hZfinite : {x ∈ closedBall (e a) r | G x = 0}.Finite :=
-    Set.finite_coe_iff.mp inferInstance
-  have hboundary : ∀ x ∈ sphere (e a) r, G x ≠ 0 :=
-    fun x hx => hbG ⟨x, sphere_subset_closedBall hx⟩ hx
-  have hxD (x : Z) : e.symm x.val ∈ D := by
-    have hz : e.symm x.val ∈ closedBall a r := by
-      simpa only [mem_closedBall, hcoord] using x.property.1
-    refine ⟨hclosed hz, ?_⟩
-    intro hza
-    change e.symm x.val = a at hza
-    have heq : F (e.symm x.val) = y :=
-      sub_eq_zero.mp (e.map_eq_zero_iff.mp x.property.2)
-    apply hy.2
-    change y = F a
-    simpa only [hza] using heq.symm
-  have hGderiv (x : Z) : HasFDerivAt G
-      (e.toContinuousLinearEquiv.toContinuousLinearMap.comp
-        ((fderiv ℝ F (e.symm x.val)).comp
-          e.symm.toContinuousLinearEquiv.toContinuousLinearMap)) x.val := by
-    have hd := (hF.contDiffAt (isOpen_ball.mem_nhds (hxD x).1)).differentiableAt
-      (by norm_num)
-    exact e.toContinuousLinearEquiv.hasFDerivAt.comp x.val
-      ((hd.hasFDerivAt.sub_const y).comp x.val
-        e.symm.toContinuousLinearEquiv.hasFDerivAt)
-  have hGdet (x : Z) :
-      LinearMap.det (fderiv ℝ G x.val).toLinearMap = dF (e.symm x.val) := by
-    rw [(hGderiv x).fderiv]
-    change LinearMap.det
-      ((e.toLinearEquiv : ℂ →ₗ[ℝ] V) ∘ₗ
-        (fderiv ℝ F (e.symm x.val)).toLinearMap ∘ₗ
-        (e.symm.toLinearEquiv : V →ₗ[ℝ] ℂ)) = _
-    exact LinearMap.det_conj (fderiv ℝ F (e.symm x.val)).toLinearMap e.toLinearEquiv
-  have hlocaldegree (x : Z) :
-      euclideanLocalDegree G x.val
-        (isolatedZero_of_finite_closedBall_zeroSet hGc hZfinite hboundary
-          x.property.1 x.property.2) = (SignType.sign (dF b) : ℤ) := by
-    rw [euclideanLocalDegree_eq_sign_det_fderiv _ (hGderiv x).differentiableAt
-      (by rw [hGdet]; exact hdet _ (hxD x)), hGdet, hsign _ (hxD x)]
-  have hsum : (n : ℤ) = (Fintype.card Z : ℤ) * (SignType.sign (dF b) : ℤ) := by
-    calc
-      (n : ℤ) = euclideanBallDegree (d := 1) hr gc hbG := hdegree.symm
-      _ = ∑ᶠ x : Z, euclideanLocalDegree G x.val
-          (isolatedZero_of_finite_closedBall_zeroSet hGc hZfinite hboundary
-            x.property.1 x.property.2) :=
-        euclideanBallDegree_eq_finsum_localDegrees hr hGc hZfinite hboundary
-      _ = ∑ x : Z, (SignType.sign (dF b) : ℤ) := by
-        rw [finsum_eq_sum_of_fintype]
-        exact Finset.sum_congr rfl (fun x _ => hlocaldegree x)
-      _ = (Fintype.card Z : ℤ) * (SignType.sign (dF b) : ℤ) := by simp
-  have hcard : Fintype.card Z = n := by
-    rcases (hdet b hb).lt_or_gt with hneg | hpos
-    · rw [sign_neg hneg] at hsum
-      norm_num at hsum
-      have hnZ : (0 : ℤ) < n := by exact_mod_cast hn
-      have hcZ : (0 : ℤ) ≤ Fintype.card Z := by positivity
-      omega
-    · rw [sign_pos hpos] at hsum
-      norm_num at hsum
-      rw [Set.fintypeCard_eq_ncard]
-      exact_mod_cast hsum.symm
-  change ENat.card (f ⁻¹' {y}) = (n : ℕ∞)
-  rw [ENat.card_congr rootEquiv, ENat.card_eq_coe_fintype_card, hcard]
+  have hzeroSetG : {x ∈ closedBall (e a) r | G x = 0} = {e a} := by
+    ext x
+    constructor
+    · intro hx
+      exact (hRG.zero_iff x hx.1).mp hx.2
+    · intro hx
+      rw [mem_singleton_iff] at hx
+      subst x
+      exact ⟨mem_closedBall_self hr.le, hRG.zero⟩
+  have hfiniteZeroG : {x ∈ closedBall (e a) r | G x = 0}.Finite := by
+    rw [hzeroSetG]
+    exact Set.finite_singleton (e a)
+  have hboundaryG : ∀ x ∈ sphere (e a) r, G x ≠ 0 := by
+    intro x hx hx0
+    refine hRG.nonzero x (sphere_subset_closedBall hx) ?_ hx0
+    intro hxa
+    have hdist := mem_sphere.mp hx
+    rw [hxa, dist_self] at hdist
+    exact hr.ne' hdist.symm
+  have hballLocal : euclideanBallDegree hr
+      (⟨fun x => G x.val, hGc.domRestrict⟩ : C(closedBall (e a) r, V))
+      (fun x hx => hboundaryG x.val hx) = euclideanLocalDegree G (e a) ⟨r, hRG⟩ := by
+    rw [euclideanBallDegree_eq_finsum_localDegrees hr hGc hfiniteZeroG hboundaryG]
+    have ha : e a ∈ {x ∈ closedBall (e a) r | G x = 0} :=
+      ⟨mem_closedBall_self hr.le, hRG.zero⟩
+    rw [finsum_eq_single _ (⟨e a, ha⟩ : {x ∈ closedBall (e a) r | G x = 0})]
+    · intro x hx
+      exfalso
+      apply hx
+      apply Subtype.ext
+      exact (hRG.zero_iff x.val x.property.1).mp x.property.2
+  have hdegreeG : euclideanLocalDegree G (e a) ⟨r, hRG⟩ = (n : ℤ) := by
+    rw [← hballLocal]
+    change euclideanBallDegree (d := 1) hr gc hbG = (n : ℤ)
+    exact hdegree
+  have hdeg : complexLocalDegree F a hzero = (n : ℤ) := by
+    change euclideanLocalDegree G (e a) ⟨r, hRG⟩ = (n : ℤ)
+    exact hdegreeG
+  obtain ⟨rt, δt, hrt, hrtR, hδt, hcovert, hcardt⟩ :=
+    isCoveringMapOn_punctured_ball_of_localDegree hn hr
+      (hF.mono (ball_subset_ball hrR.le))
+      (fun z hz hza => hreg z (ball_subset_ball hrR.le hz) hza) hzero hdeg
+  have hrtR0 : rt < R0 := hrtR.trans hrR
+  have hcenterSmall : ∀ z ∈ closedBall a rt, F z = F a ↔ z = a :=
+    fun z hz => hcenter z (closedBall_subset_closedBall hrtR.le hz)
+  have hgapExists : ∃ ε : ℝ, 0 < ε ∧ ∀ z ∈ sphere a rt, ε ≤ ‖F z - F a‖ := by
+    apply (isCompact_sphere a rt).exists_forall_le'
+    · exact (((hF.continuousOn.mono (closedBall_subset_ball hrtR0)).sub
+        continuousOn_const).mono sphere_subset_closedBall).norm
+    · intro z hz
+      have hzr : z ∈ closedBall a r := closedBall_subset_closedBall hrtR.le (sphere_subset_closedBall hz)
+      have hne : F z - F a ≠ 0 := by
+        intro h0
+        have hza : z = a := (hcenter z hzr).mp (sub_eq_zero.mp h0)
+        have hdist := mem_sphere.mp hz
+        rw [hza, dist_self] at hdist
+        exact hrt.ne' hdist.symm
+      exact norm_pos_iff.mpr hne
+  obtain ⟨ε, hε, hεle⟩ := hgapExists
+  let δ' : ℝ := min δt (ε / 2)
+  have hδ' : 0 < δ' := lt_min hδt (half_pos hε)
+  have hmono : ball (F a) δ' \ {F a} ⊆ ball (F a) δt \ {F a} := by
+    intro y hy
+    exact ⟨lt_of_lt_of_le hy.1 (min_le_left δt (ε / 2)), hy.2⟩
+  refine ⟨rt, δ', hrt, hrtR0, hδ', hcenterSmall, ?_, hcovert.mono hmono, ?_⟩
+  · intro z hz
+    exact lt_of_le_of_lt (min_le_right δt (ε / 2)) (lt_of_lt_of_le (half_lt_self hε) (hεle z hz))
+  · intro y hy
+    exact hcardt y (hmono hy)
 
 end DifferentialGeometry.Topology.Covering

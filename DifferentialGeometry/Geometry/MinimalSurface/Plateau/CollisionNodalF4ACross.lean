@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
 theorem exists_injOn_ball_of_injective_fderiv {X : ℂ → E} {z : ℂ}
     (hX : ContDiffAt ℝ 1 X z) (hD : Function.Injective (fderiv ℝ X z)) :
     ∃ r > 0, InjOn X (ball z r) := by

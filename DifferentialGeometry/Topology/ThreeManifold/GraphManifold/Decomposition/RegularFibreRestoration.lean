@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.B
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+import DifferentialGeometry.Topology.Gluing.TwoSided
 
 set_option autoImplicit false
 
@@ -261,114 +262,6 @@ private theorem restorationGluing_attaching (t : Torus) :
   have he : (⟨Sum.inl (solidCollar.{u} 1 (t, halfZero)), ⟨t, rfl⟩⟩ :
       range (fun t => Sum.inl (E.torusMap 0 t))) = e t := Subtype.ext rfl
   rw [he, Homeomorph.symm_apply_apply]
-
-include hΓ in
-omit h3 [Nonempty K.Carrier] in
-private theorem restorationGluing_attaching_fold
-    (z : (restorationGluing K Γ hK O).left 0) :
-    restorationFold M φ K ι O z.val =
-      restorationFold M φ K ι O ((restorationGluing K Γ hK O).attaching 0 z).val := by
-  obtain ⟨t, ht⟩ := z.property
-  have hz : z = ⟨Sum.inl (solidCollar.{u} 1 (t, halfZero)), by
-      exact ⟨t, rfl⟩⟩ := Subtype.ext ht.symm
-  rw [hz, restorationGluing_attaching]
-  exact restorationFold_zero M φ K ι Γ hΓ O t
-
-include hΓ in
-omit h3 [Nonempty K.Carrier] in
-private theorem restorationFold_respects {x y :
-    (regularFibreRestorationSolid O).Carrier ⊕ K.Carrier}
-    (hxy : (restorationGluing K Γ hK O).rel x y) :
-    restorationFold M φ K ι O x = restorationFold M φ K ι O y := by
-  rcases hxy with rfl | ⟨j, hx, rfl⟩
-  · rfl
-  have hj : j = 0 := Subsingleton.elim j 0
-  subst j
-  rcases hx with hx | hx
-  · rw [(restorationGluing K Γ hK O).flip_of_mem_left hx]
-    exact restorationGluing_attaching_fold M φ K ι Γ hK hΓ O ⟨x, hx⟩
-  · rw [(restorationGluing K Γ hK O).flip_of_mem_right hx]
-    have he := restorationGluing_attaching_fold M φ K ι Γ hK hΓ O
-      (((restorationGluing K Γ hK O).attaching 0).symm ⟨x, hx⟩)
-    simpa only [Homeomorph.apply_symm_apply] using he.symm
-
-private def restorationQuotientFold : Quotient (restorationGluing K Γ hK O).setoid →
-    M.Carrier := Quotient.lift (restorationFold M φ K ι O)
-      (fun x y (hxy : (restorationGluing K Γ hK O).rel x y) =>
-        restorationFold_respects M φ K ι Γ hK hΓ O hxy)
-
-omit h3 [Nonempty K.Carrier] in
-private theorem restorationGluing_zero_eq (t : Torus) :
-    (Quotient.mk'' (Sum.inl (solidCollar.{u} 1 (t, halfZero))) :
-      Quotient (restorationGluing K Γ hK O).setoid) =
-        Quotient.mk'' (Sum.inr (Γ.collar 0 (t, halfZero))) := by
-  apply Quotient.sound
-  change (restorationGluing K Γ hK O).rel _ _
-  have he := (restorationGluing K Γ hK O).rel_of_mem_left
-    (show Sum.inl (solidCollar.{u} 1 (t, halfZero)) ∈
-      (restorationGluing K Γ hK O).left 0 from ⟨t, rfl⟩)
-  exact (restorationGluing_attaching K Γ hK O t) ▸ he
-
-include hι hr hΓ in
-omit [Nonempty K.Carrier] in
-private theorem restorationQuotientFold_injective :
-    Injective (restorationQuotientFold M φ K ι Γ hK hΓ O) := by
-  intro x y
-  induction x using Quotient.inductionOn with
-  | h x =>
-    induction y using Quotient.inductionOn with
-    | h y =>
-      intro hxy
-      cases x with
-      | inl x =>
-        cases y with
-        | inl y =>
-          have he := regularFibreRestorationFill_injective M φ h3 hxy
-          exact congrArg Quotient.mk'' (congrArg Sum.inl he)
-        | inr y =>
-          obtain ⟨t, rfl, rfl⟩ := restorationFold_cross M φ h3 K ι Γ hι hr hΓ hxy
-          exact restorationGluing_zero_eq K Γ hK O t
-      | inr x =>
-        cases y with
-        | inl y =>
-          obtain ⟨t, rfl, rfl⟩ := restorationFold_cross M φ h3 K ι Γ hι hr hΓ hxy.symm
-          exact (restorationGluing_zero_eq K Γ hK O t).symm
-        | inr y =>
-          exact congrArg Quotient.mk'' (congrArg Sum.inr (hι.isEmbedding.injective hxy))
-
-include hr hΓ in
-omit h3 [Nonempty K.Carrier] in
-private theorem restorationQuotientFold_surjective :
-    Surjective (restorationQuotientFold M φ K ι Γ hK hΓ O) := by
-  classical
-  intro y
-  by_cases hy : y ∈ φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1}
-  · have hy' : y ∈ range (regularFibreRestorationFill M φ) := by
-      rw [regularFibreRestorationFill_range M φ]
-      obtain ⟨p, hp, he⟩ := hy
-      exact ⟨p, (show ‖p.1.down‖ < 1 from hp).le, he⟩
-    obtain ⟨x, rfl⟩ := hy'
-    exact ⟨Quotient.mk'' (Sum.inl x), rfl⟩
-  · have hy' : y ∈ range ι := hr.symm ▸ hy
-    obtain ⟨x, rfl⟩ := hy'
-    exact ⟨Quotient.mk'' (Sum.inr x), rfl⟩
-
-include hι hΓ in
-omit [Nonempty K.Carrier] in
-private theorem restorationQuotientFold_continuous :
-    Continuous (restorationQuotientFold M φ K ι Γ hK hΓ O) := by
-  exact ((regularFibreRestorationFill_smooth M φ h3).continuous.sumElim
-    hι.contMDiff.continuous).quotient_lift
-      (fun x y (hxy : (restorationGluing K Γ hK O).rel x y) =>
-        restorationFold_respects M φ K ι Γ hK hΓ O hxy)
-
-private def restorationQuotientHomeomorph :
-    Quotient (restorationGluing K Γ hK O).setoid ≃ₜ M.Carrier :=
-  (Equiv.ofBijective (restorationQuotientFold M φ K ι Γ hK hΓ O)
-    ⟨restorationQuotientFold_injective M φ h3 K ι Γ hK hι hr hΓ O,
-      restorationQuotientFold_surjective M φ K ι Γ hK hr hΓ O⟩).toHomeomorphOfContinuousClosed
-    (restorationQuotientFold_continuous M φ h3 K ι Γ hK hι hΓ O)
-    (restorationQuotientFold_continuous M φ h3 K ι Γ hK hι hΓ O).isClosedMap
 
 private theorem restorationSolid_orientation_exists :
     ∃ O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3,
@@ -679,13 +572,124 @@ private theorem restoration_complete :
       (Diffeomorph.refl torusModel Torus ∞) hrev (regularFibreRestorationBoundary_exhausted O) hb
     rw [he, union_empty] at h
     exact h
-  let h : P.QuotientSpace ≃ₜ M.Carrier :=
-    restorationQuotientHomeomorph M φ h3 K ι Γ hK hι hr hΓ O
+  let L : Set solidSet.{u} := range (E.torusMap 0)
+  let R : Set K.Carrier := range (Γ.torusMap 0)
+  let a : L ≃ₜ R :=
+    (E.torusMap_isEmbedding 0).toHomeomorph.symm.trans
+      (Γ.torusMap_isEmbedding 0).toHomeomorph
+  let G := restorationGluing K Γ hK O
+  have hf : _root_.Topology.IsEmbedding (regularFibreRestorationFill M φ) :=
+    ((regularFibreRestorationFill_smooth M φ h3).continuous.isClosedEmbedding
+      (regularFibreRestorationFill_injective M φ h3)).isEmbedding
+  have hg : _root_.Topology.IsEmbedding ι := hι.isEmbedding
+  have ha_apply : ∀ t : Torus,
+      a ⟨E.torusMap 0 t, mem_range_self t⟩ = ⟨Γ.torusMap 0 t, mem_range_self t⟩ := by
+    intro t
+    apply Subtype.ext
+    change (((E.torusMap_isEmbedding 0).toHomeomorph.symm.trans
+      (Γ.torusMap_isEmbedding 0).toHomeomorph)
+      ⟨E.torusMap 0 t, mem_range_self t⟩ : K.Carrier) = Γ.torusMap 0 t
+    rw [Homeomorph.trans_apply, _root_.Topology.IsEmbedding.toHomeomorph_symm_apply,
+      _root_.Topology.IsEmbedding.toHomeomorph_apply_coe]
+  have hagree : ∀ z : L, regularFibreRestorationFill M φ z = ι (a z) := by
+    rintro ⟨z, hz⟩
+    obtain ⟨t, rfl⟩ := hz
+    change regularFibreRestorationFill M φ (E.torusMap 0 t) =
+      ι (a ⟨E.torusMap 0 t, mem_range_self t⟩)
+    rw [ha_apply t]
+    exact restorationFold_zero M φ K ι Γ hΓ O t
+  have hcover : range (regularFibreRestorationFill M φ) ∪ range ι = univ := by
+    rw [regularFibreRestorationFill_range M φ, hr]
+    refine eq_univ_of_forall fun y => ?_
+    by_cases hy : y ∈ φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1}
+    · obtain ⟨p, hp, rfl⟩ := hy
+      exact Or.inl ⟨p, show ‖p.1.down‖ ≤ 1 from le_of_lt hp, rfl⟩
+    · exact Or.inr hy
+  have hinter : range (regularFibreRestorationFill M φ) ∩ range ι =
+      regularFibreRestorationFill M φ '' L := by
+    ext y
+    constructor
+    · rintro ⟨⟨x, rfl⟩, ⟨y', hy'⟩⟩
+      obtain ⟨t, hx, -⟩ := restorationFold_cross M φ h3 K ι Γ hι hr hΓ hy'.symm
+      have hEt : E.torusMap 0 t = solidCollar.{u} 1 (t, halfZero) := rfl
+      exact ⟨E.torusMap 0 t, ⟨t, rfl⟩, by rw [hx, hEt]⟩
+    · rintro ⟨z, hz, rfl⟩
+      obtain ⟨t, rfl⟩ := hz
+      refine ⟨mem_range_self _, ⟨Γ.torusMap 0 t, ?_⟩⟩
+      exact (restorationFold_zero M φ K ι Γ hΓ O t).symm
+  have hflip_left : ∀ t : Torus,
+      G.flip 0 (Sum.inl (E.torusMap 0 t)) = Sum.inr (Γ.torusMap 0 t) := by
+    intro t
+    have hx : (Sum.inl (E.torusMap 0 t) : V.Carrier ⊕ K.Carrier) ∈ G.left 0 := ⟨t, rfl⟩
+    rw [G.flip_of_mem_left hx]
+    have hatt : (G.attaching 0 (⟨Sum.inl (E.torusMap 0 t), ⟨t, rfl⟩⟩ : G.left 0)).val =
+        Sum.inr (Γ.torusMap 0 t) :=
+      restorationGluing_attaching K Γ hK O t
+    simpa using hatt
+  have hflip_right : ∀ t : Torus,
+      G.flip 0 (Sum.inr (Γ.torusMap 0 t)) = Sum.inl (E.torusMap 0 t) := by
+    intro t
+    have hx : (Sum.inr (Γ.torusMap 0 t) : V.Carrier ⊕ K.Carrier) ∈ G.right 0 := ⟨t, rfl⟩
+    rw [G.flip_of_mem_right hx]
+    have h1 : G.attaching 0 (⟨Sum.inl (E.torusMap 0 t), ⟨t, rfl⟩⟩ : G.left 0) =
+        (⟨Sum.inr (Γ.torusMap 0 t), ⟨t, rfl⟩⟩ : G.right 0) := by
+      apply Subtype.ext
+      exact restorationGluing_attaching K Γ hK O t
+    have h2 : (G.attaching 0).symm (⟨Sum.inr (Γ.torusMap 0 t), ⟨t, rfl⟩⟩ : G.right 0) =
+        (⟨Sum.inl (E.torusMap 0 t), ⟨t, rfl⟩⟩ : G.left 0) := by
+      rw [← congrArg (G.attaching 0).symm h1, Homeomorph.symm_apply_apply]
+    simpa using congrArg Subtype.val h2
+  have hrel : ∀ x y : V.Carrier ⊕ K.Carrier, G.rel x y ↔
+      x = y ∨ ∃ z : L,
+        (x = Sum.inl (z : solidSet.{u}) ∧ y = Sum.inr (a z : K.Carrier)) ∨
+          (x = Sum.inr (a z : K.Carrier) ∧ y = Sum.inl (z : solidSet.{u})) := by
+    intro x y
+    constructor
+    · rintro (rfl | ⟨j, hx, hy⟩)
+      · exact Or.inl rfl
+      · have hj : j = 0 := Subsingleton.elim j 0
+        subst j
+        rcases hx with hx | hx
+        · obtain ⟨t, rfl⟩ := hx
+          have hleft_eq : boundaryPortLeftMap V K rfl hK E t = Sum.inl (E.torusMap 0 t) := rfl
+          rw [hleft_eq] at hy ⊢
+          refine Or.inr ⟨⟨E.torusMap 0 t, mem_range_self t⟩, Or.inl ⟨rfl, ?_⟩⟩
+          rw [ha_apply t, hy, hflip_left t]
+        · obtain ⟨t, rfl⟩ := hx
+          have hright_eq : boundaryPortRightMap V K rfl hK Γ 0 t = Sum.inr (Γ.torusMap 0 t) := rfl
+          rw [hright_eq] at hy ⊢
+          refine Or.inr ⟨⟨E.torusMap 0 t, mem_range_self t⟩, Or.inr ⟨?_, ?_⟩⟩
+          · rw [ha_apply t]
+          · rw [hy, hflip_right t]
+    · rintro (rfl | ⟨⟨z, hzL⟩, hz | hz⟩)
+      · exact Or.inl rfl
+      · rcases hz with ⟨rfl, rfl⟩
+        obtain ⟨t, rfl⟩ := hzL
+        refine Or.inr ⟨0, Or.inl (show Sum.inl (E.torusMap 0 t) ∈ G.left 0 from ⟨t, rfl⟩), ?_⟩
+        rw [ha_apply t, hflip_left t]
+      · rcases hz with ⟨rfl, rfl⟩
+        obtain ⟨t, rfl⟩ := hzL
+        rw [ha_apply t]
+        refine Or.inr ⟨0, Or.inr (show Sum.inr (Γ.torusMap 0 t) ∈ G.right 0 from ⟨t, rfl⟩), ?_⟩
+        rw [hflip_right t]
+  have hsetoid : G.setoid = twoSidedGluingSetoid a := Setoid.ext hrel
+  let ee : Quotient G.setoid ≃ₜ Quotient (twoSidedGluingSetoid a) :=
+    Homeomorph.Quotient.congr (Homeomorph.refl (V.Carrier ⊕ K.Carrier)) hrel
+  obtain ⟨h₀, hh₀⟩ := quotient_homeomorph_of_cover_by_two_embeddings a hf hg hcover hinter hagree
+  let h : P.QuotientSpace ≃ₜ M.Carrier := ee.trans h₀
+  have hpoint : ∀ x : S.Carrier, h (P.quotientMap x) = restorationFold M φ K ι O x := by
+    intro x
+    change (ee.trans h₀) (Quotient.mk'' x) = Sum.elim (regularFibreRestorationFill M φ) ι x
+    rw [Homeomorph.trans_apply]
+    have hee : ee (Quotient.mk'' x) = Quotient.mk'' x := rfl
+    rw [hee, hh₀]
   let Q := ConnectedClosedOrientedManifold.pullback M h
   let ρ : P.QuotientSpace ≃ₜ Q.Carrier := Homeomorph.refl P.QuotientSpace
   let e : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier :=
     (ConnectedClosedOrientedManifold.pullbackOrientedDiffeomorph M h).val
-  have heq (x : S.Carrier) : e (ρ (P.quotientMap x)) = restorationFold M φ K ι O x := rfl
+  have heq (x : S.Carrier) : e (ρ (P.quotientMap x)) = restorationFold M φ K ι O x := by
+    change h (P.quotientMap x) = restorationFold M φ K ι O x
+    exact hpoint x
   have hq : (ρ ∘ P.quotientMap : S.Carrier → Q.Carrier) =
       e.symm ∘ restorationFold M φ K ι O := by
     funext x

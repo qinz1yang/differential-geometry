@@ -127,7 +127,7 @@ theorem intrinsicRadial_smooth
 
 section PullbackDistance
 
-open Bundle Function Manifold
+open Bundle Function _root_.Manifold
 open Exponential NormalCoordinates Variation
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

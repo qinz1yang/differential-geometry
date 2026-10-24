@@ -11,64 +11,6 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-private theorem isotropicSlopeConductivity_zero {κ : ℝ} (hκ : 0 < κ) :
-    Analysis.planarConductivity κ κ 0 = (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-  have hs : Real.sqrt (κ * κ) = κ := by
-    simpa only [pow_two] using Real.sqrt_sq hκ.le
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Analysis.planarConductivity, hs, hκ.ne']
-
-private theorem isotropicSlopeConductivity_hasFDerivAt {κ : ℝ} (hκ : 0 < κ) :
-    HasFDerivAt
-      (fun ell : ℂ →L[ℝ] ℝ => Analysis.planarConductivity
-        (κ + (ell 1) ^ 2) (κ + (ell Complex.I) ^ 2) (ell 1 * ell Complex.I))
-      (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] Matrix (Fin 2) (Fin 2) ℝ)
-      (0 : ℂ →L[ℝ] ℝ) := by
-  let Ω : Set (ℝ × (ℝ × ℝ)) := {t | 0 < t.1 * t.2.1 - t.2.2 ^ 2}
-  let outer : Fin 2 → Fin 2 → (ℝ × (ℝ × ℝ)) → ℝ := fun i j t =>
-    Analysis.planarConductivity t.1 t.2.1 t.2.2 i j
-  let inner : (ℂ →L[ℝ] ℝ) → ℝ × (ℝ × ℝ) := fun ell =>
-    (κ + (ell 1) ^ 2, (κ + (ell Complex.I) ^ 2, ell 1 * ell Complex.I))
-  have hΩ : IsOpen Ω := isOpen_lt continuous_const (by fun_prop)
-  have hp : (κ, (κ, 0)) ∈ Ω := by
-    change 0 < κ * κ - (0 : ℝ) ^ 2
-    simpa using mul_pos hκ hκ
-  have ha : ContDiffOn ℝ 1 (fun t : ℝ × (ℝ × ℝ) => t.1) Ω := by fun_prop
-  have hb : ContDiffOn ℝ 1 (fun t : ℝ × (ℝ × ℝ) => t.2.1) Ω := by fun_prop
-  have hc : ContDiffOn ℝ 1 (fun t : ℝ × (ℝ × ℝ) => t.2.2) Ω := by fun_prop
-  have hout (i j : Fin 2) : ContDiffOn ℝ 1 (outer i j) Ω :=
-    Analysis.contDiffOn_planarConductivity ha hb hc (fun t ht => ht) i j
-  have h1 : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => ell 1)
-      (ContinuousLinearMap.apply ℝ ℝ (1 : ℂ)) (0 : ℂ →L[ℝ] ℝ) :=
-    (ContinuousLinearMap.apply ℝ ℝ (1 : ℂ)).hasFDerivAt
-  have hI : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => ell Complex.I)
-      (ContinuousLinearMap.apply ℝ ℝ Complex.I) (0 : ℂ →L[ℝ] ℝ) :=
-    (ContinuousLinearMap.apply ℝ ℝ Complex.I).hasFDerivAt
-  have hfirst : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => κ + (ell 1) ^ 2)
-      (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] ℝ) (0 : ℂ →L[ℝ] ℝ) := by
-    simpa using! (h1.pow 2).const_add κ
-  have hsecond : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => κ + (ell Complex.I) ^ 2)
-      (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] ℝ) (0 : ℂ →L[ℝ] ℝ) := by
-    simpa using! (hI.pow 2).const_add κ
-  have hcross : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => ell 1 * ell Complex.I)
-      (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] ℝ) (0 : ℂ →L[ℝ] ℝ) := by
-    simpa [Pi.mul_apply] using! h1.mul hI
-  have hin : HasFDerivAt inner
-      (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] (ℝ × (ℝ × ℝ))) (0 : ℂ →L[ℝ] ℝ) := by
-    simpa [inner] using! hfirst.prodMk (hsecond.prodMk hcross)
-  have hin0 : inner (0 : ℂ →L[ℝ] ℝ) = (κ, (κ, 0)) := by simp [inner]
-  have hd (i j : Fin 2) : DifferentiableAt ℝ (outer i j)
-      (inner (0 : ℂ →L[ℝ] ℝ)) := by
-    rw [hin0]
-    exact ((hout i j).contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by norm_num)
-  apply hasFDerivAt_pi'.mpr
-  intro i
-  apply hasFDerivAt_pi'.mpr
-  intro j
-  simpa [outer, inner, Function.comp_def] using!
-    (hd i j).hasFDerivAt.comp (0 : ℂ →L[ℝ] ℝ) hin
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
@@ -114,8 +56,33 @@ theorem chartLeadingPlaneProjection_center_conductivity
     dsimp only [A]
     rw [h00, h11, h01]
   rw [hA]
+  obtain ⟨hcenter, hderiv⟩ := Analysis.planarConductivity_isotropic_hasFDerivAt κ hκ
+  have h1 : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => ell 1)
+      (ContinuousLinearMap.apply ℝ ℝ (1 : ℂ)) (0 : ℂ →L[ℝ] ℝ) :=
+    (ContinuousLinearMap.apply ℝ ℝ (1 : ℂ)).hasFDerivAt
+  have hI : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => ell Complex.I)
+      (ContinuousLinearMap.apply ℝ ℝ Complex.I) (0 : ℂ →L[ℝ] ℝ) :=
+    (ContinuousLinearMap.apply ℝ ℝ Complex.I).hasFDerivAt
+  have hinner : HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => (ell 1, ell Complex.I))
+      ((ContinuousLinearMap.apply ℝ ℝ (1 : ℂ)).prod
+        (ContinuousLinearMap.apply ℝ ℝ Complex.I)) (0 : ℂ →L[ℝ] ℝ) :=
+    h1.prodMk hI
   constructor
-  · simpa using isotropicSlopeConductivity_zero hκ
-  · exact isotropicSlopeConductivity_hasFDerivAt hκ
+  · exact hcenter
+  · change HasFDerivAt (fun ell : ℂ →L[ℝ] ℝ => fun i j =>
+      Analysis.planarConductivity (κ + (ell 1) ^ 2) (κ + (ell Complex.I) ^ 2)
+        (ell 1 * ell Complex.I) i j)
+      (0 : (ℂ →L[ℝ] ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ)) 0
+    have hderivPi : HasFDerivAt (fun p : ℝ × ℝ => fun i j =>
+        Analysis.planarConductivity (κ + p.1 ^ 2) (κ + p.2 ^ 2) (p.1 * p.2) i j)
+        (0 : (ℝ × ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ)) 0 := hderiv
+    have hderiv0 : HasFDerivAt (fun p : ℝ × ℝ => fun i j =>
+        Analysis.planarConductivity (κ + p.1 ^ 2) (κ + p.2 ^ 2) (p.1 * p.2) i j)
+        (0 : (ℝ × ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ))
+        ((0 : ℂ →L[ℝ] ℝ) 1, (0 : ℂ →L[ℝ] ℝ) Complex.I) := by
+      convert hderivPi using 1
+    exact HasFDerivAt.comp (G := Fin 2 → Fin 2 → ℝ)
+      (f := fun ell : ℂ →L[ℝ] ℝ => (ell 1, ell Complex.I))
+      (x := (0 : ℂ →L[ℝ] ℝ)) hderiv0 hinner
 
 end DifferentialGeometry.Geometry

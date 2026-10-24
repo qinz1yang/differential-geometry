@@ -229,61 +229,6 @@ lemma liftedTensorSection_zero_eq_apply_unit
   funext j
   exact congrArg u (Fin.ext (by simp))
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt
-    (g : SmoothRiemannianMetric I M)
-    (S : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)
-    (x : M) (v : TangentSpace I x) :
-    Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g 0 2 S x v) =
-      TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 2 x
-        (TensorRSSpace.toModel
-          (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) S x v)) := by
-  classical
-  let unitSec : Cₛ^∞⟮I; Tensor0SModel 0 ℝ E, (fun y : M => Tensor0SSpace 0 I y)⟯ :=
-    ⟨fun _ : M => Tensor0SSpace.ofModel
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)),
-      contMDiff_unitZeroSection (I := I) (M := M)⟩
-  have hcoe : (fun y : M => unitSec y) =
-      fun _ : M => Tensor0SSpace.ofModel
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) := rfl
-  have hunit_model : Tensor0SSpace.toModel (unitSec x) =
-      ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ) := by
-    change Tensor0SSpace.toModel (Tensor0SSpace.ofModel
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ))) = _
-    rw [Tensor0SSpace.toModel_ofModel]
-  have hlowerA :
-      TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 2 x
-          (TensorRSSpace.toModel
-            (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) S x v)) =
-        Tensor0SSpace.toModel
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-              tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) S x v)
-            (unitSec x)) := by
-    rw [toModel_tensorRS_apply (I := I) (M := M) 0 2 x
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) S x v) (unitSec x)]
-    rw [hunit_model]
-    refine ContinuousMultilinearMap.ext (fun u => ?_)
-    rw [TensorMetric.lowerAllUpperIndices_apply, separableFormAt_zero]
-    congr 1
-    funext j
-    exact congrArg u (Fin.ext (by simp))
-  rw [hlowerA]
-  rw [tensorRSCovariantDerivative_apply (I := I) (M := M) 0 2
-    (LeviCivita (I := I) g) S unitSec x v]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-        (fun y : M => unitSec y) x v) = 0 from by
-    rw [hcoe]
-    exact tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
-  rw [map_zero, sub_zero]
-  rw [loweredCovDerivAt_def]
-  have hsec : (fun y : M =>
-        (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (0 + 2) I y from S y) (unitSec y)) =
-      liftedTensorSection (I := I) (M := M) g 0 2 S := by
-    funext y
-    exact liftedTensorSection_zero_eq_apply_unit (I := I) (M := M) g S y
-  rw [hsec]
 
 noncomputable def metricFormFun (g : SmoothRiemannianMetric I M) (r : ℕ)
     (Y : Fin r → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -1348,6 +1293,19 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
   rw [Tensor0SSpace.toModel_sub, sub_apply]
   rw [loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
     (I := I) (M := M) g r s S x v u w hw_at]
+
+
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt
+    (g : SmoothRiemannianMetric I M)
+    (S : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)
+    (x : M) (v : TangentSpace I x) :
+    Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g 0 2 S x v) =
+      TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 2 x
+        (TensorRSSpace.toModel
+          (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) S x v)) :=
+  loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs (I := I) (M := M) g 0 2 S x v
 
 end Connection
 end Geometry

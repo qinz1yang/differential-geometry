@@ -40,6 +40,7 @@ import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+import DifferentialGeometry.Topology.MetricSpace.InteriorAlongIsometry
 
 noncomputable section
 
@@ -252,40 +253,46 @@ private theorem axis_mem_interior_of_frontier_eq_central_sphere
     {U : Set M} (hfront : frontier U = nk.map '' (univ ×ˢ {(0 : ℝ)}))
     (hstart : gamma b ∈ interior U) :
     ∀ v : Ico (0 : ℝ) r, (b : ℝ) ≤ v → gamma v ∈ interior U := by
-  haveI : IsManifold I3 1 M := inferInstance
-  have hI : IsPreconnected (Ici b) := by
-    apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
-    have heq : Subtype.val '' Ici b = Ico (b : ℝ) r := by
-      ext v
-      constructor
-      · rintro ⟨w, hw, rfl⟩
-        exact ⟨hw, w.property.2⟩
-      · intro hv
-        exact ⟨⟨v, b.property.1.trans hv.1, hv.2⟩, hv.1, rfl⟩
-    rw [heq]
-    exact isPreconnected_Ico
-  have hP : IsPreconnected (gamma '' Ici b) := hI.image _ gamma.continuous.continuousOn
-  have havoid : Disjoint (gamma '' Ici b) (frontier U) := by
-    apply Set.disjoint_left.mpr
-    rintro z ⟨v, hv, rfl⟩ hz
+  intro v hv
+  have hvlt : (v : ℝ) < r := v.property.2
+  let inc : C(Icc (a : ℝ) (v : ℝ), Ico (0 : ℝ) r) :=
+    ⟨fun t => ⟨t, a.property.1.trans t.property.1, lt_of_le_of_lt t.property.2 hvlt⟩,
+      continuous_subtype_val.subtype_mk _⟩
+  let gammaV : C(Icc (a : ℝ) (v : ℝ), M) := gamma.comp inc
+  have hinc : Isometry inc := by
+    intro x y
+    simp only [Subtype.edist_eq]
+    rfl
+  have hgammaV : Isometry gammaV := hgamma.comp hinc
+  have hRpos : 0 ≤ 7 / Real.sqrt (metricScalarAt metric (gamma a)) :=
+    div_nonneg (by norm_num) (Real.sqrt_nonneg _)
+  have hfrontV : frontier U ⊆ Metric.closedBall
+      (gammaV (⟨(a : ℝ), ⟨le_rfl, hab.le.trans hv⟩⟩ : Icc (a : ℝ) (v : ℝ)))
+      (7 / Real.sqrt (metricScalarAt metric (gamma a))) := by
+    intro z hz
     rw [hfront] at hz
     have hb := nk.central_sphere_subset_closedBall hz
-    change riemannianEDistOf metric (gamma a) (gamma v) ≤
+    change riemannianEDistOf metric (gamma a) z ≤
       ENNReal.ofReal (7 / Real.sqrt (metricScalarAt metric (gamma a))) at hb
-    rw [← hmetric, hgamma.edist_eq, edist_dist, Subtype.dist_eq, Real.dist_eq] at hb
-    rw [abs_of_nonpos (sub_nonpos.mpr (hab.le.trans hv)), neg_sub] at hb
-    have hreal := (ENNReal.ofReal_le_ofReal_iff
-      (div_nonneg (by norm_num : (0 : ℝ) ≤ 7) (Real.sqrt_nonneg _))).mp hb
+    have hga : gammaV (⟨(a : ℝ), ⟨le_rfl, hab.le.trans hv⟩⟩ : Icc (a : ℝ) (v : ℝ)) = gamma a := by
+      change gamma (inc (⟨(a : ℝ), ⟨le_rfl, hab.le.trans hv⟩⟩ : Icc (a : ℝ) (v : ℝ))) = gamma a
+      exact congrArg gamma (Subtype.ext rfl)
+    rw [Metric.mem_closedBall, ← ENNReal.ofReal_le_ofReal_iff hRpos, ← edist_dist, edist_comm,
+      hmetric, hga]
+    exact hb
+  have hRlt : 7 / Real.sqrt (metricScalarAt metric (gamma a)) < (b : ℝ) - a := by
     have hi : (1000000 : ℝ) < eps⁻¹ :=
       (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by simpa only [one_div] using hsmall)
     have hnum : (7 : ℝ) < eps⁻¹ / 40 := by linarith only [hi]
     have hd := div_lt_div_of_pos_right hnum (Real.sqrt_pos.mpr nk.Q_pos)
-    change (v : ℝ) - a ≤ _ at hreal
-    have hv' : (b : ℝ) ≤ v := hv
-    linarith only [hv', hreal, hd, hstep]
-  have hsub := DifferentialGeometry.Topology.subset_interior_of_isPreconnected_of_disjoint_frontier
-    hP havoid ⟨gamma b, ⟨b, show b ≤ b from le_rfl, rfl⟩, hstart⟩
-  exact fun v hv => hsub ⟨v, hv, rfl⟩
+    rwa [hstep]
+  have hstartV : gammaV (⟨(b : ℝ), ⟨hab.le, hv⟩⟩ : Icc (a : ℝ) (v : ℝ)) ∈ interior U := by
+    have hbval : gammaV (⟨(b : ℝ), ⟨hab.le, hv⟩⟩ : Icc (a : ℝ) (v : ℝ)) = gamma b := by
+      change gamma (inc (⟨(b : ℝ), ⟨hab.le, hv⟩⟩ : Icc (a : ℝ) (v : ℝ))) = gamma b
+      exact congrArg gamma (Subtype.ext rfl)
+    rwa [hbval]
+  exact DifferentialGeometry.Topology.mem_interior_of_isometry_of_frontier_subset_closedBall
+    hab hv hgammaV hfrontV hRlt hstartV (⟨(v : ℝ), ⟨hab.le.trans hv, le_rfl⟩⟩ : Icc (a : ℝ) (v : ℝ)) hv
 
 private theorem inv_sq_div_eight_gt_of_small {alpha : ℝ}
     (ha : 0 < alpha) (hsmall : alpha < 1 / 2000000) :

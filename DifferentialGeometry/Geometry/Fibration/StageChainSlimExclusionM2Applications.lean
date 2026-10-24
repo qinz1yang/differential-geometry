@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimExclusionM2
 import DifferentialGeometry.Geometry.Fibration.StageChainZeroExclusionM1Applications
+import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
 
 set_option autoImplicit false
 

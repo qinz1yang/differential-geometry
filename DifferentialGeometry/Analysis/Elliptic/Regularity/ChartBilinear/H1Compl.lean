@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
+import DifferentialGeometry.Analysis.Integration.Measure.WithDensity
 
 noncomputable section
 
@@ -150,45 +151,15 @@ lemma volume_restrict_compact_le_chartPulledWeightedMeasure
           ((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  obtain ⟨c_min, _c_max, hc_min_pos, _hc_le, h_bd⟩ :=
-    densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
-  refine ⟨1 / c_min, by positivity, ?_⟩
-  refine Measure.le_iff.2 ?_
-  intro A hA
-  rw [Measure.restrict_apply hA]
-  rw [Measure.smul_apply, Measure.restrict_apply hA]
-  unfold chartPulledWeightedMeasure
-  rw [withDensity_apply _ (hA.inter (chartTargetEuclid_isOpen
-    (I := I) (M := M) α).measurableSet)]
-  have h_subset : A ∩ K ⊆ A ∩ chartTargetEuclid (I := I) (M := M) α :=
-    Set.inter_subset_inter_right A hK_in
-  have h_setmono :
-      ∫⁻ y in A ∩ K, ENNReal.ofReal (densityOnEuclid (I := I) g α y) ∂(volume : Measure EuclN) ≤
-      ∫⁻ y in A ∩ chartTargetEuclid (I := I) (M := M) α,
-        ENNReal.ofReal (densityOnEuclid (I := I) g α y) ∂(volume : Measure EuclN) := by
-    apply MeasureTheory.lintegral_mono_set h_subset
-  have h_pointwise_bd :
-      ∫⁻ y in A ∩ K, ENNReal.ofReal c_min ∂(volume : Measure EuclN) ≤
-      ∫⁻ y in A ∩ K, ENNReal.ofReal (densityOnEuclid (I := I) g α y) ∂(volume : Measure EuclN) := by
-    apply MeasureTheory.setLIntegral_mono_ae'
-    · exact hA.inter hK_meas
-    · refine Filter.Eventually.of_forall fun y hy => ?_
-      apply ENNReal.ofReal_le_ofReal
-      exact (h_bd y hy.2).1
-  have h_const_eval :
-      ∫⁻ _y in A ∩ K, ENNReal.ofReal c_min ∂(volume : Measure EuclN) =
-      ENNReal.ofReal c_min * (volume : Measure EuclN) (A ∩ K) := by
-    rw [MeasureTheory.setLIntegral_const]
-  have h_step1 : (volume : Measure EuclN) (A ∩ K) =
-      ENNReal.ofReal (1 / c_min) *
-        (ENNReal.ofReal c_min * (volume : Measure EuclN) (A ∩ K)) := by
-    rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
-    rw [show (1 / c_min) * c_min = 1 from by field_simp]
-    rw [ENNReal.ofReal_one, one_mul]
-  rw [h_step1]
-  rw [smul_eq_mul]
-  gcongr
-  exact le_trans (le_of_eq h_const_eval.symm) (h_pointwise_bd.trans h_setmono)
+  obtain ⟨c, hc_pos, h_le⟩ :=
+    DifferentialGeometry.Analysis.Integration.exists_restrict_le_smul_withDensity
+      (mu := (volume : Measure EuclN))
+      (U := chartTargetEuclid (I := I) (M := M) α)
+      (chartTargetEuclid_isOpen (I := I) (M := M) α)
+      (densityOnEuclid_continuousOn (I := I) (M := M) g α)
+      (fun y hy => densityOnEuclid_pos (I := I) g α hy)
+      hK_compact hK_meas hK_in
+  exact ⟨c, hc_pos, by simpa [chartPulledWeightedMeasure] using h_le⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure

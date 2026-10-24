@@ -11,9 +11,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
-open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

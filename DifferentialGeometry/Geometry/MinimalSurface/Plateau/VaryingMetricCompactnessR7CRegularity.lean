@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
+import DifferentialGeometry.Analysis.Calculus.FaaDiBruno
 
 set_option autoImplicit false
 
@@ -361,27 +362,8 @@ theorem norm_iteratedFDeriv_comp_firstJet_le
     (hD : ∀ i, 1 ≤ i → i ≤ n →
       ‖iteratedFDeriv ℝ i f x‖ + ‖iteratedFDeriv ℝ (i + 1) f x‖ ≤ D ^ i) :
     ‖iteratedFDeriv ℝ n (fun y => N (f y, fderiv ℝ f y)) x‖ ≤ n ! * C * D ^ n := by
-  have hdf : ContDiffOn ℝ ∞ (fun y => fderiv ℝ f y) s :=
-    hf.fderiv_of_isOpen hs (by exact_mod_cast le_rfl)
-  have hg : ContDiffOn ℝ ∞ (fun y => (f y, fderiv ℝ f y)) s := hf.prodMk hdf
-  have hfx : ContDiffAt ℝ ∞ f x := hf.contDiffAt (hs.mem_nhds hx)
-  have hdfx : ContDiffAt ℝ ∞ (fun y => fderiv ℝ f y) x := hdf.contDiffAt (hs.mem_nhds hx)
-  have hcomp := norm_iteratedFDerivWithin_comp_le (g := N)
-    (f := fun y => (f y, fderiv ℝ f y)) (n := n) (s := s) (t := t) (x := x) (C := C) (D := D)
-    hN hg (by exact_mod_cast le_top) ht.uniqueDiffOn hs.uniqueDiffOn hst hx
-    (fun i hi => by
-      rw [iteratedFDerivWithin_of_isOpen i ht (hst x hx)]
-      exact hC i hi)
-    (fun i hi1 hin => by
-      rw [iteratedFDerivWithin_of_isOpen i hs hx,
-        iteratedFDeriv_prodMk hfx hdfx (by exact_mod_cast le_top),
-        ContinuousMultilinearMap.opNorm_prod]
-      have h1 : ‖iteratedFDeriv ℝ i (fun y => fderiv ℝ f y) x‖ =
-          ‖iteratedFDeriv ℝ (i + 1) f x‖ := norm_iteratedFDeriv_fderiv
-      rw [h1]
-      exact (max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)).trans (hD i hi1 hin))
-  rw [iteratedFDerivWithin_of_isOpen n hs hx] at hcomp
-  exact hcomp
+  exact DifferentialGeometry.Analysis.norm_iteratedFDeriv_comp_prod_fderiv_le
+    hs ht hN hf hst hx hC hD
 
 theorem small_oscillation_regularity :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (δ β : ℝ) (K : ℕ → ℝ → ℝ) (k : ℕ) (R : ℝ), 0 < R → 0 ≤ β →

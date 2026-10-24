@@ -19,6 +19,7 @@ import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.Family.Gauge
 
 noncomputable section
 
@@ -26,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -44,28 +45,12 @@ theorem metricGaugeVelocityWithin_eq_ricciSharp_of_hasDerivWithinAt
     (hflow : ∀ v w : TangentSpace I x, HasDerivWithinAt (fun s => (g s).inner x v w)
       (-2 * ricciTensor (I := I) (g t) x v w) J t) :
     metricGaugeVelocityWithin g J t x = ricciSharp (I := I) (g t) x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-    inferInstanceAs (NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ))
-  let : NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-    inferInstanceAs (NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ))
-  have hgtime := ContMDiffWithinAt.fiberwise_time_contDiffWithinAt
-    (I := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
-    (V := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-    (f := fun s y => (g s).inner y) (u := univ) (s := J) hg (mem_univ x)
-  have hgderiv := (hgtime.differentiableWithinAt (by simp)).hasDerivWithinAt
-  ext v
-  apply (DifferentialGeometry.Geometry.Operator.metricFlatMap (I := I) (g t) x).injective
-  ext w
-  change (g t).inner x (metricGaugeVelocityWithin g J t x v) w =
-    (g t).inner x (ricciSharp (I := I) (g t) x v) w
-  rw [inner_metricGaugeVelocityWithin, inner_ricciSharp]
-  have heval := (hgderiv.clm_apply (hasDerivWithinAt_const t J v)).clm_apply
-    (hasDerivWithinAt_const t J w)
-  simp only [map_zero, add_zero] at heval
-  have heq := (heval.derivWithin hJ).symm.trans ((hflow v w).derivWithin hJ)
-  rw [heq]
-  ring
+  exact metricGaugeVelocityWithin_eq_of_inner_derivative g hJ x hg
+    (ricciSharp (I := I) (g t) x)
+    (fun v w => by
+      rw [inner_ricciSharp, inner_ricciSharp_right, ricciTensor_symm])
+    (fun v w => by
+      simpa only [inner_ricciSharp] using hflow v w)
 
 theorem metricGaugeVelocityWithin_eq_ricciSharp [BoundarylessManifold I M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import DifferentialGeometry.Topology.Ehresmann.FiberType
+import DifferentialGeometry.Topology.Morse.FaceTransport
 
 set_option autoImplicit false
 
@@ -147,105 +148,61 @@ theorem nonempty_diffeomorph_levelSet_of_compact_transport
     Nonempty ({y : Y // h (y, 0) = a} ≃ₘ⟮𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ),
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)⟯ {y : Y // h (y, 1) = a}) := by
   dsimp only
-  let σ : ℝ → ℝ := Real.smoothTransition
-  have hσ : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ σ := Real.smoothTransition.contDiff.contMDiff
-  have hσI : ∀ t, σ t ∈ Icc (0 : ℝ) 1 :=
-    fun t => ⟨Real.smoothTransition.nonneg t, Real.smoothTransition.le_one t⟩
-  let G : Y × ℝ → F := fun x => h (x.1, σ x.2)
-  have hG : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ G :=
-    hh.comp (contMDiff_fst.prodMk (hσ.comp contMDiff_snd))
-  have hslice : ∀ x, G x = a → Surjective (mfderiv I 𝓘(ℝ, F) (fun z => G (z, x.2)) x.1) :=
-    fun x hx => hreg (σ x.2) (hσI x.2) x.1 hx
-  have hGreg : ∀ x, G x = a → Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) G x) :=
-    fun x hx => surjective_mfderiv_of_surjective_slice hG x (hslice x hx)
-  let S := {x : Y × ℝ // G x = a}
-  let _ : ChartedSpace (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) S :=
-    regularFiberChartedSpace G a hG hGreg
-  have _ : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) ∞ S :=
-    regularFiberIsManifold G a hG hGreg
-  have hSclosed : IsClosed {x : Y × ℝ | G x = a} := isClosed_eq hG.continuous continuous_const
-  have _ : SigmaCompactSpace S := hSclosed.sigmaCompactSpace
-  let Φ : S → ℝ := fun s => s.1.2
-  have hΦ : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) 𝓘(ℝ) ∞ Φ :=
-    contMDiff_snd.comp (contMDiff_regularFiberInclusion G a hG hGreg)
-  have hΦreg := surjective_mfderiv_levelSet_time hG a hslice
-  have hproper : IsProperMap Φ := by
-    rw [_root_.isProperMap_iff_isCompact_preimage]
-    refine ⟨hΦ.continuous, fun K hK => ?_⟩
-    have heq : Φ ⁻¹' K = (Subtype.val : S → Y × ℝ) ⁻¹' (Q ×ˢ K) := by
-      ext s
-      simp only [mem_preimage, mem_prod]
-      constructor
-      · intro hs
-        exact ⟨hloc (σ s.1.2) (hσI s.1.2) s.1.1 s.2, hs⟩
-      · exact fun hs => hs.2
-    rw [heq]
-    exact hSclosed.isClosedEmbedding_subtypeVal.isCompact_preimage (hQ.prod hK)
-  have hconn : (1 : ℝ) ∈ connectedComponent (0 : ℝ) := by
-    rw [PreconnectedSpace.connectedComponent_eq_univ]
-    trivial
-  have hmid := nonempty_diffeomorph_regularFiber_of_mem_connectedComponent Φ hΦ hΦreg hproper
-    0 1 hconn
-  dsimp only at hmid
-  let _ (w : ℝ) := regularFiberChartedSpace Φ w hΦ (fun s _ => hΦreg s)
-  have _ (w : ℝ) : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ
-      (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) - Module.finrank ℝ ℝ) → ℝ) ∞
-      {s : S // Φ s = w} := regularFiberIsManifold Φ w hΦ (fun s _ => hΦreg s)
-  obtain ⟨d⟩ := hmid
-  have hident : ∀ (c : ℝ) (hc : c ∈ Icc (0 : ℝ) 1), σ c = c →
-      let _ := regularFiberChartedSpace (fun y => h (y, c)) a (contMDiff_familySlice hh c) (hreg c hc)
-      Nonempty ({y : Y // h (y, c) = a} ≃ₘ⟮𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ),
-        𝓘(ℝ, Fin (Module.finrank ℝ (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) -
-          Module.finrank ℝ ℝ) → ℝ)⟯ {s : S // Φ s = c}) := by
-    intro c hc hσc
-    dsimp only
-    let _ := regularFiberChartedSpace (fun y => h (y, c)) a (contMDiff_familySlice hh c) (hreg c hc)
-    have hfwd : ∀ y : {y : Y // h (y, c) = a}, G (y.1, c) = a := by
-      intro y
-      change h (y.1, σ c) = a
-      rw [hσc]
-      exact y.2
-    have hinv : ∀ t : {s : S // Φ s = c}, h (t.1.1.1, c) = a := by
-      intro t
-      have h1 : h (t.1.1.1, σ t.1.1.2) = a := t.1.2
-      have h2 : t.1.1.2 = c := t.2
-      rw [h2, hσc] at h1
-      exact h1
-    let fwd : {y : Y // h (y, c) = a} → {s : S // Φ s = c} := fun y => ⟨⟨(y.1, c), hfwd y⟩, rfl⟩
-    let inv : {s : S // Φ s = c} → {y : Y // h (y, c) = a} := fun t => ⟨t.1.1.1, hinv t⟩
-    have hfwd_smooth : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)
-        𝓘(ℝ, Fin (Module.finrank ℝ (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) -
-          Module.finrank ℝ ℝ) → ℝ) ∞ fwd := by
-      apply (contMDiff_regularFiber_iff Φ c hΦ (fun s _ => hΦreg s) fwd).mpr
-      apply (contMDiff_regularFiber_iff G a hG hGreg _).mpr
-      exact (contMDiff_regularFiberInclusion (fun y => h (y, c)) a (contMDiff_familySlice hh c)
-        (hreg c hc)).prodMk contMDiff_const
-    have hinv_smooth : ContMDiff
-        𝓘(ℝ, Fin (Module.finrank ℝ (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ F) → ℝ) -
-          Module.finrank ℝ ℝ) → ℝ)
-        𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞ inv := by
-      apply (contMDiff_regularFiber_iff (fun y => h (y, c)) a (contMDiff_familySlice hh c)
-        (hreg c hc) inv).mpr
-      exact contMDiff_fst.comp ((contMDiff_regularFiberInclusion G a hG hGreg).comp
-        (contMDiff_regularFiberInclusion Φ c hΦ (fun s _ => hΦreg s)))
-    exact ⟨{ toEquiv :=
-              { toFun := fwd
-                invFun := inv
-                left_inv := fun y => rfl
-                right_inv := fun t => by
-                  apply Subtype.ext
-                  apply Subtype.ext
-                  exact Prod.ext rfl t.2.symm }
-             contMDiff_toFun := hfwd_smooth
-             contMDiff_invFun := hinv_smooth }⟩
+  let T : Y × ℝ → ℝ := fun _ => 0
+  have hreg' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → T (y, τ) ≤ 1 + 1 / 2 →
+      Surjective (mfderiv I 𝓘(ℝ, F) (fun z => h (z, τ)) y) :=
+    fun τ hτ y hy _ => hreg τ hτ y hy
+  have hface : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → |T (y, τ) - 1| < 1 / 2 →
+      Surjective (mfderiv I 𝓘(ℝ, F × ℝ) (fun z => (h (z, τ), T (z, τ))) y) := by
+    intro τ hτ y hy hbad
+    norm_num [T] at hbad
+  have hloc' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → T (y, τ) ≤ 1 + 1 / 2 →
+      y ∈ Q := fun τ hτ y hy _ => hloc τ hτ y hy
+  obtain ⟨Ψ, -, himage, -⟩ :=
+    exists_ambientDiffeomorph_sublevel_of_compact_transport h T hh contMDiff_const a 1
+      (by norm_num : (0 : ℝ) < 1 / 2) hreg' hface hQ hloc'
+  have himage' : Ψ '' {y | h (y, 0) = a} = {y | h (y, 1) = a} := by
+    simpa only [T, zero_le_one, and_true] using himage
   let _ := regularFiberChartedSpace (fun y => h (y, 0)) a (contMDiff_familySlice hh 0)
     (hreg 0 (left_mem_Icc.mpr zero_le_one))
   let _ := regularFiberChartedSpace (fun y => h (y, 1)) a (contMDiff_familySlice hh 1)
     (hreg 1 (right_mem_Icc.mpr zero_le_one))
-  obtain ⟨e₀⟩ := hident 0 (left_mem_Icc.mpr zero_le_one) Real.smoothTransition.zero
-  obtain ⟨e₁⟩ := hident 1 (right_mem_Icc.mpr zero_le_one) Real.smoothTransition.one
-  exact ⟨(e₀.trans d).trans e₁.symm⟩
-
+  have hmem0 : ∀ y : {y // h (y, 0) = a}, Ψ y.1 ∈ {y | h (y, 1) = a} := by
+    intro y
+    rw [← himage']
+    exact ⟨y.1, y.2, rfl⟩
+  have hmem1 : ∀ y : {y // h (y, 1) = a}, Ψ.symm y.1 ∈ {y | h (y, 0) = a} := by
+    intro y
+    have hy : y.1 ∈ Ψ '' {y | h (y, 0) = a} := by
+      rw [himage']
+      exact y.2
+    obtain ⟨x, hx, hxy⟩ := hy
+    rw [← hxy, Ψ.symm_apply_apply]
+    exact hx
+  let fwd : {y // h (y, 0) = a} → {y // h (y, 1) = a} :=
+    fun y => ⟨Ψ y.1, hmem0 y⟩
+  let inv : {y // h (y, 1) = a} → {y // h (y, 0) = a} :=
+    fun y => ⟨Ψ.symm y.1, hmem1 y⟩
+  let e : {y // h (y, 0) = a} ≃ {y // h (y, 1) = a} :=
+    { toFun := fwd
+      invFun := inv
+      left_inv := by
+        intro y
+        apply Subtype.ext
+        exact Ψ.symm_apply_apply y.1
+      right_inv := by
+        intro y
+        apply Subtype.ext
+        exact Ψ.apply_symm_apply y.1 }
+  refine ⟨{ toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }⟩
+  · apply (contMDiff_regularFiber_iff (fun y => h (y, 1)) a (contMDiff_familySlice hh 1)
+      (hreg 1 (right_mem_Icc.mpr zero_le_one)) fwd).mpr
+    exact Ψ.contMDiff.comp (contMDiff_regularFiberInclusion (fun y => h (y, 0)) a
+      (contMDiff_familySlice hh 0) (hreg 0 (left_mem_Icc.mpr zero_le_one)))
+  · apply (contMDiff_regularFiber_iff (fun y => h (y, 0)) a (contMDiff_familySlice hh 0)
+      (hreg 0 (left_mem_Icc.mpr zero_le_one)) inv).mpr
+    exact Ψ.symm.contMDiff.comp (contMDiff_regularFiberInclusion (fun y => h (y, 1)) a
+      (contMDiff_familySlice hh 1) (hreg 1 (right_mem_Icc.mpr zero_le_one)))
 theorem nonempty_diffeomorph_levelSet_of_compactSpace [CompactSpace Y]
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →

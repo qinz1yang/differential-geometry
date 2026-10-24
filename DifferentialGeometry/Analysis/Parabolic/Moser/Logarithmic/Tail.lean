@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.Prod
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
 import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
+import DifferentialGeometry.Analysis.Integration.Measure.ParametricLevelSet
 
 noncomputable section
 
@@ -35,6 +36,39 @@ def localizedSublevelMass {g : SmoothRiemannianMetric I M}
     ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
 omit [I.Boundaryless] in
+private theorem withDensity_real_sq_eq_setIntegral
+    {g : SmoothRiemannianMetric I M} (cutoff : SmoothScalar g)
+    {S : Set M} (hS : MeasurableSet S) :
+    ((riemannianVolumeMeasure (I := I) (M := M) g).withDensity
+      (fun x => ENNReal.ofReal (cutoff.toFun x ^ 2))).real S =
+      ∫ x in S, cutoff.toFun x ^ 2
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ]
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  let φ : M → ENNReal := fun x => ENNReal.ofReal (cutoff.toFun x ^ 2)
+  have hwmeas : Measurable (fun x : M => cutoff.toFun x ^ 2) :=
+    (cutoff.smooth.continuous.pow 2).measurable
+  have hφ : Measurable φ := hwmeas.ennreal_ofReal
+  have htop : ∀ᵐ x ∂μ.restrict S, φ x < ⊤ := by
+    filter_upwards with x
+    exact ENNReal.ofReal_lt_top
+  calc
+    (μ.withDensity φ).real S = ∫ x in S, (1 : ℝ) ∂(μ.withDensity φ) := by
+      rw [← integral_indicator_one (μ := μ.withDensity φ) hS, integral_indicator hS]
+      simp
+    _ = ∫ x in S, (φ x).toReal • (1 : ℝ) ∂μ :=
+      setIntegral_withDensity_eq_setIntegral_toReal_smul hφ htop (fun _ => 1) hS
+    _ = ∫ x in S, cutoff.toFun x ^ 2 ∂μ := by
+      apply integral_congr_ae
+      filter_upwards with x
+      simp only [φ, ENNReal.toReal_ofReal (sq_nonneg (cutoff.toFun x)),
+        smul_eq_mul, mul_one]
+    _ = ∫ x in S, cutoff.toFun x ^ 2
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := rfl
+
+omit [I.Boundaryless] in
 theorem intervalIntegrable_localizedSuperlevelMass
     (g : SmoothRiemannianMetric I M)
     (cutoff : SmoothScalar g)
@@ -47,60 +81,26 @@ theorem intervalIntegrable_localizedSuperlevelMass
       (fun t => localizedSuperlevelMass (I := I) (M := M) cutoff
         (smoothScalarSlice (I := I) g u hu t) (level t)) volume a b := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let S : Set (ℝ × M) := {z | level z.1 < u z.1 z.2}
-  let F : ℝ × M → ℝ := fun z => S.indicator
-    (fun q => cutoff.toFun q.2 ^ 2) z
-  let inner : ℝ → ℝ := fun t => ∫ x, F (t, x) ∂μ
   let : IsFiniteMeasure μ := by
     dsimp only [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  have hS : MeasurableSet S := by
-    exact (isOpen_lt (hlevel.comp continuous_fst)
-      hu.continuous).measurableSet
-  have hweight_cont : Continuous (fun z : ℝ × M => cutoff.toFun z.2 ^ 2) :=
-    (cutoff.smooth.continuous.comp continuous_snd).pow 2
-  have hF : StronglyMeasurable F := by
-    exact hweight_cont.stronglyMeasurable.indicator hS
-  have hinner_meas : StronglyMeasurable inner := by
-    exact hF.integral_prod_right
-  have hweight_int : Integrable (fun x : M => cutoff.toFun x ^ 2) μ :=
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  let w : M → ℝ := fun x => cutoff.toFun x ^ 2
+  let ν := μ.withDensity (fun x => ENNReal.ofReal (w x))
+  have hweight_int : Integrable w μ :=
     (cutoff.smooth.continuous.pow 2).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  have hinner_eq : ∀ t,
-      inner t = localizedSuperlevelMass (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g u hu t) (level t) := by
-    intro t
-    let St : Set M := {x | level t < u t x}
-    have hSt : MeasurableSet St :=
-      (isOpen_lt continuous_const
-        (hu.continuous.comp (continuous_const.prodMk continuous_id))).measurableSet
-    change (∫ x, F (t, x) ∂μ) = ∫ x in St, cutoff.toFun x ^ 2 ∂μ
-    rw [← integral_indicator hSt]
-    apply integral_congr_ae
-    filter_upwards with x
-    rfl
-  have hinner_nonneg : ∀ t, 0 ≤ inner t := by
-    intro t
-    rw [hinner_eq]
-    exact integral_nonneg fun x => sq_nonneg _
-  have hinner_le : ∀ t, inner t ≤ cutoffMass (I := I) (M := M) cutoff := by
-    intro t
-    rw [hinner_eq]
-    exact setIntegral_le_integral hweight_int
-      (ae_of_all μ fun x => sq_nonneg _)
-  have hinner_int : IntegrableOn inner (uIcc a b) volume := by
-    apply Measure.integrableOn_of_bounded isCompact_uIcc.measure_lt_top.ne
-      hinner_meas.aestronglyMeasurable
-    exact ae_of_all _ fun t => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (hinner_nonneg t)]
-      exact hinner_le t
-  have hmass_int : IntegrableOn
-      (fun t => localizedSuperlevelMass (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g u hu t) (level t))
-      (uIcc a b) volume := by
-    exact hinner_int.congr_fun (fun t ht => hinner_eq t) measurableSet_uIcc
-  exact hmass_int.intervalIntegrable
+  let : IsFiniteMeasure ν := by
+    dsimp only [ν]
+    exact isFiniteMeasure_withDensity_ofReal hweight_int.2
+  let F : ℝ → M → ℝ := fun t x => u t x
+  have h := DifferentialGeometry.Analysis.Measure.intervalIntegrable_measure_superlevel ν (F := F)
+    hu.continuous hlevel a b
+  refine h.congr (fun t _ => ?_)
+  have hS : MeasurableSet {x : M | level t < F t x} :=
+    (isOpen_lt continuous_const
+      (hu.continuous.comp (continuous_const.prodMk continuous_id))).measurableSet
+  simpa only [localizedSuperlevelMass, smoothScalarSlice_toFun, F, ν, μ, w] using
+    (withDensity_real_sq_eq_setIntegral (I := I) (M := M) (g := g) cutoff hS)
 
 omit [I.Boundaryless] in
 theorem intervalIntegrable_localizedSublevelMass
@@ -114,11 +114,33 @@ theorem intervalIntegrable_localizedSublevelMass
     IntervalIntegrable
       (fun t => localizedSublevelMass (I := I) (M := M) cutoff
         (smoothScalarSlice (I := I) g u hu t) (level t)) volume a b := by
-  have h := intervalIntegrable_localizedSuperlevelMass
-    (I := I) (M := M) g cutoff (fun t x => -u t x) hu.neg
-      (fun t => -level t) hlevel.neg a b
-  simpa only [localizedSuperlevelMass, localizedSublevelMass,
-    smoothScalarSlice_toFun, neg_lt_neg_iff] using h
+  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ]
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  let w : M → ℝ := fun x => cutoff.toFun x ^ 2
+  let ν := μ.withDensity (fun x => ENNReal.ofReal (w x))
+  have hweight_int : Integrable w μ :=
+    (cutoff.smooth.continuous.pow 2).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  let : IsFiniteMeasure ν := by
+    dsimp only [ν]
+    exact isFiniteMeasure_withDensity_ofReal hweight_int.2
+  let F : ℝ → M → ℝ := fun t x => -u t x
+  have h := DifferentialGeometry.Analysis.Measure.intervalIntegrable_measure_superlevel ν (F := F)
+    hu.continuous.neg hlevel.neg a b
+  refine h.congr (fun t _ => ?_)
+  have hS : MeasurableSet {x : M | -level t < F t x} :=
+    (isOpen_lt continuous_const
+      (hu.continuous.neg.comp (continuous_const.prodMk continuous_id))).measurableSet
+  have hdens := withDensity_real_sq_eq_setIntegral (I := I) (M := M) (g := g) cutoff hS
+  calc
+    ν.real {x : M | -level t < F t x} =
+        ∫ x in {x : M | -level t < F t x}, cutoff.toFun x ^ 2 ∂μ := by
+      simpa only [ν, μ, w] using hdens
+    _ = localizedSublevelMass (I := I) (M := M) cutoff
+        (smoothScalarSlice (I := I) g u hu t) (level t) := by
+      simp only [localizedSublevelMass, smoothScalarSlice_toFun, F, neg_lt_neg_iff, μ]
 
 omit [I.Boundaryless] in
 theorem localized_superlevel_chebyshev_of_center

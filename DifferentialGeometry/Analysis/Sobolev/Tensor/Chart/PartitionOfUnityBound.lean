@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
@@ -177,78 +179,22 @@ lemma norm_iteratedFDerivWithin_mul_le_of_bounded
         K * ∑ l ∈ Finset.range (m + 1),
           ‖iteratedFDerivWithin ℝ l u Ω x‖ := by
   classical
-  set K : ℝ := ∑ l ∈ Finset.range (m + 1), (m.choose l : ℝ) * C with hK_def
-  refine ⟨K, ?_, ?_⟩
-  · dsimp [K]
-    exact Finset.sum_nonneg (fun l _ => mul_nonneg (by positivity) hC)
-  · intro x hx
-    have hn_top : (m : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-      exact_mod_cast (le_top : (m : ℕ∞) ≤ (⊤ : ℕ∞))
-    have hbound := norm_iteratedFDerivWithin_mul_le
-      (𝕜 := ℝ) (f := η) (g := u) (s := Ω) (x := x) (n := m)
-      hη.contDiffOn hu hΩ_open.uniqueDiffOn hx
-      hn_top
-    have hη_le : ∀ l ∈ Finset.range (m + 1),
-        ‖iteratedFDerivWithin ℝ l η Ω x‖ ≤ C := by
-      intro l hl
-      have hl' : l ≤ m := by
-        rw [Finset.mem_range] at hl
-        omega
-      have h_eq : iteratedFDerivWithin ℝ l η Ω x = iteratedFDeriv ℝ l η x := by
-        exact iteratedFDerivWithin_eq_iteratedFDeriv hΩ_open.uniqueDiffOn
-          (hη.contDiffAt.of_le (by
-            exact_mod_cast (le_top : (l : ℕ∞) ≤ (⊤ : ℕ∞)))) hx
-      rw [h_eq]
-      exact hη_bound l hl' x hx
-    have hA_nonneg : 0 ≤ ∑ l ∈ Finset.range (m + 1), (m.choose l : ℝ) * C :=
-      Finset.sum_nonneg (fun l _ => mul_nonneg (by positivity) hC)
-    have hreindex :
-        (∑ l ∈ Finset.range (m + 1),
-          ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖) =
-        (∑ l ∈ Finset.range (m + 1),
-          ‖iteratedFDerivWithin ℝ l u Ω x‖) := by
-      simpa using (Finset.sum_range_reflect
-        (fun l => ‖iteratedFDerivWithin ℝ l u Ω x‖) (m + 1))
-    have hterm : ∀ l ∈ Finset.range (m + 1),
-        (m.choose l : ℝ) * C * ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖ ≤
-          (∑ r ∈ Finset.range (m + 1), (m.choose r : ℝ) * C) *
-            ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖ := by
-      intro l hl
-      exact mul_le_mul_of_nonneg_right
-        (Finset.single_le_sum (f := fun r => (m.choose r : ℝ) * C)
-          (fun r _ => mul_nonneg (by positivity) hC) hl) (norm_nonneg _)
-    calc
-      ‖iteratedFDerivWithin ℝ m (fun y => η y * u y) Ω x‖
-          ≤ ∑ l ∈ Finset.range (m + 1),
-              (m.choose l : ℝ) * ‖iteratedFDerivWithin ℝ l η Ω x‖ *
-                ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖ := hbound
-      _ ≤ ∑ l ∈ Finset.range (m + 1),
-              (m.choose l : ℝ) * C * ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖ := by
-            refine Finset.sum_le_sum ?_
-            intro l hl
-            have hη_le_l := hη_le l hl
-            have hnn : 0 ≤ (m.choose l : ℝ) := by positivity
-            have hnn' : 0 ≤ ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖ := norm_nonneg _
-            have hstep : (m.choose l : ℝ) * ‖iteratedFDerivWithin ℝ l η Ω x‖ ≤
-                (m.choose l : ℝ) * C :=
-              mul_le_mul_of_nonneg_left hη_le_l hnn
-            exact mul_le_mul_of_nonneg_right hstep hnn'
-      _ ≤ (∑ l ∈ Finset.range (m + 1), (m.choose l : ℝ) * C) *
-              (∑ l ∈ Finset.range (m + 1),
-                ‖iteratedFDerivWithin ℝ (m - l) u Ω x‖) := by
-            rw [Finset.mul_sum]
-            exact Finset.sum_le_sum hterm
-      _ = (∑ l ∈ Finset.range (m + 1), (m.choose l : ℝ) * C) *
-              (∑ l ∈ Finset.range (m + 1),
-                ‖iteratedFDerivWithin ℝ l u Ω x‖) := by
-            rw [hreindex]
-      _ = K * ∑ l ∈ Finset.range (m + 1),
-              ‖iteratedFDerivWithin ℝ l u Ω x‖ := by
-            rw [hK_def]
+  obtain ⟨K, hK, hKbound⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_norm_iteratedFDeriv_sum_mul_le_of_bounded
+      (Ω := Ω) (K := Ω) hΩ_open (subset_refl Ω) m hC
+      (c := fun _ : Unit => η) (u := fun _ : Unit => u)
+      (fun _ => hη.contDiffOn)
+      (fun _ j hj x hx => hη_bound j hj x hx)
+      (fun _ => hu)
+  refine ⟨K, hK, ?_⟩
+  intro x hx
+  have h := hKbound x hx m le_rfl
+  rw [iteratedFDerivWithin_of_isOpen m hΩ_open hx]
+  have hwithin : ∀ l, iteratedFDerivWithin ℝ l u Ω x = iteratedFDeriv ℝ l u x :=
+    fun l => iteratedFDerivWithin_of_isOpen l hΩ_open hx
+  simpa [hwithin] using h
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M]
-    [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma norm_iteratedFDeriv_sum_mul_le_of_bounded
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {K : Set EuclN} (hK_sub : K ⊆ Ω)
@@ -260,126 +206,10 @@ private lemma norm_iteratedFDeriv_sum_mul_le_of_bounded
     (hu_smooth : ∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (u i) Ω) :
     ∃ K' : ℝ, 0 ≤ K' ∧ ∀ x ∈ K, ∀ i ≤ m,
       ‖iteratedFDeriv ℝ i (fun z : EuclN => ∑ j, c j z * u j z) x‖ ≤
-        K' * (∑ j, ∑ l ∈ Finset.range (i + 1), ‖iteratedFDeriv ℝ l (u j) x‖) := by
-  classical
-  set Ki : ℕ → ℝ := fun n => ∑ l ∈ Finset.range (n + 1), (n.choose l : ℝ) * C with hKi_def
-  set K' : ℝ := ∑ i ∈ Finset.range (m + 1), Ki i with hK'_def
-  have hKi_nn : ∀ n, 0 ≤ Ki n := fun n => by
-    dsimp [Ki]
-    exact Finset.sum_nonneg (fun l _ => mul_nonneg (by positivity) hC)
-  have hK'_nn : 0 ≤ K' := by
-    dsimp [K']
-    exact Finset.sum_nonneg (fun i _ => hKi_nn i)
-  refine ⟨K', hK'_nn, ?_⟩
-  intro x hxK i hi
-  have hxΩ : x ∈ Ω := hK_sub hxK
-  have hn_top : (i : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-    exact_mod_cast (le_top : (i : ℕ∞) ≤ (⊤ : ℕ∞))
-  let w : ι → EuclN → ℝ := fun j z => c j z * u j z
-  have hw_smooth : ∀ j, ContDiffOn ℝ (⊤ : ℕ∞) (w j) Ω := fun j =>
-    (hc_smooth j).mul (hu_smooth j)
-  have h_within_sum :
-      iteratedFDerivWithin ℝ i (fun z => ∑ j, w j z) Ω x =
-        ∑ j, iteratedFDerivWithin ℝ i (w j) Ω x := by
-    simpa using iteratedFDerivWithin_fun_sum_apply hΩ_open.uniqueDiffOn hxΩ
-      (fun j _ => ((hw_smooth j).contDiffWithinAt hxΩ).of_le (by
-        exact_mod_cast (le_top : (i : ℕ∞) ≤ (⊤ : ℕ∞))))
-  have h_global_eq :
-      iteratedFDerivWithin ℝ i (fun z => ∑ j, w j z) Ω x =
-        iteratedFDeriv ℝ i (fun z => ∑ j, w j z) x := by
-    exact iteratedFDerivWithin_of_isOpen i hΩ_open hxΩ
-  have hc_within : ∀ j, ∀ l ≤ i, ‖iteratedFDerivWithin ℝ l (c j) Ω x‖ ≤ C := by
-    intro j l hl
-    rw [iteratedFDerivWithin_of_isOpen l hΩ_open hxΩ]
-    exact hc_bound j l (hl.trans hi) x hxK
-  have hu_within : ∀ j, ∀ l,
-      iteratedFDerivWithin ℝ l (u j) Ω x = iteratedFDeriv ℝ l (u j) x := fun j l =>
-    iteratedFDerivWithin_of_isOpen l hΩ_open hxΩ
-  have hterm : ∀ j,
-      ‖iteratedFDerivWithin ℝ i (w j) Ω x‖ ≤
-        ∑ l ∈ Finset.range (i + 1), (i.choose l : ℝ) * C *
-          ‖iteratedFDeriv ℝ (i - l) (u j) x‖ := by
-    intro j
-    have hmul := norm_iteratedFDerivWithin_mul_le (f := c j) (g := u j)
-      (s := Ω) (x := x) (n := i) (N := ((⊤ : ℕ∞) : WithTop ℕ∞))
-      (hc_smooth j) (hu_smooth j) hΩ_open.uniqueDiffOn hxΩ hn_top
-    calc
-      ‖iteratedFDerivWithin ℝ i (w j) Ω x‖
-          ≤ ∑ l ∈ Finset.range (i + 1), (i.choose l : ℝ) *
-              ‖iteratedFDerivWithin ℝ l (c j) Ω x‖ *
-              ‖iteratedFDerivWithin ℝ (i - l) (u j) Ω x‖ := by
-            simpa [w] using hmul
-      _ ≤ ∑ l ∈ Finset.range (i + 1), (i.choose l : ℝ) * C *
-              ‖iteratedFDerivWithin ℝ (i - l) (u j) Ω x‖ := by
-            refine Finset.sum_le_sum ?_
-            intro l hl
-            have hnn1 : 0 ≤ (i.choose l : ℝ) := by positivity
-            have hnn2 : 0 ≤ ‖iteratedFDerivWithin ℝ (i - l) (u j) Ω x‖ := norm_nonneg _
-            have hl' : l ≤ i := by
-              rw [Finset.mem_range] at hl
-              omega
-            have hstep : (i.choose l : ℝ) * ‖iteratedFDerivWithin ℝ l (c j) Ω x‖ ≤
-                (i.choose l : ℝ) * C :=
-              mul_le_mul_of_nonneg_left (hc_within j l hl') hnn1
-            exact mul_le_mul_of_nonneg_right hstep hnn2
-      _ = ∑ l ∈ Finset.range (i + 1), (i.choose l : ℝ) * C *
-              ‖iteratedFDeriv ℝ (i - l) (u j) x‖ := by
-            refine Finset.sum_congr rfl ?_
-            intro l hl
-            rw [hu_within j (i - l)]
-  have hKi_le : Ki i ≤ K' := by
-    dsimp [K']
-    exact Finset.single_le_sum (f := Ki) (fun i' _ => hKi_nn i') (Finset.mem_range.mpr
-      (Nat.lt_succ_of_le hi))
-  have hstep_inner : ∀ l ≤ i, (i.choose l : ℝ) * C ≤ Ki i := by
-    intro l hl
-    dsimp [Ki]
-    exact Finset.single_le_sum
-      (f := fun l' => (i.choose l' : ℝ) * C)
-      (fun l' _ => mul_nonneg (by positivity) hC)
-      (Finset.mem_range.mpr (Nat.lt_succ_of_le hl))
-  calc
-    ‖iteratedFDeriv ℝ i (fun z => ∑ j, w j z) x‖
-        = ‖iteratedFDerivWithin ℝ i (fun z => ∑ j, w j z) Ω x‖ := by rw [h_global_eq]
-    _ = ‖∑ j, iteratedFDerivWithin ℝ i (w j) Ω x‖ := by rw [h_within_sum]
-    _ ≤ ∑ j, ‖iteratedFDerivWithin ℝ i (w j) Ω x‖ := norm_sum_le _ _
-    _ ≤ ∑ j, ∑ l ∈ Finset.range (i + 1), (i.choose l : ℝ) * C *
-            ‖iteratedFDeriv ℝ (i - l) (u j) x‖ := by
-          exact Finset.sum_le_sum (fun j _ => hterm j)
-    _ ≤ ∑ j, ∑ l ∈ Finset.range (i + 1), Ki i *
-            ‖iteratedFDeriv ℝ (i - l) (u j) x‖ := by
-          refine Finset.sum_le_sum ?_
-          intro j _
-          refine Finset.sum_le_sum ?_
-          intro l hl
-          have hl' : l ≤ i := by
-            rw [Finset.mem_range] at hl
-            omega
-          exact mul_le_mul_of_nonneg_right (hstep_inner l hl') (norm_nonneg _)
-    _ = ∑ j, Ki i * (∑ l ∈ Finset.range (i + 1),
-            ‖iteratedFDeriv ℝ (i - l) (u j) x‖) := by
-          refine Finset.sum_congr rfl ?_
-          intro j _
-          exact (Finset.mul_sum (Finset.range (i + 1))
-            (fun l => ‖iteratedFDeriv ℝ (i - l) (u j) x‖) (Ki i)).symm
-    _ = ∑ j, Ki i * (∑ l ∈ Finset.range (i + 1),
-            ‖iteratedFDeriv ℝ l (u j) x‖) := by
-          refine Finset.sum_congr rfl ?_
-          intro j _
-          refine congr_arg (fun s : ℝ => Ki i * s) ?_
-          simpa using (Finset.sum_range_reflect (fun l => ‖iteratedFDeriv ℝ l (u j) x‖) (i + 1))
-    _ ≤ ∑ j, K' * (∑ l ∈ Finset.range (i + 1),
-            ‖iteratedFDeriv ℝ l (u j) x‖) := by
-          refine Finset.sum_le_sum ?_
-          intro j _
-          exact mul_le_mul_of_nonneg_right hKi_le
-            (Finset.sum_nonneg (fun l _ => norm_nonneg _))
-    _ = K' * (∑ j, ∑ l ∈ Finset.range (i + 1), ‖iteratedFDeriv ℝ l (u j) x‖) := by
-          rw [← Finset.mul_sum]
+        K' * (∑ j, ∑ l ∈ Finset.range (i + 1), ‖iteratedFDeriv ℝ l (u j) x‖) :=
+  DifferentialGeometry.Analysis.Calculus.exists_norm_iteratedFDeriv_sum_mul_le_of_bounded
+    hΩ_open hK_sub m hC hc_smooth hc_bound hu_smooth
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M]
-    [SigmaCompactSpace M] in
 private lemma norm_iteratedFDerivWithin_comp_contDiffOn_le
     {d kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
     (Φ : SmoothDiffeoBoundedAtOrder d Ω Ω' kmax)
@@ -428,55 +258,10 @@ private lemma uniform_iteratedFDeriv_bound_on_compact_of_contDiffOn
     {K : Set EuclN} (hK : IsCompact K) (hK_sub : K ⊆ Ω) (m : ℕ)
     {ι : Type*} [Finite ι] {c : ι → EuclN → ℝ}
     (hc : ∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (c i) Ω) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ i, ∀ j ≤ m, ∀ x ∈ K, ‖iteratedFDeriv ℝ j (c i) x‖ ≤ C := by
-  classical
-  let : Fintype ι := Fintype.ofFinite ι
-  by_cases hKne : K.Nonempty
-  · have hmax : ∀ i, ∀ j ≤ m, ∃ M : ℝ, 0 ≤ M ∧ ∀ x ∈ K, ‖iteratedFDeriv ℝ j (c i) x‖ ≤ M := by
-      intro i j hj
-      have hwithin_cont : ContinuousOn (fun x : EuclN => iteratedFDerivWithin ℝ j (c i) Ω x) Ω :=
-        (hc i).continuousOn_iteratedFDerivWithin (by
-          exact_mod_cast (le_top : (j : ℕ∞) ≤ (⊤ : ℕ∞))) hΩ_open.uniqueDiffOn
-      have h_eq_on : ∀ x ∈ Ω, ‖iteratedFDerivWithin ℝ j (c i) Ω x‖ = ‖iteratedFDeriv ℝ j (c i) x‖ :=
-        fun x hx => by rw [iteratedFDerivWithin_of_isOpen j hΩ_open hx]
-      have hcont_norm_Ω : ContinuousOn (fun x : EuclN => ‖iteratedFDeriv ℝ j (c i) x‖) Ω :=
-        hwithin_cont.norm.congr (fun x hx => by
-          exact (h_eq_on x hx).symm)
-      have hcont_norm_K : ContinuousOn (fun x : EuclN => ‖iteratedFDeriv ℝ j (c i) x‖) K :=
-        hcont_norm_Ω.mono hK_sub
-      obtain ⟨x₀, hx₀K, hx₀max⟩ := hK.exists_isMaxOn hKne hcont_norm_K
-      refine ⟨‖iteratedFDeriv ℝ j (c i) x₀‖, norm_nonneg _, ?_⟩
-      intro x hx
-      exact hx₀max hx
-    choose M hM_nn hM_bd using hmax
-    let Ci : ι → ℝ := fun i => (Finset.range (m + 1)).sup' (by simp) fun j =>
-      if hj : j ≤ m then M i j hj else 0
-    let C : ℝ := ∑ i, Ci i
-    have hCi_nn : ∀ i, 0 ≤ Ci i := by
-      intro i
-      dsimp [Ci]
-      refine Finset.le_sup'_of_le _ (by simp : (0 : ℕ) ∈ Finset.range (m + 1)) ?_
-      simp only [Nat.zero_le, dite_eq_left]
-      exact hM_nn i 0 (Nat.zero_le m)
-    have hC_nn : 0 ≤ C := by
-      dsimp [C]
-      exact Finset.sum_nonneg (fun i _ => hCi_nn i)
-    refine ⟨C, hC_nn, ?_⟩
-    intro i j hj x hx
-    refine (hM_bd i j hj x hx).trans ?_
-    have hmem : j ∈ Finset.range (m + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hj)
-    have h_le_Ci : M i j hj ≤ Ci i := by
-      dsimp [Ci]
-      refine Finset.le_sup'_of_le _ hmem ?_
-      simp only [hj, dite_eq_left, le_refl]
-    refine h_le_Ci.trans ?_
-    dsimp [C]
-    exact Finset.single_le_sum (f := Ci) (fun i' _ => hCi_nn i') (Finset.mem_univ i)
-  · refine ⟨0, le_refl _, ?_⟩
-    intro i j hj x hx
-    exact absurd ⟨x, hx⟩ hKne
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ i, ∀ j ≤ m, ∀ x ∈ K, ‖iteratedFDeriv ℝ j (c i) x‖ ≤ C :=
+  DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_on_compact
+    hΩ_open hK hK_sub m hc
 
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private noncomputable def transitionCoeffOnEuclid
     (r s : ℕ) (γ α : M) (P₀ Q : TensorCompIdx (E := E) r s) (y : EuclN) : ℝ :=
   transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q

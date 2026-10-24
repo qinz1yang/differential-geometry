@@ -100,3 +100,25 @@ theorem isPreconnected_manifold_interior_inter_connectedComponent
     isPreconnected_connectedComponent
 
 end DifferentialGeometry.Topology.Manifold
+
+namespace DifferentialGeometry.Topology.Manifold
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [ConnectedSpace M] [T2Space M]
+
+theorem not_compactSpace_interior_of_isBoundaryPoint
+    (x₀ : ↥(I.interior M)) {y : M} (hy : I.IsBoundaryPoint y) :
+    ¬ CompactSpace ↥(I.interior M) := by
+  intro hc
+  have hK : IsCompact (I.interior M : Set M) := isCompact_iff_compactSpace.mpr hc
+  have hclopen : IsClopen (I.interior M : Set M) :=
+    ⟨hK.isClosed, I.isOpen_interior (n := ∞) (by simp)⟩
+  have huniv := hclopen.eq_univ ⟨x₀.1, x₀.2⟩
+  have hyI : y ∈ I.interior M := by
+    rw [huniv]
+    exact mem_univ y
+  exact (I.isInteriorPoint_iff_not_isBoundaryPoint y).mp hyI hy
+
+end DifferentialGeometry.Topology.Manifold

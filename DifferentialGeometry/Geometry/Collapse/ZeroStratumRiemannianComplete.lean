@@ -21,6 +21,8 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
+import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
 
 set_option autoImplicit false
 
@@ -71,6 +73,7 @@ theorem dimH_le_finrank_inducedMetricSpace (g : SmoothRiemannianMetric I M) (s :
   exact (dimH_mono (subset_univ s)).trans
     (dimH_univ_le_finrank_of_riemannian_distance g (inducedMetricSpace_hmetric g))
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred
     {g : SmoothRiemannianMetric I M} {p q : M}
     (hsec : ∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2)))

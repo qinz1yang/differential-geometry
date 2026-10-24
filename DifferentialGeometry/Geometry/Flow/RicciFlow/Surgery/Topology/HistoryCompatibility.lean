@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryIdentities
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 
 noncomputable section
 open Set
@@ -93,3 +94,181 @@ theorem restrict_restrict_map (A : InitialIdentification P g H)
       (A.restrict ⟨t.1, t.2.1, t.2.2.trans a.2.2⟩).map := rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+
+open Filter
+open scoped NNReal _root_.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
+
+variable {K K' : ObservedHistory.{u}} {a : Icc (0 : ℝ) K'.horizon}
+
+private theorem scalar_congr_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
+    {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x') :
+    metricScalarAt g x = metricScalarAt g' x' := by
+  subst hPQ
+  cases eq_of_heq hg
+  cases eq_of_heq hx
+  rfl
+
+private theorem spatial_iff_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
+    {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x')
+    {eps C1 C2 : ℝ} :
+    (∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps) ↔
+      ∃ W : SpatialCanonicalWitness g' eps C1 C2 x', W.capTubeHasNeckChart eps := by
+  subst hPQ
+  cases eq_of_heq hg
+  cases eq_of_heq hx
+  exact Iff.rfl
+
+private theorem mem_stageDomain_of_le (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
+    {τ v : ℝ} (hv : v ∈ H.stageDomain k) (h1 : H.time k ≤ τ) (h2 : τ ≤ v) :
+    τ ∈ H.stageDomain k := by
+  cases k using Fin.lastCases with
+  | last =>
+    simp only [stageDomain, Fin.lastCases_last, Set.mem_Icc] at hv ⊢
+    exact ⟨h1, h2.trans hv.2⟩
+  | cast i =>
+    simp only [stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hv ⊢
+    exact ⟨h1, h2.trans_lt hv.2⟩
+
+private theorem stageMetric_heq_of_idx (H : ObservedHistory.{u}) {i i' : Fin (H.eventCount + 1)}
+    (h : i = i') (τ : ℝ) : HEq (H.stageMetric i τ) (H.stageMetric i' τ) := by
+  subst h
+  rfl
+
+private theorem restrict_idx_K (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (t : Icc (0 : ℝ) (K'.restrict a).horizon)
+    (hvt : (t : ℝ) = v) :
+    Fin.cast (congrArg (· + 1) R.count_eq) ((K'.restrict a).activeStage t) = K.activeStage v := by
+  have h := SamePresentation.activeStage (K'.restrict a) R t
+  rw [h]
+  congr 1
+  exact Subtype.ext hvt
+
+private theorem restrict_idx_K' (t : Icc (0 : ℝ) (K'.restrict a).horizon)
+    (v' : Icc (0 : ℝ) K'.horizon) (hvt : (t : ℝ) = v') :
+    Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (K'.activeStage a).isLt) 1)
+      ((K'.restrict a).activeStage t) = K'.activeStage v' := by
+  rw [K'.restrict_activeStage a t]
+  congr 1
+  exact Subtype.ext hvt
+
+private theorem restrict_stageAt_eq (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :
+    K.stageAt v = K'.stageAt v' := by
+  let t : Icc (0 : ℝ) (K'.restrict a).horizon := ⟨v, v.2.1, v.2.2.trans R.horizon_eq.symm.le⟩
+  have h1 := K'.restrict_stageAt a t
+  have h2 := R.stage_eq ((K'.restrict a).activeStage t)
+  have h3 := congrArg K.stage (restrict_idx_K R v t rfl)
+  have h4 : K'.stageAt ⟨t.1, t.2.1, t.2.2.trans a.2.2⟩ = K'.stageAt v' :=
+    congrArg K'.stageAt (Subtype.ext hvv.symm)
+  exact (h3.symm.trans h2.symm).trans (h1.trans h4)
+
+private theorem restrict_stageMetric_heq (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) {τ : ℝ}
+    (hτ1 : K.time (K.activeStage v) ≤ τ) (hτ2 : τ ≤ v) :
+    HEq (K.stageMetric (K.activeStage v) τ) (K'.stageMetric (K'.activeStage v') τ) := by
+  let t : Icc (0 : ℝ) (K'.restrict a).horizon := ⟨v, v.2.1, v.2.2.trans R.horizon_eq.symm.le⟩
+  have htime : (K'.restrict a).time ((K'.restrict a).activeStage t) = K.time (K.activeStage v) := by
+    rw [R.time_eq, restrict_idx_K R v t rfl]
+  have hdom : τ ∈ (K'.restrict a).stageDomain ((K'.restrict a).activeStage t) :=
+    mem_stageDomain_of_le _ _ ((K'.restrict a).activeStage_mem t) (htime ▸ hτ1) hτ2
+  have h1 := R.metric_heq _ τ hdom
+  have h2 := K'.restrict_stageMetric a _ τ hdom
+  have h3 := stageMetric_heq_of_idx K (restrict_idx_K R v t rfl) τ
+  have h4 := stageMetric_heq_of_idx K' (restrict_idx_K' (a := a) t v' hvv.symm) τ
+  exact (h3.symm.trans (h1.symm.trans h2)).trans h4
+
+private theorem restrict_time_active (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :
+    K.time (K.activeStage v) = K'.time (K'.activeStage v') := by
+  let t : Icc (0 : ℝ) (K'.restrict a).horizon := ⟨v, v.2.1, v.2.2.trans R.horizon_eq.symm.le⟩
+  have h1 := R.time_eq ((K'.restrict a).activeStage t)
+  rw [restrict_idx_K R v t rfl] at h1
+  rw [← restrict_idx_K' (a := a) t v' hvv.symm]
+  exact h1.symm
+
+private theorem restrict_scalar_eq (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) {τ : ℝ}
+    (hτ1 : K.time (K.activeStage v) ≤ τ) (hτ2 : τ ≤ v)
+    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z') :
+    metricScalarAt (K.stageMetric (K.activeStage v) τ) z =
+      metricScalarAt (K'.stageMetric (K'.activeStage v') τ) z' :=
+  scalar_congr_heq (restrict_stageAt_eq R v v' hvv)
+    (restrict_stageMetric_heq R v v' hvv hτ1 hτ2) hz
+
+private theorem restrict_derivWithin_eq (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
+    (hage : K.time (K.activeStage v) < v)
+    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z') :
+    derivWithin (fun τ => metricScalarAt (K.stageMetric (K.activeStage v) τ) z)
+        (Iic (v : ℝ)) v =
+      derivWithin (fun τ => metricScalarAt (K'.stageMetric (K'.activeStage v') τ) z')
+        (Iic (v' : ℝ)) v' := by
+  rw [hvv]
+  have hev : (fun τ => metricScalarAt (K.stageMetric (K.activeStage v) τ) z) =ᶠ[𝓝[≤] (v : ℝ)]
+      (fun τ => metricScalarAt (K'.stageMetric (K'.activeStage v') τ) z') := by
+    filter_upwards [Ioc_mem_nhdsLE hage] with τ hτ
+    exact restrict_scalar_eq R v v' hvv hτ.1.le hτ.2 hz
+  exact hev.derivWithin_eq (restrict_scalar_eq R v v' hvv hage.le le_rfl hz)
+
+private theorem restrict_spatial_iff (R : (K'.restrict a).SamePresentation K)
+    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
+    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
+    {eps C1 C2 : ℝ} :
+    (∃ W : SpatialCanonicalWitness (K.stageMetric (K.activeStage v) v) eps C1 C2 z,
+        W.capTubeHasNeckChart eps) ↔
+      ∃ W : SpatialCanonicalWitness (K'.stageMetric (K'.activeStage v') v') eps C1 C2 z',
+        W.capTubeHasNeckChart eps := by
+  rw [hvv]
+  exact spatial_iff_heq (restrict_stageAt_eq R v v' hvv)
+    (restrict_stageMetric_heq R v v' hvv (K.activeStage_time_le v) le_rfl) hz
+
+private theorem restrict_horizon_le (R : (K'.restrict a).SamePresentation K) :
+    K.horizon ≤ K'.horizon :=
+  R.horizon_eq.symm.le.trans a.2.2
+
+theorem hasSpatialCanonicalTimeControl_of_samePresentation_restrict
+    (R : (K'.restrict a).SamePresentation K)
+    {v : Icc (0 : ℝ) K.horizon} {v' : Icc (0 : ℝ) K'.horizon} (hvv : (v' : ℝ) = v)
+    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
+    {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
+    (h : K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z') :
+    K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
+  refine ⟨(restrict_spatial_iff R v v' hvv hz).mpr h.1, fun hage hlt => ?_⟩
+  have hlt' : (v' : ℝ) < K'.horizon := by
+    rw [hvv]
+    exact hlt.trans_le (restrict_horizon_le R)
+  have h2 := h.2 (by rw [hvv, ← restrict_time_active R v v' hvv]; exact hage) hlt'
+  rw [hvv] at h2
+  rw [restrict_derivWithin_eq R v v' hvv hage hz, restrict_scalar_eq R v v' hvv hage.le le_rfl hz]
+  rw [hvv]
+  exact h2
+
+theorem hasSpatialCanonicalTimeControl_restrict_iff
+    (R : (K'.restrict a).SamePresentation K)
+    {v : Icc (0 : ℝ) K.horizon} {v' : Icc (0 : ℝ) K'.horizon} (hvv : (v' : ℝ) = v)
+    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
+    (hv : (v : ℝ) < K.horizon) {eps C1 C2 : ℝ} {Ctime : ℝ≥0} :
+    K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z ↔
+      K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' := by
+  refine ⟨fun h => ?_,
+    fun h => hasSpatialCanonicalTimeControl_of_samePresentation_restrict R hvv hz h⟩
+  refine ⟨(restrict_spatial_iff R v v' hvv hz).mp h.1, fun hage _ => ?_⟩
+  have hage' : K.time (K.activeStage v) < v := by
+    rw [restrict_time_active R v v' hvv]
+    rw [hvv] at hage
+    exact hage
+  have h2 := h.2 hage' hv
+  have e1 := restrict_derivWithin_eq R v v' hvv hage' hz
+  rw [hvv] at e1
+  have e2 := restrict_scalar_eq R v v' hvv hage'.le le_rfl hz
+  rw [hvv, ← e1, ← e2]
+  exact h2
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

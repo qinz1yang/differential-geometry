@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Tensor.Coordinates
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 section Cost

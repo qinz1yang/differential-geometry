@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Appr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.JointParameters
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
+import DifferentialGeometry.Analysis.Integration.Measure.Fatou
+import DifferentialGeometry.Topology.Semicontinuity.Sequential
 
 set_option autoImplicit false
 
@@ -67,18 +69,8 @@ private theorem uscAt_of_seq
     {f : X → Real} {x : X}
     (hseq : ∀ q : Nat → X, Tendsto q atTop (nhds x) →
       ∀ A, f x < A → ∀ᶠ n in atTop, f (q n) < A) :
-    UpperSemicontinuousAt f x := by
-  rw [upperSemicontinuousAt_iff]
-  intro A hA
-  by_contra hev
-  have hfreq : ∃ᶠ z in nhds x, A ≤ f z := by
-    simpa only [not_lt] using (not_eventually.mp hev)
-  have hxcl : x ∈ closure {z | A ≤ f z} :=
-    mem_closure_iff_frequently.mpr hfreq
-  obtain ⟨q, hqmem, hq⟩ := mem_closure_iff_seq_limit.mp hxcl
-  obtain ⟨n, hnmem, hnlt⟩ :=
-    ((Frequently.of_forall hqmem).and_eventually (hseq q hq A hA)).exists
-  exact (not_lt_of_ge hnmem) hnlt
+    UpperSemicontinuousAt f x :=
+  DifferentialGeometry.Topology.upperSemicontinuousAt_iff_forall_seq_lt.2 hseq
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
@@ -87,19 +79,8 @@ private theorem lscAt_of_seq
     {f : X → ENNReal} {x : X}
     (hseq : ∀ q : Nat → X, Tendsto q atTop (nhds x) →
       f x ≤ liminf (fun n ↦ f (q n)) atTop) :
-    LowerSemicontinuousAt f x := by
-  rw [lowerSemicontinuousAt_iff]
-  intro a ha
-  by_contra hev
-  have hfreq : ∃ᶠ z in nhds x, f z ≤ a := by
-    simpa only [not_lt] using not_eventually.mp hev
-  have hxcl : x ∈ closure {z | f z ≤ a} :=
-    mem_closure_iff_frequently.mpr hfreq
-  obtain ⟨q, hqmem, hq⟩ := mem_closure_iff_seq_limit.mp hxcl
-  have hlim : f x ≤ liminf (fun n ↦ f (q n)) atTop := hseq q hq
-  have hlimle : liminf (fun n ↦ f (q n)) atTop ≤ a :=
-    liminf_le_of_frequently_le' (Frequently.of_forall hqmem)
-  exact (not_lt_of_ge (hlim.trans hlimle)) ha
+    LowerSemicontinuousAt f x :=
+  DifferentialGeometry.Topology.lowerSemicontinuousAt_iff_forall_liminf_le.2 hseq
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -334,10 +315,6 @@ private theorem chartRedTerm_liminf
     simpa only [A, mu] using
       aemeasurable_chartDensity_symm_pullback
         (I := I) (S.base.metric ((q n).1 - tau)) alpha
-  have hA₀ : AEMeasurable A₀ mu := by
-    simpa only [A₀, mu] using
-      aemeasurable_chartDensity_symm_pullback
-        (I := I) (S.base.metric (T - tau)) alpha
   have hB : AEMeasurable B mu := by
     have hpou : Measurable (fun y : M ↦
         (chartAtlasPOU I M alpha : M → Real) y) :=
@@ -351,66 +328,38 @@ private theorem chartRedTerm_liminf
         (hslabq n)).measurable
     exact ENNReal.continuous_ofReal.measurable.comp_aemeasurable
       (hred.comp_aemeasurable hsymm)
-  have hC₀ : AEMeasurable C₀ mu := by
-    have hred : Measurable (fun y : M ↦ redDensity S T x y tau) :=
-      (redDensity_y_lsc (I := I) S hS T x tau htau hslab).measurable
-    exact ENNReal.continuous_ofReal.measurable.comp_aemeasurable
-      (hred.comp_aemeasurable hsymm)
   have htime : Tendsto (fun n ↦ (q n).1 - tau) atTop (nhds (T - tau)) := by
     have hT : Tendsto (fun n ↦ (q n).1) atTop (nhds T) := by
       simpa only [Function.comp_def] using continuous_fst.continuousAt.tendsto.comp hq
     exact hT.sub tendsto_const_nhds
-  have hpoint : ∀ᵐ z ∂mu,
-      A₀ z * (B z * C₀ z) ≤
-        liminf (fun n ↦ A n z * (B z * C n z)) atTop := by
-    have htarget : ∀ᵐ z ∂mu, z ∈ (extChartAt I alpha).target := by
-      simpa only [mu] using
-        ae_restrict_mem (measurableSet_extChartAt_target (I := I) alpha)
+  have htarget : ∀ᵐ z ∂mu, z ∈ (extChartAt I alpha).target := by
+    simpa only [mu] using
+      ae_restrict_mem (measurableSet_extChartAt_target (I := I) alpha)
+  have hAtend : ∀ᵐ z ∂mu, Tendsto (fun n ↦ A n z) atTop (nhds (A₀ z)) := by
     filter_upwards [htarget] with z hz
-    have hAtend : Tendsto (fun n ↦ A n z) atTop (nhds (A₀ z)) := by
-      have hdensity : Tendsto
-          (fun n ↦ chartDensity (I := I) (S.base.metric ((q n).1 - tau))
-            alpha ((extChartAt I alpha).symm z)) atTop
-          (nhds (chartDensity (I := I) (S.base.metric (T - tau))
-            alpha ((extChartAt I alpha).symm z))) :=
-        (chartDensity_time_cont S hS (hslab ⟨le_rfl, sub_le_self T htau.le⟩)
-          alpha hz).tendsto.comp htime
-      exact (ENNReal.continuous_ofReal.tendsto _).comp hdensity
-    have hABtend : Tendsto (fun n ↦ A n z * B z) atTop
-        (nhds (A₀ z * B z)) := by
-      apply ENNReal.Tendsto.mul_const hAtend
-      exact Or.inr ENNReal.ofReal_ne_top
+    have hdensity : Tendsto
+        (fun n ↦ chartDensity (I := I) (S.base.metric ((q n).1 - tau))
+          alpha ((extChartAt I alpha).symm z)) atTop
+        (nhds (chartDensity (I := I) (S.base.metric (T - tau))
+          alpha ((extChartAt I alpha).symm z))) :=
+      (chartDensity_time_cont S hS (hslab ⟨le_rfl, sub_le_self T htau.le⟩)
+        alpha hz).tendsto.comp htime
+    exact (ENNReal.continuous_ofReal.tendsto _).comp hdensity
+  have hClim : ∀ᵐ z ∂mu, C₀ z ≤ liminf (fun n ↦ C n z) atTop := by
+    filter_upwards [] with z
     have hCred : LowerSemicontinuousAt
         (fun p : Real × M ↦ ENNReal.ofReal
           (redDensity S p.1 p.2 ((extChartAt I alpha).symm z) tau)) (T, x) :=
       ENNReal.continuous_ofReal.continuousAt.comp_lowerSemicontinuousAt
         (redDensity_param_lsc (I := I) S hS T x
           ((extChartAt I alpha).symm z) tau htau hslab) ENNReal.ofReal_mono
-    have hCliminf : C₀ z ≤ liminf (fun n ↦ C n z) atTop := by
-      apply (le_liminf_iff).2
-      intro c hc
-      exact hq (hCred c hc)
-    calc
-      A₀ z * (B z * C₀ z) = (A₀ z * B z) * C₀ z := by ac_rfl
-      _ ≤ liminf (fun n ↦ A n z * B z) atTop *
-          liminf (fun n ↦ C n z) atTop := by
-        rw [hABtend.liminf_eq]
-        exact mul_le_mul' le_rfl hCliminf
-      _ ≤ liminf (fun n ↦ (A n z * B z) * C n z) atTop :=
-        ENNReal.le_liminf_mul
-      _ = liminf (fun n ↦ A n z * (B z * C n z)) atTop := by
-        congr 1
-        funext n
-        ac_rfl
-  have hfatou :
-      (∫⁻ z, A₀ z * (B z * C₀ z) ∂mu) ≤
-        liminf (fun n ↦ ∫⁻ z, A n z * (B z * C n z) ∂mu) atTop := by
-    calc
-      (∫⁻ z, A₀ z * (B z * C₀ z) ∂mu) ≤
-          ∫⁻ z, liminf (fun n ↦ A n z * (B z * C n z)) atTop ∂mu :=
-        lintegral_mono_ae hpoint
-      _ ≤ liminf (fun n ↦ ∫⁻ z, A n z * (B z * C n z) ∂mu) atTop :=
-        lintegral_liminf_le' fun n ↦ (hA n).mul (hB.mul (hC n))
+    apply (le_liminf_iff).2
+    intro c hc
+    exact hq (hCred c hc)
+  have hfatou :=
+    DifferentialGeometry.Analysis.Integration.lintegral_le_liminf_lintegral_mul
+      (μ := mu) (A₀ := A₀) (A := A) (B := B) (C₀ := C₀) (C := C) hA hB hC
+      (Filter.Eventually.of_forall fun _ ↦ ENNReal.ofReal_ne_top) hAtend hClim
   simpa only [chartRedTerm, mu, A, A₀, B, C, C₀] using hfatou
 
 omit [NeZero (Module.finrank Real E)] in

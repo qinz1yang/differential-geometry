@@ -43,55 +43,6 @@ private theorem forcingMass_summable_of_couple (hT : 0 ≤ T)
     (solutionFieldMass_summable_all (I := I) (M := M) hT f hcouple hbase (σ + 1))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem weighted_perModeConvolution_sq_le (hT : 0 ≤ T)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) (σ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) {t : ℝ}
-    (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    tensorSobolevWeight (I := I) (M := M) i σ *
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2 ≤
-      T * forcingMass (I := I) (M := M) f σ i := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hwt_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i σ
-  have habs := abs_perModeConvolution_timeL2_le lam hlam_nn
-    (timeModeCoeff (I := I) (M := M) f i) ht
-  have hconv_sq :
-      (perModeConvolution lam
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2 ≤
-        T * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2 := by
-    have hsq : (perModeConvolution lam
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2 ≤
-        (Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2 := by
-      have habs_nn : 0 ≤ |perModeConvolution lam
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t| := abs_nonneg _
-      have hrhs_nn : 0 ≤ Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖ :=
-        mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
-      have hbase :
-          (perModeConvolution lam
-            (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2 =
-            |perModeConvolution lam
-              (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t| ^ 2 := by
-        rw [sq_abs]
-      rw [hbase]
-      exact pow_le_pow_left₀ habs_nn habs 2
-    calc (perModeConvolution lam
-            (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2
-        ≤ (Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2 := hsq
-      _ = T * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2 := by
-          rw [mul_pow, Real.sq_sqrt hT]
-  calc tensorSobolevWeight (I := I) (M := M) i σ *
-          (perModeConvolution lam
-            (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2
-      ≤ tensorSobolevWeight (I := I) (M := M) i σ *
-          (T * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) :=
-        mul_le_mul_of_nonneg_left hconv_sq hwt_nn
-    _ = T * (tensorSobolevWeight (I := I) (M := M) i σ *
-          ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
-    _ = T * forcingMass (I := I) (M := M) f σ i := by rw [forcingMass]
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem spectralMass_sup_le_of_timeL2_allHs (hT : 0 < T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) {b : ℝ}
     (hcouple : ∀ d : ℝ,
@@ -108,30 +59,35 @@ theorem spectralMass_sup_le_of_timeL2_allHs (hT : 0 < T)
   intro σ
   have hforce : Summable (forcingMass (I := I) (M := M) f σ) :=
     forcingMass_summable_of_couple (I := I) (M := M) hT.le f hcouple hbase σ
-  have hmaj : Summable (fun i => T * forcingMass (I := I) (M := M) f σ i) :=
-    hforce.mul_left T
-  refine ⟨T * ∑' i, forcingMass (I := I) (M := M) f σ i, fun t ht => ?_⟩
-  have hle : ∀ i, tensorSobolevWeight (I := I) (M := M) i σ *
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2 ≤
-      T * forcingMass (I := I) (M := M) f σ i :=
-    fun i => weighted_perModeConvolution_sq_le (I := I) (M := M) hT.le f σ i ht
-  have hnn : ∀ i, 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ *
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2 :=
-    fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _)
-  have hsum : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2) :=
-    Summable.of_nonneg_of_le hnn hle hmaj
-  refine ⟨hsum, ?_⟩
-  calc ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
-        (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
-          (fun u => (timeModeCoeff (I := I) (M := M) f i) u) t) ^ 2
-      ≤ ∑' i, T * forcingMass (I := I) (M := M) f σ i :=
-        hsum.tsum_le_tsum hle hmaj
-    _ = T * ∑' i, forcingMass (I := I) (M := M) f σ i := by
-        rw [tsum_mul_left]
+  have hforce_int : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
+      ∫ s in (0 : ℝ)..T,
+        (timeModeCoeff (I := I) (M := M) f i s) ^ 2) := by
+    convert hforce using 1
+    funext i
+    rw [forcingMass]
+    congr 1
+    rw [TimeSobolev.norm_sq_eq_integral]
+    rw [intervalIntegral.integral_of_le hT.le,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+    exact setIntegral_congr_fun measurableSet_Icc (fun x _ => by
+      rw [Real.norm_eq_abs, sq_abs])
+  have hfmem : ∀ i, MemLp
+      (fun s => (timeModeCoeff (I := I) (M := M) f i s))
+      2 (volume.restrict (Set.Icc (0 : ℝ) T)) := by
+    intro i
+    simpa [TimeSobolev.timeMeasure] using
+      (Lp.memLp (timeModeCoeff (I := I) (M := M) f i))
+  exact ⟨T * (∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
+      ∫ s in (0 : ℝ)..T,
+        (timeModeCoeff (I := I) (M := M) f i s) ^ 2),
+    tsum_weighted_perModeConvolution_sq_le
+      (fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+      (fun i => tensor_lambda_nonneg (I := I) (M := M) i)
+      (fun i => tensorSobolevWeight (I := I) (M := M) i σ)
+      (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+      hT.le (fun i s => timeModeCoeff (I := I) (M := M) f i s)
+      hfmem hforce_int⟩
+
 
 end Spectral
 end Analysis

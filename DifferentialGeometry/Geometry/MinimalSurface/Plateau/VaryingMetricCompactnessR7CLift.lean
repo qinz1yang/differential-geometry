@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircleR7A
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessR7CRotation
+import DifferentialGeometry.Topology.Circle.Lift
 
 set_option autoImplicit false
 
@@ -107,42 +108,7 @@ theorem lift_increment_lt_of_circle_modulus {σ : C(loopCircle, loopCircle)} {ψ
     (hψc : Continuous ψ) (hψl : ∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle))
     {η ε : ℝ} (hε : ε ≤ 1 / 2)
     (hmod : ∀ s t : loopCircle, dist s t < η → dist (σ s) (σ t) < ε) :
-    ∀ a b : ℝ, a ≤ b → b - a < η → ψ b - ψ a < ε := by
-  intro a b hab hba
-  by_contra hcon
-  push Not at hcon
-  have hcont : ContinuousOn (fun t => ψ t - ψ a) (Icc a b) :=
-    (hψc.sub continuous_const).continuousOn
-  have hmem : ε ∈ Icc ((fun t => ψ t - ψ a) a) ((fun t => ψ t - ψ a) b) := by
-    simp only [sub_self]
-    have hε0 : 0 ≤ ε := by
-      by_contra h
-      push Not at h
-      have := hmod (a : loopCircle) (a : loopCircle) (by
-        rw [dist_self]
-        linarith)
-      rw [dist_self] at this
-      linarith
-    exact ⟨hε0, hcon⟩
-  obtain ⟨t, ht, hteq⟩ := intermediate_value_Icc hab hcont hmem
-  simp only at hteq
-  have hdt : dist (t : loopCircle) (a : loopCircle) < η := by
-    rw [dist_coe_eq_norm]
-    refine (norm_coe_le_abs _).trans_lt ?_
-    rw [abs_of_nonpos (by linarith [ht.1])]
-    linarith [ht.2]
-  have hd := hmod _ _ hdt
-  rw [← hψl, ← hψl, dist_coe_eq_norm] at hd
-  have hnorm : ‖((ψ a - ψ t : ℝ) : loopCircle)‖ = ε := by
-    have hx : ψ a - ψ t = -ε := by linarith
-    rw [hx]
-    have h0 : 0 ≤ ε := by linarith [hmem.1]
-    have habs : |(-ε)| ≤ |(1 : ℝ)| / 2 := by
-      rw [abs_neg, abs_of_nonneg h0, abs_one]
-      exact hε
-    rw [(AddCircle.norm_coe_eq_abs_iff (p := (1 : ℝ)) one_ne_zero).mpr habs, abs_neg,
-      abs_of_nonneg h0]
-  rw [hnorm] at hd
-  exact lt_irrefl _ hd
+    ∀ a b : ℝ, a ≤ b → b - a < η → ψ b - ψ a < ε :=
+  DifferentialGeometry.Topology.lift_increment_lt_of_dist_lt hψc hψl hε hmod
 
 end DifferentialGeometry.Geometry

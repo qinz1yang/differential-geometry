@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRowsLink74
+import DifferentialGeometry.Topology.Fiber.Preimage
 
 set_option autoImplicit false
 
@@ -24,20 +25,9 @@ structure StageIdentSrc {k : ℕ} (Q : StageProj74 W k) (q : W.Carrier → Bs)
 theorem stageSetSrc {k : ℕ} {Q : StageProj74 W k} {q : W.Carrier → Bs} {ι : Q.Base → Bs}
     {src : Set W.Carrier} (h : StageIdentSrc Q q ι src) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = src ∩ q ⁻¹' (ι '' S) := by
-  ext x
-  constructor
-  · rintro ⟨hx, hS⟩
-    refine ⟨by rw [← h.parent_eq]; exact hx, ?_⟩
-    rw [mem_preimage, ← h.proj_eq ⟨x, hx⟩]
-    exact ⟨_, hS, rfl⟩
-  · rintro ⟨hx, y, hy, hyx⟩
-    have hpar : x ∈ Q.parent := by
-      rw [← SetLike.mem_coe, h.parent_eq]
-      exact hx
-    refine ⟨hpar, ?_⟩
-    have h2 : Q.proj ⟨x, hpar⟩ = y := h.emb.injective ((h.proj_eq ⟨x, hpar⟩).trans hyx.symm)
-    rw [h2]
-    exact hy
+  simpa using preimage_subtype_eq_image_inter_preimage_of_isEmbedding
+    (psi := Equiv.refl W.Carrier) (P := Q.parent) (U := src) (proj := Q.proj) (q := q)
+    (iota := ι) h.emb (by simpa using h.parent_eq) (by simpa using h.proj_eq) S
 
 section Slim
 

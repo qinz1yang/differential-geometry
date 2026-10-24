@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Loca
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.TimeInterval
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Family.NormalizedVolume
 
 set_option autoImplicit false
 
@@ -69,19 +70,29 @@ theorem antitoneOn_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
     AntitoneOn
       (fun t : ℝ => Real.exp (-K * t) *
         (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal) J := by
-  apply antitoneOn_of_hasDerivWithinAt_nonpos hJ
+  apply DifferentialGeometry.Integral.Measure.antitoneOn_exp_mul_volume_of_scalar_lower_bound
+    (mu := fun t => riemannianVolumeMeasure I M (S.family.metric t))
+    (V := fun t =>
+      (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal)
+    (s := fun t x => S.scalar t x) hJ
   · intro t ht
-    exact (S.hasDerivAt_exp_mul_volume hS K (hregular ht)).continuousAt.continuousWithinAt
+    exact (S.hasDerivAt_volume hS (hregular ht)).continuousAt.continuousWithinAt
   · intro t ht
-    exact (S.hasDerivAt_exp_mul_volume hS K
-      (hregular (interior_subset ht))).hasDerivWithinAt
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (S.family.metric t)
   · intro t ht
-    apply integral_nonpos
-    intro x
-    have hbound := hscalar t (interior_subset ht) x
-    have hmul := mul_le_mul_of_nonneg_left hbound (Real.exp_pos (-K * t)).le
-    change Real.exp (-K * t) * (-K) - S.scalar t x * Real.exp (-K * t) ≤ 0
-    nlinarith
+    simp only [integral_const, smul_eq_mul, mul_one, Measure.real_def]
+  · intro t ht
+    exact S.hasDerivAt_volume hS (hregular (interior_subset ht))
+  · intro t ht
+    exact hscalar t (interior_subset ht)
+  · intro t ht
+    let : IsFiniteMeasure
+        (riemannianVolumeMeasure I M (S.family.metric t)) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+        (S.family.metric t)
+    exact (metricScalar_smooth (S.family.metric t)).continuous.integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
 
 end SolutionOn
 

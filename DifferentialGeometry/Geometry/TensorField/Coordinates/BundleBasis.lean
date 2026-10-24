@@ -16,6 +16,7 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -99,20 +100,16 @@ theorem contMDiffAt_tensorRSModel_of_apply_basis_eval_basis
     ContMDiffAt I 𝓘(𝕜, TensorRSModel r s 𝕜 E) n G x₀ := by
   classical
   let B := tensorRSModelBasis (𝕜 := 𝕜) (E := E) bE r s
-  have hcoords :
-      ContMDiffAt I 𝓘(𝕜, ((Fin r → Fin d) × (Fin s → Fin d) → 𝕜)) n
-        (fun p : M => B.equivFunL (G p)) x₀ := by
-    rw [contMDiffAt_pi_space]
-    intro idx
-    rcases idx with ⟨ρ, σ⟩
-    simpa [B, tensorRSModel_basis_repr] using hcoord ρ σ
-  have hsmooth :=
-    ((B.equivFunL.symm :
-        (((Fin r → Fin d) × (Fin s → Fin d) → 𝕜) →L[𝕜]
-          TensorRSModel r s 𝕜 E)).contMDiff.contMDiffAt.comp x₀ hcoords)
-  refine hsmooth.congr_of_eventuallyEq ?_
-  filter_upwards with p
-  simp [B]
+  have hcoord' : ∀ i : (Fin r → Fin d) × (Fin s → Fin d),
+      (fun p : M =>
+        (G p ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) bE r) i.1))
+          (fun a : Fin s => bE (i.2 a))) =
+        fun p : M => B.coord i (G p) := by
+    intro i
+    funext p
+    rw [Module.Basis.coord_apply, tensorRSModel_basis_repr]
+  exact (ContMDiffAt.iff_components (b := B)).mpr fun i => by
+    simpa only [hcoord'] using hcoord i.1 i.2
 
 end SmoothCriterion
 

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBoun
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyAnchorA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelRowsGuardedDecA6K
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.EventualDomination
 
 set_option autoImplicit false
 
@@ -260,13 +261,22 @@ theorem notKBodyT_producer_noJ10_dec :
     (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel K recordsF ha₀ hHI)
     (hRa := hRa_kernel aSeed R hRlt hRa) (T₀X := fun _ => 0)
     (hT₀X := hT₀X_zero aSeed) (hOldX := hOldX_kernel K _)
+  have hsepX : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount)
+      (hi : T₀ n ≤ (K n).time i.succ) b, (aSeed n : ℝ) < (K n).time i.succ →
+        M * R n < ((recordsK n i hi).static b).neck.scale := by
+    intro M
+    filter_upwards [DifferentialGeometry.Analysis.eventually_mul_lt_of_le_of_superlinear
+      (S := fun n => ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n))
+      (R := R) (Q := Q) hRpos (Eventually.of_forall hRQ)
+      (Eventually.of_forall fun n => le_rfl) M] with n hn i hi b _
+    exact hn.trans_le (hscaleK n i hi b)
   exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec
     hη hε hεW hεX hεN hC1 hC2 hCt hC2' hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj
     (recordsK := recordsK) recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
     (fun n => hnotKs n (j n) (yG n) (hyG n) (hjt n) (htj n)) _ rfl σ y R (fun _ => rfl) hyG hRn
     hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hgood hwin
     hdistC hanchor0 hbcadC hclock hsmall hhalf ha₀ hRa
-    (hsepX_of_scaleK hscaleK R hRpos (Eventually.of_forall hRQ) fun n => (aSeed n : ℝ))
+    hsepX
     (hdistσ.mono fun n hn => ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hn))
     hsel
 

@@ -4,7 +4,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open MeasureTheory Set
+open MeasureTheory Set Filter
+open scoped Topology
 
 theorem ratio_anti_of_cross
     {f g f' g' : ℝ → ℝ} {a b : ℝ}
@@ -62,4 +63,41 @@ theorem integralRatio_anti
     simpa only [intervalIntegral.integral_const_mul,
       intervalIntegral.integral_mul_const, mul_comm] using hint
 
+
+
 end DifferentialGeometry.Analysis.Calculus
+
+open MeasureTheory Set Filter
+open scoped Topology
+
+theorem eq_of_ratio_antitone_of_tendsto_one {f g : ℝ → ℝ}
+    (hf : ContinuousOn f (Ioc 0 1)) (hg : ContinuousOn g (Ioc 0 1))
+    (hpos : ∀ t ∈ Ioo (0 : ℝ) 1, 0 < f t ∧ 0 < g t)
+    (hanti : AntitoneOn (fun t => f t / g t) (Ioo (0 : ℝ) 1))
+    (h0 : Tendsto (fun t => f t / g t) (𝓝[>] (0 : ℝ)) (𝓝 1))
+    (h1 : f 1 = g 1) (hg1 : 0 < g 1) :
+    ∀ t ∈ Ioo (0 : ℝ) 1, f t = g t := by
+  let R : ℝ → ℝ := fun t => f t / g t
+  have hR_le_one : ∀ t ∈ Ioo (0 : ℝ) 1, R t ≤ 1 := by
+    intro t ht
+    apply ge_of_tendsto h0
+    filter_upwards [Ioo_mem_nhdsGT ht.1] with s hs
+    exact hanti ⟨hs.1, hs.2.trans ht.2⟩ ht hs.2.le
+  have hf_lt : ContinuousWithinAt f (Ioo (0 : ℝ) 1) 1 :=
+    (hf 1 ⟨zero_lt_one, le_rfl⟩).mono (fun x hx => ⟨hx.1, hx.2.le⟩)
+  have hg_lt : ContinuousWithinAt g (Ioo (0 : ℝ) 1) 1 :=
+    (hg 1 ⟨zero_lt_one, le_rfl⟩).mono (fun x hx => ⟨hx.1, hx.2.le⟩)
+  have hR1 : Tendsto R (𝓝[<] (1 : ℝ)) (𝓝 1) := by
+    have hquot : Tendsto (fun t => f t / g t) (𝓝[Ioo (0 : ℝ) 1] 1)
+        (𝓝 (f 1 / g 1)) := hf_lt.tendsto.div hg_lt.tendsto (ne_of_gt hg1)
+    rw [nhdsWithin_Ioo_eq_nhdsLT zero_lt_one] at hquot
+    simpa [R, h1, div_self (ne_of_gt hg1)] using hquot
+  have hR_ge_one : ∀ t ∈ Ioo (0 : ℝ) 1, 1 ≤ R t := by
+    intro t ht
+    apply le_of_tendsto hR1
+    filter_upwards [Ioo_mem_nhdsLT ht.2] with s hs
+    exact hanti ht ⟨ht.1.trans hs.1, hs.2⟩ hs.1.le
+  intro t ht
+  have hR : R t = 1 := le_antisymm (hR_le_one t ht) (hR_ge_one t ht)
+  have hgne : g t ≠ 0 := ne_of_gt (hpos t ht).2
+  exact (div_eq_one_iff_eq hgne).mp hR

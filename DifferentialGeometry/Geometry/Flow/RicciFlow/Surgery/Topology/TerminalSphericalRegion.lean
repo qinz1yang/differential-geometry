@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.Spati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Connected.RegularClosedComponents
 
 set_option autoImplicit false
 noncomputable section
@@ -358,11 +359,9 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
   obtain ⟨ι, v, neck, level, b, K, hb, hK, hregular, hlow, hcomponent, hscalar,
     hdisjoint, hfrontier, hfrontier_scalar, hatlas, hnecks⟩ :=
     hregion A y hA hqA hyA hnoncompact
-  obtain ⟨charts, hmanifold, _, _, _⟩ := hatlas
+  obtain ⟨charts, hmanifold, _, hboundary, hinterior⟩ := hatlas
   let _ : ChartedSpace (EuclideanHalfSpace 3) K := charts
   let _ : IsManifold (𝓡∂ 3) ∞ K := hmanifold
-  let _ : LocallyConnectedSpace K :=
-    ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) K
   let _ : LocallyConnectedSpace G.terminalRegularOpen :=
     ChartedSpace.locallyConnectedSpace ThreeSpace G.terminalRegularOpen
   let C := connectedComponentIn K y
@@ -373,23 +372,29 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
   have hsub : C ⊆ K := connectedComponentIn_subset K y
   have hyK : y ∈ interior K := hlow ⟨mem_connectedComponent, hyA⟩
   have hyC : y ∈ C := mem_connectedComponentIn (interior_subset hyK)
-  have hcompact : IsCompact C := isCompact_connectedComponentIn hK y
-  have hreg : closure (interior C) = C := closure_interior_connectedComponentIn hregular y
   have hfrontsub : frontier C ⊆ frontier K := frontier_connectedComponentIn_subset K y
   have hyint : y ∈ interior C :=
     (mem_interior_iff_notMem_frontier hyC).mpr fun hyfront => (hfrontsub hyfront).2 hyK
-  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-  have hF (i : {i // i ∈ b}) : IsPreconnected (F i.val) :=
-    isPreconnected_range ((hnecks i.val i.property).2.1.contMDiff.continuous)
-  have hfrontall : frontier K = ⋃ i : {i // i ∈ b}, F i.val := by
+  have hs : ∀ i : {i // i ∈ b}, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞
+      (fun z : Sphere 2 => (neck i.val).map (z, level i.val)) :=
+    fun i => (hnecks i.val i.property).2.1
+  have hfrontall : frontier K =
+      ⋃ i : {i // i ∈ b}, range (fun z : Sphere 2 => (neck i.val).map (z, level i.val)) := by
     simpa only [iUnion_subtype] using hfrontier
+  have hatlasCore : ∃ charts : ChartedSpace (EuclideanHalfSpace 3) K,
+      let _ := charts
+      IsManifold (𝓡∂ 3) ∞ K ∧
+        Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧
+        Subtype.val '' ((𝓡∂ 3).interior K) = interior K :=
+    ⟨charts, hmanifold, hboundary, hinterior⟩
+  obtain ⟨hcompact, hconn, hreg, hconnint, hfrontC⟩ :=
+    connectedComponentIn_spherical_boundary hK hregular
+    (fun (i : {i // i ∈ b}) (z : Sphere 2) => (neck i.val).map (z, level i.val)) hs hfrontall hyK hatlasCore
   have hfront : frontier C = ⋃ i ∈ b', F i := by
-    rw [frontier_connectedComponentIn_eq_iUnion hK.isClosed
-      (fun i : {i // i ∈ b} => F i.val) hF hfrontall y]
+    change frontier (connectedComponentIn K y) = ⋃ i ∈ b', F i
+    rw [hfrontC]
     ext z
-    simp only [b', Finset.mem_filter, mem_iUnion, Subtype.exists, exists_prop]
+    simp only [b', Finset.mem_filter, mem_iUnion, Subtype.exists, exists_prop, F]
     tauto
   have hb' : b'.Nonempty := by
     by_contra hn
@@ -406,8 +411,6 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
   have hselected : (b' : Set ι).PairwiseDisjoint F := by
     intro i hi j hj hij
     exact hdisjoint (hb'sub hi) (hb'sub hj) hij
-  have hconn : IsConnected C :=
-    isConnected_connectedComponentIn_iff.mpr (interior_subset hyK)
   have hatlasC : ∃ charts : ChartedSpace (EuclideanHalfSpace 3) C,
       let _ := charts
       IsManifold (𝓡∂ 3) ∞ C ∧
@@ -429,15 +432,6 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
     · intro x hx
       obtain ⟨i, hi, z, hz⟩ := mem_iUnion₂.mp (hfront ▸ hx)
       exact mem_iUnion.mpr ⟨⟨i, hi⟩, z, hz⟩
-  have hconnint : IsConnected (interior C) := by
-    obtain ⟨chartsC, hmanifoldC, _, _, hinteriorC⟩ := hatlasC
-    let _ : ChartedSpace (EuclideanHalfSpace 3) C := chartsC
-    let _ : IsManifold (𝓡∂ 3) ∞ C := hmanifoldC
-    let _ : ConnectedSpace C := isConnected_iff_connectedSpace.mp hconn
-    refine ⟨⟨y, hyint⟩, ?_⟩
-    rw [← hinteriorC]
-    exact (DifferentialGeometry.Topology.Manifold.isPreconnected_manifold_interior
-      (I := 𝓡∂ 3) (M := C)).image Subtype.val continuous_subtype_val.continuousOn
   refine ⟨ι, v, neck, level, b', C, hb', hcompact, hconn, hconnint, hreg, hyint,
     hsub.trans hcomponent, (fun x hx => hscalar x (hsub hx)), hselected, hfront,
     (fun x hx => hfrontier_scalar x (hfrontsub hx)), hatlasC, ?_⟩

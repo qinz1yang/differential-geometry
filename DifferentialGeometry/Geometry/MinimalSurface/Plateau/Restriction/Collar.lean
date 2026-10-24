@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+import DifferentialGeometry.Geometry.Boundary.Collar
 
 set_option autoImplicit false
 noncomputable section
@@ -47,24 +48,45 @@ theorem morrey_exists_concentric_restrictions_surrounding_collisions
       have hc := congrArg (fun v : Circle => (v : ℂ)) hθ
       simpa only [AddCircle.homeomorphCircle_apply] using! hc
     exact (hboundary θ w (hw.trans (congrArg q hb).symm)).trans hb
-  obtain ⟨r₀, hr₀, hr₀1, hcollar, hrestr⟩ :=
+  obtain ⟨N, hN, hDN, hQN⟩ := hQ.2
+  obtain ⟨rOld, hrOld, hrOld1, hcollarOld, hrestr⟩ :=
     hq.exists_regular_concentric_restrictions hQ hsingle hrank
-  refine ⟨r₀, hr₀, hr₀1, hcollar, ?_, ?_⟩
+  obtain ⟨rNew, hrNew, hrNew1, hcollarNew, hcollisionNew⟩ :=
+    DifferentialGeometry.Geometry.exists_embedded_concentric_collar hN hDN
+      (hQN.of_le (by norm_num))
+      (by
+        intro z hz w hw
+        exact hsingle z hz w (((hQ.1 w).symm.trans hw).trans (hQ.1 z)))
+      (fun z hz => hrank z (by simpa only [Metric.mem_sphere, dist_zero_right] using hz))
+      (by
+        intro z hz θ hzθ
+        apply hseparate z hz (σ θ)
+        have hqb : q (diskBoundary θ) = Q (diskBoundary θ) := (hQ.1 (diskBoundary θ)).symm
+        have htraceθ : q (diskBoundary θ) = γ (σ θ) := by
+          have hh := congrArg (fun f : C(loopCircle, M) => f θ) htrace
+          simpa only [diskTrace, ContinuousMap.comp_apply] using hh
+        exact (hQ.1 z).symm |>.trans (hzθ.trans (hqb.symm.trans htraceθ)))
+  let r₀ := max rOld rNew
+  have hr₀ : 0 ≤ r₀ := le_trans hrOld (le_max_left _ _)
+  have hr₀1 : r₀ < 1 := max_lt hrOld1 hrNew1
+  refine ⟨r₀, hr₀, hr₀1, ?_, ?_, ?_⟩
+  · intro z hz
+    have hz' : rNew < ‖(z : ℂ)‖ := lt_of_le_of_lt (le_max_right _ _) hz
+    have hh := hcollarNew z hz'
+    refine ⟨?_, hh.2⟩
+    intro w hw
+    exact hh.1 w ((hQ.1 w).trans (hw.trans (hQ.1 z).symm))
   · intro x y hxy hne
-    constructor
-    · apply le_of_not_gt
-      intro hx
-      exact hne ((hcollar x hx).1 y hxy.symm).symm
-    · apply le_of_not_gt
-      intro hy
-      exact hne ((hcollar y hy).1 x hxy)
+    have hxy' : Q x = Q y := (hQ.1 x).trans (hxy.trans (hQ.1 y).symm)
+    have hh := hcollisionNew x y hxy' hne
+    exact ⟨le_trans hh.1 (le_max_right _ _), le_trans hh.2 (le_max_right _ _)⟩
   · intro r hr hr1
-    obtain ⟨hloop, hmorrey, hfiber⟩ := hrestr r hr hr1
+    obtain ⟨hloop, hmorrey, hfiber⟩ := hrestr r (lt_of_le_of_lt (le_max_left _ _) hr) hr1
     refine ⟨hloop, hmorrey, hfiber, ?_⟩
     intro w hw θ heq
     have hcoord := hfiber θ w heq
     have hnorm : ‖(w : ℂ)‖ = r := by
-      rw [hcoord, norm_smul, Real.norm_eq_abs, abs_of_pos (hr₀.trans_lt hr),
+      rw [hcoord, norm_smul, Real.norm_eq_abs, abs_of_pos (hrOld.trans_lt (lt_of_le_of_lt (le_max_left _ _) hr)),
         (show ‖(diskBoundary θ : ℂ)‖ = 1 from Circle.norm_coe _), mul_one]
     exact (ne_of_lt hw) hnorm
 

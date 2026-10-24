@@ -48,19 +48,20 @@ theorem mem_retainedCore_iff_sourceHomeomorphOfIsEmptyIndex_mem_range_inl
 private def componentEquivOfIsEmptyIndex [IsEmpty E.tubes.Index] :
     ConnectedComponents M.Carrier ≃
       ConnectedComponents Q.Carrier ⊕ ConnectedComponents E.discarded.Carrier :=
-  let e := E.sourceHomeomorphOfIsEmptyIndex
-  ({ toFun := e.continuous.connectedComponentsMap
-     invFun := e.symm.continuous.connectedComponentsMap
-     left_inv := by
-       intro c
-       obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-       simp only [Continuous.connectedComponentsMap_mk, e.symm_apply_apply]
-     right_inv := by
-       intro c
-       obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-       simp only [Continuous.connectedComponentsMap_mk, e.apply_symm_apply] } :
-    ConnectedComponents M.Carrier ≃ ConnectedComponents (Q.Carrier ⊕ E.discarded.Carrier)).trans
-      ConnectedComponents.sumEquiv
+  (E.sourceHomeomorphOfIsEmptyIndex.isQuotientMap.isCoinducing.connectedComponentsHomeomorph
+    (fun y => by
+      have h : E.sourceHomeomorphOfIsEmptyIndex ⁻¹' {y} =
+          {E.sourceHomeomorphOfIsEmptyIndex.symm y} := by
+        ext x
+        simp only [Set.mem_preimage, Set.mem_singleton_iff]
+        constructor
+        · intro hx
+          rw [← hx, Homeomorph.symm_apply_apply]
+        · intro hx
+          rw [hx, Homeomorph.apply_symm_apply]
+      rw [h]
+      exact isConnected_singleton)).toEquiv.trans
+    ConnectedComponents.sumEquiv
 
 theorem card_connectedComponents_output_add_discarded_eq_of_isEmpty_index
     [IsEmpty E.tubes.Index] :

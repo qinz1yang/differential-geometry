@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskNeighborhoodS31
+import DifferentialGeometry.Topology.PiecewiseLinear.IsotopyExtension
 
 open Set Topology
 
@@ -80,98 +81,6 @@ private theorem exists_disk_in_surface_disk_off_circle
   intro hxb
   exact hxQ ((hK.inter_closure_sdiff_eq_image_stdSimplexBoundary K hr hNK).symm ▸ hxb).2
 
-private theorem extend_surface_disk_move
-    {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
-    (hK : IsCombinatorialManifold 2 K) {N : Set E}
-    {r : (Fin 3 → ℝ) → E} (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N)
-    (hNK : N ⊆ K.space) {f : E → E} (hf : IsPLHomeomorphOn f N N)
-    (hfix : EqOn f id (r '' stdSimplexBoundary 2)) :
-    ∃ F : E → E, IsPLHomeomorphOn F K.space K.space ∧ EqOn F f N ∧
-      EqOn F id (K.space \ N) ∧ ∃ H : unitInterval × K.space → E,
-        Continuous H ∧ (∀ x, H (0, x) = x.val) ∧ (∀ x, H (1, x) = F x.val) ∧
-        ∀ w, H w ∈ K.space := by
-  classical
-  have hN : IsPLBall 2 N := ⟨r, hr⟩
-  let Q := closure (K.space \ N)
-  have hQ : IsPolyhedron Q := (isPolyhedron_space K).closure_sdiff hN.isPolyhedron
-  have hQK : Q ⊆ K.space := closure_minimal sdiff_subset (isPolyhedron_space K).isClosed
-  have hmeet : N ∩ Q = r '' stdSimplexBoundary 2 :=
-    hK.inter_closure_sdiff_eq_image_stdSimplexBoundary K hr hNK
-  have hfixQ : EqOn f id (N ∩ Q) := hmeet.symm ▸ hfix
-  have hcover : N ∪ Q = K.space := by
-    apply Subset.antisymm (union_subset hNK hQK)
-    intro x hx
-    by_cases hxN : x ∈ N
-    · exact Or.inl hxN
-    · exact Or.inr (subset_closure ⟨hx, hxN⟩)
-  let F := N.piecewise f id
-  have hF : IsPLHomeomorphOn F K.space K.space := by
-    rw [← hcover]
-    exact hf.piecewise hQ.isPLHomeomorphOn_id hN.isPolyhedron hQ hfixQ
-      (hfixQ.image_eq.trans (image_id _))
-  let q := Function.invFunOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
-  have hqr : ∀ x ∈ N, r (q x) = x := hr.bijOn.invOn_invFunOn.2
-  have hqN : MapsTo q N (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hr.bijOn.surjOn.mapsTo_invFunOn
-  let V : Set (unitInterval × K.space) := {w | w.2.val ∈ N}
-  let a : unitInterval × K.space → Fin 3 → ℝ := fun w =>
-    (1 - (w.1 : ℝ)) • q w.2.val + (w.1 : ℝ) • q (f w.2.val)
-  let J : unitInterval × K.space → E := fun w => r (a w)
-  have ha : MapsTo a V (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := fun w hw =>
-    (Convexity.StdSimplex.convex_coordinateSet ℝ (Fin 3)) (hqN hw) (hqN (hf.bijOn.mapsTo hw))
-      (sub_nonneg.mpr w.1.2.2) w.1.2.1 (sub_add_cancel _ _)
-  have ht : Continuous (fun w : unitInterval × K.space => (w.1 : ℝ)) :=
-    continuous_subtype_val.comp continuous_fst
-  have hx : Continuous (fun w : unitInterval × K.space => w.2.val) :=
-    continuous_subtype_val.comp continuous_snd
-  have hqx : ContinuousOn (fun w : unitInterval × K.space => q w.2.val) V :=
-    hr.isPiecewiseAffineOn_invFunOn.continuousOn.comp hx.continuousOn (fun _ hw => hw)
-  have hqf : ContinuousOn (fun w : unitInterval × K.space => q (f w.2.val)) V :=
-    hr.isPiecewiseAffineOn_invFunOn.continuousOn.comp
-      (hf.isPiecewiseAffineOn.continuousOn.comp hx.continuousOn (fun _ hw => hw))
-      (fun _ hw => hf.bijOn.mapsTo hw)
-  have hJ : ContinuousOn J V := hr.isPiecewiseAffineOn.continuousOn.comp
-    (((continuous_const.sub ht).continuousOn.smul hqx).add (ht.continuousOn.smul hqf)) ha
-  have hV : IsClosed V := hN.isPolyhedron.isClosed.preimage hx
-  have hfront : frontier ((Subtype.val : K.space → E) ⁻¹' N) =
-      (Subtype.val : K.space → E) ⁻¹' (r '' stdSimplexBoundary 2) := by
-    rw [frontier_eq_closure_inter_closure,
-      (hN.isPolyhedron.isClosed.preimage continuous_subtype_val).closure_eq, ← preimage_compl,
-      Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image,
-      Subtype.image_preimage_coe, ← preimage_inter]
-    exact congrArg (preimage (Subtype.val : K.space → E)) hmeet
-  have hJfix : EqOn J (fun w => w.2.val) (frontier V) := by
-    intro w hw
-    have hb := continuous_snd.frontier_preimage_subset
-      ((Subtype.val : K.space → E) ⁻¹' N) hw
-    rw [hfront] at hb
-    have hxN := hV.frontier_subset hw
-    change r ((1 - (w.1 : ℝ)) • q w.2.val + (w.1 : ℝ) • q (f w.2.val)) = w.2.val
-    rw [hfix hb, id_eq, ← add_smul, sub_add_cancel, one_smul, hqr _ hxN]
-  let H : unitInterval × K.space → E := V.piecewise J (fun w => w.2.val)
-  have hH : Continuous H := continuous_piecewise hJfix
-    (by simpa only [hV.closure_eq] using hJ) hx.continuousOn
-  refine ⟨F, hF, N.piecewise_eqOn f id,
-    fun x hx => N.piecewise_eq_of_notMem f id hx.2, H, hH, ?_, ?_, ?_⟩
-  · intro x
-    by_cases hxN : x.val ∈ N
-    · rw [show H (0, x) = J (0, x) from ite_eq_left hxN]
-      change r ((1 - (0 : ℝ)) • q x.val + (0 : ℝ) • q (f x.val)) = x.val
-      simp only [sub_zero, one_smul, zero_smul, add_zero, hqr _ hxN]
-    · exact ite_eq_right hxN
-  · intro x
-    by_cases hxN : x.val ∈ N
-    · rw [show H (1, x) = J (1, x) from ite_eq_left hxN]
-      change r ((1 - (1 : ℝ)) • q x.val + (1 : ℝ) • q (f x.val)) = F x.val
-      simp only [sub_self, zero_smul, one_smul, zero_add, hqr _ (hf.bijOn.mapsTo hxN)]
-      exact (N.piecewise_eq_of_mem f id hxN).symm
-    · exact (ite_eq_right hxN).trans (N.piecewise_eq_of_notMem f id hxN).symm
-  · intro w
-    by_cases hw : w.2.val ∈ N
-    · rw [show H w = J w from ite_eq_left hw]
-      exact hNK (hr.bijOn.mapsTo (ha hw))
-    · rw [show H w = w.2.val from ite_eq_right hw]
-      exact w.2.property
-
 theorem IsCombinatorialManifold.exists_isPLSphere_one_avoiding_disk
     {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) {D J S U : Set E}
@@ -198,7 +107,7 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_avoiding_disk
   obtain ⟨f, hf, hfB, hfix⟩ :=
     exists_isPLHomeomorphOn_map_disk_eqOn_boundary hr hB hD hBN hDN
   obtain ⟨F, hF, hFf, hFfix, H, hH, hH0, hH1, hHK⟩ :=
-    extend_surface_disk_move hK hr hNK hf hfix
+    IsPLHomeomorphOn.exists_extension_of_isPLBall hK hr hNK hf hfix
   have hFJ : IsPLHomeomorphOn F J (F '' J) :=
     isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hJ.isPolyhedron
       (hF.isPiecewiseAffineOn.mono_of_isPolyhedron hJ.isPolyhedron hJK)

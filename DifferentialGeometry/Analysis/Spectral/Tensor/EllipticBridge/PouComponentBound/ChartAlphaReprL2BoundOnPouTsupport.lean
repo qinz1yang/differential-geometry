@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+import DifferentialGeometry.Analysis.Estimates.WeightedSumBounds
+import DifferentialGeometry.Analysis.Matrix.EntrywiseOperatorBound
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -86,93 +88,23 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
     have h_sum := tensorChartComponentRaw_eq_transitionCoeff_sum
       (E := E) (I := I) (M := M) g r s T β α P hb_inter_βα
     convert h_sum using 1
-  have h_per_pair : ∀ P ∈ V,
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2 ≤
-        N * K_trans ^ 2 *
-          ∑ Q ∈ V,
-            (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
-    intro P _
-    rw [h_trans P]
-    have h_coeff_abs_le : ∀ Q ∈ V,
-        |transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-            tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| ≤
-          K_trans *
-            |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| := by
-      intro Q _
-      rw [abs_mul]
-      exact mul_le_mul_of_nonneg_right
-        (hK_trans_le β α P Q b ⟨hb.2, hb.1⟩)
-        (abs_nonneg _)
-    have h_abs_sum_bound :
-        |∑ Q ∈ V,
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| ≤
-          K_trans *
-            ∑ Q ∈ V,
-              |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| := by
-      calc |∑ Q ∈ V,
-              transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-                tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b|
-          ≤ ∑ Q ∈ V,
-              |transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-                tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| :=
-                Finset.abs_sum_le_sum_abs _ _
-        _ ≤ ∑ Q ∈ V,
-              K_trans *
-                |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| :=
-                Finset.sum_le_sum h_coeff_abs_le
-        _ = K_trans *
-              ∑ Q ∈ V,
-                |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| := by
-                rw [← Finset.mul_sum]
-    have h_sq_sum :
-        (∑ Q ∈ V,
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 ≤
-          (K_trans *
-            ∑ Q ∈ V,
-              |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b|) ^ 2 := by
-      rw [show (∑ Q ∈ V,
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 =
-          |∑ Q ∈ V,
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| ^ 2
-        from (sq_abs _).symm]
-      exact pow_le_pow_left₀ (abs_nonneg _) h_abs_sum_bound 2
-    have h_CS : (∑ Q ∈ V,
-          |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b|) ^ 2 ≤
-        N * ∑ Q ∈ V,
-          (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
-      have hbase := Finset.sum_mul_sq_le_sq_mul_sq V
-        (fun _ : _ × _ => (1 : ℝ))
-        (fun Q : _ × _ =>
-          |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b|)
-      simp only [one_mul, one_pow] at hbase
-      have h_sum_one : (∑ _Q ∈ V, (1 : ℝ)) = N := by simp [hN_def, hV_def]
-      rw [h_sum_one] at hbase
-      rw [show (∑ Q ∈ V,
-            |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b| ^ 2) =
-          ∑ Q ∈ V,
-            (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2
-        from Finset.sum_congr rfl (fun Q _ => by rw [sq_abs])] at hbase
-      exact hbase
-    calc (∑ Q ∈ V,
-            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
-              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2
-        ≤ (K_trans *
-            ∑ Q ∈ V,
-              |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b|) ^ 2 := h_sq_sum
-      _ = K_trans ^ 2 *
-            (∑ Q ∈ V,
-              |tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b|) ^ 2 := by ring
-      _ ≤ K_trans ^ 2 *
-            (N * ∑ Q ∈ V,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2) :=
-              mul_le_mul_of_nonneg_left h_CS (sq_nonneg _)
-      _ = N * K_trans ^ 2 *
-            ∑ Q ∈ V,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by ring
+  have h_trans' : ∀ P : (Fin r → Fin (Module.finrank ℝ E)) ×
+        (Fin s → Fin (Module.finrank ℝ E)),
+      tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b =
+        ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
+            (Fin s → Fin (Module.finrank ℝ E)),
+          transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+            tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b := by
+    intro P
+    simpa [V, hV_def] using h_trans P
+  have h_matrix := Matrix.sum_sq_mulVec_le
+      (ι := (Fin r → Fin (Module.finrank ℝ E)) ×
+        (Fin s → Fin (Module.finrank ℝ E)))
+      (κ := (Fin r → Fin (Module.finrank ℝ E)) ×
+        (Fin s → Fin (Module.finrank ℝ E)))
+      (fun P Q => transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b)
+      (fun Q => tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b)
+      (K := K_trans) (fun P Q => hK_trans_le β α P Q b ⟨hb.2, hb.1⟩)
   have h_α_pair_sum :
       (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
@@ -199,47 +131,64 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
       (f := fun Q : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)) =>
         (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2)]
-  rw [h_α_pair_sum, h_β_pair_sum]
-  calc (∑ P ∈ V,
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2)
-      ≤ ∑ P ∈ V,
-          (N * K_trans ^ 2 *
-            ∑ Q ∈ V,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2) :=
-            Finset.sum_le_sum h_per_pair
-    _ = (V.card : ℝ) *
-          (N * K_trans ^ 2 *
-            ∑ Q ∈ V,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2) := by
-            rw [Finset.sum_const, nsmul_eq_mul]
-    _ = N *
-          (N * K_trans ^ 2 *
-            ∑ Q ∈ V,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2) := by
-            rfl
+  have h_α_written :
+      (∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
+          (Fin s → Fin (Module.finrank ℝ E)),
+        (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2) =
+        ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
+            (Fin s → Fin (Module.finrank ℝ E)),
+          (∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
+              (Fin s → Fin (Module.finrank ℝ E)),
+            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
+    refine Finset.sum_congr rfl ?_
+    intro P _
+    rw [h_trans' P]
+  have h_card : (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
+        (Fin s → Fin (Module.finrank ℝ E))) : ℝ) = N := by
+    simp [N, hN_def, V, Fintype.card_prod]
+  calc
+    (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+      ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2)
+        = ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
+            (Fin s → Fin (Module.finrank ℝ E)),
+            (tensorChartComponentRaw (I := I) (M := M) g r s T α P.1 P.2 b) ^ 2 :=
+          h_α_pair_sum
+    _ = ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
+            (Fin s → Fin (Module.finrank ℝ E)),
+          (∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
+              (Fin s → Fin (Module.finrank ℝ E)),
+            transitionCoeff (E := E) (I := I) (M := M) r s β α P Q b *
+              tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 :=
+          h_α_written
+    _ ≤ (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
+            (Fin s → Fin (Module.finrank ℝ E))) : ℝ) *
+          (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
+            (Fin s → Fin (Module.finrank ℝ E))) : ℝ) *
+          K_trans ^ 2 *
+            ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
+                (Fin s → Fin (Module.finrank ℝ E)),
+              (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 :=
+          h_matrix
     _ = N * (N * K_trans ^ 2) *
-          ∑ Q ∈ V,
-            (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by ring
+          ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
+              (Fin s → Fin (Module.finrank ℝ E)),
+            (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by
+      rw [h_card]
+      ring
+    _ = N * (N * K_trans ^ 2) *
+          (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+              (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := by
+      rw [← h_β_pair_sum]
 
 private theorem finite_pou_weighted_square_bound {ι : Type*}
     (S : Finset ι) (ρ : ι → ℝ) (v a : ℝ) (q : ι → ℝ) (C : ℝ)
     (h_sum : ∑ i ∈ S, ρ i = 1) (ha : a ≤ 1) (hv : 0 ≤ v)
     (h_bound : ∀ i ∈ S, (ρ i) ^ 2 * v ≤ C * q i) :
     a * v ≤ (S.card : ℝ) * C * ∑ i ∈ S, q i := by
-  classical
-  have h_one : (1 : ℝ) ≤ (S.card : ℝ) * ∑ i ∈ S, (ρ i) ^ 2 := by
-    simpa only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one, h_sum] using
-      Finset.sum_mul_sq_le_sq_mul_sq S (fun _ => (1 : ℝ)) ρ
-  calc a * v
-      ≤ v := by simpa only [one_mul] using mul_le_mul_of_nonneg_right ha hv
-    _ ≤ ((S.card : ℝ) * ∑ i ∈ S, (ρ i) ^ 2) * v := by
-      simpa only [one_mul] using mul_le_mul_of_nonneg_right h_one hv
-    _ = (S.card : ℝ) * ∑ i ∈ S, (ρ i) ^ 2 * v := by
-      rw [mul_assoc, Finset.sum_mul]
-    _ ≤ (S.card : ℝ) * ∑ i ∈ S, C * q i :=
-      mul_le_mul_of_nonneg_left (Finset.sum_le_sum h_bound) (Nat.cast_nonneg _)
-    _ = (S.card : ℝ) * C * ∑ i ∈ S, q i := by
-      rw [← Finset.mul_sum, ← mul_assoc]
+  exact Finset.weighted_sq_le_card_mul_sum S h_sum ha hv h_bound
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

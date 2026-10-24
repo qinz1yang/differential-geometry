@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
 import DifferentialGeometry.Geometry.Metric.Distance
 import DifferentialGeometry.Geometry.Metric.TerminalFamily
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
 
 set_option autoImplicit false
 noncomputable section
@@ -22,13 +23,7 @@ private theorem pi_jet_continuous {E F A : Type*}
     (hj : ∀ i, ∀ r : ℕ, ContinuousOn
       (fun p : ℝ × E => iteratedFDeriv ℝ r (f i p.1) p.2) (J ×ˢ V)) (r : ℕ) :
     ContinuousOn (fun p : ℝ × E => iteratedFDeriv ℝ r (fun x i => f i p.1 x) p.2) (J ×ˢ V) := by
-  let L : (A → E [×r]→L[ℝ] F) ≃ₗᵢ[ℝ] (E [×r]→L[ℝ] (A → F)) :=
-    ContinuousMultilinearMap.piₗᵢ _ _
-  have hh := L.continuous.comp_continuousOn (continuousOn_pi.mpr fun i => hj i r)
-  apply hh.congr
-  intro p hp
-  exact iteratedFDeriv_pi (fun i => (hs i p.1 hp.1 p.2 hp.2).contDiffAt (hV.mem_nhds hp.2))
-    (by exact_mod_cast le_top)
+  exact DifferentialGeometry.continuousOn_iteratedFDeriv_pi hV hs hj r
 
 private theorem jetRicciFlow_regular_domain {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) (b : Fin n → E) :

@@ -180,6 +180,26 @@ theorem gradientFun_const_smul
   let e := (metricFlatEquiv (I := I) g x).symm
   exact e.map_smul a (mvfderiv (I := I) f x).toLinearMap
 
+theorem gradientFun_smul
+    (g : SmoothRiemannianMetric I M) (a : Real) (f : M -> Real) (x : M) :
+    gradientFun (I := I) g (a • f) x =
+      a • gradientFun (I := I) g f x := by
+  by_cases ha : a = 0
+  · subst a
+    simp
+  · by_cases hf : MDifferentiableAt I 𝓘(Real, Real) f x
+    · exact gradientFun_const_smul (I := I) g a hf
+    · have haf : ¬ MDifferentiableAt I 𝓘(Real, Real) (a • f) x := by
+        intro h
+        apply hf
+        have h' := h.const_smul a⁻¹
+        simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using h'
+      rw [gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g (a • f)
+            (mfderiv_zero_of_not_mdifferentiableAt haf),
+          gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
+            (mfderiv_zero_of_not_mdifferentiableAt hf),
+          smul_zero]
+
 theorem gradientFun_neg
     (g : SmoothRiemannianMetric I M)
     {f : M -> Real} {x : M}

@@ -11,6 +11,7 @@ import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.FlowStrip
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldCalculus
+import DifferentialGeometry.Analysis.ODE.Flow.Transversality
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -297,34 +298,12 @@ theorem exists_circleStrip (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       filter_upwards [isOpen_Ioo.mem_nhds htI] with s hs
       exact ((mem_rightSphere_iff_coord hf D hp hε (by linarith only [hrmp, hε]) hc₁.le (by linarith only [hqstrip.2, hc₂, hε])
         hU' (hlevB s hs)).1 (hSR s hs)).1
-    have hd0 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart p hp).k))
-        (D.rightCoord p hp ε ∘ γB) t = 0 := by
-      rw [mfderiv_eq_fderiv, hev.fderiv_eq]
-      exact fderiv_const_apply _
-    have hmdR : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart p hp).k))
-        (D.rightCoord p hp ε) (γB t) :=
-      (hOsm.contMDiffAt (hOo.mem_nhds (hSRO (hSR t htI)))).mdifferentiableAt (by simp)
-    have hmdγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γB t :=
-      (harcs.smoothB t).mdifferentiableAt (by simp)
-    rw [mfderiv_comp t hmdR hmdγ] at hd0
-    have hG0 : mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart p hp).k)) (D.rightCoord p hp ε)
-        (γB t) (mfderiv 𝓘(ℝ, ℝ) I γB t 1) = 0 := by
-      have := congrArg (fun L => L 1) hd0
-      simpa using this
-    rw [LinearIndependent.pair_iff]
-    intro s u hsu
-    have h1 := congrArg (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart p hp).k))
-      (D.rightCoord p hp ε) (γB t)) hsu
-    rw [map_add, map_smul, map_smul, hG0, smul_zero, zero_add, map_zero] at h1
-    have hu : u = 0 := by
-      rcases smul_eq_zero.1 h1 with h | h
-      · exact h
-      · exact absurd h (htr t ht)
-    refine ⟨?_, hu⟩
-    rw [hu, zero_smul, add_zero] at hsu
-    rcases smul_eq_zero.1 hsu with h | h
-    · exact h
-    · exact absurd h (harcs.immB t ht)
+    have hlevel : HasDerivAt (fun s : ℝ => D.rightCoord p hp ε (γB s)) 0 t :=
+      (hasDerivAt_const t 0).congr_of_eventuallyEq hev
+    exact DifferentialGeometry.Analysis.ODE.linearIndependent_deriv_vectorField_of_transverse_coordinate
+      (I := I) (G := D.rightCoord p hp ε) harcs.smoothB
+      (hOsm.contMDiffAt (hOo.mem_nhds (hSRO (hSR t htI)))) X'.Y hlevel
+      (harcs.immB t ht) (htr t ht)
   have hτsm : ContDiffOn ℝ ∞ (fun y : Fin 2 → ℝ => 1 - Real.sqrt (y 0 ^ 2 + y 1 ^ 2))
       {y : Fin 2 → ℝ | 0 < Real.sqrt (y 0 ^ 2 + y 1 ^ 2) + y 1} := contDiffOn_const.sub hRsm
   have hστ : InjOn (fun y : Fin 2 → ℝ => ![whitneyAngle y, 1 - Real.sqrt (y 0 ^ 2 + y 1 ^ 2)])

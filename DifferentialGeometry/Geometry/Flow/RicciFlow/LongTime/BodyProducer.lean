@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyAnchorA
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelRowsGuardedA6K
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.EventualDomination
 
 set_option autoImplicit false
 
@@ -343,6 +344,15 @@ theorem notKBodyT_producer_noJ10_exp :
     (hRa := hRa_kernel (Kh := fun n => (K n).toHistory) aSeed R hRlt hRa) (T₀X := fun _ => 0)
     (hT₀X := hT₀X_zero (Kh := fun n => (K n).toHistory) aSeed)
     (hOldX := hOldX_kernel K (fun _ => 0))
+  have hsepX : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount)
+      (hi : T₀ n ≤ (K n).time i.succ) b, (aSeed n : ℝ) < (K n).time i.succ →
+        M * R n < ((recordsK n i hi).static b).neck.scale := by
+    intro M
+    filter_upwards [DifferentialGeometry.Analysis.eventually_mul_lt_of_le_of_superlinear
+      (S := fun n => ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n))
+      (R := R) (Q := Q) hRpos (Eventually.of_forall hRQ)
+      (Eventually.of_forall fun n => le_rfl) M] with n hn i hi b _
+    exact hn.trans_le (hscaleK n i hi b)
   exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp.{u} epsW ε hε h11 hεW hεX
     hεN C hC hB0 (C1' := C1') (C2' := C2') (Ctime' := Ctime') hC1 hC2 hCt
     (Ctime := Ctime) (phi := phi) (hphi := hphi) (K := K) (j := j) (t := fun n => (σ n : ℝ))
@@ -358,8 +368,7 @@ theorem notKBodyT_producer_noJ10_exp :
     (seedTrace := seedTrace) (L := L) (hL := hL) (Cg := Cg) (hgood := hgood) (hwin := hwin)
     (hdistC := hdistC) (hanchor0 := hanchor0) (hbcadC := hbcadC) (hclock := hclock)
     (hsmall := hsmall) (hhalf := hhalf) (ha₀ := ha₀) (hRa := hRa)
-    (hsepX := hsepX_of_scaleK (K := K) (T₀ := T₀) (Q := Q) (p := p) (recordsK := recordsK)
-      hscaleK R hRpos (Eventually.of_forall hRQ) fun n => (aSeed n : ℝ))
+    (hsepX := hsepX)
     (hfinX := hdistσ.mono fun n hn => ne_top_of_le_ne_top ENNReal.ofReal_ne_top
       (le_trans le_self_add hn))
     (hsel := hsel)

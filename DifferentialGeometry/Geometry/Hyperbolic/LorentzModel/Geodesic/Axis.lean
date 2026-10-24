@@ -3,6 +3,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Deformation
+import DifferentialGeometry.Geometry.Comparison.ConvexProjection
+import DifferentialGeometry.Geometry.Comparison.ConvexDisplacement
 
 noncomputable section
 
@@ -159,12 +161,27 @@ theorem cosh_dist_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper n
   simpa only [dist_self, Real.cosh_zero, mul_one] using
     cosh_dist_axis ξ η hne x _ (axisFoot_mem ξ η hne x)
 
-theorem dist_axisFoot_le (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    (x a : HUpper n) (ha : a ∈ axis ξ η) :
-    dist x (axisFoot ξ η hne x) ≤ dist x a := by
-  apply (Real.cosh_strictMonoOn.le_iff_le dist_nonneg dist_nonneg).mp
-  rw [cosh_dist_axisFoot, cosh_dist_axis ξ η hne x a ha]
-  exact le_mul_of_one_le_right (axisRadius_pos ξ η hne x).le (Real.one_le_cosh _)
+theorem isClosed_axis (ξ η : BoundaryH n) : IsClosed (axis ξ η) :=
+  (axisPlane ξ η).closed_of_finiteDimensional.preimage continuous_val
+
+theorem isGeodesicallyConvex_axis (ξ η : BoundaryH n) :
+    IsGeodesicallyConvex (axis ξ η) := by
+  intro a ha b hb t ht
+  by_cases hab : a = b
+  · subst b
+    have h : hyperbolicSegment a a t = a := by
+      classical
+      simp [hyperbolicSegment]
+    rw [h]
+    exact ha
+  · rw [hyperbolicSegment_of_ne hab]
+    change (Real.cosh t • a.val + Real.sinh t • dirVec a b) ∈ axisPlane ξ η
+    apply (axisPlane ξ η).add_mem
+    · exact (axisPlane ξ η).smul_mem _ ha
+    · apply (axisPlane ξ η).smul_mem
+      dsimp [dirVec]
+      apply (axisPlane ξ η).smul_mem
+      exact (axisPlane ξ η).sub_mem hb ((axisPlane ξ η).smul_mem _ ha)
 
 theorem eq_axisFoot_of_dist_le (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (x a : HUpper n) (ha : a ∈ axis ξ η)
@@ -182,6 +199,35 @@ theorem eq_axisFoot_of_dist_le (ξ η : BoundaryH n) (hne : ξ ≠ η)
 theorem axisFoot_eq_self (ξ η : BoundaryH n) (hne : ξ ≠ η)
     {x : HUpper n} (hx : x ∈ axis ξ η) : axisFoot ξ η hne x = x :=
   (eq_axisFoot_of_dist_le ξ η hne x x hx (by rw [dist_self]; exact dist_nonneg)).symm
+
+theorem dist_axisFoot_le (ξ η : BoundaryH n) (hne : ξ ≠ η)
+    (x a : HUpper n) (ha : a ∈ axis ξ η) :
+    dist x (axisFoot ξ η hne x) ≤ dist x a := by
+  obtain ⟨p, hmem, hnear, -, -, -⟩ :=
+    exists_lipschitzWith_projection_of_convex (C := axis ξ η)
+      (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
+      ⟨boundaryPairPoint ξ η hne, boundaryPairPoint_mem_axis ξ η hne⟩
+  have hp : p x = axisFoot ξ η hne x :=
+    eq_axisFoot_of_dist_le ξ η hne x (p x) (hmem x)
+      (hnear x (axisFoot ξ η hne x) (axisFoot_mem ξ η hne x))
+  rw [← hp]
+  exact hnear x a ha
+
+theorem lorB_dirVec_le_of_cosh_mul_le {p y a : HUpper n} (hpy : p ≠ y)
+    (h : Real.cosh (dist y p) * Real.cosh (dist p a) ≤ Real.cosh (dist y a)) :
+    lorB (dirVec p y) a.val ≤ 0 := by
+  have hs : 0 < Real.sinh (dist p y) := Real.sinh_pos_iff.mpr (dist_pos.mpr hpy)
+  have hdir : dirVec p y = (Real.sinh (dist p y))⁻¹ •
+      (y.val - Real.cosh (dist p y) • p.val) := rfl
+  rw [hdir, lorB_smul_left, lorB_sub_left, lorB_smul_left]
+  have hyl : lorB y.val a.val = -Real.cosh (dist y a) := by
+    linarith [HyperbolicConvexity.cosh_dist y a]
+  have hpl : lorB p.val a.val = -Real.cosh (dist p a) := by
+    linarith [HyperbolicConvexity.cosh_dist p a]
+  have hpyc : Real.cosh (dist p y) = Real.cosh (dist y p) := by rw [dist_comm]
+  rw [hyl, hpl, hpyc]
+  apply mul_nonpos_of_nonneg_of_nonpos (le_of_lt (inv_pos.mpr hs))
+  nlinarith [h]
 
 theorem continuous_planeProject (ξ η : BoundaryH n) :
     Continuous (planeProject ξ η) := by
@@ -204,9 +250,6 @@ theorem continuous_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η) :
   apply StratumDeformation.continuous_of_val
   exact ((continuous_axisRadius ξ η).inv₀ (fun x => (axisRadius_pos ξ η hne x).ne')).smul
     ((continuous_planeProject ξ η).comp continuous_val)
-
-theorem isClosed_axis (ξ η : BoundaryH n) : IsClosed (axis ξ η) :=
-  (axisPlane ξ η).closed_of_finiteDimensional.preimage continuous_val
 
 theorem planeProject_eq_radius_smul_foot (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (x : HUpper n) :
@@ -250,15 +293,18 @@ theorem normal_pair_le (ξ η : BoundaryH n) (hne : ξ ≠ η) (x y : HUpper n) 
 
 theorem dist_axisFoot_le_dist (ξ η : BoundaryH n) (hne : ξ ≠ η) (x y : HUpper n) :
     dist (axisFoot ξ η hne x) (axisFoot ξ η hne y) ≤ dist x y := by
-  apply (Real.cosh_strictMonoOn.le_iff_le dist_nonneg dist_nonneg).mp
-  rw [cosh_dist_decomposition ξ η hne x y]
-  have hnormal := normal_pair_le ξ η hne x y
-  have hR := one_le_axisRadius ξ η hne x
-  have hS := one_le_axisRadius ξ η hne y
-  have hprod : 0 ≤ axisRadius ξ η x * axisRadius ξ η y - 1 := by nlinarith
-  have hcosh : 0 ≤ Real.cosh (dist (axisFoot ξ η hne x) (axisFoot ξ η hne y)) - 1 :=
-    sub_nonneg.mpr (Real.one_le_cosh _)
-  nlinarith [mul_nonneg hprod hcosh]
+  obtain ⟨p, hmem, hnear, hlip, -, -⟩ :=
+    exists_lipschitzWith_projection_of_convex (C := axis ξ η)
+      (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
+      ⟨boundaryPairPoint ξ η hne, boundaryPairPoint_mem_axis ξ η hne⟩
+  have hpx : p x = axisFoot ξ η hne x :=
+    eq_axisFoot_of_dist_le ξ η hne x (p x) (hmem x)
+      (hnear x (axisFoot ξ η hne x) (axisFoot_mem ξ η hne x))
+  have hpy : p y = axisFoot ξ η hne y :=
+    eq_axisFoot_of_dist_le ξ η hne y (p y) (hmem y)
+      (hnear y (axisFoot ξ η hne y) (axisFoot_mem ξ η hne y))
+  rw [← hpx, ← hpy]
+  simpa using hlip.dist_le_mul x y
 
 theorem boundary_pair_cases (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
     (hne : ξ ≠ η)
@@ -328,6 +374,28 @@ theorem smul_mem_axis (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
   split_ifs
   · exact hlift x.val hx
   · exact (axisPlane ξ η).neg_mem (hlift x.val hx)
+
+theorem matOf_neg (A : LorGrp n) : matOf (-A) = -matOf A := rfl
+
+theorem neg_smul_eq (A : LorGrp n) (x : HUpper n) :
+    (-A : LorGrp n) • x = A • x := by
+  apply HUpper.ext
+  change (upperize (matOf (-A) *ᵥ x.val) : LorVec n) = upperize (matOf A *ᵥ x.val)
+  rw [matOf_neg, Matrix.neg_mulVec]
+  exact upperize_neg (matOf_mulVec_ne_tc A x.is_unit)
+
+theorem tc_pos_of_pos_at (A : LorGrp n) {p : HUpper n}
+    (hp : 0 < tc (matOf A *ᵥ p.val)) (x : HUpper n) :
+    0 < tc (matOf A *ᵥ x.val) := by
+  have hu : lorB (matOf A *ᵥ x.val) (matOf A *ᵥ x.val) = -1 := by
+    rw [lorB_matOf_mulVec, x.is_unit]
+  have hv : lorB (matOf A *ᵥ p.val) (matOf A *ᵥ p.val) = -1 := by
+    rw [lorB_matOf_mulVec, p.is_unit]
+  have hneg : lorB (matOf A *ᵥ x.val) (matOf A *ᵥ p.val) < 0 := by
+    rw [lorB_matOf_mulVec]
+    have h := HUpper.one_le_neg_lorB x p
+    linarith
+  exact (tc_pos_iff_tc_pos_of_lorB_neg hu hv hneg).mpr hp
 
 theorem image_axis (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (hpair : (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
@@ -493,6 +561,64 @@ theorem cosh_displacement_normal_geod (hn : 1 ≤ n) (g : PO n 1)
   linear_combination A * (Real.sinh (dist p y)) ^ 2 * Real.cosh_sq_sub_sinh_sq t -
     A * (Real.sinh t) ^ 2 * Real.cosh_sq_sub_sinh_sq (dist p y)
 
+theorem monotoneOn_dist_geodFromTo_axis (hn : 1 ≤ n) (g : PO n 1)
+    (ξ η : BoundaryH n) (hne : ξ ≠ η)
+    (hpair : (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
+      (poBoundaryMulAction hn).smul g η ∈ ({ξ, η} : Set (BoundaryH n)))
+    (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) :
+    MonotoneOn (fun t : ℝ => dist ((poMulAction hn).smul g
+      (geodFromTo (axisFoot ξ η hne y) y hy t)) (geodFromTo (axisFoot ξ η hne y) y hy t))
+        (Set.Ici 0) := by
+  let p : HUpper n := axisFoot ξ η hne y
+  let e : LorVec n := dirVec p y
+  have he : lorB e e = 1 := lorB_dirVec_self hy
+  have hep : lorB e p.val = 0 := lorB_dirVec_left p y
+  obtain ⟨A₀, rfl⟩ := QuotientGroup.mk'_surjective (Subgroup.center (LorGrp n)) g
+  let A : LorGrp n := if 0 < tc (matOf A₀ *ᵥ p.val) then A₀ else -A₀
+  have hAp : 0 < tc (matOf A *ᵥ p.val) := by
+    by_cases h : 0 < tc (matOf A₀ *ᵥ p.val)
+    · simp [A, h]
+    · have hne : tc (matOf A₀ *ᵥ p.val) ≠ 0 := matOf_mulVec_ne_tc A₀ p.is_unit
+      have hneg0 : tc (matOf A₀ *ᵥ p.val) < 0 := lt_of_le_of_ne (le_of_not_gt h) hne
+      have hneg : 0 < tc (matOf (-A₀) *ᵥ p.val) := by
+        rw [matOf_neg, Matrix.neg_mulVec, tc_neg]
+        linarith
+      simp [A, h, hneg]
+  have hA : ∀ x : HUpper n, 0 < tc (matOf A *ᵥ x.val) := fun x => tc_pos_of_pos_at A hAp x
+  have hact : ∀ x : HUpper n, A • x =
+      (poMulAction hn).smul (QuotientGroup.mk' _ A₀) x := by
+    intro x
+    by_cases h : 0 < tc (matOf A₀ *ᵥ p.val)
+    · have hAeq : A = A₀ := by simp [A, h]
+      rw [hAeq]
+      exact (po_smul_mk hn A₀ x).symm
+    · have hAeq : A = -A₀ := by simp [A, h]
+      rw [hAeq, neg_smul_eq]
+      exact (po_smul_mk hn A₀ x).symm
+  have hAC : (fun x : HUpper n => A • x) '' axis ξ η = axis ξ η := by
+    have hfun : (fun x : HUpper n => A • x) =
+        fun x => (poMulAction hn).smul (QuotientGroup.mk' _ A₀) x := funext hact
+    rw [hfun]
+    exact image_axis hn (QuotientGroup.mk' _ A₀) ξ η hne hpair
+  have hnormal : ∀ a ∈ axis ξ η, lorB e a.val ≤ 0 := by
+    intro a ha
+    obtain ⟨proj, hmem, hnear, hlip, hpyth, huniq⟩ :=
+      exists_lipschitzWith_projection_of_convex (C := axis ξ η)
+        (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
+        ⟨boundaryPairPoint ξ η hne, boundaryPairPoint_mem_axis ξ η hne⟩
+    have hpeq : proj = fun x => axisFoot ξ η hne x := by
+      funext x
+      exact eq_axisFoot_of_dist_le ξ η hne x (proj x) (hmem x)
+        (hnear x (axisFoot ξ η hne x) (axisFoot_mem ξ η hne x))
+    have hpyth_axis : Real.cosh (dist y p) * Real.cosh (dist p a) ≤ Real.cosh (dist y a) := by
+      simpa [hpeq, p] using hpyth y a ha
+    exact lorB_dirVec_le_of_cosh_mul_le (p := p) (y := y) (a := a)
+      (by simpa [p] using hy) hpyth_axis
+  have hmono := monotoneOn_dist_smul_of_preserves_convex
+    (C := axis ξ η) (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
+    A hA hAC (p := p) (by simpa [p] using axisFoot_mem ξ η hne y) (e := e) he hep hnormal
+  simpa [p, e, hact, normalGeodesic_dirVec p y hy] using hmono
+
 theorem displacement_le_normal_geod (hn : 1 ≤ n) (g : PO n 1)
     (ξ η : BoundaryH n) (hne : ξ ≠ η)
     (hpair : (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
@@ -502,20 +628,10 @@ theorem displacement_le_normal_geod (hn : 1 ≤ n) (g : PO n 1)
     dist ((poMulAction hn).smul g y) y ≤
       dist ((poMulAction hn).smul g (geodFromTo (axisFoot ξ η hne y) y hpy t))
         (geodFromTo (axisFoot ξ η hne y) y hpy t) := by
-  have he := cosh_displacement_normal_geod hn g ξ η hne hpair y hpy t
-  have hs : 0 < Real.sinh (dist (axisFoot ξ η hne y) y) :=
-    Real.sinh_pos_iff.mpr (dist_pos.mpr hpy)
-  have hratio : 1 ≤ Real.sinh t / Real.sinh (dist (axisFoot ξ η hne y) y) :=
-    (one_le_div hs).mpr (Real.sinh_le_sinh.mpr ht)
-  have hsq : 1 ≤ (Real.sinh t / Real.sinh (dist (axisFoot ξ η hne y) y)) ^ 2 := by
-    nlinarith
-  have hproj := Real.cosh_strictMonoOn.monotoneOn dist_nonneg dist_nonneg
-    (displacement_axisFoot_le hn g ξ η hne hpair y)
-  have hnonneg : 0 ≤ Real.cosh (dist ((poMulAction hn).smul g y) y) -
-      Real.cosh (dist ((poMulAction hn).smul g (axisFoot ξ η hne y)) (axisFoot ξ η hne y)) :=
-    sub_nonneg.mpr hproj
-  have hmul := mul_le_mul_of_nonneg_right hsq hnonneg
-  apply (Real.cosh_strictMonoOn.le_iff_le dist_nonneg dist_nonneg).mp
-  linarith
+  have hmono := monotoneOn_dist_geodFromTo_axis hn g ξ η hne hpair y hpy
+  have h0 : geodFromTo (axisFoot ξ η hne y) y hpy
+      (dist (axisFoot ξ η hne y) y) = y := geodFromTo_dist hpy
+  have h := hmono dist_nonneg (le_trans dist_nonneg ht) ht
+  simpa [h0] using h
 
 end DifferentialGeometry.AxisGeometry

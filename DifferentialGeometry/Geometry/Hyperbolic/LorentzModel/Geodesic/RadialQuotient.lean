@@ -153,17 +153,41 @@ theorem contMDiffOn_quotientAxisDistance :
   let _ := OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
   have hq : IsLocalDiffeomorph I I ∞ (q : HUpper (m + 1) → Q) :=
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul I
+  have hcont : Continuous (quotientAxisDistance m Γ ξ η hne hpair) :=
+    continuous_quot_lift _ (lipschitzWith_dist_axisFoot ξ η hne).continuous
+  let U : TopologicalSpace.Opens Q :=
+    ⟨{z : Q | quotientAxisDistance m Γ ξ η hne hpair z ≠ 0},
+      isOpen_ne_fun hcont continuous_const⟩
+  let V : TopologicalSpace.Opens (HUpper (m + 1)) :=
+    ⟨q ⁻¹' (U : Set Q), U.isOpen.preimage continuous_quotient_mk'⟩
+  let qU : V → U := fun x => ⟨q x, x.property⟩
+  have hqV : IsLocalDiffeomorph I I ∞ (fun x : V => (q x : Q)) :=
+    isLocalDiffeomorph_restrict_open V (hq.isLocalDiffeomorphOn V)
+  have hqU : IsLocalDiffeomorph I I ∞ qU := fun x =>
+    isLocalDiffeomorphAt_subtypeCodRestrict (V := U) (f := fun x : V => (q x : Q))
+      (fun y => y.property) (hqV x)
+  have hsurj : Function.Surjective qU := by
+    rintro ⟨z, hz⟩
+    obtain ⟨y, rfl⟩ := Quotient.mk_surjective z
+    exact ⟨⟨y, hz⟩, rfl⟩
+  have hcomp : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      ((fun z : U => quotientAxisDistance m Γ ξ η hne hpair z) ∘ qU) := by
+    have hdist : ContMDiff I 𝓘(ℝ, ℝ) ∞
+        (fun x : V => dist (x : HUpper (m + 1)) (axisFoot ξ η hne (x : HUpper (m + 1)))) := by
+      intro x
+      have hx : (x : HUpper (m + 1)) ∉ axis ξ η := by
+        intro hax
+        apply x.property
+        rw [quotientAxisDistance_mk, axisFoot_eq_self ξ η hne hax, dist_self]
+      exact contMDiffAt_subtype_iff.mpr
+        ((contMDiffOn_dist_axisFoot ξ η hne ∞).contMDiffAt
+          ((isClosed_axis ξ η).isOpen_compl.mem_nhds hx))
+    simpa only [Function.comp_def, qU, quotientAxisDistance_mk] using hdist
+  have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      (fun z : U => quotientAxisDistance m Γ ξ η hne hpair z) :=
+    hqU.contMDiff_of_comp_of_surjective hsurj hcomp
   intro z hz
-  obtain ⟨y, rfl⟩ := Quotient.mk_surjective z
-  have hy : y ∉ axis ξ η := by
-    intro hy
-    apply hz
-    rw [quotientAxisDistance_mk, axisFoot_eq_self ξ η hne hy, dist_self]
-  have hc := (contMDiffOn_dist_axisFoot ξ η hne ∞ y hy).contMDiffAt
-    ((isClosed_axis ξ η).isOpen_compl.mem_nhds hy)
-  apply ContMDiffAt.contMDiffWithinAt
-  apply (hq y).contMDiffAt_of_comp
-  exact hc
+  exact (contMDiffAt_subtype_iff.mp (hsm ⟨z, hz⟩)).contMDiffWithinAt
 
 end Smooth
 

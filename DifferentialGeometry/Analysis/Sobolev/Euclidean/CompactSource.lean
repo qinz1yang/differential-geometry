@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+import DifferentialGeometry.Analysis.Integration.DistributionLocalization
 
 noncomputable section
 
@@ -61,30 +62,29 @@ theorem integral_tensor_of_compact_source_support
     {τ : ℝ → ℝ} (hτ : ContDiff ℝ (⊤ : ℕ∞) τ) (hτc : HasCompactSupport τ) :
     (∫ p, τ p.1 * S p * ψ p.2 ∂ν) =
       ∑ j, ∫ p, τ p.1 * P j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1) ∂ν := by
-  obtain ⟨δ, χ, hδ, _, hχ, hχc, _, hχone, hχs⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
-      hK hΩ hKs
+  obtain ⟨χ, hχ, hχc, hχs, hχone, hχderiv, hχint⟩ :=
+    DifferentialGeometry.Analysis.integral_mul_cutoff_eq_of_eq_zero_off_compact
+      hΩ hK hKs (S := fun p => τ p.1 * S p)
+      (by
+        filter_upwards [hS] with p hp
+        intro hpK
+        rw [hp hpK, mul_zero]) hψ
   have hχψs : tsupport (fun x => χ x * ψ x) ⊆ Ω := tsupport_mul_subset_left.trans hχs
   have hχψ : ContDiff ℝ (⊤ : ℕ∞) (fun x => χ x * ψ x) :=
     (hχ.contDiffOn.mul hψ).contDiff_of_tsupport_subset hΩ hχψs
-  have hlocal {x : EuclideanSpace ℝ (Fin d)} (hx : x ∈ K) :
-      (fun x => χ x * ψ x) =ᶠ[𝓝 x] ψ := by
-    filter_upwards [Metric.isOpen_thickening.mem_nhds
-      (Metric.self_subset_thickening hδ K hx)] with y hy
-    rw [hχone y (Metric.thickening_subset_cthickening δ K hy), one_mul]
   have h := htest (fun p => τ p.1 * (χ p.2 * ψ p.2))
     ((hτ.comp contDiff_fst).mul (hχψ.comp contDiff_snd))
     (hasCompactSupport_tensor_mul hτc hχc.mul_right)
     (tsupport_tensor_mul_subset.trans (prod_mono (subset_univ _) hχψs))
   have hleft : (∫ p, S p * (τ p.1 * (χ p.2 * ψ p.2)) ∂ν) =
       ∫ p, τ p.1 * S p * ψ p.2 ∂ν := by
-    apply integral_congr_ae
-    filter_upwards [hS] with p hp
-    by_cases hx : p.2 ∈ K
-    · rw [(hlocal hx).eq_of_nhds]
-      rw [← mul_assoc, mul_comm (S p) (τ p.1)]
-    · rw [hp hx]
-      simp only [zero_mul, mul_zero]
+    calc
+      (∫ p, S p * (τ p.1 * (χ p.2 * ψ p.2)) ∂ν) =
+          ∫ p, (τ p.1 * S p) * (χ p.2 * ψ p.2) ∂ν := by
+            apply integral_congr_ae
+            filter_upwards with p
+            ring
+      _ = ∫ p, τ p.1 * S p * ψ p.2 ∂ν := hχint.symm
   have hright : (∑ j, ∫ p, P j p *
       fderiv ℝ (fun p => τ p.1 * (χ p.2 * ψ p.2)) p (0, EuclideanSpace.single j 1) ∂ν) =
       ∑ j, ∫ p, τ p.1 * P j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1) ∂ν := by
@@ -93,11 +93,16 @@ theorem integral_tensor_of_compact_source_support
     apply integral_congr_ae
     filter_upwards [hP j] with p hp
     by_cases hx : p.2 ∈ K
-    · rw [fderiv_tensor_mul_space (hτ.differentiable (by simp))
-        (hχψ.differentiable (by simp)), (hlocal hx).fderiv_eq]
-      rw [← mul_assoc, mul_comm (P j p) (τ p.1)]
+    · have hψd : DifferentiableAt ℝ ψ p.2 :=
+        (hψ.contDiffAt (hΩ.mem_nhds (hKs hx))).differentiableAt (by simp)
+      have hχψd : fderiv ℝ (fun x => χ x * ψ x) p.2 = fderiv ℝ ψ p.2 := by
+        rw [fderiv_fun_mul (hχ.differentiable (by simp)).differentiableAt hψd]
+        simp [hχderiv p.2 hx, hχone p.2 hx]
+      rw [fderiv_tensor_mul_space (hτ.differentiable (by simp))
+        (hχψ.differentiable (by simp)) p, hχψd]
+      ring
     · rw [hp hx]
-      simp only [zero_mul, mul_zero]
+      simp
   exact hleft.symm.trans (h.trans hright)
 
 theorem integral_source_tensor_eq_of_compact_flux_support

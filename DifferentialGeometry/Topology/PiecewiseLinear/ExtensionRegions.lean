@@ -17,6 +17,7 @@ import Mathlib.Topology.MetricSpace.PartitionOfUnity
 import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.BicollaredComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+import DifferentialGeometry.Topology.MetricSpace.BoundedFrontier
 
 open Set
 
@@ -103,27 +104,9 @@ theorem isConnected_interior_space_and_compl {XK : Geometry.SimplicialComplex �
 theorem closure_subset_of_frontier_subset_of_isConnected_compl {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] {X D : Set E}
     (hX : Bornology.IsBounded X) (hXc : IsConnected Xᶜ) (hD : Bornology.IsBounded D)
-    (hfr : frontier D ⊆ X) : closure D ⊆ X := by
-  have hsub : Xᶜ ⊆ interior D ∪ (closure D)ᶜ := by
-    intro z hz
-    by_cases hzD : z ∈ closure D
-    · left
-      by_contra hzi
-      exact hz (hfr ⟨hzD, hzi⟩)
-    · exact Or.inr hzD
-  have hdisj : Disjoint (interior D) (closure D)ᶜ :=
-    disjoint_compl_right.mono_left (interior_subset.trans subset_closure)
-  rcases hXc.isPreconnected.subset_or_subset isOpen_interior isClosed_closure.isOpen_compl hdisj
-    hsub with h | h
-  · exfalso
-    have hcov : (univ : Set E) ⊆ X ∪ D := fun z _ => by
-      by_cases hz : z ∈ X
-      · exact Or.inl hz
-      · exact Or.inr (interior_subset (h hz))
-    exact NormedSpace.unbounded_univ ℝ E ((hX.union hD).subset hcov)
-  · intro z hz
-    by_contra hzX
-    exact h hzX hz
+    (hfr : frontier D ⊆ X) : closure D ⊆ X :=
+  DifferentialGeometry.Topology.closure_subset_of_frontier_subset_of_isPreconnected_compl
+    hX hD hXc.isPreconnected hfr
 
 theorem IsCompact.exists_mem_frontier_dist_le_dist {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Nontrivial E] {B : Set E} (hB : IsCompact B) {x : E} (hx : x ∈ B)

@@ -12,6 +12,16 @@ namespace Complex
 
 def diskMoebius (a z : ℂ) : ℂ := (z - a) / (1 - conj a * z)
 
+theorem diskMoebius_eq_zero_iff {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
+    diskMoebius a z = 0 ↔ z = a := by
+  rw [diskMoebius, div_eq_zero_iff]
+  constructor
+  · rintro (hzero | hden)
+    · exact sub_eq_zero.mp hzero
+    · exact absurd hden h
+  · intro hza
+    exact Or.inl (sub_eq_zero.mpr hza)
+
 theorem diskMoebius_denominator_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
     1 - conj a * z ≠ 0 := by
   apply sub_ne_zero.mpr

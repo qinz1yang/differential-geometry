@@ -13,6 +13,6 @@ universe u
 
 theorem ctime_le_p6Ctime_of_fine {Γf Γ : ClosedBirthConstants}
     (hfine : FineOf.{u} Γf Γ) : Γf.Ctime ≤ p6Ctime.{u} Γ :=
-  hfine.2.2.2.trans (Ctime_le_p6Ctime.{u} Γ)
+  le_max_of_le_left hfine.2.2.2
 
 end DifferentialGeometry.RicciFlow.LongTime

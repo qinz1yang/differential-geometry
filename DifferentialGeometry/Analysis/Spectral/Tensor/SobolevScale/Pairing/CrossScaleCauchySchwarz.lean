@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -323,6 +324,24 @@ theorem two_mul_sum_sameScale_le_sqrt
     _ = 2 * c * Real.sqrt A := by ring
 
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma tensorSobolevWeight_sq_eq_mul {g : SmoothRiemannianMetric I M} {r s : ℕ}
+    (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
+    tensorSobolevWeight (I := I) (M := M) i σ ^ 2 =
+      tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
+        tensorSobolevWeight (I := I) (M := M) i (σ + 1) := by
+  unfold tensorSobolevWeight
+  set b := 1 + TensorEigenIdx.lambda (I := I) (M := M) i with hbdef
+  have hb : 0 < b := by
+    rw [hbdef]
+    linarith [one_le_one_add_lambda (I := I) (M := M) i]
+  have hexp : σ * 2 = (σ - 1) + (σ + 1) := by ring
+  calc
+    (b ^ σ) ^ 2 = (b ^ σ) ^ (2 : ℝ) := by rw [Real.rpow_two]
+    _ = b ^ (σ * 2) := (Real.rpow_mul hb.le σ 2).symm
+    _ = b ^ ((σ - 1) + (σ + 1)) := by rw [hexp]
+    _ = b ^ (σ - 1) * b ^ (σ + 1) := Real.rpow_add hb _ _
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem two_mul_sum_ladder_le
     (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
     (u fd fs f : TensorEigenIdx (I := I) (M := M) g r s → ℝ)
@@ -339,55 +358,17 @@ theorem two_mul_sum_ladder_le
           (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u i) ^ 2) +
         (β ^ 2 / ε) * (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i) ^ 2) +
         2 * D * Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i) ^ 2) := by
-  set A := ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u i) ^ 2 with hAdef
-  set Eσ := ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i) ^ 2 with hEdef
-  set B := ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (fd i) ^ 2 with hBdef
-  have hA0 : 0 ≤ A :=
-    Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ + 1)) (sq_nonneg _))
-  have hE0 : 0 ≤ Eσ :=
-    Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _))
-  set sA := Real.sqrt A with hsAdef
-  set sE := Real.sqrt Eσ with hsEdef
-  have hsA0 : 0 ≤ sA := Real.sqrt_nonneg _
-  have hsE0 : 0 ≤ sE := Real.sqrt_nonneg _
-  have hsA2 : sA ^ 2 = A := Real.sq_sqrt hA0
-  have hsE2 : sE ^ 2 = Eσ := Real.sq_sqrt hE0
-  have hsum : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * f i) =
-      (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i)) +
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fs i) := by
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun i hi => ?_)
-    rw [hsplit i hi]; ring
-  have hcross : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i) ≤
-      sA * Real.sqrt B :=
-    le_trans (le_abs_self _) (abs_sum_crossScale_le (I := I) (M := M) S σ u fd)
-  have hstep : sA * Real.sqrt B ≤ sA * (α * sA + β * sE) :=
-    mul_le_mul_of_nonneg_left hladder hsA0
-  have hyoung : 2 * β * (sA * sE) ≤ ε * A + (β ^ 2 / ε) * Eσ := by
-    set sε := Real.sqrt ε with hsεdef
-    have hsεpos : 0 < sε := Real.sqrt_pos.mpr hε
-    have hsε2 : sε ^ 2 = ε := Real.sq_sqrt hε.le
-    have hexpand : (sε * sA - (β / sε) * sE) ^ 2 =
-        sε ^ 2 * sA ^ 2 - 2 * (sε * (β / sε)) * (sA * sE) + (β ^ 2 / sε ^ 2) * sE ^ 2 := by
-      field_simp
-      ring
-    have hcancel : sε * (β / sε) = β := by field_simp
-    rw [hcancel, hsε2, hsA2, hsE2] at hexpand
-    nlinarith only [sq_nonneg (sε * sA - (β / sε) * sE), hexpand]
-  have hdiff : 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i) ≤
-      (2 * α + ε) * A + (β ^ 2 / ε) * Eσ := by
-    have hchain : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i) ≤
-        α * A + β * (sA * sE) := by
-      refine le_trans (le_trans hcross hstep) ?_
-      have : sA * (α * sA + β * sE) = α * (sA ^ 2) + β * (sA * sE) := by ring
-      rw [this, hsA2]
-    nlinarith only [hchain, hyoung]
-  have hstatle := two_mul_sum_sameScale_le_sqrt (I := I) (M := M) S σ u fs hD hstat
-  rw [← hEdef, ← hsEdef] at hstatle
-  rw [hsum]
-  linarith [hdiff, hstatle]
+  exact DifferentialGeometry.Analysis.Calculus.two_mul_sum_ladder_le
+    (S := S)
+    (wlo := fun i => tensorSobolevWeight (I := I) (M := M) i (σ - 1))
+    (wmid := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
+    (whi := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
+    (fun i _ => ⟨tensorSobolevWeight_pos (I := I) (M := M) i (σ - 1),
+      tensorSobolevWeight_pos (I := I) (M := M) i σ,
+      tensorSobolevWeight_pos (I := I) (M := M) i (σ + 1),
+      tensorSobolevWeight_sq_eq_mul i σ⟩)
+    u fd fs f (alpha := α) (beta := β) (D := D) (epsilon := ε)
+    hD hε hsplit hladder hstat
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_sum_ladder_add_le
@@ -408,61 +389,17 @@ theorem two_sum_ladder_add_le
         (β ^ 2 / ε) * (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i) ^ 2) +
         2 * D * Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i) ^ 2) +
         γ ^ 2 / ε := by
-  set A := ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u i) ^ 2 with hAdef
-  set Eσ := ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i) ^ 2 with hEdef
-  set B := ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (fd i) ^ 2 with hBdef
-  have hA0 : 0 ≤ A :=
-    Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ + 1)) (sq_nonneg _))
-  have hE0 : 0 ≤ Eσ :=
-    Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _))
-  set sA := Real.sqrt A with hsAdef
-  set sE := Real.sqrt Eσ with hsEdef
-  have hsA0 : 0 ≤ sA := Real.sqrt_nonneg _
-  have hsE0 : 0 ≤ sE := Real.sqrt_nonneg _
-  have hsA2 : sA ^ 2 = A := Real.sq_sqrt hA0
-  have hsE2 : sE ^ 2 = Eσ := Real.sq_sqrt hE0
-  have hsum : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * f i) =
-      (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i)) +
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fs i) := by
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun i hi => ?_)
-    rw [hsplit i hi]; ring
-  have hcross : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i) ≤
-      sA * Real.sqrt B :=
-    le_trans (le_abs_self _) (abs_sum_crossScale_le (I := I) (M := M) S σ u fd)
-  have hstep : sA * Real.sqrt B ≤ sA * (α * sA + β * sE + γ) :=
-    mul_le_mul_of_nonneg_left hladder hsA0
-  have hyoung : 2 * β * (sA * sE) ≤ ε * A + (β ^ 2 / ε) * Eσ := by
-    set sε := Real.sqrt ε with hsεdef
-    have hsεpos : 0 < sε := Real.sqrt_pos.mpr hε
-    have hsε2 : sε ^ 2 = ε := Real.sq_sqrt hε.le
-    have hexpand : (sε * sA - (β / sε) * sE) ^ 2 =
-        sε ^ 2 * sA ^ 2 - 2 * (sε * (β / sε)) * (sA * sE) + (β ^ 2 / sε ^ 2) * sE ^ 2 := by
-      field_simp
-      ring
-    have hcancel : sε * (β / sε) = β := by field_simp
-    rw [hcancel, hsε2, hsA2, hsE2] at hexpand
-    nlinarith only [sq_nonneg (sε * sA - (β / sε) * sE), hexpand]
-  have hyoung' : 2 * γ * sA ≤ ε * A + γ ^ 2 / ε := by
-    have hkey : ε * (ε * A + γ ^ 2 / ε - 2 * γ * sA) = (ε * sA - γ) ^ 2 := by
-      rw [← hsA2]; field_simp; ring
-    nlinarith only [sq_nonneg (ε * sA - γ), hkey, hε]
-  have hdiff : 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i) ≤
-      (2 * α + 2 * ε) * A + (β ^ 2 / ε) * Eσ + γ ^ 2 / ε := by
-    have hchain : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (u i * fd i) ≤
-        α * A + β * (sA * sE) + γ * sA := by
-      refine le_trans (le_trans hcross hstep) ?_
-      have hexp : sA * (α * sA + β * sE + γ) =
-          α * (sA ^ 2) + β * (sA * sE) + γ * sA := by ring
-      rw [hexp, hsA2]
-    nlinarith only [hchain, hyoung, hyoung']
-  have hstatle := two_mul_sum_sameScale_le_sqrt (I := I) (M := M) S σ u fs hD hstat
-  rw [← hEdef, ← hsEdef] at hstatle
-  rw [hsum]
-  linarith [hdiff, hstatle]
-
+  exact DifferentialGeometry.Analysis.Calculus.two_mul_sum_ladder_add_le
+    (S := S)
+    (wlo := fun i => tensorSobolevWeight (I := I) (M := M) i (σ - 1))
+    (wmid := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
+    (whi := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
+    (fun i _ => ⟨tensorSobolevWeight_pos (I := I) (M := M) i (σ - 1),
+      tensorSobolevWeight_pos (I := I) (M := M) i σ,
+      tensorSobolevWeight_pos (I := I) (M := M) i (σ + 1),
+      tensorSobolevWeight_sq_eq_mul i σ⟩)
+    u fd fs f (alpha := α) (beta := β) (gamma := γ) (D := D) (epsilon := ε)
+    hD hε hsplit hladder hstat
 end TensorHeatEquation
 end Parabolic
 end Analysis

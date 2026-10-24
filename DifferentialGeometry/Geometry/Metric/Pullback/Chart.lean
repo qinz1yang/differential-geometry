@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
 noncomputable section
 
@@ -99,13 +100,18 @@ theorem pullbackMetricCoefficients_inverse_chart_of_leftInverse
       pullbackMetricCoefficients g ψ y v w := by
   let chart := extChartAtPartialDiffeomorph I ∞ p
   let ψ : Eucl → M := fun z => chart.symm ((toEuclidean (E := E)).symm z)
+  let β : Eucl → F := e ∘ ψ
   have hψ : MDifferentiableAt 𝓘(ℝ, Eucl) I ψ y :=
     ((chart.contMDiffOn_invFun.contMDiffAt (chart.open_target.mem_nhds hy)).mdifferentiableAt
       (by simp)).comp y (toEuclidean (E := E)).symm.differentiableAt.mdifferentiableAt
-  exact pullbackMetricCoefficients_comp_fderiv_of_leftInverse g
-    (he.mdifferentiableAt (by simp))
-    ((hr.contMDiffAt (hU.mem_nhds (heU (mem_range_self (ψ y))))).mdifferentiableAt (by simp))
-    hleft hψ v w
+  have hβ : DifferentiableAt ℝ β y :=
+    ((he.mdifferentiableAt (by simp)).comp y hψ).differentiableAt
+  have hrβ : MDifferentiableAt 𝓘(ℝ, F) I r (β y) :=
+    (hr.contMDiffAt (hU.mem_nhds (heU (mem_range_self (ψ y))))).mdifferentiableAt (by simp)
+  have heq : r ∘ β =ᶠ[𝓝 y] ψ := by
+    filter_upwards with z
+    exact hleft (ψ z)
+  exact pullbackMetricCoefficients_fderiv_of_eventuallyEq g hβ hrβ heq v w
 
 end Chart
 

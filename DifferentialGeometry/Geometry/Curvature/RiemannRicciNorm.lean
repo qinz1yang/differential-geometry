@@ -12,6 +12,7 @@ import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicciNorm
 
 set_option autoImplicit false
 noncomputable section
@@ -23,6 +24,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+private theorem sum_fin_two_arrow {Idx : Type*} [Fintype Idx] {α : Type*}
+    [AddCommMonoid α] (F : (Fin 2 → Idx) → α) :
+    (∑ s : Fin 2 → Idx, F s) =
+      ∑ i : Idx, ∑ j : Idx,
+        F (fun a : Fin 2 => if a = 0 then i else j) := by
+  classical
+  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
+    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
+  · rw [Fintype.sum_prod_type]
+  · intro s
+    congr 1
+    funext a
+    fin_cases a <;> simp [finTwoArrowEquiv]
+
 private theorem norm_bound_of_three_dimensional_trace
     (g : SmoothRiemannianMetric I M) (x : M)
     (Ric : Tensor02At (I := I) (M := M) x) (scalar : ℝ)
@@ -30,80 +45,30 @@ private theorem norm_bound_of_three_dimensional_trace
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (htrace : RiemannFromRicci3DTraceDataAt g Ric scalar Rm basis) :
     Real.sqrt (normSq0S g x 4 Rm) ≤ 63 * Real.sqrt (normSq0S g x 2 Ric) := by
-  let K := Real.sqrt (normSq0S g x 2 Ric)
-  have hK : 0 ≤ K := Real.sqrt_nonneg _
-  have hinv : MetricInverseInBasis g x basis (identityInvMetric (Idx := Fin 3)) := by
-    have he : (identityInvMetric : Fin 3 → Fin 3 → ℝ) = delta3 := by
-      funext i j
-      simp only [identityInvMetric, diagonalInvMetric, delta3]
-    rw [he]
-    exact orthonormal_invBasis3 g basis htrace.orthonormal
-  have hRic (i j : Fin 3) : |ricciCompAt basis Ric i j| ≤ K :=
-    component_le_sqrt g basis hinv Ric (slots2 i j)
-  have hscalar : |scalar| ≤ 3 * K := by
-    rw [htrace.scalar_trace]
-    unfold standardScalar3
-    rw [← htrace.ricci_trace 0 0, ← htrace.ricci_trace 1 1, ← htrace.ricci_trace 2 2]
-    have hh := (abs_add_le (ricciCompAt basis Ric 0 0 + ricciCompAt basis Ric 1 1)
-      (ricciCompAt basis Ric 2 2)).trans
-      (add_le_add (abs_add_le (ricciCompAt basis Ric 0 0) (ricciCompAt basis Ric 1 1)) le_rfl)
-    linarith [hRic 0 0, hRic 1 1, hRic 2 2]
-  have hd (i j : Fin 3) : |delta3 i j| ≤ 1 := by
-    unfold delta3
-    split <;> norm_num
-  have hdp (i j k l : Fin 3) : |delta3 i j * delta3 k l| ≤ 1 := by
-    rw [abs_mul]
-    have hh := mul_le_mul (hd i j) (hd k l) (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
-    simpa only [one_mul] using hh
-  have hRd (i j k l : Fin 3) : |ricciCompAt basis Ric i j * delta3 k l| ≤ K := by
-    rw [abs_mul]
-    have hh := mul_le_mul (hRic i j) (hd k l) (abs_nonneg _) hK
-    simpa only [mul_one] using hh
-  have hswap (i j k l : Fin 3) : |rm04CompAt basis Rm i j l k| ≤ 7 * K := by
-    rw [rm04Comp_displayedRiemannFromRicci3D_at htrace]
-    have hdet : |delta3 i l * delta3 j k - delta3 j l * delta3 i k| ≤ 2 := by
-      have hh := abs_sub (delta3 i l * delta3 j k) (delta3 j l * delta3 i k)
-      linarith [hdp i l j k, hdp j l i k]
-    have hlast : |(1 / 2 : ℝ) * scalar *
-        (delta3 i l * delta3 j k - delta3 j l * delta3 i k)| ≤ 3 * K := by
-      rw [abs_mul, abs_mul, show |(1 / 2 : ℝ)| = 1 / 2 by norm_num]
-      have hh := mul_le_mul (mul_le_mul_of_nonneg_left hscalar (by norm_num)) hdet
-        (abs_nonneg _) (by positivity : 0 ≤ (1 / 2 : ℝ) * (3 * K))
-      nlinarith
-    have h1 := abs_sub
-      (ricciCompAt basis Ric i l * delta3 j k) (ricciCompAt basis Ric j l * delta3 i k)
-    have h2 := abs_sub
-      (ricciCompAt basis Ric i l * delta3 j k - ricciCompAt basis Ric j l * delta3 i k)
-      (ricciCompAt basis Ric i k * delta3 j l)
-    have h3 := abs_add_le
-      (ricciCompAt basis Ric i l * delta3 j k - ricciCompAt basis Ric j l * delta3 i k -
-        ricciCompAt basis Ric i k * delta3 j l) (ricciCompAt basis Ric j k * delta3 i l)
-    have h4 := abs_sub
-      (ricciCompAt basis Ric i l * delta3 j k - ricciCompAt basis Ric j l * delta3 i k -
-        ricciCompAt basis Ric i k * delta3 j l + ricciCompAt basis Ric j k * delta3 i l)
-      ((1 / 2 : ℝ) * scalar * (delta3 i l * delta3 j k - delta3 j l * delta3 i k))
-    linarith [hRd i l j k, hRd j l i k, hRd i k j l, hRd j k i l]
-  have hcomp (i j k l : Fin 3) : |standardRmCompAt basis Rm i j k l| ≤ 7 * K :=
-    hswap i j l k
-  have hsum : standardRmNormSq3 (standardRmCompAt basis Rm) ≤
-      ∑ _i : Fin 3, ∑ _j : Fin 3, ∑ _k : Fin 3, ∑ _l : Fin 3, (7 * K) ^ 2 := by
-    apply Finset.sum_le_sum
+  have hgen := norm_rm_le_ricci_of_finrank_three htrace.curvature_symmetries
+  rw [normSq0S_four_eq_standardRmNormSq3 (I := I) htrace.orthonormal]
+  have hRicNorm : normSq0S (I := I) g x 2 Ric =
+      ∑ i : Fin 3, ∑ j : Fin 3,
+        (standardRicci3 (standardRmCompAt (I := I) basis Rm) i j) ^ 2 := by
+    have hinv : MetricInverseInBasis (I := I) g x basis
+        (identityInvMetric (Idx := Fin 3)) := by
+      have he : (identityInvMetric : Fin 3 → Fin 3 → ℝ) = delta3 := by
+        funext i j
+        simp only [identityInvMetric, diagonalInvMetric, delta3]
+      rw [he]
+      exact orthonormal_invBasis3 (I := I) g basis htrace.orthonormal
+    rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv Ric]
+    rw [sum_fin_two_arrow (F := fun s => (component0S (I := I) basis Ric s) ^ 2)]
+    apply Finset.sum_congr rfl
     intro i _
-    apply Finset.sum_le_sum
+    apply Finset.sum_congr rfl
     intro j _
-    apply Finset.sum_le_sum
-    intro k _
-    apply Finset.sum_le_sum
-    intro l _
-    rw [← sq_abs]
-    exact (sq_le_sq₀ (abs_nonneg _) (by positivity)).mpr (hcomp i j k l)
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
-  norm_num only [Nat.cast_ofNat] at hsum
-  apply Real.sqrt_le_iff.mpr
-  refine ⟨by positivity, ?_⟩
-  rw [normSq0S_four_eq_standardRmNormSq3 htrace.orthonormal]
-  change standardRmNormSq3 (standardRmCompAt basis Rm) ≤ (63 * K) ^ 2
-  nlinarith
+    have h1 : component0S (I := I) basis Ric
+        (fun a : Fin 2 => if a = 0 then i else j) =
+          ricciCompAt (I := I) basis Ric i j := rfl
+    rw [h1, htrace.ricci_trace i j]
+  rw [hRicNorm]
+  simpa only [standardRmNormSq3] using hgen
 
 variable [CompleteSpace E] [T2Space M]
 

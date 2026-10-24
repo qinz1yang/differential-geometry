@@ -73,15 +73,41 @@ theorem ChartPacketsWithZeroSublevelTypes.circle_closedSlab
           {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} =
         closedBall 0 a := by
   have hr := hρ j
-  obtain ⟨h1, h2, h3, -⟩ := P.circle_closedSlab_normalized hj ha
+  obtain ⟨-, h2, h3, -⟩ := P.circle_closedSlab_normalized hj ha
   have hS : {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} =
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 ∧
         ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} := by
     ext x
     exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
+  have hsub : {x | x ∈ ball j (200 * ρ j) ∧
+      ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} ⊆ closedBall j (102 * ρ j) := by
+    intro x hx
+    rw [hS] at hx
+    exact mem_closedBall.mpr
+      ((mem_ball_rescale_iff_FPRE (m := mX) hr (k := 102)).mp (h2 hx)).le
+  have hcont : ContinuousOn (cgpCircleCoord P.toLocalChartFamily j hj)
+      (closedBall j (102 * ρ j)) :=
+    (cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).continuousOn.mono
+      (closedBall_subset_ball (by nlinarith [hρ j]))
+  have hclosed : IsClosed (closedBall j (102 * ρ j) ∩
+      cgpCircleCoord P.toLocalChartFamily j hj ⁻¹' closedBall 0 a) :=
+    hcont.preimage_isClosed_of_isClosed isClosed_closedBall isClosed_closedBall
+  have hEq : {x | x ∈ ball j (200 * ρ j) ∧
+      ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} =
+      closedBall j (102 * ρ j) ∩
+        cgpCircleCoord P.toLocalChartFamily j hj ⁻¹' closedBall 0 a := by
+    ext x
+    constructor
+    · intro hx
+      refine ⟨hsub hx, ?_⟩
+      rw [mem_preimage, mem_closedBall, dist_zero_right]
+      exact hx.2
+    · rintro ⟨hx102, hxcoord⟩
+      rw [mem_preimage, mem_closedBall, dist_zero_right] at hxcoord
+      exact ⟨closedBall_subset_ball (by nlinarith [hρ j]) hx102, hxcoord⟩
   refine ⟨?_, ?_, ?_⟩
-  · rw [hS]
-    exact h1
+  · rw [hEq]
+    simpa using isCompact_univ.inter_right hclosed
   · intro x hx
     rw [hS] at hx
     exact (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 102)).mp (h2 hx)

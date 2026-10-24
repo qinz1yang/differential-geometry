@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.TerminalBallProtec
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.MovingBall
 
 set_option autoImplicit false
 
@@ -52,14 +53,15 @@ theorem OrientedThreeStage.ClosedSlab.eventually_moving_ball_subset_of_terminal_
     (p : P.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hUT : riemannianBallOf (A.flow.base.metric T) p (2 * ρ) ⊆ U) :
     ∀ᶠ t in 𝓝[<] T, riemannianBallOf (A.flow.base.metric t) p ρ ⊆ U := by
-  obtain ⟨δ, hδ, -, hδball⟩ := exists_pos_moving_closedBall_subset_terminal_ball A.flow A.equation
-    A.lt (fun _ h => h) (fun _ h => h) p hρ (by linarith : ρ < 2 * ρ)
-    ((isClosed_le (Geometry.Riemannian.continuous_riemannianEDist _ p)
-      continuous_const).isCompact)
-  filter_upwards [Ioo_mem_nhdsLT (sub_lt_self T hδ)] with t ht y hy
-  have hy' : riemannianEDistOf (A.flow.base.metric t) p y ≤ ENNReal.ofReal ρ :=
-    le_of_lt (show riemannianEDistOf (A.flow.base.metric t) p y < ENNReal.ofReal ρ from hy)
-  exact hUT ((hδball t ⟨ht.1.le, ht.2.le⟩).1 hy')
+  have hleft : (RealTimeInterval.closed a T A.lt.le).carrier ∈ 𝓝[<] T := by
+    refine mem_of_superset (Ioo_mem_nhdsLT A.lt) ?_
+    intro t ht
+    exact ⟨ht.1.le, ht.2.le⟩
+  exact DifferentialGeometry.Geometry.Metric.eventually_ball_subset_of_terminal_ball
+    (g := A.flow.base.metric) (J := (RealTimeInterval.closed a T A.lt.le).carrier)
+    ⟨A.lt.le, le_rfl⟩ hleft A.equation.smoothMetric.metricTensor_cont p U hρ (by linarith)
+    ((isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (A.flow.base.metric T) p)
+      continuous_const).isCompact) hUT
 
 theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_bound_static
     {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.ClosedSlab a T)

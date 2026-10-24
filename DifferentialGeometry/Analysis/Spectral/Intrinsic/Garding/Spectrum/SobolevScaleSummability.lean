@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+import DifferentialGeometry.Analysis.InnerProductSpace.FiniteParseval
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -161,10 +162,9 @@ theorem tensorParseval_l2Coeff_ofCompact_sq
     ∑' i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r s,
         (tensorL2Coeff (I := I) (M := M) h_compact u i) ^ 2 =
       ‖u‖ ^ 2 := by
-  rw [tensorParseval_norm_sq (I := I) (M := M) h_compact u]
-  refine tsum_congr (fun i => ?_)
-  rw [tensorL2Coeff_eq_inner (I := I) (M := M) h_compact u i,
-    Real.norm_eq_abs, sq_abs]
+  simpa only [tensorL2Coeff_eq_inner] using
+    HilbertBasis.tsum_sq_inner_eq_norm_sq
+      (tensorResolventHilbertEigenbasisSigma (I := I) (M := M) h_compact) u
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -37,7 +37,11 @@ theorem initial_freeFactorBound_of_finite_groups (P : OrientedThreeStage.{u})
   refine ⟨N, hN, ?_⟩
   intro p G hG hfinite hfactor
   let := hf p
-  exact (DifferentialGeometry.GroupTheory.finite_freeFactor_card_le hfactor).trans (hb p)
+  rcases DifferentialGeometry.GroupTheory.finite_freeFactor_card_dichotomy hfactor with hcard | hcard
+  · rw [hcard]
+    omega
+  · rw [hcard]
+    exact hb p
 
 theorem uniformHistoryDegree_of_finite_initial_groups
     (P : OrientedThreeStage.{u}) (g : P.Metric)

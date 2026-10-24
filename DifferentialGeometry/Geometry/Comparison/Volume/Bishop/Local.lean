@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -300,27 +301,22 @@ theorem localBall_cross
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) r) ≤
           localBallVolume (I := I) g p r *
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank Real E - 1) R) := by
-  obtain ⟨ρc, hρc, hcross⟩ :=
-    exists_radius_normalBallVolume_mul_hyperbolicRadialVolume_le (I := I) g p q hq hRic
   obtain ⟨ri, hri, hiinj⟩ :=
     exists_pos_injOn_metric_ball (I := I) g p
   let re : Real := expDiffeoRadius (I := I) g hEnorm p
-  let a : Real := min ρc (min re ri)
+  let a : Real := min re ri
   let ρ : Real := a / 2
   have hre : 0 < re := by
     simpa only [re] using expDiffeoRadius_pos (I := I) g hEnorm p
   have ha : 0 < a := by
-    simpa only [a] using lt_min hρc (lt_min hre hri)
+    simpa only [a] using lt_min hre hri
   have hρ : 0 < ρ := by
     simpa only [ρ] using div_pos ha (by norm_num : (0 : Real) < 2)
   have hρa : ρ < a := by
     dsimp only [ρ]
     linarith
-  have hρc' : ρ < ρc := hρa.trans_le (min_le_left _ _)
-  have hρre : ρ < re :=
-    hρa.trans_le ((min_le_right _ _).trans (min_le_left _ _))
-  have hρri : ρ < ri :=
-    hρa.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+  have hρre : ρ < re := hρa.trans_le (min_le_left _ _)
+  have hρri : ρ < ri := hρa.trans_le (min_le_right _ _)
   have hriMem : ENNReal.ofReal ri ∈ injRadiusSet (I := I) g p := by
     rw [mem_injRadiusSet_iff]
     rw [Metric.eball_ofReal]
@@ -328,16 +324,58 @@ theorem localBall_cross
   have hρinj : ENNReal.ofReal ρ < injRadius (I := I) g p := by
     exact ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hρ.le).2 hρri).trans_le
       (le_injRadius_of_mem (I := I) g p hriMem)
+  have hlocal : ∀ {s : Real}, 0 < s → s < re →
+      localBallVolume (I := I) g p s =
+        riemannianVolumeMeasure (I := I) (M := M) g
+          {y : M | Manifold.riemannianEDist I p y < ENNReal.ofReal s} := by
+    intro s hs hse
+    rw [localBall_eq_normal (I := I) g hEnorm p hs hse, normalBallVolume,
+      framedBall_eq_small (I := I) g hEnorm p hs hse]
+    rfl
+  let n : Nat := Module.finrank Real E
+  let c : Real := (n : Real) * euclideanUnitBallVolume n
+  have hc : 0 < c := by
+    exact mul_pos (Nat.cast_pos.mpr (NeZero.pos n)) (euclideanUnitBallVolume_pos n)
+  have hmodel : ∀ s : Real,
+      modelVolume (-(q ^ 2)) n s =
+        c * hyperbolicRadialVolume q (n - 1) s := by
+    intro s
+    simpa only [c, n] using modelVolume_neg_sq q n s hq
   refine ⟨ρ, hρ, hρinj, ?_⟩
   intro r R hr hrR hRρ
   have hR : 0 < R := hr.trans_le hrR
-  have hRexp : R < expDiffeoRadius (I := I) g hEnorm p := by
-    simpa only [re] using hRρ.trans hρre
-  have hrexp : r < expDiffeoRadius (I := I) g hEnorm p :=
-    hrR.trans_lt hRexp
-  rw [localBall_eq_normal (I := I) g hEnorm p hR hRexp,
-    localBall_eq_normal (I := I) g hEnorm p hr hrexp]
-  exact hcross hr hrR (hRρ.trans hρc')
+  have hRexp : R < re := hRρ.trans hρre
+  have hrexp : r < re := hrR.trans_lt hRexp
+  have hRicOn : ricciBoundedBelowOn (I := I) g
+      {y : M | Manifold.riemannianEDist I p y < ENNReal.ofReal R}
+      (((Module.finrank Real E - 1 : Nat) : Real) * (-(q ^ 2))) := by
+    simpa only [mul_neg] using
+      (ricciBoundedBelowOn_of_global (I := I) (g := g) hRic)
+  have hcross := modelVolume_cross_endpoint_of_ricciBoundedBelowOn
+    (I := I) (K := -(q ^ 2)) g hEnorm p hr hrR
+      (fun hK => by nlinarith [sq_nonneg q]) hRicOn
+  rw [hlocal hR hRexp, hlocal hr hrexp]
+  have hcross' : riemannianVolumeMeasure (I := I) (M := M) g
+        {y : M | Manifold.riemannianEDist I p y < ENNReal.ofReal R} *
+        (ENNReal.ofReal c *
+          ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) r)) ≤
+      (ENNReal.ofReal c *
+          ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) R)) *
+        riemannianVolumeMeasure (I := I) (M := M) g
+          {y : M | Manifold.riemannianEDist I p y < ENNReal.ofReal r} := by
+    simpa only [n, hmodel, ENNReal.ofReal_mul hc.le] using hcross
+  have hcancel : ENNReal.ofReal c *
+      (riemannianVolumeMeasure (I := I) (M := M) g
+          {y : M | Manifold.riemannianEDist I p y < ENNReal.ofReal R} *
+        ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) r)) ≤
+      ENNReal.ofReal c *
+        (ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) R) *
+          riemannianVolumeMeasure (I := I) (M := M) g
+            {y : M | Manifold.riemannianEDist I p y < ENNReal.ofReal r}) := by
+    simpa only [mul_comm, mul_left_comm, mul_assoc] using hcross'
+  have hout := (ENNReal.mul_le_mul_iff_right
+    (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top).mp hcancel
+  simpa only [n, mul_comm, mul_left_comm, mul_assoc] using hout
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

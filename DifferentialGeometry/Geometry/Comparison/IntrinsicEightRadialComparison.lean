@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.HyperbolicInterpolation
 import DifferentialGeometry.Geometry.Comparison.IntrinsicEightInterpolation
+import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
 
 set_option autoImplicit false
 
@@ -32,11 +33,13 @@ theorem comparisonAngleNegCurvature_le_of_intrinsic_8_buffer_segment
         (dist (σ ⟨A, ⟨hA.le, le_rfl⟩⟩) z) ≤
       comparisonAngleNegCurvature κ t (dist (σ ⟨0, ⟨le_rfl, hA.le⟩⟩) z)
         (dist (σ ⟨t, ⟨ht.1.le, ht.2⟩⟩) z) := by
-  apply comparisonAngleNegCurvature_le_of_cosh_interpolate hκ ht.1 ht.2 (dist_pos.mpr hne)
-  have h := hyperbolicInterpolate_le_of_intrinsic_8_buffer
-    hcurves o hκ hR hlocal hA σ hσ hσmem hz hzero hend t ⟨ht.1.le, ht.2⟩
-  rw [IccExtend_of_mem hA.le σ ⟨ht.1.le, ht.2⟩] at h
-  simpa only [dist_comm] using h
+  apply comparisonAngleNegCurvature_le_of_expanded_intrinsic_8_buffer_segment
+    hcurves o hκ hR hlocal hA σ hσ hσmem
+  · exact mem_closedBall.mpr (by linarith [mem_closedBall.mp hz])
+  · linarith
+  · linarith
+  · exact hne
+  · exact ht
 
 theorem comparisonAngleNegCurvature_le_of_radial_isometries_intrinsic_8_buffer
     (γ β : Icc (0 : ℝ) R → X) (hγ : Isometry γ) (hβ : Isometry β)
@@ -46,46 +49,45 @@ theorem comparisonAngleNegCurvature_le_of_radial_isometries_intrinsic_8_buffer
         (dist (γ ⟨R, ⟨hR.le, le_rfl⟩⟩) (β ⟨R, ⟨hR.le, le_rfl⟩⟩)) ≤
       comparisonAngleNegCurvature κ s t
         (dist (γ ⟨s, ⟨hs.1.le, hs.2⟩⟩) (β ⟨t, ⟨ht.1.le, ht.2⟩⟩)) := by
-  have hγrad (u : Icc (0 : ℝ) R) : dist o (γ u) = u.val := by
+  let x := γ ⟨R, ⟨hR.le, le_rfl⟩⟩
+  let y := β ⟨R, ⟨hR.le, le_rfl⟩⟩
+  have hxrad : dist o x = R := by
+    dsimp only [x]
     rw [← hγ0, hγ.dist_eq, Subtype.dist_eq, Real.dist_eq, zero_sub, abs_neg,
-      abs_of_nonneg u.property.1]
-  have hβrad (u : Icc (0 : ℝ) R) : dist o (β u) = u.val := by
+      abs_of_nonneg hR.le]
+  have hyrad : dist o y = R := by
+    dsimp only [y]
     rw [← hβ0, hβ.dist_eq, Subtype.dist_eq, Real.dist_eq, zero_sub, abs_neg,
-      abs_of_nonneg u.property.1]
-  have hγmem (u : Icc (0 : ℝ) R) : γ u ∈ closedBall o R := by
-    rw [mem_closedBall, dist_comm, hγrad]
-    exact u.property.2
-  have hβmem (u : Icc (0 : ℝ) R) : β u ∈ closedBall o R := by
-    rw [mem_closedBall, dist_comm, hβrad]
-    exact u.property.2
-  have hγlarge (u : Icc (0 : ℝ) R) : γ u ∈ closedBall o (3 * R / 2) :=
-    (closedBall_subset_closedBall (by linarith)) (hγmem u)
-  have hβlarge (u : Icc (0 : ℝ) R) : β u ∈ closedBall o (3 * R / 2) :=
-    (closedBall_subset_closedBall (by linarith)) (hβmem u)
-  have hdist (u v : Icc (0 : ℝ) R) : dist (γ u) (β v) ≤ 2 * R := by
-    have h := dist_triangle (γ u) o (β v)
-    rw [dist_comm (γ u) o, hγrad, hβrad] at h
-    linarith [u.property.2, v.property.2]
-  have hfirst := comparisonAngleNegCurvature_le_of_intrinsic_8_buffer_segment
-    hcurves o hκ hR hlocal hR γ hγ hγlarge
-    (hβmem ⟨R, ⟨hR.le, le_rfl⟩⟩)
-    (by rw [hγ0, dist_comm, hβrad]; linarith)
-    (by rw [dist_comm]; exact hdist _ _)
-    (by rw [hγ0]; exact dist_pos.mp (by rw [hβrad]; exact hR)) hs
-  rw [hγ0, hβrad] at hfirst
-  have hsecond := comparisonAngleNegCurvature_le_of_intrinsic_8_buffer_segment
-    hcurves o hκ hR hlocal hR β hβ hβlarge
-    (hγmem ⟨s, ⟨hs.1.le, hs.2⟩⟩)
-    (by rw [hβ0, dist_comm, hγrad]; linarith [hs.2])
-    (hdist _ _)
-    (by rw [hβ0]; exact dist_pos.mp (by rw [hγrad]; exact hs.1)) ht
-  rw [hβ0, hγrad] at hsecond
-  have hsecond' : comparisonAngleNegCurvature κ s R
-      (dist (γ ⟨s, ⟨hs.1.le, hs.2⟩⟩) (β ⟨R, ⟨hR.le, le_rfl⟩⟩)) ≤
-      comparisonAngleNegCurvature κ s t
-      (dist (γ ⟨s, ⟨hs.1.le, hs.2⟩⟩) (β ⟨t, ⟨ht.1.le, ht.2⟩⟩)) := by
-    simpa only [comparisonAngleNegCurvature_comm κ R s,
-      comparisonAngleNegCurvature_comm κ t s, dist_comm] using hsecond
-  exact hfirst.trans hsecond'
+      abs_of_nonneg hR.le]
+  have hq : o ∈ ball o (R / 2) := by
+    rw [mem_ball, dist_self]
+    linarith
+  have hx : x ∈ closedBall o R := by
+    rw [mem_closedBall, dist_comm]
+    exact le_of_eq hxrad
+  have hy : y ∈ closedBall o R := by
+    rw [mem_closedBall, dist_comm]
+    exact le_of_eq hyrad
+  let γ' : Icc (0 : ℝ) (dist o x) → X := fun u =>
+    γ ⟨u.val, ⟨u.property.1, by simpa only [hxrad] using u.property.2⟩⟩
+  let β' : Icc (0 : ℝ) (dist o y) → X := fun u =>
+    β ⟨u.val, ⟨u.property.1, by simpa only [hyrad] using u.property.2⟩⟩
+  have hγ' : Isometry γ' := hγ.comp (Isometry.of_dist_eq fun _ _ => rfl)
+  have hβ' : Isometry β' := hβ.comp (Isometry.of_dist_eq fun _ _ => rfl)
+  have hγ'0 : γ' ⟨0, ⟨le_rfl, dist_nonneg⟩⟩ = o := by
+    simpa only [γ'] using hγ0
+  have hβ'0 : β' ⟨0, ⟨le_rfl, dist_nonneg⟩⟩ = o := by
+    simpa only [β'] using hβ0
+  have hγ'end : γ' ⟨dist o x, ⟨dist_nonneg, le_rfl⟩⟩ = x := by
+    apply congrArg γ
+    exact Subtype.ext hxrad
+  have hβ'end : β' ⟨dist o y, ⟨dist_nonneg, le_rfl⟩⟩ = y := by
+    apply congrArg β
+    exact Subtype.ext hyrad
+  have h := comparisonAngleNegCurvature_le_of_nested_radial_prefixes_intrinsic_8_buffer
+    hcurves o hκ hR hlocal hq hx hy γ' β' hγ' hβ' hγ'0 hβ'0 hγ'end hβ'end
+    (s := s) (t := t) (u := R) (v := R) hs.1 hs.2
+    (by rw [hxrad]) ht.1 ht.2 (by rw [hyrad])
+  simpa only [γ', β'] using h
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -213,7 +213,7 @@ open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
-open Bundle
+open _root_.Bundle
 
 theorem le_zero_of_forall_exp_mul_le {u c B : ℝ} (hc : 0 < c)
     (h : ∀ a : ℝ, a < 0 → u ≤ Real.exp (c * a) * B) : u ≤ 0 := by

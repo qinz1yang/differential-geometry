@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+import DifferentialGeometry.Analysis.Calculus.Contraction
 
 open Set Topology
 
@@ -144,32 +145,14 @@ theorem eq_of_snd_eq_of_isStableCrossingBlock {f : EuclideanSpace ℝ (Fin 2) �
   obtain ⟨hay, hby⟩ := hgraph y hy hyB
   obtain ⟨haz, hbz⟩ := hgraph z hz hzB
   obtain ⟨-, hη, hLa, hLb, hmar, -, -, -, -, -, -, -, -, -, -, -, hLipa, hLipb, -, -⟩ := h
-  have hP : (0 : ℝ) ≤ |(A (ec y)).1 - (A (ec z)).1| := abs_nonneg _
-  have hQ : (0 : ℝ) ≤ |(A (ec y)).2.1 - (A (ec z)).2.1| := abs_nonneg _
-  have h1 : |(A (ec y)).1 - (A (ec z)).1| ≤ La * |(A (ec y)).2.1 - (A (ec z)).2.1| := by
-    rw [hay, haz, ht]
-    exact hLipa _ _ _
-  have h2 : |(A (ec y)).2.1 - (A (ec z)).2.1| ≤ Lb * |(A (ec y)).1 - (A (ec z)).1| := by
-    rw [hby, hbz, ht]
-    exact hLipb _ _ _
-  have h3 : La * |(A (ec y)).2.1 - (A (ec z)).2.1| ≤ La * (Lb * |(A (ec y)).1 - (A (ec z)).1|) :=
-    mul_le_mul_of_nonneg_left h2 hLa
-  have h5 : La * Lb * |(A (ec y)).1 - (A (ec z)).1| ≤ (1 - η) * |(A (ec y)).1 - (A (ec z)).1| :=
-    mul_le_mul_of_nonneg_right hmar hP
-  have hu : (A (ec y)).1 = (A (ec z)).1 := by
-    have hzero : |(A (ec y)).1 - (A (ec z)).1| = 0 := by
-      by_contra hne
-      have hpos : 0 < |(A (ec y)).1 - (A (ec z)).1| := lt_of_le_of_ne hP (Ne.symm hne)
-      nlinarith [h1, h3, h5, hpos, hη]
-    exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
-  have hv : (A (ec y)).2.1 = (A (ec z)).2.1 := by
-    have hzero : |(A (ec y)).2.1 - (A (ec z)).2.1| = 0 := by
-      have : |(A (ec y)).2.1 - (A (ec z)).2.1| ≤ 0 := by
-        have hu0 : |(A (ec y)).1 - (A (ec z)).1| = 0 := by
-          rw [hu, sub_self, abs_zero]
-        nlinarith [h2, hu0]
-      exact le_antisymm this hQ
-    exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
+  have hprod : La * Lb < 1 := by linarith
+  have haz' : (A (ec z)).1 = a ((A (ec z)).2.1, (A (ec y)).2.2) := by
+    simpa only [← ht] using haz
+  have hbz' : (A (ec z)).2.1 = b ((A (ec z)).1, (A (ec y)).2.2) := by
+    simpa only [← ht] using hbz
+  obtain ⟨hu, hv⟩ :=
+    DifferentialGeometry.Analysis.eq_of_eq_of_lipschitz hLa hLb hprod hLipa hLipb
+      hay hby haz' hbz'
   have hAeq : A (ec y) = A (ec z) := Prod.ext_iff.2 ⟨hu, Prod.ext_iff.2 ⟨hv, ht⟩⟩
   have hecyz : ec y = ec z := by
     have := congrArg (⇑A.symm) hAeq

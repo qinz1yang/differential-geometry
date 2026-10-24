@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Connection.CovariantDerivative.Continuity
 
 set_option autoImplicit false
 
@@ -31,215 +32,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
-
-private theorem contAt_sum
-    {X F ι : Type*} [TopologicalSpace X] [AddCommMonoid F]
-    [TopologicalSpace F] [ContinuousAdd F]
-    {x : X} (s : Finset ι) (f : ι → X → F)
-    (hf : ∀ i ∈ s, ContinuousAt (f i) x) :
-    ContinuousAt (fun y ↦ ∑ i ∈ s, f i y) x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (continuousAt_const : ContinuousAt (fun _ : X ↦ (0 : F)) x)
-  | @insert a s ha ih =>
-      have hadd := (hf a (Finset.mem_insert_self a s)).add
-        (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
-      have hfun : f a + (fun y ↦ ∑ i ∈ s, f i y) =
-          (fun y ↦ f a y + ∑ i ∈ s, f i y) := by rfl
-      rw [hfun] at hadd
-      simpa only [Finset.sum_insert ha] using hadd
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-private theorem movingCov_contOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
-    (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
-    {Ω K : Set Real} (hΩ : IsOpen Ω) (hK : K ⊆ Ω)
-    (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 2 alpha Ω)
-    (hY : ContMDiffOn (modelWithCornersSelf Real Real) I.tangent 2
-      (fun s : Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (alpha s) (Y s) : TangentBundle I M)) Ω)
-    (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D.regular) :
-    ContinuousOn
-      (fun s : Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s) :
-            TangentBundle I M)) K := by
-  classical
-  intro t ht
-  have htΩ : t ∈ Ω := hK ht
-  have halphaAt : ContMDiffAt (modelWithCornersSelf Real Real) I 2 alpha t :=
-    (halpha t htΩ).contMDiffAt (hΩ.mem_nhds htΩ)
-  have hYAt : ContMDiffAt (modelWithCornersSelf Real Real) I.tangent 2
-      (fun s : Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (alpha s) (Y s) : TangentBundle I M)) t :=
-    (hY t htΩ).contMDiffAt (hΩ.mem_nhds htΩ)
-  let e := trivializationAt E (TangentSpace I : M → Type _) (alpha t)
-  let u : Real → E := chartCurve (I := I) (alpha t) alpha
-  let rep : Real → E := chartRepAtBase (I := I) (alpha t) alpha Y
-  let tau : Real → Real := fun s ↦ T - s ^ 2
-  have htreg : tau t ∈ D.regular := hreg t ht
-  have hu2 : ContDiffAt Real 2 u t := by
-    have h := (contMDiffAt_extChartAt (I := I) (x := alpha t) (n := 2)).comp t halphaAt
-    exact contMDiffAt_iff_contDiffAt.mp h
-  have hrep2 : ContDiffAt Real 2 rep t := by
-    have hcoord := (Bundle.contMDiffAt_totalSpace.mp hYAt).2
-    have hcoord' : ContDiffAt Real 2
-        (fun s : Real ↦ (e (TotalSpace.mk' E (alpha s) (Y s))).2) t :=
-      contMDiffAt_iff_contDiffAt.mp hcoord
-    have hbase : ∀ᶠ s in 𝓝 t, alpha s ∈ e.baseSet :=
-      halphaAt.continuousAt.preimage_mem_nhds
-        (e.open_baseSet.mem_nhds
-          (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (alpha t)))
-    refine hcoord'.congr_of_eventuallyEq ?_
-    filter_upwards [hbase] with s hs
-    dsimp only [rep]
-    rw [chartRepAtBase_apply]
-    change (trivializationAt E (TangentSpace I) (alpha t)).continuousLinearMapAt
-        Real (alpha s) (Y s) = _
-    rw [(trivializationAt E (TangentSpace I) (alpha t)).continuousLinearMapAt_apply
-      (R := Real)]
-    rw [(trivializationAt E (TangentSpace I) (alpha t)).coe_linearMapAt_of_mem hs]
-  have hdu : ContinuousAt (deriv u) t := by
-    have hfd : ContDiffAt Real 1 (fderiv Real u) t :=
-      hu2.fderiv_right (m := 1) (by norm_num)
-    have happ := (hfd.clm_apply (contDiffAt_const (c := (1 : Real)))).continuousAt
-    have heq : (fun s ↦ fderiv Real u s (1 : Real)) = deriv u := by
-      funext s
-      exact fderiv_apply_one_eq_deriv
-    rw [heq] at happ
-    exact happ
-  have hdrep : ContinuousAt (deriv rep) t := by
-    have hfd : ContDiffAt Real 1 (fderiv Real rep) t :=
-      hrep2.fderiv_right (m := 1) (by norm_num)
-    have happ := (hfd.clm_apply (contDiffAt_const (c := (1 : Real)))).continuousAt
-    have heq : (fun s ↦ fderiv Real rep s (1 : Real)) = deriv rep := by
-      funext s
-      exact fderiv_apply_one_eq_deriv
-    rw [heq] at happ
-    exact happ
-  have hu : ContinuousAt u t := hu2.continuousAt
-  have hrep : ContinuousAt rep t := hrep2.continuousAt
-  have htau : ContinuousAt tau t :=
-    continuousAt_const.sub (continuousAt_id.pow 2)
-  have hGamma (i j k : Fin (Module.finrank Real E)) :
-      ContinuousAt
-        (fun s ↦ chartChristoffel (I := I) (S.family.metric (tau s))
-          (alpha t) i j k (u s)) t := by
-    have hu_mem : u t ∈ interior (extChartAt I (alpha t)).target := by
-      exact extChartAt_target_subset_interior_of_boundaryless (I := I) (alpha t)
-        ((extChartAt I (alpha t)).map_source
-          (mem_extChartAt_source (I := I) (alpha t)))
-    have hopen : IsOpen
-        (D.regular ×ˢ interior (extChartAt I (alpha t)).target) :=
-      D.regular_isOpen.prod isOpen_interior
-    have hraw := MetricFamilySmoothOn.chartChristoffelOnE_continuousOn
-      (I := I) (g_fam := S.family.metric) hS.smoothMetric
-      (J := D.regular) (fun _ hs ↦ hs) D.regular_isOpen.uniqueDiffOn
-      (alpha t) i j k
-    have hrawAt : ContinuousAt
-        (fun p : Real × E ↦ chartChristoffel (I := I)
-          (S.family.metric p.1) (alpha t) i j k p.2) (tau t, u t) :=
-      hraw.continuousAt (hopen.mem_nhds ⟨htreg, hu_mem⟩)
-    let base : Real → Real × E := fun s ↦ (tau s, u s)
-    have hbase : ContinuousAt base t := htau.prodMk hu
-    have hcomp : ContinuousAt
-        ((fun p : Real × E ↦ chartChristoffel (I := I)
-          (S.family.metric p.1) (alpha t) i j k p.2) ∘ base) t :=
-      ContinuousAt.comp (f := base) (x := t) hrawAt hbase
-    have hfun : ((fun p : Real × E ↦ chartChristoffel (I := I)
-        (S.family.metric p.1) (alpha t) i j k p.2) ∘ base) =
-        (fun s ↦ chartChristoffel (I := I) (S.family.metric (tau s))
-          (alpha t) i j k (u s)) := by rfl
-    rw [hfun] at hcomp
-    exact hcomp
-  have hchrist : ContinuousAt
-      (fun s ↦ chartChristoffelContraction (I := I)
-        (S.family.metric (tau s)) (alpha t) (deriv u s) (rep s) (u s)) t := by
-    unfold chartChristoffelContraction
-    refine contAt_sum Finset.univ _ (fun k _ ↦ ?_)
-    refine (contAt_sum Finset.univ _ (fun i _ ↦
-      contAt_sum Finset.univ _ (fun j _ ↦ ?_))).smul continuousAt_const
-    exact (((hGamma i j k).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.continuous.continuousAt.comp
-        hdu)).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.continuous.continuousAt.comp
-        hrep))
-  have hchart : ContinuousAt
-      (fun s ↦ chartCovDerivAlong (I := I) (S.base.metric (tau s))
-        (alpha t) alpha rep s) t := by
-    have hfun : (deriv rep + fun s ↦
-        chartChristoffelContraction (I := I)
-          (S.family.metric (tau s)) (alpha t) (deriv u s) (rep s) (u s)) =
-        (fun s ↦ chartCovDerivAlong (I := I) (S.base.metric (tau s))
-          (alpha t) alpha rep s) := by
-      funext s
-      rw [chartCovDerivAlong_def]
-      rfl
-    have hadd := hdrep.add hchrist
-    rw [hfun] at hadd
-    exact hadd
-  rw [FiberBundle.continuousWithinAt_totalSpace]
-  refine ⟨halphaAt.continuousAt.continuousWithinAt, ?_⟩
-  have hsrc : ∀ᶠ s in 𝓝 t, alpha s ∈ (chartAt H (alpha t)).source :=
-    halphaAt.continuousAt.preimage_mem_nhds
-      ((chartAt H (alpha t)).open_source.mem_nhds (mem_chart_source H (alpha t)))
-  have heq :
-      (fun s ↦
-        (e (TotalSpace.mk' E (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (tau s)) alpha Y s))).2)
-        =ᶠ[𝓝 t]
-      (fun s ↦ chartCovDerivAlong (I := I) (S.base.metric (tau s))
-        (alpha t) alpha rep s) := by
-    filter_upwards [hsrc, hΩ.mem_nhds htΩ] with s hs hsΩ
-    have halphaS : ContMDiffAt (modelWithCornersSelf Real Real) I 2 alpha s :=
-      (halpha s hsΩ).contMDiffAt (hΩ.mem_nhds hsΩ)
-    have hYS : ContMDiffAt (modelWithCornersSelf Real Real) I.tangent 2
-        (fun r : Real ↦
-          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-            (alpha r) (Y r) : TangentBundle I M)) s :=
-      (hY s hsΩ).contMDiffAt (hΩ.mem_nhds hsΩ)
-    have hYdiff := differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) hYS
-    have hinv := covDeriv_chartAt (I := I)
-      (S.base.metric (tau s)) alpha Y s (alpha t)
-      (halphaS.mdifferentiableAt (by norm_num)) hs hYdiff
-    have hbase : alpha s ∈ e.baseSet := by
-      simpa only [e, trivializationAt_baseSet_eq_chartAt_source] using hs
-    have hcoord :
-        (e (TotalSpace.mk' E (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (tau s)) alpha Y s))).2 =
-          e.continuousLinearMapAt Real (alpha s)
-            (covDerivAlong (I := I) (S.base.metric (tau s)) alpha Y s) := by
-      symm
-      rw [e.continuousLinearMapAt_apply (R := Real)]
-      rw [e.coe_linearMapAt_of_mem hbase]
-    rw [hcoord]
-    rw [← hinv]
-    exact (e.continuousLinearMapAt_symmL (R := Real) hbase _)
-  exact (hchart.congr_of_eventuallyEq heq).continuousWithinAt
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-private theorem movingCov_cont
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
-    (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
-    (halpha : ContMDiff (modelWithCornersSelf Real Real) I 2 alpha)
-    (hY : ContMDiff (modelWithCornersSelf Real Real) I.tangent 2
-      (fun s : Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (alpha s) (Y s) : TangentBundle I M)))
-    {K : Set Real} (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D.regular) :
-    ContinuousOn
-      (fun s : Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s) :
-            TangentBundle I M)) K :=
-  movingCov_contOn S hS T alpha Y isOpen_univ (Set.subset_univ K)
-    halpha.contMDiffOn hY.contMDiffOn hreg
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
@@ -319,14 +111,26 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
     with_unfolding_all exact h
   have hDYsec : Continuous (fun z : P ↦
       (TotalSpace.mk' E (base z) (DY z) : TangentBundle I M)) := by
-    have h := movingCov_contOn (I := I) S hS T alpha Y hΩ hseg halpha hY
-      (K := K) (by simpa only [K] using hreg)
+    have h := DifferentialGeometry.Geometry.Connection.continuousOn_covDerivAlong_of_contMDiff
+      (I := I) (M := M) (D := D) (g := S.family.metric)
+      hS.smoothMetric
+      (τ := fun s : Real => T - s ^ 2) (α := alpha) (Y := Y)
+      (K := K) (Ω := Ω)
+      (continuous_const.sub (continuous_id.pow 2)).continuousOn
+      (fun s hs => hreg s (by simpa only [K] using hs))
+      hΩ hseg halpha hY
     have h' := h.domRestrict
     with_unfolding_all exact h'
   have hDWsec : Continuous (fun z : P ↦
       (TotalSpace.mk' E (base z) (DW z) : TangentBundle I M)) := by
-    have h := movingCov_contOn (I := I) S hS T alpha W hΩ hseg halpha hW
-      (K := K) (by simpa only [K] using hreg)
+    have h := DifferentialGeometry.Geometry.Connection.continuousOn_covDerivAlong_of_contMDiff
+      (I := I) (M := M) (D := D) (g := S.family.metric)
+      hS.smoothMetric
+      (τ := fun s : Real => T - s ^ 2) (α := alpha) (Y := W)
+      (K := K) (Ω := Ω)
+      (continuous_const.sub (continuous_id.pow 2)).continuousOn
+      (fun s hs => hreg s (by simpa only [K] using hs))
+      hΩ hseg halpha hW
     have h' := h.domRestrict
     with_unfolding_all exact h'
   have hInner : Continuous (fun z : P ↦

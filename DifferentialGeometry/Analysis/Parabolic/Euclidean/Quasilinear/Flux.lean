@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
+import DifferentialGeometry.Analysis.Estimates.Bilinear
 
 noncomputable section
 
@@ -53,22 +54,7 @@ theorem fluxDiff_norm (A : U → G →L[ℝ] F)
     (hK : ‖A u₂‖ ≤ K) :
     ‖A u₁ d₁ - A u₂ d₂‖ ≤
       (L * ‖u₁ - u₂‖) * ‖d₁‖ + K * ‖d₁ - d₂‖ := by
-  have hsplit :
-      A u₁ d₁ - A u₂ d₂ =
-        (A u₁ - A u₂) d₁ + A u₂ (d₁ - d₂) := by
-    simp only [sub_apply, map_sub]
-    abel
-  rw [hsplit]
-  calc
-    ‖(A u₁ - A u₂) d₁ + A u₂ (d₁ - d₂)‖
-        ≤ ‖(A u₁ - A u₂) d₁‖ + ‖A u₂ (d₁ - d₂)‖ := norm_add_le _ _
-    _ ≤ (‖A u₁ - A u₂‖ * ‖d₁‖) +
-          (‖A u₂‖ * ‖d₁ - d₂‖) :=
-      add_le_add ((A u₁ - A u₂).le_opNorm d₁) ((A u₂).le_opNorm (d₁ - d₂))
-    _ ≤ (L * ‖u₁ - u₂‖) * ‖d₁‖ + K * ‖d₁ - d₂‖ := by
-      exact add_le_add
-        (mul_le_mul_of_nonneg_right hA (norm_nonneg _))
-        (mul_le_mul_of_nonneg_right hK (norm_nonneg _))
+  exact DifferentialGeometry.Analysis.norm_apply_sub_apply_le A hA hK
 
 def coeffBoundedContinuousFunction (A : U → G →L[ℝ] F) (hA : Continuous A)
     (K : ℝ) (hK0 : 0 ≤ K) (u : V →ᵇ U) (d : V →ᵇ G)
@@ -122,7 +108,7 @@ theorem coeffBoundedContinuousFunction_diff (A : U → G →L[ℝ] F) {L : ℝ�
       ‖A (u₁ x) (d₁ x) - A (u₂ x) (d₂ x)‖
           ≤ (L : ℝ) * ‖u₁ x - u₂ x‖ * ‖d₁ x‖ +
               K * ‖d₁ x - d₂ x‖ :=
-        fluxDiff_norm A (u₁ x) (u₂ x) (d₁ x) (d₂ x) hLipx (hK₂ x)
+        DifferentialGeometry.Analysis.norm_apply_sub_apply_le A hLipx (hK₂ x)
       _ ≤ (L : ℝ) * ‖u₁ - u₂‖ * ‖d₁‖ + K * ‖d₁ - d₂‖ := by
         have hu : ‖u₁ x - u₂ x‖ ≤ ‖u₁ - u₂‖ := by
           simpa only [BoundedContinuousFunction.sub_apply] using
@@ -161,8 +147,9 @@ theorem flux_difference_weighted_bound (A : U → G →L[ℝ] F) {L : ℝ≥0}
   have hLip : ‖A (u₁ (t, x)) - A (u₂ (t, x))‖ ≤
       (L : ℝ) * ‖u₁ (t, x) - u₂ (t, x)‖ := by
     simpa only [dist_eq_norm] using hA.dist_le_mul (u₁ (t, x)) (u₂ (t, x))
-  have hpoint := fluxDiff_norm A (u₁ (t, x)) (u₂ (t, x))
-    (d₁ (t, x)) (d₂ (t, x)) hLip (hK₂ (t, x))
+  have hpoint := DifferentialGeometry.Analysis.norm_apply_sub_apply_le A
+    (u₁ := u₁ (t, x)) (u₂ := u₂ (t, x)) (d₁ := d₁ (t, x)) (d₂ := d₂ (t, x))
+    hLip (hK₂ (t, x))
   have hu' := hu t x ht hT
   have hd₁' := hd₁ t x ht hT
   have hdΔ' := hdΔ t x ht hT
@@ -244,43 +231,7 @@ theorem correctionDiff_norm (C : U → G →L[ℝ] H →L[ℝ] F)
       (L * ‖u₁ - u₂‖) * ‖d₁‖ * ‖e₁‖ +
         (K * ‖d₁ - d₂‖) * ‖e₁‖ +
         (K * ‖d₂‖) * ‖e₁ - e₂‖ := by
-  have hsplit :
-      C u₁ d₁ e₁ - C u₂ d₂ e₂ =
-        (C u₁ - C u₂) d₁ e₁ +
-          C u₂ (d₁ - d₂) e₁ + C u₂ d₂ (e₁ - e₂) := by
-    simp only [sub_apply, map_sub]
-    abel
-  rw [hsplit]
-  calc
-    ‖(C u₁ - C u₂) d₁ e₁ + C u₂ (d₁ - d₂) e₁ + C u₂ d₂ (e₁ - e₂)‖
-        ≤ ‖(C u₁ - C u₂) d₁ e₁‖ + ‖C u₂ (d₁ - d₂) e₁‖ +
-            ‖C u₂ d₂ (e₁ - e₂)‖ := by
-          exact (norm_add_le _ _).trans
-            (add_le_add (norm_add_le _ _) le_rfl)
-    _ ≤ (‖C u₁ - C u₂‖ * ‖d₁‖) * ‖e₁‖ +
-          (‖C u₂‖ * ‖d₁ - d₂‖) * ‖e₁‖ +
-          (‖C u₂‖ * ‖d₂‖) * ‖e₁ - e₂‖ := by
-      exact add_le_add
-        (add_le_add
-          (((C u₁ - C u₂) d₁).le_opNorm e₁ |>.trans
-            (mul_le_mul_of_nonneg_right ((C u₁ - C u₂).le_opNorm d₁)
-              (norm_nonneg _)))
-          (((C u₂) (d₁ - d₂)).le_opNorm e₁ |>.trans
-            (mul_le_mul_of_nonneg_right ((C u₂).le_opNorm (d₁ - d₂))
-              (norm_nonneg _))))
-        (((C u₂) d₂).le_opNorm (e₁ - e₂) |>.trans
-          (mul_le_mul_of_nonneg_right ((C u₂).le_opNorm d₂) (norm_nonneg _)))
-    _ ≤ (L * ‖u₁ - u₂‖) * ‖d₁‖ * ‖e₁‖ +
-          (K * ‖d₁ - d₂‖) * ‖e₁‖ +
-          (K * ‖d₂‖) * ‖e₁ - e₂‖ := by
-      exact add_le_add
-        (add_le_add
-          (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_right hC (norm_nonneg _)) (norm_nonneg _))
-          (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_right hK (norm_nonneg _)) (norm_nonneg _)))
-        (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right hK (norm_nonneg _)) (norm_nonneg _))
+  exact DifferentialGeometry.Analysis.norm_apply_apply_sub_apply_apply_le C hC hK
 
 end Correction
 
@@ -317,9 +268,9 @@ theorem correction_difference_weighted_bound (C : U → G →L[ℝ] H →L[ℝ] 
   have hLip : ‖C (u₁ (t, x)) - C (u₂ (t, x))‖ ≤
       (L : ℝ) * ‖u₁ (t, x) - u₂ (t, x)‖ := by
     simpa only [dist_eq_norm] using hC.dist_le_mul (u₁ (t, x)) (u₂ (t, x))
-  have hpoint := correctionDiff_norm C (u₁ (t, x)) (u₂ (t, x))
-    (d₁ (t, x)) (d₂ (t, x)) (e₁ (t, x)) (e₂ (t, x))
-    hLip (hK₂ (t, x))
+  have hpoint := DifferentialGeometry.Analysis.norm_apply_apply_sub_apply_apply_le C
+    (u₁ := u₁ (t, x)) (u₂ := u₂ (t, x)) (d₁ := d₁ (t, x)) (d₂ := d₂ (t, x))
+    (e₁ := e₁ (t, x)) (e₂ := e₂ (t, x)) hLip (hK₂ (t, x))
   have hu' := hu t x ht hT
   have hd₁' := hd₁ t x ht hT
   have hd₂' := hd₂ t x ht hT

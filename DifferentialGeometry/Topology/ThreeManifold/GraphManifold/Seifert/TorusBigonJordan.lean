@@ -138,13 +138,11 @@ theorem not_mem_bigonRegion_of_connected {γ : ℝ → ℝ × ℝ} {t₁ t₂ : 
   have hLZC : L '' Z ⊆ Cᶜ := by
     rintro _ ⟨z, hz, rfl⟩ ⟨w, hw, hwz⟩
     exact Set.disjoint_left.mp hZJ hz (L.injective hwz ▸ hw)
-  have hout : L x ∈ Schoenflies.outside C := by
-    refine ⟨hLZC (mem_image_of_mem L hx), fun hb => ?_⟩
-    have hsub := hLZ.subset_connectedComponentIn (mem_image_of_mem L hx) hLZC
-    have hLZb : Bornology.IsBounded (L '' Z) := hb.subset hsub
+  have hunb : ¬ Bornology.IsBounded (L '' Z) := by
+    intro hb
     have hZb' : Bornology.IsBounded Z := by
       have := (ContinuousLinearMap.lipschitzWith
-        (L.symm : Schoenflies.Plane →L[ℝ] ℝ × ℝ)).isBounded_image hLZb
+        (L.symm : Schoenflies.Plane →L[ℝ] ℝ × ℝ)).isBounded_image hb
       have he : ((L.symm : Schoenflies.Plane →L[ℝ] ℝ × ℝ) : Schoenflies.Plane → ℝ × ℝ) ''
           (L '' Z) = Z := by
         change L.symm '' (L '' Z) = Z
@@ -155,11 +153,15 @@ theorem not_mem_bigonRegion_of_connected {γ : ℝ → ℝ × ℝ} {t₁ t₂ : 
     have := hR hz
     rw [mem_closedBall, dist_zero_right] at this
     linarith
-  intro hreg
-  have hdisj : Disjoint (Schoenflies.outside C) (closure (Schoenflies.inside C)) :=
-    (Schoenflies.disjoint_inside_outside.symm).closure_right
-      (Schoenflies.isOpen_outside hsep.isClosed)
-  exact Set.disjoint_left.mp hdisj hout hreg
+  obtain ⟨W, V, hWV, hSW⟩ := hsep.exists_isRegionPair_subset hLZ
+    ⟨L x, mem_image_of_mem L hx⟩ (Set.disjoint_left.mpr fun y hy hyC => hLZC hy hyC)
+  have hout : L x ∈ Schoenflies.outside C := by
+    rcases hWV with ⟨rfl, -⟩ | ⟨rfl, -⟩
+    · exact absurd (hsep.isBounded_inside.subset hSW) hunb
+    · exact hSW (mem_image_of_mem L hx)
+  change L x ∈ (closure (Schoenflies.inside C))ᶜ
+  rw [← hsep.outside_eq_compl_closure_inside]
+  exact hout
 
 theorem subset_bigonInside_of_connected {γ : ℝ → ℝ × ℝ} {t₁ t₂ : ℝ}
     {Z : Set (ℝ × ℝ)} (hZ : IsPreconnected Z) (hZJ : Disjoint Z (bigonCurveSet γ t₁ t₂))

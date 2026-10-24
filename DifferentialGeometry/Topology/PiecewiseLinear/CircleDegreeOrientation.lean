@@ -33,44 +33,51 @@ theorem euclideanSphereDegree_sphereReflection :
   rw [heq, euclideanSphereDegree_linearIsometryEquiv, hdet]
   norm_num
 
-theorem euclideanSphereDegree_eq_one_of_hasIncreasingCircleLift
-    (τ : S1 ≃ₜ S1)
-    (hτ : HasIncreasingCircleLift
-      (fun θ => planarCircleParam.symm (τ (planarCircleParam θ)))) :
-    euclideanSphereDegree τ.toHomotopyEquiv.toFun = 1 := by
-  let ψ : loopCircle ≃ₜ loopCircle :=
-    (planarCircleParam.trans τ).trans planarCircleParam.symm
-  obtain ⟨H, hH, -, hH0, hH1⟩ := exists_isotopy_circle_of_hasIncreasingCircleLift ψ hτ
-  let K : (ContinuousMap.id S1).Homotopy τ.toHomotopyEquiv.toFun := {
-    toFun := fun p => planarCircleParam (H p.1 (planarCircleParam.symm p.2))
-    continuous_toFun := planarCircleParam.continuous.comp
-      (hH.comp (continuous_fst.prodMk (planarCircleParam.symm.continuous.comp continuous_snd)))
-    map_zero_left := fun z => by
-      rw [hH0]
-      exact planarCircleParam.apply_symm_apply z
-    map_one_left := fun z => by
-      rw [hH1]
-      change planarCircleParam (planarCircleParam.symm
-        (τ (planarCircleParam (planarCircleParam.symm z)))) = τ z
-      rw [planarCircleParam.apply_symm_apply, planarCircleParam.apply_symm_apply] }
-  exact (euclideanSphereDegree_eq_of_homotopy K).symm.trans euclideanSphereDegree_id
-
 theorem euclideanSphereDegree_eq_one_iff_hasIncreasingCircleLift
     (τ : S1 ≃ₜ S1) :
     euclideanSphereDegree τ.toHomotopyEquiv.toFun = 1 ↔
       HasIncreasingCircleLift
         (fun θ => planarCircleParam.symm (τ (planarCircleParam θ))) := by
+  have hmain : ∀ (σ : S1 ≃ₜ S1),
+      HasIncreasingCircleLift
+        (fun θ => planarCircleParam.symm (σ (planarCircleParam θ))) →
+      euclideanSphereDegree σ.toHomotopyEquiv.toFun = 1 := by
+    intro σ hσ
+    let ψ : loopCircle ≃ₜ loopCircle :=
+      (planarCircleParam.trans σ).trans planarCircleParam.symm
+    obtain ⟨H, hH, -, hH0, hH1⟩ := exists_isotopy_circle_of_hasIncreasingCircleLift ψ hσ
+    let K : (ContinuousMap.id S1).Homotopy σ.toHomotopyEquiv.toFun := {
+      toFun := fun p => planarCircleParam (H p.1 (planarCircleParam.symm p.2))
+      continuous_toFun := planarCircleParam.continuous.comp
+        (hH.comp (continuous_fst.prodMk
+          (planarCircleParam.symm.continuous.comp continuous_snd)))
+      map_zero_left := fun z => by
+        rw [hH0]
+        exact planarCircleParam.apply_symm_apply z
+      map_one_left := fun z => by
+        rw [hH1]
+        change planarCircleParam (planarCircleParam.symm
+          (σ (planarCircleParam (planarCircleParam.symm z)))) = σ z
+        rw [planarCircleParam.apply_symm_apply, planarCircleParam.apply_symm_apply] }
+    exact (euclideanSphereDegree_eq_of_homotopy K).symm.trans euclideanSphereDegree_id
   constructor
   · intro hdeg
     by_contra hneg
     have hp := (hasIncreasingCircleLift_reflect_iff τ).mpr hneg
-    have h := euclideanSphereDegree_eq_one_of_hasIncreasingCircleLift
-      (τ.trans sphereReflection) hp
+    have h := hmain (τ.trans sphereReflection) hp
     have heq : (τ.trans sphereReflection).toHomotopyEquiv.toFun =
         sphereReflection.toHomotopyEquiv.toFun.comp τ.toHomotopyEquiv.toFun := rfl
     rw [heq, euclideanSphereDegree_comp, euclideanSphereDegree_sphereReflection, hdeg] at h
     norm_num at h
-  · exact euclideanSphereDegree_eq_one_of_hasIncreasingCircleLift τ
+  · intro h
+    exact hmain τ h
+
+theorem euclideanSphereDegree_eq_one_of_hasIncreasingCircleLift
+    (τ : S1 ≃ₜ S1)
+    (hτ : HasIncreasingCircleLift
+      (fun θ => planarCircleParam.symm (τ (planarCircleParam θ)))) :
+    euclideanSphereDegree τ.toHomotopyEquiv.toFun = 1 :=
+  (euclideanSphereDegree_eq_one_iff_hasIncreasingCircleLift τ).mpr hτ
 
 noncomputable def circleSphereHomeomorph {F : Type*} [NormedAddCommGroup F]
     {S : Set F} {g : loopCircle → F} (hgc : Continuous g) (hgb : BijOn g univ S)

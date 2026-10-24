@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 
 set_option autoImplicit false
 
@@ -22,31 +23,12 @@ variable {W : CompactCarrier.{u}}
 theorem mfderiv_eq_zero_of_isLocalMax {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : W.model.IsInteriorPoint x) (hf : IsLocalMax f x) :
     mfderiv W.model 𝓘(ℝ, ℝ) f x = 0 := by
-  by_cases hd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x
-  · rw [hd.mfderiv]
-    have h0 : fderivWithin ℝ (writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x f) (range W.model)
-        ((extChartAt W.model x) x) = 0 := by
-      rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)]
-      apply IsLocalMax.fderiv_eq_zero
-      have hw : writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x f = f ∘ (extChartAt W.model x).symm := by
-        ext y
-        simp [writtenInExtChartAt]
-      rw [hw]
-      apply IsLocalMax.comp_continuous
-      · rw [extChartAt_to_inv]
-        exact hf
-      · exact continuousAt_extChartAt_symm x
-    rw [h0]
-    ext v
-    simp
-  · exact mfderiv_zero_of_not_mdifferentiableAt hd
+  exact DifferentialGeometry.Geometry.Manifold.mfderiv_eq_zero_of_isLocalMax (I := W.model) hx hf
 
 theorem exists_gt_of_mfderiv_ne_zero {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : W.model.IsInteriorPoint x) (hf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
     {U : Set W.Carrier} (hU : U ∈ 𝓝 x) : ∃ y ∈ U, f x < f y := by
-  by_contra h
-  simp only [not_exists, not_and, not_lt] at h
-  exact hf (mfderiv_eq_zero_of_isLocalMax hx (Filter.mem_of_superset hU h))
+  exact DifferentialGeometry.Geometry.Manifold.exists_gt_of_mfderiv_ne_zero (I := W.model) hx hf hU
 
 end Fermat
 

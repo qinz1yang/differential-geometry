@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionMetric
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
+import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+import DifferentialGeometry.Geometry.Metric.Distance.Topology
+import DifferentialGeometry.Geometry.Metric.Quotient
 
 noncomputable section
 
@@ -112,29 +115,37 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
     exact ⟨u, hu, hfiber heu⟩
   have hlabel := OrbifoldThinRegions.ball_subset_interior_thinRegion_of_quotient_image_subset
     (by decide : 1 ≤ 3) σ.range hΓ r S hp hmodel
-  by_contra hnot
-  have hd := lt_of_not_ge hnot
-  obtain ⟨a, ha0, hda, ham⟩ := ENNReal.lt_iff_exists_real_btwn.mp hd
-  have hminpos : 0 < min R (|b q - b p| / Real.sqrt (-κ)) :=
-    ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hd)
-  have ha : a < min R (|b q - b p| / Real.sqrt (-κ)) :=
-    (ENNReal.ofReal_lt_ofReal_iff hminpos).mp ham
-  have haR := ha.trans_le (min_le_left _ _)
-  have hascalar := ha.trans_le (min_le_right _ _)
-  have hs : 0 < Real.sqrt (-κ) := Real.sqrt_pos.mpr (neg_pos.mpr hκ)
-  have hy : pH q ∈ riemannianBallOf g (pH p) a := hda
-  have he := image_ball_normalizedUniversalCoverProjection_original_metric g hg κ hκ x₀ hsec i p a
-  have hyimage : pH q ∈ pH '' Metric.ball p (Real.sqrt (-κ) * a) := he.symm ▸ hy
-  obtain ⟨z, hz, hzq⟩ := hyimage
-  have hzR : z ∈ Metric.ball p (Real.sqrt (-κ) * R) :=
-    (_root_.Metric.ball_subset_ball (mul_le_mul_of_nonneg_left haR.le hs.le)) hz
-  have hb : b z = b q := OrbifoldThinRegions.eq_of_quotient_eq_of_mem_interior_thinRegion
-    (by decide : 1 ≤ 3) σ.range hΓ r S b hinv (hlabel hzR) hq (hfiber hzq)
-  have hl : |b z - b p| ≤ dist z p := by simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using hLip.dist_le_mul z p
-  have hzdist : dist z p < Real.sqrt (-κ) * a := hz
-  rw [hb] at hl
-  have hmul : Real.sqrt (-κ) * a < |b q - b p| := by
-    simpa only [mul_comm] using (lt_div_iff₀ hs).mp hascalar
-  linarith
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let _ : T3Space M := inferInstance
+  let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
+  have hmetricBall (y : M) {r : ℝ} (hr : 0 < r) :
+      riemannianBallOf g y r = Metric.ball y r := by
+    ext z
+    change edist y z < ENNReal.ofReal r ↔ dist z y < r
+    rw [edist_dist, dist_comm, ENNReal.ofReal_lt_ofReal_iff hr]
+  have hballImage : ∀ x r, 0 < r →
+      pH '' Metric.ball x r = Metric.ball (pH x) (r / Real.sqrt (-κ)) := by
+    intro x r hr
+    have hs : 0 < Real.sqrt (-κ) := Real.sqrt_pos.mpr (neg_pos.mpr hκ)
+    have h := image_ball_normalizedUniversalCoverProjection_original_metric
+      g hg κ hκ x₀ hsec i x (r / Real.sqrt (-κ))
+    rw [show Real.sqrt (-κ) * (r / Real.sqrt (-κ)) = r by field_simp [hs.ne']] at h
+    rw [h, hmetricBall (pH x) (div_pos hr hs)]
+  have hconst : ∀ x ∈ interior (thinRegion (by decide : 1 ≤ 3) σ.range r S),
+      ∀ y ∈ interior (thinRegion (by decide : 1 ≤ 3) σ.range r S),
+        pH x = pH y → b x = b y := by
+    intro x hx y hy hxy
+    exact OrbifoldThinRegions.eq_of_quotient_eq_of_mem_interior_thinRegion
+      (by decide : 1 ≤ 3) σ.range hΓ r S b hinv hx hy (hfiber hxy)
+  have hR : Metric.ball p (Real.sqrt (-κ) * R) ⊆
+      interior (thinRegion (by decide : 1 ≤ 3) σ.range r S) := hlabel
+  have hmain := min_le_dist_of_ball_image_eq_of_lipschitz_invariant
+    (pi := pH) (hc := Real.sqrt_pos.mpr (neg_pos.mpr hκ))
+    hballImage b hLip hconst hp hq hR
+  have hdist : dist (pH p) (pH q) =
+      (riemannianEDistOf g (pH p) (pH q)).toReal := by
+    rw [dist_edist, SmoothRiemannianMetric.toPseudoMetricSpace_edist]
+  rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top g (pH p) (pH q))]
+  exact ENNReal.ofReal_le_ofReal (hdist ▸ hmain)
 
 end DifferentialGeometry.Geometry.Hyperbolic

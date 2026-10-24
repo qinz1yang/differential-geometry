@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 import DifferentialGeometry.Geometry.Fibration.StageChainLater
 import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputsApplications
+import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 
 set_option autoImplicit false
 
@@ -41,8 +42,12 @@ theorem mvfderiv_clm_comp_apply {E' H' : Type*} [NormedAddCommGroup E'] [NormedS
     [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (A : F →L[ℝ] F)
     {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
     mvfderiv I (A ∘ f) x v = A (mvfderiv I f x v) := by
-  rw [mvfderiv_comp_apply x A.mdifferentiableAt hf, mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
-  rfl
+  have hA : MDifferentiableAt I 𝓘(ℝ, F →L[ℝ] F) (fun _ : M => A) x :=
+    mdifferentiableAt_const
+  have h := MDifferentiableAt.mvfderiv_clm_apply (I := I)
+    (A := fun _ : M => A) (v := f) hA hf
+  have hv := congrArg (fun L => L v) h
+  simpa [Function.comp_def, mvfderiv_const] using hv
 
 theorem surjective_mfderiv_of_eventuallyEq {E' H' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*}

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
+import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 
 section
 
@@ -11,19 +13,6 @@ open scoped Manifold ContDiff Topology
 namespace Function.Periodic
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private theorem contDiff_of_contDiffAt_Ico {f : ℝ → F} {T : ℝ} {n : ℕ∞ω}
-    (hper : Function.Periodic f T) (hT : 0 < T)
-    (hlocal : ∀ x ∈ Ico (0 : ℝ) T, ContDiffAt ℝ n f x) :
-    ContDiff ℝ n f := by
-  apply contDiff_iff_contDiffAt.mpr
-  intro x
-  have hmem : x - (⌊x / T⌋ : ℝ) * T ∈ Ico (0 : ℝ) T :=
-    ⟨Int.sub_floor_div_mul_nonneg x hT, Int.sub_floor_div_mul_lt x hT⟩
-  have hc : ContDiffAt ℝ n (fun y : ℝ => f (y - (⌊x / T⌋ : ℝ) * T)) x :=
-    (hlocal _ hmem).comp x ((contDiff_id.sub contDiff_const).contDiffAt)
-  apply hc.congr_of_eventuallyEq
-  exact Filter.Eventually.of_forall fun y => (hper.sub_int_mul_eq ⌊x / T⌋).symm
 
 private lemma interval_grid_cover {N : ℕ} (hN : 0 < N) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
     ∃ i : ℤ, 0 ≤ i ∧ i < (N : ℤ) ∧ (x = (i : ℝ) / N ∨ x ∈ Ioo ((i : ℝ) / N) (((i : ℝ) + 1) / N)) := by
@@ -123,14 +112,8 @@ omit [CompleteSpace E] hT2 hCompact hConnected in
 private theorem contMDiffAt_of_contDiffAt_comp_embedding {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {f : ℝ → Q} {x : ℝ}
     (hf : ContDiffAt ℝ ∞ (e.map ∘ f) x) : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ f x := by
-  obtain ⟨r, U, hU, hxU, hr, hleft⟩ :=
-    DifferentialGeometry.Geometry.exists_local_retraction_of_embedding
-      e.smooth e.isClosedEmbedding.isEmbedding (f x) (e.injective_mfderiv (f x))
-  have hcomp : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (r ∘ e.map ∘ f) x :=
-    (hr.contMDiffAt (hU.mem_nhds hxU)).comp x hf.contMDiffAt
-  apply hcomp.congr_of_eventuallyEq
-  filter_upwards [hf.continuousAt (hU.mem_nhds hxU)] with y hy
-  exact (hleft (f y) hy).symm
+  exact DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_contDiffAt_comp_embedding
+    e.map e.smooth e.isClosedEmbedding.isEmbedding (e.injective_mfderiv (f x)) hf
 
 omit [CompleteSpace E] hT2 hCompact hConnected in
 theorem contMDiff_flatPolygon (g : SmoothRiemannianMetric I Q)

@@ -187,6 +187,56 @@ theorem Continuous.isPreconnected_level_of_sign_connectedness
     (by simpa only [Pi.sub_apply, sub_eq_zero, sub_pos, sub_neg] using hclosure)
   simpa only [Pi.sub_apply, sub_eq_zero] using h
 
+theorem mapsTo_of_avoid_levelSet
+    {X : Type*} [TopologicalSpace X] {d : X → ℝ} {r : ℝ} {γ : ℝ → X} {a b : ℝ}
+    (hA : IsOpen {x | d x < r}) (hB : IsClosed {x | d x ≤ r}) (hγ : Continuous γ)
+    (hab : a < b) (ha : d (γ a) < r) (havoid : ∀ t ∈ Ico a b, d (γ t) ≠ r) :
+    ∀ t ∈ Ico a b, d (γ t) < r := by
+  have hdisj : Disjoint {x | d x < r} {x | d x ≤ r}ᶜ := by
+    rw [Set.disjoint_left]
+    intro z hz hz'
+    simp only [Set.mem_ofPred_eq] at hz hz'
+    exact hz' hz.le
+  have hsub : γ '' Ico a b ⊆ {x | d x < r} ∪ {x | d x ≤ r}ᶜ := by
+    rintro _ ⟨t, ht, rfl⟩
+    by_cases hk : d (γ t) ≤ r
+    · refine Or.inl ?_
+      simp only [Set.mem_ofPred_eq]
+      exact lt_of_le_of_ne hk (havoid t ht)
+    · exact Or.inr hk
+  have hne : (γ '' Ico a b ∩ {x | d x < r}).Nonempty :=
+    ⟨γ a, ⟨⟨a, left_mem_Ico.mpr hab, rfl⟩, by simpa only [Set.mem_ofPred_eq] using ha⟩⟩
+  have hpre : IsPreconnected (γ '' Ico a b) := isPreconnected_Ico.image γ hγ.continuousOn
+  have key := hpre.subset_left_of_subset_union hA hB.isOpen_compl hdisj hsub hne
+  intro t ht
+  simpa only [Set.mem_ofPred_eq] using key ⟨t, ht, rfl⟩
+
+theorem exists_eq_of_isCompact_sublevel
+    {X : Type*} [TopologicalSpace X] [ConnectedSpace X] [NoncompactSpace X] {d : X → ℝ}
+    {r : ℝ} (hopen : IsOpen {x | d x < r}) (hclosed : IsClosed {x | d x ≤ r})
+    (hK : IsCompact {x | d x ≤ r}) {p : X} (hp : d p < r) : ∃ y, d y = r := by
+  by_contra h
+  have hset : {x | d x < r} = {x | d x ≤ r} := by
+    ext y
+    simp only [Set.mem_ofPred_eq]
+    exact ⟨fun h' => h'.le, fun h' => lt_of_le_of_ne h' fun he => h ⟨y, he⟩⟩
+  have hclosed' : IsClosed {x | d x < r} := by rw [hset]; exact hclosed
+  have hclo : IsClopen {x | d x < r} := ⟨hclosed', hopen⟩
+  rcases isClopen_iff.mp hclo with h' | h'
+  · have hp' : p ∈ ({x | d x < r} : Set X) := by simpa only [Set.mem_ofPred_eq] using hp
+    rw [h'] at hp'
+    exact hp'
+  · have hcomp : IsCompact ({x | d x < r} : Set X) := by rw [hset]; exact hK
+    rw [h'] at hcomp
+    exact noncompact_univ X hcomp
+
+theorem exists_eq_of_isCompact_sublevel_of_continuous
+    {X : Type*} [TopologicalSpace X] [ConnectedSpace X] [NoncompactSpace X] {d : X → ℝ}
+    (hd : Continuous d) {r : ℝ} (hK : IsCompact {x | d x ≤ r}) {p : X} (hp : d p < r) :
+    ∃ y, d y = r :=
+  exists_eq_of_isCompact_sublevel (hd.isOpen_preimage _ isOpen_Iio)
+    (isClosed_le hd continuous_const) hK hp
+
 end DifferentialGeometry.Topology
 
 end

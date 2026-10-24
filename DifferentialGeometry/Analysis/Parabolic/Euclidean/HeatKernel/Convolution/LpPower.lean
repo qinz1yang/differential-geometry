@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
 
 noncomputable section
 
@@ -40,11 +41,9 @@ theorem baseHeatPow_mem {p : ℝ} (hp : 0 < p) :
 omit [Nontrivial V] in
 theorem baseHeatPow_int {p : ℝ} (hp : 0 < p) :
     ∫ x : V, (baseHeat x) ^ p = basePowMass V p := by
-  simp_rw [baseHeat_pow (V := V)]
-  rw [integral_const_mul,
-    GaussianFourier.integral_rexp_neg_mul_sq_norm
-      (mul_pos (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹) hp)]
-  rfl
+  simpa [basePowMass, heatKernel, heatScale] using
+    DifferentialGeometry.Analysis.SpecialFunctions.heatKernel_pow_integral
+      (V := V) (t := 1) (p := p) one_pos hp
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem heatKernel_pow {t p : ℝ} (ht : 0 < t) (x : V) :
@@ -62,19 +61,6 @@ theorem heatKernelPow_mem {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
   exact ((baseHeatPow_mem (V := V) hp).comp_smul
     (inv_ne_zero (heatScale_pos ht).ne')).const_mul _
 
-omit [Nontrivial V] in
-theorem heatKernelPow_int {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
-    ∫ x : V, (heatKernel t x) ^ p =
-      ((((heatScale t) ^ Module.finrank ℝ V)⁻¹) ^ p) *
-        (heatScale t) ^ Module.finrank ℝ V * basePowMass V p := by
-  simp_rw [heatKernel_pow (V := V) ht]
-  rw [integral_const_mul,
-    Measure.integral_comp_inv_smul_of_nonneg (volume : Measure V)
-      (fun x : V => (baseHeat x) ^ p) (heatScale_pos ht).le,
-    baseHeatPow_int (V := V) hp]
-  simp only [smul_eq_mul]
-  ring
-
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
   [Nontrivial V] in
 theorem heatPow_scale {t p : ℝ} (ht : 0 < t) :
@@ -91,10 +77,27 @@ theorem heatPow_scale {t p : ℝ} (ht : 0 < t) :
   ring
 
 omit [Nontrivial V] in
+theorem heatKernelPow_int {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
+    ∫ x : V, (heatKernel t x) ^ p =
+      ((((heatScale t) ^ Module.finrank ℝ V)⁻¹) ^ p) *
+        (heatScale t) ^ Module.finrank ℝ V * basePowMass V p := by
+  calc
+    ∫ x : V, (heatKernel t x) ^ p =
+        t ^ ((Module.finrank ℝ V : ℝ) * (1 - p) / 2) * basePowMass V p := by
+      simpa [basePowMass] using
+        DifferentialGeometry.Analysis.SpecialFunctions.heatKernel_pow_integral
+          (V := V) ht hp
+    _ = ((((heatScale t) ^ Module.finrank ℝ V)⁻¹) ^ p) *
+          (heatScale t) ^ Module.finrank ℝ V * basePowMass V p := by
+      rw [← heatPow_scale (V := V) ht]
+
+omit [Nontrivial V] in
 theorem heatPow_int_eq {t p : ℝ} (ht : 0 < t) (hp : 0 < p) :
     ∫ x : V, (heatKernel t x) ^ p =
       t ^ ((Module.finrank ℝ V : ℝ) * (1 - p) / 2) * basePowMass V p := by
-  rw [heatKernelPow_int (V := V) ht hp, heatPow_scale (V := V) ht]
+  simpa [basePowMass] using
+    DifferentialGeometry.Analysis.SpecialFunctions.heatKernel_pow_integral
+      (V := V) ht hp
 
 omit [Nontrivial V] in
 theorem heatPow_shift {t p : ℝ} (ht : 0 < t) (hp : 0 < p) (x : V) :

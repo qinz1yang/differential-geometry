@@ -19,6 +19,8 @@ import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
 import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
+import DifferentialGeometry.Analysis.Calculus.SmoothGluing
 
 noncomputable section
 
@@ -118,36 +120,15 @@ theorem injective_fderiv_graphLift_of_slice_deriv_ne {γ : ℝ → ContinuousFre
     {q : ℝ × ℝ}
     (hne : deriv (fun y : ℝ => γ q.1 (y : Surgery.Topology.Circle)) q.2 ≠ 0) :
     Function.Injective (fderiv ℝ (graphLift γ) q) := by
-  rw [fderiv_graphLift_apply hγ q]
-  intro u v huv
-  have h0 : ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod
-      (fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q))
-      (u - v) = 0 := by
-    rw [map_sub, huv, sub_self]
-  have h1 : (u - v).1 = 0 := by
-    have := congrArg Prod.fst h0
-    simpa using this
-  have h2 : fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q
-      (u - v) = 0 := by
-    have := congrArg Prod.snd h0
-    simpa using this
-  have h3 : (u - v).2 = 0 := by
-    have hsplit0 : u - v = (0, (u - v).2) := by
-      rw [← Prod.eta (u - v), h1]
-    have hsm : u - v = (u - v).2 • ((0, 1) : ℝ × ℝ) := by
-      rw [hsplit0]
-      simp
-    have hsplit : fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q
-        (u - v) = (u - v).2 •
-        fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q (0, 1) := by
-      conv_lhs => rw [hsm]
-      rw [map_smul]
-    have h4 : (u - v).2 •
-        deriv (fun y : ℝ => γ q.1 (y : Surgery.Topology.Circle)) q.2 = 0 := by
-      rw [← fderiv_slice_apply_zero_one_eq_deriv hγ q, ← hsplit, h2]
-    exact (smul_eq_zero.mp h4).resolve_right hne
-  have hz : u - v = 0 := Prod.ext h1 h3
-  exact sub_eq_zero.mp hz
+  have hg : DifferentiableAt ℝ
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q :=
+    (hγ.differentiable (by norm_num)).differentiableAt
+  have hiff := DifferentialGeometry.Analysis.injective_fderiv_prod_mk_fst (g :=
+    fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) hg
+  have hne' : fderiv ℝ
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q (0, 1) ≠ 0 := by
+    rwa [fderiv_slice_apply_zero_one_eq_deriv hγ q]
+  exact hiff.mpr hne'
 
 theorem loopFamilyVelocityExtension_modelSpace (a b : ℝ) (γ : ℝ → ContinuousFreeLoop E)
     (hemb : ∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
@@ -236,7 +217,8 @@ theorem exists_contMDiff_tangentSection_eqOn_of_localCover {ι : Type*} {K : Set
         (fun q : ℝ × E =>
           (TotalSpace.mk' E q.2 (G q) : TangentBundle 𝓘(ℝ, E) E)) ∧
       ∀ i ∈ s, ∀ q ∈ K ∩ U i, G q = g i q := by
-  obtain ⟨G, hG, hGeq⟩ := exists_contDiff_eqOn_of_localCover hK s U hUo hcover hg hcons
+  obtain ⟨G, hG, hGeq⟩ := DifferentialGeometry.Analysis.exists_contDiff_eqOn_of_localCover
+    (X := ℝ × E) (Y := E) (K := K) (s := s) (U := U) hK hUo hcover hg hcons
   exact ⟨G, contMDiff_tangentSection_of_contDiff (X := fun t p => G (t, p))
     (by simpa using hG), hGeq⟩
 

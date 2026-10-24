@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
 
 set_option autoImplicit false
 
@@ -25,22 +26,15 @@ theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
     ContinuousOn
       (fun q : ℝ × M => chartGramMatrix (g q.1) α q.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-  let Q := ↥(J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet)
-  have hframe (l : Fin 2) : Continuous (fun q : Q =>
-      TotalSpace.mk' E q.1.2
-        (chartBasisVecFiber (I := I) α (![i, j] l) q.1.2)) :=
-    (chartBasisVec_contMDiffOn (I := I) α (![i, j] l)).continuousOn.comp_continuous
-      (continuous_snd.comp continuous_subtype_val) (fun q : Q => q.2.2)
-  have heval := hg.eval_continuous (P := Q)
-    (τ := fun q : Q => q.1.1) (b := fun q : Q => q.1.2)
-    (v := fun l (q : Q) => chartBasisVecFiber (I := I) α (![i, j] l) q.1.2)
-    (continuous_fst.comp continuous_subtype_val) (fun q : Q => q.2.1)
-    (continuous_snd.comp continuous_subtype_val) hframe
-  rw [continuousOn_iff_continuous_domRestrict]
-  exact heval.congr (fun q => by
-    simp only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      chartGramMatrix_apply]
-    rfl)
+  let A : ℝ → (x : M) → Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
+      (I := I) (M := M) 2 x := fun t x => metricTensorField (g t) x
+  have hA : tensor0SFamilyContinuousOnSet 2 J A := hg
+  have h := DifferentialGeometry.Geometry.continuousOn_chartGramMatrix_of_tensor0SFamily
+    (I := I) (M := M) (A := A) hA α i j
+  refine h.congr ?_
+  intro q _
+  simp only [A, metricTensorField_apply, chartGramMatrix_apply]
+  congr 1
 
 end DifferentialGeometry.Geometry.Curvature
 

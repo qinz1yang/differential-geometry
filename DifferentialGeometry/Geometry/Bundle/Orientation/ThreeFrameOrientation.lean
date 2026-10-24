@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+import DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 
@@ -13,19 +15,6 @@ open scoped Manifold ContDiff _root_.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
-private theorem continuousAt_basis_det {X : Type*} [TopologicalSpace X]
-    (A : Basis (Fin 3) ℝ ThreeSpace) (v : X → Fin 3 → ThreeSpace) {a : X}
-    (hv : ∀ i, ContinuousAt (fun x => v x i) a) :
-    ContinuousAt (fun x => A.det (v x)) a := by
-  have hmat : ContinuousAt (fun x => A.toMatrix (v x)) a := by
-    apply continuousAt_pi.mpr
-    intro i
-    apply continuousAt_pi.mpr
-    intro j
-    exact (continuous_apply i).continuousAt.comp
-      (A.equivFunL.continuous.continuousAt.comp (hv j))
-  exact (continuous_id.matrix_det).continuousAt.comp hmat
-
 theorem three_orientation_isLocallyConstant_frame_agrees
     (o : TangentOrientationSection M) {X : Type*} [TopologicalSpace X]
     (γ : X → M) (hγ : Continuous γ)
@@ -33,60 +22,23 @@ theorem three_orientation_isLocallyConstant_frame_agrees
     (hb : ∀ i : Fin 3, Continuous (fun x =>
       TotalSpace.mk' ThreeSpace (E := TangentSpace ThreeModel) (γ x) (b x i))) :
     IsLocallyConstant (fun x => o.orientation (γ x) = (b x).orientation) := by
-  classical
-  apply (IsLocallyConstant.iff_eventually_eq _).mpr
-  intro a
-  let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) (γ a)
-  have ha : γ a ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt _ _ _
-  let ea := e.linearEquivAt ℝ (γ a) ha
-  let A := (b a).map ea
-  let v : X → Fin 3 → ThreeSpace := fun x i =>
-    (e (TotalSpace.mk' ThreeSpace (E := TangentSpace ThreeModel) (γ x) (b x i))).2
-  have hv : ∀ i, ContinuousAt (fun x => v x i) a := by
-    intro i
-    exact ((e.continuousAt (e.mem_source.mpr ha)).comp (hb i).continuousAt).snd
-  have hfa : A.det (v a) = 1 := by
-    have hvA : v a = A := by
-      funext i
-      exact (e.linearEquivAt_apply (R := ℝ) (γ a) ha (b a i)).symm
-    rw [hvA, A.det_self]
-  have hpos : ∀ᶠ x in 𝓝 a, 0 < A.det (v x) :=
-    (continuousAt_basis_det A v hv).eventually (Ioi_mem_nhds (by
-      change 0 < A.det (v a)
-      rw [hfa]
-      exact zero_lt_one))
-  obtain ⟨U, hUopen, haU, hU, ho⟩ := o.locally_constant (γ a) (γ a) ha
-  have hnear : ∀ᶠ x in 𝓝 a, γ x ∈ U :=
-    hγ.continuousAt.preimage_mem_nhds (hUopen.mem_nhds haU)
-  filter_upwards [hpos, hnear] with x hx hxU
-  let ex := e.linearEquivAt ℝ (γ x) (hU hxU)
-  have hvB : v x = (b x).map ex := by
-    funext i
-    exact (e.linearEquivAt_apply (R := ℝ) (γ x) (hU hxU) (b x i)).symm
-  have hAB : A.orientation = ((b x).map ex).orientation :=
-    (A.orientation_eq_iff_det_pos _).mpr (hvB ▸ hx)
-  have hO : Orientation.map (Fin 3) ex (o.orientation (γ x)) =
-      Orientation.map (Fin 3) ea (o.orientation (γ a)) := ho (γ x) hxU
-  apply propext
-  constructor
-  · intro hxO
-    apply (Orientation.map (Fin 3) ea).injective
-    calc
-      Orientation.map (Fin 3) ea (o.orientation (γ a)) =
-          Orientation.map (Fin 3) ex (o.orientation (γ x)) := hO.symm
-      _ = Orientation.map (Fin 3) ex (b x).orientation := congrArg _ hxO
-      _ = ((b x).map ex).orientation := ((b x).orientation_map ex).symm
-      _ = A.orientation := hAB.symm
-      _ = Orientation.map (Fin 3) ea (b a).orientation := (b a).orientation_map ea
-  · intro haO
-    apply (Orientation.map (Fin 3) ex).injective
-    calc
-      Orientation.map (Fin 3) ex (o.orientation (γ x)) =
-          Orientation.map (Fin 3) ea (o.orientation (γ a)) := hO
-      _ = Orientation.map (Fin 3) ea (b a).orientation := congrArg _ haO
-      _ = A.orientation := ((b a).orientation_map ea).symm
-      _ = ((b x).map ex).orientation := hAB
-      _ = Orientation.map (Fin 3) ex (b x).orientation := (b x).orientation_map ex
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
+  let O : DifferentialGeometry.ManifoldOrientation ThreeModel M 3 :=
+    { dimension_eq := hdim
+      orientation := o.orientation
+      locally_constant := o.locally_constant }
+  have ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := ThreeSpace)
+      (TangentSpace ThreeModel) o.orientation :=
+    DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation
+      (I := ThreeModel) (M := M) O
+  have h := DifferentialGeometry.VectorBundle.isLocallyConstant_frame_orientation
+    (tangentBundleCore ThreeModel M) hdim γ hγ o.orientation ho b hb
+  have hfun : (fun x => o.orientation (γ x) = (b x).orientation) =
+      (fun x => (b x).orientation = o.orientation (γ x)) := by
+    funext x
+    exact propext eq_comm
+  rw [hfun]
+  exact h
 
 theorem three_orientation_frame_orientation_eq_of_loop
     (o : TangentOrientationSection M) {X : Type*} [TopologicalSpace X]

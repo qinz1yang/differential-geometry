@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Distance.Exhaustion
 import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Operator.MetricComparison
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -15,7 +16,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
@@ -72,111 +73,8 @@ private theorem support_bounds_of_metric_first_order
         (Module.finrank Real E : Real) *
           (C0 * Lambda + Real.sqrt C0 *
             ((3 / 2 : Real) * Lambda ^ 3 * C1 * Lambda)) := by
-  classical
-  have hLambda0 : 0 ≤ Lambda := le_trans zero_le_one hLambda
-  have hgradient :
-      Real.sqrt (gt.inner x (gradientFun (I := I) gt f x)
-          (gradientFun (I := I) gt f x)) ≤ Real.sqrt (Lambda * C0) := by
-    have hnorm := normSq0S_upper_le_of_equiv
-      (I := I) g0 gt x 1 hLambda (hequiv.2 x (Set.mem_univ x))
-      (differential1FormFun (I := I) f x)
-    rw [differential_normSq_eq_gradient_sq (I := I) gt f x,
-      differential_normSq_eq_gradient_sq (I := I) g0 f x, pow_one] at hnorm
-    exact (Real.sqrt_le_sqrt hnorm).trans
-      (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left hgrad hLambda0))
-  refine ⟨hgradient, ?_⟩
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) gt x
-  have hinv : MetricInverseInBasis (I := I) gt x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    metricInverseInBasis_of_orthonormal (I := I) gt basis hON
-  have hlap :
-      laplacian (I := I) (LeviCivita (I := I) gt) gt f x =
-        ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
-          hessFun (I := I) gt f x (basis i) (basis i) := by
-    rw [lap_eq_hess_on (I := I) gt hU hf hx,
-      metricTracePair0SAt_eq_sum_basis (I := I) gt basis
-        (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
-        hinv (hessTensorAt (I := I) gt f x)]
-    simp only [hessTensorAt_apply, identityInvMetric, diagonalInvMetric]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Finset.sum_eq_single i]
-    · simp
-    · intro j _ hji
-      simp [Ne.symm hji]
-    · simp
-  rw [hlap]
-  let A : Real := (3 / 2 : Real) * Lambda ^ 3 * C1
-  have hA0 : 0 ≤ A := by
-    dsimp only [A]
-    positivity
-  have hsymm : MetricUniformEquivalentOn (I := I) Set.univ gt g0 Lambda :=
-    metricUniformEquivalentOn_symm (I := I) hequiv
-  have hone (i : Fin (Module.finrank Real (TangentSpace I x))) :
-      gt.inner x (basis i) (basis i) = 1 := by
-    simpa using hON i i
-  have hdiag : ∀ i : Fin (Module.finrank Real (TangentSpace I x)),
-      hessFun (I := I) gt f x (basis i) (basis i) ≤
-        C0 * Lambda + Real.sqrt C0 * (A * Lambda) := by
-    intro i
-    let e : TangentSpace I x := basis i
-    let Dv : TangentSpace I x :=
-      (CovariantDerivative.difference
-        (LeviCivita (I := I) gt) (LeviCivita (I := I) g0) x e) e
-    have he0 : 0 ≤ g0.inner x e e :=
-      Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g0 x e
-    have he_le : g0.inner x e e ≤ Lambda := by
-      have h := (hsymm.2 x (Set.mem_univ x) e).2
-      rw [show gt.inner x e e = 1 by simpa [e] using hone i, mul_one] at h
-      exact h
-    have hD : Real.sqrt (g0.inner x Dv Dv) ≤ A * Lambda := by
-      have h := connectionDifference_gJet_le (I := I) hequiv hjet
-        (Set.mem_univ x) e e
-      change Real.sqrt (g0.inner x Dv Dv) ≤ _ at h
-      calc
-        Real.sqrt (g0.inner x Dv Dv) ≤
-            A * Real.sqrt (g0.inner x e e) * Real.sqrt (g0.inner x e e) := by
-          simpa only [A] using h
-        _ = A * g0.inner x e e := by
-          rw [mul_assoc, ← pow_two, Real.sq_sqrt he0]
-        _ ≤ A * Lambda := mul_le_mul_of_nonneg_left he_le hA0
-    have hdf : |mvfderiv (I := I) f x Dv| ≤ Real.sqrt C0 * (A * Lambda) := by
-      rw [← inner_gradientFun (I := I) g0 f x Dv]
-      calc
-        |g0.inner x (gradientFun (I := I) g0 f x) Dv| ≤
-            Real.sqrt (g0.inner x (gradientFun (I := I) g0 f x)
-              (gradientFun (I := I) g0 f x)) *
-              Real.sqrt (g0.inner x Dv Dv) :=
-          DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-            (I := I) (M := M) g0 x _ _
-        _ ≤ Real.sqrt C0 * (A * Lambda) :=
-          mul_le_mul (Real.sqrt_le_sqrt hgrad) hD (Real.sqrt_nonneg _)
-            (Real.sqrt_nonneg _)
-    have hdiff := hessFun_sub_eq_neg_mvfderiv_connectionDifference
-      (I := I) gt g0 hU hf hx e e
-    change hessFun (I := I) gt f x e e - hessFun (I := I) g0 f x e e =
-      -mvfderiv (I := I) f x Dv at hdiff
-    have hh0 : hessFun (I := I) g0 f x e e ≤ C0 * Lambda :=
-      (hhess e).trans (mul_le_mul_of_nonneg_left he_le hC0)
-    change hessFun (I := I) gt f x e e ≤
-      C0 * Lambda + Real.sqrt C0 * (A * Lambda)
-    linarith [neg_le_abs (mvfderiv (I := I) f x Dv)]
-  calc
-    ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
-        hessFun (I := I) gt f x (basis i) (basis i) ≤
-      ∑ _i : Fin (Module.finrank Real (TangentSpace I x)),
-        (C0 * Lambda + Real.sqrt C0 * (A * Lambda)) :=
-      Finset.sum_le_sum fun i _ ↦ hdiag i
-    _ = (Module.finrank Real E : Real) *
-        (C0 * Lambda + Real.sqrt C0 * (A * Lambda)) := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul]
-      rw [show Module.finrank Real (TangentSpace I x) =
-        Module.finrank Real E by rfl]
-    _ = (Module.finrank Real E : Real) *
-        (C0 * Lambda + Real.sqrt C0 *
-          ((3 / 2 : Real) * Lambda ^ 3 * C1 * Lambda)) := by
-      rfl
+  exact DifferentialGeometry.Geometry.Operator.gradient_sq_le_and_laplacian_le_of_metric_first_order
+    (I := I) g0 gt hLambda hC0 hC1 hequiv hjet hU hf hx hgrad hhess
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -1,5 +1,7 @@
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import DifferentialGeometry.Topology.Homeomorph.SupportedLocalEmbedding
+import Mathlib.Topology.Order
+import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 
 open Set
 
@@ -20,58 +22,39 @@ theorem exists_homeomorph_extension {X Y : Type*}
     intro p hp
     apply F.injective
     exact (F.apply_symm_apply p).trans (hfix hp).symm
-  have hmap : MapsTo F e.target e.target := by
-    intro p hp
-    by_contra hn
-    have hFK : F p ∉ K := fun h => hn (hKt h)
-    have heq : F p = p := F.injective (hfix hFK)
-    exact hn (heq.symm ▸ hp)
-  have hmapi : MapsTo F.symm e.target e.target := by
-    intro p hp
-    by_contra hn
-    have hFK : F.symm p ∉ K := fun h => hn (hKt h)
-    have heq : F.symm p = p := F.symm.injective (hfixi hFK)
-    exact hn (heq.symm ▸ hp)
-  have himage : F '' e.target = e.target := by
-    apply Subset.antisymm hmap.image_subset
-    exact fun p hp => ⟨F.symm p, hmapi hp, F.apply_symm_apply p⟩
-  have heU : e '' ((univ : Set X) ∩ e.source) = e.target := by
-    rw [univ_inter, e.image_source_eq_target]
-  obtain ⟨H₀, hH₀, hH₀fix⟩ := e.exists_homeomorph_eqOn_of_isClosed isClosed_univ
-    F.continuous.continuousOn F.injective.injOn (heU.symm ▸ hmap) hK hKt
-    (fun p hp => hfix hp.2)
-  have hwhole : ((univ : Set X) \ e.source) ∪
-      e.symm '' (F '' (e '' (univ ∩ e.source))) = univ := by
-    rw [heU, himage, e.symm_image_target_eq_source]
-    simp
-  let H := (Homeomorph.Set.univ X).symm.trans
-    (H₀.trans ((Homeomorph.setCongr hwhole).trans (Homeomorph.Set.univ X)))
-  have hH (x : X) (hx : x ∈ e.source) : H x = e.symm (F (e x)) := hH₀ ⟨x, mem_univ x⟩ hx
-  have hHfix : EqOn H id (e.symm '' K)ᶜ := fun x hx => hH₀fix ⟨x, mem_univ x⟩ hx
+  have hD : Continuous (fun q : PUnit.{1} × Y => F q.2) :=
+    F.continuous.comp continuous_snd
+  have hDi : Continuous (fun q : PUnit.{1} × Y => F.symm q.2) :=
+    F.symm.continuous.comp continuous_snd
+  obtain ⟨J, -, -, hJ, hJfix⟩ :=
+    e.exists_conjugate_homeomorph_family (P := PUnit.{1}) (D := fun _ => F)
+      hD hDi hK hKt (fun _ => ⟨hfix, hfixi⟩)
+  let H : X ≃ₜ X := J PUnit.unit
+  have hH (x : X) (hx : x ∈ e.source) : H x = e.symm (F (e x)) := by
+    change J PUnit.unit x = e.symm (F (e x))
+    rw [(hJ PUnit.unit x).1, e.conjugateMap_of_mem F hx]
+  have hHsymm (x : X) (hx : x ∈ e.source) : H.symm x = e.symm (F.symm (e x)) := by
+    change (J PUnit.unit).symm x = e.symm (F.symm (e x))
+    rw [(hJ PUnit.unit x).2, e.conjugateMap_of_mem F.symm hx]
+  have hHfix : EqOn H id (e.symm '' K)ᶜ := (hJfix PUnit.unit).1
+  have hHfixsymm : EqOn H.symm id (e.symm '' K)ᶜ := (hJfix PUnit.unit).2
   have hKs : e.symm '' K ⊆ e.source := by
     rintro x ⟨p, hp, rfl⟩
     exact e.map_target (hKt hp)
-  refine ⟨H, hH, ?_, hK.image_of_continuousOn (e.continuousOn_symm.mono hKt),
-    hKs, hHfix, ?_, ?_⟩
-  · intro x hx
-    apply H.injective
-    rw [H.apply_symm_apply, hH _ (e.map_target (hmapi (e.map_source hx))),
-      e.right_inv (hmapi (e.map_source hx)), F.apply_symm_apply, e.left_inv hx]
-  · intro x hx
-    apply H.injective
-    exact (H.apply_symm_apply x).trans (hHfix hx).symm
-  · intro A
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      by_cases hxs : x ∈ e.source
-      · exact Or.inr ⟨F (e x), ⟨e x, ⟨x, ⟨hx, hxs⟩, rfl⟩, rfl⟩, (hH x hxs).symm⟩
-      · have hxe : x ∉ e.symm '' K := fun h => hxs (hKs h)
-        rw [hHfix hxe]
-        exact Or.inl ⟨hx, hxs⟩
-    · rintro (hy | ⟨p, ⟨q, ⟨x, hx, rfl⟩, rfl⟩, rfl⟩)
-      · exact ⟨y, hy.1, hHfix (fun h => hy.2 (hKs h))⟩
-      · exact ⟨x, hx.1, hH x hx.2⟩
+  refine ⟨H, hH, hHsymm, hK.image_of_continuousOn (e.continuousOn_symm.mono hKt),
+    hKs, hHfix, hHfixsymm, ?_⟩
+  intro A
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    by_cases hxs : x ∈ e.source
+    · exact Or.inr ⟨F (e x), ⟨e x, ⟨x, ⟨hx, hxs⟩, rfl⟩, rfl⟩, (hH x hxs).symm⟩
+    · have hxe : x ∉ e.symm '' K := fun h => hxs (hKs h)
+      rw [hHfix hxe]
+      exact Or.inl ⟨hx, hxs⟩
+  · rintro (hy | ⟨p, ⟨q, ⟨x, hx, rfl⟩, rfl⟩, rfl⟩)
+    · exact ⟨y, hy.1, hHfix (fun h => hy.2 (hKs h))⟩
+    · exact ⟨x, hx.1, hH x hx.2⟩
 
 theorem eqOn_comp_of_chart_extensions
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]

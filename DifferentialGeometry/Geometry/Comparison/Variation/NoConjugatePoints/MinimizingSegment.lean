@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
+import DifferentialGeometry.Geometry.Metric.MinimizingSegment
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -161,6 +162,114 @@ omit [CompleteSpace E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
+private theorem intrinsicGeodesic_edist_eq_mul
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    {O x : M} {r : ℝ} (v : TangentSpace I O)
+    (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
+    (hlen : Real.sqrt (g.inner O v v) = r)
+    (hr_def : r = (riemannianEDist I O x).toReal)
+    (hfin : riemannianEDist I O x ≠ (⊤ : ENNReal)) :
+    ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
+      edist (intrinsicGeodesic (I := I) g hEnorm O v s)
+          (intrinsicGeodesic (I := I) g hEnorm O v t) =
+        ENNReal.ofReal (|s - t| * r) := by
+  intro s hs t ht
+  rw [IsRiemannianManifold.out (I := I)
+    (x := intrinsicGeodesic (I := I) g hEnorm O v s)
+    (y := intrinsicGeodesic (I := I) g hEnorm O v t)]
+  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
+  have hr_nonneg : 0 ≤ r := by
+    rw [hr_def]
+    exact ENNReal.toReal_nonneg
+  have hγ_one : γ 1 = x := by
+    simpa only [γ, expMapIntrinsic_def] using hexp
+  have hfull : riemannianEDist I O x = ENNReal.ofReal r := by
+    rw [hr_def, ENNReal.ofReal_toReal hfin]
+  wlog hst : s ≤ t generalizing s t with H
+  · have hts : t ≤ s := le_of_not_ge hst
+    rw [abs_sub_comm, riemannianEDist_comm]
+    exact H t ht s hs hts
+  have hleft : riemannianEDist I O (γ s) ≤ ENNReal.ofReal (s * r) := by
+    have h :=
+      intrinsicGeodesic_riemannianEDist_le
+        (I := I) g hEnorm O v (s := 0) (t := s) hs.1
+    rw [intrinsicGeodesic_zero (I := I) g hEnorm O v, hlen] at h
+    simpa only [γ, sub_zero, mul_comm r s] using h
+  have hright : riemannianEDist I (γ t) x ≤ ENNReal.ofReal ((1 - t) * r) := by
+    have h :=
+      intrinsicGeodesic_riemannianEDist_le
+        (I := I) g hEnorm O v (s := t) (t := 1) ht.2
+    change riemannianEDist I (γ t) (γ 1) ≤ _ at h
+    rw [hγ_one, hlen] at h
+    simpa only [mul_comm r (1 - t)] using h
+  have htri :
+      ENNReal.ofReal r ≤
+        ENNReal.ofReal (s * r) + riemannianEDist I (γ s) (γ t) +
+          ENNReal.ofReal ((1 - t) * r) := by
+    calc ENNReal.ofReal r = riemannianEDist I O x := hfull.symm
+      _ ≤ riemannianEDist I O (γ s) + riemannianEDist I (γ s) x :=
+          riemannianEDist_triangle
+      _ ≤ ENNReal.ofReal (s * r) +
+            (riemannianEDist I (γ s) (γ t) + ENNReal.ofReal ((1 - t) * r)) := by
+          exact add_le_add hleft
+            (calc riemannianEDist I (γ s) x
+                  ≤ riemannianEDist I (γ s) (γ t) + riemannianEDist I (γ t) x :=
+                    riemannianEDist_triangle
+              _ ≤ riemannianEDist I (γ s) (γ t) + ENNReal.ofReal ((1 - t) * r) :=
+                    add_le_add (le_refl _) hright)
+      _ = ENNReal.ofReal (s * r) + riemannianEDist I (γ s) (γ t) +
+            ENNReal.ofReal ((1 - t) * r) := by abel
+  have hXAB :
+      ENNReal.ofReal ((t - s) * r) +
+          (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) =
+        ENNReal.ofReal r := by
+    rw [← add_assoc, ← ENNReal.ofReal_add
+      (mul_nonneg (sub_nonneg.mpr hst) hr_nonneg)
+      (mul_nonneg hs.1 hr_nonneg)]
+    rw [← ENNReal.ofReal_add
+      (by
+        have : (t - s) * r + s * r = t * r := by ring
+        rw [this]
+        exact mul_nonneg ht.1 hr_nonneg)
+      (mul_nonneg (sub_nonneg.mpr ht.2) hr_nonneg)]
+    congr 1
+    ring
+  have hlow :
+      ENNReal.ofReal ((t - s) * r) ≤ riemannianEDist I (γ s) (γ t) := by
+    have hsum :
+        ENNReal.ofReal ((t - s) * r) +
+            (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) ≤
+          riemannianEDist I (γ s) (γ t) +
+            (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) := by
+      calc ENNReal.ofReal ((t - s) * r) +
+              (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r))
+            = ENNReal.ofReal r := hXAB
+        _ ≤ ENNReal.ofReal (s * r) + riemannianEDist I (γ s) (γ t) +
+              ENNReal.ofReal ((1 - t) * r) := htri
+        _ = riemannianEDist I (γ s) (γ t) +
+              (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) := by abel
+    exact (ENNReal.add_le_add_iff_right
+      (ENNReal.add_ne_top.mpr
+        ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩)).mp hsum
+  have hupper :
+      riemannianEDist I (γ s) (γ t) ≤ ENNReal.ofReal ((t - s) * r) := by
+    have h :=
+      intrinsicGeodesic_riemannianEDist_le
+        (I := I) g hEnorm O v (s := s) (t := t) hst
+    rw [hlen] at h
+    simpa only [γ, mul_comm] using h
+  have hvalue : riemannianEDist I (γ s) (γ t) = ENNReal.ofReal ((t - s) * r) :=
+    le_antisymm hupper hlow
+  rw [hvalue, abs_of_nonpos (by linarith : s - t ≤ 0), neg_sub]
+
+omit [CompleteSpace E] in
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
 theorem minSegment_edist
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -176,53 +285,15 @@ theorem minSegment_edist
     riemannianEDist I O
         (intrinsicGeodesic (I := I) g hEnorm O v s) =
       ENNReal.ofReal (s * r) := by
-  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
-  have hr_nonneg : 0 ≤ r := by
-    rw [hr_def]
-    exact ENNReal.toReal_nonneg
-  have hsr_nonneg : 0 ≤ s * r := mul_nonneg hs.1 hr_nonneg
-  have htail_nonneg : 0 ≤ (1 - s) * r :=
-    mul_nonneg (sub_nonneg.mpr hs.2) hr_nonneg
-  have hleft :
-      riemannianEDist I O (γ s) ≤ ENNReal.ofReal (s * r) := by
-    have h :=
-      intrinsicGeodesic_riemannianEDist_le
-        (I := I) g hEnorm O v (s := 0) (t := s) hs.1
-    rw [intrinsicGeodesic_zero (I := I) g hEnorm O v, hlen] at h
-    simpa only [γ, sub_zero, mul_comm] using h
-  have hγ_one : γ 1 = x := by
-    simpa only [γ, expMapIntrinsic_def] using hexp
-  have hright :
-      riemannianEDist I (γ s) x ≤
-        ENNReal.ofReal ((1 - s) * r) := by
-    have h :=
-      intrinsicGeodesic_riemannianEDist_le
-        (I := I) g hEnorm O v (s := s) (t := 1) hs.2
-    change riemannianEDist I (γ s) (γ 1) ≤ _ at h
-    rw [hγ_one, hlen] at h
-    simpa only [mul_comm] using h
-  have hfull :
-      riemannianEDist I O x = ENNReal.ofReal r := by
-    rw [hr_def, ENNReal.ofReal_toReal hfin]
-  have hsplit :
-      ENNReal.ofReal r =
-        ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) := by
-    rw [← ENNReal.ofReal_add hsr_nonneg htail_nonneg]
-    congr 1
-    ring
-  have hsum :
-      ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) ≤
-        riemannianEDist I O (γ s) +
-          ENNReal.ofReal ((1 - s) * r) := by
-    rw [← hsplit, ← hfull]
-    have htri :
-        riemannianEDist I O x ≤
-          riemannianEDist I O (γ s) + riemannianEDist I (γ s) x :=
-      riemannianEDist_triangle
-    exact htri.trans (add_le_add_right hright _)
-  exact le_antisymm hleft
-    ((ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp hsum)
-
+  have h := (DifferentialGeometry.Geometry.Metric.edist_eq_mul_of_minimizing_geodesic
+    (γ := intrinsicGeodesic (I := I) g hEnorm O v)
+    (x := O) (y := x) (L := r)
+    (intrinsicGeodesic_zero (I := I) g hEnorm O v)
+    (by simpa only [expMapIntrinsic_def] using hexp)
+    (intrinsicGeodesic_edist_eq_mul (I := I) g hEnorm v hexp hlen hr_def hfin) hs).1
+  rw [IsRiemannianManifold.out (I := I)
+    (x := O) (y := intrinsicGeodesic (I := I) g hEnorm O v s)] at h
+  exact h
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -241,45 +312,15 @@ theorem minSegment_tail_edist
     riemannianEDist I
         (intrinsicGeodesic (I := I) g hEnorm O v s) x =
       ENNReal.ofReal ((1 - s) * r) := by
-  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
-  have hr_nonneg : 0 ≤ r := by
-    rw [hr_def]
-    exact ENNReal.toReal_nonneg
-  have hsr_nonneg : 0 ≤ s * r := mul_nonneg hs.1 hr_nonneg
-  have htail_nonneg : 0 ≤ (1 - s) * r :=
-    mul_nonneg (sub_nonneg.mpr hs.2) hr_nonneg
-  have hleft :
-      riemannianEDist I O (γ s) = ENNReal.ofReal (s * r) := by
-    simpa only [γ] using
-      minSegment_edist (I := I) g hEnorm v hexp hlen hr_def hfin hs
-  have hγ_one : γ 1 = x := by
-    simpa only [γ, expMapIntrinsic_def] using hexp
-  have hright :
-      riemannianEDist I (γ s) x ≤
-        ENNReal.ofReal ((1 - s) * r) := by
-    have h :=
-      intrinsicGeodesic_riemannianEDist_le
-        (I := I) g hEnorm O v (s := s) (t := 1) hs.2
-    change riemannianEDist I (γ s) (γ 1) ≤ _ at h
-    rw [hγ_one, hlen] at h
-    simpa only [mul_comm] using h
-  have hfull :
-      riemannianEDist I O x = ENNReal.ofReal r := by
-    rw [hr_def, ENNReal.ofReal_toReal hfin]
-  have hsplit :
-      ENNReal.ofReal r =
-        ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) := by
-    rw [← ENNReal.ofReal_add hsr_nonneg htail_nonneg]
-    congr 1
-    ring
-  have hsum :
-      ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) ≤
-        ENNReal.ofReal (s * r) + riemannianEDist I (γ s) x := by
-    rw [← hsplit, ← hfull, ← hleft]
-    exact riemannianEDist_triangle
-  exact le_antisymm hright
-    ((ENNReal.add_le_add_iff_left ENNReal.ofReal_ne_top).mp hsum)
-
+  have h := (DifferentialGeometry.Geometry.Metric.edist_eq_mul_of_minimizing_geodesic
+    (γ := intrinsicGeodesic (I := I) g hEnorm O v)
+    (x := O) (y := x) (L := r)
+    (intrinsicGeodesic_zero (I := I) g hEnorm O v)
+    (by simpa only [expMapIntrinsic_def] using hexp)
+    (intrinsicGeodesic_edist_eq_mul (I := I) g hEnorm v hexp hlen hr_def hfin) hs).2
+  rw [IsRiemannianManifold.out (I := I)
+    (x := intrinsicGeodesic (I := I) g hEnorm O v s) (y := x)] at h
+  exact h
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in

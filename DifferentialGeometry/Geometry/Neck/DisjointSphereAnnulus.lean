@@ -13,6 +13,7 @@ import DifferentialGeometry.Topology.GraphBand
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.GraphBand
 import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+import Mathlib.Topology.Order.IntermediateValue
 
 open private exists_compactDomain_of_cylinder_slab from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
@@ -123,15 +124,19 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   have horder : (∀ q, a < h q) ∨ (∀ q, h q < a) := by
-    by_cases hhigher : ∀ q, a < h q
-    · exact Or.inl hhigher
-    · right
-      obtain ⟨q, hq⟩ := not_forall.mp hhigher
-      intro r
-      by_contra hr
+    rcases lt_or_gt_of_ne (hne nk₀.center) with hlt | hgt
+    · left
+      intro q
+      by_contra hq
       obtain ⟨w, hw⟩ := intermediate_value_univ₂ hh.continuous continuous_const
-        (le_of_not_gt hq) (le_of_not_gt hr)
+        (le_of_not_gt hq) hlt.le
       exact hne w hw.symm
+    · right
+      intro q
+      by_contra hq
+      obtain ⟨w, hw⟩ := intermediate_value_univ₂ continuous_const hh.continuous
+        (le_of_not_gt hq) hgt.le
+      exact hne w hw
   have hband4 : {z : Cylinder | z.2 ∈ uIcc a (h z.1)} ⊆
       univ ×ˢ Icc (-4 : ℝ) 4 := by
     intro z hz

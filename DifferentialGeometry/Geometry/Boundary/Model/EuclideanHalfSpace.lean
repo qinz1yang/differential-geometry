@@ -5,6 +5,7 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import DifferentialGeometry.Geometry.Boundary.Orientation
+import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
 
 noncomputable section
 

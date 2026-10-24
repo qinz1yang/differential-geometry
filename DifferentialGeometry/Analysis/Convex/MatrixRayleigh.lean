@@ -5,6 +5,9 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.NormNum.RealSqrt
 import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+import Mathlib.Analysis.Matrix.PosDef
+import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+import DifferentialGeometry.Analysis.Matrix.Rayleigh
 
 set_option autoImplicit false
 
@@ -128,53 +131,6 @@ private theorem matrixQuadraticForm3_add_smul (a b : ℝ) (A B : Matrix (Fin 3) 
       a * matrixQuadraticForm3 A x + b * matrixQuadraticForm3 B x := by
   unfold matrixQuadraticForm3
   simp [Finset.mul_sum, Finset.sum_add_distrib, mul_add, add_mul, mul_assoc, mul_left_comm]
-
-private theorem matrix_one_smul_mulVec_shift_dot
-    (c : Real) (A : Matrix (Fin 3) (Fin 3) Real) (x : Fin 3 → Real) :
-    star x ⬝ᵥ (c • (1 : Matrix (Fin 3) (Fin 3) Real) + A).mulVec x =
-      c * (∑ i : Fin 3, x i ^ 2) + star x ⬝ᵥ A.mulVec x := by
-  change (∑ i : Fin 3, star x i * (∑ j : Fin 3,
-      (c * (1 : Matrix (Fin 3) (Fin 3) Real) i j + A i j) * x j)) =
-    c * (∑ i : Fin 3, x i ^ 2) + star x ⬝ᵥ A.mulVec x
-  simp only [star_trivial]
-  rw [show (∑ i : Fin 3, x i * (∑ j : Fin 3,
-      (c * (1 : Matrix (Fin 3) (Fin 3) Real) i j + A i j) * x j)) =
-      ∑ i : Fin 3, x i * (∑ j : Fin 3,
-        (c * (1 : Matrix (Fin 3) (Fin 3) Real) i j + A i j) * x j) by rfl]
-  have hdiag : ∀ i : Fin 3,
-      (∑ j : Fin 3, (c * (1 : Matrix (Fin 3) (Fin 3) Real) i j + A i j) * x j) =
-        c * x i + ∑ j : Fin 3, A i j * x j := by
-    intro i
-    simp_rw [add_mul]
-    rw [Finset.sum_add_distrib]
-    have hone : (∑ j : Fin 3, (c * (1 : Matrix (Fin 3) (Fin 3) Real) i j) * x j) =
-        c * x i := by
-      rw [Finset.sum_eq_single i]
-      · simp
-      · intro j _ hj
-        by_cases hij : i = j
-        · exact False.elim (hj hij.symm)
-        · simp [hij]
-      · intro hi
-        simp at hi
-    rw [hone]
-  rw [show (∑ i : Fin 3, x i * (∑ j : Fin 3,
-      (c * (1 : Matrix (Fin 3) (Fin 3) Real) i j + A i j) * x j)) =
-      ∑ i : Fin 3, x i * (c * x i + ∑ j : Fin 3, A i j * x j) by
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [hdiag i]]
-  simp_rw [mul_add]
-  rw [Finset.sum_add_distrib]
-  rw [show (∑ i : Fin 3, x i * (c * x i)) = ∑ i : Fin 3, c * x i ^ 2 by
-    apply Finset.sum_congr rfl
-    intro i _
-    ring]
-  rw [show (∑ i : Fin 3, x i * ∑ j : Fin 3, A i j * x j) =
-      star x ⬝ᵥ A.mulVec x by
-    simp [Matrix.mulVec, dotProduct]]
-  rw [← Finset.mul_sum]
-  simp only [star_trivial]
 
 private theorem continuous_matrixQuadraticForm3 :
     Continuous (fun p : Matrix (Fin 3) (Fin 3) Real × EuclideanSpace Real (Fin 3) =>
@@ -350,132 +306,188 @@ private theorem min_eigenvalue_mul_sum_sq_le_matrixQuadraticForm3
   rw [hord]
   exact hbridge
 
-theorem posSemidef_shift_iff_min_eigenvalue
-    {A : Matrix (Fin 3) (Fin 3) Real} (hA : A.IsHermitian) (c : Real) :
-    (c • (1 : Matrix (Fin 3) (Fin 3) Real) + A).PosSemidef ↔
-      0 ≤ c + hA.eigenvalues₀ 2 := by
+private theorem sInf_image_add_const
+    {α : Type*} {s : Set α} (hs : s.Nonempty) (f : α → ℝ) (c : ℝ)
+    (hbdd : BddBelow (f '' s)) :
+    sInf ((fun x => c + f x) '' s) = c + sInf (f '' s) := by
+  have hshift_nonempty : ((fun x => c + f x) '' s).Nonempty := hs.image _
+  have hnonempty : (f '' s).Nonempty := hs.image f
+  have hlower : c + sInf (f '' s) ∈ lowerBounds ((fun x => c + f x) '' s) := by
+    rintro _ ⟨x, hx, rfl⟩
+    have h := csInf_le hbdd ⟨x, hx, rfl⟩
+    linarith
+  have hbdd_shift : BddBelow ((fun x => c + f x) '' s) := ⟨c + sInf (f '' s), hlower⟩
+  have hle : sInf ((fun x => c + f x) '' s) - c ≤ sInf (f '' s) := by
+    apply le_csInf hnonempty
+    rintro _ ⟨x, hx, rfl⟩
+    have h := csInf_le hbdd_shift ⟨x, hx, rfl⟩
+    linarith
+  apply le_antisymm
+  · linarith
+  · exact le_csInf hshift_nonempty hlower
+
+private theorem matrixQuadraticForm3_one (x : EuclideanSpace ℝ (Fin 3)) :
+    matrixQuadraticForm3 (1 : Matrix (Fin 3) (Fin 3) ℝ) x =
+      ∑ i : Fin 3, x i ^ 2 := by
+  unfold matrixQuadraticForm3
+  apply Finset.sum_congr rfl
+  intro i _
+  have hinner : (∑ j : Fin 3,
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) i j * x j) = x i := by
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j _ hj
+      simp [Ne.symm hj]
+    · intro h
+      exact absurd (Finset.mem_univ i) h
+  rw [hinner]
+  ring
+
+private theorem sum_sq_eq_one_of_mem_sphere
+    {x : EuclideanSpace ℝ (Fin 3)}
+    (hx : x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
+    ∑ i : Fin 3, x i ^ 2 = 1 := by
+  have hnorm : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
+  have hsq : ‖x‖ ^ 2 = 1 := by
+    rw [hnorm]
+    norm_num
+  rw [EuclideanSpace.norm_eq] at hsq
+  simp only [Real.norm_eq_abs, sq_abs] at hsq
+  rw [Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg (x i)))] at hsq
+  exact hsq
+
+private theorem minimumRayleighQuotient3_smul_one_add
+    (A : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) :
+    minimumRayleighQuotient3 (c • 1 + A) = c + minimumRayleighQuotient3 A := by
+  let f : EuclideanSpace ℝ (Fin 3) → ℝ := fun x => matrixQuadraticForm3 A x
+  have hq : ∀ x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+      matrixQuadraticForm3 (c • 1 + A) x = c + f x := by
+    intro x hx
+    have hlin := matrixQuadraticForm3_add_smul c 1
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) A x
+    have hone := matrixQuadraticForm3_one x
+    have hsum := sum_sq_eq_one_of_mem_sphere hx
+    calc
+      matrixQuadraticForm3 (c • 1 + A) x =
+          matrixQuadraticForm3 (c • 1 + 1 • A) x := by simp
+      _ = c * matrixQuadraticForm3 (1 : Matrix (Fin 3) (Fin 3) ℝ) x +
+          1 * matrixQuadraticForm3 A x := hlin
+      _ = c + f x := by simp [f, hone, hsum]
+  have hnonempty : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1).Nonempty :=
+    Set.nonempty_coe_sort.mp (NormedSpace.sphere_nonempty_rclike
+      (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin 3)) zero_le_one)
+  have hcont : Continuous f := by
+    simpa [f, Function.comp_def] using continuous_matrixQuadraticForm3.comp
+      ((continuous_const (y := A)).prodMk continuous_id)
+  have hbdd : BddBelow (f '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    (isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1).bddBelow_image hcont.continuousOn
+  unfold minimumRayleighQuotient3
+  rw [show matrixQuadraticForm3 (c • 1 + A) ''
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 =
+      (fun x => c + f x) '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 by
+    apply Set.image_congr
+    intro x hx
+    exact hq x hx]
+  rw [sInf_image_add_const hnonempty f c hbdd]
+
+private theorem posSemidef_iff_nonneg_eigenvalues₀_last
+    {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :
+    A.PosSemidef ↔ 0 ≤ hA.eigenvalues₀ 2 := by
+  rw [hA.posSemidef_iff_eigenvalues_nonneg]
   constructor
-  · intro hP
-    let T : EuclideanSpace Real (Fin 3) →ₗ[Real] EuclideanSpace Real (Fin 3) := A.toEuclideanLin
-    let hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
-    let hn : Module.finrank Real (EuclideanSpace Real (Fin 3)) = 3 := finrank_euclideanSpace
-    let b : OrthonormalBasis (Fin 3) Real (EuclideanSpace Real (Fin 3)) := hT.eigenvectorBasis hn
-    let bvec : EuclideanSpace Real (Fin 3) := b 2
-    let x : Fin 3 → Real := fun i => bvec.ofLp i
-    have hnorm : ∑ i : Fin 3, x i ^ 2 = 1 := by
-      have hb : ‖bvec‖ = 1 := by dsimp [bvec]; exact b.orthonormal.1 2
-      have hsq : ‖bvec‖ ^ 2 = 1 := by rw [hb]; norm_num
-      rw [EuclideanSpace.norm_eq] at hsq
-      simp only [Real.norm_eq_abs, sq_abs] at hsq
-      rw [Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg (x i)))] at hsq
-      simpa [x, bvec] using hsq
-    have hnonneg := (Matrix.PosSemidef.dotProduct_mulVec_nonneg hP) x
-    have hshift := matrix_one_smul_mulVec_shift_dot c A x
-    have hAquad : star x ⬝ᵥ A.mulVec x = hT.eigenvalues hn 2 := by
-      have heig := hT.apply_eigenvectorBasis hn 2
-      have hx : (WithLp.toLp 2 x : EuclideanSpace Real (Fin 3)) = bvec := by
-        ext i
-        simp [x, bvec]
-      calc
-        star x ⬝ᵥ A.mulVec x = matrixQuadraticForm3 A (WithLp.toLp 2 x) :=
-          (matrixQuadraticForm3_eq_dotProduct A x).symm
-        _ = inner Real (T bvec) bvec := by
-          rw [hx]
-          dsimp [T]
-          exact matrixQuadraticForm3_eq_inner A bvec
-        _ = hT.eigenvalues hn 2 := by
-          rw [real_inner_comm]
-          have hnormb : ‖bvec‖ = 1 := by dsimp [bvec]; exact b.orthonormal.1 2
-          simpa [hnormb] using (inner_product_apply_eigenvector (T := T) (v := bvec) heig)
-    have hminord : hA.eigenvalues₀ 2 = hT.eigenvalues hn 2 := rfl
-    rw [hshift, hAquad, ← hminord] at hnonneg
-    simpa [hnorm] using hnonneg
-  · intro hnonneg
-    have hHerm : (c • (1 : Matrix (Fin 3) (Fin 3) Real) + A).IsHermitian := by
-      rw [show c • (1 : Matrix (Fin 3) (Fin 3) Real) + A =
-          A + c • (1 : Matrix (Fin 3) (Fin 3) Real) by simp [add_comm]]
-      have hA' : A.IsHermitian := hA
-      have h1 : (c • (1 : Matrix (Fin 3) (Fin 3) Real)).IsHermitian := by
-        have hdiag : c • (1 : Matrix (Fin 3) (Fin 3) Real) =
-            Matrix.diagonal (fun _ : Fin 3 => c) := by
-          ext i j
-          simp [Matrix.smul_apply, Matrix.one_apply, Matrix.diagonal]
-        rw [hdiag]
-        exact Matrix.isHermitian_diagonal (fun _ : Fin 3 => c)
-      exact hA'.add h1
-    apply Matrix.PosSemidef.of_dotProduct_mulVec_nonneg hHerm
-    intro x
-    have hshift := matrix_one_smul_mulVec_shift_dot c A x
-    rw [hshift]
-    have hlow : hA.eigenvalues₀ 2 * (∑ i : Fin 3, x i ^ 2) ≤ star x ⬝ᵥ A.mulVec x := by
-      rw [← matrixQuadraticForm3_eq_dotProduct A x]
-      have hquad := min_eigenvalue_mul_sum_sq_le_matrixQuadraticForm3 hA (WithLp.toLp 2 x)
-      have hnormeq : ∑ i : Fin 3, x i ^ 2 =
-          ∑ i : Fin 3, (WithLp.toLp 2 x : EuclideanSpace Real (Fin 3)) i ^ 2 := rfl
-      simpa [hnormeq] using hquad
-    have hsumnonneg : 0 ≤ ∑ i : Fin 3, x i ^ 2 :=
-      Finset.sum_nonneg (fun i _ => sq_nonneg (x i))
-    nlinarith [mul_nonneg hnonneg hsumnonneg, hlow]
+  · intro h
+    let e : Fin (Fintype.card (Fin 3)) ≃ Fin 3 :=
+      Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin 3)))
+    have hval : hA.eigenvalues (e 2) = hA.eigenvalues₀ 2 := by
+      simp [Matrix.IsHermitian.eigenvalues, e]
+    exact hval ▸ h (e 2)
+  · intro h i
+    let e : Fin (Fintype.card (Fin 3)) ≃ Fin 3 :=
+      Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin 3)))
+    have hle : hA.eigenvalues₀ 2 ≤ hA.eigenvalues i := by
+      have hanti := hA.eigenvalues₀_antitone (a := e.symm i) (b := 2) (Fin.le_last (e.symm i))
+      simpa [Matrix.IsHermitian.eigenvalues, e] using hanti
+    exact le_trans h hle
+
+private theorem sInf_spectrum_toEuclideanLin_eq_eigenvalues₀
+    {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :
+    sInf (spectrum ℝ (LinearMap.toContinuousLinearMap A.toEuclideanLin)) =
+      hA.eigenvalues₀ 2 := by
+  let T : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
+    LinearMap.toContinuousLinearMap A.toEuclideanLin
+  have hsymm : T.toLinearMap.IsSymmetric := by
+    simpa only [T, LinearMap.coe_toContinuousLinearMap] using
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA)
+  have hlast := LinearMap.IsSymmetric.iInf_rayleighQuotient_eq_eigenvalues_last
+    (T := T) hsymm (n := 2) finrank_euclideanSpace
+  have hgen : (⨅ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+      T.reApplyInnerSelf x) = sInf (spectrum ℝ T) := by
+    apply iInf_rayleighQuotient_eq_min_eigenvalue
+    rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
+    exact hsymm
+  have hsphere : (⨅ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+      T.reApplyInnerSelf x) =
+      ⨅ x : {x : EuclideanSpace ℝ (Fin 3) // x ≠ 0}, T.rayleighQuotient x := by
+    rw [T.iInf_rayleigh_eq_iInf_rayleigh_sphere one_pos]
+    congr 1 with x
+    have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1 :=
+      mem_sphere_zero_iff_norm.mp x.2
+    simp [ContinuousLinearMap.rayleighQuotient, hx]
+  change sInf (spectrum ℝ T) = hA.eigenvalues₀ 2
+  rw [← hgen, hsphere, hlast]
+  rfl
+
+private theorem minimumRayleighQuotient3_eq_sInf_spectrum
+    {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :
+    minimumRayleighQuotient3 A =
+      sInf (spectrum ℝ (LinearMap.toContinuousLinearMap A.toEuclideanLin)) := by
+  let T : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
+    LinearMap.toContinuousLinearMap A.toEuclideanLin
+  have hT : IsSelfAdjoint T := by
+    rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
+    simpa only [T, LinearMap.coe_toContinuousLinearMap] using
+      (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA)
+  have hgen := iInf_rayleighQuotient_eq_min_eigenvalue T hT
+  calc
+    minimumRayleighQuotient3 A
+        = ⨅ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+            matrixQuadraticForm3 A x := by
+          unfold minimumRayleighQuotient3
+          rw [sInf_image']
+    _ = ⨅ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+            T.reApplyInnerSelf x := by
+          apply iInf_congr
+          intro x
+          rw [matrixQuadraticForm3_eq_inner]
+          simp [T, ContinuousLinearMap.reApplyInnerSelf]
+    _ = sInf (spectrum ℝ T) := hgen
 
 theorem minimumRayleighQuotient3_eq_min_eigenvalue
     {A : Matrix (Fin 3) (Fin 3) Real} (hA : A.IsHermitian) :
     minimumRayleighQuotient3 A = hA.eigenvalues₀ 2 := by
-  let T : EuclideanSpace Real (Fin 3) →ₗ[Real] EuclideanSpace Real (Fin 3) :=
-    A.toEuclideanLin
-  let hT : T.IsSymmetric := by
-    dsimp [T]
-    exact Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
-  let hn : Module.finrank Real (EuclideanSpace Real (Fin 3)) = 3 := finrank_euclideanSpace
-  let b : OrthonormalBasis (Fin 3) Real (EuclideanSpace Real (Fin 3)) :=
-    hT.eigenvectorBasis hn
-  let bvec : EuclideanSpace Real (Fin 3) := b 2
-  have hsphere : bvec ∈ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 := by
-    rw [mem_sphere_zero_iff_norm]
-    dsimp [bvec]
-    exact b.orthonormal.1 2
-  have hcont : Continuous (fun x : EuclideanSpace Real (Fin 3) => matrixQuadraticForm3 A x) := by
-    simpa using! continuous_matrixQuadraticForm3.comp
-      ((continuous_const (y := A)).prodMk
-        (continuous_id (X := EuclideanSpace Real (Fin 3))))
-  have hbdd : BddBelow (matrixQuadraticForm3 A ''
-      Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := by
-    exact (isCompact_sphere (0 : EuclideanSpace Real (Fin 3)) 1).bddBelow_image
-      hcont.continuousOn
-  have heval : matrixQuadraticForm3 A bvec = hT.eigenvalues hn 2 := by
-    have hquad : matrixQuadraticForm3 A bvec = inner Real (T bvec) bvec := by
-      dsimp [T]
-      exact matrixQuadraticForm3_eq_inner A bvec
-    rw [hquad, real_inner_comm]
-    have heig := hT.apply_eigenvectorBasis hn 2
-    have hnorm : ‖bvec‖ = 1 := by
-      dsimp [bvec]
-      exact b.orthonormal.1 2
-    simpa [T, bvec, hnorm] using
-      (inner_product_apply_eigenvector (T := T) (v := bvec) heig)
-  have hminord : hT.eigenvalues hn 2 = hA.eigenvalues₀ 2 := rfl
-  have him : matrixQuadraticForm3 A bvec ∈
-      matrixQuadraticForm3 A '' Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 := by
-    exact Set.mem_image_of_mem (matrixQuadraticForm3 A) hsphere
-  apply le_antisymm
-  · unfold minimumRayleighQuotient3
-    have hval : hA.eigenvalues₀ 2 = matrixQuadraticForm3 A bvec := by
-      exact hminord.symm.trans heval.symm
-    exact csInf_le hbdd (hval ▸ him)
-  · unfold minimumRayleighQuotient3
-    apply le_csInf
-    · exact ⟨matrixQuadraticForm3 A bvec, him⟩
-    · rintro y ⟨x, hx, rfl⟩
-      have hsumsq : ∑ i : Fin 3, x i ^ 2 = 1 := by
-        have hnorm : ‖x‖ = 1 := (mem_sphere_zero_iff_norm).mp hx
-        have hsqnorm : ‖x‖ ^ 2 = 1 := by
-          rw [hnorm]
-          norm_num
-        have hsum : ∑ i : Fin 3, x i ^ 2 = ‖x‖ ^ 2 := by
-          rw [EuclideanSpace.norm_eq]
-          simp only [Real.norm_eq_abs, sq_abs]
-          rw [Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg (x i)))]
-        rw [hsum, hsqnorm]
-      simpa [hsumsq, hminord] using min_eigenvalue_mul_sum_sq_le_matrixQuadraticForm3 hA x
+  rw [minimumRayleighQuotient3_eq_sInf_spectrum hA,
+    sInf_spectrum_toEuclideanLin_eq_eigenvalues₀ hA]
+
+theorem posSemidef_shift_iff_min_eigenvalue
+    {A : Matrix (Fin 3) (Fin 3) Real} (hA : A.IsHermitian) (c : Real) :
+    (c • (1 : Matrix (Fin 3) (Fin 3) Real) + A).PosSemidef ↔
+      0 ≤ c + hA.eigenvalues₀ 2 := by
+  let B : Matrix (Fin 3) (Fin 3) ℝ := c • 1 + A
+  have hB : B.IsHermitian :=
+    (Matrix.isHermitian_one.smul (IsSelfAdjoint.all c)).add hA
+  have hminB : minimumRayleighQuotient3 B = c + hA.eigenvalues₀ 2 := by
+    rw [show B = c • (1 : Matrix (Fin 3) (Fin 3) ℝ) + A from rfl,
+      minimumRayleighQuotient3_smul_one_add A c,
+      minimumRayleighQuotient3_eq_min_eigenvalue hA]
+  have hspecB : sInf (spectrum ℝ
+      (LinearMap.toContinuousLinearMap B.toEuclideanLin)) = hB.eigenvalues₀ 2 :=
+    sInf_spectrum_toEuclideanLin_eq_eigenvalues₀ hB
+  have hminBspec : minimumRayleighQuotient3 B = sInf (spectrum ℝ
+      (LinearMap.toContinuousLinearMap B.toEuclideanLin)) :=
+    minimumRayleighQuotient3_eq_sInf_spectrum hB
+  have hBmin : hB.eigenvalues₀ 2 = c + hA.eigenvalues₀ 2 := by
+    rw [← hspecB, ← hminBspec, hminB]
+  rw [posSemidef_iff_nonneg_eigenvalues₀_last hB, hBmin]
 
 theorem three_mul_minimumRayleighQuotient3_le_trace
     {A : Matrix (Fin 3) (Fin 3) Real} (hA : A.IsHermitian) :

@@ -9,7 +9,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CurvatureJetPolynomialVariable (n N : ℕ) :=
   (Fin n × Fin n) ⊕ (Σ j : Fin (N + 1), Fin (4 + j.val) → Fin n)

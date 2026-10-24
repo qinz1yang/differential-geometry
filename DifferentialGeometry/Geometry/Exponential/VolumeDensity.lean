@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
+import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
 
 noncomputable section
 
@@ -15,6 +16,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open Exponential NormalCoordinates Variation
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Tensor0SBundle
 
 section Normed
 
@@ -100,6 +102,31 @@ private theorem inner_radialJacobiField_self
   rw [show G v z = t * g.inner p x w from hpair]
   ring
 
+omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
+private theorem curveGram_eq_gram
+    {ι : Type*}
+    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
+    (V : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ) :
+    letI : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) :=
+      (tangentMetricData (I := I) g (γ t)).metric.toCore
+    letI : NormedAddCommGroup (TangentSpace I (γ t)) :=
+      @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I (γ t)) _ _ _
+        (tangentMetricData (I := I) g (γ t)).metric.toCore
+    letI : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+      @InnerProductSpace.ofCore ℝ (TangentSpace I (γ t)) _ _ _
+        (tangentMetricData (I := I) g (γ t)).metric.toCore.toCore
+    curveGram (I := I) g γ V t = Matrix.gram ℝ (fun i => V i t) := by
+  let D := (tangentMetricData (I := I) g (γ t)).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) := D.toCore
+  let _ : NormedAddCommGroup (TangentSpace I (γ t)) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I (γ t)) _ _ _ D.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I (γ t)) _ _ _ D.toCore.toCore
+  ext i j
+  change (g.inner (γ t)) (V i t) (V j t) = inner ℝ (V i t) (V j t)
+  rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g (γ t))]
+  exact (MetricFiberData.toCore_inner D (V i t) (V j t)).symm
+
 theorem curveGram_det_radialJacobiField_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M) (p : M) (x : E) (w : ι → E) {t : ℝ}
@@ -110,12 +137,63 @@ theorem curveGram_det_radialJacobiField_option
       t ^ 2 * g.inner p x x *
         (curveGram (I := I) g (radialCurve (I := I) g p x)
           (fun i => radialJacobiField (I := I) g p x (w i)) t).det := by
-  have h := curveGram_det_option (I := I) g (radialCurve (I := I) g p x)
-    (fun o => radialJacobiField (I := I) g p x (Option.elim o x w)) t (fun i => by
-      simpa only [Option.elim_none, Option.elim_some, hperp i, mul_zero] using!
-        inner_radialJacobiField_self (I := I) g p x (w i) ht)
-  simpa only [Option.elim_none, Option.elim_some,
-    inner_radialJacobiField_self (I := I) g p x x ht] using! h
+  classical
+  let Vfun : Option ι → ∀ s, TangentSpace I (radialCurve (I := I) g p x s) :=
+    fun o => radialJacobiField (I := I) g p x (Option.elim o x w)
+  let Wfun : ι → ∀ s, TangentSpace I (radialCurve (I := I) g p x s) :=
+    fun i => radialJacobiField (I := I) g p x (w i)
+  let v : TangentSpace I (radialCurve (I := I) g p x t) := Vfun none t
+  let W : ι → TangentSpace I (radialCurve (I := I) g p x t) := fun i => Wfun i t
+  let D := (tangentMetricData (I := I) g (radialCurve (I := I) g p x t)).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I (radialCurve (I := I) g p x t)) := D.toCore
+  let _ : NormedAddCommGroup (TangentSpace I (radialCurve (I := I) g p x t)) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ
+      (TangentSpace I (radialCurve (I := I) g p x t)) _ _ _ D.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I (radialCurve (I := I) g p x t)) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I (radialCurve (I := I) g p x t)) _ _ _
+      D.toCore.toCore
+  have hVt : (fun o : Option ι => Vfun o t) =
+      (fun o : Option ι => Option.elim o v W) := by
+    funext o
+    cases o <;> rfl
+  have hgramV :
+      curveGram (I := I) g (radialCurve (I := I) g p x) Vfun t =
+        Matrix.gram ℝ (fun o : Option ι => Option.elim o v W) := by
+    rw [← hVt]
+    exact curveGram_eq_gram (I := I) g (radialCurve (I := I) g p x) Vfun t
+  have hgramW :
+      curveGram (I := I) g (radialCurve (I := I) g p x) Wfun t =
+        Matrix.gram ℝ W := by
+    change curveGram (I := I) g (radialCurve (I := I) g p x) Wfun t =
+      Matrix.gram ℝ (fun i => Wfun i t)
+    exact curveGram_eq_gram (I := I) g (radialCurve (I := I) g p x) Wfun t
+  have horth : ∀ i, inner ℝ v (W i) = 0 := by
+    intro i
+    have h := inner_radialJacobiField_self (I := I) g p x (w i) ht
+    have hinner : inner ℝ v (W i) = D.inner v (W i) :=
+      MetricFiberData.toCore_inner D v (W i)
+    rw [hinner]
+    have hD : D.inner v (W i) =
+        g.inner (radialCurve (I := I) g p x t) v (W i) :=
+      TangentMetricData.inner_eq (tangentMetricData (I := I) g (radialCurve (I := I) g p x t))
+        v (W i)
+    rw [hD]
+    simpa [v, W, Vfun, Wfun, hperp i] using h
+  have hnorm : ‖v‖ ^ 2 = t ^ 2 * g.inner p x x := by
+    rw [← real_inner_self_eq_norm_sq v]
+    have hinner : inner ℝ v v = D.inner v v :=
+      MetricFiberData.toCore_inner D v v
+    rw [hinner]
+    have hD : D.inner v v =
+        g.inner (radialCurve (I := I) g p x t) v v :=
+      TangentMetricData.inner_eq (tangentMetricData (I := I) g (radialCurve (I := I) g p x t)) v v
+    rw [hD]
+    simpa [v, Vfun] using inner_radialJacobiField_self (I := I) g p x x ht
+  have hmain := Matrix.det_gram_option_of_orthogonal (v := v) (w := W) horth
+  change (curveGram (I := I) g (radialCurve (I := I) g p x) Vfun t).det =
+    t ^ 2 * g.inner p x x *
+      (curveGram (I := I) g (radialCurve (I := I) g p x) Wfun t).det
+  rw [hgramV, hgramW, hmain, hnorm]
 
 theorem curveDensity_radialJacobiField_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]

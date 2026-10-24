@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
+import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderDerivative
 
 noncomputable section
 open Set Function Filter Metric
@@ -88,6 +89,8 @@ theorem variationalEquation_spatialDerivative_of_contDiff
     have hxr : x ∈ Metric.ball x₀ (r : ℝ) := Metric.ball_subset_ball hρr hxρ
     have htε : t ∈ Set.Ioo (t₀ - ε) (t₀ + ε) :=
       Set.Ioo_subset_Ioo (by linarith) (by linarith) htT
-    exact hΦ.hasDerivAt_partial_spatial_fderiv hf hUopen hΦsmooth hxsU hxr htε
+    have hf2 : ContDiff ℝ 2 (uncurry f) := hf.of_le (by simp)
+    have hΦsmooth2 : ContDiffOn ℝ 2 Φ U := hΦsmooth.of_le (by simp)
+    exact IsLocalFlow.hasDerivAt_fderiv_spatialSlice hΦ hf2 hUopen hΦsmooth2 hxsU hxr htε
 
 end DifferentialGeometry.Analysis.ODE

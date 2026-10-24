@@ -38,10 +38,8 @@ theorem exists_metric_extension_covariant_derivative_bound_on_closed_interval
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hbase (q : ℕ) : ∃ C : ℝ, ∀ x ∈ K,
-      metricCovDerivNorm q (gSeqExt Φ R bf hsrc htgt i a) R x ≤ C :=
+  choose C hC using fun q : ℕ =>
     metricCovDerivNorm_bddOn hK q (gSeqExt Φ R bf hsrc htgt i a) R
-  choose C hC using hbase
   let B : ℝ := ∑ q ∈ Finset.range (p + 1), max (C q) 0
   have hB : 0 ≤ B := Finset.sum_nonneg fun q _ => le_max_right _ _
   have hbaseBound (q : ℕ) (hq : q ≤ p) (x : P.M) (hx : x ∈ K) :
@@ -54,23 +52,12 @@ theorem exists_metric_extension_covariant_derivative_bound_on_closed_interval
   · obtain ⟨L, hL, hlip⟩ :=
       exists_metric_extension_time_lipschitz_constant_on_closed_interval
         Φ R bf hsrc htgt hab hslab hregular i K hK p
-    refine ⟨B + L * |b - a| + 1, by positivity, ?_⟩
+    exact exists_metricCovDerivNorm_bound_on_closed_interval
+      (g := fun t => gSeqExt Φ R bf hsrc htgt i t) R hab.le p hlip hbaseBound
+  · have hba : b ≤ a := le_of_not_gt hab
+    refine ⟨B + 1, by positivity, ?_⟩
     intro q hq t ht x hx
-    have htime : |t - a| ≤ |b - a| := by
-      rw [abs_of_nonneg (sub_nonneg.mpr ht.1),
-        abs_of_nonneg (sub_nonneg.mpr hab.le)]
-      exact sub_le_sub_right ht.2 a
-    have hd := hlip t ht a ⟨le_rfl, hab.le⟩ q hq x hx
-    have he := hd.trans (mul_le_mul_of_nonneg_left htime hL)
-    have hc := covNorm_le_add q (gSeqExt Φ R bf hsrc htgt i t)
-      (gSeqExt Φ R bf hsrc htgt i a) R x
-    have hb := hbaseBound q hq x hx
-    linarith
-  · refine ⟨B + 1, by positivity, ?_⟩
-    intro q hq t ht x hx
-    have htEq : t = a := by
-      have hba : b ≤ a := le_of_not_gt hab
-      exact le_antisymm (ht.2.trans hba) ht.1
+    have htEq : t = a := le_antisymm (ht.2.trans hba) ht.1
     rw [htEq]
     exact (hbaseBound q hq x hx).trans (by linarith)
 

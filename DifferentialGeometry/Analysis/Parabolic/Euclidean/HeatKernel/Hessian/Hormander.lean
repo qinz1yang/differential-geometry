@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Prod
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
+import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
 
 noncomputable section
 
@@ -30,18 +31,25 @@ theorem baseD2One_nonneg (x : V) : 0 ≤ baseD2One x :=
   mul_nonneg (norm_nonneg x) (baseD2Maj_nonneg x)
 
 theorem baseD2One_int : Integrable (baseD2One : V → ℝ) := by
-  have h3 := (gaussMoment_int (V := V) 3
-    (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul
+  have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
+  have h3 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : ℝ)⁻¹) (p := 3) (by positivity) (by norm_num)).const_mul
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹)
-  have h1 := (gaussMoment_int (V := V) 1
-    (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul
+  have h1 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : ℝ)⁻¹) (p := 1) (by positivity) (by norm_num)).const_mul
       ((2 : ℝ)⁻¹ * (baseHeatMass V)⁻¹)
   have heq : baseD2One = fun x : V =>
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
-          (‖x‖ ^ 3 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) +
+          (Real.rpow ‖x‖ 3 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) +
         ((2 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
-          (‖x‖ ^ 1 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) := by
+          (Real.rpow ‖x‖ 1 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) := by
     funext x
+    change baseD2One x =
+      ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ (3 : ℝ) * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) +
+        ((2 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ (1 : ℝ) * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2))
+    rw [Real.rpow_ofNat, Real.rpow_one]
     unfold baseD2One baseD2Maj baseHeat
     ring
   rw [heq]

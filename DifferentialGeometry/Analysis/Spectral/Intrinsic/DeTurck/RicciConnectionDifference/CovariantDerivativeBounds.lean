@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
+import DifferentialGeometry.Geometry.Metric.TensorSymmetrization
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
@@ -51,30 +53,7 @@ private lemma ric_symm_eq (g : SmoothRiemannianMetric I M)
       smoothCcTensorBilinForm (I := I) g S x u w =
         smoothCcTensorBilinForm (I := I) g S x w u) :
     ccTensor02Symm (I := I) (M := M) g S = S := by
-  have hswap : domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) S = S := by
-    refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
-    rw [domDomCongrSection_unitModel]
-    refine ContinuousMultilinearMap.ext (fun v => ?_)
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    have hv : ∀ u w : TangentSpace I x,
-        unitModel (I := I) (M := M) g 2 S x ![u, w] =
-          unitModel (I := I) (M := M) g 2 S x ![w, u] := by
-      intro u w
-      rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x u w,
-        unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x w u]
-      exact hsymm x u w
-    have hveta : (fun i => v ((Equiv.swap (0 : Fin 2) 1) i)) = ![v 1, v 0] := by
-      funext i
-      fin_cases i <;> rfl
-    have hveta' : v = ![v 0, v 1] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hveta]
-    conv_rhs => rw [hveta']
-    exact hv (v 1) (v 0)
-  have htwo : S + S = (2 : Real) • S := (two_smul Real S).symm
-  rw [ccTensor02Symm, hswap, htwo, smul_smul,
-    show (1 / 2 : Real) * 2 = 1 by norm_num, one_smul]
+  exact DifferentialGeometry.TensorMetric.symmetrization_eq_self_of_symm (I := I) (M := M) g S hsymm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
@@ -502,11 +481,6 @@ private lemma ric_bound_mono
     (mul_le_mul_of_nonneg_right hab (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _))
 
-private lemma mul_mul_le_sixteenth_sq_add_four_sq (A δ w d : Real) :
-    A * δ * w * d ≤
-      (1 / 16 : Real) * d ^ 2 + 4 * A ^ 2 * δ ^ 2 * w ^ 2 := by
-  nlinarith only [sq_nonneg (d - 8 * (A * δ * w))]
-
 theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
     (g : SmoothRiemannianMetric I M) :
     ∃ delta0 K : Real,
@@ -535,30 +509,16 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
       (I := I) (M := M) g 3
   let A0 : Real := Kd 0 * Real.sqrt C0
   let A1 : Real := Kd 0 * Real.sqrt C1
-  let G : Real := 2 * Cb * A0
-  let Hc : Real := 2 * Cb * A1
-  let delta0 : Real := 1 / (16 * (1 + Hc))
-  let K : Real := 4 * G ^ 2
   have hA00 : 0 ≤ A0 := mul_nonneg (hKd0 0) (Real.sqrt_nonneg _)
   have hA10 : 0 ≤ A1 := mul_nonneg (hKd0 0) (Real.sqrt_nonneg _)
-  have hG0 : 0 ≤ G := by
-    dsimp only [G]
-    exact mul_nonneg (mul_nonneg (by norm_num) hCb0) hA00
-  have hHc0 : 0 ≤ Hc := by
-    dsimp only [Hc]
-    exact mul_nonneg (mul_nonneg (by norm_num) hCb0) hA10
-  have hden : 0 < 16 * (1 + Hc) :=
-    mul_pos (by norm_num) (by linarith)
-  have hdelta0 : 0 < delta0 := by
-    dsimp only [delta0]
-    exact one_div_pos.mpr hden
-  have hdelta0half : delta0 < 1 / 2 := by
-    dsimp only [delta0]
-    apply (div_lt_iff₀ hden).2
-    nlinarith
+  let K : Real := 16 * (A0 * Cb) ^ 2
   have hK0 : 0 ≤ K := by
     dsimp only [K]
-    exact mul_nonneg (by norm_num) (sq_nonneg G)
+    positivity
+  obtain ⟨delta0, hdelta0, hdelta0half, habs⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_absorptive_energy_estimate_of_green_identity
+      (V := SmoothCcTensor g 0 2) (Y := SmoothCcTensor g 0 3)
+      (c0 := A0) (c1 := A1) (c2 := Cb) hA00 hA10 hCb0
   refine ⟨delta0, K, hdelta0, hdelta0half, hK0, ?_⟩
   intro W hWsymm delta s hdelta0' hdeltaCap hWbound hs
   let P : SmoothCcTensor g 0 2 := s • W
@@ -711,49 +671,25 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
       -tensorL2Inner (I := I) (M := M) g 0 3 Adj.toFun Base.toFun
     simpa only [Adj, S, R, Base, ricciCovariantDerivativeConnectionDifferenceAdjoint] using
       ricciCovariantDerivativeConnectionDifference_green_identity (I := I) (M := M) g gm W hWsymm
-  have hAdjRhs0 : 0 ≤
-      A0 * delta * ‖W‖ + A1 * delta * ‖D‖ :=
-    add_nonneg
-      (mul_nonneg (mul_nonneg hA00 hdelta0') (norm_nonneg W))
-      (mul_nonneg (mul_nonneg hA10 hdelta0') (norm_nonneg D))
-  have hprod : ‖Adj‖ * ‖Base‖ ≤
-      (A0 * delta * ‖W‖ + A1 * delta * ‖D‖) *
-        (Cb * ‖D‖) :=
-    mul_le_mul hAdj1 hBase0 (norm_nonneg Base) hAdjRhs0
   have hpair :
       (-2 : Real) *
           (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
             (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) ≤
-        G * delta * ‖W‖ * ‖D‖ +
-          Hc * delta * ‖D‖ ^ 2 := by
+        2 * ‖Adj‖ * ‖Base‖ := by
+    rw [hgreen]
     calc
-      (-2 : Real) *
-          (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
-            (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) =
-        2 * ⟪Adj, Base⟫_ℝ := by rw [hgreen]; ring
+      (-2 : Real) * (-⟪Adj, Base⟫_ℝ) = 2 * ⟪Adj, Base⟫_ℝ := by ring
       _ ≤ 2 * |⟪Adj, Base⟫_ℝ| :=
         mul_le_mul_of_nonneg_left (le_abs_self _) (by norm_num)
       _ ≤ 2 * (‖Adj‖ * ‖Base‖) :=
-        mul_le_mul_of_nonneg_left (abs_real_inner_le_norm Adj Base)
-          (by norm_num)
-      _ ≤ 2 * ((A0 * delta * ‖W‖ + A1 * delta * ‖D‖) *
-          (Cb * ‖D‖)) := mul_le_mul_of_nonneg_left hprod (by norm_num)
-      _ = G * delta * ‖W‖ * ‖D‖ +
-          Hc * delta * ‖D‖ ^ 2 := by
-        dsimp only [G, Hc]
-        ring
-  have hHdelta : Hc * delta ≤ 1 / 16 := by
-    calc
-      Hc * delta ≤ Hc * delta0 :=
-        mul_le_mul_of_nonneg_left hdeltaCap hHc0
-      _ = Hc / (16 * (1 + Hc)) := by
-        dsimp only [delta0]
-        ring
-      _ ≤ 1 / 16 := by
-        apply (div_le_iff₀ hden).2
-        calc
-          Hc ≤ 1 + Hc := le_add_of_nonneg_left zero_le_one
-          _ = (1 / 16 : Real) * (16 * (1 + Hc)) := by ring
+        mul_le_mul_of_nonneg_left (abs_real_inner_le_norm Adj Base) (by norm_num)
+      _ = 2 * ‖Adj‖ * ‖Base‖ := by ring
+  have hbound := habs delta
+    (fun W' => operatorFieldApply (I := I) (M := M) g 2 2
+      (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W')
+    (fun _ => Adj) (fun _ => Base)
+    (fun W' => iteratedCovGrad (I := I) g 0 2 1 W') W
+    hdelta0' hdeltaCap hpair hAdj1 hBase0
   have hdeltaOne : delta ≤ 1 := hdeltaHalf.trans (by norm_num)
   have hdeltaFac : 0 ≤ (1 - delta) * (1 + delta) :=
     mul_nonneg (sub_nonneg.mpr hdeltaOne) (by linarith [hdelta0'])
@@ -762,39 +698,26 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
       delta ^ 2 ≤ delta ^ 2 + (1 - delta) * (1 + delta) :=
         le_add_of_nonneg_right hdeltaFac
       _ = 1 := by ring
-  have hcross : G * delta * ‖W‖ * ‖D‖ ≤
-      (1 / 16 : Real) * ‖D‖ ^ 2 +
-        4 * G ^ 2 * delta ^ 2 * ‖W‖ ^ 2 := by
-    exact mul_mul_le_sixteenth_sq_add_four_sq G delta ‖W‖ ‖D‖
-  have hgradTerm : Hc * delta * ‖D‖ ^ 2 ≤
-      (1 / 16 : Real) * ‖D‖ ^ 2 :=
-    mul_le_mul_of_nonneg_right hHdelta (sq_nonneg ‖D‖)
-  have hzeroTerm : 4 * G ^ 2 * delta ^ 2 * ‖W‖ ^ 2 ≤
-      K * ‖W‖ ^ 2 := by
-    dsimp only [K]
-    refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg ‖W‖)
+  have hKsmall : K * delta ^ 2 * ‖W‖ ^ 2 ≤ K * ‖W‖ ^ 2 := by
     calc
-      4 * G ^ 2 * delta ^ 2 ≤ 4 * G ^ 2 * 1 :=
-        mul_le_mul_of_nonneg_left hdeltaSq (by positivity)
-      _ = 4 * G ^ 2 := by ring
-  dsimp only [gm, D] at hpair hcross hgradTerm ⊢
+      K * delta ^ 2 * ‖W‖ ^ 2 ≤ K * 1 * ‖W‖ ^ 2 :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hdeltaSq hK0) (sq_nonneg _)
+      _ = K * ‖W‖ ^ 2 := by ring
+  dsimp only [gm] at hbound ⊢
   calc
     (-2 : Real) *
         (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
           (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g
             (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W⟫_ℝ : Real) ≤
-      G * delta * ‖W‖ *
-          ‖iteratedCovGrad (I := I) g 0 2 1 W‖ +
-        Hc * delta * ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 := hpair
-    _ ≤ ((1 / 16 : Real) *
+      (1 / 8 : Real) *
           ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 +
-        4 * G ^ 2 * delta ^ 2 * ‖W‖ ^ 2) +
-          (1 / 16 : Real) *
-            ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 :=
-      add_le_add hcross hgradTerm
+        K * delta ^ 2 * ‖W‖ ^ 2 := hbound
     _ ≤ (1 / 8 : Real) *
           ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 +
-        K * ‖W‖ ^ 2 := by linarith
+        K * ‖W‖ ^ 2 :=
+      add_le_add_right hKsmall ((1 / 8 : Real) *
+        ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2)
 
 end Spectral
 end Analysis

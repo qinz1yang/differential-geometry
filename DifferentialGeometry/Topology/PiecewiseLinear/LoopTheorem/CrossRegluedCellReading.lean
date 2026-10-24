@@ -7,6 +7,8 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCel
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
+import DifferentialGeometry.Topology.Connected.Preimage
+import DifferentialGeometry.Topology.NowhereDense
 
 open Set Topology
 
@@ -40,12 +42,7 @@ theorem false_of_isOpen_inter_subset {O W V K : Set (EuclideanSpace ℝ (Fin 2))
   have hxcl : x ∈ closure (interior V) := by
     rw [IsPLBall.closure_interior (n := 1) hV]
     exact hxV
-  obtain ⟨z, hzO, hzV⟩ := mem_closure_iff.mp hxcl O hO hxO
-  have hsub : O ∩ interior V ⊆ K := fun w hw =>
-    hWV ⟨hOW ⟨hw.1, interior_subset hw.2⟩, interior_subset hw.2⟩
-  have hzK : z ∈ interior K := interior_maximal hsub (hO.inter isOpen_interior) ⟨hzO, hzV⟩
-  rw [hK] at hzK
-  exact hzK
+  exact Topology.false_of_isOpen_inter_subset_of_mem_closure_interior hO hxO hxcl hOW hWV hK
 
 section Helpers
 
@@ -57,23 +54,9 @@ theorem isPreconnected_inter_preimage_crossOpenSheetOf (hchart : ContinuousOn ch
     (huniq : ∀ x ∈ Dom, ∀ y ∈ Dom, f x = f y → f x ∈ chart '' crossOpenSheetOf i → x = y)
     (hsurj : chart '' crossOpenSheetOf i ⊆ f '' Dom) :
     IsPreconnected (Dom ∩ f ⁻¹' (chart '' crossOpenSheetOf i)) := by
-  have hcont : ContinuousOn (Function.invFunOn f Dom ∘ chart) (crossOpenSheetOf i) :=
-    (continuousOn_invFunOn_of_isCompact_of_forall_eq hDom hf hsurj huniq).comp
-      (hchart.mono (crossOpenSheetOf_subset_spliceCylinder i)) fun q hq => ⟨q, hq, rfl⟩
-  have heq : Dom ∩ f ⁻¹' (chart '' crossOpenSheetOf i) =
-      (Function.invFunOn f Dom ∘ chart) '' crossOpenSheetOf i := by
-    ext x
-    constructor
-    · rintro ⟨hx, q, hq, hqx⟩
-      refine ⟨q, hq, ?_⟩
-      have hex : ∃ a ∈ Dom, f a = chart q := ⟨x, hx, hqx.symm⟩
-      exact huniq _ (Function.invFunOn_mem hex) x hx ((Function.invFunOn_eq hex).trans hqx)
-        (by rw [Function.invFunOn_eq hex]; exact ⟨q, hq, rfl⟩)
-    · rintro ⟨q, hq, rfl⟩
-      have hex : ∃ a ∈ Dom, f a = chart q := hsurj ⟨q, hq, rfl⟩
-      exact ⟨Function.invFunOn_mem hex, q, hq, (Function.invFunOn_eq hex).symm⟩
-  rw [heq]
-  exact (convex_crossOpenSheetOf i).isPreconnected.image _ hcont
+  exact Topology.isPreconnected_inter_preimage_of_isCompact hDom hf
+    (convex_crossOpenSheetOf i).isPreconnected
+    (hchart.mono (crossOpenSheetOf_subset_spliceCylinder i)) hsurj huniq
 
 omit [TopologicalSpace X] [T2Space X] in
 theorem nonempty_inter_preimage_crossOpenSheetOf {i : Fin 4}

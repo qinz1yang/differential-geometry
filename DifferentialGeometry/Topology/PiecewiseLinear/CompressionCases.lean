@@ -19,6 +19,7 @@ import DifferentialGeometry.Topology.Homeomorph.SubsetImage
 import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
+import DifferentialGeometry.Topology.Connected.Frontier
 
 open Set Topology
 
@@ -75,15 +76,7 @@ theorem subset_interior_or_disjoint_sdiff_of_isPLCellOn
   have hfr : Disjoint (Dj \ Jd) (frontier F) := by
     rw [hfrF]
     exact Set.disjoint_left.mpr fun x hx hxb => hx.2 (hDF ⟨hx.1, hxb⟩)
-  by_cases hne : (Dj \ Jd ∩ F).Nonempty
-  · left
-    have hsub := IsPreconnected.subset_of_disjoint_frontier hpc hne hfr
-    intro x hx
-    rw [← hFcomp.isClosed.closure_eq] at hsub
-    exact (mem_interior_iff_notMem_frontier (hFcomp.isClosed.closure_eq ▸ hsub hx)).mpr
-      (Set.disjoint_left.mp hfr hx)
-  · right
-    exact Set.disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp hne)
+  exact _root_.IsPreconnected.subset_interior_or_disjoint hpc hfr
 
 end Dichotomy
 

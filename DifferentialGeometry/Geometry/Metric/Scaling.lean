@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+import DifferentialGeometry.Geometry.Metric.Product
+import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -123,14 +125,38 @@ theorem scaleMetric_one
   ext v w
   simp [scaleMetric_inner]
 
+theorem scaleMetric_scaleMetric
+    (c d : Real) (hc : 0 < c) (hd : 0 < d)
+    (g : SmoothRiemannianMetric I M) :
+    scaleMetric c hc (scaleMetric d hd g) =
+      scaleMetric (c * d) (mul_pos hc hd) g := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  simp only [scaleMetric_inner]
+  ring
+
 theorem scaleMetric_mul
     (a b : Real) (ha : 0 < a) (hb : 0 < b)
     (g : SmoothRiemannianMetric I M) :
     (scaleMetric (I := I) a ha (scaleMetric (I := I) b hb g)).inner =
       (scaleMetric (I := I) (a * b) (mul_pos ha hb) g).inner := by
-  funext x
-  ext v w
-  simp [scaleMetric_inner, mul_assoc]
+  rw [scaleMetric_scaleMetric]
+
+theorem scaleMetric_prod
+    [FiniteDimensional Real E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F] [FiniteDimensional Real F]
+    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners Real F G}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+    [T2Space M] [T2Space N]
+    (c : Real) (hc : 0 < c)
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) :
+    scaleMetric c hc (g.prod h) = (scaleMetric c hc g).prod (scaleMetric c hc h) := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  simp only [scaleMetric_inner]
+  simp only [SmoothRiemannianMetric.prod_inner_mfderiv]
+  simp only [scaleMetric_inner]
+  ring
 
 theorem scaleMetric_inv_mul
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) :
@@ -140,6 +166,15 @@ theorem scaleMetric_inv_mul
   ext v w
   simp only [scaleMetric_inner]
   rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hc), one_mul]
+
+theorem scaleMetric_restrictOpen
+    [FiniteDimensional Real E]
+    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
+    {c : Real} (hc : 0 < c) :
+    scaleMetric c hc (g.restrictOpen U) = (scaleMetric c hc g).restrictOpen U := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rfl
 
 theorem mc_scaleMetric
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}

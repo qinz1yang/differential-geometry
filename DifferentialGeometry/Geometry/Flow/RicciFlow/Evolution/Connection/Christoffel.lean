@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Pairing
+import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelDifference
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -272,48 +273,22 @@ theorem christoffelSymbol_sub_eq_sum_inv_connectionDiff
         (S.family.connection base) frame hframe x i j k =
       ∑ l : Idx, gInv var x k l *
         connectionDiffLoweredInFrame (I := I) S frame var base var x i j l := by
-  let Vvar : TangentSpace I x :=
-    (S.family.connection var (frame j) x) (frame i x)
-  let Vbase : TangentSpace I x :=
-    (S.family.connection base (frame j) x) (frame i x)
-  have hvar :=
-    frameCoeff_eq_sum_inv_metricPairing
-      (I := I) S gInv frame hframe hinv var hx k Vvar
-  have hbase :=
-    frameCoeff_eq_sum_inv_metricPairing
-      (I := I) S gInv frame hframe hinv var hx k Vbase
-  calc
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection var) frame hframe x i j k -
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection base) frame hframe x i j k
-        = (∑ l : Idx, gInv var x k l *
-            (S.family.metric var).inner x (frame l x) Vvar) -
-          (∑ l : Idx, gInv var x k l *
-            (S.family.metric var).inner x (frame l x) Vbase) := by
-            change hframe.coeff k x Vvar - hframe.coeff k x Vbase =
-              (∑ l : Idx, gInv var x k l *
-                (S.family.metric var).inner x (frame l x) Vvar) -
-              (∑ l : Idx, gInv var x k l *
-                (S.family.metric var).inner x (frame l x) Vbase)
-            rw [hvar, hbase]
-    _ = ∑ l : Idx, gInv var x k l *
-          ((S.family.metric var).inner x (frame l x) Vvar -
-            (S.family.metric var).inner x (frame l x) Vbase) := by
-            rw [← Finset.sum_sub_distrib]
-            refine Finset.sum_congr rfl fun l _hl => ?_
-            ring
-    _ = ∑ l : Idx, gInv var x k l *
-          (S.family.metric var).inner x (frame l x) (Vvar - Vbase) := by
-            refine Finset.sum_congr rfl fun l _hl => ?_
-            rw [map_sub]
-    _ = ∑ l : Idx, gInv var x k l *
-          connectionDiffLoweredInFrame (I := I) S frame var base var x i j l := by
-            refine Finset.sum_congr rfl fun l _hl => ?_
-            unfold connectionDiffLoweredInFrame connectionDiffVectorInFrame Vvar Vbase
-            rw [(S.family.metric var).symm x (frame l x)
-              ((S.family.connection var (frame j) x) (frame i x) -
-                (S.family.connection base (frame j) x) (frame i x))]
+  have hinvAt : Tensor0SBundle.MetricInverseInBasis (I := I)
+      (S.family.metric var) x (hframe.toBasisAt hx)
+      (fun i j : Idx => gInv var x i j) := by
+    intro i j
+    constructor
+    · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using
+        (hinv var x hx i j).1
+    · simpa [metricCompInFrame, IsLocalFrameOn.toBasisAt_coe] using
+        (hinv var x hx i j).2
+  rw [DifferentialGeometry.Geometry.Connection.christoffelSymbol_sub_eq_sum_inv_metric_inner
+    (I := I) (g := S.family.metric var) (cov := S.family.connection var)
+    (cov' := S.family.connection base) frame hframe
+    (fun i j : Idx => gInv var x i j) hx hinvAt i j k]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [connectionDiffLoweredInFrame, connectionDiffVectorInFrame,
+    (S.family.metric var).symm x (frame l x)]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaSubLocal
@@ -331,48 +306,8 @@ theorem gammaSubLocal
         (S.family.connection base) frame hframe x i j k =
       ∑ l : Idx, gInv var x k l *
         connectionDiffLoweredInFrame (I := I) S frame var base var x i j l := by
-  let Vvar : TangentSpace I x :=
-    (S.family.connection var (frame j) x) (frame i x)
-  let Vbase : TangentSpace I x :=
-    (S.family.connection base (frame j) x) (frame i x)
-  have hvar :=
-    frameCoeffLocal
-      (I := I) S gInv frame hframe hinv var hx k Vvar
-  have hbase :=
-    frameCoeffLocal
-      (I := I) S gInv frame hframe hinv var hx k Vbase
-  calc
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection var) frame hframe x i j k -
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection base) frame hframe x i j k
-        = (∑ l : Idx, gInv var x k l *
-            (S.family.metric var).inner x (frame l x) Vvar) -
-          (∑ l : Idx, gInv var x k l *
-            (S.family.metric var).inner x (frame l x) Vbase) := by
-            change hframe.coeff k x Vvar - hframe.coeff k x Vbase =
-              (∑ l : Idx, gInv var x k l *
-                (S.family.metric var).inner x (frame l x) Vvar) -
-              (∑ l : Idx, gInv var x k l *
-                (S.family.metric var).inner x (frame l x) Vbase)
-            rw [hvar, hbase]
-    _ = ∑ l : Idx, gInv var x k l *
-          ((S.family.metric var).inner x (frame l x) Vvar -
-            (S.family.metric var).inner x (frame l x) Vbase) := by
-            rw [← Finset.sum_sub_distrib]
-            refine Finset.sum_congr rfl fun l _hl => ?_
-            ring
-    _ = ∑ l : Idx, gInv var x k l *
-          (S.family.metric var).inner x (frame l x) (Vvar - Vbase) := by
-            refine Finset.sum_congr rfl fun l _hl => ?_
-            rw [map_sub]
-    _ = ∑ l : Idx, gInv var x k l *
-          connectionDiffLoweredInFrame (I := I) S frame var base var x i j l := by
-            refine Finset.sum_congr rfl fun l _hl => ?_
-            unfold connectionDiffLoweredInFrame connectionDiffVectorInFrame Vvar Vbase
-            rw [(S.family.metric var).symm x (frame l x)
-              ((S.family.connection var (frame j) x) (frame i x) -
-                (S.family.connection base (frame j) x) (frame i x))]
+  exact christoffelSymbol_sub_eq_sum_inv_connectionDiff
+    (I := I) S gInv frame hframe hinv base var hx i j k
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelEvolutionEquationInFrameOn_of_pairing

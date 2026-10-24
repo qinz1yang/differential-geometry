@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+import DifferentialGeometry.Analysis.Sobolev.Time.CompositionH2
 
 noncomputable section
 open Set MeasureTheory Filter
@@ -26,36 +27,14 @@ private theorem exists_lp_graphDiffusionCoefficient_h2_bound
       ∃ v : Lp (TensorHs g 0 0 2) p μ, (fun t => J (v t)) =ᵐ[μ] a ∧
         ∀ᵐ t ∂μ, ‖v t‖ ≤ C * (1 + ‖u t‖) := by
   intro J P
-  let A := scalarH1PiToContinuous (ι := ι) g
-  let K : Set (ι → ℝ) := Metric.closedBall 0 (‖A‖ * R)
   let F : (ι → ℝ) → ℝ := fun q => graphDiffusionCoefficient (WithLp.toLp 2 q)
-  have hF : ContDiff ℝ ∞ F := contDiff_graphDiffusionCoefficient.comp
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff
-  obtain ⟨C, hC, hc⟩ := AddCircle.exists_lp_scalarH2_composition_bound_of_h1_bound
-    (Ω := Ω) g F hF.contDiffOn isOpen_univ (isCompact_closedBall _ _) (subset_univ K)
-    ((Fintype.card ι : ℝ) * R)
-  refine ⟨C * (1 + Fintype.card ι), mul_nonneg hC (by positivity), ?_⟩
-  intro μ _ p u hu a ha hbound heval
-  have hrange : ∀ᵐ t ∂μ, range (A (P (u t))) ⊆ K := by
-    filter_upwards [hbound] with t ht
-    rintro y ⟨x, rfl⟩
-    rw [Metric.mem_closedBall, dist_zero_right]
-    exact ((A (P (u t))).norm_coe_le_norm x).trans
-      ((A.le_opNorm _).trans (mul_le_mul_of_nonneg_left ht (norm_nonneg A)))
-  have hsum : ∀ᵐ t ∂μ, (∑ i, ‖J (u t i)‖) ≤ (Fintype.card ι : ℝ) * R := by
-    filter_upwards [hbound] with t ht
-    calc
-      _ ≤ ∑ _i : ι, ‖P (u t)‖ := Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
-      _ = (Fintype.card ι : ℝ) * ‖P (u t)‖ := by simp
-      _ ≤ _ := mul_le_mul_of_nonneg_left ht (by positivity)
-  obtain ⟨v, hv, hnorm⟩ := hc μ hu a ha hrange hsum heval
-  refine ⟨v, hv, ?_⟩
-  filter_upwards [hnorm] with t ht
-  have hsum' : (∑ i, ‖u t i‖) ≤ (Fintype.card ι : ℝ) * ‖u t‖ := by
-    calc
-      _ ≤ ∑ _i : ι, ‖u t‖ := Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
-      _ = _ := by simp
-  exact ht.trans (by nlinarith [mul_nonneg hC (norm_nonneg (u t))])
+  have hF : ContDiff ℝ (⊤ : ℕ∞) F :=
+    contDiff_graphDiffusionCoefficient.comp
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff
+  obtain ⟨C, hC, hc⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_lp_h2_composition_bound_of_bounded_range
+      (Ω := Ω) (ι := ι) g F hF R
+  exact ⟨C, hC, fun μ _ p u hu a ha hbound heval => hc μ hu a ha hbound heval⟩
 
 private theorem memLp_linear_shift
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -125,8 +104,13 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
         (fun t => J (a₂ t)) =ᵐ[timeMeasure T] (fun t => alpha (w t)) ∧
         ‖a₂‖ ≤ C₂ * (Real.sqrt T + ‖u‖) := by
   intro J P hDP
-  obtain ⟨C, hC, hc⟩ := exists_lp_graphDiffusionCoefficient_h2_bound (Ω := ℝ)
-    (ι := ι) g (‖D₁‖ * (‖K f₀‖ + R))
+  let F : (ι → ℝ) → ℝ := fun q => graphDiffusionCoefficient (WithLp.toLp 2 q)
+  have hF : ContDiff ℝ (⊤ : ℕ∞) F :=
+    contDiff_graphDiffusionCoefficient.comp
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff
+  obtain ⟨C, hC, hc⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_timeL2_h2_composition_bound_of_bounded_range
+      (ι := ι) g F hF (‖D₁‖ * (‖K f₀‖ + R))
   let A := C * ‖D₂‖
   let B := C * (1 + ‖D₂‖ * ‖f₀‖)
   have hA : 0 ≤ A := mul_nonneg hC (norm_nonneg D₂)
@@ -158,21 +142,39 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     dsimp only [slope]
     rw [hDP, map_add, ← ht]
     exact hEval (w t) x
-  have hlift : ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
-      (fun t => J (a₂ t)) =ᵐ[timeMeasure T] (fun t => alpha (w t)) ∧
-        ∀ᵐ t ∂timeMeasure T, ‖a₂ t‖ ≤ C * (1 + ‖slope t‖) :=
-    hc (timeMeasure T) slope hslope (fun t => alpha (w t)) ha hbound heval
-  obtain ⟨a₂, ha₂, hnorm⟩ := hlift
+  let ug := hslope.toLp slope
+  have hug : ug =ᵐ[timeMeasure T] slope := hslope.coeFn_toLp
+  have hboundg : ∀ᵐ t ∂timeMeasure T, ‖P (ug t)‖ ≤ ‖D₁‖ * (‖K f₀‖ + R) := by
+    exact (hbound.and hug).mono (fun t ht => by rw [ht.2]; exact ht.1)
+  have hevalg : ∀ᵐ t ∂timeMeasure T, ∀ x,
+      scalarH1ToContinuous g ((fun t => alpha (w t)) t) x =
+        F (scalarH1PiToContinuous g (P (ug t)) x) := by
+    exact (heval.and hug).mono (fun t ht => by
+      intro x
+      rw [ht.2]
+      exact ht.1 x)
+  obtain ⟨a₂, ha₂, hnorm⟩ := hc T ug (fun t => alpha (w t)) ha hboundg hevalg
   refine ⟨a₂, ha₂, ?_⟩
-  have hn : ‖a₂‖ ≤ A * ‖u‖ + Real.sqrt T * B := by
-    apply timeL2_norm_le_of_ae_affine_bound a₂ u hA hB
-    filter_upwards [hnorm] with t ht
-    have hs := (D₂.le_opNorm (f₀ + u t)).trans
+  have hugbound : ∀ᵐ t ∂timeMeasure T, ‖ug t‖ ≤ ‖D₂‖ * (‖f₀‖ + ‖u t‖) := by
+    filter_upwards [hug] with t ht
+    rw [ht]
+    exact (D₂.le_opNorm (f₀ + u t)).trans
       (mul_le_mul_of_nonneg_left (norm_add_le f₀ (u t)) (norm_nonneg D₂))
-    exact ht.trans (by
-      change C * (1 + ‖D₂ (f₀ + u t)‖) ≤
-        C * ‖D₂‖ * ‖u t‖ + C * (1 + ‖D₂‖ * ‖f₀‖)
-      nlinarith only [mul_le_mul_of_nonneg_left hs hC])
+  have hugnorm : ‖ug‖ ≤ ‖D₂‖ * ‖u‖ + Real.sqrt T * (‖D₂‖ * ‖f₀‖) := by
+    apply timeL2_norm_le_of_ae_affine_bound ug u (norm_nonneg D₂)
+      (mul_nonneg (norm_nonneg D₂) (norm_nonneg f₀))
+    filter_upwards [hugbound] with t ht
+    calc
+      ‖ug t‖ ≤ ‖D₂‖ * (‖f₀‖ + ‖u t‖) := ht
+      _ = ‖D₂‖ * ‖u t‖ + ‖D₂‖ * ‖f₀‖ := by ring
+  have hn : ‖a₂‖ ≤ A * ‖u‖ + Real.sqrt T * B := by
+    calc
+      ‖a₂‖ ≤ C * (Real.sqrt T + ‖ug‖) := hnorm
+      _ ≤ C * (Real.sqrt T + (‖D₂‖ * ‖u‖ + Real.sqrt T * (‖D₂‖ * ‖f₀‖))) := by
+        gcongr
+      _ = A * ‖u‖ + Real.sqrt T * B := by
+        dsimp [A, B]
+        ring
   exact hn.trans (by
     nlinarith only [mul_nonneg hA (Real.sqrt_nonneg T),
       mul_nonneg hB (norm_nonneg u)])

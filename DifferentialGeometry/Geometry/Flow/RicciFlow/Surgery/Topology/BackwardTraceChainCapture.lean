@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
 import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.BallChain
 
 set_option autoImplicit false
 
@@ -31,20 +32,6 @@ section Chain
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
-private theorem riemannianEDistOf_lt_of_ball_center (g : SmoothRiemannianMetric ThreeModel M)
-    (U : Opens M) [T2Space U] (h : SmoothRiemannianMetric ThreeModel U) {c : ℝ} (hc : 0 < c)
-    {p : M} {δ : ℝ} (hU : riemannianBallOf g p δ ⊆ U)
-    (hdom : ∀ q : U, (q : M) ∈ riemannianBallOf g p δ → ∀ v : TangentSpace ThreeModel q,
-      h.inner q v v ≤ c * (g.restrictOpen U).inner q v v)
-    (a w : U) (ha : (a : M) = p) (hw : (w : M) ∈ riemannianBallOf g p δ) :
-    riemannianEDistOf h a w < ENNReal.ofReal (Real.sqrt c * δ) := by
-  subst ha
-  have hU' :=
-    Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset g U a w hU hw
-  have hsub := riemannianBallOf_subset_of_inner_le_mul (g.restrictOpen U) h a (r := δ) hc
-    (fun q hq v => hdom q (lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen g U a q) hq) v)
-  exact hsub hU'
-
 theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain (g : SmoothRiemannianMetric ThreeModel M)
     (U : Opens M) [T2Space U] (h : SmoothRiemannianMetric ThreeModel U) {c : ℝ} (hc : 0 < c)
     {N : ℕ} {p : ℕ → M} {δ : ℕ → ℝ} (hδ : ∀ k ≤ N, 0 < δ k)
@@ -56,33 +43,71 @@ theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain (g : SmoothRiemannianMet
     ∀ k ≤ N, ∀ w : U, (w : M) ∈ riemannianBallOf g (p k) (δ k) →
       riemannianEDistOf h y w <
         ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1), δ i) := by
-  intro k
-  induction k with
-  | zero =>
-    intro _ w hw
-    have h0 := riemannianEDistOf_lt_of_ball_center g U h hc
-      (hU 0 (Nat.zero_le _)) (fun q hq v => hdom q ⟨0, Nat.zero_le _, hq⟩ v) y w hy hw
-    rwa [zero_add, Finset.sum_range_one]
-  | succ k ih =>
-    intro hk w hw
-    have hkN : k < N := hk
-    have hmem := hchain k hkN
-    let z : U := ⟨p (k + 1), hU k hkN.le hmem⟩
-    have h1 := ih hkN.le z hmem
-    have h2 := riemannianEDistOf_lt_of_ball_center g U h hc (hU (k + 1) hk)
-      (fun q hq v => hdom q ⟨k + 1, hk, hq⟩ v) z w rfl hw
-    have hs0 : 0 ≤ ∑ i ∈ Finset.range (k + 1), δ i :=
-      Finset.sum_nonneg fun i hi => (hδ i (by
-        have := Finset.mem_range.mp hi
-        omega)).le
-    have hsq := Real.sqrt_nonneg c
-    calc riemannianEDistOf h y w ≤ riemannianEDistOf h y z + riemannianEDistOf h z w :=
-          riemannianEDistOf_triangle h y z w
-      _ < ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1), δ i) +
-          ENNReal.ofReal (Real.sqrt c * δ (k + 1)) := ENNReal.add_lt_add h1 h2
-      _ = ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1 + 1), δ i) := by
-          rw [← ENNReal.ofReal_add (mul_nonneg hsq hs0) (mul_nonneg hsq (hδ (k + 1) hk).le),
-            Finset.sum_range_succ _ (k + 1), mul_add]
+  let gU := g.restrictOpen U
+  have hbase : p 0 ∈ U := by
+    have h0 : p 0 ∈ riemannianBallOf g (p 0) (δ 0) := by
+      change riemannianEDistOf g (p 0) (p 0) < ENNReal.ofReal (δ 0)
+      rw [riemannianEDistOf_self]
+      exact ENNReal.ofReal_pos.mpr (hδ 0 (Nat.zero_le N))
+    exact hU 0 (Nat.zero_le N) h0
+  let base : U := ⟨p 0, hbase⟩
+  let pU : ℕ → U := fun k =>
+    if hk : k ≤ N then
+      if h0 : k = 0 then base
+      else
+        ⟨p k, by
+          have hkpos : 0 < k := Nat.pos_of_ne_zero h0
+          have hkpred : k - 1 < N := by omega
+          have hpred : k - 1 + 1 = k := Nat.sub_add_cancel (Nat.succ_le_of_lt hkpos)
+          have hmem := hU (k - 1) hkpred.le (hchain (k - 1) hkpred)
+          rw [hpred] at hmem
+          exact hmem⟩
+    else base
+  have hpU (k : ℕ) (hk : k ≤ N) : (pU k : M) = p k := by
+    by_cases h0 : k = 0
+    · subst k
+      simp only [pU, Nat.zero_le, dite_true, base]
+    · simp only [pU, hk, dite_true, h0, dite_false]
+  have hchainU : ∀ k < N, pU (k + 1) ∈ riemannianBallOf gU (pU k) (δ k) := by
+    intro k hk
+    change riemannianEDistOf gU (pU k) (pU (k + 1)) < ENNReal.ofReal (δ k)
+    have hk0 : k ≤ N := hk.le
+    have hk1 : k + 1 ≤ N := hk
+    have hamb : riemannianEDistOf g (pU k : M) (pU (k + 1) : M) <
+        ENNReal.ofReal (δ k) := by
+      change (pU (k + 1) : M) ∈ riemannianBallOf g (pU k) (δ k)
+      simpa only [hpU k hk0, hpU (k + 1) hk1] using hchain k hk
+    have hball : riemannianBallOf g (pU k : M) (δ k) ⊆ U := by
+      simpa only [hpU k hk0] using hU k hk0
+    exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
+      g U (pU k) (pU (k + 1)) hball hamb
+  have hdomU : ∀ q : U, (∃ k ≤ N, q ∈ riemannianBallOf gU (pU k) (δ k)) →
+      ∀ v : TangentSpace ThreeModel q, h.inner q v v ≤ c * gU.inner q v v := by
+    intro q hq v
+    obtain ⟨k, hk, hqk⟩ := hq
+    have hqk' : riemannianEDistOf gU (pU k) q < ENNReal.ofReal (δ k) := hqk
+    have hamb : (q : M) ∈ riemannianBallOf g (p k) (δ k) := by
+      change riemannianEDistOf g (p k) (q : M) < ENNReal.ofReal (δ k)
+      have hlt : riemannianEDistOf g (pU k : M) (q : M) < ENNReal.ofReal (δ k) :=
+        (riemannianEDistOf_le_restrictOpen g U (pU k) q).trans_lt hqk'
+      simpa only [hpU k hk] using hlt
+    simpa only [gU] using hdom q ⟨k, hk, hamb⟩ v
+  have hmain := Geometry.Metric.riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
+    gU h hc hδ hchainU hdomU
+  have hpU0 : pU 0 = y := by
+    apply Subtype.ext
+    rw [hpU 0 (Nat.zero_le N), ← hy]
+  intro k hk w hw
+  have hwU : w ∈ riemannianBallOf gU (pU k) (δ k) := by
+    change riemannianEDistOf gU (pU k) w < ENNReal.ofReal (δ k)
+    have hamb : riemannianEDistOf g (pU k : M) (w : M) < ENNReal.ofReal (δ k) := by
+      change (w : M) ∈ riemannianBallOf g (pU k) (δ k)
+      simpa only [hpU k hk] using hw
+    have hball : riemannianBallOf g (pU k : M) (δ k) ⊆ U := by
+      simpa only [hpU k hk] using hU k hk
+    exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
+      g U (pU k) w hball hamb
+  simpa only [hpU0] using hmain k hk w hwU
 
 end Chain
 

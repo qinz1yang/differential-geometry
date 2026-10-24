@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+import DifferentialGeometry.Topology.Connected.FinitePartition
 
 open Set
 
@@ -22,25 +23,30 @@ theorem exists_equiv_connectedComponents_of_finite_partition
   have hsub (i : ι) : C i ⊆ K.space := (subset_iUnion C i).trans hcover.symm.subset
   let f : ι → ConnectedComponents K.space := fun i =>
     ConnectedComponents.mk (⟨p i, hsub i (hp i)⟩ : K.space)
+  have hcover' : K.space = ⋃ i, C i ∩ K.space := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover.subset hx)
+      exact mem_iUnion.mpr ⟨i, hi, hx⟩
+    · intro x hx
+      obtain ⟨i, hi, -⟩ := mem_iUnion.mp hx
+      exact hcover.symm.subset (mem_iUnion.mpr ⟨i, hi⟩)
+  have hdisj : ∀ i j, i ≠ j → Disjoint (C i ∩ K.space) (C j ∩ K.space) :=
+    fun i j hij => (hdis hij).mono inter_subset_left inter_subset_left
+  have hconn : ∀ i, IsConnected (C i ∩ K.space) := by
+    intro i
+    rw [Set.inter_eq_left.mpr (hsub i)]
+    exact hC i
+  have hpart (i : ι) : connectedComponentIn K.space (p i) = C i := by
+    calc
+      connectedComponentIn K.space (p i) = C i ∩ K.space :=
+        DifferentialGeometry.Topology.connectedComponentIn_eq_of_finite_closed_partition
+          hcover' hclosed hdisj hconn i ⟨hp i, hsub i (hp i)⟩
+      _ = C i := Set.inter_eq_left.mpr (hsub i)
   have hf (i : ι) : (connectedComponentComplex K (f i)).space = C i := by
     dsimp only [f]
     rw [connectedComponentComplex_mk, restrict_connectedComponentIn_space]
-    let R := ⋃ j ∈ {j | j ≠ i}, C j
-    have hRc : IsClosed R := (Set.toFinite _).isClosed_biUnion fun j _ => hclosed j
-    have hCR : Disjoint (C i) R := disjoint_iUnion₂_right.mpr fun j hj => hdis (Ne.symm hj)
-    have hcov : K.space ⊆ C i ∪ R := by
-      intro x hx
-      obtain ⟨j, hj⟩ := mem_iUnion.mp (hcover.subset hx)
-      by_cases hji : j = i
-      · exact Or.inl (hji ▸ hj)
-      · exact Or.inr (mem_iUnion₂.mpr ⟨j, hji, hj⟩)
-    apply Subset.antisymm ?_ ((hC i).isPreconnected.subset_connectedComponentIn (hp i) (hsub i))
-    rcases isPreconnected_iff_subset_of_disjoint_closed.mp isPreconnected_connectedComponentIn
-      (C i) R (hclosed i) hRc ((connectedComponentIn_subset _ _).trans hcov)
-      (by rw [hCR.inter_eq, inter_empty]) with hleft | hright
-    · exact hleft
-    · exact (disjoint_left.mp hCR (hp i)
-        (hright (mem_connectedComponentIn (hsub i (hp i))))).elim
+    exact hpart i
   have hinj : Function.Injective f := by
     intro i j hij
     by_contra hne

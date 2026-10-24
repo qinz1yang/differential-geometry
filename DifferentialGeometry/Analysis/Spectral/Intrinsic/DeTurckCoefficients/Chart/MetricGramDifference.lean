@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramDifference
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -50,82 +52,52 @@ omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem chartGramOnE_realize_sub_eq_symm_rawComponent
-    (g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g_bg 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T') δ)
-    (α : M) (a b : Fin (Module.finrank ℝ E)) (y : E)
-    (hp : (extChartAt I α).symm y ∈ (chartAt H α).source) :
-    chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) α a b y -
-        chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T' hδ_lt hδ') α a b y =
-      (1 / 2 : ℝ) *
-        (tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 (T - T') α
-            ![] ![a, b] ((extChartAt I α).symm y) +
-          tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 (T - T') α
-            ![] ![b, a] ((extChartAt I α).symm y)) := by
-  classical
-  set p : M := (extChartAt I α).symm y with hp_def
-  rw [chartGramOnE_def, chartGramOnE_def]
-  rw [chartGramMatrix_realize_apply (I := I) g_bg T hδ_lt hδ α p a b,
-    chartGramMatrix_realize_apply (I := I) g_bg T' hδ_lt hδ' α p a b]
-  rw [show (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g_bg α p a b +
-        ccTensorBilinSymm (I := I) g_bg T p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p)) -
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g_bg α p a b +
-        ccTensorBilinSymm (I := I) g_bg T' p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p)) =
-      ccTensorBilinSymm (I := I) g_bg T p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p) -
-        ccTensorBilinSymm (I := I) g_bg T' p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p) by ring]
-  rw [ccTensorBilinSymm_apply, ccTensorBilinSymm_apply]
-  have hrawAB := tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g_bg 0 2
-    (T - T') α hp (![] : Fin 0 → Fin (Module.finrank ℝ E))
-    (![a, b] : Fin 2 → Fin (Module.finrank ℝ E))
-  have hrawBA := tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g_bg 0 2
-    (T - T') α hp (![] : Fin 0 → Fin (Module.finrank ℝ E))
-    (![b, a] : Fin 2 → Fin (Module.finrank ℝ E))
-  have hframe : chartFrameBasisModel (I := I) (M := M) α p 0
-      (![] : Fin 0 → Fin (Module.finrank ℝ E)) =
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ
-        (fun _ : Fin 0 => TangentSpace I p) (1 : ℝ)) := by
+omit [T2Space M] in
+private lemma tensorChartComponentRaw_zero_two_eq_bilin
+    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (α : M) {x : M}
+    (hx : x ∈ (chartAt H α).source) (a b : Fin (Module.finrank ℝ E)) :
+    tensorChartComponentRaw (I := I) (M := M) g 0 2 T α
+        (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, b] x =
+      smoothCcTensorBilinForm (I := I) g T x
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x)
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b x) := by
+  let u : Tensor0SSpace 0 I x :=
+    ContinuousMultilinearMap.constOfIsEmpty ℝ
+      (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)
+  rw [tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g 0 2 T α hx]
+  have hframe : chartFrameBasisModel (I := I) (M := M) α x 0
+      (![] : Fin 0 → Fin (Module.finrank ℝ E)) = u := by
     apply ContinuousMultilinearMap.ext
     intro v
-    have h := chartFrameBasisModel_apply (I := I) (M := M) α p 0
+    have h := chartFrameBasisModel_apply (I := I) (M := M) α x 0
       (![] : Fin 0 → Fin (Module.finrank ℝ E)) v
     rw [Fin.prod_univ_zero] at h
-    rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
-    exact h
-  rw [hframe] at hrawAB hrawBA
-  have hbilin : ∀ (i j : Fin (Module.finrank ℝ E)),
-      ((T - T').toSection p
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I p) (1 : ℝ)) :
-        ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I p) ℝ)
-          (fun k : Fin 2 =>
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ((![i, j] : Fin 2 → _) k) p) =
-        smoothCcTensorBilinForm (I := I) g_bg T p
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p) -
-          smoothCcTensorBilinForm (I := I) g_bg T' p
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p) := by
-    intro i j
-    have hvecAB : (fun k : Fin 2 =>
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ((![i, j] : Fin 2 → _) k) p) =
-        ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p] := by
-      funext k; fin_cases k <;> rfl
-    rw [hvecAB, ccTensorBilin_apply, ccTensorBilin_apply]
-    change Tensor0SSpace.toModel
-        ((T - T').toSection p
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I p) (1 : ℝ)))
-        ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p] = _
-    rw [SmoothCcTensor.toSection_sub]
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
+    change chartFrameBasisModel (I := I) (M := M) α x 0 ![] v = u v
+    rw [h]
     rfl
-  rw [hrawAB, hrawBA, hbilin a b, hbilin b a]
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply]
-  ring
+  rw [hframe]
+  have hvec : (fun j : Fin 2 =>
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
+        ((![a, b] : Fin 2 → Fin (Module.finrank ℝ E)) j) x) =
+      ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x,
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b x] := by
+    funext j
+    fin_cases j <;> rfl
+  rw [hvec]
+  change Tensor0SSpace.toModel ((T.toSection x) u)
+      ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x,
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b x] =
+    smoothCcTensorBilinForm (I := I) g T x
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x)
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b x)
+  rw [ccTensorBilin_apply]
+  change Tensor0SSpace.toModel ((T.toSection x) u)
+      ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x,
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b x] =
+    Tensor0SSpace.toModel (ccTensorMultilinear (I := I) g T x)
+      ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a x,
+        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b x]
+  rfl
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -146,68 +118,42 @@ theorem chartGramOnE_realize_sub_eq_symm_rawComponent_two
             ![] ![a, b] ((extChartAt I α).symm y) +
           tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 (T - T') α
             ![] ![b, a] ((extChartAt I α).symm y)) := by
-  classical
-  set p : M := (extChartAt I α).symm y with hp_def
-  rw [chartGramOnE_def, chartGramOnE_def]
-  rw [chartGramMatrix_realize_apply (I := I) g_bg T hδ_lt hδ α p a b,
-    chartGramMatrix_realize_apply (I := I) g_bg T' hδ'_lt hδ' α p a b]
-  rw [show (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g_bg α p a b +
-        ccTensorBilinSymm (I := I) g_bg T p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p)) -
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g_bg α p a b +
-        ccTensorBilinSymm (I := I) g_bg T' p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p)) =
-      ccTensorBilinSymm (I := I) g_bg T p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p) -
-        ccTensorBilinSymm (I := I) g_bg T' p
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α a p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b p) by ring]
-  rw [ccTensorBilinSymm_apply, ccTensorBilinSymm_apply]
-  have hrawAB := tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g_bg 0 2
-    (T - T') α hp (![] : Fin 0 → Fin (Module.finrank ℝ E))
-    (![a, b] : Fin 2 → Fin (Module.finrank ℝ E))
-  have hrawBA := tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g_bg 0 2
-    (T - T') α hp (![] : Fin 0 → Fin (Module.finrank ℝ E))
-    (![b, a] : Fin 2 → Fin (Module.finrank ℝ E))
-  have hframe : chartFrameBasisModel (I := I) (M := M) α p 0
-      (![] : Fin 0 → Fin (Module.finrank ℝ E)) =
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ
-        (fun _ : Fin 0 => TangentSpace I p) (1 : ℝ)) := by
-    apply ContinuousMultilinearMap.ext
-    intro v
-    have h := chartFrameBasisModel_apply (I := I) (M := M) α p 0
-      (![] : Fin 0 → Fin (Module.finrank ℝ E)) v
-    rw [Fin.prod_univ_zero] at h
-    rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
-    exact h
-  rw [hframe] at hrawAB hrawBA
-  have hbilin : ∀ (i j : Fin (Module.finrank ℝ E)),
-      ((T - T').toSection p
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I p) (1 : ℝ)) :
-        ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I p) ℝ)
-          (fun k : Fin 2 =>
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ((![i, j] : Fin 2 → _) k) p) =
-        smoothCcTensorBilinForm (I := I) g_bg T p
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p) -
-          smoothCcTensorBilinForm (I := I) g_bg T' p
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p) := by
-    intro i j
-    have hvecAB : (fun k : Fin 2 =>
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α ((![i, j] : Fin 2 → _) k) p) =
-        ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p] := by
-      funext k; fin_cases k <;> rfl
-    rw [hvecAB, ccTensorBilin_apply, ccTensorBilin_apply]
-    change Tensor0SSpace.toModel
-        ((T - T').toSection p
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I p) (1 : ℝ)))
-        ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p] = _
-    rw [SmoothCcTensor.toSection_sub]
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
-    rfl
-  rw [hrawAB, hrawBA, hbilin a b, hbilin b a]
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply]
-  ring
+  have hgen := DifferentialGeometry.Geometry.Metric.chartGramOnE_sub_eq_chartGramOnE_metricDifference
+    (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
+    (tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ') α a b
+    (Set.mem_univ y)
+  refine hgen.trans ?_
+  dsimp only
+  rw [Tensor0SSpace.sub_apply,
+    metricTensorField_apply, metricTensorField_apply,
+    tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
+    ccTensorBilinSymm_apply, ccTensorBilinSymm_apply,
+    tensorChartComponentRaw_zero_two_eq_bilin (I := I) g_bg (T - T') α hp a b,
+    tensorChartComponentRaw_zero_two_eq_bilin (I := I) g_bg (T - T') α hp b a,
+    ccTensorBilin_sub, ccTensorBilin_sub]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+  ring_nf
+
+omit [BoundarylessManifold I M] in
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [SigmaCompactSpace M] in
+theorem chartGramOnE_realize_sub_eq_symm_rawComponent
+    (g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g_bg 0 2)
+    {δ : ℝ} (hδ_lt : δ < 1)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T') δ)
+    (α : M) (a b : Fin (Module.finrank ℝ E)) (y : E)
+    (hp : (extChartAt I α).symm y ∈ (chartAt H α).source) :
+    chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) α a b y -
+        chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T' hδ_lt hδ') α a b y =
+      (1 / 2 : ℝ) *
+        (tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 (T - T') α
+            ![] ![a, b] ((extChartAt I α).symm y) +
+          tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 (T - T') α
+            ![] ![b, a] ((extChartAt I α).symm y)) :=
+  chartGramOnE_realize_sub_eq_symm_rawComponent_two (I := I) (M := M)
+    g_bg T T' hδ_lt hδ hδ_lt hδ' α a b y hp
 
 end DeTurckCoefficients
 end Spectral

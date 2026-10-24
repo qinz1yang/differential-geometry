@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.ChristoffelDischarge
 import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.DensityExtension
+import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -53,33 +54,13 @@ theorem lpInner_H1ComplToLp_oneSubLap_eq_lpInner_smooth_preimage
         smoothToLp (I := I) (M := M) g w.oneSubLapClassical⟫_ℝ =
       ⟪smoothToLp (I := I) (M := M) g w,
         laplacianDomain.preimage (I := I) (M := M) g ⟨w_lift, hw_lift⟩⟫_ℝ := by
-  classical
-  have h_LHS : ⟪H1ComplToLp (I := I) (M := M) g w_lift,
-        smoothToLp (I := I) (M := M) g w.oneSubLapClassical⟫_ℝ =
-      ⟪w_lift, smoothToH1Compl (I := I) (M := M) g w⟫_ℝ := by
-    rw [show ⟪w_lift, smoothToH1Compl (I := I) (M := M) g w⟫_ℝ =
-        ⟪smoothToH1Compl (I := I) (M := M) g w, w_lift⟫_ℝ from
-      real_inner_comm _ _]
-    rw [show smoothToH1Compl (I := I) (M := M) g w =
-        resolvent (I := I) (M := M) g
-          (smoothToLp (I := I) (M := M) g w.oneSubLapClassical) from
-      smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) w]
-    exact (resolvent_inner_eq_lpFunctional (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g w.oneSubLapClassical) w_lift).symm
-  have h_RHS : ⟪smoothToLp (I := I) (M := M) g w,
-        laplacianDomain.preimage (I := I) (M := M) g ⟨w_lift, hw_lift⟩⟫_ℝ =
-      ⟪w_lift, smoothToH1Compl (I := I) (M := M) g w⟫_ℝ := by
-    rw [show smoothToLp (I := I) (M := M) g w =
-        H1ComplToLp (I := I) (M := M) g
-          (smoothToH1Compl (I := I) (M := M) g w) from
-      (H1ComplToLp_smoothToH1Compl (I := I) (M := M) g w).symm]
-    have h_var := (resolvent_inner_eq_lpFunctional (I := I) (M := M) g
-      (laplacianDomain.preimage (I := I) (M := M) g ⟨w_lift, hw_lift⟩)
-      (smoothToH1Compl (I := I) (M := M) g w)).symm
-    rw [h_var]
-    congr 1
-    exact resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w_lift, hw_lift⟩
-  rw [h_LHS, h_RHS]
+  have h := resolventL2_symm (I := I) (M := M) g
+    (laplacianDomain.preimage (I := I) (M := M) g ⟨w_lift, hw_lift⟩)
+    (smoothToLp (I := I) (M := M) g w.oneSubLapClassical)
+  rw [resolventL2_apply, resolvent_laplacianDomain_preimage_eq,
+    resolventL2_apply, ← smoothToH1Compl_eq_resolvent_oneSubLap,
+    H1ComplToLp_smoothToH1Compl] at h
+  exact h.trans (real_inner_comm _ _)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 
 set_option autoImplicit false
 

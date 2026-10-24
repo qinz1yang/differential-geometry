@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
 import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 
@@ -161,11 +162,9 @@ theorem abs_towerReactionMulti_le
       ∑ j ∈ Finset.range (k + 1),
         (2 * (Fintype.card Idx : Real) ^ (6 + k)) *
           Real.sqrt (w j t x) * Real.sqrt (w (k - j) t x) * Real.sqrt (w k t x) := by
-  unfold towerReactionMulti
-  refine abs_nablaRmReactionMulti_le (level k t x) (star k t x) (fun j => w j t x) ?_ ?_
-  · exact (T.wDef k t x).symm
-  · intro j hj m
-    exact T.starBound k t x j hj m
+  simpa only [towerReactionMulti] using
+    abs_nablaRmReactionMulti_le (level k t x) (star k t x) (fun j => w j t x)
+      (T.wDef k t x).symm (fun j hj m => T.starBound k t x j hj m)
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem iteratedRmTower_heatBoundSharp
@@ -183,18 +182,11 @@ theorem iteratedRmTower_heatBoundSharp
         (-2 * w (k + 1) (t : Real) x +
           towerReactionSum (M := M) w (2 * (Fintype.card Idx : Real) ^ (6 + k))
             k (t : Real) x) := by
-  refine ⟨_, T.heatEq k t x, ?_⟩
-  have hreact_le :
-      towerReactionMulti (level · (t : Real) x) (star · (t : Real) x) k ≤
-        towerReactionSum (M := M) w (2 * (Fintype.card Idx : Real) ^ (6 + k))
-          k (t : Real) x := by
-    refine le_trans (le_abs_self _) ?_
-    refine le_trans (abs_towerReactionMulti_le T k (t : Real) x) ?_
-    unfold towerReactionSum
-    apply le_of_eq
-    refine Finset.sum_congr rfl fun j _ => ?_
-    ring
-  linarith [hreact_le]
+  exact DifferentialGeometry.Analysis.Parabolic.iteratedTower_heatBound (D := D) (M := M) (w := w) (wLap := wLap)
+    (reaction := fun s y => towerReactionMulti (level · s y) (star · s y) k)
+    (c := 2 * (Fintype.card Idx : Real) ^ (6 + k)) (k := k)
+    (fun t x => T.heatEq k t x)
+    (fun t x => abs_towerReactionMulti_le T k (t : Real) x) t x
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem iteratedRmTower_heatBound
@@ -206,9 +198,11 @@ theorem iteratedRmTower_heatBound
     (k : ℕ) :
     TowerHeatBoundOn (D := D) w wLap
       (2 * (Fintype.card Idx : Real) ^ (6 + k)) k := by
-  intro t x
-  obtain ⟨d, hderiv, hle⟩ := iteratedRmTower_heatBoundSharp T k t x
-  exact ⟨d, hderiv, hle⟩
+  exact DifferentialGeometry.Analysis.Parabolic.iteratedTower_heatBound (D := D) (M := M) (w := w) (wLap := wLap)
+    (reaction := fun s y => towerReactionMulti (level · s y) (star · s y) k)
+    (c := 2 * (Fintype.card Idx : Real) ^ (6 + k)) (k := k)
+    (fun t x => T.heatEq k t x)
+    (fun t x => abs_towerReactionMulti_le T k (t : Real) x)
 
 end TowerHeatInequality
 

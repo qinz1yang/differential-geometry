@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimEFE
+import DifferentialGeometry.Topology.Maps.Proper
 
 set_option autoImplicit false
 
@@ -103,21 +104,8 @@ private theorem rim_tube_neighborhood_JN74
     (x : S) (hfibre : ∀ y : S, p y = p x → h y.1 = t → (y : Y) ∈ O) :
     ∃ U : Set B, IsOpen U ∧ p x ∈ U ∧
       ∀ y : S, p y ∈ U → h y.1 = t → (y : Y) ∈ O := by
-  obtain ⟨Kc, hKcc, hKc⟩ := exists_compact_mem_nhds (p x)
-  let Z : Set Y := (Subtype.val '' {y : S | p y ∈ Kc ∧ h y.1 ≤ t}) ∩
-    ({y | h y = t} ∩ Oᶜ)
-  have hZ : IsCompact Z :=
-    (hproper Kc hKcc).inter_right ((isClosed_eq hh continuous_const).inter hO.isClosed_compl)
-  have hW : IsCompact (q '' Z) := hZ.image hq
-  refine ⟨interior Kc ∩ i ⁻¹' (q '' Z)ᶜ,
-    isOpen_interior.inter (hW.isClosed.isOpen_compl.preimage hi),
-    ⟨mem_interior_iff_mem_nhds.mpr hKc, ?_⟩, ?_⟩
-  · rintro ⟨z, ⟨⟨y, ⟨hyK, hyT⟩, rfl⟩, hyEq, hyO⟩, hzy⟩
-    exact hyO (hfibre y (hinj ((hiq y).trans hzy)) hyEq)
-  · rintro y ⟨hyK, hyW⟩ hyT
-    by_contra hnot
-    exact hyW ⟨y.1, ⟨⟨y, ⟨interior_subset hyK, hyT.le⟩, rfl⟩, hyT, hnot⟩,
-      (hiq y).symm⟩
+  exact exists_open_neighborhood_of_isProperOn_level S p i q h t O hO hi hq hh hiq hinj
+    hproper x hfibre
 
 namespace Gaf02ChainEJA
 

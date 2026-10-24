@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
 import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
+import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 set_option autoImplicit false
 noncomputable section
@@ -238,17 +239,7 @@ theorem flatDisk_ambientCollar :
     rw [collarCoeff, max_eq_left hx', inv_one, mul_one, sub_add_cancel, one_smul]
 
 theorem convex_openSimplex (s : Finset ℂ) : Convex ℝ (openSimplex s) := by
-  rintro x ⟨w, hw, hw1, rfl⟩ y ⟨w', hw', hw'1, rfl⟩ a b ha hb hab
-  refine ⟨fun v => a * w v + b * w' v, fun v hv => ?_, ?_, ?_⟩
-  · rcases ha.lt_or_eq with ha' | ha'
-    · exact add_pos_of_pos_of_nonneg (mul_pos ha' (hw v hv)) (mul_nonneg hb (hw' v hv).le)
-    · have hb1 : b = 1 := by linarith
-      change 0 < a * w v + b * w' v
-      rw [← ha', hb1, zero_mul, zero_add, one_mul]
-      exact hw' v hv
-  · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hw1, hw'1, mul_one, mul_one,
-      hab]
-  · simp only [add_smul, mul_smul, Finset.sum_add_distrib, ← Finset.smul_sum]
+  exact _root_.DifferentialGeometry.Topology.PiecewiseLinear.convex_openSimplex s
 
 theorem zero_notMem_triVerts : (0 : ℂ) ∉ triVerts := by
   intro h

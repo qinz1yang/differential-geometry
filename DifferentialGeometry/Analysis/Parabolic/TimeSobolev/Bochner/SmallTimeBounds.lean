@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+import DifferentialGeometry.Analysis.Integration.Lp.Bochner
 
 noncomputable section
 
@@ -88,17 +89,10 @@ theorem norm_toLp_le_bd {T : ℝ} {Z : Type*} [NormedAddCommGroup Z]
     {A : ℝ → Z} (hA : MemLp A 2 (timeMeasure T)) {M : ℝ} (hM : 0 ≤ M)
     (hbd : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ M) :
     ‖hA.toLp A‖ ≤ M * Real.sqrt T := by
-  rw [Lp.norm_toLp]
-  have hle := eLpNorm_le_of_ae_bound (μ := timeMeasure T) (p := 2) hA.aestronglyMeasurable hbd
-  refine le_trans (ENNReal.toReal_mono ?_ hle) ?_
-  · exact ENNReal.mul_ne_top
-      (by rw [timeMeasure_univ]
-          exact ENNReal.rpow_ne_top_of_nonneg (by norm_num) (by finiteness))
-      ENNReal.ofReal_ne_top
-  · rw [ENNReal.toReal_mul, timeMeasure_univ,
-      show ((2 : ℝ≥0∞).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
-      toReal_ofReal_rpow_half, ENNReal.toReal_ofReal hM]
-    exact le_of_eq (mul_comm _ _)
+  rcases le_or_gt 0 T with hT | hT
+  · simpa [timeMeasure_real_univ hT] using
+      MeasureTheory.MemLp.norm_toLp_le_of_ae_norm_le hA hM hbd
+  · simp [timeMeasure_eq_zero_of_nonpos hT.le, Real.sqrt_eq_zero'.2 hT.le]
 
 theorem norm_le_of_affine {T L Z₀ K U V : ℝ} (hL : 0 ≤ L)
     (hU : U ≤ Real.sqrt T * K) (hV : V ≤ L * U + Real.sqrt T * Z₀) :

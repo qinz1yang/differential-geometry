@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.LowerOrderBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -21,6 +22,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -260,7 +262,7 @@ private lemma eLpNorm_coeff_mul_component_le
     (m : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin s → Fin (Module.finrank ℝ E))
-    {Ccoeff : ℝ} (hCcoeff_nn : 0 ≤ Ccoeff)
+    {Ccoeff : ℝ}
     (hCcoeff : ∀ {y : EuclN},
       y ∈ chartTargetEuclid (I := I) (M := M) α →
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
@@ -284,40 +286,29 @@ private lemma eLpNorm_coeff_mul_component_le
     with hμ_def
   set comp : EuclN → ℝ :=
     tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' with hcomp_def
+  set coeff : EuclN → ℝ :=
+    fun y => covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx'
+      Jdx Jdx' y with hcoeff_def
   have hμ_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_measurableSet (I := I) (M := M) α
-  have hmeas : AEStronglyMeasurable
-      (fun y : EuclN =>
-        covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx'
-            Jdx Jdx' y * comp y) μ := by
+  have hmeas : AEStronglyMeasurable (fun y : EuclN => coeff y * comp y) μ := by
     rw [hμ_def]
     refine ContinuousOn.aestronglyMeasurable ?_ hμ_meas
     exact (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M)
       g r s α m Idx Idx' Jdx Jdx').continuousOn.mul
       (tensorChartComponent_continuous' (I := I) (M := M)
         g r s S α Idx' Jdx').continuousOn
-  have hpt : ∀ y : EuclN,
-      ‖covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx'
-            Jdx Jdx' y * comp y‖ ≤
-        ‖(Ccoeff : ℝ) • comp y‖ := by
-    intro y
-    rw [Real.norm_eq_abs, abs_mul, smul_eq_mul, Real.norm_eq_abs,
-      abs_mul, abs_of_nonneg hCcoeff_nn]
-    by_cases hcz : comp y = 0
-    · rw [hcz, abs_zero, mul_zero, mul_zero]
-    · obtain ⟨hy, hb⟩ :=
+  have hb : ∀ᵐ y ∂μ, comp y ≠ 0 → ‖coeff y‖ ≤ Ccoeff := by
+    rw [hμ_def, ae_restrict_iff' hμ_meas]
+    exact Filter.Eventually.of_forall (fun y hy hne => by
+      have hne' : tensorChartComponent (I := I) (M := M) g r s S α Idx' Jdx' y ≠ 0 := by
+        rwa [← hcomp_def]
+      obtain ⟨hy_target, hy_support⟩ :=
         mem_pouTsupport_of_tensorChartComponent_ne_zero
-          (I := I) (M := M) g r s S α Idx' Jdx' (by rw [← hcomp_def]; exact hcz)
-      exact mul_le_mul_of_nonneg_right (hCcoeff hy hb) (abs_nonneg _)
-  calc eLpNorm
-          (fun y : EuclN =>
-            covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx'
-                Jdx Jdx' y * comp y) 2 μ
-      ≤ eLpNorm ((Ccoeff : ℝ) • comp) 2 μ := eLpNorm_mono hmeas hpt
-    _ = ‖(Ccoeff : ℝ)‖ₑ * eLpNorm comp 2 μ :=
-        eLpNorm_const_smul (Ccoeff : ℝ) comp 2 _
-    _ = ENNReal.ofReal Ccoeff * eLpNorm comp 2 μ := by
-        rw [Real.enorm_eq_ofReal hCcoeff_nn]
+          (I := I) (M := M) g r s S α Idx' Jdx' hne'
+      rw [hcoeff_def, Real.norm_eq_abs]
+      exact hCcoeff hy_target hy_support)
+  exact eLpNorm_mul_le_of_bound hb hmeas
 
 omit [CompleteSpace E] in
 theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
@@ -420,7 +411,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
                 g r s S.toCcTensor α p.1 p.2) 2 μ := by
         rw [hμ_def]
         exact eLpNorm_coeff_mul_component_le (I := I) (M := M) g r s
-          S.toCcTensor α m Idx p.1 Jdx p.2 hCcoeff_nn
+          S.toCcTensor α m Idx p.1 Jdx p.2
           (fun {y} hy hb => hCcoeff m Idx p.1 Jdx p.2 hy hb)
       refine (h1.trans
         (mul_le_mul_of_nonneg_left (hcomp_h1 p) (zero_le))).trans_eq ?_

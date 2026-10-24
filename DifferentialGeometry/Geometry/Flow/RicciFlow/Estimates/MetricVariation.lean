@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
 import DifferentialGeometry.Geometry.Metric.Family.Defs
+import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -31,26 +32,8 @@ private theorem metric_gain_of_quad_bound
     (hg : 0 ≤ g)
     (hdg : |dg| ≤ C * g) :
     (epsilon / 2) * g ≤ epsilon * (g + c * dg) := by
-  have hden_pos : 0 < 4 * C + 1 := by nlinarith
-  have hCdelta_le : C * delta ≤ C * (1 / (4 * C + 1)) :=
-    mul_le_mul_of_nonneg_left hdelta_le hC
-  have hCfrac_le : C * (1 / (4 * C + 1)) ≤ 1 / 4 := by
-    field_simp [hden_pos.ne']
-    nlinarith [hC]
-  have hCdelta_quarter : C * delta ≤ 1 / 4 :=
-    le_trans hCdelta_le hCfrac_le
-  have hCc_le : C * c ≤ 1 / 2 := by
-    have h := mul_le_mul_of_nonneg_left hc_le hC
-    nlinarith [h, hCdelta_quarter]
-  have hCc_g_le : (C * c) * g ≤ (1 / 2) * g :=
-    mul_le_mul_of_nonneg_right hCc_le hg
-  have hdg_lower : -(C * g) ≤ dg := (abs_le.mp hdg).1
-  have hc_dg_lower : c * (-(C * g)) ≤ c * dg :=
-    mul_le_mul_of_nonneg_left hdg_lower hc_nonneg
-  have hinside : (1 / 2) * g ≤ g + c * dg := by
-    nlinarith [hCc_g_le, hc_dg_lower]
-  have hmul := mul_le_mul_of_nonneg_left hinside (le_of_lt hepsilon)
-  nlinarith
+  exact DifferentialGeometry.Analysis.half_mul_le_mul_add_mul_of_abs_le
+    hepsilon hC hdelta_le hc_nonneg hc_le hg hdg
 
 omit [IsManifold I 2 M] in
 omit [FiniteDimensional ℝ E] in

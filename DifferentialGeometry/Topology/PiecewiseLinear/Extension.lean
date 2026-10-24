@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskReplacement
 import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionLabels
 import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSphereMaps
+import DifferentialGeometry.Topology.MetricSpace.FiniteSeparation
 
 open Set Topology
 
@@ -38,45 +39,23 @@ theorem IsHandleDecompositionOfTube.exists_small_radius
     fun e he hc => by
       rw [hd.meetsGraph e he hc]
       exact mem_singleton _
+  obtain ⟨δ₁, hδ₁0, hδ₁ball, hδ₁sep, hδ₁Ec⟩ :=
+    DifferentialGeometry.Topology.exists_uniform_ball_separation (s := hEfin.toFinset)
+      (E := Ec) (p := fun e => h (e.centroid ℝ id)) (U := interior X)
+      (fun e he => hEcl e (hEfin.mem_toFinset.mp he).1 (hEfin.mem_toFinset.mp he).2)
+      (fun e he e' he' hne => hd.pseudoCellDisjoint e (hEfin.mem_toFinset.mp he).1
+        (hEfin.mem_toFinset.mp he).2 e' (hEfin.mem_toFinset.mp he').1
+        (hEfin.mem_toFinset.mp he').2 hne)
+      (fun e he => (hPE e (hEfin.mem_toFinset.mp he).1 (hEfin.mem_toFinset.mp he).2).1)
+      isOpen_interior
+      (fun e he => hX (hPE e (hEfin.mem_toFinset.mp he).1 (hEfin.mem_toFinset.mp he).2).2)
   have hev : ∀ {p : ℝ → Prop} {r : ℝ}, 0 < r → (∀ δ, 0 < δ → δ < r → p δ) →
       ∀ᶠ δ in 𝓝[>] (0 : ℝ), p δ := fun hr hp =>
     Filter.mem_of_superset (Ioo_mem_nhdsGT hr) fun δ hδ => hp δ hδ.1 hδ.2
   have h0 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ := self_mem_nhdsWithin
-  have h1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2},
-      Metric.ball (h (e.centroid ℝ id)) (2 * δ) ⊆ interior X := by
-    refine (Filter.eventually_all_finite hEfin).mpr fun e he => ?_
-    obtain ⟨r, hr, hrX⟩ := Metric.isOpen_iff.mp isOpen_interior _ (hX (hPE e he.1 he.2).2)
-    exact hev (half_pos hr) fun δ _ hδr => (Metric.ball_subset_ball (by linarith)).trans hrX
-  have h2 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2},
-      ∀ e' ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, e ≠ e' →
-        3 * δ ≤ dist (h (e.centroid ℝ id)) (h (e'.centroid ℝ id)) := by
-    refine (Filter.eventually_all_finite hEfin).mpr fun e he =>
-      (Filter.eventually_all_finite hEfin).mpr fun e' he' => ?_
-    by_cases hne : e = e'
-    · exact Filter.Eventually.of_forall fun δ h' => absurd hne h'
-    · have hpos : 0 < dist (h (e.centroid ℝ id)) (h (e'.centroid ℝ id)) := by
-        refine dist_pos.mpr fun heq => ?_
-        have h3 := (hPE e' he'.1 he'.2).1
-        rw [← heq] at h3
-        exact disjoint_left.mp (hd.pseudoCellDisjoint e he.1 he.2 e' he'.1 he'.2 hne)
-          (hPE e he.1 he.2).1 h3
-      exact hev (by positivity : 0 < dist (h (e.centroid ℝ id)) (h (e'.centroid ℝ id)) / 3)
-        fun δ _ hδr _ => by linarith
-  have h3 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2},
-      ∀ e' ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, e ≠ e' →
-        Disjoint (Metric.ball (h (e.centroid ℝ id)) δ) (Ec e') := by
-    refine (Filter.eventually_all_finite hEfin).mpr fun e he =>
-      (Filter.eventually_all_finite hEfin).mpr fun e' he' => ?_
-    by_cases hne : e = e'
-    · exact Filter.Eventually.of_forall fun δ h' => absurd hne h'
-    · have hPn : h (e.centroid ℝ id) ∈ (Ec e')ᶜ := fun h' =>
-        disjoint_left.mp (hd.pseudoCellDisjoint e he.1 he.2 e' he'.1 he'.2 hne)
-          (hPE e he.1 he.2).1 h'
-      obtain ⟨r, hr, hrE⟩ := Metric.isOpen_iff.mp (hEcl e' he'.1 he'.2).isOpen_compl _ hPn
-      exact hev hr fun δ _ hδr _ =>
-        disjoint_compl_left.mono_left ((Metric.ball_subset_ball hδr.le).trans hrE)
   have h4 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ v ∈ K.vertices,
-      ∀ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, δ < dist (h v) (h (e.centroid ℝ id)) := by
+      ∀ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2},
+        δ < dist (h v) (h (e.centroid ℝ id)) := by
     refine (Filter.eventually_all_finite ht.finite_vertices).mpr fun v hv =>
       (Filter.eventually_all_finite hEfin).mpr fun e he => ?_
     have hpos : 0 < dist (h v) (h (e.centroid ℝ id)) := by
@@ -103,11 +82,24 @@ theorem IsHandleDecompositionOfTube.exists_small_radius
       have hxy : dist x y ≤ dist p.1 p.2 := isMaxOn_iff.mp hmax (x, y) ⟨hx, hy⟩
       linarith
     · exact Filter.Eventually.of_forall fun δ x hx => absurd ⟨x, hx⟩ hne
-  obtain ⟨δ₀, hδ0, hb, hs, hd3, hv4, h5'⟩ := (h0.and (h1.and (h2.and (h3.and (h4.and h5))))).exists
-  exact ⟨δ₀, hδ0, fun e he hc => hb e ⟨he, hc⟩,
-    fun e he hc e' he' hc' hne => hs e ⟨he, hc⟩ e' ⟨he', hc'⟩ hne,
-    fun e he hc e' he' hc' hne => hd3 e ⟨he, hc⟩ e' ⟨he', hc'⟩ hne,
-    fun v hv e he hc => hv4 v hv e ⟨he, hc⟩, h5'⟩
+  obtain ⟨δ₂, hδ₂0, h4', h5'⟩ := (h0.and (h4.and h5)).exists
+  refine ⟨min δ₁ δ₂, lt_min hδ₁0 hδ₂0, ?_, ?_, ?_, ?_, ?_⟩
+  · intro e he hc
+    exact (Metric.ball_subset_ball (by linarith [min_le_left δ₁ δ₂])).trans
+      (hδ₁ball e (hEfin.mem_toFinset.mpr ⟨he, hc⟩))
+  · intro e he hc e' he' hc' hne
+    have hsep := hδ₁sep e (hEfin.mem_toFinset.mpr ⟨he, hc⟩) e' (hEfin.mem_toFinset.mpr ⟨he', hc'⟩)
+      hne
+    linarith [min_le_left δ₁ δ₂]
+  · intro e he hc e' he' hc' hne
+    exact (hδ₁Ec e (hEfin.mem_toFinset.mpr ⟨he, hc⟩) e'
+      (hEfin.mem_toFinset.mpr ⟨he', hc'⟩) hne).mono_left
+      (Metric.ball_subset_ball (min_le_left δ₁ δ₂))
+  · intro v hv e he hc
+    exact lt_of_le_of_lt (min_le_right δ₁ δ₂) (h4' v hv e ⟨he, hc⟩)
+  · intro v hv x hx y hy
+    have hslack := h5' v hv x hx y hy
+    linarith [min_le_right δ₁ δ₂]
 
 theorem IsHandleDecompositionOfTube.exists_plDisks (h324 : Moise324)
     {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C Cpp : E3 → Set E3}

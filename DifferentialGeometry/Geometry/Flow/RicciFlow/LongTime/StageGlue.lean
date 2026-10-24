@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevel
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 
 set_option autoImplicit false
 
@@ -49,21 +50,18 @@ theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : Or
     (hinj : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
     ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) := by
   subst e
-  intro y hy v w hvw
+  intro y hy
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   have hev : (fun z => ψ (φ z)) =ᶠ[𝓝 y] f :=
     Filter.eventually_of_mem (W.isOpen.mem_nhds hy) (fun z hz => eq_of_heq (hheq z hz))
-  have hd : mfderiv (𝓡 3) (𝓡 3) (fun z => ψ (φ z)) y = mfderiv (𝓡 3) (𝓡 3) f y := hev.mfderiv_eq
   have hφy : MDifferentiableAt (𝓡 3) (𝓡 3) φ y :=
     (hφ.contMDiffAt (W.isOpen.mem_nhds hy)).mdifferentiableAt hinf
-  have hcomp : ∀ a : TangentSpace (𝓡 3) y,
-      mfderiv (𝓡 3) (𝓡 3) f y a = mfderiv (𝓡 3) (𝓡 3) ψ (φ y) (mfderiv (𝓡 3) (𝓡 3) φ y a) := by
-    intro a
-    rw [← hd]
-    exact mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) y
-      ((hψ (φ y)).mdifferentiableAt hinf) hφy (v := a)
-  apply hinj y hy
-  rw [hcomp v, hcomp w, hvw]
+  have hψy : MDifferentiableAt (𝓡 3) (𝓡 3) ψ (φ y) :=
+    (hψ (φ y)).mdifferentiableAt hinf
+  refine DifferentialGeometry.Geometry.Collapse.mfderiv_injective_of_comp (f := φ) (g := ψ) hφy hψy ?_
+  change Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun z => ψ (φ z)) y)
+  rw [hev.mfderiv_eq]
+  exact hinj y hy
 
 variable (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (ordered : first ≤ last)
   (a b : ℝ)

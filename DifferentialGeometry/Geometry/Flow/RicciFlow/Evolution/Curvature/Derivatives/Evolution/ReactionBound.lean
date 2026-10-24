@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Covarian
 import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.FrozenSlot
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -507,30 +508,7 @@ theorem cotangent_sharp_orthonormal_basis_expand
     (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
     cotangentSharp (I := I) g x β =
       ∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) • basis e := by
-  classical
-  set gInv : Fin n → Fin n → Real := fun i j => if i = j then 1 else 0 with hgInv
-  have hdiag : ∀ i : Fin n, gInv i i = 1 := by intro i; simp [hgInv]
-  have hoff : ∀ i k : Fin n, i ≠ k → gInv i k = 0 := by
-    intro i k hk; simp [hgInv, hk]
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
-    intro i j
-    refine ⟨?_, ?_⟩
-    · rw [Finset.sum_eq_single i]
-      · rw [hdiag i, one_mul]; exact horth i j
-      · intro k _ hk; rw [hoff i k (fun h => hk h.symm), zero_mul]
-      · intro h; exact absurd (Finset.mem_univ i) h
-    · rw [Finset.sum_eq_single j]
-      · rw [hdiag j, mul_one]; exact horth i j
-      · intro k _ hk; rw [hoff k j hk, mul_zero]
-      · intro h; exact absurd (Finset.mem_univ j) h
-  rw [cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  congr 1
-  rw [Finset.sum_eq_single i]
-  · rw [hdiag i, one_mul, cotangentToDual_apply]
-  · intro j _ hj; rw [hoff i j (fun h => hj h.symm), zero_mul]
-  · intro h; exact absurd (Finset.mem_univ i) h
-
+  exact cotangentSharp_eq_sum_orthonormal_basis (I := I) g basis horth β
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensor_zero_five_vec_five_sum_last
@@ -606,32 +584,14 @@ theorem abs_tensor05_sharp_last_le
         (Real.sqrt (∑ e : Fin n, (T (vec5 (I := I) A B C D (basis e))) ^ 2) *
           Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2)) := by
   classical
-  set NT : Real := Real.sqrt (∑ e : Fin n, (T (vec5 (I := I) A B C D (basis e))) ^ 2)
-    with hNT
-  set Nβ : Real := Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2) with hNβ
-  have hNTnn : 0 ≤ NT := Real.sqrt_nonneg _
-  have hNβnn : 0 ≤ Nβ := Real.sqrt_nonneg _
-  rw [cotangent_sharp_orthonormal_basis_expand (I := I) g basis horth β]
-  rw [tensor_zero_five_vec_five_sum_last (I := I) T A B C D]
-  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-  refine le_trans (Finset.sum_le_sum (g := fun _ : Fin n => NT * Nβ) ?_) ?_
-  · intro e _
-    rw [abs_mul, mul_comm]
-    have hTbnd : |T (vec5 (I := I) A B C D (basis e))| ≤ NT := by
-      rw [hNT, ← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt
-        (Finset.single_le_sum
-          (f := fun e' : Fin n => (T (vec5 (I := I) A B C D (basis e'))) ^ 2)
-          (fun i _ => sq_nonneg _) (Finset.mem_univ e))
-    have hβbnd : |β (fun _ : Fin 1 => basis e)| ≤ Nβ := by
-      rw [hNβ, ← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt
-        (Finset.single_le_sum
-          (f := fun e' : Fin n => (β (fun _ : Fin 1 => basis e')) ^ 2)
-          (fun i _ => sq_nonneg _) (Finset.mem_univ e))
-    exact mul_le_mul hTbnd hβbnd (abs_nonneg _) hNTnn
-  · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-
+  let A' : Fin 4 → TangentSpace I x := vec4 (I := I) A B C D
+  have h := abs_tensor_sharp_last_le (I := I) (r := 4) g basis horth T A' β
+  have hvec : ∀ Z : TangentSpace I x,
+      vec5 (I := I) A B C D Z = Fin.snoc A' Z := by
+    intro Z
+    funext i
+    fin_cases i <;> rfl
+  simpa only [← hvec, Fintype.card_fin] using h
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
@@ -649,32 +609,14 @@ theorem abs_tensor04_sharp_last_le
         (Real.sqrt (∑ e : Fin n, (T (vec4 (I := I) A B C (basis e))) ^ 2) *
           Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2)) := by
   classical
-  set NT : Real := Real.sqrt (∑ e : Fin n, (T (vec4 (I := I) A B C (basis e))) ^ 2)
-    with hNT
-  set Nβ : Real := Real.sqrt (∑ e : Fin n, (β (fun _ : Fin 1 => basis e)) ^ 2) with hNβ
-  have hNTnn : 0 ≤ NT := Real.sqrt_nonneg _
-  have hNβnn : 0 ≤ Nβ := Real.sqrt_nonneg _
-  rw [cotangent_sharp_orthonormal_basis_expand (I := I) g basis horth β]
-  rw [tensor_zero_four_vec_four_sum_last (I := I) T A B C]
-  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-  refine le_trans (Finset.sum_le_sum (g := fun _ : Fin n => NT * Nβ) ?_) ?_
-  · intro e _
-    rw [abs_mul, mul_comm]
-    have hTbnd : |T (vec4 (I := I) A B C (basis e))| ≤ NT := by
-      rw [hNT, ← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt
-        (Finset.single_le_sum
-          (f := fun e' : Fin n => (T (vec4 (I := I) A B C (basis e'))) ^ 2)
-          (fun i _ => sq_nonneg _) (Finset.mem_univ e))
-    have hβbnd : |β (fun _ : Fin 1 => basis e)| ≤ Nβ := by
-      rw [hNβ, ← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt
-        (Finset.single_le_sum
-          (f := fun e' : Fin n => (β (fun _ : Fin 1 => basis e')) ^ 2)
-          (fun i _ => sq_nonneg _) (Finset.mem_univ e))
-    exact mul_le_mul hTbnd hβbnd (abs_nonneg _) hNTnn
-  · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-
+  let A' : Fin 3 → TangentSpace I x := vec3 (I := I) A B C
+  have h := abs_tensor_sharp_last_le (I := I) (r := 3) g basis horth T A' β
+  have hvec : ∀ Z : TangentSpace I x,
+      vec4 (I := I) A B C Z = Fin.snoc A' Z := by
+    intro Z
+    funext i
+    fin_cases i <;> rfl
+  simpa only [← hvec, Fintype.card_fin] using h
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem sum_sq_update_le_compNormSqMulti {r : ℕ}

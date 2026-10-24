@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lic
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
@@ -538,45 +539,23 @@ theorem pinchInitialLt_bounds
     PinchInitialLt (I := I) (M := M) G Ric scalar := by
   rcases hbounds with ⟨c, C, hc, hC, hRicLower, hScalarUpper⟩
   let delta : Real := min ((1 : Real) / 6) (c / C)
-  have hsix_pos : 0 < (1 : Real) / 6 := by norm_num
-  have hdiv_pos : 0 < c / C := div_pos hc hC
   have hdelta_pos : 0 < delta := by
-    dsimp [delta]
-    exact lt_min hsix_pos hdiv_pos
-  have hdelta_le_six : delta <= (1 : Real) / 6 := by
-    dsimp [delta]
-    exact min_le_left _ _
-  have hdelta_lt_third : delta < (1 : Real) / 3 := by
-    nlinarith
-  have hdelta_nonneg : 0 <= delta := le_of_lt hdelta_pos
-  have hdelta_le_div : delta <= c / C := by
-    dsimp [delta]
-    exact min_le_right _ _
-  have hdeltaC_le_c : delta * C <= c := by
-    have hmul := mul_le_mul_of_nonneg_right hdelta_le_div (le_of_lt hC)
-    have hcancel : c / C * C = c := div_mul_cancel₀ c (ne_of_gt hC)
-    nlinarith
-  refine ⟨delta, hdelta_pos, hdelta_lt_third, ?_⟩
+    dsimp only [delta]
+    exact lt_min (by norm_num) (div_pos hc hC)
+  have hdelta_lt : delta < (1 : Real) / 3 := by
+    have hle : delta <= (1 : Real) / 6 := by
+      dsimp only [delta]
+      exact min_le_left _ _
+    linarith
+  refine ⟨delta, hdelta_pos, hdelta_lt, ?_⟩
   intro x v
-  have hg_nonneg : 0 <= (G 0).inner x v v := by
-    by_cases hv : v = 0
-    · subst v
-      simp
-    · exact le_of_lt ((G 0).pos x v hv)
-  have hscalar_le : delta * scalar 0 x <= delta * C :=
-    mul_le_mul_of_nonneg_left (hScalarUpper x) hdelta_nonneg
-  have hscaled_le :
-      delta * scalar 0 x * (G 0).inner x v v <= c * (G 0).inner x v v := by
-    calc
-      delta * scalar 0 x * (G 0).inner x v v
-          = (delta * scalar 0 x) * (G 0).inner x v v := by ring
-      _ <= (delta * C) * (G 0).inner x v v :=
-          mul_le_mul_of_nonneg_right hscalar_le hg_nonneg
-      _ <= c * (G 0).inner x v v :=
-          mul_le_mul_of_nonneg_right hdeltaC_le_c hg_nonneg
-  have hpinch_le : delta * scalar 0 x * (G 0).inner x v v <= Ric 0 x v v :=
-    le_trans hscaled_le (hRicLower x v)
-  simpa [pinchTensor, sub_nonneg] using hpinch_le
+  have hpinch := pinching_of_posDef_of_scalar_bound
+    (V := TangentSpace I x)
+    (B := Ric 0 x) (Q := fun v w => (G 0).inner x v w)
+    (c := c) (R := scalar 0 x) (C := C)
+    (fun w => DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) (G 0) x w)
+    (fun w => hRicLower x w) hc (hScalarUpper x) hC
+  simpa only [pinchTensor, delta] using hpinch.2.2 v
 
 omit [FiniteDimensional ℝ E] in
 theorem pinchInitial_of_bounds

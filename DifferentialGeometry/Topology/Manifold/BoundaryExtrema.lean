@@ -76,4 +76,17 @@ theorem range_eq_Icc_of_boundary_values [CompactSpace M] [PreconnectedSpace M]
   exact Subset.antisymm (range_subset_Icc_of_boundary_values hab hreg hboundary)
     ((isPreconnected_range hf).Icc_subset ha hb)
 
+theorem mem_frontier_sublevel_of_mfderiv_ne_zero [I.Boundaryless] {f : M → ℝ} {x : M}
+    (hx : f x = 0) (hd : mfderiv I 𝓘(ℝ) f x ≠ 0) (hc : Continuous f) :
+    x ∈ frontier {y | f y ≤ 0} := by
+  have hclosed : IsClosed {y | f y ≤ 0} := isClosed_le hc continuous_const
+  rw [frontier, hclosed.closure_eq]
+  refine ⟨hx.le, fun hint => ?_⟩
+  have hmax : IsLocalMax f x := by
+    filter_upwards [mem_interior_iff_mem_nhds.mp hint] with y hy
+    exact hx ▸ hy
+  have hb := isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero (I := I) hmax hd
+  exact (I.isBoundaryPoint_iff_not_isInteriorPoint x).mp hb
+    (BoundarylessManifold.isInteriorPoint (I := I) (x := x))
+
 end DifferentialGeometry.Topology.Manifold

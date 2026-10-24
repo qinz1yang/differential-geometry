@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
-open scoped Manifold ContDiff Bundle Topology
+open scoped Manifold ContDiff Bundle _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]

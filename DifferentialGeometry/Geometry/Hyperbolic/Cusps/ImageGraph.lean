@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionDistance
 import DifferentialGeometry.Topology.Manifold.CurveTransversality
 import DifferentialGeometry.Topology.Manifold.TransverseGraph
+import DifferentialGeometry.Analysis.Calculus.Manifold.ProductCurve
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Comp
 
 noncomputable section
 
@@ -23,15 +25,8 @@ private theorem contMDiff_injective_mfderiv_of_eq_comp
     (f : X → Z) (e : Y → Z) (β : X → Y) (he : IsLocalDiffeomorph J K ∞ e)
     (hβ : ContMDiff I J ∞ β) (hinj : ∀ x, Function.Injective (mfderiv I J β x))
     (heq : f = e ∘ β) : ContMDiff I K ∞ f ∧ ∀ x, Function.Injective (mfderiv I K f x) := by
-  subst f
-  refine ⟨he.contMDiff.comp hβ, ?_⟩
-  intro x
-  rw [mfderiv_comp x (he.contMDiff.mdifferentiableAt (by simp)) (hβ.mdifferentiableAt (by simp))]
-  have hei : Function.Injective (mfderiv J K e (β x)) := by
-    rw [← he.mfderivToContinuousLinearEquiv_coe (by simp : (∞ : ℕ∞ω) ≠ 0)]
-    exact (he.mfderivToContinuousLinearEquiv (by simp : (∞ : ℕ∞ω) ≠ 0) (β x)).injective
-  exact hei.comp (hinj x)
-
+  exact DifferentialGeometry.Topology.Manifold.contMDiff_and_injective_mfderiv_of_eq_comp
+    f e β he hβ hinj heq
 namespace DifferentialGeometry.Geometry.Hyperbolic
 open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
@@ -466,20 +461,7 @@ private theorem mfderiv_eq_vertical_of_eventuallyEq
     (e : ℝ → N × ℝ) (p : N) (f : ℝ → ℝ) (c : ℝ)
     (he : e =ᶠ[𝓝 0] fun t => (p, f t)) (hf : HasDerivAt f c 0) :
     mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) e 0 (1 : ℝ) = (0, c) := by
-  rw [he.mfderiv_eq]
-  change mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) (fun t => (p, f t)) 0 (1 : ℝ) = (0, c)
-  rw [mfderiv_prodMk mdifferentiableAt_const hf.differentiableAt.mdifferentiableAt]
-  change (mfderiv 𝓘(ℝ, ℝ) I (fun _ : ℝ => p) 0 (1 : ℝ),
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f 0 (1 : ℝ)) = (0, c)
-  apply Prod.ext
-  · change mfderiv 𝓘(ℝ, ℝ) I (fun _ : ℝ => p) 0 (1 : ℝ) = 0
-    rw [mfderiv_const]
-    rfl
-  · change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f 0 (1 : ℝ) = c
-    rw [mfderiv_eq_fderiv]
-    change fderiv ℝ f 0 (1 : ℝ) = c
-    rw [fderiv_apply_one_eq_deriv, hf.deriv]
-
+  exact Topology.Manifold.mfderiv_prod_eq_zero_of_eventuallyEq e p f c he hf
 namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
 
 open ProjectiveOrthogonalGroup (PO)

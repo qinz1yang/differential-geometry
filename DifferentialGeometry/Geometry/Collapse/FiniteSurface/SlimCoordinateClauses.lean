@@ -49,10 +49,7 @@ section L2
 variable {Y : Type*} [MetricSpace Y]
 
 theorem abs_fst_sub_le_dist_withLp (u v : WithLp 2 (ℝ × Y)) : |u.fst - v.fst| ≤ dist u v := by
-  have h := WithLp.prod_dist_sq_eq_add_sq u v
-  rw [← Real.dist_eq]
-  have h0 : 0 ≤ dist u.snd v.snd ^ 2 := sq_nonneg _
-  nlinarith [dist_nonneg (x := u) (y := v), dist_nonneg (x := u.fst) (y := v.fst)]
+  simpa only [Real.dist_eq] using WithLp.dist_fst_le u v
 
 theorem dist_withLp_le_sqrt {u v : WithLp 2 (ℝ × Y)} {c D : ℝ} (hc : |u.fst - v.fst| ≤ c)
     (hD : dist u.snd v.snd ≤ D) : dist u v ≤ Real.sqrt (c ^ 2 + D ^ 2) := by

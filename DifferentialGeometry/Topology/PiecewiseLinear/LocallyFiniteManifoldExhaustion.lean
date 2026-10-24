@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteDerivedManifold
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialComplexExhaustion
 
 open Set Topology
 
@@ -19,24 +20,7 @@ theorem LocallyFinitePLPieceIn.exists_finite_subcomplex_covering_isCompact
     (hPT : P ⊆ T.complex.space) :
     ∃ S : Geometry.SimplicialComplex ℝ E, S.faces.Finite ∧ S.faces ⊆ T.complex.faces ∧
       P ⊆ S.space := by
-  let C : Set T.complex.space := (Subtype.val : T.complex.space → E) ⁻¹' P
-  have hC : IsCompact C := by
-    rw [Subtype.isCompact_iff, Subtype.image_preimage_coe, inter_eq_right.mpr hPT]
-    exact hP
-  let A : Set (Finset E) := Subtype.val ''
-    {s : T.complex.faces | ((Subtype.val : T.complex.space → E) ⁻¹'
-      convexHull ℝ (s.1 : Set E) ∩ C).Nonempty}
-  have hA : A.Finite := (T.locallyFinite.finite_nonempty_inter_compact hC).image Subtype.val
-  refine ⟨subcomplexGeneratedBy T.complex A, ?_,
-    subcomplexGeneratedBy_faces_subset T.complex A, ?_⟩
-  · apply (hA.biUnion fun s _ => s.powerset.finite_toSet).subset
-    rintro s ⟨t, ht, hst, -⟩
-    exact mem_biUnion ht.2 (Finset.mem_powerset.mpr hst)
-  · intro x hx
-    obtain ⟨s, hs, hxs⟩ := T.complex.mem_space_iff.mp (hPT hx)
-    apply (subcomplexGeneratedBy T.complex A).convexHull_subset_space _ hxs
-    exact ⟨s, ⟨hs, ⟨⟨s, hs⟩, ⟨⟨x, hPT hx⟩, hxs, hx⟩, rfl⟩⟩,
-      Finset.Subset.rfl, T.complex.nonempty_of_mem_faces hs⟩
+  exact exists_finite_subcomplex_superset_of_isCompact T.locallyFinite hP hPT
 
 open Classical in
 theorem LocallyFinitePLPieceIn.exists_finite_manifold_exhaustion_secondDerived

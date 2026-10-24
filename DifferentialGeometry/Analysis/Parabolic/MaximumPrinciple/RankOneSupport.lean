@@ -104,64 +104,46 @@ theorem exists_first_null_of_compact_representatives
     (hfail : exists t, t ∈ Set.Icc a b ∧ exists z, q t z <= 0) :
     Nonempty (FirstNull q a b) := by
   classical
-  let slab : Set (Real × Z) := Set.Icc a b ×ˢ K
-  let bad : Set (Real × Z) :=
-    slab ∩ (fun p : Real × Z => q p.1 p.2) ⁻¹' Set.Iic 0
-  have hslab : IsCompact slab := isCompact_Icc.prod hK
-  have hcontSlab : ContinuousOn (fun p : Real × Z => q p.1 p.2) slab := by
-    simpa [slab] using hcont
-  have hbadCompact : IsCompact bad := by
-    simpa [bad] using
-      hcontSlab.lowerSemicontinuousOn.isCompact_inter_preimage_Iic hslab 0
-  obtain ⟨tbad, htbad, zbad, hzbad⟩ := hfail
-  obtain ⟨wbad, hwbadK, hwbadNonpos, _⟩ :=
-    hrepresent tbad htbad zbad hzbad
-  have hbadNonempty : bad.Nonempty :=
-    ⟨(tbad, wbad), ⟨⟨htbad, hwbadK⟩, hwbadNonpos⟩⟩
-  obtain ⟨p, hpbad, hpmin⟩ :=
-    hbadCompact.exists_isMinOn hbadNonempty continuous_fst.continuousOn
-  let t := p.1
-  let z := p.2
-  have ht : t ∈ Set.Icc a b := hpbad.1.1
-  have hqnonpos : q t z <= 0 := hpbad.2
-  have hta : t ≠ a := by
-    intro h
-    have := hinit z
-    rw [h] at hqnonpos
-    linarith
-  have hat : a < t := lt_of_le_of_ne ht.1 (Ne.symm hta)
-  have hnonnegative :
-      forall s, s ∈ Set.Icc a t -> forall w, 0 <= q s w := by
-    intro s hs w
+  let q' : Real -> Z -> Real := fun t z => if z ∈ K then q t z else 1
+  have hcont' : ContinuousOn (fun p : Real × Z => q' p.1 p.2)
+      (Set.Icc a b ×ˢ K) := by
+    refine hcont.congr ?_
+    intro p hp
+    simp [q', hp.2]
+  have hinit' : forall z, 0 < q' a z := by
+    intro z
+    by_cases hz : z ∈ K
+    · simpa [q', hz] using hinit z
+    · simp [q', hz]
+  have hout' : forall t, t ∈ Set.Icc a b -> forall z, z ∉ K -> 0 < q' t z := by
+    intro t ht z hz
+    simp [q', hz]
+  have hfail' : exists t, t ∈ Set.Icc a b ∧ exists z, q' t z <= 0 := by
+    obtain ⟨t, ht, z, hz⟩ := hfail
+    obtain ⟨w, hwK, hwNonpos, _⟩ := hrepresent t ht z hz
+    exact ⟨t, ht, w, by simpa [q', hwK] using hwNonpos⟩
+  obtain ⟨d⟩ := exists_first_null q' a b K hK hcont' hinit' hout' hfail'
+  have hdirK : d.direction ∈ K := by
+    by_contra hz
+    have hzero : (1 : Real) = 0 := by
+      simpa [q', hz] using d.null
+    norm_num at hzero
+  refine Nonempty.intro
+    { time := d.time
+      direction := d.direction
+      time_mem := d.time_mem
+      nonnegative_until := ?_
+      null := ?_ }
+  · intro s hs w
     by_contra hnot
     have hneg : q s w < 0 := lt_of_not_ge hnot
-    have hsab : s ∈ Set.Icc a b := ⟨hs.1, hs.2.trans ht.2⟩
-    obtain ⟨w', hw'K, _, hw'neg⟩ :=
-      hrepresent s hsab w (le_of_lt hneg)
+    have hsab : s ∈ Set.Icc a b := ⟨hs.1, hs.2.trans d.time_mem.2⟩
+    obtain ⟨w', hw'K, _, hw'neg⟩ := hrepresent s hsab w (le_of_lt hneg)
     have hneg' : q s w' < 0 := hw'neg hneg
-    rcases lt_or_eq_of_le hs.2 with hst | rfl
-    · have hswbad : (s, w') ∈ bad :=
-        ⟨⟨hsab, hw'K⟩, le_of_lt hneg'⟩
-      have hts : t <= s := hpmin hswbad
-      exact (not_lt_of_ge hts) hst
-    · obtain ⟨r, hrab, hrt, hrneg⟩ :=
-        let hwcont : ContinuousOn (fun u : Real => q u w') (Set.Icc a b) :=
-          hcont.comp (continuous_id.prodMk continuous_const).continuousOn
-            (fun _u hu => ⟨hu, hw'K⟩)
-        DifferentialGeometry.RicciFlow.exists_left_neg_of_continuousOn
-          (a := a) (b := t) (c := b) hat ht.2 hwcont hneg'
-      have hrbad : (r, w') ∈ bad :=
-        ⟨⟨hrab, hw'K⟩, le_of_lt hrneg⟩
-      have htr : t <= r := hpmin hrbad
-      exact (not_lt_of_ge htr) hrt
-  have hqnonneg : 0 <= q t z :=
-    hnonnegative t ⟨le_of_lt hat, le_rfl⟩ z
-  refine Nonempty.intro
-    { time := t
-      direction := z
-      time_mem := ⟨hat, ht.2⟩
-      nonnegative_until := hnonnegative
-      null := le_antisymm hqnonpos hqnonneg }
+    have hnonneg' := d.nonnegative_until s hs w'
+    simp [q', hw'K] at hnonneg'
+    linarith
+  · simpa [q', hdirK] using d.null
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

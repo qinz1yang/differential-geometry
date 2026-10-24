@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
+import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
 
 set_option autoImplicit false
 noncomputable section
@@ -28,52 +29,9 @@ theorem sectionalBoundedBelowAt_neg_quarter (x : H.Carrier) :
   ring
 
 theorem curvatureRadius_eq_two (y : H.Carrier) :
-    curvatureRadius H.metric y = ENNReal.ofReal 2 := by
-  apply le_antisymm
-  · unfold curvatureRadius
-    refine iSup_le fun r => iSup_le fun hr => iSup_le fun hball => ENNReal.ofReal_le_ofReal ?_
-    have hy : y ∈ riemannianBallOf H.metric y r := by
-      change riemannianEDistOf H.metric y y < ENNReal.ofReal r
-      rw [riemannianEDistOf_self]
-      exact ENNReal.ofReal_pos.mpr hr
-    have hsec := hball y hy
-    let v : TangentSpace (𝓡 3) y := EuclideanSpace.single 0 1
-    let w : TangentSpace (𝓡 3) y := EuclideanSpace.single 1 1
-    have hli : LinearIndependent ℝ ![v, w] := by
-      have h := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.linearIndependent
-      have hinj : Function.Injective (![0, 1] : Fin 2 → Fin 3) := by decide
-      have h2 := h.comp (![0, 1] : Fin 2 → Fin 3) hinj
-      have heq : (![v, w] : Fin 2 → TangentSpace (𝓡 3) y) =
-          (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis ∘ (![0, 1] : Fin 2 → Fin 3) := by
-        funext i
-        fin_cases i
-        · exact (EuclideanSpace.basisFun_apply (Fin 3) ℝ 0).symm
-        · exact (EuclideanSpace.basisFun_apply (Fin 3) ℝ 1).symm
-      rw [heq]
-      exact h2
-    have hden : 0 < H.metric.inner y v v * H.metric.inner y w w - H.metric.inner y v w ^ 2 := by
-      simpa only [sectionalCurvatureDenominator_def] using
-        sectionalCurvatureDenominator_pos_of_linearIndependent H.metric y v w hli
-    have h1 := hsec v w
-    rw [metricRm_eq_neg_quarter H y v w] at h1
-    have h2 : -(r ^ 2)⁻¹ * (H.metric.inner y v v * H.metric.inner y w w -
-        H.metric.inner y v w ^ 2) ≤
-        -(1 / 4 : ℝ) * (H.metric.inner y v v * H.metric.inner y w w -
-        H.metric.inner y v w ^ 2) := by
-      convert h1 using 2
-      ring
-    have h3 : -(r ^ 2)⁻¹ ≤ -(1 / 4 : ℝ) := le_of_mul_le_mul_right h2 hden
-    have h4 : (1 / 4 : ℝ) ≤ (r ^ 2)⁻¹ := by linarith
-    have hr2 : 0 < r ^ 2 := by positivity
-    have h5 : r ^ 2 ≤ 4 := by
-      rw [← one_div, le_div_iff₀ hr2] at h4
-      linarith
-    nlinarith
-  · unfold curvatureRadius
-    refine le_iSup_of_le 2 (le_iSup_of_le (by norm_num) (le_iSup_of_le ?_ le_rfl))
-    intro q _
-    have h := sectionalBoundedBelowAt_neg_quarter H q
-    convert h using 2
-    norm_num
+    curvatureRadius H.metric y = ENNReal.ofReal 2 :=
+  DifferentialGeometry.Geometry.curvatureRadius_eq_two_of_sectional_eq_neg_quarter
+    (I := 𝓡 3) (M := H.Carrier) (by simp) H.metric
+    (fun x X Y => by rw [metricRm_eq_neg_quarter H x X Y]; ring) y
 
 end DifferentialGeometry.RicciFlow.LongTime

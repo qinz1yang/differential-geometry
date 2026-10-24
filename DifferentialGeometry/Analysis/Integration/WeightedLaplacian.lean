@@ -214,54 +214,45 @@ theorem integral_mul_weightedLaplacian_add_inner_grad_eq_zero_of_compact
           g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) *
         Real.exp (-f x) ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
   let V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := gradG (I := I) g v
-  have hweighted : ContMDiff I 𝓘(Real, Real) ∞
-      (weightedLaplacian (I := I) g f v) :=
-    weightedLaplacian_contMDiff (I := I) g f v
-  have hinner : ContMDiff I 𝓘(Real, Real) ∞
-      (fun x : M =>
-        g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) := by
-    have hact := tangentSectionAction_contMDiff (I := I) V u.contMDiff
-    have heq : (fun x : M =>
-        g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) =
-        tangentSectionAction (I := I) V u := by
-      funext x
-      rw [tangentSectionAction_eq_inner_grad_g (I := I) g u V x]
-      simp only [V, grad_g_apply]
-      exact g.symm x _ _
-    rw [heq]
-    exact hact
-  let p : M → Real := fun x =>
-    u x * weightedLaplacian (I := I) g f v x * Real.exp (-f x)
-  let q : M → Real := fun x =>
-    g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x) *
-      Real.exp (-f x)
-  have hpcont : Continuous p :=
-    (u.contMDiff.continuous.mul hweighted.continuous).mul
-      (Real.continuous_exp.comp f.contMDiff.continuous.neg)
-  have hqcont : Continuous q :=
-    hinner.continuous.mul
-      (Real.continuous_exp.comp f.contMDiff.continuous.neg)
-  have hpint : Integrable p (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-      (I := I) g hpcont (HasCompactSupport.of_compactSpace _)
-  have hqint : Integrable q (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-      (I := I) g hqcont (HasCompactSupport.of_compactSpace _)
-  have hibp := integral_mul_weightedLaplacian_eq_neg_integral_inner_grad
-    (I := I) (M := M) g f u v (HasCompactSupport.of_compactSpace _)
-  rw [show (fun x : M =>
-      (u x * weightedLaplacian (I := I) g f v x +
-          g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) *
-        Real.exp (-f x)) = fun x : M => p x + q x by
+  have heq : (fun x : M =>
+      g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) =
+      tangentSectionAction (I := I) V u := by
     funext x
-    dsimp [p, q]
-    ring]
-  rw [integral_add hpint hqint]
-  change (∫ x, u x * weightedLaplacian (I := I) g f v x * Real.exp (-f x)
+    rw [tangentSectionAction_eq_inner_grad_g (I := I) g u V x]
+    simp only [V, grad_g_apply]
+    exact g.symm x _ _
+  have hinner : Continuous (fun x : M =>
+      g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) := by
+    have hact := tangentSectionAction_contMDiff (I := I) V u.contMDiff
+    rw [heq]
+    exact hact.continuous
+  have hpint : Integrable (fun x : M =>
+      u x * weightedLaplacian (I := I) g f v x * Real.exp (-f x))
+      (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (I := I) g
+      ((u.contMDiff.continuous.mul
+        (weightedLaplacian_contMDiff (I := I) g f v).continuous).mul
+        (Real.continuous_exp.comp f.contMDiff.continuous.neg))
+      (HasCompactSupport.of_compactSpace _)
+  have hqint : Integrable (fun x : M =>
+      g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x) * Real.exp (-f x))
+      (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (I := I) g
+      (hinner.mul (Real.continuous_exp.comp f.contMDiff.continuous.neg))
+      (HasCompactSupport.of_compactSpace _)
+  have hsplit :
+      ∫ x, (u x * weightedLaplacian (I := I) g f v x +
+          g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) *
+        Real.exp (-f x) ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+      (∫ x, u x * weightedLaplacian (I := I) g f v x * Real.exp (-f x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) +
       ∫ x, g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x) *
-        Real.exp (-f x) ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0
-  rw [hibp]
+        Real.exp (-f x) ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+    rw [← integral_add hpint hqint]
+    apply integral_congr_ae
+    exact Filter.Eventually.of_forall fun x => by ring
+  rw [hsplit, integral_mul_weightedLaplacian_eq_neg_integral_inner_grad (I := I) g f u v
+    (HasCompactSupport.of_compactSpace v)]
   ring
 
 end DifferentialGeometry.Integral.DivergenceTheorem

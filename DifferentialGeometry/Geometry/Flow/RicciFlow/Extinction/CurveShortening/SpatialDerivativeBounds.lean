@@ -1,42 +1,9 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterSpeedBounds
 import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
+import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.DerivativeBounds
 
 open scoped ContDiff
-
-namespace DifferentialGeometry.Analysis
-
-private theorem exists_iteratedDeriv_bound_of_scalar {F α : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (n : ℕ) (x : α → ℝ) (f : α → ℝ → F)
-    (hf : ∀ a, ContDiffAt ℝ n (f a) (x a))
-    (hb : ∀ L : F →L[ℝ] ℝ, ∃ C : ℝ, 0 ≤ C ∧ ∀ a,
-      ‖iteratedDeriv n (fun y => L (f a y)) (x a)‖ ≤ C) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ a, ‖iteratedDeriv n (f a) (x a)‖ ≤ C := by
-  classical
-  let b := Module.finBasis ℝ F
-  let L (i : Fin (Module.finrank ℝ F)) : F →L[ℝ] ℝ :=
-    (ContinuousLinearMap.proj i).comp b.equivFunL.toContinuousLinearMap
-  choose C hC hbound using fun i => hb (L i)
-  refine ⟨∑ i, C i * ‖b i‖, Finset.sum_nonneg fun i _ => mul_nonneg (hC i) (norm_nonneg _), ?_⟩
-  intro a
-  have hcoord (i : Fin (Module.finrank ℝ F)) :
-      ‖b.equivFun (iteratedDeriv n (f a) (x a)) i‖ ≤ C i := by
-    have heq : iteratedDeriv n (fun y => L i (f a y)) (x a) =
-        L i (iteratedDeriv n (f a) (x a)) := by
-      rw [iteratedDeriv_eq_iteratedFDeriv, iteratedDeriv_eq_iteratedFDeriv,
-        show (fun y => L i (f a y)) = L i ∘ f a from rfl,
-        (L i).iteratedFDeriv_comp_left (hf a) le_rfl]
-      rfl
-    have h := hbound i a
-    rw [heq] at h
-    exact h
-  conv_lhs => rw [← b.sum_equivFun (iteratedDeriv n (f a) (x a))]
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-  rw [norm_smul]
-  exact mul_le_mul_of_nonneg_right (hcoord i) (norm_nonneg _)
-
-end DifferentialGeometry.Analysis
 
 open Set
 open scoped Manifold
@@ -109,7 +76,7 @@ theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
       (hf.contMDiffAt.comp x
         (contMDiffWithinAt_univ.mp (c.space_slice_contMDiffWithinAt J hc x t ht))).contDiffAt
     exact h.of_le (WithTop.coe_le_coe.mpr le_top)
-  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Analysis.exists_iteratedDeriv_bound_of_scalar
+  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Analysis.exists_iteratedDeriv_bound_of_forall_continuousLinearMap
     n (fun p : ℝ × J => p.1) (fun p : ℝ × J => fun y => f (c.lift y p.2))
     (fun p => hmap p.1 p.2 p.2.property) (fun L => by
       have hLf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => L (f x)) := L.contMDiff.comp hf

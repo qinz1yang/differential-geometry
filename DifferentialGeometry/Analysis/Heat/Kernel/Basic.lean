@@ -115,7 +115,7 @@ theorem continuousOn_heatKernel (g : SmoothRiemannianMetric I M) :
   exact (hcont.continuousAt ((isOpen_Ioi.prod isOpen_univ).mem_nhds hq')).continuousWithinAt
 
 open Filter Set in
-open scoped Topology in
+open scoped _root_.Topology in
 theorem tendstoUniformly_heatKernel_sub
     (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 < t) (x : M) :
     TendstoUniformly (fun s y => heatKernel g (t - s) x y) (heatKernel g t x)

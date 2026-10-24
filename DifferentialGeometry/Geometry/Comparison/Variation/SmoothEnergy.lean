@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 import DifferentialGeometry.Topology.Manifold.SmoothInterval
+import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
 
 noncomputable section
 
@@ -64,8 +65,15 @@ theorem curveEnergy_contDiff (g : SmoothRiemannianMetric I M)
   have hD : ContDiff ℝ ∞ D := curveEnergyDensity_contDiff g f hf
   have hrescale : ContDiff ℝ ∞ (fun p : ℝ × ℝ => D (p.1, L * p.2)) :=
     hD.comp (contDiff_fst.prodMk (contDiff_const.mul contDiff_snd))
-  have hInt := DifferentialGeometry.Analysis.Calculus.contDiffOn_paramIntervalIntegral
-    (fun s t : ℝ => D (s, L * t)) hrescale.contDiffOn
+  have hInt : ContDiffOn ℝ ∞
+      (fun s : ℝ => ∫ t in (0 : ℝ)..1, D (s, L * t)) Set.univ := by
+    have hset : {y : ℝ | ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        (y, t) ∈ (Set.univ : Set (ℝ × ℝ))} = Set.univ := by
+      ext y
+      simp
+    simpa only [hset] using
+      (DifferentialGeometry.Analysis.contDiffOn_intervalIntegral_unit
+        (Ω := Set.univ) isOpen_univ hrescale.contDiffOn)
   have hsmooth := (contDiffOn_univ.mp hInt).const_smul L
   convert hsmooth using 1
   ext s

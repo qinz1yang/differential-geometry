@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.QuadraticForm
 
 noncomputable section
 open Set Manifold
@@ -29,21 +30,12 @@ private theorem abs_metric_deriv_le_riemannNorm
       18 * (H.event j).incoming.riemannNorm t x *
         ((H.event j).incoming.flow.base.metric t).inner x v v := by
   let S := (H.event j).incoming.flow
-  have hd := metricDerivAt S (H.event j).incoming.equation ⟨t, ht⟩ x v v
-  have hquad := tensor02_quadForm_abs_le_of_unit_bound (S.base.metric t) (S.ricciAt t x)
-    (fun u hu => ricci_quadratic_form_on_unit_vector_le_of_solution S x u hu) v
-  change HasDerivAt (fun u => ((H.event j).incoming.flow.base.metric u).inner x v v)
-    (-2 * S.ricciAt t x (vec2 v v)) t at hd
-  rw [hd.deriv, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
-  rw [hdim] at hquad
-  have hh := mul_le_mul_of_nonneg_left hquad (by norm_num : (0 : ℝ) ≤ 2)
-  exact hh.trans_eq (by
-    change 2 * ((3 : ℝ)^2 * (H.event j).incoming.riemannNorm t x *
-      ((H.event j).incoming.flow.base.metric t).inner x v v) = _
-    ring)
+  have h := DifferentialGeometry.PDE.RicciFlow.abs_deriv_metric_inner_le_riemannNorm
+    S (H.event j).incoming.equation ht x v
+  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+  unfold OrientedThreeStage.IncomingSlab.riemannNorm
+  rw [show (18 : ℝ) = 2 * (3 : ℝ) ^ 2 by norm_num]
+  simpa only [hdim] using h
 
 private theorem abs_extendedMetric_derivWithin_le_riemannNorm
     (j : Fin H.eventCount) {t : ℝ} (ht : t ∈ Icc (H.time j.castSucc) (H.time j.succ))

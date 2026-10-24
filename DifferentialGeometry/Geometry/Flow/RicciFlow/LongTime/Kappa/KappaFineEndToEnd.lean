@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineScale
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.SpecialFunctions.ExponentialBlocks
 
 set_option autoImplicit false
 
@@ -40,13 +41,8 @@ theorem blockIndex_le {s t : ℝ} (hs : 0 < s) (hst : s ≤ t) :
   Int.clog_mono_right hs hst
 
 theorem blockIndex_le_succ {s t : ℝ} (ht : 0 < t) (hts : t ≤ 2 * s) :
-    blockIndex t ≤ blockIndex s + 1 := by
-  refine (Int.le_zpow_iff_clog_le (R := ℝ) (b := 2) (by norm_num) ht).mp ?_
-  have h := le_blockTime s
-  unfold blockTime at h
-  simp only [Nat.cast_ofNat]
-  rw [zpow_add_one₀ (by norm_num : (2 : ℝ) ≠ 0)]
-  linarith
+    blockIndex t ≤ blockIndex s + 1 :=
+  Int.clog_le_succ_of_le_mul (by norm_num) ht hts
 
 def fineCapDeltaBlock (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (ΛA : ℝ) (Ctime : ℝ≥0) (k : ℤ) : ℝ :=

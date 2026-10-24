@@ -11,6 +11,7 @@ import DifferentialGeometry.Topology.Homology.Local.LocalHomology
 import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
 import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
 import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -2111,65 +2112,52 @@ theorem sign_det_comp_frame {l : ℕ} (w : EuclideanSpace ℝ (Fin (l + 1)))
         EuclideanSpace ℝ (Fin l) →ₗ[ℝ] EuclideanSpace ℝ (Fin l))) =
       SignType.sign (Matrix.of fun i j : Fin (l + 1) =>
         if (i : ℕ) = 0 then w j else if hi : (i : ℕ) - 1 < l then L (EuclideanSpace.single j 1) ⟨(i : ℕ) - 1, hi⟩
-          else 0).det := by
-  have _ := hΦw
-  set B : Matrix (Fin (l + 1)) (Fin (l + 1)) ℝ := Matrix.of fun i j : Fin (l + 1) =>
-      if (j : ℕ) = 0 then w i else if hj : (j : ℕ) - 1 < l then Φ (EuclideanSpace.single ⟨(j : ℕ) - 1, hj⟩ 1) i
-        else 0 with hB
-  set A : Matrix (Fin (l + 1)) (Fin (l + 1)) ℝ := Matrix.of fun i j : Fin (l + 1) =>
-        if (i : ℕ) = 0 then w j else if hi : (i : ℕ) - 1 < l then L (EuclideanSpace.single j 1) ⟨(i : ℕ) - 1, hi⟩
-          else 0 with hA
-  have hLsum : ∀ (x : EuclideanSpace ℝ (Fin (l + 1))) (p : Fin l),
-      L x p = ∑ j, L (EuclideanSpace.single j 1) p * x j := by
-    intro x p
-    have hx : x = ∑ j, x j • EuclideanSpace.single j (1 : ℝ) := by
-      ext k
-      simp [Pi.single_apply]
-    conv_lhs => rw [hx]
-    simp [map_sum, map_smul, mul_comm]
-  have hinner : ∀ x y : EuclideanSpace ℝ (Fin (l + 1)), inner ℝ x y = ∑ j, x j * y j := by
-    intro x y
-    rw [PiLp.inner_apply]
-    simp [mul_comm]
-  have hB0 : ∀ i, B i 0 = w i := by intro i; simp [hB]
-  have hBs : ∀ i (m : Fin l), B i m.succ = Φ (EuclideanSpace.single m 1) i := by
-    intro i m
-    simp [hB]
-  have hA0 : ∀ j, A 0 j = w j := by intro j; simp [hA]
-  have hAs : ∀ (p : Fin l) j, A p.succ j = L (EuclideanSpace.single j 1) p := by
-    intro p j
-    simp [hA]
-  have hAB0 : ∀ p : Fin l, (A * B) p.succ 0 = 0 := by
-    intro p
-    rw [Matrix.mul_apply]
-    simp only [hAs, hB0]
-    rw [← hLsum, hLw]
-    simp
-  have hABs : ∀ (p m : Fin l), (A * B) p.succ m.succ =
-      L (Φ (EuclideanSpace.single m 1)) p := by
-    intro p m
-    rw [Matrix.mul_apply]
-    simp only [hAs, hBs]
-    rw [← hLsum]
-  have hAB00 : (A * B) 0 0 = ‖w‖ ^ 2 := by
-    rw [Matrix.mul_apply, ← real_inner_self_eq_norm_sq, hinner]
-    simp only [hA0, hB0]
-  have hdetAB : (A * B).det = ‖w‖ ^ 2 * LinearMap.det ((L.comp Φ :
-      EuclideanSpace ℝ (Fin l) →L[ℝ] EuclideanSpace ℝ (Fin l)) :
-        EuclideanSpace ℝ (Fin l) →ₗ[ℝ] EuclideanSpace ℝ (Fin l)) := by
-    rw [Matrix.det_succ_column_zero, Fin.sum_univ_succ]
-    simp only [hAB0, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.val_zero, pow_zero,
-      one_mul, hAB00]
-    congr 1
-    rw [← LinearMap.det_toMatrix (EuclideanSpace.basisFun (Fin l) ℝ).toBasis]
-    congr 1
-    ext p m
-    rw [LinearMap.toMatrix_apply]
-    simp [hABs]
-  have hw2 : 0 < ‖w‖ ^ 2 := by positivity
-  have hs := congrArg SignType.sign hdetAB
-  rw [Matrix.det_mul, sign_mul, sign_mul, sign_pos hor, sign_pos hw2, mul_one, one_mul] at hs
-  exact hs.symm
+          else 0).det := by  classical
+  let e : Fin (l + 1) ≃ Option (Fin l) := finSuccEquiv l
+  let bV : OrthonormalBasis (Option (Fin l)) ℝ (EuclideanSpace ℝ (Fin (l + 1))) :=
+    (EuclideanSpace.basisFun (Fin (l + 1)) ℝ).reindex e
+  let bW : Module.Basis (Fin l) ℝ (EuclideanSpace ℝ (Fin l)) :=
+    (EuclideanSpace.basisFun (Fin l) ℝ).toBasis
+  let B : Matrix (Option (Fin l)) (Option (Fin l)) ℝ :=
+    Matrix.of fun i j : Option (Fin l) =>
+      match j with
+      | none => bV.repr w i
+      | some m => bV.repr (Φ (bW m)) i
+  let A : Matrix (Option (Fin l)) (Option (Fin l)) ℝ :=
+    Matrix.of fun i j : Option (Fin l) =>
+      match i with
+      | none => bV.repr w j
+      | some p => bW.repr (L (bV j)) p
+  have hB : B.submatrix e e = Matrix.of fun i j : Fin (l + 1) =>
+      if (j : ℕ) = 0 then w i else if hj : (j : ℕ) - 1 < l then
+        Φ (EuclideanSpace.single ⟨(j : ℕ) - 1, hj⟩ 1) i else 0 := by
+    ext i j
+    refine Fin.cases ?_ (fun m => ?_) j <;>
+      simp [B, bV, bW, e, Fin.val_succ]
+  have hA : A.submatrix e e = Matrix.of fun i j : Fin (l + 1) =>
+      if (i : ℕ) = 0 then w j else if hi : (i : ℕ) - 1 < l then
+        L (EuclideanSpace.single j 1) ⟨(i : ℕ) - 1, hi⟩ else 0 := by
+    ext i j
+    refine Fin.cases ?_ (fun p => ?_) i <;>
+      simp [A, bV, bW, e, Fin.val_succ]
+  have hBpos : 0 < B.det := by
+    rw [← Matrix.det_submatrix_equiv_self e B, hB]
+    exact hor
+  have hgen := sign_det_comp_eq_sign_det_frame bV bW w
+    (L : EuclideanSpace ℝ (Fin (l + 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin l))
+    (Φ : EuclideanSpace ℝ (Fin l) →ₗ[ℝ] EuclideanSpace ℝ (Fin (l + 1)))
+    hw hLw hΦw hBpos
+  change SignType.sign (LinearMap.det
+    ((L : EuclideanSpace ℝ (Fin (l + 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin l)).comp
+      (Φ : EuclideanSpace ℝ (Fin l) →ₗ[ℝ] EuclideanSpace ℝ (Fin (l + 1))))) =
+    SignType.sign A.det at hgen
+  have hA' : A.det = (Matrix.of fun i j : Fin (l + 1) =>
+      if (i : ℕ) = 0 then w j else if hi : (i : ℕ) - 1 < l then
+        L (EuclideanSpace.single j 1) ⟨(i : ℕ) - 1, hi⟩ else 0).det := by
+    rw [← Matrix.det_submatrix_equiv_self e A]
+    exact congrArg Matrix.det hA
+  rw [hA'] at hgen
+  simpa using hgen
 
 end Handle
 

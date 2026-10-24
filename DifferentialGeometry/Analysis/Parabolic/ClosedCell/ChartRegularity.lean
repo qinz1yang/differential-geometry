@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Topology.MetricSpace.Lipschitz
 import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegularity
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
 
 noncomputable section
 
@@ -259,6 +260,7 @@ private theorem locallyLipschitzOn_prod_dimension_cast
     exact euclideanDimensionCast_eq_cast rfl x
   simpa only [he, id_eq, Prod.mk.eta, preimage_id_eq] using hu
 
+omit [I.Boundaryless] in
 private theorem contDiffAt_of_locallyLipschitzOn_pullback_metric_weak_equation_of_mem_ball
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn D g)

@@ -1,5 +1,6 @@
 import Mathlib.Topology.CompactOpen
 import DifferentialGeometry.Geometry.Coordinates.StereographicComplex
+import DifferentialGeometry.Topology.CompactOpen.Conjugation
 
 noncomputable section
 
@@ -35,20 +36,7 @@ theorem tendsto_stereographicComplex_conjugate_of_fixed_northPole
     tendsto_nhds_unique heval (by simpa only [Function.comp_def, ContinuousMap.coe_apply, hn] using
       (tendsto_const_nhds : Filter.Tendsto (fun _ : ι => sphereNorthPole) l (𝓝 sphereNorthPole)))
   refine ⟨hQ, ?_⟩
-  let incl : C(P, S2) := ContinuousMap.subtypeVal {ξ : S2 | ξ ≠ sphereNorthPole}
-  let Rn (n : ι) : C(P, P) :=
-    (((Qn n).subtype (p := fun ξ : S2 => ξ ≠ sphereNorthPole)
-      (q := fun ξ : S2 => ξ ≠ sphereNorthPole) (nonpole_iff (Qn n) (hn n))) : C(P, P))
-  let R : C(P, P) := ((Q.subtype (p := fun ξ : S2 => ξ ≠ sphereNorthPole)
-    (q := fun ξ : S2 => ξ ≠ sphereNorthPole) (nonpole_iff Q hQ)) : C(P, P))
-  have hpre := ((ContinuousMap.continuous_precomp incl).tendsto (Q : C(S2, S2))).comp hlim
-  have hR : Filter.Tendsto Rn l (𝓝 R) :=
-    (ContinuousMap.isEmbedding_postcomp incl Topology.IsEmbedding.subtypeVal).tendsto_nhds_iff.mpr hpre
-  have hchartIn := ((ContinuousMap.continuous_precomp
-    (stereographicComplex.symm : C(ℂ, P))).tendsto R).comp hR
-  have hchartOut := ((ContinuousMap.continuous_postcomp
-    (stereographicComplex : C(P, ℂ))).tendsto
-      (R.comp (stereographicComplex.symm : C(ℂ, P)))).comp hchartIn
-  exact hchartOut
+  exact DifferentialGeometry.Topology.tendsto_conj_of_tendsto
+    (p := sphereNorthPole) stereographicComplex Qn Q hn hQ hlim
 
 end DifferentialGeometry

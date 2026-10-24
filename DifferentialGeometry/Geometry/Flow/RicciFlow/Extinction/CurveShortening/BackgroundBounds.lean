@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.Order.Interval
 
 noncomputable section
 open Bundle Manifold Set
@@ -11,23 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-
-private theorem larger_regular_window {D : RealTimeInterval} {a b : ℝ}
-    (hab : a < b) (hreg : Icc a b ⊆ D.regular) :
-    ∃ alpha omega : ℝ, alpha < a ∧ b < omega ∧ Icc alpha omega ⊆ D.regular := by
-  obtain ⟨l, u, ha, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    (D.regular_isOpen.mem_nhds (hreg ⟨le_rfl, hab.le⟩))
-  obtain ⟨v, w, hb, hvw⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    (D.regular_isOpen.mem_nhds (hreg ⟨hab.le, le_rfl⟩))
-  refine ⟨(l + a) / 2, (b + w) / 2, by linarith [ha.1], by linarith [hb.2], ?_⟩
-  intro t ht
-  by_cases hta : t < a
-  · apply hlu
-    constructor <;> linarith [ht.1, ha.1, ha.2]
-  by_cases hbt : b < t
-  · apply hvw
-    constructor <;> linarith [ht.2, hb.1, hb.2]
-  exact hreg ⟨le_of_not_gt hta, le_of_not_gt hbt⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -43,7 +27,9 @@ private theorem actual_curvature_tower_bound [I.Boundaryless] [CompactSpace M]
     (hab : a < b) (hreg : Icc a b ⊆ D.regular) (k : ℕ) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ t ∈ Icc a b, ∀ p : M,
       normSq0S (F.base.metric t) p (4 + k) (nablaKRm04Field F t k p) ≤ L := by
-  obtain ⟨alpha, omega, halpha, homega, hlarge⟩ := larger_regular_window hab hreg
+  obtain ⟨alpha, omega, halpha, homega, hlarge⟩ :=
+    DifferentialGeometry.Topology.exists_Icc_superset_subset_of_isOpen
+      hab D.regular_isOpen hreg
   have hao : alpha < omega := halpha.trans (hab.trans homega)
   let F' := F.timeRestrict (RealTimeInterval.closedOpen alpha omega hao)
   have hF' : DifferentialGeometry.RicciFlow.IsSolutionOn F' :=

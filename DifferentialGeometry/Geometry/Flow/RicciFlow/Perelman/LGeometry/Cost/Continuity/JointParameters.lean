@@ -1,4 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.TimeParameter
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyContinuity
+import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
+import DifferentialGeometry.Topology.ContinuousMap.CompactRange
 
 set_option autoImplicit false
 
@@ -57,117 +62,26 @@ private theorem chartKin_param
             (tauLim r, vLim.toFun r) (vLim.deriv r))
           (vLim.deriv r))) := by
   letI : CompleteSpace E := FiniteDimensional.complete Real E
-  letI : NormSMulClass Real (E →L[Real] E) := inferInstance
-  letI : SecondCountableTopologyEither Real (E →L[Real] E) := inferInstance
-  let A : Nat → Real → E →L[Real] E := fun n r ↦
-    (1 / 2 : Real) • chartGramOp (I := I) G p (tau n r, (v n).toFun r)
-  let ALim : Real → E →L[Real] E := fun r ↦
-    (1 / 2 : Real) • chartGramOp (I := I) G p (tauLim r, vLim.toFun r)
-  have hpair (n : Nat) : ContinuousOn
-      (fun r ↦ (tau n r, (v n).toFun r)) (Icc (0 : Real) L) :=
-    (htau n).prodMk (v n).continuousOn_toFun
-  have hpairLim : ContinuousOn
-      (fun r ↦ (tauLim r, vLim.toFun r)) (Icc (0 : Real) L) :=
-    htauLim.prodMk vLim.continuousOn_toFun
-  have hhalfNorm : ‖(1 / 2 : Real)‖ = (1 / 2 : Real) := by norm_num
-  have hAcont (n : Nat) : ContinuousOn (A n) (Icc (0 : Real) L) := by
-    change ContinuousOn
-      ((1 / 2 : Real) • fun r ↦ chartGramOp (I := I) G p
-        (tau n r, (v n).toFun r)) (Icc (0 : Real) L)
-    apply ContinuousOn.const_smul
-    exact (chartGramOp_cont (I := I) hG hJreg p hKchart).comp
-      (hpair n) fun r hr ↦ ⟨htauJ n ⟨r, hr⟩, hvK n ⟨r, hr⟩⟩
-  have hALimCont : ContinuousOn ALim (Icc (0 : Real) L) := by
-    change ContinuousOn
-      ((1 / 2 : Real) • fun r ↦ chartGramOp (I := I) G p
-        (tauLim r, vLim.toFun r)) (Icc (0 : Real) L)
-    apply ContinuousOn.const_smul
-    exact (chartGramOp_cont (I := I) hG hJreg p hKchart).comp
-      hpairLim fun r hr ↦ ⟨htauLimJ ⟨r, hr⟩, hvLimK ⟨r, hr⟩⟩
-  have hA : ∀ n, AEStronglyMeasurable (A n) (timeMeasure L) := fun n ↦ by
-    simpa only [timeMeasure] using
-      (hAcont n).aestronglyMeasurable measurableSet_Icc
-  have hALim : AEStronglyMeasurable ALim (timeMeasure L) := by
-    simpa only [timeMeasure] using
-      hALimCont.aestronglyMeasurable measurableSet_Icc
-  obtain ⟨C, hCraw⟩ := chartGramOp_bound (I := I) hG hJreg hJc p hKchart hKc
-  have hC : ∀ n, ∀ᵐ r ∂timeMeasure L, ‖A n r‖ ≤ (C : Real) := fun n ↦ by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    dsimp only [A]
-    rw [norm_smul]
-    have hb := hCraw (tau n r, (v n).toFun r)
-      ⟨htauJ n ⟨r, hr⟩, hvK n ⟨r, hr⟩⟩
-    rw [hhalfNorm]
-    exact (mul_le_mul_of_nonneg_left hb (by norm_num)).trans (by
-      have hC0 := NNReal.coe_nonneg C
-      linarith only [hC0])
-  have hCLim : ∀ᵐ r ∂timeMeasure L, ‖ALim r‖ ≤ (C : Real) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    dsimp only [ALim]
-    rw [norm_smul]
-    have hb := hCraw (tauLim r, vLim.toFun r)
-      ⟨htauLimJ ⟨r, hr⟩, hvLimK ⟨r, hr⟩⟩
-    rw [hhalfNorm]
-    exact (mul_le_mul_of_nonneg_left hb (by norm_num)).trans (by
-      have hC0 := NNReal.coe_nonneg C
-      linarith only [hC0])
-  have hpairUniform : TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦
-        (tau n r.1, (v n).toFun r.1))
-      (fun r ↦ (tauLim r.1, vLim.toFun r.1)) atTop := by
-    have htwo := htauConvergence.prodMk hv
-    rw [tendstoUniformly_iff_tendsto] at htwo ⊢
-    have hdiag : Tendsto (fun n : Nat ↦ (n, n)) atTop (atTop ×ˢ atTop) :=
-      tendsto_id.prodMk tendsto_id
-    have hpull : Tendsto (fun q : Nat × Icc (0 : Real) L ↦ ((q.1, q.1), q.2))
-        (atTop ×ˢ ⊤) ((atTop ×ˢ atTop) ×ˢ ⊤) :=
-      (hdiag.comp tendsto_fst).prodMk tendsto_snd
-    exact htwo.comp hpull
-  have hGramUniform : TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦
-        chartGramOp (I := I) G p (tau n r.1, (v n).toFun r.1))
-      (fun r ↦ chartGramOp (I := I) G p
-        (tauLim r.1, vLim.toFun r.1)) atTop := by
-    have huc : UniformContinuousOn (chartGramOp (I := I) G p) (J ×ˢ K) :=
-      (hJc.prod hKc).uniformContinuousOn_of_continuous
-        (chartGramOp_cont (I := I) hG hJreg p hKchart)
-    apply huc.comp_tendstoUniformly
-    · exact fun n r ↦ ⟨htauJ n r, hvK n r⟩
-    · exact fun r ↦ ⟨htauLimJ r, hvLimK r⟩
-    · exact hpairUniform
-  have hconv : ∀ delta : Real, 0 < delta → ∀ᶠ n in atTop,
-      ∀ᵐ r ∂timeMeasure L, ‖A n r - ALim r‖ ≤ delta := by
-    intro delta hdelta
-    have hev := (Metric.tendstoUniformly_iff.1 hGramUniform)
-      (2 * delta) (by positivity)
-    filter_upwards [hev] with n hn
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    have hraw := hn ⟨r, hr⟩
-    have hraw' :
-        ‖chartGramOp (I := I) G p (tau n r, (v n).toFun r) -
-          chartGramOp (I := I) G p (tauLim r, vLim.toFun r)‖ <
-            2 * delta := by
-      simpa only [dist_eq_norm, norm_sub_rev] using hraw
-    have hscaled : (1 / 2 : Real) *
-        ‖chartGramOp (I := I) G p (tau n r, (v n).toFun r) -
-          chartGramOp (I := I) G p (tauLim r, vLim.toFun r)‖ < delta := by
-      linarith only [hraw']
-    dsimp only [A, ALim]
-    rw [← smul_sub, norm_smul]
-    rw [hhalfNorm]
-    exact hscaled.le
-  have hq := timeQuad_strong A ALim hA hALim (fun _ ↦ C) C hC hCLim hconv
-    (fun n ↦ (v n).deriv) vLim.deriv hdv
-  have hlimEq := timeQuad_eq_integral ALim hALim C hCLim hL vLim.deriv
-  have hseqEq :
-      (fun n ↦ timeQuad (A n) (hA n) C (hC n) (v n).deriv) =
-        (fun n ↦ ∫ r in (0 : Real)..L,
-          inner Real (A n r ((v n).deriv r)) ((v n).deriv r)) := by
-    funext n
-    exact timeQuad_eq_integral (A n) (hA n) C (hC n) hL (v n).deriv
-  rw [hlimEq, hseqEq] at hq
-  dsimp only [A, ALim] at hq
-  simpa only [smul_apply, real_inner_smul_left] using hq
+  have hinit : Tendsto (fun n ↦ (v n).initial) atTop (nhds vLim.initial) := by
+    have h0 := hv.tendsto_at ⟨0, ⟨le_rfl, hL⟩⟩
+    simpa only [timeH1.toFun_zero] using h0
+  have hpair : Tendsto (fun n ↦ ((v n).initial, (v n).deriv)) atTop
+      (nhds (vLim.initial, vLim.deriv)) := hinit.prodMk_nhds hdv
+  have hback := (WithLp.prodContinuousLinearEquiv 2 ℝ E (timeL2 E L)).symm.continuous.tendsto
+      (vLim.initial, vLim.deriv) |>.comp hpair
+  have hback' : Tendsto
+      (fun n ↦ WithLp.toLp 2 ((v n).initial, (v n).deriv)) atTop
+      (nhds (WithLp.toLp 2 (vLim.initial, vLim.deriv))) := by
+    simpa only [Function.comp_def, WithLp.prodContinuousLinearEquiv_symm_apply] using hback
+  have hu : Tendsto v atTop (nhds vLim) := by
+    exact hback'
+  exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.tendsto_integral_quadratic_of_tendsto_timeH1
+    (Q := fun tau u ↦ chartGramOp (I := I) G p (tau, u))
+    (J := J) (K := K) (L := L)
+    (u := v) (uLim := vLim)
+    (chartGramOp_cont (I := I) hG hJreg p hKchart)
+    hJc hKc htau htauLim htauConvergence htauJ htauLimJ
+    hu hvK hvLimK hL
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] in
 private theorem lScalar_param
@@ -193,59 +107,157 @@ private theorem lScalar_param
   letI : CompleteSpace E := FiniteDimensional.complete Real E
   letI : ContinuousSMul Real E := inferInstance
   letI : T2Space E := inferInstance
+  have hM : CompactSpace M := inferInstance
+  have hMuniv : IsCompact (univ : Set M) := hM.isCompact_univ
   let P : Real × (Real × M) → Real := fun q ↦
     2 * q.1 ^ 2 * S.scalar q.2.1 q.2.2
   have hP : ContinuousOn P (Icc a b ×ˢ (J ×ˢ (univ : Set M))) := by
     have hscalar : ContinuousOn (fun q : Real × (Real × M) ↦
-        S.scalar q.2.1 q.2.2) (Icc a b ×ˢ (J ×ˢ (univ : Set M))) := by
-      exact hS.scalar_continuousOn.comp continuous_snd.continuousOn
+        S.scalar q.2.1 q.2.2) (Icc a b ×ˢ (J ×ˢ (univ : Set M))) :=
+      hS.scalar_continuousOn.comp continuous_snd.continuousOn
         (fun q hq ↦ ⟨hJcar hq.2.1, mem_univ _⟩)
     exact ((continuous_const.mul (continuous_fst.pow 2)).continuousOn.mul hscalar)
-  have hcompact : IsCompact (Icc a b ×ˢ (J ×ˢ (univ : Set M))) :=
-    isCompact_Icc.prod (hJc.prod isCompact_univ)
-  obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuousOn hP
-  let C₀ : Real := max C 0
-  refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence
-    (μ := volume) (fun _ : Real ↦ C₀) ?_ ?_ intervalIntegrable_const ?_
-  · filter_upwards with n
-    have hpair : ContinuousOn (fun s : Real ↦
-        (s, (Rn n - s ^ 2, alpha n s))) (Icc a b) :=
+  have halphaLim : ContinuousOn alphaLim (Icc a b) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hcont : ∀ᶠ n in atTop, Continuous (fun s : Icc a b => alpha n s.1) :=
+      Eventually.of_forall fun n => by
+        simpa only [Set.domRestrict_eq, Function.comp_def] using
+          (halpha n).domRestrict
+    simpa only [Set.domRestrict_eq, Function.comp_def] using
+      hconv.continuous hcont.frequently
+  have htime : TendstoUniformly
+      (fun n (s : Icc a b) ↦ Rn n - s.1 ^ 2)
+      (fun s ↦ R - s.1 ^ 2) atTop := by
+    rw [Metric.tendstoUniformly_iff]
+    intro eps heps
+    have hdiff : Tendsto (fun n ↦ Rn n - R) atTop (nhds 0) := by
+      simpa only [sub_self] using hRn.sub_const R
+    have hev : ∀ᶠ n in atTop, dist (Rn n - R) 0 < eps :=
+      hdiff.eventually (Metric.ball_mem_nhds 0 heps)
+    filter_upwards [hev] with n hn s
+    rw [dist_eq_norm] at hn ⊢
+    rw [norm_sub_rev]
+    have heq : (Rn n - s.1 ^ 2) - (R - s.1 ^ 2) = Rn n - R := by ring
+    rw [heq]
+    simpa only [sub_zero] using hn
+  have hpair : TendstoUniformly
+      (fun n (s : Icc a b) ↦ (Rn n - s.1 ^ 2, alpha n s.1))
+      (fun s ↦ (R - s.1 ^ 2, alphaLim s.1)) atTop := by
+    rw [Metric.tendstoUniformly_iff]
+    intro eps heps
+    have h1 := (Metric.tendstoUniformly_iff.1 htime) eps heps
+    have h2 := (Metric.tendstoUniformly_iff.1 hconv) eps heps
+    filter_upwards [h1, h2] with n hn1 hn2 s
+    rw [Prod.dist_eq]
+    exact max_lt (hn1 s) (hn2 s)
+  have hcomp : TendstoUniformly
+      (fun n (s : Icc a b) ↦
+        S.scalar (Rn n - s.1 ^ 2) (alpha n s.1))
+      (fun s ↦ S.scalar (R - s.1 ^ 2) (alphaLim s.1)) atTop := by
+    have huc : UniformContinuousOn (fun q : Real × M ↦ S.scalar q.1 q.2)
+        (J ×ˢ (univ : Set M)) :=
+      (hJc.prod hMuniv).uniformContinuousOn_of_continuous
+        (hS.scalar_continuousOn.mono (Set.prod_mono hJcar (le_refl _)))
+    exact huc.comp_tendstoUniformly
+      (s := J ×ˢ (univ : Set M))
+      (F := fun n (s : Icc a b) ↦ (Rn n - s.1 ^ 2, alpha n s.1))
+      (f := fun s ↦ (R - s.1 ^ 2, alphaLim s.1))
+      (fun n s ↦ ⟨hJn n s.1 s.2, mem_univ _⟩)
+      (fun s ↦ ⟨hJlim s.1 s.2, mem_univ _⟩)
+      hpair
+  let g : Icc a b → Real := fun s ↦ 2 * s.1 ^ 2
+  have hgcont : Continuous (fun x : Real => 2 * x ^ 2) := by fun_prop
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hgcont.continuousOn
+  let D : Real := max C 0 + 1
+  have hD : 0 < D := by positivity
+  have hbound : ∀ s : Icc a b, ‖g s‖ ≤ D := by
+    intro s
+    have h := hC s.1 s.2
+    dsimp only [g, D]
+    have hCmax : C ≤ max C 0 := le_max_left C 0
+    linarith
+  have hprod : TendstoUniformly
+      (fun n (s : Icc a b) ↦
+        g s * S.scalar (Rn n - s.1 ^ 2) (alpha n s.1))
+      (fun s ↦ g s * S.scalar (R - s.1 ^ 2) (alphaLim s.1)) atTop := by
+    rw [Metric.tendstoUniformly_iff] at hcomp ⊢
+    intro eps heps
+    have hev := hcomp (eps / D) (div_pos heps hD)
+    filter_upwards [hev] with n hn s
+    have hns := hn s
+    rw [dist_eq_norm] at hns ⊢
+    let a : Real := S.scalar (Rn n - s.1 ^ 2) (alpha n s.1)
+    let b : Real := S.scalar (R - s.1 ^ 2) (alphaLim s.1)
+    have hns' : ‖b - a‖ < eps / D := by
+      simpa only [a, b] using hns
+    change ‖g s * b - g s * a‖ < eps
+    have hdiff : g s * b - g s * a = g s * (b - a) := by ring
+    rw [hdiff, norm_mul]
+    calc
+      ‖g s‖ * ‖b - a‖ ≤ D * ‖b - a‖ :=
+        mul_le_mul_of_nonneg_right (hbound s) (norm_nonneg _)
+      _ < D * (eps / D) := mul_lt_mul_of_pos_left hns' hD
+      _ = eps := by field_simp
+
+  have hfg : TendstoUniformlyOn
+      (fun n (q : Real × Unit) ↦
+        2 * q.1 ^ 2 * S.scalar (Rn n - q.1 ^ 2) (alpha n q.1))
+      (fun q : Real × Unit ↦
+        2 * q.1 ^ 2 * S.scalar (R - q.1 ^ 2) (alphaLim q.1))
+      atTop (uIcc a b ×ˢ (univ : Set Unit)) := by
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro eps heps
+    rw [Metric.tendstoUniformly_iff] at hprod
+    filter_upwards [hprod eps heps] with n hn q hq
+    exact hn ⟨q.1, by simpa only [uIcc_of_le hab] using hq.1⟩
+  have hf : ∀ᶠ n in atTop, ∀ t ∈ (univ : Set Unit),
+      IntervalIntegrable
+        (fun x : Real ↦ 2 * x ^ 2 * S.scalar (Rn n - x ^ 2) (alpha n x))
+        volume a b := by
+    filter_upwards with n
+    intro t ht
+    have hpairn : ContinuousOn
+        (fun x : Real ↦ (x, (Rn n - x ^ 2, alpha n x))) (Icc a b) :=
       continuous_id.continuousOn.prodMk
-        ((continuous_const.sub (continuous_id.pow 2)).continuousOn.prodMk
-          (halpha n))
-    have hcomp : ContinuousOn (fun s : Real ↦ P
-        (s, (Rn n - s ^ 2, alpha n s))) (Icc a b) :=
-      hP.comp hpair (fun s hs ↦ ⟨hs, hJn n s hs, mem_univ _⟩)
-    exact (hcomp.mono (fun s (hs : s ∈ uIoc a b) ↦ by
-      simpa only [uIcc_of_le hab] using
-        (uIoc_subset_uIcc hs))).aestronglyMeasurable measurableSet_uIoc
-  · filter_upwards with n
-    exact ae_of_all _ fun s hs ↦ by
-      have hsIcc : s ∈ Icc a b := by
-        simpa only [uIcc_of_le hab] using uIoc_subset_uIcc hs
-      exact (hC (s, (Rn n - s ^ 2, alpha n s))
-        ⟨hsIcc, hJn n s hsIcc, mem_univ _⟩).trans (le_max_left C 0)
-  · exact ae_of_all _ fun s hs ↦ by
-      have hsIcc : s ∈ Icc a b := by
-        simpa only [uIcc_of_le hab] using uIoc_subset_uIcc hs
-      have halphaAt : Tendsto (fun n ↦ alpha n s) atTop
-          (nhds (alphaLim s)) := by
-        simpa only using hconv.tendsto_at ⟨s, hsIcc⟩
-      have htimeAt : Tendsto (fun n ↦ Rn n - s ^ 2) atTop
-          (nhds (R - s ^ 2)) := hRn.sub tendsto_const_nhds
-      let tDn : Nat → {t : Real // t ∈ D.carrier} := fun n ↦
-        ⟨Rn n - s ^ 2, hJcar (hJn n s hsIcc)⟩
-      let tD : {t : Real // t ∈ D.carrier} :=
-        ⟨R - s ^ 2, hJcar (hJlim s hsIcc)⟩
-      have htimeSub : Tendsto tDn atTop (nhds tD) := by
-        exact tendsto_subtype_rng.2 htimeAt
-      have hscalarAt : Tendsto
-          (fun n ↦ S.scalar (Rn n - s ^ 2) (alpha n s)) atTop
-          (nhds (S.scalar (R - s ^ 2) (alphaLim s))) := by
-        simpa only [tDn, tD, Function.comp_def] using
-          hS.continuous_subtype.continuousAt.tendsto.comp
-            (htimeSub.prodMk_nhds halphaAt)
-      exact tendsto_const_nhds.mul hscalarAt
+        ((continuous_const.sub (continuous_id.pow 2)).continuousOn.prodMk (halpha n))
+    have hcont : ContinuousOn
+        (fun x : Real ↦ 2 * x ^ 2 * S.scalar (Rn n - x ^ 2) (alpha n x))
+        (Icc a b) := by
+      simpa only [P] using hP.comp'
+        (f := fun x : Real => (x, (Rn n - x ^ 2, alpha n x)))
+        (g := P) hpairn (fun x hx ↦
+          (show (x, (Rn n - x ^ 2, alpha n x)) ∈
+              Icc a b ×ˢ (J ×ˢ (univ : Set M)) from
+            ⟨hx, hJn n x hx, mem_univ _⟩))
+    exact hcont.intervalIntegrable_of_Icc hab
+  have hg : ∀ t ∈ (univ : Set Unit),
+      IntervalIntegrable
+        (fun x : Real ↦ 2 * x ^ 2 * S.scalar (R - x ^ 2) (alphaLim x))
+        volume a b := by
+    intro t ht
+    have hpairLim : ContinuousOn
+        (fun x : Real ↦ (x, (R - x ^ 2, alphaLim x))) (Icc a b) :=
+      continuous_id.continuousOn.prodMk
+        ((continuous_const.sub (continuous_id.pow 2)).continuousOn.prodMk halphaLim)
+    have hcont : ContinuousOn
+        (fun x : Real ↦ 2 * x ^ 2 * S.scalar (R - x ^ 2) (alphaLim x))
+        (Icc a b) := by
+      simpa only [P] using hP.comp'
+        (f := fun x : Real => (x, (R - x ^ 2, alphaLim x)))
+        (g := P) hpairLim (fun x hx ↦
+          (show (x, (R - x ^ 2, alphaLim x)) ∈
+              Icc a b ×ˢ (J ×ˢ (univ : Set M)) from
+            ⟨hx, hJlim x hx, mem_univ _⟩))
+    exact hcont.intervalIntegrable_of_Icc hab
+  have hmain := TendstoUniformlyOn.intervalIntegral
+    (P := Unit) (E := Real) (l := atTop) (J := (univ : Set Unit))
+    (a := a) (b := b)
+    (f := fun n (q : Real × Unit) ↦
+      2 * q.1 ^ 2 * S.scalar (Rn n - q.1 ^ 2) (alpha n q.1))
+    (g := fun q : Real × Unit ↦
+      2 * q.1 ^ 2 * S.scalar (R - q.1 ^ 2) (alphaLim q.1))
+    hfg hf hg
+  simpa only using hmain.tendsto_at (mem_univ Unit.unit)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -405,38 +417,19 @@ private theorem lAction_head_param
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 private theorem rampDown_add_param {L : Real} (hL : 0 < L) (z w : E) :
     timeH1.rampDown L (z + w) =
-      timeH1.rampDown L z + timeH1.rampDown L w := by
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
-  apply timeH1.ext
-  · rw [← timeH1.toFun_zero (timeH1.rampDown L (z + w)),
-      timeH1.initial_add, ← timeH1.toFun_zero (timeH1.rampDown L z),
-      ← timeH1.toFun_zero (timeH1.rampDown L w),
-      timeH1.rampDown_zero hL, timeH1.rampDown_zero hL,
-      timeH1.rampDown_zero hL]
-  · rw [timeH1.deriv_add]
-    apply Lp.ext
-    filter_upwards [timeH1.rampDown_deriv hL (z + w),
-      timeH1.rampDown_deriv hL z, timeH1.rampDown_deriv hL w,
-      Lp.coeFn_add (timeH1.rampDown L z).deriv
-        (timeH1.rampDown L w).deriv] with s hzw hz hw hadd
-    rw [hzw, hadd, Pi.add_apply, hz, hw, smul_add]
+      timeH1.rampDown L z + timeH1.rampDown L w :=
+  timeH1.rampDown_add hL z w
 
 private def rampDownLMParam (L : Real) (hL : 0 < L) :
-    E →ₗ[Real] timeH1 E L where
-  toFun := timeH1.rampDown L
-  map_add' := rampDown_add_param hL
-  map_smul' := timeH1.rampDown_smul hL
+    E →ₗ[Real] timeH1 E L :=
+  timeH1.rampDownLM L hL
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem rampDown_lim_param {L : Real} (hL : 0 < L)
     {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
     Tendsto (fun n ↦ timeH1.rampDown L (z n)) atTop
-      (nhds (timeH1.rampDown L z₀)) := by
-  letI : ContinuousSMul Real (timeH1 E L) := inferInstance
-  letI : ContinuousSMul Real E := inferInstance
-  letI : T2Space E := inferInstance
-  exact (LinearMap.continuous_of_finiteDimensional
-    (rampDownLMParam L hL)).continuousAt.tendsto.comp hz
+      (nhds (timeH1.rampDown L z₀)) :=
+  timeH1.rampDown_tendsto hL hz
 
 omit [NeZero (Module.finrank Real E)] in
 omit [FiniteDimensional ℝ E] in
@@ -445,34 +438,8 @@ private theorem h1_uniform_param
     (hv : Tendsto v atTop (nhds u)) :
     TendstoUniformly
       (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro epsilon hepsilon
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) := by
-    simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    simpa only [Function.comp_def, norm_zero] using
-      continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < epsilon / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hepsilon hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (epsilon / C) := mul_lt_mul_of_pos_left hn hC
-    _ = epsilon := by field_simp
+      (fun r ↦ u.toFun r.1) atTop :=
+  DifferentialGeometry.Analysis.timeH1_tendstoUniformly v u hv
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 theorem chart_head_T_lim

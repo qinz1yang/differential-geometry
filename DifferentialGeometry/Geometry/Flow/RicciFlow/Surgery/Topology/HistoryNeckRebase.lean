@@ -3,6 +3,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Constructions.SumProd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRebaseStability
+import DifferentialGeometry.Topology.Covering.OpenMapLift
 
 noncomputable section
 open Set Function DifferentialGeometry
@@ -436,9 +437,9 @@ theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness
           (F ⟨last, hle, le_rfl⟩ x)
           (mfderiv NeckCylinderModel ThreeModel (F ⟨last, hle, le_rfl⟩) x u)
           (mfderiv NeckCylinderModel ThreeModel (F ⟨last, hle, le_rfl⟩) x w)) := by
-  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer ε) := inferInstance
-  haveI : IsManifold ThreeModel ∞
+  have : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  have : IsManifold NeckCylinderModel ∞ (neckBuffer ε) := inferInstance
+  have : IsManifold ThreeModel ∞
     (H.backwardSurvivorIncomingFootprint first last hle G K) := inferInstance
   have hsource := eventually_exists_strongNeckWitness_of_reserved_time_jets hδ hδε hε1 S hS x haxial hscalar Z hZ hbound
   have hfilter : 𝓝[univ ×ˢ Iio (0 : ℝ)] (x, 0) ≤ 𝓝[univ ×ˢ Iic (0 : ℝ)] (x, 0) :=
@@ -585,12 +586,8 @@ private theorem eventually_exists_lift_nhdsWithin
     (hopen : 𝓝 (f x) ≤ Filter.map f (𝓝 x))
     (hpre : f ⁻¹' T ⊆ S) (hP : ∀ᶠ z in 𝓝[S] x, P z) :
     ∀ᶠ w in 𝓝[T] (f x), ∃ z, f z = w ∧ z ∈ S ∧ P z := by
-  rcases mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hP with ⟨U, hU, hUP⟩
-  have himage : f '' U ∈ 𝓝 (f x) := hopen (Filter.image_mem_map hU)
-  apply eventually_nhdsWithin_iff.mpr
-  refine Filter.mem_of_superset himage ?_
-  rintro w ⟨z, hz, rfl⟩ hw
-  exact ⟨z, rfl, hpre hw, hUP ⟨hz, hpre hw⟩⟩
+  exact DifferentialGeometry.Topology.eventually_exists_preimage_of_nhds_le_map
+    hopen hpre hP
 
 private theorem eventually_exists_lift_before_of_nhds_le
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -614,7 +611,7 @@ private theorem eventually_exists_lift_before_of_nhds_le
     have hz' : s + z.2 / q < s := hz.2
     have hdiv : z.2 / q < 0 := (add_lt_iff_neg_left s).mp hz'
     exact (div_lt_iff₀ hq).mp hdiv |>.trans_eq (zero_mul q)
-  have h := eventually_exists_lift_nhdsWithin hmap hpre hP
+  have h := DifferentialGeometry.Topology.eventually_exists_preimage_of_nhds_le_map hmap hpre hP
   simp only [Prod.map_apply, zero_div, add_zero] at h
   exact h.mono fun w ⟨z, hz, hzS, hzP⟩ =>
     ⟨z, congrArg Prod.fst hz, congrArg Prod.snd hz, hzS.2, hzP⟩

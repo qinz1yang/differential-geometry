@@ -209,63 +209,6 @@ theorem SourceWeightedBound.add {T A₁ A₂ : ℝ} {f₁ f₂ : ℝ × V → F}
     _ = t * ‖f₁ (t, x)‖ + t * ‖f₂ (t, x)‖ := by ring
     _ ≤ A₁ + A₂ := add_le_add (h₁ t x ht hT) (h₂ t x ht hT)
 
-theorem bilinear_carleson_bound (B : G →L[ℝ] H →L[ℝ] F)
-    {T : ℝ} {C₁ C₂ : ℝ≥0∞} {d₁ : ℝ × V → G} {d₂ : ℝ × V → H}
-    (h₁ : GradientCarlesonBound T C₁ d₁) (h₂ : GradientCarlesonBound T C₂ d₂) :
-    SourceCarlesonBound T (ENNReal.ofReal ‖B‖ * (C₁ + C₂)) (fun z ↦ B (d₁ z) (d₂ z)) := by
-  refine ⟨?_, ?_⟩
-  · have hB : Continuous (fun p : G × H ↦ B p.1 p.2) :=
-      (B.continuous.comp continuous_fst).clm_apply continuous_snd
-    exact hB.comp_aestronglyMeasurable (h₁.ae.prodMk h₂.ae)
-  · intro x R hR hRT
-    let μ : Measure (ℝ × V) :=
-      (spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)
-    have hm₁ : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d₁ z‖ ^ 2)) μ :=
-      ((h₁.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
-        Measure.restrict_le_self
-    have hm₂ : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d₂ z‖ ^ 2)) μ :=
-      ((h₂.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
-        Measure.restrict_le_self
-    have hmadd : AEMeasurable
-        (fun z ↦ ENNReal.ofReal (‖d₁ z‖ ^ 2) + ENNReal.ofReal (‖d₂ z‖ ^ 2)) μ :=
-      hm₁.add hm₂
-    have hpoint : ∀ z : ℝ × V,
-        ENNReal.ofReal ‖B (d₁ z) (d₂ z)‖ ≤
-          ENNReal.ofReal ‖B‖ *
-            (ENNReal.ofReal (‖d₁ z‖ ^ 2) + ENNReal.ofReal (‖d₂ z‖ ^ 2)) := by
-      intro z
-      calc
-        ENNReal.ofReal ‖B (d₁ z) (d₂ z)‖
-            ≤ ENNReal.ofReal (‖B‖ * (‖d₁ z‖ ^ 2 + ‖d₂ z‖ ^ 2)) :=
-          ENNReal.ofReal_le_ofReal (norm_bilinear_apply_le_norm_mul_add_sq B (d₁ z) (d₂ z))
-        _ = ENNReal.ofReal ‖B‖ *
-              (ENNReal.ofReal (‖d₁ z‖ ^ 2) + ENNReal.ofReal (‖d₂ z‖ ^ 2)) := by
-          rw [ENNReal.ofReal_mul (norm_nonneg B),
-            ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _)]
-    change (∫⁻ z, ENNReal.ofReal ‖B (d₁ z) (d₂ z)‖ ∂μ) ≤
-      (ENNReal.ofReal ‖B‖ * (C₁ + C₂)) *
-        ENNReal.ofReal (R ^ Module.finrank ℝ V)
-    calc
-      (∫⁻ z, ENNReal.ofReal ‖B (d₁ z) (d₂ z)‖ ∂μ)
-          ≤ ∫⁻ z, ENNReal.ofReal ‖B‖ *
-              (ENNReal.ofReal (‖d₁ z‖ ^ 2) + ENNReal.ofReal (‖d₂ z‖ ^ 2)) ∂μ :=
-        lintegral_mono hpoint
-      _ = ENNReal.ofReal ‖B‖ *
-            ((∫⁻ z, ENNReal.ofReal (‖d₁ z‖ ^ 2) ∂μ) +
-              ∫⁻ z, ENNReal.ofReal (‖d₂ z‖ ^ 2) ∂μ) := by
-        rw [lintegral_const_mul'' _ hmadd, lintegral_add_left' hm₁]
-      _ = ENNReal.ofReal ‖B‖ * (gradientCarlesonMass d₁ x R + gradientCarlesonMass d₂ x R) := by
-        rfl
-      _ ≤ ENNReal.ofReal ‖B‖ *
-            ((C₁ * ENNReal.ofReal (R ^ Module.finrank ℝ V)) +
-              C₂ * ENNReal.ofReal (R ^ Module.finrank ℝ V)) := by
-        gcongr
-        · exact h₁.bound x R hR hRT
-        · exact h₂.bound x R hR hRT
-      _ = (ENNReal.ofReal ‖B‖ * (C₁ + C₂)) *
-            ENNReal.ofReal (R ^ Module.finrank ℝ V) := by
-        ring
-
 theorem bilinear_carleson_bound_of_norm_bound (B : ℝ × V → G →L[ℝ] H →L[ℝ] F)
     {T K : ℝ} {C₁ C₂ : ℝ≥0∞} {d₁ : ℝ × V → G} {d₂ : ℝ × V → H}
     (hK : ∀ z, ‖B z‖ ≤ K) (hK0 : 0 ≤ K)
@@ -325,6 +268,15 @@ theorem bilinear_carleson_bound_of_norm_bound (B : ℝ × V → G →L[ℝ] H �
     _ = (ENNReal.ofReal K * (C₁ + C₂)) *
           ENNReal.ofReal (R ^ Module.finrank ℝ V) := by
       ring
+
+theorem bilinear_carleson_bound (B : G →L[ℝ] H →L[ℝ] F)
+    {T : ℝ} {C₁ C₂ : ℝ≥0∞} {d₁ : ℝ × V → G} {d₂ : ℝ × V → H}
+    (h₁ : GradientCarlesonBound T C₁ d₁) (h₂ : GradientCarlesonBound T C₂ d₂) :
+    SourceCarlesonBound T (ENNReal.ofReal ‖B‖ * (C₁ + C₂)) (fun z ↦ B (d₁ z) (d₂ z)) := by
+  have hB : Continuous (fun p : G × H ↦ B p.1 p.2) :=
+    (B.continuous.comp continuous_fst).clm_apply continuous_snd
+  exact bilinear_carleson_bound_of_norm_bound (fun _ ↦ B) (fun _ ↦ le_rfl) (norm_nonneg B)
+    (hB.comp_aestronglyMeasurable (h₁.ae.prodMk h₂.ae)) h₁ h₂
 
 omit [NormedSpace ℝ F] in
 theorem SourceCarlesonBound.add {T : ℝ} {C₁ C₂ : ℝ≥0∞}

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnulusParametrizationOfProductCircleCut
+import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+import DifferentialGeometry.Topology.Circle.IntegerLevelArc
 
 open Set Topology
 
@@ -22,24 +24,75 @@ theorem IsPLSphere.exists_returning_arc_of_integer_height_marks {E : Type*}
       ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧
         ∀ t ∈ Icc (0 : ℝ) 1, (m : ℝ) ≤ g (β t) ∧ g (β t) ≤ m + δ := by
   classical
+  obtain ⟨eL⟩ := nonempty_homeomorph_loopCircle_of_isPLSphere_one (E := E) hQ
+  let eC : Circle ≃ₜ Q :=
+    (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm.trans eL
+  let G : Circle → ℝ := fun z => g (eC z)
+  have hG : Continuous G :=
+    hg.comp_continuous (continuous_subtype_val.comp eC.continuous) (fun z => (eC z).2)
+  let qC : Finset Circle :=
+    Finset.univ.image fun i : Fin n => eC.symm ⟨q i, hq i⟩
+  have hqC : qC.Nonempty := by
+    refine ⟨eC.symm ⟨q ⟨0, hn⟩, hq _⟩, ?_⟩
+    exact Finset.mem_image.mpr ⟨⟨0, hn⟩, Finset.mem_univ _, rfl⟩
+  have hmarksC : ∀ z : Circle, (∃ k : ℤ, G z = k) ↔ z ∈ qC := by
+    intro z
+    constructor
+    · rintro ⟨k, hk⟩
+      obtain ⟨i, hi⟩ := (hmarks (eC z) (eC z).2).mp ⟨k, hk⟩
+      refine Finset.mem_image.mpr ⟨i, Finset.mem_univ i, ?_⟩
+      apply eC.injective
+      rw [eC.apply_symm_apply]
+      exact Subtype.ext hi
+    · intro hz
+      obtain ⟨i, -, hi⟩ := Finset.mem_image.mp hz
+      obtain ⟨k, hk⟩ := (hmarks (q i) (hq i)).mpr ⟨i, rfl⟩
+      refine ⟨k, ?_⟩
+      change g (eC z) = (k : ℝ)
+      rw [← hi, eC.apply_symm_apply]
+      exact hk
+  have hcrossC : ∀ z ∈ qC, (∃ y, G y < G z) ∧ ∃ w, G z < G w := by
+    intro z hz
+    obtain ⟨i, -, hi⟩ := Finset.mem_image.mp hz
+    have hzi : G z = g (q i) := by
+      change g (eC z) = g (q i)
+      rw [← hi, eC.apply_symm_apply]
+    obtain ⟨⟨a, ha, halt⟩, b, hb, hblt⟩ := hcross i
+    refine ⟨⟨eC.symm ⟨a, ha⟩, ?_⟩, ⟨eC.symm ⟨b, hb⟩, ?_⟩⟩
+    · have : G (eC.symm ⟨a, ha⟩) = g a := by
+        simp [G]
+      rw [this, hzi]
+      exact halt
+    · have : G (eC.symm ⟨b, hb⟩) = g b := by
+        simp [G]
+      rw [this, hzi]
+      exact hblt
+  obtain ⟨z₁, z₂, hz₁₂, m, hz₁m, hz₂m, hmaxC, -, -⟩ :=
+    exists_arc_between_integer_levels G hG qC hmarksC hqC hcrossC
+  obtain ⟨iTop, -, hiTop⟩ := Finset.mem_image.mp ((hmarksC z₁).mp ⟨m, hz₁m⟩)
+  obtain ⟨jTop, -, hjTop⟩ := Finset.mem_image.mp ((hmarksC z₂).mp ⟨m, hz₂m⟩)
+  have hijTop : iTop ≠ jTop := by
+    intro hij
+    apply hz₁₂
+    rw [← hiTop, ← hjTop, hij]
+  have hmi : g (q iTop) = (m : ℝ) := by
+    have h := hz₁m
+    rw [← hiTop] at h
+    simpa [G] using h
+  have hmj : g (q jTop) = (m : ℝ) := by
+    have h := hz₂m
+    rw [← hjTop] at h
+    simpa [G] using h
+  have hmax' (i : Fin n) : g (q i) ≤ (m : ℝ) := by
+    have hmem : eC.symm ⟨q i, hq i⟩ ∈ qC :=
+      Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
+    have := hmaxC _ hmem
+    simpa [G] using this
   have htwo : 1 < n := by
     by_contra hnot
-    have hn1 : n = 1 := by omega
-    let i : Fin n := ⟨0, hn⟩
-    obtain ⟨⟨a, ha, halt⟩, b, hb, hblt⟩ := hcross i
-    have hane : a ≠ q i := fun heq => halt.ne (congrArg g heq)
-    have hbne : b ≠ q i := fun heq => hblt.ne' (congrArg g heq)
-    have hconn := (hQ.isConnected_sdiff_singleton_one (q i)).isPreconnected
-    obtain ⟨x, hx, hgx⟩ := hconn.intermediate_value ⟨ha, hane⟩ ⟨hb, hbne⟩
-      (hg.mono sdiff_subset) ⟨halt.le, hblt.le⟩
-    obtain ⟨m, hm⟩ := (hmarks (q i) (hq i)).mpr ⟨i, rfl⟩
-    obtain ⟨j, hj⟩ := (hmarks x hx.1).mp ⟨m, hgx.trans hm⟩
-    have hji : j = i := Fin.ext (by have := j.isLt; have := i.isLt; omega)
-    exact hx.2 (hj.symm.trans (congrArg q hji))
-  obtain ⟨i₀, -, hmax⟩ := Finset.exists_max_image Finset.univ (fun i => g (q i))
-    ⟨⟨0, hn⟩, Finset.mem_univ _⟩
-  obtain ⟨m, hm⟩ := (hmarks (q i₀) (hq i₀)).mpr ⟨i₀, rfl⟩
-  have hmax' (i : Fin n) : g (q i) ≤ (m : ℝ) := hm ▸ hmax i (Finset.mem_univ i)
+    exact hijTop (Fin.ext (by have := iTop.isLt; have := jTop.isLt; omega))
+  let i₀ : Fin n := iTop
+  have hm : g (q i₀) = (m : ℝ) := hmi
   obtain ⟨b, hbQ, hbg⟩ := (hcross i₀).2
   rw [hm] at hbg
   obtain ⟨r, hmr, hr⟩ := exists_between (lt_min hbg (by linarith : (m : ℝ) < m + 1))

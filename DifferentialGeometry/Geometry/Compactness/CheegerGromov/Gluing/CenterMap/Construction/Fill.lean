@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.CutoffInterpolation
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteSelection
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -31,14 +33,9 @@ theorem safeFill_smooth
     (hR : ContDiffOn Real (∞ : WithTop ℕ∞) R V)
     (hsafeV : MapsTo (fun x => safe (F x)) U V) :
     ContDiffOn Real (∞ : WithTop ℕ∞) (safeFill cut safe F R) U := by
-  have hsafeF : ContDiffOn Real (∞ : WithTop ℕ∞) (fun x => safe (F x)) U :=
-    hsafe.contDiffOn.comp hF (fun _ _ => Set.mem_univ _)
-  have hback : ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun x => R (safe (F x))) U := hR.comp hsafeF hsafeV
-  exact contDiffOn_id.add
-    ((hcut.contDiffOn.comp hF (fun _ _ => Set.mem_univ _)).smul
-      (hback.sub contDiffOn_id))
-
+  change ContDiffOn Real (∞ : WithTop ℕ∞)
+    (fun x => x + cut (F x) • (R (safe (F x)) - x)) U
+  exact contDiffOn_cutoffInterpolation hcut hsafe hF hR hsafeV
 theorem safeFill_diag
     [ProperSpace X] [ProperSpace Y]
     {U : Set X} {V : Set Y} (hU : IsOpen U) (hV : IsOpen V)
@@ -60,73 +57,10 @@ theorem safeFill_diag
     (hln : Tendsto ln atTop atTop) :
     MapCInfConvergenceOnCompacts U
       (fun m => safeFill cut safe (F (kn m)) (R (ln m))) id := by
-  let safeF : Nat → X → Y := fun m x => safe (F (kn m) x)
-  let safeFinf : X → Y := fun x => safe (Finf x)
-  have hFk : MapCInfConvergenceOnCompacts U (fun m => F (kn m)) Finf :=
-    hF.comp_tendsto_atTop hkn
-  have hRl : MapCInfConvergenceOnCompacts V (fun m => R (ln m)) Rinf :=
-    hR.comp_tendsto_atTop hln
-  have hsafeF : MapCInfConvergenceOnCompacts U safeF safeFinf := by
-    apply MapCInfConvergenceOnCompacts.comp hU isOpen_univ hFk
-      (mapCInfConvergence_const (U := (Set.univ : Set Y)) safe)
-      (fun m => hFc (kn m)) hFinfc
-      (fun _ => hsafe.contDiffOn) hsafe.contDiffOn
-    · exact fun _ _ => Set.mem_univ _
-    · exact fun _ _ _ => Set.mem_univ _
-  have hsafeFc : ∀ m,
-      ContDiffOn Real (∞ : WithTop ℕ∞) (safeF m) U := by
-    intro m
-    exact hsafe.contDiffOn.comp (hFc (kn m)) (fun _ _ => Set.mem_univ _)
-  have hsafeFinfc :
-      ContDiffOn Real (∞ : WithTop ℕ∞) safeFinf U :=
-    hsafe.contDiffOn.comp hFinfc (fun _ _ => Set.mem_univ _)
-  have hsafeMap : MapsTo safeFinf U V := by
-    intro x _hx
-    exact hsafeV (Set.mem_univ (Finf x))
-  have hsafeMapk : ∀ m, MapsTo (safeF m) U V := by
-    intro m x _hx
-    exact hsafeV (Set.mem_univ (F (kn m) x))
-  let back : Nat → X → X := fun m x => R (ln m) (safeF m x)
-  let backInf : X → X := fun x => Rinf (safeFinf x)
-  have hback : MapCInfConvergenceOnCompacts U back backInf := by
-    exact MapCInfConvergenceOnCompacts.comp hU hV hsafeF hRl hsafeFc
-      hsafeFinfc (fun m => hRc (ln m)) hRinfc hsafeMap hsafeMapk
-  have hbackc : ∀ m,
-      ContDiffOn Real (∞ : WithTop ℕ∞) (back m) U := by
-    intro m
-    exact (hRc (ln m)).comp (hsafeFc m) (hsafeMapk m)
-  have hbackInfc :
-      ContDiffOn Real (∞ : WithTop ℕ∞) backInf U :=
-    hRinfc.comp hsafeFinfc hsafeMap
-  let targets : Nat → X → Y × X := fun m x => (F (kn m) x, back m x)
-  let targetsInf : X → Y × X := fun x => (Finf x, backInf x)
-  have htargets : MapCInfConvergenceOnCompacts U targets targetsInf :=
-    mapCInfConvergence_prodMk hU hFk hback (fun m => hFc (kn m)) hFinfc
-      hbackc hbackInfc
-  have htargetsc : ∀ m,
-      ContDiffOn Real (∞ : WithTop ℕ∞) (targets m) U :=
-    fun m => (hFc (kn m)).prodMk (hbackc m)
-  have htargetsInfc :
-      ContDiffOn Real (∞ : WithTop ℕ∞) targetsInf U :=
-    hFinfc.prodMk hbackInfc
-  let outer : X × (Y × X) → X := fun q =>
-    q.1 + cut q.2.1 • (q.2.2 - q.1)
-  have houter : ContDiff Real (∞ : WithTop ℕ∞) outer := by
-    fun_prop
-  have hconv := mapCInfConvergenceOnCompacts_comp_prodMk_id
-    (E' := X) (P := X) (Q := Y × X)
-    hU (isOpen_univ : IsOpen (Set.univ : Set (X × (Y × X))))
-    (mapCInfConvergence_const (U := U) id) htargets
-    (fun _ => contDiffOn_id) contDiffOn_id htargetsc htargetsInfc
-    houter.contDiffOn
-    (fun _ _ _ => Set.mem_univ _) (fun _ _ => Set.mem_univ _)
-    (fun x hx => hdiag x hx)
   change MapCInfConvergenceOnCompacts U
-    (fun m y => y + cut (F (kn m) y) •
-      (R (ln m) (safe (F (kn m) y)) - y)) (fun y => y)
-  simpa only [safeF, safeFinf, back, backInf, targets,
-    targetsInf, outer, id_eq] using hconv
-
+    (fun m x => x + cut (F (kn m) x) • (R (ln m) (safe (F (kn m) x)) - x)) id
+  exact mapCInfConvergence_cutoffInterpolation hU hV hF hR hFc hFinfc hRc hRinfc
+    cut safe hcut hsafe hsafeV hdiag kn ln hkn hln
 section Slots
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -162,10 +96,12 @@ theorem stageTotal_smooth
       (fun z => stageTotal alpha pairPoints a b z gamma) U := by
   classical
   unfold stageTotal
-  cases hlookup : interSlot? alpha gamma with
-  | none => exact contDiffOn_id
-  | some target => exact hpair target
-
+  convert (contDiffOn_finiteSelection_apply (X := E) (U := U)
+    (slot := interSlot? alpha)
+    (g := fun target z => pairPoints target a b z)
+    (fun target => hpair target) gamma) using 1
+  · funext z
+    split <;> simp_all
 omit [CompleteSpace E] in
 theorem stageTotal_convergence
     {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
@@ -182,10 +118,12 @@ theorem stageTotal_convergence
       (fun m z => stageTotal alpha pairPoints (kn m) (ln m) z gamma) id := by
   classical
   unfold stageTotal
-  cases hlookup : interSlot? alpha gamma with
-  | none => exact mapCInfConvergence_const (U := U) id
-  | some target => exact hpair target
-
+  convert (mapCInfConvergence_finiteSelection_apply_id (X := E) (U := U)
+    (slot := interSlot? alpha)
+    (g := fun target m z => pairPoints target (kn m) (ln m) z)
+    (fun target => hpair target) gamma) using 1
+  · funext m z
+    split <;> simp_all
 omit [CompleteSpace E] in
 theorem stageTotal_pi_convergence
     {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
@@ -204,12 +142,15 @@ theorem stageTotal_pi_convergence
       (fun m z gamma => stageTotal alpha pairPoints
         (kn m) (ln m) z gamma)
       (fun z _ => z) := by
-  apply mapCInfConvergence_pi hU
-  · exact fun gamma => stageTotal_convergence alpha pairPoints kn ln hpair gamma
-  · exact fun gamma m => stageTotal_smooth alpha pairPoints (kn m) (ln m)
-      (fun target => hpairc target m) gamma
-  · exact fun _ => contDiffOn_id
-
+  classical
+  unfold stageTotal
+  convert (mapCInfConvergence_finiteSelection_id (X := E) (U := U) hU
+    (interSlot? alpha)
+    (g := fun target m z => pairPoints target (kn m) (ln m) z)
+    (fun target => hpair target)
+    (fun target m => hpairc target m)) using 1
+  · funext m z gamma
+    split <;> simp_all
 end Slots
 
 section Bumps
@@ -310,7 +251,6 @@ theorem stageFill_convergence [ProperSpace E]
       (activityBump (E := E) lam hlam).contDiff
       (safetyBump (E := E) lam hlam).radial_contDiff
       (stageClamp_mapsTo (E := E) lam hlam) hdiag kn ln hkn hln)
-
 end Bumps
 
 section StagePairs
@@ -1310,9 +1250,16 @@ theorem stagePointsSub_convergence
       (fun m z => stagePointsSub inp P L phi hphi alpha
         (kn m) (ln m) z)
       (fun z _ => z) := by
-  exact stageTotal_pi_convergence alpha
-    (pairStageFillSub inp P L phi hphi alpha) hU kn ln hpair hpairc
-
+  unfold stagePointsSub
+  convert (mapCInfConvergence_finiteSelection_id (X := E) (U := U) hU
+    (interSlot? alpha)
+    (g := fun target m z =>
+      (pairStageFillSub inp P L phi hphi alpha target (kn m) (ln m)) z)
+    (fun target => hpair target)
+    (fun target m => hpairc target m)) using 1
+  · funext m z gamma
+    unfold stageTotal
+    split <;> simp_all
 theorem pointsSub_convergence_on
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -1333,10 +1280,16 @@ theorem pointsSub_convergence_on
       (fun m z => stagePointsSub inp P L phi hphi alpha
         (kn m) (ln m) z (chart := chart))
       (fun z _ => z) := by
-  exact stageTotal_pi_convergence alpha
-    (pairStageFillSub inp P L phi hphi alpha (chart := chart))
-    hU kn ln hpair hpairc
-
+  unfold stagePointsSub
+  convert (mapCInfConvergence_finiteSelection_id (X := E) (U := U) hU
+    (interSlot? alpha)
+    (g := fun target m z =>
+      (pairStageFillSub inp P L phi hphi alpha target (kn m) (ln m) (chart := chart)) z)
+    (fun target => hpair target)
+    (fun target m => hpairc target m)) using 1
+  · funext m z gamma
+    unfold stageTotal
+    split <;> simp_all
 theorem HasSupportedCenterMapConvergenceOn.pointsSub_convergence
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))

@@ -199,7 +199,7 @@ theorem MemWkpChart.le_one
     MemWkpChart (I := I) (M := M) 1 p u :=
   MemWkpChart.le_of_le hk h
 
-theorem iterated_sobolev_embedding_chart_C0_supercritical
+private theorem supercritical_statement
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -1086,7 +1086,7 @@ private theorem statement_holds :
       have hp_dim : (Module.finrank ℝ E : ℝ) < p := by
         have : ((0 : ℕ) + 1 : ℝ) * p = p := by ring
         linarith [hkp, this]
-      exact iterated_sobolev_embedding_chart_C0_supercritical (I := I) (M := M) g
+      exact supercritical_statement (I := I) (M := M) g
         (k := 1) (Nat.le_refl 1) hp_one hp_dim hu_meas hu
   | succ k ih =>
       intro E _ _ _ H _ I M _ _ _ _ _ _ _ _ g p hp_one hreg hkp u hu_meas hu
@@ -1160,12 +1160,12 @@ private theorem statement_holds :
           _ = C_IH * C_step *
               (wkpNormChart (I := I) (M := M) (k + 1 + 1) (ENNReal.ofReal p) u).toReal := by
               ring
-      · exact iterated_sobolev_embedding_chart_C0_supercritical (I := I) (M := M) g
+      · exact supercritical_statement (I := I) (M := M) g
           (k := k + 2) (by omega) hp_one hp_gt hu_meas hu
 
 end IteratedC0
 
-theorem iterated_sobolev_embedding_chart_C0_of_regular_exponent
+private theorem statement_of_regular_exponent
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -1191,50 +1191,6 @@ theorem iterated_sobolev_embedding_chart_C0_of_regular_exponent
     rw [this] at hkp
     exact hkp
   exact IteratedC0.statement_holds j g hp_one hreg hkp' hu_meas hu
-
-theorem sobolev_embedding_chart_C0_Hk
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {k : ℕ} (hk : Module.finrank ℝ E < 2 * k)
-    (hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) 2 k)
-    {u : M → ℝ} (hu_meas : Measurable u)
-    (hu : MemWkpChart (I := I) (M := M) k 2 u) :
-    ∃ (ũ : M → ℝ) (C : ℝ),
-      Continuous ũ ∧ 0 ≤ C ∧
-      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
-        ũ x = u x) ∧
-      (∀ x : M, ‖ũ x‖ ≤ C *
-        (wkpNormChart (I := I) (M := M) k 2 u).toReal) := by
-  classical
-  have hk_pos : 1 ≤ k := by
-    by_contra h_not
-    have h_not' : k = 0 := by omega
-    rw [h_not'] at hk
-    have hd_pos : 0 < Module.finrank ℝ E := NeZero.pos _
-    omega
-  have hp_one : (1 : ℝ) ≤ 2 := by norm_num
-  have hkp_real : (Module.finrank ℝ E : ℝ) < (k : ℝ) * 2 := by
-    have : (Module.finrank ℝ E : ℝ) < (2 * k : ℕ) := by exact_mod_cast hk
-    have h2k : ((2 * k : ℕ) : ℝ) = (k : ℝ) * 2 := by push_cast; ring
-    rw [h2k] at this
-    exact this
-  have h_two_eq : (2 : ℝ≥0∞) = ENNReal.ofReal 2 := by
-    rw [show (2 : ℝ) = (2 : ℕ) from by norm_num]
-    rw [ENNReal.ofReal_natCast]
-    rfl
-  rw [h_two_eq] at hu
-  obtain ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, hũ_bound⟩ :=
-    iterated_sobolev_embedding_chart_C0_of_regular_exponent (I := I) (M := M) g hk_pos hp_one hreg
-      hkp_real hu_meas hu
-  refine ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, ?_⟩
-  intro x
-  rw [h_two_eq]
-  exact hũ_bound x
 
 namespace RegularExponent
 
@@ -1613,7 +1569,7 @@ theorem iterated_sobolev_embedding_chart_C0
         (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal) := by
   classical
   by_cases hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) p k
-  · exact iterated_sobolev_embedding_chart_C0_of_regular_exponent (I := I) (M := M) g hk hp_one hreg
+  · exact statement_of_regular_exponent (I := I) (M := M) g hk hp_one hreg
       hkp hu_meas hu
   · by_cases hp_strict_one : 1 < p
     · obtain ⟨p', hp'_one, hp'_lt, hkp', hp'_regularity⟩ :=
@@ -1631,7 +1587,7 @@ theorem iterated_sobolev_embedding_chart_C0
         ChartLevelMonoExp.memWkpChart_mono_exponent (I := I) (M := M)
           hp'_one_enn hp'_le_p_enn hu
       obtain ⟨ũ, C₁, hũ_cont, hC₁_nn, hũ_ae, hũ_bound₁⟩ :=
-        iterated_sobolev_embedding_chart_C0_of_regular_exponent (I := I) (M := M) g hk hp'_one
+        statement_of_regular_exponent (I := I) (M := M) g hk hp'_one
           hp'_regularity hkp' hu_meas hu_p'
       have h_norm_p_lt :
           wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u < ⊤ :=
@@ -1806,7 +1762,7 @@ theorem iterated_sobolev_embedding_chart_C0
         ChartLevelMonoExp.memWkpChart_mono_exponent (I := I) (M := M)
           hp'_one_enn hp'_le_p_1_enn h_mem_p1'
       obtain ⟨ũ, C₁, hũ_cont, hC₁_nn, hũ_ae, hũ_bound₁⟩ :=
-        iterated_sobolev_embedding_chart_C0_of_regular_exponent (I := I) (M := M) g hk'_pos hp'_one
+        statement_of_regular_exponent (I := I) (M := M) g hk'_pos hp'_one
           hp'_regularity hkp' hu_meas hu_p'
       have hp_enn_one : (1 : ℝ≥0∞) ≤ (ENNReal.ofReal 1) := by
         rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
@@ -1940,6 +1896,109 @@ theorem iterated_sobolev_embedding_chart_C0
         have h_bnd := hũ_bound₁ x
         rw [hN_p'_zero, mul_zero] at h_bnd
         exact h_bnd
+
+theorem iterated_sobolev_embedding_chart_C0_of_regular_exponent
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
+    [NeZero (Module.finrank ℝ E)]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
+    {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp_one : 1 ≤ p)
+    (hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) p k)
+    (hkp : (Module.finrank ℝ E : ℝ) < (k : ℝ) * p)
+    {u : M → ℝ} (hu_meas : Measurable u)
+    (hu : MemWkpChart (I := I) (M := M) k (ENNReal.ofReal p) u) :
+    ∃ (ũ : M → ℝ) (C : ℝ),
+      Continuous ũ ∧ 0 ≤ C ∧
+      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
+        ũ x = u x) ∧
+      (∀ x : M, ‖ũ x‖ ≤ C *
+        (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal) := by
+  classical
+  have h_side : 2 ≤ Module.finrank ℝ E ∨ (1 : ℝ) < p := by
+    by_cases h2 : 2 ≤ Module.finrank ℝ E
+    · exact Or.inl h2
+    · right
+      have hn : Module.finrank ℝ E = 1 := by
+        have hpos : 0 < Module.finrank ℝ E := NeZero.pos _
+        omega
+      by_contra hp
+      have hp1 : p = 1 := le_antisymm (by linarith) hp_one
+      exact hreg.p_ne_n_of_one_le hk (by rw [hp1, hn]; norm_num)
+  exact iterated_sobolev_embedding_chart_C0 (I := I) (M := M) g hk hp_one hkp h_side
+    hu_meas hu
+
+theorem iterated_sobolev_embedding_chart_C0_supercritical
+    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
+    [NeZero (Module.finrank ℝ E)]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
+    {k : ℕ} (hk : 1 ≤ k)
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : (Module.finrank ℝ E : ℝ) < p)
+    {u : M → ℝ} (hu_meas : Measurable u)
+    (hu : MemWkpChart (I := I) (M := M) k (ENNReal.ofReal p) u) :
+    ∃ (ũ : M → ℝ) (C : ℝ),
+      Continuous ũ ∧ 0 ≤ C ∧
+      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
+        ũ x = u x) ∧
+      (∀ x : M, ‖ũ x‖ ≤ C *
+        (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal) := by
+  have hn_one : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
+    exact_mod_cast NeZero.pos (Module.finrank ℝ E)
+  have hp_one' : (1 : ℝ) ≤ p := by linarith
+  have hp_pos : 0 < p := by linarith
+  have hk_one : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have hkp : (Module.finrank ℝ E : ℝ) < (k : ℝ) * p := by
+    have hmul : p ≤ (k : ℝ) * p := by nlinarith
+    linarith
+  exact iterated_sobolev_embedding_chart_C0 (I := I) (M := M) g hk hp_one' hkp
+    (Or.inr (by linarith)) hu_meas hu
+
+theorem sobolev_embedding_chart_C0_Hk
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
+    [NeZero (Module.finrank ℝ E)]
+    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
+    {k : ℕ} (hk : Module.finrank ℝ E < 2 * k)
+    (hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) 2 k)
+    {u : M → ℝ} (hu_meas : Measurable u)
+    (hu : MemWkpChart (I := I) (M := M) k 2 u) :
+    ∃ (ũ : M → ℝ) (C : ℝ),
+      Continuous ũ ∧ 0 ≤ C ∧
+      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
+        ũ x = u x) ∧
+      (∀ x : M, ‖ũ x‖ ≤ C *
+        (wkpNormChart (I := I) (M := M) k 2 u).toReal) := by
+  classical
+  have hk_pos : 1 ≤ k := by
+    by_contra h_not
+    have h_not' : k = 0 := by omega
+    rw [h_not'] at hk
+    have hd_pos : 0 < Module.finrank ℝ E := NeZero.pos _
+    omega
+  have hp_one : (1 : ℝ) ≤ 2 := by norm_num
+  have hkp_real : (Module.finrank ℝ E : ℝ) < (k : ℝ) * 2 := by
+    have : (Module.finrank ℝ E : ℝ) < (2 * k : ℕ) := by exact_mod_cast hk
+    have h2k : ((2 * k : ℕ) : ℝ) = (k : ℝ) * 2 := by push_cast; ring
+    rw [h2k] at this
+    exact this
+  have h_two_eq : (2 : ℝ≥0∞) = ENNReal.ofReal 2 := by
+    rw [show (2 : ℝ) = (2 : ℕ) from by norm_num]
+    rw [ENNReal.ofReal_natCast]
+    rfl
+  rw [h_two_eq] at hu
+  obtain ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, hũ_bound⟩ :=
+    iterated_sobolev_embedding_chart_C0_of_regular_exponent (I := I) (M := M) g hk_pos hp_one
+      hreg hkp_real hu_meas hu
+  refine ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, ?_⟩
+  intro x
+  rw [h_two_eq]
+  exact hũ_bound x
 
 end Chart
 end Sobolev

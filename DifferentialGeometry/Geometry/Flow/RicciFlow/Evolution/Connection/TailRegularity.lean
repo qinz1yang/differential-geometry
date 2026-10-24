@@ -24,33 +24,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private theorem ricciFrameDiffAt
-    {Idx : Type}
-    (g : SmoothRiemannianMetric I M)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    {u : Set M}
-    (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
-    (hu : IsOpen u) {x : M} (hx : x ∈ u) (i j : Idx) :
-    MDifferentiableAt I 𝓘(Real, Real)
-      (fun y : M => metricRicciAt (I := I) g y
-        (vec2 (I := I) (frame i y) (frame j y))) x := by
-  obtain ⟨sec, hsec⟩ := hframe.exists_contMDiffSection_eqOn_nhd hu hx
-  have hscalar :
-      ContMDiff I 𝓘(Real, Real) ∞
-        (fun y : M => ricciTensor (I := I) g y (sec i y) (sec j y)) :=
-    ricciTensor_pairing_contMDiff (I := I) g (sec i).contMDiff (sec j).contMDiff
-  have hsmooth :
-      ContMDiffAt I 𝓘(Real, Real) ∞
-        (fun y : M => metricRicciAt (I := I) g y
-          (vec2 (I := I) (frame i y) (frame j y))) x := by
-    refine (hscalar x).congr_of_eventuallyEq ?_
-    filter_upwards [hsec] with y hy
-    rw [hy i, hy j, metricRicciAt_apply_eq_ricciTensor]
-  exact hsmooth.mdifferentiableAt (by simp)
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem tailChristoffel
@@ -125,7 +98,7 @@ theorem tailChristoffel
         (fun y : M => ricciCompInFrame (I := I) S' frame t y a b) x := by
     intro a b t _ht x hx
     simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
-      ricciFrameDiffAt (I := I) (g := S'.family.metric t)
+      ricciFrame_mdiffAt (I := I) (g := S'.family.metric t)
         frame hframe hu hx a b
   simpa [S', D'] using
     christoffelEvolution_of_solution (I := I) (Idx := Idx) S' hS'

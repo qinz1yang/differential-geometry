@@ -173,7 +173,7 @@ theorem isIrreducible_of_isCoveringMap_of_diffeomorph (P : ConnectedClosedOrient
   intro z
   exact (ψ.symm.isLocalDiffeomorph z).comp (𝓡 3) P.Carrier (hlocal (ψ.symm z))
 
-open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

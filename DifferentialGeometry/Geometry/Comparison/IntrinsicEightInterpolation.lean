@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
 import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
+import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
 
 set_option autoImplicit false
 
@@ -29,41 +30,9 @@ theorem hyperbolicInterpolate_le_of_intrinsic_8_buffer
         (cosh (sqrt κ * dist z (σ ⟨0, ⟨le_rfl, hA.le⟩⟩)))
         (cosh (sqrt κ * dist z (σ ⟨A, ⟨hA.le, le_rfl⟩⟩))) t ≤
         cosh (sqrt κ * dist z (IccExtend hA.le σ t)) := by
-  let f : ℝ → ℝ := fun t => cosh (sqrt κ * dist z (IccExtend hA.le σ t))
-  have hk : 0 < sqrt κ := sqrt_pos.mpr hκ
-  have hσc : Continuous (IccExtend hA.le σ) := (continuous_IccExtend_iff (h := hA.le)).mpr hσ.continuous
-  have hf : ContinuousOn f (Icc (0 : ℝ) A) := by
-    exact (continuous_cosh.comp (continuous_const.mul (continuous_const.dist hσc))).continuousOn
-  have hzero' : f 0 ≤ cosh (sqrt κ * (2 * R)) := by
-    dsimp only [f]
-    rw [IccExtend_left]
-    apply cosh_le_cosh.mpr
-    rw [abs_of_nonneg (mul_nonneg hk.le dist_nonneg), abs_of_pos (mul_pos hk (by positivity))]
-    exact mul_le_mul_of_nonneg_left hzero hk.le
-  have hend' : f A ≤ cosh (sqrt κ * (2 * R)) := by
-    dsimp only [f]
-    rw [IccExtend_right]
-    apply cosh_le_cosh.mpr
-    rw [abs_of_nonneg (mul_nonneg hk.le dist_nonneg), abs_of_pos (mul_pos hk (by positivity))]
-    exact mul_le_mul_of_nonneg_left hend hk.le
-  have hall := hyperbolicInterpolate_le_of_local_midpoint hk hA hf (by
-    intro t ht hbad
-    change 0 < t ∧ t < A at ht
-    have hbound : hyperbolicInterpolate (sqrt κ) A (f 0) (f A) t ≤
-        cosh (sqrt κ * (2 * R)) :=
-      (hyperbolicInterpolate_le_max hk.le hA
-        ((zero_le_one.trans (one_le_cosh _)).trans (le_max_left _ _)) ⟨ht.1.le, ht.2.le⟩).trans
-        (max_le hzero' hend')
-    have hdt : dist z (σ ⟨t, ⟨ht.1.le, ht.2.le⟩⟩) < 2 * R := by
-      have hd := cosh_lt_cosh.mp (hbad.trans_le hbound)
-      rw [IccExtend_of_mem hA.le σ ⟨ht.1.le, ht.2.le⟩,
-        abs_of_nonneg (mul_nonneg hk.le dist_nonneg), abs_of_pos (mul_pos hk (by positivity))] at hd
-      exact (mul_lt_mul_iff_right₀ hk).mp hd
-    obtain ⟨h, hh, hl, hr, hmid⟩ := exists_cosh_midpoint_of_intrinsic_8_buffer
-      hcurves o hκ hR hlocal hA.le σ hσ hσmem hz ht hdt
-    exact ⟨h, hh, ⟨by linarith, by linarith [ht.2]⟩,
-      ⟨by linarith [ht.1], hr⟩, hmid⟩)
-  intro t ht
-  simpa only [f, IccExtend_left, IccExtend_right] using hall t ht
+  exact hyperbolicInterpolate_le_of_expanded_intrinsic_8_buffer
+    hcurves o hκ hR hlocal hA σ hσ hσmem
+    (closedBall_subset_closedBall (by linarith) hz)
+    (by linarith) (by linarith)
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

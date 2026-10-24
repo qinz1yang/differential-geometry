@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFacesBCF
 import DifferentialGeometry.Topology.Manifold.OneManifold.CompactOneManifoldChoiceBCFApplications
+import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
 
 set_option autoImplicit false
 
@@ -174,18 +175,9 @@ theorem subset_closure_interior_inter_preimage {X H : Type*} [TopologicalSpace X
     (hopen : ∀ V ⊆ U, IsOpen V → ∃ O : Set H, IsOpen O ∧ O ∩ Bs = f '' V)
     (hA : A ⊆ closure (relInterior Bs A)) :
     U ∩ f ⁻¹' A ⊆ closure (interior (U ∩ f ⁻¹' A)) := by
-  rintro x ⟨hxU, hxA⟩
-  rw [_root_.mem_closure_iff]
-  intro V hV hxV
-  obtain ⟨O, hO, hOB⟩ := hopen (V ∩ U) inter_subset_right (hV.inter hU)
-  have hfxO : f x ∈ O ∩ Bs := hOB ▸ mem_image_of_mem f ⟨hxV, hxU⟩
-  obtain ⟨y, hyO, hyA⟩ := _root_.mem_closure_iff.mp (hA hxA) O hO hfxO.1
-  obtain ⟨hyB, O', hO', hyO', hO'A⟩ := mem_relInterior_iff.mp hyA
-  obtain ⟨v, ⟨hvV, hvU⟩, rfl⟩ : y ∈ f '' (V ∩ U) := hOB ▸ ⟨hyO, hyB⟩
-  refine ⟨v, hvV, ?_⟩
-  rw [mem_interior]
-  refine ⟨V ∩ (U ∩ f ⁻¹' O'), fun z hz => ⟨hz.2.1, hO'A ⟨hz.2.2, hmaps hz.2.1⟩⟩,
-    hV.inter (hcont.isOpen_inter_preimage hU hO'), hvV, hvU, hyO'⟩
+  simpa [relInterior] using
+    preimage_subset_closure_interior_of_subset_closure_relInterior hU hcont hmaps hopen
+      (by simpa [relInterior] using hA)
 
 theorem BoundaryZeroDomains.slimPiece_regular {Bs : Bases C}
     (WF : WholeFiberSpec C Bs) (Z : BoundaryZeroDomains C Bs)

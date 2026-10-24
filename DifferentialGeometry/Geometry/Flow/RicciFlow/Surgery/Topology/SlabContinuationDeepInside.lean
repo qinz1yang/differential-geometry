@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformKappaCanonicalThreshold
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.ExtremeValue
 
 set_option autoImplicit false
 
@@ -27,30 +28,34 @@ theorem exists_bad_point_with_good_above_double {Good : P.Carrier → ℝ → Pr
       ∀ (y : P.Carrier) (t : ℝ), T ≤ t → t ≤ t' →
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y → Good y t := by
   obtain ⟨x₀, t₀, hT₀, hη₀, hs₀, hq₀, hbad₀⟩ := hbad
-  obtain ⟨K, hK⟩ := G.exists_forall_Icc_scalar_le hs₀
-  set B : Set ℝ := {r | ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t ≤ t₀ ∧ q < G.flow.scalar t x ∧
-      ¬ Good x t ∧ G.flow.scalar t x = r} with hB
-  have hmem : G.flow.scalar t₀ x₀ ∈ B := by
-    rw [hB]
-    exact ⟨x₀, t₀, hT₀, le_rfl, hq₀, hbad₀, rfl⟩
-  have hbdd : BddAbove B := by
-    refine ⟨K, fun r hr => ?_⟩
-    rw [hB] at hr
-    obtain ⟨x, t, hTt, htt₀, -, -, rfl⟩ := hr
-    exact hK t ⟨hT.trans hTt, htt₀⟩ x
-  have hle : G.flow.scalar t₀ x₀ ≤ sSup B := le_csSup hbdd hmem
-  have hhalf : sSup B / 2 < sSup B := by linarith
-  obtain ⟨r, hrB, hr⟩ := exists_lt_of_lt_csSup ⟨_, hmem⟩ hhalf
-  rw [hB] at hrB
-  obtain ⟨x', t', hTt', ht't₀, hq', hbad', rfl⟩ := hrB
-  refine ⟨x', t', hTt', ht't₀.trans_lt hη₀, ht't₀.trans_lt hs₀, hq', hbad', ?_⟩
-  intro y t hTt htt' hdouble
-  by_contra hnc
-  have hyB : G.flow.scalar t y ∈ B := by
-    rw [hB]
-    exact ⟨y, t, hTt, htt'.trans ht't₀, by linarith, hnc, rfl⟩
-  have hyle := le_csSup hbdd hyB
-  linarith
+  let B := (t₀ + min (T + η) s) / 2
+  have ht₀B : t₀ < B := by
+    have hmin : t₀ < min (T + η) s := lt_min hη₀ hs₀
+    dsimp only [B]
+    linarith
+  have hBs : B < s := by
+    have hmin : min (T + η) s ≤ s := min_le_right _ _
+    dsimp only [B]
+    linarith
+  have hBη : B ≤ T + η := by
+    have hmin : min (T + η) s ≤ T + η := min_le_left _ _
+    dsimp only [B]
+    linarith
+  obtain ⟨K, hK⟩ := G.exists_forall_Icc_scalar_le hBs
+  have hbound : ∀ t ∈ Icc T (T + (B - T)), ∀ x : P.Carrier, G.flow.scalar t x ≤ K := by
+    intro t ht x
+    exact hK t ⟨hT.trans ht.1, by linarith [ht.2]⟩ x
+  obtain ⟨x', t', hTt', ht'B, hq', hbad', habove⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_maximal_bad_point_good_above_double
+      (u := fun x t => G.flow.scalar t x) (Good := Good)
+      (q := q) (T := T) (η := B - T) (K := K) hq hbound
+      ⟨x₀, t₀, hT₀, by linarith [ht₀B], hq₀, hbad₀⟩
+  refine ⟨x', t', hTt', ?_, ?_, hq', hbad', habove⟩
+  · have h₁ : t' < B := by linarith [ht'B]
+    linarith [hBη]
+  · have h₁ : t' < B := by linarith [ht'B]
+    linarith [hBs]
+
 
 theorem exists_bad_point_scaled_elapsed_lt_with_good_above_double
     {Good : P.Carrier → ℝ → Prop} {q T β η : ℝ} (hq : 0 ≤ q) (hT : a ≤ T) (hTs : T < s)

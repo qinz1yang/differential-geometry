@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefinerWBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainHderBGR
+import DifferentialGeometry.Topology.MetricSpace.Support
 
 set_option autoImplicit false
 
@@ -149,23 +150,6 @@ theorem contMDiff_zspDefiner_E (k : S.ZeroIdx) :
     (contMDiff_correction S.family.toLocalPacketsOnB S.family.zero k
       C.toChain.zeroBindMap C.contMDiff_zeroBindMap_E)
 
-private theorem tsupport_sub_half_subset_closedBall_of_radial_BGR
-    {X : Type*} [MetricSpace X] (f η : X → ℝ) (c : X) (R e : ℝ)
-    (hR : 0 < R) (hη : Continuous η)
-    (hcl : ∀ x, |η x - R⁻¹ * dist x c| < e)
-    (hhigh : ∀ x, 1 / 2 < η x → f x = 1 / 2) :
-    tsupport (fun x => f x - 1 / 2) ⊆ closedBall c ((1 / 2 + e) * R) := by
-  refine (closure_minimal (fun x hx => ?_) (isClosed_le hη continuous_const)).trans
-    (fun x (hx : η x ≤ 1 / 2) => ?_)
-  · by_contra hlt
-    apply hx
-    exact sub_eq_zero.mpr (hhigh x (lt_of_not_ge hlt))
-  · rw [mem_closedBall]
-    have h1 := (abs_lt.mp (hcl x)).1
-    have h3 : R⁻¹ * dist x c < 1 / 2 + e := by linarith only [h1, hx]
-    rw [inv_mul_lt_iff₀ hR] at h3
-    simpa only [mul_comm] using h3.le
-
 theorem tsupport_zspDefiner_sub (k : S.ZeroIdx) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -183,8 +167,10 @@ theorem tsupport_zspDefiner_sub (k : S.ZeroIdx) :
   let _ := S.family.instMetricC
   let Z := S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)
   obtain ⟨hηc, hcl, -⟩ := radial_facts S.family.zero k
-  apply tsupport_sub_half_subset_closedBall_of_radial_BGR _ Z.radial Z.center Z.radius e
-    Z.radius_pos hηc hcl
+  apply DifferentialGeometry.Topology.tsupport_sub_const_subset_closedBall_of_abs_sub_dist_lt
+    (f := definer S.family.toLocalPacketsOnB S.family.zero k
+      C.toChain.zeroBindMap) (eta := Z.radial) (x₀ := Z.center)
+    (R := Z.radius) (e := e) (t := 1 / 2) Z.radius_pos hηc hcl
   intro x hx
   change zspPsi (Z.radial x) +
     zspChi (Z.radial x) *

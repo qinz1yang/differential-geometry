@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 set_option autoImplicit false
 

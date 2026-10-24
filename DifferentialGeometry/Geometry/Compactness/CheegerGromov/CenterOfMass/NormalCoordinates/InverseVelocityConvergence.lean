@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedComposition
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -34,9 +35,9 @@ theorem invVelocitySum_contDiff
   classical
   simp only [invVelocitySum]
   refine ContDiffOn.sum fun i _ => ?_
-  exact (contDiffOn_pi.mp hmu i).smul
-    ((he.comp (hctr.prodMk (contDiffOn_pi.mp hxi i))
-      (fun z hz => hmap z hz i)).snd)
+  exact contDiffOn_weighted_composition (g := fun p : E × E => (e.symm p).2)
+    he.snd (hctr.prodMk (contDiffOn_pi.mp hxi i))
+    (contDiffOn_pi.mp hmu i) (fun z hz => hmap z hz i)
 
 theorem invVelocitySum_convergence
     {ι : Type*} [Fintype ι]
@@ -95,50 +96,14 @@ theorem invVelocitySum_convergence
     have hpairInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
         (fun z ↦ (ctrInf z, xiInf z i)) U :=
       hctrInfC.prodMk (contDiffOn_pi.mp hxiInfC i)
-    have hinv : MapCInfConvergenceOnCompacts U
-        (fun n z ↦ (e n).symm (ctr n z, xi n z i))
-        (fun z ↦ eInf.symm (ctrInf z, xiInf z i)) :=
-      MapCInfConvergenceOnCompacts.comp hU hV hpair he hpairC hpairInfC
-        hec heInfC (fun z hz ↦ hmapInf z hz i)
-        (fun n z hz ↦ hmap n z hz i)
-    have hinvC : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞)
-        (fun z ↦ (e n).symm (ctr n z, xi n z i)) U :=
-      fun n ↦ (hec n).comp (hpairC n) (fun z hz ↦ hmap n z hz i)
-    have hinvInfC : ContDiffOn Real (∞ : WithTop ℕ∞)
-        (fun z ↦ eInf.symm (ctrInf z, xiInf z i)) U :=
-      heInfC.comp hpairInfC (fun z hz ↦ hmapInf z hz i)
-    have hvel : MapCInfConvergenceOnCompacts U
-        (fun n z ↦ ((e n).symm (ctr n z, xi n z i)).2)
-        (fun z ↦ (eInf.symm (ctrInf z, xiInf z i)).2) :=
-      mapCInfConvergence_clm hU (ContinuousLinearMap.snd Real E E) hinv
-        hinvC hinvInfC
-    have hweightVelocity : MapCInfConvergenceOnCompacts U
-        (fun n z ↦ (mu n z i,
-          ((e n).symm (ctr n z, xi n z i)).2))
-        (fun z ↦ (muInf z i,
-          (eInf.symm (ctrInf z, xiInf z i)).2)) :=
-      mapCInfConvergence_prodMk hU hmui hvel
-        (fun n ↦ contDiffOn_pi.mp (hmuc n) i)
-        (contDiffOn_pi.mp hmuInfC i)
-        (fun n ↦ (hinvC n).snd) hinvInfC.snd
-    let smulMap : Real × E → E := fun p ↦ p.1 • p.2
-    have hsmul : MapCInfConvergenceOnCompacts (Set.univ : Set (Real × E))
-        (fun _ : Nat ↦ smulMap) smulMap :=
-      mapCInfConvergence_const smulMap
-    have hsmulC : ContDiffOn Real (∞ : WithTop ℕ∞) smulMap Set.univ :=
-      contDiff_smul.contDiffOn
-    have hcomp : MapCInfConvergenceOnCompacts U
-        (fun n z ↦ smulMap
-          (mu n z i, ((e n).symm (ctr n z, xi n z i)).2))
-        (fun z ↦ smulMap
-          (muInf z i, (eInf.symm (ctrInf z, xiInf z i)).2)) :=
-      MapCInfConvergenceOnCompacts.comp (E := Q) (F := Real × E) (G := E)
-        hU isOpen_univ hweightVelocity hsmul
-        (fun n ↦ (contDiffOn_pi.mp (hmuc n) i).prodMk (hinvC n).snd)
-        ((contDiffOn_pi.mp hmuInfC i).prodMk hinvInfC.snd)
-        (fun _ ↦ hsmulC) hsmulC
-        (fun _ _ ↦ Set.mem_univ _) (fun _ _ _ ↦ Set.mem_univ _)
-    simpa only [smulMap] using hcomp
+    have hvel : MapCInfConvergenceOnCompacts V
+        (fun n p ↦ ((e n).symm p).2) (fun p ↦ (eInf.symm p).2) :=
+      mapCInfConvergence_clm hV (ContinuousLinearMap.snd Real E E) he hec heInfC
+    have hsingle := mapCInfConvergenceOnCompacts_smul_comp hU hV hpair hvel hmui
+      hpairC hpairInfC (fun n => (hec n).snd) heInfC.snd
+      (fun n => contDiffOn_pi.mp (hmuc n) i) (contDiffOn_pi.mp hmuInfC i)
+      (fun n z hz => hmap n z hz i) (fun z hz => hmapInf z hz i)
+    simpa only using hsingle
   have hsummandC : ∀ i n, ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun z ↦ mu n z i • ((e n).symm (ctr n z, xi n z i)).2) U := by
     intro i n

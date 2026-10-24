@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
+import DifferentialGeometry.Analysis.Integration.Integral.WeightedVariance
 
 noncomputable section
 
@@ -65,50 +66,11 @@ theorem localized_l2_oscillation_nonneg {g : SmoothRiemannianMetric I M}
     0 ≤ localizedL2Oscillation (I := I) (M := M) cutoff u := by
   exact integral_nonneg fun x => mul_nonneg (sq_nonneg _) (sq_nonneg _)
 
-private theorem weighted_variance_identity (Q L m : ℝ) (hm : m ≠ 0) :
-    (Q - 2 * (L / m) * L) + (L / m) ^ 2 * m = Q - L ^ 2 / m := by
-  field_simp [hm]
-  ring
-
 private theorem weighted_deviation_identity (Q L m center : ℝ) (hm : m ≠ 0) :
     (Q - 2 * center * L) + center ^ 2 * m =
       (Q - L ^ 2 / m) + m * (center - L / m) ^ 2 := by
   field_simp [hm]
   ring
-
-private theorem integral_weighted_variance
-    {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (weight value : X → ℝ)
-    (hweight : Integrable weight μ)
-    (hlinear : Integrable (fun x => weight x * value x) μ)
-    (hquadratic : Integrable (fun x => weight x * value x ^ 2) μ)
-    (hmass : ∫ x, weight x ∂μ ≠ 0) :
-    (∫ x, weight x *
-        (value x - (∫ y, weight y * value y ∂μ) / (∫ y, weight y ∂μ)) ^ 2 ∂μ) =
-      (∫ x, weight x * value x ^ 2 ∂μ) -
-        (∫ x, weight x * value x ∂μ) ^ 2 / (∫ x, weight x ∂μ) := by
-  let A := (∫ x, weight x * value x ∂μ) / (∫ x, weight x ∂μ)
-  have hpointwise : (fun x => weight x * (value x - A) ^ 2) =
-      (fun x => weight x * value x ^ 2 -
-        2 * A * (weight x * value x) + A ^ 2 * weight x) := by
-    funext x
-    ring
-  rw [show (∫ x, weight x * value x ∂μ) / (∫ x, weight x ∂μ) = A from rfl,
-    hpointwise]
-  calc
-    _ = (∫ x, weight x * value x ^ 2 - 2 * A * (weight x * value x) ∂μ) +
-        ∫ x, A ^ 2 * weight x ∂μ :=
-      integral_add (hquadratic.sub (hlinear.const_mul (2 * A)))
-        (hweight.const_mul (A ^ 2))
-    _ = ((∫ x, weight x * value x ^ 2 ∂μ) -
-          ∫ x, 2 * A * (weight x * value x) ∂μ) +
-        ∫ x, A ^ 2 * weight x ∂μ := by
-      rw [integral_sub hquadratic (hlinear.const_mul (2 * A))]
-    _ = _ := by
-      rw [integral_const_mul, integral_const_mul]
-      rw [show A = (∫ x, weight x * value x ∂μ) /
-        (∫ x, weight x ∂μ) from rfl]
-      exact weighted_variance_identity _ _ _ hmass
 
 private theorem integral_weighted_deviation
     {X : Type*} [MeasurableSpace X] (μ : Measure X)
@@ -169,7 +131,8 @@ theorem localized_l2_oscillation_eq
       |>.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   simpa only [localizedL2Oscillation, localizedL2Deviation, localizedAverage,
     localizedL2Mass, localizedIntegral, cutoffMass, μ] using
-    integral_weighted_variance μ (fun x : M => cutoff.toFun x ^ 2) u.toFun
+    DifferentialGeometry.Analysis.integral_mul_sq_sub_average μ
+      (fun x : M => cutoff.toFun x ^ 2) u.toFun
       hmass_int hlinear_int hquadratic_int hmass
 
 omit [I.Boundaryless] in

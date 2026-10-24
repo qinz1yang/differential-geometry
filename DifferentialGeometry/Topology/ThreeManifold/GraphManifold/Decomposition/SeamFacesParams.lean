@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryFaceEmbedding
 
 set_option autoImplicit false
 
@@ -43,88 +44,15 @@ theorem isSmoothEmbedding_piece_comp {W : CompactCarrier.{u}} (P : PieceEmbeddin
     {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
     {ζ : S → P.Piece} (hζ : IsSmoothEmbedding IS (𝓡∂ 3) ∞ ζ)
     (hint : ∀ z, P.map (ζ z) ∈ W.interior) :
-    IsSmoothEmbedding IS W.model ∞ (P.map ∘ ζ) := by
-  have hcont : Continuous (P.map ∘ ζ) := P.continuous_map.comp hζ.contMDiff.continuous
-  refine isSmoothEmbedding_of_interior W (P.smooth.comp hζ.contMDiff)
-    (hcont.isClosedEmbedding (P.injective.comp hζ.isEmbedding.injective)).isEmbedding
-    (fun z => ?_) hint
-  rw [mfderiv_comp z (P.mdifferentiable_map (ζ z)) (hζ.contMDiff.mdifferentiableAt (by simp))]
-  exact (P.mfderiv_bijective (ζ z)).injective.comp (hζ.isImmersion.mfderiv_injective (by simp) z)
+    IsSmoothEmbedding IS W.model ∞ (P.map ∘ ζ) :=
+  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_piece_comp P hζ hint
 
 theorem isSmoothEmbedding_coe_of_boundary_opens
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] (U : TopologicalSpace.Opens (BoundaryManifold (𝓡∂ 3) M))
     [Nonempty U] :
-    IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ (fun x : U => ((x : BoundaryManifold (𝓡∂ 3) M) : M)) := by
-  classical
-  let F : OpenPartialHomeomorph U (BoundaryManifold (𝓡∂ 3) M) :=
-    U.openPartialHomeomorphSubtypeCoe inferInstance
-  have hFs : F.source = univ := rfl
-  have hF : ContMDiffOn (𝓡 2) (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ F univ :=
-    contMDiff_subtype_val.contMDiffOn
-  have hFi : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞ F.symm F.target := by
-    intro y hy
-    have hyU : y ∈ U := by
-      have h := hy
-      rwa [TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target] at h
-    have hfun : (fun z : U => F.symm z) = id := by
-      funext z
-      exact F.left_inv (mem_univ z)
-    have h1 : ContMDiffAt (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) (𝓡 2) ∞
-        (fun z : U => F.symm z) ⟨y, hyU⟩ := by
-      rw [hfun]
-      exact contMDiffAt_id
-    exact (contMDiffAt_subtype_iff.mp h1).contMDiffWithinAt
-  refine ⟨?_, IsEmbedding.subtypeVal.comp (F.isOpenEmbedding hFs).isEmbedding⟩
-  apply IsImmersionOfComplement.isImmersion (F := ℝ)
-  intro x
-  set y := F x with hydef
-  let b := chartAt (HasSmoothBoundary.boundaryH (I := 𝓡∂ 3)) y
-  have hb : b ∈ IsManifold.maximalAtlas (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞
-      (BoundaryManifold (𝓡∂ 3) M) := IsManifold.chart_mem_maximalAtlas y
-  have hbeq : b = BoundaryManifold.boundaryChart (I := 𝓡∂ 3) y :=
-    BoundaryManifold.defaultBoundaryChart_eq_boundaryChart (I := 𝓡∂ 3) y
-  let ψ := chartAt (EuclideanHalfSpace 3) (y : M)
-  let α : OpenPartialHomeomorph U (EuclideanSpace ℝ (Fin 2)) := F.trans b
-  have hαs : α.source = F.source ∩ F ⁻¹' b.source := OpenPartialHomeomorph.trans_source F b
-  have hαt : α.target = b.target ∩ b.symm ⁻¹' F.target := OpenPartialHomeomorph.trans_target F b
-  have hxα : x ∈ α.source := by
-    rw [hαs]
-    exact ⟨hFs ▸ mem_univ x, mem_chart_source _ y⟩
-  have hbsm : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3))
-      (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b b.source :=
-    contMDiffOn_of_mem_maximalAtlas hb
-  have hbsi : ContMDiffOn (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3))
-      (HasSmoothBoundary.boundaryI (I := 𝓡∂ 3)) ∞ b.symm b.target :=
-    contMDiffOn_symm_of_mem_maximalAtlas hb
-  have hαmax : α ∈ IsManifold.maximalAtlas (𝓡 2) ∞ U := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn α ?_ ?_
-    · rw [hαs]
-      exact hbsm.comp (hF.mono (subset_univ _)) fun z hz => hz.2
-    · rw [hαt]
-      exact hFi.comp (hbsi.mono inter_subset_left) fun u hu => hu.2
-  have hψmax : ψ ∈ IsManifold.maximalAtlas (𝓡∂ 3) ∞ M := IsManifold.chart_mem_maximalAtlas _
-  have hsrcM : ∀ p : BoundaryManifold (𝓡∂ 3) M, p ∈ b.source → (p : M) ∈ ψ.source := by
-    intro p hp
-    rw [hbeq] at hp
-    exact hp
-  refine IsImmersionAtOfComplement.mk_of_charts (normalFirstEquiv 2) α ψ hxα
-    (hsrcM y (mem_chart_source _ y)) hαmax hψmax (fun z hz => ?_) fun u hu => ?_
-  · rw [hαs] at hz
-    exact hsrcM _ hz.2
-  · have hu' : u ∈ α.target := hu.2
-    rw [hαt] at hu'
-    obtain ⟨hwb, hwF⟩ := hu'
-    have hFeq : F (α.symm u) = b.symm u := by
-      change F (F.symm (b.symm u)) = _
-      rw [F.right_inv hwF]
-    have hmemψ : ((b.symm u : BoundaryManifold (𝓡∂ 3) M) : M) ∈ ψ.source :=
-      hsrcM _ (b.map_target hwb)
-    have hincl := BoundaryManifold.inclH_boundaryChart_apply (I := 𝓡∂ 3) y (b.symm u) hmemψ
-    rw [← hbeq, b.right_inv hwb] at hincl
-    change (𝓡∂ 3) (ψ ((F (α.symm u)) : M)) = normalFirstEquiv 2 (u, 0)
-    rw [hFeq, ← hincl]
-    exact PiecewiseLinear.inclEuclidean_three_eq_normalFirstEquiv u
+    IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ (fun x : U => ((x : BoundaryManifold (𝓡∂ 3) M) : M)) :=
+  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_boundary_opens U
 
 section BoundaryFace
 
@@ -200,27 +128,7 @@ theorem exists_sideParam {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (hrange : range param = P.map '' m.1) (hint : range param ⊆ W.interior) :
     ∃ ψ : S → P.Piece, IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ ψ ∧ range ψ = m.1 ∧
       ∀ z, P.map (ψ z) = param z := by
-  have hζ := isSmoothEmbedding_boundaryFaceIncl P m
-  have hrζ := range_boundaryFaceIncl P m
-  have hι : IsSmoothEmbedding (𝓡 2) W.model ∞ (P.map ∘ boundaryFaceIncl P m) := by
-    refine isSmoothEmbedding_piece_comp P hζ fun z => hint ?_
-    rw [hrange, ← hrζ]
-    exact ⟨_, ⟨z, rfl⟩, rfl⟩
-  have hr : range param = range (P.map ∘ boundaryFaceIncl P m) := by
-    rw [range_comp, hrζ, hrange]
-  let D := hparam.diffeomorphOfRangeEq hι hr
-  refine ⟨boundaryFaceIncl P m ∘ D,
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp _ hζ D, ?_,
-    fun z => hparam.comp_diffeomorphOfRangeEq hι hr z⟩
-  rw [← hrζ]
-  ext q
-  constructor
-  · rintro ⟨z, rfl⟩
-    exact ⟨D z, rfl⟩
-  · rintro ⟨y, rfl⟩
-    refine ⟨D.symm y, ?_⟩
-    change boundaryFaceIncl P m (D (D.symm y)) = _
-    rw [Diffeomorph.apply_symm_apply]
+  exact DifferentialGeometry.Topology.Manifold.exists_smoothEmbedding_factor_of_range_eq P m hparam hrange hint
 
 def torusModelLinearEquiv :
     (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
+import DifferentialGeometry.Topology.Maps.RelativeInterior
 
 set_option autoImplicit false
 
@@ -16,34 +17,19 @@ theorem relInt_eq_diff_region {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hlim : ∀ p ∈ X ∩ sphereCircleBundle.region, p ∈ closure (A \ X)) :
     relInt A X = X \ sphereCircleBundle.region := by
-  apply Subset.antisymm
-  · rintro _ ⟨p, hp, rfl⟩
-    have hpX : p.1 ∈ X := interior_subset (s := Subtype.val ⁻¹' X) hp
-    refine ⟨hpX, fun hpR => ?_⟩
-    obtain ⟨U, hU, hUX⟩ := (mem_nhds_subtype _ _ _).1 (mem_interior_iff_mem_nhds.1 hp)
-    obtain ⟨z, hzU, hzA, hzX⟩ := mem_closure_iff_nhds.1 (hlim p.1 ⟨hpX, hpR⟩) U hU
-    exact hzX (hUX (show (⟨z, hzA⟩ : A) ∈ Subtype.val ⁻¹' U from hzU))
-  · rintro p ⟨hpX, hpR⟩
-    refine ⟨⟨p, hXA hpX⟩, ?_, rfl⟩
-    rw [mem_interior_iff_mem_nhds]
-    refine (mem_nhds_subtype _ _ _).2 ⟨sphereCircleBundle.regionᶜ,
-      isClosed_sphereCircleRegion.isOpen_compl.mem_nhds hpR, ?_⟩
-    rintro ⟨z, hzA⟩ (hz : z ∉ sphereCircleBundle.region)
-    exact hcov ⟨hzA, hz⟩
+  have h := DifferentialGeometry.Topology.relInt_eq_sdiff_of_isClosed
+    (A := A) (X := X) (K := sphereCircleBundle.region)
+    isClosed_sphereCircleRegion hXA hcov hlim
+  simpa only [relInt] using h.1
 
 theorem diff_relInt_eq {A X : Set sphereW.Carrier}
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hrel : relInt A X = X \ sphereCircleBundle.region) :
     A \ relInt A X = sphereCircleBundle.region ∩ A := by
-  rw [hrel]
-  ext z
-  constructor
-  · rintro ⟨hzA, hz⟩
-    by_cases hR : z ∈ sphereCircleBundle.region
-    · exact ⟨hR, hzA⟩
-    · exact absurd ⟨hcov ⟨hzA, hR⟩, hR⟩ hz
-  · rintro ⟨hR, hzA⟩
-    exact ⟨hzA, fun h => h.2 hR⟩
+  have h := DifferentialGeometry.Topology.sdiff_relInt_eq_of_eq_sdiff
+    (A := A) (X := X) (K := sphereCircleBundle.region) hcov (by
+      simpa only [relInt] using hrel)
+  simpa only [relInt] using h
 
 theorem band_diff_region_subset_edge {x : sphereW.Carrier}
     (hx : -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5)

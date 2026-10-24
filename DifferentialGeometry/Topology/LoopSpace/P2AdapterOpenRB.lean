@@ -14,17 +14,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin
 
 theorem frontier_of_profile {ρ : X → ℝ} {x : X} (hx0 : ρ x = 0)
     (hd : mfderiv (𝓡 3) 𝓘(ℝ) ρ x ≠ 0) (hcont : Continuous ρ) :
-    x ∈ frontier {y | ρ y ≤ 0} := by
-  have hclosed : IsClosed {y | ρ y ≤ 0} := isClosed_le hcont continuous_const
-  rw [frontier, hclosed.closure_eq]
-  refine ⟨hx0.le, fun hint => ?_⟩
-  have hmax : IsLocalMax ρ x := by
-    filter_upwards [mem_interior_iff_mem_nhds.mp hint] with y hy
-    exact hx0 ▸ hy
-  have hb := DifferentialGeometry.Topology.Manifold.isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero
-    (I := 𝓡 3) hmax hd
-  exact ((𝓡 3).isBoundaryPoint_iff_not_isInteriorPoint x).mp hb
-    (BoundarylessManifold.isInteriorPoint (I := 𝓡 3) (x := x))
+    x ∈ frontier {y | ρ y ≤ 0} :=
+  DifferentialGeometry.Topology.Manifold.mem_frontier_sublevel_of_mfderiv_ne_zero
+    (I := 𝓡 3) hx0 hd hcont
 
 theorem range_subset_of_weakJordan_boundary {M : Type*} [TopologicalSpace M] {S : Set M}
     {γ : freeLoop M} {u : C(closedDisk, M)} (hu : DiskWeakJordanTrace γ u)

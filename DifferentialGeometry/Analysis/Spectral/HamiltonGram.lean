@@ -1,4 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.GramFactorization
 
 set_option autoImplicit false
 
@@ -7,43 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Spectral
 
 open scoped BigOperators RealInnerProductSpace
-
-private theorem move_outer4 {ι κ R : Type*} [Fintype ι] [Fintype κ]
-    [AddCommMonoid R] (f : κ → ι → ι → ι → ι → R) :
-    (∑ r, ∑ a, ∑ b, ∑ c, ∑ d, f r a b c d) =
-      ∑ a, ∑ b, ∑ c, ∑ d, ∑ r, f r a b c d := by
-  calc
-    _ = ∑ a, ∑ r, ∑ b, ∑ c, ∑ d, f r a b c d :=
-      Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ r, ∑ c, ∑ d, f r a b c d := by
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ c, ∑ r, ∑ d, f r a b c d := by
-      refine Finset.sum_congr rfl fun a _ => ?_
-      refine Finset.sum_congr rfl fun b _ => Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ c, ∑ d, ∑ r, f r a b c d := by
-      refine Finset.sum_congr rfl fun a _ => ?_
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => Finset.sum_comm
-
-private theorem move_outer3 {ι κ R : Type*} [Fintype ι] [Fintype κ]
-    [AddCommMonoid R] (f : κ → ι → ι → ι → R) :
-    (∑ r, ∑ a, ∑ b, ∑ c, f r a b c) =
-      ∑ a, ∑ b, ∑ c, ∑ r, f r a b c := by
-  calc
-    _ = ∑ a, ∑ r, ∑ b, ∑ c, f r a b c := Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ r, ∑ c, f r a b c := by
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ c, ∑ r, f r a b c := by
-      refine Finset.sum_congr rfl fun a _ => ?_
-      refine Finset.sum_congr rfl fun b _ => Finset.sum_comm
-
-private theorem move_outer2 {ι κ R : Type*} [Fintype ι] [Fintype κ]
-    [AddCommMonoid R] (f : κ → ι → ι → R) :
-    (∑ r, ∑ a, ∑ b, f r a b) = ∑ a, ∑ b, ∑ r, f r a b := by
-  calc
-    _ = ∑ a, ∑ r, ∑ b, f r a b := Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ r, f r a b := by
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
+open DifferentialGeometry.Tensor.QuadraticForm
 
 theorem exists_finite_gram_factorization
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]
@@ -125,128 +91,7 @@ theorem exists_hamiltonGram_factorization
       K = hamiltonGramK Y ∧
       P = hamiltonGramP Y X ∧
       M = hamiltonGramM X := by
-  classical
-  let B : Matrix ((ι × ι) ⊕ ι) ((ι × ι) ⊕ ι) Real := fun i j =>
-    match i, j with
-    | Sum.inl (a, b), Sum.inl (c, d) => K a b c d
-    | Sum.inl (a, b), Sum.inr c => P a b c
-    | Sum.inr c, Sum.inl (a, b) => P a b c
-    | Sum.inr a, Sum.inr b => M a b
-  have hB : B.PosSemidef := Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (by
-      unfold Matrix.IsHermitian
-      ext i j
-      rcases i with i | i
-      · rcases i with ⟨a, b⟩
-        rcases j with j | j
-        · rcases j with ⟨c, d⟩
-          change K c d a b = K a b c d
-          exact hKPair c d a b
-        · change P a b j = P a b j
-          rfl
-      · rcases j with j | j
-        · rcases j with ⟨c, d⟩
-          change P c d i = P c d i
-          rfl
-        · change M j i = M i j
-          exact hMSymm j i)
-    (by
-      intro z
-      have hz := hQ (fun a b => z (Sum.inl (a, b))) (fun a => z (Sum.inr a))
-      simp only [dotProduct, Matrix.mulVec, B, Fintype.sum_sum_type, star_trivial]
-      simp_rw [Fintype.sum_prod_type]
-      simp_rw [mul_add]
-      simp only [Finset.sum_add_distrib]
-      simp_rw [Finset.mul_sum]
-      unfold hamiltonQuadraticForm at hz
-      rw [show (∑ x, ∑ a, ∑ b,
-          z (Sum.inr x) * (P a b x * z (Sum.inl (a, b)))) =
-          ∑ a, ∑ b, ∑ x,
-            z (Sum.inr x) * (P a b x * z (Sum.inl (a, b))) by
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro a _
-        rw [Finset.sum_comm]]
-      have hKTerm (a b c d : ι) :
-          z (Sum.inl (a, b)) * (K a b c d * z (Sum.inl (c, d))) =
-            K a b c d * z (Sum.inl (a, b)) * z (Sum.inl (c, d)) := by
-        ring
-      have hPFirst (a b c : ι) :
-          z (Sum.inl (a, b)) * (P a b c * z (Sum.inr c)) =
-            P a b c * z (Sum.inl (a, b)) * z (Sum.inr c) := by
-        ring
-      have hPSecond (a b c : ι) :
-          z (Sum.inr c) * (P a b c * z (Sum.inl (a, b))) =
-            P a b c * z (Sum.inl (a, b)) * z (Sum.inr c) := by
-        ring
-      have hMTerm (a b : ι) :
-          z (Sum.inr a) * (M a b * z (Sum.inr b)) =
-            M a b * z (Sum.inr a) * z (Sum.inr b) := by
-        ring
-      simp_rw [hKTerm]
-      simp_rw [hPFirst]
-      simp_rw [hPSecond]
-      simp_rw [hMTerm]
-      simpa only [two_mul, add_assoc] using hz)
-  obtain ⟨m, v, hv⟩ := Matrix.posSemidef_iff_eq_sum_vecMulVec.mp hB
-  let Y₀ : Fin m → ι → ι → Real := fun r a b => v r (Sum.inl (a, b))
-  let X : Fin m → ι → Real := fun r a => v r (Sum.inr a)
-  let Y : Fin m → ι → ι → Real := fun r a b =>
-    (Y₀ r a b - Y₀ r b a) / 2
-  refine ⟨m, Y, X, ?_, ?_, ?_, ?_⟩
-  · intro r a b
-    simp only [Y]
-    ring
-  · funext a b c d
-    have habcd := congrFun (congrFun hv (Sum.inl (a, b))) (Sum.inl (c, d))
-    have habdc := congrFun (congrFun hv (Sum.inl (a, b))) (Sum.inl (d, c))
-    have hbacd := congrFun (congrFun hv (Sum.inl (b, a))) (Sum.inl (c, d))
-    have hbadc := congrFun (congrFun hv (Sum.inl (b, a))) (Sum.inl (d, c))
-    simp only [B, Matrix.sum_apply, Matrix.vecMulVec_apply, star_trivial] at habcd
-    simp only [B, Matrix.sum_apply, Matrix.vecMulVec_apply, star_trivial] at habdc
-    simp only [B, Matrix.sum_apply, Matrix.vecMulVec_apply, star_trivial] at hbacd
-    simp only [B, Matrix.sum_apply, Matrix.vecMulVec_apply, star_trivial] at hbadc
-    unfold hamiltonGramK
-    simp only [Y]
-    change K a b c d = ∑ x,
-      ((v x (Sum.inl (a, b)) - v x (Sum.inl (b, a))) / 2) *
-      ((v x (Sum.inl (c, d)) - v x (Sum.inl (d, c))) / 2)
-    have hexpand (x : Fin m) :
-        ((v x (Sum.inl (a, b)) - v x (Sum.inl (b, a))) / 2) *
-            ((v x (Sum.inl (c, d)) - v x (Sum.inl (d, c))) / 2) =
-          (v x (Sum.inl (a, b)) * v x (Sum.inl (c, d)) -
-            v x (Sum.inl (a, b)) * v x (Sum.inl (d, c)) -
-            v x (Sum.inl (b, a)) * v x (Sum.inl (c, d)) +
-            v x (Sum.inl (b, a)) * v x (Sum.inl (d, c))) / 4 := by
-      ring
-    simp_rw [hexpand]
-    rw [← Finset.sum_div, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      Finset.sum_sub_distrib]
-    rw [← habcd, ← habdc, ← hbacd, ← hbadc]
-    have hKLast (i j k l : ι) : K i j k l = -K i j l k := by
-      rw [hKPair, hKSkew, hKPair]
-    linarith [hKLast a b c d, hKSkew a b c d,
-      hKLast b a c d, hKSkew a b d c]
-  · funext a b c
-    have habc := congrFun (congrFun hv (Sum.inl (a, b))) (Sum.inr c)
-    have hbac := congrFun (congrFun hv (Sum.inl (b, a))) (Sum.inr c)
-    simp only [B, Matrix.sum_apply, Matrix.vecMulVec_apply, star_trivial] at habc hbac
-    unfold hamiltonGramP
-    change P a b c = ∑ x,
-      ((v x (Sum.inl (a, b)) - v x (Sum.inl (b, a))) / 2) * v x (Sum.inr c)
-    have hexpand (x : Fin m) :
-        ((v x (Sum.inl (a, b)) - v x (Sum.inl (b, a))) / 2) *
-            v x (Sum.inr c) =
-          (v x (Sum.inl (a, b)) * v x (Sum.inr c) -
-            v x (Sum.inl (b, a)) * v x (Sum.inr c)) / 2 := by
-      ring
-    simp_rw [hexpand]
-    rw [← Finset.sum_div, Finset.sum_sub_distrib]
-    rw [← habc, ← hbac]
-    linarith [hPSkew a b c]
-  · funext a b
-    have hab := congrFun (congrFun hv (Sum.inr a)) (Sum.inr b)
-    simpa only [B, Matrix.sum_apply, Matrix.vecMulVec_apply, star_trivial,
-      hamiltonGramM, X] using hab
+  exact exists_gram_factorization K P M hKPair hKSkew hPSkew hMSymm hQ
 
 def hamiltonReactionPolynomial {ι : Type*} [Fintype ι]
     (K : ι → ι → ι → ι → Real) (P : ι → ι → ι → Real)
@@ -265,111 +110,7 @@ theorem hamiltonGram_quadratic_eq_hamiltonQuadraticForm
     hamiltonGramQuadratic Y X U W =
       hamiltonQuadraticForm (hamiltonGramK Y) (hamiltonGramP Y X)
         (hamiltonGramM X) U W := by
-  unfold hamiltonGramQuadratic hamiltonGramLinearTerm hamiltonQuadraticForm
-    hamiltonGramK hamiltonGramP hamiltonGramM
-  have hYY (r : κ) :
-      (∑ a, ∑ b, Y r a b * U a b) ^ 2 =
-        ∑ a, ∑ b, ∑ c, ∑ d,
-          (Y r a b * Y r c d) * U a b * U c d := by
-    rw [pow_two, Fintype.sum_mul_sum]
-    simp_rw [Finset.sum_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    refine Finset.sum_congr rfl fun c _ => ?_
-    refine Finset.sum_congr rfl fun d _ => ?_
-    ring
-  have hYX (r : κ) :
-      (∑ a, ∑ b, Y r a b * U a b) * (∑ c, X r c * W c) =
-        ∑ a, ∑ b, ∑ c,
-          (Y r a b * X r c) * U a b * W c := by
-    rw [Fintype.sum_mul_sum]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    simp_rw [Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    refine Finset.sum_congr rfl fun c _ => ?_
-    ring
-  have hXX (r : κ) :
-      (∑ c, X r c * W c) ^ 2 =
-        ∑ c, ∑ d, (X r c * X r d) * W c * W d := by
-    rw [pow_two, Fintype.sum_mul_sum]
-    refine Finset.sum_congr rfl fun c _ => ?_
-    refine Finset.sum_congr rfl fun d _ => ?_
-    ring
-  have hsq (r : κ) :
-      ((∑ a, ∑ b, Y r a b * U a b) + (∑ c, X r c * W c)) ^ 2 =
-        (∑ a, ∑ b, Y r a b * U a b) ^ 2 +
-          2 * ((∑ a, ∑ b, Y r a b * U a b) * (∑ c, X r c * W c)) +
-          (∑ c, X r c * W c) ^ 2 := by
-    ring
-  simp_rw [hsq]
-  simp_rw [hYY]
-  simp_rw [hYX]
-  simp_rw [hXX]
-  have hYYsum :
-      (∑ x, ∑ a, ∑ b, ∑ c, ∑ d,
-        Y x a b * Y x c d * U a b * U c d) =
-        ∑ a, ∑ b, ∑ c, ∑ d,
-          (∑ r, Y r a b * Y r c d) * U a b * U c d := by
-    calc
-      _ = ∑ a, ∑ b, ∑ c, ∑ d, ∑ x,
-          Y x a b * Y x c d * U a b * U c d := move_outer4 _
-      _ = _ := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        refine Finset.sum_congr rfl fun b _ => ?_
-        refine Finset.sum_congr rfl fun c _ => ?_
-        refine Finset.sum_congr rfl fun d _ => ?_
-        calc
-          _ = ∑ x, (Y x a b * Y x c d) * (U a b * U c d) := by
-            refine Finset.sum_congr rfl fun x _ => ?_
-            ring
-          _ = (∑ x, Y x a b * Y x c d) * (U a b * U c d) := by
-            rw [Finset.sum_mul]
-          _ = _ := by ring
-  have hYXsum :
-      (∑ x, 2 * ∑ a, ∑ b, ∑ c,
-        Y x a b * X x c * U a b * W c) =
-        2 * ∑ a, ∑ b, ∑ c,
-          (∑ r, Y r a b * X r c) * U a b * W c := by
-    calc
-      _ = 2 * (∑ x, ∑ a, ∑ b, ∑ c,
-          Y x a b * X x c * U a b * W c) := by
-        rw [Finset.mul_sum]
-      _ = 2 * (∑ a, ∑ b, ∑ c, ∑ x,
-          Y x a b * X x c * U a b * W c) := by
-        rw [move_outer3]
-      _ = _ := by
-        congr 1
-        refine Finset.sum_congr rfl fun a _ => ?_
-        refine Finset.sum_congr rfl fun b _ => ?_
-        refine Finset.sum_congr rfl fun c _ => ?_
-        calc
-          _ = ∑ x, (Y x a b * X x c) * (U a b * W c) := by
-            refine Finset.sum_congr rfl fun x _ => ?_
-            ring
-          _ = (∑ x, Y x a b * X x c) * (U a b * W c) := by
-            rw [Finset.sum_mul]
-          _ = _ := by ring
-  have hXXsum :
-      (∑ x, ∑ c, ∑ d,
-        X x c * X x d * W c * W d) =
-        ∑ c, ∑ d, (∑ r, X r c * X r d) * W c * W d := by
-    calc
-      _ = ∑ c, ∑ d, ∑ x,
-          X x c * X x d * W c * W d := move_outer2 _
-      _ = _ := by
-        refine Finset.sum_congr rfl fun c _ => ?_
-        refine Finset.sum_congr rfl fun d _ => ?_
-        calc
-          _ = ∑ x, (X x c * X x d) * (W c * W d) := by
-            refine Finset.sum_congr rfl fun x _ => ?_
-            ring
-          _ = (∑ x, X x c * X x d) * (W c * W d) := by
-            rw [Finset.sum_mul]
-          _ = _ := by ring
-  simp only [Finset.sum_add_distrib]
-  rw [hYYsum, hYXsum, hXXsum]
+  exact gramQuadratic_eq_blockQuadraticForm Y X U W
 
 theorem hamiltonGramSigma_eq_block
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -406,8 +147,7 @@ theorem hamiltonGram_quadratic_nonneg
     (Y : κ → ι → ι → Real) (X : κ → ι → Real)
     (U : ι → ι → Real) (W : ι → Real) :
     0 ≤ hamiltonGramQuadratic Y X U W := by
-  unfold hamiltonGramQuadratic
-  exact Finset.sum_nonneg fun r _ => sq_nonneg _
+  exact gramQuadratic_nonneg Y X U W
 
 theorem hamiltonGram_linearTerm_eq_zero_of_quadratic_eq_zero
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -440,9 +180,7 @@ theorem hamiltonGram_reaction_nonneg
     (Y : κ → ι → ι → Real) (X : κ → ι → Real)
     (U : ι → ι → Real) (W : ι → Real) :
     0 ≤ hamiltonGramReaction Y X U W := by
-  unfold hamiltonGramReaction
-  exact Finset.sum_nonneg fun r _ =>
-      Finset.sum_nonneg fun s _ => sq_nonneg _
+  exact gramReaction_nonneg Y X U W
 
 theorem hamiltonGram_reaction_tangent_nonneg
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -471,5 +209,138 @@ theorem hamiltonGram_sigma_eq_zero_of_quadratic_eq_zero
   have hterm := hamiltonGram_linearTerm_eq_zero_of_quadratic_eq_zero Y X U W hzero
   unfold hamiltonGramSigma
   simp [hterm]
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+
+theorem exists_gram_factorization_of_posSemidef_block
+    (K : V →L[ℝ] V) (P : V →L[ℝ] W) (M : W →L[ℝ] W)
+    (hK : IsSelfAdjoint K) (hM : IsSelfAdjoint M)
+    (hQ : ∀ (x : V) (y : W),
+      0 ≤ inner ℝ (K x) x + 2 * inner ℝ (P x) y + inner ℝ (M y) y) :
+    ∃ (m : ℕ) (A : Fin m → V →L[ℝ] ℝ) (B : Fin m → W →L[ℝ] ℝ),
+      K = ∑ r, (A r).adjoint ∘L (A r) ∧
+      P = ∑ r, (B r).adjoint ∘L (A r) ∧
+      M = ∑ r, (B r).adjoint ∘L (B r) := by
+  classical
+  let L : V × W →L[ℝ] V × W :=
+    (K.comp (ContinuousLinearMap.fst ℝ V W) + P.adjoint.comp (ContinuousLinearMap.snd ℝ V W)).prod
+      (P.comp (ContinuousLinearMap.fst ℝ V W) + M.comp (ContinuousLinearMap.snd ℝ V W))
+  have hL : ∀ (x : V) (y : W), L (x, y) = (K x + P.adjoint y, P x + M y) := by
+    intro x y
+    simp [L, ContinuousLinearMap.prod_apply]
+  let T : WithLp 2 (V × W) →L[ℝ] WithLp 2 (V × W) :=
+    (WithLp.linearEquiv 2 ℝ (V × W)).symm.toLinearMap.toContinuousLinearMap ∘L
+      L ∘L (WithLp.linearEquiv 2 ℝ (V × W)).toLinearMap.toContinuousLinearMap
+  have hT : ∀ (x : V) (y : W),
+      T (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (K x + P.adjoint y, P x + M y) := by
+    intro x y
+    simp [T, hL]
+  have hKsymm : ∀ x y : V, inner ℝ (K x) y = inner ℝ x (K y) := fun x y =>
+    (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hK) x y
+  have hMsymm : ∀ x y : W, inner ℝ (M x) y = inner ℝ x (M y) := fun x y =>
+    (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp hM) x y
+  have hTsymm : T.IsSymmetric := by
+    intro z₁ z₂
+    have hz₁ : z₁ = WithLp.toLp 2 z₁.ofLp := by simp
+    have hz₂ : z₂ = WithLp.toLp 2 z₂.ofLp := by simp
+    rw [hz₁, hz₂]
+    obtain ⟨x₁, y₁⟩ := z₁.ofLp
+    obtain ⟨x₂, y₂⟩ := z₂.ofLp
+    change inner ℝ (T (WithLp.toLp 2 (x₁, y₁))) (WithLp.toLp 2 (x₂, y₂)) =
+      inner ℝ (WithLp.toLp 2 (x₁, y₁)) (T (WithLp.toLp 2 (x₂, y₂)))
+    rw [hT x₁ y₁, hT x₂ y₂]
+    simp only [WithLp.prod_inner_apply]
+    rw [inner_add_left, inner_add_left, inner_add_right, inner_add_right]
+    rw [hKsymm x₁ x₂, hMsymm y₁ y₂]
+    rw [ContinuousLinearMap.adjoint_inner_left P x₂ y₁,
+      ContinuousLinearMap.adjoint_inner_right P x₁ y₂]
+    ring
+  have hTpos : T.IsPositive := by
+    refine ⟨hTsymm, fun z => ?_⟩
+    have hz : z = WithLp.toLp 2 z.ofLp := by simp
+    rw [hz]
+    obtain ⟨x, y⟩ := z.ofLp
+    have hinner : T.reApplyInnerSelf (WithLp.toLp 2 (x, y)) =
+        inner ℝ (K x) x + 2 * inner ℝ (P x) y + inner ℝ (M y) y := by
+      change RCLike.re (inner ℝ (T (WithLp.toLp 2 (x, y))) (WithLp.toLp 2 (x, y))) = _
+      rw [hT x y]
+      simp only [WithLp.prod_inner_apply, RCLike.re_to_real]
+      rw [inner_add_left, inner_add_left]
+      rw [ContinuousLinearMap.adjoint_inner_left P x y]
+      rw [real_inner_comm (P x) y]
+      ring
+    rw [hinner]
+    exact hQ x y
+  obtain ⟨m, u, hu⟩ := (ContinuousLinearMap.isPositive_iff_eq_sum_rankOne).mp hTpos
+  have hfun : ∀ z : WithLp 2 (V × W), T z = ∑ i, inner ℝ (u i) z • u i := by
+    intro z
+    rw [hu]
+    simp [InnerProductSpace.rankOne_apply]
+  have hKcomp : ∀ x : V, K x = ∑ i, inner ℝ (u i).ofLp.1 x • (u i).ofLp.1 := by
+    intro x
+    have h := congrArg (fun w : WithLp 2 (V × W) => w.ofLp.1) (hfun (WithLp.toLp 2 (x, 0)))
+    rw [hT x 0] at h
+    simpa [WithLp.prod_inner_apply, Prod.fst_sum, Prod.snd_sum] using h
+  have hPcomp : ∀ x : V, P x = ∑ i, inner ℝ (u i).ofLp.1 x • (u i).ofLp.2 := by
+    intro x
+    have h := congrArg (fun w : WithLp 2 (V × W) => w.ofLp.2) (hfun (WithLp.toLp 2 (x, 0)))
+    rw [hT x 0] at h
+    simpa [WithLp.prod_inner_apply, Prod.fst_sum, Prod.snd_sum] using h
+  have hMcomp : ∀ y : W, M y = ∑ i, inner ℝ (u i).ofLp.2 y • (u i).ofLp.2 := by
+    intro y
+    have h := congrArg (fun w : WithLp 2 (V × W) => w.ofLp.2) (hfun (WithLp.toLp 2 (0, y)))
+    rw [hT 0 y] at h
+    simpa [WithLp.prod_inner_apply, Prod.fst_sum, Prod.snd_sum] using h
+  refine ⟨m, fun r => innerSL ℝ (u r).ofLp.1, fun r => innerSL ℝ (u r).ofLp.2, ?_, ?_, ?_⟩
+  · ext x
+    rw [hKcomp x]
+    simp only [sum_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.adjoint_innerSL_apply, ContinuousLinearMap.toSpanSingleton_apply,
+      innerSL_apply_apply]
+  · ext x
+    rw [hPcomp x]
+    simp only [sum_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.adjoint_innerSL_apply, ContinuousLinearMap.toSpanSingleton_apply,
+      innerSL_apply_apply]
+  · ext y
+    rw [hMcomp y]
+    simp only [sum_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.adjoint_innerSL_apply, ContinuousLinearMap.toSpanSingleton_apply,
+      innerSL_apply_apply]
+
+theorem posSemidef_block_of_gram
+    {m : ℕ} {K : V →L[ℝ] V} {P : V →L[ℝ] W} {M : W →L[ℝ] W}
+    {A : Fin m → V →L[ℝ] ℝ} {B : Fin m → W →L[ℝ] ℝ}
+    (hK : K = ∑ r, (A r).adjoint ∘L (A r))
+    (hP : P = ∑ r, (B r).adjoint ∘L (A r))
+    (hM : M = ∑ r, (B r).adjoint ∘L (B r)) :
+    ∀ (x : V) (y : W),
+      0 ≤ inner ℝ (K x) x + 2 * inner ℝ (P x) y + inner ℝ (M y) y := by
+  intro x y
+  have hKx : inner ℝ (K x) x = ∑ r, (A r x) ^ 2 := by
+    rw [hK]
+    simp only [sum_apply, ContinuousLinearMap.comp_apply, sum_inner,
+      ContinuousLinearMap.adjoint_inner_left]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [real_inner_self_eq_norm_sq, Real.norm_eq_abs, sq_abs]
+  have hPx : inner ℝ (P x) y = ∑ r, A r x * B r y := by
+    rw [hP]
+    simp only [sum_apply, ContinuousLinearMap.comp_apply, sum_inner,
+      ContinuousLinearMap.adjoint_inner_left]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [RCLike.inner_apply]
+    simp [mul_comm]
+  have hMy : inner ℝ (M y) y = ∑ r, (B r y) ^ 2 := by
+    rw [hM]
+    simp only [sum_apply, ContinuousLinearMap.comp_apply, sum_inner,
+      ContinuousLinearMap.adjoint_inner_left]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [real_inner_self_eq_norm_sq, Real.norm_eq_abs, sq_abs]
+  rw [hKx, hPx, hMy, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  calc 0 ≤ ∑ r : Fin m, (A r x + B r y) ^ 2 := Finset.sum_nonneg fun r _ => sq_nonneg _
+    _ = ∑ r : Fin m, ((A r) x ^ 2 + 2 * ((A r) x * (B r) y) + ((B r) y) ^ 2) := by
+          refine Finset.sum_congr rfl fun r _ => ?_
+          ring
 
 end DifferentialGeometry.Analysis.Spectral

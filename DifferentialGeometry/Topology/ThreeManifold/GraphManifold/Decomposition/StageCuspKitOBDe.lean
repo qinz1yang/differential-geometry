@@ -23,12 +23,7 @@ theorem range_diff_pieceBoundary_subset_interior (P : PieceEmbedding W) :
     rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint q with h | h
     · exact h
     · exact absurd ⟨q, (show q ∈ (𝓡∂ 3).boundary P.Piece from h), rfl⟩ hb
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := rfl
-  have hn := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective P.smooth hq (P.isInteriorPoint_map hq)
-    (P.mfderiv_bijective q).1 hdim Filter.univ_mem
-  rw [image_univ] at hn
-  exact mem_interior_iff_mem_nhds.2 hn
+  exact P.toPieceFold.map_mem_interior_range hq
 
 theorem mem_regionM1_iff_of_disjoint {Z : ZeroDomains W} {C : CuspCores W E}
     {O : Set W.Carrier} (hO : IsOpen O) (hOC : Disjoint O (⋃ b, range (C.piece b).map))

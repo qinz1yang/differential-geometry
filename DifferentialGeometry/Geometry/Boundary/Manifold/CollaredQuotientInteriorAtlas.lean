@@ -39,25 +39,21 @@ theorem isInteriorPoint_of_mem_interior {x : X} (hx : x ∈ I.interior X) : I.Is
 theorem isOpenEmbedding_quotientMk_interior [IsManifold I 1 X] :
     IsOpenEmbedding (fun x : ↥(I.interior X) =>
       Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X)) := by
-  refine IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
-  · exact continuous_quotient_mk'.comp continuous_subtype_val
-  · intro x y hxy
-    refine Subtype.ext (G.toBoundaryGluing.eq_of_rel_of_notMem (fun i hi => ?_)
-      ((Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hxy))
-    exact G.interior_subset_compl_iUnion_block x.2 (Set.mem_iUnion.mpr ⟨i, hi⟩)
-  · intro V hV
-    have hopen : IsOpen (I.interior X) := I.isOpen_interior (n := 1) (by norm_num)
-    have hV' : IsOpen (Subtype.val '' V) := hopen.isOpenMap_subtype_val V hV
-    have hdisj : ∀ i, Disjoint (Subtype.val '' V) ((G.toBoundaryGluing).block i) := fun i =>
-      Set.disjoint_left.mpr fun y hy hyb => by
-        obtain ⟨v, hv, rfl⟩ := hy
-        exact G.interior_subset_compl_iUnion_block v.2 (Set.mem_iUnion.mpr ⟨i, hyb⟩)
-    have himg : (fun x : ↥(I.interior X) =>
-        Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X)) '' V
-        = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' (Subtype.val '' V) :=
-      Set.image_comp _ _ _
-    rw [himg]
-    exact G.isOpen_quotientMk_image_of_disjoint_blocks hV' hdisj
+  have hsupp : ∀ x y, G.toBoundaryGluing.setoid x y → x ≠ y →
+      x ∈ ⋃ i, (G.toBoundaryGluing).block i ∧
+        y ∈ ⋃ i, (G.toBoundaryGluing).block i := by
+    intro x y hxy hne
+    change (G.toBoundaryGluing).rel x y at hxy
+    rcases hxy with rfl | ⟨i, hx, hy⟩
+    · exact (hne rfl).elim
+    · exact ⟨Set.mem_iUnion.mpr ⟨i, hx⟩,
+        hy ▸ Set.mem_iUnion.mpr ⟨i, (G.toBoundaryGluing).flip_mem_block hx⟩⟩
+  have hUdisj : Disjoint (I.interior X) (⋃ i, (G.toBoundaryGluing).block i) := by
+    rw [Set.disjoint_left]
+    intro x hx hxi
+    exact (G.interior_subset_compl_iUnion_block hx) hxi
+  exact DifferentialGeometry.Topology.isOpenEmbedding_quotientMk_of_disjoint_blocks
+    hsupp (I.isOpen_interior (n := 1) (by norm_num)) hUdisj
 
 noncomputable def interiorPiece (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (hne : Nonempty ↥(I.interior X)) :

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
 import DifferentialGeometry.Geometry.DifferentialForm.Poincare
+import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
 
 set_option autoImplicit false
 
@@ -44,22 +45,12 @@ theorem exists_local_gradient_potential_of_parallel_section
   let alpha : DifferentialGeometry.DifferentialForm I M 1 :=
     DifferentialGeometry.DifferentialForm.ofCotangent theta htheta
   have halpha : ∀ y ∈ U, DifferentialGeometry.DifferentialForm.exteriorDerivative alpha y = 0 := by
-    intro y hy
-    apply ContinuousAlternatingMap.ext
-    intro q
-    have hq : q = ![q 0, q 1] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hq]
-    rw [DifferentialGeometry.DifferentialForm.exteriorDerivative_ofCotangent_apply
-      (LeviCivita (I := I) g) theta htheta y (q 0) (q 1)]
-    rw [cotangentCov_metricDuality g
-      (s.contMDiff.mdifferentiableAt (by simp)) (q 0) (q 1)]
-    rw [cotangentCov_metricDuality g
-      (s.contMDiff.mdifferentiableAt (by simp)) (q 1) (q 0)]
-    rw [hparallel y hy (q 0), hparallel y hy (q 1)]
-    rw [LeviCivita_torsion_eq_zero (I := I) g]
-    simp [theta]
+    exact exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
+      g (totalNabla0SFun_metricTensorField_eq_zero g)
+      (X := s) hparallel (theta := theta)
+      (fun y v => by
+        simp [theta, DifferentialGeometry.Tensor0SBundle.metricTensorField_apply])
+      htheta
   obtain ⟨V, f, hVopen, hxV, hVU, hfx, hf, hdf⟩ :=
     DifferentialGeometry.DifferentialForm.exists_local_potential_of_exteriorDerivative_eq_zero_on
       alpha U hUopen halpha hxU

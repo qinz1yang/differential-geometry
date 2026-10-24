@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import Mathlib.Algebra.Module.ZLattice.Basic
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.AffineMaps
+import DifferentialGeometry.Analysis.Normed.ZLattice.LinearExtension
 
 noncomputable section
 
@@ -20,21 +21,8 @@ variable {m : ℕ}
 theorem exists_linear_extension (D D' : Submodule ℤ (Horizontal m))
     [DiscreteTopology D] [DiscreteTopology D'] [IsZLattice ℝ D] [IsZLattice ℝ D']
     (f : D ≃+ D') :
-    ∃ L : Horizontal m ≃L[ℝ] Horizontal m, ∀ u : D, L u = (f u : Horizontal m) := by
-  let b := Free.chooseBasis ℤ D
-  let b' := b.map f.toIntLinearEquiv
-  let e : Horizontal m ≃ₗ[ℝ] Horizontal m :=
-    (b.ofZLatticeBasis ℝ D).equiv (b'.ofZLatticeBasis ℝ D') (Equiv.refl _)
-  have he : (e.toLinearMap.restrictScalars ℤ).comp D.subtype
-      = D'.subtype.comp f.toIntLinearEquiv.toLinearMap := by
-    apply b.ext
-    intro i
-    change e (b i : Horizontal m) = (f (b i) : Horizontal m)
-    have h := Basis.equiv_apply (b.ofZLatticeBasis ℝ D) i (b'.ofZLatticeBasis ℝ D')
-      (Equiv.refl _)
-    simpa only [Basis.ofZLatticeBasis_apply, Equiv.refl_apply, b',
-      Basis.map_apply, AddEquiv.coe_toIntLinearEquiv] using h
-  exact ⟨e.toContinuousLinearEquiv, fun u => LinearMap.congr_fun he u⟩
+    ∃ L : Horizontal m ≃L[ℝ] Horizontal m, ∀ u : D, L u = (f u : Horizontal m) :=
+  Submodule.exists_continuousLinearEquiv_of_addEquiv D D' f
 
 local instance : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
   poMulAction (by omega)

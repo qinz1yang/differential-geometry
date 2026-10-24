@@ -1,0 +1,71 @@
+import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+
+set_option autoImplicit false
+noncomputable section
+
+open Bundle Manifold Set Filter
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+
+def smulGradSection [I.Boundaryless]
+    (G : SmoothRiemannianMetric I N) (ρ φ : N → ℝ)
+    (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ)
+    (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) :
+    ContMDiffSection I E ∞ (TangentSpace I : N → Type _) :=
+  ⟨fun y => φ y • gradFun (I := I) G ρ y,
+    hφ.smul_section (Connection.gradFun_contMDiff_total_section G hρ)⟩
+
+@[simp] theorem smulGradSection_apply [I.Boundaryless]
+    (G : SmoothRiemannianMetric I N) (ρ φ : N → ℝ)
+    (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ)
+    (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ) (x : N) :
+    smulGradSection G ρ φ hρ hφ x = φ x • gradFun (I := I) G ρ x := rfl
+
+theorem lieDerivMetric_gradField_eq_two_hess
+    [T2Space N] [I.Boundaryless]
+    (G : SmoothRiemannianMetric I N)
+    {ρ : N → ℝ} (hρ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ)
+    (φ : N → ℝ) (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ)
+    (x : N) (w : TangentSpace I x)
+    (hw : mfderiv I 𝓘(ℝ, ℝ) ρ x w = 0) :
+    RicciFlow.DeTurck.lieDerivMetric G
+      (smulGradSection G ρ φ hρ hφ) x w w =
+      2 * (φ x * hessFun (I := I) G ρ x w w) := by
+  rw [DifferentialGeometry.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+  have hgrad :
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+        (fun y : N => TotalSpace.mk' E y (gradFun G ρ y)) x :=
+    ((Connection.gradFun_contMDiff_total_section G hρ) x).mdifferentiableAt
+      (by simp)
+  have hφd : MDifferentiableAt I 𝓘(ℝ, ℝ) φ x :=
+    (hφ x).mdifferentiableAt (by simp)
+  have hleib := (Connection.LeviCivita G).isCovariantDerivativeOnUniv.leibniz
+    (σ := fun y : N => gradFun G ρ y) (g := φ) (x := x) hgrad hφd
+  have hcov : (Connection.LeviCivita G)
+      (smulGradSection G ρ φ hρ hφ : (y : N) → TangentSpace I y) x w =
+      φ x • (Connection.LeviCivita G) (fun y : N => gradFun G ρ y) x w +
+        mvfderiv I φ x w • gradFun G ρ x := by
+    have h := congrArg (fun D => D w) hleib
+    simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply] at h
+    exact h
+  rw [hcov, G.symm x w, map_add, map_smul, map_smul]
+  change φ x * G.inner x
+      ((Connection.LeviCivita G) (fun y : N => gradFun G ρ y) x w) w +
+    mvfderiv I φ x w * G.inner x (gradFun G ρ x) w +
+    (φ x * G.inner x
+        ((Connection.LeviCivita G) (fun y : N => gradFun G ρ y) x w) w +
+      mvfderiv I φ x w * G.inner x (gradFun G ρ x) w) = _
+  rw [← Connection.hessFun_eq_cov_grad G hρ x w w, inner_gradFun, hw]
+  change φ x * hessFun G ρ x w w + mvfderiv I φ x w * 0 +
+    (φ x * hessFun G ρ x w w + mvfderiv I φ x w * 0) = _
+  ring
+
+end DifferentialGeometry.Geometry

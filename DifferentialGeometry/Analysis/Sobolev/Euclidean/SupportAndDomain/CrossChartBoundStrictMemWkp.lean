@@ -83,379 +83,6 @@ private lemma eLpNorm_restrict_eq_of_ae_zero_off
     exact h_ae'
   exact eLpNorm_congr_ae h_ae
 
-lemma wkpNorm_eq_of_tsupport_subset_one
-    {d : ℕ}
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
-    {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
-    {u : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hu : MemWkp (d := d) 1 p u Ω) (hu_support : tsupport u ⊆ Ω') :
-    MemWkp (d := d) 1 p u Ω' ∧
-    iteratedWeakSobolevNorm (d := d) 1 p u Ω = iteratedWeakSobolevNorm (d := d) 1 p u Ω' := by
-  classical
-  have hu_W1p_Ω : DeGiorgi.MemW1p (d := d) p u Ω := hu.memW1p
-  have hu_witness_Ω : DeGiorgi.MemW1pWitness (d := d) p u Ω :=
-    hu_W1p_Ω.someWitness
-  have hu_witness_Ω' : DeGiorgi.MemW1pWitness (d := d) p u Ω' :=
-    DeGiorgi.MemW1pWitness.restrict (d := d) hΩ' hΩΩ' hu_witness_Ω
-  have hu_W1p_Ω' : DeGiorgi.MemW1p (d := d) p u Ω' := hu_witness_Ω'.memW1p
-  have hu_mem_Ω' : MemWkp (d := d) 1 p u Ω' :=
-    MemWkp.one_iff_memW1p.mpr hu_W1p_Ω'
-  refine ⟨hu_mem_Ω', ?_⟩
-  have h_partial_ae : ∀ i : Fin d,
-      chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict Ω']
-        chosenWeakPartialOrZero (d := d) p i u Ω' := by
-    intro i
-    have hP_Ω :=
-      chosenWeakPartialOrZero_isWeakPartial_of_mem (d := d) hu_W1p_Ω i
-    have hP_Ω' :=
-      chosenWeakPartialOrZero_isWeakPartial_of_mem (d := d) hu_W1p_Ω' i
-    have hP_Ω_restricted : DeGiorgi.HasWeakPartialDeriv i
-        (chosenWeakPartialOrZero (d := d) p i u Ω) u Ω' :=
-      DeGiorgi.HasWeakPartialDeriv.restrict (d := d) hΩ' hΩΩ' hP_Ω
-    have hP_Ω_local : LocallyIntegrable
-        (chosenWeakPartialOrZero (d := d) p i u Ω) (volume.restrict Ω') := by
-      have hmem : MeasureTheory.MemLp
-          (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) :=
-        chosenWeakPartialOrZero_memLp_of_mem (d := d) hu_W1p_Ω i
-      have hmem' : MeasureTheory.MemLp
-          (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω') :=
-        hmem.mono_measure (Measure.restrict_mono_set volume hΩΩ')
-      exact hmem'.locallyIntegrable hp_one
-    have hP_Ω'_local : LocallyIntegrable
-        (chosenWeakPartialOrZero (d := d) p i u Ω') (volume.restrict Ω') := by
-      have hmem : MeasureTheory.MemLp
-          (chosenWeakPartialOrZero (d := d) p i u Ω') p (volume.restrict Ω') :=
-        chosenWeakPartialOrZero_memLp_of_mem (d := d) hu_W1p_Ω' i
-      exact hmem.locallyIntegrable hp_one
-    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ' hP_Ω_restricted hP_Ω'
-      hP_Ω_local hP_Ω'_local
-  set U : Set (EuclideanSpace ℝ (Fin d)) := Ω \ tsupport u with hU_def
-  have hU_open : IsOpen U := hΩ.sdiff (isClosed_tsupport _)
-  have hU_subset : U ⊆ Ω := fun x hx => hx.1
-  have hu_zero_on_U : ∀ x ∈ U, u x = 0 := by
-    intro x hx
-    exact image_eq_zero_of_notMem_tsupport hx.2
-  have hZero_isWeakPartial : ∀ i : Fin d,
-      DeGiorgi.HasWeakPartialDeriv (d := d) i (fun _ => (0 : ℝ)) u U := by
-    intro i φ hφ_smooth hφ_support hφ_sub
-    have h_integrand_zero : ∀ᵐ x ∂(volume.restrict U),
-        u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 := by
-      refine (ae_restrict_iff' hU_open.measurableSet).mpr ?_
-      refine Filter.Eventually.of_forall ?_
-      intro x hx
-      rw [hu_zero_on_U x hx]; ring
-    have hint_lhs : ∫ x in U, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 :=
-      integral_eq_zero_of_ae h_integrand_zero
-    rw [hint_lhs]
-    have hzero : ∀ x, (0 : ℝ) * φ x = 0 := fun x => zero_mul _
-    simp [hzero]
-  have hP_Ω_restricted_U : ∀ i : Fin d,
-      DeGiorgi.HasWeakPartialDeriv (d := d) i
-        (chosenWeakPartialOrZero (d := d) p i u Ω) u U := fun i =>
-    DeGiorgi.HasWeakPartialDeriv.restrict (d := d) hU_open hU_subset
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem (d := d) hu_W1p_Ω i)
-  have hZero_local_U : LocallyIntegrable
-        (fun _ : EuclideanSpace ℝ (Fin d) => (0 : ℝ)) (volume.restrict U) :=
-    locallyIntegrable_const (μ := volume.restrict U) (0 : ℝ)
-  have hP_Ω_local_U : ∀ i : Fin d, LocallyIntegrable
-      (chosenWeakPartialOrZero (d := d) p i u Ω) (volume.restrict U) := by
-    intro i
-    have hmem : MeasureTheory.MemLp
-        (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) :=
-      chosenWeakPartialOrZero_memLp_of_mem (d := d) hu_W1p_Ω i
-    have hmem' : MeasureTheory.MemLp
-        (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict U) :=
-      hmem.mono_measure (Measure.restrict_mono_set volume hU_subset)
-    exact hmem'.locallyIntegrable hp_one
-  have h_partial_zero_ae_U : ∀ i : Fin d,
-      chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict U]
-        (fun _ => (0 : ℝ)) := fun i =>
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hU_open
-      (hP_Ω_restricted_U i) (hZero_isWeakPartial i)
-      (hP_Ω_local_U i) hZero_local_U
-  have h_diff_subset_U : Ω \ Ω' ⊆ U := by
-    intro x hx
-    refine ⟨hx.1, ?_⟩
-    intro h_in_support
-    exact hx.2 (hu_support h_in_support)
-  have h_partial_zero_ae_diff : ∀ i : Fin d,
-      chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict (Ω \ Ω')]
-        (fun _ => (0 : ℝ)) := by
-    intro i
-    have h_meas_diff : MeasurableSet (Ω \ Ω') :=
-      hΩ.measurableSet.diff hΩ'.measurableSet
-    have h_restrict_eq :
-        (volume.restrict U).restrict (Ω \ Ω') = volume.restrict (Ω \ Ω') := by
-      rw [Measure.restrict_restrict h_meas_diff]
-      rw [Set.inter_eq_left.mpr h_diff_subset_U]
-    have h := h_partial_zero_ae_U i
-    have h_restricted := h.restrict (s := Ω \ Ω')
-    rw [h_restrict_eq] at h_restricted
-    exact h_restricted
-  have h_u_zero_on_diff : ∀ x ∈ Ω \ Ω', u x = 0 := by
-    intro x hx
-    have hx_off : x ∉ tsupport u := fun h => hx.2 (hu_support h)
-    exact image_eq_zero_of_notMem_tsupport hx_off
-  have hp_zero : p ≠ 0 := by
-    intro hpz; rw [hpz] at hp_one
-    exact absurd hp_one (by norm_num)
-  have h_split : Ω = Ω' ∪ (Ω \ Ω') := by
-    apply Set.eq_of_subset_of_subset
-    · intro x hx
-      by_cases hxΩ' : x ∈ Ω'
-      · exact Or.inl hxΩ'
-      · exact Or.inr ⟨hx, hxΩ'⟩
-    · intro x hx
-      rcases hx with hxΩ' | hx_diff
-      · exact hΩΩ' hxΩ'
-      · exact hx_diff.1
-  have h_disj : Disjoint Ω' (Ω \ Ω') := by
-    refine Set.disjoint_left.mpr ?_
-    intro x hx hx'
-    exact hx'.2 hx
-  have h_meas_diff : MeasurableSet (Ω \ Ω') :=
-    hΩ.measurableSet.diff hΩ'.measurableSet
-  have h_u_eLp_eq : eLpNorm u p (volume.restrict Ω) =
-      eLpNorm u p (volume.restrict Ω') := by
-    have hu_zero_diff : ∀ᵐ x ∂(volume.restrict (Ω \ Ω')), u x = 0 := by
-      refine (ae_restrict_iff' h_meas_diff).mpr ?_
-      refine Filter.Eventually.of_forall ?_
-      intro x hx
-      exact h_u_zero_on_diff x hx
-    exact eLpNorm_restrict_eq_of_ae_zero_off
-      hΩ.measurableSet hΩ'.measurableSet hΩΩ' hu_zero_diff
-  have h_partial_eLp_eq : ∀ i : Fin d,
-      eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) =
-        eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω') p (volume.restrict Ω') := by
-    intro i
-    have h_partial_diff_zero : ∀ᵐ x ∂(volume.restrict (Ω \ Ω')),
-        chosenWeakPartialOrZero (d := d) p i u Ω x = 0 :=
-      h_partial_zero_ae_diff i
-    have h_eLp_Ω_eq_Ω' : eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p
-          (volume.restrict Ω) =
-        eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p
-          (volume.restrict Ω') :=
-      eLpNorm_restrict_eq_of_ae_zero_off
-        hΩ.measurableSet hΩ'.measurableSet hΩΩ' h_partial_diff_zero
-    have h_eLp_partials_eq :
-        eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω') =
-          eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω') p (volume.restrict Ω') :=
-      eLpNorm_congr_ae (h_partial_ae i)
-    rw [h_eLp_Ω_eq_Ω', h_eLp_partials_eq]
-  unfold iteratedWeakSobolevNorm
-  rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
-  rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
-  have h0_unique : ∀ α : Fin 0 → Fin d, α = (fun i : Fin 0 => i.elim0) :=
-    fun α => by funext i; exact i.elim0
-  have : Unique (Fin 0 → Fin d) :=
-    { default := fun i : Fin 0 => i.elim0
-      uniq := fun α => (h0_unique α).symm ▸ rfl }
-  rw [Fintype.sum_unique
-        (f := fun α : Fin 0 → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω))]
-  rw [Fintype.sum_unique
-        (f := fun α : Fin 0 → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω') p (volume.restrict Ω'))]
-  simp only [iterWeakPartial_zero]
-  rw [h_u_eLp_eq]
-  congr 1
-  refine Finset.sum_congr rfl ?_
-  intro α _
-  have h_iter1_Ω :
-      iterWeakPartial (d := d) p 1 α u Ω =
-      chosenWeakPartialOrZero (d := d) p (α 0) u Ω := by
-    rw [iterWeakPartial_succ]; rfl
-  have h_iter1_Ω' :
-      iterWeakPartial (d := d) p 1 α u Ω' =
-      chosenWeakPartialOrZero (d := d) p (α 0) u Ω' := by
-    rw [iterWeakPartial_succ]; rfl
-  rw [h_iter1_Ω, h_iter1_Ω']
-  exact h_partial_eLp_eq (α 0)
-
-lemma wkpNorm_le_of_tsupport_subset_mem_small_one
-    {d : ℕ}
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
-    {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
-    {u : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hu : MemWkp (d := d) 1 p u Ω') (hu_support : tsupport u ⊆ Ω') :
-    iteratedWeakSobolevNorm (d := d) 1 p u Ω ≤ iteratedWeakSobolevNorm (d := d) 1 p u Ω' := by
-  classical
-  have hp_zero : p ≠ 0 := by
-    intro hpz; rw [hpz] at hp_one
-    exact absurd hp_one (by norm_num)
-  have hu_W1p_Ω' : DeGiorgi.MemW1p (d := d) p u Ω' := hu.memW1p
-  have hu_L_Ω' : MeasureTheory.MemLp u p (volume.restrict Ω') := hu.memLp
-  have hu_zero_diff : ∀ x ∈ Ω \ Ω', u x = 0 := by
-    intro x hx
-    have hx_off : x ∉ tsupport u := fun h => hx.2 (hu_support h)
-    exact image_eq_zero_of_notMem_tsupport hx_off
-  have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
-  have hΩ'_meas : MeasurableSet Ω' := hΩ'.measurableSet
-  have h_meas_diff : MeasurableSet (Ω \ Ω') := hΩ_meas.diff hΩ'_meas
-  have h_split : Ω = Ω' ∪ (Ω \ Ω') := by
-    apply Set.eq_of_subset_of_subset
-    · intro x hx
-      by_cases hxΩ' : x ∈ Ω'
-      · exact Or.inl hxΩ'
-      · exact Or.inr ⟨hx, hxΩ'⟩
-    · intro x hx
-      rcases hx with hxΩ' | hx_diff
-      · exact hΩΩ' hxΩ'
-      · exact hx_diff.1
-  have h_disj : Disjoint Ω' (Ω \ Ω') := by
-    refine Set.disjoint_left.mpr ?_
-    intro x hx hx'
-    exact hx'.2 hx
-  have hu_diff_strongly : AEStronglyMeasurable u (volume.restrict (Ω \ Ω')) := by
-    have h_eq : u =ᵐ[volume.restrict (Ω \ Ω')] (fun _ => (0 : ℝ)) := by
-      refine (ae_restrict_iff' h_meas_diff).mpr ?_
-      refine Filter.Eventually.of_forall ?_
-      intro x hx
-      exact hu_zero_diff x hx
-    have h_zero_meas : AEStronglyMeasurable (fun (_ : EuclideanSpace ℝ (Fin d)) => (0 : ℝ))
-        (volume.restrict (Ω \ Ω')) := aestronglyMeasurable_const
-    exact h_zero_meas.congr h_eq.symm
-  have h_u_eLp_eq : eLpNorm u p (volume.restrict Ω) =
-      eLpNorm u p (volume.restrict Ω') := by
-    have hu_zero_diff_ae : ∀ᵐ x ∂(volume.restrict (Ω \ Ω')), u x = 0 := by
-      refine (ae_restrict_iff' h_meas_diff).mpr ?_
-      refine Filter.Eventually.of_forall ?_
-      intro x hx
-      exact hu_zero_diff x hx
-    exact eLpNorm_restrict_eq_of_ae_zero_off
-      hΩ_meas hΩ'_meas hΩΩ' hu_zero_diff_ae
-  have h_partial_le : ∀ i : Fin d,
-      eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) ≤
-        eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω') p (volume.restrict Ω') := by
-    intro i
-    by_cases hu_Ω : DeGiorgi.MemW1p (d := d) p u Ω
-    · have hP_Ω :=
-        chosenWeakPartialOrZero_isWeakPartial_of_mem (d := d) hu_Ω i
-      have hP_Ω' :=
-        chosenWeakPartialOrZero_isWeakPartial_of_mem (d := d) hu_W1p_Ω' i
-      have hP_Ω_restricted : DeGiorgi.HasWeakPartialDeriv i
-          (chosenWeakPartialOrZero (d := d) p i u Ω) u Ω' :=
-        DeGiorgi.HasWeakPartialDeriv.restrict (d := d) hΩ' hΩΩ' hP_Ω
-      have hP_Ω_local_Ω' : LocallyIntegrable
-          (chosenWeakPartialOrZero (d := d) p i u Ω) (volume.restrict Ω') := by
-        have hmem : MeasureTheory.MemLp
-            (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) :=
-          chosenWeakPartialOrZero_memLp_of_mem (d := d) hu_Ω i
-        have hmem' : MeasureTheory.MemLp
-            (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω') :=
-          hmem.mono_measure (Measure.restrict_mono_set volume hΩΩ')
-        exact hmem'.locallyIntegrable hp_one
-      have hP_Ω'_local_Ω' : LocallyIntegrable
-          (chosenWeakPartialOrZero (d := d) p i u Ω') (volume.restrict Ω') := by
-        have hmem : MeasureTheory.MemLp
-            (chosenWeakPartialOrZero (d := d) p i u Ω') p (volume.restrict Ω') :=
-          chosenWeakPartialOrZero_memLp_of_mem (d := d) hu_W1p_Ω' i
-        exact hmem.locallyIntegrable hp_one
-      have h_partials_ae :
-          chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict Ω']
-            chosenWeakPartialOrZero (d := d) p i u Ω' :=
-        DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ' hP_Ω_restricted hP_Ω'
-          hP_Ω_local_Ω' hP_Ω'_local_Ω'
-      set U : Set (EuclideanSpace ℝ (Fin d)) := Ω \ tsupport u
-      have hU_open : IsOpen U := hΩ.sdiff (isClosed_tsupport _)
-      have hU_subset : U ⊆ Ω := fun x hx => hx.1
-      have hu_zero_on_U : ∀ x ∈ U, u x = 0 := by
-        intro x hx
-        exact image_eq_zero_of_notMem_tsupport hx.2
-      have hZero_isWeakPartial : DeGiorgi.HasWeakPartialDeriv (d := d) i
-          (fun _ => (0 : ℝ)) u U := by
-        intro φ hφ_smooth hφ_support hφ_sub
-        have h_integrand_zero : ∀ᵐ x ∂(volume.restrict U),
-            u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 := by
-          refine (ae_restrict_iff' hU_open.measurableSet).mpr ?_
-          refine Filter.Eventually.of_forall ?_
-          intro x hx
-          rw [hu_zero_on_U x hx]; ring
-        have hint_lhs : ∫ x in U, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 :=
-          integral_eq_zero_of_ae h_integrand_zero
-        rw [hint_lhs]
-        have hzero : ∀ x, (0 : ℝ) * φ x = 0 := fun x => zero_mul _
-        simp [hzero]
-      have hP_Ω_restricted_U : DeGiorgi.HasWeakPartialDeriv (d := d) i
-          (chosenWeakPartialOrZero (d := d) p i u Ω) u U :=
-        DeGiorgi.HasWeakPartialDeriv.restrict (d := d) hU_open hU_subset hP_Ω
-      have hZero_local_U : LocallyIntegrable
-          (fun _ : EuclideanSpace ℝ (Fin d) => (0 : ℝ)) (volume.restrict U) :=
-        locallyIntegrable_const (μ := volume.restrict U) (0 : ℝ)
-      have hP_Ω_local_U : LocallyIntegrable
-          (chosenWeakPartialOrZero (d := d) p i u Ω) (volume.restrict U) := by
-        have hmem : MeasureTheory.MemLp
-            (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) :=
-          chosenWeakPartialOrZero_memLp_of_mem (d := d) hu_Ω i
-        have hmem' : MeasureTheory.MemLp
-            (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict U) :=
-          hmem.mono_measure (Measure.restrict_mono_set volume hU_subset)
-        exact hmem'.locallyIntegrable hp_one
-      have h_partial_zero_ae_U :
-          chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict U]
-            (fun _ => (0 : ℝ)) :=
-        DeGiorgi.HasWeakPartialDeriv.ae_eq hU_open
-          hP_Ω_restricted_U hZero_isWeakPartial hP_Ω_local_U hZero_local_U
-      have h_diff_subset_U : Ω \ Ω' ⊆ U := by
-        intro x hx
-        refine ⟨hx.1, ?_⟩
-        intro h_in_support
-        exact hx.2 (hu_support h_in_support)
-      have h_partial_zero_ae_diff :
-          chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict (Ω \ Ω')]
-            (fun _ => (0 : ℝ)) := by
-        have h_restrict_eq :
-            (volume.restrict U).restrict (Ω \ Ω') = volume.restrict (Ω \ Ω') := by
-          rw [Measure.restrict_restrict h_meas_diff]
-          rw [Set.inter_eq_left.mpr h_diff_subset_U]
-        have h_restricted := h_partial_zero_ae_U.restrict (s := Ω \ Ω')
-        rw [h_restrict_eq] at h_restricted
-        exact h_restricted
-      have h_eLp_Ω_eq_Ω' :
-          eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω) =
-          eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω') :=
-        eLpNorm_restrict_eq_of_ae_zero_off
-          hΩ_meas hΩ'_meas hΩΩ' h_partial_zero_ae_diff
-      have h_eLp_partials_eq :
-          eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω) p (volume.restrict Ω') =
-          eLpNorm (chosenWeakPartialOrZero (d := d) p i u Ω') p (volume.restrict Ω') :=
-        eLpNorm_congr_ae h_partials_ae
-      rw [h_eLp_Ω_eq_Ω', h_eLp_partials_eq]
-    · rw [chosenWeakPartialOrZero_of_not_mem hu_Ω]
-      rw [eLpNorm_zero]
-      exact zero_le
-  unfold iteratedWeakSobolevNorm
-  rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
-  rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
-  have h0_unique : ∀ α : Fin 0 → Fin d, α = (fun i : Fin 0 => i.elim0) :=
-    fun α => by funext i; exact i.elim0
-  have : Unique (Fin 0 → Fin d) :=
-    { default := fun i : Fin 0 => i.elim0
-      uniq := fun α => (h0_unique α).symm ▸ rfl }
-  rw [Fintype.sum_unique
-        (f := fun α : Fin 0 → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω))]
-  rw [Fintype.sum_unique
-        (f := fun α : Fin 0 → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω') p (volume.restrict Ω'))]
-  simp only [iterWeakPartial_zero]
-  rw [h_u_eLp_eq]
-  refine add_le_add (le_refl _) ?_
-  refine Finset.sum_le_sum ?_
-  intro α _
-  have h_iter1_Ω :
-      iterWeakPartial (d := d) p 1 α u Ω =
-      chosenWeakPartialOrZero (d := d) p (α 0) u Ω := by
-    rw [iterWeakPartial_succ]; rfl
-  have h_iter1_Ω' :
-      iterWeakPartial (d := d) p 1 α u Ω' =
-      chosenWeakPartialOrZero (d := d) p (α 0) u Ω' := by
-    rw [iterWeakPartial_succ]; rfl
-  rw [h_iter1_Ω, h_iter1_Ω']
-  exact h_partial_le (α 0)
-
 private lemma chosenWeakPartial_ae_eq_on_subset
     {d : ℕ}
     {p : ℝ≥0∞} (hp_one : 1 ≤ p)
@@ -744,6 +371,17 @@ lemma wkpNorm_eq_of_tsupport_subset
     rw [h_eLp_Ω_eq_Ω', h_eLp_eq_on_Ω']
   exact ⟨h_mem_Ω', h_norm_eq⟩
 
+lemma wkpNorm_eq_of_tsupport_subset_one
+    {d : ℕ}
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
+    {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
+    (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
+    {u : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hu : MemWkp (d := d) 1 p u Ω) (hu_support : tsupport u ⊆ Ω') :
+    MemWkp (d := d) 1 p u Ω' ∧
+    iteratedWeakSobolevNorm (d := d) 1 p u Ω = iteratedWeakSobolevNorm (d := d) 1 p u Ω' := by
+  simpa using wkpNorm_eq_of_tsupport_subset (d := d) 1 hp_one hΩ hΩ' hΩΩ' hu hu_support
+
 private lemma eLpNorm_iterWeakPartial_Ω_le_Ω'_with_U
     {d : ℕ}
     {j : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p)
@@ -928,6 +566,16 @@ lemma wkpNorm_le_of_tsupport_subset_mem_small
   rw [h_eLp_Ω_eq_Ω']
   exact eLpNorm_iterWeakPartial_Ω_le_Ω'_with_U (d := d) hp_one hΩ hΩ' hU_open hΩΩ' hU_sub
     h_diff_sub_U hu_mem_j hu_zero_U α
+
+lemma wkpNorm_le_of_tsupport_subset_mem_small_one
+    {d : ℕ}
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
+    {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
+    (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
+    {u : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hu : MemWkp (d := d) 1 p u Ω') (hu_support : tsupport u ⊆ Ω') :
+    iteratedWeakSobolevNorm (d := d) 1 p u Ω ≤ iteratedWeakSobolevNorm (d := d) 1 p u Ω' := by
+  simpa using wkpNorm_le_of_tsupport_subset_mem_small (d := d) 1 hp_one hΩ hΩ' hΩΩ' hu hu_support
 
 end Euclidean
 

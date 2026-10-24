@@ -910,6 +910,42 @@ private theorem zeroBundle_pair
       (le_antisymm ?_ (norm_nonneg _))
     simpa only [Real.sqrt_zero, mul_zero] using hLoNorm
 
+private theorem firstOrderAction_difference_bounds_from_analysis
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (A B : LowerScaleActionCoefficients g) (R : ℝ), 0 ≤ R →
+        covariantJetNormSq (I := I) (M := M) g 2 (A.zeroOrderCoefficient - B.zeroOrderCoefficient) +
+            covariantJetNormSq (I := I) (M := M) g 2 (A.firstOrderCoefficient - B.firstOrderCoefficient) ≤ R ^ 2 →
+        ‖A.firstOrderActionThirdToSecondOrder (I := I) (M := M) -
+            B.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤ C * R ∧
+        ‖A.firstOrderActionSecondToFirstOrder (I := I) (M := M) -
+            B.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤ C * R := by
+  obtain ⟨C, hC, h⟩ :=
+    DifferentialGeometry.Analysis.Spectral.firstOrderAction_continuous_extension_and_lipschitz
+      (I := I) (M := M) hDim g
+  refine ⟨C, hC, ?_⟩
+  intro A B R hR hcoeff
+  have h' := h A.zeroOrderCoefficient B.zeroOrderCoefficient
+    A.firstOrderCoefficient B.firstOrderCoefficient R hR hcoeff
+  have hAhi :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
+          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
+        A.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
+  have hBhi :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder
+          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
+        B.firstOrderActionThirdToSecondOrder (I := I) (M := M) := rfl
+  have hAlo :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
+          (I := I) (M := M) g A.zeroOrderCoefficient A.firstOrderCoefficient =
+        A.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
+  have hBlo :
+      DifferentialGeometry.Analysis.Spectral.firstOrderActionSecondToFirstOrder
+          (I := I) (M := M) g B.zeroOrderCoefficient B.firstOrderCoefficient =
+        B.firstOrderActionSecondToFirstOrder (I := I) (M := M) := rfl
+  simpa only [hAhi, hBhi, hAlo, hBlo] using h'
+
 private theorem c0bg_aff
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) :
@@ -932,7 +968,7 @@ private theorem c0bg_aff
     exists_lowerScaleZeroCoefficient_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g gB
   obtain ⟨C2, hC2, hjet2⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 2
   obtain ⟨C3, hC3, hjet3⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 3
-  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
   refine ⟨1, one_pos, ?_⟩
   intro ρ δ hρ _ hδ0 hδ_le hreal
   let R2 : ℝ := C2 * ρ
@@ -1092,7 +1128,7 @@ private theorem c0bg_pair
     zeroOrderBackgroundCoefficient_pairing_h2_bound (I := I) (M := M) hDim g g
   obtain ⟨C2, hC2, hjet2⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 2
   obtain ⟨C3, hC3, hjet3⟩ := exists_covariantJetNormSq_le_spectralSobolevNorm_sq (I := I) (M := M) g 2 3
-  obtain ⟨Ca, hCa, hact⟩ := exists_firstOrderAction_spectralSobolev_difference_bounds (I := I) (M := M) hDim g
+  obtain ⟨Ca, hCa, hact⟩ := firstOrderAction_difference_bounds_from_analysis (I := I) (M := M) hDim g
   refine ⟨min ρb ρs, lt_min hρb hρs, ?_⟩
   intro ρ δ hρ hρρ0 hδ0 hδ_le hreal r
   have hρb' : ρ ≤ ρb := hρρ0.trans (min_le_left _ _)

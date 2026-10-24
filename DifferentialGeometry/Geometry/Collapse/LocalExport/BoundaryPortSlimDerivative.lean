@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 import DifferentialGeometry.Geometry.Fibration.CircleGram
+import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
 set_option autoImplicit false
 
@@ -76,28 +77,54 @@ theorem exists_rescaled_minimizing_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ
           scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
         have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
         ∀ c t : ℝ, c * t = 1 → intrinsicGeodesic gR hnR x (c • v) t = y := by
-  let hRB : RiemannianBundle (fun z : X => TangentSpace 𝓘(ℝ, E3) z) := ⟨g.toRiemannianMetric⟩
-  have hRM : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
-    change edist a b = riemannianEDistOf g a b
-    rw [edist_dist, hmetric]⟩
-  have hcont : IsContinuousRiemannianBundle E3 (fun z : X => TangentSpace 𝓘(ℝ, E3) z) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
-  have hM : CompleteSpace X := ‹CompleteSpace X›
-  have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
-    exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y hfin
-  have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  rw [hdlen] at hlen
-  refine ⟨v, ?_, fun R hR => ?_⟩
-  · rw [← hlen, Real.sq_sqrt (gInner_self_nonneg g x v)]
-  · intro hMc gR hnR c t hct
+  by_cases hxy : x = y
+  · let hRB : RiemannianBundle (fun z : X => TangentSpace 𝓘(ℝ, E3) z) := ⟨g.toRiemannianMetric⟩
+    have hRM : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
+      change edist a b = riemannianEDistOf g a b
+      rw [edist_dist, hmetric]⟩
+    have hcont : IsContinuousRiemannianBundle E3 (fun z : X => TangentSpace 𝓘(ℝ, E3) z) :=
+      ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
+    have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
+    have hM : CompleteSpace X := ‹CompleteSpace X›
+    have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
+      rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
+      exact ENNReal.ofReal_ne_top
+    obtain ⟨v, hv, hlen⟩ :=
+      hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y hfin
+    have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
+      rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
+    rw [hdlen] at hlen
+    refine ⟨v, ?_, fun R hR => ?_⟩
+    · rw [← hlen, Real.sq_sqrt (gInner_self_nonneg g x v)]
+    · intro hMc gR hnR c t hct
+      have h1 := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (c • v)
+      have h2 := intrinsicGeo_smul_apply g hEnorm x v c t
+      have h3 : intrinsicGeodesic g hEnorm x v 1 = y := hv
+      refine (congrFun h1 t).trans ?_
+      rw [h2, hct]
+      exact h3
+  · let hRB : RiemannianBundle (fun z : X => TangentSpace 𝓘(ℝ, E3) z) := ⟨g.toRiemannianMetric⟩
+    have hRM : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
+      change edist a b = riemannianEDistOf g a b
+      rw [edist_dist, hmetric]⟩
+    have hcont : IsContinuousRiemannianBundle E3 (fun z : X => TangentSpace 𝓘(ℝ, E3) z) :=
+      ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
+    have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) g := isMetricNorm_of_riemannianBundle g
+    obtain ⟨w, hw, hgeo⟩ :=
+      exists_unit_speed_geodesic (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
+    change intrinsicGeodesic g hEnorm x w (dist x y) = y at hgeo
+    let v : TangentSpace 𝓘(ℝ, E3) x := dist x y • w
+    have hv : g.inner x v v = dist x y ^ 2 := by
+      rw [show v = dist x y • w from rfl, gInner_smul_self, hw]
+      ring
+    refine ⟨v, hv, fun R hR => ?_⟩
+    intro hMc gR hnR c t hct
     have h1 := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (c • v)
     have h2 := intrinsicGeo_smul_apply g hEnorm x v c t
-    have h3 : intrinsicGeodesic g hEnorm x v 1 = y := hv
+    have h3 : intrinsicGeodesic g hEnorm x v 1 = y := by
+      rw [show v = dist x y • w from rfl,
+        intrinsicGeo_smul_apply g hEnorm x w (dist x y) 1, mul_one]
+      exact hgeo
     refine (congrFun h1 t).trans ?_
     rw [h2, hct]
     exact h3

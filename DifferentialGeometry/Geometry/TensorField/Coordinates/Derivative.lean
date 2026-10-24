@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+import DifferentialGeometry.Analysis.Calculus.Derivative
 
 set_option autoImplicit false
 noncomputable section
@@ -20,12 +21,10 @@ theorem tensor0S_hasDerivWithinAt_of_components {n r : ℕ} {x : M}
     {A : ℝ → Tensor0SSpace r I x} {A' : Tensor0SSpace r I x} {J : Set ℝ} {t : ℝ}
     (hA : ∀ slots, HasDerivWithinAt (fun s => component0S (I := I) basis (A s) slots)
       (component0S (I := I) basis A' slots) J t) : HasDerivWithinAt A A' J t := by
-  have hsum : HasDerivWithinAt
-      (fun s => ∑ slots, component0S (I := I) basis (A s) slots •
-        tensor0SBasis (I := I) basis r slots)
-      (∑ slots, component0S (I := I) basis A' slots • tensor0SBasis (I := I) basis r slots) J t :=
-    HasDerivWithinAt.fun_sum fun slots _ =>
-      (hA slots).smul_const (tensor0SBasis (I := I) basis r slots)
-  simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+  exact @HasDerivWithinAt.of_components (Tensor0SSpace r I x) _ _
+    (tensor0SSpace_finiteDimensional (I := I) r x) (Fin r → Fin n)
+    (tensor0SBasis (I := I) basis r) A A' J t
+    (fun slots => by
+      simpa [Module.Basis.coord_apply, tensor0SBasis_repr] using hA slots)
 
 end DifferentialGeometry.Tensor0SBundle

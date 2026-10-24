@@ -425,9 +425,9 @@ private theorem paired_subdisk_area_le_of_morrey
       diskExtension u (e₁ z) = diskExtension u (e₂ z)) :
     riemannianArea g (diskExtension u) (e₂ '' Metric.closedBall (0 : ℂ) 1) ≤
       riemannianArea g (diskExtension u) (e₁ '' Metric.closedBall (0 : ℂ) 1) := by
-  obtain ⟨v, L, hvLip, hvtrace, _, _, _, hvarea, _⟩ :=
-    exists_paired_subdisk_replacement g u hUext e₁ e₂ hsrc₁ hsrc₂ hinside₁ hinside₂
-      hboundary (W := Set.univ) (subset_univ _)
+  obtain ⟨v, L, _, _, hvLip, hvtrace, _, hvarea, _, _, _, _⟩ :=
+    exists_paired_subdisk_replacement_with_cayley_sheets g u hUext e₁ e₂
+      hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary (W := Set.univ) (subset_univ _) 1 (by simp)
   have hvJordan : DiskWeakJordanTrace γ v := by
     obtain ⟨σ, hσ, hσtrace⟩ := hu.trace
     exact ⟨σ, hσ, hvtrace.trans hσtrace⟩

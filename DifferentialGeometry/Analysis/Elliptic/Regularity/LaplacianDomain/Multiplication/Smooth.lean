@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
+import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
 
 noncomputable section
 
@@ -67,14 +68,38 @@ noncomputable def phiMulUH
     (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h)
 
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma leibnizCompensatedSource_eq_smoothFactor
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h =
+      leibnizCompensatedSourceOfSmoothFactor
+        (I := I) (M := M) g (chartAtlasPOU I M α) u_h hu_h := by
+  unfold leibnizCompensatedSource leibnizCompensatedSourceOfSmoothFactor
+    leibnizCompensatedSourceResidualCLMOfSmoothFactor smoothLaplacianBundle
+    laplacianOfChartPOU
+  simp only [sub_apply, smul_apply, neg_apply, ContinuousLinearMap.comp_apply]
+  abel
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma phiMulUH_eq_smoothMulH1Compl
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    phiMulUH (I := I) (M := M) g α hu_h =
+      smoothMulH1Compl (I := I) (M := M) g (chartAtlasPOU I M α) u_h := by
+  unfold phiMulUH
+  rw [leibnizCompensatedSource_eq_smoothFactor (I := I) (M := M) g α hu_h]
+  exact (smoothMulH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
+    (I := I) (M := M) g (chartAtlasPOU I M α) hu_h).symm
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem phiMulU_h_mem_laplacianDomain
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     phiMulUH (I := I) (M := M) g α hu_h ∈
       laplacianDomain (I := I) (M := M) g := by
-  unfold phiMulUH
-  rw [laplacianDomain_mem_iff]
-  exact ⟨leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h, rfl⟩
+  rw [phiMulUH_eq_smoothMulH1Compl (I := I) (M := M) g α hu_h]
+  exact smoothMulH1Compl_mem_laplacianDomain
+    (I := I) (M := M) g (chartAtlasPOU I M α) hu_h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomain_preimage_phiMulU_h
@@ -84,9 +109,18 @@ theorem laplacianDomain_preimage_phiMulU_h
         ⟨phiMulUH (I := I) (M := M) g α hu_h,
           phiMulU_h_mem_laplacianDomain (I := I) (M := M) g α hu_h⟩ =
       leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h := by
-  unfold phiMulUH
-  apply resolvent_injective (I := I) (M := M) g
-  rw [resolvent_laplacianDomain_preimage_eq]
+  have h_sub : (⟨phiMulUH (I := I) (M := M) g α hu_h,
+        phiMulU_h_mem_laplacianDomain (I := I) (M := M) g α hu_h⟩ :
+      laplacianDomain (I := I) (M := M) g) =
+      ⟨smoothMulH1Compl (I := I) (M := M) g (chartAtlasPOU I M α) u_h,
+        smoothMulH1Compl_mem_laplacianDomain
+          (I := I) (M := M) g (chartAtlasPOU I M α) hu_h⟩ :=
+    Subtype.ext (phiMulUH_eq_smoothMulH1Compl (I := I) (M := M) g α hu_h)
+  rw [h_sub]
+  rw [laplacianDomain_preimage_smoothMulH1Compl
+    (I := I) (M := M) g (chartAtlasPOU I M α) hu_h]
+  exact (leibnizCompensatedSource_eq_smoothFactor
+    (I := I) (M := M) g α hu_h).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem phiMulU_h_smoothToH1Compl

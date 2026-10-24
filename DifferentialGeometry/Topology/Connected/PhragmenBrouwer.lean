@@ -61,4 +61,12 @@ theorem phragmen_brouwer [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
   apply separates_or_separates_of_union (fun U hU hconn => ?_) hC hD hCD hH hK h
   exact hU.isConnected_iff_isPathConnected.mp hconn
 
+theorem Separates.sdiff_of_not_separates [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
+    {A Z H K : Set X} (hZ : IsClosed Z) (hZA : Z ⊆ A) (hAZ : IsClosed (A \ Z))
+    (hH : IsPreconnected H) (hK : IsPreconnected K) (h : Separates A H K)
+    (hn : ¬ Separates Z H K) : Separates (A \ Z) H K := by
+  have hA : Z ∪ (A \ Z) = A := union_sdiff_cancel hZA
+  have h' : Separates (Z ∪ (A \ Z)) H K := hA.symm ▸ h
+  exact (phragmen_brouwer hZ hAZ disjoint_sdiff_right hH hK h').resolve_left hn
+
 end DifferentialGeometry.Topology

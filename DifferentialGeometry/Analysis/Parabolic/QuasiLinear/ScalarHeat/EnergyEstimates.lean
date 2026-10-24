@@ -2,6 +2,7 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
+import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionGrowth
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -42,128 +43,11 @@ theorem mild_solution_norm_le
           heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))) :
     ∀ t ∈ Set.Icc (0:ℝ) T,
       ‖u t‖ ≤ (‖u₀‖ + ‖N 0‖ * t) * Real.exp ((L : ℝ) * t) := by
-  set f : ℝ → ℝ := fun t => ‖u t‖ with hf_def
-  have hf_cont : ContinuousOn f (Set.Icc 0 T) := hu_cont.norm
-  have hf_nn : ∀ t ∈ Set.Icc (0:ℝ) T, 0 ≤ f t := fun t _ => norm_nonneg _
-  have hL_nn : (0 : ℝ) ≤ (L : ℝ) := L.coe_nonneg
-  have hu₀_nn : (0 : ℝ) ≤ ‖u₀‖ := norm_nonneg _
-  have hN0_nn : (0 : ℝ) ≤ ‖N 0‖ := norm_nonneg _
-  have hN_bound : ∀ x : ScalarHs (I := I) (M := M) g σ,
-      ‖N x‖ ≤ (L : ℝ) * ‖x‖ + ‖N 0‖ := by
-    intro x
-    have h_dist := hN.dist_le_mul x 0
-    have h_normNxN0 : ‖N x - N 0‖ ≤ (L : ℝ) * ‖x‖ := by
-      have hd : dist (N x) (N 0) = ‖N x - N 0‖ := dist_eq_norm _ _
-      have hxd : dist x (0 : ScalarHs (I := I) (M := M) g σ) = ‖x‖ := by
-        rw [dist_zero_right]
-      rw [hd, hxd] at h_dist
-      exact h_dist
-    calc
-      ‖N x‖ = ‖(N x - N 0) + N 0‖ := by rw [sub_add_cancel]
-      _ ≤ ‖N x - N 0‖ + ‖N 0‖ := norm_add_le _ _
-      _ ≤ (L : ℝ) * ‖x‖ + ‖N 0‖ := add_le_add h_normNxN0 le_rfl
-  set g_int : ℝ → ℝ := fun τ => (L : ℝ) * f τ + ‖N 0‖ with hg_int_def
-  have hg_int_cont : ContinuousOn g_int (Set.Icc 0 T) := by
-    refine ContinuousOn.add ?_ continuousOn_const
-    exact continuousOn_const.mul hf_cont
-  have hf_int :
-      ∀ t ∈ Set.Icc (0:ℝ) T,
-        f t ≤ ‖u₀‖ + ‖N 0‖ * t + (L : ℝ) * ∫ τ in (0:ℝ)..t, f τ := by
-    intro t ht
-    have ht0 : 0 ≤ t := ht.1
-    have htT : t ≤ T := ht.2
-    have hIcc_sub : Set.Icc (0:ℝ) t ⊆ Set.Icc (0:ℝ) T :=
-      Set.Icc_subset_Icc le_rfl htT
-    have hf_cont_t : ContinuousOn f (Set.Icc 0 t) := hf_cont.mono hIcc_sub
-    have hg_cont_t : ContinuousOn g_int (Set.Icc 0 t) := hg_int_cont.mono hIcc_sub
-    have hf_ii : IntervalIntegrable f MeasureTheory.volume 0 t :=
-      hf_cont_t.intervalIntegrable_of_Icc ht0
-    have hg_ii : IntervalIntegrable g_int MeasureTheory.volume 0 t :=
-      hg_cont_t.intervalIntegrable_of_Icc ht0
-    have hu_t := hu_eq t ht
-    have hf_le_split :
-        f t ≤ ‖heatSemigroupHsExt (I := I) (M := M) g σ t u₀‖ +
-          ‖∫ τ in (0:ℝ)..t,
-            heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ := by
-      change ‖u t‖ ≤ _
-      rw [hu_t]
-      exact norm_add_le _ _
-    have hhom_le : ‖heatSemigroupHsExt (I := I) (M := M) g σ t u₀‖ ≤ ‖u₀‖ := by
-      have h_op := heatSemigroupHsExt_opNorm_le_one
-        (I := I) (M := M) (g := g) (σ := σ) ht0
-      have h_apply :
-          ‖heatSemigroupHsExt (I := I) (M := M) g σ t u₀‖ ≤
-            ‖heatSemigroupHsExt (I := I) (M := M) g σ t‖ * ‖u₀‖ :=
-        ContinuousLinearMap.le_opNorm _ _
-      have h_step : ‖heatSemigroupHsExt (I := I) (M := M) g σ t‖ * ‖u₀‖ ≤
-          1 * ‖u₀‖ := mul_le_mul_of_nonneg_right h_op (norm_nonneg u₀)
-      exact le_trans (le_trans h_apply h_step) (le_of_eq (one_mul ‖u₀‖))
-    have h_ptw : ∀ τ ∈ Set.Ioc (0:ℝ) t,
-        ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
-          g_int τ := by
-      intro τ hτ
-      have hτ_le_t : τ ≤ t := hτ.2
-      have h_sub_nn : 0 ≤ t - τ := sub_nonneg.mpr hτ_le_t
-      have h_op_sub := heatSemigroupHsExt_opNorm_le_one
-        (I := I) (M := M) (g := g) (σ := σ) h_sub_nn
-      have h_apply :
-          ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
-            ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ)‖ * ‖N (u τ)‖ :=
-        ContinuousLinearMap.le_opNorm _ _
-      have h_step :
-          ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ)‖ * ‖N (u τ)‖ ≤
-            1 * ‖N (u τ)‖ :=
-        mul_le_mul_of_nonneg_right h_op_sub (norm_nonneg (N (u τ)))
-      have h_op_one :
-          ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
-            ‖N (u τ)‖ :=
-        le_trans (le_trans h_apply h_step) (le_of_eq (one_mul ‖N (u τ)‖))
-      have h_lip : ‖N (u τ)‖ ≤ (L : ℝ) * ‖u τ‖ + ‖N 0‖ := hN_bound (u τ)
-      have h_lip' : ‖N (u τ)‖ ≤ (L : ℝ) * f τ + ‖N 0‖ := by
-        rw [hf_def]
-        exact h_lip
-      change ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
-        (L : ℝ) * f τ + ‖N 0‖
-      exact le_trans h_op_one h_lip'
-    have h_int_le :
-        ‖∫ τ in (0:ℝ)..t,
-            heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
-          ∫ τ in (0:ℝ)..t, g_int τ := by
-      refine intervalIntegral.norm_integral_le_of_norm_le (hab := ht0) ?_ hg_ii
-      exact Filter.Eventually.of_forall h_ptw
-    have h_int_split :
-        ∫ τ in (0:ℝ)..t, g_int τ =
-          (L : ℝ) * (∫ τ in (0:ℝ)..t, f τ) + ‖N 0‖ * t := by
-      have h_split_add :
-          ∫ τ in (0:ℝ)..t, g_int τ =
-            (∫ τ in (0:ℝ)..t, (L : ℝ) * f τ) +
-              ∫ τ in (0:ℝ)..t, (‖N 0‖ : ℝ) := by
-        change ∫ τ in (0:ℝ)..t, ((L : ℝ) * f τ + ‖N 0‖) =
-          (∫ τ in (0:ℝ)..t, (L : ℝ) * f τ) +
-            ∫ τ in (0:ℝ)..t, (‖N 0‖ : ℝ)
-        exact intervalIntegral.integral_add (hf_ii.const_mul (L : ℝ))
-          (intervalIntegrable_const)
-      have h_const_mul :
-          ∫ τ in (0:ℝ)..t, (L : ℝ) * f τ =
-            (L : ℝ) * ∫ τ in (0:ℝ)..t, f τ :=
-        intervalIntegral.integral_const_mul _ _
-      have h_const :
-          ∫ τ in (0:ℝ)..t, (‖N 0‖ : ℝ) = ‖N 0‖ * t := by
-        rw [intervalIntegral.integral_const]
-        simp [smul_eq_mul, mul_comm]
-      rw [h_split_add, h_const_mul, h_const]
-    calc
-      f t ≤ ‖heatSemigroupHsExt (I := I) (M := M) g σ t u₀‖ +
-            ‖∫ τ in (0:ℝ)..t,
-              heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ :=
-            hf_le_split
-      _ ≤ ‖u₀‖ + ∫ τ in (0:ℝ)..t, g_int τ := add_le_add hhom_le h_int_le
-      _ = ‖u₀‖ + ((L : ℝ) * (∫ τ in (0:ℝ)..t, f τ) + ‖N 0‖ * t) := by
-            rw [h_int_split]
-      _ = ‖u₀‖ + ‖N 0‖ * t + (L : ℝ) * ∫ τ in (0:ℝ)..t, f τ := by ring
+  refine DifferentialGeometry.Analysis.Parabolic.QuasiLinear.mild_solution_norm_le
+    (S := scalarHsBoundedC0Semigroup (I := I) (M := M) g σ)
+    (u₀ := u₀) (N := N) (L := L) hN hT (u := u) hu_cont ?_
   intro t ht
-  exact integral_gronwall_le_affine (T := T) (A := ‖u₀‖) (B := ‖N 0‖) (K := (L : ℝ))
-    hT hN0_nn hL_nn (f := f) hf_cont hf_int t ht
+  simpa only [scalarHsBoundedC0Semigroup_apply] using hu_eq t ht
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

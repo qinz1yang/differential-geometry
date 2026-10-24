@@ -85,28 +85,21 @@ omit [T2Space M] [SigmaCompactSpace M] in
 private theorem sectional_area_nonneg (g : SmoothRiemannianMetric I3 M) (y : M)
     (v w : TangentSpace I3 y) :
     0 ≤ g.inner y v v * g.inner y w w - (g.inner y v w) ^ 2 := by
-  let G := (Tensor0SBundle.tangentMetricData (I := I3) g y).metric
-  let : PreInnerProductSpace.Core ℝ (TangentSpace I3 y) := G.toCore.toCore
-  let : Inner ℝ (TangentSpace I3 y) := G.toCore.toCore.toInner
-  have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
-    (𝕜 := ℝ) (F := TangentSpace I3 y) v w
-  have hvw : Inner.inner ℝ v w = g.inner y v w :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) v w
-  have hwv : Inner.inner ℝ w v = g.inner y v w := by
-    calc
-      _ = g.inner y w v := Tensor0SBundle.TangentMetricData.inner_eq
-        (Tensor0SBundle.tangentMetricData (I := I3) g y) w v
-      _ = _ := g.symm y w v
-  have hvv : Inner.inner ℝ v v = g.inner y v v :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) v v
-  have hww : Inner.inner ℝ w w = g.inner y w w :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) w w
-  rw [hvw, hwv, hvv, hww] at hcs
-  apply sub_nonneg.mpr
-  simpa [Real.norm_eq_abs, pow_two] using hcs
+  let K : InnerProductSpace.Core ℝ (TangentSpace I3 y) :=
+    g.toRiemannianMetric.toCore y
+  have hK : ContinuousAt (fun z : TangentSpace I3 y => K.inner z z) 0 :=
+    g.toRiemannianMetric.continuousAt y
+  have hKb : Bornology.IsVonNBounded ℝ
+      {z : TangentSpace I3 y | RCLike.re (K.inner z z) < 1} :=
+    g.toRiemannianMetric.isVonNBounded y
+  let : NormedAddCommGroup (TangentSpace I3 y) :=
+    K.toNormedAddCommGroupOfTopology hK hKb
+  let : InnerProductSpace ℝ (TangentSpace I3 y) :=
+    InnerProductSpace.ofCoreOfTopology K hK hKb
+  have hinner (a b : TangentSpace I3 y) : inner ℝ a b = g.inner y a b := rfl
+  have hcs := real_inner_mul_inner_self_le v w
+  rw [hinner v w, hinner v v, hinner w w] at hcs
+  nlinarith
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem SecLower.mono {g : SmoothRiemannianMetric I3 M} {a b : ℝ} {U : Set M}

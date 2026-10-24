@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
+import DifferentialGeometry.Analysis.Calculus.Derivative.BilinearForm
 
 noncomputable section
 
@@ -25,10 +26,8 @@ theorem trilinear_eval_hasDerivWithinAt
     (hB : HasDerivWithinAt B B' S t) (ha : HasDerivWithinAt a a' S t)
     (hb : HasDerivWithinAt b b' S t) :
     HasDerivWithinAt (fun s : ℝ => B s (a s) (b s))
-      ((B' (a t) (b t) + B t a' (b t)) + B t (a t) b') S t := by
-  have step1 := hB.clm_apply ha
-  have step2 := step1.clm_apply hb
-  simpa only [add_apply] using step2
+      ((B' (a t) (b t) + B t a' (b t)) + B t (a t) b') S t :=
+  hasDerivWithinAt_bilinear_apply hB ha hb
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -37,10 +36,8 @@ theorem trilinear_eval_hasDerivAt
     {B' : E →L[ℝ] E →L[ℝ] ℝ} {a' b' : E}
     (hB : HasDerivAt B B' t) (ha : HasDerivAt a a' t) (hb : HasDerivAt b b' t) :
     HasDerivAt (fun s : ℝ => B s (a s) (b s))
-      ((B' (a t) (b t) + B t a' (b t)) + B t (a t) b') t := by
-  have step1 := hB.clm_apply ha
-  have step2 := step1.clm_apply hb
-  simpa only [add_apply] using step2
+      ((B' (a t) (b t) + B t a' (b t)) + B t (a t) b') t :=
+  hasDerivAt_bilinear_apply hB ha hb
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in

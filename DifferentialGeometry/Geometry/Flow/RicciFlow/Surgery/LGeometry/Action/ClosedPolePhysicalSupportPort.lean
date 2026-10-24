@@ -28,7 +28,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open Bundle Set Filter _root_.MeasureTheory
+open _root_.Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

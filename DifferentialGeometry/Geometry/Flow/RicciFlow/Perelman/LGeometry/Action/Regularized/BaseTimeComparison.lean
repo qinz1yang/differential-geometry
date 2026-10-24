@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Metric.Comparison.ActionComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -8,6 +9,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff Manifold _root_.Topology
 
 variable {E H M : Type*}
@@ -27,41 +29,80 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lRegularizedAction S T alpha 0 a ≤
       lRegularizedAction S R alpha 0 a + 2 * a ^ 3 * C * (T - R) := by
-  have hcont (t : ℝ) (ht : t ≤ b) :
-      ContinuousOn (lRegularizedLagrangian S t alpha) (Icc 0 a) := by
+  have hlam : ∀ t ∈ Icc 0 a, 0 ≤ 2 * t ^ 2 := by
+    intro t ht
+    positivity
+  have hIntLam : IntervalIntegrable (fun t : ℝ => 2 * t ^ 2) volume 0 a := by
+    apply Continuous.intervalIntegrable
+    fun_prop
+  have hTint : IntervalIntegrable
+      (fun t : ℝ => (1 / 2 : ℝ) *
+          (S.base.metric (T - t ^ 2)).inner (alpha t)
+            (lVelocity alpha t) (lVelocity alpha t) +
+        2 * t ^ 2 * S.scalar (T - t ^ 2) (alpha t)) volume 0 a := by
     have h := lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha
     have hc := h.comp (s := Icc 0 a) (continuous_const.prodMk continuous_id).continuousOn
-      (fun s _ => by rw [hcarrier]; exact (sub_le_self _ (sq_nonneg s)).trans ht)
-    simpa only [Function.comp_def, id_eq] using hc
-  have hIntT : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume 0 a :=
-    (hcont T hT).intervalIntegrable_of_Icc ha
-  have hIntR : IntervalIntegrable (lRegularizedLagrangian S R alpha) volume 0 a :=
-    (hcont R (hRT.trans hT)).intervalIntegrable_of_Icc ha
-  have hpoint (s : ℝ) (hs : s ∈ Icc 0 a) :
-      lRegularizedLagrangian S T alpha s ≤
-        lRegularizedLagrangian S R alpha s + 2 * a ^ 2 * C * (T - R) := by
-    have hTs : T - s ^ 2 ≤ b := (sub_le_self _ (sq_nonneg s)).trans hT
-    have hRs : R - s ^ 2 ≤ b := (sub_le_sub_right hRT _).trans hTs
-    have hkin := hmetric (alpha s) (lVelocity alpha s) hRs hTs (sub_le_sub_right hRT _)
-    have hscal := hscalarTime (T - s ^ 2) hTs (R - s ^ 2) hRs (alpha s)
-    have hdiff : T - s ^ 2 - (R - s ^ 2) = T - R := by ring
+      (fun s _ => by rw [hcarrier]; exact (sub_le_self _ (sq_nonneg s)).trans hT)
+    simpa only [lRegularizedLagrangian, Function.comp_def, id_eq] using
+      hc.intervalIntegrable_of_Icc ha
+  have hRint : IntervalIntegrable
+      (fun t : ℝ => (1 / 2 : ℝ) *
+          (S.base.metric (R - t ^ 2)).inner (alpha t)
+            (lVelocity alpha t) (lVelocity alpha t) +
+        2 * t ^ 2 * S.scalar (R - t ^ 2) (alpha t)) volume 0 a := by
+    have h := lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha
+    have hc := h.comp (s := Icc 0 a) (continuous_const.prodMk continuous_id).continuousOn
+      (fun s _ => by rw [hcarrier]; exact (sub_le_self _ (sq_nonneg s)).trans (hRT.trans hT))
+    simpa only [lRegularizedLagrangian, Function.comp_def, id_eq] using
+      hc.intervalIntegrable_of_Icc ha
+  have hV : ∀ t ∈ Icc 0 a,
+      S.scalar (T - t ^ 2) (alpha t) ≤
+        S.scalar (R - t ^ 2) (alpha t) + C * (T - R) := by
+    intro t ht
+    have hTs : T - t ^ 2 ≤ b := (sub_le_self _ (sq_nonneg t)).trans hT
+    have hRs : R - t ^ 2 ≤ b := (sub_le_sub_right hRT _).trans hTs
+    have hscal := hscalarTime (T - t ^ 2) hTs (R - t ^ 2) hRs (alpha t)
+    have hdiff : T - t ^ 2 - (R - t ^ 2) = T - R := by ring
     rw [hdiff, abs_of_nonneg (sub_nonneg.mpr hRT)] at hscal
-    have hupper : S.scalar (T - s ^ 2) (alpha s) ≤
-        S.scalar (R - s ^ 2) (alpha s) + C * (T - R) := by
-      linarith [le_abs_self (S.scalar (T - s ^ 2) (alpha s) -
-        S.scalar (R - s ^ 2) (alpha s))]
-    have hsquare : s ^ 2 ≤ a ^ 2 := (sq_le_sq₀ hs.1 ha).mpr hs.2
-    have hmul := mul_le_mul_of_nonneg_left hupper (by positivity : 0 ≤ 2 * s ^ 2)
-    have herr := mul_le_mul_of_nonneg_right hsquare
-      (mul_nonneg hC (sub_nonneg.mpr hRT))
-    change (1 / 2 : ℝ) * _ + 2 * s ^ 2 * _ ≤
-      (1 / 2 : ℝ) * _ + 2 * s ^ 2 * _ + _
-    nlinarith
-  have hint := intervalIntegral.integral_mono_on ha hIntT
-    (hIntR.add intervalIntegrable_const) hpoint
-  rw [intervalIntegral.integral_add hIntR intervalIntegrable_const,
-    intervalIntegral.integral_const] at hint
-  simpa only [lRegularizedAction, sub_zero, smul_eq_mul, mul_assoc, mul_left_comm,
-    mul_comm, pow_succ] using hint
+    linarith [le_abs_self (S.scalar (T - t ^ 2) (alpha t) -
+      S.scalar (R - t ^ 2) (alpha t))]
+  have h := action_le_mul_add_of_metric_le_of_potential_le
+    (g₁ := fun t : ℝ => S.base.metric (T - t ^ 2))
+    (g₂ := fun t : ℝ => S.base.metric (R - t ^ 2))
+    (V₁ := fun t : ℝ => S.scalar (T - t ^ 2))
+    (V₂ := fun t : ℝ => S.scalar (R - t ^ 2))
+    (γ := alpha) (v := fun t : ℝ => lVelocity (I := I) alpha t)
+    (lam := fun t : ℝ => 2 * t ^ 2) (a := 0) (b := a) (A := 1) (C := C * (T - R))
+    ha hlam (fun t ht => by
+      have hTs : T - t ^ 2 ≤ b := (sub_le_self _ (sq_nonneg t)).trans hT
+      have hRs : R - t ^ 2 ≤ b := (sub_le_sub_right hRT _).trans hTs
+      simpa using hmetric (alpha t) (lVelocity alpha t) hRs hTs
+        (sub_le_sub_right hRT (t ^ 2)))
+    (fun t ht => by simpa using hV t ht) hTint hRint hIntLam
+  have hIntLe : (∫ t in (0 : ℝ)..a, 2 * t ^ 2) ≤ 2 * a ^ 3 := by
+    have hconst : IntervalIntegrable (fun _ : ℝ => 2 * a ^ 2) volume 0 a :=
+      intervalIntegrable_const
+    have hmono := intervalIntegral.integral_mono_on ha hIntLam hconst ?_
+    · rw [intervalIntegral.integral_const] at hmono
+      simp only [sub_zero, smul_eq_mul] at hmono
+      nlinarith only [hmono]
+    · intro t ht
+      have ht2 : t ^ 2 ≤ a ^ 2 := (sq_le_sq₀ ht.1 ha).mpr ht.2
+      nlinarith only [ht2]
+  have hK : 0 ≤ C * (T - R) := mul_nonneg hC (sub_nonneg.mpr hRT)
+  have hErr : (C * (T - R)) * (∫ t in (0 : ℝ)..a, 2 * t ^ 2) ≤
+      2 * a ^ 3 * C * (T - R) := by
+    calc
+      (C * (T - R)) * (∫ t in (0 : ℝ)..a, 2 * t ^ 2) ≤
+          (C * (T - R)) * (2 * a ^ 3) :=
+        mul_le_mul_of_nonneg_left hIntLe hK
+      _ = 2 * a ^ 3 * C * (T - R) := by ring
+  calc
+    lRegularizedAction S T alpha 0 a ≤
+        1 * lRegularizedAction S R alpha 0 a +
+          (C * (T - R)) * (∫ t in (0 : ℝ)..a, 2 * t ^ 2) := by
+      simpa [lRegularizedAction, lRegularizedLagrangian] using h
+    _ ≤ lRegularizedAction S R alpha 0 a + 2 * a ^ 3 * C * (T - R) := by
+      nlinarith only [hErr]
 
 end DifferentialGeometry.RicciFlow.Perelman

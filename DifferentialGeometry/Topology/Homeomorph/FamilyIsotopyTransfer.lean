@@ -1,6 +1,7 @@
 import Mathlib.Topology.Homeomorph.Defs
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Maps.OpenQuotient
+import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
 
 set_option autoImplicit false
 open Set Function Topology
@@ -34,42 +35,12 @@ theorem extendAlong_eq_self {ι : X → Y} (hι : Function.Injective ι) {C : Se
 theorem continuous_extendAlong [T2Space Y] {ι : X → Y} (hι : IsOpenEmbedding ι) {C : Set X}
     (hC : IsCompact C) {e : X → X} (he : Continuous e) (hsupp : ∀ x, x ∉ C → e x = x) :
     Continuous (extendAlong ι e) := by
-  have hCι : IsClosed (ι '' C) := (hC.image hι.continuous).isClosed
-  rw [continuous_iff_continuousAt]
-  intro y
-  by_cases hy : y ∈ range ι
-  · obtain ⟨x, rfl⟩ := hy
-    rw [← hι.continuousAt_iff]
-    have : extendAlong ι e ∘ ι = ι ∘ e := funext fun x => extendAlong_apply hι.injective e x
-    rw [this]
-    exact (hι.continuous.comp he).continuousAt
-  · have hyC : y ∉ ι '' C := fun ⟨x, _, hx⟩ => hy ⟨x, hx⟩
-    refine continuousAt_id.congr ?_
-    filter_upwards [hCι.isOpen_compl.mem_nhds hyC] with z hz
-    exact (extendAlong_eq_self hι.injective hsupp hz).symm
+  exact DifferentialGeometry.Topology.Homeomorph.continuous_extend_of_isOpenEmbedding
+    hι hC he hsupp
 
 theorem exists_homeo_extension [T2Space Y] {ι : X → Y} (hι : IsOpenEmbedding ι) {C : Set X}
     (hC : IsCompact C) (e : X ≃ₜ X) (hsupp : ∀ x, x ∉ C → e x = x) :
     ∃ e' : Y ≃ₜ Y, (∀ x, e' (ι x) = ι (e x)) ∧ ∀ y, y ∉ ι '' C → e' y = y := by
-  have hsupp' : ∀ x, x ∉ C → e.symm x = x := fun x hx => by
-    rw [e.symm_apply_eq]; exact (hsupp x hx).symm
-  refine ⟨{ toFun := extendAlong ι e
-            invFun := extendAlong ι e.symm
-            left_inv := ?_
-            right_inv := ?_
-            continuous_toFun := continuous_extendAlong hι hC e.continuous hsupp
-            continuous_invFun := continuous_extendAlong hι hC e.symm.continuous hsupp' },
-    fun x => extendAlong_apply hι.injective e x,
-    fun y hy => extendAlong_eq_self hι.injective hsupp hy⟩
-  · intro y
-    by_cases hr : y ∈ range ι
-    · obtain ⟨x, rfl⟩ := hr
-      simp only [extendAlong_apply hι.injective, Homeomorph.symm_apply_apply]
-    · simp only [extendAlong_apply_of_notMem ι _ hr]
-  · intro y
-    by_cases hr : y ∈ range ι
-    · obtain ⟨x, rfl⟩ := hr
-      simp only [extendAlong_apply hι.injective, Homeomorph.apply_symm_apply]
-    · simp only [extendAlong_apply_of_notMem ι _ hr]
+  exact DifferentialGeometry.Topology.Homeomorph.exists_extension_of_isOpenEmbedding hι hC e hsupp
 
 end DifferentialGeometry.RicciFlow.LongTime

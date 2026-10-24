@@ -157,6 +157,86 @@ theorem image_eq_union_of_quadratic_cap_formulas
       refine ⟨z, hz, ?_⟩
       rw [h₁ z hz hhi, hq, hF x hx, hCx]
 
+private lemma sqrt_ratio_pos {b c : ℝ} (hbc : b < c) {t : ℝ} (ht : t ≤ b) :
+    0 < (t - c) / (b - c) :=
+  div_pos_of_neg_of_neg (sub_neg.mpr (ht.trans_lt hbc)) (sub_neg.mpr hbc)
+
+private lemma norm_sq_sqrt_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {b c : ℝ} (hbc : b < c) {t : ℝ} (ht : t ≤ b) (x : E) :
+    ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 = (t - c) / (b - c) * ‖x‖ ^ 2 := by
+  rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow,
+    Real.sq_sqrt (sqrt_ratio_pos hbc ht).le]
+
+private lemma sqrt_ratio_mul_sq {b c r : ℝ} (hb : b = c - r ^ 2 / 2) (hbc : b < c) (t : ℝ) :
+    (t - c) / (b - c) * r ^ 2 = 2 * (c - t) := by
+  rw [div_mul_eq_mul_div, div_eq_iff (sub_ne_zero.mpr hbc.ne), hb]
+  ring
+
+private lemma le_level_iff_mem_closedBall {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {b c r : ℝ} (hbc : b < c) (hr : 0 < r) (hb : b = c - r ^ 2 / 2) {t : ℝ} (ht : t ≤ b)
+    (x : E) :
+    t ≤ c - ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 / 2 ↔ x ∈ closedBall (0 : E) r := by
+  rw [mem_closedBall_zero_iff, ← sq_le_sq₀ (norm_nonneg x) hr.le, norm_sq_sqrt_smul hbc ht]
+  have htop := sqrt_ratio_mul_sq hb hbc t
+  constructor
+  · intro h
+    apply (mul_le_mul_iff_right₀ (sqrt_ratio_pos hbc ht)).mp
+    nlinarith only [h, htop]
+  · intro h
+    have hh := mul_le_mul_of_nonneg_left h (sqrt_ratio_pos hbc ht).le
+    nlinarith only [hh, htop]
+
+private lemma eq_level_iff_mem_sphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {b c r : ℝ} (hbc : b < c) (hr : 0 < r) (hb : b = c - r ^ 2 / 2) {t : ℝ} (ht : t ≤ b)
+    (x : E) :
+    t = c - ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 / 2 ↔ x ∈ sphere (0 : E) r := by
+  rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg x) hr.le, norm_sq_sqrt_smul hbc ht]
+  have htop := sqrt_ratio_mul_sq hb hbc t
+  constructor
+  · intro h
+    apply mul_left_cancel₀ (sqrt_ratio_pos hbc ht).ne'
+    linarith only [h, htop]
+  · intro h
+    rw [h]
+    linarith only [htop]
+
+private theorem image_paraboloid_eq_union_of_levelCondition
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (D A : E × ℝ → F) (G : ℝ → E → F)
+    {a b c r : ℝ} (hr : 0 < r) (hab : a ≤ b) (hb : b = c - r ^ 2 / 2)
+    (hlo : ∀ t ≤ b, ∀ x, D (Real.sqrt ((t - c) / (b - c)) • x, t) = G t x)
+    (hhi : ∀ t, b ≤ t → ∀ x ∈ closedBall (0 : E) r, D (x, t) = A (x, t))
+    {P : ℝ → ℝ → Prop} {S : Set E}
+    (hP : ∀ t ≤ b, ∀ x, P t (c - ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 / 2) ↔ x ∈ S)
+    (hPle : ∀ t y, P t y → t ≤ y) :
+    D '' {p | a ≤ p.2 ∧ P p.2 (c - ‖p.1‖ ^ 2 / 2)} =
+      (fun p : E × ℝ => G p.2 p.1) '' (S ×ˢ Icc a b) ∪
+      A '' {p | p.1 ∈ closedBall (0 : E) r ∧ p.2 ∈ Icc b (c - ‖p.1‖ ^ 2 / 2) ∧
+        P p.2 (c - ‖p.1‖ ^ 2 / 2)} := by
+  have hbc : b < c := by rw [hb]; nlinarith [sq_pos_of_pos hr]
+  apply Subset.antisymm
+  · rintro z ⟨⟨x, t⟩, ⟨hat, hPz⟩, rfl⟩
+    have hle : t ≤ c - ‖x‖ ^ 2 / 2 := hPle t _ hPz
+    by_cases htb : t ≤ b
+    · let y := (Real.sqrt ((t - c) / (b - c)))⁻¹ • x
+      have hy : Real.sqrt ((t - c) / (b - c)) • y = x := by
+        dsimp [y]
+        rw [smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.mpr (sqrt_ratio_pos hbc htb)).ne', one_smul]
+      refine Or.inl ⟨(y, t), ⟨?_, hat, htb⟩, ?_⟩
+      · exact (hP t htb y).mp (by rw [hy]; exact hPz)
+      · change G t y = D (x, t)
+        rw [← hlo t htb y, hy]
+    · have htb' : b < t := lt_of_not_ge htb
+      have hx : x ∈ closedBall (0 : E) r := by
+        rw [mem_closedBall_zero_iff]
+        apply (sq_le_sq₀ (norm_nonneg x) hr.le).mp
+        nlinarith only [hle, htb', hb]
+      exact Or.inr ⟨(x, t), ⟨hx, ⟨htb'.le, hle⟩, hPz⟩, (hhi t htb'.le x hx).symm⟩
+  · rintro z (⟨⟨x, t⟩, ⟨hx, hat, htb⟩, rfl⟩ | ⟨⟨x, t⟩, ⟨hx, hIcc, hPz⟩, rfl⟩)
+    · exact ⟨(Real.sqrt ((t - c) / (b - c)) • x, t), ⟨hat, (hP t htb x).mpr hx⟩, hlo t htb x⟩
+    · have hbt : b ≤ t := (mem_Icc.mp hIcc).1
+      exact ⟨(x, t), ⟨hab.trans hbt, hPz⟩, hhi t hbt x hx⟩
+
 theorem image_paraboloid_cap_eq_union
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (D A : E × ℝ → F) (G : ℝ → E → F)
@@ -168,48 +248,15 @@ theorem image_paraboloid_cap_eq_union
       (fun p : E × ℝ => G p.2 p.1) '' (closedBall 0 r ×ˢ Icc a b) ∪
       A '' {p | p.1 ∈ closedBall (0 : E) r ∧ p.2 ∈ Icc b (c - ‖p.1‖ ^ 2 / 2)} := by
   have hbc : b < c := by rw [hb]; nlinarith [sq_pos_of_pos hr]
-  have hratio (t : ℝ) (ht : t ≤ b) : 0 < (t - c) / (b - c) :=
-    div_pos_of_neg_of_neg (sub_neg.mpr (ht.trans_lt hbc)) (sub_neg.mpr hbc)
-  have hscale (t : ℝ) (ht : t ≤ b) (x : E) :
-      ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 = (t - c) / (b - c) * ‖x‖ ^ 2 := by
-    rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow, Real.sq_sqrt (hratio t ht).le]
-  have htop (t : ℝ) : (t - c) / (b - c) * r ^ 2 = 2 * (c - t) := by
-    rw [div_mul_eq_mul_div, div_eq_iff (sub_ne_zero.mpr hbc.ne)]
-    rw [hb]
-    ring
-  have hbound (t : ℝ) (ht : t ≤ b) (x : E) :
-      t ≤ c - ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 / 2 ↔
-        x ∈ closedBall (0 : E) r := by
-    rw [mem_closedBall_zero_iff, ← sq_le_sq₀ (norm_nonneg x) hr.le, hscale t ht]
-    have htop' := htop t
-    constructor
-    · intro h
-      apply (mul_le_mul_iff_right₀ (hratio t ht)).mp
-      nlinarith only [h, htop']
-    · intro h
-      have hh := mul_le_mul_of_nonneg_left h (hratio t ht).le
-      nlinarith only [hh, htop']
-  apply Subset.antisymm
-  · rintro z ⟨⟨x, t⟩, ⟨hat, htc⟩, rfl⟩
-    by_cases htb : t ≤ b
-    · let y := (Real.sqrt ((t - c) / (b - c)))⁻¹ • x
-      have hy : Real.sqrt ((t - c) / (b - c)) • y = x := by
-        dsimp [y]
-        rw [smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.mpr (hratio t htb)).ne', one_smul]
-      refine Or.inl ⟨(y, t), ⟨?_, hat, htb⟩, ?_⟩
-      · exact (hbound t htb y).mp (by rwa [hy])
-      · change G t y = D (x, t)
-        rw [← hlo t htb y, hy]
-    · have hx : x ∈ closedBall (0 : E) r := by
-        rw [mem_closedBall_zero_iff]
-        apply (sq_le_sq₀ (norm_nonneg x) hr.le).mp
-        nlinarith [lt_of_not_ge htb]
-      exact Or.inr ⟨(x, t), ⟨hx, (lt_of_not_ge htb).le, htc⟩,
-        (hhi t (lt_of_not_ge htb).le x hx).symm⟩
-  · rintro z (⟨⟨x, t⟩, ⟨hx, hat, htb⟩, rfl⟩ | ⟨⟨x, t⟩, ⟨hx, hbt, htc⟩, rfl⟩)
-    · exact ⟨(Real.sqrt ((t - c) / (b - c)) • x, t),
-        ⟨hat, (hbound t htb x).mpr hx⟩, hlo t htb x⟩
-    · exact ⟨(x, t), ⟨hab.trans hbt, htc⟩, hhi t hbt x hx⟩
+  have h := image_paraboloid_eq_union_of_levelCondition (P := fun t y => t ≤ y)
+    (S := closedBall (0 : E) r) D A G hr hab hb hlo hhi
+    (fun t ht x => le_level_iff_mem_closedBall hbc hr hb ht x) (fun _ _ h => h)
+  have hset : {p : E × ℝ | p.1 ∈ closedBall (0 : E) r ∧
+      p.2 ∈ Icc b (c - ‖p.1‖ ^ 2 / 2) ∧ p.2 ≤ c - ‖p.1‖ ^ 2 / 2} =
+      {p : E × ℝ | p.1 ∈ closedBall (0 : E) r ∧ p.2 ∈ Icc b (c - ‖p.1‖ ^ 2 / 2)} := by
+    ext p
+    exact ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, (mem_Icc.mp h.2).2⟩⟩
+  simpa only [hset] using h
 
 theorem image_paraboloid_graph_eq_union
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -222,53 +269,24 @@ theorem image_paraboloid_graph_eq_union
       (fun p : E × ℝ => G p.2 p.1) '' (sphere 0 r ×ˢ Icc a b) ∪
       (fun x => A (x, c - ‖x‖ ^ 2 / 2)) '' closedBall (0 : E) r := by
   have hbc : b < c := by rw [hb]; nlinarith [sq_pos_of_pos hr]
-  have hratio (t : ℝ) (ht : t ≤ b) : 0 < (t - c) / (b - c) :=
-    div_pos_of_neg_of_neg (sub_neg.mpr (ht.trans_lt hbc)) (sub_neg.mpr hbc)
-  have hscale (t : ℝ) (ht : t ≤ b) (x : E) :
-      ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 = (t - c) / (b - c) * ‖x‖ ^ 2 := by
-    rw [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow, Real.sq_sqrt (hratio t ht).le]
-  have htop (t : ℝ) : (t - c) / (b - c) * r ^ 2 = 2 * (c - t) := by
-    rw [div_mul_eq_mul_div, div_eq_iff (sub_ne_zero.mpr hbc.ne), hb]
-    ring
-  have hbound (t : ℝ) (ht : t ≤ b) (x : E) :
-      t = c - ‖Real.sqrt ((t - c) / (b - c)) • x‖ ^ 2 / 2 ↔
-        x ∈ sphere (0 : E) r := by
-    rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg x) hr.le, hscale t ht]
-    have htop' := htop t
+  have hbq (x : E) (hx : x ∈ closedBall (0 : E) r) : b ≤ c - ‖x‖ ^ 2 / 2 := by
+    have hxr : ‖x‖ ≤ r := mem_closedBall_zero_iff.mp hx
+    have hsq : ‖x‖ ^ 2 ≤ r ^ 2 := by nlinarith [norm_nonneg x]
+    rw [hb]
+    linarith
+  have h := image_paraboloid_eq_union_of_levelCondition (P := fun t y => t = y)
+    (S := sphere (0 : E) r) D A G hr hab hb hlo hhi
+    (fun t ht x => eq_level_iff_mem_sphere hbc hr hb ht x) (fun _ _ h => le_of_eq h)
+  have hset : {p : E × ℝ | p.1 ∈ closedBall (0 : E) r ∧
+      p.2 ∈ Icc b (c - ‖p.1‖ ^ 2 / 2) ∧ p.2 = c - ‖p.1‖ ^ 2 / 2} =
+      (fun x => (x, c - ‖x‖ ^ 2 / 2)) '' closedBall (0 : E) r := by
+    ext p
     constructor
-    · intro h
-      apply mul_left_cancel₀ (hratio t ht).ne'
-      linarith only [h, htop']
-    · intro h
-      rw [h]
-      linarith only [htop']
-  apply Subset.antisymm
-  · rintro z ⟨⟨x, t⟩, ⟨hat, htc⟩, rfl⟩
-    by_cases htb : t ≤ b
-    · let y := (Real.sqrt ((t - c) / (b - c)))⁻¹ • x
-      have hy : Real.sqrt ((t - c) / (b - c)) • y = x := by
-        dsimp [y]
-        rw [smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.mpr (hratio t htb)).ne', one_smul]
-      refine Or.inl ⟨(y, t), ⟨?_, hat, htb⟩, ?_⟩
-      · exact (hbound t htb y).mp (by rwa [hy])
-      · change G t y = D (x, t)
-        rw [← hlo t htb y, hy]
-    · have hx : x ∈ closedBall (0 : E) r := by
-        rw [mem_closedBall_zero_iff]
-        apply (sq_le_sq₀ (norm_nonneg x) hr.le).mp
-        nlinarith [lt_of_not_ge htb]
-      refine Or.inr ⟨x, hx, ?_⟩
-      change A (x, c - ‖x‖ ^ 2 / 2) = D (x, t)
-      rw [← htc]
-      exact (hhi t (lt_of_not_ge htb).le x hx).symm
-  · rintro z (⟨⟨x, t⟩, ⟨hx, hat, htb⟩, rfl⟩ | ⟨x, hx, rfl⟩)
-    · exact ⟨(Real.sqrt ((t - c) / (b - c)) • x, t),
-        ⟨hat, (hbound t htb x).mpr hx⟩, hlo t htb x⟩
-    · have hbt : b ≤ c - ‖x‖ ^ 2 / 2 := by
-        have hn := (sq_le_sq₀ (norm_nonneg x) hr.le).mpr (mem_closedBall_zero_iff.mp hx)
-        rw [hb]
-        linarith
-      exact ⟨(x, c - ‖x‖ ^ 2 / 2), ⟨hab.trans hbt, rfl⟩, hhi _ hbt x hx⟩
+    · rintro ⟨h1, h2, h3⟩
+      exact ⟨p.1, h1, Prod.ext rfl h3.symm⟩
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨hx, ⟨hbq x hx, le_rfl⟩, rfl⟩
+  simpa only [hset, image_image] using h
 
 end Function
 

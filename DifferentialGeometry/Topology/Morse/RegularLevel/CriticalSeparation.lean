@@ -1,6 +1,8 @@
 import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.Morse.CriticalPoints
 import DifferentialGeometry.Topology.Order.FiniteSeparation
+import DifferentialGeometry.Topology.Connected.FiniteSeparation
+import DifferentialGeometry.Topology.Order.RegularLevelSeparation
 
 open Set
 open scoped Manifold ContDiff
@@ -32,27 +34,10 @@ theorem exists_finite_regular_levels_separating_criticalPoints
       (∀ t ∈ L, ∀ p, f p = t → ¬ IsCriticalPointAt I f p) ∧
       ∀ S : Set M, IsPreconnected S → Disjoint S (f ⁻¹' L) →
         (S ∩ {p | IsCriticalPointAt I f p}).Subsingleton := by
-  obtain ⟨L, hL, hdisj, hbetween⟩ := (hfinite.image f).exists_finite_disjoint_inter_Ioo_nonempty
-  have hreg (t : ℝ) (ht : t ∈ L) (p : M) (hp : f p = t) :
-      ¬ IsCriticalPointAt I f p := by
-    intro hc
-    exact disjoint_left.mp hdisj ⟨p, hc, hp⟩ ht
-  refine ⟨L, hL, hreg, ?_⟩
-  intro S hS havoid p hp q hq
-  apply hinj hp.2 hq.2
-  have horder : OrdConnected (f '' S) := (hS.image f hf.continuousOn).ordConnected
-  have hnot (a : M) (ha : a ∈ S) (hac : IsCriticalPointAt I f a)
-      (b : M) (hb : b ∈ S) (hbc : IsCriticalPointAt I f b) (hab : f a < f b) : False := by
-    obtain ⟨t, htL, ht⟩ := hbetween (f a) (mem_image_of_mem f hac)
-      (f b) (mem_image_of_mem f hbc) hab
-    have htimage : t ∈ f '' S := horder.out (mem_image_of_mem f ha)
-      (mem_image_of_mem f hb) ⟨ht.1.le, ht.2.le⟩
-    obtain ⟨x, hx, hxt⟩ := htimage
-    exact disjoint_left.mp havoid hx (show f x ∈ L by rw [hxt]; exact htL)
-  rcases lt_trichotomy (f p) (f q) with hlt | heq | hgt
-  · exact False.elim (hnot p hp.1 hp.2 q hq.1 hq.2 hlt)
-  · exact heq
-  · exact False.elim (hnot q hq.1 hq.2 p hp.1 hp.2 hgt)
+  obtain ⟨L, hL, hreg, hsep⟩ :=
+    DifferentialGeometry.Topology.exists_finite_regular_levels_separating_finite_set
+      hf hfinite hinj
+  exact ⟨L, hL, fun t ht p hp hpc => hreg t ht p hpc hp, hsep⟩
 
 theorem exists_finite_regular_levels_separating_criticalPoints_of_isNondegenerate
     [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 2 M] [CompactSpace M]
@@ -66,7 +51,10 @@ theorem exists_finite_regular_levels_separating_criticalPoints_of_isNondegenerat
   have hfinite : {p | IsCriticalPointAt I f p}.Finite := by
     simpa only [univ_inter, criticalPoints] using finite_inter_criticalPoints_of_isCompact hf isCompact_univ
       (fun p _ hp => hnd p hp)
-  exact exists_finite_regular_levels_separating_criticalPoints hf.continuous hfinite hinj
+  obtain ⟨L, hL, hreg, hsep⟩ :=
+    DifferentialGeometry.Topology.exists_finite_regular_levels_separating_finite_set
+      hf.continuous hfinite hinj
+  exact ⟨L, hL, fun t ht p hp hpc => hreg t ht p hpc hp, hsep⟩
 
 theorem exists_pos_regular_strip_sdiff [I.Boundaryless] [IsManifold I 1 M]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f)
@@ -75,19 +63,13 @@ theorem exists_pos_regular_strip_sdiff [I.Boundaryless] [IsManifold I 1 M]
     ∃ δ > 0, IsCompact ((K ∩ f ⁻¹' Icc (c - δ) (c + δ)) \ U) ∧
       ∀ x ∈ (K ∩ f ⁻¹' Icc (c - δ) (c + δ)) \ U,
         ¬ IsCriticalPointAt I f x := by
-  let B := (K ∩ criticalPoints I f) \ U
-  have hB : IsCompact B := (hK.inter_right (isClosed_criticalPoints_of_contMDiff_one f hf)).diff hU
-  have hc : c ∉ f '' B := by
-    rintro ⟨x, hx, hxc⟩
-    exact hx.2 (hlevel x hx.1.1 hxc hx.1.2)
-  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp
-    ((hB.image hf.continuous).isClosed.isOpen_compl.mem_nhds hc)
-  refine ⟨δ / 2, half_pos hδ,
-    (hK.inter_right (isClosed_Icc.preimage hf.continuous)).diff hU, ?_⟩
+  obtain ⟨δ, hδ, hsep⟩ :=
+    DifferentialGeometry.Topology.exists_pos_forall_notMem_of_compact_inter_level_subset_open
+      hf.continuous (isClosed_criticalPoints_of_contMDiff_one f hf) hK hU hlevel
+  refine ⟨δ, hδ, (hK.inter_right (isClosed_Icc.preimage hf.continuous)).diff hU, ?_⟩
   intro x hx hxcrit
-  have hxball : f x ∈ Metric.ball c δ := by
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [hx.1.2.1, hx.1.2.2]
-  exact hball hxball ⟨x, ⟨⟨hx.1.1, hxcrit⟩, hx.2⟩, rfl⟩
+  apply hsep x hx.1.1 _ hx.2 hxcrit
+  rw [abs_le]
+  constructor <;> linarith [hx.1.2.1, hx.1.2.2]
 
 end DifferentialGeometry.Topology.Morse

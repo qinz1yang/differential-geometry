@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+import DifferentialGeometry.Topology.PathConvex
 
 set_option autoImplicit false
 
@@ -12,6 +13,7 @@ namespace Geometry
 namespace Riemannian
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Topology
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -37,28 +39,48 @@ theorem isConvexWith_smallNormalBall
       ConvexOn ℝ unitInterval
         (fun t => (riemannianEDist I O (join a b t)).toReal ^ 2)) :
     IsGeodesicallyConvexWith join (smallNormalBall (I := I) O r) := by
-  intro a ha b hb
-  obtain ⟨hcont, h0, h1⟩ := hjoin a ha b hb
-  refine ⟨hcont, h0, h1, fun t ht => ?_⟩
-  have hane : riemannianEDist I O a ≠ ⊤ := riemannianEDist_ne_top (I := I) O a
-  have hbne : riemannianEDist I O b ≠ ⊤ := riemannianEDist_ne_top (I := I) O b
-  have hta : (riemannianEDist I O a).toReal < r :=
-    (ENNReal.lt_ofReal_iff_toReal_lt hane).mp ha
-  have htb : (riemannianEDist I O b).toReal < r :=
-    (ENNReal.lt_ofReal_iff_toReal_lt hbne).mp hb
-  have hseg : t ∈ segment ℝ (0 : ℝ) (1 : ℝ) := by
-    rw [segment_eq_Icc zero_le_one]; exact ht
-  have hmax := (hconv a ha b hb).le_on_segment
-    unitInterval.zero_mem unitInterval.one_mem hseg
-  rw [h0, h1] at hmax
-  have htR : (0 : ℝ) ≤ (riemannianEDist I O (join a b t)).toReal :=
-    ENNReal.toReal_nonneg
-  have htaR : (0 : ℝ) ≤ (riemannianEDist I O a).toReal := ENNReal.toReal_nonneg
-  have htbR : (0 : ℝ) ≤ (riemannianEDist I O b).toReal := ENNReal.toReal_nonneg
-  have hlt : (riemannianEDist I O (join a b t)).toReal < r := by
-    rcases le_max_iff.mp hmax with hcase | hcase <;> nlinarith
-  exact (ENNReal.lt_ofReal_iff_toReal_lt
-    (riemannianEDist_ne_top (I := I) O (join a b t))).mpr hlt
+  by_cases hr : 0 < r
+  · have hball :
+        smallNormalBall (I := I) O r =
+          {x : M | (riemannianEDist I O x).toReal ^ 2 < r ^ 2} := by
+      ext x
+      rw [mem_smallNormalBall]
+      constructor
+      · intro hx
+        have hx' : (riemannianEDist I O x).toReal < r :=
+          (ENNReal.lt_ofReal_iff_toReal_lt
+            (riemannianEDist_ne_top (I := I) O x)).mp hx
+        exact (sq_lt_sq₀ (ENNReal.toReal_nonneg) hr.le).mpr hx'
+      · intro hx
+        have hx' : (riemannianEDist I O x).toReal < r :=
+          (sq_lt_sq₀ (ENNReal.toReal_nonneg) hr.le).mp hx
+        exact (ENNReal.lt_ofReal_iff_toReal_lt
+          (riemannianEDist_ne_top (I := I) O x)).mpr hx'
+    rw [hball]
+    simpa [IsJoinConvexWith, IsGeodesicallyConvexWith] using
+      (isJoinConvexWith_lt_of_convexOn (M := M) (join := join)
+        (f := fun x => (riemannianEDist I O x).toReal ^ 2) (r := r ^ 2) (by
+          intro a ha b hb
+          change (riemannianEDist I O a).toReal ^ 2 < r ^ 2 at ha
+          change (riemannianEDist I O b).toReal ^ 2 < r ^ 2 at hb
+          have ha' : a ∈ smallNormalBall (I := I) O r := by
+            rw [mem_smallNormalBall]
+            exact (ENNReal.lt_ofReal_iff_toReal_lt
+              (riemannianEDist_ne_top (I := I) O a)).mpr
+                ((sq_lt_sq₀ (ENNReal.toReal_nonneg) hr.le).mp ha)
+          have hb' : b ∈ smallNormalBall (I := I) O r := by
+            rw [mem_smallNormalBall]
+            exact (ENNReal.lt_ofReal_iff_toReal_lt
+              (riemannianEDist_ne_top (I := I) O b)).mpr
+                ((sq_lt_sq₀ (ENNReal.toReal_nonneg) hr.le).mp hb)
+          obtain ⟨hcont, h0, h1⟩ := hjoin a ha' b hb'
+          exact ⟨hcont, h0, h1, hconv a ha' b hb'⟩))
+  · have hball : smallNormalBall (I := I) O r = ∅ := by
+      ext x
+      rw [mem_smallNormalBall]
+      simp [ENNReal.ofReal_eq_zero.mpr (le_of_not_gt hr)]
+    rw [hball]
+    simp [IsGeodesicallyConvexWith]
 
 end Riemannian
 end Geometry

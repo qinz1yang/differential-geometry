@@ -93,7 +93,7 @@ end DifferentialGeometry.Geometry.Measure
 
 namespace DifferentialGeometry.Geometry.Measure
 
-open Bundle
+open _root_.Bundle
 
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian

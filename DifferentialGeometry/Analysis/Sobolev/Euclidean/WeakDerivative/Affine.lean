@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.AffineComposition
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
 import DifferentialGeometry.External.DeGiorgi.PositivePart
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
 
 section
 
@@ -17,71 +18,67 @@ open MeasureTheory Set
 
 namespace DeGiorgi
 
-open DifferentialGeometry.Analysis.Calculus
-
 variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private theorem integral_comp_add_smul (F : E → ℝ) (b : E)
-    {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
-    (∫ x in (fun y => b + r • y) ⁻¹' Ω, F (b + r • x)) =
-      |(r ^ Module.finrank ℝ E)⁻¹| * ∫ x in Ω, F x := by
-  let e : E ≃ᵐ E :=
-    (MeasurableEquiv.smul₀ r hr).trans (MeasurableEquiv.addLeft b)
-  have hmap : ((volume : Measure E).restrict (e ⁻¹' Ω)).map e =
-      ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • volume.restrict Ω :=
-    Measure.map_add_smul_restrict_addHaar volume b hr Ω
-  change (∫ x in e ⁻¹' Ω, F (e x)) = _
-  rw [← integral_map_equiv e, hmap, integral_smul_measure,
-    ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
 
 theorem HasWeakPartialDeriv.comp_add_smul {j : Fin d} {g f : E → ℝ} {Ω : Set E}
     (h : HasWeakPartialDeriv j g f Ω) (b : E) {r : ℝ} (hr : r ≠ 0) :
     HasWeakPartialDeriv j (fun x => r * g (b + r • x))
       (fun x => f (b + r • x)) ((fun x => b + r • x) ⁻¹' Ω) := by
+  let L : E ≃L[ℝ] E := (LinearEquiv.smulOfNeZero ℝ E r hr).toContinuousLinearEquiv
+  let e : E ≃ᴬ[ℝ] E := L.toContinuousAffineEquiv.trans (ContinuousAffineEquiv.constVAdd ℝ E b)
+  have he (x : E) : e x = b + r • x := by
+    change (ContinuousAffineEquiv.constVAdd ℝ E b) (L.toContinuousAffineEquiv x) = b + r • x
+    change b +ᵥ (L x) = b + r • x
+    change b + (LinearEquiv.smulOfNeZero ℝ E r hr) x = b + r • x
+    rw [LinearEquiv.smulOfNeZero_apply]
+  have hlin : e.toAffineEquiv.linear = L := by
+    change (L.toContinuousAffineEquiv.toAffineEquiv.trans
+      (ContinuousAffineEquiv.constVAdd ℝ E b).toAffineEquiv).linear = L
+    change L.toAffineEquiv.linear.trans (AffineEquiv.constVAdd ℝ E b).linear = L
+    rw [show (AffineEquiv.constVAdd ℝ E b).linear = LinearEquiv.refl ℝ E from rfl,
+      LinearEquiv.trans_refl]
+    rfl
+  have hweak : ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ω →
+      (∫ x in Ω, f x * fderiv ℝ φ x
+        (e.toAffineEquiv.linear (EuclideanSpace.single j 1))) =
+        -∫ x in Ω, (r * g x) * φ x := by
+    intro φ hφ hφc hφs
+    have hφ' := h φ hφ hφc hφs
+    rw [hlin]
+    change (∫ x in Ω, f x * fderiv ℝ φ x
+      ((LinearEquiv.smulOfNeZero ℝ E r hr) (EuclideanSpace.single j 1))) =
+        -∫ x in Ω, (r * g x) * φ x
+    rw [LinearEquiv.smulOfNeZero_apply]
+    have hdir (x : E) : fderiv ℝ φ x (r • EuclideanSpace.single j 1) =
+        r * fderiv ℝ φ x (EuclideanSpace.single j 1) := by
+      rw [ContinuousLinearMap.map_smul, smul_eq_mul]
+    simp_rw [hdir]
+    calc
+      (∫ x in Ω, f x * (r * fderiv ℝ φ x (EuclideanSpace.single j 1))) =
+          r * ∫ x in Ω, f x * fderiv ℝ φ x (EuclideanSpace.single j 1) := by
+        rw [← integral_const_mul]
+        apply integral_congr_ae
+        exact Filter.Eventually.of_forall fun x => by ring
+      _ = r * (-∫ x in Ω, g x * φ x) := by rw [hφ']
+      _ = -∫ x in Ω, (r * g x) * φ x := by
+        rw [show (∫ x in Ω, (r * g x) * φ x) = r * ∫ x in Ω, g x * φ x by
+          rw [← integral_const_mul]
+          apply integral_congr_ae
+          exact Filter.Eventually.of_forall fun x => by ring]
+        ring
+  have hset : e ⁻¹' Ω = (fun x => b + r • x) ⁻¹' Ω := by
+    ext x
+    rw [mem_preimage, mem_preimage, he]
+  have htransport := DifferentialGeometry.Analysis.Sobolev.weak_deriv_comp_affineEquiv
+    e (μ := volume) (ν := volume) (Ω := Ω) (v := EuclideanSpace.single j 1)
+    (U := f) (R := fun x => r * g x) hweak
+  rw [hset] at htransport
+  simp only [he] at htransport
   intro φ hφ hφc hφs
-  let S : E → E := fun x => b + r • x
-  let Ω' := S ⁻¹' Ω
-  let ψ : E → ℝ := fun z => φ (r⁻¹ • (z - b))
-  let v : E := EuclideanSpace.single j 1
-  have hψ : ContDiff ℝ (⊤ : ℕ∞) ψ := contDiff_comp_affine_inverse b r hφ
-  have hψc : HasCompactSupport ψ := hasCompactSupport_comp_affine_inverse b hr hφc
-  have hψs : tsupport ψ ⊆ Ω :=
-    tsupport_comp_affine_inverse_subset_of_preimage b hr hφs
-  have hψS (x : E) : ψ (S x) = φ x := by
-    simp [ψ, S, smul_smul, hr, sub_eq_add_neg, add_comm, add_assoc]
-  have hD (x : E) : fderiv ℝ ψ (S x) v = r⁻¹ * fderiv ℝ φ x v := by
-    simpa only [ψ, S, smul_eq_mul] using
-      fderiv_comp_affine_inverse_at_image b hr ((hφ.differentiable (by simp)) x) v
-  have hsource := h ψ hψ hψc hψs
-  change (∫ x in Ω, f x * fderiv ℝ ψ x v) = -∫ x in Ω, g x * ψ x at hsource
-  have htransport : (∫ x in Ω', f (S x) * fderiv ℝ ψ (S x) v) =
-      -∫ x in Ω', g (S x) * ψ (S x) := by
-    change (∫ x in (fun y => b + r • y) ⁻¹' Ω,
-        f (b + r • x) * fderiv ℝ ψ (b + r • x) v) =
-      -∫ x in (fun y => b + r • y) ⁻¹' Ω, g (b + r • x) * ψ (b + r • x)
-    rw [integral_comp_add_smul (fun z => f z * fderiv ℝ ψ z v) b hr Ω,
-      integral_comp_add_smul (fun z => g z * ψ z) b hr Ω, hsource, mul_neg]
-  have hleft : (∫ x in Ω', f (S x) * fderiv ℝ ψ (S x) v) =
-      r⁻¹ * ∫ x in Ω', f (S x) * fderiv ℝ φ x v := by
-    rw [← integral_const_mul]
-    apply integral_congr_ae
-    exact Filter.Eventually.of_forall fun x => by dsimp only; rw [hD x]; ring
-  have hright : (∫ x in Ω', g (S x) * ψ (S x)) =
-      ∫ x in Ω', g (S x) * φ x := by
-    apply integral_congr_ae
-    exact Filter.Eventually.of_forall fun x => by dsimp only; rw [hψS x]
-  rw [hleft, hright] at htransport
-  have hscaled := congrArg (fun z : ℝ => r * z) htransport
-  have hfactor : (∫ x in Ω', (r * g (S x)) * φ x) =
-      r * ∫ x in Ω', g (S x) * φ x := by
-    simp_rw [mul_assoc]
-    exact integral_const_mul r _
-  change (∫ x in Ω', f (S x) * fderiv ℝ φ x v) =
-    -∫ x in Ω', (r * g (S x)) * φ x
-  rw [hfactor]
-  simpa only [← mul_assoc, mul_inv_cancel₀ hr, one_mul, mul_neg] using hscaled
+  exact htransport φ hφ hφc hφs
 
 end DeGiorgi
 

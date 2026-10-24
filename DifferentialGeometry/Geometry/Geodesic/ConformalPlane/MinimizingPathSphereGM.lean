@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizerGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ConformalCompleteGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.PositiveExtensionGM
 import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SegmentDistanceGM
+import DifferentialGeometry.Topology.LevelSet.Connected
 
 set_option autoImplicit false
 
@@ -13,48 +14,80 @@ open scoped Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
 
+private lemma preimage_level_lt (d d' : ℂ → ℝ) (Ω : Set ℂ) (r : ℝ)
+    (hmem : ∀ z ∈ Ω, d' z = d z) (hnmem : ∀ z ∉ Ω, d' z = r + 1) :
+    {z : ℂ | d' z < r} = Ω ∩ d ⁻¹' Iio r := by
+  ext z
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iio]
+  by_cases hz : z ∈ Ω
+  · rw [hmem z hz]
+    exact ⟨fun h => ⟨hz, h⟩, fun h => h.2⟩
+  · rw [hnmem z hz]
+    exact ⟨fun h => absurd h (by linarith), fun h => absurd h.1 hz⟩
+
+private lemma preimage_level_le (d d' : ℂ → ℝ) (Ω : Set ℂ) (r : ℝ)
+    (hmem : ∀ z ∈ Ω, d' z = d z) (hnmem : ∀ z ∉ Ω, d' z = r + 1) :
+    {z : ℂ | d' z ≤ r} = {z | z ∈ Ω ∧ d z ≤ r} := by
+  ext z
+  simp only [Set.mem_ofPred_eq]
+  by_cases hz : z ∈ Ω
+  · rw [hmem z hz, and_iff_right hz]
+  · rw [hnmem z hz]
+    exact ⟨fun h => absurd h (by linarith), fun h => absurd h.1 hz⟩
+
 theorem exists_mem_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ} (hd : ContinuousOn d Ω)
     {p : ℂ} (hp : p ∈ Ω) {r : ℝ} (hpr : d p < r) (hK : IsCompact {z | z ∈ Ω ∧ d z ≤ r}) :
     ∃ y, y ∈ Ω ∧ d y = r := by
-  by_contra hne'
-  have hne : ∀ z ∈ Ω, d z ≠ r := fun z hz h => hne' ⟨z, hz, h⟩
-  have hB : IsOpen (Ω ∩ d ⁻¹' Iio r) := hd.isOpen_inter_preimage hΩ isOpen_Iio
-  have hBK : Ω ∩ d ⁻¹' Iio r = {z | z ∈ Ω ∧ d z ≤ r} := by
-    ext z
-    constructor
-    · rintro ⟨hz, hlt⟩
-      exact ⟨hz, le_of_lt hlt⟩
-    · rintro ⟨hz, hle⟩
-      exact ⟨hz, lt_of_le_of_ne hle (hne z hz)⟩
-  have hclo : IsClopen (Ω ∩ d ⁻¹' Iio r) := ⟨hBK ▸ hK.isClosed, hB⟩
-  rcases isClopen_iff.mp hclo with h | h
-  · have : p ∈ Ω ∩ d ⁻¹' Iio r := ⟨hp, hpr⟩
-    rw [h] at this
-    exact this
-  · rw [hBK] at h
-    rw [h] at hK
-    exact noncompact_univ ℂ hK
+  classical
+  let d' : ℂ → ℝ := fun z => if z ∈ Ω then d z else r + 1
+  have hmem : ∀ z ∈ Ω, d' z = d z := fun z hz =>
+    ite_eq_left hz
+  have hnmem : ∀ z ∉ Ω, d' z = r + 1 := fun z hz =>
+    ite_eq_right hz
+  obtain ⟨y, hy⟩ := DifferentialGeometry.Topology.exists_eq_of_isCompact_sublevel
+    (d := d') (r := r)
+    (by rw [preimage_level_lt d d' Ω r hmem hnmem]
+        exact hd.isOpen_inter_preimage hΩ isOpen_Iio)
+    (by rw [preimage_level_le d d' Ω r hmem hnmem]; exact hK.isClosed)
+    (by rw [preimage_level_le d d' Ω r hmem hnmem]; exact hK)
+    (by rw [hmem p hp]; exact hpr)
+  have hyΩ : y ∈ Ω := by
+    by_contra hyΩ
+    rw [hnmem y hyΩ] at hy
+    linarith
+  exact ⟨y, hyΩ, by rwa [hmem y hyΩ] at hy⟩
 
 theorem mem_ball_of_avoid_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {d : ℂ → ℝ}
     (hd : ContinuousOn d Ω) {r : ℝ} (hK : IsCompact {z | z ∈ Ω ∧ d z ≤ r}) {γ : ℝ → ℂ}
     (hγ : Continuous γ) {a b : ℝ} (hab : a < b) (hγa : γ a ∈ Ω ∧ d (γ a) < r)
     (havoid : ∀ t ∈ Ico a b, ¬ (γ t ∈ Ω ∧ d (γ t) = r)) :
     ∀ t ∈ Ico a b, γ t ∈ Ω ∧ d (γ t) < r := by
-  have hB : IsOpen (Ω ∩ d ⁻¹' Iio r) := hd.isOpen_inter_preimage hΩ isOpen_Iio
-  have hKc : IsOpen {z | z ∈ Ω ∧ d z ≤ r}ᶜ := hK.isClosed.isOpen_compl
-  have hdisj : Disjoint (Ω ∩ d ⁻¹' Iio r) {z | z ∈ Ω ∧ d z ≤ r}ᶜ :=
-    Set.disjoint_left.mpr fun z hz hz' => hz' ⟨hz.1, le_of_lt hz.2⟩
-  have hsub : γ '' Ico a b ⊆ (Ω ∩ d ⁻¹' Iio r) ∪ {z | z ∈ Ω ∧ d z ≤ r}ᶜ := by
-    rintro _ ⟨t, ht, rfl⟩
-    by_cases hk : γ t ∈ {z | z ∈ Ω ∧ d z ≤ r}
-    · exact Or.inl ⟨hk.1, lt_of_le_of_ne hk.2 fun heq => havoid t ht ⟨hk.1, heq⟩⟩
-    · exact Or.inr hk
-  have hne : (γ '' Ico a b ∩ (Ω ∩ d ⁻¹' Iio r)).Nonempty :=
-    ⟨γ a, ⟨a, left_mem_Ico.mpr hab, rfl⟩, hγa.1, hγa.2⟩
-  have hpre : IsPreconnected (γ '' Ico a b) := isPreconnected_Ico.image γ hγ.continuousOn
-  have key := hpre.subset_left_of_subset_union hB hKc hdisj hsub hne
+  classical
+  let d' : ℂ → ℝ := fun z => if z ∈ Ω then d z else r + 1
+  have hmem : ∀ z ∈ Ω, d' z = d z := fun z hz =>
+    ite_eq_left hz
+  have hnmem : ∀ z ∉ Ω, d' z = r + 1 := fun z hz =>
+    ite_eq_right hz
+  have hlt : ∀ t ∈ Ico a b, d' (γ t) < r := by
+    refine DifferentialGeometry.Topology.mapsTo_of_avoid_levelSet
+      (d := d') (r := r) (γ := γ) ?_ ?_ hγ hab ?_ ?_
+    · rw [preimage_level_lt d d' Ω r hmem hnmem]
+      exact hd.isOpen_inter_preimage hΩ isOpen_Iio
+    · rw [preimage_level_le d d' Ω r hmem hnmem]
+      exact hK.isClosed
+    · rw [hmem (γ a) hγa.1]
+      exact hγa.2
+    · intro t ht heq
+      by_cases htΩ : γ t ∈ Ω
+      · exact havoid t ht ⟨htΩ, by rwa [hmem (γ t) htΩ] at heq⟩
+      · rw [hnmem (γ t) htΩ] at heq
+        linarith
   intro t ht
-  exact key ⟨t, ht, rfl⟩
+  have h := hlt t ht
+  by_cases htΩ : γ t ∈ Ω
+  · exact ⟨htΩ, by rwa [hmem (γ t) htΩ] at h⟩
+  · rw [hnmem (γ t) htΩ] at h
+    linarith
 
 theorem exists_minimizing_path_to_sphere {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam u d : ℂ → ℝ}
     (hlam : ContDiffOn ℝ ∞ lam Ω) (hu : ContDiffOn ℝ ∞ u Ω)

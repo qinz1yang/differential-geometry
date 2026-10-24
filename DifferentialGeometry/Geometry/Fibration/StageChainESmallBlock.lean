@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Fibration.StageChainE
 import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
+import DifferentialGeometry.Geometry.Metric.Cfs15MarkedWitness
 
 set_option autoImplicit false
 
@@ -218,7 +219,7 @@ theorem smallBlock_eq_zero (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin 3}
   have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ (by linarith) hLΛ st
     (C.toChain.sel st) (C.toChain.hsel st) hΞ hS hmo
   have hc := hρ (cgpMarkerCentre P.toLocalChartFamily a)
-  refine block_kernel O _ hin.1 (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2)
+  refine GC.MetricGeometry.Cfs15StageOutput.linearMap_eq_zero_on_ball O _ hin.1 (fun x hx y hy' h => (hin.2.2.2 x hx y hy' h).2)
     (τ := S st * (25 / 3 * ρ (cgpMarkerCentre P.toLocalChartFamily a)))
     (fun i hi hri => ?_) hy ?_ hw hwy
   · have hl : 25 / 3 * ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ (C.toChain.sel st i) := by

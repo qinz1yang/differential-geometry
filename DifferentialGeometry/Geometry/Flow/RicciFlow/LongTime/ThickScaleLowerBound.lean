@@ -198,6 +198,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Pole
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.MetricSpace.BallTube
 
 set_option autoImplicit false
 
@@ -242,24 +243,22 @@ theorem closedBall_subset_closure_ball (p : Q.Carrier) {r : ℝ} (hr : 0 < r) :
 
 theorem exists_gt_ball_subset_of_closedBall_subset (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     {U : Set Q.Carrier} (hU : IsOpen U) (hsub : riemannianClosedBallOf ĝ p ρ ⊆ U) :
-    ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U := by
-  have hcont : Continuous (fun y => riemannianEDistOf ĝ p y) := continuous_riemannianEDist ĝ p
-  by_cases hne : (Uᶜ).Nonempty
-  · obtain ⟨x, hxC, hmin⟩ := hU.isClosed_compl.isCompact.exists_isMinOn hne hcont.continuousOn
-    have hx : ENNReal.ofReal ρ < riemannianEDistOf ĝ p x := by
-      by_contra hle
-      exact hxC (hsub (not_lt.mp hle))
-    obtain ⟨r', hr'0, hr'1, hr'2⟩ := ENNReal.lt_iff_exists_real_btwn.mp hx
-    refine ⟨r', (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hρ.le).mp hr'1, ?_⟩
-    intro y hy
-    by_contra hyU
-    have := hmin hyU
-    change riemannianEDistOf ĝ p x ≤ riemannianEDistOf ĝ p y at this
-    exact absurd (this.trans_lt hy) (not_lt.mpr hr'2.le)
-  · refine ⟨ρ + 1, by linarith, ?_⟩
-    intro y _
-    by_contra hyU
-    exact hne ⟨y, hyU⟩
+    ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U :=
+  letI : EMetricSpace Q.Carrier := inducedEMetricSpace ĝ
+  show ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf ĝ p r' ⊆ U from by
+    have hsub' : Metric.closedEBall p (ENNReal.ofReal ρ) ⊆ U := by
+      intro x hx
+      apply hsub
+      rw [Metric.mem_closedEBall] at hx
+      rw [edist_comm] at hx
+      exact hx
+    obtain ⟨r', hr', hball⟩ :=
+      DifferentialGeometry.Topology.exists_eball_subset_of_closedEBall_subset p hρ hU hsub'
+    refine ⟨r', hr', ?_⟩
+    intro x hx
+    apply hball
+    rw [Metric.mem_eball, edist_comm]
+    exact hx
 
 theorem sec_lower_on_ball_of_curvatureRadius (p : Q.Carrier) {ρ : ℝ} (hρ : 0 < ρ)
     (hcr : curvatureRadius ĝ p = ENNReal.ofReal ρ) :

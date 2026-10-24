@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Neck.ModelWitness
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Filter Set MeasureTheory Bundle
+open Filter Set MeasureTheory _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure Entropy
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian

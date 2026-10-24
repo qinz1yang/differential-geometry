@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+import DifferentialGeometry.Topology.Maps.Proper
 
 noncomputable section
 
@@ -10,11 +11,9 @@ namespace DifferentialGeometry.Topology
 variable {K X : Type*} [TopologicalSpace K] [TopologicalSpace X]
 
 theorem cubeSphereProjection_prod_quotient (n : ℕ) (K : Type*) [TopologicalSpace K] :
-    _root_.Topology.IsQuotientMap (Prod.map (id : K → K) (cubeSphereProjection n)) := by
-  have hp : IsProperMap (Prod.map (id : K → K) (cubeSphereProjection n)) :=
-    isProperMap_id.prodMap (cubeSphereProjection n).continuous.isProperMap
-  exact hp.isClosedMap.isQuotientMap hp.continuous
-    ((surjective_id : Surjective (id : K → K)).prodMap (cubeSphereProjection_surjective n))
+    _root_.Topology.IsQuotientMap (Prod.map (id : K → K) (cubeSphereProjection n)) :=
+  isQuotientMap_prodMap_id_of_isProperMap
+    (cubeSphereProjection n).continuous.isProperMap (cubeSphereProjection_surjective n) K
 
 def sphereFamilyDescendValue (n : ℕ)
     (F : C(K × (Fin (n + 1) → unitInterval), X)) (b : C(K, X))

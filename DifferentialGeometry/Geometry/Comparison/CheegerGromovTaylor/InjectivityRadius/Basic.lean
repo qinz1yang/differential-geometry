@@ -6,6 +6,9 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
 import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
+import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
+import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 
 set_option autoImplicit false
 
@@ -222,42 +225,44 @@ theorem intrinsicPullVol_le_hyperbolic_of_ricciBoundedBelowOn
           (hyperbolicRadialVolume q (Module.finrank Real E - 1) R) := by
       simpa only [Dh] using hyperbolicBall_lintegral (E := E) q hq hR
 
-private theorem ratio_le_half
-    {r L : Real} {V P : ENNReal}
-    (hL : 0 < L)
-    (harea :
-      ((⌊r / L⌋₊ : Nat) : ENNReal) * V ≤ P) :
-    ENNReal.ofReal (r / 2) * V / (V + P) ≤
-      ENNReal.ofReal (L / 2) := by
-  let N : Nat := ⌊r / L⌋₊
-  have hupper : r / L < (N : Real) + 1 := by
-    simpa only [N, Nat.cast_add, Nat.cast_one] using
-      Nat.lt_floor_add_one (r / L)
-  have hrN : r < ((N : Real) + 1) * L :=
-    (div_lt_iff₀ hL).mp hupper
-  have hrhalf : r / 2 ≤ ((N : Real) + 1) * (L / 2) := by
-    nlinarith
-  have hscale :
-      ENNReal.ofReal (r / 2) ≤
-        ((N : ENNReal) + 1) * ENNReal.ofReal (L / 2) := by
-    have hscale' := ENNReal.ofReal_le_ofReal hrhalf
-    simpa only [
-      ENNReal.ofReal_mul (by positivity : 0 ≤ (N : Real) + 1),
-      ENNReal.ofReal_add (Nat.cast_nonneg N) zero_le_one,
-      ENNReal.ofReal_natCast, ENNReal.ofReal_one] using hscale'
-  have hareaN : (N : ENNReal) * V ≤ P := by
-    simpa only [N] using harea
-  apply ENNReal.div_le_of_le_mul'
-  calc
-    ENNReal.ofReal (r / 2) * V ≤
-        (((N : ENNReal) + 1) * ENNReal.ofReal (L / 2)) * V :=
-      by gcongr
-    _ = ENNReal.ofReal (L / 2) * ((N : ENNReal) * V + V) := by
-      ring
-    _ ≤ ENNReal.ofReal (L / 2) * (P + V) := by
-      gcongr
-    _ = (V + P) * ENNReal.ofReal (L / 2) := by
-      rw [add_comm P V, mul_comm]
+private theorem isLocallyInjective_domRestrict_of_isLocalHomeomorphOn
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {f : X → Y} {U : Set X}
+    (h : IsLocalHomeomorphOn f U) :
+    IsLocallyInjective (U.domRestrict f) := by
+  intro x
+  obtain ⟨e, hx, heq⟩ := h x x.2
+  refine ⟨{y : U | y.1 ∈ e.source}, ?_, hx, ?_⟩
+  · exact e.open_source.preimage continuous_subtype_val
+  · intro y hy z hz hyz
+    apply Subtype.ext
+    apply e.injOn hy hz
+    simpa only [Set.domRestrict, heq] using hyz
+
+omit [CompleteSpace E] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
+private theorem curveDensity_radial_eq_intrinsic
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (y : M) (w : TangentSpace I y),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
+    (p : M) (w : E) :
+    curveDensity (I := I) g
+      (radialCurve (I := I) g p (normalFrame (I := I) g p w))
+      (fun i => radialJacobiField (I := I) g p
+        (normalFrame (I := I) g p w)
+        (normalBasis (I := I) g p i)) 1 =
+    curveDensity (I := I) g
+      (intrinsicGeodesic (I := I) g hEnorm p
+        (normalFrame (I := I) g p w))
+      (fun i t => intrinsicJacobi (I := I) g hEnorm p
+        (normalFrame (I := I) g p w)
+        ((normalBasis (I := I) g p) i) t) 1 := by
+  rw [radialCurve_eq_intrinsicGeodesic (I := I) g hEnorm p]
+  congr 1
+  funext i t
+  exact (congrArg (fun z : TangentBundle I M => (z.snd : E))
+    (congrFun (intrinsicJacobi_eq_radialJacobiField (I := I) g hEnorm p
+      (normalFrame (I := I) g p w)
+      (normalBasis (I := I) g p i)) t)).symm
 
 omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
@@ -371,7 +376,7 @@ private theorem flatLoop_ge_cheeger_gromov_taylor_on
         IsLocalHomeomorphOn
           (intrinsicFramedExp (I := I) g hEnorm p) U :=
       hloc.isLocalHomeomorphOn.mono
-        (_root_.Metric.ball_subset_ball has.le)
+        (Metric.ball_subset_ball has.le)
     have hcount :
         ∀ y ∈ S, (N : ENat) ≤
           {w : E | w ∈ U ∧
@@ -387,10 +392,115 @@ private theorem flatLoop_ge_cheeger_gromov_taylor_on
         exact_mod_cast Nat.sub_add_cancel hNge
       simpa only [U, CheegerGromovTaylor.intrinsicFiber, Set.mem_ofPred_eq,
         hENat] using hcount'
-    have harea :=
-      framed_mul_le_area (I := I) g hEnorm p hU hS
-        (m := (N : ENat)) hlocU hcount
-    simpa only [N, V, P, U, S, ENat.toENNReal_coe, intrinsicPullVol] using harea
+    have hfun : framedExpMap (I := I) g p =
+        intrinsicFramedExp (I := I) g hEnorm p := by
+      funext w
+      rw [framedExpMap_apply, intrinsicFrame_apply,
+        expMap_eq_expMapIntrinsic g hEnorm p]
+    have hlocF : IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I
+        (↑(⊤ : ℕ∞) : WithTop ℕ∞) (framedExpMap (I := I) g p)
+        (ball (0 : E) R) := by
+      simpa only [hfun] using hloc
+    have hlocFU : IsLocallyInjective
+        (U.domRestrict (framedExpMap (I := I) g p)) :=
+      isLocallyInjective_domRestrict_of_isLocalHomeomorphOn
+        (hlocF.isLocalHomeomorphOn.mono (Metric.ball_subset_ball has.le))
+    have hcountF : ∀ y ∈ S, (N : ENat) ≤
+        {w : E | w ∈ U ∧ framedExpMap (I := I) g p w = y}.encard := by
+      intro y hy
+      simpa only [hfun] using hcount y hy
+    let L : E ≃L[Real] E := normalFrame (I := I) (E := E) g p
+    let K : Set E := L '' U
+    let F : E → M := fun v =>
+      expMap (I := I) g p (show TangentSpace I p from v)
+    have hK : MeasurableSet K :=
+      L.toHomeomorph.toMeasurableEquiv.measurableSet_image.mpr hU
+    have hKdom : K ⊆ expDomain (I := I) g p := by
+      rintro v ⟨w, hw, rfl⟩
+      rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
+      exact mem_univ _
+    let e : U ≃ₜ K := L.toHomeomorph.image U
+    have hFloc : IsLocallyInjective (K.domRestrict F) := by
+      have hc := hlocFU.comp_right e.symm.continuous e.symm.injective
+      have heq : (U.domRestrict (framedExpMap (I := I) g p)) ∘ e.symm =
+          K.domRestrict F := by
+        funext v
+        change F (L (e.symm v)) = F v
+        exact congrArg F (congrArg Subtype.val (e.apply_symm_apply v))
+      rw [heq] at hc
+      exact hc
+    have hcountRaw : ∀ y ∈ S, (N : ENat) ≤
+        {v : E | v ∈ K ∧ F v = y}.encard := by
+      intro y hy
+      let A : Set E := {w : E | w ∈ U ∧
+        framedExpMap (I := I) g p w = y}
+      let B : Set E := {v : E | v ∈ K ∧ F v = y}
+      let emb : A ↪ B :=
+        { toFun := fun w =>
+            ⟨L w.1, ⟨⟨w.1, w.2.1, rfl⟩, (w.2.2 : F (L w.1) = y)⟩⟩
+          inj' := by
+            intro w z hwz
+            apply Subtype.ext
+            apply L.injective
+            exact congrArg Subtype.val hwz }
+      exact (hcountF y hy).trans (by
+        simpa only [A, B] using emb.encard_le)
+    have hareaParam :=
+      mul_riemannianVolumeMeasure_le_lintegral_paramDensity
+        (I := I) (M := M) (f := F) g
+        (isOpen_expDomain (I := I) g p) hK hKdom
+        ((contMDiffOn_expMap (I := I) g p).of_le (by norm_num))
+        hFloc hS (m := (N : ENat)) hcountRaw
+    have hcurve :=
+      lintegral_paramDensity_expMap_eq_lintegral_curveDensity
+        (I := I) g p hK hKdom
+    have hpre : (normalFrame (I := I) (E := E) g p) ⁻¹' K = U := by
+      change L ⁻¹' K = U
+      exact Set.preimage_image_eq U L.injective
+    have hcurveU :
+        (∫⁻ v in K, ENNReal.ofReal (paramDensity (I := I) g F v)
+          ∂(modelHaar (E := E))) =
+        (∫⁻ w in U, ENNReal.ofReal
+          (curveDensity (I := I) g
+            (radialCurve (I := I) g p
+              (normalFrame (I := I) (E := E) g p w))
+            (fun i => radialJacobiField (I := I) g p
+              (normalFrame (I := I) (E := E) g p w)
+              (normalBasis (I := I) g p i)) 1)
+          ∂(volume : Measure E)) := by
+      simpa only [hpre] using hcurve
+    have hRHS :
+        (∫⁻ w in U, ENNReal.ofReal
+          (curveDensity (I := I) g
+            (radialCurve (I := I) g p
+              (normalFrame (I := I) (E := E) g p w))
+            (fun i => radialJacobiField (I := I) g p
+              (normalFrame (I := I) (E := E) g p w)
+              (normalBasis (I := I) g p i)) 1)
+          ∂(volume : Measure E)) =
+        intrinsicPullVol (I := I) g hEnorm p (r₀ + s) := by
+      unfold intrinsicPullVol
+      exact setLIntegral_congr_fun hU
+        (fun w _ => congrArg ENNReal.ofReal
+          (curveDensity_radial_eq_intrinsic (I := I) g hEnorm p w))
+    have harea : (N : ENNReal) *
+        riemannianVolumeMeasure (I := I) (M := M) g S ≤
+        intrinsicPullVol (I := I) g hEnorm p (r₀ + s) := by
+      calc
+        (N : ENNReal) * riemannianVolumeMeasure (I := I) (M := M) g S ≤
+            ∫⁻ v in K, ENNReal.ofReal
+              (paramDensity (I := I) g F v)
+              ∂(modelHaar (E := E)) := hareaParam
+        _ = (∫⁻ w in U, ENNReal.ofReal
+              (curveDensity (I := I) g
+                (radialCurve (I := I) g p
+                  (normalFrame (I := I) (E := E) g p w))
+                (fun i => radialJacobiField (I := I) g p
+                  (normalFrame (I := I) (E := E) g p w)
+                  (normalBasis (I := I) g p i)) 1)
+              ∂(volume : Measure E)) := hcurveU
+        _ = intrinsicPullVol (I := I) g hEnorm p (r₀ + s) := hRHS
+    simpa only [N, V, P, U, S, ENat.toENNReal_coe] using harea
   have hratio_bound :
       ∀ L : Real, 2 * ell < L → L < r₀ →
         A₀ ≤ ENNReal.ofReal (L / 2) := by
@@ -398,7 +508,8 @@ private theorem flatLoop_ge_cheeger_gromov_taylor_on
     have hL : 0 < L := by
       linarith
     simpa only [A₀] using
-      ratio_le_half hL (harea_of_L L h2ellL hLr)
+      DifferentialGeometry.Analysis.ofReal_mul_div_add_le_half hL
+        (harea_of_L L h2ellL hLr)
   have hA₀r : A₀ ≤ ENNReal.ofReal (r₀ / 2) := by
     have hVD : V ≤ V + P := le_add_right le_rfl
     have hVratio : V / (V + P) ≤ 1 := by

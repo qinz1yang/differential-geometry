@@ -10,7 +10,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private theorem pos_of_eq_zero_of_deriv_neg_at_zeros
+theorem pos_of_eq_zero_of_deriv_neg_at_zeros
     {f : ℝ → ℝ} {a b : ℝ} (hab : a < b)
     (hf : ∀ t ∈ Icc a b, DifferentiableAt ℝ f t)
     (hneg : ∀ t ∈ Icc a b, f t = 0 → deriv f t < 0)
@@ -66,7 +66,29 @@ private theorem exists_pos_mul_add_neg_on_isCompact
   · have hneg := mul_neg_of_pos_of_neg hμ.1 (lt_of_not_ge hfx)
     linarith [hg0 x hx]
 
-theorem exists_injOn_exp_smul_zero_set_and_fderiv_neg
+private theorem exists_pos_forall_fderiv_neg
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : E × ℝ → ℝ} (hF : ContDiff ℝ 1 F)
+    {X : Set E} (hX : IsCompact X) {a b : ℝ}
+    (hvertical : ∀ p ∈ X ×ˢ Icc a b, F p = 0 → fderiv ℝ F p (0, 1) ≤ 0)
+    (hboundary : ∀ p ∈ X ×ˢ Icc a b, F p = 0 → fderiv ℝ F p (0, 1) = 0 →
+      fderiv ℝ F p (p.1, 0) < 0) :
+    ∃ δ > 0, ∀ μ ∈ Ioo (0 : ℝ) δ, ∀ p ∈ X ×ˢ Icc a b, F p = 0 →
+      μ * fderiv ℝ F p (p.1, 0) + fderiv ℝ F p (0, 1) < 0 := by
+  let K : Set (E × ℝ) := (X ×ˢ Icc a b) ∩ {p | F p = 0}
+  have hK : IsCompact K := (hX.prod isCompact_Icc).inter_right
+    (isClosed_eq hF.continuous continuous_const)
+  have hDf : Continuous (fun p : E × ℝ => fderiv ℝ F p (p.1, 0)) :=
+    (hF.continuous_fderiv (by simp)).clm_apply (continuous_fst.prodMk continuous_const)
+  have hDt : Continuous (fun p : E × ℝ => fderiv ℝ F p (0, 1)) :=
+    (hF.continuous_fderiv (by simp)).clm_apply continuous_const
+  obtain ⟨δ, hδ, hnegative⟩ := exists_pos_mul_add_neg_on_isCompact hK hDf hDt
+    (fun p hp => hvertical p hp.1 hp.2)
+    (fun p hp => hboundary p hp.1 hp.2)
+  refine ⟨δ, hδ, fun μ hμ p hp hz => ?_⟩
+  exact hnegative μ hμ p ⟨hp, hz⟩
+
+theorem exists_injOn_exp_smul_zero_set
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : E × ℝ → ℝ} (hF : ContDiff ℝ 1 F)
     {X Y : Set E} (hX : IsCompact X) (hY : IsCompact Y) (hYX : Y ⊆ interior X)
@@ -76,18 +98,8 @@ theorem exists_injOn_exp_smul_zero_set_and_fderiv_neg
       fderiv ℝ F p (p.1, 0) < 0) :
     ∃ δ > 0, ∀ μ ∈ Ioo (0 : ℝ) δ,
       InjOn (fun p : E × ℝ => Real.exp (-μ * p.2) • p.1)
-        {p | p.1 ∈ Y ∧ p.2 ∈ Icc a b ∧ F p = 0} ∧
-      ∀ p ∈ X ×ˢ Icc a b, F p = 0 → fderiv ℝ F p (μ • p.1, 1) < 0 := by
-  let K : Set (E × ℝ) := (X ×ˢ Icc a b) ∩ {p | F p = 0}
-  have hK : IsCompact K := (hX.prod isCompact_Icc).inter_right
-    (isClosed_eq hF.continuous continuous_const)
-  have hDf : Continuous (fun p : E × ℝ => fderiv ℝ F p (p.1, 0)) :=
-    (hF.continuous_fderiv (by simp)).clm_apply (continuous_fst.prodMk continuous_const)
-  have hDt : Continuous (fun p : E × ℝ => fderiv ℝ F p (0, 1)) :=
-    (hF.continuous_fderiv (by simp)).clm_apply continuous_const
-  obtain ⟨δ₁, hδ₁, hnegative⟩ := exists_pos_mul_add_neg_on_isCompact hK hDf hDt
-    (fun p hp => hvertical p hp.1 hp.2)
-    (fun p hp => hboundary p hp.1 hp.2)
+        {p | p.1 ∈ Y ∧ p.2 ∈ Icc a b ∧ F p = 0} := by
+  obtain ⟨δ₁, hδ₁, hnegative⟩ := exists_pos_forall_fderiv_neg hF hX hvertical hboundary
   let L : Set (E × (ℝ × ℝ)) := Y ×ˢ (Icc a b ×ˢ Icc a b)
   have hL : IsCompact L := hY.prod (isCompact_Icc.prod isCompact_Icc)
   have hnear : ∀ᶠ μ in 𝓝 (0 : ℝ), ∀ p ∈ L,
@@ -129,22 +141,16 @@ theorem exists_injOn_exp_smul_zero_set_and_fderiv_neg
         have hzX : z t ∈ X := interior_subset
           (hδ₂bound hμ₂ (p.1, p.2, t) ⟨hp.1, hp.2.1, htI⟩)
         rw [(hfd t).deriv]
-        exact hnegative μ hμ₁ (z t, t) ⟨⟨hzX, htI⟩, ht0⟩)
+        exact hnegative μ hμ₁ (z t, t) ⟨hzX, htI⟩ ht0)
       (by dsimp only [f]; rw [hz₀]; exact hp.2.2)
       (by dsimp only [f]; rw [hz₁]; exact hq.2.2)
     exact Prod.ext (by rw [← hz₀, ht, hz₁]) ht
-  refine ⟨?_, ?_⟩
-  · intro p hp q hq heq
-    rcases le_total p.2 q.2 with hpq | hqp
-    · exact hequal p hp q hq hpq heq
-    · exact (hequal q hq p hp hqp heq.symm).symm
-  · intro p hp hz
-    have hv : (μ • p.1, (1 : ℝ)) = μ • (p.1, (0 : ℝ)) + (0, 1) := by
-      ext <;> simp
-    rw [hv, map_add, map_smul, smul_eq_mul]
-    exact hnegative μ hμ₁ p ⟨hp, hz⟩
+  intro p hp q hq heq
+  rcases le_total p.2 q.2 with hpq | hqp
+  · exact hequal p hp q hq hpq heq
+  · exact (hequal q hq p hp hqp heq.symm).symm
 
-theorem exists_injOn_exp_smul_zero_set
+theorem exists_injOn_exp_smul_zero_set_and_fderiv_neg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : E × ℝ → ℝ} (hF : ContDiff ℝ 1 F)
     {X Y : Set E} (hX : IsCompact X) (hY : IsCompact Y) (hYX : Y ⊆ interior X)
@@ -154,10 +160,17 @@ theorem exists_injOn_exp_smul_zero_set
       fderiv ℝ F p (p.1, 0) < 0) :
     ∃ δ > 0, ∀ μ ∈ Ioo (0 : ℝ) δ,
       InjOn (fun p : E × ℝ => Real.exp (-μ * p.2) • p.1)
-        {p | p.1 ∈ Y ∧ p.2 ∈ Icc a b ∧ F p = 0} := by
-  obtain ⟨δ, hδ, hspec⟩ := exists_injOn_exp_smul_zero_set_and_fderiv_neg
-    hF hX hY hYX hvertical hboundary
-  exact ⟨δ, hδ, fun μ hμ => (hspec μ hμ).1⟩
+        {p | p.1 ∈ Y ∧ p.2 ∈ Icc a b ∧ F p = 0} ∧
+      ∀ p ∈ X ×ˢ Icc a b, F p = 0 → fderiv ℝ F p (μ • p.1, 1) < 0 := by
+  obtain ⟨δ₁, hδ₁, hnegative⟩ := exists_pos_forall_fderiv_neg hF hX hvertical hboundary
+  obtain ⟨δ₂, hδ₂, hinj⟩ := exists_injOn_exp_smul_zero_set hF hX hY hYX hvertical hboundary
+  refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, fun μ hμ => ?_⟩
+  refine ⟨hinj μ ⟨hμ.1, hμ.2.trans_le (min_le_right δ₁ δ₂)⟩, ?_⟩
+  intro p hp hz
+  have hv : (μ • p.1, (1 : ℝ)) = μ • (p.1, (0 : ℝ)) + (0, 1) := by
+    ext <;> simp
+  rw [hv, map_add, map_smul, smul_eq_mul]
+  exact hnegative μ ⟨hμ.1, hμ.2.trans_le (min_le_left δ₁ δ₂)⟩ p hp hz
 
 private theorem vertical_radial_fderiv_add_mul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

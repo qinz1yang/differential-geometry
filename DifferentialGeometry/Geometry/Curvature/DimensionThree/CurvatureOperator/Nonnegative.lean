@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Cone
 
 set_option autoImplicit false
 noncomputable section
@@ -14,19 +15,8 @@ theorem metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_if
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3) :
     metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) ↔
       ∀ v w : TangentSpace I x, 0 ≤ metricRm04StandardAt g x v w w v := by
-  constructor
-  · intro h v w
-    have hq := mem_algebraicCurvatureOperatorNonnegativeCone.mp h 1
-      (fun _ => 1) (fun _ => v) (fun _ => w)
-    simpa only [algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one, one_mul,
-      metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using hq
-  · intro h
-    apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
-    intro n c v w
-    obtain ⟨a, b, _hgram, hvalue⟩ :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.three_bivector_quadratic_realized
-        g x hdim (metricAlgebraicCurvatureTensorAt g x) c v w
-    rw [← hvalue]
-    simpa only [metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using h a b
+  simpa only [metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using
+    mem_algebraicCurvatureOperatorNonnegativeCone_iff_forall_sectionalNonnegative
+      (I := I) (M := M) hdim (metricAlgebraicCurvatureTensorAt g x)
 
 end DifferentialGeometry.Geometry.Curvature

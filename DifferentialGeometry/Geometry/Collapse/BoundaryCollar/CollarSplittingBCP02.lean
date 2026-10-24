@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightBCP01Applications
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 
 set_option autoImplicit false
 

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSideExtension
+import DifferentialGeometry.Topology.ClosedBallImage
 
 open Set Metric Topology
 
@@ -94,51 +95,14 @@ theorem norm_lt_one_of_isOpen_subset_closedBall {E : Type*} [NormedAddCommGroup 
 theorem norm_lt_one_of_closedBall_homeomorph
     (γ : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ
       closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1)
-    (x : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (hx : ‖x.val‖ < 1) : ‖(γ x).val‖ < 1 := by
-  classical
-  let G : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := fun y =>
-    if h : y ∈ closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 then (γ ⟨y, h⟩).val else y
-  let U := ball (0 : EuclideanSpace ℝ (Fin 2)) 1
-  have hmem : ∀ y ∈ U, y ∈ closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
-    fun y hy => ball_subset_closedBall hy
-  have hGU : ∀ y (hy : y ∈ U), G y = (γ ⟨y, hmem y hy⟩).val := fun y hy => dite_eq_left _
-  have hcont : ContinuousOn G U := by
-    rw [continuousOn_iff_continuous_domRestrict]
-    have hc : Continuous (fun y : U => (γ ⟨y.val, hmem y.val y.2⟩).val) :=
-      continuous_subtype_val.comp (γ.continuous.comp (continuous_subtype_val.subtype_mk _))
-    exact hc.congr fun y => (hGU y.val y.2).symm
-  have hinj : InjOn G U := by
-    intro y hy y' hy' h
-    rw [hGU y hy, hGU y' hy'] at h
-    exact congrArg Subtype.val (γ.injective (Subtype.ext h))
-  have hopen := isOpen_image_of_continuousOn_injOn (E := EuclideanSpace ℝ (Fin 2))
-    isOpen_ball hcont hinj
-  have hsub : G '' U ⊆ closedBall 0 1 := by
-    rintro _ ⟨y, hy, rfl⟩
-    rw [hGU y hy]
-    exact (γ _).2
-  have hxU : x.val ∈ U := mem_ball_zero_iff.mpr hx
-  have h := norm_lt_one_of_isOpen_subset_closedBall hopen hsub ⟨x.val, hxU, rfl⟩
-  rw [hGU _ hxU] at h
-  exact h
+    (x : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) (hx : ‖x.val‖ < 1) : ‖(γ x).val‖ < 1 :=
+  (DifferentialGeometry.Topology.closedBallHomeomorph_maps_ball_and_sphere γ x).1.mpr hx
 
 theorem norm_eq_one_iff_of_closedBall_homeomorph
     (γ : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ
       closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1)
-    (x : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) : ‖(γ x).val‖ = 1 ↔ ‖x.val‖ = 1 := by
-  have hle : ∀ y : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1, ‖y.val‖ ≤ 1 :=
-    fun y => mem_closedBall_zero_iff.mp y.2
-  constructor
-  · intro h
-    by_contra hne
-    have h1 := norm_lt_one_of_closedBall_homeomorph γ x (lt_of_le_of_ne (hle x) hne)
-    rw [h] at h1
-    exact lt_irrefl _ h1
-  · intro h
-    by_contra hne
-    have h1 := norm_lt_one_of_closedBall_homeomorph γ.symm (γ x) (lt_of_le_of_ne (hle _) hne)
-    rw [γ.symm_apply_apply, h] at h1
-    exact lt_irrefl _ h1
+    (x : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) : ‖(γ x).val‖ = 1 ↔ ‖x.val‖ = 1 :=
+  (DifferentialGeometry.Topology.closedBallHomeomorph_maps_ball_and_sphere γ x).2
 
 noncomputable def rimHomeomorph
     (γ : closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ

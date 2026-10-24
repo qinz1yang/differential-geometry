@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTermina
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedLeafC11KX
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Compactness.GuardWindow
 
 set_option autoImplicit false
 
@@ -39,37 +40,16 @@ theorem exists_guard_window {P : OrientedThreeStage.{u}} {a T : ℝ} (A : P.Clos
   have hTmem : T ∈ (RealTimeInterval.closed a T A.lt.le).carrier := by
     change T ∈ Icc a T
     exact ⟨A.lt.le, le_rfl⟩
-  have h1 : Continuous (fun x : P.Carrier => ((T, x) : ℝ × P.Carrier)) :=
+  have hfun : Continuous (fun x : P.Carrier => ((T, x) : ℝ × P.Carrier)) :=
     continuous_const.prodMk continuous_id
-  have h2 := A.equation.scalarCont.comp_continuous h1 (fun x => ⟨hTmem, mem_univ x⟩)
-  obtain ⟨Mb, hMb⟩ := isCompact_univ.bddAbove_image h2.continuousOn
-  have hMb' : ∀ x, A.flow.scalar T x ≤ Mb := fun x => hMb ⟨x, mem_univ x, rfl⟩
-  have hK : 0 < |Mb| + |q| + 1 :=
-    add_pos_of_nonneg_of_pos (add_nonneg (abs_nonneg Mb) (abs_nonneg q)) zero_lt_one
-  have hCt : 0 < (Ct : ℝ) + 1 :=
-    add_pos_of_nonneg_of_pos Ct.coe_nonneg zero_lt_one
-  have hden : 0 < 2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1) :=
-    mul_pos (mul_pos zero_lt_two hCt) hK
-  obtain ⟨τ, hτ, hb⟩ : ∃ τ : ℝ, 0 < τ ∧ (Ct : ℝ) * (|Mb| + |q| + 1) * τ ≤ 1 / 2 := by
-    refine ⟨1 / (2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1)), one_div_pos.mpr hden, ?_⟩
-    rw [mul_one_div, div_le_iff₀ hden]
-    calc
-      (Ct : ℝ) * (|Mb| + |q| + 1) ≤ ((Ct : ℝ) + 1) * (|Mb| + |q| + 1) :=
-        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hK.le
-      _ = 1 / 2 * (2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1)) := by ring
-  refine ⟨max c (T - τ), le_max_left _ _, max_lt hc (sub_lt_self T hτ), fun y t hct htT => ?_⟩
-  have hR : A.flow.scalar T y ≤ |Mb| + |q| + 1 := by
-    calc
-      A.flow.scalar T y ≤ Mb := hMb' y
-      _ ≤ |Mb| := le_abs_self Mb
-      _ ≤ |Mb| + |q| := le_add_of_nonneg_right (abs_nonneg q)
-      _ ≤ |Mb| + |q| + 1 := le_add_of_nonneg_right zero_le_one
-  have hqM : q ≤ |Mb| + |q| + 1 := by
-    calc
-      q ≤ |q| := le_abs_self q
-      _ ≤ |Mb| + |q| := le_add_of_nonneg_left (abs_nonneg Mb)
-      _ ≤ |Mb| + |q| + 1 := le_add_of_nonneg_right zero_le_one
-  exact guardKX_of_ceiling Ct.coe_nonneg hR hqM htT ((le_max_right _ _).trans hct) hb
+  have h2 := A.equation.scalarCont.comp_continuous hfun (fun x => ⟨hTmem, mem_univ x⟩)
+  obtain ⟨c', hcc', hc'T, hbound⟩ :=
+    DifferentialGeometry.exists_guard_window_of_compact
+      (R := fun y : P.Carrier => A.flow.scalar T y) h2
+      (q := q) (Ct := (Ct : ℝ)) (T := T) (c := c) Ct.coe_nonneg hc
+  refine ⟨c', hcc', hc'T, ?_⟩
+  intro y t hct htT
+  simpa only [GuardKX] using hbound y t hct htT
 
 def GuardedTL2Leaf : Prop :=
   ∀ (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)

@@ -6,6 +6,7 @@ Authors: Yuan Liao
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+import DifferentialGeometry.Topology.Order.MonotoneLimit
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology
@@ -38,34 +39,20 @@ theorem IsDescendingConnection.strictAnti {f : M → ℝ}
 theorem IsDescendingConnection.value_mem_Ioo {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {v : (x : M) → TangentSpace I x}
     {p q : M} {γ : ℝ → M} (hγ : IsDescendingConnection I f v p q γ) (t : ℝ) :
-    f (γ t) ∈ Ioo (f q) (f p) := by
-  have ha := hγ.strictAnti hf
-  have hupper (s : ℝ) : f (γ s) ≤ f p := by
-    apply ge_of_tendsto ((hf.continuous.tendsto p).comp hγ.2.1)
-    exact eventually_atBot.mpr ⟨s, fun u hu => ha.antitone hu⟩
-  have hlower (s : ℝ) : f q ≤ f (γ s) := by
-    apply le_of_tendsto ((hf.continuous.tendsto q).comp hγ.2.2.1)
-    exact eventually_atTop.mpr ⟨s, fun u hu => ha.antitone hu⟩
-  exact ⟨(hlower (t + 1)).trans_lt (ha (by linarith)),
-    (ha (by linarith : t - 1 < t)).trans_le (hupper (t - 1))⟩
+    f (γ t) ∈ Ioo (f q) (f p) :=
+  (hγ.strictAnti hf).mem_Ioo_of_tendsto
+    ((hf.continuous.tendsto p).comp hγ.2.1)
+    ((hf.continuous.tendsto q).comp hγ.2.2.1) t
 
 theorem IsDescendingConnection.existsUnique_level_time {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {v : (x : M) → TangentSpace I x}
     {p q : M} {γ : ℝ → M} (hγ : IsDescendingConnection I f v p q γ)
-    {c : ℝ} (hc : c ∈ Ioo (f q) (f p)) : ∃! t, f (γ t) = c := by
-  have hcont : Continuous (f ∘ γ) :=
-    continuous_iff_continuousAt.mpr fun t =>
-      (hasDerivAt_df_comp_integralCurve f hf v hγ.1 t).continuousAt
-  have hlow : ∀ᶠ t in atTop, f (γ t) ≤ c := by
-    filter_upwards [((hf.continuous.tendsto q).comp hγ.2.2.1).eventually
-      (gt_mem_nhds hc.1)] with t ht
-    exact ht.le
-  have hhigh : ∀ᶠ t in atBot, c ≤ f (γ t) := by
-    filter_upwards [((hf.continuous.tendsto p).comp hγ.2.1).eventually
-      (lt_mem_nhds hc.2)] with t ht
-    exact ht.le
-  obtain ⟨t, ht⟩ := intermediate_value_univ₂_eventually₂ hcont continuous_const hlow hhigh
-  exact ⟨t, ht, fun s hs => (hγ.strictAnti hf).injective (hs.trans ht.symm)⟩
+    {c : ℝ} (hc : c ∈ Ioo (f q) (f p)) : ∃! t, f (γ t) = c :=
+  (hγ.strictAnti hf).existsUnique_eq_of_tendsto
+    (continuous_iff_continuousAt.mpr fun t =>
+      (hasDerivAt_df_comp_integralCurve f hf v hγ.1 t).continuousAt)
+    ((hf.continuous.tendsto p).comp hγ.2.1)
+    ((hf.continuous.tendsto q).comp hγ.2.2.1) hc
 
 theorem IsDescendingConnection.connectingLocus_inter_level {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {v : (x : M) → TangentSpace I x}

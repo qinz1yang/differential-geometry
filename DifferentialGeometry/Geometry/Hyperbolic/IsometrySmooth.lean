@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
+import DifferentialGeometry.Topology.Covering.Smooth.Descent
 
 noncomputable section
 
@@ -34,15 +35,8 @@ theorem contMDiff_isometryEquiv_of_covering {n : ℕ∞ω}
   have hcomm (x : Hyperboloid E) : p (f x) = a (q x) := congrFun hproj x
   obtain ⟨e, he⟩ := Hyperboloid.exists_isometryEquiv_eq_lift q p hq hp hqball hpball a f hcomm
   have hecomm (x : Hyperboloid E) : p (e x) = a (q x) := by rw [he]; exact hcomm x
-  have hpe : ContMDiff 𝓘(ℝ, E) J n (p ∘ e) := hpd.comp (Hyperboloid.contMDiff_isometryEquiv e)
-  intro x
-  obtain ⟨x₀, rfl⟩ := hqs x
-  have hlocal := hqd x₀
-  have hcomp := hpe.contMDiffAt.comp (q x₀) hlocal.contMDiffAt_localInverse
-  apply hcomp.congr_of_eventuallyEq
-  filter_upwards [hlocal.localInverse_eventuallyEq_right] with y hy
-  change a y = p (e (hlocal.localInverse y))
-  rw [hecomm]
-  exact congrArg a hy.symm
+  exact IsometryEquiv.contMDiff_of_covering (E := E) (F := F) (V := V) (W := W)
+    (I := I) (J := J) q p hq hp hqs hqd hpd a e
+    (Hyperboloid.contMDiff_isometryEquiv e) hecomm
 
 end DifferentialGeometry.Geometry.Hyperbolic

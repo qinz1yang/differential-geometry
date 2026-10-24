@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+import DifferentialGeometry.Topology.Proper.SignedFunction
+import DifferentialGeometry.Topology.Connected.DomainTrichotomy
 
 set_option autoImplicit false
 
@@ -101,31 +103,6 @@ private theorem interior_sublevel_iff_BG4 {α : Type*} [TopologicalSpace α]
       exact le_of_lt (show d q < 0 from hq)
     exact interior_maximal hsub hopen hp
 
-private theorem preconnected_face_trichotomy_BG4 {α : Type*} [TopologicalSpace α]
-    {D F s : Set α} (hD : IsClosed D) (hF : frontier D = F)
-    (hpre : IsPreconnected s) (hsat : ∀ q ∈ s, q ∈ F → s ⊆ F) :
-    s ⊆ interior D ∨ s ⊆ F ∨ s ⊆ (interior D ∪ F)ᶜ := by
-  classical
-  by_cases hmeet : ∃ q ∈ s, q ∈ F
-  · obtain ⟨q, hq, hqf⟩ := hmeet
-    exact Or.inr (Or.inl (hsat q hq hqf))
-  · push Not at hmeet
-    have hcov : s ⊆ interior D ∪ Dᶜ := by
-      intro q hq
-      by_cases hqi : q ∈ interior D
-      · exact Or.inl hqi
-      · refine Or.inr fun hqD => ?_
-        apply hmeet q hq
-        exact hF ▸ ⟨subset_closure hqD, hqi⟩
-    have hdj : Disjoint (interior D) Dᶜ :=
-      Set.disjoint_left.mpr fun x hx hxc => hxc (interior_subset hx)
-    rcases hpre.subset_or_subset isOpen_interior hD.isOpen_compl hdj hcov with h | h
-    · exact Or.inl h
-    · refine Or.inr (Or.inr fun q hq hq' => ?_)
-      rcases hq' with h1 | h1
-      · exact h hq (interior_subset h1)
-      · exact hmeet q hq h1
-
 theorem exists_zeroFaceFun {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     (k : S.ZeroIdx) :
@@ -168,7 +145,7 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
         (interior (C.toChain.actualZeroDomain k) ∪ C.toChain.actualZeroFace k)ᶜ := by
     intro y hy
-    apply preconnected_face_trichotomy_BG4 hZc hF (C.isPreconnected_edgeFibre WF hy)
+    apply IsPreconnected.subset_interior_or_frontier_or_compl hZc hF (C.isPreconnected_edgeFibre WF hy)
     intro q hq hqf q' hq'
     exact C.toChain.zeroFace_saturated (zeroTag_mem_stageTags S 1 k) hqf
       (hq'.2.trans hq.2.symm)
@@ -191,7 +168,7 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
     have h2 : 0 < C.toChain.zeroMarker k q := by nlinarith only [hR0, h1]
     exact h2.ne'
   have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
-  obtain ⟨h, hcont, hsign, hsm⟩ := exists_signed_function (X := Bs.source 1)
+  obtain ⟨h, hcont, hsign, hsm⟩ := exists_continuous_signed_function_of_proper (X := Bs.source 1)
     (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)
     (R := interior (C.toChain.actualZeroDomain k)) (P := C.toChain.actualZeroFace k)
     isOpen_interior (by rw [hunion]; exact hZc) hdisj hdich (O := O) hO

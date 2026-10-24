@@ -38,19 +38,22 @@ theorem sigma_fiber_formula {M : ConnectedClosedOrientedManifold.{u} 3}
       ∀ m, (⟨w₀, K m⟩ : Σ w, (X w).Carrier) = D m := by
   have : ConnectedSpace (Σ w, (X w).Carrier) :=
     D.toHomeomorph.connectedSpace_iff.mp inferInstance
-  obtain ⟨p⟩ := (inferInstance : Nonempty (Σ w, (X w).Carrier))
-  have hfst : IsLocallyConstant (Sigma.fst : (Σ w, (X w).Carrier) → W) :=
-    isOpen_sigma_fst_preimage
-  have hall : ∀ w, w = p.1 := fun w => by
+  obtain ⟨w₀, t, -, ht⟩ :=
+    Sigma.isConnected_iff.mp (isConnected_univ : IsConnected (Set.univ : Set (Σ w, (X w).Carrier)))
+  have hall : ∀ w, w = w₀ := fun w => by
     obtain ⟨x⟩ := (inferInstance : Nonempty (X w).Carrier)
-    exact hfst.apply_eq_of_preconnectedSpace ⟨w, x⟩ p
-  have hf := isLocalDiffeomorph_sigmaMk (I := 𝓡 3) (M := fun w => (X w).Carrier) (n := ∞) p.1
-  have hbij : Function.Bijective (Sigma.mk (β := fun w => (X w).Carrier) p.1) := by
+    have hmem : (⟨w, x⟩ : Σ w, (X w).Carrier) ∈ Sigma.mk w₀ '' t := by
+      rw [← ht]
+      exact Set.mem_univ _
+    obtain ⟨y, -, hy⟩ := hmem
+    exact (congrArg Sigma.fst hy).symm
+  have hf := isLocalDiffeomorph_sigmaMk (I := 𝓡 3) (M := fun w => (X w).Carrier) (n := ∞) w₀
+  have hbij : Function.Bijective (Sigma.mk (β := fun w => (X w).Carrier) w₀) := by
     refine ⟨sigma_mk_injective, ?_⟩
     rintro ⟨w, x⟩
     obtain rfl := hall w
     exact ⟨x, rfl⟩
-  refine ⟨p.1, hall, D.trans (hf.diffeomorphOfBijective hbij).symm, fun m => ?_⟩
+  refine ⟨w₀, hall, D.trans (hf.diffeomorphOfBijective hbij).symm, fun m => ?_⟩
   change (hf.diffeomorphOfBijective hbij) ((hf.diffeomorphOfBijective hbij).symm (D m)) = D m
   exact (hf.diffeomorphOfBijective hbij).apply_symm_apply (D m)
 

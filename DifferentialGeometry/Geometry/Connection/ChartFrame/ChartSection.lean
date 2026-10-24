@@ -11,6 +11,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.WithDensity
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+import DifferentialGeometry.Bundle.SectionMFDeriv
 
 noncomputable section
 
@@ -187,48 +188,51 @@ theorem mfderiv_section_eq_chartE_fderiv
         (extChartAt I α x)
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x v) := by
   classical
-  set fE := chartESectionRepr (I := I) α σ
-  set φ := extChartAt I α
-  set y₀ : E := φ x
-  set gE : E → E := fE ∘ φ.symm
-  have hfE_eqOn : ∀ y, y ∈ φ.source → fE y = gE (φ y) := by
-    intro y hy
-    change fE y = fE (φ.symm (φ y))
-    have : φ.symm (φ y) = y := φ.left_inv hy
-    rw [this]
-  have hsrc_extChart : x ∈ φ.source := by
-    rw [extChartAt_source]; exact hx_source
-  have hsrc_nhds : φ.source ∈ 𝓝 x := extChartAt_source_mem_nhds' (I := I) hsrc_extChart
-  have hev : fE =ᶠ[𝓝 x] gE ∘ φ := by
-    filter_upwards [hsrc_nhds] with y hy
-    exact hfE_eqOn y hy
-  have hmfderiv_eq :
-      mfderiv I 𝓘(ℝ, E) fE x = mfderiv I 𝓘(ℝ, E) (gE ∘ φ) x :=
-    Filter.EventuallyEq.mfderiv_eq hev
-  have hφ_mdiff : MDiffAt φ x := mdifferentiableAt_extChartAt (I := I) (x := α) hx_source
-  have hgE_diff : DifferentiableAt ℝ gE y₀ :=
-    (mdifferentiableAt_section_iff_chartE_fderiv (I := I) α σ hx_source hx_base hx_int).mp hσ
-  have hgE_mdiff : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) gE y₀ :=
-    hgE_diff.mdifferentiableAt
-  have hchain :
-      mfderiv I 𝓘(ℝ, E) (gE ∘ φ) x =
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) gE (φ x)).comp (mfderiv I 𝓘(ℝ, E) φ x) :=
-    mfderiv_comp x hgE_mdiff hφ_mdiff
-  have hmf_to_fderiv :
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) gE (φ x) = fderiv ℝ gE (φ x) :=
-    mfderiv_eq_fderiv (𝕜 := ℝ) (E := E) (E' := E) (f := gE) (x := φ x)
-  have htriv_eq :
-      mfderiv I 𝓘(ℝ, E) (extChartAt I α) x =
-        (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x :=
-    (TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I)
-      (x₀ := α) (x := x) hx_source).symm
-  rw [hmfderiv_eq, hchain, hmf_to_fderiv]
-  change (fderiv ℝ gE (φ x))
-        ((mfderiv I 𝓘(ℝ, E) (extChartAt I α) x) v) =
-      fderiv ℝ gE y₀
-        ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x v)
-  rw [htriv_eq]
-  rfl
+  have hgen := Bundle.Trivialization.mfderiv_section_eq_fderiv (I := I)
+    (e := trivializationAt E (TangentSpace I) α) (sigma := σ)
+    hx_source hx_base hx_int hσ v
+  have hrepr : (fun y : M =>
+      ((trivializationAt E (TangentSpace I) α)
+        (TotalSpace.mk' E y (σ y))).2) =ᶠ[𝓝 x] chartESectionRepr (I := I) α σ := by
+    filter_upwards [(trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx_base]
+      with y hy
+    exact (chartE_section_repr_eq_trivialization_snd (I := I) α σ hy).symm
+  rw [hrepr.mfderiv_eq] at hgen
+  have hsrc_extChart : x ∈ (extChartAt I α).source := by
+    rw [extChartAt_source]
+    exact hx_source
+  have hx_chart : (extChartAt I α).symm (extChartAt I α x) ∈ (chartAt H α).source := by
+    rw [(extChartAt I α).left_inv hsrc_extChart]
+    exact hx_source
+  have hsrc_symm : (extChartAt I α).symm ⁻¹' (chartAt H α).source ∈
+      𝓝 (extChartAt I α x) :=
+    (continuousAt_extChartAt_symm' (I := I) (by simpa using hsrc_extChart)).preimage_mem_nhds
+      ((chartAt H α).open_source.mem_nhds hx_chart)
+  have hcomp : ((fun y : M =>
+      ((trivializationAt E (TangentSpace I) α)
+        (TotalSpace.mk' E y (σ y))).2) ∘ (extChartAt I α).symm) =ᶠ[𝓝 (extChartAt I α x)]
+      (chartESectionRepr (I := I) α σ ∘ (extChartAt I α).symm) := by
+    filter_upwards [hsrc_symm] with y hy
+    have hbase : (extChartAt I α).symm y ∈
+        (trivializationAt E (TangentSpace I) α).baseSet := by
+      rw [TangentBundle.trivializationAt_baseSet]
+      exact hy
+    exact (chartE_section_repr_eq_trivialization_snd (I := I) α σ hbase).symm
+  rw [hcomp.fderiv_eq] at hgen
+  have hx_repr : ((trivializationAt E (TangentSpace I) α)
+      (TotalSpace.mk' E x (σ x))).2 = chartESectionRepr (I := I) α σ x :=
+    hrepr.self_of_nhds
+  have hgen' : (mfderiv I 𝓘(ℝ, E) (chartESectionRepr (I := I) α σ) x) v =
+      fderiv ℝ (chartESectionRepr (I := I) α σ ∘ (extChartAt I α).symm)
+        (extChartAt I α x)
+        ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x v) := by
+    rw [hx_repr] at hgen
+    change (mfderiv I 𝓘(ℝ, E) (chartESectionRepr (I := I) α σ) x) v =
+      fderiv ℝ (chartESectionRepr (I := I) α σ ∘ (extChartAt I α).symm)
+        (extChartAt I α x)
+        ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x v) at hgen
+    exact hgen
+  exact hgen'
 
 variable (I) in
 omit [FiniteDimensional ℝ E] in
@@ -331,33 +335,82 @@ lemma chartE_section_repr_zero (α : M) (x : M) :
 
 variable (I) in
 omit [FiniteDimensional ℝ E] in
-theorem mfderiv_scalar_eq_chart_fderiv
-    (α : M) (f : M → ℝ) {x : M}
+theorem contMDiffOn_trivFromE_comp
+    {α : M} {W : Set (ℝ × E)} {g : ℝ → E → E}
+    (hg : ContDiffOn ℝ ∞ (Function.uncurry g) W) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M =>
+        (TotalSpace.mk' E q.2 ((trivFromE (I := I) α q.2) (g q.1 (extChartAt I α q.2))) :
+          TangentBundle I M))
+      {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ W} := by
+  classical
+  set S : Set (ℝ × M) :=
+    {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ W}
+  set e : Trivialization E (π E (TangentSpace I : M → Type _)) :=
+    trivializationAt E (TangentSpace I) α
+  set Y : ℝ → ∀ x : M, TangentSpace I x :=
+    fun t x => (trivFromE (I := I) α x) (g t (extChartAt I α x))
+  have hbase : ∀ q ∈ S, q.2 ∈ e.baseSet := by
+    intro q hq
+    rw [TangentBundle.trivializationAt_baseSet]
+    exact hq.1
+  have hmaps : Set.MapsTo
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y q.1 q.2) : TangentBundle I M)) S e.source := by
+    intro q hq
+    rw [Trivialization.mem_source]
+    exact hbase q hq
+  have hiff := e.contMDiffOn_iff (n := ∞) (IM := 𝓘(ℝ, ℝ).prod I) (IB := I)
+    (f := fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y q.1 q.2) : TangentBundle I M)) hmaps
+  have hgextM :
+      ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (Function.uncurry g) W := by
+    rw [← contMDiffOn_iff_contDiffOn, ← chartedSpaceSelf_prod, modelWithCornersSelf_prod] at hg
+    exact hg
+  have hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M => (q.1, extChartAt I α q.2)) S := by
+    refine ContMDiffOn.prodMk contMDiffOn_fst ?_
+    refine (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).comp contMDiffOn_snd ?_
+    intro q hq; exact hq.1
+  have hread : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
+      (fun q : ℝ × M => g q.1 (extChartAt I α q.2)) S :=
+    hgextM.comp hΦ fun q hq => hq.2
+  refine (hiff.mpr ⟨contMDiffOn_snd, ?_⟩)
+  refine hread.congr ?_
+  intro q hq
+  have hq2 : q.2 ∈ e.baseSet := hbase q hq
+  change (e (TotalSpace.mk' E q.2 (Y q.1 q.2))).2 = g q.1 (extChartAt I α q.2)
+  rw [← chartE_section_repr_eq_trivialization_snd (I := I) α (Y q.1) hq2]
+  change trivToE (I := I) α q.2
+      ((trivFromE (I := I) α q.2) (g q.1 (extChartAt I α q.2))) = g q.1 (extChartAt I α q.2)
+  rw [trivToE_trivFromE (I := I) α hq2]
+
+omit [FiniteDimensional ℝ E] in
+theorem mfderiv_eq_fderiv_extChartAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : M → F} {α : M} {x : M}
     (hx_source : x ∈ (chartAt H α).source)
     (hx_int : extChartAt I α x ∈ interior ((extChartAt I α).target : Set E))
-    (hf : MDiffAt f x)
-    (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v =
+    (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
+    mfderiv I 𝓘(ℝ, F) f x v =
       fderiv ℝ (f ∘ (extChartAt I α).symm) (extChartAt I α x)
-        (trivToE (I := I) α x v) := by
+        (Connection.trivToE (I := I) α x v) := by
   classical
-  rw [mvfderiv, ContinuousLinearMap.comp_apply]
   set φ := extChartAt I α
-  set g : E → ℝ := f ∘ φ.symm
+  set g : E → F := f ∘ φ.symm
   have hf_eqOn : ∀ y, y ∈ φ.source → f y = g (φ y) := by
     intro y hy
     change f y = f (φ.symm (φ y))
     rw [φ.left_inv hy]
   have hsrc_extChart : x ∈ φ.source := by
-    rw [extChartAt_source]; exact hx_source
+    rw [extChartAt_source]
+    exact hx_source
   have hsrc_nhds : φ.source ∈ 𝓝 x := extChartAt_source_mem_nhds' (I := I) hsrc_extChart
   have hev : f =ᶠ[𝓝 x] g ∘ φ := by
     filter_upwards [hsrc_nhds] with y hy
     exact hf_eqOn y hy
   have hmfderiv_eq :
-      mfderiv I 𝓘(ℝ) f x = mfderiv I 𝓘(ℝ) (g ∘ φ) x :=
+      mfderiv I 𝓘(ℝ, F) f x = mfderiv I 𝓘(ℝ, F) (g ∘ φ) x :=
     Filter.EventuallyEq.mfderiv_eq hev
-  have hφ_mdiff : MDiffAt φ x := mdifferentiableAt_extChartAt (I := I) (x := α) hx_source
+  have hφ_mdiff : MDifferentiableAt I 𝓘(ℝ, E) φ x :=
+    mdifferentiableAt_extChartAt (I := I) (x := α) hx_source
   have hxφ_target : φ x ∈ φ.target := φ.map_source hsrc_extChart
   have hxφ_inv : φ.symm (φ x) = x := φ.left_inv hsrc_extChart
   have hsymm_within :
@@ -369,22 +422,22 @@ theorem mfderiv_scalar_eq_chart_fderiv
       (Filter.mem_of_superset (hint_open.mem_nhds hx_int) interior_subset)
       (extChartAt_target_subset_range α)
   have hg_within :
-      MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ) g (range I) (φ x) :=
+      MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ, F) g (range I) (φ x) :=
     MDifferentiableAt.comp_mdifferentiableWithinAt_of_eq
-      (I' := I) (I'' := 𝓘(ℝ)) (g := f) (f := φ.symm)
+      (I' := I) (I'' := 𝓘(ℝ, F)) (g := f) (f := φ.symm)
       (s := range I) (x := φ x) (y := x)
       hf hsymm_within hxφ_inv
-  have hg_at : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) g (φ x) :=
+  have hg_at : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) g (φ x) :=
     hg_within.mdifferentiableAt hrange_nhds
   have hchain :
-      mfderiv I 𝓘(ℝ) (g ∘ φ) x =
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ) g (φ x)).comp (mfderiv I 𝓘(ℝ, E) φ x) :=
+      mfderiv I 𝓘(ℝ, F) (g ∘ φ) x =
+        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) g (φ x)).comp (mfderiv I 𝓘(ℝ, E) φ x) :=
     mfderiv_comp x hg_at hφ_mdiff
   have hg_diff : DifferentiableAt ℝ g (φ x) :=
     hg_at.differentiableAt
   have hmf_to_fderiv :
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ) g (φ x) = fderiv ℝ g (φ x) :=
-    mfderiv_eq_fderiv (𝕜 := ℝ) (E := E) (E' := ℝ) (f := g) (x := φ x)
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) g (φ x) = fderiv ℝ g (φ x) :=
+    mfderiv_eq_fderiv (𝕜 := ℝ) (E := E) (E' := F) (f := g) (x := φ x)
   have htriv_eq :
       mfderiv I 𝓘(ℝ, E) (extChartAt I α) x =
         (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x :=
@@ -397,6 +450,21 @@ theorem mfderiv_scalar_eq_chart_fderiv
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x v)
   rw [htriv_eq]
   rfl
+
+
+variable (I) in
+omit [FiniteDimensional ℝ E] in
+theorem mfderiv_scalar_eq_chart_fderiv
+    (α : M) (f : M → ℝ) {x : M}
+    (hx_source : x ∈ (chartAt H α).source)
+    (hx_int : extChartAt I α x ∈ interior ((extChartAt I α).target : Set E))
+    (hf : MDiffAt f x)
+    (v : TangentSpace I x) :
+    mvfderiv (I := I) f x v =
+      fderiv ℝ (f ∘ (extChartAt I α).symm) (extChartAt I α x)
+        (trivToE (I := I) α x v) := by
+  rw [mvfderiv, ContinuousLinearMap.comp_apply]
+  exact mfderiv_eq_fderiv_extChartAt (I := I) hx_source hx_int hf v
 
 end Connection
 end Geometry

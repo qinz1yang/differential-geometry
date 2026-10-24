@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 
 set_option autoImplicit false
 

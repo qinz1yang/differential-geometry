@@ -135,7 +135,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open Geometry.Curvature
 open CheegerGromovCompactness
 open Geometry.Riemannian.HopfRinow
-open Bundle
+open _root_.Bundle
 open Surgery.Topology
 
 universe u
@@ -239,7 +239,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open Geometry.Curvature
 open CheegerGromovCompactness
 open Surgery.Topology
-open Bundle
+open _root_.Bundle
 
 universe u
 

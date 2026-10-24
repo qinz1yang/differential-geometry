@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LeastAreaAttainment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
+import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
 noncomputable section
 
@@ -150,37 +151,67 @@ theorem slope_le_add_of_derivWithin_of_upper_contact
     ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t₀ + h ≤ b →
       (L (t₀ + h) - L t₀) / h ≤ variation + epsilon := by
   intro epsilon hepsilon
-  have hb : t₀ < b := ht₀.2
-  have hslope : Tendsto (fun s => slope F t₀ s) (𝓝[>] t₀) (𝓝 variation) := by
-    have h1 : Tendsto (slope F t₀) (𝓝[Icc a b \ {t₀}] t₀) (𝓝 variation) :=
-      hasDerivWithinAt_iff_tendsto_slope.mp hderiv
-    refine h1.mono_left ?_
-    rw [nhdsWithin_le_iff]
-    have hmem : (Ioi t₀ ∩ Iio b) ∈ 𝓝[>] t₀ :=
-      inter_mem self_mem_nhdsWithin (nhdsWithin_le_nhds (isOpen_Iio.mem_nhds hb))
-    refine Filter.mem_of_superset hmem ?_
-    intro s hs
-    exact ⟨⟨le_trans ht₀.1 hs.1.le, hs.2.le⟩, ne_of_gt hs.1⟩
-  obtain ⟨delta, hdelta, hdelta'⟩ := Metric.tendsto_nhdsWithin_nhds.mp hslope epsilon hepsilon
-  refine ⟨delta, hdelta, fun h hh hb' => ?_⟩
-  have hpos : 0 < h := hh.1
-  have hmem : t₀ + h ∈ Ioi t₀ := by simpa using hpos
-  have hdist : dist (t₀ + h) t₀ < delta := by
-    rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos hpos]
-    exact hh.2
-  have hlt : slope F t₀ (t₀ + h) < variation + epsilon := by
-    have h := hdelta' hmem hdist
-    rw [Real.dist_eq] at h
-    linarith [(abs_lt.mp h).2]
-  have hsl : slope F t₀ (t₀ + h) = (F (t₀ + h) - F t₀) / h := by
-    rw [slope_def_field, add_sub_cancel_left]
-  rw [hsl] at hlt
-  have hnum : L (t₀ + h) ≤ F (t₀ + h) := hle (t₀ + h) ⟨by linarith [ht₀.1, hpos.le], hb'⟩
-  have hdiv : (L (t₀ + h) - L t₀) / h ≤ (F (t₀ + h) - F t₀) / h := by
-    apply div_le_div_of_nonneg_right _ hpos.le
+  let G : ℝ → ℝ := fun t => if t ≤ t₀ then F t₀ + variation * (t - t₀) else F t
+  have hFIoi : HasDerivWithinAt F variation (Ioi t₀) t₀ := by
+    refine hderiv.mono_of_mem_nhdsWithin (mem_of_superset (Ioo_mem_nhdsGT ht₀.2) ?_)
+    intro t ht
+    exact ⟨le_trans ht₀.1 ht.1.le, ht.2.le⟩
+  have hright : HasDerivWithinAt G variation (Ioi t₀) t₀ := by
+    refine hFIoi.congr ?_ ?_
+    · intro t ht
+      have ht' : ¬ t ≤ t₀ := not_le_of_gt (show t₀ < t from ht)
+      simp [G, ht']
+    · simp [G]
+  have hlin : HasDerivAt (fun t : ℝ => F t₀ + variation * (t - t₀)) variation t₀ := by
+    have h1 : HasDerivAt (fun t : ℝ => t - t₀) 1 t₀ :=
+      (hasDerivAt_id t₀).sub_const t₀
+    have h2 : HasDerivAt (fun t : ℝ => variation * (t - t₀)) (variation * 1) t₀ :=
+      h1.const_mul variation
+    have h3 : HasDerivAt (fun t : ℝ => F t₀ + variation * (t - t₀))
+        (0 + variation * 1) t₀ :=
+      (hasDerivAt_const (x := t₀) (c := F t₀)).add h2
+    simpa using h3
+  have hleft : HasDerivWithinAt G variation (Iic t₀) t₀ := by
+    refine hlin.hasDerivWithinAt.congr ?_ ?_
+    · intro t ht
+      have ht' : t ≤ t₀ := ht
+      simp [G, ht']
+    · simp [G]
+  have hG : HasDerivAt G variation t₀ := by
+    have h := hleft.union hright
+    simpa [Iic_union_Ioi] using h
+  have hleG : ∀ᶠ t in 𝓝[>] t₀, L t ≤ G t := by
+    filter_upwards [Ioo_mem_nhdsGT ht₀.2] with t ht
+    have hGt : G t = F t := by
+      have ht' : ¬ t ≤ t₀ := not_le_of_gt (show t₀ < t from ht.1)
+      simp [G, ht']
+    rw [hGt]
+    exact hle t ⟨le_trans ht₀.1 ht.1.le, ht.2.le⟩
+  have heqG : L t₀ = G t₀ := by
     rw [heq]
+    simp [G]
+  have hlimsup :=
+    DifferentialGeometry.Analysis.limsup_right_slope_le_of_upper_contact hG hleG heqG
+  have hev : ∀ᶠ t in 𝓝[>] t₀,
+      (slope L t₀ t : EReal) < ((variation + epsilon / 2 : ℝ) : EReal) := by
+    refine (limsup_le_iff (x := (variation : EReal))).mp hlimsup
+      ((variation + epsilon / 2 : ℝ) : EReal) ?_
+    rw [EReal.coe_lt_coe_iff]
     linarith
-  exact hdiv.trans hlt.le
+  obtain ⟨delta, hdelta, hdelta'⟩ :=
+    Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp hev)
+  refine ⟨delta, hdelta, fun h hh hb => ?_⟩
+  have hdist : dist (t₀ + h) t₀ < delta := by
+    rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos hh.1]
+    exact hh.2
+  have hmem : t₀ + h ∈ Ioi t₀ := by simpa using hh.1
+  have hsl : slope L t₀ (t₀ + h) = (L (t₀ + h) - L t₀) / h := by
+    rw [slope_def_field, add_sub_cancel_left]
+  have hlt := hdelta' hdist hmem
+  rw [hsl] at hlt
+  have hreal : (L (t₀ + h) - L t₀) / h < variation + epsilon / 2 :=
+    EReal.coe_lt_coe_iff.mp hlt
+  linarith
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_smoothDiskDensity_and_transportedAreaDeriv

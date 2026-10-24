@@ -35,7 +35,9 @@ private theorem reflected_test_fderiv
   rw [hd.fderiv]
   simp
 
-theorem convolution_dbar_of_integral_realTestDbar_smul
+namespace Complex
+
+theorem convolution_dbar_of_weak_dbar_equation
     {Ω : Set ℂ} {F G : ℂ → V}
     (hF : LocallyIntegrable F volume) (hG : LocallyIntegrable G volume)
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →
@@ -90,6 +92,8 @@ theorem convolution_dbar_of_integral_realTestDbar_smul
   rw [convolution_fderiv_apply hF hρ hc, convolution_fderiv_apply hF hρ hc]
   exact hh
 
+end Complex
+
 theorem normed_bump_convolution_dbar_eq_on_ball
     {F G : ℂ → V} (hF : LocallyIntegrable F volume) (hG : LocallyIntegrable G volume)
     {c : ℂ} {r R : ℝ}
@@ -106,7 +110,7 @@ theorem normed_bump_convolution_dbar_eq_on_ball
             (ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] F) z Complex.I) =
         (ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] G) z := by
   intro z hz
-  apply (convolution_dbar_of_integral_realTestDbar_smul hF hG hweak
+  apply (Complex.convolution_dbar_of_weak_dbar_equation hF hG hweak
     ρ.contDiff_normed ρ.hasCompactSupport_normed z ?_).2
   intro y hy
   have hyz : dist y z ≤ ρ.rOut := by

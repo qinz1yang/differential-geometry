@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.WithTopLevels
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Truncation
 
 set_option autoImplicit false
 
@@ -72,16 +74,6 @@ theorem exists_stageMetric_scalar_lower_bound {parameters : CutoffParameters}
 
 variable {H}
 
-theorem regularizedStage_scalar_ge_of_stageMetric_scalar_ge {b B : ℝ}
-    (hfloor : ∀ (j : Fin (H.eventCount + 1)), ∀ t ∈ H.stageDomain j,
-      ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.stageMetric j t) x)
-    (hB : b ≤ B) (first last : Fin (H.eventCount + 1)) (T u v : ℝ) :
-    ∀ j : H.StageInterval first last,
-      ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) x :=
-  fun j _ ht x => (neg_le_neg hB).trans
-    (hfloor j.val _ (H.mapsTo_regularizedStage_Ioo T u v j.val ht) x)
-
 variable {b : ℝ}
   (hfloor : ∀ (j : Fin (H.eventCount + 1)), ∀ t ∈ H.stageDomain j,
     ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.stageMetric j t) x)
@@ -91,43 +83,21 @@ theorem regularizedCost_eq_of_scalar_lower_bound_le (first last : Fin (H.eventCo
     (hle : first ≤ last) (T : ℝ) {B C : ℝ} (hB : b ≤ B) (hC : b ≤ C) (u v : ℝ)
     (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     H.regularizedCost first last hle T B u v p q = H.regularizedCost first last hle T C u v p q :=
-  H.regularizedCost_congr_scalar_lower_bound first last hle T B C u v
-    (regularizedStage_scalar_ge_of_stageMetric_scalar_ge hfloor hB first last T u v)
-    (regularizedStage_scalar_ge_of_stageMetric_scalar_ge hfloor hC first last T u v) p q
+  (regularizedData_eq_of_scalar_lower_bound_le (H := H) hfloor first last hle T hB hC u v p).1 q
 
 theorem regularizedDensity_eq_of_scalar_lower_bound_le (first last : Fin (H.eventCount + 1))
     (hle : first ≤ last) (T : ℝ) {B C : ℝ} (hB : b ≤ B) (hC : b ≤ C) (v : ℝ)
     (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     H.regularizedDensity first last hle T B v p q =
-      H.regularizedDensity first last hle T C v p q := by
-  unfold regularizedDensity
-  rw [H.regularizedActionValues_congr_scalar_lower_bound first last hle T B C 0 v
-    (regularizedStage_scalar_ge_of_stageMetric_scalar_ge hfloor hB first last T 0 v)
-    (regularizedStage_scalar_ge_of_stageMetric_scalar_ge hfloor hC first last T 0 v) p q]
+      H.regularizedDensity first last hle T C v p q :=
+  (regularizedData_eq_of_scalar_lower_bound_le (H := H) hfloor first last hle T hB hC 0 v p).2.1 q
 
 theorem regularMinimizerEndpoints_eq_of_scalar_lower_bound_le
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (T : ℝ) {B C : ℝ}
     (hB : b ≤ B) (hC : b ≤ C) (v : ℝ) (p : (H.stage last).Carrier) :
     H.regularMinimizerEndpoints first last hle T B v p =
-      H.regularMinimizerEndpoints first last hle T C v p := by
-  have hscalar {D : ℝ} (hD : b ≤ D)
-      (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier) (j) :
-      ∀ᵐ t ∂volume.restrict
-        (Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)),
-        -D ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) (α j t) := by
-    filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-    exact regularizedStage_scalar_ge_of_stageMetric_scalar_ge hfloor hD first last T 0 v j t ht _
-  have hcost := H.regularizedCost_eq_of_scalar_lower_bound_le hfloor first last hle T hB hC 0 v p
-  ext q
-  constructor
-  · rintro ⟨α, hα, hp, hq, hcross, hact⟩
-    refine ⟨α, hα, hp, hq, hcross, ?_⟩
-    rw [← H.regularizedExtendedAction_congr_scalar_lower_bound first last T B C 0 v α hα
-      (hscalar hB α) (hscalar hC α), hact, hcost]
-  · rintro ⟨α, hα, hp, hq, hcross, hact⟩
-    refine ⟨α, hα, hp, hq, hcross, ?_⟩
-    rw [H.regularizedExtendedAction_congr_scalar_lower_bound first last T B C 0 v α hα
-      (hscalar hB α) (hscalar hC α), hact, hcost]
+      H.regularMinimizerEndpoints first last hle T C v p :=
+  (regularizedData_eq_of_scalar_lower_bound_le (H := H) hfloor first last hle T hB hC 0 v p).2.2
 
 omit hfloor in
 theorem regularizedDensity_le_exp (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -214,57 +184,6 @@ theorem regularizedDensity_eq_exp_of_regularizedCost_eq
   exact h2
 
 omit hfloor in
-private theorem measurable_density_of_closed_withTop_sublevels
-    {X : Type u} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
-    (cost : X → WithTop ℝ) (density : X → ℝ≥0∞) (f : ℝ → ℝ≥0∞)
-    (hclosed : ∀ c : ℝ, IsClosed {q | cost q ≤ (c : WithTop ℝ)})
-    (hf : Measurable f)
-    (hzero : ∀ q, cost q = ⊤ → density q = 0)
-    (hfinite : ∀ q (r : ℝ), cost q = (r : WithTop ℝ) → density q = f r) :
-    Measurable density := by
-  classical
-  have htop : MeasurableSet {q | cost q = ⊤} := by
-    have hset : {q | cost q = ⊤} = ⋂ n : ℕ, {q | cost q ≤ ((n : ℝ) : WithTop ℝ)}ᶜ := by
-      ext q
-      simp only [mem_iInter, mem_compl_iff]
-      refine ⟨fun h n hn => ?_, fun h => ?_⟩
-      · have h' : cost q = ⊤ := h
-        have hn' : cost q ≤ ((n : ℝ) : WithTop ℝ) := hn
-        rw [h'] at hn'
-        exact WithTop.coe_ne_top (top_le_iff.mp hn')
-      · by_contra hne
-        obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.mp hne
-        obtain ⟨n, hn⟩ := exists_nat_ge r
-        exact h n (show cost q ≤ _ by rw [← hr]; exact WithTop.coe_le_coe.mpr hn)
-    rw [hset]
-    exact MeasurableSet.iInter fun n => (hclosed n).measurableSet.compl
-  have hreal : Measurable fun q => WithTop.untopD 0 (cost q) := by
-    apply measurable_of_Iic
-    intro c
-    have hset : (fun q => WithTop.untopD 0 (cost q)) ⁻¹' Iic c =
-        {q | cost q ≤ (c : WithTop ℝ)} ∪ ({q | cost q = ⊤} ∩ {_q | 0 ≤ c}) := by
-      ext q
-      change WithTop.untopD 0 (cost q) ≤ c ↔ cost q ≤ (c : WithTop ℝ) ∨ (cost q = ⊤ ∧ 0 ≤ c)
-      by_cases h : cost q = ⊤
-      · simp [h]
-      · obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.mp h
-        rw [← hr]
-        simp
-    rw [hset]
-    exact (hclosed c).measurableSet.union (htop.inter (MeasurableSet.const _))
-  have hform : density = fun q => if cost q = ⊤ then 0 else f (WithTop.untopD 0 (cost q)) := by
-    funext q
-    by_cases h : cost q = ⊤
-    · rw [ite_eq_left h]
-      exact hzero q h
-    · rw [ite_eq_right h]
-      obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.mp h
-      rw [← hr, WithTop.untopD_coe]
-      exact hfinite q r hr.symm
-  rw [hform]
-  exact Measurable.ite htop measurable_const (hf.comp hreal)
-
-omit hfloor in
 theorem measurable_regularizedDensity_of_isClosed_regularizedCost_le
     [∀ j : Fin (H.eventCount + 1), MeasurableSpace (H.stage j).Carrier]
     [∀ j : Fin (H.eventCount + 1), BorelSpace (H.stage j).Carrier]
@@ -273,7 +192,7 @@ theorem measurable_regularizedDensity_of_isClosed_regularizedCost_le
     (hclosed : ∀ c : ℝ,
       IsClosed {q | H.regularizedCost first last hle T B 0 v p q ≤ (c : WithTop ℝ)}) :
     Measurable (H.regularizedDensity first last hle T B v p) := by
-  exact measurable_density_of_closed_withTop_sublevels
+  exact DifferentialGeometry.Analysis.measurable_of_eq_on_withTop_levels
     (fun q => H.regularizedCost first last hle T B 0 v p q)
     (H.regularizedDensity first last hle T B v p)
     (fun r => ENNReal.ofReal (Real.exp (-r / (2 * v) -
@@ -314,14 +233,8 @@ theorem reducedVolume_eq_of_scalar_lower_bound_le (k : Fin (H.eventCount + 1))
         ∂riemannianVolumeMeasure ThreeModel
           (H.stage (H.toHistory.activeStage
             (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)))).Carrier
-          (H.toHistory.stageMetric _ (T - v ^ 2)) := by
-  simp only [reducedVolume, dite_eq_left hle]
-  refine (Filter.limsup_congr (Filter.eventually_atTop.2 ⟨B₀, fun B hB => ?_⟩)).trans
-    (Filter.limsup_const _)
-  rw [ObservedHistory.regularMinimizerEndpoints_eq_of_scalar_lower_bound_le (H := H.toHistory)
-    hfloor _ k hle T (hB₀.trans hB) hB₀ v p]
-  simp_rw [ObservedHistory.regularizedDensity_eq_of_scalar_lower_bound_le (H := H.toHistory)
-    hfloor _ k hle T (hB₀.trans hB) hB₀ v p]
+          (H.toHistory.stageMetric _ (T - v ^ 2)) :=
+  reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor k p T v hB₀ hle
 
 theorem reducedVolume_le_of_scalar_lower_bound (k : Fin (H.eventCount + 1))
     (p : (H.stage k).Carrier) (T : ℝ) {v : ℝ} (hv : 0 < v) :

@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Applica
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Symmetry
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.DifferenceEnergy
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+import DifferentialGeometry.Analysis.Estimates.FirstOrderInterpolation
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq)
@@ -286,55 +287,18 @@ theorem firstOrderCoefficientAction_pairing_bound
       (1 / 4 : Real) *
           ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 +
         (B₀ + B₁ ^ 2) * ‖W‖ ^ 2 := by
-  let D : SmoothCcTensor g 0 3 :=
-    iteratedCovGrad (I := I) g 0 2 1 W
-  let U₀ : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 2 2 C₀ W
-  let U₁ : SmoothCcTensor g 0 2 :=
-    operatorFieldApply (I := I) (M := M) g 3 2 C₁ D
-  have hU₀ : ‖U₀‖ ≤ B₀ * ‖W‖ := by
-    dsimp only [U₀]
-    exact operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
-      (I := I) (M := M) g 2 2 C₀ W B₀ hB₀ hC₀
-  have hU₁ : ‖U₁‖ ≤ B₁ * ‖D‖ := by
-    dsimp only [U₁]
-    exact operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
-      (I := I) (M := M) g 3 2 C₁ D B₁ hB₁ hC₁
-  have hpair₀ :
-      tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U₀.toFun ≤
-        B₀ * ‖W‖ ^ 2 := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M) W U₀]
-    calc
-      ⟪W, U₀⟫ ≤ ‖W‖ * ‖U₀‖ := real_inner_le_norm W U₀
-      _ ≤ ‖W‖ * (B₀ * ‖W‖) :=
-        mul_le_mul_of_nonneg_left hU₀ (norm_nonneg W)
-      _ = B₀ * ‖W‖ ^ 2 := by ring
-  have hpair₁ :
-      tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U₁.toFun ≤
-        B₁ * ‖W‖ * ‖D‖ := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M) W U₁]
-    calc
-      ⟪W, U₁⟫ ≤ ‖W‖ * ‖U₁‖ := real_inner_le_norm W U₁
-      _ ≤ ‖W‖ * (B₁ * ‖D‖) :=
-        mul_le_mul_of_nonneg_left hU₁ (norm_nonneg W)
-      _ = B₁ * ‖W‖ * ‖D‖ := by ring
-  have hyoung :
-      B₁ * ‖W‖ * ‖D‖ ≤
-        (1 / 4 : Real) * ‖D‖ ^ 2 + B₁ ^ 2 * ‖W‖ ^ 2 := by
-    nlinarith [sq_nonneg ((1 / 2 : Real) * ‖D‖ - B₁ * ‖W‖)]
-  have hadd :
-      tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-          (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W).toFun =
-        tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U₀.toFun +
-          tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U₁.toFun := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M) W
-      (firstOrderCoefficientAction (I := I) (M := M) g C₀ C₁ W),
-      ← SmoothCcTensor.inner_def (I := I) (M := M) W U₀,
-      ← SmoothCcTensor.inner_def (I := I) (M := M) W U₁]
-    simp only [firstOrderCoefficientAction, U₀, U₁, D, inner_add_right]
-  rw [hadd]
-  dsimp only [D] at hyoung ⊢
-  nlinarith
+  have h := DifferentialGeometry.Analysis.Estimates.inner_add_comp_le
+    (D := fun W : SmoothCcTensor g 0 2 => iteratedCovGrad (I := I) g 0 2 1 W)
+    (A0 := fun W : SmoothCcTensor g 0 2 =>
+      operatorFieldApply (I := I) (M := M) g 2 2 C₀ W)
+    (A1 := fun U : SmoothCcTensor g 0 3 =>
+      operatorFieldApply (I := I) (M := M) g 3 2 C₁ U)
+    (fun W => operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
+      (I := I) (M := M) g 2 2 C₀ W B₀ hB₀ hC₀)
+    (fun U => operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
+      (I := I) (M := M) g 3 2 C₁ U B₁ hB₁ hC₁)
+    W
+  simpa only [firstOrderCoefficientAction, SmoothCcTensor.inner_def] using h
 
 theorem ricciDeTurckLowOrderAction_pairing_bound
     (g : SmoothRiemannianMetric I M) :

@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Metric.SourceTangent
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
 
 set_option autoImplicit false
 noncomputable section
@@ -202,30 +203,8 @@ private theorem sourceDerivative_restrict_ambient_field
     (z v : ℂ) (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U z) :
     sourceSectionCovariantDerivative g U (fun p => Y (U p)) z v =
       (LeviCivita g).toFun Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
-  let γ : ℝ → M := fun t => U (z + t • v)
-  have hline : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ (fun t : ℝ => z + t • v) :=
-    (contDiff_const.add (contDiff_id.smul contDiff_const)).contMDiff
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ 0 := by
-    apply ContMDiffAt.comp 0 _ hline.contMDiffAt
-    simpa only [zero_smul, add_zero] using hU
-  have hγ0 : γ 0 = U z := by simp only [γ, zero_smul, add_zero]
-  have hvel : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ 0 (1 : ℝ) : E) =
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v :=
-    source_mfderiv_line (r := U) (z := z) (hU.mdifferentiableAt (by simp)) v
-  let L : M → E →L[ℝ] E := fun x => (LeviCivita g).toFun Y x
-  have hcov : (covDerivAlong g γ (fun t => Y (γ t)) 0 : E) =
-      L (γ 0) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ 0 (1 : ℝ)) :=
-    covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E)) g γ 0
-      (hγ.of_le (by simp)) (X := Y) (hY.mdifferentiableAt (by simp))
-      (Filter.EventuallyEq.rfl :
-        (fun t => Y (γ t)) =ᶠ[𝓝 (0 : ℝ)] (fun t => Y (γ t)))
-  have hvector : L (γ 0) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ 0 (1 : ℝ)) =
-      L (γ 0) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) :=
-    congrArg (fun w : E => L (γ 0) w) hvel
-  have hbase : L (γ 0) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) =
-      L (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) :=
-    congrArg (fun x : M => L x (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v : E)) hγ0
-  exact hcov.trans (hvector.trans hbase)
+  exact DifferentialGeometry.Geometry.sourceSectionCovariantDerivative_ambient g
+    (hU.of_le (by simp)) Y hY v
 
 private theorem divergence_eq_orthonormal_trace
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)

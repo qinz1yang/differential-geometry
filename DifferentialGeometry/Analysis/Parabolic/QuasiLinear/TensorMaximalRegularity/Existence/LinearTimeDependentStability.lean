@@ -374,7 +374,7 @@ theorem heatVectorForcingResidualL_sub_norm_le (hT : 0 < T)
   exact norm_neg_comp_sub_le (PA - PB) L (RA - RB) D.coe_nonneg hprincipal hL hresp
 
 open Filter in
-open scoped Topology in
+open scoped _root_.Topology in
 theorem tendsto_heatVectorForcingResidualL
     {P : Type*} {l : Filter P} (hT : 0 < T)
     (A2 : ℝ → HsPi (ι := ι) (g := g) (r := r) (s := s) (a + 2) →L[ℝ]
@@ -410,7 +410,7 @@ theorem tendsto_heatVectorForcingResidualL
       (B2 p) A2 (hB2 p) hA2 (CB p) CA (D p) (hCB p) hCA hp
       (B1 p) A1 (hB1 p) hA1) hzero
 
-open scoped Topology in
+open scoped _root_.Topology in
 open Filter in
 theorem tendsto_heat_vector_forcing_of_tendsto_residual
     {P : Type*} {l : Filter P} (hab : a ≤ b) (hT : 0 < T)

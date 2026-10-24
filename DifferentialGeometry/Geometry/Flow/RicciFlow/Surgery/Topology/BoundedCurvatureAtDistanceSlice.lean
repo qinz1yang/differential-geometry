@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.LevelSetChain
 
 set_option autoImplicit false
 
@@ -283,69 +284,38 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStag
       (Nc : ℝ) * (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * max q (A.flow.scalar T y))))
         ≤ 2 * r + 2 * (localPropagationRadius Cgrad /
           (2 * Real.sqrt (2 * max q (A.flow.scalar T y)))) := by
-  set m := max q (A.flow.scalar T y) with hmdef
-  have hm : 0 < m := lt_of_lt_of_le hq (le_max_left _ _)
-  set r₀ := localPropagationRadius Cgrad / (2 * Real.sqrt (2 * m)) with hr₀def
-  have hr₀ : 0 < r₀ := div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
-  have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
-  by_cases hyq : q ≤ A.flow.scalar T y
-  · refine ⟨y, 0, fun _ => y, by rw [hmdef, max_eq_right hyq], ?_, rfl, rfl,
-      fun k hk => absurd hk (Nat.not_lt_zero k), fun k hk => absurd hk (Nat.not_lt_zero k), ?_⟩
-    · rw [riemannianEDistOf_self]
-      exact ENNReal.ofReal_pos.mpr hr
-    · push_cast
-      linarith
-  · push Not at hyq
-    have hmq : m = q := max_eq_left hyq.le
-    have hcont : Continuous (A.flow.scalar T) :=
-      (metricScalar_smooth (A.flow.base.metric T)).continuous
-    have hK : IsCompact {w | A.flow.scalar T w ≤ q} :=
-      (isClosed_le hcont continuous_const).isCompact
-    obtain ⟨x, gamma, hxq, hfin, hxz, hg0, hgl, -, -, hbelow, hiso⟩ :=
-      Geometry.exists_minimizing_segment_to_level_of_isCompact_sublevel
-        (A.flow.base.metric T) (A.flow.scalar T) hcont hK y z hyq (by rw [← hmq]; exact hz)
-        (ne_top_of_lt hyz)
-    set ℓ := (riemannianEDistOf (A.flow.base.metric T) y x).toReal with hℓdef
-    have hℓ : 0 ≤ ℓ := ENNReal.toReal_nonneg
-    set Nc := ⌈ℓ / (r₀ / 2)⌉₊ + 1 with hNcdef
-    have hNc : (0 : ℝ) < Nc := by positivity
-    let pc : ℕ → P.Carrier := fun k => gamma (min (k * ℓ / Nc) ℓ)
-    have hmem (k : ℕ) : min (k * ℓ / Nc) ℓ ∈ Icc 0 ℓ :=
-      ⟨le_min (by positivity) hℓ, min_le_right _ _⟩
-    have hxz' : ℓ < r := by
-      have h := hxz.trans_lt hyz
-      exact (ENNReal.toReal_lt_toReal hfin ENNReal.ofReal_ne_top).mpr h |>.trans_le
-        (le_of_eq (ENNReal.toReal_ofReal hr.le))
-    refine ⟨x, Nc, pc, by rw [hxq, hmq], hxz.trans_lt hyz, ?_, ?_, fun k hk => ?_,
-      fun k _ w hw => ?_, ?_⟩
-    · change gamma (min ((0 : ℕ) * ℓ / Nc) ℓ) = y
-      rw [Nat.cast_zero, zero_mul, zero_div, min_eq_left hℓ, hg0]
-    · change gamma (min ((Nc : ℕ) * ℓ / Nc) ℓ) = x
-      rw [mul_div_cancel_left₀ _ hNc.ne', min_self, hgl]
-    · change riemannianEDistOf _ (gamma (min (k * ℓ / Nc) ℓ))
-        (gamma (min (((k + 1 : ℕ) : ℝ) * ℓ / Nc) ℓ)) < _
-      rw [hiso _ (hmem k) _ (hmem (k + 1))]
-      have h1 : (k : ℝ) * ℓ / Nc ≤ ℓ := by
-        rw [div_le_iff₀ hNc]
-        have : (k : ℝ) ≤ Nc := by exact_mod_cast hk.le
-        nlinarith
-      have h2 : ((k + 1 : ℕ) : ℝ) * ℓ / Nc ≤ ℓ := by
-        rw [div_le_iff₀ hNc]
-        have : ((k + 1 : ℕ) : ℝ) ≤ Nc := by exact_mod_cast hk
-        nlinarith
-      rw [min_eq_left h1, min_eq_left h2]
-      have heq : (k : ℝ) * ℓ / Nc - ((k + 1 : ℕ) : ℝ) * ℓ / Nc = -(ℓ / Nc) := by
-        push_cast
-        ring
-      rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-      exact (ENNReal.ofReal_lt_ofReal_iff hr₀).mpr (div_ceil_lt hr₀)
-    · have hpk : A.flow.scalar T (pc k) ≤ m := by
-        rw [hmq]
-        exact hbelow _ (hmem k)
-      exact A.scalar_le_six_mul_on_ball_of_gradient_bound Cgrad hm
-        (le_max_left _ _) hgradient (pc k) hpk w hw
-    · have h := ceil_mul_le hℓ hr₀
-      rw [← hNcdef] at h
-      linarith
+  let f : P.Carrier → ℝ := fun x => A.flow.scalar T x
+  have hf : ContMDiff ThreeModel 𝓘(ℝ, ℝ) 1 f :=
+    (scalarSmoothOfSolution A.flow T).of_le (by decide)
+  have hcont : Continuous f := hf.continuous
+  have hsub : IsCompact {x : P.Carrier | f x ≤ q} :=
+    (isClosed_le hcont continuous_const).isCompact
+  have hg : RiemannianMetricComplete (A.flow.base.metric T) := by
+    refine ⟨?_⟩
+    infer_instance
+  have hball : ∀ (z : P.Carrier) (Q : ℝ), 0 < Q → q ≤ Q → f z ≤ Q →
+      ∀ y : P.Carrier, riemannianEDistOf (A.flow.base.metric T) z y <
+        ENNReal.ofReal
+          (DifferentialGeometry.Geometry.Metric.propagationRadius (Cgrad : ℝ) /
+            (2 * Real.sqrt (2 * Q))) → f y ≤ 6 * Q := by
+    intro z Q hQ hqQ hzQ y hy
+    have hy' : y ∈ riemannianBallOf (A.flow.base.metric T) z
+        (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius
+            (Cgrad : ℝ) / (2 * Real.sqrt (2 * Q))) := by
+      change riemannianEDistOf (A.flow.base.metric T) z y <
+        ENNReal.ofReal
+          (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius
+            (Cgrad : ℝ) / (2 * Real.sqrt (2 * Q)))
+      simpa [DifferentialGeometry.Geometry.Metric.propagationRadius,
+        DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.localPropagationRadius]
+        using hy
+    exact A.scalar_le_six_mul_on_ball_of_gradient_bound Cgrad hQ hqQ hgradient z hzQ y hy'
+  obtain ⟨x, N, pc, hx, hxz, hpc0, hpcN, hchain, hstep, hbudget⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_chain_to_level_set_of_scalar_bound
+      (A.flow.base.metric T) hg f hf hq Cgrad.coe_nonneg hsub hball hyz hz
+  refine ⟨x, N, pc, hx, hxz, hpc0, hpcN, ?_, ?_, ?_⟩
+  · exact hchain
+  · exact hstep
+  · exact hbudget
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

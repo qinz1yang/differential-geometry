@@ -393,55 +393,25 @@ theorem cDualBasis_trace_basis_indep
     (∑ k : Fin (Module.finrank ℝ E), F (B.cDualBasis k) (B k)) =
       ∑ k : Fin (Module.finrank ℝ E),
         F ((Module.finBasis ℝ E).cDualBasis k) ((Module.finBasis ℝ E) k) := by
-  have hcoord (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E)
-      (k : Fin (Module.finrank ℝ E)) :
-      b.cDualBasis k = LinearMap.toContinuousLinearMap (b.coord k) := by
-    rw [Module.Basis.cDualBasis, Module.Basis.map_apply]
-    exact congrArg (fun L : E →ₗ[ℝ] ℝ => LinearMap.toContinuousLinearMap L)
-      (congrFun (Module.Basis.coe_dualBasis b) k)
-  let b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := Module.finBasis ℝ E
-  have h_cov (j : Fin (Module.finrank ℝ E)) :
-      (∑ i : Fin (Module.finrank ℝ E), b.coord j (B i) • B.cDualBasis i) =
-        b.cDualBasis j := by
-    ext z
-    calc
-      (∑ i : Fin (Module.finrank ℝ E), b.coord j (B i) • B.cDualBasis i) z
-          = ∑ i : Fin (Module.finrank ℝ E), b.coord j (B i) * B.coord i z := by
-              simp only [sum_apply, smul_apply, hcoord, smul_eq_mul]
-              rfl
-      _ = b.coord j (∑ i : Fin (Module.finrank ℝ E), B.coord i z • B i) := by
-          symm
-          rw [map_sum]
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [map_smul]
-          exact mul_comm (B.coord i z) (b.coord j (B i))
-      _ = b.coord j z := congrArg (b.coord j) (B.sum_repr z)
-      _ = b.cDualBasis j z :=
-          congrArg (fun L : E →L[ℝ] ℝ => L z) (hcoord b j).symm
-  change (∑ i : Fin (Module.finrank ℝ E), F (B.cDualBasis i) (B i)) =
-    ∑ j : Fin (Module.finrank ℝ E), F (b.cDualBasis j) (b j)
-  calc
-    (∑ i : Fin (Module.finrank ℝ E), F (B.cDualBasis i) (B i))
-        = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            b.coord j (B i) • F (B.cDualBasis i) (b j) := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          calc
-            F (B.cDualBasis i) (B i) = F (B.cDualBasis i)
-                (∑ j : Fin (Module.finrank ℝ E), b.coord j (B i) • b j) :=
-              congrArg (F (B.cDualBasis i)) (b.sum_repr (B i)).symm
-            _ = ∑ j : Fin (Module.finrank ℝ E),
-                b.coord j (B i) • F (B.cDualBasis i) (b j) := by
-              simp only [map_sum, map_smul]
-    _ = ∑ j : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-            b.coord j (B i) • F (B.cDualBasis i) (b j) := Finset.sum_comm
-    _ = ∑ j : Fin (Module.finrank ℝ E),
-            F (∑ i : Fin (Module.finrank ℝ E), b.coord j (B i) • B.cDualBasis i) (b j) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [map_sum]
-          simp only [sum_apply, map_smul, smul_apply]
-    _ = ∑ j : Fin (Module.finrank ℝ E), F (b.cDualBasis j) (b j) := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [h_cov j]
+  have hrepr (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E) (ψ : E →L[ℝ] ℝ)
+      (i : Fin (Module.finrank ℝ E)) : b.cDualBasis.repr ψ i = ψ (b i) := by
+    have h := congrArg (fun φ : E →L[ℝ] ℝ => φ (b i)) (b.cDualBasis.sum_repr ψ)
+    rw [sum_apply] at h
+    simp only [smul_apply, smul_eq_mul, Module.Basis.cDualBasis_apply_self, mul_ite, mul_one,
+      mul_zero] at h
+    have h' : (∑ x : Fin (Module.finrank ℝ E),
+        if x = i then (b.cDualBasis.repr ψ) x else 0) = (b.cDualBasis.repr ψ) i :=
+      Fintype.sum_ite_eq' i _
+    rw [h'] at h
+    exact h
+  have htrace (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E) :
+      (∑ k : Fin (Module.finrank ℝ E), F (b.cDualBasis k) (b k)) =
+        LinearMap.trace ℝ (E →L[ℝ] ℝ) F := by
+    rw [LinearMap.trace_eq_matrix_trace ℝ b.cDualBasis F, Matrix.trace]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Matrix.diag_apply, LinearMap.toMatrix_apply]
+    exact (hrepr b (F (b.cDualBasis i)) i).symm
+  rw [htrace B, htrace (Module.finBasis ℝ E)]
 
 end NormedTermFields
 

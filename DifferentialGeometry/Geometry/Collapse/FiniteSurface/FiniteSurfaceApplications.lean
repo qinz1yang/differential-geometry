@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TorusFlatness
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+import DifferentialGeometry.Geometry.Comparison.Distortion
 
 set_option autoImplicit false
 
@@ -49,7 +50,12 @@ theorem not_exists_small_distortion_of_equilateral {X : Type*} [PseudoMetricSpac
     ¬ ∃ (q : X → ℝ) (δ : ℝ), δ < 1 / 6 ∧ |dist (q y₁) (q y₂) - dist y₁ y₂| ≤ δ ∧
       |dist (q y₁) (q y₃) - dist y₁ y₃| ≤ δ ∧ |dist (q y₂) (q y₃) - dist y₂ y₃| ≤ δ := by
   rintro ⟨q, δ, hδ, d₁₂, d₁₃, d₂₃⟩
-  have := half_le_three_mul_of_equilateral h₁₂ h₁₃ h₂₃ d₁₂ d₁₃ d₂₃
+  have hside : (1 / 2 : ℝ) ≤ 3 * δ := by
+    apply DifferentialGeometry.Geometry.half_le_three_mul_of_equilateral
+      (s := 1 / 2) h₁₂ h₁₃ h₂₃
+    · simpa only [h₁₂] using d₁₂
+    · simpa only [h₁₃] using d₁₃
+    · simpa only [h₂₃] using d₂₃
   linarith
 
 theorem root_of_fst {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) :

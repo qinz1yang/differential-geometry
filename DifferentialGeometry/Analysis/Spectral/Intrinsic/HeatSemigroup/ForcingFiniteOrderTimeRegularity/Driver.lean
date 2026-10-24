@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.EigenPairingBounds
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.PerModeSpectralMass
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
+import DifferentialGeometry.Geometry.Curvature.ChartRegularity
 
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -747,26 +748,10 @@ private theorem anisoOn_realizeGram_det
       (fun t y => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
         ((extChartAt I α).symm y)).det) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hterm : ∀ σp : Equiv.Perm (Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y => (((Equiv.Perm.sign σp : ℤ) : ℝ)) *
-          ∏ i : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α (σp i) i y) := by
-    intro σp
-    refine DifferentialGeometry.Analysis.AnisotropicJointContDiffOn.smul hV ?_ _
-    exact DifferentialGeometry.Analysis.anisoOn_finsetProd hV Finset.univ
-      (fun i _ => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff
-        hmodemass α (σp i) i)
-  have hsum := DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-    (fun σp _ => hterm σp)
-  refine hsum.congr hV _ (fun t ht y hy => ?_)
-  beta_reduce
-  rw [Matrix.det_apply']
-  rfl
+  exact chartGramMatrix_det_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b)
 
 private theorem anisoOn_realizeGram_adjugate
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -788,44 +773,10 @@ private theorem anisoOn_realizeGram_adjugate
       (fun t y => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
         ((extChartAt I α).symm y)).adjugate a b) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hentry : ∀ (r c : Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
-            ((extChartAt I α).symm y)).updateRow b (Pi.single a 1)) r c) := by
-    intro r c
-    by_cases hr : r = b
-    · have hconst := DifferentialGeometry.Analysis.anisoOn_const (k := k) (T := T)
-        (V := interior (extChartAt I α).target)
-        (@Pi.single (Fin (Module.finrank ℝ E)) (fun _ => ℝ) _ _ a 1 c)
-      refine hconst.congr hV _ (fun t ht y hy => ?_)
-      beta_reduce
-      rw [Matrix.updateRow_apply, ite_eq_left hr]
-    · refine (anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff
-        hmodemass α r c).congr hV _ (fun t ht y hy => ?_)
-      beta_reduce
-      rw [Matrix.updateRow_apply, ite_eq_right hr]
-      rfl
-  have hterm : ∀ σp : Equiv.Perm (Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y => (((Equiv.Perm.sign σp : ℤ) : ℝ)) *
-          ∏ i : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
-              ((extChartAt I α).symm y)).updateRow b (Pi.single a 1)) (σp i) i) := by
-    intro σp
-    refine DifferentialGeometry.Analysis.AnisotropicJointContDiffOn.smul hV ?_ _
-    exact DifferentialGeometry.Analysis.anisoOn_finsetProd hV Finset.univ
-      (fun i _ => hentry (σp i) i)
-  have hsum := DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-    (fun σp _ => hterm σp)
-  refine hsum.congr hV _ (fun t ht y hy => ?_)
-  beta_reduce
-  rw [Matrix.adjugate_apply, Matrix.det_apply']
+  exact chartGramMatrix_adjugate_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) a b
 
 private theorem anisoOn_realizeGram_inv
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -847,30 +798,10 @@ private theorem anisoOn_realizeGram_inv
       (fun t y => DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
         ((extChartAt I α).symm y) a b) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hdet := anisoOn_realizeGram_det hT hδ_lt hδ hφ_smooth hcoeff hmodemass α
-  have hdet_ne : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ y ∈ interior (extChartAt I α).target,
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-        (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
-        ((extChartAt I α).symm y)).det ≠ 0 := by
-    intro t _ y hy
-    have hy_t : y ∈ (extChartAt I α).target := interior_subset hy
-    have hsrc : (extChartAt I α).symm y ∈ (chartAt H α).source := by
-      have := (extChartAt I α).map_target hy_t
-      rwa [extChartAt_source (I := I)] at this
-    have hbase : (extChartAt I α).symm y ∈
-        (trivializationAt E (TangentSpace I) α).baseSet := by
-      rw [Integral.Measure.trivializationAt_baseSet_eq_chartAt_source (I := I)]
-      exact hsrc
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I)
-      (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α hbase)
-  have hinv := hdet.inv hV hdet_ne
-  have hadj := anisoOn_realizeGram_adjugate hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b
-  refine (hinv.mul hV hadj).congr hV _ (fun t ht y hy => ?_)
-  rw [DifferentialGeometry.Geometry.Operator.chartInvGramMatrix, Matrix.inv_def,
-    Matrix.smul_apply, smul_eq_mul,
-    Ring.inverse_eq_inv]
+  exact chartInvGramMatrix_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) a b
 
 private theorem anisoOn_realize_chartChristoffel
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -891,37 +822,10 @@ private theorem anisoOn_realize_chartChristoffel
     DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T (interior (extChartAt I α).target)
       (fun t y => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i j c y) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hgram := fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth
-    hcoeff hmodemass α a b
-  have hinv := fun a b => anisoOn_realizeGram_inv hT hδ_lt hδ hφ_smooth hcoeff
-    hmodemass α a b
-  have hterm : ∀ l : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y => DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
-            ((extChartAt I α).symm y) c l *
-          (DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α l j) y +
-            DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α l i) y -
-            DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l)
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i j) y)) := by
-    intro l
-    refine (hinv c l).mul hV ?_
-    exact (((hgram l j).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)).add hV
-      ((hgram l i).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))).sub hV
-      ((hgram i j).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l))
-  have hsum := (DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-    (fun l _ => hterm l)).smul hV (1 / 2 : ℝ)
-  refine hsum.congr hV _ (fun t ht y hy => ?_)
-  rw [DifferentialGeometry.Geometry.Operator.chartChristoffel_def]
-  rfl
+  exact chartChristoffel_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) i j c
 
 private theorem anisoOn_realize_chartDeTurckVFComp
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -942,31 +846,10 @@ private theorem anisoOn_realize_chartDeTurckVFComp
     DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T (interior (extChartAt I α).target)
       (fun t y => chartDeTurckVFComp (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) g_bg α c y) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hterm : ∀ a b : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y => DifferentialGeometry.Geometry.Operator.chartInvGramMatrix (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α
-            ((extChartAt I α).symm y) a b *
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α a b c y -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg α a b c y)) := by
-    intro a b
-    refine (anisoOn_realizeGram_inv hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b).mul hV ?_
-    refine (anisoOn_realize_chartChristoffel hT hδ_lt hδ hφ_smooth hcoeff hmodemass
-      α a b c).sub hV ?_
-    exact DifferentialGeometry.Analysis.anisoOn_timeIndep hV
-      (DifferentialGeometry.Geometry.Operator.chartChristoffel_contDiffOn_interior
-        (I := I) g_bg α a b c)
-  have hsum := DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-    (fun a (_ : a ∈ Finset.univ) =>
-      DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-        (fun b (_ : b ∈ Finset.univ) => hterm a b))
-  refine hsum.congr hV _ (fun t ht y hy => ?_)
-  rw [chartDeTurckVFComp_def]
-  rfl
+  exact chartDeTurckVFComp_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) g_bg c
 
 private theorem anisoOn_realize_chartRicci
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -987,46 +870,10 @@ private theorem anisoOn_realize_chartRicci
     DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T (interior (extChartAt I α).target)
       (fun t y => DifferentialGeometry.Geometry.Curvature.chartRicciTensor (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i c y) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hchr := fun a b d => anisoOn_realize_chartChristoffel hT hδ_lt hδ hφ_smooth
-    hcoeff hmodemass α a b d
-  have hriem : ∀ j : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y => DifferentialGeometry.Geometry.Curvature.chartRiemannTensor (I := I)
-          (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i j c j y) := by
-    intro j
-    have hterm : DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-        (interior (extChartAt I α).target)
-        (fun t y =>
-          DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i c j) y -
-          DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i j j) y +
-          (∑ m : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α j m j y *
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i c m y -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α c m j y *
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-                (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i j m y))) := by
-      refine (((hchr i c j).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)).sub hV
-        ((hchr i j j).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c))).add hV ?_
-      refine DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-        (fun m _ => ?_)
-      exact ((hchr j m j).mul hV (hchr i c m)).sub hV ((hchr c m j).mul hV (hchr i j m))
-    refine hterm.congr hV _ (fun t ht y hy => ?_)
-    rw [DifferentialGeometry.Geometry.Curvature.chartRiemannTensor_def]
-    rfl
-  have hsum := DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-    (fun j (_ : j ∈ Finset.univ) => hriem j)
-  refine hsum.congr hV _ (fun t ht y hy => ?_)
-  rw [DifferentialGeometry.Geometry.Curvature.chartRicciTensor_def]
+  exact chartRicciTensor_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) i c
 
 private theorem anisoOn_realize_chartLieDeTurckComp
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -1047,45 +894,10 @@ private theorem anisoOn_realize_chartLieDeTurckComp
     DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T (interior (extChartAt I α).target)
       (fun t y => chartLieDeTurckComp (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) g_bg α i j y) := by
-  classical
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hgram := fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth
-    hcoeff hmodemass α a b
-  have hvf := fun c => anisoOn_realize_chartDeTurckVFComp (g_bg := g_bg) hT hδ_lt hδ
-    hφ_smooth hcoeff hmodemass α c
-  have h1 : DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-    (interior (extChartAt I α).target)
-      (fun t y => ∑ c : Fin (Module.finrank ℝ E),
-        chartDeTurckVFComp (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) g_bg α c y *
-          DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)
-            (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i j) y) :=
-    DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-      (fun c _ => (hvf c).mul hV ((hgram i j).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)))
-  have h2 : DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-    (interior (extChartAt I α).target)
-      (fun t y => ∑ c : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α c j y *
-          DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-            (chartDeTurckVFComp (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) g_bg α c) y) :=
-    DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-      (fun c _ => (hgram c j).mul hV ((hvf c).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)))
-  have h3 : DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T
-    (interior (extChartAt I α).target)
-      (fun t y => ∑ c : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) α i c y *
-          DifferentialGeometry.Analysis.dirDeriv (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
-            (chartDeTurckVFComp (I := I)
-              (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) g_bg α c) y) :=
-    DifferentialGeometry.Analysis.anisoOn_finsetSum hV Finset.univ
-      (fun c _ => (hgram i c).mul hV ((hvf c).pdShift hV (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)))
-  refine ((h1.add hV h2).add hV h3).congr hV _ (fun t ht y hy => ?_)
-  rw [chartLieDeTurckComp_def]
-  rfl
+  exact chartLieDeTurckComp_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) g_bg i j
 
 private theorem anisoOn_realize_chartDeTurckRicciRHS
     (hT : 0 < T) (hδ_lt : δ < 1)
@@ -1106,12 +918,11 @@ private theorem anisoOn_realize_chartDeTurckRicciRHS
     DifferentialGeometry.Analysis.AnisotropicJointContDiffOn k T (interior (extChartAt I α).target)
       (fun t y => chartDeTurckRicciRHS (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) g_bg α i j y) := by
-  have hV : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hric := anisoOn_realize_chartRicci hT hδ_lt hδ hφ_smooth hcoeff hmodemass α i j
-  have hlie := anisoOn_realize_chartLieDeTurckComp (g_bg := g_bg) hT hδ_lt hδ hφ_smooth
-    hcoeff hmodemass α i j
-  refine ((hric.smul hV (-2 : ℝ)).add hV hlie).congr hV _ (fun t ht y hy => ?_)
-  rw [chartDeTurckRicciRHS_def]
+  exact chartDeTurckRicciRHS_anisotropicJointContDiffOn (g := fun t =>
+    tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t)) (α := α)
+    (V := interior (extChartAt I α).target) (T := T) (k := k) isOpen_interior
+    (subset_refl _) (fun a b => anisoOn_chartGramOnE_realizePath hT hδ_lt hδ hφ_smooth hcoeff hmodemass α a b) g_bg i j
+
 
 end RealizedChartAtoms
 

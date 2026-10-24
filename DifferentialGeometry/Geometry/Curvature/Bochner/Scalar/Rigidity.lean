@@ -26,7 +26,7 @@ theorem covariantDerivative_gradFun_eq_zero_of_laplacian_normGradSqFun_nonpos
     exact @Subsingleton.elim E _ _ _
   · let : NeZero (Module.finrank ℝ E) := ⟨hd⟩
     apply (frobeniusSqGradVector_eq_zero_iff g (fun y => gradFun g f y) x).mp
-    have hbochner := bochner_pointwise_grad_normSq_of_boundaryless g hf x
+    have hbochner := bochner_identity g hf x
     have hnonneg := frobeniusSq_grad_vector_nonneg g (fun y => gradFun g f y) x
     linarith
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equation
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -1567,12 +1568,6 @@ theorem center_of_mass_normal_coordinate_equation
       simpa only [max_comm] using hpairs i
     simpa only [c] using
       d.halfCage_ctrl k hcomplete hconn x hρ hρChart hpairs'
-  have hzBall : z ∈ Metric.ball (0 : E) c.radius := by
-    rw [Metric.mem_ball, dist_zero_right]
-    exact hyCtrl.2.1.trans_le hρChart
-  have hxiBall (i : ι) : xi i ∈ Metric.ball (0 : E) c.radius := by
-    rw [Metric.mem_ball, dist_zero_right]
-    exact (hptCtrl i).2.1.trans_le hρChart
   have hdiff (i : ι) : MDifferentiableAt I 𝓘(Real, Real)
       (CenterOfMass.halfSqDist (points i)) y := by
     let S : Set (X.obj k).M :=
@@ -1644,13 +1639,11 @@ theorem center_of_mass_normal_coordinate_equation
         intro i _hi
         rw [hptDecode i]
       _ = 0 := hsum
-  have hzero :
-      chartCenterOfMassEquation (I := I) (X.obj k).metric
-        (normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) = 0 :=
-    chartCenterOfMassEquation_zero_of_sum (I := I) (X.obj k).metric
-      (normal_enorm (I := I) (X.obj k)) x c B z mu xi
-      hzBall hreadDom hsum'
-  exact ⟨hyCtrl.1, hzBall, hxiBall, htgt, hreadDom, hzero⟩
+  obtain ⟨hyTarget, hzBall, hxiBall, hreadDom', hzero⟩ :=
+    center_of_mass_normal_chart_equation (I := I) (X.obj k).metric
+      (normal_enorm (I := I) (X.obj k)) x c B mu points y hyCtrl.1
+      (fun i => (hptCtrl i).1) hreadDom (by simpa only [z, xi] using hsum')
+  exact ⟨hyTarget, hzBall, hxiBall, htgt, hreadDom', hzero⟩
 
 theorem center_of_mass_satisfies_normal_coordinate_equation
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

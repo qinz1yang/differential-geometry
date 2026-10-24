@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Covering.PLNeighborhoodLift
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CoverComplexity
+import DifferentialGeometry.Topology.FundamentalGroup.Conjugacy
 
 open Set Topology
 
@@ -24,12 +25,23 @@ private theorem normalSystemLoopConjugacyClass_comap_avoids
     ¬conjugacyClassMeets (normalSystemLoopConjugacyClass x γ q)
       (N.comap (FundamentalGroup.mapOfEq f h)) := by
   intro hmeet
-  have hmem := (conjugacyClassMeets_iff_carrier_subset _
-    (N.comap (FundamentalGroup.mapOfEq f h))).mp hmeet
-      (ConjClasses.mem_carrier_iff_mk_eq.mpr rfl)
-  change FundamentalGroup.mapOfEq f h (loopRepresentativeAlong q ⟨γ, rfl⟩) ∈ N at hmem
-  rw [mapOfEq_loopRepresentativeAlong] at hmem
-  exact havoid ⟨_, ConjClasses.mem_carrier_iff_mk_eq.mpr rfl, hmem⟩
+  have hC : normalSystemLoopConjugacyClass y (f.comp γ)
+      ((q.map f.continuous).cast h.symm rfl) =
+      (normalSystemLoopConjugacyClass x γ q).map (FundamentalGroup.mapOfEq f h) := by
+    rw [normalSystemLoopConjugacyClass]
+    change ConjClasses.mk (loopRepresentativeAlong ((q.map f.continuous).cast h.symm rfl)
+        ⟨f.comp γ, rfl⟩) =
+      ConjClasses.map (FundamentalGroup.mapOfEq f h)
+        (ConjClasses.mk (loopRepresentativeAlong q ⟨γ, rfl⟩))
+    rw [show ConjClasses.map (FundamentalGroup.mapOfEq f h)
+        (ConjClasses.mk (loopRepresentativeAlong q ⟨γ, rfl⟩)) =
+        ConjClasses.mk (FundamentalGroup.mapOfEq f h
+          (loopRepresentativeAlong q ⟨γ, rfl⟩)) from rfl,
+      mapOfEq_loopRepresentativeAlong]
+  have h' := (DifferentialGeometry.Topology.conjugacyClassMeets_comap_iff
+    (FundamentalGroup.mapOfEq f h) (normalSystemLoopConjugacyClass x γ q) N).mp hmeet
+  rw [← hC] at h'
+  exact havoid h'
 
 namespace NormalSystem
 

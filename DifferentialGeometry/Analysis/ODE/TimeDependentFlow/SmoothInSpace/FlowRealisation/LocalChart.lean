@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle Filter
-open scoped Manifold Topology ContDiff NNReal
+open scoped Manifold _root_.Topology ContDiff NNReal
 
 open DifferentialGeometry.Analysis.ODE.Flow
 

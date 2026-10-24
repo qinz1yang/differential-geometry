@@ -2,6 +2,7 @@ import Mathlib.Analysis.Convex.Function
 import Mathlib.Topology.UnitInterval
 import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+import DifferentialGeometry.Topology.MetricSpace.ArgminContinuity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -208,38 +209,10 @@ theorem metricEnergy_argmin_stable {P : Type*} [TopologicalSpace P] [FirstCounta
     refine ((continuous_apply i).comp (hμ.comp continuous_fst)).mul ?_
     exact (Continuous.dist continuous_snd
       ((continuous_apply i).comp (hpts.comp continuous_fst))).pow 2
-  rw [tendsto_iff_seq_tendsto]
-  intro seq hseq
-  apply tendsto_of_subseq_tendsto
-  intro ns hns
-  obtain ⟨cstar, hcstar_mem, φ, hφ_mono, hφ_tend⟩ :=
-    hK.tendsto_subseq (x := fun n => c (seq (ns n))) (fun n => hc_mem (seq (ns n)))
-  have hp_tend : Filter.Tendsto (fun n => seq (ns (φ n))) Filter.atTop (nhds p₀) :=
-    hseq.comp (hns.comp hφ_mono.tendsto_atTop)
-  have hcstar_min : ∀ y : X,
-      metricEnergy (μ p₀) (points p₀) cstar ≤ metricEnergy (μ p₀) (points p₀) y := by
-    intro y
-    have hpair : Filter.Tendsto
-        (fun n => ((seq (ns (φ n)), c (seq (ns (φ n)))) : P × X)) Filter.atTop
-        (nhds ((p₀, cstar) : P × X)) := hp_tend.prodMk_nhds hφ_tend
-    have hLHS : Filter.Tendsto
-        (fun n => metricEnergy (μ (seq (ns (φ n)))) (points (seq (ns (φ n))))
-          (c (seq (ns (φ n))))) Filter.atTop
-        (nhds (metricEnergy (μ p₀) (points p₀) cstar)) := by
-      have h := (Econt.tendsto ((p₀, cstar) : P × X)).comp hpair
-      exact h
-    have hconst : Continuous (fun a : P => ((a, y) : P × X)) :=
-      continuous_id.prodMk continuous_const
-    have hRHS : Filter.Tendsto
-        (fun n => metricEnergy (μ (seq (ns (φ n)))) (points (seq (ns (φ n)))) y) Filter.atTop
-        (nhds (metricEnergy (μ p₀) (points p₀) y)) := by
-      have h := ((Econt.comp hconst).tendsto p₀).comp hp_tend
-      exact h
-    exact le_of_tendsto_of_tendsto hLHS hRHS
-      (Filter.Eventually.of_forall (fun n => hc_min (seq (ns (φ n))) y))
-  refine ⟨φ, ?_⟩
-  rw [huniq cstar hcstar_min] at hφ_tend
-  exact hφ_tend
+  exact DifferentialGeometry.Topology.continuousAt_argmin_of_unique_minimizer hK Econt
+    (fun a y _ => hc_min a y) hc_mem
+    (fun y _ hy =>
+      huniq y (fun z => (hy (c p₀) (hc_mem p₀)).trans (hc_min p₀ z)))
 
 theorem metricEnergy_strict (μ : ι -> Real) (points : ι -> X)
     {join : X -> X -> Real -> X} {S : Set X}
@@ -297,6 +270,21 @@ theorem metricEnergy_strict (μ : ι -> Real) (points : ι -> X)
     linarith
   exact lt_of_lt_of_le hmid havg_le
 
+theorem exists_unique_metricEnergy_minimizer (μ : ι -> Real) (points : ι -> X)
+    {join : X -> X -> Real -> X} {S : Set X}
+    (hS : IsCompact S) (hne : S.Nonempty)
+    (hμ_nonneg : ∀ i : ι, 0 ≤ μ i) (hμ_pos : ∃ i : ι, 0 < μ i)
+    (hjensen : ∀ i : ι, StrictMidJensenOn join S (halfSqDist (points i))) :
+    ∃! c : X, c ∈ S ∧ ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := by
+  classical
+  obtain ⟨c, hcS, hcmin⟩ :=
+    hS.exists_isMinOn hne (metricEnergy_cont μ points).continuousOn
+  have hstrict : StrictMidConvexOn join S (metricEnergy μ points) :=
+    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
+  refine ⟨c, ⟨hcS, hcmin⟩, ?_⟩
+  intro y hy
+  exact min_unique_of_mid hstrict hy.1 hcS hy.2 (fun z hz => hcmin hz)
+
 theorem exists_fixed_center (μ : ι -> Real) (points : ι -> X)
     {join : X -> X -> Real -> X} {S : Set X}
     (hS : IsCompact S) (hSne : S.Nonempty)
@@ -312,22 +300,19 @@ theorem exists_fixed_center (μ : ι -> Real) (points : ι -> X)
       (∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z) ∧
       T c = c := by
   classical
-  obtain ⟨c, hcS, hcmin⟩ :=
-    hS.exists_isMinOn hSne (metricEnergy_cont μ points).continuousOn
-  have hstrict :
-      StrictMidConvexOn join S (metricEnergy μ points) :=
-    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
+  obtain ⟨c, hc⟩ :=
+    exists_unique_metricEnergy_minimizer μ points hS hSne hμ_nonneg hμ_pos hjensen
+  have hcS : c ∈ S := hc.1.1
+  have hcmin : ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := hc.1.2
+  have hcuniq : ∀ y, (y ∈ S ∧
+      ∀ z ∈ S, metricEnergy μ points y ≤ metricEnergy μ points z) → y = c := hc.2
   have hTcS : T c ∈ S := hmap hcS
-  have hTcmin :
-      ∀ z ∈ S, metricEnergy μ points (T c) ≤ metricEnergy μ points z := by
+  have hTcmin : ∀ z ∈ S, metricEnergy μ points (T c) ≤ metricEnergy μ points z := by
     intro z hz
     rw [metricEnergy_perm μ points T e hμ hpts hptsS hdist hcS]
-    exact hcmin hz
-  have hfix : T c = c :=
-    min_unique_of_mid hstrict hTcS hcS hTcmin (fun z hz => hcmin hz)
-  refine ⟨c, ⟨hcS, fun z hz => hcmin hz, hfix⟩, ?_⟩
-  intro y hy
-  exact min_unique_of_mid hstrict hy.1 hcS hy.2.1 (fun z hz => hcmin hz)
+    exact hcmin z hz
+  have hfix : T c = c := hcuniq (T c) ⟨hTcS, hTcmin⟩
+  exact ⟨c, ⟨hcS, hcmin, hfix⟩, fun y hy => hcuniq y ⟨hy.1, hy.2.1⟩⟩
 
 theorem metricEnergy_lt_far (μ : ι -> Real) (points : ι -> X) {p q : X} {r : Real}
     (hr : 0 < r) (hpts : ∀ i : ι, dist p (points i) < r)
@@ -379,23 +364,23 @@ theorem exists_global_of_lt (μ : ι -> Real) (points : ι -> X)
       ∀ y : X,
         (∀ z : X, metricEnergy μ points y ≤ metricEnergy μ points z) -> y = c := by
   classical
-  obtain ⟨c, hcS, hcminS⟩ :=
-    hS.exists_isMinOn ⟨p, hpS⟩ (metricEnergy_cont μ points).continuousOn
+  obtain ⟨c, hc⟩ :=
+    exists_unique_metricEnergy_minimizer μ points hS ⟨p, hpS⟩ hμ_nonneg hμ_pos hjensen
+  have hcS : c ∈ S := hc.1.1
+  have hcminS : ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := hc.1.2
+  have hcuniqS : ∀ y, (y ∈ S ∧
+      ∀ z ∈ S, metricEnergy μ points y ≤ metricEnergy μ points z) → y = c := hc.2
   have hcmin : ∀ z : X, metricEnergy μ points c ≤ metricEnergy μ points z := by
     intro z
     by_cases hzS : z ∈ S
-    · exact hcminS hzS
-    · exact (hcminS hpS).trans (hfar z hzS).le
-  have hstrict :
-      StrictMidConvexOn join S (metricEnergy μ points) :=
-    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
+    · exact hcminS z hzS
+    · exact (hcminS p hpS).trans (hfar z hzS).le
   refine ⟨c, hcS, hcmin, ?_⟩
   intro y hymin
   have hyS : y ∈ S := by
     by_contra hyS
     exact (not_lt_of_ge (hymin p)) (hfar y hyS)
-  exact min_unique_of_mid hstrict hyS hcS
-    (fun z _ => hymin z) (fun z _ => hcmin z)
+  exact hcuniqS y ⟨hyS, fun z hz => hymin z⟩
 
 theorem exists_unique_global (μ : ι -> Real) (points : ι -> X)
     {join : X -> X -> Real -> X} {S : Set X} {p : X} {r : Real}
@@ -409,19 +394,20 @@ theorem exists_unique_global (μ : ι -> Real) (points : ι -> X)
       ∀ y : X,
         (∀ z : X, metricEnergy μ points y ≤ metricEnergy μ points z) -> y = c := by
   classical
-  obtain ⟨c, hcS, hcminS⟩ :=
-    hS.exists_isMinOn ⟨p, hpS⟩ (metricEnergy_cont μ points).continuousOn
+  obtain ⟨c, hc⟩ :=
+    exists_unique_metricEnergy_minimizer μ points hS ⟨p, hpS⟩ hμ_nonneg hμ_pos hjensen
+  have hcS : c ∈ S := hc.1.1
+  have hcminS : ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := hc.1.2
+  have hcuniqS : ∀ y, (y ∈ S ∧
+      ∀ z ∈ S, metricEnergy μ points y ≤ metricEnergy μ points z) → y = c := hc.2
   have hcmin : ∀ z : X, metricEnergy μ points c ≤ metricEnergy μ points z := by
     intro z
     by_cases hzS : z ∈ S
-    · exact hcminS hzS
-    · have hc_le_p := hcminS hpS
+    · exact hcminS z hzS
+    · have hc_le_p := hcminS p hpS
       have hp_lt_z :=
         metricEnergy_lt_far μ points hr hpts (hfar z hzS) hμ_nonneg hμ_pos
       exact hc_le_p.trans hp_lt_z.le
-  have hstrict :
-      StrictMidConvexOn join S (metricEnergy μ points) :=
-    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
   refine ⟨c, hcS, hcmin, ?_⟩
   intro y hymin
   have hyS : y ∈ S := by
@@ -429,8 +415,7 @@ theorem exists_unique_global (μ : ι -> Real) (points : ι -> X)
     have hp_lt_y :=
       metricEnergy_lt_far μ points hr hpts (hfar y hyS) hμ_nonneg hμ_pos
     exact (not_lt_of_ge (hymin p)) hp_lt_y
-  exact min_unique_of_mid hstrict hyS hcS
-    (fun z _ => hymin z) (fun z _ => hcmin z)
+  exact hcuniqS y ⟨hyS, fun z hz => hymin z⟩
 
 theorem metricEnergy_min_dist_le (μ : ι -> Real) (points : ι -> X) {q qstar : X}
     {ε : Real} (hε : 0 ≤ ε) (hpts : ∀ i : ι, dist qstar (points i) ≤ ε)

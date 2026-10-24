@@ -212,30 +212,10 @@ theorem Diffeomorph.pullbackMetric_refl
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Diffeomorph.pullbackMetric g (_root_.Diffeomorph.refl I M ∞) = g := by
-  rcases g with ⟨inner_g, symm_g, pos_g, isVonN_g, contMDiff_g⟩
-  have hinner :
-      (fun x => Diffeomorph.pullbackInner
-          ⟨inner_g, symm_g, pos_g, isVonN_g, contMDiff_g⟩
-          (_root_.Diffeomorph.refl I M ∞) x)
-        = inner_g := by
-    funext x
-    apply ContinuousLinearMap.ext; intro v
-    apply ContinuousLinearMap.ext; intro w
-    rw [pullbackInner_eval]
-    have hmfd : mfderiv I I (Diffeomorph.refl I M ∞ : M ≃ₘ⟮I, I⟯ M) x
-        = ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-      have h1 : mfderiv I I (fun y : M => (Diffeomorph.refl I M ∞ : M ≃ₘ⟮I, I⟯ M) y) x
-          = mfderiv I I (id : M → M) x := rfl
-      rw [h1]
-      exact mfderiv_id
-    have hv : mfderiv I I (Diffeomorph.refl I M ∞ : M ≃ₘ⟮I, I⟯ M) x v = v := by
-      rw [hmfd]; rfl
-    have hw : mfderiv I I (Diffeomorph.refl I M ∞ : M ≃ₘ⟮I, I⟯ M) x w = w := by
-      rw [hmfd]; rfl
-    rw [hv, hw]
-    rfl
-  unfold Diffeomorph.pullbackMetric
-  congr 1
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.coe_refl, mfderiv_id]
+  rfl
 
 theorem Diffeomorph.pullbackMetric_trans
     {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
@@ -243,16 +223,7 @@ theorem Diffeomorph.pullbackMetric_trans
     (g : SmoothRiemannianMetric I P) (Φ : M ≃ₘ⟮I, I⟯ N) (Ψ : N ≃ₘ⟮I, I⟯ P) :
     Diffeomorph.pullbackMetric (Diffeomorph.pullbackMetric g Ψ) Φ =
       Diffeomorph.pullbackMetric g (Φ.trans Ψ) := by
-  have metric_ext : ∀ (g₁ g₂ : SmoothRiemannianMetric I M),
-      (∀ (x : M) (v w : TangentSpace I x), g₁.inner x v w = g₂.inner x v w) → g₁ = g₂ := by
-    intro g₁ g₂ h
-    obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g₁
-    obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g₂
-    have hi : i₁ = i₂ :=
-      funext fun x => ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => h x v w
-    subst hi
-    rfl
-  apply metric_ext
+  apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetric_inner,
     Diffeomorph.pullbackMetric_inner]

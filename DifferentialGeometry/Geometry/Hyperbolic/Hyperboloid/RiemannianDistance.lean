@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeodesic
 import DifferentialGeometry.Geometry.Metric.Completeness
 import DifferentialGeometry.Geometry.Metric.CurveSpeed
 import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+import DifferentialGeometry.Geometry.Metric.RiemannianDistance
 
 noncomputable section
 
@@ -167,16 +168,6 @@ private theorem abs_mvfderiv_distancePotential_le (x y : Hyperboloid E) {ε : �
     ((mvfderiv_coshDist_sq_le x y v).trans
       (mul_le_mul_of_nonneg_right hmul (metric_inner_self_nonneg riemannianMetric y v)))
 
-private theorem edist_distancePotential_le (x y : Hyperboloid E) {ε : ℝ} (hε : 0 < ε) :
-    edist (distancePotential x ε x) (distancePotential x ε y) ≤
-      riemannianEDistOf (I := 𝓘(ℝ, E)) riemannianMetric x y := by
-  have h := Geometry.edist_map_le_of_metric_mfderiv_bound riemannianMetric
-    (C := 1) (by norm_num) (contMDiff_distancePotential x hε) (fun z v => ?_) x y
-  · simpa only [ENNReal.coe_one, one_mul] using h
-  · change |mvfderiv 𝓘(ℝ, E) (distancePotential x ε) z v| ≤
-      (1 : ℝ) * Real.sqrt (riemannianMetric.inner z v v)
-    simpa only [one_mul] using abs_mvfderiv_distancePotential_le x z hε v
-
 private theorem tendsto_distancePotential (x y : Hyperboloid E) :
     Filter.Tendsto (fun ε : ℝ => distancePotential x ε y)
       (𝓝[>] (0 : ℝ)) (𝓝 (dist x y)) := by
@@ -199,41 +190,34 @@ private theorem tendsto_distancePotential (x y : Hyperboloid E) :
   have heq : Real.arcosh (coshDist x y) = dist x y := Real.arcosh_cosh dist_nonneg
   rwa [heq] at h
 
-private theorem edist_le_riemannianEDistOf (x y : Hyperboloid E) :
-    edist x y ≤ riemannianEDistOf (I := 𝓘(ℝ, E)) riemannianMetric x y := by
-  have hlim : Filter.Tendsto
-      (fun ε : ℝ => edist (distancePotential x ε x) (distancePotential x ε y))
-      (𝓝[>] (0 : ℝ)) (𝓝 (edist x y)) := by
-    have h := (tendsto_distancePotential x x).edist (tendsto_distancePotential x y)
-    simpa only [dist_self, edist_dist, Real.dist_eq, zero_sub, abs_neg,
-      abs_of_nonneg (dist_nonneg : 0 ≤ dist x y)] using h
-  apply le_of_tendsto hlim
-  filter_upwards [self_mem_nhdsWithin] with ε hε
-  exact edist_distancePotential_le x y hε
-
-private theorem riemannianEDistOf_le_edist (x y : Hyperboloid E) :
-    riemannianEDistOf (I := 𝓘(ℝ, E)) riemannianMetric x y ≤ edist x y := by
-  by_cases hxy : x = y
-  · subst y
-    simp only [riemannianEDistOf_self, edist_self, le_refl]
-  obtain ⟨v, hv, ho, he⟩ := exists_geodesicLine_through hxy
-  have hspeed : ∀ t ∈ Set.Ioo (0 : ℝ) (dist x y),
-      Real.sqrt (riemannianMetric.inner (geodesicLine x v hv ho t)
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (geodesicLine x v hv ho) t 1)
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (geodesicLine x v hv ho) t 1)) ≤ 1 := by
-    intro t _ht
-    have h := geodesicLine_unit_speed x v hv ho t
-    change riemannianMetric.inner (geodesicLine x v hv ho t)
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (geodesicLine x v hv ho) t 1)
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (geodesicLine x v hv ho) t 1) = 1 at h
-    rw [h, Real.sqrt_one]
-  have h := Geometry.riemannianEDistOf_le_of_curve_speed_bound riemannianMetric
-    dist_nonneg (contMDiff_geodesicLine (n := 1) x v hv ho).contMDiffOn hspeed
-  simpa only [geodesicLine_zero, he, ENNReal.ofReal_one, sub_zero, one_mul, edist_dist] using h
-
 theorem riemannianEDistOf_eq_edist (x y : Hyperboloid E) :
-    riemannianEDistOf (I := 𝓘(ℝ, E)) riemannianMetric x y = edist x y :=
-  le_antisymm (riemannianEDistOf_le_edist x y) (edist_le_riemannianEDistOf x y)
+    riemannianEDistOf (I := 𝓘(ℝ, E)) riemannianMetric x y = edist x y := by
+  apply DifferentialGeometry.Geometry.Metric.riemannianEDistOf_eq_edist
+    (g := riemannianMetric (E := E))
+  · intro x y hxy
+    obtain ⟨v, hv, ho, hend⟩ := exists_geodesicLine_through hxy
+    refine ⟨geodesicLine x v hv ho, geodesicLine_zero x v hv ho, hend, ?_, ?_⟩
+    · exact contMDiff_geodesicLine (n := ∞) x v hv ho
+    · intro t
+      exact geodesicLine_unit_speed x v hv ho t
+  · intro x
+    refine ⟨fun ε y => distancePotential x ε y - distancePotential x ε x,
+      ?_, ?_, ?_, ?_⟩
+    · intro ε hε
+      exact (contMDiff_distancePotential x hε).sub contMDiff_const
+    · intro ε hε
+      ring
+    · intro y
+      have hy := tendsto_distancePotential x y
+      have hx := tendsto_distancePotential x x
+      simpa only [dist_self, sub_zero] using hy.sub hx
+    · intro ε hε z v
+      change |mvfderiv 𝓘(ℝ, E)
+        (distancePotential x ε - fun _ : Hyperboloid E => distancePotential x ε x) z v| ≤
+          Real.sqrt (riemannianMetric.inner z v v)
+      rw [mvfderiv_sub ((contMDiff_distancePotential x hε).mdifferentiableAt (by decide))
+        mdifferentiableAt_const, mvfderiv_const, sub_zero]
+      exact abs_mvfderiv_distancePotential_le x z hε v
 
 end DifferentialGeometry.Hyperboloid
 

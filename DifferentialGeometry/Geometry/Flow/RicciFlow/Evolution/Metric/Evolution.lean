@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -109,6 +111,68 @@ theorem coordInvLocal
   · simpa [coordInv, metricCompInFrame,
       DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply] using (hbasis i j).2
 
+omit [SigmaCompactSpace M] [T2Space M] in
+private theorem inverseMetricComponents_hasDerivWithinAt
+    [DecidableEq Idx]
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
+    (frame : Idx -> (x : M) -> TangentSpace I x)
+    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (x : M) (i j : Idx)
+    (hmetric : ∀ a c : Idx, HasDerivWithinAt
+      (fun s : Real => metricCompInFrame (I := I) S frame s x a c)
+      (-2 * ricciCompInFrame (I := I) S frame (t : Real) x a c)
+      D.carrier (t : Real))
+    (hAB : ∀ (s : Real) (a c : Idx),
+      (∑ k : Idx, metricCompInFrame (I := I) S frame s x a k * gInv s x k c) =
+        (if a = c then 1 else 0))
+    (hBA : ∀ (s : Real) (a c : Idx),
+      (∑ k : Idx, gInv s x a k * metricCompInFrame (I := I) S frame s x k c) =
+        (if a = c then 1 else 0))
+    (hsymm : ∀ a c : Idx,
+      metricCompInFrame (I := I) S frame (t : Real) x a c =
+        metricCompInFrame (I := I) S frame (t : Real) x c a) :
+    HasDerivWithinAt (fun s : Real => gInv s x i j)
+      (2 * raisedRicciCompInFrame (I := I) S gInv frame (t : Real) x i j)
+      D.carrier (t : Real) := by
+  classical
+  let A : Real → Matrix Idx Idx Real := fun s =>
+    Matrix.of fun a c => metricCompInFrame (I := I) S frame s x a c
+  let B : Real → Matrix Idx Idx Real := fun s =>
+    Matrix.of fun a c => gInv s x a c
+  let A' : Matrix Idx Idx Real :=
+    Matrix.of fun a c => -2 * ricciCompInFrame (I := I) S frame (t : Real) x a c
+  have hA : HasDerivWithinAt A A' D.carrier (t : Real) := by
+    change HasDerivWithinAt (fun s a c => metricCompInFrame (I := I) S frame s x a c)
+      (fun a c => -2 * ricciCompInFrame (I := I) S frame (t : Real) x a c)
+      D.carrier (t : Real)
+    exact hasDerivWithinAt_pi.mpr fun a =>
+      hasDerivWithinAt_pi.mpr fun c => hmetric a c
+  have hAB' : ∀ s, A s * B s = 1 := by
+    intro s
+    ext a c
+    simpa [A, B, Matrix.mul_apply, Matrix.one_apply] using hAB s a c
+  have hBA' : ∀ s, B s * A s = 1 := by
+    intro s
+    ext a c
+    simpa [A, B, Matrix.mul_apply, Matrix.one_apply] using hBA s a c
+  have hderiv := DifferentialGeometry.Analysis.Matrix.hasDerivWithinAt_inv hAB' hBA' hA
+  have hAsymm : Matrix.transpose (A (t : Real)) = A (t : Real) := by
+    ext a c
+    exact hsymm c a
+  have hcoord := hasDerivWithinAt_pi.mp (hasDerivWithinAt_pi.mp hderiv i) j
+  change HasDerivWithinAt (fun s => B s i j)
+    ((-(B (t : Real) * A' * B (t : Real))) i j) D.carrier (t : Real) at hcoord
+  rw [show (-(B (t : Real) * A' * B (t : Real))) i j =
+      2 * ∑ a : Idx, ∑ c : Idx, B (t : Real) i a * B (t : Real) j c *
+        ricciCompInFrame (I := I) S frame (t : Real) x a c by
+    simpa [A'] using
+      DifferentialGeometry.Analysis.Matrix.neg_mul_neg_two_mul_apply_eq_sum
+        (hBA' (t : Real)) hAsymm
+        (fun a c => ricciCompInFrame (I := I) S frame (t : Real) x a c) i j] at hcoord
+  simpa [B, raisedRicciCompInFrame_apply] using hcoord
+
 omit [SigmaCompactSpace M] in
 theorem coordInvEvolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -122,125 +186,32 @@ theorem coordInvEvolution
   classical
   intro t x hx i j
   let frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0
-  let gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
-    (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E) :=
-    coordInv (I := I) S x0
-  let G : Real -> ((DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real)) :=
-    fun s => frameGramCLM (I := I) S frame (s, x)
-  let Gdot : (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) :=
-    matrixCLM (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E)
-      (fun a b => (-2 : Real) * ricciCompInFrame (I := I) S frame (t : Real) x a b)
-  let InvG : (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) :=
-    ContinuousLinearMap.inverse (G (t : Real))
-  let dInv : (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) :=
-    -(InvG * Gdot * InvG)
-  have hG :
-      HasDerivWithinAt G Gdot D.carrier (t : Real) := by
-    exact frameGramCLM_hasDerivWithinAt (I := I) S hS frame t x
-  have hinv := coordInvLocal (I := I) S x0 (t : Real) x hx
-  have hGinv : (G (t : Real)).IsInvertible := by
-    exact frameGramCLM_isInvertible_at
-      (I := I) S gInv frame ((t : Real), x)
-      (fun a b => (hinv a b).1)
-      (fun a b => (hinv a b).2)
-  have hInv :
+  have hmetric : ∀ a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
       HasDerivWithinAt
-        (fun s : Real => ContinuousLinearMap.inverse (G s))
-        dInv
-        D.carrier
-        (t : Real) := by
-    have hF :=
-      (hasFDerivAt_clmInv
-        (G (t : Real)) hGinv).comp_hasFDerivWithinAt
-        (t : Real) hG.hasFDerivWithinAt
-    have hderiv := hF.hasDerivWithinAt
-    rw [show (ContinuousLinearMap.inverse ∘ G) =
-      (fun s : Real => ContinuousLinearMap.inverse (G s)) by rfl] at hderiv
-    simpa [dInv, InvG, ContinuousLinearMap.mulLeftRight_apply] using hderiv
-  have hApp :
-      HasDerivWithinAt
-        (fun s : Real =>
-          ContinuousLinearMap.inverse (G s)
-            (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-              Real) j (1 : Real)))
-        (dInv
-          (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E => Real)
-            j (1 : Real)))
-        D.carrier
-        (t : Real) := by
-    simpa only [map_zero, add_zero] using
-      hInv.clm_apply
-        (hasDerivWithinAt_const
-          (x := (t : Real)) (s := D.carrier)
-          (c := Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-            Real) j (1 : Real)))
-  have hProj :
-      HasDerivWithinAt
-        (fun s : Real =>
-          (ContinuousLinearMap.proj i :
-            (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real] Real)
-            (ContinuousLinearMap.inverse (G s)
-              (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-                Real) j (1 : Real))))
-        ((ContinuousLinearMap.proj i :
-            (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real] Real)
-          (dInv
-            (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-              Real) j (1 : Real))))
-        D.carrier
-        (t : Real) := by
-    simpa only [ContinuousLinearMap.zero_apply, zero_add] using
-      (hasDerivWithinAt_const
-        (x := (t : Real)) (s := D.carrier)
-        (c := (ContinuousLinearMap.proj i :
-          (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-            Real))).clm_apply hApp
-  have hsymm :
-      forall a b : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E,
-        gInv (t : Real) x a b = gInv (t : Real) x b a := by
-    intro a b
-    exact
-      DifferentialGeometry.Tensor.Coordinates.gInvChart_symm (I := I) (S.family.metric (t : Real))
-        x0 hx a b
-  have hDerivEq :
-      (ContinuousLinearMap.proj i :
-          (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real] Real)
-          (dInv
-            (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-              Real) j (1 : Real))) =
-        inverseMetricEvolutionRHSInFrame
-          (I := I) S gInv frame (t : Real) x i j := by
-    have hEq := coordInvCLM_eq (I := I) S x0 hx (t : Real)
-    have hInvG : InvG = matrixCLM (fun a b => gInv (t : Real) x a b) := by
-      dsimp only [InvG, G, frame]
-      rw [hEq]
-      rfl
-    have hentry :=
-      matrixInvDerivEntry
-        (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E)
-        (gInv := fun a b => gInv (t : Real) x a b)
-        (ric := fun a b => ricciCompInFrame (I := I) S frame (t : Real) x a b)
-        hsymm i j
-    change ((-(InvG * Gdot * InvG)) (Pi.single j (1 : Real))) i = _
-    rw [hInvG]
-    exact hentry
-  have hcoord (s : Real) :
-      gInv s x i j =
-        (ContinuousLinearMap.inverse (G s) (Pi.single j (1 : Real))) i := by
-    have hEq := coordInvCLM_eq (I := I) S x0 hx s
-    simpa [G, gInv, frame, sum_mul_pi_single] using congrArg
-      (fun A : (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-          (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) =>
-        (ContinuousLinearMap.proj i :
-          (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real] Real)
-          (A (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-            Real) j (1 : Real))))
-      hEq |>.symm
-  exact (hProj.congr_deriv hDerivEq).congr (fun s _hs => hcoord s) (hcoord (t : Real))
+        (fun s : Real => metricCompInFrame (I := I) S frame s x a c)
+        (-2 * ricciCompInFrame (I := I) S frame (t : Real) x a c)
+        D.carrier (t : Real) := by
+    intro a c
+    exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame t x a c
+  have hAB : ∀ (s : Real) (a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E),
+      (∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        metricCompInFrame (I := I) S frame s x a k *
+          coordInv (I := I) S x0 s x k c) = (if a = c then 1 else 0) := by
+    intro s a c
+    exact (coordInvLocal (I := I) S x0 s x hx a c).2
+  have hBA : ∀ (s : Real) (a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E),
+      (∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        coordInv (I := I) S x0 s x a k *
+          metricCompInFrame (I := I) S frame s x k c) = (if a = c then 1 else 0) := by
+    intro s a c
+    exact (coordInvLocal (I := I) S x0 s x hx a c).1
+  have hsymm : ∀ a c : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      metricCompInFrame (I := I) S frame (t : Real) x a c =
+        metricCompInFrame (I := I) S frame (t : Real) x c a := by
+    intro a c
+    exact (S.family.metric (t : Real)).symm x (frame a x) (frame c x)
+  exact inverseMetricComponents_hasDerivWithinAt (I := I) S (coordInv (I := I) S x0)
+    frame t x i j hmetric hAB hBA hsymm
 
 omit [SigmaCompactSpace M] in
 theorem evolution_inverse_metric_inFrame
@@ -262,13 +233,30 @@ theorem evolution_inverse_metric_inFrame
       (2 * raisedRicciCompInFrame (I := I) S gInv frame (t : Real) x i j)
       D.carrier
       (t : Real) := by
-  have hEq : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame u :=
-    inverseMetricEvolution_of_metricFrameTimeRegularity
-      (I := I) S hS gInv gInvDt frame hreg
-  have h :=
-    inverseMetricEvolutionEquationInFrame_apply
-      (I := I) (S := S) (gInv := gInv) (frame := frame) hEq t x hx i j
-  simpa [inverseMetricEvolutionRHSInFrame] using h
+  classical
+  have hmetric : ∀ a c : Idx, HasDerivWithinAt
+      (fun s : Real => metricCompInFrame (I := I) S frame s x a c)
+      (-2 * ricciCompInFrame (I := I) S frame (t : Real) x a c)
+      D.carrier (t : Real) := by
+    intro a c
+    exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame t x a c
+  have hAB : ∀ (s : Real) (a c : Idx),
+      (∑ k : Idx, metricCompInFrame (I := I) S frame s x a k * gInv s x k c) =
+        (if a = c then 1 else 0) := by
+    intro s a c
+    exact (hreg.nondegenerateGram s x hx a c).2
+  have hBA : ∀ (s : Real) (a c : Idx),
+      (∑ k : Idx, gInv s x a k * metricCompInFrame (I := I) S frame s x k c) =
+        (if a = c then 1 else 0) := by
+    intro s a c
+    exact (hreg.nondegenerateGram s x hx a c).1
+  have hsymm : ∀ a c : Idx,
+      metricCompInFrame (I := I) S frame (t : Real) x a c =
+        metricCompInFrame (I := I) S frame (t : Real) x c a := by
+    intro a c
+    exact (S.family.metric (t : Real)).symm x (frame a x) (frame c x)
+  exact inverseMetricComponents_hasDerivWithinAt (I := I) S gInv frame t x i j
+    hmetric hAB hBA hsymm
 
 end Components
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
+import DifferentialGeometry.Topology.MetricSpace.GeodesicAdditivity
 
 set_option autoImplicit false
 
@@ -49,27 +50,17 @@ theorem boundaryInterior_alive_prefix_minimum (g : SmoothRiemannianMetric I M) (
   intro γ T hT hγ hunit hpole hminimum
   obtain ⟨hupperPair, hupperPole⟩ :=
     boundaryInterior_positive_ray_distance g p γ T hγ hunit hpole
-  have hsum (s t : ℝ) (hs : 0 ≤ s) (hst : s ≤ t) :
-      ENNReal.ofReal t = ENNReal.ofReal s + ENNReal.ofReal (t - s) :=
-    (congrArg ENNReal.ofReal (by ring : t = s + (t - s))).trans
-      (ENNReal.ofReal_add hs (sub_nonneg.mpr hst))
-  have hprefix (s : ℝ) (hs : s ∈ Ioc 0 T) :
-      DifferentialGeometry.riemannianEDistOf g p (γ s : M) = ENNReal.ofReal s := by
-    have htri := (DifferentialGeometry.riemannianEDistOf_triangle g p (γ s : M) (γ T : M)).trans
-      (add_le_add le_rfl (hupperPair s hs T ⟨hT, le_rfl⟩ hs.2))
-    rw [hminimum, hsum s T hs.1.le hs.2] at htri
-    have hlower := (ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp htri
-    exact le_antisymm (hupperPole s hs) hlower
-  have hpair (s : ℝ) (hs : s ∈ Ioc 0 T) (t : ℝ) (ht : t ∈ Ioc 0 T) (hst : s ≤ t) :
-      DifferentialGeometry.riemannianEDistOf g (γ s : M) (γ t : M) =
-        ENNReal.ofReal (t - s) := by
-    have htri := DifferentialGeometry.riemannianEDistOf_triangle g p (γ s : M) (γ t : M)
-    rw [hprefix t ht, hprefix s hs, hsum s t hs.1.le hst] at htri
-    have hlower := (ENNReal.add_le_add_iff_left ENNReal.ofReal_ne_top).mp htri
-    exact le_antisymm (hupperPair s hs t ht hst) hlower
-  refine ⟨hprefix, hpair, ?_⟩
-  intro s hs t ht hst
-  exact boundaryInterior_curve_minimizing g γ s t hst (fun r hr => hunit r
-    ⟨lt_of_lt_of_le hs.1 hr.1.le, lt_of_lt_of_le hr.2 ht.2⟩) (hpair s hs t ht hst)
+  obtain ⟨hprefix, hpair⟩ :=
+    DifferentialGeometry.Topology.edist_eq_of_eq_edist_of_le_triangle_of_triangle
+      (fun x y : M => DifferentialGeometry.riemannianEDistOf g x y)
+      (fun x y z => DifferentialGeometry.riemannianEDistOf_triangle g x y z)
+      p (fun t => (γ t : M)) hT hupperPole hupperPair hminimum
+  refine ⟨?_, ?_, ?_⟩
+  · exact hprefix
+  · exact hpair
+  · intro s hs t ht hst
+    exact boundaryInterior_curve_minimizing g γ s t hst (fun r hr => hunit r
+      ⟨lt_of_lt_of_le hs.1 hr.1.le, lt_of_lt_of_le hr.2 ht.2⟩)
+      (hpair s hs t ht hst)
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

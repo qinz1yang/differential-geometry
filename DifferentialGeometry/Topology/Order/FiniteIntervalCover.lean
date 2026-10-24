@@ -1,6 +1,8 @@
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Mathlib.Topology.UnitInterval
+import DifferentialGeometry.Topology.Order.IntervalContinuation
 
 set_option autoImplicit false
 open Set Metric
@@ -36,5 +38,35 @@ theorem exists_finite_Icc_cover_avoiding {K U F : Set ℝ} (hK : IsCompact K) (h
   · intro y hy
     obtain ⟨x, hxt, hyx⟩ := mem_iUnion₂.mp (ht hy)
     exact mem_iUnion₂.mpr ⟨p x, Finset.mem_image_of_mem _ hxt, hyx⟩
+
+theorem exists_finite_Icc_cover_of_length_le {T delta : ℝ} (hT : 0 < T) (hdelta : 0 < delta) :
+    ∃ (n : ℕ) (c d : Fin (n + 1) → ℝ),
+      (∀ i, 0 ≤ c i) ∧ (∀ i, d i ≤ T) ∧ (∀ i, c i ≤ d i) ∧
+      (∀ i, d i - c i ≤ delta) ∧
+      Set.Icc 0 T ⊆ ⋃ i : Fin (n + 1), Set.Icc (c i) (d i) := by
+  let grid (i : ℕ) : ℝ := Set.Icc.addNSMul hT.le delta i
+  have hgrid0 : grid 0 = 0 := Set.Icc.addNSMul_zero hT.le
+  have hmono : Monotone grid := Set.Icc.monotone_addNSMul hT.le hdelta.le
+  obtain ⟨n, hn⟩ := Set.Icc.addNSMul_eq_right hT.le hdelta
+  have hgridN : grid (n + 1) = T := hn _ (Nat.le_succ n)
+  let c (i : Fin (n + 1)) := grid i.val
+  let d (i : Fin (n + 1)) := grid (i.val + 1)
+  have hc0 (i : Fin (n + 1)) : 0 ≤ c i :=
+    (Set.Icc.addNSMul hT.le delta i.val).property.1
+  have hdT (i : Fin (n + 1)) : d i ≤ T :=
+    (Set.Icc.addNSMul hT.le delta (i.val + 1)).property.2
+  have hcd (i : Fin (n + 1)) : c i ≤ d i := hmono (Nat.le_succ i.val)
+  have hlength (i : Fin (n + 1)) : d i - c i ≤ delta := by
+    have h := Set.Icc.abs_sub_addNSMul_le hT.le hdelta.le
+      (t := Set.Icc.addNSMul hT.le delta (i.val + 1)) i.val
+      ⟨hmono (Nat.le_succ i.val), le_rfl⟩
+    exact (le_abs_self (d i - c i)).trans h
+  refine ⟨n, c, d, hc0, hdT, hcd, hlength, ?_⟩
+  intro t ht
+  have ht' : t ∈ Icc (grid 0) (grid (n + 1)) := by
+    simpa only [hgrid0, hgridN] using ht
+  obtain ⟨i, hi, hti⟩ :=
+    (Set.mem_Icc_iff_exists_mem_Icc_adjacent hmono (Nat.succ_pos n)).mp ht'
+  exact mem_iUnion.mpr ⟨⟨i, hi⟩, hti⟩
 
 end DifferentialGeometry.Topology

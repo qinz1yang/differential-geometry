@@ -506,18 +506,19 @@ theorem lieFirstOrder_convexPerturbation_ball (g₀ : SmoothRiemannianMetric I M
     rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
       iteratedCovGrad_add, lieFirstOrder_iteratedCovGrad_smul, lieFirstOrder_iteratedCovGrad_smul]
   rw [heq]
-  calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-      ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-    _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-          abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    _ ≤ (1 - s) * R + s * R :=
-        add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-          (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-    _ = R := by ring
+  have hx : iteratedCovGrad (I := I) g₀ 0 2 j T' ∈
+      Metric.closedBall (0 : SmoothCcTensor g₀ 0 (2 + j)) R := by
+    rw [Metric.mem_closedBall, dist_zero_right]
+    exact hT'ball j hj
+  have hy : iteratedCovGrad (I := I) g₀ 0 2 j T ∈
+      Metric.closedBall (0 : SmoothCcTensor g₀ 0 (2 + j)) R := by
+    rw [Metric.mem_closedBall, dist_zero_right]
+    exact hTball j hj
+  have hconv := convex_closedBall (0 : SmoothCcTensor g₀ 0 (2 + j)) R
+  have hmem := hconv (x := iteratedCovGrad (I := I) g₀ 0 2 j T')
+    hx (y := iteratedCovGrad (I := I) g₀ 0 2 j T) hy
+    (a := 1 - s) (b := s) h1ms hs0 (by ring)
+  simpa only [Metric.mem_closedBall, dist_zero_right] using hmem
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in

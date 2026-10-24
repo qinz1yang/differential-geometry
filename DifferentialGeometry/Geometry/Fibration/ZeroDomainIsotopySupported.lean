@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 
 set_option autoImplicit false
 
@@ -29,66 +30,19 @@ theorem level_sign_of_isotopy (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ) (Φ 
     (hinj : ∀ t, Injective (Φ t))
     (hlev : ∀ t, Φ t '' {x | Ψ (0, x) = 0} = {x | Ψ (t, x) = 0}) (t : ℝ) (x : M) :
     (Ψ (t, Φ t x) = 0 ↔ Ψ (0, x) = 0) ∧ (Ψ (t, Φ t x) < 0 ↔ Ψ (0, x) < 0) := by
-  have hzero : ∀ σ, Ψ (σ, Φ σ x) = 0 ↔ Ψ (0, x) = 0 := by
-    intro σ
-    constructor
-    · intro h
-      have hm : Φ σ x ∈ Φ σ '' {x | Ψ (0, x) = 0} := by
-        rw [hlev σ]
-        exact h
-      obtain ⟨y, hy, hyx⟩ := hm
-      rw [← hinj σ hyx]
-      exact hy
-    · intro h
-      have hm : Φ σ x ∈ Φ σ '' {x | Ψ (0, x) = 0} := mem_image_of_mem _ h
-      rw [hlev σ] at hm
-      exact hm
-  refine ⟨hzero t, ?_⟩
-  by_cases h0 : Ψ (0, x) = 0
-  · rw [(hzero t).mpr h0, h0]
-  have hc : Continuous fun σ : ℝ => Ψ (σ, Φ σ x) :=
-    hΨ.comp (continuous_id.prodMk (hΦ.comp (continuous_id.prodMk continuous_const)))
-  have heq : {σ : ℝ | Ψ (σ, Φ σ x) < 0} = {σ : ℝ | Ψ (σ, Φ σ x) ≤ 0} := by
-    ext σ
-    exact ⟨fun h => show Ψ (σ, Φ σ x) ≤ 0 from le_of_lt h,
-      fun h => lt_of_le_of_ne h fun h' => h0 ((hzero σ).mp h')⟩
-  have hA : IsClopen {σ : ℝ | Ψ (σ, Φ σ x) < 0} := by
-    refine ⟨?_, isOpen_lt hc continuous_const⟩
-    rw [heq]
-    exact isClosed_le hc continuous_const
-  have h00 : (Ψ (0, Φ 0 x) < 0 ↔ Ψ (0, x) < 0) := by rw [hΦ0]
-  rcases isClopen_iff.mp hA with h | h
-  · have ht : t ∉ {σ : ℝ | Ψ (σ, Φ σ x) < 0} := by
-      rw [h]
-      exact notMem_empty t
-    have h0' : (0 : ℝ) ∉ {σ : ℝ | Ψ (σ, Φ σ x) < 0} := by
-      rw [h]
-      exact notMem_empty 0
-    exact iff_of_false ht (fun hx => h0' (h00.mpr hx))
-  · have ht : t ∈ {σ : ℝ | Ψ (σ, Φ σ x) < 0} := by
-      rw [h]
-      exact mem_univ t
-    have h0' : (0 : ℝ) ∈ {σ : ℝ | Ψ (σ, Φ σ x) < 0} := by
-      rw [h]
-      exact mem_univ 0
-    exact iff_of_true ht (h00.mp h0')
+  exact DifferentialGeometry.Topology.level_sign_of_isotopy (M := M) (P := ℝ) (p₀ := 0)
+    (Ψ := Ψ) hΨ (fun x => hΦ.comp (continuous_id.prodMk continuous_const))
+    hΦ0 hinj hlev t x
 
 theorem image_sublevel_of_level_isotopy (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ)
     (Φ : ℝ → M → M) (hΦ : Continuous fun q : ℝ × M => Φ q.1 q.2) (hΦ0 : ∀ x, Φ 0 x = x)
     (hinj : ∀ t, Injective (Φ t)) (hsurj : ∀ t, Surjective (Φ t))
     (hlev : ∀ t, Φ t '' {x | Ψ (0, x) = 0} = {x | Ψ (t, x) = 0}) (t : ℝ) :
     Φ t '' {x | Ψ (0, x) ≤ 0} = {x | Ψ (t, x) ≤ 0} := by
-  have hle : ∀ x, Ψ (t, Φ t x) ≤ 0 ↔ Ψ (0, x) ≤ 0 := by
-    intro x
-    obtain ⟨h1, h2⟩ := level_sign_of_isotopy Ψ hΨ Φ hΦ hΦ0 hinj hlev t x
-    rw [le_iff_lt_or_eq, le_iff_lt_or_eq, h1, h2]
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact (hle x).mpr hx
-  · intro hy
-    obtain ⟨x, rfl⟩ := hsurj t y
-    exact ⟨x, (hle x).mp hy, rfl⟩
+  exact (DifferentialGeometry.Topology.level_sign_and_image_sublevel_of_isotopy
+    (M := M) (P := ℝ) (p₀ := 0) (Ψ := Ψ) hΨ
+    (fun x => hΦ.comp (continuous_id.prodMk continuous_const))
+    hΦ0 hinj hsurj hlev t).2
 
 end Generic
 

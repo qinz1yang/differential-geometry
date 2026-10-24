@@ -5,6 +5,9 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Local
 import DifferentialGeometry.Geometry.Metric.Scaling
 import DifferentialGeometry.Topology.Homotopy.LoopModel
 import DifferentialGeometry.Topology.Manifold.Background
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandNK
+import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+import DifferentialGeometry.Geometry.Metric.PullbackScaling
 
 noncomputable section
 
@@ -116,22 +119,15 @@ theorem pullback_normalizedMetric
     (hcomp : f ∘ Φ = N.chart) :
     localPullMetric (scaleMetric N.scale N.scale_pos (localPullMetric g f hf)) Φ hΦ =
       N.normalizedMetric := by
+  have hchart : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart :=
+    DifferentialGeometry.RicciFlow.Surgery.Topology.isLocalDiffeomorph_of_embedding N.chart_smooth
+  have hcomp' : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f ∘ Φ) := by
+    rw [hcomp]
+    exact hchart
+  rw [localPullMetric_scaleMetric, localPullMetric_comp g f Φ hf hΦ hcomp']
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, scaleMetric_inner, localPullMetric_inner, N.normalized_inner]
-  have hd := mfderiv_comp x ((hf (Φ x)).mdifferentiableAt (by simp))
-    ((hΦ x).mdifferentiableAt (by simp))
-  have hx : f (Φ x) = N.chart x := congrFun hcomp x
-  have hdv : mfderiv ThreeModel ThreeModel f (Φ x) (mfderiv NeckCylinderModel ThreeModel Φ x v) =
-      mfderiv NeckCylinderModel ThreeModel N.chart x v := by
-    rw [← ContinuousLinearMap.comp_apply, ← hd, hcomp]
-    rfl
-  have hdw : mfderiv ThreeModel ThreeModel f (Φ x) (mfderiv NeckCylinderModel ThreeModel Φ x w) =
-      mfderiv NeckCylinderModel ThreeModel N.chart x w := by
-    rw [← ContinuousLinearMap.comp_apply, ← hd, hcomp]
-    rfl
-  congr 1
-  exact congrArg₂ (fun V W => g.inner (f (Φ x)) V W) hdv hdw |>.trans (by rw [hx])
+  rw [scaleMetric_inner, localPullMetric_inner, N.normalized_inner, hcomp]
 
 end NormalizedNeck
 

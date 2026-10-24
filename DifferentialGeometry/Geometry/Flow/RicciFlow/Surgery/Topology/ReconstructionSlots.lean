@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
+import DifferentialGeometry.Topology.Combinatorics.SigmaGet
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
@@ -11,20 +12,12 @@ def componentSlot : (Σ w : R.Group, Fin (R.factors w).length) →
     ConnectedComponents E.capped.Carrier := fun x => (R.factors x.1).get x.2
 
 theorem componentSlot_bijective : Function.Bijective (componentSlot R) := by
-  constructor
-  · rintro ⟨v, i⟩ ⟨w, j⟩ h
-    have hv := (R.mem_factors v ((R.factors v).get i)).mp (List.get_mem _ _)
-    have hw := (R.mem_factors w ((R.factors w).get j)).mp (List.get_mem _ _)
-    change (R.factors v).get i = (R.factors w).get j at h
-    have hvw : v = w := hv.symm.trans ((congrArg R.assign h).trans hw)
-    subst w
-    have hij := (R.nodup_factors v).injective_get h
-    cases hij
-    rfl
-  · intro K
-    have hK := (R.mem_factors (R.assign K) K).mpr rfl
-    obtain ⟨i, hi⟩ := List.get_of_mem hK
-    exact ⟨⟨R.assign K, i⟩, hi⟩
+  change Function.Bijective
+    (fun x : (Σ w : R.Group, Fin (R.factors w).length) => (R.factors x.1).get x.2)
+  exact @DifferentialGeometry.Topology.Combinatorics.bijective_sigma_get_of_nodup_of_pairwise_disjoint
+    R.Group (ConnectedComponents E.capped.Carrier) R.finite_group R.assign R.factors
+    R.nodup_factors (fun K => (R.mem_factors (R.assign K) K).mpr rfl)
+    (fun v w h => R.disjoint_factor_lists h)
 
 theorem target_slot_bijective : Function.Bijective
     (presentationComponentEquiv E ∘ componentSlot R) :=

@@ -726,75 +726,6 @@ private theorem model_fundamental_solution
     simpa [Y, hZ₀] using h
   exact ⟨hinj, (LinearMap.injective_iff_surjective (f := (Z t).toLinearMap)).mp hinj⟩
 
-theorem exists_fiberwise_linear_ode_solution
-    {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
-    (A : ℝ → ∀ x : M, V x →L[ℝ] V x)
-    (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
-      (fun p : ℝ × M =>
-        (⟨p.2, A p.1 p.2⟩ : TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)))
-      (Ioo a b ×ˢ (univ : Set M))) :
-    ∃ Φ : ℝ → ∀ x : M, V x →L[ℝ] V x,
-      (∀ x, Φ t₀ x = ContinuousLinearMap.id ℝ (V x)) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
-        (fun p : ℝ × M =>
-          (⟨p.2, Φ p.1 p.2⟩ : TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)))
-        (Ioo a b ×ˢ (univ : Set M)) ∧
-      (∀ x : M, ∀ v : V x, ∀ t ∈ Ioo a b,
-        HasDerivAt (fun s : ℝ => Φ s x v) (A t x (Φ t x v)) t) ∧
-      (∀ x : M, ∀ t ∈ Ioo a b,
-        HasDerivAt (fun s : ℝ => Φ s x) ((A t x).comp (Φ t x)) t) ∧
-      ∀ t ∈ Ioo a b, ∀ x : M, Function.Bijective (Φ t x) := by
-  classical
-  let Acoord : M → ℝ → F →L[ℝ] F := fun x t =>
-    ContinuousLinearMap.inCoordinates F V F V x x x x (A t x)
-  have hAcoord : ∀ x, ContinuousOn (Acoord x) (Ioo a b) := by
-    intro x t ht
-    have h := hA.contMDiffAt (x := (t, x))
-      ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, mem_univ x⟩)
-    rw [contMDiffAt_hom_bundle] at h
-    have hpair : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞
-        (fun s : ℝ => (s, x)) t := contMDiffAt_id.prodMk contMDiffAt_const
-    exact (h.2.comp t hpair).continuousAt.continuousWithinAt
-  choose Z hZ₀ hZ hZbij using fun x => model_fundamental_solution ht₀ (Acoord x) (hAcoord x)
-  let e : ∀ x : M, V x ≃L[ℝ] F := VectorBundle.continuousLinearEquivAt ℝ F V
-  have hAeq : ∀ x t, Acoord x t = (e x).toContinuousLinearMap.comp
-      ((A t x).comp (e x).symm.toContinuousLinearMap) := by
-    intro x t
-    exact ContinuousLinearMap.inCoordinates_eq
-      (mem_baseSet_trivializationAt F V x) (mem_baseSet_trivializationAt F V x)
-  let Φ : ℝ → ∀ x : M, V x →L[ℝ] V x := fun t x =>
-    (e x).symm.toContinuousLinearMap.comp ((Z x t).comp (e x).toContinuousLinearMap)
-  have hΦ₀ : ∀ x, Φ t₀ x = ContinuousLinearMap.id ℝ (V x) := by
-    intro x
-    ext v
-    simp [Φ, hZ₀]
-  have hΦop : ∀ x : M, ∀ t ∈ Ioo a b,
-      HasDerivAt (fun s : ℝ => Φ s x) ((A t x).comp (Φ t x)) t := by
-    intro x t ht
-    have h := continuousLinearMap_comp_hasDerivAt
-      ((e x).symm.arrowCongr (e x).symm).toContinuousLinearMap (hZ x t ht)
-    have hderiv : (e x).symm.arrowCongr (e x).symm ((Acoord x t).comp (Z x t)) =
-        (A t x).comp (Φ t x) := by
-      ext v
-      simp [Φ, hAeq, ContinuousLinearMap.comp_apply]
-    change HasDerivAt (fun s => Φ s x)
-      ((e x).symm.arrowCongr (e x).symm ((Acoord x t).comp (Z x t))) t at h
-    rw [hderiv] at h
-    exact h
-  have hΦ : ∀ x : M, ∀ v : V x, ∀ t ∈ Ioo a b,
-      HasDerivAt (fun s : ℝ => Φ s x v) (A t x (Φ t x v)) t := by
-    intro x v t ht
-    have h := (hZ x t ht).clm_apply (hasDerivAt_const t (e x v))
-    have h' := continuousLinearMap_comp_hasDerivAt (e x).symm.toContinuousLinearMap h
-    simpa [Φ, hAeq, ContinuousLinearMap.comp_apply] using h'
-  have hΦsmooth := fiberwise_linear_ode_solution_contMDiffOn
-    ht₀ A Φ hA (Φ t₀)
-    (fiberwise_linear_ode_solution_contMDiff ht₀ A Φ hA hΦ₀ hΦ t₀ ht₀)
-    (fun _ => rfl) hΦ
-  refine ⟨Φ, hΦ₀, hΦsmooth, hΦ, hΦop, ?_⟩
-  intro t ht x
-  exact (e x).symm.bijective.comp ((hZbij x t ht).comp (e x).bijective)
-
 private theorem fiberwise_linear_ode_contMDiffOn_closed_interval
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Icc a b)
     (A Φ : ℝ → ∀ x : M, V x →L[ℝ] V x)
@@ -1146,6 +1077,43 @@ theorem exists_fiberwise_linear_ode_solution_on_interval
   obtain ⟨L, hL⟩ := hΦinv t ht x
   rw [← hL]
   simp
+
+theorem exists_fiberwise_linear_ode_solution
+    {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
+    (A : ℝ → ∀ x : M, V x →L[ℝ] V x)
+    (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
+      (fun p : ℝ × M =>
+        (⟨p.2, A p.1 p.2⟩ : TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)))
+      (Ioo a b ×ˢ (univ : Set M))) :
+    ∃ Φ : ℝ → ∀ x : M, V x →L[ℝ] V x,
+      (∀ x, Φ t₀ x = ContinuousLinearMap.id ℝ (V x)) ∧
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
+        (fun p : ℝ × M =>
+          (⟨p.2, Φ p.1 p.2⟩ : TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)))
+        (Ioo a b ×ˢ (univ : Set M)) ∧
+      (∀ x : M, ∀ v : V x, ∀ t ∈ Ioo a b,
+        HasDerivAt (fun s : ℝ => Φ s x v) (A t x (Φ t x v)) t) ∧
+      (∀ x : M, ∀ t ∈ Ioo a b,
+        HasDerivAt (fun s : ℝ => Φ s x) ((A t x).comp (Φ t x)) t) ∧
+      ∀ t ∈ Ioo a b, ∀ x : M, Function.Bijective (Φ t x) := by
+  obtain ⟨Φ, hΦ₀, hΦsmooth, hΦsmoothInv, hΦ, hΦop, hΦinverse, hΦbij⟩ :=
+    exists_fiberwise_linear_ode_solution_on_interval (J := Ioo a b)
+      ordConnected_Ioo ht₀ A hA
+  refine ⟨Φ, hΦ₀, hΦsmooth, ?_, ?_, hΦbij⟩
+  · intro x v t ht
+    have hraw := hΦ x v t ht
+    change HasFDerivWithinAt (fun s : ℝ => Φ s x v)
+      (ContinuousLinearMap.toSpanSingleton ℝ (A t x (Φ t x v))) (Ioo a b) t at hraw
+    change HasFDerivAt (fun s : ℝ => Φ s x v)
+      (ContinuousLinearMap.toSpanSingleton ℝ (A t x (Φ t x v))) t
+    exact hraw.hasFDerivAt (Ioo_mem_nhds ht.1 ht.2)
+  · intro x t ht
+    have hraw := hΦop x t ht
+    change HasFDerivWithinAt (fun s : ℝ => Φ s x)
+      (ContinuousLinearMap.toSpanSingleton ℝ ((A t x).comp (Φ t x))) (Ioo a b) t at hraw
+    change HasFDerivAt (fun s : ℝ => Φ s x)
+      (ContinuousLinearMap.toSpanSingleton ℝ ((A t x).comp (Φ t x))) t
+    exact hraw.hasFDerivAt (Ioo_mem_nhds ht.1 ht.2)
 
 theorem exists_fiberwise_linear_ode_solution_on_Icc
     {a b t₀ : ℝ} (ht₀ : t₀ ∈ Icc a b)

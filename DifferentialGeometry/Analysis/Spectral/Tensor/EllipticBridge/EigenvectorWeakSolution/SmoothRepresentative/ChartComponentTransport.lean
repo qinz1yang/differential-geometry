@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.QuasiMeasurePreserving
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
+import DifferentialGeometry.Analysis.Integration.Measure.AEEq
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -33,24 +34,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl
-    {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f h : X → ℝ} {s : Set X} (hs : MeasurableSet s)
-    (h_restrict : f =ᵐ[μ.restrict s] h)
-    (h_compl : ∀ x, x ∉ s → f x = h x) :
-    f =ᵐ[μ] h := by
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff]
-  have h_diff_subset : {x | ¬ f x = h x} ⊆ s := by
-    intro x hx
-    by_contra hxs
-    exact hx (h_compl x hxs)
-  have h_inter : {x | ¬ f x = h x} = {x | ¬ f x = h x} ∩ s :=
-    (Set.inter_eq_left.mpr h_diff_subset).symm
-  rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_restrict
-  rw [MeasureTheory.Measure.restrict_apply₀'] at h_restrict
-  · rwa [h_inter]
-  · exact hs.nullMeasurableSet
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -433,7 +416,8 @@ theorem eigenvectorSmoothChart_transport_term_aeEq
           simp only
           exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
         rw [hWy, zero_mul, zero_mul]
-    exact ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩ_meas h_on_overlap
+    exact DifferentialGeometry.Analysis.Integration.Measure.ae_eq_of_ae_eq_restrict_of_eqOn_compl
+      hΩ_meas h_on_overlap
       h_off_overlap
   refine h_goal.trans ?_
   exact (Filter.EventuallyEq.refl _ W).mul hB_eq.symm

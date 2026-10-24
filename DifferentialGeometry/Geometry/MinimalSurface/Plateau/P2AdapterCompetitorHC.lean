@@ -62,51 +62,8 @@ theorem exists_smoothDiskExtension_diskTrace_of_continuous {γ : freeLoop M}
     (hqW : range q ⊆ W) :
     ∃ (v : C(closedDisk, M)) (V : ℂ → M),
       SmoothDiskExtension (E := E) v V ∧ diskTrace v = γ ∧ range v ⊆ W := by
-  let _ : Nonempty M := ⟨q ⟨0, by simp⟩⟩
-  obtain ⟨N, n, e, r, U, hKN, he, -, -, -, hU, heNU, hr, hleftN⟩ :=
-    exists_contMDiff_embedding_retraction_near_isCompact (I := 𝓘(ℝ, E))
-      (isCompact_range q.continuous) (range_nonempty q)
-  have hleft (p : M) (hp : p ∈ range q) : r (e p) = p := hleftN p (hKN hp)
-  have hγq (θ : loopCircle) : γ θ = q (diskBoundary θ) :=
-    (congrArg (fun η : freeLoop M => η θ) hq).symm
-  let γe : freeLoop (EuclideanSpace ℝ (Fin n)) := ⟨e ∘ γ, he.continuous.comp γ.continuous⟩
-  have hγe : ContDiff ℝ ∞ (fun t : ℝ => γe (t : loopCircle)) := (he.comp hγ).contDiff
-  have hve : Continuous (e ∘ diskExtension q) :=
-    he.continuous.comp (q.continuous.comp diskRetraction_lipschitz.continuous)
-  have htre : ∀ θ, (e ∘ diskExtension q) (diskBoundary θ : ℂ) = γe θ := by
-    intro θ
-    change e (diskExtension q (diskBoundary θ : ℂ)) = e (γ θ)
-    rw [diskExtension_coe, hγq]
-  obtain ⟨u, hus, hutr, happrox⟩ :=
-    exists_contDiff_diskTrace_approx_of_continuous hve γe hγe htre
-  have hO : IsOpen (U ∩ r ⁻¹' W) := hr.continuousOn.isOpen_inter_preimage hU hW
-  have hS : IsCompact (e '' range q) := (isCompact_range q.continuous).image he.continuous
-  have hSO : e '' range q ⊆ U ∩ r ⁻¹' W := by
-    rintro _ ⟨p, hp, rfl⟩
-    exact ⟨heNU ⟨p, hKN hp, rfl⟩, by simpa only [mem_preimage, hleft p hp] using hqW hp⟩
-  obtain ⟨η, hη, hηO⟩ := hS.exists_cthickening_subset_open hO hSO
-  obtain ⟨J, hJ⟩ := happrox η hη
-  have hmem (z : ℂ) (hz : ‖z‖ ≤ 1) : u J z ∈ U ∩ r ⁻¹' W := by
-    apply hηO
-    refine Metric.mem_cthickening_of_dist_le (u J z) ((e ∘ diskExtension q) z) η
-      (e '' range q) ⟨diskExtension q z, ⟨diskRetraction z, rfl⟩, rfl⟩ ?_
-    rw [dist_eq_norm]
-    exact hJ J le_rfl z hz
-  have hmem' (z : closedDisk) : u J z ∈ U ∩ r ⁻¹' W :=
-    hmem z (by simpa only [Metric.mem_closedBall, dist_zero_right] using z.property)
-  have hcont : Continuous (fun z : closedDisk => r (u J z)) :=
-    hr.continuousOn.comp_continuous ((hus J).continuous.comp continuous_subtype_val)
-      (fun z => (hmem' z).1)
-  refine ⟨⟨fun z => r (u J z), hcont⟩, fun z => r (u J z), ⟨fun _ => rfl, u J ⁻¹' (U ∩ r ⁻¹' W),
-    hO.preimage (hus J).continuous, fun z hz => hmem z (by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hz), ?_⟩, ?_, ?_⟩
-  · exact hr.comp (hus J).contMDiff.contMDiffOn (fun _ hz => hz.1)
-  · ext θ
-    change r (u J (diskBoundary θ : ℂ)) = γ θ
-    rw [hutr J θ]
-    exact hleft _ ⟨diskBoundary θ, (hγq θ).symm⟩
-  · rintro _ ⟨z, rfl⟩
-    exact (hmem' z).2
+  exact DifferentialGeometry.Geometry.exists_smoothDiskExtension_diskTrace_of_continuous
+    hγ q hq hW hqW
 
 theorem spanningDiskCompetitors_nonempty_of_filling
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M}
@@ -114,8 +71,9 @@ theorem spanningDiskCompetitors_nonempty_of_filling
     (hfill : ∃ q : C(closedDisk, M), diskTrace q = γ) :
     (spanningDiskCompetitors g γ).Nonempty := by
   obtain ⟨q, hq⟩ := hfill
-  obtain ⟨v, V, hV, hvtr, -⟩ := exists_smoothDiskExtension_diskTrace_of_continuous hγ q hq
-    isOpen_univ (subset_univ _)
+  obtain ⟨v, V, hV, hvtr, -⟩ :=
+    DifferentialGeometry.Geometry.exists_smoothDiskExtension_diskTrace_of_continuous
+      hγ q hq isOpen_univ (subset_univ _)
   exact ⟨v, hvtr, hV.lipschitz g⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

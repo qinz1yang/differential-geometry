@@ -43,7 +43,7 @@ theorem curvatureReactionSumSquares3_ordered_rank_trichotomy
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
-open scoped ContDiff Manifold
+open scoped ContDiff _root_.Manifold
 
 noncomputable local instance rankTrichotomyTwoFormFiniteDimensional
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

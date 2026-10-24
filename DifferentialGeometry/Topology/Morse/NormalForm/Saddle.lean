@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
 import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
 import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -454,14 +455,13 @@ theorem exists_compact_saddleBandLevelCurve_parameter_neighborhood
   have hsub : T ×ˢ K ⊆ D ∩ f ⁻¹' U := by
     rintro ⟨t, z⟩ ⟨ht, hz⟩
     exact ⟨hreg t ht z hz, htrace t ht z hz⟩
-  obtain ⟨T', V, _, hV, hTT', hKV, hTV⟩ := generalized_tube_lemma hT hK
-    (hf.isOpen_inter_preimage hD hU) hsub
-  obtain ⟨K', hK'compact, hK'int, hK'V⟩ := exists_compact_between hK (hV.inter hW)
-    (subset_inter hKV hKW)
-  refine ⟨K', hK'compact, hK'int, hK'V.trans inter_subset_right, ?_⟩
+  obtain ⟨K', hK'compact, hK'int, hK'W, hK'D, hK'U⟩ :=
+    IsCompact.exists_compact_superset_mapsTo hT hK hD (hsub.trans inter_subset_left) hf hU
+      (fun t ht z hz => (hsub ⟨ht, hz⟩).2) hW hKW
+  refine ⟨K', hK'compact, hK'int, hK'W, ?_⟩
   intro t ht z hz
-  have hp := hTV (a := (t, z)) ⟨hTT' ht, (hK'V hz).1⟩
-  exact ⟨hp.1.1, hp.1.2, hp.2⟩
+  have hpD : (t, z) ∈ D := hK'D (show (t, z) ∈ T ×ˢ K' from ⟨ht, hz⟩)
+  exact ⟨hpD.1, hpD.2, hK'U (show (t, z) ∈ T ×ˢ K' from ⟨ht, hz⟩)⟩
 
 theorem saddleBandLevelCurve_mem_rectangle_of_le
     {s t τ σ u h ρ : ℝ} (ht : t ≤ τ) (hu : u ∈ Ioo (-1 : ℝ) 1)

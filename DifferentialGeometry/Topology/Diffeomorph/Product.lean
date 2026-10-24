@@ -110,17 +110,6 @@ theorem product_fst_eq_of_mfderiv_vertical_zero
     exact (product_fst_mfderiv Φ y t v).trans (hzero (y, t) v)
   exact (isLocallyConstant_of_mfderiv_eq_zero_model hf hz).apply_eq_of_preconnectedSpace r s
 
-theorem product_eq_of_mfderiv_off_diagonal_zero [I.Boundaryless]
-    [IsManifold I 1 M] [PreconnectedSpace M]
-    (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ (M × ℝ))
-    (hfst : ∀ (x : M × ℝ) (v : ℝ),
-      (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) Φ x (0, v)).1 = 0)
-    (hsnd : ∀ (x : M × ℝ) (v : TangentSpace I x.1),
-      (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) Φ x (v, 0)).2 = 0)
-    (y y₀ : M) (r : ℝ) : Φ (y, r) = ((Φ (y, 0)).1, (Φ (y₀, r)).2) := by
-  exact Prod.ext (product_fst_eq_of_mfderiv_vertical_zero Φ hfst y r 0)
-    (product_snd_eq_of_mfderiv_horizontal_zero Φ hsnd y y₀ r)
-
 theorem exists_prod_diffeomorph_of_coordinate_split
     (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ (M × ℝ)) (y₀ : M)
     (hsplit : ∀ (y : M) (r : ℝ), Φ (y, r) = ((Φ (y, 0)).1, (Φ (y₀, r)).2)) :
@@ -180,7 +169,20 @@ theorem exists_prod_diffeomorph_of_mfderiv_off_diagonal_zero [I.Boundaryless]
     ∃ (φ : M ≃ₘ⟮I, I⟯ M) (ψ : ℝ ≃ₘ[ℝ] ℝ),
       ∀ (y : M) (r : ℝ), Φ (y, r) = (φ y, ψ r) :=
   exists_prod_diffeomorph_of_coordinate_split Φ y₀
-    (fun y r => product_eq_of_mfderiv_off_diagonal_zero Φ hfst hsnd y y₀ r)
+    (fun y r => Prod.ext (product_fst_eq_of_mfderiv_vertical_zero Φ hfst y r 0)
+      (product_snd_eq_of_mfderiv_horizontal_zero Φ hsnd y y₀ r))
+
+theorem product_eq_of_mfderiv_off_diagonal_zero [I.Boundaryless]
+    [IsManifold I 1 M] [PreconnectedSpace M]
+    (Φ : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), I.prod 𝓘(ℝ, ℝ)⟯ (M × ℝ))
+    (hfst : ∀ (x : M × ℝ) (v : ℝ),
+      (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) Φ x (0, v)).1 = 0)
+    (hsnd : ∀ (x : M × ℝ) (v : TangentSpace I x.1),
+      (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) Φ x (v, 0)).2 = 0)
+    (y y₀ : M) (r : ℝ) : Φ (y, r) = ((Φ (y, 0)).1, (Φ (y₀, r)).2) := by
+  obtain ⟨φ, ψ, h⟩ :=
+    exists_prod_diffeomorph_of_mfderiv_off_diagonal_zero Φ hfst hsnd y₀
+  simp only [h y r, h y 0, h y₀ r]
 
 end DifferentialGeometry
 

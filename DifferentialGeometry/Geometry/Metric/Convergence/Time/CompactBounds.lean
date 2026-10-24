@@ -188,6 +188,39 @@ theorem exists_metricCovDerivNorm_bound_on_compact_regular
     linarith
   · exact ⟨1, zero_lt_one, fun _ _ _ ht _ _ => False.elim (hab (ht.1.trans ht.2))⟩
 
+theorem exists_metricCovDerivNorm_bound_on_closed_interval
+    (g : ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
+    {a b L B : ℝ} (hab : a ≤ b) {K : Set M} (p : ℕ)
+    (hL : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
+      metricDerivNorm q (g s) (g t) R x ≤ L * |s - t|)
+    (hbase : ∀ q ≤ p, ∀ x ∈ K, metricCovDerivNorm q (g a) R x ≤ B) :
+    ∃ C : ℝ, 0 < C ∧ ∀ q ≤ p, ∀ t ∈ Icc a b, ∀ x ∈ K,
+      metricCovDerivNorm q (g t) R x ≤ C := by
+  classical
+  refine ⟨max B 0 + max L 0 * |b - a| + 1, ?_, ?_⟩
+  · have hB0 : 0 ≤ max B 0 := le_max_right _ _
+    have hL0 : 0 ≤ max L 0 := le_max_right _ _
+    have habs : 0 ≤ |b - a| := abs_nonneg _
+    nlinarith [mul_nonneg hL0 habs]
+  · intro q hq t ht x hx
+    have htime : |t - a| ≤ |b - a| := by
+      rw [abs_of_nonneg (sub_nonneg.mpr ht.1),
+        abs_of_nonneg (sub_nonneg.mpr hab)]
+      exact sub_le_sub_right ht.2 a
+    have hd := hL t ht a ⟨le_rfl, hab⟩ q hq x hx
+    have hL0 : 0 ≤ max L 0 := le_max_right _ _
+    have hb := hbase q hq x hx
+    have hb' : metricCovDerivNorm q (g a) R x ≤ max B 0 :=
+      hb.trans (le_max_left _ _)
+    have hd' : metricDerivNorm q (g t) (g a) R x ≤ max L 0 * |b - a| := by
+      calc
+        metricDerivNorm q (g t) (g a) R x ≤ L * |t - a| := hd
+        _ ≤ max L 0 * |t - a| :=
+          mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _)
+        _ ≤ max L 0 * |b - a| := mul_le_mul_of_nonneg_left htime hL0
+    have hc := covNorm_le_add q (g t) (g a) R x
+    linarith
+
 end DifferentialGeometry.CheegerGromovCompactness
 
 end

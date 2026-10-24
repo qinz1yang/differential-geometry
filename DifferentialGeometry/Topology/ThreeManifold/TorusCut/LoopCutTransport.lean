@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopCutBoundary
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutting
 
 set_option autoImplicit false
 
@@ -68,7 +69,7 @@ theorem exists_cut_manifold_of_side {X : Type*} [TopologicalSpace X]
     rintro _ ⟨k', hk', rfl⟩
     exact ⟨k'.2, fun hw => hk' ((hWset k').mp hw)⟩
   obtain ⟨R, hfin, hRW, hman, hbd, horient⟩ :=
-    exists_manifold_of_oneSided hKw hL hLK hB hWK hWc' hopen hdense' hone'
+    exists_cutManifold hKw hL hLK hB hWK hWc' hopen hdense' hone'
   let _ : Finite R.faces := hfin.to_subtype
   refine ⟨R, hfin, hRW, hman, ?_, horient, ?_⟩
   · rw [hbd, hB0, inter_empty, union_empty]

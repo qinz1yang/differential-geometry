@@ -28,6 +28,7 @@ import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
 import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+import DifferentialGeometry.Analysis.Calculus.SmoothTransition.FlatteningProfile
 
 noncomputable section
 
@@ -57,76 +58,19 @@ structure FlatteningProfile where
 def FlatteningProfile.beta (P : FlatteningProfile) (x : ℝ) : ℝ :=
   ∫ w in (0 : ℝ)..x, P.psi w
 
-private theorem zero_jets_left {f : ℝ → ℝ} {x : ℝ} (hf : ContDiff ℝ ∞ f)
-    (hz : EqOn f (fun _ => 0) (Iio x)) (m : ℕ) : iteratedDeriv m f x = 0 := by
-  have heq : EqOn (iteratedDeriv m f) (fun _ => 0) (Iio x) := by
-    intro y hy
-    simpa only [iteratedDeriv_fun_const_zero] using (hz.iteratedDeriv_of_isOpen isOpen_Iio m) hy
-  exact heq.closure (ContDiff.continuous_iteratedDeriv' m (contDiff_infty.mp hf m)) continuous_const
-    (by simp only [closure_Iio, mem_Iic, le_refl])
-
-private theorem zero_jets_right {f : ℝ → ℝ} {x : ℝ} (hf : ContDiff ℝ ∞ f)
-    (hz : EqOn f (fun _ => 0) (Ioi x)) (m : ℕ) : iteratedDeriv m f x = 0 := by
-  have heq : EqOn (iteratedDeriv m f) (fun _ => 0) (Ioi x) := by
-    intro y hy
-    simpa only [iteratedDeriv_fun_const_zero] using (hz.iteratedDeriv_of_isOpen isOpen_Ioi m) hy
-  exact heq.closure (ContDiff.continuous_iteratedDeriv' m (contDiff_infty.mp hf m)) continuous_const
-    (by simp only [closure_Ioi, mem_Ici, le_refl])
-
 theorem flatteningProfile_exists : Nonempty FlatteningProfile := by
-  let raw : ℝ → ℝ := fun x => expNegInvGlue (x * (1 - x))
-  have hraw : ContDiff ℝ ∞ raw :=
-    expNegInvGlue.contDiff.comp (contDiff_id.mul (contDiff_const.sub contDiff_id))
-  have hrawpos (x : ℝ) (hx : x ∈ Ioo (0 : ℝ) 1) : 0 < raw x :=
-    expNegInvGlue.pos_of_pos (mul_pos hx.1 (sub_pos.mpr hx.2))
-  let Z : ℝ := ∫ x in (0 : ℝ)..1, raw x
-  have hZ : 0 < Z := intervalIntegral.integral_pos (by norm_num)
-    hraw.continuous.continuousOn (fun x _ => expNegInvGlue.nonneg _)
-    ⟨1 / 2, by norm_num, hrawpos _ (by norm_num)⟩
-  let psi : ℝ → ℝ := fun x => raw x / Z
-  have hpsi : ContDiff ℝ ∞ psi := hraw.div_const Z
-  refine ⟨{
+  obtain ⟨psi, hsm, hnonneg, hpos, hint, hflat, hsym, hmono⟩ :=
+    DifferentialGeometry.Analysis.exists_smoothFlatteningProfile
+  exact ⟨{
     psi := psi
-    smooth := hpsi
-    nonneg := ?_
-    positive := ?_
-    integral_one := ?_
-    flat_zero := ?_
-    flat_one := ?_
-    symmetric := ?_
-    monotone_first_half := ?_ }⟩
-  · intro x _hx
-    exact div_nonneg (expNegInvGlue.nonneg _) hZ.le
-  · intro x hx
-    exact div_pos (hrawpos x hx) hZ
-  · change (∫ x in (0 : ℝ)..1, raw x / Z) = 1
-    rw [intervalIntegral.integral_div]
-    exact div_self hZ.ne'
-  · intro m
-    apply zero_jets_left hpsi ?_ m
-    intro x hx
-    change x < 0 at hx
-    have hz : raw x = 0 := expNegInvGlue.zero_of_nonpos
-      (mul_nonpos_of_nonpos_of_nonneg (show x ≤ 0 from le_of_lt hx) (by linarith))
-    simp only [psi, hz, zero_div]
-  · intro m
-    apply zero_jets_right hpsi ?_ m
-    intro x hx
-    change 1 < x at hx
-    have hz : raw x = 0 := expNegInvGlue.zero_of_nonpos
-      (mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ x by linarith [hx]) (by linarith [hx]))
-    simp only [psi, hz, zero_div]
-  · intro x _hx
-    change expNegInvGlue ((1 - x) * (1 - (1 - x))) / Z =
-      expNegInvGlue (x * (1 - x)) / Z
-    congr 2
-    ring
-  · intro x hx y hy hxy
-    apply div_le_div_of_nonneg_right _ hZ.le
-    apply expNegInvGlue.monotone
-    have hprod := mul_nonneg (sub_nonneg.mpr hxy)
-      (show 0 ≤ 1 - x - y by linarith [hy.2])
-    nlinarith
+    smooth := hsm
+    nonneg := hnonneg
+    positive := hpos
+    integral_one := hint
+    flat_zero := fun m => (hflat m).1
+    flat_one := fun m => (hflat m).2
+    symmetric := hsym
+    monotone_first_half := hmono }⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]

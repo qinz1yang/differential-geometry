@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.PouStrictCutoff
+import DifferentialGeometry.Topology.MetricSpace.CompactBuffer
 
 noncomputable section
 
@@ -89,27 +90,24 @@ theorem chartBuffer_compact_of_continuousOn
     (he_symm : ContinuousOn e.symm e.target)
     (hK : IsCompact K) (hKsrc : K ⊆ e.source)
     (hbuffer : Metric.cthickening r (e '' K) ⊆ e.target) :
-    IsCompact (chartBuffer e K r) := by
-  have hKimage : IsCompact (e '' K) :=
-    hK.image_of_continuousOn (he.mono hKsrc)
-  exact hKimage.cthickening.image_of_continuousOn
-    (he_symm.mono hbuffer)
+    IsCompact (chartBuffer e K r) :=
+  DifferentialGeometry.Topology.isCompact_image_symm_cthickening he_symm hbuffer
+    ((hK.image_of_continuousOn (he.mono hKsrc)).cthickening)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem chartBuffer_compact (e : OpenPartialHomeomorph M E) {K : Set M} (r : ℝ)
     (hK : IsCompact K) (hKsrc : K ⊆ e.source)
     (hbuffer : Metric.cthickening r (e '' K) ⊆ e.target) :
     IsCompact (chartBuffer e.toPartialEquiv K r) :=
-  chartBuffer_compact_of_continuousOn e.toPartialEquiv r e.continuousOn
-    e.continuousOn_symm hK hKsrc hbuffer
+  DifferentialGeometry.Topology.isCompact_image_symm_cthickening e.continuousOn_symm hbuffer
+    ((hK.image_of_continuousOn (e.continuousOn.mono hKsrc)).cthickening)
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
   [T2Space M] [SigmaCompactSpace M] in
 theorem chartBuffer_source (e : PartialEquiv M E) (K : Set M) (r : ℝ)
     (hbuffer : Metric.cthickening r (e '' K) ⊆ e.target) :
-    chartBuffer e K r ⊆ e.source := by
-  rintro x ⟨y, hy, rfl⟩
-  exact e.map_target (hbuffer hy)
+    chartBuffer e K r ⊆ e.source :=
+  DifferentialGeometry.Topology.image_symm_cthickening_subset_source hbuffer
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_chartBuffer_of_continuousOn
@@ -122,16 +120,12 @@ theorem exists_chartBuffer_of_continuousOn
       Metric.cthickening r₀ (e '' K) ⊆ e.target ∧
       IsCompact (chartBuffer e K r₀) ∧
       chartBuffer e K r₀ ⊆ e.source := by
-  have hKimage : IsCompact (e '' K) :=
-    hK.image_of_continuousOn (he.mono hKsrc)
-  have hKimage_target : e '' K ⊆ e.target := by
-    rintro y ⟨x, hxK, rfl⟩
-    exact e.map_source (hKsrc hxK)
-  obtain ⟨r₀, hr₀, hbuffer⟩ :=
-    hKimage.exists_cthickening_subset_open he_target hKimage_target
-  exact ⟨r₀, hr₀, hbuffer,
-    chartBuffer_compact_of_continuousOn e r₀ he he_symm hK hKsrc hbuffer,
-    chartBuffer_source e K r₀ hbuffer⟩
+  obtain ⟨r₀, hr₀, hbuffer, hcompact, hsource⟩ :=
+    DifferentialGeometry.Topology.exists_isCompact_cthickening_preimage he he_symm
+      he_target hK hKsrc he_target (by
+        rintro y ⟨x, hxK, rfl⟩
+        exact e.map_source (hKsrc hxK))
+  exact ⟨r₀, hr₀, hbuffer, hcompact, hsource⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_chartBuffer
@@ -141,8 +135,10 @@ theorem exists_chartBuffer
       Metric.cthickening r₀ (e '' K) ⊆ e.target ∧
       IsCompact (chartBuffer e.toPartialEquiv K r₀) ∧
       chartBuffer e.toPartialEquiv K r₀ ⊆ e.source :=
-  exists_chartBuffer_of_continuousOn e.toPartialEquiv e.continuousOn
-    e.continuousOn_symm e.open_target hK hKsrc
+  DifferentialGeometry.Topology.exists_isCompact_cthickening_preimage e.continuousOn
+    e.continuousOn_symm e.open_target hK hKsrc e.open_target (by
+      rintro y ⟨x, hxK, rfl⟩
+      exact e.map_source (hKsrc hxK))
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
   [T2Space M] [SigmaCompactSpace M] in

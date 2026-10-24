@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
 import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
+import Mathlib.Topology.Instances.Matrix
 
 noncomputable section
 open Bundle Filter Set
@@ -55,9 +56,15 @@ private theorem continuous_chartInvGram_time
     intro t
     exact ne_of_gt (chartGramMatrix_det_pos (g t) x
       (mem_baseSet_trivializationAt E (TangentSpace I) x))
-  have hi : Continuous (fun t : K => ((G t).det)⁻¹ • (G t).adjugate) :=
-    (hG.matrix_det.inv₀ hd).smul hG.matrix_adjugate
-  simpa only [chartInvGramMatrix, Matrix.inv_def, Ring.inverse_eq_inv] using hi
+  rw [continuous_iff_continuousAt]
+  intro t
+  have hinv : ContinuousAt Inv.inv (G t) :=
+    continuousAt_matrix_inv (G t) (by
+      simpa only [Ring.inverse_eq_inv'] using continuousAt_inv₀ (hd t))
+  have hcont : ContinuousAt (fun t : K => (G t)⁻¹) t := by
+    change ContinuousAt (Inv.inv ∘ G) t
+    exact hinv.comp hG.continuousAt
+  simpa only [chartInvGramMatrix, G] using hcont
 
 private theorem continuous_normSq0S_time
     {s : ℕ} {K : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)

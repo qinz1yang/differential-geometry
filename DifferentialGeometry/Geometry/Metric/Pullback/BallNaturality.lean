@@ -1,11 +1,11 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 import DifferentialGeometry.Geometry.Curvature.Curve
+import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -37,31 +37,8 @@ theorem riemannianCurveCurvature_comp_localPull (G : SmoothRiemannianMetric (�
     mfderiv (𝓡 3) (𝓡 3) f (β s)
         (riemannianCurveCurvature (localPullMetric (I := 𝓡 3) (J := 𝓡 3) G f hld) β s) =
       riemannianCurveCurvature G (f ∘ β) s := by
-  set g' := localPullMetric (I := 𝓡 3) (J := 𝓡 3) G f hld with hg'
-  have hdf : ∀ u, MDifferentiableAt (𝓡 3) (𝓡 3) f (β u) := fun u =>
-    (hld.contMDiff).mdifferentiableAt (by simp)
-  have hβd : ∀ u, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) β u := fun u =>
-    (hβ u).mdifferentiableAt (by simp)
-  have hvel : ∀ u, mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (f ∘ β) u 1 =
-      mfderiv (𝓡 3) (𝓡 3) f (β u) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β u 1) := fun u => by
-    rw [mfderiv_comp u (hdf u) (hβd u)]
-    rfl
-  have hsp : ∀ u, riemannianCurveSpeed G (f ∘ β) u = riemannianCurveSpeed g' β u := fun u =>
-    riemannianCurveSpeed_comp_localPull G hld u (hβd u)
-  have hT : riemannianCurveUnitTangent G (f ∘ β) =
-      fun u => mfderiv (𝓡 3) (𝓡 3) f (β u) (riemannianCurveUnitTangent g' β u) := by
-    funext u
-    unfold riemannianCurveUnitTangent
-    rw [hsp u, hvel u, map_smul]
-  have hTd : DifferentiableAt ℝ (chartRepAt β (riemannianCurveUnitTangent g' β) s) s :=
-    (contDiffAt_chartRepAt_of_section
-      ((contMDiff_riemannianCurveUnitTangent g' hβ hi).contMDiffAt (x := s))).differentiableAt
-      (by simp)
-  have hnat := covDerivAlong_map_localPullMetric G hld β (riemannianCurveUnitTangent g' β) s
-    (hβ s) hTd
-  unfold riemannianCurveCurvature
-  rw [hT, ← hsp s, map_smul, hnat]
-  rfl
+  simpa using DifferentialGeometry.Geometry.riemannianCurveCurvature_comp_localPullMetric
+    (E := EuclideanSpace ℝ (Fin 3)) (F := EuclideanSpace ℝ (Fin 3)) G hld hβ hi s
 
 omit [T2Space N] [BoundarylessManifold (𝓡 3) N] [BoundarylessManifold (𝓡 3) M] in
 theorem sqrt_curvature_comp_localPull (G : SmoothRiemannianMetric (𝓡 3) N)

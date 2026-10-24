@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Upp
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Topology.Compactness.LocallyBounded
 
 set_option autoImplicit false
 
@@ -107,19 +108,6 @@ private theorem local_of_window {j lo hi : Fin (H.eventCount + 1)} {T : ℝ}
         (W.localDiffeomorph _) T hmd (W.metric ⟨j, hj⟩ r (hmet r hr))]
     have h := hC r hrI
     rwa [Real.norm_eq_abs] at h
-
-private theorem exists_bound_of_forall_local {a b : ℝ} {f : ℝ → ℝ}
-    (h : ∀ t ∈ Icc a b, ∃ ε > 0, ∃ C, ∀ r ∈ Ioo a b ∩ Ioo (t - ε) (t + ε), |f r| ≤ C) :
-    ∃ C, ∀ r ∈ Ioo a b, |f r| ≤ C := by
-  classical
-  choose! ε hε C hC using h
-  obtain ⟨s, hsI, hcover⟩ := isCompact_Icc.elim_nhds_subcover
-    (fun t => Ioo (t - ε t) (t + ε t))
-    (fun t ht => Ioo_mem_nhds (by linarith [hε t ht]) (by linarith [hε t ht]))
-  refine ⟨∑ t ∈ s, |C t|, fun r hr => ?_⟩
-  obtain ⟨t, hts, hrt⟩ := mem_iUnion₂.1 (hcover (Ioo_subset_Icc_self hr))
-  exact (hC t (hsI t hts) r ⟨hr, hrt⟩).trans ((le_abs_self _).trans
-    (Finset.single_le_sum (fun t _ => abs_nonneg (C t)) hts))
 
 private def LocalGood (T : ℝ) {j : Fin (H.eventCount + 1)} (β : ℝ → (H.stage j).Carrier)
     (a b s₀ : ℝ) : Prop :=
@@ -360,20 +348,38 @@ theorem intervalIntegrable_stageRegularizedLagrangian_historyLCurve (hv : 0 < v)
     (Z : H.historyLExpDomain hle T v p) (j : H.StageInterval first last) :
     IntervalIntegrable (H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T v p Z j))
       volume (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) := by
-  have hab := (H.regularizedStage_bounds le_rfl hv.le (upper_of_mem_historyLExpDomain Z)
+  set a := H.regularizedStageStart T 0 j.val with ha
+  set b := H.regularizedStageEnd T v j.val with hb
+  have hab : a ≤ b := (H.regularizedStage_bounds le_rfl hv.le (upper_of_mem_historyLExpDomain Z)
     (isHistoryLGeodesicOn_historyLCurve Z).1 j).2.1
-  obtain ⟨C, hC⟩ := exists_bound_of_forall_local fun t ht => by
-    obtain ⟨ε, hε, -, C, hC⟩ := localGood_of_mem_historyLExpDomain hv Z j ht
-    exact ⟨ε, hε, C, hC⟩
+  let f : ℝ → ℝ := H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T v p Z j)
+  have hlocal : ∀ t ∈ Icc a b, ∃ U ∈ 𝓝 t, ∃ C : ℝ, ∀ y ∈ U ∩ Icc a b, ‖f y‖ ≤ C := by
+    intro t ht
+    obtain ⟨ε, hε, -, C, hC⟩ := localGood_of_mem_historyLExpDomain hv Z j
+      (by simpa only [ha, hb] using ht)
+    refine ⟨Ioo (t - ε) (t + ε), Ioo_mem_nhds (by linarith) (by linarith),
+      max (max C |f a|) |f b|, ?_⟩
+    intro r hr
+    rw [Real.norm_eq_abs]
+    rcases eq_or_ne r a with hra | hra
+    · rw [hra]
+      exact (le_max_right C |f a|).trans (le_max_left (max C |f a|) |f b|)
+    rcases eq_or_ne r b with hrb | hrb
+    · rw [hrb]
+      exact le_max_right (max C |f a|) |f b|
+    · have har : a < r := lt_of_le_of_ne hr.2.1 (Ne.symm hra)
+      have hrb' : r < b := lt_of_le_of_ne hr.2.2 hrb
+      exact (hC r ⟨⟨har, hrb'⟩, hr.1⟩).trans
+        ((le_max_left C |f a|).trans (le_max_left (max C |f a|) |f b|))
+  obtain ⟨C, hC⟩ := DifferentialGeometry.Topology.exists_bound_of_forall_local
+    (K := Icc a b) (f := f) isCompact_Icc hlocal
   rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hab]
-  have _ : IsFiniteMeasure (volume.restrict (Ioo (H.regularizedStageStart T 0 j.val)
-      (H.regularizedStageEnd T v j.val))) := ⟨by simp⟩
+  have _ : IsFiniteMeasure (volume.restrict (Ioo a b)) := ⟨by simp⟩
   refine Integrable.of_bound
     (H.aestronglyMeasurable_stageRegularizedLagrangian_of_absolutelyContinuousOnInterval j.val T 0
       v _ (absolutelyContinuousOnInterval_historyLCurve hv Z j)) C ?_
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-  rw [Real.norm_eq_abs]
-  exact hC r hr
+  simpa only [f, Real.norm_eq_abs] using hC r (Ioo_subset_Icc_self hr)
 
 theorem regularizedExtendedAction_historyLCurve_eq_historyLAction_of_mem {B : ℝ}
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,

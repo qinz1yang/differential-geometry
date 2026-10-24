@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Analysis.ODE.Gronwall
 import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
+import DifferentialGeometry.Analysis.Convex.NormalCone
 
 open Filter Set
 open scoped Topology NNReal RealInnerProductSpace
@@ -15,17 +16,8 @@ theorem Convex.real_inner_sub_nonpos_of_norm_eq_iInf_of_mem_posTangentConeAt
     {C : Set E} (hC : Convex ℝ C) {x p v : E} (hp : p ∈ C)
     (hmin : ‖x - p‖ = ⨅ y : C, ‖x - y‖) (hv : v ∈ posTangentConeAt C p) :
     inner ℝ (x - p) v ≤ 0 := by
-  have hnormal : ∀ y ∈ C, inner ℝ (x - p) (y - p) ≤ 0 :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC hp).mp hmin
-  have hmax : IsMaxOn (fun y : E ↦ inner ℝ (x - p) y) C p := by
-    intro y hy
-    have := hnormal y hy
-    rw [inner_sub_right] at this
-    exact sub_nonpos.mp this
-  have hderiv : HasFDerivAt (fun y : E ↦ inner ℝ (x - p) y) (innerSL ℝ (x - p)) p := by
-    change HasFDerivAt (innerSL ℝ (x - p)) (innerSL ℝ (x - p)) p
-    exact (innerSL ℝ (x - p)).hasFDerivAt
-  exact hmax.isLocalMaxOn.hasFDerivWithinAt_nonpos hderiv.hasFDerivWithinAt hv
+  exact DifferentialGeometry.Analysis.Convex.inner_nonpos_of_mem_normalCone_of_mem_posTangentConeAt
+    ⟨hp, (norm_eq_iInf_iff_real_inner_le_zero hC hp).mp hmin⟩ hv
 
 theorem frequently_slope_lt_of_le_of_eq_of_hasDerivWithinAt_right
     {g q : ℝ → ℝ} {t q' : ℝ} (hgq : ∀ s, g s ≤ q s) (heq : g t = q t)

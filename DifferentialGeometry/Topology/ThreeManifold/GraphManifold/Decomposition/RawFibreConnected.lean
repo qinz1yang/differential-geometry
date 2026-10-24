@@ -114,6 +114,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
 
 set_option autoImplicit false
 
@@ -127,40 +128,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation
 
-private theorem rawComponent_exists {C : CompactCarrier.{u}} (D : C.Components)
-    (x : C.Carrier) : ∃ i, x ∈ D.piece i := by
-  apply mem_iUnion.mp
-  rw [D.covers]
-  exact mem_univ x
-
-private def rawComponentIndex {C : CompactCarrier.{u}} (D : C.Components)
-    (x : C.Carrier) : Fin D.count := Classical.choose (rawComponent_exists D x)
-
-private theorem rawComponentIndex_mem {C : CompactCarrier.{u}} (D : C.Components)
-    (x : C.Carrier) : x ∈ D.piece (rawComponentIndex D x) :=
-  Classical.choose_spec (rawComponent_exists D x)
-
-private theorem rawComponentIndex_eq {C : CompactCarrier.{u}} (D : C.Components)
-    {x : C.Carrier} {i : Fin D.count} (hx : x ∈ D.piece i) : rawComponentIndex D x = i := by
-  by_contra h
-  exact (D.disjoint h).le_bot ⟨rawComponentIndex_mem D x, hx⟩
-
-private def rawComponentPoint {C : CompactCarrier.{u}} (D : C.Components)
-    (i : Fin D.count) : D.piece i := by
-  let := D.connected i
-  exact Classical.choice inferInstance
-
-private theorem rawComponentLabel_continuous {C : CompactCarrier.{u}} (D : C.Components)
-    (a : Fin D.count → Bool) : Continuous (fun x => a (rawComponentIndex D x)) := by
-  apply continuous_iff_continuousAt.mpr
-  intro x
-  have heq : (fun y => a (rawComponentIndex D y)) =ᶠ[𝓝 x]
-      (fun y : C.Carrier => a (rawComponentIndex D x)) := by
-    filter_upwards [(D.piece (rawComponentIndex D x)).isOpen.mem_nhds
-      (rawComponentIndex_mem D x)] with y hy
-    rw [rawComponentIndex_eq D hy]
-  exact continuousAt_const.congr heq.symm
-
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (G : RawGraphPresentation (NoCuts.carrier M))
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -173,79 +140,86 @@ variable (hrange : range ι = G.FibreCutComplement φ)
 variable (D : K.Components) (hc : D.count = G.components.count)
 variable (hm : ∀ j x, x ∈ D.piece (Fin.cast hc.symm j) ↔ ι x ∈ G.components.piece j)
 
-include h3 hI hrange in
-private theorem rawRetainedBlock_range (j : Fin G.pairing.count) :
-    G.pairing.gluing.block j ⊆ range ι := by
-  intro x hx
-  rw [hrange]
-  rintro ⟨p, hp, rfl⟩
-  have hs : p ∈ φ.source := h3 (by
-    change ‖p.1.down‖ < 1 at hp
-    change ‖p.1.down‖ ≤ 3
-    linarith)
-  have hi := hI (φ.map_source hs)
-  have hb : G.cutCarrier.model.IsBoundaryPoint (φ p) := by
-    change φ p ∈ G.cutCarrier.model.boundary G.cutCarrier.Carrier
-    rw [G.cut_boundary_exhausted]
-    exact Or.inl (mem_iUnion.mpr ⟨j, hx⟩)
-  exact (G.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi hb
-
-include D hc hm in
-private theorem rawRetained_bool_constant
-    (f : Quotient (G.fibreRetainedGluing φ h3 hI K ι hι hrange).setoid → Bool)
-    (hf : Continuous f) : ∀ x y, f x = f y := by
-  let q : K.Carrier → Quotient (G.fibreRetainedGluing φ h3 hI K ι hι hrange).setoid :=
-    Quotient.mk''
-  let a : Fin G.components.count → Bool := fun j =>
-    f (q (rawComponentPoint D (Fin.cast hc.symm j)).val)
-  let l : G.cutCarrier.Carrier → Bool := fun x => a (rawComponentIndex G.components x)
-  have hl : Continuous l := rawComponentLabel_continuous G.components a
-  have hret (x : K.Carrier) : l (ι x) = f (q x) := by
-    let j := rawComponentIndex G.components (ι x)
-    have hx : x ∈ D.piece (Fin.cast hc.symm j) :=
-      (hm j x).mpr (rawComponentIndex_mem G.components (ι x))
-    let := D.connected (Fin.cast hc.symm j)
-    have hcont : Continuous (fun z : D.piece (Fin.cast hc.symm j) => f (q z.val)) :=
-      hf.comp (continuous_quotient_mk'.comp continuous_subtype_val)
-    exact (inferInstance : PreconnectedSpace (D.piece (Fin.cast hc.symm j))).constant
-      hcont (x := rawComponentPoint D (Fin.cast hc.symm j)) (y := ⟨x, hx⟩)
-  have hrel : ∀ x y, G.pairing.gluing.rel x y → l x = l y := by
-    intro x y hxy
-    rcases hxy with rfl | ⟨j, hx, hy⟩
-    · rfl
-    · have hyr : y ∈ G.pairing.gluing.block j :=
-        hy ▸ G.pairing.gluing.flip_mem_block hx
-      obtain ⟨x', hx'⟩ := G.rawRetainedBlock_range φ h3 hI K ι hrange j hx
-      obtain ⟨y', hy'⟩ := G.rawRetainedBlock_range φ h3 hI K ι hrange j hyr
-      rw [← hx', ← hy', hret, hret]
-      congr 1
-      apply Quotient.sound
-      apply (G.fibreRetainedGluing_rel_iff φ h3 hI K ι hι hrange x' y').mpr
-      rw [hx', hy']
-      exact Or.inr ⟨j, hx, hy⟩
-  let old : G.pairing.QuotientSpace → Bool := Quotient.lift l hrel
-  have hold : Continuous old := by
-    exact hl.quotient_lift hrel
-  let : ConnectedSpace G.pairing.QuotientSpace :=
-    G.reconstruction.symm.surjective.connectedSpace G.reconstruction.symm.continuous
-  intro x y
-  obtain ⟨x', rfl⟩ := Quotient.exists_rep x
-  obtain ⟨y', rfl⟩ := Quotient.exists_rep y
-  rw [← hret, ← hret]
-  exact (inferInstance : PreconnectedSpace G.pairing.QuotientSpace).constant hold
-    (x := G.pairing.quotientMap (ι x')) (y := G.pairing.quotientMap (ι y'))
-
 include D hc hm in
 theorem fibreRetainedQuotient_connected :
     ConnectedSpace (Quotient (G.fibreRetainedGluing φ h3 hI K ι hι hrange).setoid) := by
-  have hpre : PreconnectedSpace
-      (Quotient (G.fibreRetainedGluing φ h3 hI K ι hι hrange).setoid) :=
-    preconnectedSpace_of_forall_constant
-      (G.rawRetained_bool_constant φ h3 hI K ι hι hrange D hc hm)
-  let j : Fin D.count := ⟨0, D.count_pos⟩
-  have hne : Nonempty (Quotient
-      (G.fibreRetainedGluing φ h3 hI K ι hι hrange).setoid) :=
-    ⟨Quotient.mk'' (rawComponentPoint D j).val⟩
-  exact { toPreconnectedSpace := hpre, toNonempty := hne }
+  have hm0 := hm
+  let ψ := G.transportRegularFibreTube φ h3 hI
+  let T : Set M.Carrier := ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}
+  have hsource : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} ⊆ ψ.source := by
+    intro p hp
+    exact G.transportRegularFibreTube_closedRadius φ h3 hI (by
+      change ‖p.1.down‖ ≤ 3
+      exact le_trans hp (by norm_num))
+  have hdiscSet : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
+      ((Homeomorph.ulift.symm : ℂ ≃ₜ PlaneLift.{u}) '' Metric.closedBall (0 : ℂ) 1) ×ˢ
+        (univ : Set Circle) := by
+    ext p
+    rcases p with ⟨⟨z⟩, t⟩
+    simp [Metric.mem_closedBall, dist_zero_right, Homeomorph.ulift]
+  have hdiscCompact : IsCompact {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} := by
+    rw [hdiscSet]
+    exact ((isCompact_closedBall (0 : ℂ) 1).image Homeomorph.ulift.symm.continuous).prod
+      isCompact_univ
+  have hTclosed : IsClosed T :=
+    (hdiscCompact.image_of_continuousOn (ψ.contMDiffOn.continuousOn.mono hsource)).isClosed
+  have hdiscInterior : interior {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
+      {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1} := by
+    rw [hdiscSet, interior_prod_eq, interior_univ, ← Homeomorph.image_interior,
+      interior_closedBall (0 : ℂ) one_ne_zero]
+    ext p
+    rcases p with ⟨⟨z⟩, t⟩
+    simp [Metric.mem_ball, dist_zero_right, Homeomorph.ulift]
+  have hTint : interior T = ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1} := by
+    have h := DifferentialGeometry.Geometry.Fibration.image_interior_of_subset_source ψ.toOpenPartialHomeomorph hsource
+    change ψ '' interior {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
+      interior (ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}) at h
+    rw [hdiscInterior] at h
+    simpa [T] using h.symm
+  have hfrontier : frontier T = ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} := by
+    rw [frontier, hTclosed.closure_eq, hTint]
+    ext y
+    constructor
+    · rintro ⟨hyT, hyOpen⟩
+      obtain ⟨p, hp, rfl⟩ := hyT
+      refine ⟨p, ?_, rfl⟩
+      exact le_antisymm hp (not_lt.mp fun hlt => hyOpen ⟨p, hlt, rfl⟩)
+    · rintro ⟨p, hp, rfl⟩
+      refine ⟨⟨p, le_of_eq hp, rfl⟩, ?_⟩
+      rintro ⟨q, hq, heq⟩
+      have hq' : ‖q.1.down‖ < 1 := hq
+      have hp' : ‖p.1.down‖ = 1 := hp
+      have hqsrc : q ∈ ψ.source := hsource (le_of_lt hq')
+      have hpsrc : p ∈ ψ.source := hsource (le_of_eq hp')
+      have hqp : q = p := ψ.toPartialEquiv.injOn hqsrc hpsrc heq
+      subst q
+      exact (ne_of_lt hq) hp
+  have hsphere : IsConnected {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} := by
+    have hset : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} =
+        ((Homeomorph.ulift.symm : ℂ ≃ₜ PlaneLift.{u}) '' Metric.sphere (0 : ℂ) 1) ×ˢ
+          (univ : Set Circle) := by
+      ext p
+      rcases p with ⟨⟨z⟩, t⟩
+      simp [Homeomorph.ulift]
+    rw [hset]
+    exact ((isConnected_sphere
+      (Module.one_lt_rank_of_one_lt_finrank (by simp)) (0 : ℂ) zero_le_one).image _
+        (Homeomorph.ulift.symm.continuous.continuousOn)).prod
+      (isConnected_univ : IsConnected (univ : Set Circle))
+  have hfront : IsConnected (frontier T) := by
+    rw [hfrontier]
+    exact hsphere.image ψ (ψ.contMDiffOn.continuousOn.mono (by
+      intro p hp
+      exact hsource (le_of_eq hp)))
+  have hconn : IsConnected (interior T)ᶜ :=
+    DifferentialGeometry.Geometry.Fibration.isConnected_compl_openTube hfront
+  have hAmbient : IsConnected (G.FibreAmbientComplement φ h3 hI : Set M.Carrier) := by
+    rw [show (G.FibreAmbientComplement φ h3 hI : Set M.Carrier) =
+        (ψ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ by rfl]
+    rw [← hTint]
+    exact hconn
+  let : ConnectedSpace (G.FibreAmbientComplement φ h3 hI) := Subtype.connectedSpace hAmbient
+  let e := G.fibreRetainedQuotientHomeomorph φ h3 hI K ι hι hrange
+  exact e.symm.surjective.connectedSpace e.symm.continuous
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPresentation

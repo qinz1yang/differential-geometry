@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventReducedDensity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
+import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
 
 noncomputable section
 
@@ -85,13 +86,13 @@ theorem volume_mul_exp_le_lintegral_regularizedC1Density
     (H.stageMetric first (T - v ^ 2))
   let c := ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
     (3 / 2 : ℝ) * Real.log (4 * Real.pi)))
-  have hh : (∫⁻ _q in U, c ∂μ) ≤
-      ∫⁻ q in U, H.regularizedC1Density first last hle T v p q ∂μ := by
-    apply lintegral_mono_ae
-    filter_upwards [ae_restrict_mem hU] with q hq
+  have hpoint : ∀ q ∈ U, c ≤ H.regularizedC1Density first last hle T v p q := by
+    intro q hq
     obtain ⟨A, hA, hAL⟩ := haccess q hq
     exact H.le_regularizedC1Density_of_action_le first last hle T hv p q hA hAL
-  simpa only [lintegral_const, Measure.restrict_apply_univ, mul_comm, μ, c] using hh
+  have h := DifferentialGeometry.Analysis.Measure.mul_measure_le_setLIntegral_of_forall_le
+    μ hU hpoint
+  simpa only [μ, c, mul_comm] using h
 
 theorem regularizedC1Density_eq_eventRegularizedC1Density
     (i : Fin H.eventCount) {b : ℝ} (G : (H.stage i.succ).IncomingSlab (H.time i.succ) b)

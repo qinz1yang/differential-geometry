@@ -1,5 +1,6 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
 
 set_option autoImplicit false
 
@@ -37,30 +38,8 @@ theorem partialIsometry_reflects_parallel
     (hparallel : covDerivAlong h (fun s => Φ (γ s))
       (fun s => mfderiv I₁ I₂ Φ (γ s) (V s)) t = 0) :
     covDerivAlong g γ V t = 0 := by
-  have hnat := mfderiv_covDerivAlong_partialDiffeomorph g h Φ hmet γ V ht hγ hV
-  rw [hparallel] at hnat
-  have htarget : Φ (γ t) ∈ Φ.target := Φ.map_source' ht
-  have hΦ : MDifferentiableAt I₁ I₂ Φ (γ t) :=
-    (Φ.contMDiffOn_toFun.contMDiffAt (Φ.open_source.mem_nhds ht)).mdifferentiableAt
-      (by simp)
-  have hΦsymm : MDifferentiableAt I₂ I₁ Φ.symm (Φ (γ t)) :=
-    (Φ.contMDiffOn_invFun.contMDiffAt
-      (Φ.open_target.mem_nhds htarget)).mdifferentiableAt (by simp)
-  have heq : (fun x : M₁ => Φ.symm (Φ x)) =ᶠ[𝓝 (γ t)] id := by
-    filter_upwards [Φ.open_source.mem_nhds ht] with x hx
-    exact Φ.left_inv' hx
-  have hcomp : (mfderiv I₂ I₁ Φ.symm (Φ (γ t))).comp
-      (mfderiv I₁ I₂ Φ (γ t)) = ContinuousLinearMap.id ℝ
-        (TangentSpace I₁ (γ t)) := by
-    have h := (mfderiv_comp (γ t) hΦsymm hΦ).symm.trans heq.mfderiv_eq
-    rw [mfderiv_id] at h
-    exact h
-  have hinj : Function.Injective (mfderiv I₁ I₂ Φ (γ t)) :=
-    (ContinuousLinearMap.leftInverse_of_comp hcomp).injective
-  apply hinj
-  calc
-    mfderiv I₁ I₂ Φ (γ t) (covDerivAlong g γ V t) = 0 := hnat
-    _ = mfderiv I₁ I₂ Φ (γ t) 0 := by simp
+  exact (DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_zero_iff_of_is_local_isometry
+    g h Φ hmet γ V ht hγ hV).mpr hparallel
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

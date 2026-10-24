@@ -2,6 +2,7 @@ import Mathlib.Topology.Algebra.ConstMulAction
 import DifferentialGeometry.Analysis.ODE.Flow.Complete
 import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+import DifferentialGeometry.Analysis.ODE.Flow.CutoffInterval
 
 set_option autoImplicit false
 noncomputable section
@@ -60,6 +61,16 @@ theorem capScalarFlow_joint (Δ : ℝ) (hΔ : 0 < Δ) :
       (fun q : ℝ × ℝ => capScalarFlow Δ hΔ q.1 q.2) :=
   contMDiff_curveAt (capScalarField Δ) (capScalarField_smooth Δ) (capScalarComplete Δ hΔ)
 
+private theorem capScalarFlow_cutoff_properties (Δ : ℝ) (hΔ : 0 < Δ) :
+    (∀ x, |x| < 5 * Δ → ∀ t, |capScalarFlow Δ hΔ t x| < 5 * Δ) ∧
+    (∀ x, 5 * Δ ≤ |x| → ∀ t, capScalarFlow Δ hΔ t x = x) ∧
+    (∀ t, |t| < 4 * Δ → capScalarFlow Δ hΔ t 0 = t) := by
+  have h := curveAt_cutoffScalarField (a := Δ) hΔ (capScalarField Δ)
+    (capScalarField_smooth Δ) (capScalarComplete Δ hΔ)
+    (fun x hx => capFlowCutoff_zero Δ hΔ x hx)
+    (fun x hx => capFlowCutoff_one Δ hΔ x hx)
+  simpa only [capScalarFlow, curveAtDiffeomorph_apply] using h
+
 theorem capScalarFlow_zero (Δ : ℝ) (hΔ : 0 < Δ) :
     capScalarFlow Δ hΔ 0 = Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞ :=
   curveAtDiffeomorph_zero _ _ _
@@ -70,46 +81,15 @@ theorem capScalarFlow_add (Δ : ℝ) (hΔ : 0 < Δ) (s t : ℝ) :
 
 theorem capScalarFlow_fixed (Δ : ℝ) (hΔ : 0 < Δ) (x : ℝ) (hx : 5 * Δ ≤ |x|) (t : ℝ) :
     capScalarFlow Δ hΔ t x = x :=
-  curveAt_eq_self_of_eq_zero (capScalarField Δ)
-    ((capScalarField_smooth Δ).of_le (by norm_num)) (capScalarComplete Δ hΔ)
-    (capFlowCutoff_zero Δ hΔ x hx) t
+  (capScalarFlow_cutoff_properties Δ hΔ).2.1 x hx t
 
 theorem capScalarFlow_preserves_interval (Δ : ℝ) (hΔ : 0 < Δ) (x : ℝ)
-    (hx : |x| < 5 * Δ) (t : ℝ) : |capScalarFlow Δ hΔ t x| < 5 * Δ := by
-  by_contra hn
-  have hout : 5 * Δ ≤ |capScalarFlow Δ hΔ t x| := le_of_not_gt hn
-  have hf := capScalarFlow_fixed Δ hΔ (capScalarFlow Δ hΔ t x) hout (-t)
-  have hback : capScalarFlow Δ hΔ (-t) (capScalarFlow Δ hΔ t x) = x := by
-    have h := congrArg (fun D : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ => D x)
-      (capScalarFlow_add Δ hΔ t (-t))
-    rw [add_neg_cancel, capScalarFlow_zero] at h
-    change capScalarFlow Δ hΔ (-t) (capScalarFlow Δ hΔ t x) = x at h
-    exact h
-  have heq : capScalarFlow Δ hΔ t x = x := hf.symm.trans hback
-  rw [heq] at hout
-  exact (not_le_of_gt hx) hout
+    (hx : |x| < 5 * Δ) (t : ℝ) : |capScalarFlow Δ hΔ t x| < 5 * Δ :=
+  (capScalarFlow_cutoff_properties Δ hΔ).1 x hx t
 
 theorem capScalarFlow_translation (Δ : ℝ) (hΔ : 0 < Δ) (t : ℝ) (ht : |t| < 4 * Δ) :
-    capScalarFlow Δ hΔ t 0 = t := by
-  have hz : (0 : ℝ) ∈ Ioo (-(4 * Δ)) (4 * Δ) := by constructor <;> linarith
-  have hcurve : IsMIntegralCurveOn (I := 𝓘(ℝ, ℝ)) (fun s : ℝ => s)
-      (capScalarField Δ) (Ioo (-(4 * Δ)) (4 * Δ)) := by
-    change IsMIntegralCurveOn (I := 𝓘(ℝ, ℝ)) (fun s : ℝ => s)
-      (fun x : ℝ => capFlowCutoff Δ x) _
-    apply isMIntegralCurveOn_iff_isIntegralCurveOn.mpr
-    intro s hs
-    have hb : |s| ≤ 4 * Δ := (abs_lt.mpr hs).le
-    change HasDerivWithinAt (fun r : ℝ => r) (capFlowCutoff Δ s)
-      (Ioo (-(4 * Δ)) (4 * Δ)) s
-    rw [capFlowCutoff_one Δ hΔ s hb]
-    exact (hasDerivAt_id s).hasDerivWithinAt
-  have htraj := curveAt_integralCurve (capScalarField Δ) (capScalarComplete Δ hΔ) (0 : ℝ)
-  have htrajOn := htraj.isMIntegralCurveOn (Ioo (-(4 * Δ)) (4 * Δ))
-  have hstart := curveAt_zero (capScalarField Δ) (capScalarComplete Δ hΔ) (0 : ℝ)
-  have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless hz
-    ((capScalarField_smooth Δ).of_le (by norm_num : (1 : ℕ∞ω) ≤ ∞))
-    htrajOn hcurve hstart
-  exact heq (abs_lt.mp ht)
+    capScalarFlow Δ hΔ t 0 = t :=
+  (capScalarFlow_cutoff_properties Δ hΔ).2.2 t ht
 
 def capFlowInterval (Δ : ℝ) : TopologicalSpace.Opens ℝ :=
   ⟨{x | |x| < 5 * Δ}, isOpen_lt continuous_abs continuous_const⟩

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
 import DifferentialGeometry.Topology.PiecewiseLinear.TorusTracePrimitiveHomology
+import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
 
 open Set
 
@@ -28,12 +29,7 @@ theorem CarriesFirstHomologyOnto.carriesFundamentalGroupOnto_of_isTopologicalSol
 
 theorem IsTopologicalSolidTorus.nonempty_fundamentalGroup_equiv_int
     {S : Set E3} (hS : IsTopologicalSolidTorus S) (x : S) :
-    Nonempty (FundamentalGroup S x ≃* Multiplicative ℤ) := by
-  let _ : PathConnectedSpace S := isPathConnected_iff_pathConnectedSpace.mp hS.isPathConnected
-  obtain ⟨eH⟩ := hS.nonempty_integralSingularHomology_one_equiv_int
-  let e : FundamentalGroup S x ≃* Multiplicative (integralSingularHomology 1 S) :=
-    MulEquiv.ofBijective (hurewiczOne x)
-      ⟨hS.hurewiczOne_injective x, hurewiczOne_surjective x⟩
-  exact ⟨e.trans eH.toAddEquiv.toMultiplicative⟩
+    Nonempty (FundamentalGroup S x ≃* Multiplicative ℤ) :=
+  ⟨hS.fundamentalGroupEquivInt x⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

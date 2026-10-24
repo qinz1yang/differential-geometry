@@ -101,26 +101,38 @@ theorem exists_completion_endpoint_of_isometry
       Tendsto (fun t => (g t : Completion M))
         (comap (Subtype.val : Ico a b → ℝ) (𝓝 b)) (𝓝 q) ∧
       ∀ t : Ico a b, dist q (g t : Completion M) = b - t := by
-  let l : Filter (Ico a b) := comap Subtype.val (𝓝 b)
-  have hmap : NeBot (map (Subtype.val : Ico a b → ℝ) l) := by
-    rw [map_comap_setCoe_val]
-    exact right_nhdsWithin_Ico_neBot hab
-  let _ : NeBot l := hmap.of_map
-  have hl : Cauchy l := cauchy_nhds.comap'
-    (le_of_eq isUniformEmbedding_subtype_val.isUniformInducing.comap_uniformity) inferInstance
-  let G : Ico a b → Completion M := fun t => (g t : Completion M)
-  have hG : Isometry G := Completion.coe_isometry.comp hg
-  obtain ⟨q, hq⟩ := CompleteSpace.complete (hl.map hG.uniformContinuous)
-  have hqT : Tendsto G l (𝓝 q) := hq
-  refine ⟨q, hqT, ?_⟩
-  intro t
-  have hdist := hqT.dist (tendsto_const_nhds (x := G t))
-  have hparam : Tendsto (Subtype.val : Ico a b → ℝ) l (𝓝 b) := tendsto_comap
-  have hdist' := hparam.dist (tendsto_const_nhds (x := (t : ℝ)))
-  have hdist'' : Tendsto (fun s : Ico a b => dist (s : ℝ) (t : ℝ)) l (𝓝 (dist q (G t))) :=
-    hdist.congr' (Eventually.of_forall fun s => hG.dist_eq s t)
-  rw [tendsto_nhds_unique hdist'' hdist', Real.dist_eq,
-    abs_of_nonneg (sub_nonneg.mpr t.property.2.le)]
+  let γ : ℝ → Completion M := fun t =>
+    if ht : t ∈ Ico a b then (g ⟨t, ht⟩ : Completion M)
+    else (g ⟨a, le_rfl, hab⟩ : Completion M)
+  have hγ : Isometry (fun t : Ico a b => γ t) := by
+    apply Isometry.of_dist_eq
+    intro s t
+    simp only [γ, dite_eq_left s.property, dite_eq_left t.property]
+    rw [Completion.coe_isometry.dist_eq, hg.dist_eq]
+  obtain ⟨q, hq⟩ :=
+    Isometry.exists_endpoint_Ico (X := Completion M) hab hγ
+  obtain ⟨⟨hq, hdist⟩, _⟩ := hq
+  have hfilter : comap (Subtype.val : Ico a b → ℝ) (𝓝[<] b) =
+      comap (Subtype.val : Ico a b → ℝ) (𝓝 b) := by
+    rw [nhdsWithin, Filter.comap_inf, Filter.comap_principal]
+    have hpre : (Subtype.val : Ico a b → ℝ) ⁻¹' Iio b = univ := by
+      ext t
+      simp only [mem_preimage, mem_Iio, mem_univ, iff_true]
+      exact t.property.2
+    rw [hpre, principal_univ, inf_top_eq]
+  refine ⟨q, ?_, ?_⟩
+  · have hcomp : Tendsto (fun t : Ico a b => γ t)
+        (comap (Subtype.val : Ico a b → ℝ) (𝓝[<] b)) (𝓝 q) :=
+      hq.comp tendsto_comap
+    have hγeq : (fun t : Ico a b => γ t) =
+        (fun t : Ico a b => (g t : Completion M)) := by
+      funext t
+      simp only [γ, dite_eq_left t.property]
+    rw [hγeq] at hcomp
+    simpa only [hfilter] using hcomp
+  · intro t
+    rw [dist_comm]
+    simpa only [γ, dite_eq_left t.property] using hdist t t.property
 
 variable {X : Type*} [PseudoMetricSpace X]
 

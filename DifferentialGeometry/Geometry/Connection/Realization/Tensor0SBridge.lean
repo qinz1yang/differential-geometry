@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.VectorBundle.Equiv.Smoothness
 
 noncomputable section
 
@@ -125,33 +126,40 @@ theorem scalarFn_eq_apply_zero (T : Π x : M, Tensor0SSpace 0 I x) (x : M) :
     scalarFn I M T x = (T x) 0 := by
   rfl
 
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M]
+  [SigmaCompactSpace M] [T2Space M] in
+private theorem contMDiff_trivialSection_iff
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} :
+    ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
+      (fun x => TotalSpace.mk' F (E := fun _ : M => F) x (f x)) ↔
+    ContMDiff I 𝓘(ℝ, F) ∞ f := by
+  constructor
+  · intro h x
+    have hx := (contMDiffAt_section (F := F) (E := fun _ : M => F) x).mp (h x)
+    simpa using hx
+  · intro h x
+    rw [contMDiffAt_section (F := F) (E := fun _ : M => F) x]
+    simpa using h x
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M]
+  [SigmaCompactSpace M] [T2Space M] in
+private theorem mdifferentiableAt_trivialSection_iff
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {x : M} :
+    MDifferentiableAt I (I.prod 𝓘(ℝ, F))
+      (fun x => TotalSpace.mk' F (E := fun _ : M => F) x (f x)) x ↔
+    MDifferentiableAt I 𝓘(ℝ, F) f x := by
+  rw [mdifferentiableAt_section (F := F) (E := fun _ : M => F)]
+  simp
+
 omit [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 theorem mdifferentiableAt_MLF0_iff_scalar
     (f : M → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) (x : M) :
     MDifferentiableAt I 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) f x ↔
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f y 0) x := by
-  constructor
-  · intro hf
-    have hcurry :
-        MDifferentiable
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) 𝓘(ℝ, ℝ)
-          (continuousMultilinearCurryFin0 ℝ E ℝ) :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearMap.mdifferentiable
-    exact (hcurry (f x)).comp x hf
-  · intro hf
-    have hcurry_symm :
-        MDifferentiable 𝓘(ℝ, ℝ)
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ)
-          (continuousMultilinearCurryFin0 ℝ E ℝ).symm :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).symm.toContinuousLinearMap.mdifferentiable
-    have hcomp :
-        MDifferentiableAt I
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ)
-          (fun y => (continuousMultilinearCurryFin0 ℝ E ℝ).symm (f y 0)) x :=
-      (hcurry_symm (f x 0)).comp x hf
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    exact ((continuousMultilinearCurryFin0 ℝ E ℝ).symm_apply_apply (f y)).symm
+  have h := mdifferentiableAt_model_iff_comp_continuousLinearEquiv
+    (I := I) (e := (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearEquiv) (f := f) (x := x)
+  simpa using h
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 theorem contMDiffAt_MLF0_iff_scalar
@@ -159,28 +167,9 @@ theorem contMDiffAt_MLF0_iff_scalar
     (f : M → ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) (x : M) :
     ContMDiffAt I 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) n f x ↔
     ContMDiffAt I 𝓘(ℝ, ℝ) n (fun y => f y 0) x := by
-  constructor
-  · intro hf
-    have hcurry :
-        ContMDiff
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) 𝓘(ℝ, ℝ) n
-          (continuousMultilinearCurryFin0 ℝ E ℝ) :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearMap.contMDiff
-    exact hcurry.contMDiffAt.comp x hf
-  · intro hf
-    have hcurry_symm :
-        ContMDiff 𝓘(ℝ, ℝ)
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) n
-          (continuousMultilinearCurryFin0 ℝ E ℝ).symm :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).symm.toContinuousLinearMap.contMDiff
-    have hcomp :
-        ContMDiffAt I
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) n
-          (fun y => (continuousMultilinearCurryFin0 ℝ E ℝ).symm (f y 0)) x :=
-      hcurry_symm.contMDiffAt.comp x hf
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    exact ((continuousMultilinearCurryFin0 ℝ E ℝ).symm_apply_apply (f y)).symm
+  have h := contMDiffAt_model_iff_comp_continuousLinearEquiv
+    (I := I) (n := n) (e := (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearEquiv) (f := f) (x := x)
+  simpa using h
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem trivializationAt_tensor0SBundle_zero_eq_scalarFn
@@ -195,82 +184,6 @@ private theorem trivializationAt_tensor0SBundle_zero_eq_scalarFn
     ContinuousMultilinearMap.constOfIsEmpty ℝ _ (scalarFn I M T y)
   rw [compContinuousLinearMap_fin0]
   rfl
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem contMDiff_scalarFn_iff_section
-    (T : Π x : M, Tensor0SSpace 0 I x) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (scalarFn I M T) ↔
-    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E)) ∞
-      (fun y => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun x : M => Tensor0SSpace 0 I x) y (T y)) := by
-  refine ⟨fun hscalar x => ?_, fun hsection x => ?_⟩
-  · rw [contMDiffAt_section (F := Tensor0SModel 0 ℝ E)
-      (E := fun x : M => Tensor0SSpace 0 I x)]
-    have hcurry_symm :
-        ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Tensor0SModel 0 ℝ E) (∞ : WithTop ℕ∞)
-          (continuousMultilinearCurryFin0 ℝ E ℝ).symm :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).symm.toContinuousLinearMap.contMDiff
-    have hcomp :
-        ContMDiffAt I 𝓘(ℝ, Tensor0SModel 0 ℝ E) ∞
-          (fun y => (continuousMultilinearCurryFin0 ℝ E ℝ).symm (scalarFn I M T y)) x :=
-      hcurry_symm.contMDiffAt.comp x (hscalar x)
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    exact trivializationAt_tensor0SBundle_zero_eq_scalarFn (I := I) (M := M) T x y
-  · have hsec_at := (contMDiffAt_section (F := Tensor0SModel 0 ℝ E)
-      (E := fun x : M => Tensor0SSpace 0 I x) x).mp (hsection x)
-    have hcurry :
-        ContMDiff 𝓘(ℝ, Tensor0SModel 0 ℝ E) 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
-          (continuousMultilinearCurryFin0 ℝ E ℝ) :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearMap.contMDiff
-    have hcomp :
-        ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-          (fun y => (continuousMultilinearCurryFin0 ℝ E ℝ)
-            ((trivializationAt (Tensor0SModel 0 ℝ E)
-              (fun x : M => Tensor0SSpace 0 I x) x ⟨y, T y⟩).2)) x :=
-      hcurry.contMDiffAt.comp x hsec_at
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    rw [trivializationAt_tensor0SBundle_zero_eq_scalarFn (I := I) (M := M) T x y]
-    exact (continuousMultilinearCurryFin0 ℝ E ℝ).apply_symm_apply (scalarFn I M T y)
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem mdifferentiableAt_scalarFn_iff_section
-    (T : Π x : M, Tensor0SSpace 0 I x) {x : M} :
-    MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T) x ↔
-    MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
-      (fun y => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun x : M => Tensor0SSpace 0 I x) y (T y)) x := by
-  rw [mdifferentiableAt_section (F := Tensor0SModel 0 ℝ E)
-    (E := fun x : M => Tensor0SSpace 0 I x)]
-  constructor
-  · intro hscalar
-    have hcurry_symm :
-        MDifferentiable 𝓘(ℝ, ℝ) 𝓘(ℝ, Tensor0SModel 0 ℝ E)
-          (continuousMultilinearCurryFin0 ℝ E ℝ).symm :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).symm.toContinuousLinearMap.mdifferentiable
-    have hcomp :
-        MDifferentiableAt I 𝓘(ℝ, Tensor0SModel 0 ℝ E)
-          (fun y => (continuousMultilinearCurryFin0 ℝ E ℝ).symm (scalarFn I M T y)) x :=
-      (hcurry_symm (scalarFn I M T x)).comp x hscalar
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    exact trivializationAt_tensor0SBundle_zero_eq_scalarFn (I := I) (M := M) T x y
-  · intro hsection
-    have hcurry :
-        MDifferentiable 𝓘(ℝ, Tensor0SModel 0 ℝ E) 𝓘(ℝ, ℝ)
-          (continuousMultilinearCurryFin0 ℝ E ℝ) :=
-      (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearMap.mdifferentiable
-    have hcomp :
-        MDifferentiableAt I 𝓘(ℝ, ℝ)
-          (fun y => (continuousMultilinearCurryFin0 ℝ E ℝ)
-            ((trivializationAt (Tensor0SModel 0 ℝ E)
-              (fun x : M => Tensor0SSpace 0 I x) x ⟨y, T y⟩).2)) x :=
-      (hcurry _).comp x hsection
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    rw [trivializationAt_tensor0SBundle_zero_eq_scalarFn (I := I) (M := M) T x y]
-    exact (continuousMultilinearCurryFin0 ℝ E ℝ).apply_symm_apply (scalarFn I M T y)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem trivializationAt_tensor0SBundle_succ_fiber_eq {s : ℕ}
@@ -350,6 +263,155 @@ private theorem trivializationAt_homBundle_curriedSection_eq_curry_of_mem {s : �
   exact Fin.cases rfl (fun _ => rfl) j
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem contMDiff_tensor0SCurry_equiv_section {s : ℕ} :
+    ContMDiff I
+      (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E →L[ℝ]
+        (E →L[ℝ] Tensor0SModel s ℝ E))) ∞
+      (fun x => TotalSpace.mk'
+        (Tensor0SModel (s + 1) ℝ E →L[ℝ] (E →L[ℝ] Tensor0SModel s ℝ E))
+        (E := fun y : M =>
+          Tensor0SSpace (s + 1) I y →L[ℝ] (TangentSpace I y →L[ℝ] Tensor0SSpace s I y))
+        x (tensor0SCurry (I := I) (M := M) s x)) := by
+  let : TopologicalSpace (TotalSpace (Tensor0SModel (s + 1) ℝ E)
+      (fun x : M => Tensor0SSpace (s + 1) I x)) :=
+    tensor0SBundleTopology (s + 1)
+  intro x₀
+  rw [contMDiffAt_hom_bundle]
+  refine ⟨contMDiffAt_id, ?_⟩
+  let C : Tensor0SModel (s + 1) ℝ E →L[ℝ] (E →L[ℝ] Tensor0SModel s ℝ E) :=
+    continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 1) => E) ℝ
+  have hconst : ContMDiffAt I
+      𝓘(ℝ, Tensor0SModel (s + 1) ℝ E →L[ℝ] (E →L[ℝ] Tensor0SModel s ℝ E))
+      ∞ (fun _ : M => C) x₀ :=
+    contMDiffAt_const
+  refine hconst.congr_of_eventuallyEq ?_
+  filter_upwards [
+    (trivializationAt (Tensor0SModel (s + 1) ℝ E)
+      (fun x : M => Tensor0SSpace (s + 1) I x) x₀).open_baseSet.mem_nhds
+      (mem_baseSet_trivializationAt _ _ _),
+    (trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds
+      (mem_baseSet_trivializationAt _ _ _),
+    (trivializationAt (Tensor0SModel s ℝ E)
+      (fun x : M => Tensor0SSpace s I x) x₀).open_baseSet.mem_nhds
+      (mem_baseSet_trivializationAt _ _ _)] with y hy₁ hyT hy₂
+  have hyW : y ∈ (trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
+      (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x₀).baseSet := by
+    rw [hom_trivializationAt_baseSet]
+    exact ⟨hyT, hy₂⟩
+  refine ContinuousLinearMap.ext fun A => ?_
+  rw [ContinuousLinearMap.inCoordinates_eq hy₁ hyW]
+  rw [Trivialization.coe_continuousLinearEquivAt_eq' _ hyW,
+    Trivialization.symm_continuousLinearEquivAt_eq' _ hy₁]
+  change (Trivialization.continuousLinearMapAt ℝ
+      (trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
+        (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x₀) y)
+      ((tensor0SCurry s y)
+        ((trivializationAt (Tensor0SModel (s + 1) ℝ E)
+          (fun x : M => Tensor0SSpace (s + 1) I x) x₀).symmL ℝ y A)) = C A
+  rw [Trivialization.continuousLinearMapAt_apply_of_mem (R := ℝ)
+    (e := trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
+      (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x₀) hyW]
+  let T : Π z : M, Tensor0SSpace (s + 1) I z :=
+    fun z => (trivializationAt (Tensor0SModel (s + 1) ℝ E)
+      (fun x : M => Tensor0SSpace (s + 1) I x) x₀).symmL ℝ z A
+  change (trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
+      (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x₀
+      ⟨y, curriedSection I M T y⟩).2 = C A
+  rw [trivializationAt_homBundle_curriedSection_eq_curry_of_mem (I := I) (M := M) T x₀ y hy₂]
+  dsimp only [T]
+  rw [Trivialization.symmL_apply _ hy₁]
+  rw [congrArg Prod.snd (Trivialization.apply_mk_symm _ hy₁ A)]
+  rfl
+
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem contMDiff_tensor0Iso_equiv_section :
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E →L[ℝ] ℝ)) ∞
+      (fun x => TotalSpace.mk' (Tensor0SModel 0 ℝ E →L[ℝ] ℝ)
+        (E := fun y : M => Tensor0SSpace 0 I y →L[ℝ] ℝ)
+        x (tensor0Iso I M x)) := by
+  intro x₀
+  rw [contMDiffAt_hom_bundle]
+  refine ⟨contMDiffAt_id, ?_⟩
+  let C : Tensor0SModel 0 ℝ E →L[ℝ] ℝ := continuousMultilinearCurryFin0 ℝ E ℝ
+  have hconst : ContMDiffAt I 𝓘(ℝ, Tensor0SModel 0 ℝ E →L[ℝ] ℝ)
+      ∞ (fun _ : M => C) x₀ :=
+    contMDiffAt_const
+  refine hconst.congr_of_eventuallyEq ?_
+  filter_upwards [(trivializationAt (Tensor0SModel 0 ℝ E)
+    (fun x : M => Tensor0SSpace 0 I x) x₀).open_baseSet.mem_nhds
+    (mem_baseSet_trivializationAt _ _ _)] with y hy
+  have hyW : y ∈ (trivializationAt ℝ (fun _ : M => ℝ) x₀).baseSet := by
+    simp
+  refine ContinuousLinearMap.ext fun A => ?_
+  rw [ContinuousLinearMap.inCoordinates_eq hy hyW]
+  rw [Trivialization.coe_continuousLinearEquivAt_eq' _ hyW,
+    Trivialization.symm_continuousLinearEquivAt_eq' _ hy]
+  change (trivializationAt ℝ (fun _ : M => ℝ) x₀).continuousLinearMapAt ℝ y
+      (tensor0Iso I M y
+        ((trivializationAt (Tensor0SModel 0 ℝ E)
+          (fun x : M => Tensor0SSpace 0 I x) x₀).symmL ℝ y A)) = C A
+  let T : Π z : M, Tensor0SSpace 0 I z :=
+    fun z => (trivializationAt (Tensor0SModel 0 ℝ E)
+      (fun x : M => Tensor0SSpace 0 I x) x₀).symmL ℝ z A
+  change (trivializationAt ℝ (fun _ : M => ℝ) x₀).continuousLinearMapAt ℝ y
+      (tensor0Iso I M y (T y)) = C A
+  have hzero := congrArg (continuousMultilinearCurryFin0 ℝ E ℝ)
+    (trivializationAt_tensor0SBundle_zero_eq_scalarFn (I := I) (M := M) T x₀ y)
+  have hcoord : (trivializationAt (Tensor0SModel 0 ℝ E)
+      (fun x : M => Tensor0SSpace 0 I x) x₀ ⟨y, T y⟩).2 = A := by
+    dsimp only [T]
+    rw [Trivialization.symmL_apply _ hy]
+    rw [congrArg Prod.snd (Trivialization.apply_mk_symm _ hy A)]
+  rw [hcoord] at hzero
+  rw [show tensor0Iso I M y (T y) = C A from by simpa [C, scalarFn_apply] using hzero.symm]
+  simp
+
+
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem contMDiff_scalarFn_iff_section
+    (T : Π x : M, Tensor0SSpace 0 I x) :
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (scalarFn I M T) ↔
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E)) ∞
+      (fun y => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
+        (E := fun x : M => Tensor0SSpace 0 I x) y (T y)) := by
+  have hφ := contMDiff_tensor0Iso_equiv_section (I := I) (M := M)
+  have hφinv := contMDiffOn_continuousLinearEquiv_symm
+    (I := I) (M := M) (V := fun x => Tensor0SSpace 0 I x)
+    (W := fun _ : M => ℝ) (F := Tensor0SModel 0 ℝ E) (G := ℝ)
+    (n := ∞) (s := Set.univ) (φ := tensor0Iso I M) hφ.contMDiffOn
+  rw [← contMDiff_trivialSection_iff]
+  simpa only [contMDiffOn_univ, scalarFn] using
+    (contMDiff_section_iff_comp_continuousLinearEquiv
+      (I := I) (M := M) (V := fun x => Tensor0SSpace 0 I x)
+      (W := fun _ : M => ℝ) (F := Tensor0SModel 0 ℝ E) (G := ℝ)
+      (n := ∞) (s := Set.univ) (φ := tensor0Iso I M)
+      hφ.contMDiffOn hφinv T).symm
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem mdifferentiableAt_scalarFn_iff_section
+    (T : Π x : M, Tensor0SSpace 0 I x) {x : M} :
+    MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T) x ↔
+    MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
+      (fun y => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
+        (E := fun x : M => Tensor0SSpace 0 I x) y (T y)) x := by
+  have hφ := contMDiff_tensor0Iso_equiv_section (I := I) (M := M)
+  have hφinv := contMDiffOn_continuousLinearEquiv_symm
+    (I := I) (M := M) (V := fun x => Tensor0SSpace 0 I x)
+    (W := fun _ : M => ℝ) (F := Tensor0SModel 0 ℝ E) (G := ℝ)
+    (n := ∞) (s := Set.univ) (φ := tensor0Iso I M) hφ.contMDiffOn
+  rw [← mdifferentiableAt_trivialSection_iff (I := I) (M := M) (F := ℝ)]
+  simpa only [scalarFn] using
+    (mdifferentiableAt_section_iff_comp_continuousLinearEquiv
+      (I := I) (M := M) (V := fun x => Tensor0SSpace 0 I x)
+      (W := fun _ : M => ℝ) (F := Tensor0SModel 0 ℝ E) (G := ℝ)
+      (x := x) (φ := tensor0Iso I M)
+      (hφ.mdifferentiableAt (n := ∞) (by simp))
+      ((contMDiffOn_univ.mp hφinv).mdifferentiableAt (n := ∞) (by simp)) T).symm
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem contMDiff_curriedSection_iff_section {s : ℕ}
     (T : Π x : M, Tensor0SSpace (s+1) I x) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s+1) ℝ E)) ∞
@@ -359,56 +421,20 @@ theorem contMDiff_curriedSection_iff_section {s : ℕ}
       (fun y => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)
         y (curriedSection I M T y)) := by
-  let : TopologicalSpace (TotalSpace (Tensor0SModel (s + 1) ℝ E)
-      (fun x : M => Tensor0SSpace (s + 1) I x)) :=
-    tensor0SBundleTopology (s + 1)
-  refine ⟨fun hT x => ?_, fun hC x => ?_⟩
-  · rw [contMDiffAt_section (F := E →L[ℝ] Tensor0SModel s ℝ E)
-      (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)]
-    have hT_at := (contMDiffAt_section (F := Tensor0SModel (s+1) ℝ E)
-      (E := fun x : M => Tensor0SSpace (s+1) I x) x).mp (hT x)
-    have hcurry :
-        ContMDiff 𝓘(ℝ, Tensor0SModel (s+1) ℝ E) 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)
-          (∞ : WithTop ℕ∞)
-          (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ) :=
-      ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ
-        ).toContinuousLinearEquiv.toContinuousLinearMap).contMDiff
-    have hcomp := hcurry.contMDiffAt.comp x hT_at
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards [(trivializationAt (Tensor0SModel s ℝ E)
-      (fun x : M => Tensor0SSpace s I x) x).open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt _ _ _)] with y hy
-    change (trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
-        (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x
-        ⟨y, curriedSection I M T y⟩).2 =
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ)
-        ((trivializationAt (Tensor0SModel (s+1) ℝ E)
-          (fun x : M => Tensor0SSpace (s+1) I x) x ⟨y, T y⟩).2)
-    exact trivializationAt_homBundle_curriedSection_eq_curry_of_mem (I := I) (M := M) T x y hy
-  · rw [contMDiffAt_section (F := Tensor0SModel (s+1) ℝ E)
-      (E := fun x : M => Tensor0SSpace (s+1) I x)]
-    have hC_at := (contMDiffAt_section (F := E →L[ℝ] Tensor0SModel s ℝ E)
-      (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x).mp (hC x)
-    have hcurry_symm :
-        ContMDiff 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E) 𝓘(ℝ, Tensor0SModel (s+1) ℝ E)
-          (∞ : WithTop ℕ∞)
-          (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ).symm :=
-      (((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ).symm
-        ).toContinuousLinearEquiv.toContinuousLinearMap).contMDiff
-    have hcomp := hcurry_symm.contMDiffAt.comp x hC_at
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards [(trivializationAt (Tensor0SModel s ℝ E)
-      (fun x : M => Tensor0SSpace s I x) x).open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt _ _ _)] with y hy
-    change (trivializationAt (Tensor0SModel (s+1) ℝ E)
-        (fun x : M => Tensor0SSpace (s+1) I x) x ⟨y, T y⟩).2 =
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ).symm
-        ((trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
-          (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x
-          ⟨y, curriedSection I M T y⟩).2)
-    rw [trivializationAt_homBundle_curriedSection_eq_curry_of_mem (I := I) (M := M) T x y hy]
-    exact ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ
-      ).symm_apply_apply _).symm
+  have hφ := contMDiff_tensor0SCurry_equiv_section (I := I) (M := M) (s := s)
+  have hφinv := contMDiffOn_continuousLinearEquiv_symm
+    (I := I) (M := M) (V := fun x => Tensor0SSpace (s + 1) I x)
+    (W := fun x => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
+    (F := Tensor0SModel (s + 1) ℝ E) (G := E →L[ℝ] Tensor0SModel s ℝ E)
+    (n := ∞) (s := Set.univ) (φ := tensor0SCurry (I := I) (M := M) s)
+    hφ.contMDiffOn
+  simpa only [contMDiffOn_univ, curriedSection] using
+    contMDiff_section_iff_comp_continuousLinearEquiv
+      (I := I) (M := M) (V := fun x => Tensor0SSpace (s + 1) I x)
+      (W := fun x => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
+      (F := Tensor0SModel (s + 1) ℝ E) (G := E →L[ℝ] Tensor0SModel s ℝ E)
+      (n := ∞) (s := Set.univ) (φ := tensor0SCurry (I := I) (M := M) s)
+      hφ.contMDiffOn hφinv T
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem mdifferentiableAt_curriedSection_iff_section {s : ℕ}
@@ -420,52 +446,21 @@ theorem mdifferentiableAt_curriedSection_iff_section {s : ℕ}
       (fun y => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)
         y (curriedSection I M T y)) x := by
-  let : TopologicalSpace (TotalSpace (Tensor0SModel (s + 1) ℝ E)
-      (fun x : M => Tensor0SSpace (s + 1) I x)) :=
-    tensor0SBundleTopology (s + 1)
-  rw [mdifferentiableAt_section (F := Tensor0SModel (s+1) ℝ E)
-    (E := fun x : M => Tensor0SSpace (s+1) I x)]
-  rw [mdifferentiableAt_section (F := E →L[ℝ] Tensor0SModel s ℝ E)
-    (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)]
-  constructor
-  · intro hT
-    have hcurry :
-        MDifferentiable 𝓘(ℝ, Tensor0SModel (s+1) ℝ E) 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)
-          (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ) :=
-      ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ
-        ).toContinuousLinearEquiv.toContinuousLinearMap).mdifferentiable
-    have hcomp := (hcurry _).comp x hT
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards [(trivializationAt (Tensor0SModel s ℝ E)
-      (fun x : M => Tensor0SSpace s I x) x).open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt _ _ _)] with y hy
-    change (trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
-        (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x
-        ⟨y, curriedSection I M T y⟩).2 =
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ)
-        ((trivializationAt (Tensor0SModel (s+1) ℝ E)
-          (fun x : M => Tensor0SSpace (s+1) I x) x ⟨y, T y⟩).2)
-    exact trivializationAt_homBundle_curriedSection_eq_curry_of_mem (I := I) (M := M) T x y hy
-  · intro hC
-    have hcurry_symm :
-        MDifferentiable 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E) 𝓘(ℝ, Tensor0SModel (s+1) ℝ E)
-          (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ).symm :=
-      (((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ).symm
-        ).toContinuousLinearEquiv.toContinuousLinearMap).mdifferentiable
-    have hcomp := (hcurry_symm _).comp x hC
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards [(trivializationAt (Tensor0SModel s ℝ E)
-      (fun x : M => Tensor0SSpace s I x) x).open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt _ _ _)] with y hy
-    change (trivializationAt (Tensor0SModel (s+1) ℝ E)
-        (fun x : M => Tensor0SSpace (s+1) I x) x ⟨y, T y⟩).2 =
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ).symm
-        ((trivializationAt (E →L[ℝ] Tensor0SModel s ℝ E)
-          (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y) x
-          ⟨y, curriedSection I M T y⟩).2)
-    rw [trivializationAt_homBundle_curriedSection_eq_curry_of_mem (I := I) (M := M) T x y hy]
-    exact ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => E) ℝ
-      ).symm_apply_apply _).symm
+  have hφ := contMDiff_tensor0SCurry_equiv_section (I := I) (M := M) (s := s)
+  have hφinv := contMDiffOn_continuousLinearEquiv_symm
+    (I := I) (M := M) (V := fun x => Tensor0SSpace (s + 1) I x)
+    (W := fun x => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
+    (F := Tensor0SModel (s + 1) ℝ E) (G := E →L[ℝ] Tensor0SModel s ℝ E)
+    (n := ∞) (s := Set.univ) (φ := tensor0SCurry (I := I) (M := M) s)
+    hφ.contMDiffOn
+  simpa only [curriedSection] using
+    mdifferentiableAt_section_iff_comp_continuousLinearEquiv
+      (I := I) (M := M) (V := fun x => Tensor0SSpace (s + 1) I x)
+      (W := fun x => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
+      (F := Tensor0SModel (s + 1) ℝ E) (G := E →L[ℝ] Tensor0SModel s ℝ E)
+      (x := x) (φ := tensor0SCurry (I := I) (M := M) s)
+      (hφ.mdifferentiableAt (n := ∞) (by simp))
+      ((contMDiffOn_univ.mp hφinv).mdifferentiableAt (n := ∞) (by simp)) T
 
 end Tensor0SNabla
 

@@ -114,6 +114,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Analysis.ODE.NestedCircles
 
 set_option autoImplicit false
 
@@ -279,25 +280,7 @@ theorem nestedOn_of_deriv {c : ℝ → ℂ} {r : ℝ → ℝ} {c' : ℝ → ℂ}
     (hε : 0 < ε) (hc : ∀ x ∈ Icc a b, HasDerivAt c (c' x) x)
     (hr : ∀ x ∈ Icc a b, HasDerivAt r (r' x) x) (hb : ∀ x ∈ Icc a b, ‖c' x‖ ≤ -r' x - ε) :
     NestedOn c r (Icc a b) := by
-  intro ρ₁ hρ₁ ρ₂ hρ₂ hlt
-  have hsub : Icc ρ₁ ρ₂ ⊆ Icc a b := Icc_subset_Icc hρ₁.1 hρ₂.2
-  have key := image_norm_le_of_norm_deriv_right_le_deriv_boundary'
-    (f := fun x => c x - c ρ₁) (f' := c') (a := ρ₁) (b := ρ₂)
-    (B := fun x => r ρ₁ - r x - ε * (x - ρ₁)) (B' := fun x => -r' x - ε)
-    (fun x hx => ((hc x (hsub hx)).continuousAt.sub continuousAt_const).continuousWithinAt)
-    (fun x hx => ((hc x (hsub (Ico_subset_Icc_self hx))).sub_const (c ρ₁)).hasDerivWithinAt)
-    (by simp)
-    (fun x hx => ((continuousAt_const.sub (hr x (hsub hx)).continuousAt).sub
-      (continuousAt_const.mul (continuousAt_id.sub continuousAt_const))).continuousWithinAt)
-    (fun x hx => by
-      have h1 := ((hr x (hsub (Ico_subset_Icc_self hx))).const_sub (r ρ₁)).sub
-        (((hasDerivAt_id x).sub_const ρ₁).const_mul ε)
-      convert h1.hasDerivWithinAt using 1
-      · exact funext fun y => rfl
-      · ring)
-    (fun x hx => hb x (hsub (Ico_subset_Icc_self hx)))
-    (right_mem_Icc.mpr hlt.le)
-  nlinarith
+  exact DifferentialGeometry.Analysis.nestedOn_of_norm_deriv_le hε hc hr hb
 
 def sideBlend (ρ : ℝ) : ℝ := Real.smoothTransition (2 * ρ - 4)
 

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 set_option autoImplicit false
 
@@ -127,20 +128,8 @@ private theorem gradientFun_smul_ne
     (f : M → Real) (x : M) :
     gradientFun (I := I) g (a • f) x =
       a • gradientFun (I := I) g f x := by
-  by_cases hf : MDifferentiableAt I (modelWithCornersSelf Real Real) f x
-  · exact gradientFun_const_smul (I := I) g a hf
-  · have haf : ¬MDifferentiableAt I (modelWithCornersSelf Real Real) (a • f) x := by
-      intro haf
-      have hinv := haf.const_smul a⁻¹
-      apply hf
-      simpa only [smul_smul, inv_mul_cancel₀ ha, one_smul] using hinv
-    have hzaf : gradientFun (I := I) g (a • f) x = 0 :=
-      gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g (a • f)
-        (mfderiv_zero_of_not_mdifferentiableAt haf)
-    have hzf : gradientFun (I := I) g f x = 0 :=
-      gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
-        (mfderiv_zero_of_not_mdifferentiableAt hf)
-    rw [hzaf, hzf, smul_zero]
+  have _ha : a ≠ 0 := ha
+  exact gradientFun_smul (I := I) g a f x
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

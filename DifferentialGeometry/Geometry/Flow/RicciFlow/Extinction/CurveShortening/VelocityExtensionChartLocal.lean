@@ -14,6 +14,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.B
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionLocalGluing
+import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
+import DifferentialGeometry.Geometry.Coordinates.ChartReading
 
 noncomputable section
 
@@ -43,30 +45,9 @@ theorem hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
     {L : ℝ →L[ℝ] E}
     (h : HasFDerivWithinAt (fun r => extChartAt I α (c r)) L s t) :
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) := by
-  have hf : HasMFDerivWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => extChartAt I α (c r)) s t L :=
-    h.hasMFDerivWithinAt
-  have hg : HasMFDerivAt[Set.range (I : H → E)] (extChartAt I α).symm
-      (extChartAt I α (c t)) (trivFromE (I := I) α (c t)) := by
-    have h1 :=
-      (mdifferentiableWithinAt_extChartAt_symm (I := I)
-        ((extChartAt I α).map_source (by rw [extChartAt_source]; exact hsrc t ht))
-        ).hasMFDerivWithinAt
-    rwa [← TangentBundle.symmL_trivializationAt (I := I) (hsrc t ht)] at h1
-  have hcomp := HasMFDerivWithinAt.comp t hg hf
-    (fun r _ => show extChartAt I α (c r) ∈ Set.range (I : H → E) from
-      ⟨(chartAt H α) (c r), rfl⟩)
-  have hcongr : Set.EqOn ((extChartAt I α).symm ∘ fun r => extChartAt I α (c r)) c s :=
-    fun r hr => (extChartAt I α).left_inv (by rw [extChartAt_source]; exact hsrc r hr)
-  have hkey : (trivFromE (I := I) α (c t)).comp L =
-      (1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1)) := by
-    ext
-    simp [ContinuousLinearMap.smulRight_apply]
-  rw [← hkey]
-  refine HasMFDerivWithinAt.congr_of_eventuallyEq
-    (f := fun r => (extChartAt I α).symm (extChartAt I α (c r))) (f₁ := c) hcomp ?_ ?_
-  · exact Filter.eventuallyEq_of_mem self_mem_nhdsWithin hcongr.symm
-  · exact (hcongr ht).symm
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) :=
+  (DifferentialGeometry.Geometry.hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
+    (I := I) ht hsrc).mp h
 
 omit [FiniteDimensional ℝ E] in
 theorem hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt
@@ -76,17 +57,19 @@ theorem hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt
     (h : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t ((1 : ℝ →L[ℝ] ℝ).smulRight v)) :
     HasFDerivWithinAt (fun r => extChartAt I α (c r))
       ((1 : ℝ →L[ℝ] ℝ).smulRight (trivToE (I := I) α (c t) v)) s t := by
-  have hψ : HasMFDerivAt I 𝓘(ℝ, E) (extChartAt I α) (c t) (trivToE (I := I) α (c t)) := by
-    have h1 := (mdifferentiableAt_extChartAt (I := I) (hsrc t ht)).hasMFDerivAt
-    rwa [← TangentBundle.continuousLinearMapAt_trivializationAt (I := I) (hsrc t ht)] at h1
-  have hcomp := HasMFDerivWithinAt.comp t (hasMFDerivWithinAt_univ.mpr hψ) h
-    (fun _ _ => mem_univ _)
-  have hkey : (trivToE (I := I) α (c t)).comp ((1 : ℝ →L[ℝ] ℝ).smulRight v) =
-      (1 : ℝ →L[ℝ] ℝ).smulRight (trivToE (I := I) α (c t) v) := by
-    ext
-    simp [ContinuousLinearMap.smulRight_apply]
-  rw [← hkey]
-  exact hcomp.hasFDerivWithinAt
+  let L : ℝ →L[ℝ] E := (1 : ℝ →L[ℝ] ℝ).smulRight (trivToE (I := I) α (c t) v)
+  have hbase : c t ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [TangentBundle.trivializationAt_baseSet]
+    exact hsrc t ht
+  have h' : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) := by
+    have hL : L 1 = trivToE (I := I) α (c t) v := by
+      simp [L, ContinuousLinearMap.smulRight_apply]
+    rw [hL, trivFromE_trivToE (I := I) α hbase v]
+    exact h
+  simpa [L] using
+    (DifferentialGeometry.Geometry.hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
+      (I := I) ht hsrc).mpr h'
 
 omit [FiniteDimensional ℝ E] in
 theorem contMDiffOn_lift_trivFromE_reading (α : M) (g : ℝ → E → E) (W : Set (ℝ × E))
@@ -95,46 +78,8 @@ theorem contMDiffOn_lift_trivFromE_reading (α : M) (g : ℝ → E → E) (W : S
       (fun q : ℝ × M =>
         (TotalSpace.mk' E q.2 ((trivFromE (I := I) α q.2) (g q.1 (extChartAt I α q.2))) :
           TangentBundle I M))
-      {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ W} := by
-  classical
-  set S : Set (ℝ × M) :=
-    {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ W}
-  set e : Trivialization E (π E (TangentSpace I : M → Type _)) :=
-    trivializationAt E (TangentSpace I) α
-  set Y : ℝ → ∀ x : M, TangentSpace I x :=
-    fun t x => (trivFromE (I := I) α x) (g t (extChartAt I α x))
-  have hbase : ∀ q ∈ S, q.2 ∈ e.baseSet := by
-    intro q hq
-    rw [TangentBundle.trivializationAt_baseSet]
-    exact hq.1
-  have hmaps : Set.MapsTo
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y q.1 q.2) : TangentBundle I M)) S e.source := by
-    intro q hq
-    rw [Trivialization.mem_source]
-    exact hbase q hq
-  have hiff := e.contMDiffOn_iff (n := ∞) (IM := 𝓘(ℝ, ℝ).prod I) (IB := I)
-    (f := fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y q.1 q.2) : TangentBundle I M)) hmaps
-  have hgextM :
-      ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (Function.uncurry g) W := by
-    rw [← contMDiffOn_iff_contDiffOn, ← chartedSpaceSelf_prod, modelWithCornersSelf_prod] at hg
-    exact hg
-  have hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (q.1, extChartAt I α q.2)) S := by
-    refine ContMDiffOn.prodMk contMDiffOn_fst ?_
-    refine (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).comp contMDiffOn_snd ?_
-    intro q hq; exact hq.1
-  have hread : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × M => g q.1 (extChartAt I α q.2)) S :=
-    hgextM.comp hΦ fun q hq => hq.2
-  refine (hiff.mpr ⟨contMDiffOn_snd, ?_⟩)
-  refine hread.congr ?_
-  intro q hq
-  have hq2 : q.2 ∈ e.baseSet := hbase q hq
-  change (e (TotalSpace.mk' E q.2 (Y q.1 q.2))).2 = g q.1 (extChartAt I α q.2)
-  rw [← chartE_section_repr_eq_trivialization_snd (I := I) α (Y q.1) hq2]
-  change trivToE (I := I) α q.2
-      ((trivFromE (I := I) α q.2) (g q.1 (extChartAt I α q.2))) = g q.1 (extChartAt I α q.2)
-  rw [trivToE_trivFromE (I := I) α hq2]
+      {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ W} :=
+  contMDiffOn_trivFromE_comp (I := I) (α := α) (W := W) (g := g) hg
 
 omit [FiniteDimensional ℝ E] in
 theorem fderiv_chartReading_eq (c : ℝ → M) (α : M) (t : ℝ)
@@ -184,10 +129,6 @@ theorem injective_fderiv_chartGraph
   have hL : HasFDerivAt (fun p : ℝ × ℝ => gE p.1 p.2)
       (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀)) (t₀, x₀) :=
     (hsm_at.differentiableAt (by simp)).hasFDerivAt
-  have hD : fderiv ℝ (fun p : ℝ × ℝ => (p.1, gE p.1 p.2)) (t₀, x₀) =
-      (ContinuousLinearMap.fst ℝ ℝ ℝ).prod
-        (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀)) :=
-    (hasFDerivAt_fst.prodMk hL).fderiv
   obtain ⟨u, hu, v, hv, huv⟩ :=
     Filter.mem_prod_iff.mp (show W ∈ 𝓝 t₀ ×ˢ 𝓝 x₀ by
       rw [← nhds_prod_eq]; exact hWo.mem_nhds hW)
@@ -236,26 +177,9 @@ theorem injective_fderiv_chartGraph
       ((curveOfLoopFamily γ).X x₀ t₀)
     rw [h0, map_zero] at h1
     exact hi x₀ t₀ ht₀ h1.symm
-  rw [hD]
-  intro u v huv
-  have hfst : u.1 = v.1 := by
-    simpa [ContinuousLinearMap.prod_apply] using congrArg Prod.fst huv
-  have hsnd : fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) u =
-      fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) v := by
-    simpa [ContinuousLinearMap.prod_apply] using congrArg Prod.snd huv
-  have hdif : fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) (u - v) = 0 := by
-    rw [map_sub, hsnd, sub_self]
-  have hunit : u - v = (u.2 - v.2) • (0, 1) := by
-    ext <;> simp [hfst]
-  have hsec :
-      (u.2 - v.2) • fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) (0, 1) = 0 := by
-    rw [← map_smul, ← hunit]
-    exact hdif
-  have h2eq : u.2 = v.2 := by
-    rcases smul_eq_zero.mp hsec with h | h
-    · linarith
-    · exact absurd h hne
-  exact Prod.ext hfst h2eq
+  exact (DifferentialGeometry.Analysis.injective_fderiv_prod_mk_fst (g :=
+    fun p : ℝ × ℝ => gE p.1 p.2)
+    (hsm_at.differentiableAt (by simp))).mpr hne
 
 omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_chartReading_of_contMDiffOn {F : ℝ × ℝ → M} {U : Set (ℝ × ℝ)}

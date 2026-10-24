@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelClassification
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open Bundle _root_.MeasureTheory
+open _root_.Bundle _root_.MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
 universe u
@@ -44,18 +45,23 @@ theorem metric_inner_sq_le (g : SmoothRiemannianMetric I3 M) (x : M)
   simpa [Real.norm_eq_abs, pow_two, sq_abs] using hcs
 
 omit [T2Space M] [SigmaCompactSpace M] in
+theorem secLower_nonneg_of_constant_nonnegative_curvature
+    (g : SmoothRiemannianMetric I3 M) {c : ℝ} (hc : 0 ≤ c)
+    (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
+      metricRm04At g z (vec4 v w w v) =
+        c * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
+    SecLower g 0 (Set.univ : Set M) := by
+  intro y _ v w
+  rw [zero_mul]
+  exact metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature g y hc (hcurv y) v w
+
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
     (hcurv : ∀ (z : M) (v w : TangentSpace I3 z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
-    SecLower g 0 (Set.univ : Set M) := by
-  intro y _ v w
-  have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
-    funext i
-    fin_cases i <;> simp [vec4]
-  rw [zero_mul, hvec, hcurv y v w]
-  have hcs := metric_inner_sq_le g y v w
-  nlinarith [hcs]
+    SecLower g 0 (Set.univ : Set M) :=
+  secLower_nonneg_of_constant_nonnegative_curvature g (c := 1 / 6) (by norm_num) hcurv
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorLowerBoundAt_of_constantCurvature

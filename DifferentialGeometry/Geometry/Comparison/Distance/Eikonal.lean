@@ -46,7 +46,7 @@ private theorem gradient_dist_of_minimizing_exp
     hbound
   exact heq.symm.trans hgrad
 
-private theorem gradient_riemannianEDist_normSq_eq_one_of_complete
+theorem gradient_riemannianEDist_normSq_eq_one_of_complete
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q x : M) (hqx : q ≠ x) (hfin : riemannianEDist I q x ≠ ⊤)
     (hd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => (riemannianEDist I q y).toReal) x) :

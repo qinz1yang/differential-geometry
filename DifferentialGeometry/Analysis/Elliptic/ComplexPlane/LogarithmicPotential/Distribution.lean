@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
 import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+import DifferentialGeometry.Analysis.Calculus.LogNorm
 
 noncomputable section
 
@@ -107,7 +108,7 @@ theorem fderiv_log_norm_polar_unit {r : ℝ} (hr : 0 < r) (θ : ℝ) :
     apply norm_ne_zero_iff.mp
     rw [hn]
     exact hr.ne'
-  rw [(hasFDerivAt_log_norm_complex hz).fderiv]
+  rw [(hasFDerivAt_log_norm hz).fderiv]
   simp only [_root_.smul_apply, innerSL_apply_apply, smul_eq_mul,
     polar_point_eq_smul_unit r θ, real_inner_smul_left, real_inner_self_eq_norm_sq,
     Complex.norm_polarCoord_symm, abs_one, one_pow, mul_one, norm_smul,

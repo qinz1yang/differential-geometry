@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+import DifferentialGeometry.Tensor.Alternating.Trilinear
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -416,140 +417,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRiemannCLM_antisymm_jk (g : SmoothRiemannianMetric I M) (x : M)
     (v w u : TangentSpace I x) :
     chartRiemannCLM (I := I) g x v w u = - chartRiemannCLM (I := I) g x w v u := by
-  classical
   rw [chartRiemannCLM_apply, chartRiemannCLM_apply]
-  have key : ∀ i j k l : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-          chartRiemannTensor (I := I) g x i k j l (extChartAt I x x)) •
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) =
-      -(((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-          chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) := by
-    intro i j k l
-    rw [show chartRiemannTensor (I := I) g x i k j l (extChartAt I x x) =
-          - chartRiemannTensor (I := I) g x i j k l (extChartAt I x x) from
-        chartRiemannTensor_antisymm_jk (I := I) g x i k j l _]
-    rw [show ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-            -chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) =
-          -((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-              chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) from by ring]
-    rw [neg_smul]
-  have hRHS_to_neg_LHS :
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v k *
-                  chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) =
-      -(∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-                  chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) := by
-    have step1 : ∀ i : Fin (Module.finrank ℝ E),
-        (∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v k *
-                  chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) =
-        -(∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-                  (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-                  chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) := by
-      intro i
-      rw [Finset.sum_comm
-        (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
-        (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
-        (f := fun j k =>
-          ∑ l : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-                (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v k *
-                chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x))]
-      rw [show ∑ k : Fin (Module.finrank ℝ E),
-              ∑ j : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v k *
-                      chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) =
-            ∑ j : Fin (Module.finrank ℝ E),
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-                      chartRiemannTensor (I := I) g x i k j l (extChartAt I x x)) •
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) from by
-        rw [Finset.sum_comm]]
-      rw [show ∑ j : Fin (Module.finrank ℝ E),
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-                      chartRiemannTensor (I := I) g x i k j l (extChartAt I x x)) •
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) =
-            ∑ j : Fin (Module.finrank ℝ E),
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  -(((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-                      chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) from by
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        refine Finset.sum_congr rfl (fun l _ => ?_)
-        exact key i j k l]
-      simp only [Finset.sum_neg_distrib]
-    rw [show (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w j *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v k *
-                      chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) =
-          ∑ i : Fin (Module.finrank ℝ E),
-            -(∑ j : Fin (Module.finrank ℝ E),
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr u i *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v j *
-                      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w k *
-                      chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)) •
-                    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) from by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      exact step1 i]
-    simp only [Finset.sum_neg_distrib]
-  rw [hRHS_to_neg_LHS]
-  abel
+  exact DifferentialGeometry.Tensor.Alternating.trilinear_antisymm_of_coeff_antisymm
+    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x)
+    (fun i j k l => chartRiemannTensor (I := I) g x i j k l (extChartAt I x x))
+    (fun i j k l => chartRiemannTensor_antisymm_jk (I := I) g x i j k l (extChartAt I x x))
+    v w u
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

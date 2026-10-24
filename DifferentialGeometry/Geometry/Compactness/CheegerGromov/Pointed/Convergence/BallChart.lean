@@ -70,6 +70,17 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
   rw [href,hlim] at heq
   exact heq.trans_lt hb
 
+omit [SigmaCompactSpace M] [I.Boundaryless] in
+private theorem metricSourceConvergesOn_canonicalSourceData
+    (Phi : PointedRiemannianConvergenceMaps X L subseq)
+    (C : MetricConvergenceData Phi)
+    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
+    (K : Set L.M) (hK : IsCompact K) (p : ℕ) :
+    metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K p := by
+  have heq : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi := funext hcanonical
+  rw [← heq]
+  exact C.converges K hK p
+
 omit [SigmaCompactSpace M] in
 theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
     (Phi : PointedRiemannianConvergenceMaps X L subseq)
@@ -99,12 +110,8 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
   obtain ⟨U,hU,hBU,hUc⟩ := exists_isOpen_superset_and_isCompact_closure hB
   let O : TopologicalSpace.Opens M := ⟨U,hU⟩
   have hconv : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
-      (riemannianClosedBallOf L.metric z R) 0 := by
-    intro eta heta
-    obtain ⟨i,hi⟩ := C.converges _ hcompact 0 eta heta
-    refine ⟨i,fun j hj => ?_⟩
-    have hh := hi j hj
-    rwa [hcanonical j] at hh
+      (riemannianClosedBallOf L.metric z R) 0 :=
+    metricSourceConvergesOn_canonicalSourceData Phi C hcanonical _ hcompact 0
   have hcap := pointed_metric_eventually_inverse_ball_capture (Φ := Phi) z hr
     (by norm_num : (1 : ℝ) < 2) hR hcompact hconv
   refine ⟨O,hUc,?_⟩
@@ -171,12 +178,8 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
               ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O) (Ψ.symm y) < eta := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hconv : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
-      (riemannianClosedBallOf L.metric z R) 0 := by
-    intro eta heta
-    obtain ⟨i,hi⟩ := C.converges _ hcompact 0 eta heta
-    refine ⟨i,fun j hj => ?_⟩
-    have hh := hi j hj
-    rwa [hcanonical j] at hh
+      (riemannianClosedBallOf L.metric z R) 0 :=
+    metricSourceConvergesOn_canonicalSourceData Phi C hcanonical _ hcompact 0
   have hquad := pointed_metric_eventually_quadratic_bounds hcompact hconv
     (by norm_num : (0 : ℝ) < 3)
   obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_ball

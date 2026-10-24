@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentLocalityBLOC
 
 set_option autoImplicit false
 
@@ -76,10 +77,15 @@ theorem slot_starProjection (Q : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ =>
     [Q.HasOrthogonalProjection] (hQ : augmentedBoundarySubmodule ≤ Q)
     (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (b : κ) :
     Q.starProjection v (Sum.inr b) = v (Sum.inr b) := by
-  have h := Submodule.orthogonal_le hQ (Q.sub_starProjection_mem_orthogonal v)
-  have h0 := slot_eq_zero_of_mem_orthogonal h b
-  rw [PiLp.sub_apply, sub_eq_zero] at h0
-  exact h0.symm
+  let J : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
+    PiLp.proj 2 (fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)) (Sum.inr b)
+  have hker : Qᗮ ≤ LinearMap.ker
+      (J : BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
+    intro w hw
+    change J w = 0
+    exact slot_eq_zero_of_mem_orthogonal (Submodule.orthogonal_le hQ hw) b
+  have h := DifferentialGeometry.Analysis.clm_apply_starProjection_of_orth_le_ker Q J hker v
+  simpa only [J, PiLp.proj_apply] using h
 
 theorem augmentedBoundaryCoord_starProjection
     (Q : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) [Q.HasOrthogonalProjection]

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 
@@ -92,11 +93,8 @@ theorem slow_reindex_le_of_strictMono {T s : ℕ → ℝ} {σ : ℕ → ℕ}
 theorem scaleMetric_scaleMetric_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    scaleMetric a ha (scaleMetric b hb g) = scaleMetric (a * b) (mul_pos ha hb) g := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  ring
+    scaleMetric a ha (scaleMetric b hb g) = scaleMetric (a * b) (mul_pos ha hb) g :=
+  DifferentialGeometry.scaleMetric_scaleMetric a b ha hb g
 
 private theorem inner_self_nonneg_C11SP {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]

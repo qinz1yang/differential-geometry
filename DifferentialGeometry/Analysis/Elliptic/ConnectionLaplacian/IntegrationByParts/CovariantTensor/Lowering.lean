@@ -99,63 +99,8 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_covariantTensor
     Tensor0SSpace.toModel (loweredCovDerivAt (I := I) (M := M) g 0 s S x v) =
       lowerAllUpperIndices (I := I) (M := M) g 0 s x
         (TensorRSSpace.toModel
-          (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) S x v)) := by
-  classical
-  let unitSec : Cₛ^∞⟮I; Tensor0SModel 0 ℝ E, (fun y : M => Tensor0SSpace 0 I y)⟯ :=
-    ⟨fun _ : M => Tensor0SSpace.ofModel
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)),
-      contMDiff_unitZeroSection (I := I) (M := M)⟩
-  have hcoe : (fun y : M => unitSec y) =
-      fun _ : M => Tensor0SSpace.ofModel
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) := rfl
-  have hunit_model : Tensor0SSpace.toModel (unitSec x) =
-      ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ) := by
-    change Tensor0SSpace.toModel (Tensor0SSpace.ofModel
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ))) = _
-    rw [Tensor0SSpace.toModel_ofModel]
-  have hlowerA :
-      lowerAllUpperIndices (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel
-            (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) S x v)) =
-        (Tensor0SSpace.toModel
-            ((tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) S x v :
-                Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x)
-              (unitSec x))).domDomCongr (finCongr (Nat.zero_add s).symm) := by
-    refine ContinuousMultilinearMap.ext (fun u => ?_)
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [toModel_tensorRS_apply (I := I) (M := M) 0 s x
-      (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) S x v) (unitSec x)]
-    rw [hunit_model]
-    rw [lowerAllUpperIndices_apply, separableFormAt_zero]
-    congr 1
-    funext j
-    congr 1
-    exact (Fin.ext (by simp)).symm
-  rw [hlowerA]
-  rw [tensorRSCovariantDerivative_apply (I := I) (M := M) 0 s
-    (LeviCivita (I := I) g) S unitSec x v]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-        (fun y : M => unitSec y) x v) = 0 from by
-    rw [hcoe]
-    exact tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
-  rw [map_zero, sub_zero]
-  rw [loweredCovDerivAt_def]
-  rw [show liftedTensorSection (I := I) (M := M) g 0 s S =
-        (fun y : M => cast (congrArg (fun n => Tensor0SSpace n I y) (Nat.zero_add s).symm)
-          ((S y : Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y)
-            (Tensor0SSpace.ofModel
-              (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E)
-                (1 : ℝ))))) from by
-      funext y
-      exact liftedTensorSection_zero_eq_natCast_unit (I := I) (M := M) g s S y]
-  rw [tensor0SCovariantDerivative_natCast_transport (LeviCivita (I := I) g)
-    (Nat.zero_add s)
-    (fun y : M => (S y : Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y)
-      (Tensor0SSpace.ofModel
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))) x v]
-  rw [toModel_natCast_transport (Nat.zero_add s)]
-  rfl
+          (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g) S x v)) :=
+  loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs (I := I) (M := M) g 0 s S x v
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

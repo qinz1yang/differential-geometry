@@ -682,211 +682,6 @@ private theorem lap_shift_le
   have hnn : 0 ≤ ‖rawTensorConnLapIter (I := I) g₀ 0 s 0 S‖ := norm_nonneg _
   linarith [key, hmono, hnn]
 
-private theorem elliptic_engine
-    (g₀ : SmoothRiemannianMetric I M)
-    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
-    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
-        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
-          Fc p * ∑ a ∈ Finset.range (p + 2),
-            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
-    (s : ℕ) :
-    ∀ J : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ a : ℕ, a ≤ J → ∀ S : SmoothCcTensor g₀ 0 s,
-      ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤
-        C * ∑ i ∈ Finset.range ((a + 1) / 2 + 1),
-          ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ := by
-  intro J
-  induction J with
-  | zero =>
-    refine ⟨1, zero_le_one, fun a ha S => ?_⟩
-    obtain rfl : a = 0 := Nat.le_zero.mp ha
-    rw [iteratedCovGrad_zero, one_mul]
-    exact Finset.single_le_sum (a := 0)
-      (fun i _ => norm_nonneg (rawTensorConnLapIter (I := I) g₀ 0 s i S))
-      (by rw [Finset.mem_range]; omega)
-  | succ J ih =>
-    obtain ⟨CJ, hCJ_nn, hCJ⟩ := ih
-    obtain ⟨Ctop, hCtop_nn, hCtop⟩ :
-        ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
-          ‖iteratedCovGrad (I := I) g₀ 0 s (J + 1) S‖ ≤
-            C * ∑ i ∈ Finset.range ((J + 1 + 1) / 2 + 1),
-              ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ := by
-      rcases J with _ | J'
-      · refine ⟨1, zero_le_one, fun S => ?_⟩
-        have hdir :
-            ‖iteratedCovGrad (I := I) g₀ 0 s 1 S‖ ^ 2 ≤
-              ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖ * ‖S‖ := by
-          have h := covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor (I := I) (M := M) g₀ s S
-          rw [tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀
-              (covGrad (I := I) (M := M) g₀ 0 s S),
-            tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀
-              (rawTensorConnLapSmooth (I := I) g₀ 0 s S),
-            tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀ S] at h
-          exact h
-        have hsum :
-            ∑ i ∈ Finset.range ((0 + 1 + 1) / 2 + 1),
-                ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ =
-              ‖S‖ + ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖ := by
-          have hidx : (0 + 1 + 1) / 2 + 1 = 2 := by norm_num
-          rw [hidx, Finset.sum_range_succ, Finset.sum_range_one, rawTensorConnLapIter_zero,
-            rawTensorConnLapIter_one]
-        rw [hsum, one_mul]
-        have hsq :
-            ‖iteratedCovGrad (I := I) g₀ 0 s 1 S‖ ^ 2 ≤
-              (‖S‖ + ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖) ^ 2 := by
-          nlinarith [hdir, norm_nonneg S,
-            norm_nonneg (rawTensorConnLapSmooth (I := I) g₀ 0 s S),
-            mul_nonneg (norm_nonneg S)
-              (norm_nonneg (rawTensorConnLapSmooth (I := I) g₀ 0 s S))]
-        exact le_of_sq_le_sq hsq (add_nonneg (norm_nonneg _) (norm_nonneg _))
-      · obtain ⟨Cb, hCb_nn, hstep⟩ :=
-          bochner_step_hcurv (I := I) (M := M) g₀ Fc hFc hcurv s J'
-        have hpos : (0 : ℝ) ≤ 1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2 := by positivity
-        refine ⟨CJ * Real.sqrt (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2),
-          mul_nonneg hCJ_nn (Real.sqrt_nonneg _), fun S => ?_⟩
-        set L : ℝ := ∑ i ∈ Finset.range ((J' + 1 + 1 + 1) / 2 + 1),
-          ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ with hL
-        have hL_nn : 0 ≤ L := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-        have hterm1 :
-            ‖iteratedCovGrad (I := I) g₀ 0 s J'
-                (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ ≤ CJ * L := by
-          refine le_trans (hCJ J' (by omega) (rawTensorConnLapSmooth (I := I) g₀ 0 s S)) ?_
-          refine mul_le_mul_of_nonneg_left ?_ hCJ_nn
-          calc ∑ i ∈ Finset.range ((J' + 1) / 2 + 1),
-                  ‖rawTensorConnLapIter (I := I) g₀ 0 s i
-                    (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖
-              = ∑ i ∈ Finset.range ((J' + 1) / 2 + 1),
-                  ‖rawTensorConnLapIter (I := I) g₀ 0 s (i + 1) S‖ :=
-                Finset.sum_congr rfl
-                  (fun i _ => by rw [rawIter_lap_reindex (I := I) (M := M) g₀ s i S])
-            _ ≤ L := by
-                rw [hL]
-                exact lap_shift_le (I := I) (M := M) g₀ s ((J' + 1) / 2 + 1)
-                  ((J' + 1 + 1 + 1) / 2 + 1) (by omega) S
-        have hterm2 :
-            ∑ a' ∈ Finset.range (J' + 2), ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖ ≤
-              ((J' + 2 : ℕ) : ℝ) * (CJ * L) := by
-          have hbound_each : ∀ a' ∈ Finset.range (J' + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖ ≤ CJ * L := by
-            intro a' ha'
-            rw [Finset.mem_range] at ha'
-            refine le_trans (hCJ a' (by omega) S) ?_
-            refine mul_le_mul_of_nonneg_left ?_ hCJ_nn
-            rw [hL]
-            exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
-              (fun i _ _ => norm_nonneg _)
-          calc ∑ a' ∈ Finset.range (J' + 2), ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖
-              ≤ ∑ _a' ∈ Finset.range (J' + 2), (CJ * L) := Finset.sum_le_sum hbound_each
-            _ = ((J' + 2 : ℕ) : ℝ) * (CJ * L) := by
-                rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-        have hstepS := hstep S
-        rw [SmoothCcTensor.norm_toL2, SmoothCcTensor.norm_toL2] at hstepS
-        have t1 :
-            ‖iteratedCovGrad (I := I) g₀ 0 s J'
-                (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ ^ 2 ≤ (CJ * L) ^ 2 :=
-          pow_le_pow_left₀ (norm_nonneg _) hterm1 2
-        have t2 :
-            (∑ a' ∈ Finset.range (J' + 2), ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖) ^ 2 ≤
-              (((J' + 2 : ℕ) : ℝ) * (CJ * L)) ^ 2 :=
-          pow_le_pow_left₀ (Finset.sum_nonneg (fun _ _ => norm_nonneg _)) hterm2 2
-        have hCbt2 :
-            Cb * (∑ a' ∈ Finset.range (J' + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖) ^ 2 ≤
-              Cb * (((J' + 2 : ℕ) : ℝ) * (CJ * L)) ^ 2 :=
-          mul_le_mul_of_nonneg_left t2 hCb_nn
-        have hstep2 :
-            ‖iteratedCovGrad (I := I) g₀ 0 s (J' + 2) S‖ ^ 2 ≤
-              (CJ * L) ^ 2 + Cb * (((J' + 2 : ℕ) : ℝ) * (CJ * L)) ^ 2 := by
-          linarith [hstepS, t1, hCbt2]
-        have hexpand :
-            (CJ * L) ^ 2 + Cb * (((J' + 2 : ℕ) : ℝ) * (CJ * L)) ^ 2 =
-              CJ ^ 2 * (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) * L ^ 2 := by ring
-        have e1 :
-            (CJ * Real.sqrt (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) * L) ^ 2 =
-              CJ ^ 2 * (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) * L ^ 2 := by
-          have hs2 : Real.sqrt (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) ^ 2 =
-              1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2 := Real.sq_sqrt hpos
-          calc (CJ * Real.sqrt (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) * L) ^ 2
-              = CJ ^ 2 * Real.sqrt (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) ^ 2 * L ^ 2 := by ring
-            _ = CJ ^ 2 * (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) * L ^ 2 := by rw [hs2]
-        have hfinal :
-            ‖iteratedCovGrad (I := I) g₀ 0 s (J' + 2) S‖ ^ 2 ≤
-              (CJ * Real.sqrt (1 + Cb * ((J' + 2 : ℕ) : ℝ) ^ 2) * L) ^ 2 := by
-          rw [e1, ← hexpand]; exact hstep2
-        exact le_of_sq_le_sq hfinal
-          (mul_nonneg (mul_nonneg hCJ_nn (Real.sqrt_nonneg _)) hL_nn)
-    refine ⟨max CJ Ctop, le_trans hCJ_nn (le_max_left _ _), fun a ha S => ?_⟩
-    rcases Nat.lt_or_ge a (J + 1) with hlt | hge
-    · refine le_trans (hCJ a (by omega) S) ?_
-      exact mul_le_mul_of_nonneg_right (le_max_left _ _)
-        (Finset.sum_nonneg (fun _ _ => norm_nonneg _))
-    · obtain rfl : a = J + 1 := by omega
-      refine le_trans (hCtop S) ?_
-      exact mul_le_mul_of_nonneg_right (le_max_right _ _)
-        (Finset.sum_nonneg (fun _ _ => norm_nonneg _))
-
-theorem elliptic_lapSum_uniform
-    (g₀ : SmoothRiemannianMetric I M)
-    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
-    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
-        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
-          Fc p * ∑ a ∈ Finset.range (p + 2),
-            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
-    (s k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (j : ℕ), j ≤ 2 * k → ∀ S : SmoothCcTensor g₀ 0 s,
-      ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
-        C * ∑ i ∈ Finset.range (k + 1),
-          ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ := by
-  obtain ⟨C, hC_nn, hC⟩ := elliptic_engine (I := I) (M := M) g₀ Fc hFc hcurv s (2 * k)
-  refine ⟨C, hC_nn, fun j hj S => ?_⟩
-  refine le_trans (hC j hj S) ?_
-  refine mul_le_mul_of_nonneg_left ?_ hC_nn
-  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
-    (fun i _ _ => norm_nonneg _)
-
-theorem jetEven_uniform
-    (g₀ : SmoothRiemannianMetric I M)
-    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
-    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
-        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
-          Fc p * ∑ a ∈ Finset.range (p + 2),
-            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
-    (s k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
-      ∑ j ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
-        C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k : ℕ) : ℝ) S‖ := by
-  obtain ⟨Cg, hCg_nn, hCg⟩ := elliptic_lapSum_uniform (I := I) (M := M) g₀ Fc hFc hcurv s k
-  refine ⟨((2 * k + 1 : ℕ) : ℝ) * (Cg * ((k : ℝ) + 1)), by positivity, fun S => ?_⟩
-  set Nspec : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k : ℕ) : ℝ) S‖ with hNspec
-  have hNspec_nn : 0 ≤ Nspec := norm_nonneg _
-  have hlap_le : ∀ i ∈ Finset.range (k + 1),
-      ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ ≤ Nspec := by
-    intro i hi
-    have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    rw [← SmoothCcTensor.norm_toL2 (rawTensorConnLapIter (I := I) g₀ 0 s i S), hNspec]
-    refine le_trans (rawIter_even (I := I) (M := M) g₀ s i S) ?_
-    exact ccToHs_norm_mono (I := I) (M := M) g₀ s
-      (by exact_mod_cast (show (2 * i : ℕ) ≤ 2 * k by omega)) S
-  have hlapsum : ∑ i ∈ Finset.range (k + 1),
-      ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ ≤ ((k : ℝ) + 1) * Nspec := by
-    calc ∑ i ∈ Finset.range (k + 1), ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖
-        ≤ ∑ _i ∈ Finset.range (k + 1), Nspec := Finset.sum_le_sum hlap_le
-      _ = ((k + 1 : ℕ) : ℝ) * Nspec := by
-          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      _ = ((k : ℝ) + 1) * Nspec := by push_cast; ring
-  have hjet_le : ∀ j ∈ Finset.range (2 * k + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤ Cg * (((k : ℝ) + 1) * Nspec) := by
-    intro j hj
-    have hj2k : j ≤ 2 * k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    exact le_trans (hCg j hj2k S) (mul_le_mul_of_nonneg_left hlapsum hCg_nn)
-  calc ∑ j ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖
-      ≤ ∑ _j ∈ Finset.range (2 * k + 1), Cg * (((k : ℝ) + 1) * Nspec) :=
-        Finset.sum_le_sum hjet_le
-    _ = ((2 * k + 1 : ℕ) : ℝ) * (Cg * ((k : ℝ) + 1)) * Nspec := by
-        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
-
 omit [CompactSpace M] in
 theorem iterRawLap_uniform
     (g₀ : SmoothRiemannianMetric I M)
@@ -1409,181 +1204,6 @@ private theorem norm_iteratedCovGrad_order_eq
     (S : SmoothCcTensor g₀ 0 s) :
     ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ = ‖iteratedCovGrad (I := I) g₀ 0 s n' S‖ := by
   subst h; rfl
-
-theorem jetOdd_uniform
-    (g₀ : SmoothRiemannianMetric I M)
-    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
-    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
-        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
-          Fc p * ∑ a ∈ Finset.range (p + 2),
-            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
-    (s k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
-      ∑ j ∈ Finset.range (2 * k + 1 + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
-        C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k + 1 : ℕ) : ℝ) S‖ := by
-  classical
-  obtain ⟨Clow, hClow_nn, hClow⟩ := jetEven_uniform (I := I) (M := M) g₀ Fc hFc hcurv s k
-  obtain ⟨Cgard, hCgard_nn, hCgard⟩ :=
-    elliptic_lapSum_uniform (I := I) (M := M) g₀ Fc hFc hcurv (s + 1) k
-  obtain ⟨Ceven, hCeven_nn, hCeven⟩ := jetEven_uniform (I := I) (M := M) g₀ Fc hFc hcurv s k
-  have hcommfam : ∀ i : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensor g₀ 0 s,
-        ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i (covGrad (I := I) (M := M) g₀ 0 s S) -
-            covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ≤
-          C * ∑ a ∈ Finset.range (2 * i), ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ :=
-    fun i => rawConnLapCovComm_uniform (I := I) (M := M) g₀ Fc hFc hcurv s i
-  set Ccomm : ℕ → ℝ := fun i => Classical.choose (hcommfam i) with hCcomm_def
-  have hCcomm_nn : ∀ i, 0 ≤ Ccomm i := fun i => (Classical.choose_spec (hcommfam i)).1
-  have hCcomm : ∀ i, ∀ S : SmoothCcTensor g₀ 0 s,
-      ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i (covGrad (I := I) (M := M) g₀ 0 s S) -
-          covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ≤
-        Ccomm i * ∑ a ∈ Finset.range (2 * i), ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ :=
-    fun i => (Classical.choose_spec (hcommfam i)).2
-  set Ccommsum : ℝ := ∑ i ∈ Finset.range (k + 1), Ccomm i with hCcommsum_def
-  have hCcommsum_nn : 0 ≤ Ccommsum :=
-    Finset.sum_nonneg (fun i _ => hCcomm_nn i)
-  refine ⟨Clow + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven), by positivity,
-    fun S => ?_⟩
-  set Nspec : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k + 1 : ℕ) : ℝ) S‖
-    with hNspec_def
-  have hNspec_nn : 0 ≤ Nspec := norm_nonneg _
-  have hccmono : ∀ (σ : ℕ), σ ≤ 2 * k + 1 →
-      ‖ccTensorToHs (I := I) (M := M) g₀ s ((σ : ℕ) : ℝ) S‖ ≤ Nspec := by
-    intro σ hσ
-    rw [hNspec_def]
-    refine ccToHs_norm_mono (I := I) (M := M) g₀ s ?_ S
-    have : (σ : ℕ) ≤ (2 * k + 1 : ℕ) := hσ
-    exact_mod_cast this
-  have hlow_le : ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k : ℕ) : ℝ) S‖ ≤ Nspec :=
-    hccmono (2 * k) (by omega)
-  have hlowsum : ∑ j ∈ Finset.range (2 * k + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤ Clow * Nspec := by
-    refine le_trans (hClow S) ?_
-    exact mul_le_mul_of_nonneg_left hlow_le hClow_nn
-  have heven_le : ∑ j ∈ Finset.range (2 * k + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤ Ceven * Nspec := by
-    refine le_trans (hCeven S) ?_
-    exact mul_le_mul_of_nonneg_left hlow_le hCeven_nn
-  have hccoeff_le : ∀ i ∈ Finset.range (k + 1),
-      ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-          (covGrad (I := I) (M := M) g₀ 0 s S)‖ ≤
-        (1 + Ccomm i * Ceven) * Nspec := by
-    intro i hi
-    have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    have hsplit :
-        rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i (covGrad (I := I) (M := M) g₀ 0 s S) =
-          covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S) +
-            (rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-                (covGrad (I := I) (M := M) g₀ 0 s S) -
-              covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S)) := by
-      abel
-    rw [hsplit]
-    refine le_trans (norm_add_le _ _) ?_
-    have hmain : ‖covGrad (I := I) (M := M) g₀ 0 s
-          (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ≤ Nspec := by
-      refine le_trans (covIter_odd (I := I) (M := M) g₀ s i S) ?_
-      exact hccmono (2 * i + 1) (by omega)
-    have hcomm := hCcomm i S
-    have hsub_le : 2 * i ≤ 2 * k + 1 := by omega
-    have hsubrange : ∑ a ∈ Finset.range (2 * i),
-          ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤
-        ∑ a ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ :=
-      Finset.sum_le_sum_of_subset_of_nonneg
-        (f := fun a => ‖iteratedCovGrad (I := I) g₀ 0 s a S‖)
-        (Finset.range_mono hsub_le) (fun a _ _ => norm_nonneg _)
-    have hcommterm :
-        ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i (covGrad (I := I) (M := M) g₀ 0 s S) -
-            covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ ≤
-          Ccomm i * Ceven * Nspec := by
-      calc ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-              (covGrad (I := I) (M := M) g₀ 0 s S) -
-              covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖
-          ≤ Ccomm i * ∑ a ∈ Finset.range (2 * i),
-              ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ := hcomm
-        _ ≤ Ccomm i * ∑ a ∈ Finset.range (2 * k + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ :=
-            mul_le_mul_of_nonneg_left hsubrange (hCcomm_nn i)
-        _ ≤ Ccomm i * (Ceven * Nspec) :=
-            mul_le_mul_of_nonneg_left heven_le (hCcomm_nn i)
-        _ = Ccomm i * Ceven * Nspec := by ring
-    calc ‖covGrad (I := I) (M := M) g₀ 0 s
-            (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖ +
-          ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-              (covGrad (I := I) (M := M) g₀ 0 s S) -
-            covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapIter (I := I) g₀ 0 s i S)‖
-        ≤ Nspec + Ccomm i * Ceven * Nspec := add_le_add hmain hcommterm
-      _ = (1 + Ccomm i * Ceven) * Nspec := by ring
-  have htop_le : ‖iteratedCovGrad (I := I) g₀ 0 s (2 * k + 1) S‖ ≤
-      Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by
-    have hbridge : ‖iteratedCovGrad (I := I) g₀ 0 s (2 * k + 1) S‖ =
-        ‖iteratedCovGrad (I := I) g₀ 0 (s + 1) (2 * k)
-          (covGrad (I := I) (M := M) g₀ 0 s S)‖ := by
-      have h := iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s 1 (2 * k) S
-      have hcov : covGrad (I := I) (M := M) g₀ 0 s S =
-          iteratedCovGrad (I := I) g₀ 0 s 1 S := rfl
-      have horder : ‖iteratedCovGrad (I := I) g₀ 0 s (2 * k + 1) S‖ =
-          ‖iteratedCovGrad (I := I) g₀ 0 s (1 + 2 * k) S‖ :=
-        norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ s (by omega) S
-      rw [horder, ← h, hcov]
-    rw [hbridge]
-    have hgard' := hCgard (2 * k) (le_refl _) (covGrad (I := I) (M := M) g₀ 0 s S)
-    have hsumcoeff : ∑ i ∈ Finset.range (k + 1),
-          ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-            (covGrad (I := I) (M := M) g₀ 0 s S)‖ ≤
-        (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by
-      calc ∑ i ∈ Finset.range (k + 1),
-            ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-              (covGrad (I := I) (M := M) g₀ 0 s S)‖
-          ≤ ∑ i ∈ Finset.range (k + 1), (1 + Ccomm i * Ceven) * Nspec :=
-            Finset.sum_le_sum hccoeff_le
-        _ = ∑ i ∈ Finset.range (k + 1), (Nspec + (Ccomm i) * (Ceven * Nspec)) :=
-            Finset.sum_congr rfl (fun i _ => by ring)
-        _ = (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by
-            rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
-              ← Finset.sum_mul]
-            rw [hCcommsum_def]
-            ring
-    calc ‖iteratedCovGrad (I := I) g₀ 0 (s + 1) (2 * k)
-          (covGrad (I := I) (M := M) g₀ 0 s S)‖
-        ≤ Cgard * ∑ i ∈ Finset.range (k + 1),
-            ‖rawTensorConnLapIter (I := I) g₀ 0 (s + 1) i
-              (covGrad (I := I) (M := M) g₀ 0 s S)‖ := hgard'
-      _ ≤ Cgard * ((((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec) :=
-          mul_le_mul_of_nonneg_left hsumcoeff hCgard_nn
-      _ = Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by ring
-  rw [Finset.sum_range_succ (fun j => ‖iteratedCovGrad (I := I) g₀ 0 s j S‖) (2 * k + 1)]
-  calc ∑ j ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ +
-        ‖iteratedCovGrad (I := I) g₀ 0 s (2 * k + 1) S‖
-      ≤ Clow * Nspec + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec :=
-        add_le_add hlowsum htop_le
-    _ = (Clow + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven)) * Nspec := by ring
-
-theorem covsum_hs_uniform
-    (g₀ : SmoothRiemannianMetric I M)
-    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
-    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
-        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
-            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
-          Fc p * ∑ a ∈ Finset.range (p + 2),
-            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
-    (s n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
-      ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
-        C * ‖ccTensorToHs (I := I) (M := M) g₀ s (n : ℝ) S‖ := by
-  classical
-  rcases Nat.even_or_odd n with ⟨k, hk⟩ | ⟨k, hk⟩
-  · obtain ⟨C, hC_nn, hC⟩ := jetEven_uniform (I := I) (M := M) g₀ Fc hFc hcurv s k
-    refine ⟨C, hC_nn, fun S => ?_⟩
-    have hn2k : n = 2 * k := by omega
-    subst hn2k
-    exact hC S
-  · obtain ⟨C, hC_nn, hC⟩ := jetOdd_uniform (I := I) (M := M) g₀ Fc hFc hcurv s k
-    refine ⟨C, hC_nn, fun S => ?_⟩
-    have hn : n = 2 * k + 1 := by omega
-    subst hn
-    exact hC S
 
 end Spectral
 end Analysis
@@ -3464,6 +3084,66 @@ theorem covsum_hs_uniform_const
     have hn : n = 2 * k + 1 := by omega
     subst hn
     exact jetOdd_const (I := I) (M := M) g₀ Fc hFc hcurv s k S
+
+theorem elliptic_lapSum_uniform
+    (g₀ : SmoothRiemannianMetric I M)
+    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
+    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
+        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
+            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
+          Fc p * ∑ a ∈ Finset.range (p + 2),
+            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
+    (s k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (j : ℕ), j ≤ 2 * k → ∀ S : SmoothCcTensor g₀ 0 s,
+      ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
+        C * ∑ i ∈ Finset.range (k + 1),
+          ‖rawTensorConnLapIter (I := I) g₀ 0 s i S‖ := by
+  refine ⟨ellipticEngC Fc (Module.finrank ℝ E) (2 * k),
+    ellipticEngC_nonneg Fc (Module.finrank ℝ E) (2 * k), ?_⟩
+  exact fun j hj S => ellipticLapSum_const (I := I) (M := M) g₀ Fc hFc hcurv s k j hj S
+
+theorem covsum_hs_uniform
+    (g₀ : SmoothRiemannianMetric I M)
+    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
+    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
+        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
+            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
+          Fc p * ∑ a ∈ Finset.range (p + 2),
+            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
+    (s n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
+      ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
+        C * ‖ccTensorToHs (I := I) (M := M) g₀ s (n : ℝ) S‖ := by
+  refine ⟨covsumHsC Fc (Module.finrank ℝ E) n, covsumHsC_nonneg hFc n, ?_⟩
+  exact fun S => covsum_hs_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv s n S
+
+theorem jetEven_uniform
+    (g₀ : SmoothRiemannianMetric I M)
+    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
+    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
+        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
+            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
+          Fc p * ∑ a ∈ Finset.range (p + 2),
+            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
+    (s k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
+      ∑ j ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
+        C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k : ℕ) : ℝ) S‖ := by
+  exact covsum_hs_uniform (I := I) (M := M) g₀ Fc hFc hcurv s (2 * k)
+
+theorem jetOdd_uniform
+    (g₀ : SmoothRiemannianMetric I M)
+    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
+    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g₀ 0 r),
+        ‖iteratedCovGrad (I := I) g₀ 0 (r + 1) p
+            (pointwiseTensorCurv (I := I) (M := M) g₀ r S)‖ ≤
+          Fc p * ∑ a ∈ Finset.range (p + 2),
+            ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
+    (s k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g₀ 0 s,
+      ∑ j ∈ Finset.range (2 * k + 1 + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
+        C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((2 * k + 1 : ℕ) : ℝ) S‖ := by
+  exact covsum_hs_uniform (I := I) (M := M) g₀ Fc hFc hcurv s (2 * k + 1)
 
 end Spectral
 end Analysis

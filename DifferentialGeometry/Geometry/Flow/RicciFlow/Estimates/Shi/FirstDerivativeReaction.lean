@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRateIntrinsic
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
+import DifferentialGeometry.Analysis.Parabolic.Operator
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -11,9 +12,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Analysis.Parabolic
-open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
 
 section ScalarAbsorption
 
@@ -184,9 +185,11 @@ theorem parabolicOperatorWithDrift_const_add_mul
     (gradientFun_mdiffAt (I := I) (G.metric t) huv_smooth x)]
   rw [parabolic_smul (I := I) G T X a v t x hv_time hv_space
     (gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth x)]
-  rw [parabolic_mul (I := I) G T X u v t x hu_time hv_time hu_space hv_space
-    (fun y => gradientFun_mdiffAt (I := I) (G.metric t) hu_smooth y)
-    (fun y => gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth y)]
+  rw [parabolic_mul_nhds (I := I) (G := G) T X u v t x hu_time hv_time
+    (Filter.Eventually.of_forall hu_space)
+    (Filter.Eventually.of_forall hv_space)
+    (gradientFun_mdiffAt (I := I) (G.metric t) hu_smooth x)
+    (gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth x)]
   ring
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]

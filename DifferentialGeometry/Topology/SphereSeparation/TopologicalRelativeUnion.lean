@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
 import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+import DifferentialGeometry.Topology.Homology.Excision
 
 set_option autoImplicit false
 
@@ -306,39 +307,30 @@ theorem excisionRelativeSingularChainMapViaSmall_eq
     relativeSingularChainMapOfSubspaces]
   rfl
 
+private theorem interior_compl_union_interior_of_closure_subset
+    {X : Type} [TopologicalSpace X] (A U : Set X)
+    (h : closure U ⊆ interior A) :
+    interior (Uᶜ : Set X) ∪ interior A = Set.univ := by
+  rw [interior_compl, Set.union_comm]
+  exact excisionCover_union h
+
 theorem quasiIso_excisionRelativeSingularChainMap
     {X : Type} [TopologicalSpace X] (A U : Set X)
     (h : closure U ⊆ interior A) :
     QuasiIso (excisionRelativeSingularChainMap A U) := by
-  rw [← excisionRelativeSingularChainMapViaSmall_eq A U]
-  let _ : QuasiIso
-      ((excisionSourceRelativeIsoSmallRelative A U).hom) := by
-    infer_instance
-  have hsmall : QuasiIso
-      (smallSingularChainInclusion (TopCat.of X) A Uᶜ) :=
-    quasiIso_smallSingularChainInclusion_of_openCover_refines
-      (TopCat.of X)
-      (isOpen_excisionCoverNear A)
-      (isOpen_excisionCoverFar U)
-      (excisionCover_union h)
-      (excisionCoverNear_subset A)
-      (excisionCoverFar_subset U)
-  let _ : QuasiIso (smallRelativeToFullRelativeChainMap A Uᶜ) :=
-    quasiIso_smallRelativeToFullRelativeChainMap A Uᶜ hsmall
-  change QuasiIso
-    ((excisionSourceRelativeIsoSmallRelative A U).hom ≫
-      smallRelativeToFullRelativeChainMap A Uᶜ)
-  exact inferInstance
+  rw [quasiIso_iff]
+  intro n
+  rw [quasiIsoAt_iff_isIso_homologyMap]
+  exact DifferentialGeometry.Homology.relativeHomologyExcision (X := TopCat.of X)
+    (U := (Uᶜ : Set X)) (V := A) (k := ℤ) (ModuleCat.of ℤ ℤ)
+    (interior_compl_union_interior_of_closure_subset A U h) n
 
 theorem singularExcisionFor
     {X : Type} [TopologicalSpace X] (A U : Set X) :
     SingularExcisionFor A U := by
   intro h n
-  let _ : QuasiIso (excisionRelativeSingularChainMap A U) :=
-    quasiIso_excisionRelativeSingularChainMap A U h
-  change IsIso (HomologicalComplex.homologyMap
-    (excisionRelativeSingularChainMap A U) n)
-  rw [← quasiIsoAt_iff_isIso_homologyMap]
-  infer_instance
+  exact DifferentialGeometry.Homology.relativeHomologyExcision (X := TopCat.of X)
+    (U := (Uᶜ : Set X)) (V := A) (k := ℤ) (ModuleCat.of ℤ ℤ)
+    (interior_compl_union_interior_of_closure_subset A U h) n
 
 end DifferentialGeometry.Topology.SphereSeparation

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryNoncollapseP
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.UniformEstimates
 
 set_option autoImplicit false
 
@@ -66,109 +67,7 @@ theorem regularCanonical_of_leaves
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
         ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀ := by
-  obtain ⟨εbar, hεbar, hcont⟩ := hcont
-  obtain ⟨εs, hεs, hspat⟩ := hspat
-  refine ⟨min εbar εs, lt_min hεbar hεs, ?_⟩
-  intro B ε Λ hB hε hε' hεbar' hΛ
-  obtain ⟨phi, δP, ρP, εP, hphi, hδP, hρP, hεP, hP⟩ := hpinch B hB
-  obtain ⟨C1, C2, τmin, Ctime, Cgrad, hC1, hC2, hτ, hF⟩ :=
-    hcont B ε hB hε hε' (hεbar'.trans (min_le_left _ _))
-  obtain ⟨C1s, C2s, Cs, hC1s, hC2s, hCs, hS⟩ :=
-    hspat B ε hB hε hε' (hεbar'.trans (min_le_right _ _)) C1 C2 τmin Ctime Cgrad hC1 hC2 hτ
-  obtain ⟨κ, hκ, hN⟩ :=
-    hnon B ε C1 C2 C1s C2s τmin Ctime Cgrad phi hB hε hε' hC1 hC2 hC1s hC2s hτ hphi
-  obtain ⟨q₄, -, hS₄⟩ := hS κ phi hκ hphi
-  obtain ⟨qcan, δF, ρF, εF, DF, mF, hq₄c, hqcan, hδF, hρF, hεF, hDF, hstep⟩ :=
-    hF C1s C2s Cs hC1s hC2s hCs κ phi hκ hphi q₄
-  obtain ⟨qs, δS, ρS, εS, DS, mS, hqs, hqsC, hδS, hρS, hεS, -, hsp⟩ := hS₄ qcan hq₄c
-  obtain ⟨δN, ρN, εN, DN, mN, hδN, hρN, hεN, -, hball⟩ := hN qcan qs hqcan hqs
-  obtain ⟨a₀, ha₀, hfix⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
-  have hΛinv : 0 < (2 * Λ)⁻¹ := inv_pos.mpr (by positivity)
-  refine ⟨C1, C2, C1s, C2s, qs, τmin, min δP (min δF (min δS (min δN (2 * Λ)⁻¹))),
-    min ρP (min ρF (min ρS ρN)), min εP (min εF (min εS εN)), max DF (max DS DN),
-    max mF (max mS mN), Ctime, Cgrad, κ, a₀, hC1, hC2, hC1s, hC2s, hqcan.trans_le hqs, hτ,
-    lt_min hδP (lt_min hδF (lt_min hδS (lt_min hδN hΛinv))),
-    lt_min hρP (lt_min hρF (lt_min hρS hρN)), lt_min hεP (lt_min hεF (lt_min hεS hεN)),
-    lt_max_of_lt_left hDF, hκ, ha₀, ?_⟩
-  intro p₀ δbound ρbound hacc hD hm hδ hρ hΛp H hinit htime hhor hclass
-  simp only [le_min_iff, max_le_iff] at hacc hD hm hδ hρ
-  have hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound := ⟨⟨hinit⟩, htime, hhor, hclass,
-    CutoffParameters.recenterConstant_mul_le_half hΛ hΛp hδ.2.2.2.2⟩
-  have hP' := hP p₀ δbound ρbound hacc.1 hδ.1 hρ.1 H hH
-  have hpinched : H.EventSlabsPinched phi :=
-    fun j => hP' j.castSucc (H.time j.succ) (H.toHistory.event j).incoming
-      (H.isContinuationSlab_event hhor j)
-  have hF' := hstep qs hqs hqsC p₀ δbound ρbound hacc.2.1 hD.1 hm.1 hδ.2.1 hρ.2.1 H hH hpinched
-  have hS' := hsp p₀ δbound ρbound hacc.2.2.1 hD.2.1 hm.2.1 hδ.2.2.1 hρ.2.2.1 H hH hpinched
-  have hN' := hball p₀ δbound ρbound hacc.2.2.2 hD.2.2 hm.2.2 hδ.2.2.2.1 hρ.2.2.2 H hH hpinched
-  have hstage : ∀ k : Fin (H.eventCount + 1),
-      H.EventSlabsCanonical ε C1 C2 qcan τmin k ∧ H.EventSlabsDerivative Ctime qcan k ∧
-        H.EventSlabsGradient Cgrad qcan k ∧ H.EventSlabsSpatiallyCanonical ε C1s C2s qs k ∧
-        H.NoncollapsedBefore κ ε (H.time k) := by
-    intro k
-    induction k using Fin.induction with
-    | zero =>
-      refine ⟨fun j hj => (Fin.not_lt_zero _ hj).elim, fun j hj => (Fin.not_lt_zero _ hj).elim,
-        fun j hj => (Fin.not_lt_zero _ hj).elim, fun j hj => (Fin.not_lt_zero _ hj).elim, ?_⟩
-      rw [H.time_zero]
-      exact H.noncollapsedBefore_zero κ ε
-    | succ j ih =>
-      obtain ⟨hcanP, hderP, hgradP, hspatP, hncP⟩ := ih
-      have hcl := (H.toHistory.event j).incoming.canonicalBefore_end_of_continuation_spatial
-        (fun t₀ => H.NoncollapsedBefore κ ε t₀)
-        (fun t₀ ht₀ hc hd hg hs =>
-          hN'.1 j hcanP hderP hgradP hspatP t₀ ⟨ht₀.1, ht₀.2.le⟩ hc hd hg hs)
-        hncP
-        (fun t₀ ht₀ hc hd hg hs hn =>
-          have hF₀ := hF'.1 j hcanP hderP hgradP hspatP t₀ ht₀ hc hd hg hs hn
-          (H.toHistory.event j).incoming.exists_boundsOn_spatiallyCanonicalOn hF₀
-            (hS'.1 j hcanP hderP hgradP hspatP t₀ ht₀ hc hd hg hs hn hF₀))
-      refine ⟨?_, ?_, ?_, ?_, ?_⟩
-      · intro j' hj'
-        rcases (Fin.castSucc_lt_succ_iff.mp hj').lt_or_eq with h | rfl
-        · exact hcanP j' (Fin.castSucc_lt_castSucc_iff.mpr h)
-        · exact hcl.1
-      · intro j' hj'
-        rcases (Fin.castSucc_lt_succ_iff.mp hj').lt_or_eq with h | rfl
-        · exact hderP j' (Fin.castSucc_lt_castSucc_iff.mpr h)
-        · exact hcl.2.1
-      · intro j' hj'
-        rcases (Fin.castSucc_lt_succ_iff.mp hj').lt_or_eq with h | rfl
-        · exact hgradP j' (Fin.castSucc_lt_castSucc_iff.mpr h)
-        · exact hcl.2.2.1
-      · intro j' hj'
-        rcases (Fin.castSucc_lt_succ_iff.mp hj').lt_or_eq with h | rfl
-        · exact hspatP j' (Fin.castSucc_lt_castSucc_iff.mpr h)
-        · exact hcl.2.2.2
-      · exact hN'.1 j hcanP hderP hgradP hspatP (H.time j.succ)
-          ⟨H.time_strictMono j.castSucc_lt_succ, le_rfl⟩ hcl.1 hcl.2.1 hcl.2.2.1 hcl.2.2.2
-  obtain ⟨hcanL, hderL, hgradL, hspatL, hncL⟩ := hstage (Fin.last H.eventCount)
-  refine ⟨fun j y t ht hR => hderL j (Fin.castSucc_lt_last j) y t ht (hqs.trans_lt hR),
-    fun j => (H.toHistory.event j).incoming.gradientBoundBefore_of_threshold_le hqs
-      (hgradL j (Fin.castSucc_lt_last j)),
-    fun j => (H.toHistory.event j).incoming.canonicalBefore_of_threshold_le hqs
-      (hcanL j (Fin.castSucc_lt_last j)),
-    fun j => hspatL j (Fin.castSucc_lt_last j), (hfix H.toHistory hinit).1, hncL, ?_⟩
-  intro s G hs hinitG
-  have hG : H.IsContinuationSlab B (Fin.last H.eventCount) G := ⟨hs, hinitG⟩
-  have hpinchG := hP' (Fin.last H.eventCount) s G hG
-  have hcl := G.canonicalBefore_end_of_continuation_spatial
-    (fun t₀ => H.TerminalNoncollapsedBefore htime G hinitG κ ε t₀)
-    (fun t₀ ht₀ hc hd hg hsp =>
-      hN'.2 s G hG hpinchG hcanL hderL hgradL hspatL t₀ ht₀ hc hd hg hsp)
-    (H.terminalNoncollapsedBefore_start htime G hinitG κ ε)
-    (fun t₀ ht₀ hc hd hg hsp hn =>
-      have hF₀ := hF'.2 s G hG hpinchG hcanL hderL hgradL hspatL hncL t₀ ht₀ hc hd hg hsp hn
-      G.exists_boundsOn_spatiallyCanonicalOn hF₀
-        (hS'.2 s G hG hpinchG hcanL hderL hgradL hspatL hncL t₀ ht₀ hc hd hg hsp hn hF₀))
-  refine ⟨fun y t ht hR => hcl.2.1 y t ht (hqs.trans_lt hR),
-    G.gradientBoundBefore_of_threshold_le hqs hcl.2.2.1,
-    fun y t ht hR hτ => hcl.1 y t ht (hqs.trans_lt hR) hτ, hcl.2.2.2, ?_⟩
-  intro t₀ ht₀
-  exact hN'.2 s G hG hpinchG hcanL hderL hgradL hspatL t₀ ht₀
-    (G.canonicalBefore_mono ht₀.2.le hcl.1) (G.derivativeBoundBefore_mono ht₀.2.le hcl.2.1)
-    (G.gradientBoundBefore_mono ht₀.2.le hcl.2.2.1)
-    (G.spatiallyCanonicalBefore_mono ht₀.2.le hcl.2.2.2)
+  exact canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular P₀ g₀ hpinch hnon hcont hspat
 
 theorem exists_regular_observation_noncollapsed_C11RO
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -184,10 +83,11 @@ theorem exists_regular_observation_noncollapsed_C11RO
         (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
         H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         H.NoncollapsedBefore κ ε H.horizon := by
-  obtain ⟨εbar, hεbar, hcan⟩ := regularCanonical_of_leaves P₀ g₀
-    (pinchingThroughSurgery P₀ g₀)
-    (general_noncollapsing_of_small_scale P₀ g₀ (general_small_scale_noncollapsing P₀ g₀))
-    (canonical_neighborhood_continuation P₀ g₀) (spatial_canonical_continuation P₀ g₀)
+  obtain ⟨εbar, hεbar, hcan⟩ :=
+    canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular P₀ g₀
+      (pinchingThroughSurgery P₀ g₀)
+      (general_noncollapsing_of_small_scale P₀ g₀ (general_small_scale_noncollapsing P₀ g₀))
+      (canonical_neighborhood_continuation P₀ g₀) (spatial_canonical_continuation P₀ g₀)
   refine ⟨εbar, hεbar, ?_⟩
   intro B ε Λ hB hε hε' hεbar' hΛ
   obtain ⟨C1, C2, C1s, C2s, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap,

@@ -112,6 +112,8 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
 set_option autoImplicit false
 
@@ -273,16 +275,8 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
 
 omit hσ in
 theorem normSq_one_sub_ge {a z : ℂ} {t : ℝ} (ha : ‖a‖ ≤ t) (ht : t < 1) (hz : ‖z‖ < 1) :
-    (1 - t) ^ 2 ≤ normSq (1 - a * z) := by
-  rw [normSq_eq_norm_sq]
-  have h1 : 1 - t ≤ ‖1 - a * z‖ := by
-    have := norm_sub_norm_le (1 : ℂ) (a * z)
-    rw [norm_one, norm_mul] at this
-    have : ‖a‖ * ‖z‖ ≤ t := by
-      calc ‖a‖ * ‖z‖ ≤ t * 1 := mul_le_mul ha hz.le (norm_nonneg _) ((norm_nonneg a).trans ha)
-        _ = t := mul_one t
-    linarith
-  exact pow_le_pow_left₀ (by linarith) h1 2
+    (1 - t) ^ 2 ≤ normSq (1 - a * z) :=
+  Complex.normSq_one_sub_ge ha ht hz
 
 omit hσ in
 theorem im_exp_mul_ofReal (θ R : ℝ) : (exp ((θ : ℂ) * I) * (R : ℂ)).im = R * Real.sin θ := by
@@ -299,10 +293,9 @@ theorem im_exp_neg_mul_ofReal (θ R : ℝ) :
 omit hσ in
 theorem eq_of_mob_eq_zero {v z : ℂ} (hd : 1 - conj v * z ≠ 0) (h : HypFold.mob v z = 0) :
     z = v := by
-  rw [HypFold.mob, div_eq_zero_iff] at h
-  rcases h with h | h
-  · exact sub_eq_zero.mp h
-  · exact absurd h hd
+  have h' : Complex.diskMoebius v z = 0 := by
+    simpa only [HypFold.mob, Complex.diskMoebius] using h
+  exact (Complex.diskMoebius_eq_zero_iff hd).mp h'
 
 theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0)
     (h0 : z ≠ 0) : z ∈ mainSet D ∪ discOne D ∪ discTwo D ∪ discThree D := by

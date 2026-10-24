@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StaticSurfaceLocalCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceJets
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNonnegative
 
 set_option autoImplicit false
 
@@ -8,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle _root_.MeasureTheory Set
+open _root_.Bundle _root_.MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.CheegerGromovCompactness
@@ -29,11 +30,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem metricScalarAt_nonneg_of_sectional_nonneg
     (g : SmoothRiemannianMetric I M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x), 0 ≤ metricRm04StandardAt (I := I) g x v w w v)
-    (x : M) : 0 ≤ metricScalarAt (I := I) g x := by
-  classical
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  rw [metricScalarAt_eq_sum_sum_rm04_of_orthonormal g b hb]
-  exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hsec x (b j) (b i)
+    (x : M) : 0 ≤ metricScalarAt (I := I) g x :=
+  DifferentialGeometry.Geometry.Curvature.metricScalarAt_nonnegative_of_sectional_nonnegative
+    (I := I) g hsec x
 
 end Scalar
 

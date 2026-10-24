@@ -760,3 +760,106 @@ theorem RiemannianMetricComplete.of_coveringMap_localPullMetric
 end CoveringCompleteness
 
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Geometry
+
+open Bundle Manifold Set TopologicalSpace
+open scoped Manifold ContDiff Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+  [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+  [FiniteDimensional Real F]
+variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners Real F G}
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  [IsManifold J ∞ N] [T2Space N]
+variable {L : Type*} [NormedAddCommGroup L] [NormedSpace Real L]
+  [FiniteDimensional Real L]
+variable {K' : Type*} [TopologicalSpace K'] {K : ModelWithCorners Real L K'}
+variable {Q : Type*} [TopologicalSpace Q] [ChartedSpace K' Q]
+  [IsManifold K ∞ Q] [T2Space Q]
+
+omit [FiniteDimensional Real E] [T2Space M] in
+theorem pullbackMetricCross_eq_of_common_local_isometry
+    {g : SmoothRiemannianMetric I M} {k : SmoothRiemannianMetric K Q}
+    {h : SmoothRiemannianMetric J N}
+    {p : N → M} {q : N → Q} {e : Q ≃ₘ⟮K, I⟯ M}
+    (hpld : IsLocalDiffeomorph J I ∞ p)
+    (hqld : IsLocalDiffeomorph J K ∞ q)
+    (hp : localPullMetric g p hpld = h)
+    (hq : localPullMetric k q hqld = h)
+    (hqsurj : Function.Surjective q)
+    (he : ∀ x, e (q x) = p x) :
+    Diffeomorph.pullbackMetricCross g e = k := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro y v w
+  obtain ⟨x, rfl⟩ := hqsurj y
+  let D : TangentSpace J x ≃L[Real] TangentSpace K (q x) :=
+    hqld.mfderivToContinuousLinearEquiv infty_ne_zero x
+  have hD (u : TangentSpace K (q x)) :
+      mfderiv J K q x (D.symm u) = u := by
+    rw [← hqld.mfderivToContinuousLinearEquiv_coe infty_ne_zero x]
+    exact D.apply_symm_apply u
+  have hcomp : (e : Q → M) ∘ q = p := funext he
+  have hderiv : mfderiv K I e (q x) ∘L mfderiv J K q x = mfderiv J I p x := by
+    have hd := mfderiv_comp x
+      (e.contMDiff.mdifferentiableAt infty_ne_zero)
+      (hqld.contMDiff.mdifferentiableAt infty_ne_zero)
+    rw [hcomp] at hd
+    exact hd.symm
+  have heD (u : TangentSpace K (q x)) :
+      mfderiv K I e (q x) u = mfderiv J I p x (D.symm u) := by
+    have hd := congrArg (fun L => L (D.symm u)) hderiv
+    change mfderiv K I e (q x) (mfderiv J K q x (D.symm u)) =
+      mfderiv J I p x (D.symm u) at hd
+    erw [hD] at hd
+    exact hd
+  rw [Diffeomorph.pullbackMetricCross_inner, heD, heD, he x,
+    ← localPullMetric_inner g p hpld x (D.symm v) (D.symm w), hp,
+    ← hq, localPullMetric_inner k q hqld x (D.symm v) (D.symm w),
+    hD v, hD w]
+
+theorem min_le_dist_of_ball_image_eq_of_lipschitz_invariant
+    {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    (pi : X → Y) {c : Real} (hc : 0 < c)
+    (hball : ∀ x r, 0 < r → pi '' Metric.ball x r = Metric.ball (pi x) (r / c))
+    (b : X → Real) (hb : LipschitzWith 1 b)
+    {U : Set X}
+    (hconst : ∀ x ∈ U, ∀ y ∈ U, pi x = pi y → b x = b y)
+    {p q : X} (_hp : p ∈ U) (hq : q ∈ U) {R : Real}
+    (hR : Metric.ball p (c * R) ⊆ U) :
+    min R (|b q - b p| / c) ≤ dist (pi p) (pi q) := by
+  by_contra h
+  have hd : dist (pi p) (pi q) < min R (|b q - b p| / c) := lt_of_not_ge h
+  obtain ⟨a, hda, ha⟩ := exists_between hd
+  have ha0 : 0 < a := lt_of_le_of_lt dist_nonneg hda
+  have hca : 0 < c * a := mul_pos hc ha0
+  have haR : a < R := ha.trans_le (min_le_left _ _)
+  have haδ : a < |b q - b p| / c := ha.trans_le (min_le_right _ _)
+  have hqa : pi q ∈ Metric.ball (pi p) a := by
+    rw [Metric.mem_ball]
+    simpa [dist_comm] using hda
+  have himage := hball p (c * a) hca
+  have hdiv : c * a / c = a := by field_simp [hc.ne']
+  have hmem : pi q ∈ pi '' Metric.ball p (c * a) := by
+    rw [himage, hdiv]
+    exact hqa
+  obtain ⟨z, hz, hzq⟩ := hmem
+  have hzR : z ∈ Metric.ball p (c * R) := by
+    rw [Metric.mem_ball] at hz ⊢
+    exact lt_trans hz (mul_lt_mul_of_pos_left haR hc)
+  have hzU : z ∈ U := hR hzR
+  have hbz : b z = b q := hconst z hzU q hq hzq
+  have hlip : |b z - b p| ≤ dist z p := by
+    simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using hb.dist_le_mul z p
+  have hδlt : |b q - b p| < c * a := by
+    rw [← hbz]
+    exact lt_of_le_of_lt hlip hz
+  have hcalta : c * a < |b q - b p| := by
+    simpa [mul_comm] using (lt_div_iff₀ hc).mp haδ
+  linarith
+
+end DifferentialGeometry.Geometry

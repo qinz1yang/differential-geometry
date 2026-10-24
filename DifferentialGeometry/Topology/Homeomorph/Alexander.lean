@@ -5,8 +5,12 @@ Authors: Yuan Liao
 -/
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.Algebra.Group.Pointwise.Set.Basic
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Normed.Group.Bounded
 
 open Set Filter Topology
+open scoped Pointwise
 
 namespace Homeomorph
 
@@ -165,3 +169,168 @@ theorem alexander_trick (f : E ≃ₜ E) {R : ℝ} (hR : 0 ≤ R)
       simpa only [hsI ht, mem_compl_iff, Metric.mem_ball, dist_zero_right, not_lt] using hx
 
 end Homeomorph
+
+namespace DifferentialGeometry.Topology
+namespace Homeomorph
+
+open Set Metric
+
+private theorem exists_isotopy_eqOn_compl_convex_of_bounded_displacement {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E} (hK : Convex ℝ K)
+    (hne : (interior K).Nonempty) (h : E ≃ₜ E) {C : ℝ}
+    (hC : ∀ x, ‖h x - x‖ ≤ C) (hfix : EqOn h id Kᶜ) :
+    ∃ D : ℝ → E ≃ₜ E,
+      Continuous (fun q : ℝ × E => D q.1 q.2) ∧
+      Continuous (fun q : ℝ × E => (D q.1).symm q.2) ∧
+      D 0 = _root_.Homeomorph.refl E ∧ D 1 = h ∧
+      (∀ t, EqOn (D t) id Kᶜ ∧ EqOn (D t).symm id Kᶜ) := by
+  classical
+  obtain ⟨p, hp⟩ := hne
+  have hpK : p ∈ K := interior_subset hp
+  let T (q : E) : E ≃ₜ E := Homeomorph.addLeft q
+  have hTsymm (q : E) : (T q).symm = T (-q) := by
+    ext x
+    simp [T, Homeomorph.addLeft, add_comm]
+  let K' : Set E := (-p) +ᵥ K
+  have hK' : Convex ℝ K' := hK.vadd (-p)
+  have h0K' : (0 : E) ∈ K' := by
+    dsimp [K']
+    rw [mem_vadd_set_iff_neg_vadd_mem]
+    simpa using hpK
+  have hK'comp {y : E} : y ∉ K' ↔ y + p ∉ K := by
+    dsimp [K']
+    rw [mem_vadd_set_iff_neg_vadd_mem]
+    simp [add_comm]
+  let g : E ≃ₜ E := (T p).trans (h.trans (T (-p)))
+  have hgfix : EqOn g id K'ᶜ := by
+    intro y hy
+    have hyK : y + p ∉ K := hK'comp.mp hy
+    have hyK' : p + y ∉ K := by simpa [add_comm] using hyK
+    simp only [g, T, Homeomorph.trans_apply, Homeomorph.coe_addLeft]
+    change -p + h (p + y) = y
+    rw [show h (p + y) = p + y by simpa using hfix hyK']
+    abel
+  have hgisymm : EqOn g.symm id K'ᶜ := by
+    intro y hy
+    have hgy : g y = y := hgfix hy
+    calc
+      g.symm y = g.symm (g y) := by rw [show g y = y by simpa using hgy]
+      _ = y := g.symm_apply_apply y
+  have hC0 : 0 ≤ C := (norm_nonneg (h p - p)).trans (hC p)
+  have hgb : ∀ y : E, ‖g y - y‖ ≤ C := by
+    intro y
+    simp only [g, T, Homeomorph.trans_apply, Homeomorph.coe_addLeft]
+    change ‖-p + h (p + y) - y‖ ≤ C
+    rw [show -p + h (p + y) - y = h (p + y) - (p + y) by abel]
+    exact hC (p + y)
+  have hgib : ∀ y : E, ‖g.symm y - y‖ ≤ C := by
+    intro y
+    by_cases hy : y ∈ K'
+    · have hgy : g.symm y ∈ K' := by
+        by_contra hgy
+        have h_eq : y = g.symm y := by
+          simpa [g.apply_symm_apply] using hgfix hgy
+        rw [h_eq] at hy
+        exact hgy hy
+      have h := hgb (g.symm y)
+      rw [g.apply_symm_apply] at h
+      simpa only [norm_sub_rev] using h
+    · have hgy : g.symm y = y := by
+        calc
+          g.symm y = g.symm (g y) := by rw [show g y = y by simpa using hgfix hy]
+          _ = y := g.symm_apply_apply y
+      rw [hgy, sub_self, norm_zero]
+      exact hC0
+  let s (t : ℝ) : ℝ := max 0 (min t 1)
+  have hs : Continuous s := continuous_const.max (continuous_id.min continuous_const)
+  have hs0 : s 0 = 0 := by norm_num [s]
+  have hs1 : s 1 = 1 := by norm_num [s]
+  have hsn (t : ℝ) : 0 ≤ s t := le_max_left _ _
+  have hsl (t : ℝ) : s t ≤ 1 := max_le zero_le_one (min_le_right _ _)
+  have hsmem (t : ℝ) : s t ∈ Icc (0 : ℝ) 1 := ⟨hsn t, hsl t⟩
+  let H (t : ℝ) : E ≃ₜ E := (T (-p)).trans ((g.rescale (s t)).trans (T p))
+  have hHsymm (t : ℝ) :
+      (H t).symm = (T (-p)).trans ((g.symm.rescale (s t)).trans (T p)) := by
+    ext x
+    simp [H, hTsymm, _root_.Homeomorph.rescale_symm]
+  have hHc : Continuous (fun q : ℝ × E => H q.1 q.2) := by
+    have hq : Continuous (fun q : ℝ × E => (s q.1, T (-p) q.2)) :=
+      (hs.comp continuous_fst).prodMk ((T (-p)).continuous.comp continuous_snd)
+    exact (T p).continuous.comp ((g.continuous_rescale hgb).comp hq)
+  have hHi : Continuous (fun q : ℝ × E => (H q.1).symm q.2) := by
+    have hq : Continuous (fun q : ℝ × E => (s q.1, T (-p) q.2)) :=
+      (hs.comp continuous_fst).prodMk ((T (-p)).continuous.comp continuous_snd)
+    have hbase : Continuous (fun q : ℝ × E =>
+        T p (g.symm.rescale (s q.1) (T (-p) q.2))) :=
+      (T p).continuous.comp ((g.symm.continuous_rescale hgib).comp hq)
+    refine hbase.congr fun q => ?_
+    rw [hHsymm]
+    rfl
+  have hfixH (t : ℝ) : EqOn (H t) id Kᶜ := by
+    intro x hx
+    have hx' : (-p) + x ∉ K' := by
+      apply hK'comp.mpr
+      simpa [add_comm, add_left_comm, add_assoc] using hx
+    simp only [H, T, Homeomorph.trans_apply, Homeomorph.coe_addLeft]
+    change p + g.rescale (s t) ((-p) + x) = x
+    by_cases ht : s t = 0
+    · simp [ht]
+    · rw [_root_.Homeomorph.rescale_apply_of_ne_zero g ht]
+      have hmem : (s t)⁻¹ • ((-p) + x) ∉ K' := by
+        intro hmem
+        have := hK'.smul_mem_of_zero_mem h0K' hmem (hsmem t)
+        rw [smul_inv_smul₀ ht] at this
+        exact hx' this
+      rw [hgfix hmem]
+      simp only [id_eq]
+      rw [smul_inv_smul₀ ht]
+      abel
+  have hfixHi (t : ℝ) : EqOn (H t).symm id Kᶜ := by
+    intro x hx
+    have hx' : (-p) + x ∉ K' := by
+      apply hK'comp.mpr
+      simpa [add_comm, add_left_comm, add_assoc] using hx
+    rw [hHsymm]
+    simp only [T, Homeomorph.trans_apply, Homeomorph.coe_addLeft]
+    change p + g.symm.rescale (s t) ((-p) + x) = x
+    by_cases ht : s t = 0
+    · simp [ht]
+    · rw [_root_.Homeomorph.rescale_apply_of_ne_zero g.symm ht]
+      have hmem : (s t)⁻¹ • ((-p) + x) ∉ K' := by
+        intro hmem
+        have := hK'.smul_mem_of_zero_mem h0K' hmem (hsmem t)
+        rw [smul_inv_smul₀ ht] at this
+        exact hx' this
+      rw [hgisymm hmem]
+      simp only [id_eq]
+      rw [smul_inv_smul₀ ht]
+      abel
+  refine ⟨H, hHc, hHi, ?_, ?_, fun t => ⟨hfixH t, hfixHi t⟩⟩
+  · ext x
+    simp [H, s, T]
+  · ext x
+    simp [H, s, T, g]
+
+theorem exists_isotopy_eqOn_compl_convexBody {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {K : Set E} (hK : Convex ℝ K) (hKc : IsCompact (closure K))
+    (hne : (interior K).Nonempty) (h : E ≃ₜ E) (hfix : EqOn h id Kᶜ) :
+    ∃ D : ℝ → E ≃ₜ E,
+      Continuous (fun q : ℝ × E => D q.1 q.2) ∧
+      Continuous (fun q : ℝ × E => (D q.1).symm q.2) ∧
+      D 0 = _root_.Homeomorph.refl E ∧ D 1 = h ∧
+      (∀ t, EqOn (D t) id Kᶜ ∧ EqOn (D t).symm id Kᶜ) := by
+  obtain ⟨p, hp⟩ := hne
+  have hpK : p ∈ K := interior_subset hp
+  obtain ⟨C, hC⟩ := hKc.exists_bound_of_continuousOn
+    (f := fun x : E => h x - x) (h.continuous.sub continuous_id).continuousOn
+  have hC0 : 0 ≤ C := (norm_nonneg (h p - p)).trans (hC p (subset_closure hpK))
+  have hb : ∀ x : E, ‖h x - x‖ ≤ C := by
+    intro x
+    by_cases hx : x ∈ K
+    · exact hC x (subset_closure hx)
+    · rw [show h x = x by simpa using hfix hx, sub_self, norm_zero]
+      exact hC0
+  exact exists_isotopy_eqOn_compl_convex_of_bounded_displacement hK ⟨p, hp⟩ h hb hfix
+
+end Homeomorph
+end DifferentialGeometry.Topology

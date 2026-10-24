@@ -8,21 +8,17 @@ open scoped BigOperators Topology
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_contDiffOn
+theorem exists_locallyIntegrableOn_weighted_directional_second_derivative
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {ν : Measure ℝ} {μ : Measure E}
     [IsFiniteMeasureOnCompacts ν] [Measure.IsAddHaarMeasure μ]
     {κ : Type*} [Fintype κ] {f : ℝ × E → ℝ} {S : Set ℝ} {U : Set E}
     (hfcont : ContinuousOn f (S ×ˢ U))
-    (hS : IsOpen S) (hU : IsOpen U) (B : E →L[ℝ] E →L[ℝ] ℝ)
-    (hf : ∀ t ∈ S, ConcaveOn ℝ U (fun x => f (t, x) - B x x / 2))
+    (hS : IsOpen S) (hU : IsOpen U) (A : E →L[ℝ] E →L[ℝ] ℝ)
+    (hf : ∀ t ∈ S, ConcaveOn ℝ U (fun x => f (t, x) - A x x / 2))
     (v : κ → E) (a : κ → ℝ × E → ℝ) (ha : ∀ k, ContDiffOn ℝ 2 (a k) (S ×ˢ U))
     (h : ℕ → ℝ) (hh : Tendsto h atTop (𝓝 0)) (hne : ∀ n, h n ≠ 0) :
     ∃ Q : ℝ × E → ℝ, Measurable Q ∧ LocallyIntegrableOn Q (S ×ˢ U) (ν.prod μ) ∧
-      (∀ p, Q p = (S ×ˢ U).indicator (fun z => ∑ k, a k z * limUnder atTop (fun n =>
-        ((S ×ˢ U).indicator f (z.1, z.2 + h n • v k) -
-          2 * (S ×ˢ U).indicator f z +
-          (S ×ˢ U).indicator f (z.1, z.2 - h n • v k)) / (h n) ^ 2)) p) ∧
       (∀ᵐ p ∂ν.prod μ, p ∈ S ×ˢ U → Tendsto
         (fun n => ∑ k, a k p *
           ((f (p.1, p.2 + h n • v k) - 2 * f p + f (p.1, p.2 - h n • v k)) /
@@ -35,7 +31,7 @@ theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_con
   classical
   choose q hqmeas hqint hqeq hqdiff hqcmp using fun k =>
     exists_locallyIntegrableOn_directional_second_derivative_prod_of_concave_sub_quadratic
-      (ν := ν) (μ := μ) hfcont hS hU B hf (v k) h hh hne
+      (ν := ν) (μ := μ) hfcont hS hU A hf (v k) h hh hne
   let Q : ℝ × E → ℝ := (S ×ˢ U).indicator (fun p => ∑ k, a k p * q k p)
   have hameas : ∀ k, Measurable ((S ×ˢ U).indicator (a k)) := by
     intro k
@@ -68,9 +64,7 @@ theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_con
     change Tendsto _ atTop (𝓝 ((S ×ˢ U).indicator _ p))
     rw [indicator_of_mem hpSU]
     exact tendsto_finsetSum Finset.univ fun k _ => (hp k hpSU).const_mul (a k p)
-  refine ⟨Q, hQmeas, hQint, ?_, hQdiff, ?_⟩
-  · intro p
-    simp only [Q, hqeq]
+  refine ⟨Q, hQmeas, hQint, hQdiff, ?_⟩
   · intro φ hφ hφsupp hφSU hφnonneg hanonneg
     let ψ : κ → ℝ × E → ℝ := fun k p => a k p * φ p
     have hψ : ∀ k, ContDiff ℝ 2 (ψ k) := by
@@ -149,6 +143,82 @@ theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_con
     change (∫ p, f p * ∑ k, J k p ∂ν.prod μ) ≤ ∫ p, Q p * φ p ∂ν.prod μ
     rw [hLsum, hRsum]
     exact Finset.sum_le_sum fun k _ => hcmp k
+
+theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_contDiffOn
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {ν : Measure ℝ} {μ : Measure E}
+    [IsFiniteMeasureOnCompacts ν] [Measure.IsAddHaarMeasure μ]
+    {κ : Type*} [Fintype κ] {f : ℝ × E → ℝ} {S : Set ℝ} {U : Set E}
+    (hfcont : ContinuousOn f (S ×ˢ U))
+    (hS : IsOpen S) (hU : IsOpen U) (B : E →L[ℝ] E →L[ℝ] ℝ)
+    (hf : ∀ t ∈ S, ConcaveOn ℝ U (fun x => f (t, x) - B x x / 2))
+    (v : κ → E) (a : κ → ℝ × E → ℝ) (ha : ∀ k, ContDiffOn ℝ 2 (a k) (S ×ˢ U))
+    (h : ℕ → ℝ) (hh : Tendsto h atTop (𝓝 0)) (hne : ∀ n, h n ≠ 0) :
+    ∃ Q : ℝ × E → ℝ, Measurable Q ∧ LocallyIntegrableOn Q (S ×ˢ U) (ν.prod μ) ∧
+      (∀ p, Q p = (S ×ˢ U).indicator (fun z => ∑ k, a k z * limUnder atTop (fun n =>
+        ((S ×ˢ U).indicator f (z.1, z.2 + h n • v k) -
+          2 * (S ×ˢ U).indicator f z +
+          (S ×ˢ U).indicator f (z.1, z.2 - h n • v k)) / (h n) ^ 2)) p) ∧
+      (∀ᵐ p ∂ν.prod μ, p ∈ S ×ˢ U → Tendsto
+        (fun n => ∑ k, a k p *
+          ((f (p.1, p.2 + h n • v k) - 2 * f p + f (p.1, p.2 - h n • v k)) /
+            (h n) ^ 2)) atTop (𝓝 (Q p))) ∧
+      ∀ φ : ℝ × E → ℝ, ContDiff ℝ 2 φ → HasCompactSupport φ → tsupport φ ⊆ S ×ˢ U →
+        (∀ p, 0 ≤ φ p) → (∀ k, ∀ p ∈ tsupport φ, 0 ≤ a k p) →
+        (∫ p, f p * ∑ k, fderiv ℝ
+          (fun z => fderiv ℝ (fun y => a k y * φ y) z (0, v k)) p (0, v k) ∂ν.prod μ) ≤
+          ∫ p, Q p * φ p ∂ν.prod μ := by
+  classical
+  obtain ⟨Q, hQmeas, hQint, hQdiff, hQcmp⟩ :=
+    exists_locallyIntegrableOn_weighted_directional_second_derivative
+      (ν := ν) (μ := μ) hfcont hS hU B hf v a ha h hh hne
+  choose q hqmeas hqint hqeq hqdiff hqcmp using fun k =>
+    exists_locallyIntegrableOn_directional_second_derivative_prod_of_concave_sub_quadratic
+      (ν := ν) (μ := μ) hfcont hS hU B hf (v k) h hh hne
+  let R : ℝ × E → ℝ := (S ×ˢ U).indicator (fun p => ∑ k, a k p * q k p)
+  have hameas : ∀ k, Measurable ((S ×ˢ U).indicator (a k)) := by
+    intro k
+    simpa only [Set.piecewise_eq_indicator] using
+      ((ha k).continuousOn.measurable_piecewise (g := (0 : ℝ × E → ℝ))
+        continuousOn_const (hS.prod hU).measurableSet)
+  have hRsum : R = fun p => ∑ k, ((S ×ˢ U).indicator (a k)) p * q k p := by
+    funext p
+    by_cases hp : p ∈ S ×ˢ U <;> simp [R, hp]
+  have hRmeas : Measurable R := by
+    rw [hRsum]
+    exact Finset.measurable_fun_sum Finset.univ fun k _ => (hameas k).mul (hqmeas k)
+  have hRcanon : ∀ p, R p = (S ×ˢ U).indicator (fun z => ∑ k, a k z * limUnder atTop (fun n =>
+      ((S ×ˢ U).indicator f (z.1, z.2 + h n • v k) -
+        2 * (S ×ˢ U).indicator f z +
+        (S ×ˢ U).indicator f (z.1, z.2 - h n • v k)) / (h n) ^ 2)) p := by
+    intro p
+    simp only [R, hqeq]
+  have hRdiff : ∀ᵐ p ∂ν.prod μ, p ∈ S ×ˢ U → Tendsto
+      (fun n => ∑ k, a k p *
+        ((f (p.1, p.2 + h n • v k) - 2 * f p + f (p.1, p.2 - h n • v k)) /
+          (h n) ^ 2)) atTop (𝓝 (R p)) := by
+    filter_upwards [ae_all_iff.mpr hqdiff] with p hp hpSU
+    change Tendsto _ atTop (𝓝 ((S ×ˢ U).indicator (fun z => ∑ k, a k z * q k z) p))
+    rw [indicator_of_mem hpSU]
+    exact tendsto_finsetSum Finset.univ fun k _ => (hp k hpSU).const_mul (a k p)
+  have hQR : ∀ᵐ p ∂ν.prod μ, p ∈ S ×ˢ U → Q p = R p := by
+    filter_upwards [hQdiff, hRdiff] with p hQ hR
+    intro hp
+    exact tendsto_nhds_unique (hQ hp) (hR hp)
+  have hRint : LocallyIntegrableOn R (S ×ˢ U) (ν.prod μ) :=
+    hQint.congr ((ae_restrict_iff (measurableSet_eq_fun hQmeas hRmeas)).mpr hQR)
+  refine ⟨R, hRmeas, hRint, hRcanon, hRdiff, ?_⟩
+  intro φ hφ hφsupp hφSU hφnonneg hanonneg
+  calc
+    (∫ p, f p * ∑ k, fderiv ℝ
+        (fun z => fderiv ℝ (fun y => a k y * φ y) z (0, v k)) p (0, v k) ∂ν.prod μ) ≤
+        ∫ p, Q p * φ p ∂ν.prod μ := hQcmp φ hφ hφsupp hφSU hφnonneg hanonneg
+    _ = ∫ p, R p * φ p ∂ν.prod μ := by
+      apply integral_congr_ae
+      filter_upwards [hQR] with p hp
+      by_cases hφp : φ p = 0
+      · simp only [hφp, mul_zero]
+      · rw [hp (hφSU (subset_tsupport φ hφp))]
 
 theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_concave_sub_quadratic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

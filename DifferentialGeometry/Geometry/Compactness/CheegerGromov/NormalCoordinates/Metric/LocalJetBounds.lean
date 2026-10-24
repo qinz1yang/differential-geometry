@@ -1,11 +1,12 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.JetBounds
+import DifferentialGeometry.Analysis.InnerProductSpace.PairedNormBound
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Set Manifold
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff InnerProductSpace
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -138,50 +139,66 @@ theorem HasCurvDerivBound.riemann_op_le_local
         C * Real.sqrt (P.metric.inner x X X) *
           Real.sqrt (P.metric.inner x Y Y) *
           Real.sqrt (P.metric.inner x Z Z) := by
-  let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace H P.M := P.charted
-  let : IsManifold I ∞ P.M := P.smooth
-  let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : T2Space P.M := P.t2
+  let _ : TopologicalSpace P.M := P.topology
+  let _ : ChartedSpace H P.M := P.charted
+  let _ : IsManifold I ∞ P.M := P.smooth
+  let _ : SigmaCompactSpace P.M := P.sigmaCompact
+  let _ : T2Space P.M := P.t2
+  let _ : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+    P.riemBundle (I := I)
+  let _ : (x : P.M) → InnerProductSpace ℝ (TangentSpace I x) :=
+    P.riemInner (I := I)
   intro x hx X Y Z
   let R :=
     DifferentialGeometry.Geometry.Curvature.riemannOp
       (DifferentialGeometry.Geometry.Connection.LeviCivita
         (I := I) P.metric) x X Y Z
-  let q := Real.sqrt (P.metric.inner x R R)
   let A' :=
     C * Real.sqrt (P.metric.inner x X X) *
       Real.sqrt (P.metric.inner x Y Y) *
       Real.sqrt (P.metric.inner x Z Z)
-  have hC : 0 <= C := by
-    exact (Real.sqrt_nonneg
+  have hC : 0 ≤ C :=
+    (Real.sqrt_nonneg
       (curvDerivNormSq (I := I) (M := P.M) 0 P.metric x)).trans (hP x hx)
-  have hA : 0 <= A' := by
-    dsimp [A']
-    positivity
-  have hRR : 0 <= P.metric.inner x R R :=
-    localInner_self_nonneg (I := I) P.metric x R
-  have hbound := HasCurvDerivBound.apply_le_local (I := I) P p hP x hx
-    (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z R)
-  rw [curvZero_apply] at hbound
-  have hprod :
-      (∏ a : Fin 4,
-          Real.sqrt (P.metric.inner x
-            (DifferentialGeometry.Geometry.Curvature.vec4
-              (I := I) X Y Z R a)
-            (DifferentialGeometry.Geometry.Curvature.vec4
-              (I := I) X Y Z R a))) =
-        Real.sqrt (P.metric.inner x X X) *
-          Real.sqrt (P.metric.inner x Y Y) *
-          Real.sqrt (P.metric.inner x Z Z) * q := by
-    simp [DifferentialGeometry.Geometry.Curvature.vec4,
-      Fin.prod_univ_succ, q, mul_assoc]
-  rw [hprod, abs_of_nonneg hRR] at hbound
-  have hquad : q ^ 2 <= A' * q := by
-    rw [show q ^ 2 = P.metric.inner x R R from by
-      exact Real.sq_sqrt hRR]
-    simpa [A', mul_assoc] using hbound
-  exact localSqrt_le_of_sq_le_mul (Real.sqrt_nonneg _) hA hquad
+  have hA' : 0 ≤ A' := by
+    dsimp only [A']
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg hC (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+      (Real.sqrt_nonneg _)
+  have hbound : ∀ y : TangentSpace I x,
+      |⟪R, y⟫_ℝ| ≤ A' * ‖y‖ := by
+    intro y
+    have hraw := HasCurvDerivBound.apply_le_local (I := I) P p hP x hx
+      (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z y)
+    rw [curvZero_apply] at hraw
+    have hprod :
+        (∏ a : Fin 4,
+            Real.sqrt (P.metric.inner x
+              (DifferentialGeometry.Geometry.Curvature.vec4
+                (I := I) X Y Z y a)
+              (DifferentialGeometry.Geometry.Curvature.vec4
+                (I := I) X Y Z y a))) =
+          Real.sqrt (P.metric.inner x X X) *
+            Real.sqrt (P.metric.inner x Y Y) *
+            Real.sqrt (P.metric.inner x Z Z) *
+            Real.sqrt (P.metric.inner x y y) := by
+      simp [DifferentialGeometry.Geometry.Curvature.vec4,
+        Fin.prod_univ_succ, mul_assoc]
+    calc
+      |⟪R, y⟫_ℝ| = |P.metric.inner x y R| := by
+        change |P.metric.inner x R y| = |P.metric.inner x y R|
+        rw [P.metric.symm x R y]
+      _ ≤ C * Real.sqrt (P.metric.inner x X X) *
+            Real.sqrt (P.metric.inner x Y Y) *
+            Real.sqrt (P.metric.inner x Z Z) *
+            Real.sqrt (P.metric.inner x y y) := by
+        simpa only [R, hprod, mul_assoc] using hraw
+      _ = A' * ‖y‖ := by
+        rw [norm_eq_sqrt_real_inner]
+        change A' * Real.sqrt (P.metric.inner x y y) =
+          A' * Real.sqrt (P.metric.inner x y y)
+        ring
+  exact DifferentialGeometry.Analysis.InnerProductSpace.norm_le_of_abs_inner_le_mul hA' hbound
 
 omit [CompleteSpace E] in
 theorem intrinsicGeodesic_riemannianEDistOf_le
@@ -258,42 +275,56 @@ theorem HasCurvDerivBound.curv_op_n_le_local
       Real.sqrt (P.metric.inner x R R) <=
         C * ∏ a : Fin (k + 3),
           Real.sqrt (P.metric.inner x (v a) (v a)) := by
-  let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace H P.M := P.charted
-  let : IsManifold I ∞ P.M := P.smooth
-  let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : T2Space P.M := P.t2
+  let _ : TopologicalSpace P.M := P.topology
+  let _ : ChartedSpace H P.M := P.charted
+  let _ : IsManifold I ∞ P.M := P.smooth
+  let _ : SigmaCompactSpace P.M := P.sigmaCompact
+  let _ : T2Space P.M := P.t2
+  let _ : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+    P.riemBundle (I := I)
+  let _ : (x : P.M) → InnerProductSpace ℝ (TangentSpace I x) :=
+    P.riemInner (I := I)
   intro x hx v
   let R := curvOpN (I := I) P.metric k x v
-  let q := Real.sqrt (P.metric.inner x R R)
   let A' :=
     C * ∏ a : Fin (k + 3),
       Real.sqrt (P.metric.inner x (v a) (v a))
-  have hC : 0 <= C := by
-    exact (Real.sqrt_nonneg
+  have hC : 0 ≤ C :=
+    (Real.sqrt_nonneg
       (curvDerivNormSq (I := I) (M := P.M) k P.metric x)).trans (hP x hx)
-  have hA : 0 <= A' := by
+  have hA' : 0 ≤ A' := by
     dsimp only [A']
     exact mul_nonneg hC (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _)
-  have hRR : 0 <= P.metric.inner x R R :=
-    localInner_self_nonneg (I := I) P.metric x R
-  have hbound := HasCurvDerivBound.apply_le_local (I := I) P p hP x hx
-    (Fin.snoc v R)
-  rw [← curvOpN_inner (I := I) P.metric k x v R] at hbound
-  have hprod :
-      (∏ a : Fin (k + 4),
-          Real.sqrt (P.metric.inner x
-            ((Fin.snoc v R : Fin (k + 4) -> TangentSpace I x) a)
-            ((Fin.snoc v R : Fin (k + 4) -> TangentSpace I x) a))) =
-        (∏ a : Fin (k + 3),
-          Real.sqrt (P.metric.inner x (v a) (v a))) * q := by
-    rw [Fin.prod_univ_castSucc]
-    simp only [Fin.snoc_castSucc, Fin.snoc_last, q]
-  rw [hprod, abs_of_nonneg hRR] at hbound
-  have hquad : q ^ 2 <= A' * q := by
-    rw [show q ^ 2 = P.metric.inner x R R from Real.sq_sqrt hRR]
-    simpa only [A', mul_assoc] using hbound
-  exact localSqrt_le_of_sq_le_mul (Real.sqrt_nonneg _) hA hquad
+  have hbound : ∀ y : TangentSpace I x,
+      |⟪R, y⟫_ℝ| ≤ A' * ‖y‖ := by
+    intro y
+    have hraw := HasCurvDerivBound.apply_le_local (I := I) P p hP x hx
+      (Fin.snoc v y)
+    rw [← curvOpN_inner (I := I) P.metric k x v y] at hraw
+    have hprod :
+        (∏ a : Fin (k + 4),
+            Real.sqrt (P.metric.inner x
+              ((Fin.snoc v y : Fin (k + 4) -> TangentSpace I x) a)
+              ((Fin.snoc v y : Fin (k + 4) -> TangentSpace I x) a))) =
+          (∏ a : Fin (k + 3),
+            Real.sqrt (P.metric.inner x (v a) (v a))) *
+            Real.sqrt (P.metric.inner x y y) := by
+      rw [Fin.prod_univ_castSucc]
+      simp only [Fin.snoc_castSucc, Fin.snoc_last]
+    calc
+      |⟪R, y⟫_ℝ| = |P.metric.inner x y R| := by
+        change |P.metric.inner x R y| = |P.metric.inner x y R|
+        rw [P.metric.symm x R y]
+      _ ≤ C * (∏ a : Fin (k + 3),
+            Real.sqrt (P.metric.inner x (v a) (v a))) *
+            Real.sqrt (P.metric.inner x y y) := by
+        simpa only [R, hprod, mul_assoc] using hraw
+      _ = A' * ‖y‖ := by
+        rw [norm_eq_sqrt_real_inner]
+        change A' * Real.sqrt (P.metric.inner x y y) =
+          A' * Real.sqrt (P.metric.inner x y y)
+        ring
+  exact DifferentialGeometry.Analysis.InnerProductSpace.norm_le_of_abs_inner_le_mul hA' hbound
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem HasCurvDerivBound.curvature_along_le_local

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 noncomputable section
 open Set Metric
@@ -41,11 +42,30 @@ theorem exists_compact_isotopy_moving_point
       (fun t ht ↦ (hγderiv t ht).hasDerivWithinAt) (by rw [hzero]; simp [γ])
     have hh := he (show (1 : ℝ) ∈ Icc 0 1 by simp)
     simpa only [γ, one_smul, add_sub_cancel] using hh
+  have hvtop : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun x : E => (⟨x, v x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr hv
+  have hv1 : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent 1
+      (fun x : E => (⟨x, v x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr (hv.of_le (by simp))
+  have hcomplete : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧
+      IsMIntegralCurve (I := 𝓘(ℝ, E)) (M := E) γ v := by
+    intro x
+    exact ⟨fun q : ℝ => D q x, by change D 0 x = x; rw [hzero]; rfl,
+      fun t => (hderiv x t).hasFDerivAt.hasMFDerivAt⟩
+  have hcurve (p : ℝ) (x : E) :
+      D p x = ODE.curveAt (I := 𝓘(ℝ, E)) (M := E) v hcomplete x p := by
+    have hDint : IsMIntegralCurve (I := 𝓘(ℝ, E)) (M := E) (fun q : ℝ => D q x) v :=
+      fun t => (hderiv x t).hasFDerivAt.hasMFDerivAt
+    have heq : (fun q : ℝ => D q x) =
+        ODE.curveAt (I := 𝓘(ℝ, E)) (M := E) v hcomplete x :=
+      isMIntegralCurve_Ioo_eq_of_contMDiff_boundaryless hv1 hDint
+        (ODE.curveAt_integralCurve v hcomplete x)
+        (by rw [hzero]; exact (ODE.curveAt_zero (I := 𝓘(ℝ, E)) (M := E) v hcomplete x).symm)
+    exact congrFun heq p
   have hfix (p : ℝ) (x : E) (hx : x ∉ tsupport v) : D p x = x := by
-    have hs := tsupport_integralCurveFamily_sub_subset (hv.of_le (by simp))
-      (Γ := fun x t ↦ D t x) (fun x ↦ by rw [hzero]; rfl) hderiv p
-    exact sub_eq_zero.mp (image_eq_zero_of_notMem_tsupport
-      (f := fun x ↦ D p x - x) (fun h ↦ hx (hs h)))
+    rw [hcurve p x]
+    exact ODE.curveAt_eq_self_of_not_mem_tsupport v hvtop hcomplete hx p
   refine ⟨D, hD, hDi, hzero, hmove, tsupport v, hvc.isCompact, ?_⟩
   intro p x hx
   refine ⟨hfix p x hx, ?_⟩

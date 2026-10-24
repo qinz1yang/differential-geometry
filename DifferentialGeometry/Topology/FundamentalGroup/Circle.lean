@@ -13,6 +13,7 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Instances.ZMultiples
 import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 import DifferentialGeometry.Topology.FundamentalGroup.Product
+import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 
 set_option autoImplicit false
 
@@ -52,6 +53,18 @@ noncomputable def fundamentalGroupCircleEquivInt :
         rw [AddCircle.homeomorphCircle_apply]
         exact AddCircle.toCircle_zero)).symm.trans
     fundamentalGroupUnitAddCircleEquivInt
+
+theorem not_simplyConnectedSpace_of_homeomorph_circle {X : Type*} [TopologicalSpace X]
+    (e : X ≃ₜ Circle) : ¬ SimplyConnectedSpace X := by
+  intro h
+  let _ : SimplyConnectedSpace X := h
+  let _ : SimplyConnectedSpace Circle := e.symm.toHomotopyEquiv.simplyConnectedSpace
+  have hg := (simplyConnectedSpace_iff_fundamentalGroup_eq_one (1 : Circle)).mp
+    inferInstance (fundamentalGroupCircleEquivInt.symm (Multiplicative.ofAdd (1 : ℤ)))
+  have he := congrArg
+    (fun x => Multiplicative.toAdd (fundamentalGroupCircleEquivInt x)) hg
+  simp only [MulEquiv.apply_symm_apply, map_one, toAdd_ofAdd, toAdd_one] at he
+  exact one_ne_zero he
 
 noncomputable def fundamentalGroupProdCircleEquivIntOfSimplyConnected
     {X : Type u} [TopologicalSpace X] [SimplyConnectedSpace X] (x : X) :

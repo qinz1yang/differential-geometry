@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusPlaneChart
+import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
 
 set_option autoImplicit false
 
@@ -73,87 +74,82 @@ theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
 def torCentres (R : ℝ) (N : ℕ) : Set (Tor Λ) :=
   (fun m : ℤ × ℤ => torPi Λ (torNode R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
 
+
+theorem torNode_eq_FXC1 (R : ℝ) (a b : ℤ) :
+    DifferentialGeometry.FlatTorus.torNode R a b = torNode R a b := by
+  ext i
+  fin_cases i <;> rfl
+
+theorem planeL_eq_FXC1 : DifferentialGeometry.FlatTorus.planeL = planeL := by
+  ext x i
+  rfl
+
+def torusPeriods_FXC1 (Λ : TorusPeriods) :
+    DifferentialGeometry.FlatTorus.TorusPeriods where
+  L := Λ.L
+  pos := Λ.pos
+  X := Tor Λ
+  metric := torMS Λ
+  π := torPi Λ
+  surj := torPi_surjective Λ
+  period := by
+    intro x n
+    refine (torPi_eq_iff_FXC1.mpr ⟨TorusGroup.ofInts Λ n, ?_⟩).symm
+    rfl
+  fiber := by
+    intro x y
+    rw [torPi_eq_iff_FXC1]
+    constructor
+    · rintro ⟨n, hn⟩
+      exact ⟨n.toInts, hn⟩
+    · rintro ⟨n, hn⟩
+      exact ⟨TorusGroup.ofInts Λ n, hn⟩
+  dist_le := by
+    intro x y
+    simpa only [DifferentialGeometry.FlatTorus.TorusPeriods.dist, planeL_eq_FXC1] using
+      dist_torPi_le Λ x y
+  dist_ge := by
+    intro x y r _ h
+    refine le_dist_of_ofReal_le Λ _ _ r (le_edist_torPi Λ x y r ?_)
+    intro n
+    exact h n.toInts
+
+theorem torDist_eq_FXC1 (Λ : TorusPeriods) (x y : Tor Λ) :
+    @Dist.dist (Tor Λ) (torMS Λ).toDist x y = dist x y := rfl
+
+theorem centres_image_FXC1 (Λ : TorusPeriods) (R : ℝ) (N : ℕ) :
+    torPi Λ '' ((fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torNode R m.1 m.2) ''
+      (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)) = torCentres Λ R N := by
+  rw [Set.image_image]
+  rfl
+
 theorem torCentres_finite (R : ℝ) : (torCentres Λ R N).Finite :=
   ((Set.finite_Ico _ _).prod (Set.finite_Ico _ _)).image _
 
 include hL0 hL1 in
 theorem torCentres_cover (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
     (p : Tor Λ) : ∃ j ∈ torCentres Λ R N, dist p j ≤ R := by
-  obtain ⟨y, rfl⟩ := torPi_surjective Λ p
-  let z₀ : ℤ := round (y 0 / R)
-  let z₁ : ℤ := round (y 1 / R)
-  have hz₀ : |y 0 / R - z₀| ≤ 1 / 2 := abs_sub_round _
-  have hz₁ : |y 1 / R - z₁| ≤ 1 / 2 := abs_sub_round _
-  have hNZ : (0 : ℤ) < N := by exact_mod_cast hN
-  refine ⟨torPi Λ (torNode R (z₀ % N) (z₁ % N)), ⟨(z₀ % N, z₁ % N), ⟨?_, ?_⟩, rfl⟩, ?_⟩
-  · exact ⟨Int.emod_nonneg _ hNZ.ne', Int.emod_lt_of_pos _ hNZ⟩
-  · exact ⟨Int.emod_nonneg _ hNZ.ne', Int.emod_lt_of_pos _ hNZ⟩
-  · have hshift := torPi_node_shift Λ N hL0 hL1 (z₀ % N) (z₁ % N) (z₀ / N) (z₁ / N)
-    rw [Int.emod_add_mul_ediv, Int.emod_add_mul_ediv] at hshift
-    rw [← hshift]
-    refine (dist_torPi_le Λ y (torNode R z₀ z₁)).trans ?_
-    have e0 : (y - torNode R z₀ z₁) 0 = R * (y 0 / R - z₀) := by
-      simp only [PiLp.sub_apply, torNode_zero]
-      field_simp
-    have e1 : (y - torNode R z₀ z₁) 1 = R * (y 1 / R - z₁) := by
-      simp only [PiLp.sub_apply, torNode_one]
-      field_simp
-    have h0 : |(y - torNode R z₀ z₁) 0| ≤ R / 2 := by
-      rw [e0, abs_mul, abs_of_pos hR]; nlinarith
-    have h1 : |(y - torNode R z₀ z₁) 1| ≤ R / 2 := by
-      rw [e1, abs_mul, abs_of_pos hR]; nlinarith
-    have hn : ‖planeL (y - torNode R z₀ z₁)‖ ≤ 3 * R / 4 := by
-      refine (abs_le_of_sq_le_sq' ?_ (by positivity)).2
-      rw [EuclideanSpace.norm_sq_eq]
-      simp only [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs, planeL_apply]
-      have a0 := sq_le_sq' (abs_le.mp h0).1 (abs_le.mp h0).2
-      have a1 := sq_le_sq' (abs_le.mp h1).1 (abs_le.mp h1).2
-      change (y - torNode R z₀ z₁) 0 ^ 2 + (y - torNode R z₀ z₁) 1 ^ 2 ≤ _
-      nlinarith
-    linarith
+  have hres : ∃ j ∈ torCentres Λ R N, dist p j ≤ R := by
+    have h := (DifferentialGeometry.FlatTorus.TorusPeriods.exists_separated_net
+      (torusPeriods_FXC1 Λ) hR N hL0 hL1 hL2).2.1
+    dsimp only [torusPeriods_FXC1, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+      DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
+    rw [centres_image_FXC1 Λ R N] at h
+    obtain ⟨j, hj, hd⟩ := h p
+    exact ⟨j, hj, by rwa [torDist_eq_FXC1] at hd⟩
+  exact (fun _ : 0 < N => hres) hN
 
 include hL0 hL1 in
 theorem torCentres_sep (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) N)
     (hb : b ∈ Ico (0 : ℤ) N) (ha' : a' ∈ Ico (0 : ℤ) N) (hb' : b' ∈ Ico (0 : ℤ) N)
     (hne : ¬ (a = a' ∧ b = b')) :
     R ≤ dist (torPi Λ (torNode R a b)) (torPi Λ (torNode R a' b')) := by
-  refine le_dist_of_ofReal_le Λ _ _ R (le_edist_torPi Λ _ _ R fun n => ?_)
-  have hc0 : (torNode R a b - (torNode R a' b' + latticeVec Λ n)) 0 =
-      R * ((a - a' - N * n.toInts 0 : ℤ) : ℝ) := by
-    simp only [PiLp.sub_apply, PiLp.add_apply, torNode_zero, latticeVec_apply, hL0]
-    push_cast
-    ring
-  have hc1 : (torNode R a b - (torNode R a' b' + latticeVec Λ n)) 1 =
-      R * ((b - b' - N * n.toInts 1 : ℤ) : ℝ) := by
-    simp only [PiLp.sub_apply, PiLp.add_apply, torNode_one, latticeVec_apply, hL1]
-    push_cast
-    ring
-  have hbig : ∀ (i : Fin 3) (k : ℤ), k ≠ 0 →
-      (torNode R a b - (torNode R a' b' + latticeVec Λ n)) i = R * (k : ℝ) →
-      R ≤ ‖torNode R a b - (torNode R a' b' + latticeVec Λ n)‖ := by
-    intro i k hk hik
-    have h1 := PiLp.norm_apply_le
-      (torNode R a b - (torNode R a' b' + latticeVec Λ n)) i
-    rw [hik, Real.norm_eq_abs, abs_mul, abs_of_pos hR] at h1
-    have h2 : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast Int.one_le_abs hk
-    nlinarith
-  have hNZ : (0 : ℤ) < N := lt_of_le_of_lt ha.1 ha.2
-  by_cases hA : a - a' - N * n.toInts 0 = 0
-  · by_cases hB : b - b' - N * n.toInts 1 = 0
-    · exfalso
-      refine hne ⟨?_, ?_⟩
-      · have h := Int.eq_zero_of_abs_lt_dvd (m := N) (x := a - a')
-          ⟨n.toInts 0, by linarith⟩ (by
-            rw [abs_lt]
-            constructor <;> linarith [ha.1, ha.2, ha'.1, ha'.2])
-        linarith
-      · have h := Int.eq_zero_of_abs_lt_dvd (m := N) (x := b - b')
-          ⟨n.toInts 1, by linarith⟩ (by
-            rw [abs_lt]
-            constructor <;> linarith [hb.1, hb.2, hb'.1, hb'.2])
-        linarith
-    · exact hbig 1 _ hB hc1
-  · exact hbig 0 _ hA hc0
+  have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (torusPeriods_FXC1 Λ)
+    hR N hL0 hL1 ha hb ha' hb' hne
+  dsimp only [torusPeriods_FXC1, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
+  rw [torDist_eq_FXC1, torDist_eq_FXC1] at h
+  rw [← torNode_eq_FXC1 R a b, ← torNode_eq_FXC1 R a' b']
+  exact h
 
 end Net
 

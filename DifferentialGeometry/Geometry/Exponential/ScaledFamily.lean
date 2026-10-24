@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
@@ -24,30 +25,10 @@ theorem contMDiffAt_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ) {
     (hV : ContMDiffAt J I.tangent ∞ V p₀) (ha : ContMDiffAt J 𝓘(ℝ, ℝ) ∞ a p₀) :
     ContMDiffAt J I.tangent ∞
       (fun p : N => (⟨(V p).proj, a p • (V p).snd⟩ : TangentBundle I M)) p₀ := by
-  have hbase : ContMDiffAt J I ∞ (fun p : N => (V p).proj) p₀ :=
-    (contMDiff_proj (TangentSpace I)).contMDiffAt.comp p₀ hV
-  rw [contMDiffAt_totalSpace]
-  have hV₀ := (contMDiffAt_totalSpace (f := V)).1 hV
-  refine ⟨hbase, ?_⟩
-  have hsmul := ha.smul hV₀.2
-  refine hsmul.congr_of_eventuallyEq ?_
-  have hmem : (V p₀).proj ∈
-      (trivializationAt E (TangentSpace I) (V p₀).proj).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' (V p₀).proj
-  have hb : ∀ᶠ p in 𝓝 p₀, (V p).proj ∈
-      (trivializationAt E (TangentSpace I) (V p₀).proj).baseSet :=
-    hbase.continuousAt.preimage_mem_nhds
-      ((trivializationAt E (TangentSpace I) (V p₀).proj).open_baseSet.mem_nhds hmem)
-  filter_upwards [hb] with p hp
-  change ((trivializationAt E (TangentSpace I) (V p₀).proj)
-      (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (V p).proj (a p • (V p).snd))).2 =
-    a p • ((trivializationAt E (TangentSpace I) (V p₀).proj)
-      (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (V p).proj (V p).snd)).2
-  rw [(trivializationAt E (TangentSpace I) (V p₀).proj).apply_eq_prod_continuousLinearEquivAt
-        ℝ (V p).proj hp,
-      (trivializationAt E (TangentSpace I) (V p₀).proj).apply_eq_prod_continuousLinearEquivAt
-        ℝ (V p).proj hp]
-  exact map_smul _ _ _
+  have hpair : ContMDiffAt J (𝓘(ℝ, ℝ).prod I.tangent) ∞ (fun p : N => (a p, V p)) p₀ :=
+    ha.prodMk hV
+  exact (DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul
+    (IB := I) (F := E) (V := TangentSpace I) (a p₀, V p₀)).comp p₀ hpair
 
 theorem contMDiff_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ)
     (hV : ContMDiff J I.tangent ∞ V) (ha : ContMDiff J 𝓘(ℝ, ℝ) ∞ a) :

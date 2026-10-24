@@ -3,6 +3,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficien
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
+import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.CovariantDerivativeFrameSum
+import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_zero_eq_unitZeroSec
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
@@ -793,31 +795,8 @@ lemma riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt
     riemannianFiberNormSq (I := I) (M := M) g₀ r s x S =
       ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g₀ x r s S n e K J) ^ 2 := by
-  classical
-  have : Nonempty (Fin n) := by
-    rw [hn]
-    exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  have he_li : LinearIndependent ℝ e := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g₀.inner x (e k) (∑ j ∈ fs, c j • e j) = 0 := by rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g₀.inner x (e k) (c j • e j) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [map_smul, horth k j, smul_eq_mul]
-    rw [Finset.sum_congr rfl h_pull] at h_zero
-    rw [Finset.sum_eq_single k (fun j _ hj => by rw [ite_eq_right (Ne.symm hj), mul_zero])
-      (fun hk => absurd hk_mem hk)] at h_zero
-    rwa [ite_eq_left rfl, mul_one] at h_zero
-  have hrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
-  have hcard : Fintype.card (Fin n) = Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin, hrank]; exact hn
-  set bse := basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse : ∀ i : Fin n, bse i = e i := by
-    intro i; rw [hbse_def, coe_basisOfLinearIndependentOfCardEqFinrank]
-  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis
-    (I := I) (M := M) g₀ r s x S e bse hn hbse horth
+  exact DifferentialGeometry.Analysis.Sobolev.Tensor.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
+    (I := I) (M := M) g₀ r s x S e hn horth
 
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -1220,56 +1199,9 @@ lemma linearMap_trace_eq_orthoFrame_inner_sum (g₀ : SmoothRiemannianMetric I M
       ∑ i : Fin (Module.finrank ℝ E),
         g₀.inner x (G (smoothOrthoFrame (I := I) g₀ x i x))
           (smoothOrthoFrame (I := I) g₀ x i x) := by
-  classical
-  have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : Nonempty (Fin (Module.finrank ℝ E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g₀ x i x with hB_def
-  have horth : ∀ i j, g₀.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x i j
-  have hlin : LinearIndependent ℝ B := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc j
-    have hpair : g₀.inner x (∑ i, c i • B i) (B j) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    have hsimp : ∀ i, g₀.inner x (c i • B i) (B j) = c i * (if i = j then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)] at hpair
-    have hcol : (∑ i, c i * (if i = j then (1 : ℝ) else 0)) = c j := by simp
-    rw [hcol] at hpair
-    exact hpair
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  set bB : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hlin hcard with hbB_def
-  have hbB_coe : ∀ i, bB i = B i := by
-    intro i
-    rw [hbB_def]
-    change (basisOfLinearIndependentOfCardEqFinrank hlin hcard :
-        Fin (Module.finrank ℝ E) → TangentSpace I x) i = B i
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  have hrepr : ∀ (v : TangentSpace I x) (j : Fin (Module.finrank ℝ E)),
-      bB.repr v j = g₀.inner x v (B j) := by
-    intro v j
-    conv_rhs => rw [← bB.sum_repr v]
-    rw [map_sum, sum_apply]
-    have hsimp : ∀ i, g₀.inner x (bB.repr v i • bB i) (B j) =
-        bB.repr v i * (if i = j then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, hbB_coe i, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)]
-    simp
-  rw [LinearMap.trace_eq_matrix_trace ℝ bB G]
-  unfold Matrix.trace
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  simp only [Matrix.diag_apply]
-  rw [LinearMap.toMatrix_apply, hrepr (G (bB i)) i, hbB_coe i]
+  exact trace_eq_ortho_sum (I := I) (M := M) g₀ x G
+    (fun i => smoothOrthoFrame (I := I) g₀ x i x)
+    (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x i j)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

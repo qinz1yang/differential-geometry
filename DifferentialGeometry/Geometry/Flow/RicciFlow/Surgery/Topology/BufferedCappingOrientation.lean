@@ -6,6 +6,7 @@ import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
 import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
 import DifferentialGeometry.Topology.Manifold.WorldBridges
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ClosedBallOrientationNormalForm
 
 section
 
@@ -33,23 +34,21 @@ theorem exists_cap_reparametrization_map_orientation
       Orientation.map (Fin 3) A.toLinearEquiv
         ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
           (if b then (1 : ℝˣ) else -1) • o := by
-  classical
-  let o₀ := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation
-  let o₁ : Orientation ℝ ThreeSpace (Fin 3) := (if b then (1 : ℝˣ) else -1) • o
-  rcases Orientation.eq_or_eq_neg o₀ o₁ (by simp) with heq | heq
-  · refine ⟨LinearIsometryEquiv.refl ℝ ThreeSpace, Diffeomorph.refl (𝓡∂ 3) ThreeBall ∞,
-      Diffeomorph.refl (𝓡 2) (Sphere 2) ∞, Or.inl rfl,
-      (fun _ => rfl), (fun _ => rfl), (fun _ => rfl), ?_⟩
-    exact heq
-  · let B := closedBallLinearIsometryDiffeomorph (𝓡∂ 3) 1
-      isSmoothEmbedding_threeBall_inclusion.isImmersion (LinearIsometryEquiv.neg ℝ : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-    refine ⟨LinearIsometryEquiv.neg ℝ, B, sphereAntipodalDiffeomorph (n := 2),
-      Or.inr rfl, (fun _ => rfl), (fun _ => rfl), ?_, ?_⟩
-    · intro y
-      exact closedBallLinearIsometryDiffeomorph_neg_sphere (𝓡∂ 3)
-        isSmoothEmbedding_threeBall_inclusion.isImmersion y
-    · change Orientation.map (Fin 3) (LinearEquiv.neg ℝ) o₀ = o₁
-      rw [Orientation.map_negLinearEquiv_of_odd o₀ (by simp) (by norm_num), heq, neg_neg]
+  obtain ⟨A, hA, hAo⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_orientation_aligning_isometry
+      (n := 3) (by norm_num) o b
+  rcases hA with rfl | rfl
+  · exact ⟨LinearIsometryEquiv.refl ℝ ThreeSpace,
+      Diffeomorph.refl (𝓡∂ 3) ThreeBall ∞, Diffeomorph.refl (𝓡 2) (Sphere 2) ∞,
+      Or.inl rfl, (fun _ => rfl), (fun _ => rfl), (fun _ => rfl), hAo⟩
+  · exact ⟨LinearIsometryEquiv.neg ℝ,
+      closedBallLinearIsometryDiffeomorph (𝓡∂ 3) 1
+        isSmoothEmbedding_threeBall_inclusion.isImmersion
+        (LinearIsometryEquiv.neg ℝ : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace),
+      sphereAntipodalDiffeomorph (n := 2),
+      Or.inr rfl, (fun _ => rfl), (fun _ => rfl),
+      (fun y => closedBallLinearIsometryDiffeomorph_neg_sphere (𝓡∂ 3)
+        isSmoothEmbedding_threeBall_inclusion.isImmersion y), hAo⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

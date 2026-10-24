@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import DifferentialGeometry.Analysis.Calculus.LogNorm
 
 noncomputable section
 
@@ -13,20 +14,8 @@ namespace DifferentialGeometry.Analysis
 
 theorem hasFDerivAt_log_norm_complex {z : ℂ} (hz : z ≠ 0) :
     HasFDerivAt (fun x : ℂ => Real.log ‖x‖)
-      ((‖z‖ ^ 2)⁻¹ • innerSL ℝ z) z := by
-  have hsq : ‖z‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hz)
-  have hl := ((hasFDerivAt_id z).norm_sq.log hsq).const_mul (1 / 2 : ℝ)
-  have heq : (fun x : ℂ => (1 / 2 : ℝ) * Real.log (‖x‖ ^ 2)) =
-      (fun x : ℂ => Real.log ‖x‖) := by
-    funext x
-    rw [Real.log_pow]
-    ring
-  simp only [id_eq] at hl
-  rw [heq] at hl
-  convert! hl using 1
-  ext v
-  simp
-  ring
+      ((‖z‖ ^ 2)⁻¹ • innerSL ℝ z) z :=
+  hasFDerivAt_log_norm hz
 
 theorem harmonicAt_log_norm_complex {z : ℂ} (hz : z ≠ 0) :
     HarmonicAt (fun x : ℂ => Real.log ‖x‖) z := by
@@ -42,12 +31,27 @@ theorem tendsto_self_mul_log_nhds_zero :
 
 theorem hasDerivAt_log_norm_circleMap_radius {r θ : ℝ} (hr : 0 < r) :
     HasDerivAt (fun s : ℝ => Real.log ‖circleMap 0 s θ‖) r⁻¹ r := by
-  have hlog : HasDerivAt Real.log |r|⁻¹ |r| :=
-    Real.hasDerivAt_log (abs_ne_zero.mpr (ne_of_gt hr))
-  have hcomp : HasDerivAt (Real.log ∘ abs) r⁻¹ r := by
-    simpa only [abs_of_pos hr, mul_one] using hlog.comp r (hasDerivAt_abs_pos hr)
-  exact hcomp.congr_of_eventuallyEq (Eventually.of_forall fun s => by
-    simp only [Function.comp_apply, norm_circleMap_zero])
+  have hw : ‖Complex.exp (θ * I)‖ = 1 := Complex.norm_exp_ofReal_mul_I θ
+  have hder : HasDerivAt (fun s : ℝ => circleMap 0 s θ) (Complex.exp (θ * I)) r := by
+    simpa only [circleMap_zero, Complex.ofRealCLM_apply, Complex.ofReal_one, one_mul] using
+      (Complex.ofRealCLM.hasDerivAt (x := r)).mul_const (Complex.exp (θ * I))
+  have hne : circleMap 0 r θ ≠ 0 := by
+    rw [← norm_ne_zero_iff, norm_circleMap_zero, abs_of_pos hr]
+    exact hr.ne'
+  have h' : HasDerivAt (fun s : ℝ => Real.log ‖circleMap 0 s θ‖)
+      (((‖circleMap 0 r θ‖ ^ 2)⁻¹ : ℝ) * inner ℝ (circleMap 0 r θ)
+        (Complex.exp (θ * I))) r := by
+    simpa only [Function.comp_def, smul_apply, innerSL_apply_apply, smul_eq_mul,
+      ContinuousLinearMap.compSL_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.toSpanSingleton_apply, one_smul] using
+      ((hasFDerivAt_log_norm hne).comp r hder.hasFDerivAt).hasDerivAt
+  have hval : ((‖circleMap 0 r θ‖ ^ 2)⁻¹ : ℝ) *
+      inner ℝ (circleMap 0 r θ) (Complex.exp (θ * I)) = r⁻¹ := by
+    rw [circleMap_zero, ← Complex.real_smul, real_inner_smul_left,
+      real_inner_self_eq_norm_sq, hw, norm_smul, Real.norm_eq_abs, abs_of_pos hr, hw]
+    field_simp [hr.ne']
+  rw [hval] at h'
+  exact h'
 
 theorem disk_log_circle_radial_flux {r : ℝ} (hr : 0 < r) :
     ∫ θ in 0..2 * Real.pi,

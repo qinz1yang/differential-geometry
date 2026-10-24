@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusLpa02ChartFXT
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
 import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+import DifferentialGeometry.Geometry.Metric.Regularity
 
 set_option autoImplicit false
 
@@ -46,12 +47,8 @@ theorem isRiemannianManifold_weak {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
     letI : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
       ⟨(weakMetric n hn g).toRiemannianMetric⟩
     IsRiemannianManifold I3 Y := by
-  let instRB_FXT : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
-    ⟨(weakMetric n hn g).toRiemannianMetric⟩
-  constructor
-  intro a b
-  change edist a b = riemannianEDistOf g a b
-  rw [edist_dist, hmetric]
+  exact DifferentialGeometry.Geometry.Riemannian.isRiemannianManifold_weaken
+    (I := I3) (X := Y) g n hn hmetric
 
 theorem klPoint {N : Type*} [mN : MetricSpace N] (n : N)
     (hb : Bornology.IsBounded (univ : Set N)) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (R : ℝ)

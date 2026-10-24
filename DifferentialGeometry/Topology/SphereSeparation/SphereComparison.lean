@@ -1,6 +1,7 @@
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import Mathlib.Topology.Homotopy.Contractible
 import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
 
 set_option autoImplicit false
 
@@ -213,7 +214,7 @@ noncomputable def sphereTwoPunctureHomeomorph (p : SphereTwo) :
 
 theorem sphereTwoPuncture_contractible (p : SphereTwo) :
     ContractibleSpace ({p}ᶜ : Set SphereTwo) :=
-  (sphereTwoPunctureHomeomorph p).contractibleSpace
+  DifferentialGeometry.Topology.spherePuncture_contractible p
 
 theorem isZero_singularCohomology_sphereTwoPuncture_two (p : SphereTwo) :
     IsZero (singularCohomology (TopCat.of ({p}ᶜ : Set SphereTwo)) 2) := by

@@ -20,6 +20,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 
 set_option autoImplicit false
 
@@ -36,30 +37,8 @@ universe u
 
 theorem modelVolume_neg_sq_three_le {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
     modelVolume (-(q ^ 2)) 3 R ≤ euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) := by
-  rw [modelVolume_neg_sq q 3 R hq, hyperbolicRadialVolume]
-  have hc := euclideanUnitBallVolume_pos 3
-  have hbound : ∀ t ∈ Set.Ioo (0 : ℝ) R,
-      hyperbolicDensity q (3 - 1) t ≤ t ^ 2 * Real.exp (2 * q * R) := by
-    intro t ht
-    have h := hyperbolicDen_le 2 hq ht.1.le
-    refine h.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity))
-    push_cast
-    nlinarith [ht.2]
-  have hint : ∫ t in (0 : ℝ)..R, hyperbolicDensity q (3 - 1) t ≤
-      ∫ t in (0 : ℝ)..R, t ^ 2 * Real.exp (2 * q * R) := by
-    apply intervalIntegral.integral_mono_on_of_le_Ioo hR
-    · exact ((hyperbolicSn_continuous q).pow _).intervalIntegrable 0 R
-    · exact ((continuous_pow 2).mul continuous_const).intervalIntegrable 0 R
-    · exact hbound
-  rw [intervalIntegral.integral_mul_const, integral_pow] at hint
-  calc ((3 : ℕ) : ℝ) * euclideanUnitBallVolume 3 *
-        ∫ t in (0 : ℝ)..R, hyperbolicDensity q (3 - 1) t
-      ≤ ((3 : ℕ) : ℝ) * euclideanUnitBallVolume 3 *
-          ((R ^ (2 + 1) - 0 ^ (2 + 1)) / (2 + 1) * Real.exp (2 * q * R)) :=
-        mul_le_mul_of_nonneg_left hint (by positivity)
-    _ = euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) := by
-        push_cast
-        ring
+  exact DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+    (n := 3) (by norm_num) hq hR
 
 theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
   have h := Real.exp_one_lt_d9
@@ -83,7 +62,8 @@ private theorem riemannianBallOf_eq_ball_of_riemannian (g : SmoothRiemannianMetr
   rw [hmetric, Metric.mem_ball, dist_comm]
   exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg
 
-theorem firstVolumeScale_sub_le_of_buffer (hdim : Module.finrank ℝ E = 3)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.firstVolumeScale_sub_le_of_sectional_lower_bound
+    (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (p q : M)
@@ -176,6 +156,18 @@ theorem firstVolumeScale_sub_le_of_buffer (hdim : Module.finrank ℝ E = 3)
   have := le_of_mul_le_mul_right key hP
   linarith
 
+theorem firstVolumeScale_sub_le_of_buffer (hdim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+    {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) (p q : M)
+    (hsec : ∀ y ∈ riemannianBallOf g p (4 * (1 + 2 * Λ⁻¹) * firstVolumeScale g p w),
+      SectionalBoundedBelowAt g y
+        (-((4 * (1 + 2 * Λ⁻¹) * firstVolumeScale g p w) ^ 2)⁻¹)) :
+    firstVolumeScale g p w - Λ / 2 * dist p q ≤
+      firstVolumeScale g q (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) :=
+  DifferentialGeometry.Geometry.Comparison.firstVolumeScale_sub_le_of_sectional_lower_bound
+    hdim g hmetric hΛ hw hwc p q hsec
+
 end Single
 
 section Sequence
@@ -209,7 +201,8 @@ theorem eventually_modifiedScale_envelope (hdim : Module.finrank ℝ E = 3)
   have hle : 4 * (1 + 2 * Λ⁻¹) * firstVolumeScale (g i) p w ≤
       α i * firstVolumeScale (g i) p (α i)⁻¹ :=
     mul_le_mul h1 hanti hl.le hαpos.le
-  exact firstVolumeScale_sub_le_of_buffer hdim (g i) (hmetric i) hΛ hw hwc p q
+  exact DifferentialGeometry.Geometry.Comparison.firstVolumeScale_sub_le_of_sectional_lower_bound
+    hdim (g i) (hmetric i) hΛ hw hwc p q
     (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius (g i) (mul_pos hA hl)
       ((ENNReal.ofReal_le_ofReal hle).trans (hstand i p)))
 

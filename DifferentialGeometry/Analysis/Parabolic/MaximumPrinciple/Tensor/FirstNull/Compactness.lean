@@ -1,7 +1,9 @@
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
+import DifferentialGeometry.Topology.Order.FirstZero
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
+open scoped Topology
 
 set_option autoImplicit false
 
@@ -11,6 +13,7 @@ namespace DifferentialGeometry.RicciFlow
 noncomputable section
 
 open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Filter
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -61,116 +64,93 @@ theorem of_section
   classical
   let Sraw : TwoTensorFamily (I := I) (M := M) :=
     twoTensorSecToFamily (I := I) (M := M) S
-  have hSraw : Sraw = twoTensorSecToFamily (I := I) (M := M) S := rfl
   let B : TwoTensorFamily (I := I) (M := M) :=
     tensorBarrierFamily (I := I) (M := M) G Sraw epsilon delta t0
   let slab := MetricUnitTangentSlab (I := I) (M := M) G t0 (t0 + delta)
   let φ : slab -> Real :=
     barrierUnitQuad (I := I) (M := M) G Sraw epsilon delta t0 t0 (t0 + delta)
-  let Z : Set slab := {p | φ p ≤ 0}
   refine ⟨?_⟩
   intro hinit_pos hfail
-  have hZclosed : IsClosed Z := by
-    have hclosed : IsClosed ((Set.Iic (0 : Real)) : Set Real) := isClosed_Iic
-    change IsClosed (φ ⁻¹' Set.Iic 0)
-    change IsClosed
-      (barrierUnitQuad (I := I) (M := M) G Sraw epsilon delta t0 t0
-        (t0 + delta) ⁻¹' Set.Iic 0)
-    rw [hSraw]
-    exact hclosed.preimage hunit_cont
-  have hZcompact : IsCompact Z := by
-    simpa [Z] using hcompact.inter_right hZclosed
-  obtain ⟨pbad, hpbad_neg⟩ :=
-    failure_unitSlab (I := I) (M := M) G S epsilon delta t0 t0
-      (t0 + delta) hfail
-  have hZne : Z.Nonempty := ⟨pbad, le_of_lt hpbad_neg⟩
-  obtain ⟨p1, hp1Z, hmin⟩ :=
-    hZcompact.exists_isMinOn hZne
-      (metricUnitSlab_timeVal_cont (I := I) (M := M) G t0 (t0 + delta)).continuousOn
+  have htime : Continuous (fun p : slab => p.1.1) :=
+    metricUnitSlab_timeVal_cont (I := I) (M := M) G t0 (t0 + delta)
+  have h0 : ∀ p : slab, p.1.1 = t0 -> 0 < φ p := by
+    intro p hp
+    have hvne : MetricUnitTangent.vec (I := I) (M := M) p.2 ≠ 0 := by
+      intro hv
+      have hbad : (0 : Real) = 1 := by
+        simpa [hv] using MetricUnitTangent.unit (I := I) (M := M) p.2
+      norm_num at hbad
+    have hpos := hinit_pos (MetricUnitTangent.base (I := I) (M := M) p.2)
+      (MetricUnitTangent.vec (I := I) (M := M) p.2) hvne
+    simpa [φ, barrierUnitQuad, B, Sraw, hp] using hpos
+  have hneg : ∃ p : slab, p.1.1 ∈ Set.Icc t0 (t0 + delta) ∧ φ p < 0 := by
+    obtain ⟨pbad, hpbad⟩ :=
+      failure_unitSlab (I := I) (M := M) G S epsilon delta t0 t0
+        (t0 + delta) hfail
+    exact ⟨pbad, pbad.1.2, hpbad⟩
+  have hbelow : ∀ p : slab, p.1.1 ∈ Set.Ioc t0 (t0 + delta) -> φ p < 0 ->
+      ∀ᶠ s in nhdsWithin (p.1.1) (Set.Iio (p.1.1)),
+        s ∈ Set.Icc t0 (t0 + delta) ∧
+          ∃ q : slab, q.1.1 = s ∧ φ q < 0 := by
+    intro p hpIoc hpneg
+    let x : M := MetricUnitTangent.base (I := I) (M := M) p.2
+    let v : TangentSpace I x := MetricUnitTangent.vec (I := I) (M := M) p.2
+    have hpIcc : p.1.1 ∈ Set.Icc t0 (t0 + delta) := ⟨hpIoc.1.le, hpIoc.2⟩
+    have hcontAt : ContinuousWithinAt (fun s : Real => B s x v v)
+        (Set.Icc t0 (t0 + delta)) p.1.1 :=
+      (hfixed_cont x v).continuousWithinAt hpIcc
+    have hnegB : B p.1.1 x v v < 0 := by
+      simpa [φ, barrierUnitQuad, B, Sraw, x, v] using hpneg
+    have hpre : {s : Real | B s x v v < 0} ∈
+        nhdsWithin p.1.1 (Set.Icc t0 (t0 + delta)) :=
+      hcontAt.preimage_mem_nhdsWithin (isOpen_Iio.mem_nhds hnegB)
+    obtain ⟨U, hU, hUsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hpre
+    have hU' : U ∩ Set.Ioi t0 ∈ 𝓝 p.1.1 :=
+      inter_mem hU (Ioi_mem_nhds hpIoc.1)
+    filter_upwards [nhdsWithin_le_nhds hU', self_mem_nhdsWithin] with s hs hst
+    have hsI : s ∈ Set.Icc t0 (t0 + delta) :=
+      ⟨hs.2.le, hst.le.trans hpIoc.2⟩
+    have hsneg : B s x v v < 0 := hUsub ⟨hs.1, hsI⟩
+    obtain ⟨q, hqtime, hqneg⟩ :=
+      negBarrier_unitSlab (I := I) (M := M) G S epsilon delta t0 t0
+        (t0 + delta) s hsI x v hsneg
+    exact ⟨hsI, q, hqtime, hqneg⟩
+  obtain ⟨p1, hp1t, hp1null, hp1nonneg⟩ :=
+    DifferentialGeometry.Topology.exists_first_zero_of_compact_time htime hunit_cont hcompact
+      h0 hneg hbelow
   let t1 : Real := p1.1.1
   let x1 : M := MetricUnitTangent.base (I := I) (M := M) p1.2
   let v1 : TangentSpace I x1 := MetricUnitTangent.vec (I := I) (M := M) p1.2
-  have hp1_time : t1 ∈ Set.Icc t0 (t0 + delta) := by
-    simp [t1]
-  have hp1_nonpos : φ p1 ≤ 0 := hp1Z
   have hv1_ne : v1 ≠ 0 := by
     intro hv
     have hbad : (0 : Real) = 1 := by
-      simpa [v1, hv] using
-        (MetricUnitTangent.unit (I := I) (M := M) p1.2)
+      simpa [v1, hv] using MetricUnitTangent.unit (I := I) (M := M) p1.2
     norm_num at hbad
-  have ht1_ne_t0 : t1 ≠ t0 := by
-    intro ht1eq
-    have hpos : 0 < φ p1 := by
-      have hpos_raw := hinit_pos x1 v1 hv1_ne
-      simpa [φ, barrierUnitQuad, Sraw, B, t1, x1, v1, ht1eq] using hpos_raw
-    linarith
-  have ht1_gt : t0 < t1 := lt_of_le_of_ne hp1_time.1 (Ne.symm ht1_ne_t0)
-  have hnonneg_until :
-      ∀ t, t ∈ Set.Icc t0 t1 ->
-        ∀ x, TwoTensorNonnegativeAt (I := I) (M := M) (B t) x := by
-    intro t ht x v
-    by_contra hnot
-    have hneg : B t x v v < 0 := lt_of_not_ge hnot
-    have ht_full : t ∈ Set.Icc t0 (t0 + delta) :=
-      ⟨ht.1, le_trans ht.2 hp1_time.2⟩
-    rcases lt_or_eq_of_le ht.2 with hlt | heq
-    · obtain ⟨q, hq_time, hqneg⟩ :=
-        negBarrier_unitSlab (I := I) (M := M) G S epsilon delta t0
-          t0 (t0 + delta) t ht_full x v (by simpa [B, Sraw] using hneg)
-      have hqZ : q ∈ Z := by
-        change barrierUnitQuad (I := I) (M := M) G Sraw epsilon delta t0 t0
-          (t0 + delta) q ≤ 0
-        rw [hSraw]
-        exact le_of_lt hqneg
-      have hmin_q := hmin hqZ
-      have hqtime : q.1.1 = t := hq_time
-      have ht1_le_t : t1 ≤ t := by
-        have ht1_le_q : (p1.1.1 : Real) ≤ q.1.1 := by
-          exact (Subtype.coe_le_coe).2 hmin_q
-        simpa [t1, hqtime] using ht1_le_q
-      linarith
-    · have hneg_t1 :
-          B t1 x v v < 0 := by
-        simpa [heq] using hneg
-      obtain ⟨s, hs_full, hs_lt, hsneg⟩ :=
-        exists_left_neg_of_continuousOn (a := t0) (b := t1)
-          (c := t0 + delta) ht1_gt hp1_time.2
-          (by simpa [B, Sraw] using hfixed_cont x v)
-          hneg_t1
-      obtain ⟨q, hq_time, hqneg⟩ :=
-        negBarrier_unitSlab (I := I) (M := M) G S epsilon delta t0
-          t0 (t0 + delta) s hs_full x v (by simpa [B, Sraw] using hsneg)
-      have hqZ : q ∈ Z := by
-        change barrierUnitQuad (I := I) (M := M) G Sraw epsilon delta t0 t0
-          (t0 + delta) q ≤ 0
-        rw [hSraw]
-        exact le_of_lt hqneg
-      have hmin_q := hmin hqZ
-      have hqtime : q.1.1 = s := hq_time
-      have ht1_le_s : t1 ≤ s := by
-        have ht1_le_q : (p1.1.1 : Real) ≤ q.1.1 := by
-          exact (Subtype.coe_le_coe).2 hmin_q
-        simpa [t1, hqtime] using ht1_le_q
-      linarith
-  have hnonneg_p1 : 0 ≤ φ p1 := by
-    have hquad :=
-      hnonneg_until t1 ⟨le_of_lt ht1_gt, le_rfl⟩ x1 v1
-    simpa [φ, barrierUnitQuad, B, Sraw, t1, x1, v1] using hquad
-  have hnullφ : φ p1 = 0 := le_antisymm hp1_nonpos hnonneg_p1
   refine Nonempty.intro
     { t1 := t1
       x1 := x1
       v := v1
-      t1_mem := ⟨ht1_gt, hp1_time.2⟩
+      t1_mem := hp1t
       v_ne_zero := hv1_ne
-      unit := by
-        exact MetricUnitTangent.unit (I := I) (M := M) p1.2
+      unit := MetricUnitTangent.unit (I := I) (M := M) p1.2
       nonnegative_until := ?_
       null := ?_ }
-  · intro t ht x
-    simpa [B, Sraw] using hnonneg_until t ht x
-  · simpa [φ, barrierUnitQuad, B, Sraw, t1, x1, v1] using hnullφ
+  · intro t ht x v
+    by_contra hnot
+    have hnegV : B t x v v < 0 := lt_of_not_ge hnot
+    obtain ⟨u, hunitu, hnegu⟩ :=
+      negBarrier_unit (I := I) (M := M) G S epsilon delta t0 t x v
+        (by simpa [B, Sraw] using hnegV)
+    have htfull : t ∈ Set.Icc t0 (t0 + delta) := ⟨ht.1, ht.2.trans hp1t.2⟩
+    let q : slab :=
+      ⟨⟨t, htfull⟩, (⟨(⟨x, u⟩ : TangentBundle I M), hunitu⟩ :
+        MetricUnitTangent (I := I) (M := M) (G t))⟩
+    have hqnonneg : 0 ≤ φ q := hp1nonneg q ⟨ht.1, ht.2⟩
+    have hqu : 0 ≤ B t x u u := by
+      simpa [φ, barrierUnitQuad, q, B, Sraw] using hqnonneg
+    have hqu' : B t x u u < 0 := by simpa [B, Sraw] using hnegu
+    linarith
+  · simpa [φ, barrierUnitQuad, B, Sraw, t1, x1, v1] using hp1null
 
 end TensorFirstNullCompactnessOn
 
@@ -204,117 +184,96 @@ theorem of_section_timeSlab
   classical
   let Sraw : TwoTensorFamily (I := I) (M := M) :=
     twoTensorSecToFamily (I := I) (M := M) S
-  have hSraw : Sraw = twoTensorSecToFamily (I := I) (M := M) S := rfl
   let B : TwoTensorFamily (I := I) (M := M) :=
     tensorBarrierFamily (I := I) (M := M) G Sraw epsilon delta t0
-  let slab := MetricUnitTangentTimeSlab (I := I) (M := M) G
-    (Set.Icc t0 (t0 + delta))
+  let K : Set Real := Set.Icc t0 (t0 + delta)
+  let slab := MetricUnitTangentTimeSlab (I := I) (M := M) G K
   let φ : slab -> Real :=
-    barrierTimeSlabQuad (I := I) (M := M) G Sraw epsilon delta t0
-      (Set.Icc t0 (t0 + delta))
-  let Z : Set slab := {p | φ p ≤ 0}
+    barrierTimeSlabQuad (I := I) (M := M) G Sraw epsilon delta t0 K
   refine ⟨?_⟩
   intro hinit_pos hfail
-  have hZclosed : IsClosed Z := by
-    have hclosed : IsClosed ((Set.Iic (0 : Real)) : Set Real) := isClosed_Iic
-    change IsClosed (φ ⁻¹' Set.Iic 0)
-    change IsClosed
-      (barrierTimeSlabQuad (I := I) (M := M) G Sraw epsilon delta t0
-        (Set.Icc t0 (t0 + delta)) ⁻¹' Set.Iic 0)
-    rw [hSraw]
-    exact hclosed.preimage hunit_cont
-  have hZcompact : IsCompact Z := by
-    simpa [Z] using hcompact.inter_right hZclosed
-  obtain ⟨pbad, hpbad_neg⟩ :=
-    failure_timeSlab (I := I) (M := M) G S epsilon delta t0
-      (K := Set.Icc t0 (t0 + delta)) hfail
-  have hZne : Z.Nonempty := ⟨pbad, le_of_lt hpbad_neg⟩
-  obtain ⟨p1, hp1Z, hmin⟩ :=
-    hZcompact.exists_isMinOn hZne
-      (metricUnitTimeSlab_timeVal_cont (I := I) (M := M)
-        G (Set.Icc t0 (t0 + delta))).continuousOn
+  have htime : Continuous (fun p : slab => MetricUnitTangentTimeSlab.time (I := I) (M := M) p) :=
+    metricUnitTimeSlab_timeVal_cont (I := I) (M := M) G K
+  have h0 : ∀ p : slab, MetricUnitTangentTimeSlab.time (I := I) (M := M) p = t0 -> 0 < φ p := by
+    intro p hp
+    have hvne : MetricUnitTangentTimeSlab.vec (I := I) (M := M) p ≠ 0 := by
+      intro hv
+      have hbad : (0 : Real) = 1 := by
+        simpa [hv] using MetricUnitTangentTimeSlab.unit (I := I) (M := M) p
+      norm_num at hbad
+    have hpos := hinit_pos (MetricUnitTangentTimeSlab.base (I := I) (M := M) p)
+      (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p) hvne
+    simpa [φ, barrierTimeSlabQuad, B, Sraw, hp] using hpos
+  have hneg : ∃ p : slab, MetricUnitTangentTimeSlab.time (I := I) (M := M) p ∈ K ∧ φ p < 0 := by
+    obtain ⟨pbad, hpbad⟩ :=
+      failure_timeSlab (I := I) (M := M) G S epsilon delta t0 (K := K) hfail
+    exact ⟨pbad, MetricUnitTangentTimeSlab.time_mem (I := I) (M := M) pbad, hpbad⟩
+  have hbelow : ∀ p : slab,
+      MetricUnitTangentTimeSlab.time (I := I) (M := M) p ∈ Set.Ioc t0 (t0 + delta) ->
+      φ p < 0 ->
+      ∀ᶠ s in nhdsWithin (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
+        (Set.Iio (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)),
+        s ∈ K ∧ ∃ q : slab,
+          MetricUnitTangentTimeSlab.time (I := I) (M := M) q = s ∧ φ q < 0 := by
+    intro p hpIoc hpneg
+    let x : M := MetricUnitTangentTimeSlab.base (I := I) (M := M) p
+    let v : TangentSpace I x := MetricUnitTangentTimeSlab.vec (I := I) (M := M) p
+    have hpIcc : MetricUnitTangentTimeSlab.time (I := I) (M := M) p ∈ Set.Icc t0 (t0 + delta) :=
+      ⟨hpIoc.1.le, hpIoc.2⟩
+    have hcontAt : ContinuousWithinAt (fun s : Real => B s x v v)
+        (Set.Icc t0 (t0 + delta)) (MetricUnitTangentTimeSlab.time (I := I) (M := M) p) :=
+      (hfixed_cont x v).continuousWithinAt hpIcc
+    have hnegB : B (MetricUnitTangentTimeSlab.time (I := I) (M := M) p) x v v < 0 := by
+      simpa [φ, barrierTimeSlabQuad, B, Sraw, x, v] using hpneg
+    have hpre : {s : Real | B s x v v < 0} ∈
+        nhdsWithin (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
+          (Set.Icc t0 (t0 + delta)) :=
+      hcontAt.preimage_mem_nhdsWithin (isOpen_Iio.mem_nhds hnegB)
+    obtain ⟨U, hU, hUsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hpre
+    have hU' : U ∩ Set.Ioi t0 ∈ 𝓝 (MetricUnitTangentTimeSlab.time (I := I) (M := M) p) :=
+      inter_mem hU (Ioi_mem_nhds hpIoc.1)
+    filter_upwards [nhdsWithin_le_nhds hU', self_mem_nhdsWithin] with s hs hst
+    have hsI : s ∈ Set.Icc t0 (t0 + delta) :=
+      ⟨hs.2.le, hst.le.trans hpIoc.2⟩
+    have hsneg : B s x v v < 0 := hUsub ⟨hs.1, hsI⟩
+    obtain ⟨q, hqtime, hqneg⟩ :=
+      negBarrier_timeSlab (I := I) (M := M) G S epsilon delta t0 s (K := K) hsI x v hsneg
+    exact ⟨hsI, q, hqtime, hqneg⟩
+  obtain ⟨p1, hp1t, hp1null, hp1nonneg⟩ :=
+    DifferentialGeometry.Topology.exists_first_zero_of_compact_time htime hunit_cont hcompact
+      h0 hneg hbelow
   let t1 : Real := MetricUnitTangentTimeSlab.time (I := I) (M := M) p1
   let x1 : M := MetricUnitTangentTimeSlab.base (I := I) (M := M) p1
-  let v1 : TangentSpace I x1 :=
-    MetricUnitTangentTimeSlab.vec (I := I) (M := M) p1
-  have hp1_time : t1 ∈ Set.Icc t0 (t0 + delta) := by
-    simpa [t1] using
-      (MetricUnitTangentTimeSlab.time_mem (I := I) (M := M) p1)
-  have hp1_nonpos : φ p1 ≤ 0 := hp1Z
+  let v1 : TangentSpace I x1 := MetricUnitTangentTimeSlab.vec (I := I) (M := M) p1
   have hv1_ne : v1 ≠ 0 := by
     intro hv
     have hbad : (0 : Real) = 1 := by
-      simpa [v1, hv] using
-        (MetricUnitTangentTimeSlab.unit (I := I) (M := M) p1)
+      simpa [v1, hv] using MetricUnitTangentTimeSlab.unit (I := I) (M := M) p1
     norm_num at hbad
-  have ht1_ne_t0 : t1 ≠ t0 := by
-    intro ht1eq
-    have hpos : 0 < φ p1 := by
-      have hpos_raw := hinit_pos x1 v1 hv1_ne
-      simpa [φ, barrierTimeSlabQuad, Sraw, B, t1, x1, v1, ht1eq] using hpos_raw
-    linarith
-  have ht1_gt : t0 < t1 := lt_of_le_of_ne hp1_time.1 (Ne.symm ht1_ne_t0)
-  have hnonneg_until :
-      ∀ t, t ∈ Set.Icc t0 t1 ->
-        ∀ x, TwoTensorNonnegativeAt (I := I) (M := M) (B t) x := by
-    intro t ht x v
-    by_contra hnot
-    have hneg : B t x v v < 0 := lt_of_not_ge hnot
-    have ht_full : t ∈ Set.Icc t0 (t0 + delta) :=
-      ⟨ht.1, le_trans ht.2 hp1_time.2⟩
-    rcases lt_or_eq_of_le ht.2 with hlt | heq
-    · obtain ⟨q, hq_time, hqneg⟩ :=
-        negBarrier_timeSlab (I := I) (M := M) G S epsilon delta t0 t
-          (K := Set.Icc t0 (t0 + delta)) ht_full x v
-          (by simpa [B, Sraw] using hneg)
-      have hqZ : q ∈ Z := by
-        change barrierTimeSlabQuad (I := I) (M := M) G Sraw epsilon delta t0
-          (Set.Icc t0 (t0 + delta)) q ≤ 0
-        rw [hSraw]
-        exact le_of_lt hqneg
-      have hmin_q := hmin hqZ
-      have ht1_le_t : t1 ≤ t := by
-        simpa [t1, hq_time] using hmin_q
-      linarith
-    · have hneg_t1 :
-          B t1 x v v < 0 := by
-        simpa [heq] using hneg
-      obtain ⟨s, hs_full, hs_lt, hsneg⟩ :=
-        exists_left_neg_of_continuousOn (a := t0) (b := t1)
-          (c := t0 + delta) ht1_gt hp1_time.2
-          (by simpa [B, Sraw] using hfixed_cont x v)
-          hneg_t1
-      obtain ⟨q, hq_time, hqneg⟩ :=
-        negBarrier_timeSlab (I := I) (M := M) G S epsilon delta t0 s
-          (K := Set.Icc t0 (t0 + delta)) hs_full x v
-          (by simpa [B, Sraw] using hsneg)
-      have hqZ : q ∈ Z := by
-        change barrierTimeSlabQuad (I := I) (M := M) G Sraw epsilon delta t0
-          (Set.Icc t0 (t0 + delta)) q ≤ 0
-        rw [hSraw]
-        exact le_of_lt hqneg
-      have hmin_q := hmin hqZ
-      have ht1_le_s : t1 ≤ s := by
-        simpa [t1, hq_time] using hmin_q
-      linarith
-  have hnonneg_p1 : 0 ≤ φ p1 := by
-    have hquad :=
-      hnonneg_until t1 ⟨le_of_lt ht1_gt, le_rfl⟩ x1 v1
-    simpa [φ, barrierTimeSlabQuad, B, Sraw, t1, x1, v1] using hquad
-  have hnullφ : φ p1 = 0 := le_antisymm hp1_nonpos hnonneg_p1
   refine Nonempty.intro
     { t1 := t1
       x1 := x1
       v := v1
-      t1_mem := ⟨ht1_gt, hp1_time.2⟩
+      t1_mem := hp1t
       v_ne_zero := hv1_ne
-      unit := by
-        exact MetricUnitTangentTimeSlab.unit (I := I) (M := M) p1
+      unit := MetricUnitTangentTimeSlab.unit (I := I) (M := M) p1
       nonnegative_until := ?_
       null := ?_ }
-  · intro t ht x
-    simpa [B, Sraw] using hnonneg_until t ht x
-  · simpa [φ, barrierTimeSlabQuad, B, Sraw, t1, x1, v1] using hnullφ
+  · intro t ht x v
+    by_contra hnot
+    have hnegV : B t x v v < 0 := lt_of_not_ge hnot
+    obtain ⟨u, hunitu, hnegu⟩ :=
+      negBarrier_unit (I := I) (M := M) G S epsilon delta t0 t x v
+        (by simpa [B, Sraw] using hnegV)
+    have htfull : t ∈ Set.Icc t0 (t0 + delta) := ⟨ht.1, ht.2.trans hp1t.2⟩
+    let q : slab :=
+      ⟨(⟨t, htfull⟩, (⟨x, u⟩ : TangentBundle I M)), hunitu⟩
+    have hqnonneg : 0 ≤ φ q := hp1nonneg q ⟨ht.1, ht.2⟩
+    have hqu : 0 ≤ B t x u u := by
+      simpa [φ, barrierTimeSlabQuad, q, B, Sraw] using hqnonneg
+    have hqu' : B t x u u < 0 := by simpa [B, Sraw] using hnegu
+    linarith
+  · simpa [φ, barrierTimeSlabQuad, B, Sraw, t1, x1, v1] using hp1null
 
 end TensorFirstNullCompactnessOn
 

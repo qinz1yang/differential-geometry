@@ -3,6 +3,8 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.InnerProductSpace.LinearMap
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 namespace DifferentialGeometry.Analysis.Convex
 
@@ -43,6 +45,19 @@ theorem isClosed_normalCone (C : Set E) (p : E) : IsClosed (normalCone C p) := b
       isClosed_le (continuous_id.inner continuous_const) continuous_const
   · simp [normalCone, hp]
 
+theorem inner_nonpos_of_mem_normalCone_of_mem_posTangentConeAt {C : Set E} {p ν v : E}
+    (hν : ν ∈ normalCone C p) (hv : v ∈ posTangentConeAt C p) :
+    inner ℝ ν v ≤ 0 := by
+  have hmax : IsMaxOn (fun y : E => inner ℝ ν y) C p := by
+    intro y hy
+    have h := hν.2 y hy
+    rw [inner_sub_right] at h
+    exact sub_nonpos.mp h
+  have hderiv : HasFDerivAt (fun y : E => inner ℝ ν y) (innerSL ℝ ν) p := by
+    change HasFDerivAt (innerSL ℝ ν) (innerSL ℝ ν) p
+    exact (innerSL ℝ ν).hasFDerivAt
+  exact hmax.isLocalMaxOn.hasFDerivWithinAt_nonpos hderiv.hasFDerivWithinAt hv
+
 theorem sub_mem_normalCone_iff {C : Set E} (hC : Convex ℝ C) {z p : E} (hp : p ∈ C) :
     z - p ∈ normalCone C p ↔ ‖z - p‖ = Metric.infDist z C := by
   simp only [mem_normalCone, hp, true_and]
@@ -60,17 +75,6 @@ theorem eq_of_sub_mem_normalCone {C : Set E} {z p q : E}
   have hzero : inner ℝ (p - q) (p - q) = 0 :=
     le_antisymm (by rw [hsum]; exact add_nonpos h1 h2) (real_inner_self_nonneg)
   exact sub_eq_zero.mp (inner_self_eq_zero.mp hzero)
-
-theorem existsUnique_norm_sub_eq_infDist {C : Set E}
-    (hne : C.Nonempty) (hcomplete : IsComplete C) (hconvex : Convex ℝ C) (z : E) :
-    ∃! p, p ∈ C ∧ ‖z - p‖ = Metric.infDist z C := by
-  obtain ⟨p, hp, hmin⟩ := exists_norm_eq_iInf_of_complete_convex hne hcomplete hconvex z
-  have hpmin : ‖z - p‖ = Metric.infDist z C := by
-    rw [Metric.infDist_eq_iInf]
-    simpa only [dist_eq_norm] using hmin
-  refine ⟨p, ⟨hp, hpmin⟩, fun q hq => ?_⟩
-  exact eq_of_sub_mem_normalCone ((sub_mem_normalCone_iff hconvex hq.1).mpr hq.2)
-    ((sub_mem_normalCone_iff hconvex hp).mpr hpmin)
 
 theorem inner_sub_le_infDist_of_mem_normalCone {C : Set E} {p ν : E}
     (hν : ν ∈ normalCone C p) (hνnorm : ‖ν‖ ≤ 1) (y : E) :
@@ -90,15 +94,39 @@ theorem exists_unit_mem_normalCone_of_notMem {C : Set E}
     ∃ p ∈ C, ‖z - p‖ = Metric.infDist z C ∧
       ‖‖z - p‖⁻¹ • (z - p)‖ = 1 ∧ ‖z - p‖⁻¹ • (z - p) ∈ normalCone C p ∧
       ∀ y : E, inner ℝ (‖z - p‖⁻¹ • (z - p)) (y - p) ≤ Metric.infDist y C := by
-  obtain ⟨p, ⟨hp, hmin⟩, _⟩ := existsUnique_norm_sub_eq_infDist hne hcomplete hconvex z
-  have hne : z - p ≠ 0 := fun h => hz (sub_eq_zero.mp h ▸ hp)
+  obtain ⟨p, hp, hmin⟩ := exists_norm_eq_iInf_of_complete_convex hne hcomplete hconvex z
+  have hmin' : ‖z - p‖ = Metric.infDist z C := by
+    rw [Metric.infDist_eq_iInf]
+    simpa only [dist_eq_norm] using hmin
+  have hzp : z - p ≠ 0 := fun h => hz (sub_eq_zero.mp h ▸ hp)
   have hnorm : ‖‖z - p‖⁻¹ • (z - p)‖ = 1 := by
     rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
-      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hne)]
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hzp)]
   have hnormal : ‖z - p‖⁻¹ • (z - p) ∈ normalCone C p :=
     smul_mem_normalCone (inv_nonneg.mpr (norm_nonneg _))
-      ((sub_mem_normalCone_iff hconvex hp).mpr hmin)
-  exact ⟨p, hp, hmin, hnorm, hnormal,
+      ((sub_mem_normalCone_iff hconvex hp).mpr hmin')
+  exact ⟨p, hp, hmin', hnorm, hnormal,
     inner_sub_le_infDist_of_mem_normalCone hnormal hnorm.le⟩
+
+theorem existsUnique_norm_sub_eq_infDist {C : Set E}
+    (hne : C.Nonempty) (hcomplete : IsComplete C) (hconvex : Convex ℝ C) (z : E) :
+    ∃! p, p ∈ C ∧ ‖z - p‖ = Metric.infDist z C := by
+  by_cases hz : z ∈ C
+  · refine ⟨z, ⟨hz, ?_⟩, ?_⟩
+    · rw [sub_self, norm_zero, Metric.infDist_zero_of_mem hz]
+    · intro q hq
+      have hq' : ‖z - q‖ = 0 := by
+        rw [hq.2, Metric.infDist_zero_of_mem hz]
+      exact (sub_eq_zero.mp (norm_eq_zero.mp hq')).symm
+  · obtain ⟨p, hp, hmin, -, hnormal, -⟩ :=
+      exists_unit_mem_normalCone_of_notMem hne hcomplete hconvex hz
+    refine ⟨p, ⟨hp, hmin⟩, fun q hq => ?_⟩
+    have hqnormal : z - q ∈ normalCone C q :=
+      (sub_mem_normalCone_iff hconvex hq.1).mpr hq.2
+    have hpnormal : z - p ∈ normalCone C p := by
+      have hzp : z - p ≠ 0 := fun h => hz (sub_eq_zero.mp h ▸ hp)
+      have h := smul_mem_normalCone (norm_nonneg (z - p)) hnormal
+      rwa [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hzp), one_smul] at h
+    exact (eq_of_sub_mem_normalCone (C := C) (z := z) (p := p) (q := q) hpnormal hqnormal).symm
 
 end DifferentialGeometry.Analysis.Convex

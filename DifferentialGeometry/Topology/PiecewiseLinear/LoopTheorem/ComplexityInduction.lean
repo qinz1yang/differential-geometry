@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchDescent
+import DifferentialGeometry.Topology.Combinatorics.WellFoundedDescent
 
 open Set Topology
 
@@ -47,23 +48,16 @@ theorem exists_complexity_eq_zero_of_descendingSurgery_of_motive
     ∃ (D' : SingularTwoCell M) (hD' : NormalSingularCellData D' BdM B),
       hD'.singularSet.complexity = 0 ∧ D'.IsNonsingular ∧
       doublePointSet D' D'.domain = ∅ ∧ motive D' hD' := by
-  have key : ∀ n : ℕ, ∀ (D₀ : SingularTwoCell M) (hD₀ : NormalSingularCellData D₀ BdM B),
-      hD₀.singularSet.complexity = n → motive D₀ hD₀ →
-      ∃ (D' : SingularTwoCell M) (hD' : NormalSingularCellData D' BdM B),
-        hD'.singularSet.complexity = 0 ∧ D'.IsNonsingular ∧
-        doublePointSet D' D'.domain = ∅ ∧ motive D' hD' := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | h n inductionHypothesis =>
-      intro D₀ hD₀ hn hD₀motive
-      by_cases hzero : hD₀.singularSet.complexity = 0
-      · exact ⟨D₀, hD₀, hzero, hD₀.complexity_eq_zero_iff.mp hzero,
-          hD₀.doublePointSet_eq_empty_of_complexity_eq_zero hzero, hD₀motive⟩
-      · obtain ⟨S, hS⟩ := step D₀ hD₀ hzero hD₀motive
-        refine inductionHypothesis S.normal.singularSet.complexity ?_ S.cell S.normal rfl hS
-        rw [← hn]
-        exact S.complexity_lt
-  exact key hD.singularSet.complexity D hD rfl hmotive
+  let State := (D : SingularTwoCell M) × NormalSingularCellData D BdM B
+  let measure : State → ℕ := fun p => p.2.singularSet.complexity
+  obtain ⟨⟨D', hD'⟩, hzero, hmotive'⟩ :=
+    Combinatorics.exists_measure_eq_zero_of_step measure (fun p => motive p.1 p.2)
+      (fun p hne hp => by
+        obtain ⟨S, hSmotive⟩ := step p.1 p.2 hne hp
+        exact ⟨⟨S.cell, S.normal⟩, S.complexity_lt, hSmotive⟩)
+      ⟨D, hD⟩ hmotive
+  exact ⟨D', hD', hzero, hD'.complexity_eq_zero_iff.mp hzero,
+    hD'.doublePointSet_eq_empty_of_complexity_eq_zero hzero, hmotive'⟩
 
 theorem exists_complexity_eq_zero_of_descendingSurgery {X : Type v} [TopologicalSpace X]
     [PathConnectedSpace X] {x : X} {N : Subgroup (FundamentalGroup X x)} {ρ : X → M}

@@ -1,37 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Order.IntermediateValue
 
 noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal
-
-private theorem exists_interval_between_levels
-    {f : ℝ → ℝ} {ell A B : ℝ} (hell : 0 < ell)
-    (hf : ContinuousOn f (Icc 0 ell)) (h0 : f 0 < A) (hAB : A < B) (hB : B < f ell) :
-    ∃ a b : ℝ, 0 < a ∧ a < b ∧ b < ell ∧ f a = A ∧ f b = B ∧
-      ∀ t ∈ Icc a b, A ≤ f t ∧ f t ≤ B := by
-  let h : ℝ × Unit → ℝ := fun p => f p.1
-  have hh : ContinuousOn h (Icc 0 ell ×ˢ univ) := hf.comp continuous_fst.continuousOn (fun _ ht => ht.1)
-  obtain ⟨b, hb, _, hfb, hbefore, hball⟩ :=
-    hh.exists_first_level_of_compact hell.le (by intro _; exact h0.trans hAB)
-      ⟨(), hB.le⟩
-  have hbend : b < ell := lt_of_le_of_ne hb.2 (fun heq => hB.ne' (heq ▸ hfb))
-  have hfb' : f b = B := hfb
-  obtain ⟨a, ha, hfa, hafter⟩ :=
-    (hf.mono (Icc_subset_Icc le_rfl hb.2)).exists_eq_and_forall_gt hb.1.le h0.le
-      (hAB.trans_eq hfb'.symm)
-  have hapos : 0 < a := lt_of_le_of_ne ha.1 (fun heq => h0.ne (heq ▸ hfa))
-  refine ⟨a, b, hapos, ha.2, hbend, hfa, hfb', ?_⟩
-  intro t ht
-  constructor
-  · rcases lt_or_eq_of_le ht.1 with hat | rfl
-    · exact (hafter t ⟨hat, ht.2⟩).le
-    · exact hfa.ge
-  · rcases lt_or_eq_of_le ht.2 with htb | rfl
-    · exact (hbefore t ⟨ha.1.trans ht.1, htb⟩ ()).le
-    · exact hfb'.le
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
@@ -83,7 +58,7 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
     · exact (lt_of_not_ge hh).trans hA
   have hlast : B < metricScalarAt L.metric (gamma ell) := by nlinarith
   obtain ⟨u, v, hu, huv, hv, hRu, hRv, hband⟩ :=
-    exists_interval_between_levels hell hscalarContinuous hzero hAB hlast
+    ContinuousOn.exists_interval_between_levels hell hscalarContinuous hzero hAB hlast
   have hnecks : ∀ x ∈ gamma '' Icc u v, Nonempty (SpatialNeck L.metric α x) := by
     rintro x ⟨t, ht, rfl⟩
     have ht0 : 0 < t := hu.trans_le ht.1

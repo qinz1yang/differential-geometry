@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPara
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.Continuation
 
 set_option autoImplicit false
 
@@ -106,57 +107,72 @@ theorem canonicalBefore_end_of_continuation {ε C1 C2 qcan τmin : ℝ} {Ctime C
         G.CanonicalOn ε C1 C2 qcan τmin t₀ η) :
     G.CanonicalBefore ε C1 C2 qcan τmin s ∧ G.DerivativeBoundBefore Ctime qcan s ∧
       G.GradientBoundBefore Cgrad qcan s := by
-  set A : Set ℝ := {τ | τ ∈ Icc a s ∧ G.CanonicalBefore ε C1 C2 qcan τmin τ ∧
-    G.DerivativeBoundBefore Ctime qcan τ ∧ G.GradientBoundBefore Cgrad qcan τ}
-  have hmemA : a ∈ A :=
-    ⟨⟨le_rfl, G.lt.le⟩, G.canonicalBefore_start ε C1 C2 qcan τmin,
-      G.derivativeBoundBefore_start Ctime qcan, G.gradientBoundBefore_start Cgrad qcan⟩
-  have hne : A.Nonempty := ⟨_, hmemA⟩
-  have hbdd : BddAbove A := ⟨s, fun τ hτ => hτ.1.2⟩
-  have hTa : a ≤ sSup A := le_csSup hbdd hmemA
-  have hTs : sSup A ≤ s := csSup_le hne fun τ hτ => hτ.1.2
-  have hcanT : G.CanonicalBefore ε C1 C2 qcan τmin (sSup A) := by
-    intro y t ht hR hτ
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.1 y t ⟨ht.1, htτ⟩ hR hτ
-  have hderT : G.DerivativeBoundBefore Ctime qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hgradT : G.GradientBoundBefore Cgrad qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2 y t ⟨ht.1, htτ⟩ hR
-  rcases hTs.lt_or_eq with hlt | heq
-  · exfalso
-    have hNT : N (sSup A) := by
-      rcases hTa.lt_or_eq with hlt' | heq'
-      · exact hN (sSup A) ⟨hlt', hlt⟩ hcanT hderT hgradT
-      · rw [← heq']
+  let P : ℝ → Prop := fun t =>
+    G.CanonicalBefore ε C1 C2 qcan τmin t ∧
+      G.DerivativeBoundBefore Ctime qcan t ∧ G.GradientBoundBefore Cgrad qcan t
+  let N' : ℝ → Prop := fun t => if t = a then N a else N t
+  have hmono : ∀ ⦃t u⦄, a ≤ t → t ≤ u → P u → P t := by
+    intro t u hat htu hu
+    exact ⟨G.canonicalBefore_mono htu hu.1,
+      G.derivativeBoundBefore_mono htu hu.2.1,
+      G.gradientBoundBefore_mono htu hu.2.2⟩
+  have hN' : ∀ t, a ≤ t → t < s → P t → N' t := by
+    intro t hat hts ht
+    by_cases h : t = a
+    · simp [N', h, hNa]
+    · have hat' : a < t := lt_of_le_of_ne hat (Ne.symm h)
+      have hNt := hN t ⟨hat', hts⟩ ht.1 ht.2.1 ht.2.2
+      simp [N', h, hNt]
+  have hlimit : ∀ T, a ≤ T → T ≤ s → (∀ t, a ≤ t → t < T → P t) → P T := by
+    intro T haT hTs hbefore
+    refine ⟨?_, ?_, ?_⟩
+    · intro y t ht hR hτ
+      obtain ⟨u, htu, huT⟩ := exists_between ht.2
+      exact (hbefore u (ht.1.le.trans htu.le) huT).1 y t ⟨ht.1, htu⟩ hR hτ
+    · intro y t ht hR
+      obtain ⟨u, htu, huT⟩ := exists_between ht.2
+      exact (hbefore u (ht.1.le.trans htu.le) huT).2.1 y t ⟨ht.1, htu⟩ hR
+    · intro y t ht hR
+      obtain ⟨u, htu, huT⟩ := exists_between ht.2
+      exact (hbefore u (ht.1.le.trans htu.le) huT).2.2 y t ⟨ht.1, htu⟩ hR
+  have hstep : ∀ t, a ≤ t → t < s → P t → N' t →
+      ∃ u, t < u ∧ u ≤ s ∧ P u := by
+    intro t hat hts ht hNt
+    have hNt' : N t := by
+      by_cases h : t = a
+      · subst t
         exact hNa
-    obtain ⟨η, hη, hder, hgrad, hcan⟩ := hcont (sSup A) ⟨hTa, hlt⟩ hcanT hderT hgradT hNT
-    have hmem : min (sSup A + η) s ∈ A := by
-      refine ⟨⟨le_min (by linarith) G.lt.le, min_le_right _ _⟩, ?_, ?_, ?_⟩
-      · intro y t ht hR hτ
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hcanT y t ⟨ht.1, htT⟩ hR hτ
-        · exact hcan y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR hτ
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hderT y t ⟨ht.1, htT⟩ hR
-        · exact hder y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hgradT y t ⟨ht.1, htT⟩ hR
-        · exact hgrad y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-    have hle : min (sSup A + η) s ≤ sSup A := le_csSup hbdd hmem
-    have hgt : sSup A < min (sSup A + η) s := lt_min (by linarith) hlt
-    exact absurd hle (not_le.mpr hgt)
-  · rw [heq] at hcanT hderT hgradT
-    exact ⟨hcanT, hderT, hgradT⟩
+      · simpa [N', h] using hNt
+    obtain ⟨η, hη, hder, hgrad, hcan⟩ :=
+      hcont t ⟨hat, hts⟩ ht.1 ht.2.1 ht.2.2 hNt'
+    let u := min (t + η) s
+    have htu : t < u := lt_min (by linarith) hts
+    have hus : u ≤ s := min_le_right _ _
+    refine ⟨u, htu, hus, ?_, ?_, ?_⟩
+    · intro y v hv hR hτ
+      by_cases hvt : v < t
+      · exact ht.1 y v ⟨hv.1, hvt⟩ hR hτ
+      · exact hcan y v hv.1 (le_of_not_gt hvt)
+          (lt_of_lt_of_le hv.2 (min_le_left _ _))
+          (lt_of_lt_of_le hv.2 (min_le_right _ _)) hR hτ
+    · intro y v hv hR
+      by_cases hvt : v < t
+      · exact ht.2.1 y v ⟨hv.1, hvt⟩ hR
+      · exact hder y v hv.1 (le_of_not_gt hvt)
+          (lt_of_lt_of_le hv.2 (min_le_left _ _))
+          (lt_of_lt_of_le hv.2 (min_le_right _ _)) hR
+    · intro y v hv hR
+      by_cases hvt : v < t
+      · exact ht.2.2 y v ⟨hv.1, hvt⟩ hR
+      · exact hgrad y v hv.1 (le_of_not_gt hvt)
+          (lt_of_lt_of_le hv.2 (min_le_left _ _))
+          (lt_of_lt_of_le hv.2 (min_le_right _ _)) hR
+  have hPa : P a :=
+    ⟨G.canonicalBefore_start ε C1 C2 qcan τmin,
+      G.derivativeBoundBefore_start Ctime qcan,
+      G.gradientBoundBefore_start Cgrad qcan⟩
+  exact DifferentialGeometry.Analysis.property_at_endpoint_of_local_step G.lt.le
+    hmono hPa hN' hlimit hstep
 
 end OrientedThreeStage.IncomingSlab
 

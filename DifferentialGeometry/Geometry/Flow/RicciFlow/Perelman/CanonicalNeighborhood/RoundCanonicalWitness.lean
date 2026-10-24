@@ -46,6 +46,7 @@ import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 
 set_option autoImplicit false
 
@@ -167,11 +168,14 @@ def roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
 theorem roundSphereThree_secLower_zero :
     SecLower roundSphereThreeMetric 0 (Set.univ : Set RoundSphereThree) := by
   intro y hy v w
-  rw [zero_mul, roundSphereThree_constant_curvature]
-  have hcs := real_inner_mul_inner_self_le
-    (dIncl (n := 3) y v) (dIncl (n := 3) y w)
-  simp only [roundSphereThreeMetric, scaleMetric_inner, roundMetric_inner] at hcs ⊢
-  nlinarith [hcs]
+  rw [zero_mul]
+  exact metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature roundSphereThreeMetric y
+    (c := 1 / 6) (by norm_num) (fun a b => by
+      have hvec : (fun i : Fin 4 => ![a, b, b, a] i) = vec4 a b b a := by
+        funext i
+        fin_cases i <;> simp [vec4]
+      rw [← hvec]
+      exact roundSphereThree_constant_curvature y a b) v w
 
 theorem roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
     curvatureOperatorLowerBoundAt (I := I3) roundSphereThreeMetric y

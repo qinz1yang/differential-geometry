@@ -7,6 +7,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import Mathlib.Logic.Relation
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise308Nested
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+import DifferentialGeometry.Topology.FundamentalGroup.Carrying
 
 open Set Topology
 
@@ -108,11 +109,6 @@ theorem section34Dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
   | edgeArc i => simp [section34Dim] at hl
   | markedPoint p => simp [section34Dim] at hl
 
-def CarriesFundamentalGroupOnto {Y : Type*} [TopologicalSpace Y] (J T : Set Y) : Prop :=
-  J ⊆ T ∧ ∀ (hJT : J ⊆ T) (b : J),
-    Function.Surjective
-      (FundamentalGroup.map (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, T)) b)
-
 section Generator
 
 theorem fundamentalGroup_map_continuousMap_comp {X Y Z : Type*} [TopologicalSpace X]
@@ -131,55 +127,9 @@ theorem carriesFundamentalGroupOnto_of_homeomorph {Y Z : Type*} [TopologicalSpac
     [TopologicalSpace Z] {J T : Set Y} {J' T' : Set Z} (hJT : J ⊆ T) (hJT' : J' ⊆ T')
     (Φ : T ≃ₜ T') (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : Z) ∈ J')
     (hcarry : CarriesFundamentalGroupOnto J' T') :
-    CarriesFundamentalGroupOnto J T := by
-  have hto : ∀ y : J, ((Φ (inclusion hJT y) : T') : Z) ∈ J' :=
-    fun y => (hΦ (inclusion hJT y)).1 y.2
-  have hfrom : ∀ z : J', ((Φ.symm (inclusion hJT' z) : T) : Y) ∈ J := by
-    intro z
-    refine (hΦ (Φ.symm (inclusion hJT' z))).2 ?_
-    rw [Φ.apply_symm_apply]
-    exact z.2
-  let ΦJ : J ≃ₜ J' :=
-    { toFun := fun y => ⟨_, hto y⟩
-      invFun := fun z => ⟨_, hfrom z⟩
-      left_inv := fun y => Subtype.ext (by
-        change ((Φ.symm (Φ (inclusion hJT y)) : T) : Y) = (y : Y)
-        rw [Φ.symm_apply_apply])
-      right_inv := fun z => Subtype.ext (by
-        change ((Φ (Φ.symm (inclusion hJT' z)) : T') : Z) = (z : Z)
-        rw [Φ.apply_symm_apply])
-      continuous_toFun :=
-        (continuous_subtype_val.comp (Φ.continuous.comp (continuous_inclusion hJT))).subtype_mk _
-      continuous_invFun :=
-        (continuous_subtype_val.comp
-          (Φ.symm.continuous.comp (continuous_inclusion hJT'))).subtype_mk _ }
-  refine ⟨hJT, fun hsub b => ?_⟩
-  set i : C(J, T) := ⟨inclusion hsub, continuous_inclusion hsub⟩ with hidef
-  set i' : C(J', T') := ⟨inclusion hJT', continuous_inclusion hJT'⟩ with hi'def
-  set Φc : C(T, T') := ⟨Φ, Φ.continuous⟩ with hΦcdef
-  set ΦJc : C(J, J') := ⟨ΦJ, ΦJ.continuous⟩ with hΦJcdef
-  have hsquare : i'.comp ΦJc = Φc.comp i := by
-    apply ContinuousMap.ext
-    intro y
-    apply Subtype.ext
-    rfl
-  have hΦbij : Function.Bijective (FundamentalGroup.map Φc (i b)) :=
-    DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
-      Φ.symm.toHomotopyEquiv Φc (fun x => Φ.symm_apply_apply x) (i b)
-  have hΦJsurj : Function.Surjective (FundamentalGroup.map ΦJc b) :=
-    (DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
-      ΦJ.symm.toHomotopyEquiv ΦJc (fun x => ΦJ.symm_apply_apply x) b).2
-  have hsurj' : Function.Surjective (FundamentalGroup.map i' (ΦJc b)) := hcarry.2 hJT' (ΦJc b)
-  have key : Function.Surjective (FundamentalGroup.map (Φc.comp i) b) := by
-    rw [← hsquare, fundamentalGroup_map_continuousMap_comp]
-    intro z
-    obtain ⟨y, hy⟩ := hsurj' z
-    obtain ⟨s, hs⟩ := hΦJsurj y
-    exact ⟨s, by rw [MonoidHom.comp_apply, hs, hy]⟩
-  rw [fundamentalGroup_map_continuousMap_comp] at key
-  intro t
-  obtain ⟨s, hs⟩ := key (FundamentalGroup.map Φc (i b) t)
-  exact ⟨s, hΦbij.1 hs⟩
+    CarriesFundamentalGroupOnto J T :=
+  (DifferentialGeometry.Topology.carriesFundamentalGroupOnto_iff_of_homeomorph
+    hJT hJT' Φ hΦ).mpr hcarry
 
 theorem carriesFundamentalGroupOnto_of_nestedSolidTorus {Y : Type*} [TopologicalSpace Y]
     {J T : Set Y} {S₁ S₂ Te Je : Set (EuclideanSpace ℝ (Fin 3))} (hJT : J ⊆ T)
@@ -189,8 +139,9 @@ theorem carriesFundamentalGroupOnto_of_nestedSolidTorus {Y : Type*} [Topological
     (hshell : IsToroidalShell (closure (S₂ \ S₁)) (frontier S₁) (frontier S₂))
     (hspine : IsSpine S₁ Je) (hJe : Je ⊆ Te) :
     CarriesFundamentalGroupOnto J T := by
-  refine carriesFundamentalGroupOnto_of_homeomorph hJT hJe Φ hΦ ⟨hJe, fun hsub b => ?_⟩
-  exact (moise308Nested S₁ Te S₂ Je hS₁ hS₂ hTe h₁T hT₂ hshell hspine hsub b).2
+  exact (DifferentialGeometry.Topology.carriesFundamentalGroupOnto_iff_of_homeomorph
+    hJT hJe Φ hΦ).mpr ⟨hJe, fun hsub b =>
+      (moise308Nested S₁ Te S₂ Je hS₁ hS₂ hTe h₁T hT₂ hshell hspine hsub b).2⟩
 
 end Generator
 

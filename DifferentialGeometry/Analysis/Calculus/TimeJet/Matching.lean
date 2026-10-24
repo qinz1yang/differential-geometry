@@ -30,23 +30,6 @@ theorem iteratedDerivWithin_prodMk {A B : Type*}
 variable {J F' : Type*}
     [NormedAddCommGroup J] [NormedSpace ℝ J] [NormedAddCommGroup F'] [NormedSpace ℝ F']
 
-theorem iteratedDeriv_comp_jet_eq {Φ : J → F'} {uL uR : ℝ → J} {n : ℕ}
-    (hΦ : ContDiffAt ℝ n Φ (uL 0)) (huL : ContDiffAt ℝ n uL 0) (huR : ContDiffAt ℝ n uR 0)
-    (hjet : ∀ a, a ≤ n → iteratedDeriv a uL 0 = iteratedDeriv a uR 0)
-    {i : ℕ} (hi : i ≤ n) :
-    iteratedDeriv i (Φ ∘ uL) 0 = iteratedDeriv i (Φ ∘ uR) 0 := by
-  have hp : uL 0 = uR 0 := by
-    have h := hjet 0 (Nat.zero_le n)
-    rwa [iteratedDeriv_zero, iteratedDeriv_zero] at h
-  have hΦR : ContDiffAt ℝ n Φ (uR 0) := hp ▸ hΦ
-  rw [iteratedDeriv_vcomp_eq_sum_orderedFinpartition hΦ huL (by exact_mod_cast hi),
-    iteratedDeriv_vcomp_eq_sum_orderedFinpartition hΦR huR (by exact_mod_cast hi)]
-  refine Finset.sum_congr rfl (fun c _ => ?_)
-  have htuple : (fun j => iteratedDeriv (c.partSize j) uL 0)
-      = (fun j => iteratedDeriv (c.partSize j) uR 0) :=
-    funext fun j => hjet (c.partSize j) (le_trans (c.partSize_le j) hi)
-  rw [hp, htuple]
-
 theorem iteratedDerivWithin_comp_jet_eq {Φ : J → F'} {uL uR : ℝ → J} {sL sR : Set ℝ} {n : ℕ}
     (hΦ : ContDiffAt ℝ n Φ (uL 0))
     (huL : ContDiffWithinAt ℝ n uL sL 0) (huR : ContDiffWithinAt ℝ n uR sR 0)
@@ -69,6 +52,17 @@ theorem iteratedDerivWithin_comp_jet_eq {Φ : J → F'} {uL uR : ℝ → J} {sL 
       = (fun j => iteratedDerivWithin (c.partSize j) uR sR 0) :=
     funext fun j => hjet (c.partSize j) (le_trans (c.partSize_le j) hi)
   rw [hp, htuple]
+
+theorem iteratedDeriv_comp_jet_eq {Φ : J → F'} {uL uR : ℝ → J} {n : ℕ}
+    (hΦ : ContDiffAt ℝ n Φ (uL 0)) (huL : ContDiffAt ℝ n uL 0) (huR : ContDiffAt ℝ n uR 0)
+    (hjet : ∀ a, a ≤ n → iteratedDeriv a uL 0 = iteratedDeriv a uR 0)
+    {i : ℕ} (hi : i ≤ n) :
+    iteratedDeriv i (Φ ∘ uL) 0 = iteratedDeriv i (Φ ∘ uR) 0 := by
+  simpa only [iteratedDerivWithin_univ] using
+    (iteratedDerivWithin_comp_jet_eq (sL := Set.univ) (sR := Set.univ)
+      hΦ huL.contDiffWithinAt huR.contDiffWithinAt uniqueDiffOn_univ uniqueDiffOn_univ
+      (Set.mem_univ 0) (Set.mem_univ 0)
+      (fun a ha => by simpa only [iteratedDerivWithin_univ] using hjet a ha) hi)
 
 end Analysis
 end DifferentialGeometry

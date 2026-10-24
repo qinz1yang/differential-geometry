@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalCondP6FCKRou
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteCondP6CD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWShortWindowC11KS
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 set_option autoImplicit false
 
@@ -377,7 +378,10 @@ theorem hscalW_body_mono (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon
   have hle : 1 / Real.sqrt (C' * R) ≤ 1 / Real.sqrt (C * R) :=
     one_div_le_one_div_of_le (Real.sqrt_pos.mpr (mul_pos hC0 hR))
       (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_right hCC hR.le))
-  exact (h x hx s hs1 hs2 hs3 hg z (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hle))).trans
+  have hz' : z ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) s) x
+      (1 / Real.sqrt (C * R)) :=
+    riemannianBallOf_mono (H.stageMetric (H.activeStage σ) s) x hle hz
+  exact (h x hx s hs1 hs2 hs3 hg z hz').trans
     (mul_le_mul_of_nonneg_right hCC hR.le)
 
 theorem hscalW_body_of_not_regularTop (H : ObservedHistory.{u})
@@ -433,7 +437,10 @@ theorem hscalW_final_body_mono_P6AN2 (H : ObservedHistory.{u}) (σ : Icc (0 : �
   have hle : 1 / Real.sqrt (C' * R) ≤ 1 / Real.sqrt (C * R) :=
     one_div_le_one_div_of_le (Real.sqrt_pos.mpr (mul_pos hC0 hR))
       (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_right hCC hR.le))
-  exact (h hfin x hx s hs1 hs2 hs3 hg z (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hle))).trans
+  have hz' : z ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) s) x
+      (1 / Real.sqrt (C * R)) :=
+    riemannianBallOf_mono (H.stageMetric (H.activeStage σ) s) x hle hz
+  exact (h hfin x hx s hs1 hs2 hs3 hg z hz').trans
     (mul_le_mul_of_nonneg_right hCC hR.le)
 
 theorem hscalW_body_of_not_finalTop (H : ObservedHistory.{u})

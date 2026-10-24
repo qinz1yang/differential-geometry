@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Comparison.PathLength
 
 set_option autoImplicit false
 
@@ -50,13 +51,7 @@ theorem pathLength_quad (g h : SmoothRiemannianMetric ThreeModel M)
     (hquad : ∀ z ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ z),
       g.inner (γ z) v v ≤ L ^ 2 * h.inner (γ z) v v) :
     metricPathELength g γ 0 1 ≤ ENNReal.ofReal L * metricPathELength h γ 0 1 := by
-  rw [metricPathELength_eq, metricPathELength_eq,
-    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  apply setLIntegral_mono' measurableSet_Ioo
-  intro z hz
-  have hroot := Real.sqrt_le_sqrt (hquad z hz (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ z 1))
-  rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL] at hroot
-  simpa only [ENNReal.ofReal_mul hL] using ENNReal.ofReal_le_ofReal hroot
+  exact metricPathELength_le_mul_of_inner_le (I := ThreeModel) g h γ hL hquad
 
 theorem pathLength_exp {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
@@ -67,7 +62,7 @@ theorem pathLength_exp {D : RealTimeInterval}
     (hv : v ∈ Icc a b) (hw : w ∈ Icc a b) :
     metricPathELength (S.base.metric v) γ 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * K * |v - w|)) * metricPathELength (S.base.metric w) γ 0 1 := by
-  apply pathLength_quad _ _ γ (Real.exp_pos _).le
+  apply metricPathELength_le_mul_of_inner_le (I := ThreeModel) (S.base.metric v) (S.base.metric w) γ (Real.exp_pos _).le
   intro z hz V
   have hm := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular (γ z)
     (fun t ht => (Real.sqrt_le_iff.mp (hRm t ht z ⟨hz.1.le, hz.2.le⟩)).2) hv hw V).2

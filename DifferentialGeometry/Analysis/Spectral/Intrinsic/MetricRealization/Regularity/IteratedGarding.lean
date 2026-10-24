@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
+import DifferentialGeometry.Analysis.Spectral.HilbertBasisCoefficientBound
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,81 +58,104 @@ private lemma garding_l1_sum_le
       Real.sqrt (∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
         tensorSobolevWeight (I := I) (M := M) i (-p)) * ‖T‖ := by
   classical
-  set S := hT_fs.toFinset with hS_def
-  set f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i|
-    with hf_def
-  set d : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-p))
-    with hd_def
-  have hsummand : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-      |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1) = f i * d i := by
+  let b := tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := r) (s := s) σ
+  let w : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+    fun i => (i.fst.val)⁻¹ ^ (2 * k + 1) /
+      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
+  have hw_nonneg : ∀ i, 0 ≤ w i := by
     intro i
-    rw [resolvent_pow_eq_weight (I := I) (M := M) g r s k i, hf_def, hd_def]
-    have hweight_eq :
-        tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) =
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-p)) := by
-      rw [← Real.sqrt_mul (tensorSobolevWeight_nonneg (I := I) (M := M) i σ),
-        ← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i σ (-p)]
-      have hexp : σ + (-p) = ((2 * k + 1 : ℕ) : ℝ) + ((2 * k + 1 : ℕ) : ℝ) := by
-        rw [hσ_def]; push_cast; ring
-      rw [hexp, TensorHs.tensorSobolevWeight_add (I := I) (M := M) i
-        ((2 * k + 1 : ℕ) : ℝ) ((2 * k + 1 : ℕ) : ℝ),
-        Real.sqrt_mul_self (tensorSobolevWeight_nonneg (I := I) (M := M) i _)]
-    rw [hweight_eq]; ring
-  rw [Finset.sum_congr rfl (fun i _ => hsummand i)]
-  have hCS : (∑ i ∈ S, f i * d i) ^ 2 ≤
-      (∑ i ∈ S, (f i) ^ 2) * ∑ i ∈ S, (d i) ^ 2 :=
-    Finset.sum_mul_sq_le_sq_mul_sq S f d
-  have hfsq : ∑ i ∈ S, (f i) ^ 2 ≤ ‖T‖ ^ 2 := by
-    have heq : ∑ i ∈ S, (f i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hf_def, mul_pow,
-        Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ), sq_abs]
-    rw [heq, TensorHs.norm_sq_eq_tsum]
-    refine Summable.sum_le_tsum S (fun i _ => ?_) T.weighted_summable
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _)
-  have hdsq : ∑ i ∈ S, (d i) ^ 2 ≤
-      ∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+    exact div_nonneg (by
+      rw [resolvent_pow_eq_weight (I := I) (M := M) g r s k i]
+      exact tensorSobolevWeight_nonneg (I := I) (M := M) i _) (Real.sqrt_nonneg _)
+  have hw_sq : ∀ i, w i ^ 2 = tensorSobolevWeight (I := I) (M := M) i (-p) := by
+    intro i
+    have hsqrt_pos : 0 < Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) :=
+      Real.sqrt_pos.mpr (tensorSobolevWeight_pos (I := I) (M := M) i σ)
+    have hsqrt_sq : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) ^ 2 =
+        tensorSobolevWeight (I := I) (M := M) i σ :=
+      Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+    have hr : (i.fst.val)⁻¹ ^ (2 * k + 1) =
+        tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) :=
+      resolvent_pow_eq_weight (I := I) (M := M) g r s k i
+    have hr_sq : ((i.fst.val)⁻¹ ^ (2 * k + 1)) ^ 2 =
+        tensorSobolevWeight (I := I) (M := M) i
+          (2 * ((2 * k + 1 : ℕ) : ℝ)) := by
+      rw [hr, sq]
+      rw [show (2 * ((2 * k + 1 : ℕ) : ℝ)) =
+          ((2 * k + 1 : ℕ) : ℝ) + ((2 * k + 1 : ℕ) : ℝ) by ring]
+      exact (TensorHs.tensorSobolevWeight_add (I := I) (M := M) i
+        ((2 * k + 1 : ℕ) : ℝ) ((2 * k + 1 : ℕ) : ℝ)).symm
+    have hdiv : tensorSobolevWeight (I := I) (M := M) i
+          (2 * ((2 * k + 1 : ℕ) : ℝ)) /
+          tensorSobolevWeight (I := I) (M := M) i σ =
         tensorSobolevWeight (I := I) (M := M) i (-p) := by
-    have heq : ∑ i ∈ S, (d i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (-p) := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hd_def, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (-p))]
-    rw [heq]
-    refine Summable.sum_le_tsum S (fun i _ => ?_) h_tail_summable
-    exact tensorSobolevWeight_nonneg (I := I) (M := M) i (-p)
-  set Stail : ℝ :=
-    ∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-      tensorSobolevWeight (I := I) (M := M) i (-p) with hStail_def
-  have hStail_nonneg : 0 ≤ Stail := by
-    rw [hStail_def]
-    exact tsum_nonneg (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i (-p))
-  have hsum_nonneg : 0 ≤ ∑ i ∈ S, f i * d i := by
-    refine Finset.sum_nonneg (fun i _ => ?_)
-    rw [hf_def, hd_def]
-    have h1 : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) :=
-      Real.sqrt_nonneg _
-    have h2 : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-p)) :=
-      Real.sqrt_nonneg _
-    positivity
-  have hfsq_nn : 0 ≤ ∑ i ∈ S, (f i) ^ 2 :=
-    Finset.sum_nonneg (fun i _ => sq_nonneg _)
-  have hbound_sq : (∑ i ∈ S, f i * d i) ^ 2 ≤ ‖T‖ ^ 2 * Stail := by
-    calc (∑ i ∈ S, f i * d i) ^ 2
-        ≤ (∑ i ∈ S, (f i) ^ 2) * ∑ i ∈ S, (d i) ^ 2 := hCS
-      _ ≤ ‖T‖ ^ 2 * Stail := by
-          apply mul_le_mul hfsq hdsq (Finset.sum_nonneg (fun i _ => sq_nonneg _))
-          exact sq_nonneg _
-  have hrhs_eq : Real.sqrt (‖T‖ ^ 2 * Stail) = ‖T‖ * Real.sqrt Stail := by
-    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (norm_nonneg T)]
-  calc ∑ i ∈ S, f i * d i
-      = Real.sqrt ((∑ i ∈ S, f i * d i) ^ 2) := (Real.sqrt_sq hsum_nonneg).symm
-    _ ≤ Real.sqrt (‖T‖ ^ 2 * Stail) := Real.sqrt_le_sqrt hbound_sq
-    _ = ‖T‖ * Real.sqrt Stail := hrhs_eq
-    _ = Real.sqrt Stail * ‖T‖ := by ring
+      have hne : tensorSobolevWeight (I := I) (M := M) i σ ≠ 0 :=
+        ne_of_gt (tensorSobolevWeight_pos (I := I) (M := M) i σ)
+      field_simp [hne]
+      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i σ (-p)]
+      congr 1
+      rw [hσ_def]
+      ring
+    dsimp only [w]
+    rw [div_pow, hsqrt_sq, hr_sq, hdiv]
+  have hsum_w : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
+      w i ^ 2) := by
+    have hcongr : (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
+        w i ^ 2) =
+        (fun i => tensorSobolevWeight (I := I) (M := M) i (-p)) := funext hw_sq
+    rwa [hcongr]
+  have hmain := tsum_abs_inner_mul_le_sqrt_mul_norm (b := b) hw_nonneg hsum_w T
+  have hprod_eq : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+      |⟪b i, T⟫_ℝ| * w i =
+        |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1) := by
+    intro i
+    have hsqrt_pos : 0 < Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) :=
+      Real.sqrt_pos.mpr (tensorSobolevWeight_pos (I := I) (M := M) i σ)
+    have hinner : ⟪b i, T⟫_ℝ =
+        Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * T.coeff i := by
+      rw [← HilbertBasis.repr_apply_apply b T i]
+      simpa only [b] using tensorHsHilbertBasis_repr_apply_apply
+        (I := I) (M := M) (g := g) (r := r) (s := s) σ T i
+    rw [hinner, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
+    dsimp only [w]
+    field_simp [ne_of_gt hsqrt_pos]
+  have hprod_summ : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
+      |⟪b i, T⟫_ℝ| * w i) := by
+    have hc_summ : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
+        (⟪b i, T⟫_ℝ) ^ 2) := by
+      have h := b.summable_inner_mul_inner T T
+      simpa [real_inner_comm, sq, real_inner_self_eq_norm_sq] using h
+    have hdom : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
+        (1 / 2) * (⟪b i, T⟫_ℝ) ^ 2 + (1 / 2) * w i ^ 2) :=
+      (hc_summ.mul_left (1 / 2)).add (hsum_w.mul_left (1 / 2))
+    refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
+    · exact mul_nonneg (abs_nonneg _) (hw_nonneg i)
+    · have h := two_mul_le_add_sq |⟪b i, T⟫_ℝ| (w i)
+      have hx2 : |⟪b i, T⟫_ℝ| ^ 2 = (⟪b i, T⟫_ℝ) ^ 2 := sq_abs _
+      have h' : 2 * (|⟪b i, T⟫_ℝ| * w i) ≤
+          (⟪b i, T⟫_ℝ) ^ 2 + (w i) ^ 2 := by
+        calc
+          2 * (|⟪b i, T⟫_ℝ| * w i) = 2 * |⟪b i, T⟫_ℝ| * w i := by ring
+          _ ≤ |⟪b i, T⟫_ℝ| ^ 2 + (w i) ^ 2 := h
+          _ = (⟪b i, T⟫_ℝ) ^ 2 + (w i) ^ 2 := by rw [hx2]
+      have h'' : |⟪b i, T⟫_ℝ| * w i ≤
+          (1 / 2) * (⟪b i, T⟫_ℝ) ^ 2 + (1 / 2) * (w i) ^ 2 := by
+        linarith [h']
+      exact h''
+  calc
+    (∑ i ∈ hT_fs.toFinset,
+        |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1))
+        = ∑ i ∈ hT_fs.toFinset, |⟪b i, T⟫_ℝ| * w i := by
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          rw [hprod_eq i]
+    _ ≤ ∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+          |⟪b i, T⟫_ℝ| * w i :=
+        hprod_summ.sum_le_tsum _ (fun i _ => mul_nonneg (abs_nonneg _) (hw_nonneg i))
+    _ ≤ Real.sqrt (∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+          w i ^ 2) * ‖T‖ := hmain
+    _ = Real.sqrt (∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+          tensorSobolevWeight (I := I) (M := M) i (-p)) * ‖T‖ := by
+        rw [tsum_congr hw_sq]
 
 theorem iteratedGardingExtensionBound_of_eigenvalueTailSummable
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

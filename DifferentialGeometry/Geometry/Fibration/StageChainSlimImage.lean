@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
 import DifferentialGeometry.Geometry.Fibration.SlimSlabs
 import DifferentialGeometry.Geometry.Fibration.StageChainGaf07
+import DifferentialGeometry.Analysis.NormedSpace.LinearPerturbation
 
 set_option autoImplicit false
 
@@ -24,44 +25,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
-
-theorem marker_ratio_bounds_of_perturbation {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup W] [NormedSpace ℝ W] (u : H →L[ℝ] W) (v : H →L[ℝ] ℝ) (hu : ‖u‖ ≤ 1)
-    (hv : ‖v‖ ≤ 1) {F E : H} {η : W} {R ρ c₃ ℓ : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ)
-    (hc₃ : c₃ < 1 / 100) (huF : u F = R • η) (hvF : v F = R) (hη : ‖η‖ ≤ 7 / 2 * ℓ)
-    (hE : ‖E - F‖ < c₃ * ρ) (hρ0 : 0 < ρ) (hρ : ρ ≤ 5 * R / 4) :
-    9 / 10 * R < v E ∧ ‖u E‖ < 4 * ℓ * v E := by
-  have hc0 : 0 < c₃ := by
-    by_contra h
-    have := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hρ0.le
-    linarith [norm_nonneg (E - F)]
-  have hd : ‖E - F‖ < R / 80 := by
-    have h1 : c₃ * ρ ≤ c₃ * (5 * R / 4) := mul_le_mul_of_nonneg_left hρ hc0.le
-    have h2 : c₃ * (5 * R / 4) < 1 / 100 * (5 * R / 4) :=
-      mul_lt_mul_of_pos_right hc₃ (by linarith)
-    linarith
-  have hvE : |v E - R| ≤ ‖E - F‖ := by
-    rw [← hvF, ← map_sub, ← Real.norm_eq_abs]
-    exact (v.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hv)
-  have huE : ‖u E - R • η‖ ≤ ‖E - F‖ := by
-    rw [← huF, ← map_sub]
-    exact (u.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hu)
-  have hv1 : R - ‖E - F‖ ≤ v E := by linarith [neg_abs_le (v E - R)]
-  have hu1 : ‖u E‖ ≤ R * (7 / 2 * ℓ) + ‖E - F‖ := by
-    have h := norm_le_insert' (u E) (R • η)
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR] at h
-    have h' : R * ‖η‖ ≤ R * (7 / 2 * ℓ) := mul_le_mul_of_nonneg_left hη hR.le
-    linarith
-  have hkey : ‖E - F‖ * (1 + 4 * ℓ) < ℓ * R / 2 := by
-    have h1 : ‖E - F‖ * (1 + 4 * ℓ) ≤ ‖E - F‖ * (5 * ℓ) :=
-      mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _)
-    have h2 : ‖E - F‖ * (5 * ℓ) < R / 80 * (5 * ℓ) :=
-      mul_lt_mul_of_pos_right hd (by linarith)
-    nlinarith
-  refine ⟨by linarith, ?_⟩
-  have h4 : 4 * ℓ * (R - ‖E - F‖) ≤ 4 * ℓ * v E :=
-    mul_le_mul_of_nonneg_left hv1 (by linarith)
-  nlinarith
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -105,7 +68,7 @@ theorem slim_slab_image_subset_ratio (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     convert hpi using 2
     norm_num
   obtain ⟨-, hu, hv, hsc⟩ := C.slim_full_block i hpi' (by nlinarith)
-  have key := marker_ratio_bounds_of_perturbation
+  have key := _root_.DifferentialGeometry.Analysis.marker_ratio_bounds_of_perturbation
     (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)))
     (norm_blockVectorCLM_le _) (norm_blockMarkerCLM_le _) (hρ i.1) hℓ (by linarith) hu hv

@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSph
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import DifferentialGeometry.Topology.Order.ProperLevelSet
 
 noncomputable section
 
@@ -73,29 +75,28 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
   obtain ⟨W, _⟩ := hcanonical x.val t ht hqt
   have hC2 : 1 ≤ C2 := W.one_le_comparison_constant
   have hcont : Continuous (metricScalarAt L.metric) := (metricScalar_smooth L.metric).continuous
-  have hcompact : IsCompact {z : G.terminalRegularOpen |
-      z ∈ connectedComponent y ∧ metricScalarAt L.metric z ≤ 4 * C2 * A} :=
-    (L.isCompact_scalar_sublevel (4 * C2 * A)).of_isClosed_subset
-      (isClosed_connectedComponent.inter (isClosed_le hcont continuous_const)) (fun z hz => hz.2)
+  have hproper : IsProperMap (metricScalarAt L.metric) := by
+    rw [isProperMap_iff_isCompact_preimage]
+    refine ⟨hcont, ?_⟩
+    intro K hK
+    obtain ⟨R, hR⟩ := hK.isBounded.exists_norm_le
+    exact (L.isCompact_scalar_sublevel R).of_isClosed_subset (hK.isClosed.preimage hcont)
+      (fun z hz => (Real.le_norm_self _).trans (hR _ hz))
   have hAT : A ≤ 4 * C2 * A := by nlinarith
-  have hupper : ∃ z ∈ connectedComponent y, 4 * C2 * A < metricScalarAt L.metric z := by
-    by_contra h
-    push Not at h
-    apply hnoncompact
-    convert hcompact using 1
+  have hupper : ∃ z ∈ connectedComponent y, 4 * C2 * A < metricScalarAt L.metric z :=
+    L.exists_scalar_gt_on_connectedComponent_of_not_isCompact y hnoncompact (4 * C2 * A)
+  let _ : LocallyCompactSpace G.terminalRegularOpen :=
+    ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
+  obtain ⟨hlevelne, hlevel⟩ :=
+    DifferentialGeometry.Topology.levelSet_nonempty_isCompact_of_isProper hproper hcont
+      isPreconnected_connectedComponent isClosed_connectedComponent (mem_connectedComponent)
+      hyA hAT hnoncompact hupper
+  have hlevelSet : metricScalarAt L.metric ⁻¹' {4 * C2 * A} ∩ connectedComponent y =
+      {z : G.terminalRegularOpen |
+        z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} := by
     ext z
-    exact ⟨fun hz => ⟨hz, h z hz⟩, fun hz => hz.1⟩
-  obtain ⟨z, hz, hzT⟩ := hupper
-  have hlevelne : ({z : G.terminalRegularOpen |
-      z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} : Set _).Nonempty := by
-    obtain ⟨p, hp, hpT⟩ := isPreconnected_connectedComponent.intermediate_value
-      (mem_connectedComponent (x := y)) hz hcont.continuousOn ⟨hyA.trans hAT, hzT.le⟩
-    exact ⟨p, hp, hpT⟩
-  have hlevel : IsCompact {z : G.terminalRegularOpen |
-      z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} := by
-    apply hcompact.of_isClosed_subset
-      (isClosed_connectedComponent.inter (isClosed_eq hcont continuous_const))
-    exact fun p hp => ⟨hp.1, hp.2.le⟩
+    simp [Set.preimage, Set.mem_singleton_iff, and_comm]
+  rw [hlevelSet] at hlevelne hlevel
   have hpacket (p : {z : G.terminalRegularOpen //
       z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A}) :=
     L.exists_spherical_barrier_at_level_of_canonical hδsmall hA hqA p.property.2

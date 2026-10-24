@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -466,32 +467,9 @@ lemma iteratedCovGrad_slotExtend_norm_le (g₀ : SmoothRiemannianMetric I M) (r 
     ‖iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
         (slotExtend (I := I) (M := M) g₀ r s Φ)‖ ≤
       Real.sqrt (Module.finrank ℝ E) * ‖iteratedCovGrad (I := I) g₀ r s i Φ‖ := by
-  classical
-  set F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) *
-    riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-      ((iteratedCovGrad (I := I) g₀ r s i Φ).toSection x) with hF
-  have hFint : MeasureTheory.Integrable F
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [hF]
-    exact (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r (s + i)
-      (iteratedCovGrad (I := I) g₀ r s i Φ)).const_mul _
-  have hpt : ∀ x, riemannianFiberNormSq (I := I) (M := M) g₀ (r + 1) ((s + 1) + i) x
-      ((iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g₀ r s Φ)).toSection x) ≤ F x :=
-    fun x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ r s Φ i x
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ (r + 1)
-    ((s + 1) + i) (iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g₀ r s Φ)) F hFint hpt
-  have hint_eq : ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i Φ).toSection x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) =
-      ‖iteratedCovGrad (I := I) g₀ r s i Φ‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ r (s + i)]
-  rw [hF, MeasureTheory.integral_const_mul, hint_eq] at hsq
   refine le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
-  rw [mul_pow, Real.sq_sqrt (by positivity : (0:ℝ) ≤ (Module.finrank ℝ E : ℝ))]
-  exact hsq
+  rw [mul_pow, Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ))]
+  exact iteratedCovGrad_slotExtend_norm_sq_le (I := I) (M := M) g₀ r s i Φ
 
 end Spectral
 end Analysis

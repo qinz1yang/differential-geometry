@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u

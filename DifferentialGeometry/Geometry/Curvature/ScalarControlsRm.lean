@@ -74,13 +74,6 @@ private theorem scalarControlsRm_ricci_nonneg
     ext v
     simpa [delta3, tangentFlatLinear_apply] using
       (basis_coord_eq_sum_inv_inner (I := I) g B delta3 hinv i v)
-  have hsection (u v : TangentSpace I x) :
-      0 ≤ metricRm04At g x (vec4 (I := I) u v v u) := by
-    have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp hRm)
-      1 (fun _ => 1) (fun _ => u) (fun _ => v)
-    simpa only [algebraicCurvatureOperatorQuadraticEval,
-      Fin.sum_univ_one, one_mul, tensor04StandardAt,
-      metricAlgebraicCurvatureTensorAt_coe] using h
   intro v
   have htrace : metricRicciAt g x (vec2 (I := I) v v) =
       ∑ i : Fin 3, metricRm04At g x (vec4 (I := I) (B i) v v (B i)) := by
@@ -91,7 +84,9 @@ private theorem scalarControlsRm_ricci_nonneg
     rw [hcoord i]
     exact (scalarControlsRm_lower g x (B i) v v (B i)).symm
   rw [htrace]
-  exact Finset.sum_nonneg (fun i _ => hsection (B i) v)
+  simpa only [tensor04StandardAt, metricRm04StandardAt,
+    metricAlgebraicCurvatureTensorAt_coe] using
+    ricci_nonneg_of_curvatureOperator_nonneg (I := I) (M := M) hRm B v
 
 theorem normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)

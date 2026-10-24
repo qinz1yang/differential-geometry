@@ -1,7 +1,8 @@
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Measure.Map
+import Mathlib.MeasureTheory.Group.Measure
 
-open scoped ENNReal
+open scoped ENNReal Pointwise
 
 namespace MeasureTheory
 
@@ -34,3 +35,37 @@ theorem hasFundamentalDomain_and_covolume_ne_top_of_map_eq_smul
   exact ENNReal.mul_ne_top hc hfin
 
 end MeasureTheory
+
+open MeasureTheory
+
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+theorem infinite_of_finite_covolume {G : Type*} [Group G] [MeasurableSpace G]
+    [MeasurableMul G] (mu : Measure G) [mu.IsMulLeftInvariant] (hmu : mu Set.univ = ⊤)
+    {Gamma : Subgroup G} [hfd : HasFundamentalDomain Gamma G mu]
+    (hcov : covolume Gamma G mu ≠ ⊤) : Infinite Gamma := by
+  by_contra hinf
+  rw [not_infinite_iff_finite] at hinf
+  let : Fintype Gamma := Fintype.ofFinite Gamma
+  set F := hfd.ExistsIsFundamentalDomain.choose with hFdef
+  have hF : IsFundamentalDomain Gamma F mu := hfd.ExistsIsFundamentalDomain.choose_spec
+  have hvol : mu F ≠ ⊤ := by
+    have hcv : covolume Gamma G mu = mu F := by
+      unfold covolume
+      rw [dite_eq_left hfd]
+    rw [hcv] at hcov
+    exact hcov
+  have h1 : (Set.univ : Set G) =ᵐ[mu] ⋃ γ : Gamma, γ • F := hF.iUnion_smul_ae_eq.symm
+  have hle : mu Set.univ ≤ Fintype.card Gamma • mu F := by
+    rw [measure_congr h1]
+    calc mu (⋃ γ : Gamma, γ • F) ≤ ∑' γ : Gamma, mu (γ • F) := measure_iUnion_le _
+      _ = ∑' γ : Gamma, mu F := tsum_congr fun γ => MeasureTheory.measure_smul mu γ F
+      _ = Fintype.card Gamma • mu F := by
+        rw [tsum_fintype, Finset.sum_const, Finset.card_univ]
+  have htop : (⊤ : ℝ≥0∞) ≤ Fintype.card Gamma • mu F := hmu ▸ hle
+  have hfin : Fintype.card Gamma • mu F ≠ ⊤ := by
+    rw [nsmul_eq_mul]
+    exact ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hvol
+  exact hfin (top_le_iff.mp htop)
+
+end DifferentialGeometry.Analysis.Integration.Measure

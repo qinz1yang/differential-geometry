@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 set_option autoImplicit false
 
@@ -107,7 +108,6 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
         rw [riemannianEDistOf_self]
         exact ENNReal.ofReal_pos.mpr one_pos) (by
           rw [hRρ]
-          change 1 + Dn ≤ d + Dn + 1
           linarith only [hd])
     left
     rw [hinj hwz] at hnkw
@@ -135,7 +135,6 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
     obtain ⟨w, hwv, hwball, hnkw⟩ := hNT g hg V hm φ hφ hinj x hR hball hquad hjet hscV nk
       hvr0 hvr1 hdist' (by
         rw [hRρ]
-        change d + Dn ≤ d + Dn + 1
         exact le_add_of_nonneg_right zero_le_one)
     right
     refine ⟨(w : M), hnkw, ?_, ?_⟩
@@ -211,14 +210,9 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
 private theorem compactSpace_of_isCompact_isOpen_subset_target {A B : Type*}
     [TopologicalSpace A] [T2Space A] [ConnectedSpace A] [TopologicalSpace B]
     (e : OpenPartialHomeomorph A B) {Z : Set B} (hZc : IsCompact Z) (hZo : IsOpen Z)
-    (hZt : Z ⊆ e.target) {x : A} (hx : x ∈ e.source) (hxZ : e x ∈ Z) : CompactSpace A := by
-  have hS : e.symm '' Z = e.source ∩ e ⁻¹' Z := e.symm_image_eq_source_inter_preimage hZt
-  have hcpt : IsCompact (e.symm '' Z) :=
-    hZc.image_of_continuousOn (e.continuousOn_symm.mono hZt)
-  have hclopen : IsClopen (e.symm '' Z) :=
-    ⟨hcpt.isClosed, by rw [hS]; exact e.isOpen_inter_preimage hZo⟩
-  have huniv := hclopen.eq_univ ⟨x, by rw [hS]; exact ⟨hx, hxZ⟩⟩
-  exact ⟨huniv ▸ hcpt⟩
+    (hZt : Z ⊆ e.target) {x : A} (hx : x ∈ e.source) (hxZ : e x ∈ Z) : CompactSpace A :=
+  DifferentialGeometry.Topology.compactSpace_of_isCompact_isOpen_subset_target
+    e hZc hZo hZt hx hxZ
 
 private local instance opensSigmaCompactWindow {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=

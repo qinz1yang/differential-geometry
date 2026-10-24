@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.MovingMetric
+import DifferentialGeometry.Geometry.Metric.Family.ParallelTransport
 
 set_option autoImplicit false
 
@@ -25,6 +26,63 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
+private noncomputable def lRicciEndo
+    (S : SolutionOn (I := I) (M := M) D) (T : Real) :
+    Real → (x : M) → TangentSpace I x →L[Real] TangentSpace I x :=
+  fun r x => ricciSharp (I := I) (S.base.metric (T - r ^ 2)) x
+
+private noncomputable def lClock : Real → Real := fun r => -2 * r
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private theorem inner_lRicciEndo_symm
+    (S : SolutionOn (I := I) (M := M) D) (T : Real) (r : Real)
+    (x : M) (v w : TangentSpace I x) :
+    (S.base.metric (T - r ^ 2)).inner x
+        (lRicciEndo S T r x v) w =
+      (S.base.metric (T - r ^ 2)).inner x v
+        (lRicciEndo S T r x w) := by
+  dsimp only [lRicciEndo]
+  rw [inner_ricciSharp, inner_ricciSharp_right]
+  rw [ricciTensor_symm]
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private theorem lRegularizedInner_deriv_neg_two_mul
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (T : Real) (alpha : Real → M)
+    (V W : ∀ s, TangentSpace I (alpha s)) (s : Real)
+    (ht : T - s ^ 2 ∈ D.regular)
+    (halpha : MDifferentiableAt 𝓘(Real, Real) I alpha s)
+    (hV : DifferentiableAt Real (chartRepAt (I := I) alpha V s) s)
+    (hW : DifferentiableAt Real (chartRepAt (I := I) alpha W s) s) :
+    HasDerivAt
+      (fun r : Real =>
+        (S.base.metric (T - r ^ 2)).inner (alpha r) (V r) (W r))
+      ((S.base.metric (T - s ^ 2)).inner (alpha s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s) (W s) +
+        (S.base.metric (T - s ^ 2)).inner (alpha s) (V s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha W s) +
+        ((-2 : Real) * lClock s) *
+          (S.base.metric (T - s ^ 2)).inner (alpha s)
+            (lRicciEndo S T s (alpha s) (V s)) (W s)) s := by
+  have h := lRegularizedInner_deriv S hS T alpha V W s ht halpha hV hW
+  refine h.congr_deriv ?_
+  dsimp only [lRicciEndo, lClock]
+  rw [inner_ricciSharp]
+  change
+    (S.base.metric (T - s ^ 2)).inner (alpha s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s) (W s) +
+        (S.base.metric (T - s ^ 2)).inner (alpha s) (V s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha W s) +
+        4 * s * metricRicciAt (I := I) (S.base.metric (T - s ^ 2)) (alpha s)
+          (vec2 (V s) (W s)) =
+      (S.base.metric (T - s ^ 2)).inner (alpha s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s) (W s) +
+        (S.base.metric (T - s ^ 2)).inner (alpha s) (V s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha W s) +
+      (-2 * (-2 * s)) * ricciTensor (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (V s) (W s)
+  rw [metricRicciAt_apply_eq_ricciTensor]
+  ring
+
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_inner_of_isLAdaptedAt
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
@@ -39,20 +97,13 @@ theorem hasDerivAt_inner_of_isLAdaptedAt
     HasDerivAt
       (fun r : Real ↦
         (S.base.metric (T - r ^ 2)).inner (alpha r) (V r) (W r)) 0 s := by
-  have h := lRegularizedInner_deriv S hS T alpha V W s ht halpha hV hW
-  apply h.congr_deriv
-  rw [hDV, hDW]
-  rw [map_smul, smul_apply]
-  rw [((S.base.metric (T - s ^ 2)).inner (alpha s) (V s)).map_smul]
-  simp only [smul_eq_mul]
-  rw [inner_ricciSharp, inner_ricciSharp_right]
-  change
-    (-2 * s) * ricciTensor (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (V s) (W s) +
-        (-2 * s) * ricciTensor (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (W s) (V s) +
-      4 * s * metricRicciAt (I := I) (S.base.metric (T - s ^ 2)) (alpha s)
-        (vec2 (V s) (W s)) = 0
-  rw [metricRicciAt_apply_eq_ricciTensor, ricciTensor_symm]
-  ring
+  exact DifferentialGeometry.Geometry.Metric.hasDerivAt_inner_of_metric_derivative_eq_neg_two_mul
+    (g := fun r : Real => S.base.metric (T - r ^ 2))
+    (A := lRicciEndo S T) (c := lClock) (s := s)
+    (lRegularizedInner_deriv_neg_two_mul S hS T alpha V W s ht halpha hV hW)
+    (by simpa only [IsLAdaptedAt, lRicciEndo, lClock] using hDV)
+    (by simpa only [IsLAdaptedAt, lRicciEndo, lClock] using hDW)
+    (inner_lRicciEndo_symm S T s (alpha s) (V s) (W s))
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem metric_inner_eq_of_isLAdapted
@@ -70,21 +121,27 @@ theorem metric_inner_eq_of_isLAdapted
     (hDW : IsLAdapted S T alpha W (Set.Icc a b)) :
     (S.base.metric (T - a ^ 2)).inner (alpha a) (V a) (W a) =
       (S.base.metric (T - b ^ 2)).inner (alpha b) (V b) (W b) := by
-  let f : Real → Real := fun s ↦
-    (S.base.metric (T - s ^ 2)).inner (alpha s) (V s) (W s)
-  have hd : ∀ s ∈ Set.Icc a b, HasDerivAt f 0 s := by
+  have hderiv : ∀ s ∈ Icc a b, HasDerivAt
+      (fun r : Real => (S.base.metric (T - r ^ 2)).inner (alpha r) (V r) (W r))
+      ((S.base.metric (T - s ^ 2)).inner (alpha s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s) (W s) +
+        (S.base.metric (T - s ^ 2)).inner (alpha s) (V s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha W s) +
+        ((-2 : Real) * lClock s) *
+          (S.base.metric (T - s ^ 2)).inner (alpha s)
+            (lRicciEndo S T s (alpha s) (V s)) (W s)) s := by
     intro s hs
-    exact hasDerivAt_inner_of_isLAdaptedAt S hS T alpha V W s
-      (ht s hs) (halpha s hs) (hV s hs) (hW s hs) (hDV s hs) (hDW s hs)
-  have hbound : ‖f b - f a‖ ≤ (0 : Real) * ‖b - a‖ :=
-    (convex_Icc a b).norm_image_sub_le_of_norm_deriv_le (f := f) (s := Set.Icc a b)
-      (fun s hs ↦ (hd s hs).differentiableAt)
-      (fun s hs ↦ by rw [(hd s hs).deriv, norm_zero])
-      ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩
-  have hnorm : ‖f b - f a‖ ≤ 0 := by simpa only [zero_mul] using hbound
-  have hsub : f b - f a = 0 :=
-    norm_eq_zero.mp (le_antisymm hnorm (norm_nonneg _))
-  exact (sub_eq_zero.mp hsub).symm
+    exact lRegularizedInner_deriv_neg_two_mul S hS T alpha V W s
+      (ht s hs) (halpha s hs) (hV s hs) (hW s hs)
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_of_metric_derivative_eq_neg_two_mul
+    (g := fun r : Real => S.base.metric (T - r ^ 2))
+    (A := lRicciEndo S T) (c := lClock) isPreconnected_Icc hderiv
+    (fun s hs => by
+      simpa only [IsLAdapted, IsLAdaptedAt, lRicciEndo, lClock] using hDV s hs)
+    (fun s hs => by
+      simpa only [IsLAdapted, IsLAdaptedAt, lRicciEndo, lClock] using hDW s hs)
+    (fun s hs => inner_lRicciEndo_symm S T s (alpha s) (V s) (W s))
+    ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem IsLAdapted.eqOn_of_eq_at
@@ -113,21 +170,33 @@ theorem IsLAdapted.eqOn_of_eq_at
       hDP s hs, hDQ s hs, map_add, map_smul, smul_add]
     module
   have hRzero : R s₀ = 0 := by simp only [R, heq, neg_one_smul, add_neg_cancel]
-  have hnorm {a b : ℝ} (ha : a ∈ K) (hb : b ∈ K) (hab : a ≤ b) :
-      (S.base.metric (T - a ^ 2)).inner (α a) (R a) (R a) =
-        (S.base.metric (T - b ^ 2)).inner (α b) (R b) (R b) := by
-    have hsub : Icc a b ⊆ K := hK.ordConnected.out ha hb
-    exact metric_inner_eq_of_isLAdapted S hS T α R R hab
-      (fun s hs => hreg s (hsub hs)) (fun s hs => hα s (hsub hs))
-      (fun s hs => hR s (hsub hs)) (fun s hs => hR s (hsub hs))
-      (fun s hs => hDR s (hsub hs)) (fun s hs => hDR s (hsub hs))
+  have hderiv : ∀ s ∈ K, HasDerivAt
+      (fun r : ℝ => (S.base.metric (T - r ^ 2)).inner (α r) (R r) (R r))
+      ((S.base.metric (T - s ^ 2)).inner (α s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) α R s) (R s) +
+        (S.base.metric (T - s ^ 2)).inner (α s) (R s)
+          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) α R s) +
+        ((-2 : ℝ) * lClock s) *
+          (S.base.metric (T - s ^ 2)).inner (α s)
+            (lRicciEndo S T s (α s) (R s)) (R s)) s := by
+    intro s hs
+    exact lRegularizedInner_deriv_neg_two_mul S hS T α R R s
+      (hreg s hs) (hα s hs) (hR s hs) (hR s hs)
+  have hinner : ∀ s ∈ K,
+      (S.base.metric (T - s ^ 2)).inner (α s) (R s) (R s) =
+        (S.base.metric (T - s₀ ^ 2)).inner (α s₀) (R s₀) (R s₀) := by
+    intro s hs
+    exact DifferentialGeometry.Geometry.Metric.inner_eq_of_metric_derivative_eq_neg_two_mul
+      (g := fun r : ℝ => S.base.metric (T - r ^ 2))
+      (A := lRicciEndo S T) (c := lClock) hK hderiv
+      (fun s hs => by
+        simpa only [IsLAdapted, IsLAdaptedAt, lRicciEndo, lClock] using hDR s hs)
+      (fun s hs => by
+        simpa only [IsLAdapted, IsLAdaptedAt, lRicciEndo, lClock] using hDR s hs)
+      (fun s hs => inner_lRicciEndo_symm S T s (α s) (R s) (R s)) hs hs₀
   intro s hs
   have hz : (S.base.metric (T - s ^ 2)).inner (α s) (R s) (R s) = 0 := by
-    have hh : (S.base.metric (T - s ^ 2)).inner (α s) (R s) (R s) =
-        (S.base.metric (T - s₀ ^ 2)).inner (α s₀) (R s₀) (R s₀) := by
-      rcases le_total s s₀ with h | h
-      · exact hnorm hs hs₀ h
-      · exact (hnorm hs₀ hs h).symm
+    have hh := hinner s hs
     rw [hRzero, map_zero] at hh
     exact hh
   have hRs : R s = 0 := by

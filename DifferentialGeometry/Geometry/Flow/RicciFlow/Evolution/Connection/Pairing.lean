@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Koszul
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -87,48 +88,44 @@ theorem connectionPairDt_eq_metricVariationRHS
       connectionVariationLoweredRHSFromMetricVariationInFrame
         metricCovDerivDt (t : Real) x i j l := by
   have htcarrier : (t : Real) ∈ D.carrier := D.regular_subset t.2
-  have hL :
-      HasDerivWithinAt
-        (fun s : Real =>
-          2 * connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l)
-        (2 * pairDt (t : Real) x i j l)
-        D.carrier
-        (t : Real) := by
-    simpa using
-      HasDerivWithinAt.const_mul (2 : Real) (hvarDiff t x hx i j l)
-  have hL_as_R :
-      HasDerivWithinAt
-        (fun s : Real =>
-          finiteDifferenceKoszulRHSInFrame (I := I) S frame (t : Real) s x i j l)
-        (2 * pairDt (t : Real) x i j l)
-        D.carrier
-        (t : Real) := by
-    refine hL.congr ?_ ?_
-    · intro s hs
-      exact (finiteDifferenceKoszulInFrame
-        (I := I) S frame hframe hu hx htcarrier hs i j l
-        ).symm
-    · exact (finiteDifferenceKoszulInFrame
-        (I := I) S frame hframe hu hx htcarrier htcarrier i j l).symm
-  have hR :
-      HasDerivWithinAt
-        (fun s : Real =>
-          finiteDifferenceKoszulRHSInFrame (I := I) S frame (t : Real) s x i j l)
-        (metricCovDerivDt (t : Real) x i j l +
-          metricCovDerivDt (t : Real) x j i l -
-            metricCovDerivDt (t : Real) x l i j)
-        D.carrier
-        (t : Real) := by
-    unfold finiteDifferenceKoszulRHSInFrame
-    exact ((hmetric t x hx i j l).add (hmetric t x hx j i l)).sub
-      (hmetric t x hx l i j)
-  have hderiv :
-      2 * pairDt (t : Real) x i j l =
-        metricCovDerivDt (t : Real) x i j l +
-          metricCovDerivDt (t : Real) x j i l -
-            metricCovDerivDt (t : Real) x l i j := by
-    exact (hL_as_R.derivWithin (hunique t)).symm.trans
-      (hR.derivWithin (hunique t))
+  have hL : HasDerivWithinAt
+      (fun s : Real =>
+        DifferentialGeometry.Geometry.Connection.connectionDiffLowered (I := I)
+          (S.family.metric s) (S.family.connection s) (S.family.connection (t : Real))
+          frame x i j l)
+      (pairDt (t : Real) x i j l) D.carrier (t : Real) := by
+    simpa only [DifferentialGeometry.Geometry.Connection.connectionDiffLowered,
+      connectionDiffLoweredInFrame, connectionDiffVectorInFrame] using hvarDiff t x hx i j l
+  have hHijl : HasDerivWithinAt
+      (fun s : Real =>
+        DifferentialGeometry.Geometry.Connection.metricCovDerivComp (I := I)
+          (S.family.metric s) (S.family.connection (t : Real)) frame x i j l)
+      (metricCovDerivDt (t : Real) x i j l) D.carrier (t : Real) := by
+    simpa only [DifferentialGeometry.Geometry.Connection.metricCovDerivComp,
+      metricCovDerivCompInFrameAtBase] using hmetric t x hx i j l
+  have hHjil : HasDerivWithinAt
+      (fun s : Real =>
+        DifferentialGeometry.Geometry.Connection.metricCovDerivComp (I := I)
+          (S.family.metric s) (S.family.connection (t : Real)) frame x j i l)
+      (metricCovDerivDt (t : Real) x j i l) D.carrier (t : Real) := by
+    simpa only [DifferentialGeometry.Geometry.Connection.metricCovDerivComp,
+      metricCovDerivCompInFrameAtBase] using hmetric t x hx j i l
+  have hHlij : HasDerivWithinAt
+      (fun s : Real =>
+        DifferentialGeometry.Geometry.Connection.metricCovDerivComp (I := I)
+          (S.family.metric s) (S.family.connection (t : Real)) frame x l i j)
+      (metricCovDerivDt (t : Real) x l i j) D.carrier (t : Real) := by
+    simpa only [DifferentialGeometry.Geometry.Connection.metricCovDerivComp,
+      metricCovDerivCompInFrameAtBase] using hmetric t x hx l i j
+  have hrel :=
+    DifferentialGeometry.Geometry.Connection.two_mul_hasDerivAt_connectionDiffLowered_eq_cyclic_metricCovDeriv
+      (I := I) (D := D.carrier) (t := (t : Real))
+      (g_s := fun s : Real => S.family.metric s)
+      (nabla_s := fun s : Real => S.family.connection s)
+      frame hframe hu hx i j l
+      (fun s hs => SolutionOn.leviCivita (I := I) S ⟨s, hs⟩)
+      (SolutionOn.leviCivita (I := I) S ⟨(t : Real), htcarrier⟩).2
+      htcarrier (hunique t) hL hHijl hHjil hHlij
   unfold connectionVariationLoweredRHSFromMetricVariationInFrame
   linarith
 

@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
 import DifferentialGeometry.Geometry.TensorField.Algebra.Product
 import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature

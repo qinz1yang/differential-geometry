@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.TensorFields
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
 import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+import DifferentialGeometry.Bundle.Riemannian.NormContinuity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -82,23 +83,6 @@ private local instance metricDifferenceJetNormTensorRSNormedAddCommGroup
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TensorRSSpace r s I y) x
-
-omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private theorem continuous_riemannian_fiber_norm_of_continuous_section
-    {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
-    {V₀ : M → Type*} [∀ x, NormedAddCommGroup (V₀ x)] [∀ x, InnerProductSpace ℝ (V₀ x)]
-    [TopologicalSpace (TotalSpace F₀ V₀)] [FiberBundle F₀ V₀] [VectorBundle ℝ F₀ V₀]
-    [IsContinuousRiemannianBundle F₀ V₀]
-    {σ : Π x : M, V₀ x}
-    (hσ : Continuous (fun x : M => TotalSpace.mk' F₀ (E := V₀) x (σ x))) :
-    Continuous (fun x : M => ‖σ x‖) := by
-  have h_inner : Continuous (fun x : M => (inner ℝ (σ x) (σ x) : ℝ)) :=
-    Continuous.inner_bundle (F := F₀) (E := V₀) hσ hσ
-  have h_eq : (fun x : M => ‖σ x‖) = fun x : M => Real.sqrt (inner ℝ (σ x) (σ x)) := by
-    funext x
-    rw [real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  rw [h_eq]
-  exact Real.continuous_sqrt.comp h_inner
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
@@ -211,18 +195,18 @@ theorem metricDifference2JetNorm_continuous
     TensorRSRiemannianBundleContinuous.tensorRS_isContinuousRiemannianBundle
       (I := I) (M := M) g₀ 0 4
   have h0 : Continuous (fun x : M => ‖metricDifference02MixedSection (I := I) g₁ g₂ x‖) :=
-    continuous_riemannian_fiber_norm_of_continuous_section
-      (F₀ := TensorRSModel 0 2 ℝ E) (V₀ := fun b : M => TensorRSSpace 0 2 I b)
+    DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+      (F := TensorRSModel 0 2 ℝ E) (V := fun b : M => TensorRSSpace 0 2 I b)
       (σ := fun x => metricDifference02MixedSection (I := I) g₁ g₂ x)
       (metricDifference02MixedSection (I := I) g₁ g₂).contMDiff.continuous
   have h1 : Continuous (fun x : M => ‖metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x‖) :=
-    continuous_riemannian_fiber_norm_of_continuous_section
-      (F₀ := TensorRSModel 0 3 ℝ E) (V₀ := fun b : M => TensorRSSpace 0 3 I b)
+    DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+      (F := TensorRSModel 0 3 ℝ E) (V := fun b : M => TensorRSSpace 0 3 I b)
       (σ := fun x => metricDifference02CovMixedSection (I := I) g₀ g₁ g₂ x)
       (metricDifference02CovMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
   have h2 : Continuous (fun x : M => ‖metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x‖) :=
-    continuous_riemannian_fiber_norm_of_continuous_section
-      (F₀ := TensorRSModel 0 4 ℝ E) (V₀ := fun b : M => TensorRSSpace 0 4 I b)
+    DifferentialGeometry.Bundle.continuous_norm_of_continuous_section
+      (F := TensorRSModel 0 4 ℝ E) (V := fun b : M => TensorRSSpace 0 4 I b)
       (σ := fun x => metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂ x)
       (metricDifference02CovIterateMixedSection (I := I) g₀ g₁ g₂).contMDiff.continuous
   have hsum := (h0.add h1).add h2

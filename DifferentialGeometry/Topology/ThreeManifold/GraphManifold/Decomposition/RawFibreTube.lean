@@ -274,7 +274,7 @@ theorem exists_rawSaturatedFibreTube (i : Fin G.components.count) :
         (Subtype.val '' {x : G.components.piece i |
           (G.fibration i).projection x ∈ β '' {z | ‖z.down‖ < 1}}) := by
   obtain ⟨β, φ, hβ, hsource, htarget, hbase, hprojection, hsat, hclosed, hopen⟩ :=
-    (G.fibration i).exists_openSaturatedRegularFibreTube
+    DifferentialGeometry.Geometry.Fibration.exists_saturated_bundleChart (G.fibration i)
   have h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source := by
     intro p hp
     rw [hsource]

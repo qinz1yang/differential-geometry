@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.CircleIntegral
 import Mathlib.Topology.SeparatedMap
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 set_option autoImplicit false
 noncomputable section
@@ -18,20 +19,15 @@ private theorem eventually_singleton_fiber
     {x : X} {U : Set X} (hU : IsOpen U) (hxU : x ∈ U)
     (hinj : Set.InjOn f U) (hsingle : ∀ y, f y = f x → y = x) :
     ∀ᶠ z in 𝓝 x, ∀ y, f y = f z → y = z := by
-  let V : Set Y := (f '' Uᶜ)ᶜ
-  have hV : IsOpen V := (hf.isClosedMap _ hU.isClosed_compl).isOpen_compl
-  have hxV : f x ∈ V := by
-    rintro ⟨y, hy, hfy⟩
-    exact hy ((hsingle y hfy).symm ▸ hxU)
-  apply Filter.mem_of_superset ((hV.preimage hf).mem_nhds hxV)
-  intro z hz y hfy
-  have hzU : z ∈ U := by
-    by_contra h
-    exact hz ⟨z, h, rfl⟩
-  have hyU : y ∈ U := by
-    by_contra h
-    exact hz ⟨y, h, hfy⟩
-  exact hinj hyU hzU hfy
+  have hpre : ∀ᶠ z in 𝓝 (f x), (univ : Set X) ∩ f ⁻¹' {z} ⊆ U :=
+    DifferentialGeometry.Topology.PiecewiseLinear.eventually_preimage_subset_of_isOpen_of_fiber_subset
+      f (P := univ) isCompact_univ hf.continuousOn hU (by
+        rintro z ⟨-, hz⟩
+        have hz' : f z = f x := by simpa using hz
+        rw [hsingle z hz']
+        exact hxU)
+  filter_upwards [hf.continuousAt.tendsto.eventually hpre] with z hz y hy
+  exact hinj (hz ⟨mem_univ y, by simpa using hy⟩) (hz ⟨mem_univ z, rfl⟩) hy
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

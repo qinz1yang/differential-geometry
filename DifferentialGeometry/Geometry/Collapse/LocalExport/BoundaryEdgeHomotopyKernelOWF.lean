@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
+import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 set_option autoImplicit false
 
@@ -67,7 +68,7 @@ theorem homotopy_pair_surjective_of_conorm {V : Type*} [AddCommGroup V] [Module 
     (hpert : ∀ W ∈ Sp, |dgq W - dη W| + |dT W - dt W| < 1 / 2) :
     Function.Surjective (fun W => (dh W, dTθ W)) := by
   obtain ⟨hθ0, hθ1⟩ := hθ
-  refine pair_surjective_of_conorm Sp dη dt dh dTθ hco fun W hW => ?_
+  refine DifferentialGeometry.Analysis.surjective_prod_of_conorm_perturbation Sp dη dt dh dTθ hco fun W hW => ?_
   have e1 : dh W - dη W = θ * (dgq W - dη W) := by rw [hdh]; ring
   have e2 : dTθ W - dt W = θ * (dT W - dt W) := by rw [hdTθ]; ring
   have h1 : |dh W - dη W| ≤ |dgq W - dη W| := by

@@ -231,6 +231,36 @@ theorem reprDiffChartCompOnE_comp_toEuclidean_symm_eqOn
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+theorem euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder
+    (g_bg : SmoothRiemannianMetric I M) (s : ℕ)
+    (T : SmoothCcTensor g_bg 0 s) (α : M)
+    (m : Fin (Module.finrank ℝ E)) (Jdx : Fin s → Fin (Module.finrank ℝ E))
+    {y' : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
+    (hy' : y' ∈ chartTargetEuclid (I := I) (M := M) α) :
+    euclidPartial (E := E) m
+        (chartPushedRaw I α
+          (tensorChartComponentRaw (I := I) (M := M) g_bg 0 s T α
+            (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx)) y' =
+      tensorChartComponentRaw (I := I) (M := M) g_bg 0 (s + 1)
+          (covGrad (I := I) (M := M) g_bg 0 s T) α
+          (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) (Fin.cons m Jdx)
+          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y'))
+        - covDerivLowerOrderTerm (I := I) (M := M) g_bg 0 s T α m
+            (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx y' := by
+  classical
+  have hJ0 : (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) 0 = m := by
+    rw [Fin.cons_zero]
+  have hJtail : Matrix.vecTail (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) = Jdx := by
+    funext j
+    rw [Matrix.vecTail, Function.comp_apply, Fin.cons_succ]
+  have hform := tensorChartComponentRaw_covGrad (I := I) (M := M) g_bg 0 s T α
+    (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) (Fin.cons m Jdx) hy'
+  rw [hJ0, hJtail] at hform
+  rw [hform]
+  ring
+
+omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder_two
     (g_bg : SmoothRiemannianMetric I M) (S : SmoothCcTensor g_bg 0 2) (α : M)
     (a l b : Fin (Module.finrank ℝ E)) {y' : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
@@ -245,15 +275,8 @@ theorem euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder_two
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y'))
         - covDerivLowerOrderTerm (I := I) (M := M) g_bg 0 2 S α a
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) ![l, b] y' := by
-  classical
-  have hJ0 : (![a, l, b] : Fin 3 → Fin (Module.finrank ℝ E)) 0 = a := rfl
-  have hJtail : Matrix.vecTail (![a, l, b] : Fin 3 → Fin (Module.finrank ℝ E)) = ![l, b] := by
-    funext j; fin_cases j <;> rfl
-  have hform := tensorChartComponentRaw_covGrad (I := I) (M := M) g_bg 0 2 S α
-    (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) ![a, l, b] hy'
-  rw [hJ0, hJtail] at hform
-  rw [hform]
-  ring
+  simpa using euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder
+    (I := I) (M := M) g_bg 2 S α a ![l, b] hy'
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -499,36 +522,6 @@ theorem euclidPartial_congr_of_eqOn_isOpen
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-theorem euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder
-    (g_bg : SmoothRiemannianMetric I M) (s : ℕ)
-    (T : SmoothCcTensor g_bg 0 s) (α : M)
-    (m : Fin (Module.finrank ℝ E)) (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y' : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy' : y' ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) m
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g_bg 0 s T α
-            (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx)) y' =
-      tensorChartComponentRaw (I := I) (M := M) g_bg 0 (s + 1)
-          (covGrad (I := I) (M := M) g_bg 0 s T) α
-          (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) (Fin.cons m Jdx)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y'))
-        - covDerivLowerOrderTerm (I := I) (M := M) g_bg 0 s T α m
-            (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx y' := by
-  classical
-  have hJ0 : (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) 0 = m := by
-    rw [Fin.cons_zero]
-  have hJtail : Matrix.vecTail (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) = Jdx := by
-    funext j
-    rw [Matrix.vecTail, Function.comp_apply, Fin.cons_succ]
-  have hform := tensorChartComponentRaw_covGrad (I := I) (M := M) g_bg 0 s T α
-    (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) (Fin.cons m Jdx) hy'
-  rw [hJ0, hJtail] at hform
-  rw [hform]
-  ring
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
 theorem covDerivComponentEuclid_eqOn_rawComponent_covGrad
     (g_bg : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g_bg 0 s) (α : M)
@@ -541,19 +534,13 @@ theorem covDerivComponentEuclid_eqOn_rawComponent_covGrad
         (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) (Fin.cons m Jdx)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y')))
       (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
   intro y' hy'
-  simp only []
   rw [covDerivComponentEuclid_eqOn (I := I) (M := M) g_bg 0 s α T m
     (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx hy']
-  have hJ0 : (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) 0 = m := by
-    rw [Fin.cons_zero]
-  have hJtail : Matrix.vecTail (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) = Jdx := by
-    funext j; rw [Matrix.vecTail, Function.comp_apply, Fin.cons_succ]
-  have hform := tensorChartComponentRaw_covGrad (I := I) (M := M) g_bg 0 s T α
-    (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) (Fin.cons m Jdx) hy'
-  rw [hJ0, hJtail] at hform
-  rw [hform]
+  beta_reduce
+  rw [euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder
+    (I := I) (M := M) g_bg s T α m Jdx hy']
+  ring
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace

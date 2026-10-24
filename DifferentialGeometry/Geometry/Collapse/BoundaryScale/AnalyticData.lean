@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
 
 set_option autoImplicit false
 
@@ -18,32 +19,11 @@ universe u
 theorem exists_lipschitz_between_of_envelope {X : Type*} [PseudoMetricSpace X]
     {l v : X → ℝ} {K : ℝ} (hK : 0 ≤ K) (henv : ∀ p q, l p - K * dist p q ≤ v q) :
     ∃ f : X → ℝ, LipschitzWith (Real.toNNReal K) f ∧ ∀ p, l p ≤ f p ∧ f p ≤ v p := by
-  have hbdd : ∀ p : X, BddAbove (Set.range fun q => l q - K * dist p q) := by
-    intro p
-    refine ⟨v p, ?_⟩
-    rintro _ ⟨q, rfl⟩
-    have h := henv q p
-    rwa [dist_comm] at h
-  have hKK : ((Real.toNNReal K : ℝ≥0) : ℝ) = K := Real.coe_toNNReal _ hK
-  refine ⟨fun p => ⨆ q, (l q - K * dist p q), ?_, fun p => ?_⟩
-  · apply LipschitzWith.of_le_add_mul
-    intro x y
-    have : Nonempty X := ⟨x⟩
-    rw [hKK]
-    apply ciSup_le
-    intro q
-    have h1 := le_ciSup (hbdd y) q
-    have h2 := dist_triangle y x q
-    rw [dist_comm y x] at h2
-    nlinarith
-  · have : Nonempty X := ⟨p⟩
-    refine ⟨?_, ?_⟩
-    · have h := le_ciSup (hbdd p) p
-      simpa only [dist_self, mul_zero, sub_zero] using h
-    · apply ciSup_le
-      intro q
-      have h := henv q p
-      rwa [dist_comm] at h
+  obtain ⟨f, hf, hlf, huf⟩ :=
+    (Metric.exists_lipschitzWith_between_iff (Real.toNNReal K) l v).mpr (by
+      intro p q
+      simpa only [Real.coe_toNNReal K hK] using henv p q)
+  exact ⟨f, hf, fun p => ⟨hlf p, huf p⟩⟩
 
 section General
 

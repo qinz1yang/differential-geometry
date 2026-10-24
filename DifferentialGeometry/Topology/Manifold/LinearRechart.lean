@@ -3,11 +3,12 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Topology.Morse.Defs
+import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
 namespace DifferentialGeometry.Topology
 
 open Set Function
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 noncomputable section
 
@@ -45,22 +46,29 @@ theorem linearRechart_isManifold (L : E ≃L[ℝ] F) (r : ℕ∞ω)
     [IsManifold 𝓘(ℝ, E) r M] :
     letI := linearRechart (M := M) L
     IsManifold 𝓘(ℝ, F) r M := by
-  let := linearRechart (M := M) L
-  refine isManifold_of_contDiffOn 𝓘(ℝ, F) r M ?_
-  rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-  have h := ((contDiffGroupoid r 𝓘(ℝ, E)).compatible he he').1
-  refine L.contDiff.comp_contDiffOn (h.comp L.symm.contDiff.contDiffOn ?_)
-  simp only [modelWithCornersSelf_coe_symm, id_eq, LinearEquiv.invFun_eq_symm,
-    ContinuousLinearEquiv.coe_symm_toLinearEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
-    OpenPartialHomeomorph.symm_toPartialEquiv, PartialEquiv.trans_source, PartialEquiv.symm_source,
-    PartialEquiv.trans_target, Homeomorph.toOpenPartialHomeomorph_target,
-    PartialHomeomorph.coe_toPartialEquiv_symm, OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
-    Homeomorph.toOpenPartialHomeomorph_symm_apply, ContinuousLinearEquiv.coe_symm_toHomeomorph,
-    univ_inter, PartialEquiv.coe_trans_symm, PartialHomeomorph.toFun_eq_coe,
-    OpenPartialHomeomorph.coe_toPartialHomeomorph, Homeomorph.toOpenPartialHomeomorph_source,
-    preimage_univ, inter_univ, preimage_inter, preimage_id_eq, modelWithCornersSelf_coe, range_id,
-    mapsTo_inter]
-  exact ⟨fun _ hx => hx.1, fun _ hx => hx.2⟩
+  let C : ChartedSpace F E :=
+    L.toHomeomorph.toOpenPartialHomeomorph.singletonChartedSpace (by simp)
+  have hC : linearRechart (M := M) L =
+      DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph (M := M) L.toHomeomorph := by
+    change linearRechart (M := M) L = @ChartedSpace.comp F _ E _ M _ C _
+    refine ChartedSpace.ext ?_ ?_
+    · change ((fun e : OpenPartialHomeomorph M E =>
+          e.trans L.toHomeomorph.toOpenPartialHomeomorph) '' atlas E M) =
+        Set.image2 OpenPartialHomeomorph.trans (atlas E M) (@atlas F _ E _ C)
+      have hAtlas : @atlas F _ E _ C = {L.toHomeomorph.toOpenPartialHomeomorph} := rfl
+      rw [hAtlas]
+      ext c
+      constructor
+      · rintro ⟨e, he, rfl⟩
+        exact ⟨e, he, L.toHomeomorph.toOpenPartialHomeomorph, by simp, rfl⟩
+      · rintro ⟨e, he, e', he', rfl⟩
+        rw [Set.mem_singleton_iff] at he'
+        subst e'
+        exact ⟨e, he, rfl⟩
+    · rfl
+  rw [hC]
+  exact DifferentialGeometry.Manifold.isManifold_transHomeomorph_of_le
+    (n := r) (m := r) 𝓘(ℝ, E) 𝓘(ℝ, F) L.toHomeomorph L (fun _ => rfl) (le_refl r)
 
 def linearRechartDiffeomorph (L : E ≃L[ℝ] F) (r : ℕ∞ω) :
     letI := linearRechart (M := M) L

@@ -238,23 +238,32 @@ private lemma iteratedFDeriv_u_bound_012
       (extChartAt I α b)‖) K_set :=
     (iteratedFDeriv_u_continuousOn (I := I) α B 2).comp
       hφ_cont hmaps
-  obtain ⟨C0, hC0_mem⟩ := hK_compact.bddAbove_image h_cont_0
-  obtain ⟨C1, hC1_mem⟩ := hK_compact.bddAbove_image h_cont_1
-  obtain ⟨C2, hC2_mem⟩ := hK_compact.bddAbove_image h_cont_2
+  obtain ⟨C0, hC0⟩ := hK_compact.exists_bound_of_continuousOn h_cont_0
+  obtain ⟨C1, hC1⟩ := hK_compact.exists_bound_of_continuousOn h_cont_1
+  obtain ⟨C2, hC2⟩ := hK_compact.exists_bound_of_continuousOn h_cont_2
   refine ⟨max (max (max C0 C1) C2) 0, le_max_right _ _, ?_⟩
   intro b hb
   refine ⟨?_, ?_, ?_⟩
-  · have h := hC0_mem ⟨b, hb, rfl⟩
+  · have h : ‖iteratedFDeriv ℝ 0
+        (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
+        (extChartAt I α b)‖ ≤ C0 := by
+      simpa only [norm_norm] using hC0 b hb
     calc _ ≤ C0 := h
       _ ≤ max C0 C1 := le_max_left _ _
       _ ≤ max (max C0 C1) C2 := le_max_left _ _
       _ ≤ max (max (max C0 C1) C2) 0 := le_max_left _ _
-  · have h := hC1_mem ⟨b, hb, rfl⟩
+  · have h : ‖iteratedFDeriv ℝ 1
+        (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
+        (extChartAt I α b)‖ ≤ C1 := by
+      simpa only [norm_norm] using hC1 b hb
     calc _ ≤ C1 := h
       _ ≤ max C0 C1 := le_max_right _ _
       _ ≤ max (max C0 C1) C2 := le_max_left _ _
       _ ≤ max (max (max C0 C1) C2) 0 := le_max_left _ _
-  · have h := hC2_mem ⟨b, hb, rfl⟩
+  · have h : ‖iteratedFDeriv ℝ 2
+        (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
+        (extChartAt I α b)‖ ≤ C2 := by
+      simpa only [norm_norm] using hC2 b hb
     calc _ ≤ C2 := h
       _ ≤ max (max C0 C1) C2 := le_max_right _ _
       _ ≤ max (max (max C0 C1) C2) 0 := le_max_left _ _

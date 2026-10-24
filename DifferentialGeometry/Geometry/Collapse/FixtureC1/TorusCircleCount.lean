@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusEll
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleCentres
+import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
 
 set_option autoImplicit false
 
@@ -23,64 +24,15 @@ variable (Λ : TorusPeriods) {R : ℝ} (N : ℕ)
   (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hL0 hL1 in
-theorem torCentres_near_subset_image (hR : 0 < R) (x : Tor Λ) :
-    ∃ B : Finset (ℤ × ℤ), B.card = 401 * 401 ∧
-      torCentres Λ R N ∩ {j | dist x j < 200 * R} ⊆
-        (fun z : ℤ × ℤ => torPi Λ (torNode R z.1 z.2)) '' (B : Set (ℤ × ℤ)) := by
-  obtain ⟨xt, rfl⟩ := torPi_surjective Λ x
-  let c₀ : ℤ := ⌊xt 0 / R⌋
-  let c₁ : ℤ := ⌊xt 1 / R⌋
-  refine ⟨Finset.Icc (c₀ - 200) (c₀ + 200) ×ˢ Finset.Icc (c₁ - 200) (c₁ + 200), ?_, ?_⟩
-  · rw [Finset.card_product, Int.card_Icc, Int.card_Icc]
-    congr 1 <;> omega
-  · rintro j ⟨⟨⟨a, b⟩, -, rfl⟩, hj⟩
-    obtain ⟨y, hy, hxy⟩ := exists_lift_of_dist_lt Λ xt _ hj
-    obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp hy.symm
-    have hy0 : y 0 = R * ((a + N * n.toInts 0 : ℤ) : ℝ) := by
-      rw [hn]
-      simp only [PiLp.add_apply, torNode_zero, latticeVec_apply, hL0]
-      push_cast
-      ring
-    have hy1 : y 1 = R * ((b + N * n.toInts 1 : ℤ) : ℝ) := by
-      rw [hn]
-      simp only [PiLp.add_apply, torNode_one, latticeVec_apply, hL1]
-      push_cast
-      ring
-    have hbd : ∀ (i : Fin 3) (z : ℤ), y i = R * (z : ℝ) →
-        (⌊xt i / R⌋ - 200 : ℤ) ≤ z ∧ z ≤ ⌊xt i / R⌋ + 200 := by
-      intro i z hz
-      have h1 := PiLp.norm_apply_le (xt - y) i
-      rw [PiLp.sub_apply, hz, Real.norm_eq_abs] at h1
-      have h2 : |xt i - R * z| < 200 * R := lt_of_le_of_lt h1 hxy
-      rw [abs_lt] at h2
-      have h3 : xt i / R - 200 < z := by
-        rw [sub_lt_iff_lt_add, div_lt_iff₀ hR]; nlinarith [h2.2]
-      have h4 : (z : ℝ) < xt i / R + 200 := by
-        have e : xt i / R + 200 = (xt i + 200 * R) / R := by field_simp
-        rw [e, lt_div_iff₀ hR]; nlinarith [h2.1]
-      have h5 := Int.floor_le (xt i / R)
-      have h6 := Int.lt_floor_add_one (xt i / R)
-      have h7 : (⌊xt i / R⌋ : ℝ) - 200 < z := by linarith
-      have h8 : (z : ℝ) < ⌊xt i / R⌋ + 201 := by linarith
-      have h9 : (⌊xt i / R⌋ : ℤ) - 200 < z := by exact_mod_cast h7
-      have h10 : z < (⌊xt i / R⌋ : ℤ) + 201 := by exact_mod_cast h8
-      constructor <;> omega
-    refine ⟨(a + N * n.toInts 0, b + N * n.toInts 1), ?_, ?_⟩
-    · have e0 := hbd 0 _ hy0
-      have e1 := hbd 1 _ hy1
-      simp only [Finset.coe_product, Finset.coe_Icc, mem_prod, mem_Icc]
-      exact ⟨⟨e0.1, e0.2⟩, ⟨e1.1, e1.2⟩⟩
-    · exact torPi_node_shift Λ N hL0 hL1 a b _ _
-
-include hL0 hL1 in
 theorem torCentres_ncard_le (hR : 0 < R) (x : Tor Λ) :
     (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
-  obtain ⟨B, hB, hsub⟩ := torCentres_near_subset_image Λ N hL0 hL1 hR x
-  have h1 := Set.ncard_le_ncard hsub (Set.toFinite _)
-  have h2 := Set.ncard_image_le (f := fun z : ℤ × ℤ => torPi Λ (torNode R z.1 z.2))
-    (B.finite_toSet)
-  rw [Set.ncard_coe_finset, hB] at h2
-  exact h1.trans h2
+  have h := DifferentialGeometry.FlatTorus.TorusPeriods.ncard_le
+    (torusPeriods_FXC1 Λ) hR N hL0 hL1 x
+  dsimp only [torusPeriods_FXC1, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+    DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
+  rw [centres_image_FXC1 Λ R N] at h
+  change (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 ^ 2 at h
+  simpa only [pow_two] using h
 
 end Count
 

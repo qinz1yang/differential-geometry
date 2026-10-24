@@ -95,27 +95,6 @@ theorem chartPushed_smoothToH1Compl_coeFn_aeEq_chartPushed_v
   exact chartPushed_aeEq_of_ae_eq_riemannianMeasure
     (I := I) (M := M) g α h_meas_u h_meas_v h_ae
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem laplacianDomainHessianChart_smooth_aeEq
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (v : SmoothScalar g) (i j : Fin (Module.finrank ℝ E)) :
-    laplacianDomainHessianChart (I := I) (M := M) g α
-        (u_h := smoothToH1Compl (I := I) (M := M) g v) i j
-      =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)]
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-            (d := Module.finrank ℝ E) 2 i
-          (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun)
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  exact laplacianDomainHessianChart_smooth_case
-    (I := I) (M := M) g α v i j
-    (chartPushed_smoothToH1Compl_coeFn_aeEq_chartPushed_v
-      (I := I) (M := M) g α v)
-
 noncomputable def chartPushedEuclidHessian
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
     (i j : Fin (Module.finrank ℝ E)) (y : EuclN) : ℝ :=
@@ -148,8 +127,30 @@ theorem laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
         (u_h := smoothToH1Compl (I := I) (M := M) g v) i j
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)]
-      chartPushedEuclidHessian (I := I) (M := M) (g := g) α v i j :=
-  laplacianDomainHessianChart_smooth_aeEq (I := I) (M := M) g α v i j
+      chartPushedEuclidHessian (I := I) (M := M) (g := g) α v i j := by
+  classical
+  exact laplacianDomainHessianChart_smooth_case
+    (I := I) (M := M) g α v i j
+    (chartPushed_smoothToH1Compl_coeFn_aeEq_chartPushed_v
+      (I := I) (M := M) g α v)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem laplacianDomainHessianChart_smooth_aeEq
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (v : SmoothScalar g) (i j : Fin (Module.finrank ℝ E)) :
+    laplacianDomainHessianChart (I := I) (M := M) g α
+        (u_h := smoothToH1Compl (I := I) (M := M) g v) i j
+      =ᵐ[(volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α)]
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+          (d := Module.finrank ℝ E) 2 j
+        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+            (d := Module.finrank ℝ E) 2 i
+          (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun)
+          (chartTargetEuclid (I := I) (M := M) α))
+        (chartTargetEuclid (I := I) (M := M) α) :=
+  laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
+    (I := I) (M := M) g α v i j
 
 noncomputable def smoothEuclidHessianPairingChart
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -188,30 +189,15 @@ theorem hessPairingChartLocal_smoothCase_aeEq_smoothEuclidPairing
       smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v := by
   classical
   set n := Module.finrank ℝ E
-  have h_per_kl : ∀ (k l : Fin n),
-      ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-        laplacianDomainHessianChart (I := I) (M := M) g α
-            (u_h := smoothToH1Compl (I := I) (M := M) g v) k l y =
-          chartPushedEuclidHessian (I := I) (M := M) (g := g) α v k l y := by
-    intro k l
-    exact laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
-      (I := I) (M := M) g α v k l
-  have h_pair_all : ∀ (p : Fin n × Fin n),
-      ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-        laplacianDomainHessianChart (I := I) (M := M) g α
-            (u_h := smoothToH1Compl (I := I) (M := M) g v) p.1 p.2 y =
-          chartPushedEuclidHessian (I := I) (M := M) (g := g) α v p.1 p.2 y := by
-    intro ⟨k, l⟩
-    exact h_per_kl k l
   have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
         ∀ (p : Fin n × Fin n),
           laplacianDomainHessianChart (I := I) (M := M) g α
               (u_h := smoothToH1Compl (I := I) (M := M) g v) p.1 p.2 y =
             chartPushedEuclidHessian (I := I) (M := M) (g := g) α v p.1 p.2 y :=
-    ae_all_iff.mpr h_pair_all
+    ae_all_iff.mpr fun p =>
+      laplacianDomainHessianChart_eq_chartPushedEuclidHessian_aeEq
+        (I := I) (M := M) g α v p.1 p.2
   filter_upwards [h_all] with y hy
   rw [hessPairingChartLocal_def (I := I) (M := M) g α φ
     (u_h := smoothToH1Compl (I := I) (M := M) g v) y,

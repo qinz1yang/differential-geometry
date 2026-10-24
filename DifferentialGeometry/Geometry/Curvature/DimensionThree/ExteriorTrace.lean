@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
 
 noncomputable section
 
@@ -29,6 +30,7 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
       (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap =
       metricScalarAt g x := by
   intro T hT
+  let _ := hdim
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let targetNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
@@ -36,12 +38,21 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
     fun y => (targetNorm y).toSeminormedAddCommGroup
   let _ : ∀ y : M, InnerProductSpace ℝ (TangentSpace I y) :=
     fun y => Bundle.instInnerProductSpaceReal y
-  let b := (stdOrthonormalBasis ℝ (TangentSpace I x)).reindex (finCongr hdim)
-  have horth : OrthonormalBasisAt g x b.toBasis := by
+  let b := stdOrthonormalBasis ℝ (TangentSpace I x)
+  have horth : ∀ i j, g.inner x (b i) (b j) = if i = j then 1 else 0 := by
     intro i j
     exact b.inner_eq_ite i j
-  rw [LinearMap.trace_eq_matrix_trace ℝ (curvatureBivectorBasis b).toBasis,
-    traceNormalizedCurvatureEndomorphism_toMatrix]
-  exact traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt g x b.toBasis horth
+  have htrace := trace_curvature_operator_eq_half_scalar (V := TangentSpace I x)
+    (T := metricRm04At g x) hT b
+  rw [htrace, DifferentialGeometry.Geometry.Curvature.metricScalarAt_eq_sum_rm04_orthonormal g x b.toBasis horth]
+  simp only [metricRm04_apply]
+  conv_rhs => rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  congr 1
+  funext k
+  fin_cases k <;> simp [vec4]
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

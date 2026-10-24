@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
+import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakPDE
 
 noncomputable section
 
@@ -27,16 +28,7 @@ theorem mollifyEps_heat_equation_on
     fderiv ℝ (mollifyEps hε u) x (EuclideanSpace.single it 1) =
       c * fderiv ℝ (fun y => fderiv ℝ (mollifyEps hε u) y
         (EuclideanSpace.single ix 1)) x (EuclideanSpace.single ix 1) := by
-  rw [mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
-      hε hu htime x (hball x hx),
-    mollifyEps_second_partial_eq_mollifyEps_weakPartial_on
-      hε hu hdu hspace hsecond hΩ' hball hx,
-    mollifyEps_eq_of_ae_eq_on hε hΩ hequation x (hball x hx)]
-  rw [mollifyEps_eq_convolution_swap, mollifyEps_eq_convolution_swap,
-    convolution_lsmul, convolution_lsmul, ← integral_const_mul]
-  apply integral_congr_ae
-  filter_upwards with y
-  simp only [smul_eq_mul]
-  ring
+  exact DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.mollifyEps_constantCoefficientPDE
+    hε hu hdu hΩ htime hspace hsecond hequation hΩ' hball hx
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

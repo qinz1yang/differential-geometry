@@ -33,13 +33,9 @@ theorem subsingleton_compactSupportCohomology_compl_singleton_iff
     (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] (x : X) (n : ℕ) :
     Subsingleton (integralCompactSupportCohomology n ({x}ᶜ : Set X)) ↔
       Subsingleton (integralSingularCohomology n X) := by
-  have hc := integralSingularCohomologyEquivOfHomeomorph
-    (compactSupportCohomologyComplSingletonHomeomorph x) n
-  exact ⟨fun h => ⟨fun a b => by
-      obtain ⟨u, rfl⟩ := hc.surjective a
-      obtain ⟨v, rfl⟩ := hc.surjective b
-      rw [h.allEq u v]⟩,
-    fun h => ⟨fun a b => hc.injective (h.allEq (hc a) (hc b))⟩⟩
+  classical
+  obtain ⟨e⟩ := nonempty_linearEquiv_compactSupportCohomology_compl_singleton X x n
+  exact e.toEquiv.subsingleton_congr
 
 theorem nonempty_linearEquiv_homologyOne_compactSupportCohomologyTwo_iff
     (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] (x : X) :

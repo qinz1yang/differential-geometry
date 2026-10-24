@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+import DifferentialGeometry.Topology.Covering.FibreLabel
 
 set_option autoImplicit false
 
@@ -194,40 +195,39 @@ theorem isPreconnected_proj_preimage (y : R.domain) :
 theorem label_eq_of_proj_eq (hsat : ∀ x y, R.proj x = R.proj y → x ∈ O → y ∈ O)
     (hlab : ContinuousOn lab O) {x y : R.domain} (hx : x ∈ O) (hxy : R.proj x = R.proj y) :
     lab x = lab y := by
-  have hsub : R.proj ⁻¹' {R.proj x} ⊆ O := fun z hz => hsat x z hz.symm hx
-  exact (R.isPreconnected_proj_preimage x).constant (hlab.mono hsub) rfl
-    (show R.proj y = R.proj x from hxy.symm)
+  have hconn : ∀ b, IsPreconnected (R.proj ⁻¹' {b}) := fun b =>
+    DifferentialGeometry.Topology.isPreconnected_fibre_of_mem (p := R.proj)
+      (fun y => R.isPreconnected_proj_preimage y) b
+  exact DifferentialGeometry.Topology.eq_of_mem_of_isPreconnected_fibre (p := R.proj)
+    hconn hsat hlab hx hxy
 
 theorem isOpen_proj_image_label (hO : IsOpen O) (hlab : ContinuousOn lab O) (i : ι) :
-    IsOpen (R.proj '' (O ∩ lab ⁻¹' {i})) :=
-  R.isOpenMap_proj _ (hlab.isOpen_inter_preimage hO (isOpen_discrete {i}))
+    IsOpen (R.proj '' (O ∩ lab ⁻¹' {i})) := by
+  exact DifferentialGeometry.Topology.isOpen_image_fibre_label
+    R.isOpenMap_proj hO hlab i
 
 theorem disjoint_proj_image_label (hsat : ∀ x y, R.proj x = R.proj y → x ∈ O → y ∈ O)
     (hlab : ContinuousOn lab O) {i j : ι} (hij : i ≠ j) :
     Disjoint (R.proj '' (O ∩ lab ⁻¹' {i})) (R.proj '' (O ∩ lab ⁻¹' {j})) := by
-  rw [Set.disjoint_left]
-  rintro _ ⟨x, ⟨hxO, hxi⟩, rfl⟩ ⟨y, ⟨-, hyj⟩, hyx⟩
-  have h := R.label_eq_of_proj_eq hsat hlab hxO hyx.symm
-  rw [mem_preimage, mem_singleton_iff] at hxi hyj
-  exact hij (hxi.symm.trans (h.trans hyj))
+  have hconn : ∀ b, IsPreconnected (R.proj ⁻¹' {b}) := fun b =>
+    DifferentialGeometry.Topology.isPreconnected_fibre_of_mem (p := R.proj)
+      (fun y => R.isPreconnected_proj_preimage y) b
+  exact DifferentialGeometry.Topology.disjoint_image_fibre_label (p := R.proj)
+    hconn hsat hlab hij
 
 theorem preimage_proj_image_label (hsat : ∀ x y, R.proj x = R.proj y → x ∈ O → y ∈ O)
     (hlab : ContinuousOn lab O) (i : ι) :
     R.proj ⁻¹' (R.proj '' (O ∩ lab ⁻¹' {i})) = O ∩ lab ⁻¹' {i} := by
-  refine Subset.antisymm ?_ (subset_preimage_image _ _)
-  rintro y ⟨x, ⟨hxO, hxi⟩, hxy⟩
-  exact ⟨hsat x y hxy hxO, (R.label_eq_of_proj_eq hsat hlab hxO hxy).symm.trans hxi⟩
+  have hconn : ∀ b, IsPreconnected (R.proj ⁻¹' {b}) := fun b =>
+    DifferentialGeometry.Topology.isPreconnected_fibre_of_mem (p := R.proj)
+      (fun y => R.isPreconnected_proj_preimage y) b
+  exact DifferentialGeometry.Topology.preimage_image_fibre_label (p := R.proj)
+    hconn hsat hlab i
 
 omit [TopologicalSpace ι] [DiscreteTopology ι] in
 theorem iUnion_proj_image_label :
     (⋃ i, R.proj '' (O ∩ lab ⁻¹' {i})) = R.proj '' O := by
-  ext b
-  simp only [mem_iUnion, mem_image, mem_inter_iff, mem_preimage, mem_singleton_iff]
-  constructor
-  · rintro ⟨i, x, ⟨hx, -⟩, rfl⟩
-    exact ⟨x, hx, rfl⟩
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨lab x, x, ⟨hx, rfl⟩, rfl⟩
+  exact DifferentialGeometry.Topology.iUnion_image_fibre_label (p := R.proj) (O := O) lab
 
 end CircleRegion
 

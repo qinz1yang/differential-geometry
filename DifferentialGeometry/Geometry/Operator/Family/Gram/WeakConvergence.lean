@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
 import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
 
 set_option autoImplicit false
 
@@ -171,71 +172,41 @@ theorem chartH1_norm_bound {D : RealTimeInterval}
     refine ⟨(u n).initial, ?_, rfl⟩
     rw [← timeH1.toFun_zero]
     exact huK n ⟨0, ⟨le_refl 0, hL⟩⟩
-  have hderiv (n : ℕ) : ‖(u n).deriv‖ ^ 2 ≤ B / (c / 2) := by
-    let Aop : Real → E →L[Real] E := fun r ↦
-      chartGramOp (I := I) G alpha (τ r, (u n).toFun r)
-    have hpair : ContinuousOn
-        (fun r ↦ (τ r, (u n).toFun r)) (Icc (0 : Real) L) :=
-      hτc.prodMk (u n).continuousOn_toFun
-    have hAcont : ContinuousOn Aop (Icc (0 : Real) L) := by
-      exact (chartGramOp_cont (I := I) hG hJreg alpha hKchart).comp
-        hpair fun r hr ↦ ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩
-    have hAmeas : AEStronglyMeasurable Aop (timeMeasure L) := by
-      simpa only [timeMeasure] using
-        hAcont.aestronglyMeasurable measurableSet_Icc
-    obtain ⟨C, hCraw⟩ :=
-      chartGramOp_bound (I := I) hG hJreg hJc alpha hKchart hKc
-    have hC : ∀ᵐ r ∂timeMeasure L, ‖Aop r‖ ≤ (C : Real) := by
-      filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-      exact hCraw (τ r, (u n).toFun r)
-        ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩
-    have hnormInt : IntervalIntegrable
-        (fun r ↦ ‖(u n).deriv r‖ ^ 2) volume 0 L := by
-      rw [intervalIntegrable_iff_integrableOn_Icc_of_le hL]
-      change Integrable (fun r ↦ ‖(u n).deriv r‖ ^ 2) (timeMeasure L)
-      simpa only [real_inner_self_eq_norm_sq] using
-        (MeasureTheory.L2.integrable_inner (𝕜 := Real) (u n).deriv (u n).deriv)
-    have hkinInt : IntervalIntegrable
-        (fun r ↦ (1 / 2 : Real) *
-          inner Real (Aop r ((u n).deriv r)) ((u n).deriv r)) volume 0 L := by
-      exact (timeQuad_int Aop hAmeas C hC hL (u n).deriv).const_mul (1 / 2 : Real)
-    have hmono :
-        (∫ r in (0 : Real)..L, (c / 2) * ‖(u n).deriv r‖ ^ 2) ≤
-          ∫ r in (0 : Real)..L, (1 / 2 : Real) *
-            inner Real (Aop r ((u n).deriv r)) ((u n).deriv r) := by
-      refine intervalIntegral.integral_mono_on hL
-        (hnormInt.const_mul (c / 2)) hkinInt ?_
-      intro r hr
-      dsimp only [Aop]
-      calc
-        (c / 2) * ‖(u n).deriv r‖ ^ 2 =
-            (1 / 2 : Real) * (c * ‖(u n).deriv r‖ ^ 2) := by ring
-        _ ≤ (1 / 2 : Real) * inner Real
-            (chartGramOp (I := I) G alpha (τ r, (u n).toFun r) ((u n).deriv r))
-            ((u n).deriv r) :=
-          mul_le_mul_of_nonneg_left
-            (hcLower (τ r, (u n).toFun r)
-              ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩ ((u n).deriv r)) (by norm_num)
-    rw [intervalIntegral.integral_const_mul] at hmono
-    have hnormEq :
-        (∫ r in (0 : Real)..L, ‖(u n).deriv r‖ ^ 2) = ‖(u n).deriv‖ ^ 2 := by
-      rw [intervalIntegral.integral_of_le hL,
-        ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-        ← norm_sq_eq_integral]
-    rw [hnormEq] at hmono
-    exact (le_div_iff₀' (by positivity : 0 < c / 2)).2 (hmono.trans (hkin n))
+  have hA0 : 0 ≤ A := (norm_nonneg (u 0).initial).trans (hinit 0)
   let C : Real := Real.sqrt (A ^ 2 + B / (c / 2))
-  refine ⟨C, fun n ↦ ?_⟩
-  have hinitSq : ‖(u n).initial‖ ^ 2 ≤ A ^ 2 := by
-    nlinarith [hinit n, norm_nonneg (u n).initial]
-  have hsq : ‖u n‖ ^ 2 ≤ A ^ 2 + B / (c / 2) := by
-    rw [timeH1.norm_sq_eq]
-    exact add_le_add hinitSq (hderiv n)
-  have hrad : 0 ≤ A ^ 2 + B / (c / 2) :=
-    (sq_nonneg ‖u n‖).trans hsq
-  dsimp only [C]
-  nlinarith [Real.sq_sqrt hrad, Real.sqrt_nonneg (A ^ 2 + B / (c / 2)),
-    norm_nonneg (u n)]
+  refine ⟨C, fun n => ?_⟩
+  let Aop : Real → E →L[Real] E := fun r ↦
+    chartGramOp (I := I) G alpha (τ r, (u n).toFun r)
+  have hpair : ContinuousOn
+      (fun r ↦ (τ r, (u n).toFun r)) (Icc (0 : Real) L) :=
+    hτc.prodMk (u n).continuousOn_toFun
+  have hAcont : ContinuousOn Aop (Icc (0 : Real) L) := by
+    exact (chartGramOp_cont (I := I) hG hJreg alpha hKchart).comp
+      hpair fun r hr ↦ ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩
+  have hAmeas : AEStronglyMeasurable Aop (timeMeasure L) := by
+    simpa only [timeMeasure] using
+      hAcont.aestronglyMeasurable measurableSet_Icc
+  obtain ⟨Cg, hCraw⟩ :=
+    chartGramOp_bound (I := I) hG hJreg hJc alpha hKchart hKc
+  have hC : ∀ᵐ r ∂timeMeasure L, ‖Aop r‖ ≤ (Cg : Real) := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
+    exact hCraw (τ r, (u n).toFun r)
+      ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩
+  have hint : Integrable
+      (fun r ↦ inner Real (Aop r ((u n).deriv r)) ((u n).deriv r))
+      (timeMeasure L) := by
+    have hquad := timeQuad_int Aop hAmeas Cg hC hL (u n).deriv
+    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hL] at hquad
+    simpa only [timeMeasure, IntegrableOn] using hquad
+  have hcoer : ∀ᵐ r ∂timeMeasure L, ∀ v,
+      c * ‖v‖ ^ 2 ≤ inner Real (Aop r v) v := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr v
+    exact hcLower (τ r, (u n).toFun r)
+      ⟨⟨r, hr, rfl⟩, huK n ⟨r, hr⟩⟩ v
+  have hbound :=
+    timeH1.norm_le_sqrt_of_integral_inner_le (X := E) (T := L) (A0 := A)
+      (B := B) (c := c) hL hA0 hc (u n) Aop hcoer hint (hinit n) (hkin n)
+  simpa only [C] using hbound
 
 theorem chartH1_subseq {D : RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}

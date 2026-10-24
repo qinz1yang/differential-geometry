@@ -1,5 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHandleHomology
+import DifferentialGeometry.Analysis.Calculus.ZeroSet
+import DifferentialGeometry.Analysis.ODE.Flow.IsotopyGenerator
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -2209,6 +2211,67 @@ theorem CollarChart.exists_boxInverse (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   · intro p hp
     exact hinj.leftInvOn_invFunOn hp
 
+theorem CollarChart.exists_comp_diffeomorph {D : GradientLikeStrip I f a b crit} {c κ : ℝ}
+    (Ch : D.CollarChart c κ) {U' : Set (Fin (n - 1) → ℝ)} (hU'o : IsOpen U')
+    {T : (Fin (n - 1) → ℝ) → (Fin (n - 1) → ℝ)} (hTs : ContDiff ℝ ∞ T)
+    (hTU : ∀ y ∈ U', T y ∈ Ch.U)
+    (hTinj : ∀ y ∈ U', Function.Injective (fderiv ℝ T y))
+    (hTinjOn : InjOn T U') :
+    ∃ Ch' : D.CollarChart c κ, Ch'.U = U' ∧ Ch'.φ = Ch.φ ∘ T := by
+  classical
+  have hTopen : ∀ V ⊆ U', IsOpen V → IsOpen (T '' V) := by
+    intro V hVU hVo
+    rw [isOpen_iff_mem_nhds]
+    rintro _ ⟨y, hyV, rfl⟩
+    have hyU : y ∈ U' := hVU hyV
+    have hstrict : HasStrictFDerivAt T (fderiv ℝ T y) y :=
+      (hTs.contDiffAt).hasStrictFDerivAt (by simp)
+    have hbij : Function.Bijective (fderiv ℝ T y) := by
+      refine ⟨hTinj y hyU, ?_⟩
+      exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+        rfl (f := (fderiv ℝ T y).toLinearMap)).1 (hTinj y hyU)
+    let L : (Fin (n - 1) → ℝ) ≃L[ℝ] (Fin (n - 1) → ℝ) :=
+      (LinearEquiv.ofBijective (fderiv ℝ T y).toLinearMap hbij).toContinuousLinearEquiv
+    have hL : (L : (Fin (n - 1) → ℝ) →L[ℝ] (Fin (n - 1) → ℝ)) = fderiv ℝ T y := rfl
+    have hstrict' : HasStrictFDerivAt T (L : _ →L[ℝ] _) y := by
+      rw [hL]; exact hstrict
+    let e := hstrict'.toOpenPartialHomeomorph T
+    have hysrc : y ∈ e.source := hstrict'.mem_toOpenPartialHomeomorph_source
+    have hsub : V ∩ e.source ⊆ e.source := inter_subset_right
+    have himgopen : IsOpen (e '' (V ∩ e.source)) :=
+      e.isOpen_image_of_subset_source (hVo.inter e.open_source) hsub
+    have hyimg : T y ∈ e '' (V ∩ e.source) := ⟨y, ⟨hyV, hysrc⟩, rfl⟩
+    have hsubimg : e '' (V ∩ e.source) ⊆ T '' V := by
+      rintro _ ⟨z, hz, rfl⟩
+      exact ⟨z, hz.1, rfl⟩
+    exact mem_of_superset (himgopen.mem_nhds hyimg) hsubimg
+  have hφd : ∀ y ∈ U', MDifferentiableAt 𝓘(ℝ, Fin (n - 1) → ℝ) I Ch.φ (T y) := by
+    intro y hy
+    exact (Ch.smooth.contMDiffAt (Ch.isOpen_U.mem_nhds (hTU y hy))).mdifferentiableAt (by simp)
+  have hTd : ∀ y ∈ U', DifferentiableAt ℝ T y := fun y _ =>
+    (hTs.differentiable (by simp) y)
+  refine ⟨{ U := U'
+            isOpen_U := hU'o
+            φ := Ch.φ ∘ T
+            smooth := Ch.smooth.comp hTs.contMDiff.contMDiffOn hTU
+            immersion := ?_
+            inj := ?_
+            level := fun y hy => Ch.level (T y) (hTU y hy)
+            open_image := ?_
+            hκ := Ch.hκ
+            strip := Ch.strip
+            avoid := fun y hy s hs x hx => Ch.avoid (T y) (hTU y hy) s hs x hx }, rfl, rfl⟩
+  · intro y hy
+    rw [mfderiv_comp y (hφd y hy) (hTd y hy).mdifferentiableAt, mfderiv_eq_fderiv]
+    exact (Ch.immersion (T y) (hTU y hy)).comp (hTinj y hy)
+  · intro x hx y hy h
+    exact hTinjOn hx hy (Ch.inj (hTU x hx) (hTU y hy) h)
+  · intro V hVU hVo
+    obtain ⟨G, hG, hGeq⟩ := Ch.open_image (T '' V) (by
+      rintro _ ⟨z, hz, rfl⟩
+      exact hTU z (hVU hz)) (hTopen V hVU hVo)
+    exact ⟨G, hG, by rw [Set.image_comp, hGeq]⟩
+
 end GradientLikeStrip
 
 theorem exists_isotopy_generator {m : ℕ} {K : Set (Fin m → ℝ)} (hK : IsCompact K)
@@ -2221,141 +2284,8 @@ theorem exists_isotopy_generator {m : ℕ} {K : Set (Fin m → ℝ)} (hK : IsCom
     ∃ Y : ℝ → (Fin m → ℝ) → (Fin m → ℝ),
       ContDiff ℝ ∞ (fun p : ℝ × (Fin m → ℝ) => Y p.1 p.2) ∧ (∀ t y, y ∉ K → Y t y = 0) ∧
       (∀ t y, (t ≤ 0 ∨ 1 ≤ t) → Y t y = 0) ∧
-      ∀ t y, HasDerivAt (fun s => Hs s y) (Y t (Hs t y)) t := by
-  classical
-  have _ := hK
-  set F : ℝ × (Fin m → ℝ) → (Fin m → ℝ) := fun p => Hs p.1 p.2 with hFdef
-  set Φ : ℝ × (Fin m → ℝ) → ℝ × (Fin m → ℝ) := fun p => (p.1, F p) with hΦdef
-  have hΦsmooth : ContDiff ℝ ∞ Φ := contDiff_fst.prodMk hHs
-  have hFstrict : ∀ p, HasStrictFDerivAt F (fderiv ℝ F p) p := fun p =>
-    hHs.contDiffAt.hasStrictFDerivAt (by simp)
-  have hΦstrict : ∀ p, HasStrictFDerivAt Φ
-      ((ContinuousLinearMap.fst ℝ ℝ (Fin m → ℝ)).prod (fderiv ℝ F p)) p := fun p =>
-    hasStrictFDerivAt_fst.prodMk (hFstrict p)
-  have hpartial : ∀ (t : ℝ) (y v : Fin m → ℝ),
-      fderiv ℝ F (t, y) (0, v) = fderiv ℝ (Hs t) y v := by
-    intro t y v
-    have h1 : HasFDerivAt (fun z : Fin m → ℝ => F (t, z))
-        ((fderiv ℝ F (t, y)).comp (ContinuousLinearMap.inr ℝ ℝ (Fin m → ℝ))) y :=
-      (hFstrict (t, y)).hasFDerivAt.comp y (hasFDerivAt_prodMk_right t y)
-    have h2 : (fun z : Fin m → ℝ => F (t, z)) = Hs t := rfl
-    rw [h2] at h1
-    rw [h1.fderiv]
-    simp
-  have hLbij : ∀ p : ℝ × (Fin m → ℝ), Function.Bijective
-      ((ContinuousLinearMap.fst ℝ ℝ (Fin m → ℝ)).prod (fderiv ℝ F p)) := by
-    rintro ⟨t, y⟩
-    obtain ⟨hinj, hsurj⟩ := hdiff t y
-    have hsplit : ∀ u : ℝ, ∀ v : Fin m → ℝ,
-        fderiv ℝ F (t, y) (u, v) = fderiv ℝ F (t, y) (u, 0) + fderiv ℝ (Hs t) y v := by
-      intro u v
-      rw [← hpartial, ← map_add]
-      simp
-    refine ⟨?_, ?_⟩
-    · rintro ⟨u₁, v₁⟩ ⟨u₂, v₂⟩ h
-      simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst', Prod.mk.injEq] at h
-      obtain ⟨hu, hv⟩ := h
-      subst hu
-      rw [hsplit u₁ v₁, hsplit u₁ v₂] at hv
-      have := hinj (add_left_cancel hv)
-      rw [this]
-    · rintro ⟨u, w⟩
-      obtain ⟨v, hv⟩ := hsurj (w - fderiv ℝ F (t, y) (u, 0))
-      refine ⟨(u, v), ?_⟩
-      refine Prod.ext rfl ?_
-      change fderiv ℝ F (t, y) (u, v) = w
-      rw [hsplit, hv]
-      abel
-  let L : ℝ × (Fin m → ℝ) → (ℝ × (Fin m → ℝ)) ≃L[ℝ] (ℝ × (Fin m → ℝ)) := fun p =>
-    (LinearEquiv.ofBijective
-      (((ContinuousLinearMap.fst ℝ ℝ (Fin m → ℝ)).prod (fderiv ℝ F p)) :
-        (ℝ × (Fin m → ℝ)) →ₗ[ℝ] (ℝ × (Fin m → ℝ))) (hLbij p)).toContinuousLinearEquiv
-  have hLcoe : ∀ p, (L p : (ℝ × (Fin m → ℝ)) →L[ℝ] (ℝ × (Fin m → ℝ))) =
-      (ContinuousLinearMap.fst ℝ ℝ (Fin m → ℝ)).prod (fderiv ℝ F p) := by
-    intro p
-    ext x <;> rfl
-  have hΦstrict' : ∀ p, HasStrictFDerivAt Φ
-      (L p : (ℝ × (Fin m → ℝ)) →L[ℝ] (ℝ × (Fin m → ℝ))) p := fun p => by
-    rw [hLcoe]; exact hΦstrict p
-  have hΦbij : Function.Bijective Φ := by
-    refine ⟨?_, ?_⟩
-    · rintro ⟨t₁, y₁⟩ ⟨t₂, y₂⟩ h
-      simp only [hΦdef, hFdef, Prod.mk.injEq] at h
-      obtain ⟨ht, hy⟩ := h
-      subst ht
-      rw [(hbij t₁).1 hy]
-    · rintro ⟨t, z⟩
-      obtain ⟨y, hy⟩ := (hbij t).2 z
-      exact ⟨(t, y), by simp [hΦdef, hFdef, hy]⟩
-  let e : (ℝ × (Fin m → ℝ)) ≃ₜ (ℝ × (Fin m → ℝ)) :=
-    (Equiv.ofBijective Φ hΦbij).toHomeomorphOfContinuousOpen hΦsmooth.continuous
-      (isOpenMap_of_hasStrictFDerivAt_equiv hΦstrict')
-  have he : (e : ℝ × (Fin m → ℝ) → ℝ × (Fin m → ℝ)) = Φ := rfl
-  have hesymm : ContDiff ℝ ∞ (e.symm : ℝ × (Fin m → ℝ) → ℝ × (Fin m → ℝ)) :=
-    e.contDiff_symm (f₀' := L) (fun a => (hΦstrict' a).hasFDerivAt) (by rw [he]; exact hΦsmooth)
-  have hinv1 : ∀ q : ℝ × (Fin m → ℝ), (e.symm q).1 = q.1 ∧ Hs q.1 (e.symm q).2 = q.2 := by
-    intro q
-    have h := e.apply_symm_apply q
-    rw [he] at h
-    have h1 : (e.symm q).1 = q.1 := by
-      conv_rhs => rw [← h]
-    refine ⟨h1, ?_⟩
-    have h2 : F (e.symm q) = q.2 := by
-      conv_rhs => rw [← h]
-    rw [← h1]
-    exact h2
-  have hinv2 : ∀ t y, e.symm (t, Hs t y) = (t, y) := by
-    intro t y
-    have : e (t, y) = (t, Hs t y) := rfl
-    rw [← this, e.symm_apply_apply]
-  have hderiv : ∀ t y, HasDerivAt (fun s => Hs s y) (fderiv ℝ F (t, y) (1, 0)) t := by
-    intro t y
-    have hc : HasDerivAt (fun s : ℝ => (s, y)) ((1 : ℝ), (0 : Fin m → ℝ)) t :=
-      (hasDerivAt_id t).prodMk (hasDerivAt_const t y)
-    exact (hFstrict (t, y)).hasFDerivAt.comp_hasDerivAt t hc
-  have hderiv' : ∀ t z, HasDerivAt (fun s => Hs s (e.symm (t, z)).2)
-      (fderiv ℝ F (e.symm (t, z)) (1, 0)) t := by
-    intro t z
-    have h := hderiv t (e.symm (t, z)).2
-    have h1 : (e.symm (t, z)).1 = t := (hinv1 (t, z)).1
-    have h3 : e.symm (t, z) = (t, (e.symm (t, z)).2) := by
-      ext
-      · exact h1
-      · rfl
-    rw [h3]
-    exact h
-  refine ⟨fun t z => fderiv ℝ F (e.symm (t, z)) (1, 0), ?_, ?_, ?_, ?_⟩
-  · have hdF : ContDiff ℝ ∞ (fun p => fderiv ℝ F p (1, 0)) :=
-      (hHs.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
-    exact hdF.comp (hesymm.comp (contDiff_fst.prodMk contDiff_snd))
-  · intro t z hz
-    obtain ⟨_, h2⟩ := hinv1 (t, z)
-    set y := (e.symm (t, z)).2 with hy
-    have hyK : y ∉ K := by
-      intro hyK
-      have hzfix : Hs t z = z := hsupp t z hz
-      have : Hs t y = Hs t z := by rw [hzfix]; exact h2
-      have := (hbij t).1 this
-      exact hz (this ▸ hyK)
-    have hconst : (fun s => Hs s y) = fun _ => y := funext fun s => hsupp s y hyK
-    have h0' : HasDerivAt (fun s => Hs s y) 0 t := by
-      rw [hconst]; exact hasDerivAt_const t y
-    exact (hderiv' t z).unique h0'
-  · intro t z ht
-    set y := (e.symm (t, z)).2 with hy
-    rcases ht with ht | ht
-    · have hw : HasDerivWithinAt (fun s => Hs s y) 0 (Iic t) t :=
-        (hasDerivWithinAt_const t (Iic t) y).congr
-          (fun s hs => h0 s (le_trans hs ht) y) (h0 t ht y)
-      exact (uniqueDiffWithinAt_Iic t).eq_deriv _ (hderiv' t z).hasDerivWithinAt hw
-    · have hw : HasDerivWithinAt (fun s => Hs s y) 0 (Ici t) t :=
-        (hasDerivWithinAt_const t (Ici t) (Hs 1 y)).congr
-          (fun s hs => h1 s (le_trans ht hs) y) (h1 t ht y)
-      exact (uniqueDiffWithinAt_Ici t).eq_deriv _ (hderiv' t z).hasDerivWithinAt hw
-  · intro t y
-    have h := hderiv t y
-    simp only [hinv2]
-    exact h
+      ∀ t y, HasDerivAt (fun s => Hs s y) (Y t (Hs t y)) t :=
+  DifferentialGeometry.Analysis.ODE.exists_time_dependent_vector_field_of_isotopy hK Hs hHs hbij hdiff hsupp h0 h1
 
 namespace GradientLikeStrip
 
@@ -3921,89 +3851,8 @@ theorem zero_set_eq_of_fderiv {m s : ℕ} (F : (Fin m → ℝ) → EuclideanSpac
     (y₀ : Fin m → ℝ) (hF : ContDiffAt ℝ 1 F y₀) (J : Finset (Fin m))
     (hP : ∀ᶠ y in 𝓝 y₀, (∀ j ∈ J, y j = y₀ j) → F y = 0)
     (hinj : ∀ v : Fin m → ℝ, (∀ j, j ∉ J → v j = 0) → fderiv ℝ F y₀ v = 0 → v = 0) :
-    ∀ᶠ y in 𝓝 y₀, F y = 0 ↔ ∀ j ∈ J, y j = y₀ j := by
-  classical
-  set L := fderiv ℝ F y₀ with hL
-  let Q : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ) :=
-    LinearMap.pi (fun j => if j ∈ J then LinearMap.proj j else 0)
-  have hQ : ∀ v j, Q v j = if j ∈ J then v j else 0 := by
-    intro v j
-    by_cases hj : j ∈ J <;> simp [Q, hj]
-  let T : (Fin m → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin s) × (Fin m → ℝ) :=
-    (L.toLinearMap ∘ₗ Q).prod (LinearMap.id - Q)
-  have hTinj : Function.Injective T := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro v hv
-    have h1 : L (Q v) = 0 := congrArg Prod.fst hv
-    have h2 : v - Q v = 0 := congrArg Prod.snd hv
-    have hQv : Q v = 0 := by
-      apply hinj
-      · intro j hj
-        rw [hQ]
-        simp [hj]
-      · exact h1
-    rw [hQv, sub_zero] at h2
-    exact h2
-  obtain ⟨K, hKpos, hK⟩ := (LinearMap.injective_iff_antilipschitz T).1 hTinj
-  have hbound : ∀ w : Fin m → ℝ, (∀ j, j ∉ J → w j = 0) → ‖w‖ ≤ (K : ℝ) * ‖L w‖ := by
-    intro w hw
-    have hQw : Q w = w := by
-      funext j
-      rw [hQ]
-      by_cases hj : j ∈ J
-      · simp [hj]
-      · simp [hj, hw j hj]
-    have hTw : T w = (L w, 0) := by
-      change (L (Q w), w - Q w) = (L w, 0)
-      rw [hQw, sub_self]
-    have := hK.le_mul_dist w 0
-    rw [map_zero, dist_zero_right, dist_zero_right, hTw, Prod.norm_def, norm_zero,
-      max_eq_left (norm_nonneg _)] at this
-    exact this
-  let π : (Fin m → ℝ) → (Fin m → ℝ) := fun y j => if j ∈ J then y₀ j else y j
-  have hπcont : Continuous π := by
-    refine continuous_pi fun j => ?_
-    by_cases hj : j ∈ J
-    · simp only [π, hj, ite_true]; exact continuous_const
-    · simp only [π, hj, ite_false]; exact continuous_apply j
-  have hπ0 : π y₀ = y₀ := by
-    funext j; simp only [π]; split_ifs <;> rfl
-  have hπP : ∀ y, ∀ j ∈ J, π y j = y₀ j := by
-    intro y j hj; simp only [π, hj, ite_true]
-  have hstrict := (hF.hasStrictFDerivAt (by norm_num)).isLittleO
-  have hc : (0 : ℝ) < 1 / (2 * (K : ℝ)) := by
-    have : (0 : ℝ) < K := hKpos
-    positivity
-  have hest := hstrict.def hc
-  have htend : Tendsto (fun y => (y, π y)) (𝓝 y₀) (𝓝 (y₀, y₀)) := by
-    have : Continuous (fun y => (y, π y)) := continuous_id.prodMk hπcont
-    have h := this.tendsto y₀
-    simpa [hπ0] using h
-  have hPπ : ∀ᶠ y in 𝓝 y₀, F (π y) = 0 := by
-    have h := (hπcont.tendsto y₀).eventually (hπ0.symm ▸ hP)
-    filter_upwards [h] with y hy
-    exact hy (fun j hj => by rw [hπ0]; exact hπP y j hj)
-  filter_upwards [htend.eventually hest, hPπ, hP] with y hy hFπ hPy
-  refine ⟨fun hFy => ?_, hPy⟩
-  simp only [hFy, hFπ, sub_zero, zero_sub, norm_neg] at hy
-  set w := y - π y with hw
-  have hwJ : ∀ j, j ∉ J → w j = 0 := by
-    intro j hj
-    simp only [hw, Pi.sub_apply, π, hj, ite_false, sub_self]
-  have hb := hbound w hwJ
-  have hKr : (0 : ℝ) < K := hKpos
-  have hw0 : ‖w‖ = 0 := by
-    have h1 : ‖w‖ ≤ (K : ℝ) * (1 / (2 * (K : ℝ)) * ‖w‖) :=
-      hb.trans (mul_le_mul_of_nonneg_left hy hKr.le)
-    have h2 : (K : ℝ) * (1 / (2 * (K : ℝ)) * ‖w‖) = ‖w‖ / 2 := by
-      field_simp
-    rw [h2] at h1
-    linarith [norm_nonneg w]
-  have hw00 : w = 0 := norm_eq_zero.1 hw0
-  intro j hj
-  have := congrFun hw00 j
-  simp only [hw, Pi.sub_apply, Pi.zero_apply, π, hj, ite_true, sub_eq_zero] at this
-  exact this
+    ∀ᶠ y in 𝓝 y₀, F y = 0 ↔ ∀ j ∈ J, y j = y₀ j :=
+  DifferentialGeometry.Analysis.Calculus.eventually_eq_zero_iff_coord_eq_of_fderiv_injective F y₀ hF J hP hinj
 
 theorem exists_adaptedFields {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {s k : ℕ}
     (hsk : k + s + 1 = n) (G : M → EuclideanSpace ℝ (Fin s)) (z₀ : M)

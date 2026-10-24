@@ -72,9 +72,9 @@ theorem dense_forall_isNondegenerateCriticalPointAt_sub
     Dense {a : E →L[ℝ] ℝ | ∀ x ∈ U,
       IsCriticalPointAt 𝓘(ℝ, E) (fun y => f y - a y) x →
         IsNondegenerateCriticalPointAt 𝓘(ℝ, E) (fun y => f y - a y) x} := by
-  apply (TauCeti.dense_forall_bijective_fderiv_fderiv_sub hU hf).mono
-  intro a ha
-  exact forall_isNondegenerateCriticalPointAt_sub_of_bijective hU hf a ha
+  borelize (E →L[ℝ] ℝ)
+  exact Measure.dense_of_ae
+    (ae_forall_isNondegenerateCriticalPointAt_sub (addHaar : Measure (E →L[ℝ] ℝ)) hU hf)
 
 theorem exists_norm_lt_forall_isNondegenerateCriticalPointAt_sub
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -83,7 +83,9 @@ theorem exists_norm_lt_forall_isNondegenerateCriticalPointAt_sub
     ∃ a : E →L[ℝ] ℝ, ‖a‖ < ε ∧ ∀ x ∈ U,
       IsCriticalPointAt 𝓘(ℝ, E) (fun y => f y - a y) x →
         IsNondegenerateCriticalPointAt 𝓘(ℝ, E) (fun y => f y - a y) x := by
-  obtain ⟨a, ha, hgood⟩ := TauCeti.exists_norm_lt_forall_bijective_fderiv_fderiv_sub hU hf hε
-  exact ⟨a, ha, forall_isNondegenerateCriticalPointAt_sub_of_bijective hU hf a hgood⟩
+  obtain ⟨a, ha, hball⟩ :=
+    (dense_forall_isNondegenerateCriticalPointAt_sub hU hf).exists_mem_open
+      Metric.isOpen_ball ⟨0, Metric.mem_ball_self hε⟩
+  exact ⟨a, by simpa only [Metric.mem_ball, dist_zero_right] using hball, ha⟩
 
 end DifferentialGeometry.Topology.Morse

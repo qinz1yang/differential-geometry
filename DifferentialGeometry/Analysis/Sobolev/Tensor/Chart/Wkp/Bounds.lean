@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -97,8 +99,8 @@ theorem coeffMulJoint
   have h_smooth := transCoeffE_smooth (I := I) (M := M) r s β α P Q
   have h_compact := transCoeffE_compact (I := I) (M := M) r s β α P Q
   obtain ⟨C, hC_nonneg, hC_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-      (d := Module.finrank ℝ E) h_smooth h_compact 2
+    DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_of_hasCompactSupport
+      h_smooth h_compact 2
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) 2 hp hp_top
       (chartTargetEuclid_isOpen (I := I) (M := M) β)

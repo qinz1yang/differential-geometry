@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlow
+import DifferentialGeometry.Topology.FirstHit
+import DifferentialGeometry.Topology.Flow.Lyapunov
 
 open Set Filter
 
@@ -211,97 +213,8 @@ theorem exists_omegaLimit_subset_of_antitone {C : Set M} (hC : IsCompact C) {L :
     (hstrict : ∀ x ∈ C \ Z, (∀ t, 0 ≤ t → k.cancellationFlow t x ∈ C) → ∃ t, 0 < t ∧ L (k.cancellationFlow t x) < L x)
     {x : M} (hcon : ∀ t, 0 ≤ t → k.cancellationFlow t x ∈ C) :
     ∃ Ω : Set M, Ω.Nonempty ∧ IsCompact Ω ∧ Ω ⊆ C ∩ Z ∧ ∀ t, MapsTo (k.cancellationFlow t) Ω Ω := by
-  set g : ℝ → ℝ := fun t => L (k.cancellationFlow t x) with hg
-  have hanti : AntitoneOn g (Ici 0) := by
-    intro s hs t ht hst
-    have hs' : (0 : ℝ) ≤ s := hs
-    have ht' : (0 : ℝ) ≤ t := ht
-    exact hmono x t (fun u hu => hcon u hu.1) ⟨hs', hst⟩ ⟨ht', le_rfl⟩ hst
-  obtain ⟨B, hB⟩ := hC.exists_bound_of_continuousOn hL
-  set G : ℝ → ℝ := fun t => g (max t 0) with hG
-  have hGanti : Antitone G := fun a b hab =>
-    hanti (by simp) (by simp) (max_le_max hab le_rfl)
-  have hGbdd : BddBelow (range G) := ⟨-B, by
-    rintro _ ⟨m, rfl⟩
-    have h1 := hB _ (hcon (max m 0) (le_max_right _ _))
-    rw [Real.norm_eq_abs] at h1
-    have := neg_abs_le (L (k.cancellationFlow (max m 0) x))
-    change -B ≤ L (k.cancellationFlow (max m 0) x)
-    linarith⟩
-  set ℓ := ⨅ m, G m with hℓ
-  have hGℓ : Tendsto G atTop (𝓝 ℓ) := tendsto_atTop_ciInf hGanti hGbdd
-  have hGle : ∀ m, ℓ ≤ G m := fun m => ciInf_le hGbdd m
-  have hGeq : ∀ t, 0 ≤ t → G t = L (k.cancellationFlow t x) := fun t ht => by
-    simp only [hG, hg, max_eq_left ht]
-  set Ω := omegaLimit atTop (⇑k.toFlow) {x} with hΩ
-  have himage : closure (image2 (⇑k.toFlow) (Ici 0) {x}) ⊆ C := by
-    refine closure_minimal ?_ hC.isClosed
-    rintro _ ⟨t, ht, y, hy, rfl⟩
-    rw [mem_singleton_iff] at hy
-    subst hy
-    exact hcon t ht
-  have hΩC : Ω ⊆ C :=
-    (omegaLimit_subset_closure_image2 atTop (⇑k.toFlow) {x} (Ici_mem_atTop (0 : ℝ))).trans
-      himage
-  have hΩne : Ω.Nonempty :=
-    nonempty_omegaLimit_of_isCompact_absorbing atTop (⇑k.toFlow) {x} hC
-      ⟨Ici 0, Ici_mem_atTop 0, himage⟩ (singleton_nonempty x)
-  have hΩc : IsCompact Ω := hC.of_isClosed_subset (isClosed_omegaLimit _ _ _) hΩC
-  have hinv : ∀ t, MapsTo (k.cancellationFlow t) Ω Ω :=
-    Flow.isInvariant_omegaLimit atTop k.toFlow {x} fun t => tendsto_add_atTop t
-  set u : ℝ → M := fun t => k.cancellationFlow t x with hu
-  set F : Filter M := map u atTop with hF
-  have hFC : F ≤ 𝓟 C := by
-    rw [hF, le_principal_iff, mem_map]
-    exact eventually_atTop.2 ⟨0, fun t ht => hcon t ht⟩
-  have hΩZ : ∀ z ∈ Ω, z ∈ Z := by
-    intro z hz
-    have hzC : z ∈ C := hΩC hz
-    by_contra hzZ
-    have hzcon : ∀ t, 0 ≤ t → k.cancellationFlow t z ∈ C := fun t _ => hΩC (hinv t hz)
-    obtain ⟨t₀, ht₀, hlt⟩ := hstrict z ⟨hzC, hzZ⟩ hzcon
-    have hzF : ClusterPt z F :=
-      ((mem_omegaLimit_singleton_iff_mapClusterPt atTop (⇑k.toFlow) x z).1 hz).clusterPt
-    have hLz : L z = ℓ := by
-      by_contra hne
-      set ε := |L z - ℓ| / 2 with hε
-      have hε0 : 0 < ε := by
-        have : 0 < |L z - ℓ| := abs_pos.2 (sub_ne_zero.2 hne)
-        positivity
-      have h1 : ∀ᶠ y in 𝓝[C] z, |L y - L z| < ε :=
-        (hL z hzC).tendsto (Metric.ball_mem_nhds (L z) hε0)
-      have h2 : ∀ᶠ y in F, |L y - ℓ| < ε := by
-        rw [hF, eventually_map]
-        filter_upwards [hGℓ (Metric.ball_mem_nhds ℓ hε0), eventually_ge_atTop 0] with t ht ht0
-        rw [← hGeq t ht0]; exact ht
-      obtain ⟨y, hy1, hy2⟩ :=
-        ((frequently_of_clusterPt_within hzF hFC h1).and_eventually h2).exists
-      have := abs_sub_le (L z) (L y) ℓ
-      rw [abs_sub_comm (L z) (L y)] at this
-      linarith
-    rw [hLz] at hlt
-    set F' : Filter M := map (k.cancellationFlow t₀) F with hF'
-    have hF'C : F' ≤ 𝓟 C := by
-      rw [hF', hF, map_map, le_principal_iff, mem_map]
-      filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
-      change k.cancellationFlow t₀ (k.cancellationFlow t x) ∈ C
-      rw [k.cancellationFlow_cancellationFlow]; exact hcon _ (by positivity)
-    have hzF' : ClusterPt (k.cancellationFlow t₀ z) F' :=
-      hzF.map (k.continuous_cancellationFlow t₀).continuousAt tendsto_map
-    have hzC' : k.cancellationFlow t₀ z ∈ C := by
-      rw [← hC.isClosed.closure_eq, mem_closure_iff_clusterPt]
-      exact hzF'.mono hF'C
-    have h1 : ∀ᶠ y in 𝓝[C] (k.cancellationFlow t₀ z), L y < ℓ := (hL _ hzC').tendsto (Iio_mem_nhds hlt)
-    have h2 : ∀ᶠ y in F', ℓ ≤ L y := by
-      rw [hF', hF, map_map, eventually_map]
-      filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
-      change ℓ ≤ L (k.cancellationFlow t₀ (k.cancellationFlow t x))
-      rw [k.cancellationFlow_cancellationFlow, ← hGeq _ (by positivity)]
-      exact hGle _
-    obtain ⟨y, hy1, hy2⟩ :=
-      ((frequently_of_clusterPt_within hzF' hF'C h1).and_eventually h2).exists
-    linarith
-  exact ⟨Ω, hΩne, hΩc, fun z hz => ⟨hΩC hz, hΩZ z hz⟩, hinv⟩
+  exact DifferentialGeometry.Topology.Flow.exists_omegaLimit_subset_of_lyapunov
+    (Φ := k.toFlow) hC hL hmono hstrict hcon
 
 theorem exists_exit_of_antitone_weak {C : Set M} (hC : IsCompact C) {L : M → ℝ}
     (hL : ContinuousOn L C) {Z : Set M}
@@ -314,7 +227,8 @@ theorem exists_exit_of_antitone_weak {C : Set M} (hC : IsCompact C) {L : M → �
   by_contra hcon
   push Not at hcon
   obtain ⟨Ω, ⟨w, hwΩ⟩, -, hΩCZ, hinv⟩ :=
-    k.exists_omegaLimit_subset_of_antitone hC hL hmono hstrict hcon
+    DifferentialGeometry.Topology.Flow.exists_omegaLimit_subset_of_lyapunov
+      (Φ := k.toFlow) hC hL hmono hstrict hcon
   obtain ⟨t, ht⟩ := hZ w (hΩCZ hwΩ)
   exact ht (hΩCZ (hinv t hwΩ))
 
@@ -331,21 +245,11 @@ theorem exists_first_hit_face {A F : Set M} (hA : IsClosed A) (hF : IsClosed F) 
     {t : ℝ} (ht : 0 ≤ t) (hexit : k.cancellationFlow t x ∉ A) :
     ∃ t₁, 0 ≤ t₁ ∧ t₁ ≤ t ∧ k.cancellationFlow t₁ x ∈ F ∧ (∀ s ∈ Icc 0 t₁, k.cancellationFlow s x ∈ A) ∧
       ∀ s ∈ Ico 0 t₁, k.cancellationFlow s x ∉ F := by
-  have hhit : ∃ s ∈ Icc 0 t, k.cancellationFlow s x ∈ F := by
-    by_contra h
-    push Not at h
-    exact hexit (hinv t h t (right_mem_Icc.2 ht))
-  obtain ⟨t₁, ht₁, ht₁F, hmin⟩ := exists_first_time hF (k.continuous_cancellationFlow_curve x) hhit
-  have hbefore : ∀ s ∈ Ico 0 t₁, k.cancellationFlow s x ∈ A := fun s hs =>
-    hinv s (fun u hu => hmin u ⟨hu.1, hu.2.trans_lt hs.2⟩) s (right_mem_Icc.2 hs.1)
-  have ht₁A : k.cancellationFlow t₁ x ∈ A := by
-    rcases ht₁.1.eq_or_lt with h | h
-    · rw [← h, k.cancellationFlow_zero]; exact hx
-    · exact k.mem_of_mem_Ico hA h hbefore
-  refine ⟨t₁, ht₁.1, ht₁.2, ht₁F, fun s hs => ?_, hmin⟩
-  rcases hs.2.eq_or_lt with h | h
-  · rw [h]; exact ht₁A
-  · exact hbefore s ⟨hs.1, h⟩
+  simpa only using
+    (DifferentialGeometry.Topology.exists_first_hit_of_isClosed_of_invariant
+      (γ := fun s => k.cancellationFlow s x) hA hF
+      (k.continuous_cancellationFlow_curve x) (by simpa using hx) hinv ht hexit)
+
 
 end CancelConsts
 

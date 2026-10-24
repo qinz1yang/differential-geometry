@@ -124,45 +124,6 @@ private lemma memLp_restrict_of_memLp_restrict
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [T2Space M]
     [CompactSpace M] in
-private lemma exists_smooth_global_extension
-    {φ : EuclN → ℝ} (α : M)
-    (hφ_chart : ContDiffOn ℝ (⊤ : ℕ∞) φ
-      (chartTargetEuclid (I := I) (M := M) α))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ (δ : ℝ) (φExt : EuclN → ℝ),
-      0 < δ ∧
-      Metric.cthickening δ K ⊆ chartTargetEuclid (I := I) (M := M) α ∧
-      ContDiff ℝ (⊤ : ℕ∞) φExt ∧
-      (∀ y ∈ Metric.cthickening δ K, φExt y = φ y) := by
-  classical
-  obtain ⟨δ, η, hδ_pos, hδ_subset, hη_smooth, _hη_cs, _hη_range, hη_one,
-      hη_tsupp⟩ :=
-    exists_smooth_cutoff_with_neighborhood
-      (d := Module.finrank ℝ E) hK_compact
-      (chartTargetEuclid_isOpen (I := I) (M := M) α) hK_in
-  refine ⟨δ, fun y => η y * φ y, hδ_pos, hδ_subset, ?_, ?_⟩
-  · have h_open_chart : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
-    have h_open_compl : IsOpen ((tsupport η)ᶜ) :=
-      (isClosed_tsupport _).isOpen_compl
-    rw [contDiff_iff_contDiffAt]
-    intro y
-    by_cases hy_support : y ∈ tsupport η
-    · have hy_chart : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-        hη_tsupp hy_support
-      exact hη_smooth.contDiffAt.mul
-        ((hφ_chart y hy_chart).contDiffAt (h_open_chart.mem_nhds hy_chart))
-    · have h_eq_zero : (fun y => η y * φ y) =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := by
-        filter_upwards [h_open_compl.mem_nhds hy_support] with z hz
-        rw [image_eq_zero_of_notMem_tsupport hz, zero_mul]
-      exact contDiffAt_const.congr_of_eventuallyEq h_eq_zero
-  · intro y hy
-    change η y * φ y = φ y
-    rw [hη_one y hy, one_mul]
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [T2Space M]
-    [CompactSpace M] in
 theorem chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial
     (α : M)
     {v : EuclN → ℝ}
@@ -187,95 +148,12 @@ theorem chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial
               (chartTargetEuclid (I := I) (M := M) α) y *
             ψ y
           ∂(volume : Measure EuclN))) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-  set w : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun j =>
-    chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j v Ω with hw_def
-  have h_v_memLp : MemLp v 2 ((volume : Measure EuclN).restrict Ω) := hv.1
-  have hv_localMemLp : ∀ K' : Set EuclN, IsCompact K' → K' ⊆ Ω →
-      MemLp v 2 ((volume : Measure EuclN).restrict K') := fun K' hK'c hK'i =>
-    memLp_restrict_of_memLp_restrict h_v_memLp hK'c hK'i
-  have hw_global : ∀ j : Fin (Module.finrank ℝ E),
-      MemLp (w j) 2 ((volume : Measure EuclN).restrict Ω) := fun j =>
-    chosenWeakPartialOrZero_memLp_of_mem hv j
-  have hw_localMemLp : ∀ (j : Fin (Module.finrank ℝ E)) (K' : Set EuclN),
-      IsCompact K' → K' ⊆ Ω →
-      MemLp (w j) 2 ((volume : Measure EuclN).restrict K') := fun j K' hK'c hK'i =>
-    memLp_restrict_of_memLp_restrict (hw_global j) hK'c hK'i
-  have hw_isWeakPartial : ∀ j : Fin (Module.finrank ℝ E),
-      DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j (w j) v Ω :=
-    fun j => chosenWeakPartialOrZero_isWeakPartial_of_mem hv j
-  set K : Set EuclN := tsupport ψ with hK_def
-  have hK_compact : IsCompact K := hψ_cs
-  have hK_in : K ⊆ Ω := hψ_support
-  obtain ⟨δ, φExt, hδ_pos, hδ_subset, hφExt_smooth, hφExt_eq⟩ :=
-    exists_smooth_global_extension (I := I) (M := M) (φ := φ) α hφ_chart
-      hK_compact hK_in
-  have h_ibp_ext :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_smul_weak_partial_eq
-      (d := Module.finrank ℝ E) (Ω := Ω) hΩ_open
-      (φ := φExt) hφExt_smooth (v := v) (w := w)
-      hv_localMemLp hw_localMemLp hw_isWeakPartial l
-      (ψ := ψ) hψ_smooth hψ_cs hψ_support
-  have hK_in_thick : K ⊆ Metric.cthickening δ K :=
-    Metric.self_subset_cthickening _
-  have h_fderiv_zero : ∀ x ∉ K, fderiv ℝ ψ x = 0 := by
-    intro x hx
-    have h_compl_open : IsOpen (Kᶜ) := (isClosed_tsupport _).isOpen_compl
-    have hψ_zero_neighborhood : ∀ᶠ y in 𝓝 x, ψ y = 0 := by
-      filter_upwards [h_compl_open.mem_nhds hx] with y hy
-      exact image_eq_zero_of_notMem_tsupport hy
-    have hψ_const_zero : fderiv ℝ ψ x = fderiv ℝ (fun _ : EuclN => (0 : ℝ)) x := by
-      apply Filter.EventuallyEq.fderiv_eq
-      filter_upwards [hψ_zero_neighborhood] with y hy
-      rw [hy]
-    rw [hψ_const_zero]; simp
-  have h_ψ_zero : ∀ x ∉ K, ψ x = 0 :=
-    fun x hx => image_eq_zero_of_notMem_tsupport hx
-  have hLHS_eq :
-      ∫ y in Ω, φExt y * v y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l 1) ∂(volume : Measure EuclN) =
-      ∫ y in Ω, φ y * v y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l 1) ∂(volume : Measure EuclN) := by
-    refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
-    by_cases hy_K : y ∈ K
-    · rw [hφExt_eq y (hK_in_thick hy_K)]
-    · rw [h_fderiv_zero y hy_K]; simp
-  have h_fderiv_φExt_eq_φ : ∀ y ∈ K,
-      (fderiv ℝ φExt y) (EuclideanSpace.single l 1) =
-      (fderiv ℝ φ y) (EuclideanSpace.single l 1) := by
-    intro y hy_K
-    have hy_thick_open : y ∈ Metric.thickening δ K := by
-      rw [Metric.mem_thickening_iff]
-      exact ⟨y, hy_K, by simp [hδ_pos]⟩
-    have h_neighborhood : Metric.thickening δ K ∈ 𝓝 y :=
-      Metric.isOpen_thickening.mem_nhds hy_thick_open
-    have h_thick_sub : Metric.thickening δ K ⊆ Metric.cthickening δ K :=
-      Metric.thickening_subset_cthickening _ _
-    have h_eq_neighborhood : φExt =ᶠ[𝓝 y] φ := by
-      filter_upwards [h_neighborhood] with z hz
-      exact hφExt_eq z (h_thick_sub hz)
-    rw [Filter.EventuallyEq.fderiv_eq h_eq_neighborhood]
-  have hLeib1_eq :
-      ∫ y in Ω, (fderiv ℝ φExt y) (EuclideanSpace.single l 1) * v y * ψ y
-        ∂(volume : Measure EuclN) =
-      ∫ y in Ω, (fderiv ℝ φ y) (EuclideanSpace.single l 1) * v y * ψ y
-        ∂(volume : Measure EuclN) := by
-    refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
-    by_cases hy_K : y ∈ K
-    · rw [h_fderiv_φExt_eq_φ y hy_K]
-    · rw [h_ψ_zero y hy_K]; ring
-  have hLeib2_eq :
-      ∫ y in Ω, φExt y * w l y * ψ y ∂(volume : Measure EuclN) =
-      ∫ y in Ω, φ y * w l y * ψ y ∂(volume : Measure EuclN) := by
-    refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
-    by_cases hy_K : y ∈ K
-    · rw [hφExt_eq y (hK_in_thick hy_K)]
-    · rw [h_ψ_zero y hy_K]; ring
-  rw [← hLHS_eq, ← hLeib1_eq, ← hLeib2_eq]
-  exact h_ibp_ext
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_mul_fderiv_eq_neg_add_weakPartial_of_contDiffOn
+    (d := Module.finrank ℝ E)
+    (Ω := chartTargetEuclid (I := I) (M := M) α)
+    (chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (φ := φ) hφ_chart (v := v) hv l
+    hψ_smooth hψ_cs hψ_support
 
 def diffVariationalSource
     (g : SmoothRiemannianMetric I M) (α : M)

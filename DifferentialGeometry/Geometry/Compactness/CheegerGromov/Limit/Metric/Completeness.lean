@@ -8,6 +8,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Completeness
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Tail
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+import DifferentialGeometry.Geometry.Metric.Path.Composition
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -183,27 +184,17 @@ theorem path_elength_val_le
       2 * Manifold.pathELength I γ t₀ t₁ := by
   let _ : RiemannianBundle (fun y : tailBallOpen b j₀ n => TangentSpace I y) :=
     ⟨gTail.toRiemannianMetric⟩
-  rw [Manifold.pathELength_eq_lintegral_mfderiv_Ioo,
-    Manifold.pathELength_eq_lintegral_mfderiv_Ioo,
-    ← MeasureTheory.lintegral_const_mul' (2 : ENNReal) _ (by norm_num)]
-  refine MeasureTheory.lintegral_mono_ae
-    (Filter.eventually_of_mem
-      (MeasureTheory.self_mem_ae_restrict measurableSet_Ioo) ?_)
-  intro t ht
-  have hγt : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t :=
-    ((hγ.mdifferentiableOn one_ne_zero) t ⟨ht.1.le, ht.2.le⟩).mdifferentiableAt
+  apply Manifold.pathELength_comp_le_of_enorm_mfderiv_le
+    (Subtype.val : tailBallOpen b j₀ n → M (j₀ + n)) 2
+  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioo] with t ht
+    exact ((hγ.mdifferentiableOn one_ne_zero) t ⟨ht.1.le, ht.2.le⟩).mdifferentiableAt
       (Icc_mem_nhds ht.1 ht.2)
-  have hval : MDifferentiableAt I I
-      (Subtype.val : tailBallOpen b j₀ n → M (j₀ + n)) (γ t) :=
-    (contMDiff_subtype_val (I := I) (U := tailBallOpen b j₀ n)
+  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioo] with t ht
+    exact (contMDiff_subtype_val (I := I) (U := tailBallOpen b j₀ n)
       (n := (∞ : WithTop ℕ∞))).mdifferentiableAt (by simp)
-  have hcomp : mfderiv 𝓘(ℝ, ℝ) I
-      ((Subtype.val : tailBallOpen b j₀ n → M (j₀ + n)) ∘ γ) t =
-      (mfderiv I I (Subtype.val : tailBallOpen b j₀ n → M (j₀ + n)) (γ t)).comp
-        (mfderiv 𝓘(ℝ, ℝ) I γ t) := mfderiv_comp t hval hγt
-  rw [hcomp]
-  exact enorm_val_le_two b j₀ n gAmb gTail hAmbNorm (γ t)
-    (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (hlow _ _)
+  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioo] with t ht
+    exact enorm_val_le_two b j₀ n gAmb gTail hAmbNorm (γ t)
+      (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (hlow _ _)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

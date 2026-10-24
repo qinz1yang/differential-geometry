@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
 
 set_option autoImplicit false
 noncomputable section
@@ -35,41 +36,59 @@ theorem exists_age_normalized_pinching :
       (a₀ := 1) zero_lt_one
   refine ⟨Phi, hPhi, ?_⟩
   intro X _ _ _ _ g a Q hQ x ha hfixed
-  set R := metricScalarAt g x with hRdef
-  set ν := leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x)
-    with hνdef
-  have hpair : (R, 2 * ν) ∈ fixedHamiltonIveyRegion a :=
-    (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion g a x).mp hfixed
-  have hscaled := (mem_fixedHamiltonIveyRegion_scale_iff (inv_pos.mpr ha)
-    a R (2 * ν)).mpr hpair
-  rw [inv_mul_cancel₀ ha.ne'] at hscaled
-  have hunit : (a * R, a * (2 * ν)) ∈ fixedHamiltonIveyRegion 1 := by
-    simpa only [div_inv_eq_mul, mul_comm] using hscaled
-  have htwo := hbound 1 le_rfl (a * R) (a * (2 * ν)) hunit
-  have hpos := hPhi.pos (a * R)
-  have hneg : -(a * ν) ≤ Phi (a * R) := by nlinarith
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (scaleMetric Q hQ g) x (by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-    simp)
-  apply (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
-    basis horth).mpr
-  rw [DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEigenvalueAt_scaleMetric]
-  change -(ν / Q) ≤ rescalePinchingFunction (a * Q) Phi
-    (metricScalarAt (scaleMetric Q hQ g) x)
-  have harg : (a * Q) * (Q⁻¹ * R) = a * R := by
-    calc
-      _ = a * (Q * Q⁻¹) * R := by ring
-      _ = _ := by rw [mul_inv_cancel₀ hQ.ne', mul_one]
-  calc
-    -(ν / Q) = -(a * ν) / (a * Q) := by
-      field_simp [ha.ne', hQ.ne']
-    _ ≤ Phi (a * R) / (a * Q) :=
-      div_le_div_of_nonneg_right hneg (mul_pos ha hQ).le
-    _ = rescalePinchingFunction (a * Q) Phi
-        (metricScalarAt (scaleMetric Q hQ g) x) := by
-      rw [rescalePinchingFunction, metricScalarAt_scaleMetric]
-      change Phi (a * R) / (a * Q) = (a * Q)⁻¹ * Phi ((a * Q) * (Q⁻¹ * R))
-      rw [harg, div_eq_mul_inv, mul_comm]
+  let g₀ : SmoothRiemannianMetric ThreeModel X :=
+    scaleMetric a⁻¹ (inv_pos.mpr ha) g
+  have hfixed₀ : InFixedHamiltonIveyRegion g₀ 1 x := by
+    rw [inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion]
+    have hpair : (metricScalarAt g x,
+        2 * leastCurvatureOperatorEigenvalueAt g x
+          (metricAlgebraicCurvatureTensorAt g x)) ∈ fixedHamiltonIveyRegion a :=
+      (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion g a x).mp hfixed
+    have hscaled := (mem_fixedHamiltonIveyRegion_scale_iff (c := a⁻¹)
+      (inv_pos.mpr ha) a (metricScalarAt g x)
+      (2 * leastCurvatureOperatorEigenvalueAt g x
+        (metricAlgebraicCurvatureTensorAt g x))).mpr hpair
+    rw [inv_mul_cancel₀ ha.ne'] at hscaled
+    have hpair₀ : (metricScalarAt g₀ x,
+        2 * leastCurvatureOperatorEigenvalueAt g₀ x
+          (metricAlgebraicCurvatureTensorAt g₀ x)) =
+        (metricScalarAt g x / a⁻¹,
+          2 * leastCurvatureOperatorEigenvalueAt g x
+            (metricAlgebraicCurvatureTensorAt g x) / a⁻¹) := by
+      have hν : leastCurvatureOperatorEigenvalueAt g₀ x
+          (metricAlgebraicCurvatureTensorAt g₀ x) =
+          leastCurvatureOperatorEigenvalueAt g x
+            (metricAlgebraicCurvatureTensorAt g x) / a⁻¹ := by
+        simpa only [g₀] using
+          (DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEigenvalueAt_scaleMetric
+            g a⁻¹ (inv_pos.mpr ha) x)
+      rw [metricScalarAt_scaleMetric, hν]
+      congr 1 <;> field_simp
+    rw [hpair₀]
+    exact hscaled
+  have hg₀ := DifferentialGeometry.RicciFlow.LongTime.curvatureOperatorLowerBoundAt_of_fixedHI hPhi hbound g₀ le_rfl x hfixed₀
+  have hscaledbound :
+      curvatureOperatorLowerBoundAt (scaleMetric (a * Q) (mul_pos ha hQ) g₀) x
+        (metricAlgebraicCurvatureTensorAt (scaleMetric (a * Q) (mul_pos ha hQ) g₀) x)
+        ((a * Q)⁻¹ * Phi (metricScalarAt g₀ x)) := by
+    refine (curvatureOperatorLowerBoundAt_scaleMetric_iff g₀ (a * Q)
+      (mul_pos ha hQ) x ((a * Q)⁻¹ * Phi (metricScalarAt g₀ x))).mpr ?_
+    convert hg₀ using 2
+    field_simp
+  have hmetric : scaleMetric (a * Q) (mul_pos ha hQ) g₀ =
+      scaleMetric Q hQ g := by
+    ext y v w
+    simp only [g₀, scaleMetric_inner]
+    field_simp [ha.ne']
+  rw [hmetric] at hscaledbound
+  have hscalar₀ : metricScalarAt g₀ x = a * metricScalarAt g x := by
+    simp only [g₀, metricScalarAt_scaleMetric, inv_inv]
+  rw [hscalar₀] at hscaledbound
+  simp only [rescalePinchingFunction, metricScalarAt_scaleMetric]
+  have harg : (a * Q) * (Q⁻¹ * metricScalarAt g x) = a * metricScalarAt g x := by
+    field_simp [hQ.ne']
+  rw [harg]
+  exact hscaledbound
 
 theorem exists_history_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}

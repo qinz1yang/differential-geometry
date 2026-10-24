@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open Bundle MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

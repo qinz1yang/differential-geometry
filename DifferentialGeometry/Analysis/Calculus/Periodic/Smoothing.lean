@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import DifferentialGeometry.Analysis.Integration.Convolution.Lipschitz
 
 noncomputable section
 
@@ -45,18 +46,6 @@ theorem smoothPeriodic_lipschitz (φ : ContDiffBump (0 : ℝ)) {f : ℝ → F} {
   have hi (x : ℝ) : Integrable (fun t => φ.normed volume t • f (x - t)) :=
     φ.hasCompactSupport_normed.convolutionExists_left_of_continuous_right (lsmul ℝ ℝ)
       φ.integrable_normed.locallyIntegrable hf.continuous x
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  simp only [smoothPeriodic, convolution_def, lsmul_apply, dist_eq_norm]
-  rw [← integral_sub (hi x) (hi y)]
-  calc
-    ‖∫ t, φ.normed volume t • f (x - t) - φ.normed volume t • f (y - t)‖ ≤
-        ∫ t, φ.normed volume t * ((C : ℝ) * ‖x - y‖) := by
-      apply norm_integral_le_of_norm_le (φ.integrable_normed.mul_const _)
-      filter_upwards [] with t
-      rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg (φ.nonneg_normed t)]
-      apply mul_le_mul_of_nonneg_left _ (φ.nonneg_normed t)
-      simpa only [dist_eq_norm, sub_sub_sub_cancel_right] using hf.dist_le_mul (x - t) (y - t)
-    _ = (C : ℝ) * ‖x - y‖ := by rw [integral_mul_const, φ.integral_normed, one_mul]
+  exact LipschitzWith.convolution φ.nonneg_normed φ.integrable_normed φ.integral_normed hf hi
 
 end DifferentialGeometry.Analysis

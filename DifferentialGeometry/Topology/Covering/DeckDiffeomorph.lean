@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Covering.DeckGroup
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 set_option autoImplicit false
 
@@ -24,18 +25,8 @@ variable {n : ℕ∞ω}
 theorem IsLocalDiffeomorph.contMDiff_of_comp_eq_self
     {p : M → N} (hp : IsLocalDiffeomorph I J n p)
     {φ : M → M} (hφ : Continuous φ) (hcomp : p ∘ φ = p) :
-    ContMDiff I I n φ := by
-  intro x
-  have hpx := hp (φ x)
-  refine (hpx.contMDiffAt_localInverse.comp_of_eq
-    hp.contMDiff.contMDiffAt (congrFun hcomp x).symm).congr_of_eventuallyEq ?_
-  have hevent : ∀ᶠ y in 𝓝 x, φ y ∈ hpx.localInverse.target :=
-    hφ.continuousAt
-      (hpx.localInverse.open_target.mem_nhds hpx.localInverse_mem_target)
-  filter_upwards [hevent] with y hy
-  change φ y = hpx.localInverse (p y)
-  rw [← congrFun hcomp y]
-  exact (hpx.localInverse_left_inv hy).symm
+    ContMDiff I I n φ :=
+  hp.contMDiff_of_continuous_of_comp hφ (by rw [hcomp]; exact hp.contMDiff) le_rfl
 
 theorem coveringDeckGroup_contMDiff
     {p : M → N} (hp : IsLocalDiffeomorph I J n p)

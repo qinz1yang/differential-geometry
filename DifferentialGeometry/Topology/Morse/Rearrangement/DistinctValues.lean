@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
+import DifferentialGeometry.Topology.FiniteSet
 
 namespace DifferentialGeometry.Topology
 
@@ -252,12 +253,8 @@ theorem exists_bump_shift (hf : MorseStrip I f a b) {p : M} (hp : f p ∈ Ioo a 
     intro hxs
     exact hxp (hKcrit x (htsupp hxs) hx)
 
-theorem eventually_notMem_finite {F : Set ℝ} (hF : F.Finite) : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), ε ∉ F := by
-  rw [eventually_nhdsWithin_iff]
-  have hopen : IsOpen (F \ {0})ᶜ := hF.sdiff.isClosed.isOpen_compl
-  have h0 : (0 : ℝ) ∈ (F \ {0})ᶜ := fun h => h.2 rfl
-  filter_upwards [hopen.mem_nhds h0] with ε hε hne hεF
-  exact hε ⟨hεF, hne⟩
+theorem eventually_notMem_finite {F : Set ℝ} (hF : F.Finite) : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), ε ∉ F :=
+  hF.eventually_nhdsWithin_ne_notMem 0
 
 end DistinctValues
 

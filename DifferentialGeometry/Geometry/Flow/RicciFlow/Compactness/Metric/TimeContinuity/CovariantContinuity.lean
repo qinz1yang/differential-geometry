@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 open Perelman.CanonicalNeighborhood.FiniteHorn

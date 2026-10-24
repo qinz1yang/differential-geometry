@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.NumeratorRegularity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroExtension
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -83,55 +84,15 @@ theorem eigenvectorChartIteratedStep_memWkp_K_two
     eigenvectorChartRHSDiffNumerator_div_density_ae_zero_off_chartPouKernel
       (I := I) (M := M) g r s i α P₀ m (Fin.snoc dirs l)
       h_prev_ae_zero
-  have h_indicator_ae_eq_Q :
-      Set.indicator (chartPouKernel (I := I) (M := M) α) Q =ᵐ[
-        (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)] Q := by
-    set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-    set Kα : Set EuclN := chartPouKernel (I := I) (M := M) α with hKα_def
-    have hΩ_meas : MeasurableSet Ω :=
-      (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-    have hKα_meas : MeasurableSet Kα :=
-      chartPouKernel_measurableSet (I := I) (M := M) α
-    have hKα_sub_Ω : Kα ⊆ Ω :=
-      chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-    have h_inter_meas : MeasurableSet (Ω ∩ Kα) := hΩ_meas.inter hKα_meas
-    have h_eq_on_inter : Set.indicator Kα Q =ᵐ[
-        (volume : Measure EuclN).restrict (Ω ∩ Kα)] Q := by
-      refine (ae_restrict_iff' h_inter_meas).mpr ?_
-      refine Filter.Eventually.of_forall fun y hy => ?_
-      exact Set.indicator_of_mem hy.2 _
-    have h_diff_meas : MeasurableSet (Ω \ Kα) := hΩ_meas.diff hKα_meas
-    have h_indicator_ae_zero : Set.indicator Kα Q =ᵐ[
-        (volume : Measure EuclN).restrict (Ω \ Kα)]
-        (fun _ : EuclN => (0 : ℝ)) := by
-      refine (ae_restrict_iff' h_diff_meas).mpr ?_
-      refine Filter.Eventually.of_forall fun y hy => ?_
-      exact Set.indicator_of_notMem hy.2 _
-    have h_eq_on_diff : Set.indicator Kα Q =ᵐ[
-        (volume : Measure EuclN).restrict (Ω \ Kα)] Q := by
-      filter_upwards [h_indicator_ae_zero, hQ_ae_zero] with y h0 hQ0
-      rw [h0, hQ0]
-    have h_cover : Ω = (Ω ∩ Kα) ∪ (Ω \ Kα) := by
-      ext y; constructor
-      · intro hy
-        by_cases h : y ∈ Kα
-        · exact Or.inl ⟨hy, h⟩
-        · exact Or.inr ⟨hy, h⟩
-      · rintro (⟨hy, _⟩ | ⟨hy, _⟩) <;> exact hy
-    have h_disj : Disjoint (Ω ∩ Kα) (Ω \ Kα) := by
-      refine Set.disjoint_left.mpr ?_
-      intro y hy hy'; exact hy'.2 hy.2
-    have hΩ_restrict_eq : (volume : Measure EuclN).restrict Ω =
-        (volume : Measure EuclN).restrict ((Ω ∩ Kα) ∪ (Ω \ Kα)) := by
-      rw [← h_cover]
-    rw [hΩ_restrict_eq, MeasureTheory.Measure.restrict_union h_disj h_diff_meas]
-    exact (MeasureTheory.ae_add_measure_iff).mpr ⟨h_eq_on_inter, h_eq_on_diff⟩
+  have h_indicator_mem : MemWkp (d := Module.finrank ℝ E) K 2
+      (Set.indicator (chartPouKernel (I := I) (M := M) α) Q)
+      (chartTargetEuclid (I := I) (M := M) α) :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_indicator_of_ae_eq_zero_off
+      (d := Module.finrank ℝ E) (k := K) (p := 2) (by norm_num)
+      (chartTargetEuclid_isOpen (I := I) (M := M) α)
+      (chartPouKernel_measurableSet (I := I) (M := M) α) hQ_memWkp hQ_ae_zero
   rw [h_step_eq]
-  exact (MemWkp_congr_ae (d := Module.finrank ℝ E)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    h_indicator_ae_eq_Q).mpr hQ_memWkp
+  exact h_indicator_mem
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedStep_memW1p_two

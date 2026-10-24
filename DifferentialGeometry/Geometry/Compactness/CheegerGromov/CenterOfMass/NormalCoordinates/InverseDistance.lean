@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.Branch
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
+import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Hessian
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -411,14 +412,11 @@ theorem halfSq_eq_ctrl
   obtain ⟨v, _hdom, hinv, _hexp, hlen⟩ :=
     inv_is_min_ctrl (I := I) Y hcomplete hconn x mb hq he hf
       hρ hρq hρmetric hyTarget hyCoord hyperbolic
-  have hinnerNonneg : 0 ≤ Y.metric.inner y v v := by
-    rcases eq_or_ne v 0 with rfl | hv0
-    · simp
-    · exact (Y.metric.pos y v hv0).le
-  unfold CenterOfMass.halfSqDist
-  rw [HopfRinow.riemMetric_dist_eq (I := I) (M := Y.M) y pt]
   dsimp only
-  rw [hinv, ← hlen, Real.sq_sqrt hinnerNonneg]
+  rw [hinv]
+  exact
+    DifferentialGeometry.Geometry.Comparison.halfSqDist_eq_half_metric_of_sqrt_inner_eq_edist
+      (I := I) (M := Y.M) (g := Y.metric) hlen
 
 omit [CompleteSpace E] in
 theorem halfSqDist_contMDiffOn_of_normalDiagFence
@@ -644,24 +642,24 @@ theorem grad_half_ctrl
     HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   intro hρ hρq hρmetric hSopen hyS hctrl
   let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
-  have hsmooth : ContMDiffOn I 𝓘(Real) ∞
-      (CenterOfMass.halfSqDist pt) S :=
-    halfSqDist_contMDiffOn_of_normalDiagFence (I := I) Y hcomplete hconn x mb hq he hf
-      hρ hρq hρmetric hctrl
-  have hdiff : MDifferentiableAt I 𝓘(Real, Real)
-      (CenterOfMass.halfSqDist pt) y :=
-    (hsmooth.contMDiffAt (hSopen.mem_nhds hyS)).mdifferentiableAt (by simp)
-  obtain ⟨v, _hdom, hinv, hexp, hlen⟩ :=
-    inv_is_min_ctrl (I := I) Y hcomplete hconn x mb hq he hf
-      hρ hρq hρmetric (hctrl y hyS).1 (hctrl y hyS).2.1
-      (hctrl y hyS).2.2
-  have hgrad := grad_halfSqDist_min (I := I) Y.metric
-    (normal_enorm (I := I) Y) y pt v hexp hlen hdiff
-  change gradientFun (I := I) Y.metric
-    (CenterOfMass.halfSqDist pt) y =
-      -(show TangentSpace I y from (B.inv (y, pt)).snd)
-  rw [hinv]
-  exact hgrad
+  have hdata : ∀ z ∈ S, (z, pt) ∈ B.dom ∧
+      expMapIntrinsic (I := I) Y.metric (normal_enorm (I := I) Y) z
+        ((B.inv (z, pt)).snd) = pt ∧
+      Real.sqrt (Y.metric.inner z ((B.inv (z, pt)).snd) ((B.inv (z, pt)).snd)) =
+        (riemannianEDist I z pt).toReal := by
+    intro z hz
+    obtain ⟨v, hdom, hinv, hexp, hlen⟩ :=
+      inv_is_min_ctrl (I := I) Y hcomplete hconn x mb hq he hf
+        hρ hρq hρmetric (hctrl z hz).1 (hctrl z hz).2.1 (hctrl z hz).2.2
+    exact ⟨hdom, by rw [hinv]; exact hexp, by rw [hinv]; exact hlen⟩
+  have hV : ContMDiffOn I I.tangent ∞
+      (fun z : Y.M => (⟨z, (B.inv (z, pt)).snd⟩ : TangentBundle I Y.M)) S :=
+    B.inv_vector_contMDiffOn_at_fixed_target (fun z hz => (hdata z hz).1)
+  exact
+    (DifferentialGeometry.Geometry.Comparison.halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
+      (I := I) (M := Y.M) Y.metric (normal_enorm (I := I) Y) hSopen
+      (fun z => (B.inv (z, pt)).snd) hV
+      (fun z hz => (hdata z hz).2.1) (fun z hz => (hdata z hz).2.2)).2.1 y hyS
 
 omit [CompleteSpace E] in
 theorem hess_half_ctrl
@@ -752,51 +750,24 @@ theorem hess_half_ctrl
     HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   intro v w hρ hρq hρmetric hSopen hyS hctrl
   let B := IsNormalDiag.toBranch (I := I) Y hcomplete hconn x hq he
-  have hsmooth : ContMDiffOn I 𝓘(Real) ∞
-      (CenterOfMass.halfSqDist pt) S :=
-    halfSqDist_contMDiffOn_of_normalDiagFence (I := I) Y hcomplete hconn x mb hq he hf
-      hρ hρq hρmetric hctrl
-  have hdom : ∀ z ∈ S, (z, pt) ∈ B.dom := by
+  have hdata : ∀ z ∈ S, (z, pt) ∈ B.dom ∧
+      expMapIntrinsic (I := I) Y.metric (normal_enorm (I := I) Y) z
+        ((B.inv (z, pt)).snd) = pt ∧
+      Real.sqrt (Y.metric.inner z ((B.inv (z, pt)).snd) ((B.inv (z, pt)).snd)) =
+        (riemannianEDist I z pt).toReal := by
     intro z hz
-    exact (inv_is_min_ctrl (I := I) Y hcomplete hconn x mb hq he hf
-      hρ hρq hρmetric (hctrl z hz).1 (hctrl z hz).2.1
-      (hctrl z hz).2.2).choose_spec.1
-  have hinv_at :=
-    ((B.inv_vector_contMDiffOn_at_fixed_target hdom).contMDiffAt
-      (hSopen.mem_nhds hyS)).mdifferentiableAt (by simp)
-  have hneg_at := mdifferentiableAt_neg_section hinv_at
-  have hgrad :
-      (fun z => gradientFun (I := I) Y.metric
-          (CenterOfMass.halfSqDist pt) z) =ᶠ[𝓝 y]
-        (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd)) := by
-    filter_upwards [hSopen.mem_nhds hyS] with z hz
-    exact grad_half_ctrl (I := I) Y hcomplete hconn x mb hq he hf
-      hρ hρq hρmetric hSopen hz hctrl
-  have hgrad_total :
-      (T% (fun z => gradientFun (I := I) Y.metric
-          (CenterOfMass.halfSqDist pt) z)) =ᶠ[𝓝 y]
-        (T% (fun z =>
-          -(show TangentSpace I z from (B.inv (z, pt)).snd))) := by
-    filter_upwards [hgrad] with z hz
-    change TotalSpace.mk' E z
-        (gradientFun (I := I) Y.metric
-          (CenterOfMass.halfSqDist pt) z) =
-      TotalSpace.mk' E z
-        (-(show TangentSpace I z from (B.inv (z, pt)).snd))
-    rw [hz]
-  have hgrad_at := hneg_at.congr_of_eventuallyEq hgrad_total
-  have hcov :
-      (LeviCivita (I := I) Y.metric).toFun
-          (fun z => gradientFun (I := I) Y.metric
-            (CenterOfMass.halfSqDist pt) z) y =
-        (LeviCivita (I := I) Y.metric).toFun
-          (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd)) y :=
-    (LeviCivita (I := I) Y.metric).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-      hgrad_at hneg_at Filter.univ_mem hgrad
-  rw [hessFun_eq_cov_local (I := I) Y.metric hSopen hsmooth hyS v w]
-  have hcov' := hcov
-  simp only [gradient_eq_gradFun] at hcov'
-  rw [hcov']
+    obtain ⟨v, hdom, hinv, hexp, hlen⟩ :=
+      inv_is_min_ctrl (I := I) Y hcomplete hconn x mb hq he hf
+        hρ hρq hρmetric (hctrl z hz).1 (hctrl z hz).2.1 (hctrl z hz).2.2
+    exact ⟨hdom, by rw [hinv]; exact hexp, by rw [hinv]; exact hlen⟩
+  have hV : ContMDiffOn I I.tangent ∞
+      (fun z : Y.M => (⟨z, (B.inv (z, pt)).snd⟩ : TangentBundle I Y.M)) S :=
+    B.inv_vector_contMDiffOn_at_fixed_target (fun z hz => (hdata z hz).1)
+  exact
+    (DifferentialGeometry.Geometry.Comparison.halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
+      (I := I) (M := Y.M) Y.metric (normal_enorm (I := I) Y) hSopen
+      (fun z => (B.inv (z, pt)).snd) hV
+      (fun z hz => (hdata z hz).2.1) (fun z hz => (hdata z hz).2.2)).2.2 y hyS v w
 
 theorem tan_mem_of_small
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -1209,14 +1180,11 @@ theorem halfSq_eq_inv
   obtain ⟨v, _hdom, hinv, _hexp, hlen⟩ :=
     inv_is_min (I := I) hb k hcomplete hconn x hq he hf
       hρ hρq hρmetric hρexp hpairs
-  have hinnerNonneg : 0 ≤ (X.obj k).metric.inner y v v := by
-    rcases eq_or_ne v 0 with rfl | hv0
-    · simp
-    · exact ((X.obj k).metric.pos y v hv0).le
-  unfold CenterOfMass.halfSqDist
-  rw [HopfRinow.riemMetric_dist_eq (I := I) (M := (X.obj k).M) y pt]
   dsimp only
-  rw [hinv, ← hlen, Real.sq_sqrt hinnerNonneg]
+  rw [hinv]
+  exact
+    DifferentialGeometry.Geometry.Comparison.halfSqDist_eq_half_metric_of_sqrt_inner_eq_edist
+      (I := I) (M := (X.obj k).M) (g := (X.obj k).metric) hlen
 
 theorem halfSqDist_contMDiffOn
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -1440,26 +1408,28 @@ theorem grad_half_inv
     exact isOpen_lt
       ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
         continuous_const) continuous_const
-  have hsmooth : ContMDiffOn I 𝓘(Real) ∞
-      (CenterOfMass.halfSqDist pt) S := by
-    simpa only [S] using
-      halfSqDist_contMDiffOn (I := I) hb k hcomplete hconn x hq he hf
-        hρ hρq hρmetric hρexp
   have hyS : y ∈ S := by
     with_unfolding_all exact hpairs
-  have hdiff : MDifferentiableAt I 𝓘(Real, Real)
-      (CenterOfMass.halfSqDist pt) y :=
-    (hsmooth.contMDiffAt (hSopen.mem_nhds hyS)).mdifferentiableAt (by simp)
-  obtain ⟨v, _hdom, hinv, hexp, hlen⟩ :=
-    inv_is_min (I := I) hb k hcomplete hconn x hq he hf
-      hρ hρq hρmetric hρexp hpairs
-  have hgrad := grad_halfSqDist_min (I := I) (X.obj k).metric
-    (normal_enorm (I := I) (X.obj k)) y pt v hexp hlen hdiff
-  change gradientFun (I := I) (X.obj k).metric
-    (CenterOfMass.halfSqDist pt) y =
-      -(show TangentSpace I y from (B.inv (y, pt)).snd)
-  rw [hinv]
-  exact hgrad
+  have hdata : ∀ z ∈ S, (z, pt) ∈ B.dom ∧
+      expMapIntrinsic (I := I) (X.obj k).metric (normal_enorm (I := I) (X.obj k)) z
+        ((B.inv (z, pt)).snd) = pt ∧
+      Real.sqrt ((X.obj k).metric.inner z ((B.inv (z, pt)).snd) ((B.inv (z, pt)).snd)) =
+        (riemannianEDist I z pt).toReal := by
+    intro z hz
+    obtain ⟨v, hdom, hinv, hexp, hlen⟩ :=
+      inv_is_min (I := I) hb k hcomplete hconn x hq he hf
+        hρ hρq hρmetric hρexp hz
+    exact ⟨hdom, by rw [hinv]; exact hexp, by rw [hinv]; exact hlen⟩
+  have hV : ContMDiffOn I I.tangent ∞
+      (fun z : (X.obj k).M =>
+        (⟨z, (B.inv (z, pt)).snd⟩ : TangentBundle I (X.obj k).M)) S :=
+    B.inv_vector_contMDiffOn_at_fixed_target (fun z hz => (hdata z hz).1)
+  exact
+    (DifferentialGeometry.Geometry.Comparison.halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
+      (I := I) (M := (X.obj k).M) (X.obj k).metric
+      (normal_enorm (I := I) (X.obj k)) hSopen
+      (fun z => (B.inv (z, pt)).snd) hV
+      (fun z hz => (hdata z hz).2.1) (fun z hz => (hdata z hz).2.2)).2.1 y hyS
 
 theorem hess_half_inv
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -1554,51 +1524,26 @@ theorem hess_half_inv
         continuous_const) continuous_const
   have hyS : y ∈ S := by
     with_unfolding_all exact hpairs
-  have hsmooth : ContMDiffOn I 𝓘(Real) ∞
-      (CenterOfMass.halfSqDist pt) S := by
-    simpa only [S] using
-      halfSqDist_contMDiffOn (I := I) hb k hcomplete hconn x hq he hf
-        hρ hρq hρmetric hρexp
-  have hdom : ∀ z ∈ S, (z, pt) ∈ B.dom := by
+  have hdata : ∀ z ∈ S, (z, pt) ∈ B.dom ∧
+      expMapIntrinsic (I := I) (X.obj k).metric (normal_enorm (I := I) (X.obj k)) z
+        ((B.inv (z, pt)).snd) = pt ∧
+      Real.sqrt ((X.obj k).metric.inner z ((B.inv (z, pt)).snd) ((B.inv (z, pt)).snd)) =
+        (riemannianEDist I z pt).toReal := by
     intro z hz
-    exact (inv_is_min (I := I) hb k hcomplete hconn x hq he hf
-      hρ hρq hρmetric hρexp hz).choose_spec.1
-  have hinv_at :=
-    ((B.inv_vector_contMDiffOn_at_fixed_target hdom).contMDiffAt (hSopen.mem_nhds hyS)).mdifferentiableAt
-      (by simp)
-  have hneg_at := mdifferentiableAt_neg_section hinv_at
-  have hgrad :
-      (fun z => gradientFun (I := I) (X.obj k).metric
-          (CenterOfMass.halfSqDist pt) z) =ᶠ[𝓝 y]
-        (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd)) := by
-    filter_upwards [hSopen.mem_nhds hyS] with z hz
-    with_unfolding_all exact
-      (grad_half_inv (I := I) hb k hcomplete hconn x hq he hf
-        hρ hρq hρmetric hρexp hz)
-  have hgrad_total :
-      (T% (fun z => gradientFun (I := I) (X.obj k).metric
-          (CenterOfMass.halfSqDist pt) z)) =ᶠ[𝓝 y]
-        (T% (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd))) := by
-    filter_upwards [hgrad] with z hz
-    change TotalSpace.mk' E z
-        (gradientFun (I := I) (X.obj k).metric
-          (CenterOfMass.halfSqDist pt) z) =
-      TotalSpace.mk' E z
-        (-(show TangentSpace I z from (B.inv (z, pt)).snd))
-    rw [hz]
-  have hgrad_at := hneg_at.congr_of_eventuallyEq hgrad_total
-  have hcov :
-      (LeviCivita (I := I) (X.obj k).metric).toFun
-          (fun z => gradientFun (I := I) (X.obj k).metric
-            (CenterOfMass.halfSqDist pt) z) y =
-        (LeviCivita (I := I) (X.obj k).metric).toFun
-          (fun z => -(show TangentSpace I z from (B.inv (z, pt)).snd)) y :=
-    (LeviCivita (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-      hgrad_at hneg_at Filter.univ_mem hgrad
-  rw [hessFun_eq_cov_local (I := I) (X.obj k).metric hSopen hsmooth hyS v w]
-  have hcov' := hcov
-  simp only [gradient_eq_gradFun] at hcov'
-  rw [hcov']
+    obtain ⟨v, hdom, hinv, hexp, hlen⟩ :=
+      inv_is_min (I := I) hb k hcomplete hconn x hq he hf
+        hρ hρq hρmetric hρexp hz
+    exact ⟨hdom, by rw [hinv]; exact hexp, by rw [hinv]; exact hlen⟩
+  have hV : ContMDiffOn I I.tangent ∞
+      (fun z : (X.obj k).M =>
+        (⟨z, (B.inv (z, pt)).snd⟩ : TangentBundle I (X.obj k).M)) S :=
+    B.inv_vector_contMDiffOn_at_fixed_target (fun z hz => (hdata z hz).1)
+  exact
+    (DifferentialGeometry.Geometry.Comparison.halfSqDist_eq_half_metric_of_exp_eq_and_grad_hess
+      (I := I) (M := (X.obj k).M) (X.obj k).metric
+      (normal_enorm (I := I) (X.obj k)) hSopen
+      (fun z => (B.inv (z, pt)).snd) hV
+      (fun z hz => (hdata z hz).2.1) (fun z hz => (hdata z hz).2.2)).2.2 y hyS v w
 
 end IsNormalDiag
 

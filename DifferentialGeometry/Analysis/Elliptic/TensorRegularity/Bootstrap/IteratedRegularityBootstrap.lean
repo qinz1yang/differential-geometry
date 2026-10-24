@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSourceHeadline
 import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
+import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -358,104 +359,9 @@ private theorem wkpNorm_iteratedPerturbedSource_zero_le
             (iteratedPerturbedSource (d := d) B m u f idx) Ω ≤
           ENNReal.ofReal C *
             (iteratedWeakSobolevNorm (d := d) m 2 f Ω + iteratedWeakSobolevNorm (d := d) (m + 1) 2 u
-              Ω) := by
-  classical
-  induction m with
-  | zero =>
-      refine ⟨1, by norm_num, fun {u f} _hu_cd _hu_compact _hf_cd _hf_compact idx => ?_⟩
-      rw [iteratedPerturbedSource_zero, ENNReal.ofReal_one, one_mul]
-      exact le_self_add
-  | succ m ih =>
-      obtain ⟨C, hC_nn, hC⟩ := ih
-      have h_step_data : ∀ l : Fin d, ∃ K : ℝ, 0 ≤ K ∧ ∀ {u f : EE → ℝ},
-          ContDiff ℝ (⊤ : ℕ∞) u → HasCompactSupport u →
-          ContDiff ℝ (⊤ : ℕ∞) f →
-          MemWkp (d := d) (m + 2) 2 u Ω → MemWkp (d := d) (m + 1) 2 f Ω →
-          MemWkp (d := d) m 2 (perturbedSource (d := d) B u f l) Ω ∧
-            iteratedWeakSobolevNorm (d := d) m 2 (perturbedSource (d := d) B u f l) Ω ≤
-              ENNReal.ofReal K *
-                (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                  iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) := fun l =>
-        perturbedSource_memWkp_of_source_memWkp (d := d) B m hΩ_open
-          hΩ_compact_closure l
-      choose K_step hK_step_nn hK_step_bound using h_step_data
-      set Kmax : ℝ := (Finset.univ : Finset (Fin d)).sup'
-        (Finset.univ_nonempty) K_step with hKmax_def
-      have hKmax_nn : 0 ≤ Kmax := by
-        rw [hKmax_def]
-        exact le_trans (hK_step_nn (Classical.arbitrary (Fin d)))
-          (Finset.le_sup' K_step (Finset.mem_univ _))
-      have hK_step_le_Kmax : ∀ l : Fin d, K_step l ≤ Kmax :=
-        fun l => Finset.le_sup' K_step (Finset.mem_univ l)
-      refine ⟨C * (Kmax + 1), by positivity,
-        fun {u f} hu_cd hu_compact hf_cd hf_compact idx => ?_⟩
-      rw [iteratedPerturbedSource_succ]
-      set u' : EE → ℝ :=
-        fun x => (fderiv ℝ u x) (EuclideanSpace.single (idx 0) 1) with hu'_def
-      have hu'_cd : ContDiff ℝ (⊤ : ℕ∞) u' := by
-        have h_fderiv : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-          hu_cd.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-        exact (ContinuousLinearMap.apply ℝ ℝ
-          (EuclideanSpace.single (idx 0) (1 : ℝ))).contDiff.comp h_fderiv
-      have hu'_compact : HasCompactSupport u' :=
-        hu_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single (idx 0) 1)
-      set f' : EE → ℝ := perturbedSource (d := d) B u f (idx 0) with hf'_def
-      have hf'_cd : ContDiff ℝ (⊤ : ℕ∞) f' :=
-        contDiff_perturbedSource (d := d) B hu_cd hf_cd (idx 0)
-      have hf'_compact : HasCompactSupport f' := by
-        rw [hf'_def]
-        refine HasCompactSupport.of_support_subset_isCompact
-          (hu_compact.union hf_compact) ?_
-        refine subset_trans (subset_tsupport _) ?_
-        exact tsupport_perturbedSource_subset (d := d) B
-          (isClosed_tsupport u |>.union (isClosed_tsupport f))
-          (subset_union_left) (subset_union_right) (idx 0)
-      have h_ih := hC hu'_cd hu'_compact hf'_cd hf'_compact (fun i : Fin m => idx i.succ)
-      have hu_mem_succ2 : MemWkp (d := d) (m + 2) 2 u Ω :=
-        memWkp_of_smooth_compactSupport_anyOpen (d := d) hΩ_open hu_cd hu_compact
-          (by norm_num : (1 : ℝ≥0∞) ≤ 2) (m + 2)
-      have hf_mem_succ : MemWkp (d := d) (m + 1) 2 f Ω :=
-        memWkp_of_smooth_compactSupport_anyOpen (d := d) hΩ_open hf_cd hf_compact
-          (by norm_num : (1 : ℝ≥0∞) ≤ 2) (m + 1)
-      have hf'_norm :=
-        (hK_step_bound (idx 0) hu_cd hu_compact hf_cd hu_mem_succ2 hf_mem_succ).2
-      have hf'_le :
-          iteratedWeakSobolevNorm (d := d) m 2 f' Ω ≤
-            ENNReal.ofReal Kmax *
-              (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) := by
-        refine hf'_norm.trans ?_
-        exact mul_le_mul_of_nonneg_right
-          (ENNReal.ofReal_le_ofReal (hK_step_le_Kmax (idx 0))) (zero_le)
-      have hu'_le : iteratedWeakSobolevNorm (d := d) (m + 1) 2 u' Ω ≤
-          iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω :=
-        wkpNorm_classicalPartial_le (d := d) hΩ_open hu_cd hu_mem_succ2 (idx 0)
-      refine h_ih.trans ?_
-      rw [ENNReal.ofReal_mul hC_nn, mul_assoc]
-      refine mul_le_mul_of_nonneg_left ?_ (zero_le)
-      calc iteratedWeakSobolevNorm (d := d) m 2 f' Ω + iteratedWeakSobolevNorm (d := d) (m + 1) 2 u'
-             Ω
-          ≤ (ENNReal.ofReal Kmax *
-              (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω)) +
-              iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω :=
-            add_le_add hf'_le hu'_le
-        _ ≤ ENNReal.ofReal Kmax *
-              (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) +
-              (1 : ℝ≥0∞) * (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) := by
-            refine add_le_add le_rfl ?_
-            rw [one_mul]
-            exact le_add_self
-        _ = (ENNReal.ofReal Kmax + 1) *
-              (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) := by rw [add_mul]
-        _ = ENNReal.ofReal (Kmax + 1) *
-              (iteratedWeakSobolevNorm (d := d) (m + 1) 2 f Ω +
-                iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) := by
-            rw [ENNReal.ofReal_add hKmax_nn (by norm_num : (0 : ℝ) ≤ 1),
-              ENNReal.ofReal_one]
+              Ω) :=
+  DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.wkpNorm_iteratedPerturbedSource_le
+    (d := d) B m hΩ_open hΩ_compact_closure
 
 omit [NeZero d] in
 theorem tsupport_iterClassicalPartial_subset (m : ℕ) :

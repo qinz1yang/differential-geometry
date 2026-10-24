@@ -13,9 +13,16 @@ theorem derivedNeighborhoodCell_space_eq_coneSet (K : Geometry.SimplicialComplex
     (derivedNeighborhoodCell K s).space =
       coneSet (s.centroid ℝ id)
         (upperLink (barycentricSubdivision K) {s.centroid ℝ id}).space := by
-  rw [derivedNeighborhoodCell_eq_dualCell K hs, dualCell, coneComplex_space_eq_coneSet,
-    Finset.centroid_singleton]
-  rfl
+  have hd : IsFlag K ({s} : Finset (Finset E)) :=
+    ⟨by simpa using hs, by
+      intro a ha b hb
+      simp only [Finset.mem_singleton] at ha hb
+      rw [ha, hb]
+      exact Or.inl (Finset.Subset.refl s)⟩
+  have h := iInter_derivedNeighborhoodCell_space K hd (Finset.singleton_nonempty s)
+  rw [Finset.set_biInter_singleton] at h
+  simpa only [Finset.image_singleton, dualCell, coneComplex_space_eq_coneSet,
+    Finset.centroid_singleton, id_eq] using h
 
 open Classical in
 theorem isConeBase_centroid_upperLink (K : Geometry.SimplicialComplex ℝ E)
@@ -82,7 +89,34 @@ theorem derivedNeighborhoodCell_inter_eq_coneSet (K : Geometry.SimplicialComplex
     (derivedNeighborhoodCell K s).space ∩ (derivedNeighborhoodCell K t).space =
       coneSet (({s.centroid ℝ id, t.centroid ℝ id} : Finset E).centroid ℝ id)
         (upperLink (barycentricSubdivision K) {s.centroid ℝ id, t.centroid ℝ id}).space := by
-  rw [derivedNeighborhoodCell_space_inter K hs ht hst, dualCell, coneComplex_space_eq_coneSet]
+  have hsingle : ∀ u, u ∈ K.faces → IsFlag K ({u} : Finset (Finset E)) := by
+    intro u hu
+    refine ⟨?_, ?_⟩
+    · intro v hv
+      rw [Finset.mem_singleton] at hv
+      subst hv
+      exact hu
+    · intro v hv w hw
+      rw [Finset.mem_singleton] at hv hw
+      rw [hv, hw]
+      exact Or.inl (Finset.Subset.refl u)
+  have hd : IsFlag K ({s, t} : Finset (Finset E)) := by
+    rcases hst with hst | hst
+    · simpa using (hsingle t ht).insert_of_subset hs (by
+        intro u hu
+        rw [Finset.mem_singleton] at hu
+        subst hu
+        exact hst)
+    · rw [Finset.pair_comm]
+      simpa using (hsingle s hs).insert_of_subset ht (by
+        intro u hu
+        rw [Finset.mem_singleton] at hu
+        subst hu
+        exact hst)
+  have h := iInter_derivedNeighborhoodCell_space K hd (by simp)
+  rw [Finset.set_biInter_insert, Finset.set_biInter_singleton] at h
+  simpa only [Finset.image_insert, Finset.image_singleton, dualCell,
+    coneComplex_space_eq_coneSet] using h
 
 open Classical in
 theorem IsCombinatorialManifold.isPLSphere_upperLink_pair_centroid [FiniteDimensional ℝ E]

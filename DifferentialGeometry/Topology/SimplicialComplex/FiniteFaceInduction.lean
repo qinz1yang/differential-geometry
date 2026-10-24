@@ -34,18 +34,36 @@ theorem finite_geometricFace_induction (P : Geometry.SimplicialComplex 𝕜 E �
     (hFace : ∀ (K : Geometry.SimplicialComplex 𝕜 E) [Finite K.faces]
       (s : Finset E), s ∈ K.facets → P (geometricFaceCostar K s) → P K)
     (K : Geometry.SimplicialComplex 𝕜 E) [Finite K.faces] : P K := by
-  generalize hn : Nat.card K.faces = n
-  induction n using Nat.strong_induction_on generalizing K with
-  | h n ih =>
-    by_cases he : K.faces = ∅
-    · exact hEmpty K he
-    · obtain ⟨s, hs⟩ := (Set.toFinite K.faces).exists_maximal (Set.nonempty_iff_ne_empty.mpr he)
-      have hfacet : s ∈ K.facets :=
-        ⟨hs.1, fun _ ht hst ↦ Finset.Subset.antisymm hst (hs.2 ht hst)⟩
-      apply hFace K s hfacet
-      exact ih (Nat.card (geometricFaceCostar K s).faces)
-        (by rw [← hn]; exact card_faceCostar_lt K.toPreAbstractSimplicialComplex s hs.1)
-        (geometricFaceCostar K s) rfl
+  let Q : PreAbstractSimplicialComplex E → Prop := fun K' =>
+    ∀ (L : Geometry.SimplicialComplex 𝕜 E), L.toPreAbstractSimplicialComplex = K' → P L
+  have hQ : Q K.toPreAbstractSimplicialComplex := by
+    refine finite_face_induction (ι := E) Q ?_ ?_ K.toPreAbstractSimplicialComplex
+    · intro K' hK' L hL
+      have hfaces : L.faces = K'.faces := by
+        rw [hL]
+      exact hEmpty L (by simpa [hfaces] using hK')
+    · intro K' _ s hs hmax ih L hL
+      have hfaces : L.faces = K'.faces := by
+        rw [hL]
+      have hfin : Finite L.faces := by
+        rw [hfaces]
+        infer_instance
+      have hsL : s ∈ L.faces := by
+        rw [hfaces]
+        exact SetLike.mem_coe.mp hs
+      have hfacet : s ∈ L.facets := by
+        refine ⟨hsL, ?_⟩
+        intro t ht hst
+        have ht' : t ∈ K'.faces := by
+          rw [← hfaces]
+          exact ht
+        exact Finset.Subset.antisymm hst
+          (hmax (show (⟨s, hs⟩ : K'.faces) ≤ ⟨t, ht'⟩ from hst))
+      have hcostar : P (geometricFaceCostar L s) :=
+        ih (geometricFaceCostar L s) (by
+          rw [geometricFaceCostar_toPreAbstractSimplicialComplex, hL])
+      exact @hFace L hfin s hfacet hcostar
+  exact hQ K rfl
 
 end Geometry
 end DifferentialGeometry.Topology.SimplicialComplex

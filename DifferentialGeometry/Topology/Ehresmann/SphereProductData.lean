@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Boundary.EmbeddedParametrization
 import DifferentialGeometry.Topology.Ehresmann.ProductEnds
 import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+import DifferentialGeometry.Topology.Connected.ProductBoundary
+import DifferentialGeometry.Topology.Ehresmann.ProductHeight
 
 noncomputable section
 open Set Topology Manifold
@@ -34,8 +36,8 @@ theorem exists_regular_height_of_labeled_sphere_product
           boundaryLevel u 1 0 one_ne_zero h.smooth.continuous
             (fun w hw ↦ (h.boundary_values w hw).symm),
         (∀ p, ι (η₀ p).1.1 = e₀ p) ∧ (∀ p, ι (η₁ p).1.1 = e₁ p) := by
-  obtain ⟨D', h₀, h₁⟩ := exists_intervalProduct_with_labeled_ends D ι hι.continuous
-    hemb.injective (range e₀) (range e₁)
+  obtain ⟨D', h₀, h₁⟩ := DifferentialGeometry.Topology.exists_interval_product_with_labeled_ends
+    D ι hι.continuous hemb.injective (range e₀) (range e₁)
     (isPreconnected_range he₀.contMDiff.continuous) (isPreconnected_range he₁.contMDiff.continuous) hbdy
   let u := heightOfIntervalProduct D'
   have h : RegularIntervalDatum I u 0 1 := regularIntervalDatum_heightOfIntervalProduct D'

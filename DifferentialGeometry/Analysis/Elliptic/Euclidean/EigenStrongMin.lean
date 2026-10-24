@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+import DifferentialGeometry.Analysis.Elliptic.StrongMaximumPrinciple
 
 set_option autoImplicit false
 
@@ -175,131 +176,17 @@ theorem local_zero {Ω : Set E2} (hΩ : IsOpen Ω) {v : E2 → ℝ} (hv : ContDi
     (hlap : ∀ x ∈ Ω, Laplacian.laplacian v x = c x * v x)
     {p : E2} (hp : p ∈ Ω) (hz : v p = 0) :
     ∃ r : ℝ, 0 < r ∧ Metric.ball p r ⊆ Ω ∧ ∀ x ∈ Metric.ball p r, v x = 0 := by
-  obtain ⟨r₀, hr₀, hsub⟩ := Metric.isOpen_iff.mp hΩ p hp
-  set k : ℝ := Real.sqrt (max M 0 + 1) with hk
-  have hk2 : k ^ 2 = max M 0 + 1 := Real.sq_sqrt (by positivity)
-  have hkpos : 0 < k := Real.sqrt_pos.mpr (by positivity)
-  have hkM : M ≤ k ^ 2 := by rw [hk2]; linarith [le_max_left M 0]
-  set R : ℝ := min (r₀ / 2) (Real.pi / (2 * k)) with hR
-  have hRpos : 0 < R := lt_min (half_pos hr₀) (by positivity)
-  have hRr : R < r₀ := (min_le_left _ _).trans_lt (half_lt_self hr₀)
-  have hkR : k * R ≤ Real.pi / 2 := by
-    calc k * R ≤ k * (Real.pi / (2 * k)) := mul_le_mul_of_nonneg_left (min_le_right _ _) hkpos.le
-      _ = Real.pi / 2 := by field_simp
-  let c₃ : E3 := incl p
-  let N : Set E3 := projL ⁻¹' Ω
-  have hN : IsOpen N := hΩ.preimage projL.continuous
-  have hball : Metric.closedBall c₃ R ⊆ N := by
-    intro q hq
-    have h1 := dist_projL_le q c₃
-    rw [projL_incl] at h1
-    have h2 : dist (projL q) p ≤ R := h1.trans (Metric.mem_closedBall.mp hq)
-    exact hsub (Metric.mem_ball.mpr (h2.trans_lt hRr))
-  have hcos : ∀ q ∈ Metric.closedBall c₃ R, 0 ≤ Real.cos (k * q 2) := by
-    intro q hq
-    have h1 : |q 2| ≤ R := by
-      have h2 := PiLp.norm_apply_le (q - c₃) 2
-      have h3 : ‖q - c₃‖ ≤ R := by
-        rw [← dist_eq_norm]
-        exact Metric.mem_closedBall.mp hq
-      have h4 : (q - c₃) 2 = q 2 := by simp [c₃, incl_apply_two]
-      rw [h4, Real.norm_eq_abs] at h2
-      exact h2.trans h3
-    apply Real.cos_nonneg_of_mem_Icc
-    constructor
-    · nlinarith [abs_le.mp h1, Real.pi_pos]
-    · nlinarith [abs_le.mp h1, Real.pi_pos]
-  have hGsm : ContDiffOn ℝ 2 (lift v k) N := by
-    have h1 : ContDiffOn ℝ 2 (fun q : E3 => v (projL q)) N :=
-      hv.comp projL.contDiff.contDiffOn (fun q hq => hq)
-    have h2 : ContDiffOn ℝ 2 (fun q : E3 => Real.cos (k * q 2)) N :=
-      (Real.contDiff_cos.comp
-        (contDiff_const.mul (EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).contDiff)).contDiffOn
-    exact h1.mul h2
-  have hdiv : ∀ x ∈ Metric.ball c₃ R, (∑ i : Fin 3, fderiv ℝ (fun y => DeGiorgi.matMulE
-      (1 : Matrix (Fin 3) (Fin 3) ℝ) (DeGiorgi.smoothGradField (lift v k) y) i) x
-        (EuclideanSpace.single i 1)) ≤ 0 := by
-    intro x hx
-    have hxN : x ∈ N := hball (Metric.ball_subset_closedBall hx)
-    have hxΩ : projL x ∈ Ω := hxN
-    have hat : ContDiffAt ℝ 2 (lift v k) x := hGsm.contDiffAt (hN.mem_nhds hxN)
-    have hlapx := laplacian_eq_sum_euclidean_fderiv hat
-    have hsum : (∑ i : Fin 3, fderiv ℝ (fun y => DeGiorgi.matMulE
-        (1 : Matrix (Fin 3) (Fin 3) ℝ) (DeGiorgi.smoothGradField (lift v k) y) i) x
-          (EuclideanSpace.single i 1)) = Laplacian.laplacian (lift v k) x := by
-      rw [hlapx]
-      apply Finset.sum_congr rfl
-      intro i _
-      simp [DeGiorgi.matMulE_one, DeGiorgi.smoothGradField]
-    rw [hsum, laplacian_lift hΩ hv k hxΩ, hlap _ hxΩ]
-    have hcx := hcos x (Metric.ball_subset_closedBall hx)
-    have h1 : (c (projL x) * v (projL x) - k ^ 2 * v (projL x)) =
-        (c (projL x) - k ^ 2) * v (projL x) := by ring
-    rw [h1]
-    exact mul_nonpos_of_nonpos_of_nonneg
-      (mul_nonpos_of_nonpos_of_nonneg (by linarith [hcM _ hxΩ]) (hv0 _ hxΩ)) hcx
-  have hsuper : DeGiorgi.IsSupersolution (DeGiorgi.EllipticCoeff.identity 3 (Metric.ball c₃ R))
-      (lift v k) :=
-    DeGiorgi.isSupersolution_on_ball_of_divergence_nonpos hN hball
-      (DeGiorgi.EllipticCoeff.identity 3 (Metric.ball c₃ R)) (fun _ => 1)
-      (fun i j => contDiffOn_const) (fun x _ => rfl) hGsm hdiv
-  have hGnonneg : ∀ q ∈ Metric.ball c₃ R, 0 ≤ lift v k q := by
-    intro q hq
-    exact mul_nonneg (hv0 _ (hball (Metric.ball_subset_closedBall hq)))
-      (hcos q (Metric.ball_subset_closedBall hq))
-  have hGcont : ContinuousOn (lift v k) (Metric.ball c₃ R) :=
-    (hGsm.continuousOn).mono ((Metric.ball_subset_closedBall).trans hball)
-  have hG0 : lift v k c₃ = 0 := by
-    simp [lift, c₃, projL_incl, incl_apply_two, hz]
-  have hquarter := DeGiorgi.IsSupersolution.eq_zero_on_quarter_ball (d := 3) (by norm_num) hRpos
-    ⟨DeGiorgi.EllipticCoeff.identity 3 (Metric.ball c₃ R), rfl⟩ hGcont hGnonneg hsuper
-    (Metric.mem_ball_self (by positivity)) hG0
-  refine ⟨R / 4, by positivity, ?_, ?_⟩
-  · intro x hx
-    apply hsub
-    rw [Metric.mem_ball] at hx ⊢
-    nlinarith [hRr, hRpos]
-  · intro x hx
-    have hmem : incl x ∈ Metric.ball c₃ (R / 4) := by
-      rw [Metric.mem_ball, dist_incl]
-      exact Metric.mem_ball.mp hx
-    have h := hquarter hmem
-    simpa [lift, projL_incl, incl_apply_two] using h
+  obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hΩ p hp
+  refine ⟨r, hr, hsub, ?_⟩
+  intro x hx
+  exact eq_zero_of_nonneg_of_laplacian_eq_mul Metric.isOpen_ball Metric.isPreconnected_ball
+    (hv.mono hsub) (fun y hy => hv0 y (hsub hy)) (fun y hy => hcM y (hsub hy))
+    (fun y hy => hlap y (hsub hy)) (Metric.mem_ball_self hr) hz x hx
 
 theorem eq_zero_of_nonneg {Ω : Set E2} (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) {v : E2 → ℝ}
     (hv : ContDiffOn ℝ 2 v Ω) (hv0 : ∀ x ∈ Ω, 0 ≤ v x) {c : E2 → ℝ} {M : ℝ}
     (hcM : ∀ x ∈ Ω, c x ≤ M) (hlap : ∀ x ∈ Ω, Laplacian.laplacian v x = c x * v x)
     {p : E2} (hp : p ∈ Ω) (hz : v p = 0) : ∀ x ∈ Ω, v x = 0 := by
-  let O : Set E2 := {x | ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ Ω ∧ ∀ y ∈ Metric.ball x r, v y = 0}
-  have hO : IsOpen O := by
-    rw [isOpen_iff_forall_mem_open]
-    intro x ⟨r, hr, hsub, hzero⟩
-    refine ⟨Metric.ball x r, fun y hy => ?_, Metric.isOpen_ball, Metric.mem_ball_self hr⟩
-    refine ⟨r - dist y x, by linarith [Metric.mem_ball.mp hy], ?_, ?_⟩
-    · intro z hz'
-      apply hsub
-      rw [Metric.mem_ball] at hz' ⊢
-      linarith [dist_triangle z y x]
-    · intro z hz'
-      apply hzero
-      rw [Metric.mem_ball] at hz' ⊢
-      linarith [dist_triangle z y x]
-  have hP : IsOpen (Ω ∩ v ⁻¹' {y | y ≠ 0}) :=
-    hv.continuousOn.isOpen_inter_preimage hΩ isOpen_ne
-  have hOz : ∀ y ∈ O, v y = 0 := by
-    rintro y ⟨r, hr, _, hzero⟩
-    exact hzero y (Metric.mem_ball_self hr)
-  have hpO : p ∈ O := local_zero hΩ hv hv0 hcM hlap hp hz
-  have hdisj : Disjoint O (Ω ∩ v ⁻¹' {y | y ≠ 0}) := by
-    rw [Set.disjoint_left]
-    intro x hxO hxP
-    exact hxP.2 (hOz x hxO)
-  have hsub : Ω ⊆ O := by
-    refine IsPreconnected.subset_left_of_subset_union hO hP hdisj ?_ ⟨p, hp, hpO⟩ hΩc
-    intro x hx
-    by_cases hvx : v x = 0
-    · exact Or.inl (local_zero hΩ hv hv0 hcM hlap hx hvx)
-    · exact Or.inr ⟨hx, hvx⟩
-  exact fun x hx => hOz x (hsub hx)
+  exact eq_zero_of_nonneg_of_laplacian_eq_mul hΩ hΩc hv hv0 hcM hlap hp hz
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
+import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
 
 set_option autoImplicit false
 
@@ -90,11 +91,42 @@ theorem injective_fundamentalGroup_map_inter (U V : Set X) (hU : IsOpen U) (hV :
     (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
     (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
     Function.Injective (FundamentalGroup.map (subsetToAmbient (U ∩ V)) x) := by
-  intro a b hab
-  apply Monoid.PushoutI.base_injective (fundamentalGroupAmalgamation_injective U V x hl hr)
-  apply (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2).injective
-  rw [fundamentalGroupEquivAmalgamatedProduct_base, fundamentalGroupEquivAmalgamatedProduct_base]
-  exact hab
+  have hleft : Function.Injective (fundamentalGroupInterToLeft U V x.1 x.2).hom := by
+    change Function.Injective (FundamentalGroup.mapOfEq (interToLeft U V)
+      (rfl : (interToLeft U V) (overlapBasepoint U V x.1 x.2) =
+        (interToLeft U V) (overlapBasepoint U V x.1 x.2)))
+    rw [mapOfEq_rfl]
+    exact hl
+  have hright : Function.Injective (fundamentalGroupInterToRight U V x.1 x.2).hom := by
+    change Function.Injective (FundamentalGroup.mapOfEq (interToRight U V)
+      (rfl : (interToRight U V) (overlapBasepoint U V x.1 x.2) =
+        (interToRight U V) (overlapBasepoint U V x.1 x.2)))
+    rw [mapOfEq_rfl]
+    exact hr
+  have h := DifferentialGeometry.Topology.injective_fundamentalGroup_map_inter_of_open_cover
+    U V hU hV hcover x.1 x.2 hleft hright
+  have hcomp : ((fundamentalGroupLeftToAmbient U x.1 (interToLeft U V x).2).hom.comp
+      (fundamentalGroupInterToLeft U V x.1 x.2).hom) =
+      FundamentalGroup.map (subsetToAmbient (U ∩ V))
+        (overlapBasepoint U V x.1 x.2) := by
+    ext p
+    dsimp only [fundamentalGroupLeftToAmbient, fundamentalGroupInterToLeft,
+      GrpCat.Hom.hom, GrpCat.ofHom]
+    simp only [CategoryTheory.ConcreteCategory.hom_ofHom]
+    change (FundamentalGroup.mapOfEq (subsetToAmbient U)
+        (rfl : (subsetToAmbient U) (interToLeft U V x) =
+          (subsetToAmbient U) (interToLeft U V x))).comp
+      (FundamentalGroup.mapOfEq (interToLeft U V)
+        (rfl : (interToLeft U V) (overlapBasepoint U V x.1 x.2) =
+          (interToLeft U V) (overlapBasepoint U V x.1 x.2))) p =
+      (FundamentalGroup.map (subsetToAmbient (U ∩ V))
+        (overlapBasepoint U V x.1 x.2)) p
+    rw [mapOfEq_rfl, mapOfEq_rfl, ← fundamentalGroup_map_comp]
+    congr 1
+  have h' := hcomp ▸ h
+  have hxeq : overlapBasepoint U V x.1 x.2 = x := Subtype.ext rfl
+  cases hxeq
+  exact h'
 
 theorem injective_fundamentalGroup_map_left (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]

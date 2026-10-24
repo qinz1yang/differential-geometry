@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetApplications
 import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInteriorApplications
 import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
+import DifferentialGeometry.Geometry.Metric.CloudCoverBudget
 
 set_option autoImplicit false
 

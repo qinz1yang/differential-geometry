@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.RemovableSingularity
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetPartnerR5
+import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet
 
 set_option autoImplicit false
 noncomputable section
@@ -10,6 +11,9 @@ open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
+
+private instance ballLocallyCompact : LocallyCompactSpace (Metric.ball (0 : ℂ) 1) :=
+  (isOpen_ball (x := 0) (ε := 1)).locallyCompactSpace
 
 theorem image_mem_nhds_of_contDiffAt {Φ : ℂ → ℂ} {z : ℂ} (hΦ : ContDiffAt ℝ ∞ Φ z)
     (hinj : Injective (fderiv ℝ Φ z)) {N : Set ℂ} (hN : N ∈ 𝓝 z) : Φ '' N ∈ 𝓝 (Φ z) := by
@@ -66,24 +70,55 @@ theorem punctured_subset_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 
     ∃ ε > 0, ball b ε ⊆ ball (0 : ℂ) 1 ∧ ∀ z ∈ ball b ε, z ≠ b →
       z ∈ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
         Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} := by
-  have hb1 : ‖b‖ < 1 := mem_ball_zero_iff.mp hb
-  set ρ : ℝ := (‖b‖ + 1) / 2 with hρ
-  have hbρ : ‖b‖ < ρ := by rw [hρ]; linarith
-  have hρ1 : ρ < 1 := by rw [hρ]; linarith
-  have hfin := hu.finite_not_injective_mfderiv_of_isCompact hΓ (isCompact_closedBall 0 ρ)
-    (closedBall_subset_ball hρ1)
-  set F : Set ℂ := {w ∈ closedBall (0 : ℂ) ρ | ¬ Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w)} \ {b} with hF
-  have hFcl : IsClosed F := (hfin.subset sdiff_subset).isClosed
-  have hbF : b ∉ F := fun h => h.2 rfl
-  have h1 : Fᶜ ∈ 𝓝 b := hFcl.isOpen_compl.mem_nhds hbF
-  have h2 : ball (0 : ℂ) ρ ∈ 𝓝 b := isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hbρ)
-  obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem h1 h2)
-  refine ⟨ε, hε, fun z hz => _root_.Metric.ball_subset_ball hρ1.le (hεsub hz).2, fun z hz hzb => ?_⟩
-  have hzρ := (hεsub hz).2
-  refine ⟨_root_.Metric.ball_subset_ball hρ1.le hzρ, ?_⟩
+  let b' : Metric.ball (0 : ℂ) 1 := ⟨b, hb⟩
+  let B : Set (Metric.ball (0 : ℂ) 1) := {z | ¬ Injective
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (z : ℂ))}
+  have hB : ∀ K : Set (Metric.ball (0 : ℂ) 1), IsCompact K →
+      ((B \ {b'}) ∩ K).Finite := by
+    intro K hK
+    have hKc : IsCompact ((Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' K) :=
+      hK.image continuous_subtype_val
+    have hKsub : (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' K ⊆ Metric.ball (0 : ℂ) 1 := by
+      rintro _ ⟨z, -, rfl⟩
+      exact z.2
+    have hfin := hu.finite_not_injective_mfderiv_of_isCompact hΓ hKc hKsub
+    have hBK : (B ∩ K).Finite := by
+      refine Finite.of_injOn (f := (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ)) ?_ ?_ hfin
+      · rintro z ⟨hzbad, hzK⟩
+        exact ⟨mem_image_of_mem Subtype.val hzK, hzbad⟩
+      · exact Subtype.val_injective.injOn
+    exact hBK.subset fun z hz => ⟨hz.1.1, hz.2⟩
+  have hopen : IsOpen (B \ {b'})ᶜ :=
+    (isOpen_compl_and_countable_of_finite_inter_compact (X := Metric.ball (0 : ℂ) 1) hB).1
+  have himage : IsOpen ((Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' (B \ {b'})ᶜ) :=
+    ((isOpen_ball (x := 0) (ε := 1)).isOpenEmbedding_subtypeVal.isOpen_iff_image_isOpen).mp
+      hopen
+  have hset : (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' (B \ {b'})ᶜ =
+      {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
+        ¬(¬ Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z) ∧ z ≠ b)} := by
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      refine ⟨w.2, ?_⟩
+      intro hbad
+      exact hw ⟨by simpa [B] using hbad.1,
+        fun hwb => hbad.2 (congrArg Subtype.val hwb)⟩
+    · rintro ⟨hz, hznot⟩
+      refine ⟨⟨z, hz⟩, ?_, rfl⟩
+      intro hwB
+      exact hznot ⟨by simpa [B] using hwB.1,
+        fun hzb => hwB.2 (Subtype.ext hzb)⟩
+  rw [hset] at himage
+  have hbmem : b ∈ (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' (B \ {b'})ᶜ := by
+    refine ⟨b', ?_, rfl⟩
+    intro hbad
+    exact hbad.2 rfl
+  rw [hset] at hbmem
+  obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp (himage.mem_nhds hbmem)
+  refine ⟨ε, hε, fun z hz => (hεsub hz).1, fun z hz hzb => ?_⟩
+  refine ⟨(hεsub hz).1, ?_⟩
   by_contra hni
-  exact (hεsub hz).1 ⟨⟨ball_subset_closedBall hzρ, hni⟩, hzb⟩
+  exact (hεsub hz).2 ⟨hni, hzb⟩
 
 theorem partner_of_tendsto [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ γ : freeLoop M} {u q : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)

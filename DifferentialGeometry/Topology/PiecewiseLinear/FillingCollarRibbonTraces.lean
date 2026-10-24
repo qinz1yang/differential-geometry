@@ -1,7 +1,10 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
+import DifferentialGeometry.Topology.Compactness.ImageConvergence
+import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 open Set Topology
+open scoped Pointwise
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -27,29 +30,62 @@ theorem IsCylindricalDiagram.exists_short_corner_strip_in_neighborhood
     ∃ d : ℝ, 0 < d ∧ d ≤ 1 ∧
       ∀ p ∈ section34CornerBase a b, ∀ s ∈ Icc (0 : ℝ) 1,
         ∀ t ∈ Icc (0 : ℝ) d, f (t • p, s) ∈ L := by
-  let K := section34CornerBase a b ×ˢ Icc (0 : ℝ) 1
-  let φ : ((ℝ × ℝ) × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
-    fun z => (z.2 • z.1.1, z.1.2)
-  have hφ : Continuous φ :=
-    (continuous_snd.smul continuous_fst.fst).prodMk continuous_fst.snd
-  have hφB : MapsTo φ (K ×ˢ Icc (0 : ℝ) 1) K :=
-    fun z hz => ⟨corner_smul_mem a b hz.1.1 hz.2, hz.1.2⟩
-  have hKC : K ⊆ spliceCylinder := prod_mono
+  classical
+  let C : Set (ℝ × ℝ) := section34CornerBase a b
+  let Z : Type _ := ↥(Icc (0 : ℝ) 1)
+  let _ : CompactSpace Z := isCompact_iff_compactSpace.mp isCompact_Icc
+  let F : (ℝ × ℝ) × Z → E := fun q => f (q.1, q.2.1)
+  have hC : IsCompact C := (section34_corner_base_isPolyhedron a b).isCompact
+  have hstar : ∀ t ∈ Icc (0 : ℝ) 1, t • C ⊆ C := by
+    intro t ht p hp
+    obtain ⟨y, hyC, rfl⟩ := mem_smul_set.mp hp
+    exact corner_smul_mem a b hyC ht
+  have h0C : (0 : ℝ × ℝ) ∈ C := by
+    cases a <;> cases b <;> norm_num [C, section34CornerBase]
+  have hKC : C ×ˢ Icc (0 : ℝ) 1 ⊆ spliceCylinder := prod_mono
     ((section34_corner_base_subset a b).trans (section34_crossing_quadrant_subset_square a b))
     subset_rfl
-  obtain ⟨d, hd, hd1, hsmall⟩ := exists_short_product_image_subset_of_compact
-    ((section34_corner_base_isPolyhedron a b).isCompact.prod isCompact_Icc)
-    (by norm_num : (0 : ℝ) < 1)
-    (hf.isPiecewiseAffineOn.continuousOn.comp hφ.continuousOn (hφB.mono_right hKC))
-    (fun z hz => hB (mem_image_of_mem f (hφB hz)))
-    (fun z hz => by
-      change f (0 • z.1, z.2) ∈ f '' section34MarkedAxis
-      simp only [zero_smul]
-      exact mem_image_of_mem f (show ((0 : ℝ × ℝ), z.2) ∈ section34MarkedAxis from
-        ⟨rfl, hz.2⟩)) hL
-  exact ⟨d, hd, hd1, fun p hp s hs t ht =>
-    hsmall (mem_image_of_mem (f ∘ φ)
-      (show ((p, s), t) ∈ K ×ˢ Icc (0 : ℝ) d from ⟨⟨hp, hs⟩, ht⟩))⟩
+  have hcont : ContinuousOn F (C ×ˢ (Set.univ : Set Z)) := by
+    have hmap : ContinuousOn (fun q : (ℝ × ℝ) × Z => ((q.1 : ℝ × ℝ), (q.2 : ℝ)))
+        (C ×ˢ (Set.univ : Set Z)) :=
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
+    have hcomp := hf.isPiecewiseAffineOn.continuousOn.comp hmap
+      (fun q hq => hKC ⟨hq.1, q.2.2⟩)
+    simpa [F, Function.comp_def] using hcomp
+  have hS : F '' (C ×ˢ (Set.univ : Set Z)) ⊆ S := by
+    rintro _ ⟨⟨p, s⟩, ⟨hp, hs⟩, rfl⟩
+    exact hB (mem_image_of_mem f ⟨hp, s.2⟩)
+  have himg : F '' (({0} : Set (ℝ × ℝ)) ×ˢ (Set.univ : Set Z)) =
+      f '' section34MarkedAxis := by
+    ext y
+    constructor
+    · rintro ⟨⟨p, s⟩, ⟨hp, hs⟩, rfl⟩
+      have hp0 : p = 0 := by simpa using hp
+      subst hp0
+      exact mem_image_of_mem f ⟨rfl, s.2⟩
+    · rintro ⟨x, hx, rfl⟩
+      rcases x with ⟨p, t⟩
+      obtain ⟨hp0, ht⟩ : p = 0 ∧ t ∈ Icc (0 : ℝ) 1 := by
+        simpa [section34MarkedAxis] using hx
+      subst hp0
+      exact ⟨(0, ⟨t, ht⟩), ⟨rfl, mem_univ _⟩, rfl⟩
+  have hL : L ∈ 𝓝ˢ[S] (F '' (({0} : Set (ℝ × ℝ)) ×ˢ (Set.univ : Set Z))) := by
+    rw [himg]
+    exact hL
+  obtain ⟨d, hd, hd1, hdL⟩ :=
+    DifferentialGeometry.Topology.exists_pos_forall_smul_prod_image_subset_of_isCompact
+      (Z := Z) hC hstar
+      (by
+        intro x hx
+        have hx0 : x = 0 := by simpa using hx
+        subst hx0
+        exact h0C) (by simp) hcont hS hL
+  refine ⟨d, hd, hd1, ?_⟩
+  intro p hp s hs t ht
+  have hxK : (t • p, ⟨s, hs⟩) ∈ (t • C) ×ˢ (Set.univ : Set Z) :=
+    ⟨mem_smul_set.mpr ⟨p, hp, rfl⟩, mem_univ _⟩
+  have h := hdL t ht (mem_image_of_mem F hxK)
+  simpa [F] using h
 
 private theorem corner_feet (a b : Bool) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     (0, if b then t / 2 else -t / 2) ∈ section34CornerBase a b ∧

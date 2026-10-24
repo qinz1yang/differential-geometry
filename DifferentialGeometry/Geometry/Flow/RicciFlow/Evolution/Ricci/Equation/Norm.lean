@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Operator.Laplacian.Calculus
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -99,64 +101,21 @@ theorem trace_free_ricci_norm_sq_laplacian_identity
   let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real :=
     flowG (I := I) S
   have hreg := trace_free_ricci_norm_sq_laplacian_regularity (I := I) S hS
-  have hsq :
-      DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-          (fun y : M => S.scalar t y ^ 2) x =
-        2 * S.scalar t x * DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-            (S.scalar t) x +
-          2 * (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (S.scalar t) x)
-            (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (S.scalar t) x) :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_sq_of_scalarRegular (I := I) G t
-      (hreg.scalar_space t ht) (hreg.scalar_grad t ht)
-  have hdivFun :
-      (fun y : M => S.scalar t y ^ 2 / 3) =
-        ((1 / 3 : Real) • fun y : M => S.scalar t y ^ 2) := by
+  have hmain :=
+    DifferentialGeometry.Geometry.Operator.laplacianAt_sub_sq_of_regular
+      (I := I) G t (ricciNorm (I := I) S t) (S.scalar t) (1 / 3) x
+      (hreg.ricci_space t ht) (hreg.scalar_space t ht)
+      (hreg.ricci_grad t ht x) (hreg.scalar_grad t ht x)
+  have harg : (fun y : M =>
+        ricciNorm (I := I) S t y - S.scalar t y ^ 2 / 3) =
+      (fun y : M =>
+        ricciNorm (I := I) S t y - (1 / 3) * S.scalar t y ^ 2) := by
     funext y
-    simp [Pi.smul_apply]
     ring
-  have hdiv :
-      DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-          (fun y : M => S.scalar t y ^ 2 / 3) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-          (fun y : M => S.scalar t y ^ 2) x / 3 := by
-    rw [hdivFun]
-    rw [DifferentialGeometry.Geometry.Curvature.laplacianAt_smul (I := I) G t (1 / 3 : Real)
-      (hreg.scalar_sq_space t ht) (hreg.scalar_sq_grad t ht x)]
-    ring
-  have hsub :
-      DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-          (fun y : M =>
-            ricciNorm (I := I) S t y - S.scalar t y ^ 2 / 3) x =
-          DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (ricciNorm (I := I) S t)
-            x -
-          DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-            (fun y : M => S.scalar t y ^ 2 / 3) x :=
-    DifferentialGeometry.Geometry.Curvature.laplacianAt_sub (I := I) G t
-      (hreg.ricci_space t ht) (hreg.scalar_sq_div_space t ht)
-      (hreg.ricci_grad t ht x) (hreg.scalar_sq_div_grad t ht x)
-  calc
-    DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
-          (fun y : M =>
-            ricciNorm (I := I) S t y - S.scalar t y ^ 2 / 3) x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-          (fun y : M =>
-            ricciNorm (I := I) S t y - S.scalar t y ^ 2 / 3) x := rfl
-    _ = DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (ricciNorm (I := I) S t) x
-      -
-          DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
-            (fun y : M => S.scalar t y ^ 2 / 3) x := hsub
-    _ = ricciNormLap (I := I) S t x -
-          (2 * S.scalar t x *
-              DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
-                (S.scalar t) x +
-            2 * (S.family.metric t).inner x
-              (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) (flowG (I := I) S) t
-                (S.scalar t) x)
-              (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) (flowG (I := I) S) t
-                (S.scalar t) x)) / 3 := by
-          rw [hdiv, hsq]
-          simp [G, ricciNormLap, flowG]
+  rw [harg, hmain]
+  simp only [G, ricciNormLap, flowG, DifferentialGeometry.Geometry.Curvature.gradientAt_eq,
+    SolutionOn.family_metric]
+  ring
 
 private structure RicciHeatData
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -197,21 +156,8 @@ theorem ricciPair04_apply {x : M}
     ricciPair04 (I := I) Ric v =
       Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)) *
         Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3)) := by
-  unfold ricciPair04
-  change (ContinuousMultilinearMap.domDomCongr (Equiv.swap (1 : Fin 4) (2 : Fin 4))
-      (Bundle.continuousMultilinearMap.productFun
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric))) v = _
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [Bundle.continuousMultilinearMap.product_fun_apply]
-  simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
-  have hswap0 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 0 = 0 := by decide
-  have hswap1 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 1 = 2 := by decide
-  have hswap2 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 2 = 1 := by decide
-  have hswap3 : (Equiv.swap (1 : Fin 4) (2 : Fin 4)) 3 = 3 := by decide
-  congr 2 <;> funext a <;> fin_cases a <;>
-    simp [hswap0, hswap1, hswap2, hswap3, DifferentialGeometry.Geometry.Curvature.vec2,
-      DifferentialGeometry.Geometry.Curvature.vec2]
+  rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
+  exact tensorPair04_apply (I := I) Ric Ric v
 
 private def slot4ikjl {Idx : Type*} (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then k else if a = 2 then j else l
@@ -271,26 +217,8 @@ private theorem pairSum_eq
         gInv k b * gInv l d *
           Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d))) := by
   classical
-  rw [sumFin4Slot]
-  trans
-      ∑ a : Idx, ∑ c : Idx, ∑ b : Idx, ∑ d : Idx,
-        (gInv i a * gInv j c *
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
-        (gInv k b * gInv l d *
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d)))
-  · refine Finset.sum_congr rfl fun a _ => ?_
-    refine Finset.sum_congr rfl fun c _ => ?_
-    refine Finset.sum_congr rfl fun b _ => ?_
-    refine Finset.sum_congr rfl fun d _ => ?_
-    simp [slot4ikjl, ricciPair04_apply, Fin.prod_univ_four]
-    ring_nf
-  · exact (sumPairProd
-      (fun a c : Idx =>
-        gInv i a * gInv j c *
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c)))
-      (fun b d : Idx =>
-        gInv k b * gInv l d *
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d)))).symm
+  rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
+  exact sum_tensorPair04_weight (I := I) gInv Ric Ric basis i j k l
 
 omit [FiniteDimensional ℝ E] in
 private theorem coordPair4_eq
@@ -312,56 +240,8 @@ private theorem coordPair4_eq
               Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
                 (basis d))) := by
   classical
-  unfold coordInner0S tensor0SComponent
-  rw [sumFin4Slot]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  refine Finset.sum_congr rfl fun j _ => ?_
-  refine Finset.sum_congr rfl fun k _ => ?_
-  refine Finset.sum_congr rfl fun l _ => ?_
-  calc
-    (∑ u : Fin 4 -> Idx,
-        ((∏ q : Fin 4, gInv (slot4ikjl i j k l q) (u q)) *
-            Rm04 (fun q : Fin 4 => basis (slot4ikjl i j k l q))) *
-          ricciPair04 (I := I) Ric (fun q : Fin 4 => basis (u q)))
-        =
-        Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (basis i) (basis k) (basis j)
-          (basis l)) *
-          (∑ u : Fin 4 -> Idx,
-            (∏ q : Fin 4, gInv (slot4ikjl i j k l q) (u q)) *
-              ricciPair04 (I := I) Ric (fun q : Fin 4 => basis (u q))) := by
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun u _ => ?_
-          have hRm :
-              (fun q : Fin 4 => basis (slot4ikjl i j k l q)) =
-                DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (basis i) (basis k) (basis j)
-                  (basis l) := by
-            funext q
-            fin_cases q <;> simp [slot4ikjl, DifferentialGeometry.Geometry.Curvature.vec4,
-              DifferentialGeometry.Geometry.Curvature.vec4]
-          rw [hRm]
-          ring
-    _ =
-        Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (basis i) (basis k) (basis j)
-          (basis l)) *
-          ((∑ a : Idx, ∑ c : Idx,
-              gInv i a * gInv j c *
-                Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
-            (∑ b : Idx, ∑ d : Idx,
-              gInv k b * gInv l d *
-                Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
-                  (basis d)))) := by
-          rw [pairSum_eq (I := I) gInv Ric basis i j k l]
-    _ =
-        Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (basis i) (basis k) (basis j)
-          (basis l)) *
-          (∑ a : Idx, ∑ c : Idx,
-            gInv i a * gInv j c *
-              Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
-          (∑ b : Idx, ∑ d : Idx,
-            gInv k b * gInv l d *
-              Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
-                (basis d))) := by
-          ring
+  rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
+  exact coordInner_pair04_eq_sum (I := I) gInv Ric Ric Rm04 basis
 
 private def ricciDataOfFrame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

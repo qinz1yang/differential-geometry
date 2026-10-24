@@ -23,11 +23,10 @@ theorem exists_pieceInterior_partialDiffeomorph (O : TopologicalSpace.Opens W.Ca
     ∃ ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model (W.pieceInterior O)
         W.Carrier ∞, ι.source = univ ∧ ∀ y, ι y = (y : W.Carrier) := by
   intro _
-  have _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior O) :=
-    DifferentialGeometry.Manifold.interiorIsManifold W.model ∞
-  let Ψ := (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph W.model ∞
-    (M := W.pieceInterior O)).symm
-  exact ⟨PartialDiffeomorph.liftTargetOpen Ψ.toPartialDiffeomorph rfl, rfl, fun _ => rfl⟩
+  obtain ⟨ι, hι, hval⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_pieceInterior W.model
+      (M := W.Carrier) (U := W.pieceInterior O)
+  exact ⟨ι, hι, hval⟩
 
 theorem PreparedGraphManifoldRows.exists_cornerChartScale (Pr : PreparedGraphManifoldRows W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :

@@ -456,7 +456,9 @@ theorem notKBodyNoJ10_of_T {ε C : ℝ} (h : NotKBodyT.{u} ε C) :
     hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK
     aP haP hpinL Tn aSeed haT hsT has
   exact h h1 h2 h3 hphi (tK := fun n => (Tn n : ℝ)) recordsF hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 (fun n => (K n).eventSlabsDerivT_of_full (hslabK n) (Tn n)) Kh hKh σ y
+    hbirthA hpinchK0 (fun n j y t ht hq =>
+      hslabK n j (Fin.castSucc_lt_last j) y t
+        (Set.Ioo_subset_Ioo le_rfl (min_le_left _ _) ht) hq) Kh hKh σ y
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl)
 
 theorem finalBodyNoJ10_of_T {ε C : ℝ} (h : BodyT.{u} ε C) :
@@ -469,9 +471,12 @@ theorem finalBodyNoJ10_of_T {ε C : ℝ} (h : BodyT.{u} ε C) :
   exact @h C1' C2' Ctime' h1 h2 h3 Ctime phi hphi K t htl htK G hG Q T₀
     (fun n => (Tn n : ℝ)) p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF
-    (fun n => (K n).eventSlabsDerivT_of_full (hD1 n) (Tn n))
-    (fun n => (G n).derivativeBoundBefore_mono
-      (min_le_left ((K n).horizon) (Tn n : ℝ)) (hD2 n)) hqR hnotK Kh hKh σ y R
+    (fun n j y t ht hq =>
+      hD1 n j (Fin.castSucc_lt_last j) y t
+        (Set.Ioo_subset_Ioo le_rfl (min_le_left _ _) ht) hq)
+    (fun n y t ht hq => hD2 n y t
+      (Set.Ioo_subset_Ioo le_rfl (min_le_left ((K n).horizon) (Tn n : ℝ)) ht) hq)
+    hqR hnotK Kh hKh σ y R
     hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has (fun _ => le_rfl)
 
 theorem notKKernelExp_of_T (h : NotKKernelExpT.{u}) : NotKKernelExpNo.{u} :=

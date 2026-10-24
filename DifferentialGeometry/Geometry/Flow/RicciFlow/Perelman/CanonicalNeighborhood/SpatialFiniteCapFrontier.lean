@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapContact
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
 
 noncomputable section
 
@@ -42,7 +43,6 @@ theorem exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
           next.card < alive.card)) := by
   classical
   let F (j : ι) := range (fun z : Sphere 2 => (neck j).map (z, level j))
-  let R := ⋃ j ∈ alive.erase i, F j
   have hFclosed (j : ι) (hj : j ∈ alive) : IsClosed (F j) := by
     have hlen : (4 : ℝ) < eps⁻¹ :=
       (lt_inv_comm₀ (by norm_num) (neck j).eps_pos).mpr (by linarith [(neck j).eps_small])
@@ -52,42 +52,14 @@ theorem exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
       (continuous_id.prodMk continuous_const)
       (fun q => (neck j).domain ⟨mem_univ _, by constructor <;>
         linarith [(abs_le.mp (hlevel j hj)).1, (abs_le.mp (hlevel j hj)).2]⟩)
-  have hR : IsClosed R := by
-    apply Set.Finite.isClosed_biUnion (alive.erase i).finite_toSet
-    intro j hj
-    exact hFclosed j (Finset.mem_of_mem_erase hj)
-  have hfront' : frontier W = F i ∪ R := by
-    rw [hfront]
-    ext x
-    simp only [F, R, mem_union, mem_iUnion, Finset.mem_erase]
-    constructor
-    · rintro ⟨j, hj, hx⟩
-      by_cases hji : j = i
-      · subst j; exact Or.inl hx
-      · exact Or.inr ⟨j, ⟨hji, hj⟩, hx⟩
-    · rintro (hx | ⟨j, hj, hx⟩)
-      · exact ⟨i, hi, hx⟩
-      · exact ⟨j, hj.2, hx⟩
-  have hdis : Disjoint (F i) R := by
-    apply disjoint_iUnion_right.mpr
-    intro j
-    apply disjoint_iUnion_right.mpr
-    intro hj
-    exact hdisjoint hi (Finset.mem_of_mem_erase hj) (Finset.ne_of_mem_erase hj).symm
-  obtain ⟨K, hK, hKr, hKf, hKin, hcases⟩ :=
-    (neck i).exists_cap_filling_or_containment_of_sphere_subset (hlevel i hi) cap hinside
-      hW hconn hR hfront' hdis
-  rcases hcases with hsub | ⟨hinter, hreg, hfrontV, hfill⟩
-  · refine ⟨K, K, {i}, hK, hKr, hsub, hK, hKr, hKin, hKf, ?_, ?_, ?_, ?_,
-      Or.inl ⟨rfl, rfl⟩⟩
-    · simpa using hKf
-    · exact Finset.singleton_subset_iff.mpr hi
-    · simpa only [Finset.card_singleton] using Finset.one_le_card.mpr ⟨i, hi⟩
-    · simpa only [Finset.card_singleton] using fun h : 1 < alive.card => h
-  · have hlt : (alive.erase i).card < alive.card := Finset.card_erase_lt_of_mem hi
-    refine ⟨W ∪ K, K, alive.erase i, hcompact.union hK, hreg, subset_union_left,
-      hK, hKr, hKin, hKf, hfrontV, Finset.erase_subset _ _, hlt.le, fun _ => hlt,
-      Or.inr ⟨rfl, by ext j; simp [and_comm], hinter, hfill, hlt⟩⟩
+  have hdisjoint' : (alive : Set ι).Pairwise (fun j k => Disjoint (F j) (F k)) := by
+    intro j hj k hk hjk
+    exact hdisjoint hj hk hjk
+  refine DifferentialGeometry.Topology.ThreeManifold.exists_frontier_reduction_of_cap_filling
+    alive F hFclosed hdisjoint' i hi hcompact hfront ?_
+  intro R hR hfrontR hdisR
+  exact (neck i).exists_cap_filling_or_containment_of_sphere_subset (hlevel i hi) cap
+    hinside hW hconn hR hfrontR hdisR
 
 theorem exists_cap_move_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)

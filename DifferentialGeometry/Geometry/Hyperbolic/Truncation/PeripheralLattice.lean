@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
+import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
 
 set_option autoImplicit false
 
@@ -21,36 +22,22 @@ private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
 theorem linearIsometryEquiv_eq_one_of_fixed (A : Horizontal 2 ≃ₗᵢ[ℝ] Horizontal 2)
     (hA : 0 < LinearMap.det (A.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2))
     {v : Horizontal 2} (hv : v ≠ 0) (hAv : A v = v) : A = 1 := by
-  have : Fact (Module.finrank ℝ (Horizontal 2) = 2) := ⟨finrank_euclideanSpace_fin⟩
-  let o : Orientation ℝ (Horizontal 2) (Fin 2) :=
-    (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
-  obtain ⟨θ, rfl⟩ := o.exists_linearIsometryEquiv_eq_of_det_pos hA
-  have hθ : θ = 0 := ((o.rotation_eq_self_iff v θ).mp hAv).resolve_left hv
-  subst hθ
-  rw [o.rotation_zero]
-  rfl
+  apply LinearIsometryEquiv.ext
+  intro w
+  simpa using DifferentialGeometry.Geometry.FlatSurface.linearIsometryEquiv_eq_refl_of_fixed_vector
+    (V := Horizontal 2) (by simp) A hA hv hAv w
 
 theorem exists_fixed_of_linear_ne_one (f : Horizontal 2 ≃ᵃⁱ[ℝ] Horizontal 2)
     (hdet : 0 < LinearMap.det
       (f.linearIsometryEquiv.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2))
     (hne : f.linearIsometryEquiv ≠ 1) : ∃ x : Horizontal 2, f x = x := by
-  let L : Horizontal 2 →ₗ[ℝ] Horizontal 2 :=
-    (f.linearIsometryEquiv.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2) - LinearMap.id
-  have hinj : Function.Injective L := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro v hv
-    by_contra hv0
-    apply hne
-    refine linearIsometryEquiv_eq_one_of_fixed _ hdet hv0 ?_
-    have h : f.linearIsometryEquiv v - v = 0 := hv
-    exact sub_eq_zero.mp h
-  obtain ⟨x, hx⟩ := (LinearMap.injective_iff_surjective.mp hinj) (-f 0)
-  refine ⟨x, ?_⟩
-  have hx' : f.linearIsometryEquiv x - x = -f 0 := hx
-  rw [affine_eq_linear_add f x]
-  calc f.linearIsometryEquiv x + f 0 = (f.linearIsometryEquiv x - x) + x + f 0 := by abel
-    _ = -f 0 + x + f 0 := by rw [hx']
-    _ = x := by abel
+  by_contra h
+  push Not at h
+  apply hne
+  apply LinearIsometryEquiv.ext
+  intro v
+  simpa using DifferentialGeometry.Geometry.FlatSurface.linearIsometryEquiv_apply_eq_of_fixedPoint_free
+    (V := Horizontal 2) (by simp) f hdet h v
 
 theorem peripheral_lattice_of_det_pos
     (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] [IsCancelSMul Γ (HUpper 3)]

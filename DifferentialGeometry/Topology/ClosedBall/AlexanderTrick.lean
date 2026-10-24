@@ -3,6 +3,7 @@ import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import DifferentialGeometry.Topology.Homeomorph.SphereExtension
 
 namespace DifferentialGeometry.Topology
 
@@ -118,13 +119,7 @@ theorem coneHomeomorph_apply (h : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1) (x :
 theorem alexander_trick (h : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1) :
     ∃ H : closedBall (0 : E) 1 ≃ₜ closedBall (0 : E) 1,
       ∀ s : sphere (0 : E) 1, H ⟨s, sphere_subset_closedBall s.2⟩ =
-        ⟨h s, sphere_subset_closedBall (h s).2⟩ := by
-  have hiff : ∀ x : E, x ∈ closedBall (0 : E) 1 ↔ coneHomeomorph h x ∈ closedBall (0 : E) 1 := by
-    intro x
-    rw [mem_closedBall_zero_iff, mem_closedBall_zero_iff, coneHomeomorph_apply, norm_coneExtend]
-  refine ⟨(coneHomeomorph h).subtype hiff, fun s => ?_⟩
-  apply Subtype.ext
-  rw [Homeomorph.subtype_apply_coe, coneHomeomorph_apply]
-  exact coneExtend_apply_sphere h s
+        ⟨h s, sphere_subset_closedBall (h s).2⟩ :=
+  ⟨closedBallHomeomorphExtension h, closedBallHomeomorphExtension_apply_sphere h⟩
 
 end DifferentialGeometry.Topology

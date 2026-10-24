@@ -41,7 +41,7 @@ private theorem lorentz_backward_nonpos (x y : Hyperboloid E) (v w : ℝ × E)
   rw [norm_space_sub_eq_time_sub x v hv ho, norm_space_sub_eq_time_sub y w hw how] at h
   exact sub_nonpos.mpr h
 
-theorem dist_geodesicLine_le_of_forward_endpoint_eq
+theorem dist_geodesicLine_le_of_common_future_endpoint
     (x y : Hyperboloid E) (v w : ℝ × E)
     (hv : lorentzForm E v v = 1) (ho : lorentzForm E (x.time, x.space) v = 0)
     (hw : lorentzForm E w w = 1) (how : lorentzForm E (y.time, y.space) w = 0)
@@ -95,5 +95,14 @@ theorem dist_geodesicLine_le_of_forward_endpoint_eq
   have hle : Real.cosh (dist (geodesicLine x v hv ho t) (geodesicLine y w hw how t)) ≤
       Real.cosh (dist x y) := by rw [hdist, hbase, hl]; nlinarith
   simpa only [abs_of_nonneg dist_nonneg] using Real.cosh_le_cosh.mp hle
+
+theorem dist_geodesicLine_le_of_forward_endpoint_eq
+    (x y : Hyperboloid E) (v w : ℝ × E)
+    (hv : lorentzForm E v v = 1) (ho : lorentzForm E (x.time, x.space) v = 0)
+    (hw : lorentzForm E w w = 1) (how : lorentzForm E (y.time, y.space) w = 0)
+    (h : (x.time + v.1)⁻¹ • (x.space + v.2) =
+      (y.time + w.1)⁻¹ • (y.space + w.2)) {t : ℝ} (ht : 0 ≤ t) :
+    dist (geodesicLine x v hv ho t) (geodesicLine y w hw how t) ≤ dist x y :=
+  dist_geodesicLine_le_of_common_future_endpoint x y v w hv ho hw how h ht
 
 end DifferentialGeometry.Hyperboloid

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Beta
+import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
 
 noncomputable section
 
@@ -82,8 +83,8 @@ theorem quadratic_difference_weighted_bound {K T A₁ A₂ AΔ : ℝ}
     (hdΔ : GradientWeightedBound T AΔ (fun z ↦ d₁ z - d₂ z)) :
     SourceWeightedBound T (K * AΔ * A₁ + K * A₂ * AΔ)
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
-  have h₁ := bilinear_weighted_bound_of_norm_bound Q hK hK0 hAΔ0 hdΔ hd₁
-  have h₂ := bilinear_weighted_bound_of_norm_bound Q hK hK0 hA₂0 hd₂ hdΔ
+  have h₁ := bilinear_weighted_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hAΔ0 hdΔ hd₁
+  have h₂ := bilinear_weighted_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hA₂0 hd₂ hdΔ
   have hadd := SourceWeightedBound.add h₁ h₂
   have hsplit :
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) =
@@ -110,8 +111,8 @@ theorem quadratic_difference_carleson_bound {K T : ℝ} {C₁ C₂ CΔ : ℝ≥0
     SourceCarlesonBound T
       (ENNReal.ofReal K * (CΔ + C₁) + ENNReal.ofReal K * (C₂ + CΔ))
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
-  have h₁ := bilinear_carleson_bound_of_norm_bound Q hK hK0 hae₁ hdΔ hd₁
-  have h₂ := bilinear_carleson_bound_of_norm_bound Q hK hK0 hae₂ hd₂ hdΔ
+  have h₁ := bilinear_carleson_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hae₁ hdΔ hd₁
+  have h₂ := bilinear_carleson_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hae₂ hd₂ hdΔ
   have hadd := SourceCarlesonBound.add h₁ h₂
   have hsplit :
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) =
@@ -149,8 +150,8 @@ theorem harmonicMapFlowDiffSplit {eps K T A₁ A₂ AΔ : ℝ}
       (fun z ↦ A z (d₁ z - d₂ z))
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
   exact ⟨
-    linear_weighted_bound A h.principal h.eps0 hwΔ,
-    linear_carleson_bound A h.principal h.eps0 haep hcΔ,
+    linear_weighted_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps0 hwΔ,
+    linear_carleson_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps0 haep hcΔ,
     quadratic_difference_weighted_bound Q h.quadratic h.K0 hA₂0 hAΔ0 hw₁ hw₂ hwΔ,
     quadratic_difference_carleson_bound Q h.quadratic h.K0 hae₁ hae₂ hc₁ hc₂ hcΔ⟩
 

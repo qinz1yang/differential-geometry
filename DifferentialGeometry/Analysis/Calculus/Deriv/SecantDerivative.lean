@@ -1,0 +1,70 @@
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+set_option autoImplicit false
+
+open Set
+
+namespace DifferentialGeometry.Analysis
+
+theorem norm_deriv_sub_secant_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f f' f'' : ℝ → F} {K l : ℝ} (hl : 0 < l)
+    (hf : ∀ t ∈ Icc 0 l, HasDerivAt f (f' t) t)
+    (hf' : ∀ t ∈ Icc 0 l, HasDerivAt f' (f'' t) t)
+    (hK : ∀ t ∈ Icc 0 l, ‖f'' t‖ ≤ K) :
+    ‖f' 0 - l⁻¹ • (f l - f 0)‖ ≤ K * l / 2 := by
+  let g : ℝ → F := fun t => f t - f 0 - t • f' 0
+  let B : ℝ → ℝ := fun t => K / 2 * t ^ 2
+  have hderiv_bound : ∀ t ∈ Ico 0 l, ‖f' t - f' 0‖ ≤ K * t := by
+    intro t ht
+    have h := norm_image_sub_le_of_norm_deriv_le_segment' (a := 0) (b := t)
+      (f := f') (f' := f'') (C := K)
+      (fun s hs => (hf' s ⟨hs.1, hs.2.trans ht.2.le⟩).hasDerivWithinAt)
+      (fun s hs => hK s ⟨hs.1, (hs.2.trans ht.2).le⟩) t ⟨ht.1, le_rfl⟩
+    simpa only [sub_zero] using h
+  have hcont : ContinuousOn g (Icc 0 l) := by
+    intro t ht
+    have h1 : HasDerivAt (fun s : ℝ => s • f' 0) (f' 0) t := by
+      simpa using (hasDerivAt_id' t).smul_const (f' 0)
+    have h2' : HasDerivAt ((fun s : ℝ => f s - f 0) - fun s : ℝ => s • f' 0)
+        (f' t - f' 0) t :=
+      ((hf t ht).sub_const (f 0)).sub h1
+    have h2 : HasDerivAt g (f' t - f' 0) t := by
+      convert h2' using 1
+    exact h2.continuousAt.continuousWithinAt
+  have hg' : ∀ t ∈ Ico 0 l, HasDerivWithinAt g (f' t - f' 0) (Ici t) t := by
+    intro t ht
+    have htI : t ∈ Icc 0 l := Ico_subset_Icc_self ht
+    have h1 : HasDerivAt (fun s : ℝ => s • f' 0) (f' 0) t := by
+      simpa using (hasDerivAt_id' t).smul_const (f' 0)
+    have h2' : HasDerivAt ((fun s : ℝ => f s - f 0) - fun s : ℝ => s • f' 0)
+        (f' t - f' 0) t :=
+      ((hf t htI).sub_const (f 0)).sub h1
+    have h2 : HasDerivAt g (f' t - f' 0) t := by
+      convert h2' using 1
+    exact h2.hasDerivWithinAt
+  have hB : ∀ t, HasDerivAt B (K * t) t := by
+    intro t
+    have h := (hasDerivAt_pow 2 t).const_mul (K / 2)
+    convert h using 1
+    ring
+  have hfence : ∀ x ∈ Icc 0 l, ‖g x‖ ≤ B x :=
+    image_norm_le_of_norm_deriv_right_le_deriv_boundary (a := 0) (b := l)
+      hcont hg' (by simp [g, B]) hB hderiv_bound
+  have hgl : ‖g l‖ ≤ K / 2 * l ^ 2 := by
+    simpa [B] using hfence l ⟨hl.le, le_rfl⟩
+  have hgl_eq : g l = -(l • (f' 0 - l⁻¹ • (f l - f 0))) := by
+    dsimp only [g]
+    rw [smul_sub, smul_smul, mul_inv_cancel₀ hl.ne', one_smul]
+    abel
+  have hgl_norm : ‖g l‖ = l * ‖f' 0 - l⁻¹ • (f l - f 0)‖ := by
+    rw [hgl_eq, norm_neg, norm_smul, Real.norm_of_nonneg hl.le]
+  rw [hgl_norm] at hgl
+  have h1 : l * ‖f' 0 - l⁻¹ • (f l - f 0)‖ ≤ l * (K * l / 2) := by
+    calc l * ‖f' 0 - l⁻¹ • (f l - f 0)‖ ≤ K / 2 * l ^ 2 := hgl
+      _ = l * (K * l / 2) := by ring
+  exact (mul_le_mul_iff_of_pos_left hl).mp h1
+
+end DifferentialGeometry.Analysis

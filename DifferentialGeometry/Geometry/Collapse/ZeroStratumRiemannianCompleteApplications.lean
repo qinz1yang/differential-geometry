@@ -20,6 +20,8 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerExplicit
+import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
 
 set_option autoImplicit false
 

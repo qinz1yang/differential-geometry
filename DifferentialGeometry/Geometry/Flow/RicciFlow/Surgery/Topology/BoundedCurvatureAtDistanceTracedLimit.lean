@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Compactness.FiniteIndexSelection
 
 set_option autoImplicit false
 
@@ -37,14 +38,17 @@ theorem ObservedHistory.exists_uniform_backwardPointTrace_of_forall (K : Observe
     ∃ first : Fin (K.eventCount + 1), K.time first ≤ c ∧
       ∀ y ∈ S, Nonempty (BackwardPointTrace K first (Fin.last K.eventCount)
         (Fin.le_last first) y) := by
-  classical
-  let T := Finset.univ.filter fun f : Fin (K.eventCount + 1) => K.time f ≤ c
-  have h0 : (0 : Fin (K.eventCount + 1)) ∈ T :=
-    Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [K.time_zero]; exact hc⟩
-  refine ⟨T.max' ⟨0, h0⟩, (Finset.mem_filter.mp (T.max'_mem ⟨0, h0⟩)).2, fun y hy => ?_⟩
-  obtain ⟨f, hf, ⟨A⟩⟩ := hS y hy
-  exact ⟨A.restrictFirst (T.le_max' f (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩))
-    (Fin.le_last _)⟩
+  let r : Fin (K.eventCount + 1) → (K.stage (Fin.last K.eventCount)).Carrier → Prop :=
+    fun f y => Nonempty (BackwardPointTrace K f (Fin.last K.eventCount) (Fin.le_last f) y)
+  have hmono : ∀ i j : Fin (K.eventCount + 1), i ≤ j → ∀ y, r i y → r j y := by
+    intro i j hij y ⟨A⟩
+    exact ⟨A.restrictFirst hij (Fin.le_last j)⟩
+  have h0 : K.time 0 ≤ c := by
+    rw [K.time_zero]
+    exact hc
+  simpa only [r] using
+    (DifferentialGeometry.Topology.Compactness.exists_uniform_index_of_forall
+      (r := r) hmono S K.time h0 hS)
 
 theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)

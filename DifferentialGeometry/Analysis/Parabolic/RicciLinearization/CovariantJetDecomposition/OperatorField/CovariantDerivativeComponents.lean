@@ -24,6 +24,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
 import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+import DifferentialGeometry.Tensor.Multilinear.Curry
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -169,15 +170,6 @@ def unitModel3SlotBilin
           r • f (Function.update (Function.update base i c) j v)
         rw [Function.update_comm hij c v base, Function.update_comm hij (r • c) v base]
         rw [f.map_update_smul (Function.update base j v) i r c] }
-
-private lemma sum_pi_fin_succ' {n : ℕ} {β : Type*} [AddCommMonoid β]
-    {N : ℕ} (g : (Fin (N + 1) → Fin n) → β) :
-    (∑ p : Fin (N + 1) → Fin n, g p)
-      = ∑ a : Fin n, ∑ q : Fin N → Fin n, g (Fin.cons a q) := by
-  classical
-  rw [← (Fin.consEquiv (fun _ : Fin (N + 1) => Fin n)).sum_comp g]
-  rw [Fintype.sum_prod_type]
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
@@ -355,17 +347,18 @@ private lemma sum_fin3_collapse_gen
       ∑ a0 : Fin (Module.finrank ℝ E), ∑ a1 : Fin (Module.finrank ℝ E),
         ∑ a2 : Fin (Module.finrank ℝ E), F a0 a1 a2 := by
   classical
-  rw [sum_pi_fin_succ']
-  refine Finset.sum_congr rfl (fun a0 _ => ?_)
-  rw [sum_pi_fin_succ']
-  refine Finset.sum_congr rfl (fun a1 _ => ?_)
-  refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin (Module.finrank ℝ E))) _ _ (fun q => ?_)
-  simp only [Equiv.funUnique_apply, Fin.cons_zero,
+  rw [sum_fin_succ_fun (Idx := Fin (Module.finrank ℝ E)) (α := ℝ) 2
+    (fun J' : Fin 3 → Fin (Module.finrank ℝ E) => F (J' 0) (J' 1) (J' 2))]
+  simp only [Fin.cons_zero,
     show ((1 : Fin 3) = (Fin.succ 0)) from rfl,
-    show ((2 : Fin 3) = (Fin.succ 1)) from rfl,
-    show ((1 : Fin 2) = (Fin.succ 0)) from rfl, Fin.cons_succ]
-  rw [show (default : Fin 1) = (0 : Fin 1) from rfl]
-
+    show ((2 : Fin 3) = (Fin.succ 1)) from rfl, Fin.cons_succ]
+  refine Finset.sum_congr rfl (fun a0 _ => ?_)
+  rw [sum_fin_succ_fun (Idx := Fin (Module.finrank ℝ E)) (α := ℝ) 1
+    (fun q : Fin 2 → Fin (Module.finrank ℝ E) => F a0 (q 0) (q 1))]
+  simp only [Fin.cons_zero, show ((1 : Fin 2) = (Fin.succ 0)) from rfl, Fin.cons_succ]
+  refine Finset.sum_congr rfl (fun a1 _ => ?_)
+  rw [sum_fin_one_fun (Idx := Fin (Module.finrank ℝ E)) (α := ℝ)
+    (fun t : Fin 1 → Fin (Module.finrank ℝ E) => F a0 a1 (t 0))]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma covDerivLowerOrderTerm03_center_eq

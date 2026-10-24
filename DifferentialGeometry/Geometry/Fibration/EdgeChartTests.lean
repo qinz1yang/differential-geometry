@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
+import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
 set_option autoImplicit false
 
@@ -281,46 +282,27 @@ theorem exists_minimizing_direction (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
         scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       intrinsicGeodesic gR hnR x v (dist x y) = y) := by
-  have hdpos0 : 0 < dist x y := dist_pos.mpr hxy
   let hMc : CompleteSpace X := complete_of_compact
-  let mR : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
-  let bR := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+  letI : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
+  letI : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+    radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
+  letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+  letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+  letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
     scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-  have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-  have hdpos : 0 < dist x y := by
-    change 0 < R⁻¹ * @dist X mX.toDist x y
-    positivity
-  have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
-    exact ENNReal.ofReal_ne_top
-  obtain ⟨u, hu, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top gR hnR x y hfin
-  have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  rw [hdlen] at hlen
-  let w : TangentSpace 𝓘(ℝ, E3) x := (dist x y)⁻¹ • u
-  have hupos : 0 < gR.inner x u u := Real.sqrt_pos.mp (hlen ▸ hdpos)
-  have huu : gR.inner x u u = dist x y ^ 2 := by
-    rw [← hlen, Real.sq_sqrt hupos.le]
-  have hw : gR.inner x w w = 1 := by
-    rw [gInner_smul_self, huu]
-    field_simp
-  refine ⟨w, ?_, ?_⟩
-  · have h := hw
-    rw [scaleMetric_inner] at h
-    exact h
-  · change intrinsicGeodesic gR hnR x w (dist x y) = y
-    rw [← intrinsicGeodesic_smul gR hnR x w (dist x y)]
-    have hdw : dist x y • w = u := by
-      change dist x y • ((dist x y)⁻¹ • u) = u
-      rw [smul_smul, mul_inv_cancel₀ hdpos.ne', one_smul]
-    rw [hdw]
-    exact hu
+  have hmetricR : ∀ a b : X, riemannianEDistOf gR a b = ENNReal.ofReal (dist a b) := by
+    intro a b
+    rw [edistOf_scale (I := 𝓘(ℝ, E3)) (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g,
+      hmetric, Real.sqrt_sq (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+  obtain ⟨v, hv, hgeo⟩ :=
+    exists_unit_speed_geodesic (I := 𝓘(ℝ, E3)) (M := X) gR hmetricR x y hxy
+  refine ⟨v, ?_, ?_⟩
+  · simpa only [gR, scaleMetric_inner] using hv
+  · simpa only [intrinsicGeodesicWithMetric] using hgeo
 
 theorem geodesic_point_dist (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}

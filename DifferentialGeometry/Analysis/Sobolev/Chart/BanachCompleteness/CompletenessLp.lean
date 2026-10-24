@@ -111,16 +111,8 @@ lemma fun_eq_finset_sum_pou_mul
       ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x := by
-  classical
   funext x
-  have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
-  have h_eq : ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x =
-      (∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x) * u x := by
-    rw [Finset.sum_mul]
-  rw [h_eq, hsum, one_mul]
+  rw [← Finset.sum_mul, chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x, one_mul]
 
 omit [IsManifold I ∞ M] in
 lemma eLpNorm_chartPushed_le_wkpNorm_chartPushed

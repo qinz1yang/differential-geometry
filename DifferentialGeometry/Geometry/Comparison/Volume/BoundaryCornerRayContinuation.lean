@@ -173,33 +173,21 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     rfl
   have h0ε : (0 : ℝ) ∈ Ioo (-ε) (T + ε) := ⟨by linarith, by linarith⟩
   have h0r : (0 : ℝ) ∈ Ioo lo r₁ := ⟨hlo, hr₁⟩
-  have hfields : ∀ i : ι, ∃ d : ℝ, ∃ V : ∀ t, TangentSpace 𝓘(ℝ, E) (Γ t),
-      0 < d ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
-        (fun t => (⟨Γ t, V t⟩ : TangentBundle 𝓘(ℝ, E) N)) (Ioo (-d) (T + d)) ∧
-      V 0 = F₀ i 0 ∧
-      (∀ t, t ∈ Icc (0 : ℝ) T → covDerivAlong g Γ V t = 0) ∧
-      (∀ t, t ∈ Icc (0 : ℝ) T → g.inner (Γ t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ t 1) (V t) = 0) := by
-    intro i
-    have hunit : g.inner (Γ 0) (F₀ i 0) (F₀ i 0) = 1 := by
-      have h := hF₀ON 0 h0r i i
-      simp only [↓reduceIte] at h
-      exact (hbase (hΓeq 0 h0ε) _ _).trans h
-    have hnormal : g.inner (Γ 0) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ 0 1) (F₀ i 0) = 0 := by
-      have h := hF₀perp 0 h0r i
-      rw [← hvel 0 h0ε] at h
-      exact (hbase (hΓeq 0 h0ε) _ _).trans ((g.symm _ _ _).trans h)
-    obtain ⟨d, V, hd, hVsm, hV0, hVpar, _hVunit, hVperp, _hVpt⟩ :=
-      exists_smooth_parallel_unit_normal_field g Γ hΓ hT hΓgeo (F₀ i 0) hunit hnormal
-    exact ⟨d, V, hd, hVsm, hV0, hVpar, hVperp⟩
-  choose d V hd hVsm hV0 hVpar hVperp using hfields
-  have hIcc (i : ι) : Icc (0 : ℝ) T ⊆ Ioo (-d i) (T + d i) := by
-    intro t ht
-    exact ⟨by linarith [hd i, ht.1], by linarith [hd i, ht.2]⟩
+  have hONΓ (i j : ι) :
+      g.inner (Γ 0) (F₀ i 0) (F₀ j 0) = if i = j then 1 else 0 :=
+    (hbase (hΓeq 0 h0ε) _ _).trans (hF₀ON 0 h0r i j)
+  have hnormal (i : ι) :
+      g.inner (Γ 0) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ 0 1) (F₀ i 0) = 0 := by
+    have h := hF₀perp 0 h0r i
+    rw [← hvel 0 h0ε] at h
+    exact (hbase (hΓeq 0 h0ε) _ _).trans ((g.symm _ _ _).trans h)
+  obtain ⟨V, hV0, hVsm, hVpar, hVON, hVperp⟩ :=
+    exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) g Γ hT hΓ hΓgeo
+      (fun i => F₀ i 0) (fun i j => hONΓ i j) (fun i => hnormal i)
   have hVdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
       DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (V i) t) t :=
     chartRepAt_differentiableAt_of_total_contMDiffAt
-      (((hVsm i).contMDiffAt (isOpen_Ioo.mem_nhds (hIcc i ht))).of_le (by norm_num))
+      ((hVsm i t ht).of_le (by norm_num))
   let s₁ : ℝ := min r₁ T
   have hs₁ : 0 < s₁ := lt_min hr₁ hT
   have hs₁r : s₁ ≤ r₁ := min_le_left _ _
@@ -251,20 +239,13 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     ⟨by linarith [hr.1], by linarith [hr.2]⟩
   have hBT (r : ℝ) (hr : r ∈ Ioo (s₁ / 2) T) : r ∈ Icc (0 : ℝ) T :=
     ⟨by linarith [hr.1], hr.2.le⟩
-  have hVON (r : ℝ) (hr : r ∈ Icc (0 : ℝ) T) (i j : ι) :
-      g.inner (Γ r) (V i r) (V j r) = if i = j then 1 else 0 := by
-    have hconst := parallel_transport_preserves_inner_product g Γ (N := 2) le_rfl
-      (hΓ.of_le (by norm_num)) (V i) (V j) (fun q hq => hVdiff i q hq)
-      (fun q hq => hVdiff j q hq) (fun q hq => hVpar i q hq) (fun q hq => hVpar j q hq)
-    rw [hconst r hr, hV0 i, hV0 j]
-    exact (hbase (hΓeq 0 h0ε) _ _).trans (hF₀ON 0 h0r i j)
   refine ⟨F, fun i r hr => hFA i r hr, ?_, ?_, ?_, ?_⟩
   · intro i r hr
     rcases hcases r hr with hA | hB
     · refine (hF₀sm i r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩).congr_of_eventuallyEq ?_
       filter_upwards [isOpen_Ioo.mem_nhds hA] with q hq
       rw [hFA i q hq]
-    · refine ((hVsm i).contMDiffAt (isOpen_Ioo.mem_nhds (hIcc i (hBT r hB)))).congr_of_eventuallyEq ?_
+    · refine (hVsm i r (hBT r hB)).congr_of_eventuallyEq ?_
       filter_upwards [isOpen_Ioo.mem_nhds hB, isOpen_Ioo.mem_nhds (hBε r hB)] with q hq hqε
       rw [hFB i q hq]
       exact congrArg (fun x : N => (⟨x, (V i q : E)⟩ : TangentBundle 𝓘(ℝ, E) N))
@@ -292,9 +273,10 @@ theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
     · rw [hFA i r hA]
       exact hF₀perp r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩ i
     · rw [hFB i r hB]
-      have h := hVperp i r (hBT r hB)
-      rw [hvel r (hBε r hB)] at h
-      exact (hbase (hΓeq r (hBε r hB)) _ _).symm.trans ((g.symm _ _ _).trans h)
+      rw [← hvel r (hBε r hB)]
+      exact (g.symm (Γ₀ r) (V i r) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ r 1)).trans
+        (((hbase (hΓeq r (hBε r hB)) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ r 1) (V i r)).symm).trans
+          (hVperp r (hBT r hB) i))
 
 end FlowCurve
 

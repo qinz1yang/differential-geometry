@@ -137,20 +137,31 @@ theorem hJ15_8_loc_of_fresh_P6HA_CHN {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
+  have hfres : ∀ A' : ℝ, 0 < A' → ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℕ → ℝ,
+      (∀ᶠ n in atTop, T n ≤ (Tn n : ℝ)) ∧
+      ∀ n, KappaSeedWindowFwd
+        (fun w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n)) A' κ (T n)
+        (K n).toHistory := by
+    intro A' hA'
+    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh A' hA'
+    refine ⟨κ, hκ, fun n => Tf / c n, ?_, ?_⟩
+    · filter_upwards [eventually_le_natSucc Tf] with n hn
+      have hTf : Tf ≤ (Tno n : ℝ) := hn.trans (hk n)
+      change Tf / c n ≤ ((Tno n : ℝ) / c n)
+      exact div_le_div_of_nonneg_right hTf (hc n).le
+    · intro n
+      exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc n
+  obtain ⟨-, -, Tf, -⟩ := hfresh (A + 3) (by linarith)
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
-  refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_⟩
-  filter_upwards [hprep] with n hn
-  obtain ⟨hT, h2, hvol, hnr⟩ := hn
-  intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-  exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-    (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-    ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-    (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  exact exists_kappa_volume_lower_bound_of_fresh_window (K := K)
+    (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+    (Tn := Tn) (aSeed := aSeed) (pT := pT) (R := R) hfres hA
+    (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+    (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+    haT hclock seedTrace hRr
 
 theorem hJ15F8_loc_of_fresh_P6HA_CHN {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -292,20 +303,20 @@ theorem hJ15F8_loc_of_fresh_P6HA_CHN {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · filter_upwards [hprep] with n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · filter_upwards [hprep] with n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window (K := K)
+      (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+      (Tn := Tn) (aSeed := aSeed) (pT := pT) (A := A) (T := fun n => Tf / c n)
+      (κ := κ) hsupK (hprep.mono fun n hn => hn.1) hκ
+      (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+      (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+      haT hclock seedTrace
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window_at_last_stage (K := K)
+      (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+      (Tn := Tn) (aSeed := aSeed) (pT := pT) (A := A) (T := fun n => Tf / c n)
+      (κ := κ) hsupK (hprep.mono fun n hn => hn.1) hκ
+      (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+      (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+      haT hclock seedTrace
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.LongTime

@@ -1,7 +1,7 @@
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.SetTheory.Cardinal.Finite
 
-open Set
+open Set Function
 
 theorem IsClopen.injective_connectedComponentsMap_subtype_val
     {X : Type*} [TopologicalSpace X] {s : Set X} (hs : IsClopen s) :
@@ -102,3 +102,129 @@ theorem Topology.IsEmbedding.natCard_connectedComponents_preimage_lt_of_range_in
       exact isConnected_singleton)
   rw [Nat.card_congr B.toEquiv]
   exact hV.natCard_connectedComponents_lt hVne
+
+namespace DifferentialGeometry.Topology
+
+theorem connectedComponentIn_range_family {ι T E : Type*} [TopologicalSpace ι]
+    [DiscreteTopology ι] [Finite ι] [TopologicalSpace T] [CompactSpace T]
+    [ConnectedSpace T] [TopologicalSpace E] [T2Space E] (g : ι × T → E)
+    (hg : Continuous g) (hinj : Function.Injective g) (j : ι) (z₀ : T) :
+    connectedComponentIn (range g) (g (j, z₀)) = range (fun z : T => g (j, z)) := by
+  have hcj : Continuous fun z : T => g (j, z) :=
+    hg.comp (continuous_const.prodMk continuous_id)
+  have hT : IsConnected (range fun z : T => g (j, z)) := isConnected_range hcj
+  have hAc : IsCompact {p : ι × T | p.1 = j} :=
+    (isClosed_discrete {j}).preimage continuous_fst |>.isCompact
+  have hBc : IsCompact {p : ι × T | p.1 ≠ j} :=
+    (isClosed_discrete {j}ᶜ).preimage continuous_fst |>.isCompact
+  have hTeq : range (fun z : T => g (j, z)) = g '' {p | p.1 = j} := by
+    ext y
+    constructor
+    · rintro ⟨z, rfl⟩
+      exact ⟨(j, z), rfl, rfl⟩
+    · rintro ⟨p, hp, rfl⟩
+      exact ⟨p.2, by rw [← hp]⟩
+  have hTcl : IsClosed (range fun z : T => g (j, z)) := by
+    rw [hTeq]
+    exact (hAc.image hg).isClosed
+  have hUcl : IsClosed (g '' {p | p.1 ≠ j}) := (hBc.image hg).isClosed
+  have hdisj : Disjoint (range fun z : T => g (j, z)) (g '' {p | p.1 ≠ j}) := by
+    rw [Set.disjoint_left]
+    rintro _ ⟨z, rfl⟩ ⟨p, hp, hpe⟩
+    exact hp (by simpa using (congrArg Prod.fst (hinj hpe)))
+  have hrange : range g = (range fun z : T => g (j, z)) ∪ g '' {p | p.1 ≠ j} := by
+    ext y
+    constructor
+    · rintro ⟨⟨i, z⟩, rfl⟩
+      by_cases hi : i = j
+      · subst hi
+        exact Or.inl ⟨z, rfl⟩
+      · exact Or.inr ⟨(i, z), hi, rfl⟩
+    · rintro (⟨z, rfl⟩ | ⟨p, -, rfl⟩) <;> exact mem_range_self _
+  have hxT : g (j, z₀) ∈ range fun z : T => g (j, z) := ⟨z₀, rfl⟩
+  apply Subset.antisymm
+  · set C := connectedComponentIn (range g) (g (j, z₀))
+    have hCpre : IsPreconnected C := isPreconnected_connectedComponentIn
+    have hCsub : C ⊆ range g := connectedComponentIn_subset _ _
+    have hx : g (j, z₀) ∈ C := mem_connectedComponentIn (mem_range_self _)
+    intro y hy
+    by_contra hyT
+    have hyU : y ∈ g '' {p | p.1 ≠ j} := by
+      rcases hrange ▸ hCsub hy with h | h
+      · exact absurd h hyT
+      · exact h
+    obtain ⟨w, hw⟩ := isPreconnected_closed_iff.mp hCpre _ _ hTcl hUcl
+      (hCsub.trans hrange.subset) ⟨_, hx, hxT⟩ ⟨y, hy, hyU⟩
+    exact Set.disjoint_left.mp hdisj hw.2.1 hw.2.2
+  · exact hT.isPreconnected.subset_connectedComponentIn hxT (hrange ▸ subset_union_left)
+
+theorem connectedComponentIn_eq_of_finite_disjoint_closed_cover {X ι : Type*}
+    [TopologicalSpace X] [Finite ι] {C : Set X} {s : ι → Set X}
+    (hcover : C = ⋃ i, s i) (hdisj : Pairwise (Disjoint on s))
+    (hclosed : ∀ i, IsClosed (s i)) (hconn : ∀ i, IsPreconnected (s i))
+    {i : ι} {x : X} (hx : x ∈ s i) :
+    connectedComponentIn C x = s i := by
+  classical
+  have hsub : s i ⊆ C := by
+    rw [hcover]
+    exact subset_iUnion s i
+  have hothers : IsClosed (⋃ i' ∈ ({i}ᶜ : Set ι), s i') :=
+    (Set.toFinite _).isClosed_biUnion fun i' _ => hclosed i'
+  have hcover' : C ⊆ s i ∪ ⋃ i' ∈ ({i}ᶜ : Set ι), s i' := by
+    intro y hy
+    rw [hcover] at hy
+    obtain ⟨i', hi'⟩ := mem_iUnion.mp hy
+    by_cases hii : i' = i
+    · exact Or.inl (hii ▸ hi')
+    · exact Or.inr (mem_biUnion (show i' ∈ ({i}ᶜ : Set ι) from hii) hi')
+  refine Subset.antisymm ?_ ((hconn i).subset_connectedComponentIn hx hsub)
+  intro y hy
+  by_contra hys
+  have hyt : y ∈ ⋃ i' ∈ ({i}ᶜ : Set ι), s i' :=
+    (hcover' (connectedComponentIn_subset C x hy)).resolve_left hys
+  have hcoverK : connectedComponentIn C x ⊆ s i ∪ ⋃ i' ∈ ({i}ᶜ : Set ι), s i' :=
+    (connectedComponentIn_subset C x).trans hcover'
+  obtain ⟨w, hw⟩ :=
+    (isPreconnected_closed_iff.mp (isPreconnected_connectedComponentIn (F := C) (x := x)))
+      (s i) (⋃ i' ∈ ({i}ᶜ : Set ι), s i') (hclosed i) hothers hcoverK
+      ⟨x, mem_connectedComponentIn (hsub hx), hx⟩ ⟨y, hy, hyt⟩
+  obtain ⟨-, hwi, hwo⟩ := hw
+  obtain ⟨i', hmem, hwi'⟩ := mem_iUnion₂.mp hwo
+  have hii : i = i' := hdisj.eq (by
+    rw [Set.not_disjoint_iff]
+    exact ⟨w, hwi, hwi'⟩)
+  exact hmem hii.symm
+
+noncomputable def sigma_connected_components_homeomorph (X : Type*)
+    [TopologicalSpace X] [CompactSpace X] [LocallyConnectedSpace X] [T2Space X] :
+    (Σ C : ConnectedComponents X, {x : X // ConnectedComponents.mk x = C}) ≃ₜ X := by
+  classical
+  let f : (Σ C : ConnectedComponents X, {x : X // ConnectedComponents.mk x = C}) → X :=
+    fun p => p.2.val
+  have hclosed : ∀ C : ConnectedComponents X,
+      IsClosed {x : X | ConnectedComponents.mk x = C} := by
+    intro C
+    obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe C
+    rw [show {y : X | ConnectedComponents.mk y = ConnectedComponents.mk x} =
+        connectedComponent x by
+      ext y
+      exact ConnectedComponents.coe_eq_coe']
+    exact isClosed_connectedComponent
+  letI : ∀ C : ConnectedComponents X,
+      CompactSpace {x : X // ConnectedComponents.mk x = C} :=
+    fun C => isCompact_iff_compactSpace.mp (hclosed C).isCompact
+  haveI : CompactSpace (Σ C : ConnectedComponents X,
+      {x : X // ConnectedComponents.mk x = C}) := inferInstance
+  have hf : Continuous f := continuous_sigma fun _ => continuous_subtype_val
+  have hi : Function.Injective f := by
+    rintro ⟨C, x⟩ ⟨D, y⟩ h
+    have hCD : C = D := x.property.symm.trans ((congrArg ConnectedComponents.mk h).trans y.property)
+    subst D
+    have hxy : x = y := Subtype.ext h
+    subst y
+    rfl
+  have hs : Function.Surjective f := fun x =>
+    ⟨⟨ConnectedComponents.mk x, ⟨x, rfl⟩⟩, rfl⟩
+  exact IsHomeomorph.homeomorph f (isHomeomorph_iff_continuous_bijective.mpr ⟨hf, hi, hs⟩)
+
+end DifferentialGeometry.Topology

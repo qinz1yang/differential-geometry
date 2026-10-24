@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Order.Interval.Set.Infinite
+import DifferentialGeometry.Topology.Order.FiniteIntervalCover
 
 set_option autoImplicit false
 open Set Metric
@@ -9,29 +10,8 @@ namespace DifferentialGeometry.Geometry.Collapse.BoundaryCloud
 theorem exists_interval_cover_avoiding {Q U F : Set ℝ} (hQ : IsCompact Q) (hU : IsOpen U)
     (hQU : Q ⊆ U) (hF : F.Finite) :
     ∃ I : Finset (ℝ × ℝ), (∀ ab ∈ I, ab.1 < ab.2 ∧ Icc ab.1 ab.2 ⊆ U ∧ ab.1 ∉ F ∧ ab.2 ∉ F) ∧
-      Q ⊆ ⋃ ab ∈ I, Ioo ab.1 ab.2 := by
-  have hloc : ∀ q ∈ Q, ∃ ab : ℝ × ℝ, ab.1 < q ∧ q < ab.2 ∧ Icc ab.1 ab.2 ⊆ U ∧
-      ab.1 ∉ F ∧ ab.2 ∉ F := by
-    intro q hq
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU q (hQU hq)
-    obtain ⟨a, ⟨ha1, ha2⟩, haF⟩ :=
-      ((Ioo_infinite (by linarith : q - ε / 2 < q)).sdiff hF).nonempty
-    obtain ⟨b, ⟨hb1, hb2⟩, hbF⟩ :=
-      ((Ioo_infinite (by linarith : q < q + ε / 2)).sdiff hF).nonempty
-    refine ⟨(a, b), ha2, hb1, fun x hx => hball ?_, haF, hbF⟩
-    rw [mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [hx.1, hx.2]
-  choose g hg using hloc
-  obtain ⟨t, ht⟩ := hQ.elim_finite_subcover (fun q : Q => Ioo (g q q.2).1 (g q q.2).2)
-    (fun _ => isOpen_Ioo) (fun q hq => mem_iUnion.mpr ⟨⟨q, hq⟩, (hg q hq).1, (hg q hq).2.1⟩)
-  refine ⟨t.image fun q : Q => g q q.2, ?_, ?_⟩
-  · intro ab hab
-    obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hab
-    have h := hg q q.2
-    exact ⟨h.1.trans h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
-  · intro x hx
-    obtain ⟨q, hq, hxq⟩ := mem_iUnion₂.mp (ht hx)
-    exact mem_iUnion₂.mpr ⟨g q q.2, Finset.mem_image_of_mem _ hq, hxq⟩
+      Q ⊆ ⋃ ab ∈ I, Ioo ab.1 ab.2 :=
+  DifferentialGeometry.Topology.exists_finite_Icc_cover_avoiding hQ hU hQU hF
 
 theorem exists_compact_interval_union_avoiding {Q U F : Set ℝ} (hQ : IsCompact Q)
     (hU : IsOpen U) (hQU : Q ⊆ U) (hF : F.Finite) :
@@ -39,7 +19,8 @@ theorem exists_compact_interval_union_avoiding {Q U F : Set ℝ} (hQ : IsCompact
       IsCompact (⋃ ab ∈ I, Icc ab.1 ab.2) ∧ (⋃ ab ∈ I, Icc ab.1 ab.2) ⊆ U ∧
       Q ⊆ interior (⋃ ab ∈ I, Icc ab.1 ab.2) ∧
       Disjoint (frontier (⋃ ab ∈ I, Icc ab.1 ab.2)) F := by
-  obtain ⟨I, hI, hcov⟩ := exists_interval_cover_avoiding hQ hU hQU hF
+  obtain ⟨I, hI, hcov⟩ :=
+    DifferentialGeometry.Topology.exists_finite_Icc_cover_avoiding hQ hU hQU hF
   set K := ⋃ ab ∈ I, Icc ab.1 ab.2 with hK
   have hIooK : ∀ ab ∈ I, Ioo ab.1 ab.2 ⊆ interior K := fun ab hab =>
     interior_maximal ((Ioo_subset_Icc_self).trans (subset_biUnion_of_mem (u := fun ab : ℝ × ℝ =>

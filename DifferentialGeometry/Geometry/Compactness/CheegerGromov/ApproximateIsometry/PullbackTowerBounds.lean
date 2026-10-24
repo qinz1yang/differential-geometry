@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -98,49 +99,8 @@ theorem inner_le_of_c0
       (Tensor0SBundle.metricTensorField (I := I) Gm) g x ≤ ε) :
     ∀ x ∈ K, ∀ v : TangentSpace I x,
       (1 - ε) * g.inner x v v ≤ Gm.inner x v v ∧
-        Gm.inner x v v ≤ (1 + ε) * g.inner x v v := by
-  classical
-  intro x hx v
-  obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hCS := Tensor0SBundle.abs_apply_le_sqrt_normSq0S (I := I)
-    g x 2 basis (fun i j => hON i j)
-    ((Tensor0SBundle.metricTensorField (I := I) Gm) x
-      - Tensor0SBundle.metricTensorField (I := I) g x)
-    (fun _ => v)
-  have hval : ((Tensor0SBundle.metricTensorField (I := I) Gm) x
-      - Tensor0SBundle.metricTensorField (I := I) g x) (fun _ => v)
-      = Gm.inner x v v - g.inner x v v := by
-    calc
-      ((Tensor0SBundle.metricTensorField (I := I) Gm) x -
-          Tensor0SBundle.metricTensorField (I := I) g x) (fun _ => v) =
-          Tensor0SBundle.metricTensorField (I := I) Gm x (fun _ => v) -
-            Tensor0SBundle.metricTensorField (I := I) g x (fun _ => v) :=
-        Tensor0SBundle.Tensor0SSpace.sub_apply 2 x _ _ _
-      _ = Gm.inner x v v - g.inner x v v := by
-        rw [Tensor0SBundle.metricTensorField_apply,
-          Tensor0SBundle.metricTensorField_apply]
-  have hnn : 0 ≤ g.inner x v v := by
-    rcases eq_or_ne v 0 with hv | hv
-    · simp [hv]
-    · exact le_of_lt (g.pos x v hv)
-  have hprod : (∏ _a : Fin 2, Real.sqrt (g.inner x v v)) = g.inner x v v := by
-    rw [Fin.prod_univ_two, Real.mul_self_sqrt hnn]
-  have habs : |Gm.inner x v v - g.inner x v v| ≤ ε * g.inner x v v := by
-    have herr := hc0 x hx
-    calc |Gm.inner x v v - g.inner x v v|
-        = |((Tensor0SBundle.metricTensorField (I := I) Gm) x
-            - Tensor0SBundle.metricTensorField (I := I) g x) (fun _ => v)| := by rw [hval]
-      _ ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2
-            ((Tensor0SBundle.metricTensorField (I := I) Gm) x
-              - Tensor0SBundle.metricTensorField (I := I) g x))
-            * ∏ _a : Fin 2, Real.sqrt (g.inner x v v) := hCS
-      _ ≤ ε * g.inner x v v := by
-          rw [hprod]
-          exact mul_le_mul_of_nonneg_right herr hnn
-  constructor
-  · nlinarith [abs_le.mp habs]
-  · nlinarith [abs_le.mp habs]
+        Gm.inner x v v ≤ (1 + ε) * g.inner x v v :=
+  inner_bounds_of_metricTensorErrorNorm_le (I := I) Gm g hc0
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem sqrt_normSq_two_le

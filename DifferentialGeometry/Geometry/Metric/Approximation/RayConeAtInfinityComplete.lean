@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
+import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 
 set_option autoImplicit false
 
@@ -21,8 +22,9 @@ theorem exists_complete_proper_cone_at_infinity_of_fourPointComparison_zero
       @CompleteSpace C mC.toUniformSpace ∧ @ProperSpace C mC.toPseudoMetricSpace ∧
       ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
         Nonempty (@KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) mC q o ε) := by
-  obtain ⟨C, mC, o, hH, hP, hK⟩ := exists_cone_at_infinity_of_fourPointComparison_zero hcomp hsegments q
-  refine ⟨C, mC, o, hH, @complete_of_proper C mC.toPseudoMetricSpace hP, hP, fun ε hε hε1 => ?_⟩
+  obtain ⟨C, mC, o, hH, hP, hc, -, -, -, hK⟩ :=
+    exists_cone_at_infinity_package_of_fourPointComparison_zero hcomp hsegments q
+  refine ⟨C, mC, o, hH, hc, hP, fun ε hε hε1 => ?_⟩
   obtain ⟨R₀, hR₀⟩ := hK ε hε hε1
   exact ⟨max R₀ 1, lt_max_of_lt_right one_pos,
     fun R hR hle => hR₀ R hR ((le_max_left _ _).trans hle)⟩

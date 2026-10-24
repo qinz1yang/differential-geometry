@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+import DifferentialGeometry.Geometry.Flow.Metric
 
 set_option autoImplicit false
 noncomputable section
@@ -209,40 +210,9 @@ theorem hasDerivAt_collarFlow_pairing (G : SmoothRiemannianMetric 𝓘(ℝ, E) N
       (RicciFlow.DeTurck.lieDerivMetric G X (collarFlow X hXc s₀ x)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s₀) x v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (collarFlow X hXc s₀) x v)) s₀ := by
-  set L : ℝ := |s₀| + 1 with hL
-  have hLpos : 0 < s₀ + L := by
-    have := neg_abs_le s₀
-    linarith
-  let Φ : ℝ → N ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ N := fun s => collarFlow X hXc (s - L)
-  have hode : ∀ y : N, ∀ t ∈ Ioo (0 : ℝ) (s₀ + L + 1),
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s => (Φ s : N → N) y) (Ici 0) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X ((Φ t : N → N) y))) := by
-    intro y t _
-    have h := hasMFDerivAt_collarFlow_time X hXc y (t - L)
-    have htr : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => s - L) t
-        (ContinuousLinearMap.id ℝ ℝ) :=
-      ((hasFDerivAt_id t).sub_const L).hasMFDerivAt
-    have hc : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s => (Φ s : N → N) y) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X ((Φ t : N → N) y))) :=
-      (h.comp t htr).congr_mfderiv (ContinuousLinearMap.ext fun r => rfl)
-    exact hc.hasMFDerivWithinAt
-  have hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × N => (Φ q.1 : N → N) q.2) (Ioo (0 : ℝ) (s₀ + L + 1) ×ˢ univ) := by
-    have hshift : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-        (fun p : ℝ × N => (p.1 - L, p.2)) :=
-      (contMDiff_fst.sub contMDiff_const).prodMk contMDiff_snd
-    exact ((contMDiff_collarFlow_joint X hXc).comp hshift).contMDiffOn
-  have hslot := DifferentialGeometry.RicciFlow.flow_slot_pos G (fun _ => X) (s₀ + L + 1) Φ hode hjoint (s₀ + L)
-    ⟨hLpos, by linarith⟩ x v v
-  have hat := (hslot.hasDerivAt (Ici_mem_nhds hLpos)).comp s₀
-    ((hasDerivAt_id s₀).add_const L)
-  simp only [Φ, Function.comp_def, id, mul_one] at hat
-  convert hat using 1
-  · funext s
-    rw [add_sub_cancel_right]
-    rfl
-  · rw [add_sub_cancel_right]
-    rfl
+  rw [show collarFlow X hXc =
+      Diffeomorph.compactSupportFlow (X : (x : N) → TangentSpace 𝓘(ℝ, E) x) X.contMDiff hXc from rfl]
+  exact hasDerivAt_metricPairing_comp_flow (I := 𝓘(ℝ, E)) G X hXc x v s₀
 
 theorem collarFlow_pairing_le (G : SmoothRiemannianMetric 𝓘(ℝ, E) N) (x : N)
     (v : TangentSpace 𝓘(ℝ, E) x) {τ : ℝ} (hτ : 0 ≤ τ)

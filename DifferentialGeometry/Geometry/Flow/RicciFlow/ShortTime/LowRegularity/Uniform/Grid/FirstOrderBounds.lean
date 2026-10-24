@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
+import DifferentialGeometry.Analysis.Integration.L2.GridBounds
 
 set_option autoImplicit false
 
@@ -29,6 +30,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+private local instance : MeasurableSpace M := borel M
+
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M] in
 private theorem grid_h1_low
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
@@ -50,34 +53,89 @@ private theorem grid_h1_low
       ∑ i ∈ Finset.range 2,
         C i * ∑ k ∈ Finset.range (i + 2), K k := by
   classical
-  apply Finset.sum_le_sum
-  intro i hi
-  have hi2 : i < 2 := Finset.mem_range.mp hi
-  have hsumInt : MeasureTheory.Integrable
-      (fun x => ∑ k ∈ Finset.range (i + 2),
-        lowJetGrid (I := I) (M := M) g P k x)
+  let f : ℕ → M → ℝ := fun i x =>
+    Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
+      ((iteratedCovGrad (I := I) g r s i Φ).toSection x))
+  let g' : ℕ → M → ℝ := fun k x =>
+    if k ≤ 2 then lowJetGrid (I := I) (M := M) g P k x else 0
+  let K' : ℕ → ℝ := fun k => if k ≤ 2 then K k else 0
+  have hfi : ∀ i, MeasureTheory.Integrable
+      (fun x => ‖f i x‖ ^ 2) (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    intro i
+    have hbase := integrable_riemannianFiberNormSq_toSection
+      (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ)
+    refine hbase.congr (Filter.Eventually.of_forall fun x => ?_)
+    simp only [f, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
+      Real.sq_sqrt (DifferentialGeometry.TensorMetric.riemannianFiberNormSq_nonneg
+        (I := I) (M := M) g r (s + i) x _)]
+  have hg : ∀ k, MeasureTheory.Integrable (g' k)
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    apply MeasureTheory.integrable_finsetSum
-    intro k hk
-    exact (hgrid k (by have := Finset.mem_range.mp hk; omega)).1
-  have hscaled : MeasureTheory.Integrable
-      (fun x => C i * ∑ k ∈ Finset.range (i + 2),
-        lowJetGrid (I := I) (M := M) g P k x)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    hsumInt.const_mul (C i)
-  have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g r (s + i)
-    (iteratedCovGrad (I := I) g r s i Φ)
-    (fun x => C i * ∑ k ∈ Finset.range (i + 2),
-      lowJetGrid (I := I) (M := M) g P k x)
-    hscaled (hΦ i hi2)
-  refine hnorm.trans ?_
-  rw [MeasureTheory.integral_const_mul]
-  refine mul_le_mul_of_nonneg_left ?_ (hC i)
-  rw [MeasureTheory.integral_finsetSum _
-    (fun k hk => (hgrid k (by have := Finset.mem_range.mp hk; omega)).1)]
-  exact Finset.sum_le_sum fun k hk =>
-    (hgrid k (by have := Finset.mem_range.mp hk; omega)).2
+    intro k
+    by_cases hk : k ≤ 2
+    · simpa [g', hk] using (hgrid k hk).1
+    · simp [g', hk]
+  have hK : ∀ k, ∫ x, g' k x ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤ K' k := by
+    intro k
+    by_cases hk : k ≤ 2
+    · simpa [g', K', hk] using (hgrid k hk).2
+    · simp [g', K', hk]
+  have hpoint : ∀ i < 2, ∀ x, ‖f i x‖ ^ 2 ≤
+      C i * ∑ k ∈ Finset.range (i + 2), g' k x := by
+    intro i hi x
+    have hx := hΦ i hi x
+    have hsum : (∑ k ∈ Finset.range (i + 2), g' k x) =
+        ∑ k ∈ Finset.range (i + 2),
+          lowJetGrid (I := I) (M := M) g P k x := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      have hk2 : k ≤ 2 := by
+        have := Finset.mem_range.mp hk
+        omega
+      simp [g', hk2]
+    rw [hsum]
+    simpa [f, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
+      Real.sq_sqrt (DifferentialGeometry.TensorMetric.riemannianFiberNormSq_nonneg
+        (I := I) (M := M) g r (s + i) x _)] using hx
+  have hle := DifferentialGeometry.Analysis.grid_l2_jet_sum_le
+    (μ := riemannianVolumeMeasure (I := I) (M := M) g)
+    (f := f) (g := g') (C := C) (K := K') (N := 2) (n := fun i => i + 2)
+    hfi hg hK hC hpoint
+  calc
+    (∑ i ∈ Finset.range 2,
+      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2) ≤
+        ∑ i ∈ Finset.range 2,
+          ∫ x, ‖f i x‖ ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have hi2 : i < 2 := Finset.mem_range.mp hi
+      have hbase := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+        (I := I) (M := M) g r (s + i)
+        (iteratedCovGrad (I := I) g r s i Φ)
+        (fun x => riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
+          ((iteratedCovGrad (I := I) g r s i Φ).toSection x))
+        (integrable_riemannianFiberNormSq_toSection
+          (I := I) (M := M) g r (s + i) (iteratedCovGrad (I := I) g r s i Φ))
+        (fun x => le_rfl)
+      refine hbase.trans_eq ?_
+      apply MeasureTheory.integral_congr_ae
+      filter_upwards with x
+      simp only [f, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
+        Real.sq_sqrt (DifferentialGeometry.TensorMetric.riemannianFiberNormSq_nonneg
+          (I := I) (M := M) g r (s + i) x _)]
+    _ ≤ ∑ i ∈ Finset.range 2,
+        C i * ∑ k ∈ Finset.range (i + 2), K' k := hle
+    _ = ∑ i ∈ Finset.range 2,
+        C i * ∑ k ∈ Finset.range (i + 2), K k := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      have hi2 : i < 2 := Finset.mem_range.mp hi
+      congr 1
+      apply Finset.sum_congr rfl
+      intro k hk
+      have hk2 : k ≤ 2 := by
+        have := Finset.mem_range.mp hk
+        omega
+      simp [K', hk2]
 
 theorem h1_low_uniform
     (hDim : Module.finrank ℝ E = 3)

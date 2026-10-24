@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResEngineSuppl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResHFRXV11
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnrTupleMJ
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 
 set_option autoImplicit false
 
@@ -48,17 +49,9 @@ def thetaJ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry
 theorem two_max_lt_birth {R : ℕ → ℝ} (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {C : ℝ}
     (hC : 0 ≤ C) :
     ∀ᶠ n : ℕ in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < ((n : ℝ) + 1) * R n := by
-  obtain ⟨N, hN⟩ := exists_nat_ge (2 * C + 246)
-  filter_upwards [eventually_ge_atTop N] with n hn
-  have hnN : (N : ℝ) ≤ n := by exact_mod_cast hn
-  have hn1 : 2 * C + 246 ≤ (n : ℝ) := hN.trans hnN
-  have hR := hRr n
-  have hRpos : 0 < R n := lt_of_lt_of_le (Nat.cast_add_one_pos n) hR
-  have h30 : 3 / ((1 : ℝ) / 100) ^ 2 = 30000 := by norm_num
-  rw [h30, mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2)]
-  refine max_lt ?_ ?_
-  · nlinarith
-  · nlinarith
+  have hA : (0 : ℝ) < 3 / ((1 : ℝ) / 100) ^ 2 := by norm_num
+  exact DifferentialGeometry.Analysis.Calculus.eventually_two_mul_max_lt_succ_mul
+    (A := 3 / ((1 : ℝ) / 100) ^ 2) hA hC hRr
 
 theorem drvResE4_Th_of_E4_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}

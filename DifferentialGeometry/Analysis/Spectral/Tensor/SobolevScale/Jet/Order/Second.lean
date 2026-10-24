@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
@@ -220,5 +221,59 @@ theorem hs_two_le_jet
           ‖iteratedCovGrad (I := I) g 0 s j S‖) ^ 2 := by rfl
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+
+namespace DifferentialGeometry.Analysis.Spectral
+
+open _root_.Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open scoped Manifold _root_.Topology ContDiff ENNReal BigOperators
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+theorem hs_two_norm_le_of_covariantJetNormSq_le (g : SmoothRiemannianMetric I M)
+    (Y : SmoothCcTensor g 0 2) {A : ℝ} (hA : 0 ≤ A)
+    (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ A ^ 2) :
+    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+      3 * DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC (Module.finrank ℝ E) * A := by
+  let C : ℝ := DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC (Module.finrank ℝ E)
+  have hC : 0 ≤ C := DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC_nonneg _
+  have hterm : ∀ j ∈ Finset.range 3,
+      ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ A := by
+    intro j hj
+    have hsingle :
+        ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ^ 2 ≤
+          ∑ i ∈ Finset.range 3,
+            ‖iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2 :=
+      Finset.single_le_sum
+        (f := fun i => ‖iteratedCovGrad (I := I) g 0 2 i Y‖ ^ 2)
+        (fun i _ => sq_nonneg _) hj
+    nlinarith [hsingle.trans hY,
+      norm_nonneg (iteratedCovGrad (I := I) g 0 2 j Y)]
+  have hsum :
+      ∑ j ∈ Finset.range 3,
+          ‖iteratedCovGrad (I := I) g 0 2 j Y‖ ≤ 3 * A := by
+    calc
+      _ ≤ ∑ _j ∈ Finset.range 3, A :=
+        Finset.sum_le_sum fun j hj => hterm j hj
+      _ = 3 * A := by norm_num
+  calc
+    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
+        C * ∑ j ∈ Finset.range 3,
+          ‖iteratedCovGrad (I := I) g 0 2 j Y‖ := by
+      simpa only [C] using
+        DifferentialGeometry.RicciFlow.IntrinsicSpectral.hs_two_le_jet (I := I) (M := M) g 2 Y
+    _ ≤ C * (3 * A) := mul_le_mul_of_nonneg_left hsum hC
+    _ = 3 * DifferentialGeometry.RicciFlow.IntrinsicSpectral.hsTwoJetC (Module.finrank ℝ E) * A := by
+      simp only [C]
+      ring
+
+end DifferentialGeometry.Analysis.Spectral
 
 end

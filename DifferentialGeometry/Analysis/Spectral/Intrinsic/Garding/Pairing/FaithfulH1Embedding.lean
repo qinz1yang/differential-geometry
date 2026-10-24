@@ -365,15 +365,24 @@ theorem tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
         ih, pow_succ]
       ring
 
-theorem smoothCcTensor_tensorL2Coeff_weighted_summable_even
-    (g : SmoothRiemannianMetric I M) (k : ℕ) (T : SmoothCcTensor g 0 2)
+theorem smoothCcTensor_tensorL2Coeff_weighted_summable
+    (g : SmoothRiemannianMetric I M) (a : ℝ) (T : SmoothCcTensor g 0 2)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2)) :
     Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
         (I := I) (M := M) g 0 2 =>
-      tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) *
+      tensorSobolevWeight (I := I) (M := M) i a *
         (tensorL2Coeff (I := I) (M := M) h_compact
           (SmoothCcTensor.toL2 T) i) ^ 2) := by
   classical
+  obtain ⟨k, hk⟩ := exists_nat_ge (a / 2)
+  have hak : a ≤ (2 * k : ℕ) := by
+    have : a / 2 ≤ (k : ℝ) := hk
+    push_cast
+    linarith
+  apply summable_tensorSobolevWeight_of_even
+    (I := I) (M := M)
+    (fun i => tensorL2Coeff (I := I) (M := M) h_compact
+      (SmoothCcTensor.toL2 T) i) hak
   have h_term :
       (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
           (I := I) (M := M) g 0 2 =>
@@ -391,32 +400,19 @@ theorem smoothCcTensor_tensorL2Coeff_weighted_summable_even
     unfold tensorSobolevWeight
     rw [Real.rpow_natCast, mul_comm 2 k, pow_mul, sq]
   rw [h_term]
-  have h_parseval := tensorParseval_l2Coeff_ofCompact_sq
-    (I := I) (M := M) h_compact
-    (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g 0 2 k T))
   exact tensorL2Coeff_summable_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter (I := I) g 0 2 k T))
 
-theorem smoothCcTensor_tensorL2Coeff_weighted_summable
-    (g : SmoothRiemannianMetric I M) (a : ℝ) (T : SmoothCcTensor g 0 2)
+theorem smoothCcTensor_tensorL2Coeff_weighted_summable_even
+    (g : SmoothRiemannianMetric I M) (k : ℕ) (T : SmoothCcTensor g 0 2)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2)) :
     Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
         (I := I) (M := M) g 0 2 =>
-      tensorSobolevWeight (I := I) (M := M) i a *
+      tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) *
         (tensorL2Coeff (I := I) (M := M) h_compact
           (SmoothCcTensor.toL2 T) i) ^ 2) := by
-  obtain ⟨k, hk⟩ := exists_nat_ge (a / 2)
-  have hak : a ≤ (2 * k : ℕ) := by
-    have : a / 2 ≤ (k : ℝ) := hk
-    push_cast
-    linarith
-  exact summable_tensorSobolevWeight_of_even
-    (I := I) (M := M)
-    (fun i => tensorL2Coeff (I := I) (M := M) h_compact
-      (SmoothCcTensor.toL2 T) i)
-    hak
-    (smoothCcTensor_tensorL2Coeff_weighted_summable_even
-      (I := I) (M := M) g k T h_compact)
+  exact smoothCcTensor_tensorL2Coeff_weighted_summable
+    (I := I) (M := M) g ((2 * k : ℕ) : ℝ) T h_compact
 
 end Spectral
 end Analysis

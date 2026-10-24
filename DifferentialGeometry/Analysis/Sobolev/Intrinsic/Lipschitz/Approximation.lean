@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.NormBound
 import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.ChartNorm
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -697,45 +698,6 @@ theorem grad_sub_l2_le
   refine hmono.trans (hsum.trans (hper.trans ?_))
   simpa only [hWsum] using hconst
 
-theorem exists_smooth_grad
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L B : NNReal}
-    (hu : ∀ x y, edist (u x) (u y) ≤ (L : ENNReal) *
-      riemannianEDistOf (I := I) g x y)
-    (hB : ∀ x, ‖u x‖₊ ≤ B) {ε : ℝ} (hε : 0 < ε) :
-    ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ v ∧
-      eLpNorm (fun x : M => Real.sqrt (g.inner x
-          (gradFun (I := I) g (fun y => u y - v y) x)
-          (gradFun (I := I) g (fun y => u y - v y) x))) 2
-        (riemannianMeasure (I := I) g (chartAtlasPOU I M)) ≤
-      ENNReal.ofReal ε := by
-  obtain ⟨C, hC, hgrad⟩ := grad_sub_l2_le (I := I) (M := M) g
-  have hC1 : 0 < C + 1 := by linarith
-  let δ : ℝ := ε / (C + 1)
-  have hδ : 0 < δ := div_pos hε hC1
-  have hu_chart : MemWkpChart (I := I) (M := M) 1 2 u :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.mem_chart_one_of_lip
-      (I := I) (M := M) g (by norm_num) hu hB
-  obtain ⟨v, hv, happ⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.contMDiff_dense_in_WkpChart
-      (I := I) (M := M) (p := (2 : ENNReal)) (by norm_num) (by norm_num)
-        hu_chart hδ
-  refine ⟨v, hv, hgrad hu hB hv |>.trans ?_⟩
-  have hmul : C * δ ≤ ε := by
-    change C * (ε / (C + 1)) ≤ ε
-    calc
-      C * (ε / (C + 1)) = (C * ε) / (C + 1) := by ring
-      _ ≤ ε := (div_le_iff₀ hC1).2 (by nlinarith)
-  calc
-    ENNReal.ofReal C * wkpNormChart (I := I) (M := M) 1 2
-          (fun x => u x - v x) ≤
-        ENNReal.ofReal C * ENNReal.ofReal δ :=
-      mul_le_mul_right happ _
-    _ = ENNReal.ofReal (C * δ) := by
-      rw [ENNReal.ofReal_mul hC]
-    _ ≤ ENNReal.ofReal ε := ENNReal.ofReal_le_ofReal hmul
-
 theorem exists_smooth_support
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)]
@@ -851,6 +813,24 @@ theorem exists_smooth_support
         rw [← mul_assoc, ← ENNReal.ofReal_mul hCg,
           ← ENNReal.ofReal_mul (mul_nonneg hCg hCm.le)]
       _ ≤ ENNReal.ofReal ε := ENNReal.ofReal_le_ofReal hgscale
+
+theorem exists_smooth_grad
+    [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
+    [NeZero (Module.finrank ℝ E)]
+    (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L B : NNReal}
+    (hu : ∀ x y, edist (u x) (u y) ≤ (L : ENNReal) *
+      riemannianEDistOf (I := I) g x y)
+    (hB : ∀ x, ‖u x‖₊ ≤ B) {ε : ℝ} (hε : 0 < ε) :
+    ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ v ∧
+      eLpNorm (fun x : M => Real.sqrt (g.inner x
+          (gradFun (I := I) g (fun y => u y - v y) x)
+          (gradFun (I := I) g (fun y => u y - v y) x))) 2
+        (riemannianMeasure (I := I) g (chartAtlasPOU I M)) ≤
+      ENNReal.ofReal ε := by
+  obtain ⟨φ, hφ, _hφ_support, _hL2, hgrad⟩ :=
+    exists_smooth_support (I := I) (M := M) g (u := u) hu hB
+      (U := Set.univ) isOpen_univ (Set.subset_univ _) hε
+  exact ⟨φ, hφ, hgrad⟩
 
 end IntrinsicLp
 end Sobolev

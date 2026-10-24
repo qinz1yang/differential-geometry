@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
+import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 set_option autoImplicit false
 
@@ -13,15 +14,7 @@ namespace HypFold
 
 theorem canonForm_oplus {a b : ℝ} (ha1 : a < 1) (ha0 : -1 < a) (hab : 0 < 1 + a * b) :
     canonForm a (oplus a b) = b := by
-  have h1 : 1 - a ^ 2 ≠ 0 := by nlinarith
-  rw [canonForm, oplus]
-  have e1 : (a + b) / (1 + a * b) - a = b * (1 - a ^ 2) / (1 + a * b) := by
-    field_simp
-    ring
-  have e2 : 1 - (a + b) / (1 + a * b) * a = (1 - a ^ 2) / (1 + a * b) := by
-    field_simp
-    ring
-  rw [e1, e2, div_div_div_cancel_right₀ hab.ne', mul_div_assoc, div_self h1, mul_one]
+  exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus ha1 ha0 hab
 
 theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ} (hw : w ≠ 0)
     (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :

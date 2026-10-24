@@ -200,7 +200,7 @@ theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier
   exact dihedralEndCone_package_of_metric (dihedralEndMetric ε hε)
     (dihedralEndMetric_complete ε hε) (dihedralEndMetric_sectional_nonneg ε hε) p
 
-open Bundle DifferentialGeometry.Topology.VectorBundle
+open _root_.Bundle DifferentialGeometry.Topology.VectorBundle
 
 private abbrev EndFiber := RealProjectiveTautologicalFiber (A := EuclideanSpace ℝ (Fin 3))
 open private projectiveQuotient_isLocalHomeomorph

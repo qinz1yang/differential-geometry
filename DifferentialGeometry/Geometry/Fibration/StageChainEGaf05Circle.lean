@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
 import DifferentialGeometry.Geometry.Fibration.StageChainE
 import DifferentialGeometry.Geometry.Fibration.StageChainGaf05
 import DifferentialGeometry.Geometry.Fibration.StageChainLater
+import DifferentialGeometry.Topology.Maps.FibreSaturation
 
 set_option autoImplicit false
 
@@ -78,23 +79,8 @@ private theorem circle_image_chart {A B : Type} (f : A → B) (t : A → A)
     (s : Set A) (v : Set B) (φ : B → A) (hbij : BijOn f s v)
     (hinv : InvOn φ f s v) (hmaps : MapsTo φ v s)
     (hret : ∀ w, f (t w) = f w) :
-    BijOn f (t '' s) v ∧ InvOn (t ∘ φ) f (t '' s) v ∧ MapsTo (t ∘ φ) v (t '' s) := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
-  · rintro _ ⟨w, hw, rfl⟩
-    rw [hret]
-    exact hbij.mapsTo hw
-  · rintro _ ⟨w₀, hw₀, rfl⟩ _ ⟨w₁, hw₁, rfl⟩ h
-    rw [hret, hret] at h
-    exact congrArg t (hbij.injOn hw₀ hw₁ h)
-  · intro a ha
-    obtain ⟨w, hw, hwa⟩ := hbij.surjOn ha
-    exact ⟨t w, ⟨w, hw, rfl⟩, (hret w).trans hwa⟩
-  · rintro _ ⟨w, hw, rfl⟩
-    exact congrArg t ((congrArg φ (hret w)).trans (hinv.1 hw))
-  · intro a ha
-    exact (hret (φ a)).trans (hinv.2 ha)
-  · intro a ha
-    exact ⟨φ a, hmaps ha, rfl⟩
+    BijOn f (t '' s) v ∧ InvOn (t ∘ φ) f (t '' s) v ∧ MapsTo (t ∘ φ) v (t '' s) :=
+  Set.BijOn.image_of_fibre_preserving hbij hinv hmaps hret
 
 private theorem circle_image_chart_contDiff {A B : Type}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -130,9 +116,7 @@ theorem circleBase_chart (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
         (C.toChain.laterTransport 0 w) = ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) w :=
       fun w => congrArg (fun u : ℝ² => (ρ i.1)⁻¹ • u)
         (C.toChain.theta_retains_circle i w).1
-    obtain ⟨hbij', hinv', hmaps'⟩ := circle_image_chart
-      ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) (C.toChain.laterTransport 0)
-      (C.toChain.circlePatch i) (ball 0 (11 / 2 * 1)) φ hbij hinv hmaps hret
+    obtain ⟨hbij', hinv', hmaps'⟩ := Set.BijOn.image_of_fibre_preserving hbij hinv hmaps hret
     refine ⟨hbij', C.toChain.laterTransport 0 ∘ φ, ?_, hinv', hmaps'⟩
     exact circle_image_chart_contDiff (C.toChain.laterTransport 0) φ
       (C.toChain.circlePatch i) (ball 0 (11 / 2 * 1)) hφ hmaps

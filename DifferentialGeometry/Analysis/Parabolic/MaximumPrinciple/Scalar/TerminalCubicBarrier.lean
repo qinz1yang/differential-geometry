@@ -8,7 +8,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 def localCubicBarrierRate (D ℓ ρ : ℝ) : ℝ :=
   (3 * D + 24 * ℓ) ^ 2 / (96 * ℓ * ρ ^ 2)

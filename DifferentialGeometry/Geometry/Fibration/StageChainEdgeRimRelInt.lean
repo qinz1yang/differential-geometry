@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimEFE
+import DifferentialGeometry.Topology.Maps.OpenMap
 
 set_option autoImplicit false
 
@@ -39,24 +40,8 @@ private theorem not_mem_relInt_of_pair_nhds_JN74 {Y : Type*} [TopologicalSpace Y
     (hmap : Filter.map (fun y => (T y - a, F y)) (𝓝 x) = 𝓝 (T x - a, F x))
     (hTx : T x = a) (hFx : F x = 0) (hN : N ∈ 𝓝 x)
     (hdef : ∀ p ∈ N, F p = 0 → p ∈ M₂) (hsub : ∀ p ∈ Ed, T p ≤ a) :
-    x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) := by
-  refine not_mem_relInt_of_exists fun O hO hxO => ?_
-  have himg : (fun y => (T y - a, F y)) '' (O ∩ N) ∈ 𝓝 (T x - a, F x) := by
-    rw [← hmap]
-    exact Filter.image_mem_map (inter_mem (hO.mem_nhds hxO) hN)
-  have hx0 : (T x - a, F x) = (0, 0) := by
-    rw [hTx, hFx, sub_self]
-  rw [hx0] at himg
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp himg
-  have hv : ((r / 2, 0) : ℝ × ℝ) ∈ Metric.ball ((0, 0) : ℝ × ℝ) r := by
-    rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero,
-      abs_of_pos (half_pos hr), abs_zero]
-    exact max_lt (half_lt_self hr) hr
-  obtain ⟨p, ⟨hpO, hpN⟩, hpΨ⟩ := hball hv
-  have hp1 : T p - a = r / 2 := congrArg Prod.fst hpΨ
-  have hp2 : F p = 0 := congrArg Prod.snd hpΨ
-  refine ⟨p, hpO, hdef p hpN hp2, fun hpE => ?_⟩
-  exact (not_lt_of_ge (hsub p hpE)) (sub_pos.mp (hp1.symm ▸ half_pos hr))
+    x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) :=
+  not_mem_relativeInterior_of_isOpenMap_level hmap hTx hFx hN hdef hsub
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

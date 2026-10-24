@@ -26,14 +26,8 @@ theorem metric_polar_pullback (q : Sphere2 × ℝ) (hq : 0 < q.2)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q w) =
       warpingFunction q.2 ^ 2 * (roundMetric (E := E3) (n := 2)).inner q.1 v.1 w.1 +
         v.2 * w.2 := by
-  rw [euclideanPolarMap_mfderiv, euclideanPolarMap_mfderiv]
-  change metric.inner (q.2 • (q.1 : E3))
-    (v.2 • (q.1 : E3) + q.2 • dIncl q.1 v.1)
-    (w.2 • (q.1 : E3) + q.2 • dIncl q.1 w.1) = _
-  rw [metric_inner_polar (norm_eq_of_mem_sphere q.1)
-    (dIncl_orth q.1 v.1) (dIncl_orth q.1 w.1) hq, add_comm]
-  exact congrArg (fun t : ℝ => warpingFunction q.2 ^ 2 * t + v.2 * w.2)
-    (roundMetric_inner q.1 v.1 w.1).symm
+  exact DifferentialGeometry.Geometry.Metric.metric_polar_pullback metric warpingFunction
+    (fun x hx v w => metric_inner_of_ne_zero hx v w) q hq v w
 
 theorem metric_polar_pullback_cylindrical (q : Sphere2 × ℝ)
     (hq : transitionEnd ≤ q.2) (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :

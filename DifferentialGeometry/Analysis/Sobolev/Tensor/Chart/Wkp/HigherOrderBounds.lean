@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Bounds
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -52,8 +54,8 @@ theorem coeffMulJointK
   have h_smooth := transCoeffE_smooth (I := I) (M := M) r s β α P Q
   have h_compact := transCoeffE_compact (I := I) (M := M) r s β α P Q
   obtain ⟨C, hC_nonneg, hC_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-      (d := Module.finrank ℝ E) h_smooth h_compact k
+    DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_of_hasCompactSupport
+      h_smooth h_compact k
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E) k hp hp_top
       (chartTargetEuclid_isOpen (I := I) (M := M) β)

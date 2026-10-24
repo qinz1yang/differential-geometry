@@ -2,6 +2,7 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Tactic.Choose
 import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
+import DifferentialGeometry.Topology.Maps.FiniteFiber
 
 set_option autoImplicit false
 
@@ -60,31 +61,33 @@ theorem DiskRegularity.ConsumerAudit.morrey_finite_fibers_of_boundary_fibers_sin
     (hboundary : ∀ a : closedDisk, ‖(a : ℂ)‖ = 1 →
       ∀ z : closedDisk, u z = u a → z = a) :
     ∀ y : M, (u ⁻¹' {y}).Finite := by
-  classical
-  intro y
-  let K : Set closedDisk := u ⁻¹' {y}
-  have hK : IsCompact K := (isClosed_singleton.preimage u.continuous).isCompact
-  by_cases hb : ∃ a ∈ K, ‖(a : ℂ)‖ = 1
-  · obtain ⟨a, hay, ha⟩ := hb
-    apply (Set.finite_singleton a).subset
-    intro z hz
-    exact hboundary a ha z (hz.trans hay.symm)
-  · have hinterior (a : K) : (a.val : ℂ) ∈ Metric.ball (0 : ℂ) 1 := by
-      have hle : ‖(a.val : ℂ)‖ ≤ 1 := by
-        simpa only [Metric.mem_closedBall, dist_zero_right] using a.val.property
-      have hlt : ‖(a.val : ℂ)‖ < 1 := by
-        rcases lt_or_eq_of_le hle with h | h
-        · exact h
-        · exact False.elim (hb ⟨a.val, a.property, h⟩)
-      simpa only [Metric.mem_ball, dist_zero_right] using hlt
-    choose s hsopen hsmem hsfin using fun a : K =>
-      morrey_interior_locally_finite_fibers hu hγ a.val (hinterior a)
-    obtain ⟨t, ht⟩ := hK.elim_finite_subcover s hsopen (by
-      intro a ha
-      exact mem_iUnion.mpr ⟨⟨a, ha⟩, hsmem ⟨a, ha⟩⟩)
-    have hfin : (⋃ a ∈ t, s a ∩ K).Finite :=
-      t.finite_toSet.biUnion fun a _ => hsfin a y
-    apply hfin.subset
-    intro z hz
-    obtain ⟨a, hat, hza⟩ := mem_iUnion₂.mp (ht hz)
-    exact mem_iUnion₂.mpr ⟨a, hat, hza, hz⟩
+  let B : Set closedDisk := Subtype.val ⁻¹' Metric.sphere (0 : ℂ) 1
+  have hB : IsClosed B := Metric.isClosed_sphere.preimage continuous_subtype_val
+  have hboundary' : ∀ y : M, (u ⁻¹' {y} ∩ B).Nonempty →
+      (u ⁻¹' {y}).Subsingleton := by
+    rintro y ⟨a, ha, haB⟩ z hz w hw
+    have ha' : u a = y := by simpa using ha
+    have hz' : u z = y := by simpa using hz
+    have hw' : u w = y := by simpa using hw
+    have haNorm : ‖(a : ℂ)‖ = 1 := by
+      simpa [B, Metric.mem_sphere, dist_zero_right] using haB
+    exact (hboundary a haNorm z (hz'.trans ha'.symm)).trans
+      (hboundary a haNorm w (hw'.trans ha'.symm)).symm
+  have hlocal : ∀ x ∈ (Bᶜ : Set closedDisk), ∃ U ∈ 𝓝 x,
+      ∀ y : M, (U ∩ u ⁻¹' {y}).Finite := by
+    intro x hx
+    have hxne : ‖(x : ℂ)‖ ≠ 1 := by
+      intro hnorm
+      apply hx
+      change (x : ℂ) ∈ Metric.sphere (0 : ℂ) 1
+      simpa [Metric.mem_sphere, dist_zero_right] using hnorm
+    have hxlt : ‖(x : ℂ)‖ < 1 := by
+      have hle : ‖(x : ℂ)‖ ≤ 1 := by
+        simpa only [Metric.mem_closedBall, dist_zero_right] using x.property
+      exact lt_of_le_of_ne hle hxne
+    obtain ⟨U, hUopen, hxU, hUfin⟩ :=
+      morrey_interior_locally_finite_fibers hu hγ x (by
+        simpa only [Metric.mem_ball, dist_zero_right] using hxlt)
+    exact ⟨U, hUopen.mem_nhds hxU, hUfin⟩
+  exact DifferentialGeometry.Topology.finite_fiber_of_compact_of_locally_finite_fiber_off
+    (B := B) (f := (u : closedDisk → M)) u.continuous hB hboundary' hlocal

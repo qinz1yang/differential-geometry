@@ -10,16 +10,17 @@ open Set Function
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Manifold
 
-theorem isManifold_transHomeomorph
+theorem isManifold_transHomeomorph_of_le
     {𝕜 E F H H' M : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace M] [ChartedSpace H M]
     (I : ModelWithCorners 𝕜 E H) (J : ModelWithCorners 𝕜 F H')
     (e : H ≃ₜ H') (L : E ≃L[𝕜] F)
-    (hc : ∀ y, J (e y) = L (I y)) [IsManifold I ∞ M] :
+    (hc : ∀ y, J (e y) = L (I y)) {n m : ℕ∞ω} (hnm : n ≤ m) [IsManifold I m M] :
     let _ := chartedSpaceTransHomeomorph (M := M) e
-    IsManifold J ∞ M := by
+    IsManifold J n M := by
+  have hIn : IsManifold I n M := IsManifold.of_le hnm
   let _ := chartedSpaceTransHomeomorph (M := M) e
   have hInv (x : F) (hx : x ∈ range J) : I.symm (L.symm x) = e.symm (J.symm x) := by
     obtain ⟨y, rfl⟩ := hx
@@ -31,7 +32,7 @@ theorem isManifold_transHomeomorph
   have hu' : u = e.toOpenPartialHomeomorph := hu
   have hv' : v = e.toOpenPartialHomeomorph := hv
   subst u v
-  have hfg := (StructureGroupoid.compatible (G := contDiffGroupoid ∞ I) hf hg).1
+  have hfg := (hIn.compatible hf hg).1
   let s := J.symm ⁻¹' ((f.trans e.toOpenPartialHomeomorph).symm.trans
     (g.trans e.toOpenPartialHomeomorph)).source ∩ range J
   have hmaps : MapsTo L.symm s (I.symm ⁻¹' (f.symm.trans g).source ∩ range I) := by
@@ -52,6 +53,18 @@ theorem isManifold_transHomeomorph
   change J (e (g (f.symm (e.symm (J.symm x))))) =
     L (I (g (f.symm (I.symm (L.symm x)))))
   rw [he, hc]
+
+theorem isManifold_transHomeomorph
+    {𝕜 E F H H' M : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace M] [ChartedSpace H M]
+    (I : ModelWithCorners 𝕜 E H) (J : ModelWithCorners 𝕜 F H')
+    (e : H ≃ₜ H') (L : E ≃L[𝕜] F)
+    (hc : ∀ y, J (e y) = L (I y)) [IsManifold I ∞ M] :
+    let _ := chartedSpaceTransHomeomorph (M := M) e
+    IsManifold J ∞ M :=
+  isManifold_transHomeomorph_of_le (n := ∞) (m := ∞) I J e L hc (le_refl ∞)
 
 variable {𝕜 E F H H' M N X H₀ : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]

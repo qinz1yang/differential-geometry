@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+import DifferentialGeometry.Analysis.ODE.Linear
 
 open Set Filter
 
@@ -634,61 +635,33 @@ theorem σ_uq_nonpos_qCancellationField {Kθ : ℝ} (hθ : ∀ s ∈ Icc t₀ t�
 theorem exists_smul_posPart_qCancellationField {Kθ : ℝ}
     (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ) :
     ∀ s ∈ Icc t₀ t₁, ∃ m : ℝ, 0 < m ∧ posPart c.d.hk (y s) = m • posPart c.d.hk (y t₀) := by
-  intro s hs
-  have ht₀ : t₀ ∈ Icc t₀ t₁ := left_mem_Icc.2 (hs.1.trans hs.2)
-  set v₀ := posPart c.d.hk (y t₀) with hv₀def
-  by_cases hv₀ : v₀ = 0
-  · refine ⟨1, one_pos, ?_⟩
-    have h1 : ‖posPart c.d.hk (y s)‖ ^ 2 ≤ ‖posPart c.d.hk (y t₀)‖ ^ 2 :=
+  let v : ℝ → EuclideanSpace ℝ (Fin (n - c.d.k)) := fun s => posPart c.d.hk (y s)
+  have hv : ∀ t ∈ Icc t₀ t₁, HasDerivAt v ((-k.qDampingCoefficient (y t)) • v t) t := by
+    intro t ht
+    simpa [v] using k.hasDerivAt_posPart_qCancellationField hy hb ht
+  by_cases hv0 : v t₀ = 0
+  · intro s hs
+    refine ⟨1, one_pos, ?_⟩
+    have ht₀ : t₀ ∈ Icc t₀ t₁ := ⟨le_rfl, hs.1.trans hs.2⟩
+    have h1 : ‖v s‖ ^ 2 ≤ ‖v t₀‖ ^ 2 :=
       k.antitoneOn_normSq_posPart_qCancellationField hy hb ht₀ hs hs.1
-    rw [← hv₀def, hv₀, norm_zero] at h1
-    have h2 : ‖posPart c.d.hk (y s)‖ ^ 2 = 0 := le_antisymm (by simpa using h1) (by positivity)
-    rw [norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h2), hv₀, smul_zero]
-  · have hv₀n : 0 < ‖v₀‖ ^ 2 := by positivity
-    set m : ℝ → ℝ := fun s => inner ℝ (posPart c.d.hk (y s)) v₀ / ‖v₀‖ ^ 2 with hm
-    have hmd : ∀ t ∈ Icc t₀ t₁, HasDerivAt m (-k.qDampingCoefficient (y t) * m t) t := by
-      intro t ht
-      have h := ((k.hasDerivAt_posPart_qCancellationField hy hb ht).inner ℝ (hasDerivAt_const t v₀)).div_const
-        (‖v₀‖ ^ 2)
-      convert h using 1
-      simp only [hm, inner_zero_right, zero_add, inner_smul_left, conj_trivial]
-      ring
-    have hm0 : m t₀ = 1 := by
-      simp only [hm, ← hv₀def, real_inner_self_eq_norm_sq]
-      exact div_self hv₀n.ne'
-    have hmpos : ∀ t ∈ Icc t₀ t₁, 0 < m t := by
-      refine pos_of_deriv_ge_neg_mul (K := Kθ + 4 * c.lam) hmd (by rw [hm0]; exact one_pos)
-        fun t ht hnn => ?_
-      have := k.qDampingCoefficient_le (hθ t ht)
-      nlinarith
-    set w : ℝ → EuclideanSpace ℝ (Fin (n - c.d.k)) := fun s => posPart c.d.hk (y s) - m s • v₀
-      with hw
-    have hwd : ∀ t ∈ Icc t₀ t₁, HasDerivAt w ((-k.qDampingCoefficient (y t)) • w t) t := by
-      intro t ht
-      have := (k.hasDerivAt_posPart_qCancellationField hy hb ht).sub ((hmd t ht).smul_const v₀)
-      convert this using 1
-      simp only [hw]
-      module
-    have hwn : ∀ t ∈ Icc t₀ t₁,
-        HasDerivAt (fun s => ‖w s‖ ^ 2) (-(2 * k.qDampingCoefficient (y t)) * ‖w t‖ ^ 2) t := by
-      intro t ht
-      have := (hwd t ht).norm_sq
-      rw [inner_smul_right, real_inner_self_eq_norm_sq] at this
-      convert this using 1; ring
-    have hanti : AntitoneOn (fun s => ‖w s‖ ^ 2) (Icc t₀ t₁) :=
-      antitoneOn_Icc_of_hasDerivAt_nonpos hwn fun t ht => by
-        have := k.qDampingCoefficient_pos (hb t ht)
-        nlinarith [sq_nonneg ‖w t‖]
-    have hw0 : w t₀ = 0 := by
-      change posPart c.d.hk (y t₀) - m t₀ • v₀ = 0
-      rw [hm0, one_smul, hv₀def, sub_self]
-    have h1 : ‖w s‖ ^ 2 ≤ ‖w t₀‖ ^ 2 := hanti ht₀ hs hs.1
-    rw [hw0, norm_zero] at h1
-    have h2 : ‖w s‖ ^ 2 = 0 := le_antisymm (by simpa using h1) (by positivity)
-    have h3 : w s = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h2)
-    refine ⟨m s, hmpos s hs, ?_⟩
-    have : posPart c.d.hk (y s) - m s • v₀ = 0 := h3
-    exact sub_eq_zero.1 this
+    rw [hv0, norm_zero] at h1
+    have h2 : ‖v s‖ ^ 2 = 0 := le_antisymm (by simpa using h1) (by positivity)
+    have hvs : v s = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h2)
+    change posPart c.d.hk (y s) = 1 • posPart c.d.hk (y t₀)
+    rw [show posPart c.d.hk (y s) = 0 from hvs,
+      show posPart c.d.hk (y t₀) = 0 from hv0, smul_zero]
+  · intro s hs
+    obtain ⟨m, hm, hvm⟩ :=
+      DifferentialGeometry.Analysis.ODE.exists_pos_smul_of_hasDerivAt_eq_smul
+        (v := v) (c := fun t => -k.qDampingCoefficient (y t))
+        (t₀ := t₀) (t₁ := s) (K := Kθ + 4 * c.lam) hs.1
+        (fun t ht => hv t ⟨ht.1, ht.2.trans hs.2⟩)
+        (fun t ht => by
+          have hle := k.qDampingCoefficient_le
+            (hθ t ⟨ht.1, ht.2.trans hs.2⟩)
+          linarith) hv0
+    exact ⟨m, hm, hvm⟩
 
 theorem exists_smul_ζhat_qCancellationField {Kθ : ℝ}
     (hθ : ∀ s ∈ Icc t₀ t₁, ModelField.theta c.d.r₀ (y s) ≤ Kθ)

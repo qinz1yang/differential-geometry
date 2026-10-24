@@ -4,6 +4,7 @@ import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Topology.UniformSpace.Cauchy
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Continuation
+import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -177,61 +178,18 @@ theorem isGeodesicOn_Ici_of_endpointContinuation
     obtain ⟨a, ha, hab⟩ := hbS
     exact hΓ_geo_at a ha t (lt_of_lt_of_eq htb hab.symm)
 
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
-theorem chartCurve_contDiffAt_one_of_isGeodesicOn
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
-    (hs : IsOpen s) (ht : t ∈ s)
+theorem isGeodesicOn_contMDiffOn_one
+    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ}
+    (hs : IsOpen s)
     (hγ : IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
-    ContDiffAt ℝ 1 (chartCurve (I := I) (γ t) γ) t := by
-  classical
-  set α : M := γ t with hα_def
-  set u : ℝ → E := chartCurve (I := I) α γ with hu_def
-  have hα_source : α ∈ (chartAt H α).source := mem_chart_source H α
-  have hcontAt_t : ContinuousAt γ t :=
-    hcont.continuousAt (hs.mem_nhds ht)
-  have hsrc_nhds : (fun s' => γ s') ⁻¹' (chartAt H α).source ∈ 𝓝 t := by
-    have : α ∈ (chartAt H α).source := hα_source
-    exact hcontAt_t.preimage_mem_nhds
-      ((chartAt H α).open_source.mem_nhds (by rw [hα_def] at this ⊢; exact this))
-  obtain ⟨V, hV_nhds, hV_source⟩ := Filter.eventually_iff_exists_mem.mp
-    (Filter.eventually_of_mem hsrc_nhds (fun _ h => h))
-  set W : Set ℝ := V ∩ s with hW_def
-  have hW_nhds : W ∈ 𝓝 t := Filter.inter_mem hV_nhds (hs.mem_nhds ht)
-  have hW_source : ∀ s' ∈ W, γ s' ∈ (chartAt H α).source := fun s' hs' => hV_source s' hs'.1
-  have hW_geo : ∀ s' ∈ W, HasGeodesicEquationAt (I := I) g γ s' :=
-    fun s' hs' => hγ s' hs'.2
-  have hW_contAt : ∀ s' ∈ W, ContinuousAt γ s' :=
-    fun s' hs' => hcont.continuousAt (hs.mem_nhds hs'.2)
-  have hODE : ∀ s' ∈ W,
-      HasDerivAt (deriv u)
-        (- chartChristoffelContraction (I := I) g α (deriv u s') (deriv u s') (u s')) s' := by
-    intro s' hs'
-    simpa [hu_def] using
-      hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g α
-        (γ := γ) (t := s') (hW_contAt s' hs') (hW_source s' hs') (hW_geo s' hs')
-  obtain ⟨W', hW'_sub, hW'_open, hW'_mem⟩ := mem_nhds_iff.mp hW_nhds
-  have hderiv_diffOn : ∀ s' ∈ W', DifferentiableAt ℝ (deriv u) s' :=
-    fun s' hs' => (hODE s' (hW'_sub hs')).differentiableAt
-  have hderiv_contOn : ContinuousOn (deriv u) W' :=
-    fun s' hs' => (hderiv_diffOn s' hs').continuousAt.continuousWithinAt
-  rw [contDiffAt_one_iff]
-  refine ⟨fun s' => ContinuousLinearMap.toSpanSingleton ℝ (deriv u s'), W',
-    hW'_open.mem_nhds hW'_mem, ?_, ?_⟩
-  · have hCLE : Continuous
-        (fun w : E => (ContinuousLinearMap.toSpanSingleton ℝ w : ℝ →L[ℝ] E)) :=
-      ContinuousLinearMap.toSpanSingletonCLE.continuous
-    exact hCLE.comp_continuousOn hderiv_contOn
-  · intro s' hs'
-    have hcont_s' : ContinuousAt γ s' := hW_contAt s' (hW'_sub hs')
-    have hsrc_s' : γ s' ∈ (chartAt H (γ t)).source := hW_source s' (hW'_sub hs')
-    have hu_ev' : ∀ᶠ r in 𝓝 s', HasDerivAt u (deriv u r) r := by
-      simpa [hu_def] using
-        hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt (I := I) g α
-          (γ := γ) (t := s') hcont_s' (by rw [hα_def]; exact hsrc_s')
-          (hW_geo s' (hW'_sub hs'))
-    exact hu_ev'.self_of_nhds.hasFDerivAt
+    ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s :=
+  (isGeodesicOn_contMDiffOn_infty (I := I) g hs hγ hcont).of_le
+    (by exact WithTop.coe_le_coe.mpr le_top)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -242,57 +200,26 @@ theorem isGeodesicOn_contMDiffAt_one
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
     (hs : IsOpen s) (ht : t ∈ s)
     (hγ : IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
-    ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t := by
-  classical
-  set α : M := γ t with hα_def
-  set u : ℝ → E := chartCurve (I := I) α γ with hu_def
-  have hu_cd : ContDiffAt ℝ 1 u t :=
-    chartCurve_contDiffAt_one_of_isGeodesicOn (I := I) g hs ht hγ hcont
-  have hu_cmd : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 u t := hu_cd.contMDiffAt
-  have hα_source : α ∈ (chartAt H α).source := mem_chart_source H α
-  have hα_ext_source : α ∈ (extChartAt I α).source := by
-    rw [extChartAt_source]; exact hα_source
-  have hut_eq : u t = extChartAt I α α := by
-    rw [hu_def, chartCurve_def, hα_def]
-  have hut_target : u t ∈ (extChartAt I α).target := by
-    rw [hut_eq]; exact (extChartAt I α).map_source hα_ext_source
-  have htarget_nhds : (extChartAt I α).target ∈ 𝓝 (u t) := by
-    have hut_int : u t ∈ interior (extChartAt I α).target := by
-      rw [hut_eq]
-      exact extChartAt_target_subset_interior_of_boundaryless (I := I) α
-        ((extChartAt I α).map_source hα_ext_source)
-    exact mem_nhds_iff.mpr ⟨interior (extChartAt I α).target, interior_subset,
-      isOpen_interior, hut_int⟩
-  have hsymm_within : ContMDiffWithinAt 𝓘(ℝ, E) I 1
-      (extChartAt I α).symm (extChartAt I α).target (u t) :=
-    contMDiffWithinAt_extChartAt_symm_target (I := I) α hut_target
-  have hsymm_at : ContMDiffAt 𝓘(ℝ, E) I 1 (extChartAt I α).symm (u t) :=
-    hsymm_within.contMDiffAt htarget_nhds
-  have hcomp : ContMDiffAt 𝓘(ℝ, ℝ) I 1 ((extChartAt I α).symm ∘ u) t :=
-    hsymm_at.comp t hu_cmd
-  have hcontAt_t : ContinuousAt γ t := hcont.continuousAt (hs.mem_nhds ht)
-  have hsrc_nhds : (fun s' => γ s') ⁻¹' (chartAt H α).source ∈ 𝓝 t :=
-    hcontAt_t.preimage_mem_nhds ((chartAt H α).open_source.mem_nhds hα_source)
-  have heq : ((extChartAt I α).symm ∘ u) =ᶠ[𝓝 t] γ := by
-    filter_upwards [hsrc_nhds] with s' hs'
-    have hs'_ext : γ s' ∈ (extChartAt I α).source := by
-      rw [extChartAt_source]; exact hs'
-    change (extChartAt I α).symm (u s') = γ s'
-    rw [hu_def, chartCurve_def]
-    exact (extChartAt I α).left_inv hs'_ext
-  exact hcomp.congr_of_eventuallyEq heq.symm
+    ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t :=
+  (isGeodesicOn_contMDiffOn_one (I := I) g hs hγ hcont).contMDiffAt (hs.mem_nhds ht)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
-theorem isGeodesicOn_contMDiffOn_one
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ}
-    (hs : IsOpen s)
+theorem chartCurve_contDiffAt_one_of_isGeodesicOn
+    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
+    (hs : IsOpen s) (ht : t ∈ s)
     (hγ : IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
-    ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ s := fun _t ht =>
-  (isGeodesicOn_contMDiffAt_one (I := I) g hs ht hγ hcont).contMDiffWithinAt
+    ContDiffAt ℝ 1 (chartCurve (I := I) (γ t) γ) t := by
+  have hcmd : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t :=
+    isGeodesicOn_contMDiffAt_one (I := I) g hs ht hγ hcont
+  have hchart : ContMDiffAt I 𝓘(ℝ, E) 1 (extChartAt I (γ t)) (γ t) :=
+    contMDiffAt_extChartAt (I := I) (x := γ t)
+  have hcomp : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 ((extChartAt I (γ t)) ∘ γ) t :=
+    hchart.comp t hcmd
+  have hfun : chartCurve (I := I) (γ t) γ = (extChartAt I (γ t)) ∘ γ := rfl
+  rw [hfun]
+  exact contMDiffAt_iff_contDiffAt.mp hcomp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

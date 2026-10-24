@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+import DifferentialGeometry.Analysis.Normed.Matrix.InverseConjugation
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -192,22 +193,6 @@ private def deTurckModelTrace (g g' : SmoothRiemannianMetric I M) (x : M) :
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x p)
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x q)
 
-private lemma transpose_mul_conj_inv_mul
-    {n : ℕ} (P Gx : Matrix (Fin n) (Fin n) ℝ)
-    (hP : IsUnit P) :
-    Pᵀ * (P * Gx * Pᵀ)⁻¹ * P = Gx⁻¹ := by
-  classical
-  have hPdet : IsUnit P.det := Matrix.isUnit_iff_isUnit_det _ |>.mp hP
-  have hPtdet : IsUnit (Pᵀ).det := by rwa [Matrix.det_transpose]
-  have hinv : (P * Gx * Pᵀ)⁻¹ = (Pᵀ)⁻¹ * (Gx⁻¹ * P⁻¹) := by
-    rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev]
-  rw [hinv]
-  rw [show Pᵀ * ((Pᵀ)⁻¹ * (Gx⁻¹ * P⁻¹)) * P
-        = (Pᵀ * (Pᵀ)⁻¹) * Gx⁻¹ * (P⁻¹ * P) by
-    simp only [Matrix.mul_assoc]]
-  rw [Matrix.mul_nonsing_inv _ hPtdet, Matrix.nonsing_inv_mul _ hPdet,
-    Matrix.one_mul, Matrix.mul_one]
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
 private lemma deTurckChartLocal_eq_modelTrace (g g' : SmoothRiemannianMetric I M)
@@ -302,7 +287,7 @@ private lemma deTurckChartLocal_eq_modelTrace (g g' : SmoothRiemannianMetric I M
     _ = ∑ p : Fin n, ∑ q : Fin n, Gx⁻¹ p q • A (e p) (e q) := by
           have hconj : Pᵀ * Gα⁻¹ * P = Gx⁻¹ := by
             rw [hGα_eq]
-            exact transpose_mul_conj_inv_mul P Gx hP_unit
+            exact Matrix.transpose_mul_conj_inv_mul P Gx hP_unit
           rw [hconj]
     _ = deTurckModelTrace (I := I) g g' x := rfl
 

@@ -2,6 +2,12 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDiff
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.RicciContractionKernel
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.SharpGradientKoszul
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.MultilinearIdentities
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Koszul
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
+import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+import DifferentialGeometry.Geometry.TensorField.RankZero
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -46,6 +52,102 @@ def koszulCovGradRaw (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g�
           (covGrad (I := I) (M := M) g₀ 0 2 S)
         - domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
           (covGrad (I := I) (M := M) g₀ 0 2 S))
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+private lemma unitModel_covGrad_eq_totalNabla
+    (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (x : M)
+    (v : Fin 3 → TangentSpace I x) :
+    unitModel (I := I) (M := M) g 3 (covGrad (I := I) (M := M) g 0 2 S) x
+        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) =
+      Tensor0SSpace.toModel
+        (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          2 (LeviCivita (I := I) g)
+          (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)
+        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) := by
+  let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
+  let m : Fin 3 → E := fun i => e (v i)
+  let v0 : TangentSpace I x := v 0
+  have hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E))
+      (fun y : M => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => TensorRSSpace 0 2 I z) y (S.toSection y)) x :=
+    (S.toSection.contMDiff.contMDiffAt).mdifferentiableAt (by simp)
+  have hunit : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
+      (fun y : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
+        (E := fun z : M => Tensor0SSpace 0 I z) y
+        (unitZeroSec (I := I) (M := M) y)) x :=
+    ((unitZeroSec (I := I) (M := M)).contMDiff x).mdifferentiableAt (by simp)
+  let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
+    ⟨smoothExtensionTangent (I := I) x v0,
+      smoothExtensionTangent_contMDiff (I := I) x v0⟩
+  have hXx : X x = v0 := smoothExtensionTangent_eq (I := I) x v0
+  have hV : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+      (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y (X y)) x :=
+    (X.contMDiff.contMDiffAt).mdifferentiableAt (by simp)
+  have hsplit :=
+    DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
+      (I := I) (M := M) 0 2 (LeviCivita (I := I) g) (fun y => S.toSection y)
+      (fun y => unitZeroSec (I := I) (M := M) y)
+      X hτ hunit hV
+  rw [hXx] at hsplit
+  rw [show DifferentialGeometry.Tensor0SNabla.tensor0SCovariantDerivative I M 0
+        (LeviCivita (I := I) g) (fun y => unitZeroSec (I := I) (M := M) y) x v0 = 0 from
+      DifferentialGeometry.Tensor0SNabla.tensor0SCovariantDerivative_unitZero_eq_zero
+        (I := I) (M := M) (LeviCivita (I := I) g) x v0] at hsplit
+  rw [map_zero, sub_zero] at hsplit
+  rw [unitModel, covGrad_toSection_apply_eval (I := I) (M := M) g 0 2 S x
+    (unitTensor (I := I) (M := M) x) m]
+  rw [show Matrix.vecTail m = fun i => e (Fin.tail v i) by
+    funext i
+    rfl]
+  change Tensor0SSpace.toModel
+      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
+        DifferentialGeometry.TensorRSNabla.tensorRSCovariantDerivative I M 0 2
+          (LeviCivita (I := I) g) (fun y => S.toSection y) x v0)
+        (unitZeroSec (I := I) (M := M) x))
+      (fun i => e (Fin.tail v i)) =
+    Tensor0SSpace.toModel
+      (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        2 (LeviCivita (I := I) g)
+        (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)
+      (fun i => e (v i))
+  rw [hsplit]
+  rw [Tensor0SSpace.toModel_apply_tangent]
+  conv_rhs => rw [Tensor0SSpace.toModel_apply_tangent]
+  rw [show v = Fin.cons v0 (Fin.tail v) by
+    change v = Fin.cons (v 0) (Fin.tail v)
+    exact (Fin.cons_self_tail v).symm]
+  conv_rhs =>
+    rw [Tensor0SSpace.eval_eq]
+    rw [show v0 = X x from hXx.symm]
+    rw [Tensor0SBundle.totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
+      (I := I) (M := M) 2 (LeviCivita (I := I) g) X
+      (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x (Fin.tail v)]
+  rw [DifferentialGeometry.Geometry.Connection.nabla0SFun_eq_tensor0SCovariantDerivative
+    (I := I) (g := g) (s := 2) (X := X)
+    (α := TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) (x := x)]
+  have hunitOne : ∀ y : M,
+      unitZeroSec (I := I) (M := M) y =
+        Tensor0SBundle.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+          (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) y := fun y => rfl
+  simp only [hunitOne, hXx, Tensor0SSpace.eval_eq, TensorRSField.rs0_apply]
+  simp
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+private lemma unitModel_covGrad_eq_totalNabla_model
+    (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (x : M)
+    (m : Fin 3 → E) :
+    unitModel (I := I) (M := M) g 3 (covGrad (I := I) (M := M) g 0 2 S) x m =
+      Tensor0SSpace.toModel
+        (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          2 (LeviCivita (I := I) g)
+          (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x) m := by
+  let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
+  let v : Fin 3 → TangentSpace I x := fun i => e.symm (m i)
+  have hv : (fun i => e (v i)) = m := by
+    funext i
+    exact e.apply_symm_apply (m i)
+  rw [← hv]
+  exact unitModel_covGrad_eq_totalNabla (I := I) (M := M) g S x v
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -103,11 +205,52 @@ private lemma palatiniKRaw_unitModel_eq_linearizedKoszul (g₀ : SmoothRiemannia
           tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
       linearizedKoszulCovec (I := I) g₀ S x a b c := by
-  rw [palatiniKRaw_unitModel (I := I) (M := M) g₀ S x
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x a)
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x b)
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x c),
-    linearizedKoszulCovec_apply (I := I) g₀ S x a b c]
+  let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
+  let R := DifferentialGeometry.Geometry.Connection.koszulCovGradRaw (I := I) (M := M) g₀
+    (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x
+  have hOldK :
+      unitModel (I := I) (M := M) g₀ 3
+          (koszulCovGradRaw (I := I) (M := M) g₀ S) x ![e c, e a, e b] =
+        R ![c, a, b] := by
+    rw [palatiniKRaw_unitModel (I := I) (M := M) g₀ S x (e a) (e b) (e c),
+      DifferentialGeometry.Geometry.Connection.koszulCovGradRaw_apply (I := I) (M := M)
+        g₀ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x a b c]
+    rw [unitModel_covGrad_eq_totalNabla_model (I := I) (M := M) g₀ S x ![e b, e a, e c],
+      unitModel_covGrad_eq_totalNabla_model (I := I) (M := M) g₀ S x ![e a, e b, e c],
+      unitModel_covGrad_eq_totalNabla_model (I := I) (M := M) g₀ S x ![e c, e b, e a]]
+    rfl
+  have hOldC :
+      linearizedKoszulCovec (I := I) g₀ S x a b c = R ![c, a, b] := by
+    rw [linearizedKoszulCovec_apply (I := I) g₀ S x a b c]
+    change (1 / 2 : ℝ) *
+        (unitModel (I := I) (M := M) g₀ 3
+            (covGrad (I := I) (M := M) g₀ 0 2 S) x ![e b, e a, e c] +
+          unitModel (I := I) (M := M) g₀ 3
+            (covGrad (I := I) (M := M) g₀ 0 2 S) x ![e a, e b, e c] -
+          unitModel (I := I) (M := M) g₀ 3
+            (covGrad (I := I) (M := M) g₀ 0 2 S) x ![e c, e b, e a]) =
+      R ![c, a, b]
+    rw [unitModel_covGrad_eq_totalNabla_model (I := I) (M := M) g₀ S x ![e b, e a, e c],
+      unitModel_covGrad_eq_totalNabla_model (I := I) (M := M) g₀ S x ![e a, e b, e c],
+      unitModel_covGrad_eq_totalNabla_model (I := I) (M := M) g₀ S x ![e c, e b, e a]]
+    rw [DifferentialGeometry.Geometry.Connection.koszulCovGradRaw_apply (I := I) (M := M)
+      g₀ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x a b c]
+    rfl
+  have hGCR :
+      DifferentialGeometry.Geometry.Connection.linearizedKoszulCovec (I := I) (M := M)
+          g₀ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x a b c =
+        R ![c, a, b] := by
+    rw [DifferentialGeometry.Geometry.Connection.linearizedKoszulCovec_apply,
+      DifferentialGeometry.Geometry.Connection.koszulCovGradRaw_apply]
+  calc
+    unitModel (I := I) (M := M) g₀ 3
+          (koszulCovGradRaw (I := I) (M := M) g₀ S) x ![e c, e a, e b] = R ![c, a, b] := hOldK
+    _ = DifferentialGeometry.Geometry.Connection.linearizedKoszulCovec (I := I) (M := M)
+          g₀ (TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x a b c :=
+        DifferentialGeometry.Geometry.Connection.koszulCovariantDerivative_eq_linearizedKoszulCovec
+          (I := I) (M := M) (g := g₀)
+          (S := TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) S.toSection) x a b c
+    _ = linearizedKoszulCovec (I := I) g₀ S x a b c := hGCR.trans hOldC.symm
 
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1044,7 +1187,7 @@ private theorem palatiniTensorProdField_jointContMDiffOn (m k : ℕ) {S : Set �
     exact hpointwise p hx
   · exact hpointwise p₀ (by rw [← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma palatiniSection_smul_apply (g₀ : SmoothRiemannianMetric I M)
     (r s : ℕ) (c : ℝ) (A : SmoothCcTensor g₀ r s) (x : M) (D : Tensor0SSpace r I x) :
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
@@ -1053,7 +1196,7 @@ private lemma palatiniSection_smul_apply (g₀ : SmoothRiemannianMetric I M)
   rw [SmoothCcTensor.toSection_smul]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma palatiniSGKWeightedTerm_unitEval (g₀ g₁ : SmoothRiemannianMetric I M)
     (τ : Equiv.Perm (Fin 6)) (P S : SmoothCcTensor g₀ 0 2) (x : M) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from

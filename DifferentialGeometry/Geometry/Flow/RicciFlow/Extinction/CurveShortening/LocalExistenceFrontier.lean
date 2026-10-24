@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -47,11 +48,15 @@ theorem CurveMap.velocity_Icc_of_lt {c : CurveMap M} {t₀ σ τ : ℝ}
         uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.mpr
           ((uniqueDiffOn_Icc (by linarith : t₀ < t₀ + σ)) (t₀ + σ) ⟨by linarith, le_rfl⟩)
       rw [mfderivWithin_eq_mfderiv hU hd,
-        mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℝ)) (I' := I) hnb]
+        DifferentialGeometry.mfderivWithin_Icc_eq_mfderiv_of_mem_Ioo (I := I)
+          (f := fun s => c.lift x s) (a := t₀) (b := t₀ + τ) (t := t₀ + σ)
+          ⟨by linarith, hfar⟩]
     · have hlt : t < t₀ + σ := lt_of_le_of_ne ht.2 hright
       have hfar : t < t₀ + τ := by linarith
-      rw [mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℝ)) (I' := I) (Icc_mem_nhds htlt hlt),
-        mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℝ)) (I' := I) (Icc_mem_nhds htlt hfar)]
+      rw [DifferentialGeometry.mfderivWithin_Icc_eq_mfderiv_of_mem_Ioo (I := I)
+          (f := fun s => c.lift x s) (a := t₀) (b := t₀ + σ) (t := t) ⟨htlt, hlt⟩,
+        DifferentialGeometry.mfderivWithin_Icc_eq_mfderiv_of_mem_Ioo (I := I)
+          (f := fun s => c.lift x s) (a := t₀) (b := t₀ + τ) (t := t) ⟨htlt, hfar⟩]
 
 def CurveShorteningSmoothSolution (B : SmoothMetricWindow (I := I) (M := M) D a b) : Prop :=
   ∀ t₀ ∈ Ico a b, ∀ c₀ : SmoothImmersion (I := I) (M := M),

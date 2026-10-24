@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import DifferentialGeometry.Analysis.Fourier.Multiplier
 
 noncomputable section
 
@@ -83,13 +84,20 @@ theorem heatHessFreq_ae (v w : V)
   unfold heatHessFreq
   apply MemLp.coeFn_toLp
 
+private theorem heatHessFreq_eq_mulLp (v w : V)
+    (g : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
+    heatHessFreq v w g =
+      DifferentialGeometry.Analysis.mulLp (heatHessSym v w) (heatHessSym_meas v w)
+        (M := ‖v‖ * ‖w‖) (heatHessSym_norm v w) g :=
+  Lp.ext ((heatHessFreq_ae v w g).trans
+    (DifferentialGeometry.Analysis.mulLp_ae (heatHessSym v w) (heatHessSym_meas v w)
+      (M := ‖v‖ * ‖w‖) (heatHessSym_norm v w) g).symm)
+
 theorem heatHessFreq_norm (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     ‖heatHessFreq v w f‖ ≤ (‖v‖ * ‖w‖) * ‖f‖ := by
-  apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [heatHessFreq_ae v w f] with z hz
-  rw [hz, norm_mul]
-  exact mul_le_mul_of_nonneg_right (heatHessSym_norm v w z) (norm_nonneg _)
+  rw [heatHessFreq_eq_mulLp]
+  exact DifferentialGeometry.Analysis.norm_mulLp_le _ _ _ _
 
 def heatHessL2 (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
@@ -97,18 +105,25 @@ def heatHessL2 (v w : V)
   (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ).symm
     (heatHessFreq v w (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ f))
 
+private theorem heatHessL2_eq_fourierMultiplier (v w : V)
+    (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
+    heatHessL2 v w f =
+      DifferentialGeometry.Analysis.fourierMultiplier (heatHessSym v w) (heatHessSym_meas v w)
+        (M := ‖v‖ * ‖w‖) (heatHessSym_norm v w) f := by
+  rw [heatHessL2, DifferentialGeometry.Analysis.fourierMultiplier, heatHessFreq_eq_mulLp]
+
 theorem heatHessL2_fourier (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ (heatHessL2 v w f) =
       heatHessFreq v w (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ f) := by
-  unfold heatHessL2
-  exact LinearIsometryEquiv.apply_symm_apply _ _
+  rw [heatHessL2_eq_fourierMultiplier,
+    DifferentialGeometry.Analysis.fourierMultiplier_fourier]
+  exact (heatHessFreq_eq_mulLp v w _).symm
 
 theorem heatHessL2_norm (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     ‖heatHessL2 v w f‖ ≤ (‖v‖ * ‖w‖) * ‖f‖ := by
-  rw [heatHessL2]
-  simp only [LinearIsometryEquiv.norm_map]
-  exact (heatHessFreq_norm v w _).trans_eq (by simp only [LinearIsometryEquiv.norm_map])
+  rw [heatHessL2_eq_fourierMultiplier]
+  exact DifferentialGeometry.Analysis.norm_fourierMultiplier_le _ _ _ _
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

@@ -30,6 +30,71 @@ private local instance : BorelSpace N := ⟨rfl⟩
 private local instance (U : Opens N) : MeasurableSpace U := borel U
 private local instance (U : Opens N) : BorelSpace U := ⟨rfl⟩
 
+private noncomputable def partialDiffeomorphOfInjectiveLocalDiffeomorph
+    (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Injective f)
+    (hM : Nonempty M) : PartialDiffeomorph I J M N 1 :=
+  let inv : N → M := @Function.invFun M N hM f
+  { toPartialEquiv :=
+      { toFun := f
+        invFun := inv
+        source := univ
+        target := range f
+        map_source' := by
+          intro x _
+          exact mem_range_self x
+        map_target' := by
+          intro y _
+          exact mem_univ y
+        left_inv' := by
+          intro x _
+          exact @Function.leftInverse_invFun M N hM f hinj x
+        right_inv' := by
+          intro y hy
+          exact @Function.invFun_eq M N hM f y hy }
+    open_source := isOpen_univ
+    open_target := hf.isOpen_range
+    contMDiffOn_toFun x _ := (hf.contMDiff x).of_le (by norm_num)
+    contMDiffOn_invFun y hy := by
+      classical
+      let e : M ≃ₘ⟮I, J⟯ hf.image := diffeomorphOntoImage f hf hinj
+      let base : N → N := fun z => if z ∈ (hf.image : Set N) then z else y
+      have hbase : ∀ z, base z ∈ (hf.image : Set N) := by
+        intro z
+        by_cases hz : z ∈ (hf.image : Set N)
+        · change (if z ∈ (hf.image : Set N) then z else y) ∈ (hf.image : Set N)
+          rw [ite_eq_left hz]
+          exact hz
+        · change (if z ∈ (hf.image : Set N) then z else y) ∈ (hf.image : Set N)
+          rw [ite_eq_right hz]
+          exact hy
+      let g : N → hf.image := fun z => ⟨base z, hbase z⟩
+      have hg : ContMDiffAt J J ∞ g y := by
+        refine DifferentialGeometry.codRestr_contMDiffAt (V := hf.image) hbase ?_
+        refine contMDiffAt_id.congr_of_eventuallyEq ?_
+        filter_upwards [hf.image.isOpen.mem_nhds (show y ∈ (hf.image : Set N) from hy)]
+          with z hz
+        change (if z ∈ (hf.image : Set N) then z else y) = z
+        rw [ite_eq_left hz]
+      have hgy : g y = ⟨y, hy⟩ := by
+        apply Subtype.ext
+        change (if y ∈ (hf.image : Set N) then y else y) = y
+        rw [ite_eq_left (show y ∈ (hf.image : Set N) from hy)]
+      have hcomp : ContMDiffAt J I ∞ (fun z => e.symm (g z)) y :=
+        (e.symm.contMDiff ⟨y, hy⟩).comp_of_eq hg hgy
+      have hcomp1 : ContMDiffAt J I 1 (fun z => e.symm (g z)) y :=
+        hcomp.of_le (by simp)
+      refine (hcomp1.congr_of_eventuallyEq ?_).contMDiffWithinAt
+      filter_upwards [hf.image.isOpen.mem_nhds (show y ∈ (hf.image : Set N) from hy)]
+        with z hz
+      have hgz : g z = ⟨z, hz⟩ := by
+        apply Subtype.ext
+        change (if z ∈ (hf.image : Set N) then z else y) = z
+        rw [ite_eq_left hz]
+      rw [hgz]
+      exact hinj (by
+        rw [@Function.invFun_eq M N hM f z hz]
+        exact (diffeomorphOntoImage_symm_apply f hf hinj ⟨z, hz⟩).symm) }
+
 theorem riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Injective f)
@@ -37,36 +102,19 @@ theorem riemannianVolumeMeasure_image_eq_of_injective_local_isometry
       g.inner x v w = h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     {S : Set M} (hS : MeasurableSet S) :
     riemannianVolumeMeasure I M g S = riemannianVolumeMeasure J N h (f '' S) := by
-  let V := hf.image
-  let e := diffeomorphOntoImage f hf hinj
-  let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen J V.isOpen)
-  have he (x : M) : (e x : N) = f x := diffeomorphOntoImage_apply f hf hinj x
-  have hpull : g = Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
-    change g = pullbackMetricOfInjectiveLocalDiffeomorph h f hf hinj
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner]
+  have hJ : J.Boundaryless := ‹J.Boundaryless›
+  rcases isEmpty_or_nonempty M with hM | hM
+  · have hSempty : S = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun x _ => hM.false x
+    simp [hSempty]
+  let Φ := partialDiffeomorphOfInjectiveLocalDiffeomorph (I := I) (J := J) f hf hinj hM
+  have hmetricΦ : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,
+      g.inner x v w =
+        h.inner (Φ x) (mfderiv I J (Φ : M → N) x v) (mfderiv I J (Φ : M → N) x w) := by
+    intro x _ v w
     exact hmetric x v w
-  rw [hpull, riemannianVolumeMeasure_pullback_cross]
-  rw [Measure.map_apply e.symm.contMDiff.continuous.measurable hS]
-  have hopen : _root_.Topology.IsOpenEmbedding f :=
-    .of_continuous_injective_isOpenMap hf.contMDiff.continuous hinj hf.isOpenMap
-  have himage : MeasurableSet (f '' S) :=
-    hopen.measurableEmbedding.measurableSet_image.mpr hS
-  have hpre : e.symm ⁻¹' S = (Subtype.val : V → N) ⁻¹' (f '' S) := by
-    ext y
-    constructor
-    · intro hy
-      exact ⟨e.symm y, hy, (he (e.symm y)).symm.trans (congrArg Subtype.val (e.apply_symm_apply y))⟩
-    · rintro ⟨q, hq, hqy⟩
-      have heq : e q = y := Subtype.ext ((he q).trans hqy)
-      change e.symm y ∈ S
-      rw [← heq, e.symm_apply_apply]
-      exact hq
-  rw [hpre]
-  exact riemannianVolumeMeasure_restrictOpen_preimage_of_subset h V himage
-    (by rintro _ ⟨q, _, rfl⟩; exact ⟨q, rfl⟩)
+  simpa [Φ, partialDiffeomorphOfInjectiveLocalDiffeomorph] using
+    riemannianVolumeMeasure_image_of_partialIsometry g h Φ hmetricΦ hS
+      (by intro x _; exact mem_univ x)
 
 theorem riemannianVolumeMeasure_map_of_injective_local_isometry
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

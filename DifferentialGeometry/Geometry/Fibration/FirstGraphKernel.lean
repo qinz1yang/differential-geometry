@@ -161,25 +161,54 @@ theorem comp_c1_pointwise {W : F' → G} (hW : ContDiff ℝ 2 W) {A₁ A₂ ε L
     ((contDiff_succ_iff_fderiv (n := 1)).mp hW).2.2.differentiable (by norm_num)
   have hA₁ : 0 ≤ A₁ := (norm_nonneg _).trans (h1 y₁)
   have hA₂ : 0 ≤ A₂ := (norm_nonneg _).trans (h2 y₁)
+  have hε : 0 ≤ ε := (norm_nonneg _).trans hy
   have hv := (convex_univ : Convex ℝ (Set.univ : Set F')).norm_image_sub_le_of_norm_fderiv_le
     (fun y _ => hWd y) (fun y _ => h1 y) (Set.mem_univ y₂) (Set.mem_univ y₁)
   have hdd := (convex_univ : Convex ℝ (Set.univ : Set F')).norm_image_sub_le_of_norm_fderiv_le
     (fun y _ => hDW y) (fun y _ => h2 y) (Set.mem_univ y₂) (Set.mem_univ y₁)
   refine ⟨hv.trans (mul_le_mul_of_nonneg_left hy hA₁), ?_⟩
-  have hsplit : fderiv ℝ W y₁ d₁ - fderiv ℝ W y₂ d₂ =
-      fderiv ℝ W y₁ (d₁ - d₂) + (fderiv ℝ W y₁ - fderiv ℝ W y₂) d₂ := by
-    rw [map_sub, sub_apply]
-    abel
-  rw [hsplit]
-  refine (norm_add_le _ _).trans ?_
-  have ha : ‖fderiv ℝ W y₁ (d₁ - d₂)‖ ≤ A₁ * (ε * ν) :=
-    ((fderiv ℝ W y₁).le_opNorm _).trans (mul_le_mul (h1 y₁) hd (norm_nonneg _) hA₁)
-  have hε : 0 ≤ ε := (norm_nonneg _).trans hy
-  have hb : ‖(fderiv ℝ W y₁ - fderiv ℝ W y₂) d₂‖ ≤ A₂ * ε * (L * ν) := by
-    refine ((fderiv ℝ W y₁ - fderiv ℝ W y₂).le_opNorm _).trans ?_
-    exact mul_le_mul (hdd.trans (mul_le_mul_of_nonneg_left hy hA₂)) hd₂ (norm_nonneg _)
-      (by positivity)
-  calc _ ≤ A₁ * (ε * ν) + A₂ * ε * (L * ν) := add_le_add ha hb
+  let U : ℝ →L[ℝ] F' := ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) d₁
+  let V : ℝ →L[ℝ] F' := ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) d₂
+  have hU : ‖U - V‖ ≤ ε * ν := by
+    have hsub : U - V =
+        ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) (d₁ - d₂) := by
+      ext
+      simp only [U, V, sub_apply, ContinuousLinearMap.smulRight_apply]
+      rw [smul_sub]
+    rw [hsub]
+    calc ‖ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) (d₁ - d₂)‖
+        = ‖ContinuousLinearMap.id ℝ ℝ‖ * ‖d₁ - d₂‖ :=
+          ContinuousLinearMap.norm_smulRight_apply _ _
+      _ ≤ 1 * ‖d₁ - d₂‖ :=
+        mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_id_le (norm_nonneg (d₁ - d₂))
+      _ = ‖d₁ - d₂‖ := one_mul _
+      _ ≤ ε * ν := hd
+  have hV : ‖V‖ ≤ L * ν := by
+    calc ‖ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) d₂‖
+        = ‖ContinuousLinearMap.id ℝ ℝ‖ * ‖d₂‖ := ContinuousLinearMap.norm_smulRight_apply _ _
+      _ ≤ 1 * ‖d₂‖ :=
+        mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_id_le (norm_nonneg d₂)
+      _ = ‖d₂‖ := one_mul _
+      _ ≤ L * ν := hd₂
+  have hAB : ‖fderiv ℝ W y₁ - fderiv ℝ W y₂‖ ≤ A₂ * ε :=
+    hdd.trans (mul_le_mul_of_nonneg_left hy hA₂)
+  have happly : fderiv ℝ W y₁ d₁ - fderiv ℝ W y₂ d₂ =
+      ((fderiv ℝ W y₁).comp U - (fderiv ℝ W y₂).comp V) 1 := by
+    simp only [U, V, ContinuousLinearMap.comp_apply, sub_apply,
+      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply, one_smul]
+  rw [happly]
+  have hcomp := ContinuousLinearMap.norm_comp_sub_comp_le (fderiv ℝ W y₁)
+    (fderiv ℝ W y₂) U V
+  calc ‖((fderiv ℝ W y₁).comp U - (fderiv ℝ W y₂).comp V) 1‖
+      ≤ ‖(fderiv ℝ W y₁).comp U - (fderiv ℝ W y₂).comp V‖ := by
+        simpa using ContinuousLinearMap.le_opNorm
+          ((fderiv ℝ W y₁).comp U - (fderiv ℝ W y₂).comp V) (1 : ℝ)
+    _ ≤ ‖fderiv ℝ W y₁‖ * ‖U - V‖ +
+        ‖fderiv ℝ W y₁ - fderiv ℝ W y₂‖ * ‖V‖ := hcomp
+    _ ≤ A₁ * (ε * ν) + (A₂ * ε) * (L * ν) :=
+      add_le_add
+        (mul_le_mul (h1 y₁) hU (norm_nonneg _) hA₁)
+        (mul_le_mul hAB hV (norm_nonneg _) (mul_nonneg hA₂ hε))
     _ = (A₁ + A₂ * L) * ε * ν := by ring
 
 end Compositions

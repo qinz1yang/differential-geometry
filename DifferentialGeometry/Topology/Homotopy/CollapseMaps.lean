@@ -1,5 +1,6 @@
 import Mathlib.Topology.CompactOpen
 import DifferentialGeometry.Topology.Homotopy.OpenCollapse
+import DifferentialGeometry.Topology.Maps.Proper
 
 noncomputable section
 

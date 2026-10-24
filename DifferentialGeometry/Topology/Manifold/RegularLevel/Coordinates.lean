@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.Instances.Real
 import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
@@ -17,56 +18,39 @@ private theorem exists_euclidean_regular_coordinates {m : ℕ}
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, MorseModel (m + 1))
       𝓘(ℝ, ℝ × MorseModel m) (MorseModel (m + 1)) (ℝ × MorseModel m) ∞,
       x ∈ Φ.source ∧ Φ.source ⊆ s ∧ ∀ y ∈ Φ.source, (Φ y).1 = g y := by
-  classical
-  obtain ⟨i, hi⟩ := exists_coord_of_fderiv_ne_zero g x hreg
-  let e := Equiv.swap i (Fin.last m)
-  let R := (levelSetReindex e).toContinuousLinearEquiv
-  let x₁ := R x
-  have hRR (y : MorseModel (m + 1)) : R (R y) = y := levelSetReindex_swap_swap i y
-  have hxg : ContDiffAt ℝ ∞ g x := hg.contDiffAt (hs.mem_nhds hx)
-  have hgx₁ : ContDiffAt ℝ ∞ g (R x₁) := by rw [hRR]; exact hxg
-  have hc : (fderiv ℝ (fun v => g (R v)) x₁) levelSetLastBasis ≠ 0 :=
-    levelSetReindex_lastDeriv_ne_zero g x hxg i hi
-  have hG : ContDiffAt ℝ ∞ (levelSetChartMap g e) x₁ :=
-    contDiffAt_levelSetChartMap g e x₁ hgx₁
-  have hD := hasFDerivAt_levelSetChartMap g e x₁ hgx₁ hc
-  let ψ := hG.toOpenPartialHomeomorph (levelSetChartMap g e) hD (by simp)
-  have hψx : x₁ ∈ ψ.source := hG.mem_toOpenPartialHomeomorph_source hD (by simp)
-  have hR : ContDiffAt ℝ ∞ (fun v => g (R v)) x₁ := hgx₁.comp x₁ R.contDiff.contDiffAt
-  have hcont : ContinuousAt
-      (fun v => (fderiv ℝ (fun w => g (R w)) v) levelSetLastBasis) x₁ :=
-    (hR.continuousAt_fderiv (by simp)).clm_apply continuousAt_const
-  have hgood : {v | (fderiv ℝ (fun w => g (R w)) v) levelSetLastBasis ≠ 0} ∈ 𝓝 x₁ :=
-    hcont.preimage_mem_nhds (isOpen_compl_singleton.mem_nhds hc)
-  have hsR : R ⁻¹' s ∈ 𝓝 x₁ := R.continuous.continuousAt.preimage_mem_nhds
-    (hs.mem_nhds (by rw [hRR]; exact hx))
-  obtain ⟨U, hUsub, hU, hxU⟩ := mem_nhds_iff.mp (Filter.inter_mem hgood hsR)
-  let ψ' := ψ.restrOpen U hU
-  have hUg {w : MorseModel (m + 1)} (hw : w ∈ ψ'.source) : ContDiffAt ℝ ∞ g (R w) :=
-    hg.contDiffAt (hs.mem_nhds (hUsub hw.2).2)
-  let Ψ : PartialDiffeomorph 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ × MorseModel m)
-      (MorseModel (m + 1)) (ℝ × MorseModel m) ∞ := {
-    toPartialEquiv := ψ'.toPartialEquiv
-    open_source := ψ'.open_source
-    open_target := ψ'.open_target
-    contMDiffOn_toFun := by
-      intro w hw
-      exact (contDiffAt_levelSetChartMap g e w (hUg hw)).contMDiffAt.contMDiffWithinAt
-    contMDiffOn_invFun := by
-      intro z hz
-      have hw := ψ'.map_target hz
-      have hc' := (hUsub hw.2).1
-      have hd' := hasFDerivAt_levelSetChartMap g e (ψ'.symm z) (hUg hw) hc'
-      have hg' := contDiffAt_levelSetChartMap g e (ψ'.symm z) (hUg hw)
-      exact (ψ'.contDiffAt_symm hz hd' hg').contMDiffAt.contMDiffWithinAt }
-  let Φ := R.toDiffeomorph.toPartialDiffeomorph.trans Ψ
-  refine ⟨Φ, ⟨mem_univ _, hψx, hxU⟩, ?_, ?_⟩
+  have hregL : (fderiv ℝ g x).toLinearMap ≠ 0 := by
+    intro h
+    apply hreg
+    ext v
+    exact congrArg (fun f => f v) h
+  have hsurj : Function.Surjective (fderiv ℝ g x) := by
+    have htop : LinearMap.range (fderiv ℝ g x).toLinearMap = ⊤ :=
+      Module.Dual.range_eq_top_of_ne_zero hregL
+    intro y
+    change y ∈ LinearMap.range (fderiv ℝ g x).toLinearMap
+    rw [htop]
+    trivial
+  have hker : (fderiv ℝ g x).ker.ClosedComplemented :=
+    (fderiv ℝ g x).ker_closedComplemented_of_finiteDimensional_range
+  obtain ⟨Φ, hxΦ, hΦS, hΦcoord, _⟩ :=
+    DifferentialGeometry.Analysis.exists_coordinates_of_surjective_fderiv (n := ∞) (by simp)
+      hs hg hx hsurj hker
+  have hdim : Module.finrank ℝ (fderiv ℝ g x).ker = m := by
+    have h := Module.Dual.finrank_ker_add_one_of_ne_zero
+      (f := (fderiv ℝ g x).toLinearMap) hregL
+    have h' : Module.finrank ℝ (fderiv ℝ g x).ker + 1 = m + 1 := by
+      simpa only [MorseModel, Module.finrank_fin_fun] using h
+    omega
+  let e : (fderiv ℝ g x).ker ≃L[ℝ] MorseModel m :=
+    ContinuousLinearEquiv.ofFinrankEq (by simp [hdim])
+  let A : (ℝ × (fderiv ℝ g x).ker) ≃L[ℝ] (ℝ × MorseModel m) :=
+    (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr e
+  refine ⟨Φ.trans A.toDiffeomorph.toPartialDiffeomorph, ⟨hxΦ, mem_univ _⟩, ?_, ?_⟩
   · intro y hy
-    have hh : R (R y) ∈ s := (hUsub hy.2.2).2
-    rwa [hRR] at hh
+    exact hΦS hy.1
   · intro y _
-    change g (R (R y)) = g y
-    rw [hRR]
+    change (Φ y).1 = g y
+    exact hΦcoord y
 
 private def heightSplitDiffeomorph (m : ℕ) (a : ℝ) :
     Diffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, MorseModel m)) 𝓘(ℝ, MorseModel (m + 1))

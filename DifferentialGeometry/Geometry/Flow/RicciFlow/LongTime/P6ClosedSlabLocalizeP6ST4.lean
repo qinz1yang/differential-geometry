@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedDistanceP6ST4
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+import DifferentialGeometry.Geometry.Comparison.MetricConvergence
 
 set_option autoImplicit false
 
@@ -29,47 +30,25 @@ theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ :
         (I := ThreeModel) P.Carrier) univ {0} k δ) := by
   classical
   have : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  have hδ'0 : 0 < min δ (1 / 2) := lt_min hδ (by norm_num)
-  have hδ'1 : min δ (1 / 2) < 1 := (min_le_right _ _).trans_lt (by norm_num)
-  obtain ⟨η, hη, hη1, hηdim, hηbud⟩ :=
-    exists_metric_reference_change_delta (E := ThreeSpace) k hδ'0
-  have hconv : ∀ᶠ t in 𝓝[<] σ, ∀ j : Fin (k + 1), ∀ y : P.Carrier,
-      metricDerivNorm j (S.flow.base.metric t) (S.flow.base.metric σ) (S.flow.base.metric σ) y <
-        η := by
-    refine eventually_all.mpr fun j => ?_
-    obtain ⟨d, hd, hb⟩ := S.smoothUpTo.terminal_convergence P S.lt isCompact_univ j hη
-    filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
-    exact fun y => hb t ht y (mem_univ y)
-  filter_upwards [hconv] with t ht
-  have hderiv : ∀ j : ℕ, j ≤ k → ∀ x ∈ (univ : Set P.Carrier),
-      metricDerivNorm j (S.flow.base.metric σ) (S.flow.base.metric t) (S.flow.base.metric t) x ≤
-        min δ (1 / 2) := by
-    intro j hj x _
-    exact metric_deriv_norm_reference_change_le (I := ThreeModel) isOpen_univ
-      (S.flow.base.metric σ) (S.flow.base.metric t) (S.flow.base.metric σ) k hη.le hη1.le hηdim
-      hηbud (fun y _ q _ => by rw [metricDerivNorm_self]; exact hη.le)
-      (fun y _ q hq => (ht ⟨q, Nat.lt_succ_of_le hq⟩ y).le) x (mem_univ x) j hj
-  have happly : ∀ x ∈ (univ : Set P.Carrier), ∀ v : Fin 2 → TangentSpace ThreeModel x,
-      Tensor0SBundle.metricTensorField (S.flow.base.metric σ) x v =
-        (S.flow.base.metric σ).inner
-          ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) x)
-          (mfderiv ThreeModel ThreeModel
-            (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) x (v 0))
-          (mfderiv ThreeModel ThreeModel
-            (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) x
-              (v 1)) := by
-    intro x _ v
-    rw [Tensor0SBundle.metricTensorField_apply]
-    have hid : ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier :
-        PartialDiffeomorph ThreeModel ThreeModel P.Carrier P.Carrier ∞) : P.Carrier → P.Carrier) =
-        id := rfl
-    rw [hid, mfderiv_id]
-    rfl
-  let D := MapMetricApproximationOn.ofMetricDerivNorm (K := (univ : Set P.Carrier)) (p := k)
-    (F := ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier :
-      PartialDiffeomorph ThreeModel ThreeModel P.Carrier P.Carrier ∞) : P.Carrier → P.Carrier))
-    (S.flow.base.metric σ) (S.flow.base.metric t) (S.flow.base.metric σ) hδ'0 hδ'1
-    contMDiffOn_id happly hderiv
+  have hmain : ∀ᶠ t in 𝓝[<] σ, Nonempty (MapMetricApproximationOn (I := ThreeModel)
+      univ (min δ (1 / 2)) k (id : P.Carrier → P.Carrier)
+      (S.flow.base.metric t) (S.flow.base.metric σ)) := by
+    exact DifferentialGeometry.Geometry.Comparison.eventually_mapMetricApproximationOn_of_tendsto_metricDerivNorm
+      (I := ThreeModel) (M := P.Carrier) (l := 𝓝[<] σ)
+      (g := fun t => S.flow.base.metric t) (ginf := S.flow.base.metric σ)
+      (k := k) (δ := δ) hδ (by
+        intro j hj
+        refine Metric.tendstoUniformly_iff.mpr fun ε hε => ?_
+        obtain ⟨d, hd, hb⟩ := S.smoothUpTo.terminal_convergence P S.lt isCompact_univ j hε
+        filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht x
+        have hnn : 0 ≤ metricDerivNorm j (S.flow.base.metric t) (S.flow.base.metric σ)
+            (S.flow.base.metric σ) x := by
+          rw [metricDerivNorm]
+          positivity
+        simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hnn] using
+          hb t ht x (mem_univ x))
+  filter_upwards [hmain] with t ht
+  obtain ⟨D⟩ := ht
   exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
     (min_le_left _ _)⟩
 

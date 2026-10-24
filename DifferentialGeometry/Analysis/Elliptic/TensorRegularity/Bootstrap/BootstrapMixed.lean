@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Weak
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolev
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -93,26 +95,9 @@ theorem memWkp_finset_sum
     {k : ℕ} {Ω : Set EE} (hΩ : IsOpen Ω)
     {ι : Type*} (S : Finset ι) (F : ι → EE → ℝ)
     (hF : ∀ a ∈ S, MemWkp (d := d) k 2 (F a) Ω) :
-    MemWkp (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact MemWkp_zero_fun (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ
-  | insert a S ha ih =>
-      have hF_a : MemWkp (d := d) k 2 (F a) Ω :=
-        hF a (Finset.mem_insert_self a S)
-      have hF_S : ∀ b ∈ S, MemWkp (d := d) k 2 (F b) Ω :=
-        fun b hb => hF b (Finset.mem_insert_of_mem hb)
-      have h_sum : MemWkp (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω := ih hF_S
-      have h_add :=
-        MemWkp.add (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hF_a h_sum
-      have h_eq :
-          (fun x => F a x + ∑ b ∈ S, F b x) =
-            (fun x => ∑ b ∈ insert a S, F b x) := by
-        funext x
-        rw [Finset.sum_insert ha]
-      rwa [h_eq] at h_add
+    MemWkp (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω :=
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ S F hF
 
 omit [NeZero d] in
 theorem wkpNorm_finset_sum_le
@@ -123,45 +108,9 @@ theorem wkpNorm_finset_sum_le
     (hbound : ∀ a ∈ S,
       iteratedWeakSobolevNorm (d := d) k 2 (F a) Ω ≤ ENNReal.ofReal (κ a) * D) :
     iteratedWeakSobolevNorm (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω ≤
-      ENNReal.ofReal (∑ a ∈ S, κ a) * D := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      rw [wkpNorm_zero_fun_zero (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ,
-        ENNReal.ofReal_zero, zero_mul]
-  | insert a S ha ih =>
-      have hF_a : MemWkp (d := d) k 2 (F a) Ω :=
-        hF a (Finset.mem_insert_self a S)
-      have hF_S : ∀ b ∈ S, MemWkp (d := d) k 2 (F b) Ω :=
-        fun b hb => hF b (Finset.mem_insert_of_mem hb)
-      have hκ_S : ∀ b ∈ S, 0 ≤ κ b :=
-        fun b hb => hκ_nn b (Finset.mem_insert_of_mem hb)
-      have hbound_S : ∀ b ∈ S,
-          iteratedWeakSobolevNorm (d := d) k 2 (F b) Ω ≤ ENNReal.ofReal (κ b) * D :=
-        fun b hb => hbound b (Finset.mem_insert_of_mem hb)
-      have h_sum_mem : MemWkp (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω :=
-        memWkp_finset_sum (d := d) hΩ S F hF_S
-      have h_ih := ih hF_S hκ_S hbound_S
-      have h_eq :
-          (fun x => ∑ b ∈ insert a S, F b x) =
-            (fun x => F a x + ∑ b ∈ S, F b x) := by
-        funext x
-        rw [Finset.sum_insert ha]
-      rw [h_eq]
-      have h_tri :=
-        wkpNorm_add_le (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hF_a h_sum_mem
-      refine h_tri.trans ?_
-      have h_terms :
-          iteratedWeakSobolevNorm (d := d) k 2 (F a) Ω +
-              iteratedWeakSobolevNorm (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω ≤
-            ENNReal.ofReal (κ a) * D + ENNReal.ofReal (∑ b ∈ S, κ b) * D :=
-        add_le_add (hbound a (Finset.mem_insert_self a S)) h_ih
-      refine h_terms.trans ?_
-      rw [Finset.sum_insert ha,
-        ENNReal.ofReal_add (hκ_nn a (Finset.mem_insert_self a S))
-          (Finset.sum_nonneg hκ_S),
-        add_mul]
+      ENNReal.ofReal (∑ a ∈ S, κ a) * D :=
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_finset_sum_le
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ S F hF κ hκ_nn D hbound
 
 omit [NeZero d] in
 theorem classicalPartial_memWkp_of_memWkp_succ
@@ -169,15 +118,9 @@ theorem classicalPartial_memWkp_of_memWkp_succ
     {ψ : EE → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ : MemWkp (d := d) (k + 1) 2 ψ Ω) (l : Fin d) :
     MemWkp (d := d) k 2
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω := by
-  classical
-  have hψ_W1 : DeGiorgi.MemW1p (d := d) 2 ψ Ω := hψ.memW1p
-  have h_ae := chosenWeakPartial_smooth_ae_eq (d := d)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ_W1 l
-  have h_chosen_mem : MemWkp (d := d) k 2 (chosenWeakPartialOrZero 2 l ψ Ω) Ω :=
-    hψ.chosenWeakPartial_mem l
-  exact (MemWkp_congr_ae (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae).mp
-    h_chosen_mem
+      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω :=
+  (DifferentialGeometry.Analysis.Sobolev.Euclidean.classicalPartial_memWkp_and_wkpNorm_le
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ l).1
 
 omit [NeZero d] in
 theorem wkpNorm_classicalPartial_le
@@ -186,13 +129,9 @@ theorem wkpNorm_classicalPartial_le
     (hψ : MemWkp (d := d) (k + 1) 2 ψ Ω) (l : Fin d) :
     iteratedWeakSobolevNorm (d := d) k 2
         (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) 2 ψ Ω := by
-  classical
-  have hψ_W1 : DeGiorgi.MemW1p (d := d) 2 ψ Ω := hψ.memW1p
-  have h_ae := chosenWeakPartial_smooth_ae_eq (d := d)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ_W1 l
-  rw [← wkpNorm_congr_ae (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae]
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k ψ l
+      iteratedWeakSobolevNorm (d := d) (k + 1) 2 ψ Ω :=
+  (DifferentialGeometry.Analysis.Sobolev.Euclidean.classicalPartial_memWkp_and_wkpNorm_le
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ l).2
 
 private theorem exists_wkpNorm_smul_smooth_le_on_precompact
     (k : ℕ) {Ω : Set EE} (hΩ_open : IsOpen Ω)

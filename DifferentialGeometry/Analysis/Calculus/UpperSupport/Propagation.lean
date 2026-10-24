@@ -40,17 +40,19 @@ theorem image_le_initial_of_deriv_upper_support_nonpos_below
     (show ∀ᶠ x in 𝓝[Ioo a c] a, x ∈ Ioo a c from self_mem_nhdsWithin).and hsmall
   obtain ⟨x, hx, hxq⟩ := hboth.exists
   have hbound : f c ≤ f x := by
-    apply image_le_of_deriv_upper_support
+    apply image_le_of_deriv_upper_support_le_add_pos
       (f := f) (B := fun _ => f x) (B' := fun _ => 0)
       (hf.mono (Icc_subset_Icc hx.1.le (hc.1.2.trans ht.2))) le_rfl continuousOn_const
       (fun r _ => (hasDerivAt_const r (f x)).hasDerivWithinAt) ?_ c ⟨hx.2.le, le_rfl⟩
-    intro r hr
+    intro r hr ε hε
     have hfr : f r < q := by
       by_contra h
       have hrK : r ∈ K := ⟨⟨hx.1.le.trans hr.1, hr.2.le.trans hc.1.2⟩, le_of_not_gt h⟩
       exact (not_le_of_gt hr.2) (hmin hrK)
-    exact hsupport r ⟨hx.1.trans_le hr.1, hr.2.trans_le (hc.1.2.trans ht.2)⟩
-      (hfr.trans hq0)
+    obtain ⟨phi, d, heq, hupper, hderiv, hd⟩ :=
+      hsupport r ⟨hx.1.trans_le hr.1, hr.2.trans_le (hc.1.2.trans ht.2)⟩
+        (hfr.trans hq0)
+    exact ⟨phi, d, heq, hupper, hderiv.hasDerivWithinAt, hd.trans (by simpa using hε.le)⟩
   exact (not_le_of_gt hxq) (hc.2.trans hbound)
 
 end DifferentialGeometry

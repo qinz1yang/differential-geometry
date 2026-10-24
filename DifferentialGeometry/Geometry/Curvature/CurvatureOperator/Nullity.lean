@@ -75,35 +75,6 @@ private theorem tensor04_apply_eq_zero_of_basis {Idx : Type*} (x : M)
   rw [hu] at hval
   exact hval
 
-theorem tensor04StdAt_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    {v : TangentSpace I x}
-    (hv : v ∈ curvatureOperatorImageAnnihilatorAt (I := I) g x A)
-    (a b w : TangentSpace I x) :
-    tensor04StandardAt (A : Tensor0SSpace 4 I x) a b v w = 0 := by
-  obtain ⟨basis, horth⟩ : ∃ basis : Module.Basis
-      (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x),
-      ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0 := by
-    let D := (tangentMetricData (I := I) g x).metric
-    let _ : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
-    let _ : NormedAddCommGroup (TangentSpace I x) :=
-      @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
-    let _ : InnerProductSpace Real (TangentSpace I x) :=
-      @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-    let ob := stdOrthonormalBasis Real (TangentSpace I x)
-    refine ⟨ob.toBasis, ?_⟩
-    intro i j
-    change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
-    rw [← D.toCore_inner]
-    exact ob.inner_eq_ite i j
-  have h0 := tensor04_apply_eq_zero_of_basis x basis A v w a b
-    (fun i j => tensor04_apply_basis_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
-      g x basis horth A hv i j w)
-  have hvec : vec4 (I := I) a b v w = ![a,b,v,w] := by
-    funext k; fin_cases k <;> rfl
-  simpa [tensor04StandardAt, hvec] using h0
-
 theorem mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -112,7 +83,27 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero
       ∀ a b w, tensor04StandardAt (A : Tensor04At (I := I) (M := M) x) a b v w = 0 := by
   constructor
   · intro hv a b w
-    exact tensor04StdAt_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt g x A hv a b w
+    obtain ⟨basis, horth⟩ : ∃ basis : Module.Basis
+        (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x),
+        ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0 := by
+      let D := (tangentMetricData (I := I) g x).metric
+      let _ : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
+      let _ : NormedAddCommGroup (TangentSpace I x) :=
+        @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
+      let _ : InnerProductSpace Real (TangentSpace I x) :=
+        @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
+      let ob := stdOrthonormalBasis Real (TangentSpace I x)
+      refine ⟨ob.toBasis, ?_⟩
+      intro i j
+      change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
+      rw [← D.toCore_inner]
+      exact ob.inner_eq_ite i j
+    have h0 := tensor04_apply_eq_zero_of_basis x basis A v w a b
+      (fun i j => tensor04_apply_basis_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
+        g x basis horth A hv i j w)
+    have hvec : vec4 (I := I) a b v w = ![a,b,v,w] := by
+      funext k; fin_cases k <;> rfl
+    simpa [tensor04StandardAt, hvec] using h0
   · intro hzero
     obtain ⟨basis, horth⟩ : ∃ basis : Module.Basis
         (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x),
@@ -149,6 +140,16 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero
       rwa [hvec] at h
     simp only [hz, zero_mul, Finset.sum_const_zero, mul_zero]
 
+theorem tensor04StdAt_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
+    {v : TangentSpace I x}
+    (hv : v ∈ curvatureOperatorImageAnnihilatorAt (I := I) g x A)
+    (a b w : TangentSpace I x) :
+    tensor04StandardAt (A : Tensor0SSpace 4 I x) a b v w = 0 :=
+  (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero g x A v).mp
+    hv a b w
+
 variable [T2Space M] [BoundarylessManifold I M]
 
 theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
@@ -162,9 +163,9 @@ theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
   apply tangentFlatLinear_injective (I := I) g x
   ext c
   rw [tangentFlatLinear_apply, tangentFlatLinear_apply]
-  have h := tensor04StdAt_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
-    g x ⟨metricRm04At (I := I) g x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ hv a b c
+  have h := (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero g x
+    ⟨metricRm04At (I := I) g x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ v).mp hv a b c
   unfold tensor04StandardAt at h
   rw [DifferentialGeometry.RicciFlow.metricRm04At_inner] at h
   simpa [metricCov, LeviCivita] using h

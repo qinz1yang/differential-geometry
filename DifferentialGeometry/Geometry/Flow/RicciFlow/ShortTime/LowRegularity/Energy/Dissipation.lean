@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.FirstOrderBound
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -214,7 +215,29 @@ theorem n_diff_h1_rung
       _ = 2 * Csp * Ca1 * B * Chs2 *
             ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by ring
   rw [ccTensorToHs_add (I := I) (M := M) g₀ 2 (1 : ℝ)]
-  exact (norm_add_le _ _).trans (add_le_add ha2 ha1norm)
+  simpa only [sub_zero] using DifferentialGeometry.Analysis.Spectral.nonlinear_secondOrder_remainder_h1_bound_at
+    (X := SmoothCcTensor g₀ 0 2)
+    (Y := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs (I := I) (M := M) g₀ 0 2 (1 : ℝ))
+    (R := fun T : SmoothCcTensor g₀ 0 2 =>
+      ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
+          (A.secondOrderAction (I := I) (M := M) T) +
+        ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
+          (A.firstOrderAction (I := I) (M := M) T))
+    (R0 := 0)
+    (A2 := fun T : SmoothCcTensor g₀ 0 2 =>
+      ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
+        (A.secondOrderAction (I := I) (M := M) T))
+    (A1 := fun T : SmoothCcTensor g₀ 0 2 =>
+      ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
+        (A.firstOrderAction (I := I) (M := M) T))
+    (n3 := fun T : SmoothCcTensor g₀ 0 2 =>
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖)
+    (n2 := fun T : SmoothCcTensor g₀ 0 2 =>
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖)
+    (T := T)
+    (hdecomp := by rw [sub_zero])
+    (C2 := Capp * Cc2 * ρ) (C1 := 2 * Csp * Ca1 * B * Chs2)
+    (h2 := ha2) (h1 := ha1norm)
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 

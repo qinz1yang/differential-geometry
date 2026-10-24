@@ -20,18 +20,19 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem historyCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 : ℝ}
-    (h : HistoryCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11) :
-    HistoryCanonicalSupply F ρ ε' C1 C2 := fun n t x hx =>
-  ObservedHistory.exists_witness_monoEps hε hsmall (h n t x hx)
-
 theorem historyCanonicalSupply_mono_all {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 C1' C2' : ℝ}
     (h : HistoryCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11)
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     HistoryCanonicalSupply F ρ ε' C1' C2' :=
-  historyCanonicalSupply_mono (historyCanonicalSupply_monoEps h hε hsmall) h1 h2
+  historyCanonicalSupply_mono
+    (fun n t x hx => ObservedHistory.exists_witness_monoEps hε hsmall (h n t x hx)) h1 h2
+
+theorem historyCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 : ℝ}
+    (h : HistoryCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11) :
+    HistoryCanonicalSupply F ρ ε' C1 C2 :=
+  historyCanonicalSupply_mono_all h hε hsmall le_rfl le_rfl
 
 theorem p6FineEta_lt_eleventh (Γ : ClosedBirthConstants) :
     p6FineEta Γ.epsilon < 1 / 11 := by

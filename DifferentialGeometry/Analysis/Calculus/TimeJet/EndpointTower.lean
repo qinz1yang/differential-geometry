@@ -25,6 +25,18 @@ theorem endpointTowerBound_nonneg (c K T : ℝ) (A : ℕ → ℝ)
     simp only [endpointTowerBound]
     positivity
 
+theorem endpointTowerBound_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
+    (hc : 0 ≤ c) (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) (N : ℕ) :
+    endpointTowerBound c K t A N ≤ endpointTowerBound c K T A N := by
+  have hT : 0 ≤ T := ht.trans htT
+  induction N with
+  | zero => exact le_rfl
+  | succ n ih =>
+      have hl := endpointTowerBound_nonneg c K t A hc hK ht n
+      have hr := endpointTowerBound_nonneg c K T A hc hK hT n
+      simp only [endpointTowerBound]
+      gcongr
+
 theorem endpoint_tower_reaction_le (w : ℕ → ℝ) (c K L : ℝ) (k : ℕ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (hL : 0 ≤ L)
     (hw : ∀ j ≤ k, 0 ≤ w j) (hzero : w 0 ≤ K ^ 2)

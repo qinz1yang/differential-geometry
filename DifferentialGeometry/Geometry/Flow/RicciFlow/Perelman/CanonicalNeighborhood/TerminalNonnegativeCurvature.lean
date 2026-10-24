@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
 
 set_option autoImplicit false
 noncomputable section
@@ -44,23 +45,9 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 U.isOpen)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let Q : PointedRiemannianManifold (I := I3) := {
-    M := U
-    topology := inferInstance
-    charted := inferInstance
-    smooth := inferInstance
-    sigmaCompact := inferInstance
-    t2 := inferInstance
-    t2TangentBundle := inferInstance
-    basepoint := ⟨P.limit.basepoint, hpU⟩
-    metric := g }
+  have hpU' := hpU
+  clear hpU'
   let f : ℕ → ℕ := fun i => P.subseq (rho i - N + N)
-  let F (i : ℕ) := P.maps.partialDiffeomorph (rho i - N + N)
-  obtain ⟨Psi, _hPsi, C, hcanonical⟩ :=
-    exists_pointed_metric_convergence_of_pullback_on_open
-      (X.toFlowSequence.atTime t) P.limit f F U hpU
-      (fun i => hsource (rho i - N)) (fun i => P.maps.basepoint_map (rho i - N + N))
-      (fun i => G (rho i - N)) g r (fun i => hmetric (rho i - N)) hconv
   have hf : Tendsto f atTop atTop := by
     have heq : f =ᶠ[atTop] fun i => P.subseq (rho i) := by
       filter_upwards [eventually_ge_atTop N] with i hi
@@ -92,14 +79,51 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
       hval, hK] at hh ⊢
     exact hh
-  have hmain := sectional_nonnegative_of_pointed_admissible_pinching_eventually
-    (X := X.toFlowSequence.atTime t) (L := Q) (F := Psi) C hcanonical hPhi X.scale
-    X.scale_pos (X.scale_tendsto.comp hf) hpinching
+  have hconvG : MetricCInfConvergenceOnCompacts
+      (fun i => G (rho i - N)) g g := hconv.change_reference g
+  have hpinchG : ∀ᶠ i in atTop, ∀ y : U,
+      curvatureOperatorLowerBoundAt (G (rho i - N)) y
+        (metricAlgebraicCurvatureTensorAt (G (rho i - N)) y)
+        (rescalePinchingFunction (X.scale (f i)) Phi
+          (metricScalarAt (G (rho i - N)) y)) := by
+    filter_upwards [hpinching] with i hi
+    intro y
+    dsimp only [f]
+    let Phi' : PartialDiffeomorph I3 I3 P.limit.M
+        ((X.term (P.subseq (rho i - N + N))).M) ∞ :=
+      P.maps.partialDiffeomorph (rho i - N + N)
+    have hsource' : (U : Set P.limit.M) ⊆ Phi'.source := hsource (rho i - N)
+    have hmet' : ∀ (x : U) (v w : TangentSpace I3 x),
+        ((G (rho i - N)).inner x) v w =
+          (((X.term (P.subseq (rho i - N + N))).S.base.metric t).inner (Phi' x))
+            ((mfderiv I3 I3 Phi' x) v) ((mfderiv I3 I3 Phi' x) w) :=
+      fun x v w => hmetric (rho i - N) x v w
+    have hscal :=
+      DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_eq_of_partialDiffeomorph_restriction
+        Phi' U hsource' (G (rho i - N))
+        ((X.term (P.subseq (rho i - N + N))).S.base.metric t) hmet' y
+    rw [hscal]
+    exact
+      DifferentialGeometry.CheegerGromovCompactness.curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
+        Phi' U hsource' (G (rho i - N))
+        ((X.term (P.subseq (rho i - N + N))).S.base.metric t) hmet' y
+        (rescalePinchingFunction (X.scale (P.subseq (rho i - N + N))) Phi
+          (metricScalarAt ((X.term (P.subseq (rho i - N + N))).S.base.metric t) (Phi' y)))
+        (hi (Phi' y))
+  have hnonneg :=
+    DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+      (fun i => G (rho i - N)) g hconvG hPhi (X.scale_tendsto.comp hf) hpinchG
   intro x _ v w
+  have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp (hnonneg x))
+    1 (fun _ => 1) (fun _ => v) (fun _ => w)
+  have h' : 0 ≤ metricRm04StandardAt g x v w w v := by
+    simpa only [algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one, one_mul,
+      tensor04StandardAt_apply, metricAlgebraicCurvatureTensorAt_coe,
+      metricRm04StandardAt_apply] using h
   have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
     funext i
     fin_cases i <;> simp [vec4]
-  simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
+  simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using h'
 
 theorem exists_compatible_nonnegative_local_backward_flows_on_exhaustion_of_terminal_metric_convergence
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :

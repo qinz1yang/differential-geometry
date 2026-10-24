@@ -74,9 +74,8 @@ theorem dist_expMap_minimizingDirection_outward
     exact h
   · exact infDist_le_dist_of_mem hv.2
 
-theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
+private theorem exists_common_outward_direction_of_three [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((2 : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
     (p : M) {S : Set M} (hS : IsCompact S) :
@@ -84,7 +83,8 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
       ∀ v ∈ g.finiteMinimizingDirectionsTo {p} q ∪ g.finiteMinimizingDirectionsTo S q,
         g.inner q w v < -(1 / 2) := by
   classical
-  have hr1 : 1 ≤ r := one_le_two.trans hr
+  have hr : (2 : ℕ∞) ≤ 2 := by norm_num
+  have hr1 : (1 : ℕ∞) ≤ 2 := by norm_num
   obtain ⟨D, hD0, hSD⟩ : ∃ D : ℝ, 0 ≤ D ∧ ∀ s ∈ S, dist p s ≤ D := by
     obtain ⟨C, hC⟩ := hS.isBounded.subset_closedBall p
     refine ⟨max C 0, le_max_right _ _, fun s hs => ?_⟩
@@ -158,7 +158,7 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
     rcases hv with hvp | hvS
     · refine ⟨p, infDist x₁ {p}, hvp.1, hvp.2, ?_, by rw [dist_self]; exact hD0⟩
       rw [infDist_singleton]
-    · refine ⟨_, _, hvS.1, rfl, dist_expMap_minimizingDirection_outward g hr1 hnorm hvS,
+    · refine ⟨_, _, hvS.1, rfl, dist_expMap_minimizingDirection_outward g (by norm_num : (1 : ℕ∞) ≤ 2) hnorm hvS,
         hSD _ hvS.2⟩
   have har : |a - dist p x₁| ≤ D := by
     rw [← hdist, dist_comm p x₁]
@@ -186,5 +186,49 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
     hk1.le hfirst hsecond
   have hvw' : -(1 / 2) ≤ g.inner x₁ v w := by rw [g.symm]; exact hvw
   linarith
+
+theorem exists_common_outward_direction_of_three_le {n : ℕ∞ω} (hn : 3 ≤ n)
+    [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (p : M) {S : Set M} (hS : IsCompact S) :
+    ∃ A : ℝ, 0 < A ∧ ∀ q : M, A ≤ dist p q → ∃ w : E, g.inner q w w = 1 ∧
+      ∀ v ∈ g.finiteMinimizingDirectionsTo {p} q ∪ g.finiteMinimizingDirectionsTo S q,
+        g.inner q w v < -(1 / 2) := by
+  have h23 : ((2 : ℕ∞ω) + 1) = 3 := by norm_num
+  let g3 : ContMDiffRiemannianMetric I ((2 : ℕ∞ω) + 1) E (TangentSpace I : M → Type _) :=
+    { g with contMDiff := g.contMDiff.of_le (h23 ▸ hn) }
+  have hnorm3 : ∀ (x : M) (w : TangentSpace I x),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g3.inner x w w)) := hnorm
+  have hsec3 : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g3.sectionalCurvature y w₁ w₂ := hsec
+  obtain ⟨A, hA, hout⟩ := exists_common_outward_direction_of_three g3 hnorm3 hsec3 p hS
+  refine ⟨A, hA, fun q hq => ?_⟩
+  obtain ⟨w, hw, hwv⟩ := hout q hq
+  have hdirp : g3.finiteMinimizingDirectionsTo {p} q = g.finiteMinimizingDirectionsTo {p} q := rfl
+  have hdirS : g3.finiteMinimizingDirectionsTo S q = g.finiteMinimizingDirectionsTo S q := rfl
+  refine ⟨w, ?_, ?_⟩
+  · simpa [g3] using hw
+  · intro v hv
+    rw [← hdirp, ← hdirS] at hv
+    exact hwv v hv
+
+theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (p : M) {S : Set M} (hS : IsCompact S) :
+    ∃ A : ℝ, 0 < A ∧ ∀ q : M, A ≤ dist p q → ∃ w : E, g.inner q w w = 1 ∧
+      ∀ v ∈ g.finiteMinimizingDirectionsTo {p} q ∪ g.finiteMinimizingDirectionsTo S q,
+        g.inner q w v < -(1 / 2) := by
+  have h3 : (3 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
+    rw [← WithTop.coe_one, ← WithTop.coe_add]
+    change ((3 : ℕ∞) : ℕ∞ω) ≤ ((r + 1 : ℕ∞) : ℕ∞ω)
+    rw [WithTop.coe_le_coe]
+    have h : (2 : ℕ∞) + 1 ≤ r + 1 :=
+      (ENat.add_le_add_iff_right (by simp : (1 : ℕ∞) ≠ ⊤)).mpr hr
+    simpa only [show (2 : ℕ∞) + 1 = 3 by rfl] using h
+  exact exists_common_outward_direction_of_three_le h3 g hnorm hsec p hS
 
 end DifferentialGeometry.Geometry.FiniteSoul

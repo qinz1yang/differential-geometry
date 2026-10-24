@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBRowsA6K
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKTSupplyP6KT
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverTruncated
 
 set_option autoImplicit false
 
@@ -586,7 +587,7 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
                               Filter.Eventually.of_forall fun n => (hprep0 n).2.1
                             have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
                               one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
-                            exact ObservedHistory.forall_subseq_depthExtendable_of_guarded2T
+                            exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.forall_subseq_depthExtendable_of_guarded2T_Cg (Cg := 4) (by norm_num)
                               (G := G)
                               (Q := fun n => ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
                               (a₀ := a₀K) (Aκ := A + 3) (pF := q) (rX := 1)

@@ -7,8 +7,10 @@ import Mathlib.Topology.Algebra.Support
 import Mathlib.Tactic.ByContra
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Calculus.SmoothLinearSection
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
-open scoped ContDiff Topology
+open scoped ContDiff Topology Manifold
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -21,21 +23,6 @@ private theorem boundaryInclusion_apply (x : Fin n → ℝ) :
     boundaryInclusion x = Fin.cons 0 x := by
   ext i
   refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-
-private theorem linear_form_apply (L : (Fin n → ℝ) →L[ℝ] ℝ) (x : Fin n → ℝ) :
-    L x = ∑ i, x i * L (Pi.single i 1) := by
-  have hb (i : Fin n) : (fun j : Fin n => if i = j then (1 : ℝ) else 0) = Pi.single i 1 := by
-    ext j
-    simp [Pi.single_apply, eq_comm]
-  simpa only [hb, smul_eq_mul, ContinuousLinearMap.coe_coe] using L.toLinearMap.pi_apply_eq_sum_univ x
-
-private theorem exists_coordinate_ne_zero (L : (Fin n → ℝ) →L[ℝ] ℝ) (hL : L ≠ 0) :
-    ∃ i, L (Pi.single i 1) ≠ 0 := by
-  by_contra! h
-  apply hL
-  ext x
-  rw [linear_form_apply]
-  simp [h]
 
 theorem exists_contDiff_boundary_tangent_vector_field
     {F ρ : ℝ × (Fin (n + 1) → ℝ) → ℝ}
@@ -51,100 +38,142 @@ theorem exists_contDiff_boundary_tangent_vector_field
         -ρ p * deriv (fun t => F (t, p.2)) p.1) ∧
       (∀ p, ρ p = 0 ∨ deriv (fun t => F (t, p.2)) p.1 = 0 → V p = 0) := by
   classical
-  let L := fun p : ℝ × (Fin (n + 1) → ℝ) => fderiv ℝ (fun z => F (p.1, z)) p.2
-  let d := fun p i => L p (Pi.single i 1)
-  let w := fun (z : Fin (n + 1) → ℝ) (i : Fin (n + 1)) => if i = 0 then (z 0) ^ 2 else 1
-  let Q := fun p : ℝ × (Fin (n + 1) → ℝ) => ∑ i, w p.2 i * (d p i) ^ 2
-  let dt := fun p : ℝ × (Fin (n + 1) → ℝ) => deriv (fun t => F (t, p.2)) p.1
+  let L : (ℝ × (Fin (n + 1) → ℝ)) → (Fin (n + 1) → ℝ) →L[ℝ] ℝ :=
+    fun p => fderiv ℝ (fun z : Fin (n + 1) → ℝ => F (p.1, z)) p.2
+  let B : (ℝ × (Fin (n + 1) → ℝ)) → (Fin n → ℝ) →L[ℝ] ℝ :=
+    fun p => (L p).comp boundaryInclusion
+  let dt : (ℝ × (Fin (n + 1) → ℝ)) → ℝ := fun p => deriv (fun t => F (t, p.2)) p.1
+  let g : (ℝ × (Fin (n + 1) → ℝ)) → ℝ := fun p => -ρ p * dt p
   have hL : ContDiff ℝ ∞ L :=
     (hF.comp ((contDiff_fst.fst).prodMk contDiff_snd)).fderiv
       (f := fun (p : ℝ × (Fin (n + 1) → ℝ)) z => F (p.1, z)) contDiff_snd (by simp)
-  have hd (i : Fin (n + 1)) : ContDiff ℝ ∞ (fun p => d p i) :=
-    hL.clm_apply contDiff_const
-  have hw (i : Fin (n + 1)) : ContDiff ℝ ∞ (fun p : ℝ × (Fin (n + 1) → ℝ) => w p.2 i) := by
-    by_cases hi : i = 0
-    · simp only [w, ite_eq_left hi]
-      fun_prop
-    · simp only [w, ite_eq_right hi]
-      exact contDiff_const
-  have hQ : ContDiff ℝ ∞ Q :=
-    ContDiff.sum (fun i _ => (hw i).mul ((hd i).pow 2))
   have hdt : ContDiff ℝ ∞ dt := by
     simpa only [fderiv_apply_one_eq_deriv] using
       (hF.comp (contDiff_snd.prodMk contDiff_fst.snd)).fderiv_apply
-        (f := fun (p : ℝ × (Fin (n + 1) → ℝ)) t => F (t, p.2)) contDiff_fst (contDiff_const (c := (1 : ℝ))) (by simp)
-  have hQpos (p : ℝ × (Fin (n + 1) → ℝ)) (hp : p ∈ tsupport ρ) : 0 < Q p := by
-    have hnonneg (i : Fin (n + 1)) : 0 ≤ w p.2 i * (d p i) ^ 2 := by
-      dsimp [w]
-      split_ifs <;> positivity
-    apply Finset.sum_pos' (fun i _ => hnonneg i)
-    by_cases hz : p.2 0 = 0
-    · let A : (Fin n → ℝ) →L[ℝ] (Fin (n + 1) → ℝ) := boundaryInclusion
-      have hpoint : A (Fin.tail p.2) = p.2 := by
-        rw [boundaryInclusion_apply, ← hz, Fin.cons_self_tail]
-      have hf : DifferentiableAt ℝ (fun z => F (p.1, z)) (A (Fin.tail p.2)) :=
-        (hF.differentiable (by simp) _).comp _
-          ((differentiableAt_const p.1).prodMk differentiableAt_id)
-      have hderiv : fderiv ℝ (fun x => F (p.1, Fin.cons 0 x)) (Fin.tail p.2) =
-          (L p).comp A := by
-        have h := (hf.hasFDerivAt.comp (Fin.tail p.2) A.hasFDerivAt).fderiv
-        rw [hpoint] at h
-        simpa only [A, Function.comp_def, boundaryInclusion_apply] using h
-      have hcomp : (L p).comp A ≠ 0 := by
-        rw [← hderiv]
-        exact hboundary p hp hz
-      obtain ⟨i, hi⟩ := exists_coordinate_ne_zero ((L p).comp A) hcomp
-      have hsingle : A (Pi.single i 1) = Pi.single i.succ 1 := by
-        rw [boundaryInclusion_apply]
-        ext j
-        refine Fin.cases ?_ (fun k => ?_) j
-        · simp
-        · simp [Pi.single_apply]
-      have hdi : d p i.succ ≠ 0 := by
-        simpa only [ContinuousLinearMap.comp_apply, hsingle] using hi
-      refine ⟨i.succ, Finset.mem_univ _, ?_⟩
-      simpa only [w, Fin.succ_ne_zero, ite_false, one_mul] using sq_pos_of_ne_zero hdi
-    · obtain ⟨i, hi⟩ := exists_coordinate_ne_zero (L p) (hregular p hp hz)
-      refine ⟨i, Finset.mem_univ _, mul_pos ?_ (sq_pos_of_ne_zero hi)⟩
-      dsimp [w]
-      split_ifs
-      · exact sq_pos_of_ne_zero hz
-      · norm_num
-  let V := fun p i => (-ρ p * dt p / Q p) * (w p.2 i * d p i)
-  have hVzero (p : ℝ × (Fin (n + 1) → ℝ)) (h : ρ p = 0 ∨ dt p = 0) : V p = 0 := by
-    rcases h with h | h <;> ext i <;> simp [V, h]
-  refine ⟨V, ?_, ?_, ?_, ?_, hVzero⟩
-  · apply contDiff_iff_contDiffAt.mpr
-    intro p
-    by_cases hp : p ∈ tsupport ρ
-    · apply contDiffAt_pi.mpr
-      intro i
-      exact (((hρ.contDiffAt.neg.mul hdt.contDiffAt).div hQ.contDiffAt
-        (hQpos p hp).ne').mul ((hw i).contDiffAt.mul (hd i).contDiffAt))
-    · have hzero : V =ᶠ[𝓝 p] fun _ => 0 := by
-        filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hp] with q hq
-        exact hVzero q (Or.inl hq)
-      exact contDiffAt_const.congr_of_eventuallyEq hzero
-  · apply hρc.mono
+        (f := fun (p : ℝ × (Fin (n + 1) → ℝ)) t => F (t, p.2)) contDiff_fst
+        (contDiff_const (c := (1 : ℝ))) (by simp)
+  have hgsm : ContDiff ℝ ∞ g := hρ.neg.mul hdt
+  have hgc : HasCompactSupport g := hρc.neg.mul_right (f' := dt)
+  have hBsm : ContDiff ℝ ∞ B := by
+    simpa only [B] using hL.clm_comp (contDiff_const (c := boundaryInclusion))
+  let Ubd : Set (ℝ × (Fin (n + 1) → ℝ)) := {p | B p ≠ 0}
+  have hUbd : IsOpen Ubd := (isClosed_eq hBsm.continuous continuous_const).isOpen_compl
+  let Kbd : Set (ℝ × (Fin (n + 1) → ℝ)) := tsupport ρ ∩ {p | p.2 0 = 0}
+  have hKbd : IsCompact Kbd :=
+    hρc.inter_right (isClosed_eq ((continuous_apply 0).comp continuous_snd) continuous_const)
+  have hBpoint : ∀ p ∈ Kbd,
+      B p = fderiv ℝ (fun x => F (p.1, Fin.cons 0 x)) (Fin.tail p.2) := by
+    rintro p ⟨-, hz⟩
+    have hpoint : boundaryInclusion (Fin.tail p.2) = p.2 := by
+      rw [boundaryInclusion_apply, ← hz, Fin.cons_self_tail]
+    have hf : DifferentiableAt ℝ (fun z => F (p.1, z)) (boundaryInclusion (Fin.tail p.2)) :=
+      (hF.differentiable (by simp) _).comp _
+        ((differentiableAt_const p.1).prodMk differentiableAt_id)
+    have h := (hf.hasFDerivAt.comp (Fin.tail p.2) boundaryInclusion.hasFDerivAt).fderiv
+    rw [hpoint] at h
+    simpa only [B, Function.comp_def, boundaryInclusion_apply] using h.symm
+  have hKU : Kbd ⊆ Ubd := by
+    rintro p hp
+    change B p ≠ 0
+    rw [hBpoint p hp]
+    exact hboundary p hp.1 hp.2
+  obtain ⟨ψ, hψsm, -, hψ1, hψsupp, -⟩ :=
+    DifferentialGeometry.Analysis.exists_bump_compact hKbd hUbd hKU
+  let e₀ : Fin (n + 1) → ℝ := Pi.single 0 1
+  let ℓ : (Fin (n + 1) → ℝ) →L[ℝ] ℝ :=
+    ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) 0
+  let A : (ℝ × (Fin (n + 1) → ℝ)) → (Fin (n + 1) → ℝ) →L[ℝ] (Fin (n + 1) → ℝ) :=
+    fun p => ContinuousLinearMap.id ℝ _ - ψ p • ℓ.smulRight e₀
+  have hAsm : ContDiff ℝ ∞ A := by
+    have h1 : ContDiff ℝ ∞ (fun p : ℝ × (Fin (n + 1) → ℝ) => ψ p • ℓ.smulRight e₀) :=
+      hψsm.smul contDiff_const
+    have h2 : ContDiff ℝ ∞ (fun _ : ℝ × (Fin (n + 1) → ℝ) =>
+        ContinuousLinearMap.id ℝ (Fin (n + 1) → ℝ)) := contDiff_const
+    simpa only [A] using h2.sub h1
+  let M : (ℝ × (Fin (n + 1) → ℝ)) → (Fin (n + 1) → ℝ) →L[ℝ] ℝ := fun p => (L p).comp (A p)
+  have hMsm : ContDiff ℝ ∞ M := by
+    simpa only [M] using hL.clm_comp hAsm
+  have hsupp : tsupport g ⊆ {p | M p ≠ 0} := by
     intro p hp
-    exact mt (fun h => hVzero p (Or.inl h)) hp
-  · intro p hp
-    simp [V, w, hp]
+    have hpρ : p ∈ tsupport ρ := by
+      have h1 : p ∈ tsupport (fun p : ℝ × (Fin (n + 1) → ℝ) => -ρ p * dt p) := hp
+      have h2 := tsupport_mul_subset_left
+        (f := fun p : ℝ × (Fin (n + 1) → ℝ) => -ρ p) (g := dt) h1
+      simpa using h2
+    by_cases hψp : p ∈ tsupport ψ
+    · have hBp : B p ≠ 0 := hψsupp hψp
+      obtain ⟨u, hu⟩ : ∃ u : Fin n → ℝ, B p u ≠ 0 := by
+        by_contra h
+        simp only [not_exists, not_not] at h
+        exact hBp (by ext u; simpa using h u)
+      intro hzero
+      apply hu
+      have hℓ : ℓ (boundaryInclusion u) = 0 := by
+        simp only [ℓ, ContinuousLinearMap.proj_apply, boundaryInclusion_apply]
+        simp
+      have hA : A p (boundaryInclusion u) = boundaryInclusion u := by
+        simp only [A, sub_apply, ContinuousLinearMap.id_apply, smul_apply,
+          ContinuousLinearMap.smulRight_apply, hℓ, zero_smul, smul_zero, sub_zero]
+      have hMv : M p (boundaryInclusion u) = B p u := by
+        simp only [M, ContinuousLinearMap.comp_apply, B, hA]
+      rw [← hMv, hzero]
+      rfl
+    · have hψ0 : ψ p = 0 := image_eq_zero_of_notMem_tsupport hψp
+      have hAid : A p = ContinuousLinearMap.id ℝ (Fin (n + 1) → ℝ) := by
+        ext v
+        simp [A, hψ0]
+      have hLp : L p ≠ 0 := by
+        by_cases hz : p.2 0 = 0
+        · have hBp : B p ≠ 0 := by
+            rw [hBpoint p ⟨hpρ, hz⟩]
+            exact hboundary p hpρ hz
+          intro hL0
+          exact hBp (by simp only [B, hL0, ContinuousLinearMap.zero_comp])
+        · exact hregular p hpρ hz
+      have hM : M p = L p := by
+        simp only [M, hAid, ContinuousLinearMap.comp_id]
+      intro hzero
+      exact hLp (by rwa [hM] at hzero)
+  obtain ⟨W, hWsm, hWeq, hWzero⟩ :=
+    DifferentialGeometry.Analysis.exists_contMDiff_section_of_tsupport_subset
+      (I := 𝓘(ℝ, ℝ × (Fin (n + 1) → ℝ))) (L := M) (g := g)
+      (contMDiff_iff_contDiff.mpr hMsm) (contMDiff_iff_contDiff.mpr hgsm) hsupp
+  let V : (ℝ × (Fin (n + 1) → ℝ)) → (Fin (n + 1) → ℝ) := fun p => A p (W p)
+  have hVsm : ContMDiff 𝓘(ℝ, ℝ × (Fin (n + 1) → ℝ)) 𝓘(ℝ, Fin (n + 1) → ℝ) ∞ V :=
+    (contMDiff_iff_contDiff.mpr hAsm).clm_apply hWsm
+  refine ⟨V, contMDiff_iff_contDiff.mp hVsm, ?_, ?_, ?_, ?_⟩
+  · apply hgc.mono
+    intro p hp
+    rw [Function.mem_support] at hp ⊢
+    intro hgp
+    exact hp (by simp only [V, hWzero p hgp, map_zero])
+  · intro p hz
+    by_cases hpρ : p ∈ tsupport ρ
+    · have hψ1p : ψ p = 1 :=
+        ((eventually_nhdsSet_iff_forall.mp hψ1) p ⟨hpρ, hz⟩).self_of_nhds
+      have hA0 : (A p (W p)) 0 = (1 - ψ p) * (W p) 0 := by
+        simp only [A, sub_apply, ContinuousLinearMap.id_apply, smul_apply,
+          ContinuousLinearMap.smulRight_apply, Pi.sub_apply, Pi.smul_apply, e₀,
+          Pi.single_eq_same, ℓ, ContinuousLinearMap.proj_apply, smul_eq_mul, mul_one]
+        ring
+      change (A p (W p)) 0 = 0
+      rw [hA0, hψ1p]
+      ring
+    · have hgp : g p = 0 := by
+        have hρ0 : ρ p = 0 := image_eq_zero_of_notMem_tsupport hpρ
+        simp only [g, hρ0, zero_mul, neg_zero]
+      change (A p (W p)) 0 = 0
+      rw [hWzero p hgp, map_zero]
+      exact Pi.zero_apply 0
   · intro p
-    by_cases hp : ρ p = 0
-    · rw [hVzero p (Or.inl hp)]
-      simp [hp]
-    · have hQne := (hQpos p (subset_tsupport ρ hp)).ne'
-      change L p (V p) = -ρ p * dt p
-      rw [linear_form_apply]
-      calc
-        _ = (-ρ p * dt p / Q p) * Q p := by
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro i hi
-          dsimp [V, d]
-          ring
-        _ = -ρ p * dt p := div_mul_cancel₀ _ hQne
+    have h := hWeq p
+    simpa only [M, ContinuousLinearMap.comp_apply, V, g, dt] using h
+  · intro p h
+    have hgp : g p = 0 := by
+      rcases h with h | h
+      · simp only [g, h, zero_mul, neg_zero]
+      · simp only [g, dt, h, mul_zero]
+    simp only [V, hWzero p hgp, map_zero]
 
 theorem exists_contDiff_boundary_tangent_vector_field_near_compact
     {F : ℝ × (Fin (n + 1) → ℝ) → ℝ} {K W : Set (ℝ × (Fin (n + 1) → ℝ))}

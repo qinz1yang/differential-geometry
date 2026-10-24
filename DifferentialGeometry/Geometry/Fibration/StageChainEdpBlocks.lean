@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Fibration.FreezeScale
 import DifferentialGeometry.Geometry.Fibration.StageChain
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
+import DifferentialGeometry.Analysis.Estimates.DivisionPerturbation
+import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 
 set_option autoImplicit false
 
@@ -182,14 +184,10 @@ theorem scale_ratio_ball
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) {j p : X} (hp : p ∈ ball j (100 * Δ * ρ j)) :
     |ρ p / ρ j - 1| ≤ 100 * Δ * Λ := by
-  have hrj := hρ j
-  have hd : dist p j < 100 * Δ * ρ j := mem_ball.mp hp
-  have hlip : |ρ p - ρ j| ≤ Λ * dist p j := by
-    have h := P.lipschitz_scale.dist_le_mul p j
-    rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
-  have hrw : ρ p / ρ j - 1 = (ρ p - ρ j) / ρ j := by field_simp
-  rw [hrw, abs_div, abs_of_pos hrj, div_le_iff₀ hrj]
-  nlinarith [dist_nonneg (x := p) (y := j)]
+  exact Metric.abs_div_sub_one_le_of_dist_lt hρ hΛ (fun x y => by
+    have h := P.lipschitz_scale.dist_le_mul x y
+    rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h)
+    (show dist p j < 100 * Δ * ρ j from hp)
 
 end Family
 
@@ -438,28 +436,22 @@ theorem low_branch (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000)
         C.scale p ≤ 4 * Δ} := by
   obtain ⟨-, hΔ, -⟩ := C.std
   obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order
+  have hc2 : 0 < c 2 := by linarith
+  have hc1 : c 2 < 1 := by linarith
   have key : ∀ p (k k' : ℝ), P.edge.smoothing p / ρ p ≤ k * Δ →
       k * Δ + c 2 ≤ k' * Δ * (1 - c 2) → 0 ≤ k' * Δ →
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p < k' * Δ := by
     intro p k k' ht hk hk'
-    have hrp := hρ p
-    have hA := (C.heightAxis_value p).2
-    have hs := (C.scale_pos p).1
-    have hs' : (1 - c 2) * ρ p < C.scale p := by
-      have := (abs_lt.mp hs).1
-      nlinarith
-    have hpos : 0 < (1 - c 2) * ρ p := mul_pos (by linarith) hrp
-    have hsp : 0 < C.scale p := lt_trans hpos hs'
-    have hFt : P.edge.smoothing p = ρ p * (P.edge.smoothing p / ρ p) := by field_simp
-    rw [div_lt_iff₀ hsp]
-    have h1 : P.edge.smoothing p + c 2 * ρ p ≤ ρ p * (k * Δ + c 2) := by
-      rw [hFt]
-      nlinarith
-    have h2 : ρ p * (k * Δ + c 2) ≤ k' * Δ * ((1 - c 2) * ρ p) := by nlinarith
-    have h3 : k' * Δ * ((1 - c 2) * ρ p) ≤ k' * Δ * C.scale p :=
-      mul_le_mul_of_nonneg_left hs'.le hk'
-    linarith
+    have hΔ0 : 0 < Δ := by linarith
+    have hs : (1 - c 2) * ρ p < C.scale p := by
+      have hlow := (abs_lt.mp (C.scale_pos p).1).1
+      have hmul : (1 - c 2) * ρ p < (1 - c 0) * ρ p :=
+        mul_lt_mul_of_pos_right (by linarith) (hρ p)
+      have hlow' : (1 - c 0) * ρ p < C.scale p := by linarith
+      exact hmul.trans hlow'
+    exact DifferentialGeometry.Analysis.div_lt_of_lt_add_mul_of_le_mul_one_sub (c := c 2)
+      (hρ p) hΔ0 hc2 hc1 hs (C.heightAxis_value p).2 ht hk hk'
   have h35 : ∀ p, P.edge.smoothing p / ρ p ≤ 7 / 2 * Δ →
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p < 4 * Δ :=

@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDiff
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.CoefficientFields
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+import DifferentialGeometry.Tensor.Bundle.ProductSection
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -199,62 +201,9 @@ private theorem tensorProdField_jointContMDiffOn (m k : ℕ) {S : Set ℝ}
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace (m + k) I z) p.1
         (tensorProdWithCLM (I := I) m k p.1 (P p) (Q p)))
       ((Set.univ : Set M) ×ˢ S) := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) m
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) k
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (m + k)
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  have hP' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel m ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace m I z)).mp (hP p₀ hp₀)
-  have hQ' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel k ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace k I z)).mp (hQ p₀ hp₀)
-  have h_combine : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      𝓘(ℝ, Tensor0SBundle.Tensor0SModel (m + k) ℝ E) ∞
-      (fun p : M × ℝ => Bundle.continuousMultilinearMap.modelProductL (𝕜 := ℝ) (F := E) m k
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel m ℝ E)
-          (fun z : M => Tensor0SBundle.Tensor0SSpace m I z) x₀ ⟨p.1, P p⟩).2)
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-          (fun z : M => Tensor0SBundle.Tensor0SSpace k I z) x₀ ⟨p.1, Q p⟩).2))
-      ((Set.univ : Set M) ×ˢ S) p₀ :=
-    ((contMDiffWithinAt_const (c := Bundle.continuousMultilinearMap.modelProductL
-        (𝕜 := ℝ) (F := E) m k)).clm_apply hP'.2).clm_apply hQ'.2
-  have hpointwise : ∀ p : M × ℝ,
-      p.1 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet →
-      (trivializationAt (Tensor0SBundle.Tensor0SModel (m + k) ℝ E)
-        (fun z : M => Tensor0SBundle.Tensor0SSpace (m + k) I z) x₀
-        ⟨p.1, tensorProdWithCLM (I := I) m k p.1 (P p) (Q p)⟩).2 =
-      Bundle.continuousMultilinearMap.modelProductL (𝕜 := ℝ) (F := E) m k
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel m ℝ E)
-          (fun z : M => Tensor0SBundle.Tensor0SSpace m I z) x₀ ⟨p.1, P p⟩).2)
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel k ℝ E)
-          (fun z : M => Tensor0SBundle.Tensor0SSpace k I z) x₀ ⟨p.1, Q p⟩).2) := by
-    intro p hx
-    apply ContinuousMultilinearMap.ext
-    intro v
-    rw [Bundle.continuousMultilinearMap.modelProductL_apply,
-      Bundle.continuousMultilinearMap.modelProduct_apply]
-    set symmL := (trivializationAt E (TangentSpace I) x₀).symmL ℝ p.1 with hsymmL
-    change (Tensor0SBundle.Tensor0SSpace.toModel (P p))
-          (fun i => symmL ((v ∘ Fin.castAdd k) i)) *
-        (Tensor0SBundle.Tensor0SSpace.toModel (Q p))
-          (fun i => symmL ((v ∘ Fin.natAdd m) i)) =
-      (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) m k
-        (Tensor0SBundle.Tensor0SSpace.toModel (P p))
-        (Tensor0SBundle.Tensor0SSpace.toModel (Q p)))
-        (fun i => symmL (v i))
-    rfl
-  refine h_combine.congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S),
-        p.1 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        ((trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds
-          (mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact hpointwise p hx
-  · exact hpointwise p₀ (by rw [← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)
+  simpa only [tensorProdWithCLM_apply] using
+    DifferentialGeometry.Tensor.Bundle.contMDiffOn_tensor0SProduct_section
+      (I := I) (IP := I.prod 𝓘(ℝ, ℝ)) (b := Prod.fst) contMDiff_fst P Q hP hQ
 
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]

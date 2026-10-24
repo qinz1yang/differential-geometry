@@ -98,22 +98,10 @@ theorem exists_pairwise_disjoint_ball_holes_of_spherical_frontier
 private theorem frontier_union_finite_family_subset
     {X ι : Type*} [TopologicalSpace X] (W : Set X) (B : ι → Set X) (s : Finset ι) :
     frontier (W ∪ ⋃ i ∈ s, B i) ⊆ frontier W ∪ ⋃ i ∈ s, frontier (B i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    have heq : W ∪ ⋃ j ∈ insert i s, B j = (W ∪ ⋃ j ∈ s, B j) ∪ B i := by
-      ext x
-      simp only [Finset.mem_insert, mem_union, mem_iUnion]
-      aesop
-    rw [heq]
-    intro x hx
-    rcases frontier_union_subset _ _ hx with h | h
-    · rcases ih h.1 with hxW | hxB
-      · exact Or.inl hxW
-      · obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.mp hxB
-        exact Or.inr (mem_iUnion₂.mpr ⟨j, Finset.mem_insert_of_mem hj, hxj⟩)
-    · exact Or.inr (mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, h.2⟩)
+  intro x hx
+  rcases frontier_union_subset W (⋃ i ∈ s, B i) hx with hxW | hxB
+  · exact Or.inl hxW.1
+  · exact Or.inr (s.finite_toSet.frontier_biUnion_subset B hxB.2)
 
 private theorem sphere_subset_interior_union_of_ball_boundary
     (B : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 M ∞)

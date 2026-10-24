@@ -126,7 +126,8 @@ theorem cutoff_mul_fChart_memLp_two
       by_cases hx : x ∈ tsupport χ
       · exact hxMax_max hx
       · have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-        rw [hχx, abs_zero]; exact abs_nonneg _
+        rw [hχx, abs_zero]
+        exact abs_nonneg _
     · refine ⟨0, le_refl _, ?_⟩
       intro x
       by_cases hx : x ∈ tsupport χ
@@ -140,23 +141,13 @@ theorem cutoff_mul_fChart_memLp_two
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
     memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure (I := I) (M := M)
       D.f_chart_memLp_weighted h_support_compact h_support_meas hχ_support_in
-  have h_f_aesm_restrict : AEStronglyMeasurable D.fChart
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hf_l2_support.aestronglyMeasurable
-  have h_pt_le : ∀ᵐ x ∂((volume : Measure EuclN).restrict (tsupport χ)),
-      ‖χ x * D.fChart x‖ ≤ ‖M_χ * D.fChart x‖ := by
-    refine Filter.Eventually.of_forall ?_
-    intro x
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul,
-      abs_of_nonneg hM_χ_nn]
-    exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _)
-  have h_prod_aesm_restrict :
-      AEStronglyMeasurable (fun x => χ x * D.fChart x)
-        ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hχ_cont.aestronglyMeasurable.restrict.mul h_f_aesm_restrict
-  have h_restrict_lp : MemLp (fun x => χ x * D.fChart x) 2
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    MemLp.mono (hf_l2_support.const_mul M_χ) h_prod_aesm_restrict h_pt_le
+  have h_prod_l2_support : MemLp (fun x => χ x * D.fChart x) 2
+      ((volume : Measure EuclN).restrict (tsupport χ)) := by
+    refine MemLp.of_le_mul (c := |M_χ|) hf_l2_support ?_ ?_
+    · exact hχ_cont.aestronglyMeasurable.restrict.mul hf_l2_support.aestronglyMeasurable
+    · filter_upwards with x
+      rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+      exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _)
   have h_indicator_eq : (tsupport χ).indicator (fun x => χ x * D.fChart x) =
       (fun x => χ x * D.fChart x) := by
     funext x
@@ -168,7 +159,7 @@ theorem cutoff_mul_fChart_memLp_two
   have h_indicator_lp :
       MemLp ((tsupport χ).indicator (fun x => χ x * D.fChart x)) 2
         (volume : Measure EuclN) :=
-    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_restrict_lp
+    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_prod_l2_support
   rw [h_indicator_eq] at h_indicator_lp
   exact h_indicator_lp
 

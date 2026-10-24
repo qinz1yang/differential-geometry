@@ -10,6 +10,63 @@ noncomputable section
 open Filter
 open scoped ContDiff Manifold Topology
 
+private lemma IsLocalDiffeomorph.contMDiffAt_of_comp_of_surjective
+    {k : Type*} [NontriviallyNormedField k]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace k E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace k F]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace k G]
+    {H : Type*} [TopologicalSpace H]
+    {H' : Type*} [TopologicalSpace H']
+    {H'' : Type*} [TopologicalSpace H'']
+    {I : ModelWithCorners k E H}
+    {J : ModelWithCorners k F H'}
+    {K : ModelWithCorners k G H''}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
+    {n : WithTop ℕ∞} {f : M → N} {g : N → P} {x : M}
+    (hf : IsLocalDiffeomorphAt I J n f x)
+    (hcomp : ContMDiffAt I K n (g ∘ f) x) :
+    ContMDiffAt J K n g (f x) := by
+  have hcomp' : ContMDiffAt I K n (g ∘ f) (hf.localInverse (f x)) := by
+    simpa only [hf.localInverse_left_inv hf.localInverse_mem_target] using hcomp
+  have hsmooth : ContMDiffAt J K n
+      ((g ∘ f) ∘ hf.localInverse) (f x) :=
+    hcomp'.comp (f x) hf.contMDiffAt_localInverse
+  apply hsmooth.congr_of_eventuallyEq
+  simpa only [Function.comp_id, Function.comp_assoc] using
+    (hf.localInverse_eventuallyEq_right.fun_comp g).symm
+
+private lemma IsLocalDiffeomorph.contMDiffAt_of_comp_of_continuousAt
+    {k : Type*} [NontriviallyNormedField k]
+    {D : Type*} [NormedAddCommGroup D] [NormedSpace k D]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace k E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace k F]
+    {G : Type*} [TopologicalSpace G]
+    {H : Type*} [TopologicalSpace H]
+    {H' : Type*} [TopologicalSpace H']
+    {L : ModelWithCorners k D G}
+    {I : ModelWithCorners k E H}
+    {J : ModelWithCorners k F H'}
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace G Q]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    {m n : WithTop ℕ∞} {f : M → N} {h : Q → M} {x : Q}
+    (hf : IsLocalDiffeomorphAt I J n f (h x))
+    (hh : ContinuousAt h x)
+    (hcomp : ContMDiffAt L J m (f ∘ h) x)
+    (hmn : m ≤ n) : ContMDiffAt L I m h x := by
+  have hsmooth : ContMDiffAt L I m
+      (hf.localInverse ∘ (f ∘ h)) x :=
+    (hf.contMDiffAt_localInverse.of_le hmn).comp x hcomp
+  apply hsmooth.congr_of_eventuallyEq
+  have hevent : ∀ᶠ y in 𝓝 x, h y ∈ hf.localInverse.target :=
+    hh (hf.localInverse.open_target.mem_nhds
+      hf.localInverse_mem_target)
+  filter_upwards [hevent] with y hy
+  change h y = hf.localInverse (f (h y))
+  exact (hf.localInverse_left_inv hy).symm
+
 theorem IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
     {k : Type*} [NontriviallyNormedField k]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace k E]
@@ -30,13 +87,8 @@ theorem IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
     (hcomp : ContMDiff I K n (g ∘ f)) : ContMDiff J K n g := by
   intro y
   obtain ⟨x, rfl⟩ := hsurj y
-  have hlocal := hf x
-  have hsmooth : ContMDiffAt J K n
-      ((g ∘ f) ∘ hlocal.localInverse) (f x) :=
-    hcomp.contMDiffAt.comp (f x) hlocal.contMDiffAt_localInverse
-  apply hsmooth.congr_of_eventuallyEq
-  simpa only [Function.comp_id, Function.comp_assoc] using
-    (hlocal.localInverse_eventuallyEq_right.fun_comp g).symm
+  exact IsLocalDiffeomorph.contMDiffAt_of_comp_of_surjective
+    (hf x) hcomp.contMDiffAt
 
 theorem IsLocalDiffeomorph.contMDiff_of_continuous_of_comp
     {k : Type*} [NontriviallyNormedField k]
@@ -58,18 +110,8 @@ theorem IsLocalDiffeomorph.contMDiff_of_continuous_of_comp
     (hcomp : ContMDiff L J m (f ∘ h))
     (hmn : m ≤ n) : ContMDiff L I m h := by
   intro x
-  have hlocal := hf (h x)
-  have hsmooth : ContMDiffAt L I m
-      (hlocal.localInverse ∘ (f ∘ h)) x :=
-    (hlocal.contMDiffAt_localInverse.of_le hmn).comp x hcomp.contMDiffAt
-  apply hsmooth.congr_of_eventuallyEq
-  have hevent : ∀ᶠ y in 𝓝 x, h y ∈ hlocal.localInverse.target :=
-    hh.continuousAt
-      (hlocal.localInverse.open_target.mem_nhds
-        hlocal.localInverse_mem_target)
-  filter_upwards [hevent] with y hy
-  change h y = hlocal.localInverse (f (h y))
-  exact (hlocal.localInverse_left_inv hy).symm
+  exact IsLocalDiffeomorph.contMDiffAt_of_comp_of_continuousAt
+    (hf (h x)) hh.continuousAt hcomp.contMDiffAt hmn
 
 namespace MulAction
 

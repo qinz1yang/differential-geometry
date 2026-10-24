@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BilinearH1Compl
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 noncomputable section
 
@@ -29,6 +30,56 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+private noncomputable def recD {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) :
+    ∀ (m : ℕ), (Fin m → E) → E → F
+  | 0, _, y => f y
+  | m + 1, idx, y =>
+      (fderiv ℝ (recD f m (Fin.init idx)) y) (idx (Fin.last m))
+
+private theorem recD_eq_iterated_on {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {U : Set E} (hU : IsOpen U)
+    {f : E → F} (hf : ContDiffOn ℝ ∞ f U) :
+    ∀ (m : ℕ) (idx : Fin m → E) (y : E), y ∈ U →
+      recD f m idx y = iteratedFDeriv ℝ m f y (fun k => idx (Fin.rev k)) := by
+  intro m
+  induction m with
+  | zero =>
+      intro idx y hy
+      simp only [recD, iteratedFDeriv_zero_apply]
+  | succ m ih =>
+      intro idx y hy
+      rw [recD]
+      have hrec : recD f m (Fin.init idx) =ᶠ[𝓝 y]
+          fun z => iteratedFDeriv ℝ m f z (fun k => (Fin.init idx) (Fin.rev k)) := by
+        filter_upwards [hU.mem_nhds hy] with z hz
+        exact ih (Fin.init idx) z hz
+      rw [hrec.fderiv_eq]
+      have hD : DifferentiableAt ℝ (iteratedFDeriv ℝ m f) y :=
+        ((hf.contDiffAt (hU.mem_nhds hy)).iteratedFDeriv_right (m := ∞) (by simp)).differentiableAt
+          (by simp)
+      rw [fderiv_continuousMultilinear_apply_const hD]
+      rw [ContinuousLinearMap.flipMultilinear_apply_apply]
+      rw [show idx (Fin.last m) = idx ((0 : Fin (m + 1)).rev) by rw [Fin.rev_zero]]
+      rw [show (fun k : Fin m => (Fin.init idx) (Fin.rev k)) =
+          Fin.tail (fun k : Fin (m + 1) => idx (Fin.rev k)) by
+        funext k
+        simp only [Fin.tail, Fin.rev_succ, Fin.init]]
+      rw [← iteratedFDeriv_succ_apply_left (f := f) (x := y)
+        (m := fun k => idx (Fin.rev k))]
+
+private theorem contDiffOn_iteratedFDeriv_right_apply
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)
+    (m : ℕ) (v : Fin m → E) :
+    ContDiffOn ℝ ∞ (fun x => iteratedFDeriv ℝ m f x v) U := by
+  rw [hU.contDiffOn_iff]
+  intro x hx
+  have hfd : ContDiffAt ℝ ∞ (iteratedFDeriv ℝ m f) x :=
+    (hf.contDiffAt (hU.mem_nhds hx)).iteratedFDeriv_right (m := ∞) (by simp)
+  exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin m => E) F v).contDiff.contDiffAt.comp x hfd
 
 noncomputable def weightedInvGramMthDerivOnEuclid
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -145,6 +196,80 @@ theorem densityMthDerivOnEuclid_two_eq_densitySecondDerivOnEuclid
   rw [h_initial_0]
   rfl
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private theorem weightedInvGramMthDerivOnEuclid_eq_recD
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (i j : Fin (Module.finrank ℝ E)) :
+    ∀ (m : ℕ) (idx : Fin m → Fin (Module.finrank ℝ E)) (y : EuclN),
+    weightedInvGramMthDerivOnEuclid g α i j m idx y =
+      recD (weightedInvGramOnEuclid (I := I) g α i j) m
+        (fun k => EuclideanSpace.single (idx k) 1) y := by
+  intro m
+  induction m with
+  | zero =>
+      intro idx y
+      simp only [weightedInvGramMthDerivOnEuclid_zero, recD]
+  | succ m ih =>
+      intro idx y
+      rw [weightedInvGramMthDerivOnEuclid_succ, recD]
+      have hfun : weightedInvGramMthDerivOnEuclid g α i j m (Fin.init idx) =
+          recD (weightedInvGramOnEuclid (I := I) g α i j) m
+            (Fin.init (fun k => EuclideanSpace.single (idx k) 1)) := by
+        funext z
+        exact ih (Fin.init idx) z
+      rw [hfun]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private theorem densityMthDerivOnEuclid_eq_recD
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    ∀ (m : ℕ) (idx : Fin m → Fin (Module.finrank ℝ E)) (y : EuclN),
+    densityMthDerivOnEuclid g α m idx y =
+      recD (densityOnEuclid (I := I) g α) m
+        (fun k => EuclideanSpace.single (idx k) 1) y := by
+  intro m
+  induction m with
+  | zero =>
+      intro idx y
+      simp only [densityMthDerivOnEuclid_zero, recD]
+  | succ m ih =>
+      intro idx y
+      rw [densityMthDerivOnEuclid_succ, recD]
+      have hfun : densityMthDerivOnEuclid g α m (Fin.init idx) =
+          recD (densityOnEuclid (I := I) g α) m
+            (Fin.init (fun k => EuclideanSpace.single (idx k) 1)) := by
+        funext z
+        exact ih (Fin.init idx) z
+      rw [hfun]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
+    [SigmaCompactSpace M] in
+private theorem weightedInvGramMthDerivOnEuclid_eq_iteratedFDeriv
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (i j : Fin (Module.finrank ℝ E)) (m : ℕ)
+    (idx : Fin m → Fin (Module.finrank ℝ E)) {y : EuclN}
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    weightedInvGramMthDerivOnEuclid g α i j m idx y =
+      iteratedFDeriv ℝ m (weightedInvGramOnEuclid (I := I) g α i j) y
+        (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1) := by
+  rw [weightedInvGramMthDerivOnEuclid_eq_recD]
+  exact recD_eq_iterated_on (chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j) m _ y hy
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
+    [SigmaCompactSpace M] in
+private theorem densityMthDerivOnEuclid_eq_iteratedFDeriv
+    (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ)
+    (idx : Fin m → Fin (Module.finrank ℝ E)) {y : EuclN}
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    densityMthDerivOnEuclid g α m idx y =
+      iteratedFDeriv ℝ m (densityOnEuclid (I := I) g α) y
+        (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1) := by
+  rw [densityMthDerivOnEuclid_eq_recD]
+  exact recD_eq_iterated_on (chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (densityOnEuclid_contDiffOn (I := I) g α) m _ y hy
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma weightedInvGramMthDerivOnEuclid_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -153,45 +278,20 @@ lemma weightedInvGramMthDerivOnEuclid_contDiffOn
     ContDiffOn ℝ ∞ (weightedInvGramMthDerivOnEuclid (I := I) (M := M)
       g α i j m idx)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  induction m with
-  | zero =>
-      have h_eq : weightedInvGramMthDerivOnEuclid (I := I) (M := M)
-          g α i j 0 idx = weightedInvGramOnEuclid (I := I) g α i j := by
-        funext y
-        exact weightedInvGramMthDerivOnEuclid_zero
-          (I := I) (M := M) g α i j idx y
-      rw [h_eq]
-      exact weightedInvGramOnEuclid_contDiffOn (I := I) g α i j
-  | succ m ih =>
-      have h_inner :
-          ContDiffOn ℝ ∞ (weightedInvGramMthDerivOnEuclid (I := I) (M := M)
-            g α i j m (Fin.init idx))
-            (chartTargetEuclid (I := I) (M := M) α) :=
-        ih (Fin.init idx)
-      have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-        chartTargetEuclid_isOpen (I := I) (M := M) α
-      have h_fderiv :
-          ContDiffOn ℝ ∞ (fun y => fderiv ℝ
-            (weightedInvGramMthDerivOnEuclid (I := I) (M := M)
-              g α i j m (Fin.init idx)) y)
-            (chartTargetEuclid (I := I) (M := M) α) :=
-        ((contDiffOn_infty_iff_fderiv_of_isOpen h_open).1 h_inner).2
-      have h_eval : ContDiff ℝ ∞
-          (fun (L : EuclN →L[ℝ] ℝ) =>
-            L (EuclideanSpace.single (idx (Fin.last m)) 1)) :=
-        (ContinuousLinearMap.apply ℝ ℝ
-          (EuclideanSpace.single (idx (Fin.last m)) (1 : ℝ))).contDiff
-      have h_eq : weightedInvGramMthDerivOnEuclid (I := I) (M := M)
-          g α i j (m + 1) idx =
-          (fun y => (fderiv ℝ
-              (weightedInvGramMthDerivOnEuclid (I := I) (M := M)
-                g α i j m (Fin.init idx)) y)
-            (EuclideanSpace.single (idx (Fin.last m)) 1)) := by
-        funext y
-        exact weightedInvGramMthDerivOnEuclid_succ
-          (I := I) (M := M) g α i j m idx y
-      rw [h_eq]
-      exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
+  have hU : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hmain : ContDiffOn ℝ ∞ (fun y =>
+      iteratedFDeriv ℝ m (weightedInvGramOnEuclid (I := I) g α i j) y
+        (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1))
+      (chartTargetEuclid (I := I) (M := M) α) :=
+    contDiffOn_iteratedFDeriv_right_apply hU
+      (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j) m _
+  rw [hU.contDiffOn_iff]
+  intro y hy
+  exact ContDiffAt.congr_of_eventuallyEq (hmain.contDiffAt (hU.mem_nhds hy))
+    (by
+      filter_upwards [hU.mem_nhds hy] with z hz
+      exact weightedInvGramMthDerivOnEuclid_eq_iteratedFDeriv g α i j m idx hz)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma densityMthDerivOnEuclid_contDiffOn
@@ -199,45 +299,20 @@ lemma densityMthDerivOnEuclid_contDiffOn
     (m : ℕ) (idx : Fin m → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (densityMthDerivOnEuclid (I := I) (M := M) g α m idx)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  induction m with
-  | zero =>
-      have h_eq : densityMthDerivOnEuclid (I := I) (M := M)
-          g α 0 idx = densityOnEuclid (I := I) g α := by
-        funext y
-        exact densityMthDerivOnEuclid_zero
-          (I := I) (M := M) g α idx y
-      rw [h_eq]
-      exact densityOnEuclid_contDiffOn (I := I) g α
-  | succ m ih =>
-      have h_inner :
-          ContDiffOn ℝ ∞ (densityMthDerivOnEuclid (I := I) (M := M)
-            g α m (Fin.init idx))
-            (chartTargetEuclid (I := I) (M := M) α) :=
-        ih (Fin.init idx)
-      have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-        chartTargetEuclid_isOpen (I := I) (M := M) α
-      have h_fderiv :
-          ContDiffOn ℝ ∞ (fun y => fderiv ℝ
-            (densityMthDerivOnEuclid (I := I) (M := M)
-              g α m (Fin.init idx)) y)
-            (chartTargetEuclid (I := I) (M := M) α) :=
-        ((contDiffOn_infty_iff_fderiv_of_isOpen h_open).1 h_inner).2
-      have h_eval : ContDiff ℝ ∞
-          (fun (L : EuclN →L[ℝ] ℝ) =>
-            L (EuclideanSpace.single (idx (Fin.last m)) 1)) :=
-        (ContinuousLinearMap.apply ℝ ℝ
-          (EuclideanSpace.single (idx (Fin.last m)) (1 : ℝ))).contDiff
-      have h_eq : densityMthDerivOnEuclid (I := I) (M := M)
-          g α (m + 1) idx =
-          (fun y => (fderiv ℝ
-              (densityMthDerivOnEuclid (I := I) (M := M)
-                g α m (Fin.init idx)) y)
-            (EuclideanSpace.single (idx (Fin.last m)) 1)) := by
-        funext y
-        exact densityMthDerivOnEuclid_succ
-          (I := I) (M := M) g α m idx y
-      rw [h_eq]
-      exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
+  have hU : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hmain : ContDiffOn ℝ ∞ (fun y =>
+      iteratedFDeriv ℝ m (densityOnEuclid (I := I) g α) y
+        (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1))
+      (chartTargetEuclid (I := I) (M := M) α) :=
+    contDiffOn_iteratedFDeriv_right_apply hU
+      (densityOnEuclid_contDiffOn (I := I) g α) m _
+  rw [hU.contDiffOn_iff]
+  intro y hy
+  exact ContDiffAt.congr_of_eventuallyEq (hmain.contDiffAt (hU.mem_nhds hy))
+    (by
+      filter_upwards [hU.mem_nhds hy] with z hz
+      exact densityMthDerivOnEuclid_eq_iteratedFDeriv g α m idx hz)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma weightedInvGramMthDerivOnEuclid_continuousOn

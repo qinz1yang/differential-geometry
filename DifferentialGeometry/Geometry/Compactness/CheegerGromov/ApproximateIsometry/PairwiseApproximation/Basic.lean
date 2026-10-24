@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Congruence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
 import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -49,31 +50,10 @@ theorem exists_partial_diffeomorph_metric_approximation
       Metric.closedBall Ok r ⊆ Phi.source ∧
       Phi Ok = Oℓ ∧
       Nonempty (PartialDiffeomorphMetricApproximation (I := I) (Metric.closedBall Ok r) ε p Phi g h) := by
-  obtain ⟨Φ, hsrc, htgt, hEq⟩ := exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on hloc hU hinj
-  have hclosed_sub : Metric.closedBall Ok r ⊆ Φ.source := by rw [hsrc]; exact hKU
-  have hev_fwd : ∀ x ∈ Metric.closedBall Ok r, (Φ : M → N) =ᶠ[nhds x] F := fun x hx =>
-    Filter.eventuallyEq_of_mem (hU.mem_nhds (hKU hx)) hEq
-  have fwdΦ : MapMetricApproximationOn (I := I) (Metric.closedBall Ok r) ε p (Φ : M → N) g h :=
-    hfwd.congr hev_fwd
-  have hsymmEq : Set.EqOn (Φ.symm : N → M) (Function.invFunOn F U) Φ.target := by
-    intro z hz
-    rw [htgt] at hz
-    obtain ⟨x, hxU, rfl⟩ := hz
-    have hΦx : (Φ : M → N) x = F x := hEq hxU
-    have h1 : (Φ.symm : N → M) (F x) = x := by
-      rw [← hΦx]; exact Φ.toPartialEquiv.left_inv (by rw [hsrc]; exact hxU)
-    have h2 : Function.invFunOn F U (F x) = x := hinj.leftInvOn_invFunOn hxU
-    rw [h1, h2]
-  have hsetEq : (Φ : M → N) '' Metric.closedBall Ok r = F '' Metric.closedBall Ok r :=
-    Set.EqOn.image_eq (fun x hx => hEq (hKU hx))
-  have revΦ : MapMetricApproximationOn (I := I) ((Φ : M → N) '' Metric.closedBall Ok r) ε p
-      (Φ.symm : N → M) h g := by
-    rw [hsetEq]
-    refine hrev.congr (fun y hy => ?_)
-    have hy_target : y ∈ Φ.target := by rw [htgt]; exact Set.image_mono hKU hy
-    exact Filter.eventuallyEq_of_mem (Φ.open_target.mem_nhds hy_target) hsymmEq
-  exact ⟨Φ, hclosed_sub, (hEq hOkU).trans hbase,
-    ⟨{ source_sub := hclosed_sub, forward := fwdΦ, reverse := revΦ }⟩⟩
+  obtain ⟨Φ, hKsub, hEq, happ⟩ :=
+    exists_partial_diffeomorph_metric_approximation_of_subset
+      g h U hU (Metric.closedBall Ok r) hKU F hloc hinj ε p hfwd hrev
+  exact ⟨Φ, hKsub, (hEq hOkU).trans hbase, happ⟩
 
 end Glue
 

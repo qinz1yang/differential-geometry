@@ -27,61 +27,34 @@ lemma chartRSTwist_opNorm_le
     ‖chartRSTwist (I := I) (M := M) α b r s T‖ ≤
       ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
         ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r * ‖T‖ := by
-  classical
-  refine ContinuousLinearMap.opNorm_le_bound _ ?_ ?_
-  · have : (0 : ℝ) ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
-        ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r * ‖T‖ := by positivity
-    exact this
-  intro α'
-  rw [chartRSTwist_apply]
-  have hA :
-      ‖α'.compContinuousLinearMap
-          (fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b)‖ ≤
-        ‖α'‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r := by
-    have h := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
-      α' (fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b)
-    simpa [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
-  set u : Tensor0SModel r ℝ E :=
-    α'.compContinuousLinearMap
-      (fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b) with hu_def
-  have hB : ‖T u‖ ≤ ‖T‖ * ‖u‖ := T.le_opNorm u
-  have hC :
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b)‖ ≤
-        ‖T u‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s := by
-    have h := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
-      (T u) (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b)
-    simpa [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
-  have hCsorted :
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b)‖ ≤
-        ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s * ‖T u‖ := by
-    calc
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b)‖
-          ≤ ‖T u‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s := hC
-      _ = ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s * ‖T u‖ := by ring
-  have h_pow_nn : 0 ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s := by positivity
-  have h_T_le : ‖T u‖ ≤ ‖T‖ *
-    (‖α'‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r) := by
-    calc
-      ‖T u‖ ≤ ‖T‖ * ‖u‖ := hB
-      _ ≤ ‖T‖ * (‖α'‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r) := by
-            have h_T_nn : 0 ≤ ‖T‖ := norm_nonneg _
-            exact mul_le_mul_of_nonneg_left hA h_T_nn
-  have h_combined :
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b)‖ ≤
-        ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
-          (‖T‖ * (‖α'‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r)) :=
-    hCsorted.trans <| mul_le_mul_of_nonneg_left h_T_le h_pow_nn
-  have h_final :
-      ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
-          (‖T‖ * (‖α'‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r)) =
-        ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
-          ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r * ‖T‖ * ‖α'‖ := by ring
-  rw [h_final] at h_combined
-  exact h_combined
+  unfold chartRSTwist
+  set A := ContinuousMultilinearMap.compContinuousLinearMapL
+    (F := ℝ) (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b) with hA_def
+  set B := ContinuousMultilinearMap.compContinuousLinearMapL
+    (F := ℝ) (fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b) with hB_def
+  have hA : ‖A‖ ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s := by
+    rw [hA_def]
+    simpa [Finset.prod_const, Fintype.card_fin] using
+      (ContinuousMultilinearMap.norm_compContinuousLinearMapL_le
+        (G := ℝ) (f := fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b))
+  have hB : ‖B‖ ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r := by
+    rw [hB_def]
+    simpa [Finset.prod_const, Fintype.card_fin] using
+      (ContinuousMultilinearMap.norm_compContinuousLinearMapL_le
+        (G := ℝ) (f := fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b))
+  calc
+    ‖A.comp (T.comp B)‖ ≤ ‖A‖ * ‖T.comp B‖ :=
+      ContinuousLinearMap.opNorm_comp_le (h := A) (T.comp B)
+    _ ≤ ‖A‖ * (‖T‖ * ‖B‖) :=
+      mul_le_mul_of_nonneg_left
+        (ContinuousLinearMap.opNorm_comp_le (h := T) B) (norm_nonneg A)
+    _ ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
+          (‖T‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r) :=
+      mul_le_mul hA (mul_le_mul_of_nonneg_left hB (norm_nonneg T))
+        (mul_nonneg (norm_nonneg T) (norm_nonneg B))
+        (pow_nonneg (norm_nonneg _) s)
+    _ = ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ s *
+          ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ r * ‖T‖ := by ring
 
 omit [T2Space M] in
 lemma chartRSTwistInv_opNorm_le
@@ -89,61 +62,34 @@ lemma chartRSTwistInv_opNorm_le
     ‖chartRSTwistInv (I := I) (M := M) α b r s T‖ ≤
       ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
         ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r * ‖T‖ := by
-  classical
-  refine ContinuousLinearMap.opNorm_le_bound _ ?_ ?_
-  · have : (0 : ℝ) ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
-        ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r * ‖T‖ := by positivity
-    exact this
-  intro α'
-  rw [chartRSTwistInv_apply]
-  have hA :
-      ‖α'.compContinuousLinearMap
-          (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)‖ ≤
-        ‖α'‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r := by
-    have h := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
-      α' (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)
-    simpa [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
-  set u : Tensor0SModel r ℝ E :=
-    α'.compContinuousLinearMap
-      (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b) with hu_def
-  have hB : ‖T u‖ ≤ ‖T‖ * ‖u‖ := T.le_opNorm u
-  have hC :
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b)‖ ≤
-        ‖T u‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s := by
-    have h := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
-      (T u) (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b)
-    simpa [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
-  have hCsorted :
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b)‖ ≤
-        ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s * ‖T u‖ := by
-    calc
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b)‖
-          ≤ ‖T u‖ * ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s := hC
-      _ = ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s * ‖T u‖ := by ring
-  have h_pow_nn : 0 ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s := by positivity
-  have h_T_le : ‖T u‖ ≤ ‖T‖ *
-    (‖α'‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r) := by
-    calc
-      ‖T u‖ ≤ ‖T‖ * ‖u‖ := hB
-      _ ≤ ‖T‖ * (‖α'‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r) := by
-            have h_T_nn : 0 ≤ ‖T‖ := norm_nonneg _
-            exact mul_le_mul_of_nonneg_left hA h_T_nn
-  have h_combined :
-      ‖(T u).compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b)‖ ≤
-        ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
-          (‖T‖ * (‖α'‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r)) :=
-    hCsorted.trans <| mul_le_mul_of_nonneg_left h_T_le h_pow_nn
-  have h_final :
-      ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
-          (‖T‖ * (‖α'‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r)) =
-        ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
-          ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r * ‖T‖ * ‖α'‖ := by ring
-  rw [h_final] at h_combined
-  exact h_combined
+  unfold chartRSTwistInv
+  set A := ContinuousMultilinearMap.compContinuousLinearMapL
+    (F := ℝ) (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b) with hA_def
+  set B := ContinuousMultilinearMap.compContinuousLinearMapL
+    (F := ℝ) (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b) with hB_def
+  have hA : ‖A‖ ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s := by
+    rw [hA_def]
+    simpa [Finset.prod_const, Fintype.card_fin] using
+      (ContinuousMultilinearMap.norm_compContinuousLinearMapL_le
+        (G := ℝ) (f := fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b))
+  have hB : ‖B‖ ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r := by
+    rw [hB_def]
+    simpa [Finset.prod_const, Fintype.card_fin] using
+      (ContinuousMultilinearMap.norm_compContinuousLinearMapL_le
+        (G := ℝ) (f := fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))
+  calc
+    ‖A.comp (T.comp B)‖ ≤ ‖A‖ * ‖T.comp B‖ :=
+      ContinuousLinearMap.opNorm_comp_le (h := A) (T.comp B)
+    _ ≤ ‖A‖ * (‖T‖ * ‖B‖) :=
+      mul_le_mul_of_nonneg_left
+        (ContinuousLinearMap.opNorm_comp_le (h := T) B) (norm_nonneg A)
+    _ ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
+          (‖T‖ * ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r) :=
+      mul_le_mul hA (mul_le_mul_of_nonneg_left hB (norm_nonneg T))
+        (mul_nonneg (norm_nonneg T) (norm_nonneg B))
+        (pow_nonneg (norm_nonneg _) s)
+    _ = ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ^ s *
+          ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ^ r * ‖T‖ := by ring
 
 end TensorSpectral
 end Parabolic

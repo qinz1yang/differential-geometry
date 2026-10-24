@@ -57,68 +57,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem image_interior_mem_nhds (hE : Module.finrank ℝ E = 3) {e : M → N}
     (he : Continuous e) (hinj : Injective e) {x : M} (hx : I.IsInteriorPoint x) :
     e '' (I.interior M) ∈ 𝓝 (e x) := by
-  let φ := chartAt H x
-  have hxφ : x ∈ φ.source := mem_chart_source H x
-  have hy₀ : I (φ x) ∈ interior (range I) :=
-    (DifferentialGeometry.Topology.isInteriorPoint_iff_any_chart I hxφ).mp hx
-  let U₀ : Set E := interior (range I) ∩ I.symm ⁻¹' φ.target
-  have hU₀ : IsOpen U₀ :=
-    isOpen_interior.inter (φ.open_target.preimage I.continuous_symm)
-  have hy₀U : I (φ x) ∈ U₀ := ⟨hy₀, by simpa using φ.map_source hxφ⟩
-  let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-    ContinuousLinearEquiv.ofFinrankEq (by simp [hE])
-  let U'' : Set (EuclideanSpace ℝ (Fin 3)) := L.symm ⁻¹' U₀
-  have hU'' : IsOpen U'' := hU₀.preimage L.symm.continuous
-  let ρ : E → M := fun z => φ.symm (I.symm z)
-  have hρc : ContinuousOn ρ U₀ := by
-    refine φ.continuousOn_symm.comp I.continuous_symm.continuousOn ?_
-    intro z hz
-    exact hz.2
-  have hρi : InjOn ρ U₀ := by
-    intro z hz z' hz' h
-    have h1 : I (φ (ρ z)) = z := by
-      have : φ (ρ z) = I.symm z := φ.right_inv hz.2
-      rw [this]; exact I.right_inv (interior_subset hz.1)
-    have h2 : I (φ (ρ z')) = z' := by
-      have : φ (ρ z') = I.symm z' := φ.right_inv hz'.2
-      rw [this]; exact I.right_inv (interior_subset hz'.1)
-    rw [← h1, ← h2, h]
-  let f : U'' → N := fun z => e (ρ (L.symm z.1))
-  have hfc : Continuous f := by
-    refine he.comp ?_
-    have : ContinuousOn (fun z : EuclideanSpace ℝ (Fin 3) => ρ (L.symm z)) U'' :=
-      hρc.comp L.symm.continuous.continuousOn (fun z hz => hz)
-    exact this.comp_continuous continuous_subtype_val (fun z => z.2)
-  have hfi : Injective f := by
-    intro z z' h
-    have := hρi (show L.symm z.1 ∈ U₀ from z.2) (show L.symm z'.1 ∈ U₀ from z'.2) (hinj h)
-    exact Subtype.ext (L.symm.injective this)
-  have hopen : IsOpen (range f) :=
-    DifferentialGeometry.Topology.isOpen_range_of_isOpen_of_continuous_injective_real
-      (𝓡 3) hU'' f hfc hfi
-  have hrange : range f ⊆ e '' (I.interior M) := by
-    rintro _ ⟨z, rfl⟩
-    refine ⟨ρ (L.symm z.1), ?_, rfl⟩
-    have hz : L.symm z.1 ∈ U₀ := z.2
-    have hmem : ρ (L.symm z.1) ∈ φ.source := φ.map_target hz.2
-    have : I.IsInteriorPoint (ρ (L.symm z.1)) := by
-      refine (DifferentialGeometry.Topology.isInteriorPoint_iff_any_chart I hmem).mpr ?_
-      have h1 : φ (ρ (L.symm z.1)) = I.symm (L.symm z.1) := φ.right_inv hz.2
-      rw [h1, I.right_inv (interior_subset hz.1)]
-      exact hz.1
-    exact this
-  have hxmem : e x ∈ range f := by
-    refine ⟨⟨L (I (φ x)), by simpa [U''] using hy₀U⟩, ?_⟩
-    change e (ρ (L.symm (L (I (φ x))))) = e x
-    simp only [ContinuousLinearEquiv.symm_apply_apply, ρ]
-    rw [I.left_inv, φ.left_inv hxφ]
-  exact Filter.mem_of_superset (hopen.mem_nhds hxmem) hrange
+  exact (DifferentialGeometry.Topology.isOpen_image_interior_of_injective_continuous
+    (F := EuclideanSpace ℝ (Fin 3)) I (by simp [hE]) he hinj).mem_nhds
+      ⟨x, hx, rfl⟩
 
 theorem isOpen_image_interior (hE : Module.finrank ℝ E = 3) {e : M → N}
-    (he : Continuous e) (hinj : Injective e) : IsOpen (e '' (I.interior M)) := by
-  rw [isOpen_iff_mem_nhds]
-  rintro _ ⟨x, hx, rfl⟩
-  exact image_interior_mem_nhds I hE he hinj hx
+    (he : Continuous e) (hinj : Injective e) : IsOpen (e '' (I.interior M)) :=
+  DifferentialGeometry.Topology.isOpen_image_interior_of_injective_continuous
+    (F := EuclideanSpace ℝ (Fin 3)) I (by simp [hE]) he hinj
 
 end Open
 
@@ -142,7 +88,7 @@ theorem hasInvarianceOfDomain_of_equiv {E F : Type*} [NormedAddCommGroup E] [Nor
   have hs' : L '' s ∈ nhds (L x) := L.toHomeomorph.isOpenMap.image_mem_nhds hs
   have hsub' : L '' s ⊆ g.source := by
     rintro _ ⟨y, hy, rfl⟩
-    show L.symm (L y) ∈ f.source
+    change L.symm (L y) ∈ f.source
     simpa using hsub hy
   have h := DifferentialGeometry.Topology.HasInvarianceOfDomain.invariance_of_domain hgc hs' hsub'
   have himg : g '' (L '' s) = L '' (f '' s) := by

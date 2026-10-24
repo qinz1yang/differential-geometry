@@ -1,9 +1,10 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
+import DifferentialGeometry.Analysis.Spectral.RayleighMinimizer
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -20,18 +21,20 @@ theorem least_ricci_eigenpair_eq_or_eq_neg
     (hminw : ∀ z : TangentSpace I x, g.inner x z z = 1 → ν ≤ ricciTensor g x z z)
     (hsimple : Module.End.eigenspace (ricciSharp g x).toLinearMap ν = Submodule.span ℝ {w}) :
     μ = ν ∧ (v = w ∨ v = -w) := by
-  have hRayleigh (a : ℝ) (z : TangentSpace I x) (hz : g.inner x z z = 1)
-      (he : ricciSharp g x z = a • z) : ricciTensor g x z z = a := by
-    rw [← inner_ricciSharp, he, map_smul, smul_apply, hz]
-    exact mul_one a
-  have heval : μ = ν := le_antisymm
-    ((hminv w hw).trans_eq (hRayleigh ν w hw hew))
-    ((hminw v hv).trans_eq (hRayleigh μ v hv hev))
-  refine ⟨heval, ?_⟩
-  apply DifferentialGeometry.Analysis.eq_or_eq_neg_of_unit_of_mem_span
-    (g.inner x).toBilinForm v w hv hw
-  rw [← hsimple]
-  exact Module.End.mem_eigenspace_iff.mpr (hev.trans (congrArg (fun a : ℝ ↦ a • v) heval))
+  exact rayleigh_minimizer_eq_or_eq_neg (V := TangentSpace I x)
+    ((ricciSharp g x).toLinearMap) ((g.inner x).toBilinForm)
+    hv hw hev hew
+    (fun z hz => by
+      change g.inner x z z = 1 at hz
+      change μ ≤ g.inner x (ricciSharp g x z) z
+      rw [inner_ricciSharp]
+      exact hminv z hz)
+    (fun z hz => by
+      change g.inner x z z = 1 at hz
+      change ν ≤ g.inner x (ricciSharp g x z) z
+      rw [inner_ricciSharp]
+      exact hminw z hz)
+    hsimple
 
 theorem least_ricci_eigenpair_eq_of_positive_functional
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -47,7 +50,20 @@ theorem least_ricci_eigenpair_eq_of_positive_functional
     (hsimple : Module.End.eigenspace (ricciSharp g x).toLinearMap ν = Submodule.span ℝ {w})
     (hvpos : 0 < ℓ v) (hwpos : 0 < ℓ w) : μ = ν ∧ v = w := by
   obtain ⟨hμ, h | h⟩ :=
-    least_ricci_eigenpair_eq_or_eq_neg g x μ ν v w hv hw hev hew hminv hminw hsimple
+    rayleigh_minimizer_eq_or_eq_neg (V := TangentSpace I x)
+      ((ricciSharp g x).toLinearMap) ((g.inner x).toBilinForm)
+      hv hw hev hew
+      (fun z hz => by
+        change g.inner x z z = 1 at hz
+        change μ ≤ g.inner x (ricciSharp g x z) z
+        rw [inner_ricciSharp]
+        exact hminv z hz)
+      (fun z hz => by
+        change g.inner x z z = 1 at hz
+        change ν ≤ g.inner x (ricciSharp g x z) z
+        rw [inner_ricciSharp]
+        exact hminw z hz)
+      hsimple
   · exact ⟨hμ, h⟩
   · rw [h, map_neg] at hvpos
     linarith

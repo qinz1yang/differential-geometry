@@ -7,8 +7,11 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.Homotopy.Path
 import DifferentialGeometry.Topology.PiecewiseLinear.SquareCrossingChain
+import DifferentialGeometry.Analysis.Convex.PathConnected
+import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 
 open Set Topology
+open scoped Uniformity
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -16,55 +19,22 @@ theorem exists_pos_forall_exists_path_dist_lt {α : Type*} [MetricSpace α] {S :
     (hS : IsCompact S) [LocallyPathConnectedSpace S] {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ δ > 0, ∀ x y : S, dist x y < δ → ∃ γ : Path x y, ∀ t, dist (γ t) x < ρ := by
   have : CompactSpace S := isCompact_iff_compactSpace.mp hS
-  have hV : ∀ x : S, ∃ V : Set S, V ∈ 𝓝 x ∧ IsPathConnected V ∧
-      V ⊆ Metric.ball x (ρ / 2) := fun x => by
-    obtain ⟨V, ⟨hVn, hVp⟩, hVs⟩ :=
-      (path_connected_basis x).mem_iff.mp (Metric.ball_mem_nhds x (half_pos hρ))
-    exact ⟨V, hVn, hVp, hVs⟩
-  choose V hVn hVp hVs using hV
-  obtain ⟨δ, hδ, hleb⟩ := lebesgue_number_lemma_of_metric (s := (univ : Set S))
-    (c := fun x => interior (V x)) isCompact_univ (fun x => isOpen_interior)
-    (fun x _ => mem_iUnion.mpr ⟨x, mem_interior_iff_mem_nhds.mpr (hVn x)⟩)
+  let U : Set (S × S) := {p | dist p.1 p.2 < ρ}
+  have hU : U ∈ 𝓤 S := by
+    simpa only [U] using Metric.dist_mem_uniformity (α := S) hρ
+  obtain ⟨V, hV, hpath⟩ :=
+    LocallyPathConnectedSpace.exists_uniform_path_diameter (α := S) hU
+  rcases Metric.mem_uniformity_dist.mp hV with ⟨δ, hδ, hVsub⟩
   refine ⟨δ, hδ, fun x y hxy => ?_⟩
-  obtain ⟨z, hz⟩ := hleb x (mem_univ x)
-  have hx : x ∈ V z := interior_subset (hz (Metric.mem_ball_self hδ))
-  have hy : y ∈ V z := interior_subset (hz (by rw [Metric.mem_ball, dist_comm]; exact hxy))
-  obtain ⟨γ, hγ⟩ := (hVp z).joinedIn x hx y hy
+  obtain ⟨γ, hγ⟩ := hpath x y (hVsub hxy)
   refine ⟨γ, fun t => ?_⟩
-  have h1 := hVs z (hγ t)
-  have h2 := hVs z hx
-  rw [Metric.mem_ball] at h1 h2
-  calc dist (γ t) x ≤ dist (γ t) z + dist z x := dist_triangle _ _ _
-    _ < ρ / 2 + ρ / 2 := add_lt_add h1 (by rw [dist_comm]; exact h2)
-    _ = ρ := by ring
+  have hlt : dist x (γ t) < ρ := by simpa only [U, Set.mem_ofPred_eq] using hγ t
+  simpa only [dist_comm] using hlt
 
 theorem path_homotopic_of_forall_mem_convex {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {W B : Set E} (hB : Convex ℝ B) (hBW : B ⊆ W) {a b : W}
     (α β : Path a b) (hα : ∀ t, (α t : E) ∈ B) (hβ : ∀ t, (β t : E) ∈ B) : α.Homotopic β := by
-  refine ⟨{
-    toFun := fun q => ⟨(1 - (q.1 : ℝ)) • (α q.2 : E) + (q.1 : ℝ) • (β q.2 : E),
-      hBW (hB (hα q.2) (hβ q.2) (sub_nonneg.mpr q.1.2.2) q.1.2.1 (sub_add_cancel 1 _))⟩
-    continuous_toFun := by
-      refine Continuous.subtype_mk ?_ _
-      exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_subtype_val.comp (α.continuous.comp continuous_snd))).add
-        ((continuous_subtype_val.comp continuous_fst).smul
-          (continuous_subtype_val.comp (β.continuous.comp continuous_snd)))
-    map_zero_left := fun t => by
-      apply Subtype.ext
-      simp
-    map_one_left := fun t => by
-      apply Subtype.ext
-      simp
-    prop' := fun s x hx => by
-      apply Subtype.ext
-      rcases hx with rfl | hx
-      · simp only [ContinuousMap.coe_mk, Path.coe_toContinuousMap, Path.source]
-        rw [← add_smul, sub_add_cancel, one_smul]
-      · rw [mem_singleton_iff] at hx
-        subst hx
-        simp only [ContinuousMap.coe_mk, Path.coe_toContinuousMap, Path.target]
-        rw [← add_smul, sub_add_cancel, one_smul] }⟩
+  exact Convex.path_homotopic (B := B) (W := W) hB hBW α β hα hβ
 
 theorem exists_surface_path_homotopic_of_square {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {W S O₁ O₂ : Set E} (hW : IsOpen W) (hS : IsCompact S) (hSW : S ⊆ W)

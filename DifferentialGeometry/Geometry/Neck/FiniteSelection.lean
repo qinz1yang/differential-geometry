@@ -131,7 +131,7 @@ private theorem exists_finite_connected_spatial_neck_cover_containing_of_edist_e
   exact ⟨r, hr, exists_finite_connected_spatial_neck_cover_containing_of_scale_bound
     g hmetric hC hconn hA hAC neck hr (hsep.anti (by exact_mod_cast hrs)) hscale⟩
 
-open scoped Bundle in
+open scoped _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_finite_connected_spatial_neck_cover_containing

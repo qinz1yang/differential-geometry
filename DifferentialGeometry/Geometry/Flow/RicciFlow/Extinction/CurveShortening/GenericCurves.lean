@@ -20,13 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-private theorem isEmbedding_of_continuous_injective_of_compact {X Y : Type*}
-    [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [T2Space Y] {f : X → Y}
-    (hf : Continuous f) (hinj : Function.Injective f) : Topology.IsEmbedding f :=
-  (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap hf hinj
-    fun _ hs => (hs.isCompact.image hf).isClosed).toIsEmbedding
-
 def LoopFamilyEmbeddedOffFinset (γ : ℝ → ContinuousFreeLoop M) (J : Set ℝ) : Prop :=
   ∃ exceptional : Finset ℝ, ∀ t ∈ J, t ∉ exceptional → Topology.IsEmbedding (γ t)
 
@@ -55,7 +48,7 @@ theorem loopFamilyEmbeddedOffFinset_iff_injective [T2Space M]
     exact ⟨exceptional, fun t ht hne => (hexc t ht hne).injective⟩
   · rintro ⟨exceptional, hinj⟩
     exact ⟨exceptional, fun t ht hne =>
-      isEmbedding_of_continuous_injective_of_compact (γ t).continuous (hinj t ht hne)⟩
+      (Continuous.isClosedEmbedding (γ t).continuous (hinj t ht hne)).toIsEmbedding⟩
 
 theorem loopFamily_spacetimeMap_injOn_of_embeddedOffFinset (γ : ℝ → ContinuousFreeLoop M)
     {J : Set ℝ} (hemb : LoopFamilyEmbeddedOffFinset γ J) :

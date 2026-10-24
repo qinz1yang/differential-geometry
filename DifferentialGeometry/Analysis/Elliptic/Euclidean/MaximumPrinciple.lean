@@ -88,4 +88,56 @@ theorem le_of_laplacian_nonneg_of_le_frontier
       nlinarith
     linarith [hb y hy]
 
+theorem le_of_laplacian_nonneg_on_superlevel_of_le_frontier
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [Nontrivial E]
+    {q : E → ℝ} {s : Set E} {C : ℝ} (hs : IsCompact (closure s))
+    (hq : ContinuousOn q (closure s))
+    (hd : ∀ x ∈ interior s, C < q x → ContDiffAt ℝ 2 q x)
+    (hΔ : ∀ x ∈ interior s, C < q x → 0 ≤ Laplacian.laplacian q x)
+    (hb : ∀ x ∈ frontier s, q x ≤ C) : ∀ x ∈ closure s, q x ≤ C := by
+  intro x hx
+  by_contra hxC
+  have hxint : x ∈ interior s := by
+    by_contra hxi
+    exact hxC (hb x ⟨hx, hxi⟩)
+  let U : Set E := interior s ∩ {y | C < q y}
+  have hq_at (y : E) (hy : y ∈ interior s) : ContinuousAt q y :=
+    (hq y (subset_closure (interior_subset hy))).continuousAt
+      (mem_of_superset (isOpen_interior.mem_nhds hy)
+        (fun z hz => subset_closure (interior_subset hz)))
+  have hUopen : IsOpen U := by
+    rw [isOpen_iff_mem_nhds]
+    intro y hy
+    exact inter_mem (isOpen_interior.mem_nhds hy.1)
+      ((hq_at y hy.1).eventually (isOpen_Ioi.mem_nhds hy.2))
+  have hxU : x ∈ U := ⟨hxint, lt_of_not_ge hxC⟩
+  have hUsub : closure U ⊆ closure s :=
+    (closure_mono (fun y hy => hy.1)).trans (closure_mono interior_subset)
+  have hsU : IsCompact (closure U) :=
+    hs.of_isClosed_subset isClosed_closure hUsub
+  have hqU : ContinuousOn q (closure U) := hq.mono hUsub
+  have hdU : ∀ y ∈ interior U, ContDiffAt ℝ 2 q y := by
+    intro y hy
+    have hyU : y ∈ U := interior_subset hy
+    exact hd y hyU.1 hyU.2
+  have hΔU : ∀ y ∈ interior U, 0 ≤ Laplacian.laplacian q y := by
+    intro y hy
+    have hyU : y ∈ U := interior_subset hy
+    exact hΔ y hyU.1 hyU.2
+  have hbU : ∀ y ∈ frontier U, q y ≤ C := by
+    intro y hy
+    have hycl : y ∈ closure s := hUsub hy.1
+    by_cases hys : y ∈ interior s
+    · by_contra hyC
+      have hyU : y ∈ U := ⟨hys, lt_of_not_ge hyC⟩
+      have hyint : y ∈ interior U := by
+        rw [hUopen.interior_eq]
+        exact hyU
+      exact hy.2 hyint
+    · exact hb y ⟨hycl, hys⟩
+  have hmax := le_of_laplacian_nonneg_of_le_frontier
+    (f := q) (s := U) (C := C) hsU hqU.upperSemicontinuousOn hdU hΔU hbU
+  exact hxC (hmax x (subset_closure hxU))
+
 end DifferentialGeometry.Analysis

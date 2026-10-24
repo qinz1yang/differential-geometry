@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
 import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKL
+import DifferentialGeometry.Geometry.Metric.Product.Circle
 
 set_option autoImplicit false
 noncomputable section
@@ -77,23 +78,14 @@ theorem loopDist_pt_pt {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ) :
     |t - s - round ((t - s) / ℓ) * ℓ| ≤ ℓ / 2 ∧
       loopDist ℓ hℓ (loopPt ℓ z t) (loopPt ℓ z' s) =
         dist ((z, t) : sphereCylinder) (z', s + round ((t - s) / ℓ) * ℓ) := by
-  have hr := abs_sub_round ((t - s) / ℓ)
-  have hclose : |t - s - round ((t - s) / ℓ) * ℓ| ≤ ℓ / 2 := by
-    have h1 : t - s - round ((t - s) / ℓ) * ℓ = ((t - s) / ℓ - round ((t - s) / ℓ)) * ℓ := by
+  constructor
+  · have h1 : t - s - round ((t - s) / ℓ) * ℓ =
+        ((t - s) / ℓ - round ((t - s) / ℓ)) * ℓ := by
       field_simp
     rw [h1, abs_mul, abs_of_pos hℓ]
-    nlinarith
-  refine ⟨hclose, ?_⟩
-  have hcov : loopPt ℓ z' s = loopPt ℓ z' (s + round ((t - s) / ℓ) * ℓ) := by
-    have := (loopCoverS_eq_iff_FXC2 (ℓ := ℓ) 0 hℓ (x := (z', s))
-      (y := (z', s + round ((t - s) / ℓ) * ℓ))).mpr ⟨rfl, round ((t - s) / ℓ), rfl⟩
-    exact this
-  rw [hcov]
-  exact loopDist_eq_cylS_of_close ℓ 0 hℓ (z, t) (z', s + round ((t - s) / ℓ) * ℓ)
-    (by
-      change |t - (s + round ((t - s) / ℓ) * ℓ)| ≤ ℓ / 2
-      rw [abs_le] at hclose ⊢
-      constructor <;> linarith [hclose.1, hclose.2])
+    nlinarith [abs_sub_round ((t - s) / ℓ)]
+  · simpa only [loopPt] using
+      loopDist_eq_cylS_of_round_FXC2 ℓ 0 hℓ ((z, t) : sphereCylinder) (z', s)
 
 section Net
 

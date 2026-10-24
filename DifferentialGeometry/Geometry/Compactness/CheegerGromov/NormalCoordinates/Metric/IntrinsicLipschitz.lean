@@ -8,11 +8,11 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-open Bundle Set Manifold
+open Bundle Set _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -107,11 +107,11 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-open Bundle Set Manifold
+open Bundle Set _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

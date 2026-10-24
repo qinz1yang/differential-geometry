@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
 import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import DifferentialGeometry.Geometry.Metric.FirstVariation
 
 set_option autoImplicit false
 
@@ -167,43 +168,21 @@ theorem inner_minimizingDirection_geodesicFlow_eq_zero
     (hy : (g.geodesicFlow p τ).proj ≠ y) {u : E}
     (hu : u ∈ g.finiteMinimizingDirectionsTo {y} (g.geodesicFlow p τ).proj) :
     g.inner (g.geodesicFlow p τ).proj u (g.geodesicFlow p τ).snd = 0 := by
-  have hr1 : 1 ≤ r := le_trans (by norm_num) hr
   have hdom := g.geodesicFlowDomain_eq_univ hr hnorm
-  set x := (g.geodesicFlow p τ).proj with hx
-  set X : E := (g.geodesicFlow p τ).snd with hX
-  have key : ∀ (c : ℝ → M) (Y : E), c 0 = x →
-      HasMFDerivAt 𝓘(ℝ, ℝ) I c 0 ((1 : ℝ →L[ℝ] ℝ).smulRight Y) →
-      (∀ s, dist x y ≤ dist (c s) y) → g.inner x u Y ≤ 0 := by
-    intro c Y hc0 hc hfar
-    by_contra hpos
-    rw [not_le] at hpos
-    have hev := g.eventually_infDist_sub_le_finite_of_eq hr hnorm isClosed_singleton
-      (singleton_nonempty y) hc0 hc (fun h => hy (mem_singleton_iff.mp h)) hu
-      (c := -(g.inner x u Y) / 2) (by linarith)
-    obtain ⟨s, hs, hspos⟩ := (hev.and self_mem_nhdsWithin).exists
-    rw [infDist_singleton, infDist_singleton] at hs
-    have hs' : (0 : ℝ) < s := hspos
-    have := hfar s
-    nlinarith
   have hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => (g.geodesicFlow p (τ + s)).proj) 0
-      ((1 : ℝ →L[ℝ] ℝ).smulRight X) := by
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (g.geodesicFlow p τ).snd) := by
     have htr : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun σ : ℝ => τ + σ) 0 (1 : ℝ →L[ℝ] ℝ) :=
       hasMFDerivAt_iff_hasFDerivAt.mpr ((hasFDerivAt_id (0 : ℝ)).const_add τ)
     have hγt : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => (g.geodesicFlow p s).proj) (τ + 0)
-        ((1 : ℝ →L[ℝ] ℝ).smulRight X) := by
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (g.geodesicFlow p τ).snd) := by
       rw [add_zero]
-      exact g.hasMFDerivAt_geodesicFlow_proj hr1 (by rw [hdom]; exact mem_univ _)
+      exact g.hasMFDerivAt_geodesicFlow_proj (le_trans (by norm_num) hr)
+        (by rw [hdom]; exact mem_univ _)
     exact (hγt.comp 0 htr).congr_mfderiv (ContinuousLinearMap.ext fun _ => rfl)
-  have h1 := key (fun s => (g.geodesicFlow p (τ + s)).proj) X (by simp [hx])
-    hγ (fun s => hnear (τ + s))
-  have h2 := key (fun s => (g.geodesicFlow p (τ + -s)).proj) (-X) (by simp [hx])
-    (Bundle.ContMDiffRiemannianMetric.hasMFDerivAt_comp_neg hγ) (fun s => hnear (τ + -s))
-  have h2' : g.inner x u (-X) = -g.inner x u X := by
-    set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner x with hB
-    change B u (-X) = -(B u X)
-    rw [map_neg]
-  rw [h2'] at h2
-  linarith
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_zero_of_minimizingDirection_of_nearest
+    g hr hnorm (S := range fun t => (g.geodesicFlow p t).proj) hy
+    (fun z hz => by obtain ⟨t, rfl⟩ := hz; exact hnear t) hu (by simp) hγ
+    (Filter.Eventually.of_forall fun s => ⟨τ + s, rfl⟩)
 
 theorem dist_geodesicFlow_transverseShift_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

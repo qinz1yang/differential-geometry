@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CometricTraceSelf
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
@@ -70,10 +71,8 @@ private theorem trace_grid_of
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
-          (2 * (operatorFieldApplicationGdiag (E := E) i *
-              ∑ m ∈ Finset.range (i + 1),
-                S m * ∑ l ∈ Finset.range (i + 1 - m),
-                  (Module.finrank ℝ E : ℝ) ^ (p + 1) * CD l) + 2 * S i) *
+          (2 * operatorFieldCompositionGridConstant (E := E) 0 0 S
+              (fun l => (Module.finrank ℝ E : ℝ) ^ (p + 1) * CD l) i + 2 * S i) *
             ∑ k ∈ Finset.range (i + 1),
             Combinatorics.antidiagonalTupleGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
@@ -81,9 +80,8 @@ private theorem trace_grid_of
   classical
   let Φ : SmoothCcTensor g₀ (p + 2) p := cometricDoubleTraceField (I := I) g₀ p
   let fr : ℝ := Module.finrank ℝ E
-  let CQ : ℕ → ℝ := fun i => operatorFieldApplicationGdiag (E := E) i *
-    ∑ m ∈ Finset.range (i + 1),
-      S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l
+  let CQ : ℕ → ℝ := fun i =>
+    operatorFieldCompositionGridConstant (E := E) 0 0 S (fun l => fr ^ (p + 1) * CD l) i
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   intro g₁ P htie δ hδ_le hδ_nonneg hbound σ i x
   let b : ℕ → ℝ := fun j =>
@@ -105,90 +103,67 @@ private theorem trace_grid_of
   let W : SmoothCcTensor g₀ (p + 2) (p + 2) :=
     slotInsertEndoCc (I := I) (M := M) g₀ (p + 1)
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
-  have hW : ∀ l : ℕ,
-      riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
-        fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l) := by
-    intro l
+  have hW : ∀ (l : ℕ) (y : M),
+      riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) y
+          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection y) ≤
+        fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid
+          (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+            ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) l) := by
+    intro l y
     refine le_trans
       (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
         (I := I) (M := M) g₀ (p + 1)
-        (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) l x) ?_
+        (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) l y) ?_
     refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hfr (p + 1))
-    simpa only [b, Combinatorics.antidiagonalTupleGrid] using
-      hCD g₁ P htie hδ_le hδ_nonneg hbound l x
-  have hgrid_le : ∀ l, l < i + 1 →
-      Combinatorics.antidiagonalTupleGrid b l ≤ G := by
-    intro l hl
-    exact Finset.single_le_sum
-      (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
-      (Finset.mem_range.mpr hl)
-  have hcell : ∀ m ∈ Finset.range (i + 1),
-      riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + m) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) *
-        ∑ l ∈ Finset.range (i + 1 - m),
-          riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-            ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
-      (S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) * G := by
-    intro m hm
-    have hmle : m ≤ i := by
-      have := Finset.mem_range.mp hm
-      omega
-    have hsumW : (∑ l ∈ Finset.range (i + 1 - m),
-        riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x)) ≤
-        ∑ l ∈ Finset.range (i + 1 - m),
-          (fr ^ (p + 1) * CD l) * G := by
-      refine Finset.sum_le_sum fun l hl => ?_
-      have hli : l < i + 1 := by
-        have := Finset.mem_range.mp hl
-        omega
-      calc
-        _ ≤ fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l) := hW l
-        _ ≤ fr ^ (p + 1) * (CD l * G) := by
-          exact mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (hgrid_le l hli) (hCD_nn l))
-            (pow_nonneg hfr (p + 1))
-        _ = (fr ^ (p + 1) * CD l) * G := by ring
-    have hsumW_nn : 0 ≤ ∑ l ∈ Finset.range (i + 1 - m),
-        riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-          ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) :=
-      Finset.sum_nonneg fun l _ =>
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x _
-    calc
-      _ ≤ S m * ∑ l ∈ Finset.range (i + 1 - m),
-          riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-            ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) :=
-        mul_le_mul_of_nonneg_right (hS m x) hsumW_nn
-      _ ≤ S m * ∑ l ∈ Finset.range (i + 1 - m),
-          (fr ^ (p + 1) * CD l) * G :=
-        mul_le_mul_of_nonneg_left hsumW (hS_nn m)
-      _ = (S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) * G := by
-        rw [← Finset.sum_mul]
-        ring
+    simpa only [Combinatorics.antidiagonalTupleGrid, covariantJetFiberNormSqGrid] using
+      hCD g₁ P htie hδ_le hδ_nonneg hbound l y
   have hQ :
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
           ((iteratedCovGrad (I := I) g₀ (p + 2) p i
             (ccOperatorFieldComp (I := I) (M := M) g₀ (p + 2) (p + 2) p Φ W)).toSection x) ≤
         CQ i * G := by
-    refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
-        (I := I) (M := M) g₀ i (p + 2) (p + 2) p Φ W x) ?_
-    calc
-      operatorFieldApplicationGdiag (E := E) i * ∑ m ∈ Finset.range (i + 1),
-          riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + m) x
-              ((iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) *
-            ∑ l ∈ Finset.range (i + 1 - m),
-              riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
-                ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x)
-          ≤ operatorFieldApplicationGdiag (E := E) i * ∑ m ∈ Finset.range (i + 1),
-              (S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) * G :=
-        mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
-          (operatorFieldApplicationGdiag_nonneg (E := E) i)
-      _ = CQ i * G := by
-        dsimp only [CQ]
-        rw [← Finset.sum_mul]
-        ring
+    have hΦ : ∀ (i' : ℕ) (y : M),
+        riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i') y
+            ((iteratedCovGrad (I := I) g₀ (p + 2) p i' Φ).toSection y) ≤
+          S i' * Combinatorics.antidiagonalTupleGridWindow
+            (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+              ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) (i' + 0 + 1) := by
+      intro i' y
+      calc
+        _ ≤ S i' := hS i' y
+        _ = S i' * 1 := (mul_one _).symm
+        _ ≤ S i' * Combinatorics.antidiagonalTupleGridWindow
+              (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) (i' + 0 + 1) :=
+          mul_le_mul_of_nonneg_left
+            (Combinatorics.one_le_antidiagonalTupleGridWindow _
+              (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y) (by omega))
+            (hS_nn i')
+    have hW' : ∀ (l : ℕ) (y : M),
+        riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) y
+            ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection y) ≤
+          (fr ^ (p + 1) * CD l) * Combinatorics.antidiagonalTupleGridWindow
+            (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+              ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) (l + 0 + 1) := by
+      intro l y
+      calc
+        _ ≤ fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid
+              (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) l) := hW l y
+        _ = (fr ^ (p + 1) * CD l) * Combinatorics.antidiagonalTupleGrid
+              (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) l := by ring
+        _ ≤ (fr ^ (p + 1) * CD l) * Combinatorics.antidiagonalTupleGridWindow
+              (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
+                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) (l + 0 + 1) :=
+          mul_le_mul_of_nonneg_left
+            (Combinatorics.antidiagonalTupleGrid_le_window _
+              (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y) (by omega))
+            (mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l))
+    have hgen := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀
+      (p := p + 2) (a := p + 2) (b := p) 0 0 Φ W P hS_nn
+      (fun l => mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l)) hΦ hW' i x
+    exact hgen
   have hfixed :
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
           ((iteratedCovGrad (I := I) g₀ (p + 2) p i Φ).toSection x) ≤
@@ -229,9 +204,8 @@ theorem trace_grid_uniform
   let fr : ℝ := Module.finrank ℝ E
   let S : ℕ → ℝ := fun i => if i = 0 then fr ^ (p + 6) else 0
   let C : ℕ → ℝ := fun i =>
-    2 * (operatorFieldApplicationGdiag (E := E) i *
-      ∑ m ∈ Finset.range (i + 1),
-        S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) + 2 * S i
+    2 * operatorFieldCompositionGridConstant (E := E) 0 0 S
+      (fun l => fr ^ (p + 1) * CD l) i + 2 * S i
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   have hS_nn : ∀ i, 0 ≤ S i := by
     intro i
@@ -241,10 +215,9 @@ theorem trace_grid_uniform
     intro i
     dsimp only [C]
     exact add_nonneg
-      (mul_nonneg (by norm_num) (mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
-        (Finset.sum_nonneg fun m _ => mul_nonneg (hS_nn m)
-          (Finset.sum_nonneg fun l _ =>
-            mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l)))))
+      (mul_nonneg (by norm_num)
+        (operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hS_nn
+          (fun l => mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l)) i))
       (mul_nonneg (by norm_num) (hS_nn i))
   refine ⟨C, hC, ?_⟩
   intro g₀ g₁ P htie δ hδ_le hδ_nonneg hbound σ i x
@@ -324,17 +297,16 @@ theorem trace_grid_rf
   choose S hS_nn hS using hS_ex
   let fr : ℝ := Module.finrank ℝ E
   let C : ℕ → ℝ := fun i =>
-    2 * (operatorFieldApplicationGdiag (E := E) i *
-      ∑ m ∈ Finset.range (i + 1),
-        S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) + 2 * S i
+    2 * operatorFieldCompositionGridConstant (E := E) 0 0 S
+      (fun l => fr ^ (p + 1) * CD l) i + 2 * S i
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   have hC : ∀ i, 0 ≤ C i := by
     intro i
     dsimp only [C]
     exact add_nonneg
-      (mul_nonneg (by norm_num) (mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
-        (Finset.sum_nonneg fun m _ => mul_nonneg (hS_nn m)
-          (Finset.sum_nonneg fun l _ => mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l)))))
+      (mul_nonneg (by norm_num)
+        (operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hS_nn
+          (fun l => mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l)) i))
       (mul_nonneg (by norm_num) (hS_nn i))
   refine ⟨C, hC, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound σ i x

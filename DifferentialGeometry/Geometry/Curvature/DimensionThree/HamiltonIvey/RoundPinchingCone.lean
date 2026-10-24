@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Matrix.PosDef
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
 
 set_option autoImplicit false
 noncomputable section
@@ -284,23 +285,16 @@ theorem roundTracePinchingConeEuclidean_reaction_mem_posTangentCone
 theorem roundTracePinchingCone_third_eq_scalar
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ roundTracePinchingCone (1 / 3)) :
     A = (A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
-  have hshift : (-(A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) + A).PosSemidef := by
-    apply (posSemidef_shift_iff_min_eigenvalue hA.1 _).mpr
-    rw [← minimumRayleighQuotient3_eq_min_eigenvalue hA.1]
-    have hp := hA.2.2
-    change (1 / 3 : ℝ) * A.trace ≤ minimumRayleighQuotient3 A at hp
-    linarith
-  have htrace : (-(A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) + A).trace = 0 := by
-    simp only [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_one,
-      Fintype.card_fin, Nat.cast_ofNat, smul_eq_mul]
-    ring
-  have hzero := hshift.trace_eq_zero_iff.mp htrace
-  have hcancel : (-(A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) + A) +
-      (A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) = A := by
-    rw [neg_smul]
-    abel
-  rw [hzero, zero_add] at hcancel
-  exact hcancel.symm
+  simpa only [Fintype.card_fin, Nat.cast_ofNat] using
+    (DifferentialGeometry.Analysis.eq_smul_one_of_trace_div_card_le_eigenvalue
+      (A := A) hA.1 fun i => by
+        have hmin : (1 / 3 : ℝ) * A.trace ≤ hA.1.eigenvalues i := by
+          have hbound := hA.2.2
+          rw [minimumRayleighQuotient3_eq_min_eigenvalue hA.1] at hbound
+          refine hbound.trans ?_
+          change hA.1.eigenvalues₀ (Fin.last 2) ≤ hA.1.eigenvalues i
+          exact hA.1.eigenvalues₀_antitone (Fin.le_last _)
+        simpa only [div_eq_mul_inv, mul_comm, one_mul, Fintype.card_fin, Nat.cast_ofNat] using hmin)
 
 theorem matrix_eq_scalar_of_roundTracePinchingCone_tendsto
     {A : Matrix (Fin 3) (Fin 3) ℝ} {c : ℕ → ℝ}
@@ -308,8 +302,23 @@ theorem matrix_eq_scalar_of_roundTracePinchingCone_tendsto
     (hA : ∀ᶠ i in atTop, A ∈ roundTracePinchingCone (c i)) :
     A = (A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   obtain ⟨i, hi⟩ := hA.exists
-  apply roundTracePinchingCone_third_eq_scalar
-  refine ⟨hi.1, hi.2.1, ?_⟩
-  exact le_of_tendsto (hc.mul_const A.trace) (hA.mono fun _ h => h.2.2)
+  have hlim : (1 / 3 : ℝ) * A.trace ≤ minimumRayleighQuotient3 A :=
+    le_of_tendsto (hc.mul_const A.trace) (hA.mono fun _ h => h.2.2)
+  simpa only [Fintype.card_fin, Nat.cast_ofNat] using
+    (DifferentialGeometry.Analysis.eq_smul_one_of_trace_div_card_le_eigenvalue
+      (A := A) hi.1 fun j => by
+        have hbound : A.trace / 3 ≤ hi.1.eigenvalues j := by
+          have hmin := hlim
+          rw [minimumRayleighQuotient3_eq_min_eigenvalue hi.1] at hmin
+          have hle : hi.1.eigenvalues₀ 2 ≤ hi.1.eigenvalues j := by
+            change hi.1.eigenvalues₀ (Fin.last 2) ≤
+              hi.1.eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm j)
+            exact hi.1.eigenvalues₀_antitone (Fin.le_last _)
+          calc
+            A.trace / 3 = (1 / 3 : ℝ) * A.trace := by ring
+            _ ≤ minimumRayleighQuotient3 A := hlim
+            _ = hi.1.eigenvalues₀ 2 := minimumRayleighQuotient3_eq_min_eigenvalue hi.1
+            _ ≤ hi.1.eigenvalues j := hle
+        simpa only [div_eq_mul_inv, mul_comm, Fintype.card_fin, Nat.cast_ofNat] using hbound)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

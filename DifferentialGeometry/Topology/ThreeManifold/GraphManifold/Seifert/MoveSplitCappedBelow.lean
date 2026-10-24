@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
+import DifferentialGeometry.Topology.Compactness.UniformAvoidance
 
 set_option autoImplicit false
 
@@ -75,11 +76,14 @@ theorem exists_seam_avoid {T : SphericalTubeSystem Q.toClosedOrientedManifold}
     refine ⟨by rw [E.toTorus.seam_source]; constructor <;> norm_num, ?_⟩
     simp only [mem_preimage, mem_compl_iff, Z, mem_iUnion, mem_range, not_exists]
     exact fun a q => hdisj a q τ
-  obtain ⟨u, v, -, hv, hu, h0, huv⟩ :=
-    generalized_tube_lemma isCompact_univ isCompact_singleton hn hsub
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hv 0 (h0 rfl)
+  obtain ⟨ε, hε, hav⟩ :=
+    DifferentialGeometry.Topology.exists_pos_forall_ne_of_compact
+      (f := fun p : Torus × ℝ => p) continuous_id hn.isClosed_compl
+      (fun τ => by simpa using hsub ⟨mem_univ τ, by simp⟩)
   refine ⟨ε, hε, fun τ s hs a q he => ?_⟩
-  have hmem : (τ, s) ∈ n := huv ⟨hu (mem_univ τ), hball (by simpa [Real.dist_eq] using hs)⟩
+  have hmem : (τ, s) ∈ n := by
+    by_contra hnot
+    exact hav τ s hs hnot
   exact hmem.2 (mem_iUnion.mpr ⟨a, q, he⟩)
 
 theorem core_of_not_tube {T : SphericalTubeSystem Q.toClosedOrientedManifold} {x : Q.Carrier}

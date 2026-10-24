@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+import DifferentialGeometry.Topology.Covering.FibreLabel
 
 set_option autoImplicit false
 
@@ -43,24 +44,11 @@ variable {W : CompactCarrier.{u}} (R : CircleRegion W) {ι : Type*} [Topological
 theorem isClopen_label_base (hO : IsOpen O) (hsat : ∀ x y, R.proj x = R.proj y → x ∈ O → y ∈ O)
     (hlab : ContinuousOn lab O) (i : ι) :
     IsClopen ((Subtype.val : R.proj '' O → R.Base) ⁻¹' (R.proj '' (O ∩ lab ⁻¹' {i}))) := by
-  have hopen : ∀ j, IsOpen ((Subtype.val : R.proj '' O → R.Base) ⁻¹'
-      (R.proj '' (O ∩ lab ⁻¹' {j}))) := fun j =>
-    (R.isOpen_proj_image_label hO hlab j).preimage continuous_subtype_val
-  refine ⟨?_, hopen i⟩
-  have hcompl : ((Subtype.val : R.proj '' O → R.Base) ⁻¹' (R.proj '' (O ∩ lab ⁻¹' {i})))ᶜ =
-      ⋃ (j : ι) (_ : j ≠ i), (Subtype.val : R.proj '' O → R.Base) ⁻¹'
-        (R.proj '' (O ∩ lab ⁻¹' {j})) := by
-    ext ⟨b, hb⟩
-    simp only [mem_compl_iff, mem_preimage, mem_iUnion, exists_prop]
-    constructor
-    · intro hni
-      rw [← R.iUnion_proj_image_label (lab := lab)] at hb
-      obtain ⟨j, hj⟩ := mem_iUnion.mp hb
-      exact ⟨j, fun hji => hni (hji ▸ hj), hj⟩
-    · rintro ⟨j, hji, hj⟩ hi
-      exact Set.disjoint_left.mp (R.disjoint_proj_image_label hsat hlab hji) hj hi
-  rw [← isOpen_compl_iff, hcompl]
-  exact isOpen_iUnion fun j => isOpen_iUnion fun _ => hopen j
+  have hconn : ∀ b, IsPreconnected (R.proj ⁻¹' {b}) := fun b =>
+    DifferentialGeometry.Topology.isPreconnected_fibre_of_mem (p := R.proj)
+      (fun y => R.isPreconnected_proj_preimage y) b
+  exact DifferentialGeometry.Topology.isClopen_image_fibre_label
+    R.isOpenMap_proj hconn hO hsat hlab i
 
 end CircleRegion
 

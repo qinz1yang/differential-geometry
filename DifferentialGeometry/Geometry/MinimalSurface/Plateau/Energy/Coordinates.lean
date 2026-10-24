@@ -211,7 +211,6 @@ private theorem half_mul_le_of_le_two_mul {a b : ℝ} (h : a ≤ 2 * b) :
   simpa only [← mul_assoc, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_mul] using hh
 
 omit [FiniteDimensional ℝ E] in
-omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
@@ -342,7 +341,6 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
           ρ (U n z) * diskMapEnergyDensity g (U n) z ∂ν) hrestrict
   refine ⟨hv, ?_⟩
   simpa only [hweighted] using hbound
-omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_weighted_chart_energy_le_liminf

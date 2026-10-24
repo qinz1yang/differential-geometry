@@ -10,6 +10,7 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoff
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -93,14 +94,12 @@ private lemma exists_bound_of_contDiffOn_interior
     (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f y| ≤ C := by
-  classical
-  have hcont : ContinuousOn f K := (hf.continuousOn).mono hKsub
-  by_cases hKne : K.Nonempty
-  · have hcont_abs : ContinuousOn (fun y => |f y|) K :=
-      continuous_abs.comp_continuousOn hcont
-    obtain ⟨y₀, hy₀K, hy₀max⟩ := hK.exists_isMaxOn hKne hcont_abs
-    refine ⟨|f y₀|, abs_nonneg _, fun y hy => hy₀max hy⟩
-  · exact ⟨0, le_refl 0, fun y hy => absurd ⟨y, hy⟩ hKne⟩
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDerivWithin_bound_of_contDiffOn
+      isOpen_interior hf hK hKsub 0
+  refine ⟨C, hC_nn, fun y hy => ?_⟩
+  have h := hC y hy 0 le_rfl
+  simpa only [norm_iteratedFDerivWithin_zero, Real.norm_eq_abs] using h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma exists_uniform_bound_of_family
@@ -114,7 +113,7 @@ private lemma exists_uniform_bound_of_family
     exists_bound_of_contDiffOn_interior (I := I) α (hf i) hK hKsub
   choose C hC_nn hC_bd using hbound
   refine ⟨Finset.univ.sup' Finset.univ_nonempty C, ?_, ?_⟩
-  · exact le_trans (hC_nn (Classical.arbitrary ι))
+  · exact (hC_nn (Classical.arbitrary ι)).trans
       (Finset.le_sup' C (Finset.mem_univ (Classical.arbitrary ι)))
   · intro y hy i
     exact (hC_bd i y hy).trans (Finset.le_sup' C (Finset.mem_univ i))

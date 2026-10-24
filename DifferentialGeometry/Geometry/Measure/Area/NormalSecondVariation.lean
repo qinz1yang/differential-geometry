@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
 import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
+import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarization
 
 set_option autoImplicit false
 noncomputable section
@@ -23,35 +24,11 @@ namespace DifferentialGeometry.Geometry
 
 open Riemannian Riemannian.Variation Riemannian.CovariantDerivativeAlong
 
-private theorem normalSecondVariation_polarization
-    (N : TopologicalSpace.Opens ℂ) (z : N)
-    (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
-    (H : ℂ → ℂ → ℝ) (c : ℝ)
-    (hcoefdiag : ∀ v : ℂ, HasDerivAt (fun t => (G t).inner z v v) (-2 * c * H v v) 0)
-    (hHsum : ∀ v w : ℂ, H (v + w) (v + w) = H v v + 2 * H v w + H w w)
-    (v w : ℂ) :
-    HasDerivAt (fun t => (G t).inner z v w) (-2 * c * H v w) 0 := by
-  have hd := (((hcoefdiag (v + w)).sub (hcoefdiag v)).sub (hcoefdiag w)).div_const 2
-  have heq : (fun t => (G t).inner z v w) =ᶠ[𝓝 (0 : ℝ)]
-      fun t => ((G t).inner z (v + w) (v + w) - (G t).inner z v v -
-        (G t).inner z w w) / 2 := by
-    apply Eventually.of_forall
-    intro t
-    let L : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := (G t).inner z
-    have hsymm : L w v = L v w := (G t).symm z w v
-    change L v w = (L (v + w) (v + w) - L v v - L w w) / 2
-    simp only [map_add, _root_.add_apply, hsymm]
-    ring
-  apply (hd.congr_of_eventuallyEq heq).congr_deriv
-  change ((-2 * c * H (v + w) (v + w) - (-2 * c * H v v)) -
-    (-2 * c * H w w)) / 2 = -2 * c * H v w
-  rw [hHsum]
-  ring
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
+omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
 private theorem normalSecondVariation_mfderiv_slice
     (F : ℝ × ℂ → M) (t : ℝ) (q : ℂ)
     (hFd : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, E) F (t, q))
@@ -230,9 +207,22 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     change ℓ (Q (v + w) (v + w)) = ℓ (Q v v) + 2 * ℓ (Q v w) + ℓ (Q w w)
     simp only [map_add, _root_.add_apply, hsymm]
     ring
+  have hBquad (v w : ℂ) :
+      (-φ z * H (v + w) (v + w)) =
+        (-φ z * H v v) + 2 * (-φ z * H v w) + (-φ z * H w w) := by
+    rw [hHsum]
+    ring
+  have hdiag' (v : ℂ) : HasDerivAt (fun t => (G t).inner z v v)
+      (2 * (-φ z * H v v)) 0 := by
+    convert hcoefdiag v using 1
+    ring
   have hcoefmixed (v w : ℂ) : HasDerivAt (fun t => (G t).inner z v w)
       (-2 * φ z * H v w) 0 := by
-    exact normalSecondVariation_polarization N z G H (φ z) hcoefdiag hHsum v w
+    have h := DifferentialGeometry.Analysis.hasDerivAt_mixed_of_diagonal
+      (q := fun t => (G t).inner z) (B := fun v w => -φ z * H v w)
+      (fun t v w => (G t).symm z v w) hBquad hdiag' v w
+    convert h using 1
+    ring
   have hflowvelocity (x : M) :
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => Φ t x) 0 (1 : ℝ) : E) = X x := by
     exact normalSecondVariation_flow_velocity X hX hXc x

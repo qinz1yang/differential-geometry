@@ -75,23 +75,44 @@ theorem localClassRealizationLocallyConstant_iff_forall_isClopen
     (o : TangentOrientationSection M) :
     localClassRealizationLocallyConstant o ↔
       ∀ z : IntegralHomology M 3, IsClopen (realizationSet o z) := by
+  classical
   constructor
   · intro h z
-    refine ⟨?_, ?_⟩
-    · refine isOpen_compl_iff.mp ?_
-      rw [isOpen_iff_mem_nhds]
-      intro x hx
-      obtain ⟨U, hU, hxU, hconst⟩ := h z x
-      exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy hyS => hx ((hconst y hy).mp hyS)
-    · rw [isOpen_iff_mem_nhds]
-      intro x hx
-      obtain ⟨U, hU, hxU, hconst⟩ := h z x
-      exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy => (hconst y hy).mpr hx
+    have hf : IsLocallyConstant (fun x => realizationSet o z x) :=
+      (IsLocallyConstant.iff_exists_open (fun x => realizationSet o z x)).2 fun x => by
+        obtain ⟨U, hU, hxU, hconst⟩ := h z x
+        exact ⟨U, hU, hxU, fun y hy => propext (hconst y hy)⟩
+    have hset : realizationSet o z = {x | realizationSet o z x = True} := by
+      ext x
+      change realizationSet o z x ↔ realizationSet o z x = True
+      exact ⟨fun h => eq_true_intro h, fun h => by rw [h]; exact trivial⟩
+    rw [hset]
+    exact hf.isClopen_fiber True
   · intro h z x
-    by_cases hx : (realizationSet o z) x
-    · exact ⟨realizationSet o z, (h z).2, hx, fun y hy => ⟨fun _ => hx, fun _ => hy⟩⟩
-    · exact ⟨(realizationSet o z)ᶜ, (h z).1.isOpen_compl, hx,
-        fun y hy => ⟨fun hy' => absurd hy' hy, fun hxc => absurd hxc hx⟩⟩
+    have hf : IsLocallyConstant (fun x => realizationSet o z x) := by
+      rw [IsLocallyConstant.iff_isOpen_fiber]
+      intro y
+      change IsOpen {x | realizationSet o z x = y}
+      by_cases hy : y
+      · have hy' : y = True := propext ⟨fun _ => trivial, fun _ => hy⟩
+        have hset : {x | realizationSet o z x = y} = realizationSet o z := by
+          ext x
+          change realizationSet o z x = y ↔ realizationSet o z x
+          rw [hy']
+          exact ⟨fun h => by rw [h]; exact trivial, fun h => eq_true_intro h⟩
+        rw [hset]
+        exact (h z).isOpen
+      · have hy' : y = False := propext ⟨fun h => absurd h hy, fun h => False.elim h⟩
+        have hset : {x | realizationSet o z x = y} = (realizationSet o z)ᶜ := by
+          ext x
+          change realizationSet o z x = y ↔ ¬ realizationSet o z x
+          rw [hy']
+          exact ⟨fun h hx => by rw [h] at hx; exact hx, fun hx => eq_false_intro hx⟩
+        rw [hset]
+        exact (h z).isClosed.isOpen_compl
+    obtain ⟨U, hU, hxU, hconst⟩ :=
+      (IsLocallyConstant.iff_exists_open (fun x => realizationSet o z x)).1 hf x
+    exact ⟨U, hU, hxU, fun y hy => Iff.of_eq (hconst y hy)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

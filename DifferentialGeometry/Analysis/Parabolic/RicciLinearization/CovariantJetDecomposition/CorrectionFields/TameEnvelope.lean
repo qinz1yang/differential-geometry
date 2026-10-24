@@ -208,16 +208,16 @@ private theorem norm_convexCombination_le_of_le {V : Type*} [SeminormedAddCommGr
     [NormedSpace ℝ V] (x y : V) {s R : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) :
     ‖(1 - s) • x + s • y‖ ≤ R := by
+  have hx' : x ∈ Metric.closedBall (0 : V) R := by
+    rw [Metric.mem_closedBall, dist_zero_right]
+    exact hx
+  have hy' : y ∈ Metric.closedBall (0 : V) R := by
+    rw [Metric.mem_closedBall, dist_zero_right]
+    exact hy
   have h1ms : 0 ≤ 1 - s := sub_nonneg.mpr hs1
-  calc
-    ‖(1 - s) • x + s • y‖ ≤ ‖(1 - s) • x‖ + ‖s • y‖ := norm_add_le _ _
-    _ = (1 - s) * ‖x‖ + s * ‖y‖ := by
-      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-        abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    _ ≤ (1 - s) * R + s * R :=
-      add_le_add (mul_le_mul_of_nonneg_left hx h1ms)
-        (mul_le_mul_of_nonneg_left hy hs0)
-    _ = R := by rw [sub_mul, one_mul, sub_add_cancel]
+  have hconv := convex_closedBall (0 : V) R
+  have hmem := hconv (x := x) hx' (y := y) hy' (a := 1 - s) (b := s) h1ms hs0 (by ring)
+  rwa [Metric.mem_closedBall, dist_zero_right] at hmem
 
 private theorem norm_sq_convexCombination_le {V : Type*} [SeminormedAddCommGroup V]
     [NormedSpace ℝ V] (x y : V) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :

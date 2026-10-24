@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+import DifferentialGeometry.Geometry.Metric.Scaling
 
 set_option autoImplicit false
 
@@ -222,10 +223,8 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
 omit [SigmaCompactSpace M] in
 theorem scaleMetric_restrictOpen_eq (g : SmoothRiemannianMetric I3 M) (W : Opens M) {c : ℝ}
     (hc : 0 < c) :
-    scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rfl
+    scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W :=
+  DifferentialGeometry.scaleMetric_restrictOpen g W hc
 
 theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins
     [CompactSpace M] (g : SmoothRiemannianMetric I3 M) {R : ℝ} (hR : 0 < R) (U : Opens M)

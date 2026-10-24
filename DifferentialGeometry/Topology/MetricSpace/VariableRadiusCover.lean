@@ -102,24 +102,29 @@ theorem radius_le_of_maximal_doubling_ball (r : X → ℝ) (Z : Set X)
   have := hmax q hqZ hsub
   linarith
 
-theorem exists_finite_disjoint_ball_cover_of_bounded_radii
-    (htot : TotallyBounded (Set.univ : Set X)) (Z : Set X) (r : X → ℝ)
-    {rmin R : ℝ} (hmin : 0 < rmin) (hlower : ∀ p, rmin ≤ r p)
-    (hupper : ∀ p, r p ≤ R) :
-    ∃ I : Set X, I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (r i)) ∧
+theorem exists_finite_maximal_ball_cover_of_totallyBounded_candidates
+    {X : Type*} [MetricSpace X] {S : Set X} (hS : TotallyBounded S)
+    (Z : Set X) (r : X → ℝ) {rmin R : ℝ} (hmin : 0 < rmin)
+    (hlower : ∀ p, rmin ≤ r p) (hupper : ∀ p, r p ≤ R)
+    (hcand : ∀ v, (ball v (r v) ∩ Z).Nonempty → v ∈ S) :
+    ∃ I : Set X, I.Finite ∧
       (∀ i ∈ I, (ball i (r i) ∩ Z).Nonempty ∧
-        ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i) ∧
+        ∀ q, (ball q (r q) ∩ Z).Nonempty → ball i (r i) ⊆ ball q (r q) → r q ≤ 2 * r i) ∧
+      I.PairwiseDisjoint (fun i => ball i (r i)) ∧
+      (∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i) ∧
       Z ⊆ ⋃ i ∈ I, ball i (5 * r i) := by
   let V : Set X := {v | (ball v (r v) ∩ Z).Nonempty ∧
     ∀ q, (ball q (r q) ∩ Z).Nonempty →
       ball v (r v) ⊆ ball q (r q) → r q ≤ 2 * r v}
   have hpos : ∀ p, 0 < r p := fun p => hmin.trans_le (hlower p)
   obtain ⟨I, hIV, hfin, hdisj, hcover⟩ := exists_finite_disjoint_ball_selection
-    (htot.subset (subset_univ V)) r hmin (fun p _ => hlower p) (fun p _ => hupper p)
-  refine ⟨I, hfin, hdisj, ?_, ?_⟩
+    (hS.subset (fun v (hv : v ∈ V) => hcand v hv.1)) r hmin
+    (fun p _ => hlower p) (fun p _ => hupper p)
+  refine ⟨I, hfin, ?_, hdisj, ?_, ?_⟩
   · intro i hi
-    exact ⟨(hIV hi).1, fun q hq =>
-      radius_le_of_maximal_doubling_ball r Z (hIV hi).1 (hpos i) (hIV hi).2 hq⟩
+    exact hIV hi
+  · intro i hi q hq
+    exact radius_le_of_maximal_doubling_ball r Z (hIV hi).1 (hpos i) (hIV hi).2 hq
   · intro z hz
     obtain ⟨v, hvZ, hzv, hmax⟩ := exists_maximal_doubling_ball r Z hpos hupper
       (show (ball z (r z) ∩ Z).Nonempty from ⟨z, mem_ball_self (hpos z), hz⟩)
@@ -129,6 +134,20 @@ theorem exists_finite_disjoint_ball_cover_of_bounded_radii
       · exact hsub (mem_ball_self (hpos z))
     obtain ⟨i, hi, _, _, _, hsub⟩ := hcover v ⟨hvZ, hmax⟩
     exact mem_iUnion₂.mpr ⟨i, hi, hsub hzball⟩
+
+theorem exists_finite_disjoint_ball_cover_of_bounded_radii
+    (htot : TotallyBounded (Set.univ : Set X)) (Z : Set X) (r : X → ℝ)
+    {rmin R : ℝ} (hmin : 0 < rmin) (hlower : ∀ p, rmin ≤ r p)
+    (hupper : ∀ p, r p ≤ R) :
+    ∃ I : Set X, I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (r i)) ∧
+      (∀ i ∈ I, (ball i (r i) ∩ Z).Nonempty ∧
+        ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i) ∧
+      Z ⊆ ⋃ i ∈ I, ball i (5 * r i) := by
+  obtain ⟨I, hfin, hmax, hdisj, hlocal, hcover⟩ :=
+    exists_finite_maximal_ball_cover_of_totallyBounded_candidates
+      (S := univ) htot Z r hmin (fun p => hlower p) (fun p => hupper p)
+      (fun _ _ => mem_univ _)
+  exact ⟨I, hfin, hdisj, fun i hi => ⟨(hmax i hi).1, hlocal i hi⟩, hcover⟩
 
 theorem subset_small_balls_of_annular_exclusion (Z I : Set X) (r : X → ℝ)
     (hcover : Z ⊆ ⋃ i ∈ I, ball i (5 * r i))

@@ -234,20 +234,15 @@ universe u
 theorem isParabolicallyRmControlledBall_of_seed {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r) : H.isParabolicallyRmControlledBall t p r := by
-  have hr : 0 < r := hseed.1
+  obtain ⟨hr, a, hat, ha, htraces⟩ := hseed
   have hsqrt : 1 ≤ Real.sqrt 3 := by
     nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg (3 : ℝ)]
   have hrr : r ≤ Real.sqrt 3 * r := le_mul_of_one_le_left hr.le hsqrt
-  obtain ⟨_hr, a, hat, ha, htraces⟩ := hseed
   refine ⟨hr, a, hat, ha, ?_⟩
   intro x hx
-  obtain ⟨B, hB⟩ := htraces x hx
-  have hpow : r ^ 4 ≤ (Real.sqrt 3 * r) ^ 4 := pow_le_pow_left₀ hr.le hrr 4
-  refine ⟨B, ?_, ?_⟩
-  · intro u hau hut
-    exact (mul_le_mul_of_nonneg_right hpow (normSq0S_nonneg _ _ _ _)).trans (hB.1 u hau hut)
-  · intro i hi hl
-    exact (mul_le_mul_of_nonneg_right hpow (normSq0S_nonneg _ _ _ _)).trans (hB.2 i hi hl)
+  obtain ⟨A, hA⟩ := htraces x hx
+  exact ⟨A.restrictFirst le_rfl (H.activeStage_mono hat),
+    hA.restrictFirst A hr.le hrr le_rfl hat⟩
 
 theorem exp_nine_quarters_lt_ten : Real.exp (9 / 4) < 10 := by
   have h1 : Real.exp (9 / 4) ^ 4 = Real.exp 1 ^ 9 := by

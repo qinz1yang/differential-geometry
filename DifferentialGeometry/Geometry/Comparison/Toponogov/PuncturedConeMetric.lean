@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
 import DifferentialGeometry.Geometry.Metric.ConeAnnulus
 import DifferentialGeometry.Topology.MetricSpace.ContinuousDistance
+import DifferentialGeometry.Geometry.Metric.ConeDistanceTriangle
 
 set_option autoImplicit false
 noncomputable section
@@ -23,48 +24,9 @@ private theorem coneDistance_triangle_of_approximation
         (b, (C.angles.classOf j : UniformSpace.Completion (Quotient C.angles.setoid))) +
       Metric.coneDistance (b, (C.angles.classOf j : UniformSpace.Completion (Quotient C.angles.setoid)))
         (c, (C.angles.classOf k : UniformSpace.Completion (Quotient C.angles.setoid))) := by
-  classical
   let _ := C.angles.metricSpace
   dsimp only
-  let A := min a (min b c)
-  let B := max a (max b c)
-  have hA : 0 < A := lt_min ha (lt_min hb hc)
-  have haAB : a ∈ Icc A B := ⟨min_le_left _ _, le_max_left _ _⟩
-  have hbAB : b ∈ Icc A B := ⟨(min_le_right _ _).trans (min_le_left _ _),
-    (le_max_left _ _).trans (le_max_right _ _)⟩
-  have hcAB : c ∈ Icc A B := ⟨(min_le_right _ _).trans (min_le_right _ _),
-    (le_max_right _ _).trans (le_max_right _ _)⟩
-  by_contra h
-  let D := Metric.coneDistance (a, (C.angles.classOf i : UniformSpace.Completion (Quotient C.angles.setoid)))
-    (c, (C.angles.classOf k : UniformSpace.Completion (Quotient C.angles.setoid))) -
-    (Metric.coneDistance (a, (C.angles.classOf i : UniformSpace.Completion (Quotient C.angles.setoid)))
-      (b, (C.angles.classOf j : UniformSpace.Completion (Quotient C.angles.setoid))) +
-    Metric.coneDistance (b, (C.angles.classOf j : UniformSpace.Completion (Quotient C.angles.setoid)))
-      (c, (C.angles.classOf k : UniformSpace.Completion (Quotient C.angles.setoid))))
-  have hD : 0 < D := sub_pos.mpr (lt_of_not_ge h)
-  obtain ⟨S, hFS, _, _, happrox⟩ := C.approximation A B (D / 4) hA
-    (haAB.1.trans haAB.2) (by positivity) {(i, a), (j, b), (k, c)} (by
-      intro p hp
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-      rcases hp with rfl | rfl | rfl
-      · exact haAB
-      · exact hbAB
-      · exact hcAB)
-  have hi : (i, a) ∈ S := hFS (by simp)
-  have hj : (j, b) ∈ S := hFS (by simp)
-  have hk : (k, c) ∈ S := hFS (by simp)
-  have hpositive : ∀ᶠ rho : ℝ in 𝓝[>] 0, 0 < rho := self_mem_nhdsWithin
-  obtain ⟨rho, hpos, _, _, _, hpair⟩ := (hpositive.and happrox).exists
-  have htri := div_le_div_of_nonneg_right
-    (dist_triangle (C.ray i (rho * a)) (C.ray j (rho * b)) (C.ray k (rho * c))) hpos.le
-  rw [add_div] at htri
-  have hac := abs_lt.mp (hpair (i, a) hi (k, c) hk)
-  have hab := abs_lt.mp (hpair (i, a) hi (j, b) hj)
-  have hbc := abs_lt.mp (hpair (j, b) hj (k, c) hk)
-  dsimp only [Prod.fst, Prod.snd] at hac hab hbc
-  dsimp only [D] at hD
-  dsimp only [D] at hac hab hbc
-  linarith only [hD, htri, hac.2, hab.1, hbc.1]
+  exact Metric.coneDistance_triangle ha.le hb.le hc.le
 
 private theorem coneDistance_triangle_on_completed_directions
     (C : PuncturedConeApproximation q r) {a b c : ℝ}
@@ -76,16 +38,7 @@ private theorem coneDistance_triangle_on_completed_directions
   let _ := C.angles.metricSpace
   dsimp only
   intro x y z
-  refine UniformSpace.Completion.induction_on₃
-    (p := fun x y z => Metric.coneDistance (a, x) (c, z) ≤
-      Metric.coneDistance (a, x) (b, y) + Metric.coneDistance (b, y) (c, z)) x y z ?_ ?_
-  · unfold Metric.coneDistance
-    apply isClosed_le <;> fun_prop
-  · intro x y z
-    obtain ⟨i, rfl⟩ := C.angles.classOf_surjective x
-    obtain ⟨j, rfl⟩ := C.angles.classOf_surjective y
-    obtain ⟨k, rfl⟩ := C.angles.classOf_surjective z
-    exact coneDistance_triangle_of_approximation C i j k ha hb hc
+  exact Metric.coneDistance_triangle ha.le hb.le hc.le
 
 @[instance_reducible]
 def PuncturedConeApproximation.annulusMetricSpace

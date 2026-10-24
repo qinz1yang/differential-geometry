@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
 import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Radius
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+import DifferentialGeometry.Analysis.InnerProductSpace.ContinuousForms
+import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.CurvatureBounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -622,369 +624,6 @@ private lemma quarter_models {K s : Real} (hs : 0 ≤ s)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_intr_radii
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
-    ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
-      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-      letI : IsManifold I 1 (X.obj k).M :=
-        IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-      letI : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-      letI : T2Space (X.obj k).M := (X.obj k).t2
-      letI : T2Space (TangentBundle I (X.obj k).M) :=
-        (X.obj k).t2TangentBundle
-      letI : TopologicalSpace.MetrizableSpace (X.obj k).M :=
-        Manifold.metrizableSpace I (X.obj k).M
-      letI : T3Space (X.obj k).M := inferInstance
-      letI : RiemannianBundle
-          (fun y : (X.obj k).M => TangentSpace I y) :=
-        (X.obj k).riemBundle (I := I)
-      letI : (y : (X.obj k).M) →
-          InnerProductSpace Real (TangentSpace I y) :=
-        (X.obj k).riemInner (I := I)
-      letI : IsContinuousRiemannianBundle E
-          (fun y : (X.obj k).M => TangentSpace I y) :=
-        (X.obj k).riemBundle_cont (I := I)
-      letI : EMetricSpace (X.obj k).M :=
-        (X.obj k).emetricSpace (I := I)
-      letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-      letI : ConnectedSpace (X.obj k).M := hconn k
-      let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
-          ‖w‖ₑ =
-            ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
-        intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-          (I := I) (X.obj k).metric y w
-      ∀ z ∈ Metric.ball (0 : E) r₀, ∀ v : E,
-        (1 / 2 : Real) * ‖v‖ ^ 2 ≤
-            intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
-          intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
-            2 * ‖v‖ ^ 2 := by
-  obtain ⟨κ, buffer, hκ, hbuffer, hsmall⟩ :=
-    exists_gron_smallK (B₀ := (1 / 4 : Real)) (D := 1)
-      (by norm_num) (by norm_num)
-  let S : Real :=
-    Real.sqrt ((Fintype.card
-      (Fin (Module.finrank Real E)) : Real)) * hgeom.C 0
-  have hS : 0 ≤ S :=
-    mul_nonneg (Real.sqrt_nonneg _) (hgeom.nonneg 0)
-  obtain ⟨r₀, hr₀, hcap⟩ := exists_pos_mul_sq_le (S := S) hκ
-  refine ⟨r₀, hr₀, ?_⟩
-  intro k x
-  let : TopologicalSpace (X.obj k).M := (X.obj k).topology
-  let : ChartedSpace H (X.obj k).M := (X.obj k).charted
-  let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-  let : IsManifold I 1 (X.obj k).M :=
-    IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-  let : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-  let : T2Space (X.obj k).M := (X.obj k).t2
-  let : T2Space (TangentBundle I (X.obj k).M) :=
-    (X.obj k).t2TangentBundle
-  let : TopologicalSpace.MetrizableSpace (X.obj k).M :=
-    Manifold.metrizableSpace I (X.obj k).M
-  let : T3Space (X.obj k).M := inferInstance
-  let : RiemannianBundle
-      (fun y : (X.obj k).M => TangentSpace I y) :=
-    (X.obj k).riemBundle (I := I)
-  let : (y : (X.obj k).M) →
-      InnerProductSpace Real (TangentSpace I y) :=
-    (X.obj k).riemInner (I := I)
-  let : IsContinuousRiemannianBundle E
-      (fun y : (X.obj k).M => TangentSpace I y) :=
-    (X.obj k).riemBundle_cont (I := I)
-  let : EMetricSpace (X.obj k).M :=
-    (X.obj k).emetricSpace (I := I)
-  let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  let : ConnectedSpace (X.obj k).M := hconn k
-  let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
-      ‖w‖ₑ =
-        ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
-    intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-      (I := I) (X.obj k).metric y w
-  change ∀ z ∈ Metric.ball (0 : E) r₀, ∀ v : E,
-    (1 / 2 : Real) * ‖v‖ ^ 2 ≤
-        intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
-      intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
-        2 * ‖v‖ ^ 2
-  intro z hz v
-  have hzRadius : ‖z‖ < r₀ := by
-    simpa only [Metric.mem_ball, dist_zero_right] using hz
-  let u : TangentSpace I x :=
-    normalFrame (I := I) (X.obj k).metric x z
-  let w : TangentSpace I x :=
-    normalFrame (I := I) (X.obj k).metric x v
-  let K : Real :=
-    Real.sqrt ((Fintype.card
-      (Fin (Module.finrank Real E)) : Real)) *
-        hgeom.C 0 * (X.obj k).metric.inner x u u
-  have hKnorm : K = S * ‖z‖ ^ 2 := by
-    simp only [K, S, u, normalFrame_normSq]
-  have hK : 0 ≤ K := by
-    rw [hKnorm]
-    exact mul_nonneg hS (sq_nonneg ‖z‖)
-  have hsq : ‖z‖ ^ 2 ≤ r₀ ^ 2 :=
-    (sq_le_sq₀ (norm_nonneg z) hr₀.le).2 hzRadius.le
-  have hKle : K ≤ κ := by
-    calc
-      K = S * ‖z‖ ^ 2 := hKnorm
-      _ ≤ S * r₀ ^ 2 := mul_le_mul_of_nonneg_left hsq hS
-      _ ≤ κ := hcap
-  have herr : gronwallBound 0 (max K 1) K 1 ≤ 1 / 4 := by
-    have hsmallK := hsmall hK hKle
-    have hsmallK' :
-        buffer ≤ (1 / 4 : Real) -
-          gronwallBound 0 (max K 1) K 1 := by
-      simpa only [mul_one] using hsmallK
-    linarith only [hsmallK', hbuffer]
-  obtain ⟨hmodelLe, hmodelGe⟩ :=
-    quarter_models (K := K) (s := ‖v‖) (norm_nonneg _) herr
-  have hRm :=
-    intrinsic_rm04_of_seq (I := I) hcomplete hconn hgeom k x z
-  have hODE :=
-    intrinsicJacobi_ode (I := I) (X.obj k).metric hEnorm x u w
-      (hgeom.nonneg 0) hRm
-  obtain ⟨hupper, hlower⟩ :=
-    intrinsicJacobi_bounds (I := I) (X.obj k).metric hEnorm x u w
-      hK zero_lt_one (by simpa only [K] using hODE)
-  have hupper1 := hupper 1 (by norm_num)
-  have hlower1 := hlower 1 (by norm_num)
-  have hwNorm :
-      Real.sqrt ((X.obj k).metric.inner x w w) = ‖v‖ := by
-    simpa only [w] using
-      normalFrame_sqrt (I := I) (X.obj k).metric x v
-  simp only [one_mul, hwNorm] at hupper1 hlower1
-  let q : (X.obj k).M :=
-    intrinsicGeodesic (I := I) (X.obj k).metric hEnorm x u 1
-  let J : TangentSpace I q :=
-    intrinsicJacobi (I := I) (X.obj k).metric hEnorm x u w 1
-  have hsqrtUpper :
-      Real.sqrt ((X.obj k).metric.inner q J J) ≤
-        (5 / 4 : Real) * ‖v‖ :=
-    hupper1.trans hmodelLe
-  have hsqrtLower :
-      (3 / 4 : Real) * ‖v‖ ≤
-        Real.sqrt ((X.obj k).metric.inner q J J) :=
-    hmodelGe.trans hlower1
-  have hmetricNonneg : 0 ≤ (X.obj k).metric.inner q J J := by
-    rcases eq_or_ne J 0 with hJ | hJ
-    · simp only [hJ, map_zero, le_refl]
-    · exact ((X.obj k).metric.pos q J hJ).le
-  have hlowerSq :
-      ((3 / 4 : Real) * ‖v‖) ^ 2 ≤
-        (Real.sqrt ((X.obj k).metric.inner q J J)) ^ 2 :=
-    (sq_le_sq₀
-      (mul_nonneg (by norm_num) (norm_nonneg v))
-      (Real.sqrt_nonneg _)).2 hsqrtLower
-  have hupperSq :
-      (Real.sqrt ((X.obj k).metric.inner q J J)) ^ 2 ≤
-        ((5 / 4 : Real) * ‖v‖) ^ 2 :=
-    (sq_le_sq₀
-      (Real.sqrt_nonneg _)
-      (mul_nonneg (by norm_num) (norm_nonneg v))).2 hsqrtUpper
-  rw [Real.sq_sqrt hmetricNonneg] at hlowerSq hupperSq
-  have hmetric :
-      intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v =
-        (X.obj k).metric.inner q J J := by
-    rw [intrinsic_metric_jacobi (I := I) (X.obj k).metric hEnorm x z v v]
-    dsimp only [q, J, u, w, intrinsicFramedExp, expMapIntrinsic]
-    rw [intrinsicFrameCLM_apply]
-    rfl
-  rw [hmetric]
-  constructor
-  · nlinarith only [hlowerSq, sq_nonneg ‖v‖]
-  · nlinarith only [hupperSq, sq_nonneg ‖v‖]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_intr_branches
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
-    ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
-      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-      letI : IsManifold I 1 (X.obj k).M :=
-        IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-      letI : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-      letI : T2Space (X.obj k).M := (X.obj k).t2
-      letI : T2Space (TangentBundle I (X.obj k).M) :=
-        (X.obj k).t2TangentBundle
-      letI : TopologicalSpace.MetrizableSpace (X.obj k).M :=
-        Manifold.metrizableSpace I (X.obj k).M
-      letI : T3Space (X.obj k).M := inferInstance
-      letI : RiemannianBundle
-          (fun y : (X.obj k).M => TangentSpace I y) :=
-        (X.obj k).riemBundle (I := I)
-      letI : (y : (X.obj k).M) →
-          InnerProductSpace Real (TangentSpace I y) :=
-        (X.obj k).riemInner (I := I)
-      letI : IsContinuousRiemannianBundle E
-          (fun y : (X.obj k).M => TangentSpace I y) :=
-        (X.obj k).riemBundle_cont (I := I)
-      letI : EMetricSpace (X.obj k).M :=
-        (X.obj k).emetricSpace (I := I)
-      letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-      letI : ConnectedSpace (X.obj k).M := hconn k
-      let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
-          ‖w‖ₑ =
-            ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
-        intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-          (I := I) (X.obj k).metric y w
-      ∀ z ∈ Metric.ball (0 : E) r₀,
-        ∃ B : ExponentialInverseBranch (I := I) (X.obj k).metric hEnorm x,
-          (normalFrame (I := I) (X.obj k).metric x z : E) ∈
-            B.hom.source := by
-  obtain ⟨r₀, hr₀, hmetric⟩ :=
-    exists_intr_radii (I := I) X hcomplete hconn hgeom
-  refine ⟨r₀, hr₀, ?_⟩
-  intro k x
-  let : TopologicalSpace (X.obj k).M := (X.obj k).topology
-  let : ChartedSpace H (X.obj k).M := (X.obj k).charted
-  let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-  let : IsManifold I 1 (X.obj k).M :=
-    IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-  let : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-  let : T2Space (X.obj k).M := (X.obj k).t2
-  let : T2Space (TangentBundle I (X.obj k).M) :=
-    (X.obj k).t2TangentBundle
-  let : TopologicalSpace.MetrizableSpace (X.obj k).M :=
-    Manifold.metrizableSpace I (X.obj k).M
-  let : T3Space (X.obj k).M := inferInstance
-  let : RiemannianBundle
-      (fun y : (X.obj k).M => TangentSpace I y) :=
-    (X.obj k).riemBundle (I := I)
-  let : (y : (X.obj k).M) →
-      InnerProductSpace Real (TangentSpace I y) :=
-    (X.obj k).riemInner (I := I)
-  let : IsContinuousRiemannianBundle E
-      (fun y : (X.obj k).M => TangentSpace I y) :=
-    (X.obj k).riemBundle_cont (I := I)
-  let : EMetricSpace (X.obj k).M :=
-    (X.obj k).emetricSpace (I := I)
-  let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  let : ConnectedSpace (X.obj k).M := hconn k
-  let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
-      ‖w‖ₑ =
-        ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
-    intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-      (I := I) (X.obj k).metric y w
-  change ∀ z ∈ Metric.ball (0 : E) r₀,
-    ∃ B : ExponentialInverseBranch (I := I) (X.obj k).metric hEnorm x,
-      (normalFrame (I := I) (X.obj k).metric x z : E) ∈ B.hom.source
-  intro z hz
-  have hlower : ∀ v : E, (1 / 2 : Real) * ‖v‖ ^ 2 ≤
-      intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v :=
-    fun v => (hmetric k x z hz v).1
-  have hnot :
-      ¬ IsConjVec (I := I) (X.obj k).metric hEnorm x
-        (normalFrame (I := I) (X.obj k).metric x z : E) :=
-    intrinsicFrame_not_conj (I := I) (X.obj k).metric hEnorm x z
-      (by norm_num) hlower
-  exact branch_of_not_conj (I := I) (X.obj k).metric hEnorm hnot
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_intr_localOn
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X) :
-    ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
-      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-      letI : IsManifold I 1 (X.obj k).M :=
-        IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-      letI : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-      letI : T2Space (X.obj k).M := (X.obj k).t2
-      letI : T2Space (TangentBundle I (X.obj k).M) :=
-        (X.obj k).t2TangentBundle
-      letI : TopologicalSpace.MetrizableSpace (X.obj k).M :=
-        Manifold.metrizableSpace I (X.obj k).M
-      letI : T3Space (X.obj k).M := inferInstance
-      letI : RiemannianBundle
-          (fun y : (X.obj k).M => TangentSpace I y) :=
-        (X.obj k).riemBundle (I := I)
-      letI : (y : (X.obj k).M) →
-          InnerProductSpace Real (TangentSpace I y) :=
-        (X.obj k).riemInner (I := I)
-      letI : IsContinuousRiemannianBundle E
-          (fun y : (X.obj k).M => TangentSpace I y) :=
-        (X.obj k).riemBundle_cont (I := I)
-      letI : EMetricSpace (X.obj k).M :=
-        (X.obj k).emetricSpace (I := I)
-      letI : CompleteSpace (X.obj k).M :=
-        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-      letI : ConnectedSpace (X.obj k).M := hconn k
-      let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
-          ‖w‖ₑ =
-            ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
-        intro y w
-        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-          (I := I) (X.obj k).metric y w
-      IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
-        (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
-        (Metric.ball (0 : E) r₀) := by
-  obtain ⟨r₀, hr₀, hbranch⟩ :=
-    exists_intr_branches (I := I) X hcomplete hconn hgeom
-  refine ⟨r₀, hr₀, ?_⟩
-  intro k x
-  let : TopologicalSpace (X.obj k).M := (X.obj k).topology
-  let : ChartedSpace H (X.obj k).M := (X.obj k).charted
-  let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-  let : IsManifold I 1 (X.obj k).M :=
-    IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-  let : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-  let : T2Space (X.obj k).M := (X.obj k).t2
-  let : T2Space (TangentBundle I (X.obj k).M) :=
-    (X.obj k).t2TangentBundle
-  let : TopologicalSpace.MetrizableSpace (X.obj k).M :=
-    Manifold.metrizableSpace I (X.obj k).M
-  let : T3Space (X.obj k).M := inferInstance
-  let : RiemannianBundle
-      (fun y : (X.obj k).M => TangentSpace I y) :=
-    (X.obj k).riemBundle (I := I)
-  let : (y : (X.obj k).M) →
-      InnerProductSpace Real (TangentSpace I y) :=
-    (X.obj k).riemInner (I := I)
-  let : IsContinuousRiemannianBundle E
-      (fun y : (X.obj k).M => TangentSpace I y) :=
-    (X.obj k).riemBundle_cont (I := I)
-  let : EMetricSpace (X.obj k).M :=
-    (X.obj k).emetricSpace (I := I)
-  let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  let : ConnectedSpace (X.obj k).M := hconn k
-  let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
-      ‖w‖ₑ =
-        ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
-    intro y w
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-      (I := I) (X.obj k).metric y w
-  exact intrinsicFrame_localOn (I := I) (X.obj k).metric hEnorm x
-    (Metric.ball (0 : E) r₀) (hbranch k x)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_intr_control
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hcomplete : SeqMetricComplete (I := I) X)
@@ -1033,11 +672,10 @@ theorem exists_intr_control
         IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
           (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
           (Metric.ball (0 : E) r₀) := by
-  obtain ⟨rMetric, hrMetric, hmetric⟩ :=
-    exists_intr_radii (I := I) X hcomplete hconn hgeom
-  obtain ⟨rLocal, hrLocal, hlocal⟩ :=
-    exists_intr_localOn (I := I) X hcomplete hconn hgeom
-  refine ⟨min rMetric rLocal, lt_min hrMetric hrLocal, ?_⟩
+  obtain ⟨r, hr, hcontrol⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.exists_uniform_metricEquiv_of_curvatureBound_uniform
+      (I := I) (K := hgeom.C 0) (hgeom.nonneg 0)
+  refine ⟨r, hr, ?_⟩
   intro k x
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1062,6 +700,8 @@ theorem exists_intr_control
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
+  let : PseudoEMetricSpace (X.obj k).M :=
+    ((X.obj k).emetricSpace (I := I)).toPseudoEMetricSpace
   let : CompleteSpace (X.obj k).M :=
     MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   let : ConnectedSpace (X.obj k).M := hconn k
@@ -1071,19 +711,211 @@ theorem exists_intr_control
     intro y w
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) (X.obj k).metric y w
-  have hmetricSub :
-      Metric.ball (0 : E) (min rMetric rLocal) ⊆
-        Metric.ball (0 : E) rMetric :=
-    _root_.Metric.ball_subset_ball (min_le_left _ _)
-  have hlocalSub :
-      Metric.ball (0 : E) (min rMetric rLocal) ⊆
-        Metric.ball (0 : E) rLocal :=
-    _root_.Metric.ball_subset_ball (min_le_right _ _)
-  refine ⟨?_, ?_⟩
-  · intro z hz v
-    exact hmetric k x z (hmetricSub hz) v
-  · intro z
-    exact hlocal k x ⟨z.1, hlocalSub z.2⟩
+  have hRm :
+      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound
+        (I := I) (X.obj k) (hgeom.C 0) := by
+    dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound]
+    exact rm04Bound_of_seq (I := I) hgeom k
+  have hk := hcontrol (X.obj k) (hcomplete.complete k) hRm
+  dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedIntrinsicFrameControl] at hk
+  exact ⟨fun z hz v => (hk x).1 z
+      (by simpa only [Metric.mem_ball, dist_zero_right] using hz) v,
+    (hk x).2.2⟩
+
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_intr_radii
+    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : SeqMetricComplete (I := I) X)
+    (hconn : ∀ k : Nat,
+      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
+      ConnectedSpace (X.obj k).M)
+    (hgeom : SeqBoundedGeometry (I := I) X) :
+    ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
+      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
+      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
+      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
+      letI : IsManifold I 1 (X.obj k).M :=
+        IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
+      letI : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+      letI : T2Space (X.obj k).M := (X.obj k).t2
+      letI : T2Space (TangentBundle I (X.obj k).M) :=
+        (X.obj k).t2TangentBundle
+      letI : TopologicalSpace.MetrizableSpace (X.obj k).M :=
+        Manifold.metrizableSpace I (X.obj k).M
+      letI : T3Space (X.obj k).M := inferInstance
+      letI : RiemannianBundle
+          (fun y : (X.obj k).M => TangentSpace I y) :=
+        (X.obj k).riemBundle (I := I)
+      letI : (y : (X.obj k).M) →
+          InnerProductSpace Real (TangentSpace I y) :=
+        (X.obj k).riemInner (I := I)
+      letI : IsContinuousRiemannianBundle E
+          (fun y : (X.obj k).M => TangentSpace I y) :=
+        (X.obj k).riemBundle_cont (I := I)
+      letI : EMetricSpace (X.obj k).M :=
+        (X.obj k).emetricSpace (I := I)
+      letI : CompleteSpace (X.obj k).M :=
+        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      letI : ConnectedSpace (X.obj k).M := hconn k
+      let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
+          ‖w‖ₑ =
+            ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
+        intro y w
+        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (I := I) (X.obj k).metric y w
+      ∀ z ∈ Metric.ball (0 : E) r₀, ∀ v : E,
+        (1 / 2 : Real) * ‖v‖ ^ 2 ≤
+            intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ∧
+          intrinsicFrameMetric (I := I) (X.obj k).metric hEnorm x z v v ≤
+            2 * ‖v‖ ^ 2 := by
+  obtain ⟨r, hr, hcontrol⟩ :=
+    exists_intr_control (I := I) X hcomplete hconn hgeom
+  exact ⟨r, hr, fun k x => (hcontrol k x).1⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_intr_branches
+    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : SeqMetricComplete (I := I) X)
+    (hconn : ∀ k : Nat,
+      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
+      ConnectedSpace (X.obj k).M)
+    (hgeom : SeqBoundedGeometry (I := I) X) :
+    ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
+      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
+      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
+      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
+      letI : IsManifold I 1 (X.obj k).M :=
+        IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
+      letI : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+      letI : T2Space (X.obj k).M := (X.obj k).t2
+      letI : T2Space (TangentBundle I (X.obj k).M) :=
+        (X.obj k).t2TangentBundle
+      letI : TopologicalSpace.MetrizableSpace (X.obj k).M :=
+        Manifold.metrizableSpace I (X.obj k).M
+      letI : T3Space (X.obj k).M := inferInstance
+      letI : RiemannianBundle
+          (fun y : (X.obj k).M => TangentSpace I y) :=
+        (X.obj k).riemBundle (I := I)
+      letI : (y : (X.obj k).M) →
+          InnerProductSpace Real (TangentSpace I y) :=
+        (X.obj k).riemInner (I := I)
+      letI : IsContinuousRiemannianBundle E
+          (fun y : (X.obj k).M => TangentSpace I y) :=
+        (X.obj k).riemBundle_cont (I := I)
+      letI : EMetricSpace (X.obj k).M :=
+        (X.obj k).emetricSpace (I := I)
+      letI : CompleteSpace (X.obj k).M :=
+        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      letI : ConnectedSpace (X.obj k).M := hconn k
+      let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
+          ‖w‖ₑ =
+            ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
+        intro y w
+        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (I := I) (X.obj k).metric y w
+      ∀ z ∈ Metric.ball (0 : E) r₀,
+        ∃ B : ExponentialInverseBranch (I := I) (X.obj k).metric hEnorm x,
+          (normalFrame (I := I) (X.obj k).metric x z : E) ∈
+            B.hom.source := by
+  obtain ⟨r, hr, hcontrol⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.exists_uniform_metricEquiv_of_curvatureBound_uniform
+      (I := I) (K := hgeom.C 0) (hgeom.nonneg 0)
+  refine ⟨r, hr, ?_⟩
+  intro k x
+  let : TopologicalSpace (X.obj k).M := (X.obj k).topology
+  let : ChartedSpace H (X.obj k).M := (X.obj k).charted
+  let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
+  let : IsManifold I 1 (X.obj k).M :=
+    IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
+  let : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+  let : T2Space (X.obj k).M := (X.obj k).t2
+  let : T2Space (TangentBundle I (X.obj k).M) :=
+    (X.obj k).t2TangentBundle
+  let : TopologicalSpace.MetrizableSpace (X.obj k).M :=
+    Manifold.metrizableSpace I (X.obj k).M
+  let : T3Space (X.obj k).M := inferInstance
+  let : RiemannianBundle
+      (fun y : (X.obj k).M => TangentSpace I y) :=
+    (X.obj k).riemBundle (I := I)
+  let : (y : (X.obj k).M) →
+      InnerProductSpace Real (TangentSpace I y) :=
+    (X.obj k).riemInner (I := I)
+  let : IsContinuousRiemannianBundle E
+      (fun y : (X.obj k).M => TangentSpace I y) :=
+    (X.obj k).riemBundle_cont (I := I)
+  let : EMetricSpace (X.obj k).M :=
+    (X.obj k).emetricSpace (I := I)
+  let : PseudoEMetricSpace (X.obj k).M :=
+    ((X.obj k).emetricSpace (I := I)).toPseudoEMetricSpace
+  let : CompleteSpace (X.obj k).M :=
+    MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+  let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
+      ‖w‖ₑ =
+        ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
+    intro y w
+    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (I := I) (X.obj k).metric y w
+  have hRm :
+      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound
+        (I := I) (X.obj k) (hgeom.C 0) := by
+    dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedRm04Bound]
+    exact rm04Bound_of_seq (I := I) hgeom k
+  have hk := hcontrol (X.obj k) (hcomplete.complete k) hRm
+  dsimp only [DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.PointedIntrinsicFrameControl] at hk
+  exact fun z hz => (hk x).2.1 z
+    (by simpa only [Metric.mem_ball, dist_zero_right] using hz)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_intr_localOn
+    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : SeqMetricComplete (I := I) X)
+    (hconn : ∀ k : Nat,
+      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
+      ConnectedSpace (X.obj k).M)
+    (hgeom : SeqBoundedGeometry (I := I) X) :
+    ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
+      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
+      letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
+      letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
+      letI : IsManifold I 1 (X.obj k).M :=
+        IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
+      letI : SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+      letI : T2Space (X.obj k).M := (X.obj k).t2
+      letI : T2Space (TangentBundle I (X.obj k).M) :=
+        (X.obj k).t2TangentBundle
+      letI : TopologicalSpace.MetrizableSpace (X.obj k).M :=
+        Manifold.metrizableSpace I (X.obj k).M
+      letI : T3Space (X.obj k).M := inferInstance
+      letI : RiemannianBundle
+          (fun y : (X.obj k).M => TangentSpace I y) :=
+        (X.obj k).riemBundle (I := I)
+      letI : (y : (X.obj k).M) →
+          InnerProductSpace Real (TangentSpace I y) :=
+        (X.obj k).riemInner (I := I)
+      letI : IsContinuousRiemannianBundle E
+          (fun y : (X.obj k).M => TangentSpace I y) :=
+        (X.obj k).riemBundle_cont (I := I)
+      letI : EMetricSpace (X.obj k).M :=
+        (X.obj k).emetricSpace (I := I)
+      letI : CompleteSpace (X.obj k).M :=
+        MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      letI : ConnectedSpace (X.obj k).M := hconn k
+      let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
+          ‖w‖ₑ =
+            ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by
+        intro y w
+        exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          (I := I) (X.obj k).metric y w
+      IsLocalDiffeomorphOn (modelWithCornersSelf Real E) I ∞
+        (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x)
+        (Metric.ball (0 : E) r₀) := by
+  obtain ⟨r, hr, hcontrol⟩ :=
+    exists_intr_control (I := I) X hcomplete hconn hgeom
+  exact ⟨r, hr, fun k x => (hcontrol k x).2⟩
 
 theorem exists_uniform_framedMetricEquiv_radius
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
@@ -1245,30 +1077,6 @@ theorem framed_equiv_jacobi
   rw [framed_metric_jacobi (I := I) Y x z v v (hsmall z hz)]
   exact hJ z hz v
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma half_two_of_close
-    (G G₀ : E →L[Real] E →L[Real] Real)
-    (hG : ‖G - G₀‖ ≤ 1 / 2)
-    (hG₀ : ∀ v : E, G₀ v v = ‖v‖ ^ 2)
-    (v : E) :
-    (1 / 2 : Real) * ‖v‖ ^ 2 ≤ G v v ∧ G v v ≤ 2 * ‖v‖ ^ 2 := by
-  have hdiff :
-      (G - G₀) v v = G v v - ‖v‖ ^ 2 := by
-    simp only [sub_apply, hG₀]
-  have heval := ContinuousLinearMap.le_opNorm₂
-    (G - G₀) v v
-  have habs : |G v v - ‖v‖ ^ 2| ≤ (1 / 2 : Real) * ‖v‖ ^ 2 := by
-    calc
-      |G v v - ‖v‖ ^ 2| =
-          ‖(G - G₀) v v‖ := by
-            rw [hdiff, Real.norm_eq_abs]
-      _ ≤ ‖G - G₀‖ * ‖v‖ * ‖v‖ := heval
-      _ = ‖G - G₀‖ * ‖v‖ ^ 2 := by ring
-      _ ≤ (1 / 2 : Real) * ‖v‖ ^ 2 :=
-        mul_le_mul_of_nonneg_right hG (sq_nonneg ‖v‖)
-  obtain ⟨hlower, hupper⟩ := abs_le.mp habs
-  constructor <;> nlinarith [sq_nonneg ‖v‖]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem framedMetric_eq_pullback_normalCoordMetric
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
@@ -1341,26 +1149,6 @@ theorem framedMetric_continuousAt_zero
     exact framedMetric_eq_pullback_normalCoordMetric (I := I) Y x z hz
   exact hF.congr hev.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma exists_close_ball
-    (f : E → E →L[Real] E →L[Real] Real)
-    (hf : ContinuousAt f 0) :
-    ∃ r : Real, 0 < r ∧ ∀ z ∈ Metric.ball (0 : E) r,
-      ‖f z - f 0‖ ≤ 1 / 2 := by
-  let : SeminormedAddCommGroup (E →L[Real] Real) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-  let : SeminormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-  obtain ⟨r, hr, hclose⟩ :=
-    (Metric.continuousAt_iff (f := f) (a := (0 : E))).mp hf
-      (1 / 2 : Real) (by norm_num)
-  refine ⟨r, hr, fun z hz => ?_⟩
-  have hnear := hclose (x := z) (Metric.mem_ball.mp hz)
-  rw [dist_eq_norm] at hnear
-  exact hnear.le
-
 theorem exists_equiv_ball
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -1377,14 +1165,6 @@ theorem exists_equiv_ball
   let f := NormalCoordinates.framedMetric (I := I) Y.metric x
   have hcont : ContinuousAt f 0 := by
     simpa only [f] using framedMetric_continuousAt_zero (I := I) Y x
-  obtain ⟨r₀, hr₀, hclose⟩ := exists_close_ball (E := E) f hcont
-  let r := min r₀ (metricCoerciveExpRadius (I := I) Y.metric x)
-  refine ⟨r, lt_min hr₀ (metricCoerciveExpRadius_pos (I := I) Y.metric x),
-    min_le_right _ _, ?_⟩
-  intro z hz v
-  have hz₀ : z ∈ Metric.ball (0 : E) r₀ := by
-    rw [Metric.mem_ball, dist_zero_right] at hz ⊢
-    exact lt_of_lt_of_le hz (min_le_left _ _)
   have hzero_eval : ∀ w : E, f 0 w w = ‖w‖ ^ 2 := by
     intro w
     calc
@@ -1393,7 +1173,17 @@ theorem exists_equiv_ball
         congrArg (fun G => G w w) (framedMetric_zero (I := I) Y.metric x)
       _ = Inner.inner Real w w := rfl
       _ = ‖w‖ ^ 2 := real_inner_self_eq_norm_sq w
-  exact half_two_of_close (E := E) (f z) (f 0) (hclose z hz₀) hzero_eval v
+  obtain ⟨r₀, hr₀, hclose⟩ :=
+    DifferentialGeometry.Analysis.InnerProductSpace.exists_ball_innerProduct_equiv_of_continuousAt
+      (E := E) f hcont hzero_eval
+  let r := min r₀ (metricCoerciveExpRadius (I := I) Y.metric x)
+  refine ⟨r, lt_min hr₀ (metricCoerciveExpRadius_pos (I := I) Y.metric x),
+    min_le_right _ _, ?_⟩
+  intro z hz v
+  have hz₀ : z ∈ Metric.ball (0 : E) r₀ := by
+    rw [Metric.mem_ball, dist_zero_right] at hz ⊢
+    exact lt_of_lt_of_le hz (min_le_left _ _)
+  exact hclose z (by simpa [Metric.mem_ball, dist_zero_right] using hz₀) v
 
 theorem exists_equiv_radii
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) :

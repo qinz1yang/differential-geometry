@@ -56,7 +56,15 @@ theorem hasDerivAt_affine (x v : EuclideanSpace ℝ (Fin m)) (t : ℝ) :
     rwa [ContinuousLinearMap.toSpanSingleton_apply, one_smul] at h
   exact h1.const_add x
 
-theorem apply_eq_of_off_partial_eq_zero
+end
+
+end DifferentialGeometry.LiouvilleIntegration
+
+open DifferentialGeometry.LiouvilleIntegration
+
+variable {m : ℕ}
+
+theorem eq_of_forall_fderiv_basis_ne_eq_zero
     {g : EuclideanSpace ℝ (Fin m) → ℝ} {U : Set (EuclideanSpace ℝ (Fin m))}
     (hUopen : IsOpen U) (hUconv : Convex ℝ U) (hdiff : DifferentiableOn ℝ g U)
     {k : Fin m}
@@ -107,6 +115,19 @@ theorem apply_eq_of_off_partial_eq_zero
   rw [h0, h1y] at hconst
   exact hconst
 
-end
+namespace DifferentialGeometry.LiouvilleIntegration
+
+variable {m : ℕ}
+
+theorem apply_eq_of_off_partial_eq_zero
+    {g : EuclideanSpace ℝ (Fin m) → ℝ} {U : Set (EuclideanSpace ℝ (Fin m))}
+    (hUopen : IsOpen U) (hUconv : Convex ℝ U) (hdiff : DifferentiableOn ℝ g U)
+    {k : Fin m}
+    (hzero : ∀ z ∈ U, ∀ j : Fin m, j ≠ k →
+      fderiv ℝ g z (EuclideanSpace.basisFun (Fin m) ℝ j) = 0)
+    {x y : EuclideanSpace ℝ (Fin m)} (hx : x ∈ U) (hy : y ∈ U) (hk : x k = y k) :
+    g x = g y :=
+  eq_of_forall_fderiv_basis_ne_eq_zero
+    hUopen hUconv hdiff hzero hx hy hk
 
 end DifferentialGeometry.LiouvilleIntegration

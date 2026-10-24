@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.DifferenceQuotient
 import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+import DifferentialGeometry.Analysis.Measure.Differentiation
 
 noncomputable section
 
@@ -39,25 +40,12 @@ theorem ae_ball_measure_bound (ρ σ : Measure V) [IsAddHaarMeasure ρ]
     [IsLocallyFiniteMeasure σ] :
     ∀ᵐ z ∂ρ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ r in 𝓝[>] (0 : ℝ),
       (σ (closedBall z r)).toReal ≤ C * r ^ Module.finrank ℝ V := by
-  filter_upwards [Besicovitch.ae_tendsto_rnDeriv σ ρ, Measure.rnDeriv_lt_top σ ρ]
-    with z hz hfin
-  obtain ⟨N, hN⟩ := ENNReal.exists_nat_gt hfin.ne
-  have he : ∀ᶠ r in 𝓝[>] (0 : ℝ),
-      σ (closedBall z r) / ρ (closedBall z r) < N :=
-    hz.eventually (Iio_mem_nhds hN)
-  refine ⟨(N : ℝ) * (ρ (ball (0 : V) 1)).toReal + 1, by positivity, ?_⟩
-  filter_upwards [he, self_mem_nhdsWithin] with r hr hrpos
-  have hr0 : 0 < r := hrpos
-  have hb : σ (closedBall z r) ≤ (N : ℝ≥0∞) * ρ (closedBall z r) :=
-    ((ENNReal.div_lt_iff
-      (Or.inl (measure_closedBall_pos ρ z hr0).ne')
-      (Or.inl measure_closedBall_lt_top.ne)).mp hr).le
-  have ht := ENNReal.toReal_mono
-    (ENNReal.mul_ne_top (ENNReal.natCast_ne_top N) measure_closedBall_lt_top.ne) hb
-  rw [ENNReal.toReal_mul, ENNReal.toReal_natCast,
-    addHaar_closedBall ρ z hr0.le, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal (pow_nonneg hr0.le _)] at ht
-  nlinarith [pow_nonneg hr0.le (Module.finrank ℝ V)]
+  filter_upwards [MeasureTheory.ae_exists_ball_measure_le_mul_pow ρ σ] with z hz
+  obtain ⟨C, hC, hbound⟩ := hz
+  refine ⟨C, hC, ?_⟩
+  filter_upwards [hbound, self_mem_nhdsWithin] with r hr hrpos
+  exact ENNReal.toReal_le_of_le_ofReal
+    (mul_nonneg hC.le (pow_nonneg hrpos.le _)) hr
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 theorem vertical_ball_fiber_bound (z : V) (w : V × ℝ) (a b : ℝ)

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
+import DifferentialGeometry.Analysis.Estimates.ProfileBounds
 
 set_option autoImplicit false
 
@@ -22,14 +23,9 @@ theorem nominal_le_ceiling_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventC
     (hTr : Tr ≤ T) (hlate : T ≤ 2 * H.time i.succ)
     (hrec : ∀ t : ℝ, Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
       ∀ h, R.nominalRadius h ≤ η * p.neckRadius t) :
-    ∀ h, R.nominalRadius h ≤ η * p.neckRadius T := by
-  intro h
-  rcases le_or_gt (H.time i.succ) T with hle | hlt
-  · exact hrec T hTr ⟨by linarith, hle⟩ h
-  · have ht0 := H.time_nonneg i.succ
-    refine (hrec _ (hTr.trans hlt.le) ⟨by linarith, le_rfl⟩ h).trans ?_
-    exact mul_le_mul_of_nonneg_left
-      (hanti (mem_Ici.mpr hT) (mem_Ici.mpr ht0) hlt.le) hη
+    ∀ h, R.nominalRadius h ≤ η * p.neckRadius T :=
+  fun h => DifferentialGeometry.Analysis.le_mul_of_recent_window hanti hη hT hTr hlate
+    (fun t ht hmem => hrec t ht hmem h)
 
 theorem sepRhoPlus'_of_recentSupply {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
@@ -39,9 +35,10 @@ theorem sepRhoPlus'_of_recentSupply {H : ObservedHistory.{u}} {i : Fin H.eventCo
     (hlate : T ≤ 2 * H.time i.succ)
     (hrec : ∀ t : ℝ, Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
       ∀ h, R.nominalRadius h ≤ η * p.neckRadius t) :
-    N * (p.neckRadius T ^ 2)⁻¹ ≤ (R.static b).neck.scale :=
-  sepRhoPlus'_of_recent R b hΛδ (p.neckRadius_pos T hT)
-    (nominal_le_ceiling_of_recent R hanti hη hT hTr hlate hrec) hηN
+    N * (p.neckRadius T ^ 2)⁻¹ ≤ (R.static b).neck.scale := by
+  exact sepRhoPlus'_of_recent R b hΛδ (p.neckRadius_pos T hT)
+    (fun h => DifferentialGeometry.Analysis.le_mul_of_recent_window hanti hη hT hTr hlate
+      (fun t ht hmem => hrec t ht hmem h)) hηN
 
 theorem hscaleK_of_recent {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}

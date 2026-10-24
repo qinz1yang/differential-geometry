@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.POUFDerivBound
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -238,8 +240,7 @@ theorem exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
         ‖iteratedFDeriv ℝ j
             (chartSmoothExt (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ C :=
-  exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-    (d := Module.finrank ℝ E)
+  DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_of_hasCompactSupport
     (chartSmoothExt_chartAtlasPOU_contDiff (I := I) (M := M) α)
     (hasCompactSupport_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α) m
 

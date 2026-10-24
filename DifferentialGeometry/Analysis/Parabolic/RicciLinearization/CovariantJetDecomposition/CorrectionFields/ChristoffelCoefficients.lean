@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturba
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -745,7 +746,7 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
   refine Finset.sum_congr rfl (fun r _ => ?_)
   rw [map_smul, smul_eq_mul, hφapply, mul_comm]
 
-omit [BoundarylessManifold I M] [CompactSpace M] in
+omit [BoundarylessManifold I M] [CompactSpace M] [I.Boundaryless] [T2Space M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma correctionField_tensor2Section_jointContMDiffOn_of_chartCoord
     (K : (p : M × ℝ) → Tensor0SBundle.Tensor0SSpace 2 I p.1)
@@ -859,9 +860,6 @@ private lemma correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointC
   refine hscal.congr (fun p _ => ?_)
   dsimp only [K]
   rw [raisedKoszulFib_apply]
-  change Tensor0SSpace.eval (raisedKoszulPairing (I := I) g₀ (gfam p.2) p.1 (om p.1))
-    (fun j : Fin 2 =>
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ j) p.1) = _
   rw [Tensor0SSpace.eval_eq, raisedKoszulPairing_apply]
   rfl
 

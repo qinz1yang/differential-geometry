@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.IdealEndpoints
+import DifferentialGeometry.Analysis.Ergodic.InvariantFactor
 
 noncomputable section
 
@@ -84,7 +85,12 @@ theorem null_or_conull_of_invariant
   have hcompl : ν Vᶜ = 0 ↔ ((boundaryMeasure m).prod (boundaryMeasure m)) Uᶜ = 0 := by
     rw [hN Vᶜ hV.compl, preimage_compl, haar_preimage_descendedSet, ← preimage_compl]
     exact haar_endpointPair_null_iff hU.compl
-  rcases hE V hV (fun t => Filter.EventuallyEq.of_eq (descendedSet_flow Γ U hInv t)) with h | h
+  have hν : ν V = 0 ∨ ν Vᶜ = 0 :=
+    DifferentialGeometry.MeasureTheory.measure_eq_zero_or_compl_eq_zero_of_invariant_factor
+      (id : GeodesicQuotient Γ → GeodesicQuotient Γ) ν ν measurable_id
+      (fun W _ => Iff.rfl) (quotientFlow Γ) (quotientFlow Γ) (fun _ => rfl) hE hV
+      (fun t => descendedSet_flow Γ U hInv t)
+  rcases hν with h | h
   · exact Or.inl (hzero.mp h)
   · exact Or.inr (hcompl.mp h)
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
+import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 
 noncomputable section
 
@@ -492,8 +493,12 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_
     rw [intervalIntegral.integral_const_mul C] at hle
     have hid : E t - E 0 = ∫ s in (0 : ℝ)..t, S s := henergy 0 t hzero ht
     linarith only [hle, hid]
-  have hgronwall := DifferentialGeometry.Analysis.ODE.gronwall_integral_le hT hC hEcont hEint
+  have hgronwall := DifferentialGeometry.Analysis.ODE.integral_gronwall_le_affine
+    (T := T) (A := E 0) (B := 0) (K := C) hT le_rfl hC hEcont
+    (by
+      intro t ht
+      simpa only [zero_mul, add_zero] using hEint t ht)
   refine ⟨C, hC, U, hUcont, hUae, hUzero, fun t ht => ?_⟩
-  simpa only [E, hUzero] using hgronwall t ht
+  simpa only [E, hUzero, zero_mul, add_zero] using hgronwall t ht
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

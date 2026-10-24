@@ -3,6 +3,8 @@ import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import DifferentialGeometry.Topology.Diffeomorph.Convex
 import DifferentialGeometry.Topology.Planar.PolygonRounding
+import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
+import DifferentialGeometry.Geometry.Affine.AffineBasisEquiv
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -19,34 +21,33 @@ noncomputable def roundedTriangleFunction (b : AffineBasis (Fin 3) ℝ Schoenfli
 
 theorem convexOn_roundedTriangleFunction (b : AffineBasis (Fin 3) ℝ Schoenflies.Plane)
     {ε : ℝ} (hε : 0 < ε) : ConvexOn ℝ univ (roundedTriangleFunction b ε) := by
-  have hc (i : Fin 3) : ConvexOn ℝ univ (fun x => -(b.coord i x)) := by
-    convert! (convexOn_id convex_univ).comp_affineMap (-b.coord i) using 1
-  exact Real.smoothMax.comp_convexOn hε (Real.smoothMax.comp_convexOn hε (hc 0) (hc 1)) (hc 2)
+  convert (DifferentialGeometry.Analysis.Convex.convexOn_iteratedSmoothMax_affine
+    (f := fun i : Fin 3 => -b.coord i) hε).1 using 1
+  funext x
+  simp [roundedTriangleFunction]
 
 theorem contDiff_roundedTriangleFunction (b : AffineBasis (Fin 3) ℝ Schoenflies.Plane) (ε : ℝ) :
     ContDiff ℝ ∞ (roundedTriangleFunction b ε) := by
   have hc (i : Fin 3) : ContDiff ℝ ∞ (fun x => -(b.coord i x)) :=
     (⟨b.coord i, (b.coord i).continuous_of_finiteDimensional⟩ :
       Schoenflies.Plane →ᴬ[ℝ] ℝ).contDiff.neg
-  exact (Real.smoothMax.contDiff ε).comp
-    (((Real.smoothMax.contDiff ε).comp ((hc 0).prodMk (hc 1))).prodMk (hc 2))
+  convert DifferentialGeometry.Analysis.Convex.contDiff_iteratedSmoothMax_affine
+    (ε := ε) (f := fun i : Fin 3 => -b.coord i) hc using 1
+  funext x
+  simp [roundedTriangleFunction]
 
 theorem sublevel_roundedTriangleFunction_subset (b : AffineBasis (Fin 3) ℝ Schoenflies.Plane)
     {ε : ℝ} (hε : 0 < ε) :
     {x | roundedTriangleFunction b ε x ≤ 0} ⊆ convexHull ℝ (range b) := by
   intro x hx
   rw [b.convexHull_eq_nonneg_coord]
-  have h01 : Real.smoothMax ε (-b.coord 0 x) (-b.coord 1 x) ≤ 0 :=
-    (le_max_left _ _).trans ((Real.smoothMax.max_le hε _ _).trans hx)
-  have h2 : -b.coord 2 x ≤ 0 :=
-    (le_max_right _ _).trans ((Real.smoothMax.max_le hε _ _).trans hx)
-  have h0 : -b.coord 0 x ≤ 0 := (le_max_left _ _).trans ((Real.smoothMax.max_le hε _ _).trans h01)
-  have h1 : -b.coord 1 x ≤ 0 := (le_max_right _ _).trans ((Real.smoothMax.max_le hε _ _).trans h01)
+  have hx' : DifferentialGeometry.Analysis.Convex.iteratedSmoothMax ε
+      (fun i : Fin 3 => -b.coord i) x ≤ 0 := by
+    simpa [roundedTriangleFunction] using hx
+  have h := (DifferentialGeometry.Analysis.Convex.convexOn_iteratedSmoothMax_affine
+    (f := fun i : Fin 3 => -b.coord i) hε).2 x hx'
   intro i
-  fin_cases i
-  · exact neg_nonpos.mp h0
-  · exact neg_nonpos.mp h1
-  · exact neg_nonpos.mp h2
+  exact neg_nonpos.mp (h i)
 
 theorem exists_diffeomorph_rounded_triangle (b : AffineBasis (Fin 3) ℝ Schoenflies.Plane)
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 6) :
@@ -74,67 +75,54 @@ theorem exists_diffeomorph_rounded_triangle (b : AffineBasis (Fin 3) ℝ Schoenf
     (convexOn_roundedTriangleFunction b hε) (contDiff_roundedTriangleFunction b ε) hbounded hneg
   exact ⟨D, hclosed, hopen, hboundary⟩
 
-private theorem smoothMax_eq_left_of_add_le {ε x y : ℝ} (hε : 0 < ε)
-    (h : y + ε ≤ x) : Real.smoothMax ε x y = x := by
-  rw [Real.smoothMax.eq_max_of_le hε ((by linarith : ε ≤ x - y).trans (le_abs_self _))]
-  exact max_eq_left (by linarith)
-
-private theorem smoothMax_eq_right_of_add_le {ε x y : ℝ} (hε : 0 < ε)
-    (h : x + ε ≤ y) : Real.smoothMax ε x y = y := by
-  rw [Real.smoothMax.comm hε.ne']
-  exact smoothMax_eq_left_of_add_le hε h
-
 theorem roundedTriangleFunction_eq_of_coord_gap
     (b : AffineBasis (Fin 3) ℝ Schoenflies.Plane) {ε : ℝ} (hε : 0 < ε)
     (i : Fin 3) (x : Schoenflies.Plane)
     (hgap : ∀ j : Fin 3, j ≠ i → b.coord j x + ε ≤ b.coord i x) :
     roundedTriangleFunction b ε x =
       Real.smoothMax ε (-(b.coord (i + 1) x)) (-(b.coord (i + 2) x)) := by
-  fin_cases i
-  · change roundedTriangleFunction b ε x = Real.smoothMax ε (-b.coord 1 x) (-b.coord 2 x)
-    have h1 : b.coord 1 x + ε ≤ b.coord 0 x := hgap 1 (by decide)
-    unfold roundedTriangleFunction
-    rw [smoothMax_eq_right_of_add_le hε (by linarith : -b.coord 0 x + ε ≤ -b.coord 1 x)]
-  · change roundedTriangleFunction b ε x = Real.smoothMax ε (-b.coord 2 x) (-b.coord 0 x)
-    have h0 : b.coord 0 x + ε ≤ b.coord 1 x := hgap 0 (by decide)
-    unfold roundedTriangleFunction
-    rw [smoothMax_eq_left_of_add_le hε (by linarith : -b.coord 1 x + ε ≤ -b.coord 0 x)]
-    exact Real.smoothMax.comm hε.ne' _ _
-  · change roundedTriangleFunction b ε x = Real.smoothMax ε (-b.coord 0 x) (-b.coord 1 x)
-    have h0 : b.coord 0 x + ε ≤ b.coord 2 x := hgap 0 (by decide)
-    apply smoothMax_eq_left_of_add_le hε
-    have hm := (le_max_left (-b.coord 0 x) (-b.coord 1 x)).trans (Real.smoothMax.max_le hε _ _)
-    linarith
+  have h : ∀ j : Fin 3, j ≠ i → (-b.coord i) x + ε ≤ (-b.coord j) x := by
+    intro j hj
+    change -(b.coord i x) + ε ≤ -(b.coord j x)
+    linarith [hgap j hj]
+  simpa [roundedTriangleFunction] using
+    DifferentialGeometry.Analysis.Convex.iteratedSmoothMax_fin_three_eq_smoothMax_of_add_le
+      (f := fun i : Fin 3 => -b.coord i) hε x i h
 
 theorem exists_triangle_vertex_chart (b : AffineBasis (Fin 3) ℝ Plane) (i : Fin 3) :
     ∃ e : Plane ≃ᵃ[ℝ] Plane, ∀ x,
       e x = Plane.mk (b.coord (i + 1) x - b.coord (i + 2) x) (b.coord (i + 1) x) := by
-  let p : Fin 3 → Plane := ![b i, b (i + 2), b (i + 1)]
   let q : Fin 3 → Plane := ![Plane.mk 0 0, Plane.mk (-1) 0, Plane.mk 1 1]
-  let t : Fin 3 ↪ Fin 3 := ⟨![i, i + 2, i + 1], by fin_cases i <;> decide⟩
-  have hp : AffineIndependent ℝ p := by
-    convert! b.ind.comp_embedding t using 1
-    funext j
-    fin_cases j <;> rfl
   have hq : AffineIndependent ℝ q := by
     apply affineIndependent_plane_triple_of_det_ne_zero
     norm_num [q, Plane.mk, PiLp.sub_apply]
-  let e := triangleAffineEquiv p q hp hq
-  let b' := affineBasisOfTriangle p hp
+  let tFun : Fin 3 → Fin 3 := ![i, i + 2, i + 1]
+  have htFun (j : Fin 3) : tFun (tFun j) = j := by
+    fin_cases j <;> fin_cases i <;> rfl
+  let t : Fin 3 ≃ Fin 3 :=
+    { toFun := tFun, invFun := tFun, left_inv := htFun, right_inv := htFun }
+  let b' : AffineBasis (Fin 3) ℝ Plane := (affineBasisOfTriangle q hq).reindex t
+  have hb' (j : Fin 3) : b' j = q (tFun j) := by
+    change (affineBasisOfTriangle q hq) (tFun j) = q (tFun j)
+    rfl
+  obtain ⟨e, he, -⟩ :=
+    DifferentialGeometry.Geometry.Affine.exists_affineEquiv_map_affineBasis b b'
+  refine ⟨e, fun x => ?_⟩
   have hx : (EuclideanSpace.proj 0).toAffineMap.comp e.toAffineMap =
       b.coord (i + 1) - b.coord (i + 2) := by
-    apply AffineMap.ext_on b'.tot
+    apply AffineMap.ext_on b.tot
     rintro x ⟨j, rfl⟩
-    change (e (p j)) 0 = b.coord (i + 1) (p j) - b.coord (i + 2) (p j)
-    rw [show e (p j) = q j from triangleAffineEquiv_apply p q hp hq j]
-    fin_cases j <;> fin_cases i <;> norm_num [p, q, b.coord_apply, Plane.mk, Fin.ext_iff]
+    change (e (b j)) 0 = b.coord (i + 1) (b j) - b.coord (i + 2) (b j)
+    rw [he j, hb' j]
+    fin_cases j <;> fin_cases i <;>
+      simp [tFun, q, Plane.mk, Fin.ext_iff]
   have hy : (EuclideanSpace.proj 1).toAffineMap.comp e.toAffineMap = b.coord (i + 1) := by
-    apply AffineMap.ext_on b'.tot
+    apply AffineMap.ext_on b.tot
     rintro x ⟨j, rfl⟩
-    change (e (p j)) 1 = b.coord (i + 1) (p j)
-    rw [show e (p j) = q j from triangleAffineEquiv_apply p q hp hq j]
-    fin_cases j <;> fin_cases i <;> norm_num [p, q, b.coord_apply, Plane.mk, Fin.ext_iff]
-  refine ⟨e, fun x => ?_⟩
+    change (e (b j)) 1 = b.coord (i + 1) (b j)
+    rw [he j, hb' j]
+    fin_cases j <;> fin_cases i <;>
+      simp [tFun, q, Plane.mk, Fin.ext_iff]
   ext k
   fin_cases k
   · exact congrArg (fun f : Plane →ᵃ[ℝ] ℝ => f x) hx
@@ -275,6 +263,40 @@ private theorem smoothMax_nested_nonpos_of_two_small {ε a b c : ℝ} (hε : 0 <
       _ ≤ Real.smoothMax ε 0 (-3 * ε) := (Real.smoothMax.monotone_right ε _) h₂
       _ = 0 := hzr
 
+private theorem triangle_sublevel_of_mem_hull_not_ball
+    (b : AffineBasis (Fin 3) ℝ Plane) (e : Fin 3 → Plane ≃ᵃ[ℝ] Plane)
+    (he : ∀ i x, e i x = Plane.mk (b.coord (i + 1) x - b.coord (i + 2) x) (b.coord (i + 1) x))
+    {x : Plane} (hD : x ∈ convexHull ℝ (range b))
+    (hN : x ∉ ⋃ i, e i ⁻¹' ball 0 (1 / 20)) :
+    roundedTriangleFunction b (1 / 1000) x ≤ 0 := by
+  have hcoord : ∀ j, 0 ≤ b.coord j x := by
+    rwa [b.convexHull_eq_nonneg_coord] at hD
+  have hnot (i : Fin 3) (h1 : b.coord (i + 1) x < 3 / 1000)
+      (h2 : b.coord (i + 2) x < 3 / 1000) : False := by
+    apply hN
+    exact mem_iUnion.mpr ⟨i, mem_ball_zero_iff.mpr
+      (triangle_chart_small_of_two_small b i (e i) (he i) ⟨hcoord _, h1⟩ ⟨hcoord _, h2⟩)⟩
+  have hlarge : (3 / 1000 ≤ b.coord 0 x ∧ 3 / 1000 ≤ b.coord 1 x) ∨
+      (3 / 1000 ≤ b.coord 0 x ∧ 3 / 1000 ≤ b.coord 2 x) ∨
+      (3 / 1000 ≤ b.coord 1 x ∧ 3 / 1000 ≤ b.coord 2 x) := by
+    by_cases h0 : 3 / 1000 ≤ b.coord 0 x
+    · by_cases h1 : 3 / 1000 ≤ b.coord 1 x
+      · exact Or.inl ⟨h0, h1⟩
+      · by_cases h2 : 3 / 1000 ≤ b.coord 2 x
+        · exact Or.inr (Or.inl ⟨h0, h2⟩)
+        · exact (hnot 0 (lt_of_not_ge h1) (lt_of_not_ge h2)).elim
+    · by_cases h1 : 3 / 1000 ≤ b.coord 1 x
+      · by_cases h2 : 3 / 1000 ≤ b.coord 2 x
+        · exact Or.inr (Or.inr ⟨h1, h2⟩)
+        · exact (hnot 1 (lt_of_not_ge h2) (lt_of_not_ge h0)).elim
+      · exact (hnot 2 (lt_of_not_ge h0) (lt_of_not_ge h1)).elim
+  apply smoothMax_nested_nonpos_of_two_small (by norm_num : (0 : ℝ) < 1 / 1000)
+    (neg_nonpos.mpr (hcoord 0)) (neg_nonpos.mpr (hcoord 1)) (neg_nonpos.mpr (hcoord 2))
+  rcases hlarge with ⟨h0, h1⟩ | ⟨h0, h2⟩ | ⟨h1, h2⟩
+  · exact Or.inl ⟨by linarith, by linarith⟩
+  · exact Or.inr (Or.inl ⟨by linarith, by linarith⟩)
+  · exact Or.inr (Or.inr ⟨by linarith, by linarith⟩)
+
 private theorem triangle_sublevel_eq_corner_replacement
     (b : AffineBasis (Fin 3) ℝ Plane) (e : Fin 3 → Plane ≃ᵃ[ℝ] Plane)
     (he : ∀ i x, e i x = Plane.mk (b.coord (i + 1) x - b.coord (i + 2) x) (b.coord (i + 1) x)) :
@@ -282,52 +304,50 @@ private theorem triangle_sublevel_eq_corner_replacement
       (convexHull ℝ (range b) \ ⋃ i, e i ⁻¹' ball 0 (1 / 20)) ∪
         ⋃ i, (e i ⁻¹' closedBall 0 (1 / 20)) ∩
           {x | 0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0} := by
-  ext x
-  constructor
-  · intro hx
-    have hD := sublevel_roundedTriangleFunction_subset b (by norm_num : (0 : ℝ) < 1 / 1000) hx
-    by_cases hN : x ∈ ⋃ i, e i ⁻¹' ball 0 (1 / 20)
-    · obtain ⟨i, hi⟩ := mem_iUnion.mp hN
-      have hn : ‖e i x‖ < 1 / 20 := mem_ball_zero_iff.mp hi
-      have hf := triangle_function_eq_chart b i (e i) (he i) (by linarith : ‖e i x‖ < 1 / 10)
-      exact Or.inr (mem_iUnion.mpr ⟨i, ⟨mem_closedBall_zero_iff.mpr hn.le, by
-        change 0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0
-        change roundedTriangleFunction b (1 / 1000) x ≤ 0 at hx
-        linarith⟩⟩)
-    · exact Or.inl ⟨hD, hN⟩
-  · rintro (⟨hD, hN⟩ | hlocal)
-    · have hcoord : ∀ j, 0 ≤ b.coord j x := by rwa [b.convexHull_eq_nonneg_coord] at hD
-      have hnot (i : Fin 3) (h1 : b.coord (i + 1) x < 3 / 1000)
-          (h2 : b.coord (i + 2) x < 3 / 1000) : False := by
-        apply hN
-        exact mem_iUnion.mpr ⟨i, mem_ball_zero_iff.mpr
-          (triangle_chart_small_of_two_small b i (e i) (he i) ⟨hcoord _, h1⟩ ⟨hcoord _, h2⟩)⟩
-      have hlarge : (3 / 1000 ≤ b.coord 0 x ∧ 3 / 1000 ≤ b.coord 1 x) ∨
-          (3 / 1000 ≤ b.coord 0 x ∧ 3 / 1000 ≤ b.coord 2 x) ∨
-          (3 / 1000 ≤ b.coord 1 x ∧ 3 / 1000 ≤ b.coord 2 x) := by
-        by_cases h0 : 3 / 1000 ≤ b.coord 0 x
-        · by_cases h1 : 3 / 1000 ≤ b.coord 1 x
-          · exact Or.inl ⟨h0, h1⟩
-          · by_cases h2 : 3 / 1000 ≤ b.coord 2 x
-            · exact Or.inr (Or.inl ⟨h0, h2⟩)
-            · exact (hnot 0 (lt_of_not_ge h1) (lt_of_not_ge h2)).elim
-        · by_cases h1 : 3 / 1000 ≤ b.coord 1 x
-          · by_cases h2 : 3 / 1000 ≤ b.coord 2 x
-            · exact Or.inr (Or.inr ⟨h1, h2⟩)
-            · exact (hnot 1 (lt_of_not_ge h2) (lt_of_not_ge h0)).elim
-          · exact (hnot 2 (lt_of_not_ge h0) (lt_of_not_ge h1)).elim
-      apply smoothMax_nested_nonpos_of_two_small (by norm_num : (0 : ℝ) < 1 / 1000)
-        (neg_nonpos.mpr (hcoord 0)) (neg_nonpos.mpr (hcoord 1)) (neg_nonpos.mpr (hcoord 2))
-      rcases hlarge with ⟨h0, h1⟩ | ⟨h0, h2⟩ | ⟨h1, h2⟩
-      · exact Or.inl ⟨by linarith, by linarith⟩
-      · exact Or.inr (Or.inl ⟨by linarith, by linarith⟩)
-      · exact Or.inr (Or.inr ⟨by linarith, by linarith⟩)
-    · obtain ⟨i, hi, hside⟩ := mem_iUnion.mp hlocal
-      have hn : ‖e i x‖ ≤ 1 / 20 := mem_closedBall_zero_iff.mp hi
-      have hf := triangle_function_eq_chart b i (e i) (he i) (by linarith : ‖e i x‖ < 1 / 10)
-      change 0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0 at hside
-      change roundedTriangleFunction b (1 / 1000) x ≤ 0
-      linarith
+  let D : Set Plane := convexHull ℝ (range b)
+  let E : Set Plane := {x | roundedTriangleFunction b (1 / 1000) x ≤ 0}
+  let N : Fin 3 → Set Plane := fun i => e i ⁻¹' ball 0 (1 / 20)
+  let K : Fin 3 → Set Plane := fun i => e i ⁻¹' closedBall 0 (1 / 20)
+  let U : Fin 3 → Set Plane := fun i => e i ⁻¹' ball 0 (1 / 10)
+  let A : Fin 3 → Set Plane := fun i =>
+    {x | 0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0}
+  change E = (D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ A i
+  apply Set.eq_iUnion_replacement_of_local_eq D E N K U A
+  · intro i x hx
+    exact mem_closedBall_zero_iff.mpr (mem_ball_zero_iff.mp hx).le
+  · intro i x hx
+    exact mem_ball_zero_iff.mpr ((mem_closedBall_zero_iff.mp hx).trans_lt (by norm_num))
+  · intro i x hx
+    have hf := triangle_function_eq_chart b i (e i) (he i) (mem_ball_zero_iff.mp hx)
+    change roundedTriangleFunction b (1 / 1000) x ≤ 0 ↔
+      0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0
+    rw [hf]
+    constructor <;> intro h <;> linarith
+  · intro i x hx
+    have hnorm : 3 * (1 / 1000 : ℝ) < ‖e i x‖ := by
+      have hge : 1 / 20 ≤ ‖e i x‖ := by
+        apply le_of_not_gt
+        intro hlt
+        exact hx.2 (mem_ball_zero_iff.mpr hlt)
+      nlinarith
+    have hs := (Schoenflies.smooth_corner_signs_eq_outside_ball
+      (σ := 1) (d := 1) (ε := 1 / 1000) (by norm_num) (Or.inr rfl) hnorm).1
+    have hs' : 0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0 ↔
+        0 ≤ (e i x) 1 - max ((e i x) 0) 0 := by
+      simpa using hs
+    have hh := triangle_chart_hull_iff b i (e i) (he i) (mem_ball_zero_iff.mp hx.1)
+    change 0 ≤ (e i x) 1 - Real.smoothMax (1 / 1000) ((e i x) 0) 0 ↔ x ∈ D
+    exact hs'.trans hh.symm
+  · intro x hx
+    constructor
+    · intro hxE
+      exact sublevel_roundedTriangleFunction_subset b (by norm_num : (0 : ℝ) < 1 / 1000) hxE
+    · intro hxD
+      apply triangle_sublevel_of_mem_hull_not_ball b e he hxD
+      intro hxN
+      obtain ⟨i, hi⟩ := mem_iUnion.mp hxN
+      exact hx (mem_iUnion.mpr ⟨i, mem_ball_zero_iff.mpr
+        ((mem_ball_zero_iff.mp hi).trans (by norm_num))⟩)
 
 private theorem triangle_vertex_chart_normalization (b : AffineBasis (Fin 3) ℝ Plane)
     (e : Fin 3 → Plane ≃ᵃ[ℝ] Plane)

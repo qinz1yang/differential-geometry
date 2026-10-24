@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 

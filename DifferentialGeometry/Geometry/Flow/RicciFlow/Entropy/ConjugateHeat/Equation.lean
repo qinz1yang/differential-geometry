@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
 import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -254,39 +255,8 @@ theorem conj_heat_mass_deriv
       (fun s : Real =>
         ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s))
       0 t := by
-  have hvariation :=
-    volume_variation_ricciFlow_at (I := I) (M := M) G scalar hg huRegularity htrace
-  have hgreen :=
-    integral_smul_laplacian_sub_eq_zero_family
-      (I := I) (M := M) (fun s : Real => G.metric s)
-      (f := fun _ : M => (1 : Real)) (h := u t)
-      contMDiff_const huSmooth t
-  have hlap :
-      ∫ x, ΔG (I := I) (G.metric t) ⟨_, huSmooth⟩ x
-        ∂(volumeMeasureFamily (I := I) (M := M) G t) = 0 := by
-    have hconst (x : M) :
-        ΔG (I := I) (G.metric t) ⟨fun _ : M => (1 : Real), contMDiff_const⟩ x = 0 := by
-      convert Δ_g_const (I := I) (G.metric t) 1 x
-      rfl
-    simp only [one_mul, hconst, mul_zero, sub_zero] at hgreen
-    change
-      (∫ (x : M), ΔG (I := I) (G.metric t) ⟨u t, huSmooth⟩ x
-        ∂(riemannianMeasureFamily (I := I) (M := M) (fun s => G.metric s) t)) = 0
-    exact hgreen
-  have hmass :
-      (∫ x, (deriv (fun s : Real => u s x) t - scalar t x * u t x)
-        ∂(volumeMeasureFamily (I := I) (M := M) G t)) = 0 := by
-    calc
-      (∫ x, (deriv (fun s : Real => u s x) t - scalar t x * u t x)
-          ∂(volumeMeasureFamily (I := I) (M := M) G t)) =
-          ∫ x, -ΔG (I := I) (G.metric t) ⟨_, huSmooth⟩ x
-            ∂(volumeMeasureFamily (I := I) (M := M) G t) := by
-        apply integral_congr_ae
-        filter_upwards with x
-        rw [hconj x]
-        ring
-      _ = 0 := by rw [integral_neg, hlap, neg_zero]
-  exact hvariation.congr_deriv hmass
+  exact DifferentialGeometry.Analysis.Parabolic.hasDerivAt_integral_eq_zero_of_conjugate_heat
+    G scalar u hg huRegularity huSmooth htrace hconj
 
 theorem conj_heat_mass_eq
     [I.Boundaryless] [T2Space M] [CompactSpace M]
@@ -306,25 +276,8 @@ theorem conj_heat_mass_eq
           scalar t x * u t x) :
     (∫ x, u b x ∂(volumeMeasureFamily (I := I) (M := M) G b)) =
       ∫ x, u a x ∂(volumeMeasureFamily (I := I) (M := M) G a) := by
-  let mass : Real → Real := fun t =>
-    ∫ x, u t x ∂(volumeMeasureFamily (I := I) (M := M) G t)
-  have huRegularityAt : ∀ t : Real, FunctionRegularAt u t := fun _ =>
-    { hasDerivAt_time := huRegularity.hasDerivAt_time
-      continuous_joint := huRegularity.continuous_joint
-      continuous_deriv_joint := huRegularity.continuous_deriv_joint }
-  have hderiv : ∀ t ∈ Set.Icc a b, HasDerivAt mass 0 t := by
-    intro t ht
-    simpa only [mass] using
-      conj_heat_mass_deriv (I := I) (M := M) G scalar u (t := t)
-        (hg.at_any t) (huRegularityAt t) (huSmooth t ht) (htrace t ht)
-        (hconj t ht)
-  have hdiff : DifferentiableOn Real mass (Set.Icc a b) := by
-    intro t ht
-    exact (hderiv t ht).differentiableAt.differentiableWithinAt
-  have hconst : ∀ t ∈ Set.Icc a b, mass t = mass a :=
-    constant_of_has_deriv_right_zero hdiff.continuousOn (fun t ht =>
-      (hderiv t ⟨ht.1, le_of_lt ht.2⟩).hasDerivWithinAt)
-  simpa only [mass] using hconst b (Set.right_mem_Icc.mpr hab)
+  exact DifferentialGeometry.Analysis.Parabolic.integral_eq_of_conjugate_heat
+    G scalar u hab hg huRegularity huSmooth htrace hconj
 
 theorem conj_heat_mass_one
     [I.Boundaryless] [T2Space M] [CompactSpace M]

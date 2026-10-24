@@ -3,6 +3,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 
 section
 
@@ -74,46 +75,9 @@ theorem buffered_disk_image_defining_function
       ∀ y ∈ frontier (e '' ball (0 : ℂ) 1),
         ‖e.symm y‖ ^ 2 - 1 = 0 ∧
           fderiv ℝ (fun z => ‖e.symm z‖ ^ 2 - 1) y ≠ 0 := by
-  let g : ℂ → ℝ := fun y => ‖e.symm y‖ ^ 2 - 1
-  have hgs : ContDiffOn ℝ ∞ g e.target :=
-    (ContDiffOn.norm_sq (𝕜 := ℝ) hinv).sub contDiffOn_const
-  have hclosed := closed_unit_disk_subset_source e hr hsource
-  obtain ⟨_, _, hclosure, hfrontier, _, _, _⟩ := buffered_disk_image_geometry e hr hsource
-  refine ⟨hgs, ?_, ?_⟩
-  · intro y hy
-    rw [hclosure] at hy
-    obtain ⟨x, hx, rfl⟩ := hy
-    rw [e.left_inv (hclosed hx)]
-    have hxnorm : ‖x‖ ≤ 1 := mem_closedBall_zero_iff.mp hx
-    nlinarith [norm_nonneg x]
-  · intro y hy
-    rw [hfrontier] at hy
-    obtain ⟨x, hx, rfl⟩ := hy
-    have hxs : x ∈ e.source := hclosed (sphere_subset_closedBall hx)
-    have hxnorm : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
-    constructor
-    · rw [e.left_inv hxs, hxnorm]
-      norm_num
-    · intro hzero
-      have hdg : DifferentiableAt ℝ g (e x) :=
-        (hgs.contDiffAt (e.open_target.mem_nhds (e.map_source hxs))).differentiableAt (by simp)
-      have hde : DifferentiableAt ℝ e x :=
-        (he.contDiffAt (e.open_source.mem_nhds hxs)).differentiableAt (by simp)
-      have hgerm : g ∘ e =ᶠ[𝓝 x] (fun z : ℂ => ‖z‖ ^ 2 - 1) := by
-        filter_upwards [e.open_source.mem_nhds hxs] with z hz
-        simp only [Function.comp_apply, g, e.left_inv hz]
-      have hchain := fderiv_comp x hdg hde
-      change fderiv ℝ (g ∘ e) x = _ at hchain
-      have hrad : HasFDerivAt (fun z : ℂ => ‖z‖ ^ 2 - 1) ((2 : ℕ) • innerSL ℝ x) x :=
-        (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sub_const 1
-      rw [hgerm.fderiv_eq, hrad.fderiv] at hchain
-      change fderiv ℝ g (e x) = 0 at hzero
-      rw [hzero, ContinuousLinearMap.zero_comp] at hchain
-      have hv := congrArg (fun L : ℂ →L[ℝ] ℝ => L x) hchain
-      simp only [two_smul, _root_.add_apply, _root_.zero_apply] at hv
-      change inner ℝ x x + inner ℝ x x = 0 at hv
-      rw [real_inner_self_eq_norm_sq, hxnorm] at hv
-      norm_num at hv
+  have h := DifferentialGeometry.Geometry.boundaryDefiningFunction_comp_openPartialHomeomorph
+    e hr hsource (he.of_le (by simp)) (hinv.of_le (by simp))
+  exact ⟨(ContDiffOn.norm_sq (𝕜 := ℝ) hinv).sub contDiffOn_const, h.2.1, h.2.2⟩
 
 end Complex
 

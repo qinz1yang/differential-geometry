@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinear
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.Norm
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
+import DifferentialGeometry.Analysis.Calculus.Retraction.DenseLipschitz
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Sobolev
@@ -610,56 +611,6 @@ theorem tensorHs_norm_smul (g₀ : SmoothRiemannianMetric I M) {σ : ℝ} (c : �
       (σ := σ)).norm_map x
   rw [h1, map_smul, norm_smul, Real.norm_eq_abs, h2]
 
-theorem sobolevBall_smooth_fibreSmall (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ R₀ : ℝ, 0 < R₀ ∧ ∃ δ₀ : ℝ, δ₀ ≤ 1 / 3 ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2),
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T‖ ≤ R₀ →
-        metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ₀ := by
-  classical
-  set m : ℕ := 2 * Module.finrank ℝ E + 4 with hm_def
-  have hm_lossy : 2 * Module.finrank ℝ E + 4 ≤ m := by rw [hm_def]
-  have hm_le : (m : ℕ) ≤ a + 2 := by rw [hm_def]; omega
-  obtain ⟨C, hC_pos, hC⟩ :=
-    ccTensorBilinSymm_metricCauchySchwarzBound_le_sobolevHsNorm_lossy_order (I := I) (M := M) g₀ m
-      hm_lossy
-  refine ⟨1 / (3 * C), by positivity, 1 / 3, le_refl _, fun T hTball => ?_⟩
-  have hmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T‖ := by
-    have hembed_m : smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T =
-        ccSpectralEmbed (I := I) (M := M) g₀ (m : ℝ) T :=
-      TensorHs.ext (funext (fun i => rfl))
-    have hembed_a2 : smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T =
-        ccSpectralEmbed (I := I) (M := M) g₀ ((a : ℝ) + 2) T :=
-      TensorHs.ext (funext (fun i => rfl))
-    rw [hembed_m, hembed_a2]
-    refine ccSpectralEmbed_norm_mono (I := I) (M := M) g₀ ?_ T
-    have hcast : (m : ℝ) ≤ (a : ℝ) + 2 := by
-      have h2 : (m : ℝ) ≤ (a : ℝ) + (2 : ℕ) := by exact_mod_cast hm_le
-      push_cast at h2
-      linarith [h2]
-    exact hcast
-  intro x v w
-  have hlossy := hC T x v w
-  have hNm_le : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T‖ ≤ 1 / (3 * C) :=
-    le_trans hmono hTball
-  have hsv_nn : 0 ≤ Real.sqrt (g₀.inner x v v) := Real.sqrt_nonneg _
-  have hsw_nn : 0 ≤ Real.sqrt (g₀.inner x w w) := Real.sqrt_nonneg _
-  have hmul_nn : 0 ≤ Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
-    mul_nonneg hsv_nn hsw_nn
-  refine hlossy.trans ?_
-  have hCN_le : C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T‖ ≤ 1 / 3 := by
-    calc C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T‖
-        ≤ C * (1 / (3 * C)) := mul_le_mul_of_nonneg_left hNm_le hC_pos.le
-      _ = 1 / 3 := by field_simp
-  calc (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T‖) *
-        Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)
-      = (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (m : ℝ) T‖) *
-          (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) := by ring
-    _ ≤ (1 / 3 : ℝ) * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) :=
-        mul_le_mul_of_nonneg_right hCN_le hmul_nn
-    _ = 1 / 3 * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by ring
-
 theorem sobolevBall_smooth_fibreSmall_of_threshold (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {θ : ℝ} (hθ_pos : 0 < θ) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∃ δ₀ : ℝ, δ₀ ≤ θ ∧
@@ -707,6 +658,17 @@ theorem sobolevBall_smooth_fibreSmall_of_threshold (g₀ : SmoothRiemannianMetri
     _ ≤ θ * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) :=
         mul_le_mul_of_nonneg_right hCN_le hmul_nn
     _ = θ * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by ring
+
+theorem sobolevBall_smooth_fibreSmall (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
+    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
+    ∃ R₀ : ℝ, 0 < R₀ ∧ ∃ δ₀ : ℝ, δ₀ ≤ 1 / 3 ∧
+      ∀ (T : SmoothCcTensor g₀ 0 2),
+        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T‖ ≤ R₀ →
+        metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ₀ := by
+  obtain ⟨R₀, hR₀, δ₀, hδ₀, h⟩ :=
+    sobolevBall_smooth_fibreSmall_of_threshold (I := I) (M := M) g₀ a ha_super
+      (θ := (1 / 3 : ℝ)) (by norm_num)
+  exact ⟨R₀, hR₀, δ₀, hδ₀, h⟩
 
 theorem deTurckSmoothN_embedding_wellDefined (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
@@ -871,38 +833,19 @@ theorem deTurckSobolevNHa2_lipschitzWith (g₀ g_bg : SmoothRiemannianMetric I M
     refine LipschitzWith.of_dist_le_mul (fun x y => ?_)
     rw [dist_eq_norm, Subtype.dist_eq, dist_eq_norm]
     exact hF_lip x y
-  have hF_cont : Continuous F := hlipF.continuous
   have hdense := smoothCcToTensorHs_denseRange (I := I) (M := M) g₀ ((a : ℝ) + 2)
-  have hext_eq : ∀ x : Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)),
-      Dense.extend hdense F (x : _) = F x := fun x => hdense.extend_eq hF_cont x
-  have hext_cont : Continuous (Dense.extend hdense F) :=
-    (hdense.uniformContinuous_extend hlipF.uniformContinuous).continuous
-  have hext_lip_s : LipschitzOnWith K (Dense.extend hdense F)
-      (Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2))) := by
-    refine lipschitzOnWith_iff_dist_le_mul.mpr (fun p hp q hq => ?_)
-    obtain ⟨xp, hxp⟩ := hp
-    obtain ⟨xq, hxq⟩ := hq
-    have hep : Dense.extend hdense F p = F ⟨p, ⟨xp, hxp⟩⟩ := by
-      have := hext_eq ⟨p, ⟨xp, hxp⟩⟩; simpa using this
-    have heq : Dense.extend hdense F q = F ⟨q, ⟨xq, hxq⟩⟩ := by
-      have := hext_eq ⟨q, ⟨xq, hxq⟩⟩; simpa using this
-    rw [dist_eq_norm, hep, heq, dist_eq_norm]
-    exact hF_lip ⟨p, ⟨xp, hxp⟩⟩ ⟨q, ⟨xq, hxq⟩⟩
-  have hext_lip : LipschitzWith K (Dense.extend hdense F) := by
-    have hcl : LipschitzOnWith K (Dense.extend hdense F)
-        (closure (Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)))) :=
-      hext_lip_s.closure (hext_cont.continuousOn)
-    rw [hdense.closure_range] at hcl
-    rwa [lipschitzOnWith_univ] at hcl
+  have hD_ball : ∀ x ∈ Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)),
+      ballRetraction R₀ x ∈
+        Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)) := by
+    intro x hx
+    let x' : Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)) :=
+      ⟨x, hx⟩
+    exact ⟨radialScaleSmooth (I := I) (M := M) g₀ a R₀ (Classical.choose x'.2),
+      hembed x'⟩
+  obtain ⟨G, hG_eq, hGlip, -⟩ :=
+    exists_lipschitzWith_denseExtension_ballRetraction hdense hR₀.le hD_ball hlipF
+  rw [hG_eq] at hGlip
   refine ⟨K, ?_⟩
-  have hretr : LipschitzWith 1 (recenteredBallRetraction
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) R₀) :=
-    recenteredBallRetraction_lipschitzWith_one hR₀.le _
-  have hcomp : LipschitzWith (K * 1)
-      ((Dense.extend hdense F) ∘ (recenteredBallRetraction
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) R₀)) :=
-    hext_lip.comp hretr
-  rw [mul_one] at hcomp
   have heq_fun : deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a =
       (Dense.extend hdense F) ∘ (recenteredBallRetraction
         (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) R₀) := by
@@ -911,7 +854,9 @@ theorem deTurckSobolevNHa2_lipschitzWith (g₀ g_bg : SmoothRiemannianMetric I M
     rw [dite_eq_left h]
     rfl
   rw [heq_fun]
-  exact hcomp
+  convert hGlip using 1
+  funext v
+  simp [recenteredBallRetraction]
 
 theorem deTurckSobolevNHa2_lipschitzOnWith (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
@@ -1261,30 +1206,10 @@ theorem deTurckSobolevNHa2Symm_lipschitzWith (g₀ g_bg : SmoothRiemannianMetric
     refine LipschitzWith.of_dist_le_mul (fun x y => ?_)
     rw [dist_eq_norm, Subtype.dist_eq, dist_eq_norm]
     exact hF_lip x y
-  have hF_cont : Continuous F := hlipF.continuous
   set hdense := smoothCcToTensorHs_denseRange (I := I) (M := M) g₀ ((a : ℝ) + 2)
     with hdense_def
-  have hext_eq : ∀ x : Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)),
-      Dense.extend hdense F (x : _) = F x := fun x => hdense.extend_eq hF_cont x
-  have hext_cont : Continuous (Dense.extend hdense F) :=
-    (hdense.uniformContinuous_extend hlipF.uniformContinuous).continuous
-  have hext_lip_s : LipschitzOnWith K (Dense.extend hdense F)
-      (Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2))) := by
-    refine lipschitzOnWith_iff_dist_le_mul.mpr (fun p hp q hq => ?_)
-    obtain ⟨xp, hxp⟩ := hp
-    obtain ⟨xq, hxq⟩ := hq
-    have hep : Dense.extend hdense F p = F ⟨p, ⟨xp, hxp⟩⟩ := by
-      have := hext_eq ⟨p, ⟨xp, hxp⟩⟩; simpa using this
-    have heq : Dense.extend hdense F q = F ⟨q, ⟨xq, hxq⟩⟩ := by
-      have := hext_eq ⟨q, ⟨xq, hxq⟩⟩; simpa using this
-    rw [dist_eq_norm, hep, heq, dist_eq_norm]
-    exact hF_lip ⟨p, ⟨xp, hxp⟩⟩ ⟨q, ⟨xq, hxq⟩⟩
-  have hext_lip : LipschitzWith K (Dense.extend hdense F) := by
-    have hcl : LipschitzOnWith K (Dense.extend hdense F)
-        (closure (Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)))) :=
-      hext_lip_s.closure (hext_cont.continuousOn)
-    rw [hdense.closure_range] at hcl
-    rwa [lipschitzOnWith_univ] at hcl
+  have hext_lip : LipschitzWith K (Dense.extend hdense F) :=
+    lipschitzWith_dense_extend hdense hlipF
   refine ⟨K, ?_⟩
   have heq_fun : deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a =
       Dense.extend hdense F := by

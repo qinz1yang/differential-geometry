@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ForwardScalar
 
 set_option autoImplicit false
 noncomputable section
@@ -61,26 +62,31 @@ theorem scalar_le_two_mul_of_time_distance_le
     {t u : ℝ} (ht : t ∈ Ioo a s) (hu : u ∈ Ioo a s)
     (hqQ : q ≤ Q) (hscalar : G.flow.scalar t x ≤ Q)
     (htime : 2 * C * |u - t| * Q ≤ 1) : G.flow.scalar u x ≤ 2 * Q := by
-  have hQ : 0 < Q := hq.trans_le hqQ
-  have hlipschitz := (G.lipschitzOnWith_inv_max_scalar_at hq x hbound).mono Ioo_subset_Ico_self
-  have hlip := hlipschitz.dist_le_mul u hu t ht
-  rw [Real.dist_eq, Real.dist_eq] at hlip
-  have htpos : 0 < max q (G.flow.scalar t x) := hq.trans_le (le_max_left _ _)
-  have hup : 0 < max q (G.flow.scalar u x) := hq.trans_le (le_max_left _ _)
-  have hinv : Q⁻¹ ≤ (max q (G.flow.scalar t x))⁻¹ :=
-    inv_anti₀ htpos (max_le hqQ hscalar)
-  have hhalf : C * |u - t| ≤ (2 * Q)⁻¹ := by
-    rw [inv_eq_one_div]
-    apply (le_div_iff₀ (by positivity : 0 < 2 * Q)).mpr
-    nlinarith
-  have htwo : Q⁻¹ = 2 * (2 * Q)⁻¹ := by field_simp
-  have hlow : (2 * Q)⁻¹ ≤ (max q (G.flow.scalar u x))⁻¹ := by
-    have hab := (abs_le.mp hlip).1
-    rw [htwo] at hinv
-    linarith
-  have hupper : max q (G.flow.scalar u x) ≤ 2 * Q :=
-    (inv_le_inv₀ (by positivity : 0 < 2 * Q) hup).mp hlow
-  exact (le_max_right _ _).trans hupper
+  let f : ℝ → ℝ := fun v => G.flow.scalar v x
+  let b : ℝ := (max t u + s) / 2
+  have hmax : max t u < s := max_lt ht.2 hu.2
+  have hbmax : max t u < b := by dsimp [b]; linarith
+  have hbs : b < s := by dsimp [b]; linarith
+  have hcont : ContinuousOn f (Icc a b) := by
+    intro v hv
+    exact (G.equation.scalarTime (K := Icc a b) hv
+      (fun z hz => ⟨hz.1, hz.2.trans_lt hbs⟩) x).continuousWithinAt
+  have hderiv : ∀ v ∈ Ioo a b, q < f v → HasDerivAt f (deriv f v) v := by
+    intro v hv _
+    exact (G.equation.scalarTime (K := Ioo a s)
+      ⟨hv.1, hv.2.trans hbs⟩ Ioo_subset_Ico_self x).differentiableAt
+        (Ioo_mem_nhds hv.1 (hv.2.trans hbs)) |>.hasDerivAt
+  have hbound' : ∀ v ∈ Ioo a b, q < f v → |deriv f v| ≤ C * (f v) ^ 2 := by
+    intro v hv hqv
+    have hd := (G.equation.scalarTime (K := Ioo a s)
+      ⟨hv.1, hv.2.trans hbs⟩ Ioo_subset_Ico_self x).differentiableAt
+        (Ioo_mem_nhds hv.1 (hv.2.trans hbs))
+    have h := hbound v ⟨hv.1, hv.2.trans hbs⟩ hqv
+    rwa [hd.derivWithin (uniqueDiffWithinAt_Iic v)] at h
+  exact DifferentialGeometry.Analysis.ODE.le_two_mul_of_quadratic_deriv_bound_on_interval
+    (f := f) (f' := deriv f) hq hcont hderiv hbound'
+    ⟨ht.1, lt_of_le_of_lt (le_max_left t u) hbmax⟩
+    ⟨hu.1, lt_of_le_of_lt (le_max_right t u) hbmax⟩ hqQ hscalar htime
 
 theorem TerminalLimitMetric.scalar_le_two_mul_of_time_sub_le
     (L : G.TerminalLimitMetric) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q)

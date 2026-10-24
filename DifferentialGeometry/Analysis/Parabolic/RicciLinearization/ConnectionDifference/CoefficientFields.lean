@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.FibreOperators
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
+import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -37,41 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem domDomCongrSectionContMDiff {d : ℕ} (ρ : Equiv.Perm (Fin d))
-    (Z : ∀ x : M, Tensor0SBundle.Tensor0SSpace d I x)
-    (hZ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x (Z x))) :
-    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x
-        (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr ρ
-            (Tensor0SBundle.Tensor0SSpace.toModel (Z x))))) := by
-  refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-        (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SBundle.Tensor0SSpace.toModel (Z x))) :
-          Tensor0SBundle.Tensor0SSpace d I x))).mpr ?_
-  have hZcoord := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => Z x)).mp hZ
-  intro τ x₀
-  refine (hZcoord (τ ∘ ρ) x₀).congr_of_eventuallyEq ?_
-  filter_upwards [Filter.univ_mem] with x _
-  rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
-  change (ContinuousMultilinearMap.domDomCongr ρ
-      (Tensor0SBundle.Tensor0SSpace.toModel (Z x)))
-      (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
-          ((Module.finBasis ℝ E) (τ j)))) = _
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 theorem slotPermCLM_field_contMDiff {d : ℕ} (ρ : Equiv.Perm (Fin d))
@@ -83,10 +49,21 @@ theorem slotPermCLM_field_contMDiff {d : ℕ} (ρ : Equiv.Perm (Fin d))
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x
         (slotPermCLM (I := I) ρ x (Z x))) := by
-  refine (domDomCongrSectionContMDiff (I := I) ρ Z hZ).congr (fun x => ?_)
-  exact congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x t)
-    (slotPermCLM_apply (I := I) ρ x (Z x))
+  let Zsec : MultilinearSection ℝ E I (TangentSpace I) ∞ d := ⟨Z, hZ⟩
+  refine (MultilinearSection.domDomCongr (IB := I) ∞ ρ Zsec).contMDiff.congr
+    (fun x => ?_)
+  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
+    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x t) ?_
+  ext v
+  rw [MultilinearSection.domDomCongr_apply, slotPermCLM_apply]
+  change (Z x) (fun i => v (ρ i)) =
+    Tensor0SSpace.eval
+      (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (ContinuousMultilinearMap.domDomCongr ρ
+          (Tensor0SBundle.Tensor0SSpace.toModel (Z x)))) v
+  rw [Tensor0SSpace.eval_ofModel, ContinuousMultilinearMap.domDomCongr_apply,
+    Tensor0SSpace.toModel_apply]
+  simp only [tangentSpaceModelContinuousLinearEquiv_apply]
 
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]

@@ -15,6 +15,7 @@ import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+import DifferentialGeometry.Topology.Homology.DisjointUnion
 
 noncomputable section
 
@@ -34,29 +35,11 @@ theorem not_subsingleton_integralSingularHomology_three_compl_singleton_disjoint
     (x : SphereThree) :
     ¬ Subsingleton
       (integralSingularHomology 3 ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree))) := by
-  intro hsub
-  obtain ⟨α, hα⟩ := exists_ne_zero_integralSingularHomology_three_sphereThree
-  let i : C(SphereThree, ↥({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree))) :=
-    ⟨fun y => ⟨Sum.inr y, Sum.inr_ne_inl⟩, continuous_inr.subtype_mk _⟩
-  let r : C(↥({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree)), SphereThree) :=
-    ⟨fun z => Sum.elim (fun _ => x) (fun y => y) z.1,
-      (continuous_const.sumElim continuous_id).comp continuous_subtype_val⟩
-  have hri : r.comp i = ContinuousMap.id SphereThree := by
-    ext y
-    rfl
-  have hid : (integralSingularHomologyMap 3 r).comp (integralSingularHomologyMap 3 i)
-      = LinearMap.id := by
-    rw [← integralSingularHomologyMap_comp 3 i r, hri, integralSingularHomologyMap_id]
-  have hinj : Function.Injective (integralSingularHomologyMap 3 i) := by
-    intro a b hab
-    have ha : integralSingularHomologyMap 3 r (integralSingularHomologyMap 3 i a) = a := by
-      simpa only [LinearMap.comp_apply, LinearMap.id_apply] using congrArg (fun f => f a) hid
-    have hb : integralSingularHomologyMap 3 r (integralSingularHomologyMap 3 i b) = b := by
-      simpa only [LinearMap.comp_apply, LinearMap.id_apply] using congrArg (fun f => f b) hid
-    rw [hab] at ha
-    exact ha.symm.trans hb
-  have hzero : integralSingularHomologyMap 3 i α = 0 := hsub.allEq _ _
-  exact hα (hinj (by rw [hzero, map_zero]))
+  have hY : ¬ Subsingleton (integralSingularHomology 3 SphereThree) := by
+    intro hsub
+    obtain ⟨z, hz⟩ := exists_ne_zero_integralSingularHomology_three_sphereThree
+    exact hz (hsub.allEq z 0)
+  exact not_subsingleton_homology_compl_singleton_sum 3 x hY
 
 theorem not_subsingleton_integralHomology_three_compl_singleton_disjointUnion
     (x : SphereThree) :

@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+import DifferentialGeometry.Analysis.Sobolev.Interval.Anchor
 
 section
 
@@ -34,39 +35,31 @@ private theorem norm_sub_start_sq_le_integral_deriv_sq
     {b : ℝ → F} {C : ℝ≥0} (hb : LipschitzWith C b)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     ‖b t - b 0‖ ^ 2 ≤ ∫ s in Icc (0 : ℝ) 1, ‖deriv b s‖ ^ 2 := by
-  let μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
-  have hdb : MemLp (deriv b) 2 μ := MemLp.of_bound (aestronglyMeasurable_deriv b _) C
-    (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hb)
-  have hdi : Integrable (fun s => ‖deriv b s‖) μ := hdb.norm.integrable (by norm_num)
-  have hac : AbsolutelyContinuousOnInterval b 0 t :=
-    hb.lipschitzOnWith.absolutelyContinuousOnInterval
-  have hnorm : ‖b t - b 0‖ ≤ ∫ s, ‖deriv b s‖ ∂μ := by
-    rw [← hac.integral_deriv_eq_sub_vector]
-    calc
-      _ ≤ ∫ s in uIoc (0 : ℝ) t, ‖deriv b s‖ :=
-        intervalIntegral.norm_integral_le_integral_norm_uIoc
-      _ ≤ ∫ s, ‖deriv b s‖ ∂μ := by
-        exact setIntegral_mono_set hdi
-          (Eventually.of_forall fun _ => norm_nonneg _) (by
-            apply Eventually.of_forall
-            intro s hs
-            rw [uIoc_of_le ht.1] at hs
-            exact ⟨hs.1.le, hs.2.trans ht.2⟩)
-  have hholder : (∫ s, ‖deriv b s‖ ∂μ) ≤
-      Real.sqrt (∫ s, ‖deriv b s‖ ^ 2 ∂μ) := by
-    have h := integral_mul_norm_le_Lp_mul_Lq (μ := μ) Real.HolderConjugate.two_two
-      (f := fun _ : ℝ => (1 : ℝ)) (g := fun s => ‖deriv b s‖)
-      (by simpa using (memLp_const (p := 2) (μ := μ) (1 : ℝ)))
-      (by simpa using hdb.norm)
-    simpa only [norm_one, norm_norm, one_mul, one_pow, integral_const, Measure.real, μ,
-      Measure.restrict_apply_univ, Real.volume_Icc, sub_zero, ENNReal.ofReal_one,
-      ENNReal.toReal_one, smul_eq_mul, Real.one_rpow, Real.rpow_two,
-      ← Real.sqrt_eq_rpow, Real.sqrt_one] using h
-  have hnonneg : 0 ≤ ∫ s, ‖deriv b s‖ ^ 2 ∂μ := integral_nonneg fun _ => sq_nonneg _
+  have hmain := DifferentialGeometry.Analysis.Sobolev.norm_sub_sq_le_mul_integral_deriv_sq
+    (F := F) hb (a := 0) (t := t) ht.1
+  have hcont : IntervalIntegrable (fun s : ℝ => ‖deriv b s‖ ^ 2) volume 0 1 := by
+    have hd : MemLp (deriv b) 2 (volume.restrict (Icc (0 : ℝ) 1)) :=
+      MemLp.of_bound (aestronglyMeasurable_deriv b _) C
+        (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hb)
+    have hint : IntegrableOn (fun s : ℝ => ‖deriv b s‖ ^ 2) (Icc (0 : ℝ) 1) volume :=
+      hd.norm.integrable_sq
+    rw [intervalIntegrable_iff, uIoc_of_le zero_le_one]
+    exact hint.mono_set Ioc_subset_Icc_self
+  have hmono : (∫ s in (0 : ℝ)..t, ‖deriv b s‖ ^ 2) ≤
+      ∫ s in (0 : ℝ)..1, ‖deriv b s‖ ^ 2 := by
+    exact intervalIntegral.integral_mono_interval (c := 0) (d := 1)
+      le_rfl ht.1 ht.2 (Eventually.of_forall fun _ => sq_nonneg _) hcont
+  have hb0 : 0 ≤ ∫ s in (0 : ℝ)..t, ‖deriv b s‖ ^ 2 :=
+    intervalIntegral.integral_nonneg ht.1 fun _ _ => sq_nonneg _
+  have hstep : ‖b t - b 0‖ ^ 2 ≤ t * ∫ s in (0 : ℝ)..t, ‖deriv b s‖ ^ 2 := by
+    simpa only [sub_zero] using hmain
   calc
-    ‖b t - b 0‖ ^ 2 ≤ (Real.sqrt (∫ s, ‖deriv b s‖ ^ 2 ∂μ)) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) (hnorm.trans hholder) 2
-    _ = _ := Real.sq_sqrt hnonneg
+    _ ≤ t * ∫ s in (0 : ℝ)..t, ‖deriv b s‖ ^ 2 := hstep
+    _ ≤ 1 * ∫ s in (0 : ℝ)..1, ‖deriv b s‖ ^ 2 :=
+      mul_le_mul ht.2 hmono hb0 zero_le_one
+    _ = _ := by
+      rw [one_mul, intervalIntegral.integral_of_le zero_le_one,
+        integral_Icc_eq_integral_Ioc]
 
 private theorem integral_norm_sub_start_sq_le_integral_deriv_sq
     {b : ℝ → F} {C : ℝ≥0} (hb : LipschitzWith C b) :

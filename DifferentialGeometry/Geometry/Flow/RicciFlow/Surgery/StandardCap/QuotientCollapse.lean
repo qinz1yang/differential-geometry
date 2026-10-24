@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedCollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
+import DifferentialGeometry.Topology.MetricSpace.Variation
 
 set_option autoImplicit false
 noncomputable section
@@ -213,12 +214,8 @@ private theorem eVariationOn_eq_of_pairwise_edist_eq {X Y : Type*}
     (f : ℝ → X) (g : ℝ → Y) (s : Set ℝ)
     (h : ∀ x y, edist (f x) (f y) = edist (g x) (g y)) :
     eVariationOn f s = eVariationOn g s := by
-  unfold eVariationOn
-  apply iSup_congr
-  intro p
-  apply Finset.sum_congr rfl
-  intro i _
-  exact h (p.2.1 (i + 1)) (p.2.1 i)
+  simpa using (DifferentialGeometry.Topology.eVariationOn_eq_mul_of_edist
+    (f := f) (g := g) (s := s) (c := 1) (fun x y => by simpa using h x y))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

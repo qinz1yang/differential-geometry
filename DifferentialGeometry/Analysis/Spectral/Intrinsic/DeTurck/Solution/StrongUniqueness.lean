@@ -58,18 +58,59 @@ theorem mixForce_unique
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
         (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) force₂)) :
     force₁ = force₂ := by
-  have hdist := nemytskiiMixedForcingMap_dist_le (I := I) (M := M)
-    g₀ a hLip hsingle hT hT1 hρ force₁ force₂ hball₁ hball₂
-  rw [nemytskiiMixedForcingMap_apply, nemytskiiMixedForcingMap_apply,
-    ← hfix₁, ← hfix₂] at hdist
-  by_contra hne
-  have hnorm : 0 < ‖force₁ - force₂‖ :=
-    norm_pos_iff.mpr (sub_ne_zero.mpr hne)
-  have hgap : 0 <
-      (1 - ((C₁ : ℝ) * Real.sqrt (1 + T) * ρ * (1 + T) +
-        (C₂ : ℝ) * (2 * Real.sqrt T))) * ‖force₁ - force₂‖ :=
-    mul_pos (sub_pos.mpr hsmall) hnorm
-  nlinarith
+  classical
+  set c : ℝ := (C₁ : ℝ) * Real.sqrt (1 + T) * ρ * (1 + T) +
+    (C₂ : ℝ) * (2 * Real.sqrt T) with hc
+  have hc0 : 0 ≤ c := by
+    rw [hc]
+    positivity
+  let ρt : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+    recenteredBallRetraction 0 ρ
+  let Ψ' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+    fun F => nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT (ρt F)
+  have hρt_norm : ∀ F : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
+      ‖ρt F‖ ≤ ρ := by
+    intro F
+    have := recenteredBallRetraction_mapsTo (X := timeL2
+      (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) hρ (0 : timeL2
+      (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) (Set.mem_univ F)
+    rw [Metric.mem_closedBall, dist_zero_right] at this
+    exact this
+  have hρt_lip : LipschitzWith 1 ρt :=
+    recenteredBallRetraction_lipschitzWith_one hρ 0
+  have hcontr : ContractingWith ⟨c, hc0⟩ Ψ' := by
+    refine ⟨?_, ?_⟩
+    · exact hsmall
+    · refine LipschitzWith.of_dist_le_mul fun F F' => ?_
+      rw [dist_eq_norm, dist_eq_norm]
+      have hbase := nemytskiiMixedForcingMap_dist_le (I := I) (M := M) g₀ a hLip hsingle
+        hT hT1 hρ (ρt F) (ρt F') (hρt_norm F) (hρt_norm F')
+      have hretr : ‖ρt F - ρt F'‖ ≤ ‖F - F'‖ := by
+        have := hρt_lip.dist_le_mul F F'
+        rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm] at this
+        exact this
+      exact hbase.trans (mul_le_mul_of_nonneg_left hretr hc0)
+  have hfix₁' : Ψ' force₁ = force₁ := by
+    have hmem : force₁ ∈ Metric.closedBall (0 : timeL2
+        (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) ρ := by
+      rw [Metric.mem_closedBall, dist_zero_right]
+      exact hball₁
+    have hρt : ρt force₁ = force₁ := recenteredBallRetraction_eq_self_of_mem hmem
+    change nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT (ρt force₁) = force₁
+    rw [hρt]
+    exact hfix₁.symm
+  have hfix₂' : Ψ' force₂ = force₂ := by
+    have hmem : force₂ ∈ Metric.closedBall (0 : timeL2
+        (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) ρ := by
+      rw [Metric.mem_closedBall, dist_zero_right]
+      exact hball₂
+    have hρt : ρt force₂ = force₂ := recenteredBallRetraction_eq_self_of_mem hmem
+    change nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT (ρt force₂) = force₂
+    rw [hρt]
+    exact hfix₂.symm
+  exact ContractingWith.fixedPoint_unique' hcontr hfix₁' hfix₂'
 
 omit [BoundarylessManifold I M] in
 theorem deTurckStrong_unique

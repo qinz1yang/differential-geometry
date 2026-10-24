@@ -1,11 +1,13 @@
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
 import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import DifferentialGeometry.Analysis.Calculus.SecondDerivative.TraceHessian
 
 section
 
 noncomputable section
 open Set Filter
-open scoped Topology
+open scoped Topology InnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 open Parabolic.Euclidean
@@ -31,30 +33,59 @@ private theorem second_fderiv_nonpos_of_localMax
   rw [he] at hh
   linarith
 
+private theorem trace_toEuclideanCLM_comp_riesz
+    (A : Matrix (Fin d) (Fin d) ℝ) (B : V →L[ℝ] V →L[ℝ] ℝ) :
+    LinearMap.trace ℝ V
+      (((Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ)) A).toLinearMap.comp
+        ((InnerProductSpace.toDual ℝ V).symm.toContinuousLinearMap.comp B).toLinearMap) =
+      matrixLap A B := by
+  let H : V →L[ℝ] V := (InnerProductSpace.toDual ℝ V).symm.toContinuousLinearMap.comp B
+  change LinearMap.trace ℝ V
+    (((Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ)) A).toLinearMap.comp H.toLinearMap) =
+    matrixLap A B
+  let b := EuclideanSpace.basisFun (Fin d) ℝ
+  rw [LinearMap.trace_eq_sum_inner _ b]
+  change (∑ i, ⟪b i, ((Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ)) A)
+      (H (b i))⟫_ℝ) = ∑ i, ∑ j, A i j • B (b i) (b j)
+  simp only [Matrix.inner_toEuclideanCLM, b, EuclideanSpace.basisFun_apply, PiLp.ofLp_single]
+  have hHint (v w : V) : ⟪H v, w⟫_ℝ = B v w := by
+    change ⟪(InnerProductSpace.toDual ℝ V).symm (B v), w⟫_ℝ = B v w
+    exact InnerProductSpace.toDual_symm_apply
+  simp only [Matrix.mulVec, dotProduct]
+  apply Finset.sum_congr rfl
+  intro i _
+  have hcollapse : (∑ x, (Pi.single i (1 : ℝ) : Fin d → ℝ) x *
+      ∑ x_1, A x x_1 * (H (EuclideanSpace.single i 1)).ofLp x_1) =
+      ∑ x, A i x * (H (EuclideanSpace.single i 1)).ofLp x := by
+    rw [Finset.sum_eq_single i]
+    · simp only [Pi.single_eq_same, one_mul]
+    · intro x _ hx
+      simp [Pi.single_eq_of_ne hx]
+    · intro hi
+      exact absurd (Finset.mem_univ i) hi
+  rw [hcollapse]
+  apply Finset.sum_congr rfl
+  intro x _
+  have hcoord : (H (EuclideanSpace.single i 1)).ofLp x =
+      B (EuclideanSpace.single i 1) (EuclideanSpace.single x 1) := by
+    rw [← EuclideanSpace.inner_basisFun_real, EuclideanSpace.basisFun_apply]
+    exact hHint _ _
+  rw [hcoord]
+  simp only [smul_eq_mul]
+
 theorem matrixLap_fderiv_nonpos_of_localMax
     {u : V → ℝ} {x : V} (hu : ContDiffAt ℝ 2 u x) (hm : IsLocalMax u x)
     (A : Matrix (Fin d) (Fin d) ℝ) (hA : A.PosSemidef) :
     matrixLap A (fderiv ℝ (fderiv ℝ u) x) ≤ 0 := by
-  let H := fderiv ℝ (fderiv ℝ u) x
-  have hε (ε : ℝ) (hε : 0 < ε) : matrixLap (A + ε • 1) H ≤ 0 := by
-    have hp : (A + ε • 1).PosDef :=
-      Matrix.PosDef.posSemidef_add hA (Matrix.PosDef.one.smul hε)
-    rw [← spd_factorLap (A + ε • 1) hp]
-    exact Finset.sum_nonpos (fun _ _ => second_fderiv_nonpos_of_localMax hu hm _)
-  have heq (ε : ℝ) : matrixLap (A + ε • 1) H = matrixLap A H + ε * matrixLap 1 H := by
-    simp only [matrixLap, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-      add_mul, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc]
-  by_contra hn
-  have hp : 0 < matrixLap A H := lt_of_not_ge hn
-  let ε := matrixLap A H / (2 * (|matrixLap 1 H| + 1))
-  have hεp : 0 < ε := div_pos hp (by positivity)
-  have hh := hε ε hεp
-  rw [heq] at hh
-  have he : ε * (2 * (|matrixLap 1 H| + 1)) = matrixLap A H :=
-    div_mul_cancel₀ _ (by positivity)
-  have hab := abs_le.mp (le_refl |matrixLap 1 H|)
-  have hb := mul_le_mul_of_nonneg_left hab.1 hεp.le
-  nlinarith
+  let Aclm : V →L[ℝ] V := (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ)) A
+  have hApos : ∀ v, 0 ≤ ⟪Aclm v, v⟫_ℝ := by
+    intro v
+    rw [real_inner_comm, Matrix.inner_toEuclideanCLM]
+    exact hA.dotProduct_mulVec_nonneg _
+  have htrace := trace_hessian_nonpos_of_localMax hu hm (A := Aclm) hApos
+  dsimp only at htrace
+  rw [trace_toEuclideanCLM_comp_riesz] at htrace
+  exact htrace
 
 theorem divergence_nonpos_of_localMax
     {u : V → ℝ} {x : V} (hu : ContDiffAt ℝ 2 u x) (hm : IsLocalMax u x)

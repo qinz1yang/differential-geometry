@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicUniqueness
+import DifferentialGeometry.Analysis.Parabolic.LocalUniformExistence
 
 section
 
@@ -35,64 +36,79 @@ theorem exists_continuous_compact_solution_family_of_localUniformDependence
     refine ⟨b, B.lt, le_rfl, (fun p => isEmptyElim p), ?_, fun p => isEmptyElim p⟩
     let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a b)
     exact continuous_of_discreteTopology
-  let := hP
-  choose T hTa hTb U hU hmem localSol hcont hsol hinit using
-    fun p : P => exists_continuous_solution_family_on_initial_interval B hlocal e (initial p)
-  let V : P → Set P := fun p => initial ⁻¹' U p
-  have hVo : ∀ p, IsOpen (V p) := fun p => (hU p).preimage hcontinuous
-  have hcover : (univ : Set P) ⊆ ⋃ p, V p :=
-    fun p _ => mem_iUnion.mpr ⟨p, hmem p⟩
-  obtain ⟨cover, hcover⟩ := isCompact_univ.elim_finite_subcover V hVo hcover
-  have hcoverne : cover.Nonempty := by
-    obtain ⟨i, hi, _⟩ := mem_iUnion₂.mp (hcover (mem_univ (Classical.arbitrary P)))
-    exact ⟨i, hi⟩
-  let d : ℝ := (cover.image T).min' (hcoverne.image T)
-  have had : a < d := by
-    exact (Finset.lt_min'_iff _ _).mpr (fun z hz => by
-      obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hz
-      exact hTa i)
-  have hdT (i : P) (hi : i ∈ cover) : d ≤ T i :=
-    Finset.min'_le _ _ (Finset.mem_image.mpr ⟨i, hi, rfl⟩)
-  have hdb : d ≤ b := by
-    obtain ⟨i, hi⟩ := hcoverne
-    exact (hdT i hi).trans (hTb i).le
-  have hselect : ∀ p : P, ∃ i, i ∈ cover ∧ p ∈ V i := by
+  · let := hP
+    let Top : ℝ → TopologicalSpace (CurveMap M) :=
+      fun d => smoothCylinderTopology e (Icc a d)
+    let X := AddCircle (1 : ℝ) → M
+    let initialMap : P → X := fun p => (initial p).map
+    let Solves : X → ℝ → CurveMap M → Prop :=
+      fun x d f => ∃ s : ℝ, a < s ∧ d ≤ s ∧ s ≤ b ∧
+        f.IsSolutionOn (I := I) B.family.metric (Icc a s) ∧ ∀ z, f z a = x z
+    let AgreesOn : ℝ → CurveMap M → CurveMap M → Prop :=
+      fun d f g => ∀ z t, t ∈ Icc a d → f z t = g z t
+    let initialOf : CurveMap M → X := fun f z => f z a
+    have hmap : ∀ p, ∃ V : Set P, IsOpen V ∧ p ∈ V ∧ ∃ d : ℝ, a < d ∧
+        ∃ sol : V → CurveMap M,
+          (∀ s : ℝ, a < s → s ≤ d →
+            @Continuous V (CurveMap M) inferInstance (Top s) sol) ∧
+          ∀ q : V, Solves (initialMap q.1) d (sol q) ∧
+            initialOf (sol q) = initialMap q.1 := by
+      intro p
+      obtain ⟨T, haT, hTb, U, hU, hmem, sols, hcont, hsol, hinit⟩ :=
+        exists_continuous_solution_family_on_initial_interval B hlocal e (initial p)
+      let V : Set P := initial ⁻¹' U
+      have hV : IsOpen V := hU.preimage hcontinuous
+      have hpV : p ∈ V := hmem
+      let lift : V → U := fun q => ⟨initial q.1, q.2⟩
+      have hlift : Continuous lift :=
+        (hcontinuous.comp continuous_subtype_val).subtype_mk _
+      let family : V → CurveMap M := fun q => sols (lift q)
+      have hfamily : @Continuous V (CurveMap M) inferInstance
+          (smoothCylinderTopology e (Icc a T)) family := by
+        let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a T)
+        exact hcont.comp hlift
+      refine ⟨V, hV, hpV, T, haT, family, ?_, ?_⟩
+      · intro s has hsT
+        exact smoothCylinderTopology_continuous_mono e (Icc_subset_Icc le_rfl hsT)
+          (uniqueDiffOn_Icc has) (uniqueDiffOn_Icc haT) hfamily
+          (fun q => (hsol (lift q)).smooth)
+      · intro q
+        exact ⟨⟨T, haT, le_rfl, hTb.le, hsol (lift q), hinit (lift q)⟩,
+          funext (hinit (lift q))⟩
+    have hmono : ∀ x d d' f, Solves x d f → d' ≤ d → Solves x d' f := by
+      rintro x d d' f ⟨s, has, hds, hsb, hf, hinit⟩ hd'
+      exact ⟨s, has, hd'.trans hds, hsb, hf, hinit⟩
+    have hunique : ∀ x d f g, Solves x d f → Solves x d g →
+        initialOf f = x → initialOf g = x → AgreesOn d f g := by
+      rintro x d f g ⟨sf, hasf, hdf, hsfb, hf, hfi⟩
+        ⟨sg, hasg, hdg, hsg, hg, hgi⟩ _ _
+      intro z t ht
+      have hstart : ∀ z, f z a = g z a := by
+        intro z
+        rw [hfi, hgi]
+      exact huniq a sf sg le_rfl hasf hasg hsfb hsg f g hf hg hstart z t
+        ⟨ht.1, ht.2.trans (le_min hdf hdg)⟩
+    have hcongr : ∀ {V : Set P} {d : ℝ} {f g : V → CurveMap M},
+        (∀ p, AgreesOn d (f p) (g p)) →
+        @Continuous V (CurveMap M) inferInstance (Top d) f →
+        @Continuous V (CurveMap M) inferInstance (Top d) g := by
+      intro V d f g hagree hf
+      let : TopologicalSpace (CurveMap M) := Top d
+      apply continuous_iff_continuousAt.mpr
+      intro p
+      exact smoothCylinderTopology_continuousAt_congr e
+        (fun q z t ht => hagree q z t ht) hf.continuousAt
+    obtain ⟨d, had, sol, hcont, hsol⟩ :=
+      DifferentialGeometry.Analysis.Parabolic.exists_continuous_solution_family_of_compact_of_localExistence_unique
+        (P := P) (X := X) (Y := CurveMap M)
+        Top Solves AgreesOn initialOf a initialMap hmap hmono hunique hcongr
+    have hdb : d ≤ b :=
+      Exists.elim (hsol (Classical.arbitrary P)).1
+        (fun s hs => hs.2.1.trans hs.2.2.1)
+    refine ⟨d, had, hdb, sol, hcont, ?_⟩
     intro p
-    obtain ⟨i, hi, hp⟩ := mem_iUnion₂.mp (hcover (mem_univ p))
-    exact ⟨i, hi, hp⟩
-  choose choice hchoice hmember using hselect
-  let selected : P → CurveMap M := fun p => localSol (choice p) ⟨initial p, hmember p⟩
-  have hselected (p : P) : (selected p).IsSolutionOn (I := I) B.family.metric (Icc a d) :=
-    (hsol (choice p) ⟨initial p, hmember p⟩).mono_Icc le_rfl (hdT _ (hchoice p)) had
-  have hselected_initial (p : P) (z : AddCircle (1 : ℝ)) :
-      selected p z a = (initial p).map z := hinit (choice p) ⟨initial p, hmember p⟩ z
-  refine ⟨d, had, hdb, selected, ?_, fun p => ⟨hselected p, hselected_initial p⟩⟩
-  let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a d)
-  apply continuous_iff_continuousAt.mpr
-  intro p₀
-  let i := choice p₀
-  have hi : i ∈ cover := hchoice p₀
-  have hp₀ : p₀ ∈ V i := hmember p₀
-  let lift : V i → U i := fun p => ⟨initial p, p.2⟩
-  have hlift : Continuous lift := (hcontinuous.comp continuous_subtype_val).subtype_mk _
-  let localFamily : V i → CurveMap M := fun p => localSol i (lift p)
-  have hlocalcont : Continuous localFamily := by
-    have hc : @Continuous (V i) (CurveMap M) inferInstance
-        (smoothCylinderTopology e (Icc a (T i))) localFamily := by
-      let : TopologicalSpace (CurveMap M) := smoothCylinderTopology e (Icc a (T i))
-      exact (hcont i).comp hlift
-    exact smoothCylinderTopology_continuous_mono e (Icc_subset_Icc le_rfl (hdT i hi))
-      (uniqueDiffOn_Icc had) (uniqueDiffOn_Icc (hTa i)) hc
-      (fun p => (hsol i (lift p)).smooth)
-  have hagree : ∀ p : V i, ∀ z t, t ∈ Icc a d → localFamily p z t = selected p.1 z t := by
-    intro p z t ht
-    exact huniq a d d le_rfl had had hdb hdb (localFamily p) (selected p.1)
-      ((hsol i (lift p)).mono_Icc le_rfl (hdT i hi) had) (hselected p.1)
-      (fun z => (hinit i (lift p) z).trans (hselected_initial p.1 z).symm) z t
-      (by simpa only [min_self] using ht)
-  have hselected_sub : ContinuousAt (selected ∘ Subtype.val : V i → CurveMap M) ⟨p₀, hp₀⟩ :=
-    smoothCylinderTopology_continuousAt_congr e hagree hlocalcont.continuousAt
-  exact (hVo i).isOpenEmbedding_subtypeVal.continuousAt_iff.mp hselected_sub
+    exact Exists.elim (hsol p).1 (fun s hs =>
+      ⟨hs.2.2.2.1.mono_Icc le_rfl hs.2.1 had, fun z => congrFun (hsol p).2 z⟩)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 

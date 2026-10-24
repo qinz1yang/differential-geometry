@@ -174,25 +174,6 @@ theorem tensor04SectionalEval_normPullback {x y : M}
   funext i
   fin_cases i <;> simp [tensor04SectionalArgs]
 
-theorem tensor04SectionalPullbackCLE_mem_sectionalNonnegativeCone_iff {x y : M}
-    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
-    (A : Tensor0SSpace 4 I y) :
-    tensor04SectionalPullbackCLE (I := I) (M := M) e A ∈
-        tensor04SectionalNonnegativeCone (I := I) (M := M) ↔
-      A ∈ tensor04SectionalNonnegativeCone (I := I) (M := M) := by
-  constructor
-  · intro hA
-    apply mem_tensor04SectionalNonnegativeCone.mpr
-    intro v w
-    have h := mem_tensor04SectionalNonnegativeCone.mp hA (e.symm v) (e.symm w)
-    rw [tensor04SectionalEval_normPullback] at h
-    simpa using h
-  · intro hA
-    apply mem_tensor04SectionalNonnegativeCone.mpr
-    intro v w
-    rw [tensor04SectionalEval_normPullback]
-    exact mem_tensor04SectionalNonnegativeCone.mp hA (e v) (e w)
-
 theorem tensor04SectionalNonnegativeCone_map_pullback {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
     (tensor04SectionalNonnegativeCone (I := I) (M := M) :
@@ -206,8 +187,28 @@ theorem tensor04SectionalNonnegativeCone_map_pullback {x y : M}
   change tensor04SectionalPullbackCLE (I := I) (M := M) e.symm A ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M) ↔
     A ∈ tensor04SectionalNonnegativeCone (I := I) (M := M)
-  exact tensor04SectionalPullbackCLE_mem_sectionalNonnegativeCone_iff
-    (I := I) (M := M) e.symm A
+  constructor
+  · intro hA
+    apply mem_tensor04SectionalNonnegativeCone.mpr
+    intro v w
+    have h := mem_tensor04SectionalNonnegativeCone.mp hA (e v) (e w)
+    rw [tensor04SectionalEval_normPullback] at h
+    simpa using h
+  · intro hA
+    apply mem_tensor04SectionalNonnegativeCone.mpr
+    intro v w
+    rw [tensor04SectionalEval_normPullback]
+    exact mem_tensor04SectionalNonnegativeCone.mp hA (e.symm v) (e.symm w)
+
+theorem tensor04SectionalPullbackCLE_mem_sectionalNonnegativeCone_iff {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor0SSpace 4 I y) :
+    tensor04SectionalPullbackCLE (I := I) (M := M) e A ∈
+        tensor04SectionalNonnegativeCone (I := I) (M := M) ↔
+      A ∈ tensor04SectionalNonnegativeCone (I := I) (M := M) := by
+  rw [← tensor04SectionalNonnegativeCone_map_pullback (I := I) (M := M) e]
+  rw [ProperCone.mem_map_continuousLinearEquiv_iff]
+  simp
 
 theorem tensor04SectionalNonnegative_dualZeroFace_map_pullback {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)

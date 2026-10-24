@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+import DifferentialGeometry.Topology.Connected.FinitePartitions
 
 open Set Topology
 
@@ -56,37 +57,9 @@ theorem exists_equiv_of_isClosed_isConnected_partition {X : Type*} [TopologicalS
     (hfdisjoint : Pairwise fun a a' => Disjoint (f a) (f a'))
     (hgdisjoint : Pairwise fun b b' => Disjoint (g b) (g b'))
     (hunion : ⋃ a, f a = ⋃ b, g b) :
-    ∃ e : α ≃ β, ∀ a, f a = g (e a) := by
-  have hfsub : ∀ a, f a ⊆ ⋃ b, g b := by
-    intro a
-    rw [← hunion]
-    exact subset_iUnion f a
-  have hgsub : ∀ b, g b ⊆ ⋃ a, f a := by
-    intro b
-    rw [hunion]
-    exact subset_iUnion g b
-  have hfg : ∀ a, ∃ b, f a ⊆ g b := fun a =>
-    subset_of_isPreconnected_of_iUnion_isClosed hgclosed hgdisjoint (hfconn a).isPreconnected
-      (hfconn a).nonempty (hfsub a)
-  have hgf : ∀ b, ∃ a, g b ⊆ f a := fun b =>
-    subset_of_isPreconnected_of_iUnion_isClosed hfclosed hfdisjoint (hgconn b).isPreconnected
-      (hgconn b).nonempty (hgsub b)
-  choose F hF using hfg
-  choose G hG using hgf
-  have hGF : ∀ a, G (F a) = a := by
-    intro a
-    by_contra hne
-    obtain ⟨y, hy⟩ := (hfconn a).nonempty
-    exact Set.disjoint_left.mp (hfdisjoint hne) (hG (F a) (hF a hy)) hy
-  have hFG : ∀ b, F (G b) = b := by
-    intro b
-    by_contra hne
-    obtain ⟨y, hy⟩ := (hgconn b).nonempty
-    exact Set.disjoint_left.mp (hgdisjoint hne) (hF (G b) (hG b hy)) hy
-  refine ⟨⟨F, G, hGF, hFG⟩, fun a => Subset.antisymm (hF a) ?_⟩
-  have h := hG (F a)
-  rw [hGF a] at h
-  exact h
+    ∃ e : α ≃ β, ∀ a, f a = g (e a) :=
+  finite_connected_partitions_equiv f g hfconn hgconn hfclosed hgclosed
+    hfdisjoint hgdisjoint hunion
 
 section Saturated
 

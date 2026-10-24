@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
+import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 set_option autoImplicit false
 
@@ -59,33 +60,12 @@ theorem zero_ratio_of_meets
     (hT : 20 ≤ T) (hΛ : Λ ≤ 1 / 20) {c : X} (hc : c ∈ L.zero.centres) {p : X}
     (hmeet : (ball c (L.zero.zero c hc).radius ∩ ball p (10 * ρ p)).Nonempty) :
     T / 20 ≤ (L.zero.zero c hc).radius / ρ p := by
-  obtain ⟨x, hxc, hxp⟩ := hmeet
-  have hxc' : dist x c < (L.zero.zero c hc).radius := hxc
-  have hxp' : dist x p < 10 * ρ p := hxp
-  set r := (L.zero.zero c hc).radius with hr
-  have hrpos : 0 < r := (L.zero.zero c hc).radius_pos
-  have hTρ : T * ρ c ≤ r := (L.zero.radius_mem c hc).1
-  have hρc : ρ c ≤ r / 20 := by
-    rw [le_div_iff₀ (by norm_num)]
-    nlinarith [hρ c]
-  have hcp : dist c p < r + 10 * ρ p := by
-    have := dist_triangle c x p
-    rw [dist_comm c x] at this
-    linarith
-  have hΛ' : ((Real.toNNReal Λ : ℝ≥0) : ℝ) ≤ 1 / 20 := by
-    rw [Real.coe_toNNReal']
-    exact max_le hΛ (by norm_num)
-  have hlip := L.lipschitz_scale.dist_le_mul p c
-  rw [Real.dist_eq, dist_comm] at hlip
-  have hΛ0 : (0 : ℝ) ≤ ((Real.toNNReal Λ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
-  have hρp : ρ p ≤ ρ c + ((Real.toNNReal Λ : ℝ≥0) : ℝ) * dist c p := by
-    have h1 := (abs_le.mp hlip).2
-    linarith
-  have hmul : ((Real.toNNReal Λ : ℝ≥0) : ℝ) * dist c p ≤ 1 / 20 * (r + 10 * ρ p) :=
-    mul_le_mul hΛ' hcp.le dist_nonneg (by norm_num)
-  have hρp' : ρ p ≤ r / 5 := by linarith
-  have hcp' : dist c p ≤ 10 * r := by linarith
-  exact L.zero_local_comparison c hc p hcp'
+  have hTρ : T * ρ c ≤ (L.zero.zero c hc).radius := (L.zero.radius_mem c hc).1
+  have hcp : dist c p ≤ 10 * (L.zero.zero c hc).radius :=
+    DifferentialGeometry.Geometry.Metric.dist_le_ten_mul_of_lipschitz_scale_of_ball_inter
+      (ρ := ρ) (Λ := Λ) (T := T) (r := (L.zero.zero c hc).radius) (c := c) (p := p)
+      hρ L.lipschitz_scale hΛ hT hTρ hmeet
+  exact L.zero_local_comparison c hc p hcp
 
 end LocalChartPacketsR
 

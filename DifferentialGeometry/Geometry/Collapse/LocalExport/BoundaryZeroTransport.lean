@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroProducer
+import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
 
 set_option autoImplicit false
 
@@ -37,32 +38,18 @@ theorem zero_test_domains {X : Type*} (m : MetricSpace X) {c q : X} {R ρq b ζ 
     ∀ (lam : ℝ) (hlam : 0 < lam), Λ' ≤ lam →
       ∀ x ∈ @ball X ((m.rescale R⁻¹ (inv_pos.mpr hR)).rescale lam hlam).toPseudoMetricSpace q
         ζ⁻¹, x ∈ @ball X m.toPseudoMetricSpace c (11 * R) := by
-  have hT' : Λ' ≤ R / ρq := by linarith
-  have hqx : ∀ x : X, @dist X m.toDist x q < R → @dist X m.toDist x c < 11 * R := by
-    intro x hx
-    have ht := @dist_triangle X m.toPseudoMetricSpace x q c
-    rw [@dist_comm X m.toPseudoMetricSpace q c] at ht
-    linarith
-  refine ⟨fun x hx => ?_, fun lam hlam hlamΛ x hx => ?_⟩
-  · change ρq⁻¹ * @dist X m.toDist x q < b⁻¹ at hx
-    refine hqx x ?_
-    have h1 : @dist X m.toDist x q < b⁻¹ * ρq := by
-      rw [inv_mul_lt_iff₀ hρq] at hx
-      linarith
-    have h2 : b⁻¹ * ρq ≤ R := by
-      have := (le_div_iff₀ hρq).mp (hbΛ.trans hT')
-      linarith
-    linarith
-  · change lam * (R⁻¹ * @dist X m.toDist x q) < ζ⁻¹ at hx
-    refine hqx x ?_
-    have hζ1 : ζ⁻¹ ≤ lam := hζΛ.trans hlamΛ
-    have h1 : lam * (R⁻¹ * @dist X m.toDist x q) < lam := hx.trans_le hζ1
-    have h2 : R⁻¹ * @dist X m.toDist x q < 1 := by
-      by_contra hcon
-      push Not at hcon
-      nlinarith
-    rw [inv_mul_lt_iff₀ hR] at h2
-    linarith
+  have h := DifferentialGeometry.Metric.ball_rescale_subset_ball_of_le m hR hρq hq hloc hΛT hbΛ hζΛ
+  refine ⟨?_, ?_⟩
+  · intro x hx
+    change @dist X m.toDist x c < 11 * R
+    apply h.1
+    change @dist X (m.rescale ρq⁻¹ (inv_pos.mpr hρq)).toDist x q < b⁻¹ at hx
+    exact hx
+  · intro lam hlam hlamΛ x hx
+    change @dist X m.toDist x c < 11 * R
+    apply h.2 lam hlam hlamΛ
+    change @dist X ((m.rescale R⁻¹ (inv_pos.mpr hR)).rescale lam hlam).toDist x q < ζ⁻¹ at hx
+    exact hx
 
 section Transport
 

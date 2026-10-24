@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
 
 noncomputable section
 
@@ -354,8 +355,12 @@ theorem integralCurve_eq_of_agree [IsManifold I ∞ M] [BoundarylessManifold I M
     (v : (x : M) → TangentSpace I x)
     (hv : CMDiff 1 (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
     {γ γ' : ℝ → M} (hγ : IsMIntegralCurve γ v) (hγ' : IsMIntegralCurve γ' v)
-    {t₀ : ℝ} (h : γ t₀ = γ' t₀) : γ = γ' :=
-  isMIntegralCurve_Ioo_eq_of_contMDiff_boundaryless hv hγ hγ' h
+    {t₀ : ℝ} (h : γ t₀ = γ' t₀) : γ = γ' := by
+  have hEq : Set.EqOn γ γ' Set.univ :=
+    isMIntegralCurveOn_eqOn_of_contMDiff (K := Set.univ) isOpen_univ isPreconnected_univ
+      (Set.mem_univ t₀) (fun _ _ => BoundarylessManifold.isInteriorPoint) hv
+      (hγ.isMIntegralCurveOn Set.univ) (hγ'.isMIntegralCurveOn Set.univ) h
+  exact funext fun t => hEq (Set.mem_univ t)
 
 theorem integralCurve_eq_of_agree_zero [IsManifold I ∞ M] [BoundarylessManifold I M]
     [T2Space M]

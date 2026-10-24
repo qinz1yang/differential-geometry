@@ -6,7 +6,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.MetricGeometry
 
 open Set Metric Real Filter
-open scoped Topology
+open scoped _root_.Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u

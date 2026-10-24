@@ -137,3 +137,71 @@ theorem inner_mfderiv_self_eq_one_of_edist_eq_on_interval
     (c := 1) zero_le_one hγ ht (by simpa only [one_mul] using hdist)
 
 end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Metric
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem exists_speed_sq_le_of_periodic (g : SmoothRiemannianMetric I M) (f : ℝ → M)
+    (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ f) (hper : ∀ s, f (s + 1) = f s) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ s : ℝ,
+      g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1) ≤ B := by
+  let sp : ℝ → ℝ := fun s =>
+    g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1)
+  have hcont : Continuous sp := by
+    let _ : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+    have hbundle : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+      ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+    have hv : Continuous fun s : ℝ =>
+        (⟨f s, mfderiv 𝓘(ℝ, ℝ) I f s 1⟩ : TangentBundle I M) := by
+      have h1 : Continuous (tangentMap 𝓘(ℝ, ℝ) I f) := hf.continuous_tangentMap (by simp)
+      have h2 : Continuous fun s : ℝ =>
+          (⟨s, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ) :=
+        (tangentBundleModelSpaceHomeomorph (𝓘(ℝ, ℝ))).symm.continuous.comp
+          (continuous_id.prodMk continuous_const)
+      exact h1.comp h2
+    have hcanon : Continuous fun s : ℝ =>
+        inner ℝ (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1) :=
+      Continuous.inner_bundle hv hv
+    exact hcanon.congr fun s => rfl
+  have hd : ∀ y : ℝ, mfderiv 𝓘(ℝ, ℝ) I f (y + 1) = mfderiv 𝓘(ℝ, ℝ) I f y := by
+    intro y
+    have htr : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun z : ℝ => z + 1) y =
+        ContinuousLinearMap.id ℝ ℝ := by
+      rw [mfderiv_eq_fderiv]
+      exact ((hasFDerivAt_id y).add_const 1).fderiv
+    have hcomp := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I)
+      (f := fun z : ℝ => z + 1) (g := f) y
+      (hf.mdifferentiable (by simp) (y + 1))
+      ((contDiff_id.add contDiff_const : ContDiff ℝ 1 (fun z : ℝ => z + 1)).contMDiff.mdifferentiable
+        (by simp) y)
+    have hfun : (f ∘ fun z : ℝ => z + 1) = f := funext hper
+    rw [hfun, htr] at hcomp
+    exact hcomp.symm
+  have hp : Function.Periodic sp 1 := by
+    intro s
+    have h1 : (mfderiv 𝓘(ℝ, ℝ) I f (s + 1) 1 : E) = (mfderiv 𝓘(ℝ, ℝ) I f s 1 : E) :=
+      congrArg (fun L => (L 1 : E)) (hd s)
+    change g.inner (f (s + 1)) (mfderiv 𝓘(ℝ, ℝ) I f (s + 1) 1)
+        (mfderiv 𝓘(ℝ, ℝ) I f (s + 1) 1) =
+      g.inner (f s) (mfderiv 𝓘(ℝ, ℝ) I f s 1) (mfderiv 𝓘(ℝ, ℝ) I f s 1)
+    rw [h1]
+    have hsub : ∀ (a b : M), a = b → ∀ u : E, g.inner a u u = g.inner b u u := by
+      intro a b hab u
+      subst hab
+      rfl
+    exact hsub _ _ (hper s) _
+  obtain ⟨B, hB⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).bddAbove_image hcont.continuousOn
+  refine ⟨max B 0, le_max_right _ _, fun s => ?_⟩
+  obtain ⟨t, ht, hst⟩ := hp.exists_mem_Ico₀ one_pos s
+  have : sp s ≤ B := by
+    rw [hst]
+    exact hB ⟨t, ⟨ht.1, ht.2.le⟩, rfl⟩
+  exact this.trans (le_max_left _ _)
+
+end DifferentialGeometry.Geometry.Metric

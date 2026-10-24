@@ -60,8 +60,8 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     rw [Set.mem_singleton_iff] at hy
     subst hy
     exact (hτb k j hj).le
-  have ht := hconv.tendsto_normSq_metricRm04At hK (Set.mem_singleton x)
-  refine le_of_tendsto' ht (fun k => ?_)
+  refine hconv.normSq_metricRm04At_le hK (Set.mem_singleton x) ?_
+  filter_upwards with k
   rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
   exact hb _ (hτ k)
 

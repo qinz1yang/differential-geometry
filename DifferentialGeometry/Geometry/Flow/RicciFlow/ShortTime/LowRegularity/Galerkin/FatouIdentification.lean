@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Adapted
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Energy
 
 noncomputable section
 
@@ -490,14 +491,14 @@ theorem galerkin_energy_three_integral_bound (g₀ : SmoothRiemannianMetric I M)
     rw [ht, finiteEigenCombo_spectral_normSq, hexp]
     simp only [galerkinEnergy, tensorSobolevWeight]
   rw [MeasureTheory.integral_congr_ae hae]
-  have hint : ∫ t, ‖fld t‖ ^ 2 ∂(timeMeasure T) = ‖fld‖ ^ 2 :=
-    (norm_sq_eq_integral fld).symm
-  rw [hint]
-  have hle : ‖fld‖ ≤ (1 + T) * b :=
-    le_trans (norm_maximalRegularityDuhamelSolutionField_zero_le (I := I) (M := M) (g₀ := g₀)
-      hT (fseq N))
-      (mul_le_mul_of_nonneg_left hnorm (by linarith))
-  nlinarith [norm_nonneg fld, hle]
+  have hgen : ∫ t, ‖fld t‖ ^ 2 ∂(timeMeasure T) ≤ ((1 + T) * ‖fseq N‖) ^ 2 := by
+    simpa only [hfld] using
+      DifferentialGeometry.Analysis.Parabolic.integral_norm_duhamel_solution_sq_le
+        (I := I) (M := M) (g := g₀) (a := ((1 : ℕ) : ℝ)) hT (fseq N)
+  refine hgen.trans ?_
+  have hfac : 0 ≤ 1 + T := by linarith
+  exact pow_le_pow_left₀ (mul_nonneg hfac (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left hnorm hfac) 2
 
 theorem exists_fatou_galerkin_approximation_energy_three_bound
     (g₀ : SmoothRiemannianMetric I M)

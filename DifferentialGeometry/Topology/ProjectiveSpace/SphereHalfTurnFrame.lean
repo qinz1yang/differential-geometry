@@ -12,7 +12,7 @@ open Bundle Manifold Set Metric Module
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology RealInnerProductSpace
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1

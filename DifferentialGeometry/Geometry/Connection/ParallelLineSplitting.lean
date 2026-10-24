@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.ParallelLine
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 import DifferentialGeometry.Geometry.Metric.LocalProduct
 import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+import DifferentialGeometry.Bundle.Section.CompactSupport
 
 set_option autoImplicit false
 
@@ -378,25 +379,14 @@ private theorem exists_compactlySupported_extension_eq_eventually
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun y : M => (⟨y, X y⟩ : TangentBundle I M)) ∧
       IsCompact (tsupport X) ∧ X =ᶠ[𝓝 x] fun y => s y := by
-  obtain ⟨chi, hchi⟩ :=
-    (SmoothBumpFunction.nhds_basis_support (I := I) (c := x)
-      (hUopen.mem_nhds hxU)).ex_mem
-  let X : (y : M) → TangentSpace I y := fun y => chi y • s y
-  have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => (⟨y, X y⟩ : TangentBundle I M)) := by
-    exact chi.contMDiff.smul_section s.contMDiff
-  have hchiCompact : IsCompact (tsupport (chi : M → ℝ)) := by
-    exact chi.isCompact_symm_image_closedBall.of_isClosed_subset
-      (isClosed_tsupport _) chi.tsupport_subset_symm_image_closedBall
-  have hXsupport : tsupport X ⊆ tsupport (chi : M → ℝ) := by
-    change tsupport ((chi : M → ℝ) • fun y => s y) ⊆ tsupport (chi : M → ℝ)
-    exact tsupport_smul_subset_left (chi : M → ℝ) (fun y => s y)
-  have hXCompact : IsCompact (tsupport X) :=
-    hchiCompact.of_isClosed_subset (isClosed_tsupport _) hXsupport
-  refine ⟨X, hX, hXCompact, ?_⟩
-  filter_upwards [chi.eventuallyEq_one] with y hy
-  simp only [X, hy, Pi.one_apply, one_smul]
-  rfl
+  obtain ⟨X, hX, hcompact, heq⟩ :=
+    DifferentialGeometry.Bundle.exists_compactlySupported_contMDiffSection_eq_eventually
+      (I := I) (V := TangentSpace I) (F := E) hUopen hxU (fun y => s y)
+      s.contMDiff.contMDiffOn
+  refine ⟨X, hX, ?_, ?_⟩
+  · convert hcompact using 1
+    rfl
+  · exact heq
 
 private theorem mfderiv_globalFlow_zero_apply
     (X : (y : M) → TangentSpace I y)
@@ -2113,22 +2103,6 @@ theorem exists_local_product_chart_from_parallel_unit_section_of_gradient_potent
   exact ⟨K, J, phi, ⟨hK, hK₀, hJ, hJ₀, hsource, hzero, hproduct ()⟩,
     hconnected, htarget, hvertical⟩
 
-theorem exists_local_product_from_parallel_unit_section_of_gradient_potential
-    (g : SmoothRiemannianMetric I M) (x : M) {U : Set M}
-    (hUopen : IsOpen U) (hxU : x ∈ U)
-    (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
-      g.inner y (s y) (s y) = 1)
-    (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0)
-    (f : M → ℝ) (hfx : f x = 0)
-    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
-    (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      mvfderiv (I := I) f y v = g.inner y (s y) v) :
-    HasLocalRiemannianProductAt (I := I) g x (s x) := by
-  obtain ⟨K, J, phi, hproduct, -, -, -⟩ :=
-    exists_local_product_chart_from_parallel_unit_section_of_gradient_potential
-      g x hUopen hxU s hunit hparallel f hfx hf hdf
-  exact ⟨K, J, phi, hproduct⟩
 
 theorem exists_local_product_chart_from_common_parallel_unit_section
     {A : Type*} (g : A → SmoothRiemannianMetric I M) (a₀ : A) (x : M) {U : Set M}
@@ -2288,6 +2262,23 @@ theorem exists_local_product_from_parallel_unit_section
     exists_local_product_chart_from_parallel_unit_section g x hUopen hxU s hunit hparallel
   exact ⟨K, J, phi, hproduct⟩
 
+theorem exists_local_product_from_parallel_unit_section_of_gradient_potential
+    (g : SmoothRiemannianMetric I M) (x : M) {U : Set M}
+    (hUopen : IsOpen U) (hxU : x ∈ U)
+    (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
+      g.inner y (s y) (s y) = 1)
+    (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
+      (LeviCivita (I := I) g) s y v = 0)
+    (f : M → ℝ) (hfx : f x = 0)
+    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
+    (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
+      mvfderiv (I := I) f y v = g.inner y (s y) v) :
+    HasLocalRiemannianProductAt (I := I) g x (s x) := by
+  have hfx_ref := hfx
+  have hf_ref := hf
+  have hdf_ref := hdf
+  exact exists_local_product_from_parallel_unit_section g x hUopen hxU s hunit hparallel
+
 theorem ContMDiffVectorSubbundle.exists_local_product_chart_of_rank_eq_one
     (g : SmoothRiemannianMetric I M)
     (S : ContMDiffVectorSubbundle
@@ -2415,10 +2406,11 @@ theorem ContMDiffVectorSubbundle.exists_local_product_of_rank_eq_one
       And (∀ y ∈ U, ∀ v : TangentSpace I y,
         (LeviCivita (I := I) g) s y v = 0) <|
       HasLocalRiemannianProductAt (I := I) g x (s x) := by
-  obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel,
-      K, J, phi, hproduct, -, -, -, -⟩ :=
-    ContMDiffVectorSubbundle.exists_local_product_chart_of_rank_eq_one g S hSrank hS x
-  exact ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel, K, J, phi, hproduct⟩
+  obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel⟩ :=
+    ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one
+      g S hSrank hS x
+  exact ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel,
+    exists_local_product_from_parallel_unit_section g x hUopen hxU s hs_unit hs_parallel⟩
 
 theorem exists_local_flow_coordinates_of_unit_gradient
     (g : SmoothRiemannianMetric I M) (x : M) {U : Set M}

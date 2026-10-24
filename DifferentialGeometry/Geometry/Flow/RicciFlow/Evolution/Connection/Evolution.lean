@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
+import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelVariation
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -57,6 +58,54 @@ theorem christoffelMetricVariationEquationInFrameOn_of_metricVariation
       hpair hvarDiff hmetric hunique)
 
 omit [SigmaCompactSpace M] [T2Space M] in
+private theorem christoffelEvolution_of_inverseMetricDerivative
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
+    (gInvDt : Real -> M -> Idx -> Idx -> Real)
+    (frame : Idx -> (x : M) -> TangentSpace I x)
+    (hframe : IsLocalFrameOn I E 1 frame u)
+    (hu : IsOpen u)
+    (metricCovDerivDt nablaRic :
+      Real -> M -> Idx -> Idx -> Idx -> Real)
+    (hInvDeriv : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+      (x : M), x ∈ u -> forall a b : Idx,
+      HasDerivWithinAt (fun s : Real => gInv s x a b)
+        (gInvDt (t : Real) x a b) D.carrier (t : Real))
+    (hinv : InvMetricLocal (I := I) S gInv frame u)
+    (hmetric :
+      MetricCovDerivDerivativeComponentsInFrameOnLocal
+        (I := I) S frame u metricCovDerivDt)
+    (hmetricRicci :
+      MetricCovDerivDerivativeIsRicciFlowInFrame metricCovDerivDt nablaRic) :
+    ChristoffelEvolutionEquationInFrameOn
+      (I := I) S gInv frame hframe nablaRic := by
+  intro t x hx i j k
+  have hDiff :
+      VariableMetricConnectionDiffDerivativeInFrameOnLocal
+        (I := I) S frame u (christoffelVariationLoweredRHSInFrame nablaRic) :=
+    variableMetricConnectionDiffDerivative_of_metricCovDeriv
+      (I := I) S frame hframe hu metricCovDerivDt nablaRic
+      hmetric hmetricRicci
+  have h :=
+    DifferentialGeometry.Geometry.Connection.hasDerivAt_christoffelSymbol_of_inverseMetric_and_connectionDifference_variation
+      (I := I) (M := M)
+      (cov := fun s => S.family.connection s)
+      (frame := frame) (u := u) hframe hx i j k
+      (J := D.carrier) (t := (t : Real))
+      (gInv := gInv)
+      (B := fun s y a b l =>
+        connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s y a b l)
+      (gInvDt := gInvDt (t : Real) x)
+      (BDot := christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x)
+      (hInv := hInvDeriv t x hx)
+      (hB := hDiff t x hx)
+      (hChrist := fun s a b c =>
+        gammaSubLocal (I := I) S gInv frame hframe hinv
+          (t : Real) s hx a b c)
+  simpa [christoffelEvolutionRHSInFrame, connectionDiffLoweredInFrame_self] using h
+
+omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelEvolution_of_metricFrameTimeRegularity
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -77,72 +126,10 @@ theorem christoffelEvolution_of_metricFrameTimeRegularity
       MetricCovDerivDerivativeIsRicciFlowInFrame metricCovDerivDt nablaRic) :
     ChristoffelEvolutionEquationInFrameOn
       (I := I) S gInv frame hframe nablaRic := by
-  intro t x hx i j k
-  let gamma : Real -> Real := fun s =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection s) frame hframe x i j k
-  let gamma0 : Real := gamma (t : Real)
-  let rhs : Real -> Real := fun s =>
-    ∑ l : Idx, gInv s x k l *
-      connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l
-  let target : Real :=
-    ∑ l : Idx, gInv (t : Real) x k l *
-      christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x i j l
-  have hDiff :
-      VariableMetricConnectionDiffDerivativeInFrameOnLocal
-        (I := I) S frame u (christoffelVariationLoweredRHSInFrame nablaRic) :=
-    variableMetricConnectionDiffDerivative_of_metricCovDeriv
-      (I := I) S frame hframe hu metricCovDerivDt nablaRic
-      hmetric hmetricRicci
-  have hRhs :
-      HasDerivWithinAt rhs target D.carrier (t : Real) := by
-    dsimp [rhs, target]
-    simpa [Finset.sum_apply] using
-      (HasDerivWithinAt.fun_sum
-        (u := (Finset.univ : Finset Idx))
-        (A := fun l s =>
-          gInv s x k l *
-            connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l)
-        (A' := fun l =>
-          gInv (t : Real) x k l *
-            christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x i j l)
-        (s := D.carrier) (x := (t : Real))
-        (fun l _hl =>
-          by
-            have hprod :=
-              (hmetricFrame.inverseMetricDerivative t x hx k l).mul
-                (hDiff t x hx i j l)
-            refine hprod.congr_deriv ?_
-            simp))
-  have hSub :
-      HasDerivWithinAt
-        (fun s : Real => gamma s - gamma0)
-        target
-        D.carrier
-        (t : Real) := by
-    refine hRhs.congr ?_ ?_
-    · intro s _hs
-      exact gammaSubLocal
-        (I := I) S gInv frame hframe hmetricFrame.nondegenerateGram
-        (t : Real) s hx i j k
-    · exact gammaSubLocal
-        (I := I) S gInv frame hframe hmetricFrame.nondegenerateGram
-        (t : Real) (t : Real) hx i j k
-  have hGammaPlus :
-      HasDerivWithinAt
-        (fun s : Real => (gamma s - gamma0) + gamma0)
-        target
-        D.carrier
-        (t : Real) := by
-    simpa using hSub.add_const gamma0
-  have hGamma :
-      HasDerivWithinAt gamma target D.carrier (t : Real) := by
-    refine hGammaPlus.congr ?_ ?_
-    · intro s _hs
-      ring
-    · ring
-  simpa [gamma, target, christoffelEvolutionRHSInFrame] using hGamma
-
+  exact christoffelEvolution_of_inverseMetricDerivative
+    (I := I) S gInv gInvDt frame hframe hu metricCovDerivDt nablaRic
+    (fun t x hx a b => hmetricFrame.inverseMetricDerivative t x hx a b)
+    hmetricFrame.nondegenerateGram hmetric hmetricRicci
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaEvolutionOfInv
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -163,70 +150,13 @@ theorem gammaEvolutionOfInv
       MetricCovDerivDerivativeIsRicciFlowInFrame metricCovDerivDt nablaRic) :
     ChristoffelEvolutionEquationInFrameOn
       (I := I) S gInv frame hframe nablaRic := by
-  intro t x hx i j k
-  let gamma : Real -> Real := fun s =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection s) frame hframe x i j k
-  let gamma0 : Real := gamma (t : Real)
-  let rhs : Real -> Real := fun s =>
-    ∑ l : Idx, gInv s x k l *
-      connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l
-  let target : Real :=
-    ∑ l : Idx, gInv (t : Real) x k l *
-      christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x i j l
-  have hDiff :
-      VariableMetricConnectionDiffDerivativeInFrameOnLocal
-        (I := I) S frame u (christoffelVariationLoweredRHSInFrame nablaRic) :=
-    variableMetricConnectionDiffDerivative_of_metricCovDeriv
-      (I := I) S frame hframe hu metricCovDerivDt nablaRic
-      hmetric hmetricRicci
-  have hRhs :
-      HasDerivWithinAt rhs target D.carrier (t : Real) := by
-    dsimp [rhs, target]
-    simpa [Finset.sum_apply] using
-      (HasDerivWithinAt.fun_sum
-        (u := (Finset.univ : Finset Idx))
-        (A := fun l s =>
-          gInv s x k l *
-            connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l)
-        (A' := fun l =>
-          gInv (t : Real) x k l *
-            christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x i j l)
-        (s := D.carrier) (x := (t : Real))
-        (fun l _hl =>
-          by
-            have hprod :=
-              (hinvEvolution t x hx k l).mul (hDiff t x hx i j l)
-            refine hprod.congr_deriv ?_
-            simp))
-  have hSub :
-      HasDerivWithinAt
-        (fun s : Real => gamma s - gamma0)
-        target
-        D.carrier
-        (t : Real) := by
-    refine hRhs.congr ?_ ?_
-    · intro s _hs
-      exact gammaSubLocal
-        (I := I) S gInv frame hframe hinv
-        (t : Real) s hx i j k
-    · exact gammaSubLocal
-        (I := I) S gInv frame hframe hinv
-        (t : Real) (t : Real) hx i j k
-  have hGammaPlus :
-      HasDerivWithinAt
-        (fun s : Real => (gamma s - gamma0) + gamma0)
-        target
-        D.carrier
-        (t : Real) := by
-    simpa using hSub.add_const gamma0
-  have hGamma :
-      HasDerivWithinAt gamma target D.carrier (t : Real) := by
-    refine hGammaPlus.congr ?_ ?_
-    · intro s _hs
-      ring
-    · ring
-  simpa [gamma, target, christoffelEvolutionRHSInFrame] using hGamma
+  exact christoffelEvolution_of_inverseMetricDerivative
+    (I := I) S gInv
+    (fun t x a b =>
+      inverseMetricEvolutionRHSInFrame (I := I) S gInv frame t x a b)
+    frame hframe hu metricCovDerivDt nablaRic
+    (fun t x hx a b => hinvEvolution t x hx a b)
+    hinv hmetric hmetricRicci
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaEvolutionLocal
@@ -248,70 +178,13 @@ theorem gammaEvolutionLocal
       MetricCovDerivDerivativeIsRicciFlowInFrame metricCovDerivDt nablaRic) :
     ChristoffelEvolutionEquationInFrameOn
       (I := I) S gInv frame hframe nablaRic := by
-  intro t x hx i j k
-  let gamma : Real -> Real := fun s =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection s) frame hframe x i j k
-  let gamma0 : Real := gamma (t : Real)
-  let rhs : Real -> Real := fun s =>
-    ∑ l : Idx, gInv s x k l *
-      connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l
-  let target : Real :=
-    ∑ l : Idx, gInv (t : Real) x k l *
-      christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x i j l
-  have hDiff :
-      VariableMetricConnectionDiffDerivativeInFrameOnLocal
-        (I := I) S frame u (christoffelVariationLoweredRHSInFrame nablaRic) :=
-    variableMetricConnectionDiffDerivative_of_metricCovDeriv
-      (I := I) S frame hframe hu metricCovDerivDt nablaRic
-      hmetric hmetricRicci
-  have hRhs :
-      HasDerivWithinAt rhs target D.carrier (t : Real) := by
-    dsimp [rhs, target]
-    simpa [Finset.sum_apply] using
-      (HasDerivWithinAt.fun_sum
-        (u := (Finset.univ : Finset Idx))
-        (A := fun l s =>
-          gInv s x k l *
-            connectionDiffLoweredInFrame (I := I) S frame s (t : Real) s x i j l)
-        (A' := fun l =>
-          gInv (t : Real) x k l *
-            christoffelVariationLoweredRHSInFrame nablaRic (t : Real) x i j l)
-        (s := D.carrier) (x := (t : Real))
-        (fun l _hl =>
-          by
-            have hprod :=
-              (hinvEvolution t x hx k l).mul (hDiff t x hx i j l)
-            refine hprod.congr_deriv ?_
-            simp))
-  have hSub :
-      HasDerivWithinAt
-        (fun s : Real => gamma s - gamma0)
-        target
-        D.carrier
-        (t : Real) := by
-    refine hRhs.congr ?_ ?_
-    · intro s _hs
-      exact gammaSubLocal
-        (I := I) S gInv frame hframe hinv
-        (t : Real) s hx i j k
-    · exact gammaSubLocal
-        (I := I) S gInv frame hframe hinv
-        (t : Real) (t : Real) hx i j k
-  have hGammaPlus :
-      HasDerivWithinAt
-        (fun s : Real => (gamma s - gamma0) + gamma0)
-        target
-        D.carrier
-        (t : Real) := by
-    simpa using hSub.add_const gamma0
-  have hGamma :
-      HasDerivWithinAt gamma target D.carrier (t : Real) := by
-    refine hGammaPlus.congr ?_ ?_
-    · intro s _hs
-      ring
-    · ring
-  simpa [gamma, target, christoffelEvolutionRHSInFrame] using hGamma
+  exact christoffelEvolution_of_inverseMetricDerivative
+    (I := I) S gInv
+    (fun t x a b =>
+      inverseMetricEvolutionRHSInFrame (I := I) S gInv frame t x a b)
+    frame hframe hu metricCovDerivDt nablaRic
+    (fun t x hx a b => hinvEvolution t x hx a b)
+    hinv hmetric hmetricRicci
 
 omit [SigmaCompactSpace M] in
 theorem christoffelEvolution_of_spacetimeSmoothMetric

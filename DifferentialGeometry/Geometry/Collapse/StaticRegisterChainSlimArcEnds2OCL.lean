@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit74
+import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
 
 set_option autoImplicit false
 
@@ -33,48 +34,8 @@ theorem exists_freeEnd2 (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
       (∀ x ∈ near, (h ∘ φ.symm) x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (h ∘ φ.symm) x ≠ 0) ∧
       φ '' Bf = {x | x ∈ near ∧ (h ∘ φ.symm) x = 0} ∧
       φ '' A ∩ near = {x | x ∈ near ∧ (h ∘ φ.symm) x ≤ 0} := by
-  have hnear : IsOpen (φ '' U) := φ.toHomeomorph.isOpenMap _ hU
-  have hmem : ∀ y, y ∈ φ '' U ↔ φ.symm y ∈ U := fun y => by
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      simpa only [φ.symm_apply_apply] using hx
-    · intro hy
-      exact ⟨φ.symm y, hy, φ.apply_symm_apply y⟩
-  refine ⟨⟨φ '' U, hnear⟩, ?_, ?_, ?_, ?_, ?_⟩
-  · intro y _
-    have : BoundarylessManifold W.model W.Carrier :=
-      ModelWithCorners.Boundaryless.of_boundary_eq_empty hW
-    exact BoundarylessManifold.isInteriorPoint
-  · exact hh.comp φ.symm.contMDiff.contMDiffOn (fun y hy => (hmem y).1 hy)
-  · rintro y hy - hz
-    have hyU : φ.symm y ∈ U := (hmem y).1 hy
-    have h1 : MDifferentiableAt I3 𝓘(ℝ, ℝ) h (φ.symm y) :=
-      (hh.contMDiffAt (hU.mem_nhds hyU)).mdifferentiableAt (by simp)
-    have h2 : MDifferentiableAt W.model I3 φ.symm y := φ.symm.mdifferentiable (by simp) _
-    have hsurj : Surjective (mfderiv W.model 𝓘(ℝ, ℝ) (h ∘ φ.symm) y) := by
-      rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
-      exact Surjective.comp (hs _ hyU) (mfderiv_diffeo_bijective φ.symm y).2
-    obtain ⟨v, hv⟩ := hsurj 1
-    rw [hz] at hv
-    exact zero_ne_one (α := ℝ) hv
-  · ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      have hx' : x ∈ {x | x ∈ U ∧ h x = 0} := hlev ▸ hx
-      exact ⟨⟨x, hx'.1, rfl⟩, by simpa only [Function.comp_apply, φ.symm_apply_apply] using hx'.2⟩
-    · rintro ⟨hy, hy0⟩
-      have hyU := (hmem y).1 hy
-      refine ⟨φ.symm y, hlev ▸ ⟨hyU, hy0⟩, φ.apply_symm_apply y⟩
-  · ext y
-    constructor
-    · rintro ⟨⟨x, hxA, rfl⟩, hy⟩
-      have hxU : x ∈ U := by simpa only [φ.symm_apply_apply] using (hmem _).1 hy
-      have : x ∈ {x | x ∈ U ∧ h x ≤ 0} := hside ▸ ⟨hxA, hxU⟩
-      exact ⟨hy, by simpa only [Function.comp_apply, φ.symm_apply_apply] using this.2⟩
-    · rintro ⟨hy, hy0⟩
-      have hyU := (hmem y).1 hy
-      have : φ.symm y ∈ A ∩ U := hside ▸ ⟨hyU, hy0⟩
-      exact ⟨⟨φ.symm y, this.1, φ.apply_symm_apply y⟩, hy⟩
+  exact DifferentialGeometry.Geometry.Boundary.exists_regularDefiningFunction_comp_diffeomorph
+    φ hW hU hh hs hlev hside
 
 end Free
 

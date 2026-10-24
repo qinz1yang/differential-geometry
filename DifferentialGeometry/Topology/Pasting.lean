@@ -13,6 +13,43 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*}
 
+theorem isLocallyInjective_of_isClosed_union [TopologicalSpace X] [TopologicalSpace Y]
+    {P Q R : Set X} (hP : IsClosed P) (hPQ : P ∪ Q = R) {f : X → Y}
+    (hP' : IsLocallyInjective (P.domRestrict f)) (hQ' : InjOn f Q)
+    (hdisj : Disjoint (f '' P) (f '' (Q \ P))) : IsLocallyInjective (R.domRestrict f) := by
+  intro x
+  have hQR : ∀ z : R, (z : X) ∉ P → (z : X) ∈ Q := by
+    intro z hzP
+    have hzPQ : (z : X) ∈ P ∪ Q := by simpa only [hPQ] using z.property
+    exact ((Set.mem_union (z : X) P Q).mp hzPQ).resolve_left hzP
+  by_cases hxP : (x : X) ∈ P
+  · obtain ⟨U, hU, hUinj⟩ := (isLocallyInjective_iff_nhds.mp hP') ⟨x, hxP⟩
+    obtain ⟨u, hu, hsub⟩ := (mem_nhds_subtype P ⟨x, hxP⟩ U).mp hU
+    obtain ⟨W, hWu, hWopen, hxW⟩ := mem_nhds_iff.mp hu
+    refine ⟨{z : R | (z : X) ∈ W}, hWopen.preimage continuous_subtype_val, hxW, ?_⟩
+    intro a ha b hb hab
+    by_cases haP : (a : X) ∈ P
+    · by_cases hbP : (b : X) ∈ P
+      · have haU : (⟨a, haP⟩ : P) ∈ U := hsub (hWu ha)
+        have hbU : (⟨b, hbP⟩ : P) ∈ U := hsub (hWu hb)
+        exact Subtype.ext (congrArg (fun z : P => (z : X)) (hUinj haU hbU hab))
+      · have hbQ : (b : X) ∈ Q := hQR b hbP
+        exact False.elim (Set.disjoint_left.mp hdisj
+          (show f a ∈ f '' P from ⟨a, haP, rfl⟩)
+          (show f a ∈ f '' (Q \ P) from ⟨b, ⟨hbQ, hbP⟩, hab.symm⟩))
+    · have haQ : (a : X) ∈ Q := hQR a haP
+      by_cases hbP : (b : X) ∈ P
+      · exact False.elim (Set.disjoint_left.mp hdisj
+          (show f b ∈ f '' P from ⟨b, hbP, rfl⟩)
+          (show f b ∈ f '' (Q \ P) from ⟨a, ⟨haQ, haP⟩, hab⟩))
+      · have hbQ : (b : X) ∈ Q := hQR b hbP
+        exact Subtype.ext (hQ' haQ hbQ hab)
+  · refine ⟨{z : R | (z : X) ∈ Pᶜ}, hP.isOpen_compl.preimage continuous_subtype_val, hxP, ?_⟩
+    intro a ha b hb hab
+    have haQ : (a : X) ∈ Q := hQR a ha
+    have hbQ : (b : X) ∈ Q := hQR b hb
+    exact Subtype.ext (hQ' haQ hbQ hab)
+
 theorem mapsTo_of_preimage_singleton_eq_off {f g : X → Y} {S : Set X} {P U : Set Y}
     (hf : MapsTo f S P) (hUP : U ⊆ P)
     (hgfiber : ∀ y ∉ U, g ⁻¹' {y} = f ⁻¹' {y}) : MapsTo g S P := by

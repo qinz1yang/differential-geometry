@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Matrix.PositiveRankOneField
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.JointMetricExtensionRegularity
+import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
 
 noncomputable section
 
@@ -40,17 +41,20 @@ theorem contDiffAt_gSeqExt_chartDensity_mul_chartInvGram
       (sourceFlow Φ k (hsrc k) (htgt k))
       (isSolutionOn_sourceFlow Φ k (hsrc k) (htgt k))
       (fun _ _ _ _ => rfl) a i j q hqt hqtarget hqgrow
-  have hdet : (G q).det ≠ 0 :=
-    (chartGramMatrix_det_pos (gSeqExt Φ R bf hsrc htgt k q.1) a
-      (extChartAt_symm_mem_trivializationAt_baseSet a hqtarget)).ne'
-  apply contDiffAt_pi' fun i => contDiffAt_pi' fun j => ?_
-  have hQ : ContDiffAt ℝ ∞
+  have hdet : 0 < (G q).det :=
+    chartGramMatrix_det_pos (gSeqExt Φ R bf hsrc htgt k q.1) a
+      (extChartAt_symm_mem_trivializationAt_baseSet a hqtarget)
+  have hmain : ContDiffAt ℝ ∞
       (fun A : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ =>
-        Real.sqrt A.det * A⁻¹ i j) (G q) :=
-    ((Matrix.contDiff_det (𝕜 := ℝ) (n := ∞)).contDiffAt.sqrt hdet).mul
-      (DifferentialGeometry.Analysis.contDiffAt_inv_of_entries id
-        (fun k l => contDiff_pi.mp (contDiff_pi.mp contDiff_id k) l) hdet i j)
-  exact hQ.comp q hG
+        Real.sqrt A.det • A⁻¹) (G q) :=
+    DifferentialGeometry.Analysis.Matrix.contDiffAt_sqrt_det_smul_inv hdet
+  have hcomp := hmain.comp q hG
+  apply contDiffAt_pi' fun i => contDiffAt_pi' fun j => ?_
+  have hentry : ContDiffAt ℝ ∞
+      (fun z : ℝ × E => (Real.sqrt (G z).det • (G z)⁻¹) i j) q :=
+    contDiffAt_pi.mp (contDiffAt_pi.mp hcomp i) j
+  simpa only [G, chartDensityOnE, chartDensity, chartInvGramOnE, chartInvGramMatrix,
+    chartGramOnE_def, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul] using hentry
 
 theorem exists_contDiffOn_gSeqExt_positive_rank_one_decomposition_one_sub
     (Φ : PointedCGHMaps X P subseq) (R : SmoothRiemannianMetric I P.M)

@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -662,6 +663,24 @@ theorem secondVariation_half_curveEnergy_geodesic_fixedInitial_geodesicTerminal
   rw [hderivEq]
   apply hscaled.congr_deriv
   ring
+
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [T2Space M] in
+theorem hess_endpointAction_le_two_index
+    (g : SmoothRiemannianMetric I M)
+    {branch : M → ℝ} {gamma : ℝ → M}
+    {W J Q : ∀ s, TangentSpace I (gamma s)} {b : ℝ}
+    (Index : (∀ s, TangentSpace I (gamma s)) →
+      (∀ s, TangentSpace I (gamma s)) → ℝ)
+    (hhess : hessFun (I := I) g branch (gamma b) (W b) (W b) =
+      g.inner (gamma b) (covDerivAlong (I := I) g gamma J b) (W b))
+    (hgreen : g.inner (gamma b)
+      (covDerivAlong (I := I) g gamma J b) (W b) = 2 * Index J J)
+    (hdecomp : Index W W = Index J J + Index Q Q)
+    (hQ : 0 ≤ Index Q Q) :
+    hessFun (I := I) g branch (gamma b) (W b) (W b) ≤ 2 * Index W W := by
+  rw [hhess, hgreen, hdecomp]
+  nlinarith
 
 end Variation
 end Riemannian

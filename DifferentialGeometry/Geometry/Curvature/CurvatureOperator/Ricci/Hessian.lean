@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.RingTheory.Derivation.Lie
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Analysis.InnerProductSpace.TensorTrace
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -18,10 +19,11 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped Manifold ContDiff BigOperators InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -54,15 +56,46 @@ theorem ricHess_eq_inner
     fun y => gradientFun (I := I) g f y
   let D : TangentSpace I x →L[Real] TangentSpace I x := cov G x
   let Ric := metricRicciAt (I := I) g x
-  let R : TangentSpace I x →ₗ[Real] TangentSpace I x :=
+  let S : TangentSpace I x →ₗ[Real] TangentSpace I x :=
     (cotangentSharpLinear (I := I) g x).comp
-      (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric).toLinearMap
+      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric).toLinearMap)
+  let T : TangentSpace I x → TangentSpace I x → Real :=
+    fun v w => Ric (vec2 (I := I) v w)
+  let D0 := (tangentMetricData (I := I) g x).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D0.toCore
+  let _ : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D0.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I x) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D0.toCore.toCore
+  have hS : ∀ v w, ⟪S v, w⟫_ℝ = T v w := by
+    intro v w
+    change g.inner x (S v) w = T v w
+    rw [show S v = cotangentSharp (I := I) g x
+      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric) v) by rfl]
+    rw [cotangentSharp_inner_eval]
+    rw [tensor0S_curry_apply_cons]
+    have hcons : (Fin.cons v (fun _ : Fin 1 => w) : Fin 2 → TangentSpace I x) =
+        vec2 (I := I) v w := by
+      funext a
+      fin_cases a <;> rfl
+    rw [hcons]
+  have hTsym : ∀ v w, T v w = T w v := by
+    intro v w
+    exact metricRicciAt_symm (I := I) g x v w
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
   let delta : Fin (Module.finrank Real (TangentSpace I x)) ->
       Fin (Module.finrank Real (TangentSpace I x)) -> Real :=
     fun i j => if i = j then 1 else 0
   have hinv : MetricInverseInBasis (I := I) g x basis delta :=
     DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have horth : Orthonormal ℝ basis := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    change g.inner x (basis i) (basis j) = if i = j then 1 else 0
+    exact hON i j
+  let b : OrthonormalBasis (Fin (Module.finrank Real (TangentSpace I x))) ℝ (TangentSpace I x) :=
+    basis.toOrthonormalBasis horth
+  have hb : b.toBasis = basis := Module.Basis.toBasis_toOrthonormalBasis basis horth
   have hrepr (i j : Fin (Module.finrank Real (TangentSpace I x))) :
       basis.repr (D (basis i)) j = g.inner x (D (basis i)) (basis j) := by
     rw [basis_repr_eq_sum_inv_inner (I := I) g x basis delta hinv]
@@ -77,22 +110,6 @@ theorem ricHess_eq_inner
         apply Finset.sum_congr rfl
         intro j _
         rw [hrepr i j]
-  have hraise (v w : TangentSpace I x) :
-      g.inner x (R v) w = Ric (vec2 (I := I) v w) := by
-    change g.inner x
-        (cotangentSharp (I := I) g x
-          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x Ric v)) w = _
-    rw [cotangentSharp_inner_eval, tensor0S_curry_one_apply]
-    rfl
-  have htrace :
-      LinearMap.trace Real (TangentSpace I x)
-          (R.comp D.toLinearMap) =
-        ∑ i, Ric (vec2 (I := I) (D (basis i)) (basis i)) := by
-    rw [linearMap_trace_eq_sum_inv_inner_apply
-      (I := I) g x basis delta hinv]
-    simp only [LinearMap.comp_apply]
-    simp_rw [hraise]
-    simp [delta]
   have hinner :
       inner02 (I := I) g x (metricRicciAt (I := I) g x)
           (hessianSec (I := I) cov hcov f hf x) =
@@ -121,24 +138,32 @@ theorem ricHess_eq_inner
           ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
               (metricRicciAt (I := I) g x)).toLinearMap.comp
             (cov (fun y : M => gradientFun (I := I) g f y) x).toLinearMap)) =
-        ∑ i, Ric (vec2 (I := I) (D (basis i)) (basis i)) := by
-      simpa [R, Ric, D, G, LinearMap.comp_assoc] using htrace
-    _ = ∑ i, ∑ j,
-          g.inner x (D (basis i)) (basis j) *
-            Ric (vec2 (I := I) (basis j) (basis i)) := by
+        LinearMap.trace Real (TangentSpace I x) (S.comp D.toLinearMap) := by
+      rfl
+    _ = ∑ i, T (b i) (D (b i)) := by
+      exact trace_comp_eq_sum_of_inner_eq S T hS hTsym D.toLinearMap b
+    _ = ∑ i, Ric (vec2 (I := I) (basis i) (D (basis i))) := by
+      change ∑ i, T (b.toBasis i) (D (b.toBasis i)) =
+        ∑ i, Ric (vec2 (I := I) (basis i) (D (basis i)))
+      rw [hb]
+    _ = ∑ i, Ric (vec2 (I := I) (D (basis i)) (basis i)) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [metricRicciAt_symm (I := I) g x]
+    _ = ∑ i, ∑ j, g.inner x (D (basis i)) (basis j) *
+          Ric (vec2 (I := I) (basis j) (basis i)) := by
       apply Finset.sum_congr rfl
       intro i _
       exact hRic_sum i
-    _ = ∑ i, ∑ j,
-          Ric (vec2 (I := I) (basis i) (basis j)) *
-            g.inner x (D (basis i)) (basis j) := by
+    _ = ∑ i, ∑ j, Ric (vec2 (I := I) (basis i) (basis j)) *
+          g.inner x (D (basis i)) (basis j) := by
       apply Finset.sum_congr rfl
       intro i _
       apply Finset.sum_congr rfl
       intro j _
       rw [show Ric (vec2 (I := I) (basis j) (basis i)) =
           Ric (vec2 (I := I) (basis i) (basis j)) by
-        exact metricRicciSymm (I := I) g basis delta hinv j i]
+        exact (metricRicciAt_symm (I := I) g x (basis i) (basis j)).symm]
       ring
     _ = inner02 (I := I) g x (metricRicciAt (I := I) g x)
           (hessianSec (I := I) cov hcov f hf x) := hinner.symm

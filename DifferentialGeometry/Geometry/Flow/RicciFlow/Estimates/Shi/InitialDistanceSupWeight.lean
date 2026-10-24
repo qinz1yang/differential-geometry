@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
+import DifferentialGeometry.Analysis.Integration.WeightedIntegral
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -13,8 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
+open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 section Scalar
 
@@ -28,51 +29,15 @@ private theorem exists_mem_Icc_sSup_image_eq {f : Real → Real} {t : Real}
   rintro y ⟨z, hz, rfl⟩
   exact hmax hz
 
-private theorem intervalIntegral_sqrt_le_of_sqrt_mul_le
-    {v : Real → Real} {t Ms : Real} (ht : 0 < t)
-    (hmem : ∀ s ∈ Set.Icc (0 : Real) t, Real.sqrt (s * v s) ≤ Ms)
-    (hint : IntervalIntegrable (fun s => Real.sqrt (v s)) MeasureTheory.volume 0 t) :
-    (∫ s in (0 : Real)..t, Real.sqrt (v s)) ≤ 2 * Real.sqrt t * Ms := by
-  have hintg : IntervalIntegrable (fun s : Real => Ms * s ^ (-(1 / 2) : Real))
-      MeasureTheory.volume 0 t :=
-    (intervalIntegral.intervalIntegrable_rpow' (r := -(1 / 2 : Real))
-      (by norm_num)).const_mul Ms
-  have hpt : ∀ s ∈ Set.Ioo (0 : Real) t,
-      Real.sqrt (v s) ≤ Ms * s ^ (-(1 / 2) : Real) := by
-    intro s hs
-    have hs0 : (0 : Real) < s := hs.1
-    have hsq : (0 : Real) < Real.sqrt s := Real.sqrt_pos.mpr hs0
-    have hle : Real.sqrt s * Real.sqrt (v s) ≤ Ms := by
-      rw [← Real.sqrt_mul hs0.le]
-      exact hmem s ⟨hs0.le, hs.2.le⟩
-    have hrw : s ^ (-(1 / 2) : Real) = (Real.sqrt s)⁻¹ := by
-      rw [Real.rpow_neg hs0.le, ← Real.sqrt_eq_rpow]
-    rw [hrw, ← div_eq_mul_inv, le_div_iff₀ hsq]
-    calc Real.sqrt (v s) * Real.sqrt s
-        = Real.sqrt s * Real.sqrt (v s) := mul_comm _ _
-      _ ≤ Ms := hle
-  have hmono := intervalIntegral.integral_mono_on_of_le_Ioo ht.le hint hintg hpt
-  have hexp : (-(1 / 2 : Real)) + 1 = 1 / 2 := by norm_num
-  have hI : (∫ s in (0 : Real)..t, s ^ (-(1 / 2) : Real)) = 2 * Real.sqrt t := by
-    rw [integral_rpow (a := (0 : Real)) (b := t) (r := -(1 / 2 : Real))
-      (Or.inl (by norm_num)), hexp,
-      Real.zero_rpow (by norm_num : (1 / 2 : Real) ≠ 0), ← Real.sqrt_eq_rpow]
-    ring
-  have hval : (∫ s in (0 : Real)..t, Ms * s ^ (-(1 / 2) : Real)) =
-      2 * Real.sqrt t * Ms := by
-    rw [intervalIntegral.integral_const_mul, hI]
-    ring
-  rw [hval] at hmono
-  exact hmono
-
 theorem intervalIntegral_sqrt_le_two_mul_sqrt_mul_sSup
     {v : Real → Real} {t : Real} (ht : 0 < t)
     (hbdd : BddAbove ((fun s => Real.sqrt (s * v s)) '' Set.Icc 0 t))
     (hint : IntervalIntegrable (fun s => Real.sqrt (v s)) MeasureTheory.volume 0 t) :
     (∫ s in (0 : Real)..t, Real.sqrt (v s)) ≤
-      2 * Real.sqrt t * sSup ((fun s => Real.sqrt (s * v s)) '' Set.Icc 0 t) :=
-  intervalIntegral_sqrt_le_of_sqrt_mul_le ht
-    (fun s hs => le_csSup hbdd ⟨s, hs, rfl⟩) hint
+      2 * Real.sqrt t * sSup ((fun s => Real.sqrt (s * v s)) '' Set.Icc 0 t) := by
+  simpa only [sub_zero] using
+    (DifferentialGeometry.Analysis.intervalIntegral_sqrt_le_two_mul_sqrt_mul_sSup
+      (v := v) (a := 0) (b := t) ht (by simpa only [sub_zero] using hbdd) hint)
 
 end Scalar
 
@@ -179,7 +144,10 @@ theorem nablaRmTimeIntegral_le_nablaRmSupWeight_of_bddAbove
         sSup ((fun s => Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) ''
           Set.Icc 0 t) := rfl
   rw [hdefI, hdefS]
-  exact intervalIntegral_sqrt_le_two_mul_sqrt_mul_sSup ht hbdd hint
+  simpa only [sub_zero] using
+    (DifferentialGeometry.Analysis.intervalIntegral_sqrt_le_two_mul_sqrt_mul_sSup
+      (v := fun s => nablaKRm04NormSqIntrinsic (I := I) S 1 s x) (a := 0) (b := t)
+      ht (by simpa only [sub_zero] using hbdd) hint)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmTimeIntegral_le_nablaRmSupWeight

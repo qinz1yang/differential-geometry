@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
 import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 
 noncomputable section
 
@@ -44,34 +45,6 @@ theorem quotientBusemann_quotientRay
 
 end
 
-private theorem contMDiff_descend_prod_real
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] (J : ModelWithCorners ℝ E H)
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H N]
-    {π : M → N} (hπ : IsLocalDiffeomorph J J ω π)
-    (hπs : Function.Surjective π) {f : N × ℝ → N}
-    (hf : ContMDiff (J.prod 𝓘(ℝ, ℝ)) J ω
-      (fun z : M × ℝ => f (π z.1, z.2))) :
-    ContMDiff (J.prod 𝓘(ℝ, ℝ)) J ω f := by
-  rintro ⟨q, t⟩
-  obtain ⟨p, rfl⟩ := hπs q
-  let L := (hπ p).localInverse
-  have hl : ContMDiffAt (J.prod 𝓘(ℝ, ℝ)) J ω
-      (fun z : N × ℝ => L z.1) (π p, t) :=
-    (hπ p).contMDiffAt_localInverse.comp (π p, t) contMDiffAt_fst
-  have hs : ContMDiffAt (J.prod 𝓘(ℝ, ℝ)) J ω
-      (fun z : N × ℝ => f (π (L z.1), z.2)) (π p, t) :=
-    hf.contMDiffAt.comp (π p, t) (hl.prodMk contMDiffAt_snd)
-  apply hs.congr_of_eventuallyEq
-  have he := (hπ p).localInverse_eventuallyEq_right
-  have ht : Filter.Tendsto (Prod.fst : N × ℝ → N) (𝓝 (π p, t)) (𝓝 (π p)) :=
-    continuous_fst.continuousAt
-  filter_upwards [ht he] with z hz
-  change f (z.1, z.2) = f (π (L z.1), z.2)
-  change π (L z.1) = z.1 at hz
-  exact congrArg (fun q => f (q, z.2)) hz.symm
-
 variable {m : ℕ} (P : Subgroup (PO (m + 1) 1))
 
 local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (by omega) P
@@ -91,24 +64,56 @@ local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient P (HUpper (m + 1))
 local notation "π" => Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))
 
+private theorem isLocalDiffeomorph_prod_real_of_analytic
+    (hπ : IsLocalDiffeomorph I I ω (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1))))) :
+    IsLocalDiffeomorph ((I).prod 𝓘(ℝ, ℝ)) ((I).prod 𝓘(ℝ, ℝ)) ω
+      (fun p : HUpper (m + 1) × ℝ =>
+        (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1))) p.1, p.2)) := by
+  intro p
+  obtain ⟨d, hp, hd⟩ := hπ p.1
+  let D : PartialDiffeomorph ((I).prod 𝓘(ℝ, ℝ)) ((I).prod 𝓘(ℝ, ℝ))
+      (HUpper (m + 1) × ℝ) (Q × ℝ) ω := {
+    toPartialEquiv := d.toPartialEquiv.prod (PartialEquiv.refl ℝ)
+    open_source := d.open_source.prod isOpen_univ
+    open_target := d.open_target.prod isOpen_univ
+    contMDiffOn_toFun :=
+      (d.contMDiffOn_toFun.comp contMDiff_fst.contMDiffOn (fun _ hx => hx.1)).prodMk
+        contMDiff_snd.contMDiffOn
+    contMDiffOn_invFun :=
+      (d.contMDiffOn_invFun.comp contMDiff_fst.contMDiffOn (fun _ hx => hx.1)).prodMk
+        contMDiff_snd.contMDiffOn }
+  refine ⟨D, ⟨hp, Set.mem_univ _⟩, ?_⟩
+  intro z hz
+  exact Prod.ext (hd hz.1) rfl
+
 theorem contMDiff_quotientBusemann
     (hhor : ∀ γ : P, (poBoundaryMulAction (by omega)).smul (γ : PO (m + 1) 1) ξ = ξ ∧
       poConfFactor (by omega) (γ : PO (m + 1) 1) ξ = 1) (r : ℕ∞ω) :
     ContMDiff I 𝓘(ℝ, ℝ) r (quotientBusemann (by omega) P ξ hhor) := by
-  apply (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
-    (G := P) (M := HUpper (m + 1)) (n := r) I).contMDiff_of_comp_of_surjective Quotient.mk_surjective
-  exact Busemann.contMDiff_busemann ξ r
+  have hπ : IsLocalDiffeomorph I I r (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))) :=
+    MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := P)
+      (M := HUpper (m + 1)) (n := r) I
+  refine hπ.contMDiff_of_comp_of_surjective Quotient.mk_surjective ?_
+  simpa only [Function.comp_def, quotientBusemann_mk] using Busemann.contMDiff_busemann ξ r
 
 theorem contMDiff_quotientRay
     (hfix : ∀ γ : P, (poBoundaryMulAction (by omega)).smul (γ : PO (m + 1) 1) ξ = ξ)
     (r : ℕ∞ω) :
     ContMDiff ((I).prod 𝓘(ℝ, ℝ)) I r
       (fun z : Q × ℝ => quotientRay (by omega) P ξ hfix z.2 z.1) := by
-  have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
-    (G := P) (M := HUpper (m + 1)) (n := ω) I
-  exact (contMDiff_descend_prod_real I hπ Quotient.mk_surjective
-    (f := fun z : Q × ℝ => quotientRay (by omega) P ξ hfix z.2 z.1)
-    (hπ.contMDiff.comp (contMDiff_rayTo ξ ω))).of_le le_top
+  have hπ : IsLocalDiffeomorph I I ω (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))) :=
+    MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := P)
+      (M := HUpper (m + 1)) (n := ω) I
+  have hπp := isLocalDiffeomorph_prod_real_of_analytic P hπ
+  refine (hπp.contMDiff_of_comp_of_surjective ?_ ?_).of_le le_top
+  · rintro ⟨q, t⟩
+    obtain ⟨p, rfl⟩ := Quotient.mk_surjective q
+    exact ⟨(p, t), rfl⟩
+  · have hray : ContMDiff ((I).prod 𝓘(ℝ, ℝ)) I ω
+        (fun z : HUpper (m + 1) × ℝ => Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))
+          (rayTo z.1 ξ z.2)) :=
+      hπ.contMDiff.comp (contMDiff_rayTo ξ ω)
+    simpa only [Function.comp_def, Prod.map_apply, quotientRay_mk] using hray
 
 def quotientRayDiffeomorph
     (hfix : ∀ γ : P, (poBoundaryMulAction (by omega)).smul (γ : PO (m + 1) 1) ξ = ξ)
@@ -137,10 +142,12 @@ theorem contMDiff_quotient_retract
       poConfFactor (by omega) (γ : PO (m + 1) 1) ξ = 1) (c : ℝ) (r : ℕ∞ω) :
     ContMDiff I I r (fun q : Q => quotientRay (by omega) P ξ (fun γ => (hhor γ).1)
       (quotientBusemann (by omega) P ξ hhor q - c) q) := by
-  have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
-    (G := P) (M := HUpper (m + 1)) (n := r) I
-  apply hπ.contMDiff_of_comp_of_surjective Quotient.mk_surjective
-  exact hπ.contMDiff.comp (contMDiff_retract ξ c r)
+  have hπ : IsLocalDiffeomorph I I r (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))) :=
+    MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := P)
+      (M := HUpper (m + 1)) (n := r) I
+  refine hπ.contMDiff_of_comp_of_surjective Quotient.mk_surjective ?_
+  simpa only [Function.comp_def, quotientBusemann_mk, quotientRay_mk, retract] using
+    hπ.contMDiff.comp (contMDiff_retract ξ c r)
 
 theorem mfderiv_quotientBusemann_ne_zero
     (hhor : ∀ γ : P, (poBoundaryMulAction (by omega)).smul (γ : PO (m + 1) 1) ξ = ξ ∧

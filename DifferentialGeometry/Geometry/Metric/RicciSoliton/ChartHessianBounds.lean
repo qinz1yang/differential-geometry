@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 
 noncomputable section
 
@@ -100,9 +101,7 @@ theorem gradientRicciSoliton_norm_fderiv_fderiv_scalarOnE_le
   let y := extChartAt I α x
   let D₂ := fderiv ℝ (fderiv ℝ (scalarOnE (I := I) α f)) y
   let T : ℝ := |σ / 2| * G + Q + (Module.finrank ℝ E : ℝ) * C * L
-  let K : ℝ := (Module.finrank ℝ E : ℝ) * ‖B.equivFunL.toContinuousLinearMap‖
   have hT : 0 ≤ T := by dsimp only [T]; positivity
-  have hK : 0 ≤ K := by dsimp only [K]; positivity
   have hy : y ∈ (extChartAt I α).target := by
     exact (extChartAt I α).map_source (by simpa only [extChartAt_source] using hx)
   have hcd : ContDiffAt ℝ ∞ (scalarOnE (I := I) α f) y :=
@@ -118,17 +117,11 @@ theorem gradientRicciSoliton_norm_fderiv_fderiv_scalarOnE_le
     change D₂ (B i) (B j) = fderiv ℝ (partialDeriv j (scalarOnE (I := I) α f)) y (B i)
     rw [hcomp, fderiv_comp y ev.differentiableAt hfd, ev.fderiv]
     rfl
-  have hcomponent (i j : Fin (Module.finrank ℝ E)) : ‖D₂ (B i) (B j)‖ ≤ T := by
-    rw [Real.norm_eq_abs, heval i j]
+  have hcomponent (i j : Fin (Module.finrank ℝ E)) : |D₂ (B i) (B j)| ≤ T := by
+    rw [heval i j]
     exact gradientRicciSoliton_abs_chartIteratedPartialDeriv_le hsol α hx G Q C L
       hG hQ hC hL i j
-  have hinner (i : Fin (Module.finrank ℝ E)) : ‖D₂ (B i)‖ ≤ K * T := by
-    simpa only [K, Fintype.card_fin, nsmul_eq_mul] using
-      B.opNorm_le (u := D₂ (B i)) hT (hcomponent i)
-  have htotal : ‖D₂‖ ≤ K * (K * T) := by
-    simpa only [K, Fintype.card_fin, nsmul_eq_mul] using
-      B.opNorm_le (u := D₂) (mul_nonneg hK hT) hinner
-  change ‖D₂‖ ≤ T * K ^ 2
-  nlinarith [htotal]
+  have hmain := ContinuousLinearMap.norm_le_of_basis_components B hT D₂ hcomponent
+  simpa only [B, Fintype.card_fin] using hmain
 
 end DifferentialGeometry.Geometry

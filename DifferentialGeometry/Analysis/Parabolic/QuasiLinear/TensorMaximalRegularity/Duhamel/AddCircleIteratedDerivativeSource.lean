@@ -62,14 +62,8 @@ theorem memLp_iteratedParameterDerivativeSourceHs_of_continuousOn
   let q₀ := parameterSecondDerivativeHs g (k + 3) f₀
   let M := scalarHsMul g 1 (by norm_num)
   let R := iteratedParameterDerivativeMulRemainderHs g 1 (by omega) k
-  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hv
-  have hvm : AEStronglyMeasurable v (timeMeasure T) :=
-    hv.aestronglyMeasurable measurableSet_Icc
-  have hvb : ∀ᵐ t ∂timeMeasure T, ‖v t‖ ≤ C := by
-    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht
-    exact hC t ht
   have hR := R.memLp_of_bilin 2 ((Lp.memLp a).continuousLinearMap_comp Ra)
-    (memLp_top_of_bound hvm C hvb)
+    (hv.memLp_top_of_isCompact isCompact_Icc measurableSet_Icc)
   have hA := (Lp.memLp a).continuousLinearMap_comp ((M.flip (D q₀)).comp A)
   have hD := ((Lp.memLp a).continuousLinearMap_comp
     ((M.flip (P q₀)).comp A₁)).const_smul ((k + 2 : ℕ) : ℝ)

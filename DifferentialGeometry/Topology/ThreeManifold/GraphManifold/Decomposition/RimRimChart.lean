@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
+import DifferentialGeometry.Topology.Connected.Clopen
 
 set_option autoImplicit false
 
@@ -43,25 +44,9 @@ theorem CircleBundle.range_eq_fibre (R : CircleBundle W) {S : Type*} [Topologica
     [CompactSpace S] [Nonempty S] (f : S → W.Carrier) (hf : Continuous f) {c : R.Base}
     (hfib : range f ⊆ R.fibre c) {T : Set W.Carrier} (hT : IsOpen T) (hfT : range f ⊆ T)
     (hTf : R.fibre c ∩ T ⊆ range f) : range f = R.fibre c := by
-  refine Subset.antisymm hfib ?_
-  have hA : IsClosed (range f) := (isCompact_range hf).isClosed
-  have hpc := (R.isConnected_fibre c).isPreconnected
-  rw [isPreconnected_iff_subset_of_disjoint] at hpc
-  have hcov : R.fibre c ⊆ T ∪ (range f)ᶜ := by
-    intro x _
-    by_cases h : x ∈ range f
-    · exact Or.inl (hfT h)
-    · exact Or.inr h
-  have hdis : R.fibre c ∩ (T ∩ (range f)ᶜ) = ∅ := by
-    ext x
-    simp only [mem_inter_iff, mem_compl_iff, mem_empty_iff_false, iff_false, not_and, not_not]
-    intro hx hxT
-    exact hTf ⟨hx, hxT⟩
-  rcases hpc T (range f)ᶜ hT hA.isOpen_compl hcov hdis with h | h
-  · exact fun x hx => hTf ⟨hx, h hx⟩
-  · exfalso
-    obtain ⟨s⟩ := ‹Nonempty S›
-    exact h (hfib ⟨s, rfl⟩) ⟨s, rfl⟩
+  obtain ⟨s⟩ := ‹Nonempty S›
+  exact eq_of_isCompact_of_isOpen_inter (R.isConnected_fibre c) (isCompact_range hf)
+    ⟨f s, ⟨s, rfl⟩⟩ hfib hT hfT hTf
 
 def rimReparam (lam : ℝ) (τ : ℝ → ℝ) (b : Bool) (p : Circle × (ℝ × ℝ)) :
     Circle × (ℝ × ℝ) :=

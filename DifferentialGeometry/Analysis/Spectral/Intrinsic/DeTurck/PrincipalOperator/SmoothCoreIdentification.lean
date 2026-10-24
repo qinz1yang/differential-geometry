@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalCometricH2
+import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 
 noncomputable section
 
@@ -225,13 +226,9 @@ private lemma raised_cancel
     (metricComparisonEndomorphism (I := I) g₁ g₀ x).comp
         (metricComparisonEndomorphism (I := I) g₀ g₁ x) =
       ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    metricComparisonEndomorphism_apply, metricComparisonEndomorphism_apply]
-  rw [g0FlatCLM_inverseMetricSharpFib (I := I) g₁ x
-    (g0FlatCLM (I := I) g₀ x v)]
-  rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₀ x v]
+  simpa only [metricComparisonEndomorphism] using
+    DifferentialGeometry.Geometry.Metric.metricComparisonEndomorphism_comp_eq_id
+      (I := I) (M := M) g₀ g₁ x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

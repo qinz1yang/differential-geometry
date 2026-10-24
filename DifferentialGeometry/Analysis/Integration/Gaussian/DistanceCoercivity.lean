@@ -71,18 +71,6 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-private theorem square_le_sum_of_sqrt_bound {d L₁ L₂ : ℝ}
-    (hd : 0 ≤ d) (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂)
-    (h : d ≤ 4 + 12 * (Real.sqrt L₁ + Real.sqrt L₂)) :
-    (1 / 576 : ℝ) * d ^ 2 - 1 ≤ L₁ + L₂ := by
-  have hsq₁ := Real.sq_sqrt hL₁
-  have hsq₂ := Real.sq_sqrt hL₂
-  have hsum : (Real.sqrt L₁ + Real.sqrt L₂) ^ 2 ≤ 2 * (L₁ + L₂) := by
-    nlinarith only [hsq₁, hsq₂, sq_nonneg (Real.sqrt L₁ - Real.sqrt L₂)]
-  have hupper : d ^ 2 ≤ (4 + 12 * (Real.sqrt L₁ + Real.sqrt L₂)) ^ 2 :=
-    pow_le_pow_left₀ hd h 2
-  nlinarith only [hupper, hsum, sq_nonneg (6 * (Real.sqrt L₁ + Real.sqrt L₂) - 4)]
-
 theorem two_point_coercivity_of_upper_dini_sum_bound_interval_scaled
     {d : ℝ → ℝ} {L₁ L₂ tau a : ℝ} (ha : Real.sqrt 3 ≤ a) (htau : 0 < tau)
     (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂)
@@ -95,56 +83,31 @@ theorem two_point_coercivity_of_upper_dini_sum_bound_interval_scaled
           ((2 * a + Real.sqrt 3) * (Real.sqrt L₁ + Real.sqrt L₂)) *
             tau ^ ((1 / 4) : ℝ) * t ^ (-(3 / 4) : ℝ) + ε) :
     (1 / (576 * a ^ 2)) * (d tau) ^ 2 / tau - 1 ≤ L₁ + L₂ := by
+  have hmain := DifferentialGeometry.Analysis.sq_div_le_of_upper_dini_sqrt_sum_bound
+    (d := d) (L₁ := L₁) (L₂ := L₂)
+    (tau := tau) (a := 2 * a) (b := 2 * a + Real.sqrt 3)
+    htau hL₁ hL₂ hcont hac hzero hnonneg hdini
   have ha0 : 0 < a := (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 3)).trans_le ha
-  have hhalf : IntervalIntegrable (fun t : ℝ => t ^ (-(1 / 2) : ℝ)) volume 0 tau :=
-    intervalIntegrable_rpow' (by norm_num)
-  have hquarter : IntervalIntegrable (fun t : ℝ => t ^ (-(3 / 4) : ℝ)) volume 0 tau :=
-    intervalIntegrable_rpow' (by norm_num)
-  have hG := (hhalf.const_mul (2 * a)).add
-    (hquarter.const_mul (((2 * a + Real.sqrt 3) *
-      (Real.sqrt L₁ + Real.sqrt L₂)) * tau ^ ((1 / 4) : ℝ)))
-  have hint := hcont.sub_le_integral_of_dini_le htau.le hac hG hdini
-  have hh : (∫ t in (0 : ℝ)..tau, t ^ (-(1 / 2) : ℝ)) = 2 * Real.sqrt tau := by
-    rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 2)))]
-    norm_num
-    rw [Real.sqrt_eq_rpow]
-    ring
-  have hq : (∫ t in (0 : ℝ)..tau, t ^ (-(3 / 4) : ℝ)) =
-      4 * tau ^ ((1 / 4) : ℝ) := by
-    rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
-    norm_num
-    ring
-  rw [hzero, sub_zero, integral_add (hhalf.const_mul (2 * a))
-      (hquarter.const_mul _), intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_const_mul, hh, hq] at hint
-  have hpow : tau ^ ((1 / 4) : ℝ) * tau ^ ((1 / 4) : ℝ) = Real.sqrt tau := by
-    rw [← Real.rpow_add htau]
-    norm_num
-    exact (Real.sqrt_eq_rpow tau).symm
-  have hprod : ((2 * a + Real.sqrt 3) * (Real.sqrt L₁ + Real.sqrt L₂)) *
-        tau ^ ((1 / 4) : ℝ) * (4 * tau ^ ((1 / 4) : ℝ)) =
-      4 * ((2 * a + Real.sqrt 3) * (Real.sqrt L₁ + Real.sqrt L₂)) *
-        Real.sqrt tau := by
-    rw [← hpow]
-    ring
-  rw [hprod] at hint
-  have hcoeff := mul_le_mul_of_nonneg_right ha
-    (add_nonneg (Real.sqrt_nonneg L₁) (Real.sqrt_nonneg L₂))
-  have hbound : d tau / Real.sqrt tau / a ≤ 4 + 12 * (Real.sqrt L₁ + Real.sqrt L₂) := by
-    apply (div_le_iff₀ ha0).mpr
-    apply (div_le_iff₀ (Real.sqrt_pos.mpr htau)).mpr
-    have hc : 4 * ((2 * a + Real.sqrt 3) * (Real.sqrt L₁ + Real.sqrt L₂)) ≤
-        12 * a * (Real.sqrt L₁ + Real.sqrt L₂) := by
-      nlinarith only [hcoeff]
-    have hc' := mul_le_mul_of_nonneg_right hc (Real.sqrt_nonneg tau)
-    nlinarith only [hint, hc']
-  have hout := square_le_sum_of_sqrt_bound
-    (div_nonneg (div_nonneg hnonneg (Real.sqrt_nonneg tau)) ha0.le) hL₁ hL₂ hbound
-  have heq : (1 / 576 : ℝ) * (d tau / Real.sqrt tau / a) ^ 2 =
-      (1 / (576 * a ^ 2)) * (d tau) ^ 2 / tau := by
-    rw [div_pow, div_pow, Real.sq_sqrt htau.le]
-    ring
-  rwa [heq] at hout
+  have h3 : (Real.sqrt 3) ^ 2 = (3 : ℝ) := Real.sq_sqrt (by norm_num)
+  have hb0 : 0 ≤ 2 * a + Real.sqrt 3 := by positivity
+  have hb : 2 * a + Real.sqrt 3 ≤ 3 * a := by nlinarith
+  have hbsq : (2 * a + Real.sqrt 3) ^ 2 ≤ 9 * a ^ 2 := by
+    have h := pow_le_pow_left₀ hb0 hb 2
+    nlinarith
+  have hsum : 0 ≤ L₁ + L₂ := add_nonneg hL₁ hL₂
+  have hmul := mul_le_mul_of_nonneg_right hbsq hsum
+  have hbound : 8 * (2 * a) ^ 2 + 64 * (2 * a + Real.sqrt 3) ^ 2 * (L₁ + L₂) ≤
+      576 * a ^ 2 * (L₁ + L₂ + 1) := by
+    nlinarith [hmul, sq_nonneg a]
+  have hle := hmain.trans hbound
+  have hpos : 0 < 576 * a ^ 2 := by positivity
+  have hdiv : ((d tau) ^ 2 / tau) / (576 * a ^ 2) ≤ L₁ + L₂ + 1 := by
+    rw [div_le_iff₀ hpos]
+    nlinarith
+  have heq : (1 / (576 * a ^ 2)) * (d tau) ^ 2 / tau =
+      ((d tau) ^ 2 / tau) / (576 * a ^ 2) := by ring
+  rw [heq]
+  linarith
 
 theorem two_point_coercivity_of_upper_dini_sum_bound_interval
     {d : ℝ → ℝ} {L₁ L₂ tau : ℝ} (htau : 0 < tau)

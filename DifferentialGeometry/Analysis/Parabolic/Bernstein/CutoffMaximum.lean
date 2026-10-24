@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Analysis.Estimates.PolynomialAbsorption
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -9,8 +10,6 @@ open DifferentialGeometry.Geometry.Operator
 set_option autoImplicit false
 
 noncomputable section
-
-namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -22,6 +21,10 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
+variable [I.Boundaryless]
+variable [VectorBundle Real E (TangentSpace I : M → Type _)]
+
+namespace DifferentialGeometry.RicciFlow
 
 structure ShiFixedCutoff
     (G : MetricConnectionFamily (I := I) (M := M) Real)
@@ -40,100 +43,34 @@ structure ShiFixedCutoff
     ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M, 0 < chi t x →
       Nonempty (ParabolicCutoffLowerSupportAt (I := I) G T eps chi t x)
 
-def polynomialAbsorptionBound (a b c d : Real) : Real :=
-  max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) ^ 2
+private def ShiFixedCutoff.toParabolicCutoff
+    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {T eps : Real} (cut : ShiFixedCutoff (I := I) G T eps) :
+    ParabolicCutoff (I := I) G T eps where
+  chi := cut.chi
+  support := cut.support
+  err_nonneg := cut.err_nonneg
+  support_compact := cut.support_compact
+  support_zero := cut.support_zero
+  range := cut.range
+  joint_cont := cut.joint_cont
+  lowerSupport := cut.lower_support
 
-theorem one_le_polynomialAbsorptionBound (a b c d : Real) :
-    1 ≤ polynomialAbsorptionBound a b c d := by
-  have h1 : (1 : Real) ≤ max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) :=
-    le_max_left _ _
-  unfold polynomialAbsorptionBound
-  nlinarith
+end DifferentialGeometry.RicciFlow
 
-theorem polynomial_absorption {a b c d z : Real}
-    (hz : 0 ≤ z) (hc : 0 < c)
-    (hineq : c * z ^ 2 ≤ a * z ^ ((3 : Real) / 2) + b * z + d) :
-    z ≤ polynomialAbsorptionBound a b c d := by
-  have hcne : c ≠ 0 := ne_of_gt hc
-  set Z : Real := max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) with hZdef
-  have hZ1 : (1 : Real) ≤ Z := le_max_left _ _
-  have hZa : 4 * a / c ≤ Z := le_trans (le_max_left _ _) (le_max_right _ _)
-  have hZb : 4 * b / c ≤ Z :=
-    le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)
-  have hZd : 4 * d / c ≤ Z :=
-    le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)
-  have ha' : 4 * a ≤ Z * c := by
-    have h1 : 4 * a / c * c ≤ Z * c := mul_le_mul_of_nonneg_right hZa hc.le
-    rwa [div_mul_cancel₀ (4 * a) hcne] at h1
-  have hb' : 4 * b ≤ Z * c := by
-    have h1 : 4 * b / c * c ≤ Z * c := mul_le_mul_of_nonneg_right hZb hc.le
-    rwa [div_mul_cancel₀ (4 * b) hcne] at h1
-  have hd' : 4 * d ≤ Z * c := by
-    have h1 : 4 * d / c * c ≤ Z * c := mul_le_mul_of_nonneg_right hZd hc.le
-    rwa [div_mul_cancel₀ (4 * d) hcne] at h1
-  have hgoal : z ≤ Z ^ 2 := by
-    by_contra hcon
-    push Not at hcon
-    set s : Real := Real.sqrt z with hsdef
-    have hs0 : 0 ≤ s := Real.sqrt_nonneg z
-    have hs2 : s ^ 2 = z := Real.sq_sqrt hz
-    have hpow : z ^ ((3 : Real) / 2) = s ^ 3 := by
-      have h1 : z = s ^ (2 : Nat) := hs2.symm
-      rw [h1, ← Real.rpow_natCast s 2, ← Real.rpow_mul hs0]
-      norm_num
-    have hZlt : Z ^ 2 < s ^ 2 := by rw [hs2]; exact hcon
-    have hsZ : Z < s := by
-      by_contra hcon2
-      push Not at hcon2
-      have hsq : s * s ≤ Z * Z := mul_self_le_mul_self hs0 hcon2
-      nlinarith
-    have hs1 : (1 : Real) ≤ s := le_trans hZ1 hsZ.le
-    have hspos : (0 : Real) < s := lt_of_lt_of_le one_pos hs1
-    have hsm1 : (0 : Real) ≤ s - 1 := sub_nonneg.mpr hs1
-    have h12 : s ≤ s ^ 2 := by nlinarith [mul_nonneg hspos.le hsm1]
-    have h23 : s ^ 2 ≤ s ^ 3 := by nlinarith [mul_nonneg (mul_nonneg hspos.le hspos.le) hsm1]
-    have h34 : s ^ 3 ≤ s ^ 4 := by
-      nlinarith [mul_nonneg (mul_nonneg (mul_nonneg hspos.le hspos.le) hspos.le) hsm1]
-    have hs4 : (1 : Real) ≤ s ^ 4 := by linarith
-    have hs2nn : (0 : Real) ≤ s ^ 2 := sq_nonneg s
-    have hs3nn : (0 : Real) ≤ s ^ 3 := le_trans hs2nn h23
-    have hZs : Z * c ≤ s * c := by
-      nlinarith [mul_nonneg (sub_nonneg.mpr hsZ.le) hc.le]
-    have ha2 : a ≤ c * s / 4 := by linarith
-    have hb2 : b ≤ c * s / 4 := by linarith
-    have hd2 : d ≤ c * s / 4 := by linarith
-    have e1 : a * s ^ 3 ≤ c / 4 * s ^ 4 := by
-      linarith [mul_le_mul_of_nonneg_right ha2 hs3nn]
-    have e2 : b * s ^ 2 ≤ c / 4 * s ^ 4 := by
-      linarith [mul_le_mul_of_nonneg_right hb2 hs2nn,
-        mul_nonneg hc.le (sub_nonneg.mpr h34)]
-    have e3 : d ≤ c / 4 * s ^ 4 := by
-      linarith [mul_nonneg hc.le
-        (sub_nonneg.mpr (le_trans (le_trans h12 h23) h34))]
-    have hineq' : c * s ^ 4 ≤ a * s ^ 3 + b * s ^ 2 + d := by
-      have ea : c * s ^ 4 = c * z ^ 2 := by rw [← hs2]; ring
-      have eb : b * s ^ 2 = b * z := by rw [hs2]
-      rw [ea, eb, ← hpow]
-      exact hineq
-    linarith [hineq', e1, e2, e3,
-      mul_pos hc (lt_of_lt_of_le zero_lt_one hs4)]
-  calc z ≤ Z ^ 2 := hgoal
-    _ = polynomialAbsorptionBound a b c d := by rw [hZdef, polynomialAbsorptionBound]
+namespace DifferentialGeometry.Analysis.Parabolic
 
 def bernsteinMaximumBound (c C eps T : Real) : Real :=
-  polynomialAbsorptionBound 0 (3 * eps * T) c C
+  DifferentialGeometry.Analysis.polynomialAbsorptionBound 0 (3 * eps * T) c C
 
 theorem one_le_bernsteinMaximumBound (c C eps T : Real) :
     1 ≤ bernsteinMaximumBound c C eps T :=
-  one_le_polynomialAbsorptionBound _ _ _ _
+  DifferentialGeometry.Analysis.one_le_polynomialAbsorptionBound _ _ _ _
 
-variable [I.Boundaryless]
-variable [VectorBundle Real E (TangentSpace I : M → Type _)]
-
-theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
+theorem bernstein_maximum_of_cutoff_of_initial_bound
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C η A : Real}
-    (cut : ShiFixedCutoff (I := I) G T eps)
+    (cut : ParabolicCutoff (I := I) G T eps)
     (F : Real → M → Real)
     (hT : 0 < T) (hc : 0 < c) (hC : 0 ≤ C) (hη : 0 ≤ η)
     (hF_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ F t x)
@@ -201,7 +138,7 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
         · exact hmaxset p ⟨hp.1, hps⟩
         · rw [cut.support_zero p.1 hp.1 p.2 hps, zero_mul]
           exact hupos.le
-      obtain ⟨low⟩ := cut.lower_support t0 ht0 ht0pos x0 hchipos
+      obtain ⟨low⟩ := cut.lowerSupport t0 ht0 ht0pos x0 hchipos
       have hPhi_max : ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t0, x0),
           low.phi p.1 p.2 * F p.1 p.2 ≤ low.phi t0 x0 * F t0 x0 := by
         filter_upwards [low.lower_nhds, self_mem_nhdsWithin] with p hp hpslab
@@ -394,10 +331,12 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
         linear_combination t1 + t2 + t3 + t4 +
           mul_nonneg hC (sub_nonneg.mpr hp2) +
           3 * mul_nonneg (mul_nonneg heps (sub_nonneg.mpr hwT)) hz0
-      have habsorb := polynomial_absorption (a := 0) (b := 3 * eps * (T + η))
+      have habsorb := DifferentialGeometry.Analysis.le_polynomialAbsorptionBound_of_quadratic_le
+        (a := 0) (b := 3 * eps * (T + η))
         (c := c) (d := C) (z := cut.chi t0 x0 * F t0 x0) hz0 hc hquad
       have hstrict : bernsteinMaximumBound c C eps (T + η) < cut.chi t0 x0 * F t0 x0 :=
         (le_max_right _ _).trans_lt hbad
+      rw [bernsteinMaximumBound] at hstrict
       exact (not_lt_of_ge habsorb) hstrict
     intro t ht x
     by_cases hx : x ∈ cut.support
@@ -410,6 +349,103 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
       simp [hsupp]
     rw [cut.support_zero t ht x hx, zero_mul]
     exact hZ0
+theorem bernstein_maximum_of_cutoff
+    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {T eps c C : Real}
+    (cut : ParabolicCutoff (I := I) G T eps)
+    (F : Real → M → Real)
+    (hT : 0 < T) (hc : 0 < c) (hC : 0 ≤ C)
+    (hF_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ F t x)
+    (hF_init : ∀ x : M, F 0 x = 0)
+    (hF_cont : ContinuousOn (fun p : Real × M => F p.1 p.2)
+      (spacetimeSlab (M := M) T))
+    (hF_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
+      DifferentiableWithinAt Real (fun s : Real => F s x) (Set.Icc 0 T) t)
+    (hF_space : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
+      MDifferentiableAt I 𝓘(Real, Real) (F t) x)
+    (hF_grad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
+        gradientFun (I := I) (G.metric t) (F t) y) x)
+    (hF_evol : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M, 0 < cut.chi t x →
+      parabolicOperatorWithDrift (I := I) G T
+          (fun _ y => (0 : TangentSpace I y)) F t x ≤
+        -(c / t) * F t x ^ 2 + C / t) :
+    ∀ t ∈ Set.Icc 0 T, ∀ x : M,
+      cut.chi t x * F t x ≤ bernsteinMaximumBound c C eps T := by
+  have h := bernstein_maximum_of_cutoff_of_initial_bound
+    (η := 0) (A := 0) cut F hT hc hC le_rfl hF_nonneg
+    (fun x => by rw [hF_init x, mul_zero]) hF_cont hF_time hF_space hF_grad
+    (fun t ht hp x hx => by simpa only [add_zero] using hF_evol t ht hp x hx)
+  simpa only [add_zero,
+    max_eq_right (zero_le_one.trans (one_le_bernsteinMaximumBound c C eps T))] using h
+
+end DifferentialGeometry.Analysis.Parabolic
+
+namespace DifferentialGeometry.RicciFlow
+
+def polynomialAbsorptionBound (a b c d : Real) : Real :=
+  max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) ^ 2
+
+theorem one_le_polynomialAbsorptionBound (a b c d : Real) :
+    1 ≤ polynomialAbsorptionBound a b c d := by
+  simpa only [polynomialAbsorptionBound,
+    DifferentialGeometry.Analysis.polynomialAbsorptionBound]
+    using DifferentialGeometry.Analysis.one_le_polynomialAbsorptionBound a b c d
+
+theorem polynomial_absorption {a b c d z : Real}
+    (hz : 0 ≤ z) (hc : 0 < c)
+    (hineq : c * z ^ 2 ≤ a * z ^ ((3 : Real) / 2) + b * z + d) :
+    z ≤ polynomialAbsorptionBound a b c d := by
+  have h := DifferentialGeometry.Analysis.le_polynomialAbsorptionBound_of_quadratic_le
+    hz hc hineq
+  simpa only [polynomialAbsorptionBound,
+    DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
+
+def bernsteinMaximumBound (c C eps T : Real) : Real :=
+  polynomialAbsorptionBound 0 (3 * eps * T) c C
+
+theorem one_le_bernsteinMaximumBound (c C eps T : Real) :
+    1 ≤ bernsteinMaximumBound c C eps T := by
+  simpa only [bernsteinMaximumBound, polynomialAbsorptionBound,
+    DifferentialGeometry.Analysis.Parabolic.bernsteinMaximumBound,
+    DifferentialGeometry.Analysis.polynomialAbsorptionBound]
+    using DifferentialGeometry.Analysis.Parabolic.one_le_bernsteinMaximumBound c C eps T
+
+theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
+    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {T eps c C η A : Real}
+    (cut : ShiFixedCutoff (I := I) G T eps)
+    (F : Real → M → Real)
+    (hT : 0 < T) (hc : 0 < c) (hC : 0 ≤ C) (hη : 0 ≤ η)
+    (hF_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ F t x)
+    (hF_init : ∀ x : M, cut.chi 0 x * F 0 x ≤ A)
+    (hF_cont : ContinuousOn (fun p : Real × M => F p.1 p.2)
+      (spacetimeSlab (M := M) T))
+    (hF_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
+      DifferentiableWithinAt Real (fun s : Real => F s x) (Set.Icc 0 T) t)
+    (hF_space : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
+      MDifferentiableAt I 𝓘(Real, Real) (F t) x)
+    (hF_grad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
+        gradientFun (I := I) (G.metric t) (F t) y) x)
+    (hF_evol : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M, 0 < cut.chi t x →
+      parabolicOperatorWithDrift (I := I) G T
+          (fun _ y => (0 : TangentSpace I y)) F t x ≤
+        -(c / (t + η)) * F t x ^ 2 + C / (t + η)) :
+    ∀ t ∈ Set.Icc 0 T, ∀ x : M,
+      cut.chi t x * F t x ≤ max A (bernsteinMaximumBound c C eps (T + η)) := by
+  let cut' : ParabolicCutoff (I := I) G T eps := cut.toParabolicCutoff
+  have h := DifferentialGeometry.Analysis.Parabolic.bernstein_maximum_of_cutoff_of_initial_bound
+    (I := I) (M := M) cut' F hT hc hC hη hF_nonneg
+    (fun x => by
+      simpa only [cut', ShiFixedCutoff.toParabolicCutoff] using hF_init x)
+    hF_cont hF_time hF_space hF_grad
+    (fun t ht hp x hx => by
+      exact hF_evol t ht hp x
+        (by simpa only [cut', ShiFixedCutoff.toParabolicCutoff] using hx))
+  simpa only [cut', ShiFixedCutoff.toParabolicCutoff,
+    bernsteinMaximumBound, DifferentialGeometry.Analysis.Parabolic.bernsteinMaximumBound,
+    polynomialAbsorptionBound, DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
 
 theorem bernstein_maximum_of_fixed_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
@@ -434,12 +470,15 @@ theorem bernstein_maximum_of_fixed_cutoff
         -(c / t) * F t x ^ 2 + C / t) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : M,
       cut.chi t x * F t x ≤ bernsteinMaximumBound c C eps T := by
-  have h := bernstein_maximum_of_fixed_cutoff_of_initial_bound
-    (η := 0) (A := 0) cut F hT hc hC le_rfl hF_nonneg
-    (fun x => by rw [hF_init x, mul_zero]) hF_cont hF_time hF_space hF_grad
-    (fun t ht hp x hx => by simpa only [add_zero] using hF_evol t ht hp x hx)
-  simpa only [add_zero,
-    max_eq_right (zero_le_one.trans (one_le_bernsteinMaximumBound c C eps T))] using h
+  let cut' : ParabolicCutoff (I := I) G T eps := cut.toParabolicCutoff
+  have h := DifferentialGeometry.Analysis.Parabolic.bernstein_maximum_of_cutoff
+    (I := I) (M := M) cut' F hT hc hC hF_nonneg hF_init hF_cont hF_time hF_space hF_grad
+    (fun t ht hp x hx => by
+      exact hF_evol t ht hp x
+        (by simpa only [cut', ShiFixedCutoff.toParabolicCutoff] using hx))
+  simpa only [cut', ShiFixedCutoff.toParabolicCutoff,
+    bernsteinMaximumBound, DifferentialGeometry.Analysis.Parabolic.bernsteinMaximumBound,
+    polynomialAbsorptionBound, DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
 
 theorem bernstein_maximum_sq_of_fixed_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}

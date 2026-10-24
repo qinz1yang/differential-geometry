@@ -1,4 +1,5 @@
 import Mathlib
+import DifferentialGeometry.Analysis.Calculus.LeftAccumulation
 
 set_option autoImplicit false
 
@@ -68,10 +69,8 @@ theorem LeftBadAt.exists_in_slab {T : Type u} {X : T → Type v}
     (h : LeftBadAt time Bad σ) (ha : a < σ) (hδ : 0 < δ) :
     ∃ (t : T) (z : X t), a < time t ∧ time t < σ ∧
       σ - time t < δ ∧ Bad t z := by
-  obtain ⟨t, z, ht, hs, hb⟩ := h (min (σ - a) δ) (lt_min (sub_pos.mpr ha) hδ)
-  have h1 := min_le_left (σ - a) δ
-  have h2 := min_le_right (σ - a) δ
-  exact ⟨t, z, by linarith, hs, by linarith, hb⟩
+  exact DifferentialGeometry.Analysis.Calculus.exists_bad_between_of_left_accumulation
+    h ha hδ
 
 theorem scaled_left_bad_sequence {T : ℕ → Type u} {X : ∀ n, T n → Type v}
     {time : ∀ n, T n → ℝ} {Bad : ∀ n t, X n t → Prop} {a σ R : ℕ → ℝ}
@@ -80,14 +79,8 @@ theorem scaled_left_bad_sequence {T : ℕ → Type u} {X : ∀ n, T n → Type v
     ∃ (t : ∀ n, T n) (z : ∀ n, X n (t n)),
       (∀ n, a n < time n (t n) ∧ time n (t n) < σ n ∧ Bad n (t n) (z n)) ∧
       Tendsto (fun n => R n * (σ n - time n (t n))) atTop (𝓝 0) := by
-  have key (n : ℕ) := (h n).exists_in_slab (ha n)
-    (div_pos (by positivity : 0 < 1 / ((n : ℝ) + 1)) (hR n))
-  choose t z ht hs hbudget hb using key
-  refine ⟨t, z, fun n => ⟨ht n, hs n, hb n⟩, ?_⟩
-  apply squeeze_zero (fun n => mul_nonneg (hR n).le (sub_nonneg.mpr (hs n).le))
-    (fun n => ?_) tendsto_one_div_add_atTop_nhds_zero_nat
-  have hh := (lt_div_iff₀ (hR n)).mp (hbudget n)
-  nlinarith
+  exact DifferentialGeometry.Analysis.Calculus.exists_seq_tendsto_mul_sub_of_left_accumulation
+    h ha hR
 
 theorem LeftLocalizedBadAt.exists_rerun_parameters {T : Type u} {X : T → Type v}
     {time : T → ℝ} {Bad : ∀ t, X t → Prop} {scalar : ∀ t, X t → ℝ}

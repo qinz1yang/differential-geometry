@@ -5,29 +5,11 @@ Authors: Bennett Chow
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentStability
 import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+import DifferentialGeometry.Topology.Connected.Frontier
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem meets_interior_near_frontier {X : Type*} [TopologicalSpace X]
-    {N P T : Set X} (hN : IsPreconnected N) (hP : IsClosed P) (hT : IsOpen T)
-    (htrace : N ∩ frontier P ⊆ T) (hin : (N ∩ interior P).Nonempty)
-    (hout : (N \ P).Nonempty) : (N ∩ T ∩ interior P).Nonempty := by
-  by_contra hne
-  have hcover : N ⊆ interior P ∪ (Pᶜ ∪ T) := by
-    intro x hxN
-    by_cases hxP : x ∈ P
-    · by_cases hxI : x ∈ interior P
-      · exact Or.inl hxI
-      · exact Or.inr (Or.inr (htrace ⟨hxN, by rw [hP.frontier_eq]; exact ⟨hxP, hxI⟩⟩))
-    · exact Or.inr (Or.inl hxP)
-  obtain ⟨y, hyN, hyP⟩ := hout
-  obtain ⟨x, hxN, hxP, hx⟩ := hN (interior P) (Pᶜ ∪ T) isOpen_interior
-    (hP.isOpen_compl.union hT) hcover hin ⟨y, hyN, Or.inl hyP⟩
-  rcases hx with hx | hx
-  · exact hx (interior_subset hxP)
-  · exact hne ⟨x, ⟨hxN, hx⟩, hxP⟩
 
 theorem IsPLCellOn.isConnected_boundary_three {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S B : Set M} (h : IsPLCellOn 3 S B) :
@@ -77,7 +59,8 @@ theorem section34_piercing_source_sides
       have hbmem : b ∈ Ab₁ e ∩ Cp (ends e).2 := ⟨hb, hbCp⟩
       rw [(hAb e).2] at hbmem
       exact hbmem
-  obtain ⟨x, ⟨hxBd, hxT⟩, hxCp⟩ := meets_interior_near_frontier
+  obtain ⟨x, ⟨hxBd, hxT⟩, hxCp⟩ :=
+    _root_.IsPreconnected.exists_mem_interior_inter_of_frontier_subset
     (hCp _).isConnected_boundary_three.isPreconnected (hCp _).isCompact.isClosed
     isOpen_interior (show CpBd (ends e).2 ∩ frontier (Cp (ends e).1) ⊆
       interior (Tn e) from by

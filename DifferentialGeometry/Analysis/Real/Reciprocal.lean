@@ -1,0 +1,44 @@
+import Mathlib
+
+set_option autoImplicit false
+
+private theorem le_six_of_pairwise_sum_eq_mul {a b c : ℕ} (hb : 2 ≤ b) (hc : 2 ≤ c)
+    (e : b * c + a * c + a * b = a * b * c) : a ≤ 6 := by
+  by_contra h
+  have h7 : 7 ≤ a := by omega
+  rcases Nat.lt_or_ge b 3 with hb3 | hb3
+  · have hb2 : b = 2 := by omega
+    subst hb2
+    rcases Nat.lt_or_ge c 3 with hc3 | hc3
+    · have hc2 : c = 2 := by omega
+      subst hc2
+      omega
+    · nlinarith
+  · rcases Nat.lt_or_ge c 3 with hc3 | hc3
+    · have hc2 : c = 2 := by omega
+      subst hc2
+      nlinarith
+    · nlinarith [Nat.mul_le_mul_right (a * c) hb3, Nat.mul_le_mul_right (a * b) hc3,
+        Nat.mul_le_mul_right (b * c) h7, Nat.mul_le_mul hb3 hc3]
+
+theorem three_reciprocals_eq_one {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+    (h : (1 : ℚ) / a + 1 / b + 1 / c = 1) :
+    (a, b, c) ∈ ({(2, 3, 6), (2, 6, 3), (3, 2, 6), (3, 6, 2), (6, 2, 3), (6, 3, 2),
+      (2, 4, 4), (4, 2, 4), (4, 4, 2), (3, 3, 3)} : Finset (ℕ × ℕ × ℕ)) := by
+  have ha0 : (a : ℚ) ≠ 0 := by positivity
+  have hb0 : (b : ℚ) ≠ 0 := by positivity
+  have hc0 : (c : ℚ) ≠ 0 := by positivity
+  have hQ : ((b * c + a * c + a * b : ℕ) : ℚ) = (a * b * c : ℕ) := by
+    field_simp [ha0, hb0, hc0] at h
+    push_cast
+    nlinarith [h]
+  have he : b * c + a * c + a * b = a * b * c := by
+    exact_mod_cast hQ
+  have ha6 : a ≤ 6 := le_six_of_pairwise_sum_eq_mul hb hc he
+  have hb6 : b ≤ 6 := le_six_of_pairwise_sum_eq_mul ha hc (by nlinarith [he])
+  have hc6 : c ≤ 6 := le_six_of_pairwise_sum_eq_mul ha hb (by nlinarith [he])
+  interval_cases a <;> interval_cases b <;> interval_cases c
+  all_goals
+    first
+      | norm_num at h; done
+      | decide

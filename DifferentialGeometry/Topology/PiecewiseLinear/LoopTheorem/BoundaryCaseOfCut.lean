@@ -142,12 +142,13 @@ end Cover
 private theorem connected_image_in_left {Y : Type*} [TopologicalSpace Y]
     {S U V : Set Y} (hS : IsPreconnected S) (hU : IsClosed U) (hV : IsClosed V)
     (hcover : S ⊆ U ∪ V) (hd : Disjoint U V) (hSU : (S ∩ U).Nonempty) : S ⊆ U := by
-  intro y hy
-  by_contra hyU
-  have hyV : y ∈ V := (hcover hy).resolve_left hyU
-  obtain ⟨z, hzS, hzU, hzV⟩ := isPreconnected_closed_iff.mp hS U V hU hV hcover
-    hSU ⟨y, hy, hyV⟩
-  exact Set.disjoint_left.mp hd hzU hzV
+  have hempty : S ∩ (U ∩ V) = ∅ := by
+    rw [hd.inter_eq]
+    exact inter_empty S
+  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hS U V hU hV hcover hempty with h | h
+  · exact h
+  · obtain ⟨z, hzS, hzU⟩ := hSU
+    exact absurd (h hzS) (Set.disjoint_left.mp hd hzU)
 
 private theorem homotopic_three_subpaths {Y : Type*} [TopologicalSpace Y]
     {a b c d : Y} (γ : Path a b) (t₁ t₂ : unitInterval)

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Tactic.Module
 import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
+import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace
@@ -30,41 +31,6 @@ private theorem real_deriv_apply {ψ : ℂ → ℂ} {z : ℂ}
     fderiv ℝ ψ z v = deriv ψ z * v := by
   rw [(hψ.hasDerivAt.hasFDerivAt.restrictScalars ℝ).fderiv]
   simp [mul_comm]
-
-private theorem bilin_trace_std {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) :
-    (∑ i : Fin (Module.finrank ℝ ℂ), B (stdOrthonormalBasis ℝ ℂ i)
-      (stdOrthonormalBasis ℝ ℂ i)) = B 1 1 + B Complex.I Complex.I := by
-  calc
-    _ = TensorProduct.lift B (canonicalCovariantTensor ℂ) := by
-      rw [canonicalCovariantTensor_eq_sum ℂ (stdOrthonormalBasis ℝ ℂ)]
-      simp
-    _ = _ := by
-      rw [canonicalCovariantTensor_eq_sum ℂ Complex.orthonormalBasisOneI]
-      simp
-
-private theorem laplacian_comp_complex {V : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] {Y : ℂ → V} {ψ : ℂ → ℂ} {z : ℂ}
-    (hY : ContDiffAt ℝ 2 Y (ψ z)) (hψ : ContDiffAt ℂ 2 ψ z) :
-    Laplacian.laplacian (Y ∘ ψ) z = ‖deriv ψ z‖ ^ 2 • Laplacian.laplacian Y (ψ z) := by
-  let B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V := LinearMap.mk₂ ℝ
-    (fun v w => fderiv ℝ (fderiv ℝ Y) (ψ z) (fderiv ℝ ψ z v) (fderiv ℝ ψ z w))
-    (by intros; simp only [map_add, _root_.add_apply])
-    (by intros; simp only [map_smul, _root_.smul_apply])
-    (by intros; simp only [map_add]) (by intros; simp only [map_smul])
-  have hsum := bilin_trace_std B
-  have hrot := bilin_trace_mul (LinearMap.mk₂ ℝ
-    (fun v w => fderiv ℝ (fderiv ℝ Y) (ψ z) v w)
-    (by intros; simp only [map_add, _root_.add_apply])
-    (by intros; simp only [map_smul, _root_.smul_apply])
-    (by intros; simp only [map_add]) (by intros; simp only [map_smul])) (deriv ψ z)
-  dsimp only [B, LinearMap.mk₂_apply] at hsum hrot
-  rw [(hψ.restrict_scalars ℝ).laplacian_comp hY,
-    hψ.harmonicAt.2.eq_of_nhds, Pi.zero_apply, map_zero, zero_add, hsum]
-  simp only [real_deriv_apply (hψ.differentiableAt (by norm_num)), mul_one]
-  rw [hrot, laplacian_eq_iteratedFDeriv_complexPlane]
-  simp only [iteratedFDeriv_two_apply]
-  rfl
 
 open Riemannian.Geodesic Riemannian.AlongCurve Riemannian.CovariantDerivativeAlong
 
@@ -155,7 +121,7 @@ theorem planarTension_comp_holomorphic [I.Boundaryless]
     chartChristoffelContraction g a (fderiv ℝ (X ∘ ψ) z 1) (fderiv ℝ (X ∘ ψ) z 1) (X (ψ z)) +
     chartChristoffelContraction g a (fderiv ℝ (X ∘ ψ) z Complex.I)
       (fderiv ℝ (X ∘ ψ) z Complex.I) (X (ψ z)) = _
-  rw [laplacian_comp_complex hX hψ.contDiffAt, hpull, hpull]
+  rw [Analysis.laplacian_comp_holomorphic hX hψ.contDiffAt, hpull, hpull]
   simp only [mul_one]
   rw [add_assoc, christoffel_trace_mul, smul_add, ← add_assoc]
   simp only [smul_add, X]

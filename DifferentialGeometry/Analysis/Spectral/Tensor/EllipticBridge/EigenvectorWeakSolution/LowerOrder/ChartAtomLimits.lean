@@ -157,6 +157,25 @@ lemma approxPartialLp_tendsto
         g r s i α P k n) from funext h_term] at h_tendsto
   exact h_tendsto
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma exists_bound_indicator_chartPouKernel
+    (α : M) {c : EuclN → ℝ}
+    (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      (∀ y : EuclN,
+        ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C) ∧
+      AEStronglyMeasurable
+        (Set.indicator (chartPouKernel (I := I) (M := M) α) c)
+        (chartLebesgueMeasure (I := I) (M := M) α) := by
+  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartPouKernel (I := I) (M := M) α hc
+  refine ⟨C, hC_nn, fun y => ?_,
+    aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc⟩
+  by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+  · rw [Set.indicator_of_mem hy]
+    exact hC y hy
+  · rw [Set.indicator_of_notMem hy, norm_zero]
+    exact hC_nn
+
 omit [CompleteSpace E] in
 lemma tendsto_componentSummand
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -179,18 +198,18 @@ lemma tendsto_componentSummand
       atTop
       (𝓝 (hlim_memLp.toLp _)) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_bound_on_chartPouKernel (I := I) (M := M) α hc
+  obtain ⟨C, hC_nn, hci_bd₀, hci_meas₀⟩ :=
+    exists_bound_indicator_chartPouKernel (I := I) (M := M) α hc
   set ci : EuclN → ℝ := Set.indicator (chartPouKernel (I := I) (M := M) α) c
     with hci_def
   have hci_bd : ∀ y : EuclN, ‖ci y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
-    · rw [hci_def, Set.indicator_of_mem hy]; exact hC y hy
-    · rw [hci_def, Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
+    rw [hci_def]
+    exact hci_bd₀ y
   have hci_meas : AEStronglyMeasurable ci
-      (chartLebesgueMeasure (I := I) (M := M) α) :=
-    aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc
+      (chartLebesgueMeasure (I := I) (M := M) α) := by
+    rw [hci_def]
+    exact hci_meas₀
   have h_engine := tendsto_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
     (approxComponentLp_tendsto (I := I) (M := M) g r s i α P)
   have h_term : ∀ n : ℕ,
@@ -252,18 +271,18 @@ lemma tendsto_partialSummand
       atTop
       (𝓝 (hlim_memLp.toLp _)) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_bound_on_chartPouKernel (I := I) (M := M) α hc
+  obtain ⟨C, hC_nn, hci_bd₀, hci_meas₀⟩ :=
+    exists_bound_indicator_chartPouKernel (I := I) (M := M) α hc
   set ci : EuclN → ℝ := Set.indicator (chartPouKernel (I := I) (M := M) α) c
     with hci_def
   have hci_bd : ∀ y : EuclN, ‖ci y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
-    · rw [hci_def, Set.indicator_of_mem hy]; exact hC y hy
-    · rw [hci_def, Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
+    rw [hci_def]
+    exact hci_bd₀ y
   have hci_meas : AEStronglyMeasurable ci
-      (chartLebesgueMeasure (I := I) (M := M) α) :=
-    aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc
+      (chartLebesgueMeasure (I := I) (M := M) α) := by
+    rw [hci_def]
+    exact hci_meas₀
   have h_engine := tendsto_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
     (approxPartialLp_tendsto (I := I) (M := M) g r s i α P k)
   have h_term : ∀ n : ℕ,
@@ -339,13 +358,8 @@ lemma memLp_factor_mul_componentAtom
             g r s i n).toCcTensor α P.1 P.2 y) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartPouKernel (I := I) (M := M) α hc
-  have hci_bd : ∀ y : EuclN,
-      ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
-    intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
-    · rw [Set.indicator_of_mem hy]; exact hC y hy
-    · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
+  obtain ⟨C, hC_nn, hci_bd, hci_meas⟩ :=
+    exists_bound_indicator_chartPouKernel (I := I) (M := M) α hc
   have h_eq :
       (fun y => c y *
         tensorChartComponent (I := I) (M := M) g r s
@@ -362,11 +376,13 @@ lemma memLp_factor_mul_componentAtom
         tensorChartComponent_eq_zero_off_chartPouKernel
           (I := I) (M := M) g r s _ α P.1 P.2 hker, mul_zero]
   rw [h_eq]
-  exact memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd
-    (aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc)
-    (tensorChartComponent_memLp (I := I) (M := M) g r s
-      (eigenvectorSmoothApprox (I := I) (M := M)
-        g r s i n).toCcTensor α P.1 P.2)
+  have hf := tensorChartComponent_memLp (I := I) (M := M) g r s
+    (eigenvectorSmoothApprox (I := I) (M := M)
+      g r s i n).toCcTensor α P.1 P.2
+  refine MemLp.of_le_mul (c := C) hf (hci_meas.mul hf.aestronglyMeasurable) ?_
+  exact Filter.Eventually.of_forall fun y => by
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_right (hci_bd y) (norm_nonneg _)
 
 omit [CompleteSpace E] in
 lemma memLp_factor_mul_partialAtom
@@ -384,13 +400,8 @@ lemma memLp_factor_mul_partialAtom
               g r s i n).toCcTensor α P.1 P.2) y) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartPouKernel (I := I) (M := M) α hc
-  have hci_bd : ∀ y : EuclN,
-      ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
-    intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
-    · rw [Set.indicator_of_mem hy]; exact hC y hy
-    · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
+  obtain ⟨C, hC_nn, hci_bd, hci_meas⟩ :=
+    exists_bound_indicator_chartPouKernel (I := I) (M := M) α hc
   have h_eq :
       (fun y => c y *
         euclidPartial (E := E) k
@@ -409,10 +420,12 @@ lemma memLp_factor_mul_partialAtom
         euclidPartial_tensorChartComponent_eq_zero_off_chartPouKernel
           (I := I) (M := M) g r s _ α P.1 P.2 k hker, mul_zero]
   rw [h_eq]
-  exact memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd
-    (aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc)
-    (euclidPartial_tensorChartComponent_approx_memLp (I := I) (M := M)
-      g r s i α P k n)
+  have hf := euclidPartial_tensorChartComponent_approx_memLp (I := I) (M := M)
+    g r s i α P k n
+  refine MemLp.of_le_mul (c := C) hf (hci_meas.mul hf.aestronglyMeasurable) ?_
+  exact Filter.Eventually.of_forall fun y => by
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_right (hci_bd y) (norm_nonneg _)
 
 end TensorSpectral
 end Parabolic

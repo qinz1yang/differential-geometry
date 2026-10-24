@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
 import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
 import DifferentialGeometry.Topology.VanKampen.FreeFactors.ThinOverlapGroups
 import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+import DifferentialGeometry.Topology.Connected.RealLine
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -16,27 +17,8 @@ namespace DifferentialGeometry.Topology
 universe u v
 
 theorem puncturedReal_paths_thin (x y : ({0}ᶜ : Set ℝ)) :
-    Subsingleton (Path.Homotopic.Quotient x y) := by
-  let A : Bool → Set ℝ := fun b => if b then Ioi 0 else Iio 0
-  have hA : ∀ b, IsOpen (A b) := by intro b; cases b <;> simp [A, isOpen_Iio, isOpen_Ioi]
-  have hd : Pairwise fun i j => Disjoint (A i) (A j) := by
-    intro i j hij
-    cases i <;> cases j <;> simp_all [A, disjoint_left]
-    all_goals exact fun _ h => h.le
-  have hsc : ∀ b, SimplyConnectedSpace (A b) := by
-    intro b; cases b
-    · let : ContractibleSpace (Iio (0 : ℝ)) := (convex_Iio 0).contractibleSpace ⟨-1, by norm_num⟩
-      exact inferInstanceAs (SimplyConnectedSpace (Iio (0 : ℝ)))
-    · let : ContractibleSpace (Ioi (0 : ℝ)) := (convex_Ioi 0).contractibleSpace ⟨1, by norm_num⟩
-      exact inferInstanceAs (SimplyConnectedSpace (Ioi (0 : ℝ)))
-  have he : (⋃ b, A b) = ({0}ᶜ : Set ℝ) := by
-    ext t
-    simp only [mem_iUnion, Bool.exists_bool, A, Bool.false_eq_true, ↓reduceIte,
-      mem_Iio, mem_Ioi, mem_compl_iff, mem_singleton_iff]
-    exact ⟨fun h => h.elim ne_of_lt ne_of_gt, lt_or_gt_of_ne⟩
-  exact subsingleton_pathHomotopicQuotient_of_homotopyEquiv
-    (Homeomorph.setCongr he).symm.toHomotopyEquiv
-    (subsingleton_pathHomotopicQuotient_iUnion_of_pairwise_disjoint A hA hd hsc) x y
+    Subsingleton (Path.Homotopic.Quotient x y) :=
+  subsingleton_pathHomotopicQuotient_puncturedReal x y
 
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   {e : S → X} (c : TwoSidedCollar e)

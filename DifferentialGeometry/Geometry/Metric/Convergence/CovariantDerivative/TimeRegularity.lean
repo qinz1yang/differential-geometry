@@ -262,97 +262,20 @@ theorem covDerivOfField_eval_smoothAt
         (fun y : M =>
           (covDerivOfField (I := I) gRef A0 p) y
             (fun a : Fin (p + 2) => V a y)) x := by
-  intro p
-  induction p with
-  | zero => intro V; exact hbase V
-  | succ p ih =>
-      intro V
-      have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-          (leviCivitaConnectionOfMetric (I := I) gRef) (∞ : WithTop ℕ∞) :=
-        ⟨leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
-          (I := I) gRef isOpen_univ⟩
-      have hWsec : ∀ a : Fin (p + 2),
-          ContMDiff I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
-            (fun y : M =>
-              (⟨y, ((leviCivitaConnectionOfMetric (I := I) gRef)
-                  (fun q : M => V a.succ q) y) ((V 0) y)⟩ :
-                Bundle.TotalSpace E (TangentSpace I : M → Type _))) := by
-        intro a
-        simpa [TensorLieDeriv.covariantDerivVectorField] using
-          TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
-            (leviCivitaConnectionOfMetric (I := I) gRef) hcov (V 0) (V a.succ)
-      let W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
-          (TangentSpace I : M → Type _) := fun a =>
-        ⟨fun y : M =>
-          ((leviCivitaConnectionOfMetric (I := I) gRef)
-            (fun q : M => V a.succ q) y) ((V 0) y), hWsec a⟩
-      have hdec : ∀ y : M,
-          (covDerivOfField (I := I) gRef A0 (p + 1)) y
-              (fun a : Fin (p + 3) => V a y)
-            = mvfderiv (I := I)
-                (fun z : M => (covDerivOfField (I := I) gRef A0 p) z
-                  (fun a : Fin (p + 2) => V a.succ z)) y ((V 0) y)
-              - ∑ a : Fin (p + 2),
-                  (covDerivOfField (I := I) gRef A0 p) y
-                    (fun b : Fin (p + 2) =>
-                      (Function.update (fun c : Fin (p + 2) => V c.succ) a (W a))
-                        b y) := by
-        intro y
-        have hv : (fun a : Fin (p + 3) => V a y)
-            = Fin.cons ((V 0) y) (fun a : Fin (p + 2) => V a.succ y) := by
-          funext b
-          refine Fin.cases ?_ ?_ b
-          · simp
-          · intro a
-            simp
-        have hupd : ∀ a : Fin (p + 2),
-            (fun b : Fin (p + 2) =>
-              (Function.update (fun c : Fin (p + 2) => V c.succ) a (W a)) b y)
-              = Function.update (fun b : Fin (p + 2) => V b.succ y) a
-                  (((leviCivitaConnectionOfMetric (I := I) gRef)
-                    (fun z : M => V a.succ z) y) ((V 0) y)) := by
-          intro a
-          funext b
-          by_cases hba : b = a
-          · subst hba
-            simp [W]
-          · simp [Function.update_of_ne hba]
-        rw [covDerivOfField_succ, metricCovDerivStep_apply, hv,
-          Tensor0SBundle.totalNabla0SFun_apply_section,
-          Tensor0SBundle.nabla0SFun_eval_smooth_slots]
-        congr 1
-        refine Finset.sum_congr rfl fun a _ => ?_
-        rw [hupd a]
-      have h1 := mvfderiv_apply_contMDiffAt I
-        (f := fun z : M => (covDerivOfField (I := I) gRef A0 p) z
-          (fun a : Fin (p + 2) => V a.succ z))
-        (x₀ := x)
-        (ih (fun a : Fin (p + 2) => V a.succ))
-        (V 0)
-      have h2 : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-          (fun y : M =>
-            ∑ a : Fin (p + 2),
-              (covDerivOfField (I := I) gRef A0 p) y
-                (fun b : Fin (p + 2) =>
-                  (Function.update (fun c : Fin (p + 2) => V c.succ) a (W a))
-                    b y)) x :=
-        ContMDiffAt.sum fun a _ =>
-          ih (Function.update (fun c : Fin (p + 2) => V c.succ) a (W a))
-      have hfun : (fun y : M =>
-          (covDerivOfField (I := I) gRef A0 (p + 1)) y
-            (fun a : Fin (p + 3) => V a y))
-          = fun y : M =>
-              mvfderiv (I := I)
-                (fun z : M => (covDerivOfField (I := I) gRef A0 p) z
-                  (fun a : Fin (p + 2) => V a.succ z)) y ((V 0) y)
-              - ∑ a : Fin (p + 2),
-                  (covDerivOfField (I := I) gRef A0 p) y
-                    (fun b : Fin (p + 2) =>
-                      (Function.update (fun c : Fin (p + 2) => V c.succ) a (W a))
-                        b y) :=
-        funext hdec
-      rw [hfun]
-      exact h1.sub h2
+  intro p V
+  let A' : Real → Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 := fun _ => A0
+  have hbase' : ∀ V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
+      (TangentSpace I : M → Type _),
+      ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) (∞ : WithTop ℕ∞)
+        (fun q : Real × M => (A' q.1) q.2 (fun a : Fin 2 => V a q.2)) (0, x) := by
+    intro V
+    simpa [A', Function.comp_def] using (hbase V).comp ((0 : Real), x) contMDiffAt_snd
+  have h := covDerivOfField_eval_contMDiffAt (I := I) gRef A' hbase' p V
+  have hpair : ContMDiffAt I (𝓘(Real, Real).prod I) (∞ : WithTop ℕ∞)
+      (fun y : M => ((0 : Real), y)) x :=
+    contMDiffAt_const.prodMk contMDiffAt_id
+  simpa [A', Function.comp_def] using h.comp x hpair
 
 omit [I.Boundaryless] [IsManifold I 2 M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in

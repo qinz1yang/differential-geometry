@@ -356,5 +356,84 @@ lemma boundedFactorGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (
         rw [windowPairCellCount, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun k₁ _ => by rw [Finset.sum_mul])
 
+
+lemma antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ
+    (b : ℕ → ℝ) (_hb : ∀ j, 0 ≤ b j) {K W : ℕ} (hW : W ≤ K + 1) :
+    antidiagonalTupleGridWindow b W ≤ boundedFactorGridWindow b K W := by
+  rw [antidiagonalTupleGridWindow, boundedFactorGridWindow]
+  refine Finset.sum_le_sum (fun k hk => ?_)
+  rw [Finset.mem_range] at hk
+  have hEq : antidiagonalTupleGrid b k = boundedFactorGrid b K k :=
+    antidiagonalTupleGrid_eq_boundedFactorGrid b (K := K) (k := k) (by omega)
+  rw [hEq]
+
+
+theorem boundedFactorGridWindow_convolution_le
+    (b c1 c2 p q : ℕ → ℝ) (i : ℕ) (hb : ∀ l, 0 ≤ b l)
+    (hc1 : ∀ u, 0 ≤ c1 u) (hc2 : ∀ w, 0 ≤ c2 w)
+    (hp : ∀ u, u ≤ i → p u ≤ c1 u * boundedFactorGridWindow b (i + 1) (u + 1))
+    (hq : ∀ w, w ≤ i → q w ≤ c2 w * boundedFactorGridWindow b (i + 1) (w + 3))
+    (hq0 : ∀ w, 0 ≤ q w) :
+    (∑ u ∈ Finset.range (i + 1), p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+      (∑ u ∈ Finset.range (i + 1),
+        c1 u * ∑ w ∈ Finset.range (i + 1 - u),
+          c2 w * windowPairCellCount (u + 1) (w + 3)) *
+        boundedFactorGridWindow b (i + 1) (i + 3) := by
+  have hWnn : ∀ n : ℕ, 0 ≤ boundedFactorGridWindow b (i + 1) n :=
+    fun n => boundedFactorGridWindow_nonneg b hb (i + 1) n
+  have hstep : (∑ u ∈ Finset.range (i + 1),
+        p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+      ∑ u ∈ Finset.range (i + 1),
+        ∑ w ∈ Finset.range (i + 1 - u),
+          (c1 u * c2 w * windowPairCellCount (u + 1) (w + 3)) *
+            boundedFactorGridWindow b (i + 1) (i + 3) := by
+    refine Finset.sum_le_sum (fun u hu => ?_)
+    rw [Finset.mem_range] at hu
+    have hpu : p u ≤ c1 u * boundedFactorGridWindow b (i + 1) (u + 1) :=
+      hp u (by omega)
+    have hqsum : (∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+        ∑ w ∈ Finset.range (i + 1 - u),
+          c2 w * boundedFactorGridWindow b (i + 1) (w + 3) := by
+      refine Finset.sum_le_sum (fun w hw => ?_)
+      rw [Finset.mem_range] at hw
+      exact hq w (by omega)
+    have hqsum_nn : 0 ≤ ∑ w ∈ Finset.range (i + 1 - u), q w :=
+      Finset.sum_nonneg (fun w _ => hq0 w)
+    have hbnd : p u * ∑ w ∈ Finset.range (i + 1 - u), q w ≤
+        (c1 u * boundedFactorGridWindow b (i + 1) (u + 1)) *
+          ∑ w ∈ Finset.range (i + 1 - u),
+            (c2 w * boundedFactorGridWindow b (i + 1) (w + 3)) :=
+      mul_le_mul hpu hqsum hqsum_nn (mul_nonneg (hc1 u) (hWnn (u + 1)))
+    refine hbnd.trans ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun w hw => ?_)
+    rw [Finset.mem_range] at hw
+    have hcell := boundedFactorGridWindow_mul_le b hb (i + 1) (u + 1) (w + 3)
+      (by omega) (by omega)
+    have hcell' : boundedFactorGridWindow b (i + 1) (u + 1) *
+        boundedFactorGridWindow b (i + 1) (w + 3) ≤
+        windowPairCellCount (u + 1) (w + 3) *
+          boundedFactorGridWindow b (i + 1) (i + 3) := by
+      refine hcell.trans ?_
+      refine mul_le_mul_of_nonneg_left ?_ (windowPairCellCount_nonneg _ _)
+      exact boundedFactorGridWindow_mono b hb (le_refl _) (by omega)
+    calc
+      c1 u * boundedFactorGridWindow b (i + 1) (u + 1) *
+          (c2 w * boundedFactorGridWindow b (i + 1) (w + 3))
+          = (c1 u * c2 w) * (boundedFactorGridWindow b (i + 1) (u + 1) *
+              boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
+      _ ≤ (c1 u * c2 w) * (windowPairCellCount (u + 1) (w + 3) *
+            boundedFactorGridWindow b (i + 1) (i + 3)) := by
+          exact mul_le_mul_of_nonneg_left hcell'
+            (mul_nonneg (hc1 u) (hc2 w))
+      _ = (c1 u * c2 w * windowPairCellCount (u + 1) (w + 3)) *
+            boundedFactorGridWindow b (i + 1) (i + 3) := by ring
+  refine hstep.trans ?_
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum (fun u hu => ?_)
+  rw [Finset.mul_sum, Finset.sum_mul]
+  refine le_of_eq (Finset.sum_congr rfl (fun w hw => ?_))
+  ring
+
 end Combinatorics
 end DifferentialGeometry

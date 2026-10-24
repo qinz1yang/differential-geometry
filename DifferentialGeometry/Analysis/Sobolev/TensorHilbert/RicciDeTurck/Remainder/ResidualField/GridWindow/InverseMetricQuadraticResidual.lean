@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+import DifferentialGeometry.Analysis.Calculus.FiniteSumBounds
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -697,27 +698,8 @@ private lemma sum_range_mono_of_nonneg (a : ℕ → ℝ) (ha : ∀ j, 0 ≤ a j)
 private lemma sum_rect_le_sum_triangle (a : ℕ → ℝ) (ha : ∀ j, 0 ≤ a j)
     {k l i : ℕ} (hkl : k + l ≤ i) :
     (∑ j₁ ∈ Finset.range (k + 1), a j₁) * (∑ j₂ ∈ Finset.range (l + 1), a j₂) ≤
-      ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ := by
-  rw [Finset.sum_mul]
-  have h1 : ∀ j₁ ∈ Finset.range (k + 1),
-      a j₁ * ∑ j₂ ∈ Finset.range (l + 1), a j₂ ≤
-        ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ := by
-    intro j₁ hj₁
-    rw [Finset.mul_sum]
-    simp only [Finset.mem_range] at hj₁
-    have hle : l + 1 ≤ i + 1 - j₁ := by omega
-    refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hle) ?_
-    intro j _ _
-    exact mul_nonneg (ha j₁) (ha j)
-  calc ∑ j₁ ∈ Finset.range (k + 1), a j₁ * ∑ j₂ ∈ Finset.range (l + 1), a j₂
-      ≤ ∑ j₁ ∈ Finset.range (k + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ :=
-        Finset.sum_le_sum h1
-    _ ≤ ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ := by
-        have hki : k + 1 ≤ i + 1 := by omega
-        refine Finset.sum_le_sum_of_subset_of_nonneg
-          (Finset.range_subset_range.mpr hki) ?_
-        intro j _ _
-        exact Finset.sum_nonneg fun j₂ _ => mul_nonneg (ha j) (ha j₂)
+      ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ :=
+  DifferentialGeometry.Analysis.Calculus.sum_range_mul_sum_range_le_sum_antidiagonal ha hkl
 
 private lemma sum_range_le_const_mul (a b : ℕ → ℝ) (c : ℝ)
     (ha : ∀ j, 0 ≤ a j) (hc : 0 ≤ c) (hb : ∀ j, b j ≤ c * a j)

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+import DifferentialGeometry.Analysis.Calculus.RightSlope
 
 noncomputable section
 
@@ -51,56 +52,76 @@ theorem rfs_csf_embedded_area_of_minimalDiskAreaVariation
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
   intro t ht ε hε
   obtain ⟨u, φ, harea, hid, hcont, htraj, hlip, c, hc, htend⟩ := hvar t ht
-  have hε2 : 0 < ε / 2 := by positivity
+  have htb : t < b := ht.2
+  let F : ℝ → ℝ := fun s => loopFamilyLeastArea B.family.metric γ s
+  let A : ℝ → ℝ := fun s =>
+    if s ≤ b then
+      Width.diskArea (B.family.metric s) (fun z : Width.Disk => φ (s - t) (u.1.map z))
+    else F s
+  have hF : F t = A t := by
+    have htle : t ≤ b := htb.le
+    dsimp only [F, A]
+    rw [ite_eq_left htle]
+    simp only [sub_self, hid]
+    exact harea.symm
+  have hcomp : ∀ h > 0, F (t + h) ≤ A (t + h) := by
+    intro h hpos
+    by_cases hb : t + h ≤ b
+    · have hle : F (t + h) ≤
+          Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) := by
+        obtain ⟨L, hL⟩ := hlip h hpos hb
+        let f : C(M, M) := ⟨φ h, hcont h⟩
+        let hv : Width.DiskCompetitor (B.family.metric (t + h)) (γ (t + h)) :=
+          ⟨{ map := f.comp u.1.map
+             isLipschitz := by
+               obtain ⟨V, hV⟩ := u.1.isLipschitz
+               refine ⟨L * V, fun z w => ?_⟩
+               exact (hL (u.1.map z) (u.1.map w)).trans (by
+                 simpa only [ENNReal.coe_mul, mul_assoc] using
+                   mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV z w)) },
+            fun θ => by
+              rw [ContinuousMap.comp_apply, u.2 θ]
+              exact htraj h hpos hb θ⟩
+        have hmem : Width.diskArea (B.family.metric (t + h))
+            (fun z : Width.Disk => φ h (u.1.map z))
+            ∈ Width.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
+          ⟨hv, by
+            simp only [hv, f]
+            congr 1⟩
+        exact csInf_le (Width.competitorAreas_bddBelow _ _) hmem
+      simpa only [F, A, ite_eq_left hb, add_sub_cancel_left] using hle
+    · simp only [F, A, ite_eq_right hb]
+      exact le_rfl
+  have htendA : Tendsto (fun h : ℝ => (A (t + h) - A t) / h) (𝓝[>] (0 : ℝ)) (𝓝 c) := by
+    have hEq : (fun h : ℝ =>
+        (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
+          Width.diskArea (B.family.metric t) u.1.map) / h) =ᶠ[𝓝 (0 : ℝ)]
+        fun h : ℝ => (A (t + h) - A t) / h := by
+      filter_upwards [Iio_mem_nhds (sub_pos.mpr htb)] with h hh
+      have hhlt : h < b - t := hh
+      have hh' : t + h ≤ b := by linarith only [hhlt]
+      have htle : t ≤ b := htb.le
+      have hA1 : A (t + h) =
+          Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) := by
+        dsimp only [A]
+        rw [ite_eq_left hh']
+        simp only [add_sub_cancel_left]
+      have hA0 : A t = Width.diskArea (B.family.metric t) u.1.map := by
+        dsimp only [A]
+        rw [ite_eq_left htle]
+        simp only [sub_self, hid]
+      rw [hA1, hA0]
+    exact htend.congr' (hEq.filter_mono nhdsWithin_le_nhds)
   obtain ⟨δ, hδpos, hδ⟩ :=
-    (Metric.tendsto_nhdsWithin_nhds.mp htend) (ε / 2) hε2
-  refine ⟨δ, hδpos, fun h hh hb => ?_⟩
-  have hpos : 0 < h := hh.1
-  have hle : loopFamilyLeastArea B.family.metric γ (t + h) ≤
-      Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) := by
-    obtain ⟨L, hL⟩ := hlip h hpos hb
-    let f : C(M, M) := ⟨φ h, hcont h⟩
-    let hv : Width.DiskCompetitor (B.family.metric (t + h)) (γ (t + h)) :=
-      ⟨{ map := f.comp u.1.map
-         isLipschitz := by
-           obtain ⟨V, hV⟩ := u.1.isLipschitz
-           refine ⟨L * V, fun z w => ?_⟩
-           exact (hL (u.1.map z) (u.1.map w)).trans (by
-             simpa only [ENNReal.coe_mul, mul_assoc] using
-               mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV z w)) },
-        fun θ => by
-          rw [ContinuousMap.comp_apply, u.2 θ]
-          exact htraj h hpos hb θ⟩
-    have hmem : Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z))
-        ∈ Width.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
-      ⟨hv, by
-        simp only [hv, f]
-        congr 1⟩
-    exact csInf_le (Width.competitorAreas_bddBelow _ _) hmem
-  have hdist : dist h 0 < δ := by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
-    exact hh.2
-  have hlt : (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
-      Width.diskArea (B.family.metric t) u.1.map) / h < c + ε / 2 := by
-    have h1 := hδ (Set.mem_Ioi.mpr hpos) hdist
-    rw [Real.dist_eq] at h1
-    linarith [(abs_lt.mp h1).2]
-  have hsub : loopFamilyLeastArea B.family.metric γ (t + h) -
-      loopFamilyLeastArea B.family.metric γ t ≤
-      Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
-        Width.diskArea (B.family.metric t) u.1.map := by
-    have h1 : loopFamilyLeastArea B.family.metric γ t =
-        Width.diskArea (B.family.metric t) u.1.map := harea.symm
-    linarith [hle, h1]
-  have hstep : (loopFamilyLeastArea B.family.metric γ (t + h) -
-      loopFamilyLeastArea B.family.metric γ t) / h ≤
-      (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
-        Width.diskArea (B.family.metric t) u.1.map) / h :=
-    div_le_div_of_nonneg_right hsub hpos.le
-  have htail : c + ε / 2 ≤ -2 * Real.pi - scalarMinimum B.family t *
+    DifferentialGeometry.Analysis.upperRightSlope_le_of_le_competitor hF hcomp htendA ε hε
+  refine ⟨δ, hδpos, ?_⟩
+  intro h hh hb
+  have h1 : (F (t + h) - F t) / h ≤ c + ε := hδ h hh
+  have h2 : c + ε ≤ -2 * Real.pi - scalarMinimum B.family t *
       loopFamilyLeastArea B.family.metric γ t / 2 +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by linarith
-  exact hstep.trans (hlt.le.trans htail)
+      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
+    linarith only [hc]
+  simpa only [F] using h1.trans h2
 
 omit hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_minimalDiskAreaVariation

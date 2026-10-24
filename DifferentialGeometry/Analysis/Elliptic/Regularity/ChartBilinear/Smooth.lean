@@ -166,17 +166,15 @@ private lemma contMDiff_of_smoothOn_open_zero_outside
     (hf_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hf_zero : ∀ y, y ∉ K → f y = 0) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ f := by
-  intro y
-  by_cases hy : y ∈ U
-  · exact (hf_smooth y hy).contMDiffAt (hU.mem_nhds hy)
-  · have hyK : y ∉ K := fun h => hy (hKU h)
-    have hKc_open : IsOpen Kᶜ := hK.isOpen_compl
-    have hf_zero_on : Kᶜ ∈ 𝓝 y := hKc_open.mem_nhds hyK
-    have hzero_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (0 : ℝ)) y :=
-      contMDiff_const.contMDiffAt
-    refine hzero_at.congr_of_eventuallyEq ?_
-    filter_upwards [hf_zero_on] with z hz
-    exact hf_zero z hz
+  have hzero : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f Kᶜ :=
+    contMDiffOn_const.congr fun y hy => hf_zero y hy
+  have hst : U ∪ Kᶜ = Set.univ := by
+    ext y
+    simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_univ, iff_true]
+    by_cases hy : y ∈ K
+    · exact Or.inl (hKU hy)
+    · exact Or.inr hy
+  exact contMDiff_of_contMDiffOn_union_of_isOpen hf_smooth hzero hst hU hK.isOpen_compl
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartTestPullback_contMDiff [T2Space M] (α : M)

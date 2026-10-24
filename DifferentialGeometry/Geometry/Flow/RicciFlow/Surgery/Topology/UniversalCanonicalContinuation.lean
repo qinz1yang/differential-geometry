@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapW
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 
 set_option autoImplicit false
 
@@ -149,12 +150,12 @@ private theorem exists_strictMono_threshold_subsequence (f : ℕ → ℝ) (c : �
     ∃ σ : ℕ → ℕ, StrictMono σ ∧
       ((∀ i, c ≤ f (σ i)) ∨ ∀ i, f (σ i) < c) := by
   classical
-  rcases frequently_or_distrib.mp (Frequently.of_forall (f := atTop) fun n =>
-      em (c ≤ f n)) with h | h
-  · obtain ⟨σ, hσ, hP⟩ := extraction_of_frequently_atTop h
-    exact ⟨σ, hσ, Or.inl hP⟩
-  · obtain ⟨σ, hσ, hP⟩ := extraction_of_frequently_atTop h
-    exact ⟨σ, hσ, Or.inr fun i => not_le.mp (hP i)⟩
+  let label : ℕ → Bool := fun n => decide (c ≤ f n)
+  obtain ⟨b, σ, hσ, hb, -, -, -⟩ := Finite.exists_strictMono_enumeration_fiber label
+  refine ⟨σ, hσ, ?_⟩
+  cases b with
+  | false => exact Or.inr fun i => lt_of_not_ge (of_decide_eq_false (hb i))
+  | true => exact Or.inl fun i => of_decide_eq_true (hb i)
 
 private theorem universalCrossingContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧

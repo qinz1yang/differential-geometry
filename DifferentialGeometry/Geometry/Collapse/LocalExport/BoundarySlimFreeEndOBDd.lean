@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersionOBDd
 import DifferentialGeometry.Topology.Ehresmann.ArcEndTubeEndOBDd
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorEmbedding
 
 set_option autoImplicit false
 
@@ -36,20 +37,8 @@ theorem mfderiv_fn_ne_zero (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model �
     (u : W.pieceInterior ⊤)
     (hs : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u)) :
     mfderiv W.model 𝓘(ℝ, ℝ) fn u.1 ≠ 0 := by
-  intro h0
-  have hn : (∞ : ℕ∞ω) ≠ 0 := by simp
-  have hval := ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff u).mdifferentiableAt hn
-  have hcomp : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fn ∘ (Subtype.val : W.pieceInterior ⊤ → W.Carrier)) u =
-      (mfderiv W.model 𝓘(ℝ, ℝ) fn u.1).comp
-        (mfderiv (𝓡 3) W.model (Subtype.val : W.pieceInterior ⊤ → W.Carrier) u) :=
-    mfderiv_comp u (hfn.mdifferentiableAt hn) hval
-  obtain ⟨v, hv⟩ := hs 1
-  have h1 : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u v = 1 := hv
-  have h2 : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u v = 0 := by
-    change mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fn ∘ (Subtype.val : W.pieceInterior ⊤ → W.Carrier)) u v = 0
-    rw [hcomp, h0]
-    rfl
-  exact one_ne_zero (show (1 : ℝ) = 0 from h1.symm.trans h2)
+  exact mfderiv_ne_zero_of_surjective_comp
+    ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff.contMDiffAt) fn hfn hs
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}

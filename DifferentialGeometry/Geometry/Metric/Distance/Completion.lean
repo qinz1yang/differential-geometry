@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 import DifferentialGeometry.Geometry.Metric.Segment
 import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+import DifferentialGeometry.Topology.MetricSpace.Completion
+import DifferentialGeometry.Topology.MetricSpace.VariationParametrization
+import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
 set_option autoImplicit false
 noncomputable section
@@ -17,6 +20,79 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+
+private theorem exists_approximate_geodesic
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y) :
+    ∀ x y : M, ∀ ε : ℝ, 0 < ε →
+      ∃ γ : ℝ → M, Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
+        ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1, a ≤ b →
+          dist (γ a) (γ b) ≤ (b - a) * (dist x y + ε) := by
+  let : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
+  have hR : IsRiemannianManifold I M := by
+    constructor
+    intro a b
+    change edist a b = riemannianEDistOf g a b
+    exact hmetric a b
+  intro x y ε hε
+  obtain ⟨c, hc, hc0, hc1, hlen⟩ :=
+    Manifold.exists_short_curve_of_isRiemannianManifold (I := I) x y hε
+  have hv : BoundedVariationOn c univ := (hlen.trans_le le_top).ne
+  let ℓ := (eVariationOn c univ).toReal
+  have hℓ0 : 0 ≤ ℓ := ENNReal.toReal_nonneg
+  have hℓlt : ℓ < dist x y + ε := by
+    have h := (ENNReal.toReal_lt_toReal hv ENNReal.ofReal_ne_top).mpr hlen
+    simpa only [ℓ, ENNReal.toReal_ofReal (add_nonneg dist_nonneg hε.le)] using h
+  obtain ⟨φ, hφc, hφm, hφ0, hφ1, q, hqLip, hq0, hq1, hqφ, hqvar⟩ :=
+    Metric.exists_lipschitz_parametrization_of_finite_variation c hc hv
+  let γ : ℝ → M := fun t =>
+    q ⟨projIcc 0 ℓ hℓ0 (ℓ * t), (projIcc 0 ℓ hℓ0 (ℓ * t)).property⟩
+  have hγc : Continuous γ := by
+    dsimp only [γ]
+    exact hqLip.continuous.comp
+      ((continuous_projIcc (a := (0 : ℝ)) (b := ℓ) (h := hℓ0)).comp
+        (continuous_const.mul continuous_id))
+  have hγ0 : γ 0 = x := by
+    dsimp only [γ]
+    rw [mul_zero, projIcc_left]
+    exact hq0.trans hc0
+  have hγ1 : γ 1 = y := by
+    have harg : ℓ ∈ Icc (0 : ℝ) ℓ := ⟨hℓ0, le_rfl⟩
+    dsimp only [γ]
+    rw [mul_one, projIcc_of_mem hℓ0 harg]
+    simp only [ℓ, hq1, hc1]
+  have hγd : ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1, a ≤ b →
+      dist (γ a) (γ b) ≤ (b - a) * (dist x y + ε) := by
+    intro a ha b hb hab
+    have ha' : ℓ * a ∈ Icc (0 : ℝ) ℓ :=
+      ⟨mul_nonneg hℓ0 ha.1, (mul_le_mul_of_nonneg_left ha.2 hℓ0).trans_eq (mul_one ℓ)⟩
+    have hb' : ℓ * b ∈ Icc (0 : ℝ) ℓ :=
+      ⟨mul_nonneg hℓ0 hb.1, (mul_le_mul_of_nonneg_left hb.2 hℓ0).trans_eq (mul_one ℓ)⟩
+    have hdist := hqLip.dist_le_mul ⟨ℓ * a, ha'⟩ ⟨ℓ * b, hb'⟩
+    have hdist' : dist (q ⟨ℓ * a, ha'⟩) (q ⟨ℓ * b, hb'⟩) ≤ ℓ * (b - a) := by
+      calc
+        dist (q ⟨ℓ * a, ha'⟩) (q ⟨ℓ * b, hb'⟩) ≤
+            1 * dist (⟨ℓ * a, ha'⟩ : Icc (0 : ℝ) ℓ) ⟨ℓ * b, hb'⟩ := hdist
+        _ = |ℓ * a - ℓ * b| := by
+          rw [one_mul, Subtype.dist_eq, Real.dist_eq]
+        _ = ℓ * (b - a) := by
+          rw [← mul_sub,
+            abs_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hℓ0 (sub_nonpos.mpr hab))]
+          ring
+    have hγa : γ a = q ⟨ℓ * a, ha'⟩ := by
+      dsimp only [γ]
+      rw [projIcc_of_mem hℓ0 ha']
+    have hγb : γ b = q ⟨ℓ * b, hb'⟩ := by
+      dsimp only [γ]
+      rw [projIcc_of_mem hℓ0 hb']
+    rw [hγa, hγb]
+    calc
+      dist (q ⟨ℓ * a, ha'⟩) (q ⟨ℓ * b, hb'⟩) ≤ ℓ * (b - a) := hdist'
+      _ = (b - a) * ℓ := by ring
+      _ ≤ (b - a) * (dist x y + ε) :=
+        mul_le_mul_of_nonneg_left hℓlt.le (sub_nonneg.mpr hab)
+  exact ⟨γ, hγc, hγ0, hγ1, hγd⟩
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_sphere_point_near_completion_point
@@ -26,59 +102,8 @@ theorem exists_sphere_point_near_completion_point
     (hr : rho < dist (x : UniformSpace.Completion M) q) :
     ∃ y : M, dist x y = rho ∧ dist (y : UniformSpace.Completion M) q <
       2 * (dist (x : UniformSpace.Completion M) q - rho) := by
-  have hdist (u v : M) : riemannianEDistOf g u v = ENNReal.ofReal (dist u v) :=
-    (hmetric u v).symm.trans (edist_dist u v)
-  let r := dist (x : UniformSpace.Completion M) q
-  change rho < r at hr
-  let s : ℝ := (r - rho) / 4
-  have hs : 0 < s := div_pos (sub_pos.mpr hr) (by norm_num)
-  have hsgap : 3 * s < r - rho := by dsimp only [s]; linarith only [hr]
-  obtain ⟨z, hz⟩ := (UniformSpace.Completion.denseRange_coe (α := M)).exists_dist_lt q hs
-  have hzq : dist (z : UniformSpace.Completion M) q < s := by simpa only [dist_comm] using hz
-  have hupper : dist x z ≤ r + s := by
-    have h := dist_triangle (x : UniformSpace.Completion M) q (z : UniformSpace.Completion M)
-    rw [UniformSpace.Completion.dist_eq, dist_comm q] at h
-    change dist x z ≤ r + dist (z : UniformSpace.Completion M) q at h
-    linarith only [h, hzq]
-  have hcross : rho < dist x z := by
-    have h := dist_triangle (x : UniformSpace.Completion M) (z : UniformSpace.Completion M) q
-    rw [UniformSpace.Completion.dist_eq] at h
-    change r ≤ dist x z + dist (z : UniformSpace.Completion M) q at h
-    linarith only [h, hzq, hsgap, hs]
-  have hedist : riemannianEDistOf g x z < ENNReal.ofReal (r + 2 * s) := by
-    rw [hdist]
-    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hrho, hr, hs])).mpr
-      (by linarith only [hupper, hs])
-  obtain ⟨gamma, hstart, hend, hsmooth, hlength⟩ := exists_lt_of_edistOf_lt g hedist
-  have hc : ContinuousOn (fun t => dist x (gamma t)) (Icc (0 : ℝ) 1) :=
-    (continuous_const.dist continuous_id).comp_continuousOn hsmooth.continuousOn
-  obtain ⟨t, ht, hxt⟩ := intermediate_value_Icc (by norm_num : (0 : ℝ) ≤ 1) hc
-    (show rho ∈ Icc (dist x (gamma 0)) (dist x (gamma 1)) by
-      simpa only [hstart, hend, dist_self, mem_Icc] using And.intro hrho hcross.le)
-  change dist x (gamma t) = rho at hxt
-  have hleft : ENNReal.ofReal rho ≤ metricPathELength g gamma 0 t := by
-    have h := edistOf_le_metricPathELength g ht.1
-      (hsmooth.mono (Icc_subset_Icc le_rfl ht.2))
-    rw [hstart, hdist, hxt] at h
-    exact h
-  have hright : ENNReal.ofReal (dist (gamma t) z) ≤ metricPathELength g gamma t 1 := by
-    have h := edistOf_le_metricPathELength g ht.2
-      (hsmooth.mono (Icc_subset_Icc ht.1 le_rfl))
-    rw [hend, hdist] at h
-    exact h
-  have hadd : metricPathELength g gamma 0 t + metricPathELength g gamma t 1 =
-      metricPathELength g gamma 0 1 := by
-    let _ : RiemannianBundle (fun u : M => TangentSpace I u) := ⟨g.toRiemannianMetric⟩
-    exact Manifold.pathELength_add (I := I) (γ := gamma) ht.1 ht.2
-  have hshort := ((add_le_add hleft hright).trans_eq hadd).trans_lt hlength
-  rw [← ENNReal.ofReal_add hrho dist_nonneg] at hshort
-  have hreal : rho + dist (gamma t) z < r + 2 * s :=
-    (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hrho, hr, hs])).mp hshort
-  refine ⟨gamma t, hxt, ?_⟩
-  have h := dist_triangle (gamma t : UniformSpace.Completion M) (z : UniformSpace.Completion M) q
-  rw [UniformSpace.Completion.dist_eq] at h
-  change dist (gamma t : UniformSpace.Completion M) q < 2 * (r - rho)
-  linarith only [h, hzq, hreal, hsgap]
+  exact Metric.exists_sphere_point_near_completion_point
+    (exists_approximate_geodesic g hmetric) q x hrho hr
 
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M]
@@ -94,65 +119,13 @@ theorem exists_completion_segment_of_punctured_compact_ball
       f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = q ∧
       (∀ s, f s ∈ Metric.closedBall q R) ∧
       ∀ s t, dist (f s) (f t) = dist (x : UniformSpace.Completion M) q * dist s t := by
-  classical
-  by_cases hz : dist (x : UniformSpace.Completion M) q = 0
-  · have heq : (x : UniformSpace.Completion M) = q := dist_eq_zero.mp hz
-    refine ⟨ContinuousMap.const _ q, heq.symm, rfl, ?_, ?_⟩
-    · intro s
-      change dist q q ≤ R
-      rw [dist_self]
-      linarith only [hx, hz]
-    · intro s t
-      change dist q q = dist (x : UniformSpace.Completion M) q * dist s t
-      rw [dist_self, hz, zero_mul]
-  let r : ℝ := dist (x : UniformSpace.Completion M) q
-  have hr : 0 < r := lt_of_le_of_ne dist_nonneg (Ne.symm hz)
-  let rho (n : ℕ) : ℝ := r * (n : ℝ) / ((n : ℝ) + 1)
-  have hrho (n : ℕ) : 0 ≤ rho n := by positivity
-  have hrhol (n : ℕ) : rho n < r := by
-    have hden : 0 < (n : ℝ) + 1 := by positivity
-    exact (div_lt_iff₀ hden).mpr (by nlinarith)
-  have hrhot : Tendsto rho atTop (𝓝 r) := by
-    simpa only [rho, mul_div_assoc, mul_one] using
-      (tendsto_natCast_div_add_atTop (1 : ℝ)).const_mul r
-  have hspheres (n : ℕ) : ∃ y : M, dist x y = rho n ∧
-      dist (y : UniformSpace.Completion M) q < 2 * (r - rho n) :=
-    exists_sphere_point_near_completion_point g hmetric q x (hrho n) (hrhol n)
-  choose y hyDist hyEnd using hspheres
-  have hcurves (n : ℕ) := exists_smooth_geodesic_minimizer_of_punctured_compact_ball
-    g hmetric UniformSpace.Completion.coe_isometry hcompact hcover
-    (p := x) (q := y n)
-    (by rw [hyDist n]; exact (hrhol n).trans_le (le_add_of_nonneg_right dist_nonneg))
-    (by rw [hyDist n]; have h := hrhol n; change r < R / 2 at hx; linarith only [hx, h])
-  choose gamma hg0 hg1 hgSmooth hgMem hgLength hgSub hgGeo hgSpeed using hcurves
-  let L : ℝ≥0 := ⟨r, hr.le⟩
-  have hLip (n : ℕ) : LipschitzOnWith L (gamma n) (Icc (0 : ℝ) 1) := by
-    apply lipschitzOnWith_of_subinterval_lengths (L := L) g hmetric
-      ((hgSmooth n).of_le (by decide)).contMDiffOn (hrho n) (hrhol n).le
-    intro a ha b hb
-    simpa only [hyDist n] using hgSub n a ha b hb
-  let c (n : ℕ) (s : ℝ) : UniformSpace.Completion M := gamma n s
-  have hc (n : ℕ) : ContinuousOn (c n) (Icc (0 : ℝ) 1) :=
-    ((UniformSpace.Completion.continuous_coe M).comp (hgSmooth n).continuous).continuousOn
-  have hcLip (n : ℕ) : LipschitzOnWith L (c n) (Icc (0 : ℝ) 1) := by
-    apply lipschitzOnWith_iff_dist_le_mul.mpr
-    intro a ha b hb
-    simpa only [c, UniformSpace.Completion.dist_eq] using
-      (lipschitzOnWith_iff_dist_le_mul.mp (hLip n)) a ha b hb
-  have hc0 : Tendsto (fun n => c n 0) atTop (𝓝 (x : UniformSpace.Completion M)) := by
-    simpa only [c, hg0] using (tendsto_const_nhds (x := (x : UniformSpace.Completion M)))
-  have hyT : Tendsto (fun n => (y n : UniformSpace.Completion M)) atTop (𝓝 q) := by
-    apply tendsto_iff_dist_tendsto_zero.mpr
-    have hgap : Tendsto (fun n => 2 * (r - rho n)) atTop (𝓝 (0 : ℝ)) := by
-      simpa using ((tendsto_const_nhds (x := r)).sub hrhot).const_mul 2
-    exact squeeze_zero (fun _ => dist_nonneg) (fun n => (hyEnd n).le) hgap
-  have hc1 : Tendsto (fun n => c n 1) atTop (𝓝 q) := by
-    simpa only [c, hg1] using hyT
-  obtain ⟨f, hf, hf0, hf1, hfK, hfDist⟩ :=
-    Metric.exists_metric_segment_of_compact_lipschitz_curves hcompact
-      (L := L) (p := (x : UniformSpace.Completion M)) (q := q) rfl
-      c hc hgMem hcLip hc0 hc1
-  exact ⟨⟨f, hf⟩, hf0, hf1, hfK, hfDist⟩
+  have _ : FiniteDimensional ℝ E := inferInstance
+  have _ : NeZero (Module.finrank ℝ E) := inferInstance
+  have _ : I.Boundaryless := inferInstance
+  have _ : SigmaCompactSpace M := inferInstance
+  exact Metric.exists_completion_segment_of_punctured_compact_ball
+    (exists_approximate_geodesic g hmetric) hcompact hcover x hx
+
 
 theorem exists_radial_segment_of_punctured_compact_ball
     (g : SmoothRiemannianMetric I M)

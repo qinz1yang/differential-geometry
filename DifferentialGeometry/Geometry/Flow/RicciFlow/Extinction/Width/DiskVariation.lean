@@ -315,74 +315,17 @@ theorem SmoothDisk.exists_smoothExtension (u : SmoothDisk (I := I) (Q := Q)) :
     ∃ U : ℂ → Q, (∀ z : Disk, U z = u.map z) ∧
       ∃ N : Set ℂ, IsOpen N ∧ Metric.closedBall (0 : ℂ) 1 ⊆ N ∧
         ContMDiffOn 𝓘(ℝ, ℂ) I ∞ U N := by
-  classical
-  obtain ⟨n, e, he, hemb, hi⟩ :=
-    exists_embedding_euclidean_of_compact (I := I) (M := Q)
-  obtain ⟨r, Ur, hUr, hrange, hr, hleft⟩ :=
-    DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction he
-      hemb.isEmbedding hi
-  let ext : (z : Disk) → DiskLocalExtension (I := I) u.map z :=
-    fun z => Classical.choice (u.smooth z)
-  let Ucov : ℂ → Set ℂ := fun x =>
-    if hx : x ∈ Metric.closedBall (0 : ℂ) 1 then (ext ⟨x, hx⟩).domain else Set.univ
-  have hUcov : ∀ x ∈ Metric.closedBall (0 : ℂ) 1, Ucov x ∈ 𝓝 x := by
-    intro x hx
-    dsimp only [Ucov]
-    rw [dite_eq_left hx]
-    exact (ext ⟨x, hx⟩).isOpen_domain.mem_nhds (ext ⟨x, hx⟩).mem_domain
-  obtain ⟨ι, f, hfsub⟩ :=
-    SmoothBumpCovering.exists_isSubordinate (I := 𝓘(ℝ, ℂ)) (M := ℂ)
-      (s := Metric.closedBall (0 : ℂ) 1) (U := Ucov) Metric.isClosed_closedBall hUcov
-  let ρ : SmoothPartitionOfUnity ι 𝓘(ℝ, ℂ) ℂ (Metric.closedBall (0 : ℂ) 1) :=
-    f.toSmoothPartitionOfUnity
-  have hsub : ρ.IsSubordinate (fun i => Ucov (f.c i)) := hfsub.toSmoothPartitionOfUnity
-  let Fl : ∀ i, DiskLocalExtension (I := I) u.map ⟨f.c i, f.c_mem' i⟩ :=
-    fun i => ext ⟨f.c i, f.c_mem' i⟩
-  let D : ι → Set ℂ := fun i => (Fl i).domain
-  have hUci : ∀ i, Ucov (f.c i) = D i := by
-    intro i
-    dsimp only [Ucov, D, Fl]
-    rw [dite_eq_left (f.c_mem' i)]
-  have hsubD : ρ.IsSubordinate D := fun i => (hUci i) ▸ hsub i
-  let g : ι → ℂ → EuclideanSpace ℝ (Fin n) :=
-    fun i z => if z ∈ D i then e ((Fl i).map z) else 0
-  have hg : ∀ i, ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (g i) (D i) := by
-    intro i
-    have hcomp : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
-        (fun z => e ((Fl i).map z)) (D i) :=
-      he.comp_contMDiffOn (Fl i).smooth
-    refine hcomp.congr ?_
-    intro z hz
-    dsimp only [g]
-    rw [ite_eq_left hz]
-  let V : ℂ → EuclideanSpace ℝ (Fin n) := fun z => ∑ᶠ i, ρ i z • g i z
-  have hVsm : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ V :=
-    hsubD.contMDiff_finsum_smul (fun i => (Fl i).isOpen_domain) hg
-  have hVeq : ∀ z (hz : z ∈ Metric.closedBall (0 : ℂ) 1),
-      V z = e (u.map ⟨z, hz⟩) := by
-    intro z hz
-    have hfin : Function.HasFiniteSupport (fun i : ι => ρ i z) := ρ.locallyFinite.point_finite z
-    have hterm : ∀ i, ρ i z • g i z = ρ i z • e (u.map ⟨z, hz⟩) := by
-      intro i
-      by_cases h : ρ i z = 0
-      · rw [h, zero_smul, zero_smul]
-      · have hmem : z ∈ D i :=
-          hsubD i (subset_tsupport (ρ i) (Function.mem_support.mpr h))
-        dsimp only [g]
-        rw [ite_eq_left hmem, ((Fl i).agrees ⟨hmem, hz⟩).trans (diskExtension_coe u.map ⟨z, hz⟩)]
-    calc V z = ∑ᶠ i, ρ i z • g i z := rfl
-      _ = ∑ᶠ i, ρ i z • e (u.map ⟨z, hz⟩) := finsum_congr hterm
-      _ = (∑ᶠ i, ρ i z) • e (u.map ⟨z, hz⟩) := (finsum_smul' hfin _).symm
-      _ = (1 : ℝ) • e (u.map ⟨z, hz⟩) := by rw [ρ.sum_eq_one hz]
-      _ = e (u.map ⟨z, hz⟩) := one_smul ℝ _
-  refine ⟨fun z => r (V z), ?_, V ⁻¹' Ur, hUr.preimage hVsm.continuous, ?_, ?_⟩
-  · intro z
-    change r (V (z : ℂ)) = u.map z
-    rw [hVeq (z : ℂ) z.property, hleft]
-  · intro z hz
-    rw [Set.mem_preimage]
-    exact hrange (hVeq z hz ▸ mem_range_self (u.map ⟨z, hz⟩))
-  · exact hr.comp hVsm.contMDiffOn (fun z hz => hz)
+  have hT2 : T2Space Q := ‹T2Space Q›
+  have hCompact : CompactSpace Q := ‹CompactSpace Q›
+  have hNonempty : Nonempty Q := hne
+  have hFinite : FiniteDimensional ℝ E := ‹FiniteDimensional ℝ E›
+  obtain ⟨U, -, heq, N, hN, hsub, hsm⟩ :=
+    DifferentialGeometry.Topology.exists_contMDiffOn_extension_closedBall
+      (I := I) (n := (⊤ : ℕ∞)) (0 : ℂ) (by norm_num) u.map (fun x => by
+        obtain ⟨F⟩ := u.smooth x
+        exact ⟨F.map, F.domain, F.isOpen_domain, F.mem_domain, F.smooth,
+          fun y hy => (F.agrees ⟨hy, y.property⟩).trans (diskExtension_coe u.map y)⟩)
+  exact ⟨U, heq, N, hN, hsub, hsm⟩
 
 end SmoothExtension
 
@@ -394,9 +337,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(�
 omit [CompleteSpace E] in
 theorem SmoothDisk.exists_smoothDiskExtension (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M)) :
     ∃ U : ℂ → M, DifferentialGeometry.Geometry.SmoothDiskExtension (E := E) u.map U := by
-  obtain ⟨U, hU, N, hN, hsub, hsm⟩ :=
-    SmoothDisk.exists_smoothExtension (I := 𝓘(ℝ, E)) (Q := M) (hne := ⟨u.map diskCenter⟩) u
-  exact ⟨U, hU, N, hN, hsub, hsm⟩
+  have hT2 : T2Space M := ‹T2Space M›
+  have hCompact : CompactSpace M := ‹CompactSpace M›
+  have hu : DiskSmoothUpToBoundary (E := E) u.map := by
+    unfold DiskSmoothUpToBoundary
+    refine (u.contMDiffOn_extension).congr ?_
+    intro z hz
+    simp only [Geometry.diskExtension, Function.comp_apply, diskExtension, dite_eq_left hz]
+    rw [diskRetraction_coe ⟨z, hz⟩]
+  exact exists_smoothDiskExtension_of_diskSmoothUpToBoundary hu
 
 omit [CompleteSpace E] [T2Space M] [CompactSpace M] in
 theorem SmoothDisk.sectionalDensity_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M))

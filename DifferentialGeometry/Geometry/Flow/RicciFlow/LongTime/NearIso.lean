@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Comparison.ApproximateIsometry
 
 set_option autoImplicit false
 
@@ -119,35 +120,43 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
       by_contra hA0
       rw [ENNReal.ofReal_of_nonpos (not_lt.mp hA0)] at hy
       exact absurd hy (by simp)
-    have hLpos : 0 < 1 / Real.sqrt (1 - α s) := by positivity
-    have hsq2 : (1 / Real.sqrt (1 - α s)) ^ 2 = 1 / (1 - α s) := by
-      rw [div_pow, one_pow, Real.sq_sqrt hpos1.le]
-    have hdiv : L / (1 / Real.sqrt (1 - α s)) = L * Real.sqrt (1 - α s) := by
-      field_simp
-    have key := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_le_of_metric_lower_on_compact_ball
-      Hold.metric _ Φ q (R := L) (L := 1 / Real.sqrt (1 - α s)) (r := A) hL hLpos hA0
-      (by rw [hdiv]; nlinarith) (hcpt q L)
-      (fun x hx => by rw [hΦs]; exact hsub q hq hx)
+    rw [← hΦ] at hy
+    have hmain := (DifferentialGeometry.Geometry.Metric.edist_le_of_metric_bounds Hold.metric
+      (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)) Φ
+      (q := q) (R := L) (L := Real.sqrt (1 - α s))
+      (U := Real.sqrt (1 + α s)) (r := A)
+      hL hsqpos (Real.sqrt_pos.mpr (by linarith)) hA0 hAL
+      (hcpt q L) (by rw [hΦs]; exact hsub q hq)
       (fun x hx v => by
         have h1 := hlow x (hsub q hq hx) v
-        rw [hΦ, hsq2, div_mul_eq_mul_div, one_mul, le_div_iff₀ hpos1]
-        linarith)
-      y (by rw [hΦ]; exact hy)
+        rw [Real.sq_sqrt hpos1.le, hΦ]
+        exact h1)
+      (fun x hx v => by
+        have h1 := hup x (hsub q hq hx) v
+        rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + α s), hΦ]
+        exact h1)).2 y hy
     have hsymm : Φ.symm y = q' := by
       rw [← hq'y, ← hΦ]
       exact Φ.left_inv' (hΦs ▸ hRU (hmemC q' R hq'))
-    rw [hsymm, hΦ] at key
-    exact key
+    rw [hsymm, hΦ] at hmain
+    exact hmain
   · intro q hq q' hd
-    have hLpos : 0 < Real.sqrt (1 + α s) := Real.sqrt_pos.mpr (by linarith)
-    have hsq2 : Real.sqrt (1 + α s) ^ 2 = 1 + α s := Real.sq_sqrt (by linarith)
-    have key := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
-      Hold.metric _ Φ q q' hL hLpos (fun x hx => by rw [hΦs]; exact hsub q hq hx)
+    have hmain := (DifferentialGeometry.Geometry.Metric.edist_le_of_metric_bounds Hold.metric
+      (scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)) Φ
+      (q := q) (R := L) (L := Real.sqrt (1 - α s))
+      (U := Real.sqrt (1 + α s)) (r := L * Real.sqrt (1 - α s) / 2)
+      hL hsqpos (Real.sqrt_pos.mpr (by linarith)) (by positivity)
+      (by nlinarith [mul_pos hL hsqpos])
+      (hcpt q L) (by rw [hΦs]; exact hsub q hq)
+      (fun x hx v => by
+        have h1 := hlow x (hsub q hq hx) v
+        rw [Real.sq_sqrt hpos1.le, hΦ]
+        exact h1)
       (fun x hx v => by
         have h1 := hup x (hsub q hq hx) v
-        rw [hΦ, hsq2]
-        exact h1) hd
-    rw [hΦ] at key
-    exact key
+        rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + α s), hΦ]
+        exact h1)).1 q' hd
+    rw [hΦ] at hmain
+    exact hmain
 
 end DifferentialGeometry.RicciFlow.LongTime

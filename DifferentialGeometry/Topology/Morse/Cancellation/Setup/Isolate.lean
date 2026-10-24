@@ -1,6 +1,9 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
 import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
+import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
+import DifferentialGeometry.Analysis.ODE.Flow.InvariantCutoff
+import DifferentialGeometry.Topology.Morse.Rearrangement.LevelSeparation
 
 open Set Filter
 
@@ -284,80 +287,16 @@ theorem exists_reparam {g : M → ℝ} (D : GradientLikeStrip I f a b crit)
     (hm : 0 < m) (hφb : ∀ x, m ≤ φ x ∧ φ x ≤ M₀) (hV : ∀ x, D'.V x = φ x • D.V x) (x : M) :
     ∃ σ : ℝ → ℝ, StrictMono σ ∧ σ 0 = 0 ∧ Function.Surjective σ ∧
       ∀ s, D'.flow s x = D.flow (σ s) x := by
-  set γ : ℝ → M := fun t => D.flow t x with hγdef
-  have hγ : IsMIntegralCurve γ D.V := D.isMIntegralCurve_flow x
-  have hγc : Continuous γ := D.continuous_flow_curve x
-  have hφpos : ∀ y, 0 < φ y := fun y => hm.trans_le (hφb y).1
-  have hM₀ : 0 < M₀ := hm.trans_le ((hφb x).1.trans (hφb x).2)
-  set ψ : ℝ → ℝ := fun u => (φ (γ u))⁻¹ with hψdef
-  have hψc : Continuous ψ := (hφ.comp hγc).inv₀ fun u => (hφpos _).ne'
-  have hψpos : ∀ u, 0 < ψ u := fun u => inv_pos.2 (hφpos _)
-  have hψlow : ∀ u, M₀⁻¹ ≤ ψ u := fun u => inv_anti₀ (hφpos _) (hφb _).2
-  set θ : ℝ → ℝ := fun u => ∫ v in (0 : ℝ)..u, ψ v with hθdef
-  have hθ : ∀ u, HasDerivAt θ (ψ u) u := fun u =>
-    intervalIntegral.integral_hasDerivAt_right (hψc.intervalIntegrable _ _)
-      (hψc.stronglyMeasurableAtFilter _ _) hψc.continuousAt
-  have hθ0 : θ 0 = 0 := by simp [hθdef]
-  have hθmono : StrictMono θ := strictMono_of_deriv_pos fun u => by
-    rw [(hθ u).deriv]; exact hψpos u
-  have hθc : Continuous θ := continuous_iff_continuousAt.2 fun u => (hθ u).continuousAt
-  have hθdiff : Differentiable ℝ θ := fun u => (hθ u).differentiableAt
-  have hlow : ∀ u v, u ≤ v → M₀⁻¹ * (v - u) ≤ θ v - θ u := fun u v huv =>
-    Convex.mul_sub_le_image_sub_of_le_deriv convex_univ hθc.continuousOn
-      hθdiff.differentiableOn (fun w _ => by rw [(hθ w).deriv]; exact hψlow w) u (mem_univ _)
-      v (mem_univ _) huv
-  have hM₀inv : 0 < M₀⁻¹ := inv_pos.2 hM₀
-  have htop : Tendsto θ atTop atTop := by
-    refine tendsto_atTop_mono' atTop ?_ (tendsto_id.const_mul_atTop hM₀inv)
-    filter_upwards [eventually_ge_atTop 0] with u hu
-    have := hlow 0 u hu
-    rw [hθ0] at this
-    simpa using this
-  have hbot : Tendsto θ atBot atBot := by
-    refine tendsto_atBot_mono' atBot ?_ (tendsto_id.const_mul_atBot hM₀inv)
-    filter_upwards [eventually_le_atBot 0] with u hu
-    have := hlow u 0 hu
-    rw [hθ0] at this
-    simp only [id]
-    linarith
-  have hsurj : Function.Surjective θ := hθc.surjective htop hbot
-  set e : ℝ ≃o ℝ := StrictMono.orderIsoOfSurjective θ hθmono hsurj with he
-  have he_apply : ∀ u, e u = θ u := fun u => rfl
-  set σ : ℝ → ℝ := fun s => e.symm s with hσdef
-  have hσθ : ∀ s, θ (σ s) = s := fun s => by
-    rw [← he_apply]; exact e.apply_symm_apply s
-  have hσ0 : σ 0 = 0 := hθmono.injective (by rw [hσθ 0, hθ0])
-  have hσmono : StrictMono σ := e.symm.strictMono
-  have hσsurj : Function.Surjective σ := e.symm.surjective
-  have hσc : Continuous σ := e.symm.continuous
-  have hσderiv : ∀ s, HasDerivAt σ (φ (γ (σ s))) s := by
-    intro s
-    have h := HasDerivAt.of_local_left_inverse hσc.continuousAt (hθ (σ s)) (hψpos _).ne'
-      (Eventually.of_forall hσθ)
-    simpa [hψdef] using h
-  set δ : ℝ → M := fun s => γ (σ s) with hδdef
-  have hδ : IsMIntegralCurve δ D'.V := by
-    intro s
-    have h1 : HasMFDerivAt 𝓘(ℝ, ℝ) I γ (σ s)
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (D.V (γ (σ s)))) := hγ (σ s)
-    have h2 : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) σ s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (φ (γ (σ s)))) :=
-      (hasDerivAt_iff_hasFDerivAt.1 (hσderiv s)).hasMFDerivAt
-    have h3 := h1.comp s h2
-    have heq : ((1 : ℝ →L[ℝ] ℝ).smulRight (D.V (γ (σ s)))).comp
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (φ (γ (σ s)))) =
-        (1 : ℝ →L[ℝ] ℝ).smulRight (D'.V (δ s)) := by
-      apply ContinuousLinearMap.ext
-      intro r
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
-        one_apply_eq_self, hδdef, hV, smul_smul]
-      rfl
-    rw [← heq]
-    exact h3
-  have hflow : (fun s => D'.flow s x) = δ :=
-    integralCurve_eq_of_agree D'.V D'.smooth_one (D'.isMIntegralCurve_flow x) hδ (t₀ := 0)
-      (by simp [hδdef, hγdef, hσ0])
-  exact ⟨σ, hσmono, hσ0, hσsurj, fun s => congrFun hflow s⟩
+  have hγ : IsMIntegralCurve (fun t => D.flow t x) D.V := D.isMIntegralCurve_flow x
+  have hδ : IsMIntegralCurve (fun s => D'.flow s x) D'.V := D'.isMIntegralCurve_flow x
+  have h0 : (fun s => D'.flow s x) 0 = (fun t => D.flow t x) 0 := by
+    change D'.flow 0 x = D.flow 0 x
+    rw [D'.flow_zero, D.flow_zero]
+  obtain ⟨σ, hσmono, hσ0, hσsurj, hσeq⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_strictMono_comp_eq_of_smul
+      (I := I) (V := D.V) (V' := D'.V) D.smooth_one D'.smooth_one
+      hγ hδ h0 hφ hm hφb hV
+  exact ⟨σ, hσmono, hσ0, hσsurj, fun s => congrFun hσeq s⟩
 
 theorem exists_nonneg_flow_mem_iff {g : M → ℝ} (D : GradientLikeStrip I f a b crit)
     (D' : GradientLikeStrip I g a b crit) {φ : M → ℝ} (hφ : Continuous φ) {m M₀ : ℝ}
@@ -782,45 +721,25 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
       rcases hP p hp hpI with hpP | hpP
       · exact Or.inl ((hmemA₀ x).2 ⟨p, hp, ⟨hpP, hpI⟩, hmem⟩)
       · exact Or.inr (Or.inl ((hmemA₁ x).2 ⟨p, hp, ⟨hpP, hpI⟩, hmem⟩))
-  have hνπ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => ν (D.π c x)) :=
-    ν.contMDiff.comp (D.contMDiff_π hf c)
-  have hsmooth : ∀ x ∈ f ⁻¹' Ioo a₂ b₂, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ μ x := by
-    intro x hx
-    rcases hcover x hx with hx₀ | hx₁ | hxΩ
-    · refine (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-      filter_upwards [hA₀open.mem_nhds hx₀] with y hy
-      exact hμA₀ y hy
-    · refine (contMDiffAt_const (c := (1 : ℝ))).congr_of_eventuallyEq ?_
-      filter_upwards [hA₁open.mem_nhds hx₁] with y hy
-      exact hμA₁ y hy
-    · refine (hνπ x).congr_of_eventuallyEq ?_
-      filter_upwards [hΩopen.mem_nhds hxΩ] with y hy
-      exact hμΩ y hy
+  have hΩstrip : IsOpen (f ⁻¹' Ioo a₂ b₂) := isOpen_Ioo.preimage hfc
+  have hAdisj : Disjoint A₀ A₁ := by
+    rw [Set.disjoint_left]
+    exact hA01
+  have hπflow : ∀ x ∈ D.regularFlowDomain c, ∀ s,
+      D.flow s x ∈ D.regularFlowDomain c → D.π c (D.flow s x) = D.π c x := by
+    intro x hx s hs
+    exact GradientLikeStrip.π_flow (D := D) hf hcI hcU hx hs
+  have hcover' : ∀ x, x ∈ f ⁻¹' Ioo a₂ b₂ → x ∈ A₀ ∨ x ∈ A₁ ∨ x ∈ D.regularFlowDomain c := hcover
+  obtain ⟨μ, hμΩ, hμ01, hμV, hμA₀, hμA₁⟩ :=
+    DifferentialGeometry.Analysis.exists_contMDiff_flowInvariant_eq_zero_one
+      (I := I) (V := D.V) (Φ := fun t x => D.flow t x)
+      (Ω := f ⁻¹' Ioo a₂ b₂) (A₀ := A₀) (A₁ := A₁)
+      (Ωπ := D.regularFlowDomain c) (ν := fun x => ν x) (π := D.π c)
+      D.flow_zero (fun x => D.isMIntegralCurve_flow x)
+      (fun x => D.continuous_flow_curve x) hΩstrip hA₀open hA₁open hΩopen
+      hcover' hAdisj ν.contMDiff hν01 (D.contMDiff_π hf c) hπflow hΩA₀ hΩA₁
   refine ⟨μ, ρ, fun p hp => ⟨hρ₀ p hp, hρr' p hp, hρε p hp⟩,
-    fun x hx => (hsmooth x hx).contMDiffWithinAt, ?_, ?_, ?_, ?_⟩
-  · intro x
-    simp only [hμ]
-    split_ifs
-    · exact ⟨le_rfl, zero_le_one⟩
-    · exact ⟨zero_le_one, le_rfl⟩
-    · exact hν01 _
-    · exact ⟨le_rfl, zero_le_one⟩
-  · intro x hx
-    refine GradientLikeStrip.mfderiv_V_eq_zero_of_eventually_const
-      ((hsmooth x hx).mdifferentiableAt (by simp)) ?_
-    have hflow0 : ∀ O : Set M, IsOpen O → x ∈ O → ∀ᶠ s in 𝓝 (0 : ℝ), D.flow s x ∈ O := by
-      intro O hO hxO
-      have : {s : ℝ | D.flow s x ∈ O} ∈ 𝓝 (0 : ℝ) :=
-        (D.continuous_flow_curve x).continuousAt.preimage_mem_nhds
-          (by rw [GradientLikeStrip.flow_zero]; exact hO.mem_nhds hxO)
-      exact this
-    rcases hcover x hx with hx₀ | hx₁ | hxΩ
-    · filter_upwards [hflow0 A₀ hA₀open hx₀] with s hs
-      rw [hμA₀ _ hs, hμA₀ x hx₀]
-    · filter_upwards [hflow0 A₁ hA₁open hx₁] with s hs
-      rw [hμA₁ _ hs, hμA₁ x hx₁]
-    · filter_upwards [hflow0 (D.regularFlowDomain c) hΩopen hxΩ] with s hs
-      rw [hμΩ _ hs, hμΩ x hxΩ, GradientLikeStrip.π_flow hf hcI hcU hxΩ hs]
+    hμΩ, hμ01, hμV, ?_, ?_⟩
   · intro p hp hpP hpI x hx
     exact hμA₀ x ((hmemA₀ x).2 ⟨p, hp, ⟨hpP, hpI⟩,
       D.mem_throughBall_of_mem_ball p hp (hρR' p hp) hx⟩)
@@ -1958,39 +1877,18 @@ theorem exists_value_levels (hsi : isSelfIndexing I f a b)
   classical
   have hidx : ∀ r hr s hs, (D.chart r hr).k < (D.chart s hs).k → f r < f s :=
     k_lt_imp_f_lt_of_selfIndexing D hsi hcrit
-  have hkidx : ∀ r hr, (D.chart r hr).k = morseIndex I f r := fun r hr =>
-    (D.chart r hr).hkidx.symm
-  set S₀ := crit.filter fun r => morseIndex I f r = 0 with hS₀
-  have hpS₀ : p ∈ S₀ := Finset.mem_filter.2 ⟨hp, by rw [← hkidx p hp]; exact hkp⟩
-  obtain ⟨r₀, hr₀S, hr₀max⟩ := Finset.exists_max_image S₀ f ⟨p, hpS₀⟩
-  obtain ⟨hr₀c, hr₀k⟩ := Finset.mem_filter.1 hr₀S
-  have hr₀k' : (D.chart r₀ hr₀c).k = 0 := by rw [hkidx]; exact hr₀k
-  set S₁ := crit.filter fun r => 1 ≤ morseIndex I f r with hS₁
-  have hqS₁ : q ∈ S₁ := Finset.mem_filter.2 ⟨hq, by rw [← hkidx q hq, hkq]⟩
-  obtain ⟨s₁, hs₁S, hs₁min⟩ := Finset.exists_min_image S₁ f ⟨q, hqS₁⟩
-  obtain ⟨hs₁c, hs₁k⟩ := Finset.mem_filter.1 hs₁S
-  have hs₁k' : 1 ≤ (D.chart s₁ hs₁c).k := by rw [hkidx]; exact hs₁k
-  have hv₀ : ∀ r hr, (D.chart r hr).k = 0 → f r ≤ f r₀ := fun r hr hk =>
-    hr₀max r (Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩)
-  have hu₁ : ∀ r hr, 1 ≤ (D.chart r hr).k → f s₁ ≤ f r := fun r hr hk =>
-    hs₁min r (Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩)
-  have hv₀u : ∀ r hr, 1 ≤ (D.chart r hr).k → f r₀ + 16 * G < f r := fun r hr hk =>
-    hgap r₀ hr₀c r hr (hidx r₀ hr₀c r hr (by rw [hr₀k']; exact hk))
-  set S₂ := crit.filter fun r => 2 ≤ morseIndex I f r with hS₂
-  rcases S₂.eq_empty_or_nonempty with hemp | hne
-  · refine ⟨f r₀, f s₁, b, hv₀, (hab r₀ hr₀c).1, hv₀u, hu₁, hv₀u s₁ hs₁c hs₁k', hu₁ q hq (by
-      rw [hkq]), fun r hr hk => ?_, fun r hr _ => (hab r hr).2, le_rfl⟩
-    exfalso
-    have : r ∈ S₂ := Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩
-    rw [hemp] at this
-    exact Finset.notMem_empty r this
-  · obtain ⟨t₂, ht₂S, ht₂min⟩ := Finset.exists_min_image S₂ f hne
-    obtain ⟨ht₂c, ht₂k⟩ := Finset.mem_filter.1 ht₂S
-    have ht₂k' : 2 ≤ (D.chart t₂ ht₂c).k := by rw [hkidx]; exact ht₂k
-    refine ⟨f r₀, f s₁, f t₂, hv₀, (hab r₀ hr₀c).1, hv₀u, hu₁, hv₀u s₁ hs₁c hs₁k', hu₁ q hq (by
-      rw [hkq]), fun r hr hk => ?_, fun r hr hk => ?_, by linarith [(hab t₂ ht₂c).2]⟩
-    · exact ht₂min r (Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩)
-    · exact hgap r hr t₂ ht₂c (hidx r hr t₂ ht₂c (by omega))
+  obtain ⟨v₀, u₁, w₂, hv₀, hv₀lt, hu₁, hv₀u₁, hw₂, hw₂lt, hw₂b⟩ :=
+    DifferentialGeometry.Topology.exists_levels_separating_morseIndex
+      (k := fun r : {r // r ∈ crit} => (D.chart r.1 r.2).k)
+      (f := fun r : {r // r ∈ crit} => f r.1) hG
+      (fun r s hrs => hgap r.1 r.2 s.1 s.2 (hidx r.1 r.2 s.1 s.2 hrs))
+      (fun r => hab r.1 r.2)
+  have hpv : f p ≤ v₀ := hv₀ ⟨p, hp⟩ hkp
+  have hqv : u₁ ≤ f q := hu₁ ⟨q, hq⟩ (by rw [hkq])
+  exact ⟨v₀, u₁, w₂, (fun r hr hk => hv₀ ⟨r, hr⟩ hk),
+    (hab p hp).1.trans_le hpv, (fun r hr hk => hv₀lt ⟨r, hr⟩ hk),
+    (fun r hr hk => hu₁ ⟨r, hr⟩ hk), hv₀u₁, hqv,
+    (fun r hr hk => hw₂ ⟨r, hr⟩ hk), (fun r hr hk => hw₂lt ⟨r, hr⟩ hk), hw₂b⟩
 
 theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hsi : isSelfIndexing I f a b) (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x})

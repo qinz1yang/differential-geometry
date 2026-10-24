@@ -17,24 +17,9 @@ theorem exists_finite_maximal_ball_cover_of_bounded_radii
       I.PairwiseDisjoint (fun i => ball i (r i)) ∧
       (∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i) ∧
       Z ⊆ ⋃ i ∈ I, ball i (5 * r i) := by
-  let V : Set X := {v | (ball v (r v) ∩ Z).Nonempty ∧
-    ∀ q, (ball q (r q) ∩ Z).Nonempty →
-      ball v (r v) ⊆ ball q (r q) → r q ≤ 2 * r v}
-  have hpos : ∀ p, 0 < r p := fun p => hmin.trans_le (hlower p)
-  obtain ⟨I, hIV, hfin, hdisj, hcover⟩ := exists_finite_disjoint_ball_selection
-    (htot.subset (subset_univ V)) r hmin (fun p _ => hlower p) (fun p _ => hupper p)
-  refine ⟨I, hfin, fun i hi => hIV hi, hdisj, ?_, ?_⟩
-  · intro i hi q hq
-    exact radius_le_of_maximal_doubling_ball r Z (hIV hi).1 (hpos i) (hIV hi).2 hq
-  · intro z hz
-    obtain ⟨v, hvZ, hzv, hmax⟩ := exists_maximal_doubling_ball r Z hpos hupper
-      (show (ball z (r z) ∩ Z).Nonempty from ⟨z, mem_ball_self (hpos z), hz⟩)
-    have hzball : z ∈ ball v (r v) := by
-      rcases hzv with rfl | ⟨_, hsub⟩
-      · exact mem_ball_self (hpos z)
-      · exact hsub (mem_ball_self (hpos z))
-    obtain ⟨i, hi, _, _, _, hsub⟩ := hcover v ⟨hvZ, hmax⟩
-    exact mem_iUnion₂.mpr ⟨i, hi, hsub hzball⟩
+  exact exists_finite_maximal_ball_cover_of_totallyBounded_candidates
+    (S := univ) htot Z r hmin (fun p => hlower p) (fun p => hupper p)
+    (fun _ _ => mem_univ _)
 
 theorem exists_zero_set_small_core_cover [CompactSpace X]
     (Z : Set X) (r ρ : X → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p)

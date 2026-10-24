@@ -7,6 +7,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Ca
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeMonotonicity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.Variations.Semicontinuity
+import DifferentialGeometry.Analysis.Integration.Measure.LiminfIntegral
 
 set_option autoImplicit false
 
@@ -71,55 +73,82 @@ theorem lCost_upperSemicontinuousWithinAt_of_rm_on_carrier
       normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B) :
     UpperSemicontinuousWithinAt
       (fun r : ℝ ↦ lCost S T x y r) (Ioc 0 tau) tau := by
-  rw [upperSemicontinuousWithinAt_iff]
-  intro A hA
-  obtain ⟨a, ⟨alpha, halpha, hstart, hend, ha⟩, haA⟩ :=
-    exists_lt_of_csInf_lt (lCost_competitors_nonempty S T x y tau htau) hA
-  have hact : lRegularizedAction S T alpha 0 (Real.sqrt tau) < A := by
-    rw [← lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T alpha tau htau.le, ha]
-    exact haA
+  let Φ : ℝ → (ℝ → M) → M → ℝ :=
+    fun τ γ _ ↦ lLength S T (squareRootReparametrization γ) 0 τ
+  let P : ℝ → (ℝ → M) → M → Prop :=
+    fun τ γ z ↦ ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 γ ∧ γ 0 = x ∧ γ (Real.sqrt τ) = z
+  let κ : (ℝ → M) → ℝ → ℝ → M :=
+    fun α τ s ↦ α (Real.sqrt tau * s / Real.sqrt τ)
   have hslab : Icc (T - (Real.sqrt tau) ^ 2) T ⊆ D.carrier := by
     simpa only [Real.sq_sqrt htau.le] using hcarrier
-  have hdil := lRegAction_dilation_tendsto_on_carrier
-    S hS.smoothMetric ⟨hS.scalarCont⟩ T (Real.sqrt tau)
-    (Real.sqrt_pos.mpr htau) hslab alpha halpha
   have hsqrt : Tendsto Real.sqrt (𝓝[Ioc (0 : ℝ) tau] tau)
       (𝓝[Ioc (0 : ℝ) (Real.sqrt tau)] (Real.sqrt tau)) := by
     apply tendsto_nhdsWithin_iff.mpr
     refine ⟨Real.continuous_sqrt.continuousAt.tendsto.mono_left nhdsWithin_le_nhds, ?_⟩
     filter_upwards [self_mem_nhdsWithin] with r hr
     exact ⟨Real.sqrt_pos.mpr hr.1, Real.sqrt_le_sqrt hr.2⟩
-  have hnear := (hdil.comp hsqrt).eventually (Iio_mem_nhds hact)
-  filter_upwards [hnear, self_mem_nhdsWithin] with r hrA hr
-  let beta : ℝ → M := fun s ↦ alpha (Real.sqrt tau * s / Real.sqrt r)
-  have hbeta : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 beta := by
-    have hclock : ContDiff ℝ 1
-        (fun s : ℝ ↦ Real.sqrt tau * s / Real.sqrt r) :=
-      (contDiff_const.mul contDiff_id).div_const (Real.sqrt r)
-    exact halpha.comp hclock.contMDiff
-  have hbstart : beta 0 = x := by
-    simpa only [beta, mul_zero, zero_div] using hstart
-  have hbend : beta (Real.sqrt r) = y := by
-    simpa only [beta, mul_div_cancel_right₀ _ (Real.sqrt_pos.mpr hr.1).ne'] using hend
-  have hback : ∀ s ∈ Icc (0 : ℝ) (Real.sqrt r), T - s ^ 2 ∈ D.carrier := by
-    intro s hs
-    have hs2 : s ^ 2 ≤ r := by
-      simpa only [Real.sq_sqrt hr.1.le] using
-        (sq_le_sq₀ hs.1 (Real.sqrt_nonneg r)).mpr hs.2
-    exact hcarrier ⟨by linarith only [hs2, hr.2], sub_le_self T (sq_nonneg s)⟩
-  have hbound : ∀ t ∈ Icc (T - (Real.sqrt r) ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
-    intro t ht z
-    rw [Real.sq_sqrt hr.1.le] at ht
-    exact hRm t ⟨by linarith only [ht.1, hr.2], ht.2⟩ z
-  have hbdd := lCost_competitors_bddBelow_of_rm_on_carrier
-    S hS B T (Real.sqrt r) (Real.sqrt_nonneg r) x y hback hbound
-  rw [Real.sq_sqrt hr.1.le] at hbdd
-  have hcost : lCost S T x y r ≤ lRegularizedAction S T beta 0 (Real.sqrt r) := by
-    change sInf _ ≤ _
-    apply csInf_le hbdd
-    exact ⟨beta, hbeta, hbstart, hbend, lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T beta r hr.1.le⟩
-  exact hcost.trans_lt hrA
+  have hne : ∃ γ : ℝ → M, P tau γ y := by
+    obtain ⟨r, γ, hγ, h0, h1, -⟩ := lCost_competitors_nonempty S T x y tau htau
+    exact ⟨γ, hγ, h0, h1⟩
+  have hκ0 : ∀ γ, P tau γ y → κ γ tau = γ := by
+    intro γ hγ
+    funext s
+    simp only [κ]
+    rw [mul_div_cancel_left₀ s (Real.sqrt_pos.mpr htau).ne']
+  have hκP : ∀ γ, P tau γ y → ∀ᶠ τ in 𝓝[Ioc 0 tau] tau, P τ (κ γ τ) y := by
+    intro γ hγ
+    obtain ⟨hγc, hγ0, hγy⟩ := hγ
+    filter_upwards [self_mem_nhdsWithin] with τ hτ
+    have hτpos : 0 < τ := hτ.1
+    have hsqrtτ : Real.sqrt τ ≠ 0 := (Real.sqrt_pos.mpr hτpos).ne'
+    refine ⟨?_, ?_, ?_⟩
+    · have hclock : ContDiff ℝ 1 (fun s : ℝ ↦ Real.sqrt tau * s / Real.sqrt τ) :=
+        (contDiff_const.mul contDiff_id).div_const (Real.sqrt τ)
+      change ContMDiff (modelWithCornersSelf ℝ ℝ) I 1
+        (fun s : ℝ ↦ γ (Real.sqrt tau * s / Real.sqrt τ))
+      exact hγc.comp hclock.contMDiff
+    · simp only [κ, mul_zero, zero_div, hγ0]
+    · simp only [κ]
+      rw [mul_div_cancel_right₀ _ hsqrtτ, hγy]
+  have hκc : ∀ γ, P tau γ y →
+      Tendsto (fun τ : ℝ ↦ Φ τ (κ γ τ) y) (𝓝[Ioc 0 tau] tau)
+        (𝓝 (Φ tau (κ γ tau) y)) := by
+    intro γ hγ
+    have hκ0γ : κ γ tau = γ := hκ0 γ hγ
+    obtain ⟨hγc, -, -⟩ := hγ
+    have hdil := lRegAction_dilation_tendsto_on_carrier
+      S hS.smoothMetric ⟨hS.scalarCont⟩ T (Real.sqrt tau)
+      (Real.sqrt_pos.mpr htau) hslab γ hγc
+    have hcomp := hdil.comp hsqrt
+    have hEq : Filter.EventuallyEq (𝓝[Ioc 0 tau] tau)
+        (fun τ : ℝ ↦ Φ τ (κ γ τ) y)
+        (fun τ : ℝ ↦ lRegularizedAction S T (κ γ τ) 0 (Real.sqrt τ)) := by
+      filter_upwards [self_mem_nhdsWithin] with τ hτ
+      exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (κ γ τ) τ hτ.1.le
+    have htarget : Φ tau (κ γ tau) y = lRegularizedAction S T γ 0 (Real.sqrt tau) := by
+      rw [hκ0γ]
+      exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T γ tau htau.le
+    rw [← htarget] at hcomp
+    exact Tendsto.congr' hEq.symm hcomp
+  have hbd : ∀ᶠ τ in 𝓝[Ioc 0 tau] tau,
+      BddBelow {r : ℝ | ∃ γ : ℝ → M, P τ γ y ∧ Φ τ γ y = r} := by
+    filter_upwards [self_mem_nhdsWithin] with τ hτ
+    have hτ0 : 0 ≤ Real.sqrt τ := Real.sqrt_nonneg τ
+    have hbdd := lCost_competitors_bddBelow_of_rm_on_carrier S hS B T (Real.sqrt τ) hτ0 x y
+      (fun s hs ↦ by
+        have hs2 : s ^ 2 ≤ τ := by
+          simpa only [Real.sq_sqrt hτ.1.le] using
+            (sq_le_sq₀ hs.1 hτ0).mpr hs.2
+        exact hcarrier ⟨by linarith only [hs2, hτ.2], sub_le_self T (sq_nonneg s)⟩)
+      (fun t ht z ↦ by
+        have ht' : t ∈ Icc (T - τ) T := by
+          rw [Real.sq_sqrt hτ.1.le] at ht
+          exact ht
+        exact hRm t ⟨by linarith only [ht'.1, hτ.2], ht'.2⟩ z)
+    simpa only [P, Φ, and_assoc, Real.sq_sqrt hτ.1.le, Real.sqrt_sq hτ0] using hbdd
+  simpa only [lCost, P, Φ, and_assoc] using
+    DifferentialGeometry.Analysis.upperSemicontinuousWithinAt_value_function_of_continuous_action
+      (X := M) Φ P κ tau y hne hκ0 hκP hκc hbd
 
 omit [I.Boundaryless] in
 theorem redDensity_lowerSemicontinuousWithinAt_of_rm_on_carrier
@@ -273,7 +302,6 @@ theorem redVolume_initial_le_liminf_of_rm
   let F : ℝ → M → ℝ≥0∞ := fun r y ↦ ENNReal.ofReal (redDensity S T x y r)
   let c : ℝ := (Module.finrank ℝ E : ℝ) ^ 3 * Real.sqrt B
   let q : ℕ → ℝ≥0∞ := fun j ↦ ENNReal.ofReal (Real.exp (c * (T - tau j)))
-  let V : ℕ → ℝ≥0∞ := fun j ↦ DifferentialGeometry.RicciFlow.redVolume S T x (tau j)
   have hmeas (j : ℕ) : Measurable (F (tau j)) :=
     original_redDensity_measurable_of_rm S hS B T hg x (tau j) (htau j).1
       (fun t ht ↦ hreg ⟨(sub_pos.mpr (htau j).2).trans_le ht.1, ht.2⟩)
@@ -286,7 +314,9 @@ theorem redVolume_initial_le_liminf_of_rm
       S hS B T x y T hT (by rw [sub_self]; exact hcarrier)
       (by rw [sub_self]; exact hRm)
     exact hlsc.le_liminf.trans hclock.liminf_le_liminf_comp
-  have hcomparison (j : ℕ) : (∫⁻ y : M, F (tau j) y ∂mu0) ≤ q j * V j := by
+  have hcomparison (j : ℕ) : (∫⁻ y : M, F (tau j) y ∂mu0) ≤
+      q j * ∫⁻ y : M, F (tau j) y ∂
+        riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau j)) := by
     have hmeasure := original_initial_measure_le_evolved S hS B T hcarrier hreg hRm
       (T - tau j) ⟨(sub_pos.mpr (htau j).2).le, sub_le_self T (htau j).1.le⟩
     have hlin := lintegral_mono' hmeasure (le_refl (F (tau j)))
@@ -298,21 +328,11 @@ theorem redVolume_initial_le_liminf_of_rm
         (Real.continuous_exp.comp (continuous_const.mul (continuous_const.sub continuous_id)))
     simpa only [q, Function.comp_def, sub_self, mul_zero, Real.exp_zero, ENNReal.ofReal_one] using
       hc.continuousAt.tendsto.comp hlim
-  have hmul : liminf (q * V) atTop ≤ liminf V atTop := by
-    have hmul := ENNReal.liminf_mul_le (u := q) (v := V) (f := atTop)
-      (Or.inl (by rw [hq.limsup_eq]; exact one_ne_zero))
-      (Or.inl (by rw [hq.limsup_eq]; exact ENNReal.one_ne_top))
-    rw [hq.limsup_eq, one_mul] at hmul
-    exact hmul
-  calc
-    DifferentialGeometry.RicciFlow.redVolume S T x T = ∫⁻ y : M, F T y ∂mu0 := by
-      change (∫⁻ y : M, F T y ∂riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (T - T))) = _
-      rw [sub_self]
-    _ ≤ ∫⁻ y : M, liminf (fun j ↦ F (tau j) y) atTop ∂mu0 := lintegral_mono hpoint
-    _ ≤ liminf (fun j ↦ ∫⁻ y : M, F (tau j) y ∂mu0) atTop := lintegral_liminf_le hmeas
-    _ ≤ liminf (q * V) atTop := liminf_le_liminf (Eventually.of_forall hcomparison)
-    _ ≤ liminf V atTop := hmul
+  have hmain := lintegral_le_liminf_of_le_measure
+    (fun j ↦ riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau j))) mu0 q
+    (fun j ↦ F (tau j)) (fun y ↦ ENNReal.ofReal (redDensity S T x y T))
+    (fun j ↦ (hmeas j).aemeasurable) hq (Eventually.of_forall hpoint) hcomparison
+  simpa only [redVolume, F, mu0, sub_self] using hmain
 
 theorem redVolume_initial_le_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)

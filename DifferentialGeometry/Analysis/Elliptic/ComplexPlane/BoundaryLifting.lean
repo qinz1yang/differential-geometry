@@ -877,18 +877,6 @@ private theorem contDiffOn_two_laplacian_trace_lifting
       laplacianWithin_quadraticBoundaryLifting_real η.contDiff_normed η.hasCompactSupport_normed hb s]
     rw [show (∫ q : ℝ, ρ q) = 1 from η.integral_normed, one_smul]
 
-theorem exists_contDiffOn_two_laplacian_trace_lifting
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-    {b : ℝ → F} (hb : Continuous b) (hc : HasCompactSupport b) :
-    ∃ L : ℂ → F, HasCompactSupport L ∧
-      ContDiffOn ℝ 2 L {z : ℂ | 0 ≤ z.im} ∧
-      ContDiffOn ℝ ∞ L {z : ℂ | 0 < z.im} ∧
-      ∀ s : ℝ, L (s : ℂ) = 0 ∧
-        HasFDerivWithinAt L (0 : ℂ →L[ℝ] F) {z : ℂ | 0 ≤ z.im} (s : ℂ) ∧
-        InnerProductSpace.laplacianWithin L {z : ℂ | 0 ≤ z.im} (s : ℂ) = b s := by
-  exact ⟨_, contDiffOn_two_laplacian_trace_lifting hb hc
-    (⟨1, 2, by norm_num, by norm_num⟩ : ContDiffBump (0 : ℝ))⟩
-
 private theorem exists_holderWith_smul_comp_im_of_norm_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a : ℝ → ℝ} (ha : ContDiff ℝ 1 a) (hc : HasCompactSupport a)
@@ -1068,5 +1056,22 @@ theorem exists_holderOnWith_laplacianWithin_lifting
   intro z hz w hw
   rw [heq hz, heq hw]
   exact hG z w
+
+theorem exists_contDiffOn_two_laplacian_trace_lifting
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {b : ℝ → F} (hb : Continuous b) (hc : HasCompactSupport b) :
+    ∃ L : ℂ → F, HasCompactSupport L ∧
+      ContDiffOn ℝ 2 L {z : ℂ | 0 ≤ z.im} ∧
+      ContDiffOn ℝ ∞ L {z : ℂ | 0 < z.im} ∧
+      ∀ s : ℝ, L (s : ℂ) = 0 ∧
+        HasFDerivWithinAt L (0 : ℂ →L[ℝ] F) {z : ℂ | 0 ≤ z.im} (s : ℂ) ∧
+        InnerProductSpace.laplacianWithin L {z : ℂ | 0 ≤ z.im} (s : ℂ) = b s := by
+  obtain ⟨B, hB⟩ := hc.exists_bound_of_continuous hb
+  let Bn : ℝ≥0 := ⟨max B 0, le_max_right _ _⟩
+  have hBn : ∀ x, ‖b x‖ ≤ Bn := fun x => (hB x).trans (le_max_left _ _)
+  have hH : HolderWith (2 * Bn) 0 b := Schauder.holderWith_zero_of_norm_le hBn
+  obtain ⟨L, hL, hC2, hCinf, hjet, -⟩ :=
+    exists_holderOnWith_laplacianWithin_lifting hb hc hH (by norm_num)
+  exact ⟨L, hL, hC2, hCinf, hjet⟩
 
 end DifferentialGeometry.Analysis

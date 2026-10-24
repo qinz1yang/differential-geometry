@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 
 set_option autoImplicit false
 
@@ -18,9 +19,7 @@ universe u
 private theorem activeStage_eq_of_mem_CXJD3 (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
     H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
+  H.activeStage_eq_of_mem_slab e v h1 h2
 
 theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Cball Qb T K ℓ : ℝ} (hC2 : 0 ≤ C2') (H : ObservedHistory.{u})

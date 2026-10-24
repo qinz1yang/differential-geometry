@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.DisplacementBoundary
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HoroballBoundary
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDisplacement
 import DifferentialGeometry.Topology.GroupAction.CompactLifting
+import DifferentialGeometry.Topology.GroupAction.ThickPart
 
 open scoped Topology
 
@@ -10,25 +11,6 @@ namespace DifferentialGeometry.Hyperboloid
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => Hyperboloid E₃
-
-private theorem not_compact_thick_of_invariant_unbounded
-    (Γ : Subgroup (H₃ ≃ᵢ H₃)) (δ : ℝ)
-    (F : H₃ → ℝ) (hF : Continuous F)
-    (hinv : ∀ (γ : Γ) (x : H₃), F ((γ : H₃ ≃ᵢ H₃) x) = F x)
-    (c : ℝ → H₃) (hc : Filter.Tendsto (F ∘ c) Filter.atTop Filter.atTop)
-    (hthick : ∀ᶠ t in Filter.atTop, ∀ γ : Γ, γ ≠ 1 →
-      δ ≤ dist (c t) ((γ : H₃ ≃ᵢ H₃) (c t))) :
-    ¬ IsCompact ((Quotient.mk (MulAction.orbitRel Γ H₃)) ''
-      {x : H₃ | ∀ γ : Γ, γ ≠ 1 → δ ≤ dist x ((γ : H₃ ≃ᵢ H₃) x)}) := by
-  intro hcompact
-  obtain ⟨S, hS, hrep⟩ := MulAction.exists_compact_representatives hcompact
-  obtain ⟨R, hR⟩ := hS.bddAbove_image hF.continuousOn
-  obtain ⟨t, htlarge, htthick⟩ :=
-    ((hc.eventually (Filter.eventually_gt_atTop R)).and hthick).exists
-  obtain ⟨γ, hγ⟩ := hrep (c t) ⟨c t, htthick, rfl⟩
-  have hbound : F ((γ : H₃ ≃ᵢ H₃) (c t)) ≤ R := hR ⟨γ • c t, hγ, rfl⟩
-  rw [hinv] at hbound
-  exact (not_lt_of_ge hbound) htlarge
 
 private theorem exists_ideal_point_ne_pair (ξ η : Metric.sphere (0 : E₃) 1) :
     ∃ ζ : Metric.sphere (0 : E₃) 1, ζ ≠ ξ ∧ ζ ≠ η := by
@@ -78,8 +60,8 @@ theorem not_exists_common_boundary_fixed_of_isCompact_thick_part
     have hinv (γ : Γ) (x : H₃) : height ξ ((γ : H₃ ≃ᵢ H₃) x) = height ξ x := by
       have h := time_sub_inner_boundaryHomeomorph (γ : H₃ ≃ᵢ H₃) ξ x
       rwa [hξ γ, hscale γ, div_one] at h
-    exact not_compact_thick_of_invariant_unbounded Γ δ (height ξ) (hcontinuous ξ)
-      hinv c hh hthick hcompact
+    exact DifferentialGeometry.GroupAction.not_isCompact_thickPart_of_invariant_tendsto
+      Γ δ (height ξ) (hcontinuous ξ) hinv c hh hthick hcompact
   · push Not at hscale
     obtain ⟨γ, hγscale⟩ := hscale
     obtain ⟨η, hηξ, hη⟩ :=
@@ -101,6 +83,7 @@ theorem not_exists_common_boundary_fixed_of_isCompact_thick_part
         (tendsto_time_sub_inner_atTop_of_tendsto_kleinHomeomorph hc η hζη)
     have hthick := eventually_forall_le_dist_of_two_boundary_fixed Γ hfree ξ η hηξ.symm
       hξ hη hζξ hζη hc δ
-    exact not_compact_thick_of_invariant_unbounded Γ δ F hF hinv c hlim hthick hcompact
+    exact DifferentialGeometry.GroupAction.not_isCompact_thickPart_of_invariant_tendsto
+      Γ δ F hF hinv c hlim hthick hcompact
 
 end DifferentialGeometry.Hyperboloid

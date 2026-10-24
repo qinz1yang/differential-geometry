@@ -55,6 +55,8 @@ import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Topology.Covering.Metric
+import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -152,31 +154,12 @@ theorem proj_pathELength_eq
     {γ : ℝ → DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc (0 : ℝ) 1)) :
     pathELength I (proj ∘ γ) 0 1 = pathELength I γ 0 1 := by
-  rw [pathELength_eq_lintegral_mfderivWithin_Icc, pathELength_eq_lintegral_mfderivWithin_Icc]
-  rw [← MeasureTheory.restrict_Ioo_eq_restrict_Icc]
-  apply MeasureTheory.setLIntegral_congr_fun measurableSet_Ioo (fun t ht ↦ ?_)
-  have hproj_mfderiv : mfderiv I I (proj (X := M)) (γ t) = ContinuousLinearMap.id ℝ E :=
-    (hasMFDerivAt_proj (I := I) (M := M) (γ t)).mfderiv
-  have huniq : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) (Set.Icc (0 : ℝ) 1) t := by
-    rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]
-    exact uniqueDiffOn_Icc zero_lt_one t ⟨ht.1.le, ht.2.le⟩
-  have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) 1) t :=
-    hγ.mdifferentiableOn one_ne_zero t ⟨ht.1.le, ht.2.le⟩
-  have hcomp :
-      mfderivWithin 𝓘(ℝ, ℝ) I (proj (X := M) ∘ γ) (Set.Icc (0 : ℝ) 1) t =
-        (mfderiv I I (proj (X := M)) (γ t)).comp
-          (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) 1) t) :=
-    mfderiv_comp_mfderivWithin t
-      ((proj_contMDiff (I := I) (M := M)).mdifferentiable (by norm_num) (γ t)) hγdiff huniq
-  rw [hEnormBase ((proj (X := M) ∘ γ) t)
-        (mfderivWithin 𝓘(ℝ, ℝ) I (proj (X := M) ∘ γ) (Set.Icc (0 : ℝ) 1) t 1),
-      hEnormCover (γ t) (mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) 1) t 1)]
-  have hval :
-      mfderivWithin 𝓘(ℝ, ℝ) I (proj (X := M) ∘ γ) (Set.Icc (0 : ℝ) 1) t 1 =
-        mfderivWithin 𝓘(ℝ, ℝ) I γ (Set.Icc (0 : ℝ) 1) t 1 := by
-    rw [hcomp, hproj_mfderiv]; rfl
-  rw [hval]
-  rfl
+  exact pathELength_eq_of_isRiemannianCovering (p := proj)
+    proj_isCoveringMap (fun x => (hasMFDerivAt_proj (I := I) (M := M) x).mdifferentiableAt)
+    (fun x v => by
+      rw [(hasMFDerivAt_proj (I := I) (M := M) x).mfderiv, hEnormCover x v]
+      exact hEnormBase (proj x) ((ContinuousLinearMap.id ℝ E) v))
+    hγ
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -280,6 +263,8 @@ theorem tail_in_single_sheet
         (∀ z ∈ e.source, proj (X := M) z = e z) ∧
         (∀ᶠ n in Filter.atTop, x' n ∈ e.source) := by
   classical
+  have _hpc : PathConnectedSpace M :=
+    (pathConnectedSpace_iff_connectedSpace).mpr inferInstance
   let hRB : RiemannianBundle
       (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
         TangentSpace I x) :=
@@ -326,16 +311,13 @@ theorem tail_in_single_sheet
     infer_instance
   set p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M :=
     proj (X := M) with hp_def
-  have : Nonempty (p ⁻¹' {y}) := by
-    have hpc : PathConnectedSpace M :=
-      (pathConnectedSpace_iff_connectedSpace).mpr inferInstance
-    obtain ⟨γ0⟩ := PathConnectedSpace.joined (default : M) y
-    exact ⟨⟨⟨y, Path.Homotopic.Quotient.mk γ0⟩, rfl⟩⟩
   have hEC :
       IsEvenlyCovered p y (p ⁻¹' {y}) :=
     (UniversalCover.proj_isCoveringMap (X := M)) y
-  set t : Trivialization (p ⁻¹' {y}) p := hEC.toTrivialization with ht_def
-  have hyU : y ∈ t.baseSet := hEC.mem_toTrivialization_baseSet
+  obtain ⟨t, hyU, _htail_source⟩ :=
+    eventually_mem_trivialization_source_of_cauchySeq
+      (p := p) (UniversalCover.proj_isCoveringMap (X := M)) hCauchy
+      (by simpa [p] using hlim)
   set U : Set M := t.baseSet with hU_def
   have hUopen : IsOpen U := t.open_baseSet
   have hUnhds : U ∈ 𝓝 y := hUopen.mem_nhds hyU

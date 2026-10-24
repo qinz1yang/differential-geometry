@@ -2,6 +2,7 @@ import Lean.Elab.Tactic.Omega
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStraightening
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
 import DifferentialGeometry.Topology.Planar.RadialStraightening
+import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
 
 set_option autoImplicit false
 noncomputable section
@@ -19,25 +20,12 @@ private theorem range_le_of_not_surjective_coprod
     (hD₁ : Function.Injective D₁)
     (hnot : ¬ Function.Surjective (D₁.coprod (-D₂))) :
     LinearMap.range D₂.toLinearMap ≤ LinearMap.range D₁.toLinearMap := by
-  let S := LinearMap.range (D₁.coprod (-D₂)).toLinearMap
-  have h₁S : LinearMap.range D₁.toLinearMap ≤ S := by
-    rintro x ⟨z, rfl⟩
-    exact ⟨(z, 0), by simp⟩
-  have h₂S : LinearMap.range D₂.toLinearMap ≤ S := by
-    rintro x ⟨z, rfl⟩
-    exact ⟨(0, -z), by simp⟩
-  have hSne : S ≠ ⊤ := fun h => hnot (LinearMap.range_eq_top.mp h)
-  have hSdim : Module.finrank ℝ S < 3 := by
-    simpa only [finrank_top, hd3] using
-      Submodule.finrank_lt_finrank_of_lt (lt_top_iff_ne_top.mpr hSne)
-  have hDdim : Module.finrank ℝ (LinearMap.range D₁.toLinearMap) = 2 := by
-    rw [LinearMap.finrank_range_of_inj hD₁,
-      Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-  have hEq : LinearMap.range D₁.toLinearMap = S :=
-    Submodule.eq_of_le_of_finrank_eq h₁S (by
-      have := Submodule.finrank_mono h₁S
-      omega)
-  exact h₂S.trans hEq.ge
+  have hdim : Module.finrank ℝ E = Module.finrank ℝ ℂ + 1 := by
+    rw [hd3, Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
+  have hnot' : ¬ Function.Surjective ((D₁ : ℂ →ₗ[ℝ] E).coprod (-(D₂ : ℂ →ₗ[ℝ] E))) := by
+    change ¬ Function.Surjective (D₁.coprod (-D₂))
+    exact hnot
+  simpa only using LinearMap.range_le_of_not_surjective_coprod (W := ℂ) (E := E) hdim hD₁ hnot'
 
 private theorem comp_eq_of_not_transverse_of_projection_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -48,20 +36,22 @@ private theorem comp_eq_of_not_transverse_of_projection_eq
     (hnot : ¬ Function.Surjective (D₁.coprod (-D₂)))
     (hproj : (P.comp D₁).comp R₁ = (P.comp D₂).comp R₂) :
     D₁.comp R₁ = D₂.comp R₂ := by
-  have hD₁ : Function.Injective D₁ := by
+  have hdim : Module.finrank ℝ E = Module.finrank ℝ ℂ + 1 := by
+    rw [hd3, Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
+  have hP' : Function.Injective (((P : E →ₗ[ℝ] ℂ).comp (D₁ : ℂ →ₗ[ℝ] E))) := by
     intro x y hxy
-    exact hP.injective (congrArg P hxy)
-  have hrange := range_le_of_not_surjective_coprod D₁ D₂ hd3 hD₁ hnot
+    exact hP.injective hxy
+  have hnot' : ¬ Function.Surjective ((D₁ : ℂ →ₗ[ℝ] E).coprod (-(D₂ : ℂ →ₗ[ℝ] E))) := by
+    change ¬ Function.Surjective (D₁.coprod (-D₂))
+    exact hnot
+  have hproj' : (((P : E →ₗ[ℝ] ℂ).comp (D₁ : ℂ →ₗ[ℝ] E)).comp (R₁ : ℂ →ₗ[ℝ] ℂ)) =
+      (((P : E →ₗ[ℝ] ℂ).comp (D₂ : ℂ →ₗ[ℝ] E)).comp (R₂ : ℂ →ₗ[ℝ] ℂ)) := by
+    ext v
+    exact congrArg (fun L : ℂ →L[ℝ] ℂ => L v) hproj
+  have hsame := LinearMap.comp_eq_of_not_surjective_coprod_of_projection_eq
+    hdim hP' hnot' hproj'
   ext v
-  obtain ⟨w, hw⟩ := hrange (LinearMap.mem_range_self D₂.toLinearMap (R₂ v))
-  change D₁ w = D₂ (R₂ v) at hw
-  have hweq : w = R₁ v := by
-    apply hP.injective
-    change P (D₁ w) = P (D₁ (R₁ v))
-    rw [hw]
-    exact (congrArg (fun L : ℂ →L[ℝ] ℂ => L v) hproj).symm
-  change D₁ (R₁ v) = D₂ (R₂ v)
-  simpa only [hweq] using hw
+  exact LinearMap.ext_iff.mp hsame v
 
 theorem IsMorreyDisk.root_height_fderiv_eq_zero_of_not_transverse
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

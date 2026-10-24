@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.NativeRetainedBoundary
+import DifferentialGeometry.Topology.Manifold.Boundary.Map
 
 set_option autoImplicit false
 noncomputable section
@@ -26,12 +27,12 @@ def productBoundaryMap (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f) :
 
 omit [IsManifold IR ∞ M] [IsManifold IR ∞ N] in
 theorem productBoundaryMap_apply (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f) (b : BoundaryManifold IR M) :
-    (productBoundaryMap f hf b).val = f b.val := rfl
+    (productBoundaryMap f hf b).val = f b.val := by
+  exact boundaryMap_apply f hf b
 
 theorem productBoundaryMap_contMDiff (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f) :
-    ContMDiff (𝓡 2) (𝓡 2) ∞ (productBoundaryMap f hf) :=
-  contMDiff_intoIntrinsicBoundary (productBoundaryMap f hf)
-    (hf.contMDiff.comp (boundaryInclusion_contMDiff (I := IR) (M := M)))
+    ContMDiff (𝓡 2) (𝓡 2) ∞ (productBoundaryMap f hf) := by
+  exact boundaryMap_contMDiff (I := IR) (M := M) (N := N) f hf
 
 private def sourceInclusionDerivative (b : BoundaryManifold IR M) : E2 →L[ℝ] ER :=
   mfderiv (𝓡 2) IR (boundaryInclusion IR M) b
@@ -50,25 +51,10 @@ theorem productBoundaryMap_mfderiv_chain (f : M → N) (hf : IsLocalDiffeomorph 
     let DF : ER →L[ℝ] ER := mfderiv IR IR f b.val
     let DM : E2 →L[ℝ] ER := mfderiv (𝓡 2) IR (boundaryInclusion IR M) b
     DN.comp DB = DF.comp DM := by
-  have hN := mfderiv_comp b ((boundaryInclusion_contMDiff (I := IR) (M := N)).mdifferentiableAt (by simp))
-    ((productBoundaryMap_contMDiff f hf).mdifferentiableAt (by simp))
-  have hM := mfderiv_comp b (hf.contMDiff.mdifferentiableAt (by simp))
-    ((boundaryInclusion_contMDiff (I := IR) (M := M)).mdifferentiableAt (by simp))
-  exact hN.symm.trans hM
+  exact boundaryMap_mfderiv_chain (I := IR) (M := M) (N := N) f hf b
 
 theorem productBoundaryMap_mfderiv_bijective (f : M → N) (hf : IsLocalDiffeomorph IR IR ∞ f)
     (b : BoundaryManifold IR M) :
     Bijective (mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b) := by
-  have hchain : (targetInclusionDerivative (productBoundaryMap f hf b)).comp (restrictedDerivative f hf b) =
-      (ambientDerivative f b).comp (sourceInclusionDerivative b) := productBoundaryMap_mfderiv_chain f hf b
-  have hsrc : Injective (sourceInclusionDerivative b) := dincl_injective (I := IR) b
-  have hamb : Injective (ambientDerivative f b) := ((hf b.val).mfderivToContinuousLinearEquiv (by simp)).injective
-  have hbij : Injective (restrictedDerivative f hf b) := by
-    intro v w hvw
-    apply hsrc
-    apply hamb
-    have hv := congrArg (fun D : E2 →L[ℝ] ER => D v) hchain
-    have hw := congrArg (fun D : E2 →L[ℝ] ER => D w) hchain
-    exact hv.symm.trans ((congrArg (targetInclusionDerivative (productBoundaryMap f hf b)) hvw).trans hw)
-  exact (restrictedDerivative f hf b).toLinearMap.linearEquivOfInjective hbij rfl |>.bijective
+  exact boundaryMap_mfderiv_bijective (I := IR) (M := M) (N := N) f hf b
 end DifferentialGeometry.Topology.Manifold

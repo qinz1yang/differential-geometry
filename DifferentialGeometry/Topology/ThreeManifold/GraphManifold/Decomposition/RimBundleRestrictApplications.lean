@@ -29,9 +29,8 @@ theorem PreparedGraphManifoldRows.restrict_base_link (Pr : PreparedGraphManifold
     ∀ c : Pr.globalFaces.base,
       Bijective (mfderiv (𝓡 2) (𝓡 2)
         (Subtype.val : Pr.globalFaces.base → Pr.rows.circle.Base) c) :=
-  ⟨Pr.rows.circle.region_restrict _ Pr.globalFaces.cbase_subset,
-    Pr.rows.circle.restrictDomain_eq _, Pr.rows.circle.isOpenEmbedding_val _,
-    Pr.rows.circle.mfderiv_val_bijective _⟩
+  (Pr.rows.circle.toSmoothFiberBundle).restrict_link Pr.globalFaces.base
+    Pr.globalFaces.cbase_subset
 
 theorem PreparedGraphManifoldRows.restrict_base_trivialization (Pr : PreparedGraphManifoldRows W E)
     (b : Pr.globalFaces.base)
@@ -39,7 +38,8 @@ theorem PreparedGraphManifoldRows.restrict_base_trivialization (Pr : PreparedGra
       (Pr.rows.circle.restrictNeighborhood Pr.globalFaces.base b)) :
     ((Pr.rows.circle.restrictTrivialization Pr.globalFaces.base b x).1 :
         Pr.globalFaces.base) = Pr.rows.circle.restrictProj Pr.globalFaces.base x.val :=
-  Pr.rows.circle.restrictProjection_trivialization _ b x
+  (Pr.rows.circle.toSmoothFiberBundle).restrictProjection_trivialization
+    Pr.globalFaces.base b x
 
 theorem sphere_restrict_base_region
     (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores

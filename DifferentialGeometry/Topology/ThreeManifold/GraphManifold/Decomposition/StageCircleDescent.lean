@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Bundle.FibreConstant
 
 set_option autoImplicit false
 
@@ -42,44 +43,31 @@ theorem exists_descended_of_fibreConst (R : CircleBundle W)
     ∃ hb : R.Base → ℝ, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ hb N ∧
       ∀ x : R.domain, R.proj x ∈ N → f x.1 = hb (R.proj x) := by
   classical
-  let hb : R.Base → ℝ := fun b =>
-    if h : ∃ x : R.domain, R.proj x = b then f (Classical.choose h).1 else 0
-  have hspec : ∀ x : R.domain, R.proj x ∈ N → f x.1 = hb (R.proj x) := by
+  have hf' : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ (fun x : R.domain => f x.1)
+      ((fun x : R.domain => R.proj x) ⁻¹' (N : Set R.Base)) := by
     intro x hx
-    have h : ∃ y : R.domain, R.proj y = R.proj x := ⟨x, rfl⟩
-    change f x.1 = if h : ∃ y : R.domain, R.proj y = R.proj x then f (Classical.choose h).1
-      else 0
-    simp only [h, ↓reduceDIte]
-    exact hconst x _ hx (Classical.choose_spec h)
-  refine ⟨hb, ?_, hspec⟩
-  refine contMDiffOn_of_locally_contMDiffOn fun b₀ hb₀ => ?_
-  refine ⟨(R.neighborhood b₀ : Set R.Base), (R.neighborhood b₀).isOpen, R.mem_neighborhood b₀, ?_⟩
-  intro b hb'
-  refine ContMDiffAt.contMDiffWithinAt ?_
-  have hopen : IsOpen (R.tube (N : Set R.Base)) :=
-    R.domain.isOpen.isOpenMap_subtype_val _ (N.isOpen.preimage R.proj.continuous)
-  have hsm : ContMDiffAt (𝓡 2) 𝓘(ℝ, ℝ) ∞ (fun x : R.neighborhood b₀ => f (R.sectionAt b₀ x))
-      ⟨b, hb'.2⟩ := by
-    obtain ⟨h, hproj⟩ := R.proj_sectionAt b₀ ⟨b, hb'.2⟩
-    have hmem : R.sectionAt b₀ ⟨b, hb'.2⟩ ∈ R.tube (N : Set R.Base) :=
-      ⟨⟨_, h⟩, by
-        change R.proj ⟨_, h⟩ ∈ N
-        rw [hproj]
-        exact hb'.1, rfl⟩
-    exact ((hf.contMDiffAt (hopen.mem_nhds hmem)).comp _
-      ((R.contMDiff_sectionAt b₀) ⟨b, hb'.2⟩))
-  have hev : (fun x : R.neighborhood b₀ => f (R.sectionAt b₀ x)) =ᶠ[nhds ⟨b, hb'.2⟩]
-      fun x : R.neighborhood b₀ => hb x := by
-    have hN : IsOpen {x : R.neighborhood b₀ | x.1 ∈ N} := N.isOpen.preimage continuous_subtype_val
-    filter_upwards [hN.mem_nhds hb'.1] with x hx
-    obtain ⟨h, hproj⟩ := R.proj_sectionAt b₀ x
-    have := hspec ⟨_, h⟩ (by
-      rw [hproj]
-      exact hx)
-    rw [this]
-    change hb (R.proj ⟨_, h⟩) = hb x.1
-    rw [hproj]
-  exact contMDiffAt_subtype_iff.mp (hsm.congr_of_eventuallyEq hev.symm)
+    have hxmem : (x : W.Carrier) ∈ R.tube (N : Set R.Base) := ⟨x, hx, rfl⟩
+    have hopen : IsOpen (R.tube (N : Set R.Base)) :=
+      R.domain.isOpen.isOpenMap_subtype_val _ (N.isOpen.preimage R.proj.continuous)
+    exact ((contMDiffAt_subtype_iff (U := R.domain) (f := f) (x := x)).mpr
+      ((hf x.1 hxmem).contMDiffAt (hopen.mem_nhds hxmem))).contMDiffWithinAt
+  have hsec : ∀ b ∈ N, ∃ (U : TopologicalSpace.Opens R.Base) (s : U → R.domain),
+      b ∈ U ∧ ContMDiff (𝓡 2) W.model ∞ s ∧ ∀ c : U,
+        (fun x : R.domain => R.proj x) (s c) = c := by
+    intro b _
+    let s : R.neighborhood b → R.domain := fun c =>
+      ⟨R.sectionAt b c, (R.proj_sectionAt b c).choose⟩
+    have hs : ContMDiff (𝓡 2) W.model ∞ s :=
+      (ContMDiff.subtypeVal_comp_iff R.domain s).mp (R.contMDiff_sectionAt b)
+    refine ⟨R.neighborhood b, s, R.mem_neighborhood b, hs, ?_⟩
+    intro c
+    exact (R.proj_sectionAt b c).choose_spec
+  obtain ⟨hb, hbsm, hbdesc⟩ := DifferentialGeometry.Bundle.exists_contMDiffOn_descend_of_fibreConst
+    (IE := W.model) (IB := 𝓡 2) (π := fun x : R.domain => R.proj x)
+    (V := N) (hπ := R.proj_smooth) (hsec := hsec)
+    (f := fun x : R.domain => f x.1) (hf := hf')
+    (hconst := fun x y hx hy => hconst x y hx hy)
+  exact ⟨hb, hbsm, hbdesc⟩
 
 section Corner
 

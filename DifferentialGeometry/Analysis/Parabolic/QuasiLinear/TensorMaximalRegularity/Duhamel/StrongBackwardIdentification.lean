@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.T
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongSolution
+import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -167,39 +169,39 @@ theorem strongPair_zero (hT : 0 < T)
       t ∈ Icc (0 : ℝ) T → x.coeffFun i t = 0 := by
     intro i t ht
     have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, hT.le⟩
-    have hx0 : x.coeffFun i 0 = 0 := by
+    have hy0 : x.coeffFun i 0 = 0 := by
       change (u.toFun 0).coeff i = 0
       rw [timeH1.toFun_zero, hinit]
       rfl
-    have hsq : (x.coeffFun i t) ^ 2 =
-        ∫ τ in (0 : ℝ)..t, 2 * x.coeffFun i τ * (u.deriv τ).coeff i := by
-      have hsq0 := x.coeffFun_sq_eq i h0 ht
-      change (x.coeffFun i t) ^ 2 = (x.coeffFun i 0) ^ 2 +
-        ∫ τ in (0 : ℝ)..t, 2 * x.coeffFun i τ * (u.deriv τ).coeff i at hsq0
-      simpa only [hx0, pow_two, zero_mul, zero_add] using hsq0
-    have hsub : Set.Ioc (0 : ℝ) t ⊆ Set.Icc (0 : ℝ) T :=
-      fun τ hτ => ⟨le_of_lt hτ.1, le_trans hτ.2 ht.2⟩
-    have hmode' := ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub (hmode i)
-    have hint : (∫ τ in (0 : ℝ)..t,
-        2 * x.coeffFun i τ * (u.deriv τ).coeff i) ≤ 0 := by
-      rw [intervalIntegral.integral_of_le ht.1]
-      refine integral_nonpos_of_ae ?_
-      filter_upwards [hmode'] with τ hτ
-      change 2 * x.coeffFun i τ * (u.deriv τ).coeff i ≤ (0 : ℝ)
-      rw [hτ]
-      have hlam := tensor_lambda_nonneg (I := I) (M := M) i
-      have hnon : 0 ≤ 2 *
-          (TensorEigenIdx.lambda (I := I) (M := M) i * (x.coeffFun i τ) ^ 2) :=
-        mul_nonneg (by norm_num) (mul_nonneg hlam (sq_nonneg _))
-      calc
-        2 * x.coeffFun i τ *
-            (-TensorEigenIdx.lambda (I := I) (M := M) i * x.coeffFun i τ) =
-            -(2 * (TensorEigenIdx.lambda (I := I) (M := M) i *
-              (x.coeffFun i τ) ^ 2)) := by ring
-        _ ≤ 0 := neg_nonpos.mpr hnon
-    have hzsq : (x.coeffFun i t) ^ 2 = 0 :=
-      le_antisymm (by linarith [hsq, hint]) (sq_nonneg _)
-    exact sq_eq_zero_iff.mp hzsq
+    have hy : ∀ s ∈ Icc (0 : ℝ) T,
+        x.coeffFun i s = x.coeffFun i 0 + ∫ τ in (0 : ℝ)..s,
+          (x.lowRegularity.deriv τ).coeff i := by
+      intro s hs
+      have h := x.coeffFun_eq_integral i hs
+      have hinit : x.lowRegularity.initial.coeff i = x.coeffFun i 0 := by
+        change x.lowRegularity.initial.coeff i = (x.lowRegularity.toFun 0).coeff i
+        rw [timeH1.toFun_zero]
+      rw [hinit] at h
+      exact h
+    have hdint : ∀ s ∈ Icc (0 : ℝ) T,
+        IntervalIntegrable (fun τ => (x.lowRegularity.deriv τ).coeff i) volume
+          (0 : ℝ) s :=
+      fun s hs => x.intervalIntegrable_deriv_coeffFun i h0 hs
+    have hd : ∀ᵐ τ ∂volume, τ ∈ Ioc (0 : ℝ) T →
+        (x.lowRegularity.deriv τ).coeff i =
+          -TensorEigenIdx.lambda (I := I) (M := M) i * x.coeffFun i τ := by
+      have h := hmode i
+      change ∀ᵐ τ ∂(volume.restrict (Icc (0 : ℝ) T)),
+        (u.deriv τ).coeff i =
+          -TensorEigenIdx.lambda (I := I) (M := M) i * x.coeffFun i τ at h
+      rw [ae_restrict_iff' measurableSet_Icc] at h
+      filter_upwards [h] with τ hτ hτmem
+      exact hτ ⟨hτmem.1.le, hτmem.2⟩
+    exact DifferentialGeometry.Analysis.ODE.eq_zero_of_integral_deriv_eq_neg_mul
+      (y := fun s => x.coeffFun i s)
+      (d := fun s => (x.lowRegularity.deriv s).coeff i)
+      (lam := TensorEigenIdx.lambda (I := I) (M := M) i)
+      (T := T) hy hy0 hdint hd (tensor_lambda_nonneg (I := I) (M := M) i) t ht
   have hfield : field = 0 := by
     refine Lp.ext ?_
     have hzero := Lp.coeFn_zero
@@ -276,36 +278,32 @@ theorem strongPair_eq_duhamel (hT : 0 < T)
       timeScaleLaplacian (I := I) (M := M) a field + force) :
     field = maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force ∧
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ force := by
-  let ud := maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ force
-  let fd := maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force
-  have htraceD : timeH1.trace0 _ T ud =
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a ≤ a + 2 by linarith) u₀ := by
-    exact maximalRegularityDuhamelMap_trace0 (I := I) (M := M)
-      (a := a) hT u₀ force
-  have hlinkD :
-      timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          (show a ≤ a + 2 by linarith) fd =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T ud := by
-    exact duhamelField_pin (I := I) (M := M) hT h_compact u₀ force
-  have heqD : timeH1.timeDeriv _ T ud =
-      timeScaleLaplacian (I := I) (M := M) a fd + force := by
-    exact maximalRegularityDuhamelMap_timeDeriv_eq (I := I) (M := M)
-      (a := a) hT h_compact u₀ force
-  have hzeroTrace : timeH1.trace0 _ T (u - ud) = 0 := by
-    rw [map_sub, htrace, htraceD, sub_self]
-  have hzeroLink :
-      timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          (show a ≤ a + 2 by linarith) (field - fd) =
-        timeH1.toTimeL2 (TensorHs (I := I) (M := M) g r s a) T (u - ud) := by
-    rw [map_sub, map_sub, hlink, hlinkD]
-  have hzeroEq : timeH1.timeDeriv _ T (u - ud) =
-      timeScaleLaplacian (I := I) (M := M) a (field - fd) := by
-    rw [map_sub, map_sub, heq, heqD]
-    abel
-  rcases strongPair_zero (I := I) (M := M) hT (u - ud) (field - fd)
-      hzeroTrace hzeroLink hzeroEq with ⟨hu, hf⟩
-  exact ⟨sub_eq_zero.mp hf, sub_eq_zero.mp hu⟩
+  exact eq_duhamel_of_strongSolution
+    (Jinit := tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (show a ≤ a + 2 by linarith))
+    (J := timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (show a ≤ a + 2 by linarith))
+    (L := timeScaleLaplacian (I := I) (M := M) a)
+    (deriv := timeH1.timeDeriv _ T)
+    (trace0 := timeH1.trace0 _ T)
+    (link := timeH1.toTimeL2 _ T)
+    (duhamelField := fun u₀ force =>
+      maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ force)
+    (duhamelMap := fun u₀ force =>
+      maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ force)
+    u₀ force field u
+    (fun x y => map_sub _ x y)
+    (fun x y => map_sub _ x y)
+    (fun x y => map_sub _ x y)
+    (fun x y => map_sub _ x y)
+    (fun x y => map_sub _ x y)
+    (duhamelField_pin (I := I) (M := M) hT h_compact u₀ force)
+    (maximalRegularityDuhamelMap_trace0 (I := I) (M := M) (a := a) hT u₀ force)
+    (maximalRegularityDuhamelMap_timeDeriv_eq (I := I) (M := M) (a := a) hT h_compact u₀ force)
+    hlink htrace heq
+    (fun v w hvw htracew heqw => by
+      rcases strongPair_zero (I := I) (M := M) hT w v htracew hvw heqw with ⟨hw, hv⟩
+      exact ⟨hv, hw⟩)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem strongNemy_fixed {L : ℝ≥0}

@@ -622,90 +622,36 @@ private theorem harmonicMapFlowCovInner
       q.inner x (cotangentSharp (I := I) q x γ) w
     rw [inverseMetricSharpFib_inner, cotangentSharp_inner,
       cotangentToDualLinear_apply]
-  have hcoord := cotangentInner_eq_coord (I := I) q x
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-    (fun i j ↦ (gramMatrixAt (I := I) (M := M) q x)⁻¹ i j)
-    (harmonicMapFlowChartInv (I := I) (M := M) q x) α β
-  have htensor :
-      covariantTensorInnerPointwise (I := I) (M := M) 1 q x
-          (Tensor0SSpace.toModel α) (Tensor0SSpace.toModel β) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            (gramMatrixAt (I := I) (M := M) q x)⁻¹ i j *
-              cotangentToDual (I := I) α ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) *
-                cotangentToDual (I := I) β ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-    rw [tensorInnerPointwise_0s_succ]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [tensorInnerPointwise_0s_zero_arity]
-    have hα :
-        ((Tensor0SSpace.toModel α).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (fun k : Fin 0 ↦ Fin.elim0 k) =
-          cotangentToDual (I := I) α ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
-      rw [ContinuousMultilinearMap.curryLeft_apply,
-        Tensor0SSpace.toModel_apply_model_vector]
-      let X : TangentSpace I x :=
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-      have hvec :
-          (fun k : Fin 1 =>
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (@Fin.cons 0 (fun _ : Fin 1 => E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                (fun k : Fin 0 => Fin.elim0 k) k)) =
-            fun _ : Fin 1 => X := by
-        funext k
-        fin_cases k
-        rfl
-      rw [hvec]
-      calc
-        α (fun _ : Fin 1 => X) = cotangentToDual (I := I) α X :=
-          (cotangentToDual_apply (I := I) α X).symm
-        _ = cotangentToDual (I := I) α ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
-          with_unfolding_all
-            rfl
-    have hβ :
-        ((Tensor0SSpace.toModel β).curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
-            (fun k : Fin 0 ↦ Fin.elim0 k) =
-          cotangentToDual (I := I) β ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-      rw [ContinuousMultilinearMap.curryLeft_apply,
-        Tensor0SSpace.toModel_apply_model_vector]
-      let X : TangentSpace I x :=
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-      have hvec :
-          (fun k : Fin 1 =>
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (@Fin.cons 0 (fun _ : Fin 1 => E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-                (fun k : Fin 0 => Fin.elim0 k) k)) =
-            fun _ : Fin 1 => X := by
-        funext k
-        fin_cases k
-        rfl
-      rw [hvec]
-      calc
-        β (fun _ : Fin 1 => X) = cotangentToDual (I := I) β X :=
-          (cotangentToDual_apply (I := I) β X).symm
-        _ = cotangentToDual (I := I) β ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-          with_unfolding_all
-            rfl
-    rw [hα, hβ]
-    ring
-  calc
-    q.inner x
-        (inverseMetricSharpFib (I := I) q x α)
-        (inverseMetricSharpFib (I := I) q x β) =
-        cotangentInner (I := I) q x α β := by
-      rw [hsharp α, hsharp β]
-      rfl
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            (gramMatrixAt (I := I) (M := M) q x)⁻¹ i j *
-              cotangentToDual (I := I) α ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) *
-                cotangentToDual (I := I) β ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := hcoord
-    _ = covariantTensorInnerPointwise (I := I) (M := M) 1 q x
-          (Tensor0SSpace.toModel α) (Tensor0SSpace.toModel β) := htensor.symm
+  let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+    DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let gInv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun i j ↦ (gramMatrixAt (I := I) (M := M) q x)⁻¹ i j
+  have hinv : MetricInverseInBasis (I := I) q x basis gInv :=
+    harmonicMapFlowChartInv (I := I) (M := M) q x
+  have hcurry : ∀ (γ : Tensor0SSpace 1 I x) (i : Fin (Module.finrank ℝ E)),
+      (Tensor0SSpace.toModel γ).curryLeft
+          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+          (fun k : Fin 0 ↦ Fin.elim0 k) =
+        cotangentToDual (I := I) γ (basis i) := by
+    intro γ i
+    rw [ContinuousMultilinearMap.curryLeft_apply,
+      Tensor0SSpace.toModel_apply_model_vector, cotangentToDual_apply]
+    congr 1
+    funext k
+    fin_cases k
+    rfl
+  rw [hsharp α, hsharp β, ← cotangentInner_eq_sharp,
+    ← inner0S_one_eq_cotangent,
+    inner0S_eq_coord (I := I) q x 1 basis gInv hinv,
+    coordInner0S_one_eq]
+  rw [tensorInnerPointwise_0s_succ]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [tensorInnerPointwise_0s_zero_arity, hcurry α i, hcurry β j]
+  dsimp only [gInv]
+  ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [T2Space M]
   [SigmaCompactSpace M] [BoundarylessManifold I M] [ConnectedSpace M] in

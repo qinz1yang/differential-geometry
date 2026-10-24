@@ -9,6 +9,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
 import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Metric.Distance.Topology
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
+import DifferentialGeometry.Geometry.Coordinates.ChartContinuity
 
 set_option autoImplicit false
 
@@ -30,24 +31,9 @@ theorem chart_C0_of_dist (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     ∃ θ : ℝ, 0 < θ ∧ ∀ p ∈ K, ∀ q : H.Carrier,
       riemannianEDistOf H.metric p q < ENNReal.ofReal θ →
       q ∈ (extChartAt (𝓡 3) c).source ∧
-        ‖extChartAt (𝓡 3) c q - extChartAt (𝓡 3) c p‖ < θ₀ := by
-  have : LocallyCompactSpace H.Carrier :=
-    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) H.Carrier
-  have : RegularSpace H.Carrier := inferInstance
-  let _ : PseudoMetricSpace H.Carrier := H.metric.toPseudoMetricSpace
-  have hso : IsOpen (extChartAt (𝓡 3) c).source := by exact isOpen_extChartAt_source c
-  have hK' : IsCompact K := by exact hK
-  obtain ⟨δ₁, hδ₁, hδ₁s⟩ := hK'.exists_thickening_subset_open hso hKs
-  have hU := hK'.uniformContinuousAt_of_continuousAt (extChartAt (𝓡 3) c)
-    (fun a ha => by exact continuousAt_extChartAt' (hKs ha)) (Metric.dist_mem_uniformity hθ₀)
-  obtain ⟨δ₂, hδ₂, hδ₂U⟩ := Metric.mem_uniformity_dist.1 hU
-  refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, fun p hp q hpq => ?_⟩
-  have hd : dist p q < min δ₁ δ₂ := edist_lt_ofReal.1 hpq
-  refine ⟨hδ₁s (Metric.mem_thickening_iff.2 ⟨p, hp, ?_⟩), ?_⟩
-  · rw [dist_comm]; exact hd.trans_le (min_le_left _ _)
-  · have h := hδ₂U (a := p) (b := q) (hd.trans_le (min_le_right _ _)) hp
-    rw [Set.mem_ofPred_eq, dist_comm, dist_eq_norm] at h
-    exact h
+        ‖extChartAt (𝓡 3) c q - extChartAt (𝓡 3) c p‖ < θ₀ :=
+  DifferentialGeometry.Geometry.exists_dist_lt_of_chart_sub_lt H.metric c hK hKs hθ₀
+
 
 theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {Kc : Set E3} (hKc : IsCompact Kc) (hKct : Kc ⊆ (extChartAt (𝓡 3) c).target)
@@ -55,25 +41,9 @@ theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrie
     ∃ τ : ℝ, 0 < τ ∧ ∀ y ∈ Kc, ∀ z : E3, ‖z - y‖ < τ →
       z ∈ (extChartAt (𝓡 3) c).target ∧
         riemannianEDistOf H.metric ((extChartAt (𝓡 3) c).symm y)
-          ((extChartAt (𝓡 3) c).symm z) < ENNReal.ofReal ρ := by
-  have : LocallyCompactSpace H.Carrier :=
-    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) H.Carrier
-  have : RegularSpace H.Carrier := inferInstance
-  let _ : PseudoMetricSpace H.Carrier := H.metric.toPseudoMetricSpace
-  obtain ⟨δ₁, hδ₁, hδ₁s⟩ := hKc.exists_thickening_subset_open (isOpen_extChartAt_target c) hKct
-  have hca : ∀ a ∈ Kc, ContinuousAt (extChartAt (𝓡 3) c).symm a := by
-    intro a ha
-    exact (continuousOn_extChartAt_symm c).continuousAt
-      ((isOpen_extChartAt_target c).mem_nhds (hKct ha))
-  have hU := hKc.uniformContinuousAt_of_continuousAt (extChartAt (𝓡 3) c).symm hca
-    (Metric.dist_mem_uniformity hρ)
-  obtain ⟨δ₂, hδ₂, hδ₂U⟩ := Metric.mem_uniformity_dist.1 hU
-  refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, fun y hy z hz => ?_⟩
-  have hd : dist y z < min δ₁ δ₂ := by rw [dist_comm, dist_eq_norm]; exact hz
-  refine ⟨hδ₁s (Metric.mem_thickening_iff.2 ⟨y, hy, ?_⟩), ?_⟩
-  · rw [dist_comm]; exact hd.trans_le (min_le_left _ _)
-  · have h := hδ₂U (a := y) (b := z) (hd.trans_le (min_le_right _ _)) hy
-    exact edist_lt_ofReal.2 h
+          ((extChartAt (𝓡 3) c).symm z) < ENNReal.ofReal ρ :=
+  DifferentialGeometry.Geometry.exists_riemannianEDist_lt_of_chart_sub_lt
+    H.metric c hKc hKct hρ
 
 theorem approximatesLinearOn_of_fderiv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : E → E} {s : Set E} (hs : Convex ℝ s) (hd : ∀ y ∈ s, DifferentiableAt ℝ u y)

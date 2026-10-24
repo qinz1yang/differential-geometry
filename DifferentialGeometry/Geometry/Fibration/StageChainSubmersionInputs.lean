@@ -52,7 +52,9 @@ theorem orthogonalProjectionOnto_graph {H : Type*} [NormedAddCommGroup H]
     (n : Lᗮ) :
     L.orthogonalProjectionOnto (x + orthogonalCoordinateSum L (t, n) - x) = t := by
   rw [add_sub_cancel_left]
-  exact orthogonalProjectionOnto_add_orthogonal L t n
+  apply Subtype.ext
+  change L.starProjection ((t : H) + (n : H)) = (t : H)
+  exact Submodule.eq_starProjection_of_mem_orthogonal' t.2 n.2 rfl
 
 theorem Cfs15StageOutput.ambient_tangent_coframe {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]

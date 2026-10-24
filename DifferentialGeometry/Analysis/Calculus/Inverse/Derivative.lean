@@ -1,4 +1,7 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Congr
 
 section
 
@@ -34,6 +37,30 @@ theorem fderiv_ne_zero_of_differentiable_symm [Nontrivial F]
   exact hv hc.symm
 
 end OpenPartialHomeomorph
+
+namespace HasFDerivAt
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {f : E → F} {g : F → E} {f' : E →L[ℝ] F} {g' : F →L[ℝ] E} {x : E}
+
+theorem injective_of_leftInverse (hf : HasFDerivAt f f' x)
+    (hg : HasFDerivAt g g' (f x))
+    (h : ∀ᶠ y in 𝓝 x, g (f y) = y) : Function.Injective f' := by
+  have hcomp : HasFDerivAt (g ∘ f) (g'.comp f') x := HasFDerivAt.comp x hg hf
+  have hid : HasFDerivAt (g ∘ f) (ContinuousLinearMap.id ℝ E) x :=
+    (hasFDerivAt_id x).congr_of_eventuallyEq h
+  have hderiv : g'.comp f' = ContinuousLinearMap.id ℝ E := hcomp.unique hid
+  intro u v huv
+  have h1 := congrArg (fun L : E →L[ℝ] E => L u) hderiv
+  have h2 := congrArg (fun L : E →L[ℝ] E => L v) hderiv
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at h1 h2
+  calc
+    u = g' (f' u) := h1.symm
+    _ = g' (f' v) := by rw [huv]
+    _ = v := h2
+
+end HasFDerivAt
 
 end
 

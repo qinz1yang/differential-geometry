@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import DifferentialGeometry.Topology.Manifold.Quotient
 
 noncomputable section
 
@@ -22,19 +23,9 @@ theorem contMDiff_of_lift_through_localDiffeomorph
     {L : ModelWithCorners ℝ G H''}
     {p : N → M} (hp : IsLocalDiffeomorph L J ∞ p)
     {f : W → M} (hf : ContMDiff I J ∞ f)
-    (g : C(W, N)) (hpg : ∀ x, p (g x) = f x) : ContMDiff I L ∞ g := by
-  intro x
-  obtain ⟨φ, hx, hφ⟩ := hp (g x)
-  have hfx : f x ∈ φ.target := by
-    rw [← hpg x, hφ hx]
-    exact φ.map_source hx
-  have hs := (φ.contMDiffOn_invFun.contMDiffAt (φ.open_target.mem_nhds hfx)).comp x
-    (hf x)
-  apply hs.congr_of_eventuallyEq
-  filter_upwards [g.continuous.continuousAt.preimage_mem_nhds (φ.open_source.mem_nhds hx)] with y hy
-  change g y = φ.symm (f y)
-  rw [← hpg y, hφ hy]
-  exact (φ.left_inv hy).symm
+    (g : C(W, N)) (hpg : ∀ x, p (g x) = f x) : ContMDiff I L ∞ g :=
+  IsLocalDiffeomorph.contMDiff_of_continuous_of_comp hp g.continuous
+    (by simpa only [Function.comp_def, hpg] using hf) le_rfl
 
 theorem exists_smooth_lift_of_simplyConnected
     {E F G H H' H'' W M N : Type*}
@@ -70,18 +61,8 @@ theorem contMDiff_one_of_lift_through_localDiffeomorph
     {L : ModelWithCorners ℝ G H''}
     {p : N → M} (hp : IsLocalDiffeomorph L J ∞ p)
     {f : W → M} (hf : ContMDiff I J 1 f)
-    (g : C(W, N)) (hpg : ∀ x, p (g x) = f x) : ContMDiff I L 1 g := by
-  intro x
-  obtain ⟨φ, hx, hφ⟩ := hp (g x)
-  have hfx : f x ∈ φ.target := by
-    rw [← hpg x, hφ hx]
-    exact φ.map_source hx
-  have hs := ((φ.contMDiffOn_invFun.contMDiffAt (φ.open_target.mem_nhds hfx)).of_le
-    (by norm_num)).comp x (hf x)
-  refine hs.congr_of_eventuallyEq ?_
-  filter_upwards [g.continuous.continuousAt.preimage_mem_nhds (φ.open_source.mem_nhds hx)] with y hy
-  change g y = φ.symm (f y)
-  rw [← hpg y, hφ hy]
-  exact (φ.left_inv hy).symm
+    (g : C(W, N)) (hpg : ∀ x, p (g x) = f x) : ContMDiff I L 1 g :=
+  IsLocalDiffeomorph.contMDiff_of_continuous_of_comp hp g.continuous
+    (by simpa only [Function.comp_def, hpg] using hf) (by exact WithTop.coe_le_coe.mpr le_top)
 
 end DifferentialGeometry.Topology

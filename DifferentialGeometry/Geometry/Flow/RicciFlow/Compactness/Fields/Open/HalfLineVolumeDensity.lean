@@ -7,7 +7,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle Set
+open _root_.Bundle Set
 open Geometry.Curvature Geometry.Connection Geometry.Operator Integral.Measure
 open Tensor.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology

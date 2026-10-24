@@ -113,9 +113,8 @@ theorem isSmoothEmbedding_of_injective_mfderiv
     [IsManifold I ∞ M] [IsManifold J ∞ N]
     {f : M → N} (hf : ContMDiff I J ∞ f) (hinj : Injective f)
     (himm : ∀ x, Injective (mfderiv I J f x))
-    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) : IsSmoothEmbedding I J ∞ f := by
-  have hloc := isLocalDiffeomorph_of_injective_mfderiv f hf himm hdim
-  exact ⟨isImmersion_of_isLocalDiffeomorph hloc,
-    (hloc.isLocalHomeomorph.isOpenEmbedding_of_injective hinj).isEmbedding⟩
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) : IsSmoothEmbedding I J ∞ f :=
+  isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
+    (isLocalDiffeomorph_of_injective_mfderiv f hf himm hdim) hinj
 
 end DifferentialGeometry.Topology.Manifold

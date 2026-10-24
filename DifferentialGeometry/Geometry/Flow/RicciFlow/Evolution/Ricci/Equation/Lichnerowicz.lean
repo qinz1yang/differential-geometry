@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Tensor.Algebra.SymmetricContraction
+import DifferentialGeometry.Geometry.Operator.LichnerowiczLaplacian
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -11,6 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Lichnerowicz
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff BigOperators
 
@@ -197,6 +200,27 @@ def lichnerowiczRHSInFrame
     ricciLeftActionCompInFrame (I := I) S gInv frame h t x i j -
     ricciRightActionCompInFrame (I := I) S gInv frame h t x i j
 
+omit [DecidableEq Idx] in
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem lichnerowiczRHSInFrame_eq_lichnerowiczLaplacian
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
+    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
+    (frame : Idx -> (x : M) -> TangentSpace I x)
+    (roughLapH h hRaised : Real -> M -> Idx -> Idx -> Real)
+    (t : Real) (x : M) (i j : Idx) :
+    lichnerowiczRHSInFrame (I := I) S Rm04 gInv frame roughLapH h hRaised t x i j =
+      lichnerowiczLaplacian
+        (fun i k j l =>
+          DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x i k j l)
+        (fun a b => gInv t x a b)
+        (fun a b => ricciCompInFrame (I := I) S frame t x a b)
+        (fun a b => h t x a b)
+        (fun a b => hRaised t x a b)
+        (fun a b => roughLapH t x a b) i j :=
+  rfl
+
 def RicciLichnerowiczEquationInFrame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -266,44 +290,11 @@ theorem ricciRightActionCompInFrame_eq_quadratic_of_symm
         (ricciCompInFrame (I := I) S frame) t x i j =
       ricciQuadraticCompInFrame (I := I) S gInv frame t x i j := by
   unfold ricciRightActionCompInFrame ricciQuadraticCompInFrame ricciOneUpCompInFrame
-  calc
-    (∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x j a) *
-          ricciCompInFrame (I := I) S frame t x k i)
-        =
-      ∑ k : Idx, ∑ a : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [hRic t x j a, hRic t x k i]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          rw [Finset.sum_comm]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x a k *
-          ricciCompInFrame (I := I) S frame t x i k *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [hInv t x k a]
-          ring
-    _ = ∑ a : Idx,
-        (∑ k : Idx,
-          gInv t x a k * ricciCompInFrame (I := I) S frame t x i k) *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [Finset.sum_mul]
-    _ = ∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x i a) *
-          ricciCompInFrame (I := I) S frame t x k j := by
-          rfl
+  exact DifferentialGeometry.Tensor.symmetric_contraction_comm
+    (G := fun k a : Idx => gInv t x k a)
+    (H := fun a b : Idx => ricciCompInFrame (I := I) S frame t x a b)
+    (fun a b => hInv t x a b) (fun a b => hRic t x a b) i j
+
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -321,44 +312,11 @@ theorem ricciRightActionCompInFrame_eq_quadratic_at
         (ricciCompInFrame (I := I) S frame) t x i j =
       ricciQuadraticCompInFrame (I := I) S gInv frame t x i j := by
   unfold ricciRightActionCompInFrame ricciQuadraticCompInFrame ricciOneUpCompInFrame
-  calc
-    (∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x j a) *
-          ricciCompInFrame (I := I) S frame t x k i)
-        =
-      ∑ k : Idx, ∑ a : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [hRic j a, hRic k i]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          rw [Finset.sum_comm]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x a k *
-          ricciCompInFrame (I := I) S frame t x i k *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [hInv k a]
-          ring
-    _ = ∑ a : Idx,
-        (∑ k : Idx,
-          gInv t x a k * ricciCompInFrame (I := I) S frame t x i k) *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [Finset.sum_mul]
-    _ = ∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x i a) *
-          ricciCompInFrame (I := I) S frame t x k j := by
-          rfl
+  exact DifferentialGeometry.Tensor.symmetric_contraction_comm
+    (G := fun k a : Idx => gInv t x k a)
+    (H := fun a b : Idx => ricciCompInFrame (I := I) S frame t x a b)
+    hInv hRic i j
+
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -376,44 +334,69 @@ private theorem rightActAt
         (ricciCompInFrame (I := I) S frame) t x i j =
       ricciQuadraticCompInFrame (I := I) S gInv frame t x i j := by
   unfold ricciRightActionCompInFrame ricciQuadraticCompInFrame ricciOneUpCompInFrame
+  exact DifferentialGeometry.Tensor.symmetric_contraction_comm
+    (G := fun k a : Idx => gInv t x k a)
+    (H := fun a b : Idx => ricciCompInFrame (I := I) S frame t x a b)
+    hInv hRic i j
+
+
+omit [DecidableEq Idx] in
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem lichnerowiczRHSInFrame_eq_ricciEvolutionRHSInFrame_of_actions
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
+    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
+    (frame : Idx -> (x : M) -> TangentSpace I x)
+    (roughLapRic : Real -> M -> Idx -> Idx -> Real)
+    (t : Real) (x : M) (i j : Idx)
+    (_h_left : ricciLeftActionCompInFrame (I := I) S gInv frame
+        (ricciCompInFrame (I := I) S frame) t x i j =
+      ricciQuadraticCompInFrame (I := I) S gInv frame t x i j)
+    (h_right : ricciRightActionCompInFrame (I := I) S gInv frame
+        (ricciCompInFrame (I := I) S frame) t x i j =
+      ricciQuadraticCompInFrame (I := I) S gInv frame t x i j) :
+    lichnerowiczRHSInFrame (I := I) S Rm04 gInv frame roughLapRic
+        (ricciCompInFrame (I := I) S frame)
+        (raisedRicciCompInFrame (I := I) S gInv frame) t x i j =
+      ricciEvolutionRHSInFrame (I := I) S Rm04 gInv frame roughLapRic t x i j := by
   calc
-    (∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x j a) *
-          ricciCompInFrame (I := I) S frame t x k i)
-        =
-      ∑ k : Idx, ∑ a : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [hRic j a, hRic k i]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          rw [Finset.sum_comm]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x a k *
-          ricciCompInFrame (I := I) S frame t x i k *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [hInv k a]
-          ring
-    _ = ∑ a : Idx,
-        (∑ k : Idx,
-          gInv t x a k * ricciCompInFrame (I := I) S frame t x i k) *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [Finset.sum_mul]
-    _ = ∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x i a) *
-          ricciCompInFrame (I := I) S frame t x k j := by
-          rfl
+    lichnerowiczRHSInFrame (I := I) S Rm04 gInv frame roughLapRic
+        (ricciCompInFrame (I := I) S frame)
+        (raisedRicciCompInFrame (I := I) S gInv frame) t x i j =
+        lichnerowiczLaplacian
+          (fun i k j l =>
+            DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x i k j l)
+          (fun a b => gInv t x a b)
+          (fun a b => ricciCompInFrame (I := I) S frame t x a b)
+          (fun a b => ricciCompInFrame (I := I) S frame t x a b)
+          (fun a b => raisedRicciCompInFrame (I := I) S gInv frame t x a b)
+          (fun a b => roughLapRic t x a b) i j :=
+      lichnerowiczRHSInFrame_eq_lichnerowiczLaplacian
+        (I := I) S Rm04 gInv frame roughLapRic
+        (ricciCompInFrame (I := I) S frame)
+        (raisedRicciCompInFrame (I := I) S gInv frame) t x i j
+    _ = evolutionComponent
+          (fun i k j l =>
+            DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x i k j l)
+          (fun a b => gInv t x a b)
+          (fun a b => ricciCompInFrame (I := I) S frame t x a b)
+          (fun a b => raisedRicciCompInFrame (I := I) S gInv frame t x a b)
+          (fun a b => roughLapRic t x a b) i j :=
+      lichnerowiczLaplacian_eq_evolution_of_actions
+        (fun i k j l =>
+          DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x i k j l)
+        (fun a b => gInv t x a b)
+        (fun a b => ricciCompInFrame (I := I) S frame t x a b)
+        (fun a b => ricciCompInFrame (I := I) S frame t x a b)
+        (fun a b => raisedRicciCompInFrame (I := I) S gInv frame t x a b)
+        (fun a b => roughLapRic t x a b) i j
+        (by rfl)
+        (by
+          simpa only [ricciCompositionRight, tensorOneUp, quadraticContraction,
+            ricciRightActionCompInFrame, ricciOneUpCompInFrame,
+            ricciQuadraticCompInFrame] using h_right)
+    _ = ricciEvolutionRHSInFrame (I := I) S Rm04 gInv frame roughLapRic t x i j := rfl
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -437,10 +420,10 @@ theorem ricciLichnerowiczSpecializesInFrame_of_actions
     RicciLichnerowiczSpecializesInFrame
       (I := I) S Rm04 gInv frame roughLapRic := by
   intro t x i j
-  simp [lichnerowiczRHSInFrame,
-    ricciEvolutionRHSInFrame, rmRicciContractionCompInFrame,
-    h_left t x i j, h_right t x i j]
-  ring
+  exact lichnerowiczRHSInFrame_eq_ricciEvolutionRHSInFrame_of_actions
+    (I := I) S Rm04 gInv frame roughLapRic t x i j
+    (h_left t x i j) (h_right t x i j)
+
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -768,10 +751,9 @@ theorem ricciLichAt
           (raisedRicciCompInFrame (I := I) S gInv frame)
           (t : Real) x i j =
         ricciEvolutionRHSInFrame (I := I) S Rm04 gInv frame roughLapRic
-          (t : Real) x i j := by
-    simp [lichnerowiczRHSInFrame, ricciEvolutionRHSInFrame,
-      rmRicciContractionCompInFrame, hLeft, hRight]
-    ring
+          (t : Real) x i j :=
+    lichnerowiczRHSInFrame_eq_ricciEvolutionRHSInFrame_of_actions
+      (I := I) S Rm04 gInv frame roughLapRic (t : Real) x i j hLeft hRight
   exact hRicci.congr_deriv hSpec.symm
 
 omit [SigmaCompactSpace M] in

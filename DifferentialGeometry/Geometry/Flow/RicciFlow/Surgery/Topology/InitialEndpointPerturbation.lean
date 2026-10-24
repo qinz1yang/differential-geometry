@@ -25,7 +25,8 @@ theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (
         G.flow.base.metric 0 = H.initialMetric 0 →
         ∀ τ, 0 ≤ τ → τ < e → τ ≤ η → ∀ x : (H.stage 0).Carrier,
           normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2 := by
-  obtain ⟨η, K, hη, hK⟩ := P.exists_uniform_initial_curvature_bound g
+  obtain ⟨η, K, hη, -, hK⟩ :=
+    DifferentialGeometry.PDE.RicciFlow.exists_uniform_short_time_curvature_bound P g
   refine ⟨η, max K 0, hη, le_max_right _ _, ?_⟩
   intro H A e G hG τ hτ0 hτe hτη x
   let F := G.pullback A.map
@@ -35,7 +36,7 @@ theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (
     rw [OrientedThreeStage.IncomingSlab.pullback_metric, Diffeomorph.pullbackMetricCross_inner, hG]
     exact A.metric_eq y v w
   obtain ⟨y, rfl⟩ := A.map.surjective x
-  have hbound := (hK e F hinit τ hτ0 hτe hτη y).2
+  have hbound := (hK F hinit τ ⟨hτ0, hτη⟩ hτe y).1
   have hlocal : F.flow.base.metric τ =
       localPullMetric (G.flow.base.metric τ) A.map A.map.isLocalDiffeomorph := by
     apply SmoothRiemannianMetric.ext_inner

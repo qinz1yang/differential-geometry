@@ -7,6 +7,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifferenc
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermAlgebra
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+import DifferentialGeometry.Geometry.Metric.Perturbation.ConvexPath
+import DifferentialGeometry.Geometry.Metric.TensorInner.BilinearFormBounds
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -246,7 +248,8 @@ private lemma lieCorrectionZero_riemannianFiberNormSq_ccTensor02Symm_zero_le (g 
     rfl
   have hcomp : ∀ (K : Fin 0 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g x 0 2
-        ((ccTensor02Symm (I := I) (M := M) g T).toSection x) n e K J) ^ 2 ≤ δ ^ 2 := by
+        ((ccTensor02Symm (I := I) (M := M) g T).toSection x) n e K J) ^ 2 =
+        (ccTensorBilinSymm (I := I) g T x (e (J 0)) (e (J 1))) ^ 2 := by
     intro K J
     have hval : fiberNormSqComponent (I := I) (M := M) g x 0 2
         ((ccTensor02Symm (I := I) (M := M) g T).toSection x) n e K J =
@@ -278,29 +281,40 @@ private lemma lieCorrectionZero_riemannianFiberNormSq_ccTensor02Symm_zero_le (g 
           (ccTensor02Symm (I := I) (M := M) g T) x (e (J 0)) (e (J 1))]
       rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g T x (e (J 0)) (e (J 1))]
     rw [hval]
+  have hcollapse :
+      (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
+        (fiberNormSqComponent (I := I) (M := M) g x 0 2
+          ((ccTensor02Symm (I := I) (M := M) g T).toSection x) n e K J) ^ 2) =
+      ∑ J : Fin 2 → Fin n,
+        (ccTensorBilinSymm (I := I) g T x (e (J 0)) (e (J 1))) ^ 2 := by
+    let f0 : Fin 0 → Fin n := fun j => Fin.elim0 j
+    rw [Finset.sum_eq_single f0]
+    · exact Finset.sum_congr rfl fun J _ => hcomp f0 J
+    · intro b _ hb
+      exact absurd (Subsingleton.elim b f0) hb
+    · intro h
+      exact absurd (Finset.mem_univ _) h
+  rw [hcollapse]
+  have hJ : ∀ J : Fin 2 → Fin n,
+      |ccTensorBilinSymm (I := I) g T x (e (J 0)) (e (J 1))| ≤ δ := by
+    intro J
     have habs := hbound x (e (J 0)) (e (J 1))
     have h00 : g.inner x (e (J 0)) (e (J 0)) = 1 := by
       rw [horth (J 0) (J 0), ite_eq_left rfl]
     have h11 : g.inner x (e (J 1)) (e (J 1)) = 1 := by
       rw [horth (J 1) (J 1), ite_eq_left rfl]
     rw [h00, h11, Real.sqrt_one, mul_one, mul_one] at habs
-    have := abs_nonneg (ccTensorBilinSymm (I := I) g T x (e (J 0)) (e (J 1)))
-    nlinarith [habs, sq_abs (ccTensorBilinSymm (I := I) g T x (e (J 0)) (e (J 1)))]
-  calc (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g x 0 2
-          ((ccTensor02Symm (I := I) (M := M) g T).toSection x) n e K J) ^ 2)
-      ≤ ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n, δ ^ 2 :=
-        Finset.sum_le_sum fun K _ => Finset.sum_le_sum fun J _ => hcomp K J
-    _ = (Fintype.card (Fin 0 → Fin n) : ℝ) * ((Fintype.card (Fin 2 → Fin n) : ℝ) * δ ^ 2) := by
-        rw [Finset.sum_const, Finset.sum_const]
-        simp only [Finset.card_univ, nsmul_eq_mul]
-    _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2 := by
-        have hc0 : (Fintype.card (Fin 0 → Fin n) : ℝ) = 1 := by simp
-        have hc2 : (Fintype.card (Fin 2 → Fin n) : ℝ) = (n : ℝ) ^ 2 := by
-          simp only [Fintype.card_fun, Fintype.card_fin]
-          push_cast
-          ring
-        rw [hc0, hc2, one_mul, hnE]
+    exact habs
+  have hmain := DifferentialGeometry.TensorMetric.sum_sq_le_card_mul_sq
+    (ι := Fin 2 → Fin n)
+    (f := fun J : Fin 2 → Fin n =>
+      ccTensorBilinSymm (I := I) g T x (e (J 0)) (e (J 1))) hδ0 hJ
+  have hcard : (Fintype.card (Fin 2 → Fin n) : ℝ) = (n : ℝ) ^ 2 := by
+    simp only [Fintype.card_fun, Fintype.card_fin]
+    push_cast
+    ring
+  rw [hcard] at hmain
+  simpa only [hnE] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lieCorrectionZero_WB_bounds (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
@@ -5301,8 +5315,10 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
       (|1 - s| * δ' + |s| * δ) := by
+    have hseg := (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
+      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).1
     rw [hPc_def]
-    exact convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
+    simpa only [abs_of_nonneg h1ms, abs_of_nonneg hs0] using hseg
   set δP : ℝ := max (|1 - s| * δ' + |s| * δ) 0 with hδP_def
   have hδP_nn : 0 ≤ δP := le_max_right _ _
   have hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
@@ -5323,25 +5339,9 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j Pc‖ ≤ R := by
     intro j hj
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j Pc
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [hPc_def]
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+    rw [hPc_def]
+    exact (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
+      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).2 j hj
   obtain ⟨hvb0, hvbL2⟩ := hvb g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨ham0, hamL2⟩ := ham g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨hri0, hriL2⟩ := hri g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
@@ -5541,8 +5541,10 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
       (|1 - s| * δ' + |s| * δ) := by
+    have hseg := (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
+      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).1
     rw [hPc_def]
-    exact convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
+    simpa only [abs_of_nonneg h1ms, abs_of_nonneg hs0] using hseg
   set δP : ℝ := max (|1 - s| * δ' + |s| * δ) 0 with hδP_def
   have hδP_nn : 0 ≤ δP := le_max_right _ _
   have hδP_bound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
@@ -5563,25 +5565,9 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j Pc‖ ≤ R := by
     intro j hj
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j Pc
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [hPc_def]
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+    rw [hPc_def]
+    exact (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
+      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).2 j hj
   obtain ⟨hvb0, hvbL2⟩ := hvb g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨ham0, hamL2⟩ := ham g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨hri0, hriL2⟩ := hri g₁ Pc htie hδP_le hδP_nn hδP_bound hPball

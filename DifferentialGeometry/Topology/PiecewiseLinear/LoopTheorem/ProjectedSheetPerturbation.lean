@@ -8,6 +8,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
 import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
+import DifferentialGeometry.Topology.PiecewiseLinear.CrossingStability
 
 open Set Topology Metric
 
@@ -80,50 +81,6 @@ private theorem exists_homeomorph_adjust_displacement_preserving_halfSpace
     have hFinv : F.symm x = x := by rw [← hFx, F.symm_apply_apply, hFx]
     rw [hFinv, hformula, hax, add_zero]
 
-private theorem crossing_of_small_displacement
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (P : Submodule ℝ E) (ℓ : E →L[ℝ] ℝ)
-    (hP : Module.finrank ℝ P = 2) (hdim : Module.finrank ℝ E = 3) {d : E}
-    (hd : d ∈ P) (hℓd : ℓ d = 1)
-    {a : E → E} (ha : IsPiecewiseAffineOn a univ) {k : NNReal}
-    (halip : LipschitzWith k a) (hk : (‖ℓ‖₊ * k) * ‖d‖₊ < 1)
-    (h : E ≃ₜ E) (hh : IsPLHomeomorphOn h univ univ)
-    (hformula : ∀ x, h x = x + a x) :
-    ∀ y ∈ h '' (P : Set E) ∩ (LinearMap.ker ℓ.toLinearMap : Set E),
-      HasPLCrossingAt (h '' (P : Set E)) (LinearMap.ker ℓ.toLinearMap) y := by
-  obtain ⟨H, hH, hHP, hHℓ, -, -⟩ :=
-    exists_homeomorph_adjust_displacement_preserving_halfSpace P ℓ 0 hd hℓd rfl
-      ha halip hk h hh hformula (fun _ => ⟨Iff.rfl, Iff.rfl⟩)
-  have hHQ : H '' (LinearMap.ker ℓ.toLinearMap : Set E) = LinearMap.ker ℓ.toLinearMap := by
-    ext x
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      change ℓ (H z) = 0
-      rw [hHℓ]
-      exact hz
-    · intro hx
-      refine ⟨H.symm x, ?_, H.apply_symm_apply x⟩
-      change ℓ (H.symm x) = 0
-      rw [← hHℓ, H.apply_symm_apply]
-      exact hx
-  intro y hy
-  have hxP : H.symm y ∈ P := by
-    obtain ⟨z, hz, heq⟩ := hHP.symm ▸ hy.1
-    rwa [← heq, H.symm_apply_apply]
-  have hxQ : ℓ (H.symm y) = 0 := by
-    rw [← hHℓ, H.apply_symm_apply]
-    exact hy.2
-  have hc : HasPLCrossingAt (P : Set E) (LinearMap.ker ℓ.toLinearMap) (H.symm y) := by
-    have hℓdne : ℓ d ≠ 0 := by rw [hℓd]; exact one_ne_zero
-    apply (hasPLCrossingAt_affineSubspace_fiber P hP hdim ℓ.toLinearMap hd hℓdne
-      (H.symm y)).congr
-    · exact Filter.Eventually.of_forall fun z => P.sub_mem_iff_left hxP
-    · exact Filter.Eventually.of_forall fun z => by
-        change ℓ z = ℓ (H.symm y) ↔ ℓ z = 0
-        rw [hxQ]
-  have hc' := hc.image_homeomorph H hH
-  rwa [hHP, hHQ, H.apply_symm_apply] at hc'
-
 private theorem exists_homeomorph_generalPosition_fixing_flat_core
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces]
@@ -167,7 +124,7 @@ private theorem exists_homeomorph_generalPosition_fixing_flat_core
         have hsplit : (k : ℝ) * (2 * c) = 2 * ((k : ℝ) * c) := by ring
         linarith only [hbound, hsplit]
   have hformulaA : ∀ x, h x = x + a x := fun x => by dsimp only [a]; abel
-  have hmodel := crossing_of_small_displacement P ℓ hP hdim hd hℓd ha hklip hk h hh hformulaA
+  have hmodel := hasPLCrossingAt_of_small_plHomeomorph P ℓ hP hdim hd hℓd ha hklip hk h hh hformulaA
   have hmem (T : Set E) (z : E) : z ∈ h '' T ↔ h.symm z ∈ T := by
     constructor
     · rintro ⟨w, hw, rfl⟩

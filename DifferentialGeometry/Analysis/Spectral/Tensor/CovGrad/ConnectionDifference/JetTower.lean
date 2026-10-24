@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Sectio
 import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
@@ -2052,49 +2053,11 @@ theorem norm_iteratedCovGrad_two_ccTensor02Symm_le
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
   let : ∀ y : M, NormedAddCommGroup (Tensor0SBundle.TensorRSSpace 0 4 I y) :=
     fun y => tensorRSRiemannianNormedAddCommGroup (I := I) 0 4 (h := instTens) y
-  set Tsw : SmoothCcTensor g₀ 0 2 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) T with hTsw_def
-  have hiter_eq : iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T) =
-      (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 2 2 T +
-        iteratedCovGrad (I := I) g₀ 0 2 2 Tsw) := by
-    rw [hTsw_def, smul_add]
-    exact iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g₀ T 2
-  have htoSec : ((iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 4 I x) =
-      (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x +
-        (iteratedCovGrad (I := I) g₀ 0 2 2 Tsw).toSection x) := by
-    rw [hiter_eq]
-    rfl
-  have hsw_norm : ‖((iteratedCovGrad (I := I) g₀ 0 2 2 Tsw).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 4 I x)‖ =
-      ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
-          Tensor0SBundle.TensorRSSpace 0 4 I x)‖ := by
-    have hfib := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-      (I := I) (M := M) g₀ (s := 2) (Equiv.swap 0 1) T 2 x
-    rw [← hTsw_def] at hfib
-    rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 4 x,
-        riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 4 x] at hfib
-    have hnn1 : (0 : ℝ) ≤ ‖((iteratedCovGrad (I := I) g₀ 0 2 2 Tsw).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 4 I x)‖ := norm_nonneg _
-    have hnn2 : (0 : ℝ) ≤ ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 4 I x)‖ := norm_nonneg _
-    have hsquares (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
-        (heq : a ^ 2 = b ^ 2) : a = b := by
-      nlinarith only [heq, ha, hb]
-    exact hsquares _ _ hnn1 hnn2 hfib
-  rw [htoSec, norm_smul]
-  have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by
-    rw [Real.norm_eq_abs]; norm_num
-  rw [habs]
-  have htri := norm_add_le
-    ((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 4 I x)
-    ((iteratedCovGrad (I := I) g₀ 0 2 2 Tsw).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 4 I x)
-  rw [hsw_norm] at htri
-  have hhalf (a b : ℝ) (h : b ≤ a + a) : (1 / 2 : ℝ) * b ≤ a := by
-    linarith only [h]
-  exact hhalf _ _ htri
+  have h := riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
+    (I := I) (M := M) g₀ T 2 x
+  rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 4 x,
+    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 4 x] at h
+  exact le_of_sq_le_sq h (norm_nonneg _)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_g1inner_eq_half_secondCovGrad_sub_connectionDifferenceSq

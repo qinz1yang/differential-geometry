@@ -52,10 +52,14 @@ theorem isCompact_slimSlab
     apply closedBall_subset_ball
     have : 0 < 10 ^ 6 * Δ * ρ i.1 := by positivity
     nlinarith
-  have hcont : ContinuousOn (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
+  have hcont : ContinuousOn
+      (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
       (closedBall i.1 (91 / 100 * (10 ^ 6 * Δ) * ρ i.1)) :=
     ((SlimCentre.contMDiffOn_coord _).mono hsub).continuousOn
-  exact (hcont.preimage_isClosed_of_isClosed isClosed_closedBall isClosed_Icc).isCompact
+  have hclosed : IsClosed (closedBall i.1 (91 / 100 * (10 ^ 6 * Δ) * ρ i.1) ∩
+      (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord ⁻¹' Icc (-a) a) :=
+    hcont.preimage_isClosed_of_isClosed isClosed_closedBall isClosed_Icc
+  simpa using isCompact_univ.inter_right hclosed
 
 theorem isCompact_iUnion_slimSlab
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)

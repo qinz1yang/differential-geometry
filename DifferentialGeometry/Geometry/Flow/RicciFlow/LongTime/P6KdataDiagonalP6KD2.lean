@@ -41,7 +41,7 @@ theorem exists_lateThr_free_diag {H : ℕ → RetainedCoreHistory.{u}} {q : Cuto
     intro n
     have hpos : (0 : ℝ) < min (δ₀ n) (1 / (2 * q.recenterConstant)) :=
       lt_min (hδ₀ n) (by positivity)
-    exact Filter.eventually_atTop.mp (hδq.eventually (ge_mem_nhds hpos))
+    exact (hδq.eventually (ge_mem_nhds hpos)).exists_forall_of_atTop
   choose Tδ hTδ using h2
   have hSpos : ∀ n, 0 < S n := fun n => lt_of_lt_of_le one_pos (hS1 n)
   have hρ₁ : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
@@ -49,7 +49,7 @@ theorem exists_lateThr_free_diag {H : ℕ → RetainedCoreHistory.{u}} {q : Cuto
     intro n
     have hpos : (0 : ℝ) < 1 / (2 * S n * q.neckRadius 0) :=
       div_pos one_pos (mul_pos (mul_pos two_pos (hSpos n)) hρ₁)
-    exact Filter.eventually_atTop.mp (hδq.eventually (ge_mem_nhds hpos))
+    exact (hδq.eventually (ge_mem_nhds hpos)).exists_forall_of_atTop
   choose Tρ hTρ using h3
   refine ⟨fun n => max (T₁ n) (max (Tδ n) (Tρ n)), fun T₀ hT ind => ?_⟩
   choose p hpδ hpρ hpfix hprc hprad hpacc hpord records hlink using fun n => hT₁ n (ind n)

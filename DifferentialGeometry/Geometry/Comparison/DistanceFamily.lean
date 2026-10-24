@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePa
 import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
 import DifferentialGeometry.Topology.CompactFamily
 import DifferentialGeometry.Topology.Order.Interval
+import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
 
 set_option autoImplicit false
 
@@ -325,6 +326,31 @@ theorem exists_compact_riemannianEDistOf_le_of_isCompact
   obtain ⟨L, hL, hnear⟩ := exists_compact_eventually_riemannianEDistOf_le
     (I := I) (M := M) g hg (hKJ ht) (hcomplete t ht) O r
   exact ⟨L, hL, hnear.filter_mono (nhdsWithin_mono t hKJ)⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_uniform_tensor_quadratic_bound_on_distance_ball
+    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (A : ℝ → (x : M) →
+      Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
+    {J : Set ℝ} (hJ : IsCompact J)
+    (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J A)
+    (hcomplete : ∀ t ∈ J, RiemannianMetricComplete (I := I) (g t))
+    (O : M) (R : ℝ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ J, ∀ y : M,
+      riemannianEDistOf (I := I) (g t) O y ≤ ENNReal.ofReal R →
+      ∀ v : TangentSpace I y,
+        |quad02 (I := I) (M := M) (A t y) v| ≤ K * (g t).inner y v v := by
+  obtain ⟨L, hL, hcover⟩ :=
+    exists_compact_riemannianEDistOf_le_of_isCompact (I := I) (M := M)
+      g hg hJ Set.Subset.rfl hcomplete O R
+  obtain ⟨K, hK, hbound⟩ :=
+    exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
+      g A hJ hL hg hA
+  exact ⟨K, hK, fun t ht y hy v => hbound t ht y (hcover t ht y hy) v⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

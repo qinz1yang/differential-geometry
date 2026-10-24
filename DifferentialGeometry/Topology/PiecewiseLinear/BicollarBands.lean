@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BicollarComplementCollars
 import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodEmbedding
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductInterval
 
 open Set Topology
 
@@ -17,15 +18,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc
     {a b : ℝ} (hab : a < b) (T : Geometry.SimplicialComplex ℝ (E × ℝ)) [Finite T.faces]
     (hT : T.space = L.space ×ˢ Icc a b) :
     IsCombinatorialManifoldWithBoundary 3 T := by
-  apply isCombinatorialManifoldWithBoundary_of_isPLBall_neighborhoods T
-  intro p hp
-  rw [hT] at hp ⊢
-  obtain ⟨D, hD, hDL, hDnhds⟩ :=
-    hL.exists_isPLBall_subset_of_mem_nhds hp.1 (U := univ) Filter.univ_mem
-  refine ⟨D ×ˢ Icc a b, isPLBall_three_prod hD (isPLBall_Icc hab),
-    prod_mono (hDL.trans inter_subset_left) subset_rfl, ?_⟩
-  rw [show p = (p.1, p.2) from rfl, nhdsWithin_prod_eq]
-  exact Filter.prod_mem_prod hDnhds self_mem_nhdsWithin
+  exact DifferentialGeometry.Topology.Manifold.isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc hL hab T hT
 
 open Classical in
 theorem boundaryComplex_space_of_space_eq_prod_Icc [d : DecidableEq (E × ℝ)]
@@ -33,77 +26,7 @@ theorem boundaryComplex_space_of_space_eq_prod_Icc [d : DecidableEq (E × ℝ)]
     {a b : ℝ} (hab : a < b) (T : Geometry.SimplicialComplex ℝ (E × ℝ)) [Finite T.faces]
     (hT : T.space = L.space ×ˢ Icc a b) :
     (boundaryComplex 3 T).space = L.space ×ˢ {a, b} := by
-  have hd : d = fun x y => Classical.propDecidable (x = y) := Subsingleton.elim _ _
-  subst hd
-  let _ : DecidableEq (E × ℝ) := fun x y => Classical.propDecidable (x = y)
-  have hTm := isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc hL hab T hT
-  have key : ∀ y ∈ L.space, ∀ t ∈ Icc a b,
-      ((y, t) ∈ (boundaryComplex 3 T).space ↔ t = a ∨ t = b) := by
-    intro y hy t ht
-    obtain ⟨D, hD, hDL, hDnhds⟩ :=
-      hL.exists_isPLBall_subset_of_mem_nhds hy (U := univ) Filter.univ_mem
-    have hDL' : D ⊆ L.space := hDL.trans inter_subset_left
-    have hyD : y ∈ D := mem_of_mem_nhdsWithin hy hDnhds
-    obtain ⟨Dc, hDcfin, hDcspace⟩ := hD.isPolyhedron.exists_simplicialComplex
-    let _ : Finite Dc.faces := hDcfin.to_subtype
-    have hDc : IsPLBall 2 Dc.space := hDcspace.symm ▸ hD
-    have hprism : IsPLBall 3 (D ×ˢ Icc a b) := isPLBall_three_prod hD (isPLBall_Icc hab)
-    obtain ⟨TD, hTDfin, hTDspace⟩ := hprism.isPolyhedron.exists_simplicialComplex
-    let _ : Finite TD.faces := hTDfin.to_subtype
-    have hTD : IsCombinatorialManifoldWithBoundary 3 TD :=
-      IsPLBall.isCombinatorialManifoldWithBoundary (hTDspace.symm ▸ hprism)
-    have hTDT : TD.space ⊆ T.space := by
-      rw [hTDspace, hT]
-      exact prod_mono hDL' subset_rfl
-    have hzTD : (y, t) ∈ TD.space := by
-      rw [hTDspace]
-      exact ⟨hyD, ht⟩
-    have hnhds : TD.space ∈ 𝓝[T.space] (y, t) := by
-      rw [hTDspace, hT, nhdsWithin_prod_eq]
-      exact Filter.prod_mem_prod hDnhds self_mem_nhdsWithin
-    have h1 : (y, t) ∈ (boundaryComplex 3 TD).space ↔ (y, t) ∈ (boundaryComplex 3 T).space :=
-      mem_boundaryComplex_space_iff_of_space_mem_nhdsWithin T TD hTm hTD hTDT hzTD hnhds
-    have h2 : (boundaryComplex 3 TD).space =
-        Dc.space ×ˢ {a, b} ∪ (boundaryComplex 2 Dc).space ×ˢ Icc a b :=
-      boundaryComplex_space_prism (d := fun x y => Classical.propDecidable (x = y))
-        Dc hDc hab TD (by rw [hTDspace, hDcspace])
-    have hDcL : Dc.space ⊆ L.space := by
-      rw [hDcspace]
-      exact hDL'
-    have hyDc : y ∈ Dc.space := by
-      rw [hDcspace]
-      exact hyD
-    have hDcnhds : Dc.space ∈ 𝓝[L.space] y := by
-      rw [hDcspace]
-      exact hDnhds
-    have hyB : y ∉ (boundaryComplex 2 Dc).space := by
-      intro hyB
-      have h := (mem_boundaryComplex_space_iff_of_space_mem_nhdsWithin L Dc
-        hL.isCombinatorialManifoldWithBoundary hDc.isCombinatorialManifoldWithBoundary hDcL hyDc
-        hDcnhds).mp hyB
-      obtain ⟨s, hs, _⟩ := (boundaryComplex 2 L).mem_space_iff.mp h
-      rw [hL.boundaryComplex_faces_eq_empty L] at hs
-      exact hs
-    refine h1.symm.trans ?_
-    rw [h2]
-    constructor
-    · rintro (⟨-, hab'⟩ | ⟨hyB', -⟩)
-      · exact hab'
-      · exact absurd hyB' hyB
-    · intro hab'
-      exact Or.inl ⟨hyDc, hab'⟩
-  ext ⟨y, t⟩
-  constructor
-  · intro h
-    have hz := boundaryComplex_space_subset 3 T h
-    rw [hT] at hz
-    exact ⟨hz.1, (key y hz.1 t hz.2).mp h⟩
-  · rintro ⟨hy, ht⟩
-    have htI : t ∈ Icc a b := by
-      rcases ht with rfl | rfl
-      · exact ⟨le_rfl, hab.le⟩
-      · exact ⟨hab.le, le_rfl⟩
-    exact (key y hy t htI).mpr ht
+  exact DifferentialGeometry.Topology.Manifold.boundaryComplex_space_of_space_eq_prod_Icc hL hab T hT
 
 open Classical in
 theorem IsPLHomeomorphOn.mem_nhdsWithin_of_mem_prod_Ioo

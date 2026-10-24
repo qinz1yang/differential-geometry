@@ -5,36 +5,13 @@ Authors: DifferentialGeometry contributors
 -/
 import Mathlib.Topology.UnitInterval
 import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InvarianceOfDomain
 
 open Set
 
 namespace DifferentialGeometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-
-private theorem isOpen_range_from_open_chartedSpace
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
-    [TopologicalSpace N] [ChartedSpace E N] {U : Set M} (hU : IsOpen U)
-    (f : U → N) (hf : Continuous f) (hinj : Function.Injective f) : IsOpen (range f) := by
-  classical
-  rw [isOpen_iff_mem_nhds]
-  rintro y ⟨x, rfl⟩
-  let f₀ : M → N := Function.extend Subtype.val f (fun _ => f x)
-  have heq (z : U) : f₀ z.val = f z :=
-    Function.Injective.extend_apply Subtype.val_injective f (fun _ => f x) z
-  have hc : ContinuousOn f₀ U := by
-    rw [continuousOn_iff_continuous_domRestrict]
-    convert hf using 1
-    funext z
-    exact heq z
-  have hi : InjOn f₀ U := by
-    intro z hz w hw hzw
-    exact congrArg (fun p : U => (p : M))
-      (hinj ((heq ⟨z, hz⟩).symm.trans (hzw.trans (heq ⟨w, hw⟩))))
-  have hopen := isOpen_image_of_continuousOn_injOn (E := E) hU hc hi
-  apply Filter.mem_of_superset (hopen.mem_nhds ⟨x.val, x.property, heq x⟩)
-  rintro _ ⟨z, hz, rfl⟩
-  exact ⟨⟨z, hz⟩, (heq ⟨z, hz⟩).symm⟩
 
 variable {M : Type*} [TopologicalSpace M] [CompactSpace M] [ChartedSpace E (M × ℝ)]
 
@@ -57,7 +34,7 @@ theorem interior_range_prod_unitInterval
       have h := hemb.toHomeomorph.symm.injective (hj.injective hvw)
       exact Subtype.ext (congrArg (fun p : range g => (p : E)) h)
     have hFo : IsOpen (range F) :=
-      isOpen_range_from_open_chartedSpace (E := E) isOpen_interior F hFc hFi
+      isOpen_range_of_continuous_injOn_open (E := E) (f := F) isOpen_interior hFc hFi
     have hFsub : range F ⊆ (univ : Set M) ×ˢ Icc (0 : ℝ) 1 := by
       rintro _ ⟨w, rfl⟩
       exact ⟨mem_univ _, (hemb.toHomeomorph.symm ⟨w.val, interior_subset w.property⟩).2.property⟩
@@ -83,8 +60,8 @@ theorem interior_range_prod_unitInterval
       apply Subtype.ext
       exact congrArg j hpq
     have hopen : IsOpen (range (g ∘ k)) :=
-      isOpen_range_from_open_chartedSpace (E := E) (isOpen_univ.prod isOpen_Ioo)
-        (g ∘ k) (hg.comp hkc) (hinj.comp hki)
+      isOpen_range_of_continuous_injOn_open (E := E) (f := g ∘ k)
+        (isOpen_univ.prod isOpen_Ioo) (hg.comp hkc) (hinj.comp hki)
     have hsub : range (g ∘ k) ⊆ range g := by
       rintro _ ⟨p, rfl⟩
       exact ⟨k p, rfl⟩

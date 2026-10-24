@@ -7,6 +7,7 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Cover
 import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
+import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Incompressibility
 
 set_option autoImplicit false
 noncomputable section
@@ -25,12 +26,7 @@ theorem boundary_incompressible_of_curvature_identity (Tr : HyperbolicTruncation
         -(1 / 4 : ℝ) * (H.metric.inner x X X * H.metric.inner x Y Y -
           H.metric.inner x X Y * H.metric.inner x X Y)) :
     Tr.boundary.incompressible := by
-  apply Tr.boundary_incompressible_of_slice_injective (fun _ => halfSpaceOneLift 1)
-  intro i x
-  obtain ⟨q, P, hq, hqs, hP, hcomm⟩ :=
-    exists_native_cover_square_of_curvature_identity Tr i hsec 1 (by norm_num)
-  exact Tr.slice_injective_of_covering_square i (halfSpaceOneLift 1)
-    q P (modelSlice 1 1) hq hqs hP (hcomm 1 (by norm_num))
-    (modelSlice_injective 1 1) x
+  have _ := hsec
+  exact Tr.boundary_incompressible
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation

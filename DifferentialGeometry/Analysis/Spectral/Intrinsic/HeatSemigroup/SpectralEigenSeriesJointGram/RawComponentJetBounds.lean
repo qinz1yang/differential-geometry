@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
 import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SobolevDecay
+import DifferentialGeometry.Analysis.Sobolev.Embedding.ChartComponent
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -158,118 +159,20 @@ lemma exists_rawCompOnE_jet_le_toHs_on_compact
             (interior (extChartAt I α).target) y‖ ≤
           C * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) S‖ := by
   classical
-  set O : Set E := interior (extChartAt I α).target with hO_def
-  set K : Set EuclN := (toEuclidean (E := E)) '' B with hK_def
-  have hK_compact : IsCompact K := hB_compact.image (toEuclidean (E := E)).continuous
-  have hK_sub : K ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M)
-    α := by
-    rw [hK_def]
-    rintro z ⟨x, hx, rfl⟩
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm (I := I)
-      (M := M)]
-    simp only [Set.mem_preimage, ContinuousLinearEquiv.symm_apply_apply]
-    exact interior_subset (hB hx)
-  set KM : Set M := (extChartAt I α).symm '' B with hKM_def
-  have hKM_compact : IsCompact KM :=
-    hB_compact.image_of_continuousOn
-      ((continuousOn_extChartAt_symm (I := I) α).mono
-        (fun x hx => interior_subset (hB hx)))
-  have hKM_sub : KM ⊆ (chartAt H α).source := by
-    rw [hKM_def]
-    rintro b ⟨x, hx, rfl⟩
-    have hx' : x ∈ (extChartAt I α).target := interior_subset (hB hx)
-    have := (extChartAt I α).map_target hx'
-    rwa [extChartAt_source (I := I)] at this
-  obtain ⟨Cpeel, hCpeel_nn, hpeel⟩ :=
-    iteratedFDeriv_rawPullR_le_zeroContent_sum_on_compact (I := I) (M := M) g 0 2 α m
-      hK_compact hK_sub m (le_refl m)
-  have hz_per : ∀ i : ℕ, ∃ Cz : ℝ, 0 ≤ Cz ∧ ∀ (S : SmoothCcTensor g 0 2) {b : M}, b ∈ KM →
-      tensorComponentAbsSum (I := I) (M := M) g 0 (2 + i)
-          (iteratedCovGrad g 0 2 i S) α (toEuclidean (E := E) (extChartAt I α b)) ≤
-        Cz * (letI : Bundle.RiemannianBundle
-                (fun bb : M => Tensor0SBundle.TensorRSSpace 0 (2 + i) I bb) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + i)
-          ‖(iteratedCovGrad g 0 2 i S).toSection b‖) := by
-    intro i
-    obtain ⟨Cz, hCz_nn, hCz⟩ :=
-      exists_zeroContentR_le_fiberNorm_on_compact (I := I) (M := M) g 0 (2 + i) α
-        hKM_compact hKM_sub
-    exact ⟨Cz, hCz_nn, fun S b hb => hCz (iteratedCovGrad g 0 2 i S) hb⟩
-  choose Czf hCzf_nn hCzf using hz_per
-  set Czmax : ℝ := (Finset.range (m + 1)).sup' (Finset.nonempty_range_iff.mpr (Nat.succ_ne_zero m))
-    Czf with hCzmax_def
-  have hCzmax_nn : 0 ≤ Czmax := by
-    rw [hCzmax_def]
-    exact le_trans (hCzf_nn 0) (Finset.le_sup' Czf (Finset.mem_range.mpr (Nat.succ_pos m)))
-  have hCz_le : ∀ i ∈ Finset.range (m + 1), Czf i ≤ Czmax :=
-    fun i hi => Finset.le_sup' Czf hi
-  obtain ⟨Cemb, hCemb_pos, hCemb⟩ :=
-    iteratedCovGrad_toSobolev_embedding_Cm_singleNorm (I := I) (M := M) g 0 2 k m h_super
-  set Cnorm : ℝ := ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖ ^ m with hCnorm_def
-  have hCnorm_nn : 0 ≤ Cnorm := by rw [hCnorm_def]; positivity
-  refine ⟨Cnorm * (Cpeel * (Czmax * Cemb)), by positivity, fun S y hy => ?_⟩
-  set N : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) S‖ with hN_def
-  have hN_nn : 0 ≤ N := norm_nonneg _
-  set b : M := (extChartAt I α).symm y with hb_def
-  have hyt : y ∈ (extChartAt I α).target := interior_subset (hB hy)
-  have hb_mem : b ∈ KM := ⟨y, hy, rfl⟩
-  have hyB : toEuclidean (E := E) y ∈ K := ⟨y, hy, rfl⟩
-  have hy_eq : extChartAt I α b = y := by rw [hb_def]; exact (extChartAt I α).right_inv hyt
-  have hrev := norm_iteratedFDerivWithin_rawCompOnE_le_rawPullR (I := I) (M := M) g S α Jdx m
-    (hB hy)
-  refine le_trans hrev ?_
-  have hpeel_y := hpeel S m (le_refl m) 0 (by omega) (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx
-    (toEuclidean (E := E) y) hyB
-  rw [iteratedCovGrad_zero] at hpeel_y
-  have hsum_fiber : ∑ i ∈ Finset.range (m + 1),
-        tensorComponentAbsSum (I := I) (M := M) g 0 (2 + (0 + i))
-          (iteratedCovGrad g 0 2 (0 + i) S) α (toEuclidean (E := E) y) ≤
-      Czmax * ∑ i ∈ Finset.range (m + 1),
-        (letI : Bundle.RiemannianBundle
-           (fun bb : M => Tensor0SBundle.TensorRSSpace 0 (2 + i) I bb) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + i)
-        ‖(iteratedCovGrad g 0 2 i S).toSection b‖) := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    rw [Nat.zero_add]
-    have hzi := hCzf i S hb_mem
-    rw [hy_eq] at hzi
-    refine le_trans hzi ?_
-    let : Bundle.RiemannianBundle (fun bb : M => Tensor0SBundle.TensorRSSpace 0 (2 + i) I bb) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + i)
-    exact mul_le_mul_of_nonneg_right (hCz_le i hi) (norm_nonneg _)
-  have hemb := hCemb S b
-  have hpeel_y' : ‖iteratedFDeriv ℝ m (tensorComponentEuclideanChart (I := I) (M := M) g 0 2 S α
-        (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx) (toEuclidean (E := E) y)‖ ≤
-      Cpeel * (Czmax * (Cemb * N)) := by
-    refine le_trans hpeel_y ?_
-    have hstep1 : Cpeel * ∑ i ∈ Finset.range (m + 1),
-          tensorComponentAbsSum (I := I) (M := M) g 0 (2 + (0 + i))
-            (iteratedCovGrad g 0 2 (0 + i) S) α (toEuclidean (E := E) y) ≤
-        Cpeel * (Czmax * ∑ i ∈ Finset.range (m + 1),
-          (letI : Bundle.RiemannianBundle
-             (fun bb : M => Tensor0SBundle.TensorRSSpace 0 (2 + i) I bb) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + i)
-          ‖(iteratedCovGrad g 0 2 i S).toSection b‖)) :=
-      mul_le_mul_of_nonneg_left hsum_fiber hCpeel_nn
-    refine le_trans hstep1 ?_
-    have hfiber_le : ∑ i ∈ Finset.range (m + 1),
-          (letI : Bundle.RiemannianBundle
-             (fun bb : M => Tensor0SBundle.TensorRSSpace 0 (2 + i) I bb) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + i)
-          ‖(iteratedCovGrad g 0 2 i S).toSection b‖) ≤ Cemb * N := hemb
-    have hthis : Czmax * ∑ i ∈ Finset.range (m + 1),
-          (letI : Bundle.RiemannianBundle
-             (fun bb : M => Tensor0SBundle.TensorRSSpace 0 (2 + i) I bb) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + i)
-          ‖(iteratedCovGrad g 0 2 i S).toSection b‖) ≤ Czmax * (Cemb * N) :=
-      mul_le_mul_of_nonneg_left hfiber_le hCzmax_nn
-    exact mul_le_mul_of_nonneg_left hthis hCpeel_nn
-  calc Cnorm * ‖iteratedFDeriv ℝ m (tensorComponentEuclideanChart (I := I) (M := M) g 0 2 S α
-          (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx) (toEuclidean (E := E) y)‖
-      ≤ Cnorm * (Cpeel * (Czmax * (Cemb * N))) :=
-        mul_le_mul_of_nonneg_left hpeel_y' hCnorm_nn
-    _ = Cnorm * (Cpeel * (Czmax * Cemb)) * N := by ring
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_iteratedFDerivWithin_chartComponent_le_toHs
+      (I := I) (M := M) g α 0 2 m k h_super
+      (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx hB_compact hB
+  refine ⟨C, hC_nn, ?_⟩
+  intro S y hy
+  change ‖iteratedFDerivWithin ℝ m
+      (fun z : E =>
+        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentRaw
+          (I := I) (M := M) g 0 2 S α
+          (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx ((extChartAt I α).symm z))
+      (interior (extChartAt I α).target) y‖ ≤
+    C * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) S‖
+  exact hC S y hy
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
   (eigenvectorSmooth tensorChartComponentRaw) in

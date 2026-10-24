@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingOperations
+import DifferentialGeometry.Topology.Connected.FiniteUnion
 
 open Set Topology
 
@@ -37,21 +38,35 @@ theorem CompactFaceBallInvariants.trace_circle_mem_components
         ⟨hJ, by simpa only [sUnion_range] using hJT.trans htrace.subset⟩
   obtain ⟨x, hx⟩ := hJ.nonempty
   have hxT := hJT hx
+  have hxcomp := isConnected_connectedComponentIn_iff.mpr hxT
   have hcover : connectedComponentIn
       (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) x ⊆
         ⋃₀ range F := by
     simpa only [sUnion_range, ← htrace] using connectedComponentIn_subset
       (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) x
-  obtain ⟨A, ⟨hA, hsub⟩, -⟩ :=
-    existsUnique_subset_of_isConnected_of_finite_closed_partition
-      (isConnected_connectedComponentIn_iff.mpr hxT) (finite_range F)
-      (by rintro _ ⟨i, rfl⟩; exact (hF i).isPolyhedron.isClosed) hpair hcover
-  have hAJ : A = J := by
+  let _ : Finite {T : Set E3 // T ∈ range F} := (finite_range F).to_subtype
+  have hcover' : connectedComponentIn
+      (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) x ⊆
+        ⋃ T : {T : Set E3 // T ∈ range F}, (T : Set E3) := by
+    intro y hy
+    obtain ⟨T, hT, hyT⟩ := mem_sUnion.mp (hcover hy)
+    exact mem_iUnion.mpr ⟨⟨T, hT⟩, hyT⟩
+  obtain ⟨T, hsub, -⟩ := exists_subset_of_isPreconnected_subset_iUnion_of_pairwiseDisjoint
+    (F := fun T : {T : Set E3 // T ∈ range F} => (T : Set E3))
+    (fun T => by
+      obtain ⟨i, hi⟩ := T.2
+      rw [← hi]
+      exact (hF i).isPolyhedron.isClosed)
+    hxcomp.isPreconnected hxcomp.nonempty hcover'
+    (fun T U hTU => Set.disjoint_left.mpr fun y _ hy =>
+      Set.disjoint_left.mp (hpair T.2 U.2 (fun h => hTU (Subtype.ext h)))
+        hy.1 hy.2)
+  have hTJ : T.1 = J := by
     by_contra hne
-    exact Set.disjoint_left.mp (hpair hA hJrange hne)
+    exact Set.disjoint_left.mp (hpair T.2 hJrange hne)
       (hsub (mem_connectedComponentIn hxT)) hx
   refine ⟨x, hxT, Subset.antisymm ?_ ?_⟩
-  · rwa [hAJ] at hsub
+  · rwa [hTJ] at hsub
   · exact hJ.isConnected.isPreconnected.subset_connectedComponentIn hx hJT
 
 theorem CompactFaceBallInvariants.trace_circle_nonseparating_of_subset_of_no_operation

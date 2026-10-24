@@ -28,7 +28,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle _root_.Manifold Filter Set
+open _root_.Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
@@ -43,6 +43,34 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private theorem hasDerivWithinAt_iteratedDerivWithin_polynomial_eval
+    {σ : Type*} (evolve : σ → MvPolynomial σ ℝ) (v : ℝ → σ → ℝ)
+    {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
+    (hv : ∀ t ∈ J, ∀ i, HasDerivWithinAt (fun s => v s i)
+      (MvPolynomial.eval (v t) (evolve i)) J t)
+    (P : MvPolynomial σ ℝ) (q : ℕ) (t : ℝ) (ht : t ∈ J) :
+    HasDerivWithinAt
+      (fun s => iteratedDerivWithin q (fun u => MvPolynomial.eval (v u) P) J s)
+      (iteratedDerivWithin (q + 1) (fun u => MvPolynomial.eval (v u) P) J t) J t := by
+  let D : MvPolynomial σ ℝ → MvPolynomial σ ℝ := MvPolynomial.mkDerivation ℝ evolve
+  have hval : ∀ s ∈ J,
+      iteratedDerivWithin q (fun u => MvPolynomial.eval (v u) P) J s =
+        MvPolynomial.eval (v s) (D^[q] P) := by
+    intro s hs
+    exact DifferentialGeometry.Analysis.iteratedDerivWithin_polynomial_eval
+      evolve v hJ hv P q s hs
+  have hderiv := DifferentialGeometry.Analysis.polynomial_hasDerivWithinAt
+    evolve v (hv t ht) (D^[q] P)
+  have hderiv' := hderiv.congr_of_eventuallyEq
+    (Filter.eventuallyEq_of_mem self_mem_nhdsWithin hval) (hval t ht)
+  have hnext : iteratedDerivWithin (q + 1)
+      (fun u => MvPolynomial.eval (v u) P) J t =
+        MvPolynomial.eval (v t) (D^[q + 1] P) :=
+    DifferentialGeometry.Analysis.iteratedDerivWithin_polynomial_eval
+      evolve v hJ hv P (q + 1) t ht
+  rw [hnext]
+  simpa only [D, Function.iterate_succ_apply'] using hderiv'
 
 private theorem tensor_time_jets_of_polynomial_evolution {n r : ℕ} {x : M} {σ : Type*}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
@@ -80,12 +108,27 @@ private theorem tensor_time_jets_of_polynomial_evolution {n r : ℕ} {x : M} {σ
         (tensorOfPolynomialComponents basis Q (v t)) J t := by
       apply tensor0S_hasDerivWithinAt_of_components basis
       intro slots
-      have hp := DifferentialGeometry.Analysis.polynomial_hasDerivWithinAt evolve v (hv t ht)
-        ((MvPolynomial.mkDerivation ℝ evolve)^[q] (P slots))
+      have hscalar : ∀ s ∈ J,
+          iteratedDerivWithin q (fun u => MvPolynomial.eval (v u) (P slots)) J s =
+            MvPolynomial.eval (v s)
+              ((MvPolynomial.mkDerivation ℝ evolve)^[q] (P slots)) := by
+        intro s hs
+        exact DifferentialGeometry.Analysis.iteratedDerivWithin_polynomial_eval
+          evolve v hJ hv (P slots) q s hs
+      have hp := hasDerivWithinAt_iteratedDerivWithin_polynomial_eval
+        evolve v hJ hv (P slots) q t ht
+      have hiter : iteratedDerivWithin (q + 1)
+          (fun u => MvPolynomial.eval (v u) (P slots)) J t =
+            MvPolynomial.eval (v t)
+              ((MvPolynomial.mkDerivation ℝ evolve)^[q + 1] (P slots)) :=
+        DifferentialGeometry.Analysis.iteratedDerivWithin_polynomial_eval
+          evolve v hJ hv (P slots) (q + 1) t ht
+      rw [hiter] at hp
       have hp' := hp.congr_of_eventuallyEq
-        (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => (ih s hs).1 slots)
-        ((ih t ht).1 slots)
-      simpa only [component0S_tensorOfPolynomialComponents, Q, Function.iterate_succ_apply'] using hp'
+        (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs =>
+          ((ih s hs).1 slots).trans (hscalar s hs).symm)
+        (((ih t ht).1 slots).trans (hscalar t ht).symm)
+      simpa only [component0S_tensorOfPolynomialComponents, Q] using hp'
     have heq : iteratedDerivWithin (q + 1 + 1) f J t = tensorOfPolynomialComponents basis Q (v t) := by
       rw [iteratedDerivWithin_succ]
       exact hd.derivWithin (hJ t ht)

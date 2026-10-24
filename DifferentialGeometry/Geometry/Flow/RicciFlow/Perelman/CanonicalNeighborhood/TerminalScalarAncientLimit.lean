@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source.TerminalScalarCurvature
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
 
 set_option autoImplicit false
 noncomputable section
@@ -258,25 +259,27 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
   have hj : Tendsto j atTop atTop := (tendsto_sub_atTop_nat (N n)).comp hrho.tendsto_atTop
   let Q : ℕ → ℝ := fun i => scale (j i + N n)
   have hQ : Tendsto Q atTop atTop := hscale.comp ((tendsto_add_atTop_nat (N n)).comp hj)
-  obtain ⟨i0, hi0⟩ := eventually_atTop.mp (hQ.eventually (eventually_gt_atTop (0 : ℝ)))
-  have hQshift : Tendsto (fun i => Q (i + i0)) atTop atTop := hQ.comp (tendsto_add_atTop_nat i0)
   have hconvU : MetricCInfConvergenceOnCompacts
-      (fun i => (S n (j (i + i0))).base.metric t)
+      (fun i => (S n (j i)).base.metric t)
       ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) := by
     intro K hK p epsilon hepsilon
     obtain ⟨i1, hi1⟩ := hconv n K hK p epsilon hepsilon
-    exact ⟨i1, fun i hi => hi1 (i + i0) (by omega) t htn⟩
+    exact ⟨i1, fun i hi => hi1 i hi t htn⟩
+  have hconvG : MetricCInfConvergenceOnCompacts
+      (fun i => (S n (j i)).base.metric t)
+      ((G t).restrictOpen (U n)) ((G t).restrictOpen (U n)) :=
+    hconvU.change_reference ((G t).restrictOpen (U n))
   have hpinchU : ∀ᶠ i in atTop, ∀ y : U n,
-      curvatureOperatorLowerBoundAt ((S n (j (i + i0))).base.metric t) y
-        (metricAlgebraicCurvatureTensorAt ((S n (j (i + i0))).base.metric t) y)
-        (rescalePinchingFunction (Q (i + i0)) Phi
-          (metricScalarAt ((S n (j (i + i0))).base.metric t) y)) := by
-    filter_upwards [((hj.comp (tendsto_add_atTop_nat i0)).eventually (hpinch n))] with i hi
+      curvatureOperatorLowerBoundAt ((S n (j i)).base.metric t) y
+        (metricAlgebraicCurvatureTensorAt ((S n (j i)).base.metric t) y)
+        (rescalePinchingFunction (Q i) Phi
+          (metricScalarAt ((S n (j i)).base.metric t) y)) := by
+    filter_upwards [hj.eventually (hpinch n)] with i hi
     exact hi t htlong
-  have hnonneg := curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
-    (fun i => (S n (j (i + i0))).base.metric t) ((G t).restrictOpen (U n))
-    (P.limit.metric.restrictOpen (U n)) hconvU hPhi (fun i => Q (i + i0))
-    (fun i => hi0 (i + i0) (by omega)) hQshift hpinchU ⟨x,hxn⟩
+  have hnonneg :=
+    DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+      (fun i => (S n (j i)).base.metric t) ((G t).restrictOpen (U n))
+      hconvG hPhi hQ hpinchU ⟨x,hxn⟩
   exact (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
     (G t) (U n) ⟨x,hxn⟩).mp hnonneg
 

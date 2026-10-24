@@ -46,4 +46,16 @@ theorem mfderiv_subtypeVal_comp
         (fun h => hf ((mdifferentiableAt_subtypeVal_comp_iff U f x).mp h))]
     rfl
 
+theorem compactSpace_of_isCompact_isOpen_subset_target {A B : Type*}
+    [TopologicalSpace A] [T2Space A] [ConnectedSpace A] [TopologicalSpace B]
+    (e : OpenPartialHomeomorph A B) {Z : Set B} (hZc : IsCompact Z) (hZo : IsOpen Z)
+    (hZt : Z ⊆ e.target) {x : A} (hx : x ∈ e.source) (hxZ : e x ∈ Z) : CompactSpace A := by
+  have hS : e.symm '' Z = e.source ∩ e ⁻¹' Z := e.symm_image_eq_source_inter_preimage hZt
+  have hcpt : IsCompact (e.symm '' Z) :=
+    hZc.image_of_continuousOn (e.continuousOn_symm.mono hZt)
+  have hclopen : IsClopen (e.symm '' Z) :=
+    ⟨hcpt.isClosed, by rw [hS]; exact e.isOpen_inter_preimage hZo⟩
+  have huniv := hclopen.eq_univ ⟨x, by rw [hS]; exact ⟨hx, hxZ⟩⟩
+  exact ⟨huniv ▸ hcpt⟩
+
 end DifferentialGeometry.Topology

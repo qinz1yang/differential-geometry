@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalInvertibility
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
 
 section
 
@@ -150,6 +151,90 @@ theorem eventually_isLocalDiffeomorphOn_nhds_of_open_coordinate_convergence
     exact hn ⟨u, Metric.ball_subset_closedBall hu⟩
 
 end DifferentialGeometry.CheegerGromovCompactness
+
+end
+
+end
+
+section
+
+noncomputable section
+open Set Filter Topology
+open scoped ContDiff Manifold
+
+namespace IsCompact
+
+theorem eventually_subset_image_of_chart_convergence
+    {E H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace Q]
+    {M : ℕ → Type*} [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace H (M n)]
+    {ι : Type*} [Finite ι]
+    (e : ι → OpenPartialHomeomorph Q E)
+    (c : ι → ∀ n, PartialDiffeomorph (modelWithCornersSelf ℝ E) I E (M n) ∞)
+    (A : ι → ℕ → E → E)
+    {F : ∀ n, Q → M n} {U : Set Q} (hU : IsOpen U)
+    {K : Set E} (hK : IsCompact K)
+    (hKtarget : ∀ i, K ⊆ (e i).target)
+    (hKsource : ∀ i, (e i).symm '' K ⊆ U)
+    (hcoord : ∀ i, DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+      ((e i).target ∩ (e i).symm ⁻¹' U) (A i) id)
+    (hsmooth : ∀ i (L : Set E), IsCompact L →
+      L ⊆ (e i).target ∩ (e i).symm ⁻¹' U →
+      ∀ᶠ n in atTop, ContDiffOn ℝ ∞ (A i n) L)
+    (hA : ∀ i (L : Set E), IsCompact L →
+      L ⊆ (e i).target ∩ (e i).symm ⁻¹' U →
+      ∀ᶠ n in atTop, EqOn (fun z => c i n (A i n z))
+        (fun z => F n ((e i).symm z)) L) :
+    ∃ L : Set Q, IsCompact L ∧ (∀ i, (e i).symm '' K ⊆ interior L) ∧
+      L ⊆ U ∧ ∀ᶠ n in atTop, ∀ i, (c i n) '' K ⊆ F n '' L := by
+  classical
+  let D : ι → Set E := fun i => (e i).target ∩ (e i).symm ⁻¹' U
+  have hDopen : ∀ i, IsOpen (D i) := fun i => (e i).isOpen_inter_preimage_symm hU
+  have hKD : ∀ i, K ⊆ D i :=
+    fun i z hz => ⟨hKtarget i hz, hKsource i ⟨z, hz, rfl⟩⟩
+  choose L hL hKL hLD hcap using fun i =>
+    DifferentialGeometry.CheegerGromovCompactness.MapCInfConvergenceOnCompacts.exists_compact_eventually_subset_image
+      (U := D i) (K := K) (hU := hDopen i) (hconv := hcoord i)
+      (hf := hsmooth i) (hK := hK) (hKU := hKD i)
+  let Lall : Set Q := ⋃ i, (e i).symm '' L i
+  have hLall : IsCompact Lall := by
+    exact isCompact_iUnion fun i =>
+      (hL i).image_of_continuousOn ((e i).symm.continuousOn.mono
+        (fun z hz => (hLD i hz).1))
+  have hLallU : Lall ⊆ U := by
+    intro x hx
+    rcases mem_iUnion.mp hx with ⟨i, z, hz, rfl⟩
+    exact (hLD i hz).2
+  have hKLall : ∀ i, (e i).symm '' K ⊆ interior Lall := by
+    intro i x hx
+    rcases hx with ⟨z, hz, rfl⟩
+    have hsub : interior (L i) ⊆ (e i).target :=
+      (interior_subset.trans (hLD i)).trans inter_subset_left
+    have hopen : IsOpen ((e i).symm '' interior (L i)) :=
+      (e i).isOpen_image_symm_of_subset_target isOpen_interior hsub
+    have hsuball : (e i).symm '' interior (L i) ⊆ Lall := by
+      intro y hy
+      rcases hy with ⟨w, hw, rfl⟩
+      exact mem_iUnion.mpr ⟨i, ⟨w, interior_subset hw, rfl⟩⟩
+    exact interior_maximal hsuball hopen ⟨z, hKL i hz, rfl⟩
+  have hcapall : ∀ᶠ n in atTop, ∀ i, K ⊆ (A i n) '' L i :=
+    eventually_all.mpr hcap
+  have hAall : ∀ᶠ n in atTop, ∀ i, EqOn (fun z => c i n (A i n z))
+      (fun z => F n ((e i).symm z)) (L i) :=
+    eventually_all.mpr fun i => hA i (L i) (hL i) (hLD i)
+  refine ⟨Lall, hLall, hKLall, hLallU, ?_⟩
+  filter_upwards [hcapall, hAall] with n hn ht
+  intro i y hy
+  rcases hy with ⟨z, hz, rfl⟩
+  rcases hn i hz with ⟨w, hw, hwz⟩
+  refine ⟨(e i).symm w, mem_iUnion.mpr ⟨i, ⟨w, hw, rfl⟩⟩, ?_⟩
+  have heq := ht i hw
+  change c i n (A i n w) = F n ((e i).symm w) at heq
+  rw [hwz] at heq
+  exact heq.symm
+
+end IsCompact
 
 end
 

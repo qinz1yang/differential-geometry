@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open Bundle DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
+open _root_.Bundle DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
   DifferentialGeometry.Topology
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)

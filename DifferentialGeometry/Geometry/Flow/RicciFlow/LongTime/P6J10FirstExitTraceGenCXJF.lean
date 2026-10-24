@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUSC
 import DifferentialGeometry.Analysis.Order.P6J10FirstExitCoreCXJD
+import DifferentialGeometry.Analysis.Order.FirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDProtCP6SB2
 
 set_option autoImplicit false
 
@@ -16,23 +19,13 @@ universe u
 
 private theorem lt_time_succ_of_le_castSucc_CXJF (H : ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (e : Fin H.eventCount) (h : H.activeStage v ≤ e.castSucc) :
-    (v : ℝ) < H.time e.succ := by
-  have hlt : (H.activeStage v : ℕ) < H.eventCount :=
-    lt_of_le_of_lt (Fin.le_iff_val_le_val.mp h) e.isLt
-  have h1 := H.activeStage_before_next v hlt
-  refine h1.trans_le (H.time_strictMono.monotone ?_)
-  rw [Fin.le_iff_val_le_val]
-  simp only [Fin.val_succ]
-  have := Fin.le_iff_val_le_val.mp h
-  simp only [Fin.val_castSucc] at this
-  omega
+    (v : ℝ) < H.time e.succ :=
+  H.lt_time_succ_of_le_castSucc v e h
 
 private theorem activeStage_eq_of_mem_CXJF (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     (v : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ v) (h2 : (v : ℝ) < H.time e.succ) :
     H.activeStage v = e.castSucc :=
-  (H.mem_stageDomain_iff v e.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (v : ℝ) ∈ Ico (H.time e.castSucc) (H.time e.succ) from ⟨h1, h2⟩))
+  H.activeStage_eq_of_mem_slab e v h1 h2
 
 theorem edist_trace_le_of_firstExit_gen (H : ObservedHistory.{u})
     {Tn aSeed a σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}
@@ -129,9 +122,15 @@ theorem edist_trace_le_of_firstExit_gen (H : ObservedHistory.{u})
   have hσnext : ∀ e : Fin H.eventCount, H.activeStage σ = e.castSucc →
       (σ : ℝ) < H.time e.succ := fun e he =>
     lt_time_succ_of_le_castSucc_CXJF H σ e he.le
-  have hmain := firstExit_window (f := f) (Λ := 8 / ℓ) (X := X)
-    (show (a : ℝ) ≤ σ from haσ) (div_pos (by norm_num) hℓ).le
-    (by rw [hfv σ haσ le_rfl, hFσ]; exact hmargin) ?chain ?usc
+  have hmain := DifferentialGeometry.Analysis.Order.first_exit_le_of_conditional_chain
+    (f := f) (b := fun s => f σ + ENNReal.ofReal ((8 / ℓ) * (σ - s))) (X := X)
+    (show (a : ℝ) ≤ σ from haσ)
+    (by
+      intro s hs
+      rw [hfv σ haσ le_rfl, hFσ]
+      refine lt_of_le_of_lt (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_)) hmargin
+      exact mul_le_mul_of_nonneg_left (by linarith [hs.1]) (div_pos (by norm_num) hℓ).le)
+    ?chain ?usc
   · intro v hav hvσ
     have h := hmain v ⟨hav, hvσ⟩
     rwa [hfv v hav hvσ, hfv σ haσ le_rfl, hFσ] at h

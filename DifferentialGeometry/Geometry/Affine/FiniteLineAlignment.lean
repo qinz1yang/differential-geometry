@@ -47,9 +47,34 @@ theorem finiteLineAffineAlignment_smul_eq {n : ℕ} (s c : Fin n → ℝ)
     {V : Type*} [AddCommGroup V] [Module ℝ V] (v w : V) (hw : w = s j • v) :
     (finiteLineAffineAlignment s c j.succ).1 • w =
       (finiteLineAffineAlignment s c j.castSucc).1 • v := by
-  rw [finiteLineAffineAlignment_succ, hw, smul_smul]
-  change ((finiteLineAffineAlignment s c j.castSucc).1 * s j * s j) • v = _
-  have hs' : s j * s j = 1 := by rcases hs with h | h <;> rw [h] <;> norm_num
-  rw [mul_assoc, hs', mul_one]
+  have hval (i : Fin (n + 1)) :
+      finiteLineAffineAlignment s c i =
+        signedAffineComp (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1)
+          (fun k ↦ if h : k < n then c ⟨k, h⟩ else 0) i.val := by
+    have h := congrFun
+      (signedAffineComp_eq_lineAffineAlignment
+        (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1)
+        (fun k ↦ if h : k < n then c ⟨k, h⟩ else 0)) i.val
+    simpa only [finiteLineAffineAlignment] using h.symm
+  have hs' : s j * s j = 1 := by
+    rcases hs with h | h <;> rw [h] <;> norm_num
+  have hs'' : (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1) j.val *
+      (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1) j.val = 1 := by
+    simpa only [dite_eq_left j.isLt] using hs'
+  have hw' : w = (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1) j.val • v := by
+    simpa only [dite_eq_left j.isLt] using hw
+  have h := signedAffineComp_smul_eq
+    (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1)
+    (fun k ↦ if h : k < n then c ⟨k, h⟩ else 0) j.val hs'' v w hw'
+  have hsucc : finiteLineAffineAlignment s c j.succ =
+      signedAffineComp (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1)
+        (fun k ↦ if h : k < n then c ⟨k, h⟩ else 0) (j.val + 1) := by
+    simpa only [Fin.val_succ] using hval j.succ
+  have hcast : finiteLineAffineAlignment s c j.castSucc =
+      signedAffineComp (fun k ↦ if h : k < n then s ⟨k, h⟩ else 1)
+        (fun k ↦ if h : k < n then c ⟨k, h⟩ else 0) j.val := by
+    simpa only [Fin.val_castSucc] using hval j.castSucc
+  rw [hsucc, hcast]
+  exact h
 
 end DifferentialGeometry.Geometry.Affine

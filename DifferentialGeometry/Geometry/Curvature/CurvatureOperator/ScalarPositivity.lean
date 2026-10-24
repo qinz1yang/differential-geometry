@@ -2,11 +2,12 @@ import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped Manifold ContDiff BigOperators RealInnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -40,7 +41,7 @@ private theorem curvatureOperatorEndomorphismAt_pair_apply_orthonormal
   simp only [hvec] at hlast
   linarith
 
-private theorem metricScalarAt_eq_sum_rm04_orthonormal
+theorem metricScalarAt_eq_sum_rm04_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -63,6 +64,86 @@ private theorem metricScalarAt_eq_sum_rm04_orthonormal
       (metricRm13 (I := I) g) (metricRm04 (I := I) g)
       (metricCurvatureSections (I := I) g).rm13Realizes (metricCurvatureSections (I := I) g).rm04Realizes x)
     horth i i
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+theorem trace_curvature_operator_eq_half_scalar
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
+    (hT : IsAlgCurvForm (fun a b c d => T ![a, b, c, d]))
+    (e : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V) :
+    LinearMap.trace ℝ (⋀[ℝ]^2 V)
+      (exteriorPower.traceNormalizedCurvatureEndomorphism (E := V) T hT).toLinearMap =
+      ∑ i, ∑ j, T ![e i, e j, e j, e i] := by
+  let B := e.toBasis
+  let M := exteriorPower.musicalEquiv 2 (E := V)
+  let R := (exteriorPower.traceNormalizedCurvatureEndomorphism (E := V) T hT).toLinearMap
+  let A : (V [⋀^Fin 2]→L[ℝ] ℝ) →ₗ[ℝ] (V [⋀^Fin 2]→L[ℝ] ℝ) :=
+    M.toLinearEquiv.conj R
+  have htrace : LinearMap.trace ℝ (V [⋀^Fin 2]→L[ℝ] ℝ) A =
+      LinearMap.trace ℝ (⋀[ℝ]^2 V) R :=
+    LinearMap.trace_conj' R M.toLinearEquiv
+  have hdual (k : Fin (Module.finrank ℝ V)) :
+      (B.cDualBasis k : V →L[ℝ] ℝ) = innerSL ℝ (B k) := by
+    apply ContinuousLinearMap.coe_injective
+    apply B.ext
+    intro l
+    change B.cDualBasis k (B l) = ⟪B k, B l⟫
+    rw [Module.Basis.cDualBasis_apply_self]
+    simpa [B] using (e.inner_eq_ite k l).symm
+  have helem (i j : Fin (Module.finrank ℝ V)) :
+      M (exteriorPower.ιMulti ℝ 2 ![B i, B j]) =
+        ContinuousAlternatingMap.elementaryCovector B.cDualBasis ![i, j] := by
+    ext v
+    rw [exteriorPower.musicalEquiv_ιMulti_apply,
+      ContinuousAlternatingMap.elementaryCovector_apply]
+    simp only [hdual, innerSL_apply_apply]
+    change (Matrix.of (fun a b => ⟪![B i, B j] b, v a⟫) :
+        Matrix (Fin 2) (Fin 2) ℝ).det =
+      (Matrix.of (fun a b => ⟪B (![i, j] a), v b⟫) :
+        Matrix (Fin 2) (Fin 2) ℝ).det
+    rw [← Matrix.det_transpose (M := Matrix.of (fun a b => ⟪![B i, B j] b, v a⟫))]
+    congr 1
+    ext a b
+    fin_cases a <;> fin_cases b <;> simp [real_inner_comm]
+  have hterm (i j : Fin (Module.finrank ℝ V)) :
+      A (ContinuousAlternatingMap.elementaryCovector B.cDualBasis ![i, j]) ![B i, B j] =
+        2 * T ![e i, e j, e j, e i] := by
+    have hs : M.symm
+        (ContinuousAlternatingMap.elementaryCovector B.cDualBasis ![i, j]) =
+        exteriorPower.ιMulti ℝ 2 ![B i, B j] := by
+      rw [← helem i j, M.symm_apply_apply]
+    rw [show A = M.toLinearEquiv.conj R from rfl, LinearEquiv.conj_apply_apply]
+    change (M (R (M.symm
+      (ContinuousAlternatingMap.elementaryCovector B.cDualBasis ![i, j])))) ![B i, B j] =
+        2 * T ![e i, e j, e j, e i]
+    rw [hs, exteriorPower.musicalEquiv_apply]
+    change ⟪exteriorPower.traceNormalizedCurvatureEndomorphism (E := V) T hT
+      (exteriorPower.ιMulti ℝ 2 ![B i, B j]),
+      exteriorPower.ιMulti ℝ 2 ![B i, B j]⟫ = _
+    rw [exteriorPower.inner_traceNormalizedCurvatureEndomorphism_ιMulti]
+    rfl
+  calc
+    LinearMap.trace ℝ (⋀[ℝ]^2 V) R =
+        LinearMap.trace ℝ (V [⋀^Fin 2]→L[ℝ] ℝ) A := htrace.symm
+    _ = (1 / 2 : ℝ) *
+        ∑ i, ∑ j,
+          A (ContinuousAlternatingMap.elementaryCovector B.cDualBasis ![i, j]) ![B i, B j] :=
+      ContinuousAlternatingMap.trace_eq_half_sum_pair B A
+    _ = ∑ i, ∑ j, T ![e i, e j, e j, e i] := by
+      have hsum :
+          (∑ i, ∑ j,
+            A (ContinuousAlternatingMap.elementaryCovector B.cDualBasis ![i, j])
+              ![B i, B j]) =
+            2 * ∑ i, ∑ j, T ![e i, e j, e j, e i] := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [hterm i j]
+      rw [hsum]
+      ring
 
 theorem trace_curvatureOperatorEndomorphismAt_eq_half_metricScalarAt
     (g : SmoothRiemannianMetric I M) (x : M) :

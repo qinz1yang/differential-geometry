@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualIncidence
+import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.GraphDualCellDecomposition
 
 open Set
 

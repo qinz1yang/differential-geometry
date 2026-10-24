@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+import DifferentialGeometry.Topology.VectorBundle.Negation
 
 set_option autoImplicit false
 
@@ -16,45 +17,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem continuousAt_negFiber (v : TangentBundle I M) :
     ContinuousAt (fun u : TangentBundle I M => (⟨u.proj, -u.snd⟩ : TangentBundle I M)) v := by
-  set ψ := extChartAt I.tangent v with hψ
-  have hsrc_iff : ∀ u : TangentBundle I M, u ∈ ψ.source ↔ u.proj ∈ (chartAt H v.proj).source := by
-    intro u
-    rw [hψ, extChartAt_source, TangentBundle.mem_chart_source_iff]
-  have hvsrc : v ∈ ψ.source := (hsrc_iff v).mpr (mem_chart_source H v.proj)
-  have hneg : ∀ u : TangentBundle I M, u ∈ ψ.source →
-      ψ (⟨u.proj, -u.snd⟩ : TangentBundle I M) = ((ψ u).1, -(ψ u).2) := by
-    intro u hu
-    have hu' := (hsrc_iff u).mp hu
-    refine Prod.ext ?_ ?_
-    · rw [hψ, TangentBundle.extChartAt_tangent_apply_fst v, TangentBundle.extChartAt_tangent_apply_fst v]
-    · rw [hψ, TangentBundle.extChartAt_tangent_apply_snd v (p := ⟨u.proj, -u.snd⟩) hu',
-        TangentBundle.extChartAt_tangent_apply_snd v hu']
-      exact map_neg _ _
-  have heq : (fun u : TangentBundle I M => (⟨u.proj, -u.snd⟩ : TangentBundle I M)) =ᶠ[𝓝 v]
-      fun u => ψ.symm ((ψ u).1, -(ψ u).2) := by
-    filter_upwards [extChartAt_source_mem_nhds (I := I.tangent) v] with u hu
-    have hu' : (⟨u.proj, -u.snd⟩ : TangentBundle I M) ∈ ψ.source :=
-      (hsrc_iff _).mpr ((hsrc_iff u).mp hu)
-    rw [← hneg u hu, ψ.left_inv hu']
-  have htarget : ((ψ v).1, -(ψ v).2) ∈ ψ.target := by
-    rw [← hneg v hvsrc]
-    exact ψ.map_source ((hsrc_iff _).mpr ((hsrc_iff v).mp hvsrc))
-  have h1 : ContinuousAt (fun u => ((ψ u).1, -(ψ u).2)) v :=
-    (continuousAt_extChartAt (I := I.tangent) v).fst.prodMk
-      (continuousAt_extChartAt (I := I.tangent) v).snd.neg
-  have hc : ContinuousAt (fun u => ψ.symm ((ψ u).1, -(ψ u).2)) v :=
-    ContinuousAt.comp (f := fun u => ((ψ u).1, -(ψ u).2))
-      (continuousAt_extChartAt_symm'' htarget) h1
-  exact hc.congr heq.symm
+  exact DifferentialGeometry.Topology.continuous_neg_fiber.continuousAt
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem continuousOn_neg_field {s : Set ℝ} {γ : ℝ → M} {N : ℝ → E}
     (h : ContinuousOn (fun t => (⟨γ t, N t⟩ : TangentBundle I M)) s) :
     ContinuousOn (fun t => (⟨γ t, -N t⟩ : TangentBundle I M)) s := fun t ht =>
-  ContinuousAt.comp_continuousWithinAt
-    (g := fun u : TangentBundle I M => (⟨u.proj, -u.snd⟩ : TangentBundle I M))
-    (f := fun t => (⟨γ t, N t⟩ : TangentBundle I M))
-    (continuousAt_negFiber (I := I) (⟨γ t, N t⟩ : TangentBundle I M)) (h t ht)
+  DifferentialGeometry.Topology.continuous_neg_fiber.comp_continuousOn h t ht
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] in
 theorem exists_not_mem_span_singleton_dim_two (hdim : Module.finrank ℝ E = 2) {U : E}

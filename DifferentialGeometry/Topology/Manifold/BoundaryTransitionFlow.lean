@@ -64,9 +64,8 @@ theorem compactSupportFlow_mem_iff_of_eq_zero_on_frontier
       (Φ t x ∈ D ↔ x ∈ D) ∧
       ((Φ t).symm x ∈ frontier D ↔ x ∈ frontier D) ∧
       ((Φ t).symm x ∈ D ↔ x ∈ D) := by
-  intro Φ t x
   exact compactSupportFlow_mem_iff_of_boundary_tangent (E := F) X hX hsupp D
-    (fun p hp hpne => absurd (hzero p hp) hpne) t x
+    (fun p hp hpne => absurd (hzero p hp) hpne)
 
 theorem compactSupportFlow_halfSpace_mem_iff
     [FiniteDimensional ℝ G]
@@ -81,26 +80,22 @@ theorem compactSupportFlow_halfSpace_mem_iff
       (Φ t x ∈ {z : ℝ × G | 0 ≤ z.1} ↔ x ∈ {z : ℝ × G | 0 ≤ z.1}) ∧
       ((Φ t).symm x ∈ {z : ℝ × G | z.1 = 0} ↔ x ∈ {z : ℝ × G | z.1 = 0}) ∧
       ((Φ t).symm x ∈ {z : ℝ × G | 0 ≤ z.1} ↔ x ∈ {z : ℝ × G | 0 ≤ z.1}) := by
-  intro Φ t x
-  have h := compactSupportFlow_mem_iff_of_boundary_tangent X hX hsupp {z : ℝ × G | 0 ≤ z.1}
-    (by
-      intro p hp _
-      refine ⟨halfSpaceIdentityPD, mem_univ p, ?_, ?_⟩
-      · intro y _
-        change (id y ∈ {z : ℝ × G | 0 ≤ z.1} ↔ y ∈ {z : ℝ × G | 0 ≤ z.1})
-        exact Iff.rfl
-      · intro y hy
-        have hval :
-            mfderiv 𝓘(ℝ, ℝ × G) 𝓘(ℝ, ℝ × G) halfSpaceIdentityPD y (X y) = X y := by
-          simp only [halfSpaceIdentityPD]
-          rw [mfderiv_id]
-          rfl
-        rw [hval]
-        rw [frontier_halfSpace] at hy
-        exact htangent y hy.1)
-  have h1 := h t x
-  rw [frontier_halfSpace] at h1
-  exact ⟨h1.1, h1.2.1, h1.2.2.1, h1.2.2.2⟩
+  simpa only [frontier_halfSpace] using
+    compactSupportFlow_mem_iff_of_boundary_tangent (E := G) X hX hsupp
+      {z : ℝ × G | 0 ≤ z.1} (by
+        intro p hp _
+        refine ⟨halfSpaceIdentityPD, mem_univ p, ?_, ?_⟩
+        · intro y _
+          exact Iff.rfl
+        · intro y hy
+          have hval :
+              mfderiv 𝓘(ℝ, ℝ × G) 𝓘(ℝ, ℝ × G) halfSpaceIdentityPD y (X y) = X y := by
+            simp only [halfSpaceIdentityPD]
+            rw [mfderiv_id]
+            rfl
+          rw [hval]
+          rw [frontier_halfSpace] at hy
+          exact htangent y hy.1)
 
 theorem compactSupportFlow_halfSpace_image_eq
     [FiniteDimensional ℝ G]
@@ -120,43 +115,25 @@ theorem compactSupportFlow_halfSpace_image_eq
   have hmem := compactSupportFlow_halfSpace_mem_iff X hX hsupp htangent
   dsimp only at hmem
   have hpt := hmem t
-  have himage₁ : Φ t '' {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | 0 ≤ z.1} :=
+  have hD : Φ t '' {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | 0 ≤ z.1} :=
     image_eq_self_of_mem_iff (f := (Φ t).toEquiv) (fun x => (hpt x).2.1)
-  have himage₂ : Φ t '' {z : ℝ × G | z.1 = 0} = {z : ℝ × G | z.1 = 0} :=
+  have hF : Φ t '' {z : ℝ × G | z.1 = 0} = {z : ℝ × G | z.1 = 0} :=
     image_eq_self_of_mem_iff (f := (Φ t).toEquiv) (fun x => (hpt x).1)
-  have hsymm₁ : (Φ t).symm '' {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | 0 ≤ z.1} :=
+  have hD' : (Φ t).symm '' {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | 0 ≤ z.1} :=
     image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) (fun x => (hpt x).2.2.2)
-  have hsymm₂ : (Φ t).symm '' {z : ℝ × G | z.1 = 0} = {z : ℝ × G | z.1 = 0} :=
+  have hF' : (Φ t).symm '' {z : ℝ × G | z.1 = 0} = {z : ℝ × G | z.1 = 0} :=
     image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) (fun x => (hpt x).2.2.1)
-  have hinterior : ∀ x : ℝ × G,
-      Φ t x ∈ {z : ℝ × G | 0 < z.1} ↔ x ∈ {z : ℝ × G | 0 < z.1} := by
-    intro x
-    have hD : 0 ≤ (Φ t x).1 ↔ 0 ≤ x.1 := (hpt x).2.1
-    have hF : (Φ t x).1 = 0 ↔ x.1 = 0 := (hpt x).1
-    have hDinv : 0 ≤ x.1 ↔ 0 ≤ (Φ t x).1 := by
-      have h := (hpt (Φ t x)).2.2.2
-      rwa [(Φ t).symm_apply_apply x] at h
-    have hFinv : x.1 = 0 ↔ (Φ t x).1 = 0 := by
-      have h := (hpt (Φ t x)).2.2.1
-      rwa [(Φ t).symm_apply_apply x] at h
-    constructor
-    · intro hx
-      have h1 : (0 : ℝ) ≤ x.1 := hD.mp hx.le
-      exact lt_of_le_of_ne h1 (fun h0 => absurd (hF.mpr h0.symm) (ne_of_gt hx))
-    · intro hx
-      have h1 : (0 : ℝ) ≤ (Φ t x).1 := hDinv.mp hx.le
-      exact lt_of_le_of_ne h1 (fun h0 => absurd (hFinv.mpr h0.symm) (ne_of_gt hx))
-  have hinterior_symm : ∀ x : ℝ × G,
-      (Φ t).symm x ∈ {z : ℝ × G | 0 < z.1} ↔ x ∈ {z : ℝ × G | 0 < z.1} := by
-    intro x
-    have h := hinterior ((Φ t).symm x)
-    rw [(Φ t).apply_symm_apply x] at h
-    exact h.symm
-  have hf₁ : Φ t '' {z : ℝ × G | 0 < z.1} = {z : ℝ × G | 0 < z.1} :=
-    image_eq_self_of_mem_iff (f := (Φ t).toEquiv) hinterior
-  have hf₂ : (Φ t).symm '' {z : ℝ × G | 0 < z.1} = {z : ℝ × G | 0 < z.1} :=
-    image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) hinterior_symm
-  exact ⟨himage₁, himage₂, hf₁, hsymm₁, hsymm₂, hf₂⟩
+  have hsplit : {z : ℝ × G | 0 < z.1} =
+      {z : ℝ × G | 0 ≤ z.1} \ {z : ℝ × G | z.1 = 0} := by
+    ext z
+    simp only [Set.mem_ofPred_eq, Set.mem_sdiff]
+    exact lt_iff_le_and_ne.trans (and_congr_right fun _ => ne_comm)
+  have hU : Φ t '' {z : ℝ × G | 0 < z.1} = {z : ℝ × G | 0 < z.1} := by
+    rw [hsplit, image_sdiff (f := (Φ t : ℝ × G → ℝ × G)) (Φ t).injective, hD, hF]
+  have hU' : (Φ t).symm '' {z : ℝ × G | 0 < z.1} = {z : ℝ × G | 0 < z.1} := by
+    rw [hsplit, image_sdiff (f := ((Φ t).symm : ℝ × G → ℝ × G)) (Φ t).symm.injective,
+      hD', hF']
+  exact ⟨hD, hF, hU, hD', hF', hU'⟩
 
 theorem compactSupportFlow_eqOn_of_tsupport_subset
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

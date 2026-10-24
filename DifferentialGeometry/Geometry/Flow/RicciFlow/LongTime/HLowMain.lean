@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ImageVolumeLower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
 
 set_option autoImplicit false
 
@@ -49,13 +50,41 @@ theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
   have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := isOpen_riemannianBallOf Hm.metric y (r / 2)
   have hSR : riemannianBallOf Hm.metric y (r / 2) ⊆ riemannianClosedBallOf Hm.metric y (r / 2) :=
     fun z hz => (show riemannianEDistOf Hm.metric y z < ENNReal.ofReal (r / 2) from hz).le
-  have h1 := image_volume_lower hst hD t ht y hy (R := r / 2) (by linarith) hδ hS hSR
   obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht
+  have hinj' : Set.InjOn (mp t ht) (dom t : Set Hm.Carrier) := by
+    intro x hx y hy hxy
+    exact congrArg Subtype.val (hinj (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) hxy)
   have hsub := closedBall_subset_buffer hD t ht y hy hrn
-  have hy2 : y ∈ (dom t : Set Hm.Carrier) :=
-    hD.2.2.1 t ht (riemannianBallOf_mono _ _ (by linarith) hy)
+  have hSU : riemannianBallOf Hm.metric y (r / 2) ⊆ (dom t : Set Hm.Carrier) := by
+    intro z hz
+    exact hD.2.2.1 t ht (hsub (show z ∈ riemannianClosedBallOf Hm.metric y r from
+      (show riemannianEDistOf Hm.metric y z < ENNReal.ofReal r from
+        riemannianBallOf_mono _ _ (by linarith) hz).le))
   set gb := scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t) with hgb
-  have hupper : ∀ x : dom t, x.val ∈ riemannianClosedBallOf Hm.metric y r → ∀ v : TangentSpace (𝓡 3) x,
+  have hcomp : ∀ x ∈ riemannianBallOf Hm.metric y (r / 2), ∀ v : TangentSpace (𝓡 3) x,
+      Hm.metric.inner x v v ≤ (8 / 7) * gb.inner (mp t ht x)
+        (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v) := by
+    intro x hx v
+    have hxclosed : x ∈ riemannianClosedBallOf Hm.metric y r :=
+      (show riemannianEDistOf Hm.metric y x < ENNReal.ofReal r from
+        riemannianBallOf_mono _ _ (by linarith) hx).le
+    have hlo := bufferedMap_metric_lower hst hD t ht x (hsub hxclosed) v
+    have hnn := metric_inner_self_nonneg Hm.metric x v
+    have hδ' : (7 / 8 : ℝ) ≤ 1 - acc t := by linarith
+    have h78 : (7 / 8 : ℝ) * Hm.metric.inner x v v ≤ gb.inner (mp t ht x)
+        (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) x v) :=
+      (mul_le_mul_of_nonneg_right hδ' hnn).trans hlo
+    nlinarith
+  have hSmeas : @MeasurableSet Hm.Carrier (borel Hm.Carrier)
+      (riemannianBallOf Hm.metric y (r / 2)) := by
+    let : MeasurableSpace Hm.Carrier := borel Hm.Carrier
+    have : BorelSpace Hm.Carrier := ⟨rfl⟩
+    exact hS.measurableSet
+  have hvol := DifferentialGeometry.Geometry.Metric.volume_image_lower_of_metric_lower
+    (I := 𝓡 3) (J := 𝓡 3) Hm.metric gb (dom t) (mp t ht) hf hinj'
+    (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) hS hSU hSmeas hcomp
+  have hupper : ∀ x : dom t, x.val ∈ riemannianClosedBallOf Hm.metric y r →
+      ∀ v : TangentSpace (𝓡 3) x,
       gb.inner (mp t ht x.val) (mfderiv (𝓡 3) (𝓡 3) (fun x : dom t => mp t ht x) x v)
         (mfderiv (𝓡 3) (𝓡 3) (fun x : dom t => mp t ht x) x v) ≤
         (3 / 2 : ℝ) ^ 2 * Hm.metric.inner x.val v v := by
@@ -71,21 +100,22 @@ theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
     have hup := bufferedMap_metric_upper hst hD t ht x.val (hsub hx) v
     have hnn := metric_inner_self_nonneg Hm.metric x.val v
-    have hacc : acc t ≤ 1 / 8 := hδ
     change gb.inner _ _ _ ≤ _ at hup
     nlinarith
   have hcap := DifferentialGeometry.Geometry.Metric.image_closedBall_subset_ball_of_metric_upper_on_opens gb Hm.metric (dom t)
-    (fun x : dom t => mp t ht x) hf hinj ⟨y, hy2⟩ (r := r / 2) (R := r) (L := 3 / 2) (c := 2)
+    (fun x : dom t => mp t ht x) hf hinj ⟨y, hSU (by
+      change riemannianEDistOf Hm.metric y y < ENNReal.ofReal (r / 2)
+      rw [riemannianEDistOf_self]
+      exact ENNReal.ofReal_pos.mpr (by linarith))⟩ (r := r / 2) (R := r) (L := 3 / 2) (c := 2)
     (by linarith) (by linarith) (by norm_num) (by norm_num)
     (fun x hx => hD.2.2.1 t ht (hsub hx)) hupper
   have hcont : mp t ht '' riemannianBallOf Hm.metric y (r / 2) ⊆ riemannianBallOf gb (mp t ht y) r := by
     rintro _ ⟨z, hz, rfl⟩
-    have hzd : z ∈ (dom t : Set Hm.Carrier) :=
-      hD.2.2.1 t ht (hsub (riemannianClosedBallOf_mono _ _ (by linarith) (hSR hz)))
+    have hzd : z ∈ (dom t : Set Hm.Carrier) := hSU hz
     have := hcap ⟨⟨z, hzd⟩, hSR hz, rfl⟩
     have e : (2 : ℝ) * (r / 2) = r := by ring
     rwa [e] at this
-  exact h1.trans (MeasureTheory.measure_mono hcont)
+  exact hvol.trans (MeasureTheory.measure_mono hcont)
 
 end Image
 

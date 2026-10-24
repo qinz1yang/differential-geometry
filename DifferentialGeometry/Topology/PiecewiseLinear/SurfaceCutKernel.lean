@@ -261,11 +261,23 @@ theorem exists_boundary_component_kernel_of_manifold_pair
         (g : FundamentalGroup (connectedComponentComplex (boundaryComplex 3 B) cB).space x),
       g ≠ 1 ∧ FundamentalGroup.map (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ :
         C((connectedComponentComplex (boundaryComplex 3 B) cB).space, B.space)) x g = 1 := by
-  let _ : PathConnectedSpace L.space := isPathConnected_iff_pathConnectedSpace.mp
-    (SimplicialComplex.isPathConnected_geometricSpace L hLc)
-  obtain ⟨g, hg⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace hLn s
-  exact exists_boundary_component_kernel_of_manifold_pair_of_map_eq_one
-    hA hB hAc hBc hcover hmeet cA cB hCA hCB hLc hLK c s g hg (Subsingleton.elim _ _)
+  have hAbd : L.space ⊆ (boundaryComplex 3 A).space := by
+    rw [← hCA, connectedComponentComplex_space]
+    rintro _ ⟨p, _, rfl⟩
+    exact p.property
+  have hBbd : L.space ⊆ (boundaryComplex 3 B).space := by
+    rw [← hCB, connectedComponentComplex_space]
+    rintro _ ⟨p, _, rfl⟩
+    exact p.property
+  obtain ⟨a, ha, hside⟩ := exists_nontrivial_fundamentalGroup_kernel_of_manifold_pair
+    hA hB hAc hBc hcover hmeet hAbd hBbd hLc hLn hLK c s
+  rcases hside with ⟨hLA, hnull⟩ | ⟨hLB, hnull⟩
+  · left
+    rw [hCA]
+    exact ⟨hLA, s, a, ha, hnull⟩
+  · right
+    rw [hCB]
+    exact ⟨hLB, s, a, ha, hnull⟩
 
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_boundary_component_kernel_of_interior_inclusion

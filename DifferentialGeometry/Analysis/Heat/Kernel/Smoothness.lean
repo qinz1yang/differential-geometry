@@ -9,7 +9,7 @@ open Sobolev (tensorComponentEuclideanChart)
 open Parabolic.TensorHeatEquation
 open Parabolic.TensorSpectral (eigenvectorSmooth)
 open Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactTarget
 
 set_option autoImplicit false
 
@@ -37,68 +38,6 @@ theorem exists_smooth_seq_chart_tendsto [T2Space B] [CompactSpace B]
             (extChartAt J q).source) ∧
           MapCPConvergenceOn K k (fun j y => extChartAt J q (hs j ((extChartAt I p).symm y)))
             (fun y => extChartAt J q (h ((extChartAt I p).symm y))) := by
-  rcases isEmpty_or_nonempty A with hA | hA
-  · exact ⟨fun _ => h, fun _ x => isEmptyElim x, fun p => isEmptyElim p⟩
-  have hB : Nonempty B := ⟨h (Classical.arbitrary A)⟩
-  obtain ⟨N, e, he, hemb, hi⟩ := exists_embedding_euclidean_of_compact (I := J) (M := B)
-  obtain ⟨r, U, hU, heU, hr, hleft⟩ :=
-    DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction he hemb.isEmbedding hi
-  have hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) k (fun x => e (h x)) :=
-    (he.of_le (by exact_mod_cast le_top)).comp hh
-  obtain ⟨fs, hfs, hunif, hchart⟩ := exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace k hf
-  have hS : IsCompact (range e) := isCompact_range he.continuous
-  obtain ⟨j₀, hj₀⟩ := eventually_atTop.mp
-    (eventually_mem_of_tendstoUniformly hunif hS hU heU)
-  have hfsU : ∀ j x, fs (j + j₀) x ∈ U := fun j x =>
-    hj₀ (j + j₀) (Nat.le_add_left j₀ j) x (mem_range_self _)
-  have hshift : StrictMono fun j : ℕ => j + j₀ := fun a b hab => Nat.add_lt_add_right hab j₀
-  refine ⟨fun j x => r (fs (j + j₀) x), fun j => hr.comp_contMDiff (hfs (j + j₀)) (hfsU j), ?_⟩
-  intro p q K hK hKt hKmap
-  set W : Set E := (extChartAt I p).target ∩
-    (extChartAt I p).symm ⁻¹' (h ⁻¹' (extChartAt J q).source) with hWdef
-  have hWo : IsOpen W := (continuousOn_extChartAt_symm p).isOpen_inter_preimage
-    (isOpen_extChartAt_target p) ((isOpen_extChartAt_source q).preimage hh.continuous)
-  have hKW : K ⊆ W := fun y hy => ⟨hKt hy, hKmap hy⟩
-  set V : Set (EuclideanSpace ℝ (Fin N)) := U ∩ r ⁻¹' (extChartAt J q).source with hVdef
-  have hVo : IsOpen V := hr.continuousOn.isOpen_inter_preimage hU (isOpen_extChartAt_source q)
-  have hΨ : ContDiffOn ℝ ∞ (fun z => extChartAt J q (r z)) V := by
-    apply contMDiffOn_iff_contDiffOn.mp
-    refine (contMDiffOn_extChartAt (x := q)).comp (hr.mono inter_subset_left) ?_
-    intro z hz
-    simpa only [extChartAt_source] using hz.2
-  have hBinf : ContDiffOn ℝ ((k : ℕ∞) : WithTop ℕ∞)
-      (fun y => e (h ((extChartAt I p).symm y))) (extChartAt I p).target :=
-    contMDiffOn_iff_contDiffOn.mp (hf.comp_contMDiffOn
-      ((contMDiffOn_extChartAt_symm (n := ∞) p).of_le (by exact_mod_cast le_top)))
-  have hBj : ∀ j, ContDiffOn ℝ ((k : ℕ∞) : WithTop ℕ∞)
-      (fun y => fs (j + j₀) ((extChartAt I p).symm y)) (extChartAt I p).target := fun j =>
-    (contMDiffOn_iff_contDiffOn.mp ((hfs (j + j₀)).comp_contMDiffOn
-      (contMDiffOn_extChartAt_symm p))).of_le (by exact_mod_cast le_top)
-  have hmap : MapsTo (fun y => e (h ((extChartAt I p).symm y))) W V := by
-    intro y hy
-    refine ⟨heU (mem_range_self _), ?_⟩
-    change r (e (h ((extChartAt I p).symm y))) ∈ (extChartAt J q).source
-    rw [hleft]
-    exact hy.2
-  constructor
-  · have hC : IsCompact ((fun y => e (h ((extChartAt I p).symm y))) '' K) :=
-      hK.image_of_continuousOn (hBinf.continuousOn.mono hKt)
-    have hev := (tendsto_add_atTop_nat j₀).eventually
-      (eventually_mem_of_tendstoUniformly hunif hC hVo ((hmap.mono_left hKW).image_subset))
-    filter_upwards [hev] with j hj y hy
-    exact (hj ((extChartAt I p).symm y) ⟨y, hy, rfl⟩).2
-  · have h := mapCPConvergenceOn_comp_of_eventually_contDiffOn
-      (B := fun j y => fs (j + j₀) ((extChartAt I p).symm y))
-      (Binf := fun y => e (h ((extChartAt I p).symm y)))
-      (A := fun _ z => extChartAt J q (r z)) (Ainf := fun z => extChartAt J q (r z))
-      hWo hVo
-      (fun L hL hLW => (hchart p L hL (hLW.trans inter_subset_left)).comp_subseq hshift)
-      (fun S _ _ => MapCPConvergenceOn.const_seq _)
-      (fun L _ hLW => Eventually.of_forall fun j => (hBj j).mono (hLW.trans inter_subset_left))
-      (hBinf.mono inter_subset_left)
-      (fun S _ hSV => Eventually.of_forall fun _ =>
-        (hΨ.of_le (by exact_mod_cast le_top)).mono hSV)
-      (hΨ.of_le (by exact_mod_cast le_top)) hmap hK hKW
-    simpa only [hleft] using h
+  exact exists_smooth_seq_chart_tendsto_noncompact k hh
 
 end DifferentialGeometry.Topology.Manifold.SmoothApproximation

@@ -1,6 +1,8 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import DifferentialGeometry.Topology.ClosedBall.Extension
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 open Set Filter
 open scoped Topology ContDiff Manifold
@@ -315,3 +317,33 @@ theorem exists_contMDiffOn_extension_closedBall [I.Boundaryless]
   exact ⟨g, hg, fun y => (hgf y.property).trans (hf y), N, hN, hKN, hgs⟩
 
 end DifferentialGeometry.Topology
+
+namespace Manifold
+
+theorem exists_contDiffAt_extension_of_smoothEmbedding {H E : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {Z : Set H} [ChartedSpace E Z]
+    (hZ : Manifold.IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))
+    (Ω : TopologicalSpace.Opens H) (p : C^∞⟮𝓘(ℝ, H), Ω; 𝓘(ℝ, E), Z⟯) :
+    ∃ a : H → H, (∀ y (hy : y ∈ Ω), a y = p ⟨y, hy⟩) ∧
+      (∀ y ∈ Ω, ContDiffAt ℝ ∞ a y) ∧
+      ∀ y (hy : y ∈ Ω),
+        fderiv ℝ a y = mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun w : Ω => (p w : H)) ⟨y, hy⟩ := by
+  classical
+  let a : H → H := fun y => if hy : y ∈ Ω then (p ⟨y, hy⟩ : H) else 0
+  have hext : ∀ z : Ω, a z = p z := fun z => dite_eq_left z.property
+  have heq : (fun y : Ω => a y) = (fun y : Ω => (p y : H)) := funext hext
+  have hsm : ContMDiff 𝓘(ℝ, H) 𝓘(ℝ, H) ∞ (fun y : Ω => (p y : H)) := by
+    simpa only [Function.comp_def] using hZ.contMDiff.comp p.contMDiff
+  have hcd : ∀ z : Ω, ContDiffAt ℝ ∞ a z := by
+    intro z
+    have h : ContMDiffAt 𝓘(ℝ, H) 𝓘(ℝ, H) ∞ (fun y : Ω => a y) z := by
+      rw [heq]
+      exact hsm z
+    exact contMDiffAt_iff_contDiffAt.mp (contMDiffAt_subtype_iff.mp h)
+  refine ⟨a, fun y hy => hext ⟨y, hy⟩, fun y hy => hcd ⟨y, hy⟩, fun y hy => ?_⟩
+  change fderiv ℝ a ((⟨y, hy⟩ : Ω) : H) = _
+  rw [← heq, DifferentialGeometry.mfderiv_restrict_open, mfderiv_eq_fderiv]
+  rfl
+
+end Manifold

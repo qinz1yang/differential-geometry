@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
+import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
 
 set_option autoImplicit false
 
@@ -93,7 +94,7 @@ theorem eventually_injOn_isInvertible_of_collarBlend
     fun z hz => (hP _ (hXball z hz)).comp_hasFDerivWithinAt z ((hXd j z hz.1).mono hTS)
   have hclose : ∀ z ∈ T, ‖(P' (X j z)).comp (X' j z) - L‖ ≤ c / 2 := fun z hz => hj₁ z (hT₁ z hz)
   have hinj : InjOn (fun z => P (X j z)) T :=
-    injOn_of_hasFDerivWithinAt_close hTconv hD hc hL hclose
+    DifferentialGeometry.Analysis.injOn_of_norm_fderivWithin_sub_le hTconv hD hc hL hclose
   refine ⟨?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩ _ ⟨z', hz', rfl⟩ he
     have h : P (X j z) = P (X j z') := by rw [← hfac j z hz.1, ← hfac j z' hz'.1, he]

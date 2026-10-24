@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Topology.Connected.CompactComponentUnion
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Compactness.LocallyUniformBound
 
 noncomputable section
 open Set
@@ -62,57 +63,27 @@ theorem ClosedSlab.mapsTo_retainedCore {u v : ℝ} {Q D N : OrientedThreeStage.{
 theorem IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint {a s : ℝ}
     (G : P.IncomingSlab a s) (h : G.SingularEndpoint) :
     G.terminalRegularRegion ≠ Set.univ := by
-  classical
   intro htop
-  have hmem : ∀ x : P.Carrier, x ∈ G.terminalRegularRegion := fun x => by
-    rw [htop]
-    exact Set.mem_univ x
-  simp only [IncomingSlab.terminalRegularRegion, Set.mem_ofPred_eq] at hmem
-  have hmem' : ∀ x : P.Carrier, ∃ (U : Set P.Carrier) (a' K : ℝ),
-      IsOpen U ∧ x ∈ U ∧ a' ∈ Ico a s ∧ 0 ≤ K ∧
-        ∀ y ∈ U, ∀ t ∈ Ico a' s, G.riemannNorm t y ≤ K := by
+  have hloc : ∀ x : P.Carrier, ∃ U ∈ 𝓝 x, ∃ d ∈ Ico a s, ∃ K : ℝ,
+      ∀ t ∈ Ioo d s, ∀ y ∈ U, G.riemannNorm t y ≤ K := by
     intro x
-    obtain ⟨U, hU, hxU, a', ha', K, hK, hb⟩ := hmem x
-    exact ⟨U, a', K, hU, hxU, ha', hK, hb⟩
-  choose U a' K hU hxU ha' hK hbound using hmem'
-  have hcover : (Set.univ : Set P.Carrier) ⊆ ⋃ x, U x :=
-    fun y _ => Set.mem_iUnion.mpr ⟨y, hxU y⟩
-  obtain ⟨tcover, htcover⟩ := isCompact_univ.elim_finite_subcover U hU hcover
-  let S : Finset (Option P.Carrier) := insert none (tcover.image some)
-  have hSne : S.Nonempty := ⟨none, by simp [S]⟩
-  let A : Option P.Carrier → ℝ := fun o => o.elim a a'
-  let B : Option P.Carrier → ℝ := fun o => o.elim 0 K
-  have hA : ∀ o ∈ S, A o ∈ Ico a s := by
-    intro o _
-    rcases o with _ | x
-    · exact ⟨le_rfl, G.lt⟩
-    · exact ha' x
-  have hB : ∀ o ∈ S, 0 ≤ B o := by
-    intro o _
-    rcases o with _ | x
-    · exact le_rfl
-    · exact hK x
-  obtain ⟨oA, hoA, hAmax⟩ := S.exists_max_image A hSne
-  obtain ⟨oB, hoB, hBmax⟩ := S.exists_max_image B hSne
-  let a₀ : ℝ := A oA
-  let K₀ : ℝ := B oB
-  have ha₀ : a₀ ∈ Ico a s := hA oA hoA
-  have hK₀ : 0 ≤ K₀ := hB oB hoB
-  have hbound₀ : ∀ y : P.Carrier, ∀ t ∈ Ico a₀ s, G.riemannNorm t y ≤ K₀ := by
-    intro y t ht
-    have hy : y ∈ ⋃ i ∈ tcover, U i := htcover (Set.mem_univ y)
-    rw [Set.mem_iUnion] at hy
-    obtain ⟨x, hy⟩ := hy
-    rw [Set.mem_iUnion] at hy
-    obtain ⟨hx, hyx⟩ := hy
-    have hsome : some x ∈ S :=
-      Finset.mem_insert_of_mem (Finset.mem_image_of_mem some hx)
-    have h1 : a' x ≤ a₀ := hAmax (some x) hsome
-    have h2 : K x ≤ K₀ := hBmax (some x) hsome
-    exact (hbound x y hyx t ⟨h1.trans ht.1, ht.2⟩).trans h2
-  obtain ⟨t, ht, y, hyt⟩ := h (K₀ + 1) (by linarith) a₀ ha₀
-  exact absurd (hbound₀ y t ⟨ht.1.le, ht.2⟩)
-    (not_le.mpr (lt_trans (lt_add_one K₀) hyt))
+    have hx : x ∈ G.terminalRegularRegion := by
+      rw [htop]
+      exact Set.mem_univ x
+    obtain ⟨U, hU, hxU, d, hd, K, _hK, hb⟩ := hx
+    exact ⟨U, hU.mem_nhds hxU, d, hd, K, fun t ht y hy => hb y hy t ⟨ht.1.le, ht.2⟩⟩
+  obtain ⟨d, hd, K, hK⟩ :=
+    DifferentialGeometry.Topology.exists_forall_le_of_locally_eventually_le
+      (X := P.Carrier) (f := fun t y => G.riemannNorm t y) (a := a) (s := s) G.lt hloc
+  let e : ℝ := (d + s) / 2
+  have hde : d < e := by dsimp [e]; linarith [hd.2]
+  have hes : e < s := by dsimp [e]; linarith [hd.2]
+  have he : e ∈ Ico a s := ⟨hd.1.trans hde.le, hes⟩
+  have hbound : ∀ y : P.Carrier, ∀ t ∈ Ico e s, G.riemannNorm t y ≤ K :=
+    fun y t ht => hK t ⟨hde.trans_le ht.1, ht.2⟩ y
+  obtain ⟨t, ht, y, hyt⟩ := h (max K 0 + 1) (by linarith [le_max_right K 0]) e he
+  exact absurd (hbound y t ⟨ht.1.le, ht.2⟩)
+    (not_le.mpr (lt_of_le_of_lt (le_max_left K 0) (lt_trans (lt_add_one (max K 0)) hyt)))
 
 theorem IncomingSlab.not_isCompact_connectedComponent_of_singularEndpoint
     {a s : ℝ} (G : P.IncomingSlab a s) [PreconnectedSpace P.Carrier]

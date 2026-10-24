@@ -500,7 +500,8 @@ theorem smooth_manifold_morrey_iteratedFDeriv_bound_uniform
             (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) x * v x)) y‖ ≤ C *
             (wkpNormChart (I := I) (M := M) (m + 1) (ENNReal.ofReal p) v).toReal :=
-  fun α => per_chart_smooth_iteratedFDeriv_sup_bound (I := I) (M := M) g hp m α
+  fun α => smooth_manifold_morrey_iteratedFDeriv_bound_uniform_perChart
+    (I := I) (M := M) g hp m α
 
 end Chart
 end Sobolev

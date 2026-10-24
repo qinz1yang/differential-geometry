@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
+import DifferentialGeometry.Geometry.Connection.CovariantDerivative.CompactSupport
 
 open DifferentialGeometry.TensorMetric
   (gramMatrixAt
@@ -263,6 +264,21 @@ private lemma covDerivAlongSection_toModel_eq_zero_off_tsupport
     TensorRSSpace.toModel_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+private lemma covDerivAlongSection_eq_tensorRSCovariantDerivative
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s)
+    (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
+    covDerivAlongSection (I := I) (M := M) g r s S V x =
+      TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+        (fun y : M => S.toSection y) x (V x) := by
+  rw [covDerivAlongSection_apply, tensorCovDerivAt_def]
+  exact congrArg
+    (fun v : TangentSpace I x =>
+      TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+        (fun y : M => S.toSection y) x v)
+    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply (V x))
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma covDerivAlongSection_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -271,12 +287,39 @@ private lemma covDerivAlongSection_hasCompactSupport
       (fun x : M => TensorRSSpace.toModel
         (covDerivAlongSection (I := I) (M := M) g r s S V x)) := by
   classical
-  refine HasCompactSupport.of_support_subset_isCompact S.hasCompactSupport ?_
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hxnot
-  exact hx (covDerivAlongSection_toModel_eq_zero_off_tsupport
-    (I := I) (M := M) g r s S V hxnot)
+  have hS_supp : Function.support (fun x : M => TensorRSSpace.toModel (S.toSection x)) =
+      {x : M | S.toSection x ≠ 0} := by
+    ext x
+    simp only [Function.mem_support, ne_eq]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      apply TensorRSSpace.toModel_injective
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  have hS_compact : IsCompact (closure {x : M | S.toSection x ≠ 0}) := by
+    rw [← hS_supp]
+    simpa [HasCompactSupport, tsupport, SmoothCcTensor.toFun] using S.hasCompactSupport
+  have hsupp : Function.support
+      (fun x : M => TensorRSSpace.toModel
+        (covDerivAlongSection (I := I) (M := M) g r s S V x)) =
+      {x : M | TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (LeviCivita (I := I) g) (fun y : M => S.toSection y) x (V x) ≠ 0} := by
+    ext x
+    simp only [Function.mem_support, ne_eq, covDerivAlongSection_eq_tensorRSCovariantDerivative]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      apply TensorRSSpace.toModel_injective
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  rw [HasCompactSupport, tsupport, hsupp]
+  exact hS_compact.of_isClosed_subset isClosed_closure
+    (covariantDerivativeAlong_tsupport_subset
+      (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+      V S.toSection)
 
 noncomputable def covDerivAlong
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -314,15 +357,46 @@ lemma covDerivAlong_tsupport_subset
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     tsupport (covDerivAlong (I := I) (M := M) g r s S V).toFun ⊆
       tsupport S.toFun := by
-  refine closure_minimal ?_ (isClosed_tsupport _)
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hxnot
-  refine hx ?_
-  rw [covDerivAlong_toFun_apply,
-    tensorCovDerivAt_eq_zero_off_tsupport (I := I) (M := M) g r s S hxnot
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x)),
-    TensorRSSpace.toModel_zero]
+  classical
+  have hS_supp : Function.support (fun x : M => TensorRSSpace.toModel (S.toSection x)) =
+      {x : M | S.toSection x ≠ 0} := by
+    ext x
+    simp only [Function.mem_support, ne_eq]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      apply TensorRSSpace.toModel_injective
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  have hcov_supp : Function.support
+      (covDerivAlong (I := I) (M := M) g r s S V).toFun =
+      {x : M | TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (LeviCivita (I := I) g) (fun y : M => S.toSection y) x (V x) ≠ 0} := by
+    ext x
+    rw [Function.mem_support]
+    rw [covDerivAlong_toFun_apply]
+    rw [show TensorRSSpace.toModel
+        (tensorCovDerivAt (I := I) (M := M) g r s S x
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x))) =
+        TensorRSSpace.toModel
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+            (fun y : M => S.toSection y) x (V x)) from by
+      simp [tensorCovDerivAt_def]]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      apply TensorRSSpace.toModel_injective
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  rw [tsupport, tsupport]
+  change closure (Function.support (covDerivAlong (I := I) (M := M) g r s S V).toFun) ⊆
+    closure (Function.support (fun x : M => TensorRSSpace.toModel (S.toSection x)))
+  rw [hS_supp, hcov_supp]
+  exact covariantDerivativeAlong_tsupport_subset
+    (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+    V S.toSection
 
 noncomputable def covDerivAlongGrad
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -358,22 +432,33 @@ lemma covDerivAlongGrad_tsupport_subset
     (S : SmoothCcTensor g r s) (ζ : C^∞⟮I, M; ℝ⟯) :
     tsupport (covDerivAlongGrad (I := I) (M := M) g r s S ζ).toFun ⊆
       tsupport ((ζ : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-  refine closure_minimal ?_ (isClosed_tsupport _)
-  intro x hx
-  rw [Function.mem_support] at hx
-  by_contra hxnot
-  refine hx ?_
-  have hgrad_zero : gradFun (I := I) g (ζ : M → ℝ) x = (0 : TangentSpace I x) := by
-    apply gradFun_eq_zero_of_eventuallyEq_zero
-    have h_open : IsOpen (tsupport (ζ : M → ℝ))ᶜ :=
-      (isClosed_tsupport _).isOpen_compl
-    filter_upwards [h_open.mem_nhds hxnot] with y hy
-    by_contra hne
-    exact hy (subset_tsupport _ hne)
-  rw [covDerivAlongGrad_toFun_apply, hgrad_zero,
-    map_zero,
-    tensorCovDerivAt_zero_dir (I := I) (M := M) g r s S x,
-    TensorRSSpace.toModel_zero]
+  classical
+  have hcov_supp : Function.support
+      (covDerivAlongGrad (I := I) (M := M) g r s S ζ).toFun =
+      {x : M | TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (LeviCivita (I := I) g) (fun y : M => S.toSection y) x
+          (gradFun (I := I) g (ζ : M → ℝ) x) ≠ 0} := by
+    ext x
+    rw [Function.mem_support, covDerivAlongGrad_toFun_apply]
+    rw [show TensorRSSpace.toModel
+        (tensorCovDerivAt (I := I) (M := M) g r s S x
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (gradFun (I := I) g (ζ : M → ℝ) x))) =
+        TensorRSSpace.toModel
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+            (fun y : M => S.toSection y) x (gradFun (I := I) g (ζ : M → ℝ) x)) from by
+      simp [tensorCovDerivAt_def]]
+    constructor
+    · intro hx hzero
+      exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
+    · intro hx hmodel
+      apply hx
+      apply TensorRSSpace.toModel_injective
+      simpa [TensorRSSpace.toModel_zero] using hmodel
+  rw [tsupport, hcov_supp]
+  exact covariantDerivativeAlong_gradient_tsupport_subset
+    (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g))
+    S.toSection g ζ
 
 private noncomputable def tensorInnerPointwiseRightHom
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)

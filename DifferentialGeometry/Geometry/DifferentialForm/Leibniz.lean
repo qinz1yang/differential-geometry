@@ -396,28 +396,6 @@ private theorem fderiv_wedge_apply (a : E → E [⋀^Fin k]→L[ℝ] ℝ) (b : E
     W.hasFDerivAt_of_bilinear ha.hasFDerivAt hb.hasFDerivAt
   simpa [W] using hf.fderiv
 
-theorem extDeriv_wedge (a : E → E [⋀^Fin k]→L[ℝ] ℝ) (b : E → E [⋀^Fin l]→L[ℝ] ℝ)
-    (ha : Differentiable ℝ a) (hb : Differentiable ℝ b) :
-    (fun x => domDomCongr (finCongr (Nat.add_assoc k l 1))
-      (extDeriv (fun y => a y ∧[ℝ] b y) x)) =
-      (fun x => domDomCongr Fin.finAddFlipAssoc ((extDeriv a x) ∧[ℝ] (b x)) +
-        (-1 : ℝ) ^ k • (a x ∧[ℝ] (extDeriv b x))) := by
-  funext x
-  let W : (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ]
-      (E [⋀^Fin (k + l)]→L[ℝ] ℝ) := wedgeProductL (ContinuousLinearMap.mul ℝ ℝ)
-  have hda : DifferentiableAt ℝ a x := ha.differentiableAt
-  have hdb : DifferentiableAt ℝ b x := hb.differentiableAt
-  have hdab : DifferentiableAt ℝ (fun y : E => a y ∧[ℝ] b y) x := by
-    simpa [W] using
-      (W.hasFDerivAt_of_bilinear hda.hasFDerivAt hdb.hasFDerivAt).differentiableAt
-  rw [extDeriv_eq_uncurryFin (fun y : E => a y ∧[ℝ] b y) hdab]
-  rw [fderiv_wedge_apply a b hda hdb]
-  rw [ContinuousAlternatingMap.uncurryFin_add]
-  rw [ContinuousAlternatingMap.uncurryFin_precompR_eq]
-  rw [ContinuousAlternatingMap.uncurryFin_wedge_productL_precompL_eq_domDomCongr]
-  rw [← extDeriv_eq_uncurryFin a hda, ← extDeriv_eq_uncurryFin b hdb]
-  exact add_comm _ _
-
 theorem extDeriv_wedge_at (a : E → E [⋀^Fin k]→L[ℝ] ℝ) (b : E → E [⋀^Fin l]→L[ℝ] ℝ)
     (ha : DifferentiableAt ℝ a x) (hb : DifferentiableAt ℝ b x) :
     domDomCongr (finCongr (Nat.add_assoc k l 1))
@@ -426,18 +404,25 @@ theorem extDeriv_wedge_at (a : E → E [⋀^Fin k]→L[ℝ] ℝ) (b : E → E [�
         (-1 : ℝ) ^ k • (a x ∧[ℝ] (extDeriv b x)) := by
   let W : (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] (E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ]
       (E [⋀^Fin (k + l)]→L[ℝ] ℝ) := wedgeProductL (ContinuousLinearMap.mul ℝ ℝ)
-  have hda : DifferentiableAt ℝ a x := ha
-  have hdb : DifferentiableAt ℝ b x := hb
   have hdab : DifferentiableAt ℝ (fun y : E => a y ∧[ℝ] b y) x := by
     simpa [W] using
-      (W.hasFDerivAt_of_bilinear hda.hasFDerivAt hdb.hasFDerivAt).differentiableAt
+      (W.hasFDerivAt_of_bilinear ha.hasFDerivAt hb.hasFDerivAt).differentiableAt
   rw [extDeriv_eq_uncurryFin (fun y : E => a y ∧[ℝ] b y) hdab]
-  rw [fderiv_wedge_apply a b hda hdb]
+  rw [fderiv_wedge_apply a b ha hb]
   rw [ContinuousAlternatingMap.uncurryFin_add]
   rw [ContinuousAlternatingMap.uncurryFin_precompR_eq]
   rw [ContinuousAlternatingMap.uncurryFin_wedge_productL_precompL_eq_domDomCongr]
-  rw [← extDeriv_eq_uncurryFin a hda, ← extDeriv_eq_uncurryFin b hdb]
+  rw [← extDeriv_eq_uncurryFin a ha, ← extDeriv_eq_uncurryFin b hb]
   exact add_comm _ _
+
+theorem extDeriv_wedge (a : E → E [⋀^Fin k]→L[ℝ] ℝ) (b : E → E [⋀^Fin l]→L[ℝ] ℝ)
+    (ha : Differentiable ℝ a) (hb : Differentiable ℝ b) :
+    (fun x => domDomCongr (finCongr (Nat.add_assoc k l 1))
+      (extDeriv (fun y => a y ∧[ℝ] b y) x)) =
+      (fun x => domDomCongr Fin.finAddFlipAssoc ((extDeriv a x) ∧[ℝ] (b x)) +
+        (-1 : ℝ) ^ k • (a x ∧[ℝ] (extDeriv b x))) := by
+  funext x
+  exact extDeriv_wedge_at a b (ha.differentiableAt) (hb.differentiableAt)
 
 end DifferentialForm
 

@@ -7,6 +7,9 @@ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.Normed.Module.Connected
 import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+import DifferentialGeometry.Topology.LocalConnectivity
+import DifferentialGeometry.Topology.Simplex
+import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 
 open Set Topology
 
@@ -53,57 +56,24 @@ theorem isConnected_sdiff_of_isPLBall_inter {Q₁ Q₂ DQ : Set E3} (h₁ : IsPL
   have hDfr : DQ ⊆ frontier Q₁ := by
     rw [← hQ]
     exact IsPLBall.inter_subset_frontier_of_isPLBall (n := 2) h₂ hI (by norm_num)
-  have hint : interior Q₁ ⊆ Q₁ \ DQ := fun x hx => ⟨interior_subset hx, fun hxD => (hDfr hxD).2 hx⟩
-  have hcl : closure (interior Q₁) = Q₁ := IsPLBall.closure_interior (n := 2) h₁
-  have hconn : IsConnected (interior Q₁) :=
-    IsPLBall.isConnected_interior_of_finrank (n := 2) (by simp) h₁
-  refine ⟨hconn.subset_closure hint ?_, ?_⟩
-  · rw [hcl]
-    exact sdiff_subset
-  · calc Q₁ = closure (interior Q₁) := hcl.symm
-      _ ⊆ closure (Q₁ \ DQ) := closure_mono hint
+  have hdim : Module.finrank ℝ E3 = 2 + 1 := by
+    simp
+  have h := IsPLBall.isConnected_sdiff_of_subset_frontier (n := 2) hdim h₁ hDfr
+  exact ⟨h.1, h.2.symm.subset⟩
 
 theorem image_stdSimplex_subset_closure_image_openSimplex {g : (Fin 4 → ℝ) → E3}
     (hgc : ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4))) :
     g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) ⊆ closure (g '' openSimplex (stdVertices 2)) := by
-  have hcl : closure (openSimplex (stdVertices 2)) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 4) :=
-    closure_minimal openSimplex_stdVertices_subset_stdSimplex (Convexity.StdSimplex.isCompact_coordinateSet ℝ _).isClosed
-  exact (image_mono (stdSimplex_subset_closure_openSimplex 2)).trans (hgc.mono hcl).image_closure
+  exact DifferentialGeometry.Topology.image_stdSimplex_subset_closure_image_openSimplex
+    (n := 2) hgc
 
 theorem exists_preconnected_local_interior {g : (Fin 4 → ℝ) → E3}
     (hgc : ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4))) (hgi : InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)))
     {y : E3} (hy : y ∈ g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) {O : Set E3} (hO : O ∈ 𝓝 y) :
     ∃ L : Set E3, L ⊆ O ∧ L ⊆ g '' openSimplex (stdVertices 2) ∧ IsPreconnected L ∧
       y ∈ closure L ∧ ∃ O' ∈ 𝓝 y, O' ∩ g '' openSimplex (stdVertices 2) ⊆ L := by
-  obtain ⟨β, hβ, rfl⟩ := hy
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhdsWithin_iff.mp ((hgc β hβ).preimage_mem_nhdsWithin hO)
-  obtain ⟨T, hT, hTeq⟩ := exists_isOpen_inter_image_eq_of_isCompact
-    (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 4)) hgc hgi (Metric.isOpen_ball (x := β) (ε := r))
-  have hsubΔ : Metric.ball β r ∩ openSimplex (stdVertices 2) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 4) :=
-    inter_subset_right.trans openSimplex_stdVertices_subset_stdSimplex
-  refine ⟨g '' (Metric.ball β r ∩ openSimplex (stdVertices 2)), ?_, image_mono inter_subset_right,
-    ?_, ?_, T, hT.mem_nhds ?_, ?_⟩
-  · rintro _ ⟨z, ⟨hzr, hzo⟩, rfl⟩
-    exact hball ⟨hzr, openSimplex_stdVertices_subset_stdSimplex hzo⟩
-  · exact ((convex_ball β r).inter (convex_openSimplex _)).isPreconnected.image g (hgc.mono hsubΔ)
-  · have hβcl : β ∈ closure (Metric.ball β r ∩ openSimplex (stdVertices 2)) :=
-      Metric.isOpen_ball.inter_closure
-        ⟨Metric.mem_ball_self hr, stdSimplex_subset_closure_openSimplex 2 hβ⟩
-    have hsub : closure (Metric.ball β r ∩ openSimplex (stdVertices 2)) ⊆
-        Convexity.StdSimplex.coordinateSet ℝ (Fin 4) := closure_minimal hsubΔ (Convexity.StdSimplex.isCompact_coordinateSet ℝ _).isClosed
-    exact (hgc.mono hsub).image_closure ⟨β, hβcl, rfl⟩
-  · have hmem : g β ∈ g '' (Metric.ball β r ∩ Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) :=
-      ⟨β, ⟨Metric.mem_ball_self hr, hβ⟩, rfl⟩
-    rw [← hTeq] at hmem
-    exact hmem.1
-  · rintro _ ⟨hyT, z, hzo, rfl⟩
-    have hzΔ : z ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4) := openSimplex_stdVertices_subset_stdSimplex hzo
-    have hmem : g z ∈ T ∩ g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) := ⟨hyT, z, hzΔ, rfl⟩
-    rw [hTeq] at hmem
-    obtain ⟨w, ⟨hwr, hwΔ⟩, hwz⟩ := hmem
-    have hwz' : w = z := hgi hwΔ hzΔ hwz
-    rw [hwz'] at hwr
-    exact ⟨z, ⟨hwr, hzo⟩, rfl⟩
+  exact DifferentialGeometry.Topology.exists_preconnected_local_interior_of_injOn_stdSimplex
+    (n := 2) hgc hgi hy hO
 
 section TubeFrontier
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.ChartPatch.Interpolation
 import DifferentialGeometry.Topology.Manifold.Cutoff.TwoDomain
+import DifferentialGeometry.Topology.Manifold.MapApproximation.Interpolation
 
 set_option autoImplicit false
 noncomputable section
@@ -59,10 +60,12 @@ theorem exists_fixed_cutoff_eventually_chart_patch
     (∀ x ∈ W ∩ T, g x = e i (q x + χ x • ((e i).symm (f i x) - q x))) ∧
     (∀ x ∈ W ∩ T, (e i).symm (g x) = q x + χ x • ((e i).symm (f i x) - q x))
   have hpatch (i : ℕ) (hi : Valid i) : ∃ g : X → Y i, Patch i g := by
-    exact exists_contMDiffOn_supported_chart_interpolation hA hW hT hi.1 hq
-      hχ.contMDiffOn (fun x _ => hχrange x) (fun _ hx => hχA hx.2) hχT
-      (e i) (he i) (heinv i) hD (hDe i) hqD
-      (fun x hx => hi.2 x ⟨hx.1, hχA hx.2⟩)
+    obtain ⟨g, hg, hχone, hχzero, htarget, hformula, hinverse⟩ :=
+      exists_contMDiffOn_eqOn_of_convex_chartInterpolation hA hW hT hi.1 hq
+        hχ.contMDiffOn (fun x _ => hχrange x) (fun _ hx => hχA hx.2) hχT
+        (e i) (he i) (heinv i) hD (hDe i) hqD
+        (fun x hx => hi.2 x ⟨hx.1, hχA hx.2⟩)
+    exact ⟨g, hg, hχone, hχzero, htarget, hformula, hinverse⟩
   let g (i : ℕ) : X → Y i :=
     if hi : Valid i then Classical.choose (hpatch i hi) else fun _ => b i
   have hgood (i : ℕ) (hi : Valid i) : Patch i (g i) := by

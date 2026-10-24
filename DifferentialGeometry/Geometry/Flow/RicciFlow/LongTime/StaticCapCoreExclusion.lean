@@ -22,12 +22,12 @@ theorem range_mem_nhds_of_isLocalDiffeomorphAt
     [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
     {f : M → N} {x : M} (h : IsLocalDiffeomorphAt I J ∞ f x) :
     Set.range f ∈ 𝓝 (f x) := by
-  obtain ⟨Φ, hx, heq⟩ := h
-  have hT : Φ.target ∈ 𝓝 (f x) := by
-    rw [heq hx]
-    exact Φ.open_target.mem_nhds (Φ.map_source hx)
-  filter_upwards [hT] with y hy
-  exact ⟨Φ.symm y, (heq (Φ.map_target hy)).trans (Φ.right_inv hy)⟩
+  have hloc : IsLocalDiffeomorphOn I J ∞ f {x} := by
+    intro y
+    simpa [Set.mem_singleton_iff.mp y.2] using h
+  have hnhds := (IsLocalDiffeomorphOn.isLocalHomeomorphOn hloc).map_nhds_eq (Set.mem_singleton x)
+  rw [← hnhds]
+  exact Filter.range_mem_map
 
 theorem exists_removedBand_near_boundarySphere {M : Type*} [TopologicalSpace M]
     (T : TubeSystem M) (b : T.Boundary) (y : Sphere 2) {U : Set M}

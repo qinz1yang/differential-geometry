@@ -12,9 +12,14 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import DifferentialGeometry.Topology.Diffeomorph.Radial
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
+import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
 open Set
 open scoped Topology ContDiff Manifold
+open DifferentialGeometry.Analysis.Convex
 
 namespace Real
 
@@ -397,3 +402,138 @@ theorem exists_diffeomorph_convex_sublevel
     exact exists_diffeomorph_convex_sublevel_of_rank_succ (d := d) hf hc hb hneg
 
 end Diffeomorph
+
+
+theorem exists_diffeomorph_closedBall_subset_simplex_interior
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : ℕ} (b : AffineBasis (Fin (n + 1)) ℝ E) {K : Set E} (hK : IsCompact K)
+    (hKt : K ⊆ interior (convexHull ℝ (range b))) :
+    ∃ D : E ≃ₘ[ℝ] E, K ⊆ D '' Metric.ball (0 : E) 1 ∧
+      D '' Metric.closedBall (0 : E) 1 ⊆ interior (convexHull ℝ (range b)) := by
+  classical
+  have hcoord (x : E) (hx : x ∈ K) (i : Fin (n + 1)) : 0 < b.coord i x := by
+    have h := hKt hx
+    rw [b.interior_convexHull] at h
+    exact h i
+  have hmin_i (i : Fin (n + 1)) :
+      ∃ r : ℝ, 0 < r ∧ ∀ x ∈ K, r ≤ b.coord i x := by
+    obtain ⟨r, hr, hb⟩ := DifferentialGeometry.Topology.exists_pos_lt_norm_of_isCompact hK
+      (b.coord i).continuous_of_finiteDimensional.continuousOn
+      (fun x hx => (hcoord x hx i).ne')
+    refine ⟨r, hr, fun x hx => ?_⟩
+    have h := hb x hx
+    rw [Real.norm_eq_abs, abs_of_pos (hcoord x hx i)] at h
+    exact le_of_lt h
+  choose mI hmIpos hmIle using hmin_i
+  let m : ℝ := Finset.univ.inf' Finset.univ_nonempty mI
+  have hmpos : 0 < m := by
+    rw [Finset.lt_inf'_iff]
+    intro i _
+    exact hmIpos i
+  have hmle (i : Fin (n + 1)) : m ≤ mI i :=
+    Finset.inf'_le _ (Finset.mem_univ i)
+  let a : ℝ := ((n + 1 : ℕ) : ℝ)
+  have hapos : 0 < a := by positivity
+  let ε : ℝ := min (m / (8 * a)) (1 / (16 * a ^ 2))
+  let δ : ℝ := min (m / 4) (1 / (8 * a))
+  have hεpos : 0 < ε := by
+    apply lt_min
+    · exact div_pos hmpos (by positivity)
+    · exact div_pos one_pos (by positivity)
+  have hδpos : 0 < δ := by
+    apply lt_min
+    · exact div_pos hmpos (by norm_num)
+    · exact div_pos one_pos (by positivity)
+  let g : E → ℝ := iteratedSmoothMax ε (fun i : Fin (n + 1) => -b.coord i)
+  let f : E → ℝ := g + fun _ => δ
+  have hgconv : ConvexOn ℝ univ g :=
+    (convexOn_iteratedSmoothMax_affine (f := fun i : Fin (n + 1) => -b.coord i) hεpos).1
+  have hfconv : ConvexOn ℝ univ f :=
+    hgconv.add (convexOn_const δ convex_univ)
+  have hcoordcont (i : Fin (n + 1)) : ContDiff ℝ ∞ (fun x : E => (-b.coord i) x) :=
+    (⟨b.coord i, (b.coord i).continuous_of_finiteDimensional⟩ :
+      E →ᴬ[ℝ] ℝ).contDiff.neg
+  have hgcont : ContDiff ℝ ∞ g :=
+    contDiff_iteratedSmoothMax_affine (ε := ε)
+      (f := fun i : Fin (n + 1) => -b.coord i) hcoordcont
+  have hfcont : ContDiff ℝ ∞ f := hgcont.add contDiff_const
+  have hfsub : {x : E | f x ≤ 0} ⊆ interior (convexHull ℝ (range b)) := by
+    intro x hx
+    rw [b.interior_convexHull]
+    intro i
+    have hle : (-b.coord i) x ≤ g x :=
+      le_iteratedSmoothMax hεpos (f := fun i : Fin (n + 1) => -b.coord i) x i
+    have hle' : -(b.coord i x) ≤ g x := by simpa using hle
+    change g x + δ ≤ 0 at hx
+    change 0 < b.coord i x
+    linarith
+  have hfbounded : Bornology.IsBounded {x : E | f x ≤ 0} :=
+    ((finite_range b).isCompact_convexHull ℝ).isBounded.subset
+      (hfsub.trans interior_subset)
+  let c : E := Finset.univ.centroid ℝ b
+  have hc (i : Fin (n + 1)) : b.coord i c = a⁻¹ := by
+    change b.coord i (Finset.univ.centroid ℝ b) = _
+    rw [b.coord_apply_centroid (Finset.mem_univ i)]
+    simp [a]
+  have hsupc : Finset.univ.sup' Finset.univ_nonempty
+      (fun i : Fin (n + 1) => (-b.coord i) c) = -a⁻¹ := by
+    apply le_antisymm
+    · apply Finset.sup'_le
+      intro i _
+      change -(b.coord i c) ≤ -a⁻¹
+      rw [hc i]
+    · have h := Finset.le_sup' (s := Finset.univ)
+        (f := fun i : Fin (n + 1) => (-b.coord i) c) (Finset.mem_univ 0)
+      have h0 : (-b.coord 0) c = -a⁻¹ := by simp [hc 0]
+      exact h0 ▸ h
+  have hgc : g c ≤ -a⁻¹ + (n : ℝ) * ε := by
+    have h := iteratedSmoothMax_le_sup'_add (ε := ε) hεpos n
+      (fun i : Fin (n + 1) => -b.coord i) c
+    change iteratedSmoothMax ε (fun i : Fin (n + 1) => -b.coord i) c ≤ _ at h
+    rwa [hsupc] at h
+  have hn_le_a : (n : ℝ) ≤ a := by
+    dsimp [a]
+    exact_mod_cast Nat.le_succ n
+  have hnεc : (n : ℝ) * ε ≤ 1 / (16 * a) := by
+    have hεc : ε ≤ 1 / (16 * a ^ 2) := min_le_right _ _
+    calc
+      (n : ℝ) * ε ≤ (n : ℝ) * (1 / (16 * a ^ 2)) :=
+        mul_le_mul_of_nonneg_left hεc (Nat.cast_nonneg n)
+      _ ≤ a * (1 / (16 * a ^ 2)) :=
+        mul_le_mul_of_nonneg_right hn_le_a (by positivity)
+      _ = 1 / (16 * a) := by field_simp [hapos.ne']
+  have hδc : δ ≤ 1 / (8 * a) := min_le_right _ _
+  have hfneg : f c < 0 := by
+    have hsum : -a⁻¹ + 1 / (16 * a) + 1 / (8 * a) < 0 := by
+      field_simp [hapos.ne']
+      norm_num
+    change g c + δ < 0
+    linarith
+  have hnεK : (n : ℝ) * ε ≤ m / 8 := by
+    have hεm : ε ≤ m / (8 * a) := min_le_left _ _
+    calc
+      (n : ℝ) * ε ≤ (n : ℝ) * (m / (8 * a)) :=
+        mul_le_mul_of_nonneg_left hεm (Nat.cast_nonneg n)
+      _ ≤ a * (m / (8 * a)) :=
+        mul_le_mul_of_nonneg_right hn_le_a (div_nonneg hmpos.le (by positivity))
+      _ = m / 8 := by field_simp [hapos.ne']
+  have hsupK (x : E) (hx : x ∈ K) : Finset.univ.sup' Finset.univ_nonempty
+      (fun i : Fin (n + 1) => (-b.coord i) x) ≤ -m := by
+    apply Finset.sup'_le
+    intro i _
+    exact neg_le_neg ((hmle i).trans (hmIle i x hx))
+  have hKneg (x : E) (hx : x ∈ K) : f x < 0 := by
+    have hgx := iteratedSmoothMax_le_sup'_add (ε := ε) hεpos n
+      (fun i : Fin (n + 1) => -b.coord i) x
+    have hsup := hsupK x hx
+    have hδK : δ ≤ m / 4 := min_le_left _ _
+    change g x + δ < 0
+    linarith
+  obtain ⟨D, -, -, hclosed, hopen, -⟩ :=
+    Diffeomorph.exists_diffeomorph_convex_sublevel hfconv hfcont hfbounded hfneg
+  refine ⟨D, ?_, ?_⟩
+  · rw [hopen]
+    intro x hx
+    exact hKneg x hx
+  · rw [hclosed]
+    exact hfsub

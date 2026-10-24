@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+import DifferentialGeometry.Topology.Embedding.OpenRestriction
 
 noncomputable section
 
@@ -29,9 +30,8 @@ private theorem isOpenEmbedding_restrict_pos
     {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     (f : A × Set.Ici (0 : ℝ) → B) (hf : _root_.Topology.IsEmbedding f)
     (hopen : IsOpen (f '' {z | 0 < z.2.val})) :
-    _root_.Topology.IsOpenEmbedding (fun z : {z : A × Set.Ici (0 : ℝ) // 0 < z.2.val} => f z.val) := by
-  exact ⟨hf.comp _root_.Topology.IsEmbedding.subtypeVal,
-    (Set.image_eq_range f {z | 0 < z.2.val}) ▸ hopen⟩
+    _root_.Topology.IsOpenEmbedding (fun z : {z : A × Set.Ici (0 : ℝ) // 0 < z.2.val} => f z.val) :=
+  _root_.Topology.IsEmbedding.isOpenEmbedding_restrict_of_isOpen_image hf hopen
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

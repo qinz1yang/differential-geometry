@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Interpolation
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -23,6 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -435,14 +437,76 @@ theorem tensorHs_norm_tendsto_zero_of_low_tendsto_of_uniform
     Tendsto (fun n =>
       ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
         hσ'σ''.le (d n)‖) atTop (𝓝 0) := by
-  have hcoeff0 : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+  classical
+  let w : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+    fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i
+  have hw : ∀ i, 1 ≤ w i := fun i => one_le_one_add_lambda (I := I) (M := M) i
+  have hfin : ∀ Λ : ℝ, {i : TensorEigenIdx (I := I) (M := M) g r s | w i < Λ}.Finite :=
+    fun Λ => tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g r s Λ
+  have hsumm : ∀ n, Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+      w i ^ σ'' * ((d n).coeff i) ^ 2) := by
+    intro n
+    simpa only [w, tensorSobolevWeight] using (d n).weighted_summable
+  have hmass : ∀ n, ∑' i : TensorEigenIdx (I := I) (M := M) g r s,
+      w i ^ σ'' * ((d n).coeff i) ^ 2 ≤ C ^ 2 := by
+    intro n
+    have h := (TensorHs.norm_sq_eq_tsum (I := I) (M := M) (d n)).symm
+    have h' : ∑' i : TensorEigenIdx (I := I) (M := M) g r s,
+        tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2 ≤ C ^ 2 := by
+      rw [h]
+      nlinarith [hC, hCbd n, norm_nonneg (d n)]
+    simpa only [w, tensorSobolevWeight] using h'
+  have hsumm_σ : ∀ n, Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+      w i ^ σ * ((d n).coeff i) ^ 2) :=
+    fun n => summable_weighted_sq_of_le hw (hσσ'.trans hσ'σ''.le) _ (hsumm n)
+  have hlow' : Tendsto (fun n => ∑' i : TensorEigenIdx (I := I) (M := M) g r s,
+      w i ^ σ * ((d n).coeff i) ^ 2) atTop (𝓝 0) := by
+    have hsq : (fun n => ∑' i : TensorEigenIdx (I := I) (M := M) g r s,
+        w i ^ σ * ((d n).coeff i) ^ 2) =
+        (fun n => ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (hσσ'.trans hσ'σ''.le) (d n)‖ ^ 2) := by
+      funext n
+      rw [TensorHs.norm_sq_eq_tsum, tensorHsInclusion_coeff]
+      refine tsum_congr (fun i => ?_)
+      simp only [w, tensorSobolevWeight]
+    rw [hsq]
+    have hpow : Tendsto (fun n =>
+        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          (hσσ'.trans hσ'σ''.le) (d n)‖ ^ 2) atTop (𝓝 (0 ^ 2)) := hlow.pow 2
+    simpa using hpow
+  have hcoeff : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       Tendsto (fun n => (d n).coeff i) atTop (𝓝 0) := by
-    intro i
-    have h := TensorHs.coeff_tendsto_zero_of_norm_tendsto_zero (I := I) (M := M)
-      (fun n => tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (hσσ'.trans hσ'σ''.le) (d n)) hlow i
-    simpa only [tensorHsInclusion_coeff_apply] using h
-  exact tendsto_of_coeff (I := I) (M := M) hσ'σ'' d hC hCbd hcoeff0
+    have hzero : Tendsto (fun n => ∑' i : TensorEigenIdx (I := I) (M := M) g r s,
+        w i ^ σ * ((d n).coeff i - 0) ^ 2) atTop (𝓝 0) := by
+      simpa only [sub_zero] using hlow'
+    exact tendsto_coeff_of_tendsto_weighted_mass w hw (fun n i => (d n).coeff i)
+      (fun _ => 0) (fun n => by simpa only [sub_zero] using hsumm_σ n) hzero
+  have hmain := tendsto_of_tendsto_of_uniform_weighted_mass
+    (ι := TensorEigenIdx (I := I) (M := M) g r s) w hw hfin hσ'σ''
+    (fun n i => (d n).coeff i) (fun _ => 0)
+    (hu_summ := fun n => hsumm n)
+    (hl_summ := by simp [w])
+    (humass := hmass)
+    (hlmass := by simpa [w] using (sq_nonneg C))
+    (hconv := hcoeff)
+  have hsq : Tendsto (fun n =>
+      ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        hσ'σ''.le (d n)‖ ^ 2) atTop (𝓝 0) := by
+    convert hmain using 1
+    funext n
+    rw [TensorHs.norm_sq_eq_tsum, tensorHsInclusion_coeff]
+    refine tsum_congr (fun i => ?_)
+    simp only [w, tensorSobolevWeight, sub_zero]
+  have hnn : ∀ n,
+      0 ≤ ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        hσ'σ''.le (d n)‖ := fun n => norm_nonneg _
+  have hsqrt : Tendsto (fun n => Real.sqrt
+      (‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+        hσ'σ''.le (d n)‖ ^ 2)) atTop (𝓝 (Real.sqrt 0)) :=
+    (Real.continuous_sqrt.tendsto 0).comp hsq
+  rw [Real.sqrt_zero] at hsqrt
+  refine hsqrt.congr (fun n => ?_)
+  rw [Real.sqrt_sq (hnn n)]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnInteriorRegionStability
 import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
+import DifferentialGeometry.Topology.MetricSpace.Thickening
 
 open Set
 
@@ -63,28 +64,6 @@ private theorem isCompact_cell_boundary {S B : Set M₁} (hS : IsPLCellOn 3 S B)
   apply hu.continuousOn.mono
   rintro _ ⟨x, hx, rfl⟩
   exact hr.bijOn.mapsTo hx.1
-
-private theorem exists_pos_cthickening_inter_cthickening_subset {X : Type*}
-    [PseudoEMetricSpace X] {A B O : Set X} (hA : IsCompact A) (hB : IsClosed B)
-    (hO : IsOpen O) (hAB : A ∩ B ⊆ O) :
-    ∃ δ : ℝ, 0 < δ ∧ Metric.cthickening δ A ∩ Metric.cthickening δ B ⊆ O := by
-  have hd : Disjoint (A \ O) B := by
-    rw [Set.disjoint_left]
-    exact fun x hxA hxB => hxA.2 (hAB ⟨hxA.1, hxB⟩)
-  obtain ⟨r, hr, hdr⟩ := hd.exists_cthickenings (hA.diff hO) hB
-  have hAO : A ⊆ O ∪ (Metric.cthickening r B)ᶜ := by
-    intro x hxA
-    by_cases hxO : x ∈ O
-    · exact Or.inl hxO
-    · exact Or.inr (Set.disjoint_left.mp hdr
-        (Metric.self_subset_cthickening (A \ O) ⟨hxA, hxO⟩))
-  obtain ⟨s, hs, hAs⟩ := hA.exists_cthickening_subset_open
-    (hO.union Metric.isClosed_cthickening.isOpen_compl) hAO
-  refine ⟨min s r, lt_min hs hr, ?_⟩
-  intro x hx
-  rcases hAs (Metric.cthickening_mono (min_le_left s r) A hx.1) with hxO | hxB
-  · exact hxO
-  · exact (hxB (Metric.cthickening_mono (min_le_right s r) B hx.2)).elim
 
 theorem exists_section34_inner_end_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
@@ -183,7 +162,8 @@ private theorem exists_trace_interior_stability_scales_at_endpoint
       have hxz : x = z := hinjU (hBdU _ hx) (hBdU _ hz) (hxy.trans hzy.symm)
       have hxBc : x ∈ Bc e := (hcross e ⟨hx, hxz.symm ▸ hz⟩).1
       exact Metric.self_subset_thickening hr _ ⟨x, hxBc, hxy⟩
-    obtain ⟨s, hs, hsinter⟩ := exists_pos_cthickening_inter_cthickening_subset
+    obtain ⟨s, hs, hsinter⟩ :=
+      DifferentialGeometry.Topology.exists_cthickening_inter_cthickening_subset
       (hBdCompact (ends e).1) (hBdCompact (ends e).2).isClosed
       Metric.isOpen_thickening hbase
     refine ⟨min r s, lt_min hr hs, fun F Ga Gb hF hFClose hGaClose hGbClose => ?_⟩

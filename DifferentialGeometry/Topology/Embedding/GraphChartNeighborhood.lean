@@ -162,6 +162,8 @@ theorem Manifold.IsSmoothEmbedding.exists_isOpen_inter_range_eq_graph
     (hgraph : (fun y => (y, q y)) '' U ⊆ range e) :
     ∃ V : Set (E × F), IsOpen V ∧ (fun y => (y, q y)) '' U ⊆ V ∧
       V ⊆ U ×ˢ univ ∧ V ∩ range e = V ∩ {z | z.2 = q z.1} := by
+  rcases U.eq_empty_or_nonempty with rfl | ⟨y₀, hy₀⟩
+  · exact ⟨∅, isOpen_empty, by simp, by simp, by simp⟩
   let O : TopologicalSpace.Opens E := ⟨U, hU⟩
   let g : O → E × F := fun y => (y, q y)
   have hg : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E × F) ∞ g :=
@@ -170,43 +172,33 @@ theorem Manifold.IsSmoothEmbedding.exists_isOpen_inter_range_eq_graph
   have hgrange : range g ⊆ range e := by
     rintro z ⟨y, rfl⟩
     exact hgraph (mem_image_of_mem _ y.property)
-  let β := he.lift g hgrange
-  have hβ : ContMDiff 𝓘(ℝ, E) I ∞ β := he.contMDiff_lift hg hgrange
-  have hβgraph (y : O) : e (β y) = (y.val, q y) := he.comp_lift hgrange y
-  have hβfst : (fun x => (e x).1) ∘ β = (Subtype.val : O → E) := by
-    funext y
-    exact congrArg Prod.fst (hβgraph y)
-  have hβcomp : IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ((fun x => (e x).1) ∘ β) := by
-    rw [hβfst]
-    exact IsSmoothEmbedding.of_opens O
-  have hβemb : IsSmoothEmbedding 𝓘(ℝ, E) I ∞ β :=
-    hβcomp.of_comp (by simp) hβ (contDiff_fst.contMDiff.comp he.contMDiff)
-  have hβopen : IsOpen (range β) :=
-    _root_.Manifold.isOpen_range_of_isSmoothEmbedding
-      hdim hβemb
-  obtain ⟨W, hW, hpre⟩ := he.isEmbedding.isInducing.isOpen_iff.mp hβopen
-  let V : Set (E × F) := W ∩ U ×ˢ univ
-  have hV : IsOpen V := hW.inter (hU.prod isOpen_univ)
-  have hgraphV : (fun y => (y, q y)) '' U ⊆ V := by
-    rintro z ⟨y, hy, rfl⟩
-    refine ⟨?_, hy, mem_univ _⟩
-    have hmem : e (β ⟨y, hy⟩) ∈ W := by
-      change β ⟨y, hy⟩ ∈ e ⁻¹' W
-      rw [hpre]
-      exact mem_range_self _
-    simpa only [hβgraph] using hmem
-  have hVeq : V ∩ range e = V ∩ {z | z.2 = q z.1} := by
-    ext z
-    constructor
-    · rintro ⟨hz, x, hx⟩
-      have hxW : x ∈ e ⁻¹' W := by rw [mem_preimage, hx]; exact hz.1
-      rw [hpre] at hxW
-      obtain ⟨y, hy⟩ := hxW
-      have hyz : (y.val, q y) = z := (hβgraph y).symm.trans ((congrArg e hy).trans hx)
-      exact ⟨hz, hyz ▸ rfl⟩
-    · rintro ⟨hz, hqz⟩
-      exact ⟨hz, β ⟨z.1, hz.2.1⟩, (hβgraph _).trans (Prod.ext rfl hqz.symm)⟩
-  exact ⟨V, hV, hgraphV, inter_subset_right, hVeq⟩
+  let β₀ : O → M := he.lift g hgrange
+  have hβ₀ : ContMDiff 𝓘(ℝ, E) I ∞ β₀ := he.contMDiff_lift hg hgrange
+  let β : E → M := Subtype.val.extend β₀ (fun _ => β₀ ⟨y₀, hy₀⟩)
+  have hβ (y : E) (hy : y ∈ U) : β y = β₀ ⟨y, hy⟩ := by
+    change Function.extend Subtype.val β₀ (fun _ => β₀ ⟨y₀, hy₀⟩) y = β₀ ⟨y, hy⟩
+    exact Subtype.val_injective.extend_apply β₀ (fun _ => β₀ ⟨y₀, hy₀⟩) ⟨y, hy⟩
+  have hβsm : ContMDiffOn 𝓘(ℝ, E) I ∞ β U := by
+    intro y hy
+    exact ((contMDiffAt_subtype_iff (U := O) (f := β) (x := ⟨y, hy⟩)).mp
+      (hβ₀.contMDiffAt.congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun z => hβ z z.property))).contMDiffWithinAt
+  have hefst : ∀ y ∈ U, ContMDiffAt I 𝓘(ℝ, E) ∞ (fun x => (e x).1) (β y) := by
+    intro y hy
+    rw [hβ y hy]
+    exact (contDiff_fst.contMDiff.comp he.contMDiff).contMDiffAt
+  have hleft : LeftInvOn (fun x => (e x).1) β U := by
+    intro y hy
+    rw [hβ y hy]
+    exact congrArg Prod.fst (he.comp_lift hgrange ⟨y, hy⟩)
+  obtain ⟨χ, hχsource, -, hχfun, -⟩ :=
+    hleft.exists_partialDiffeomorph hU hβsm hefst hdim
+  exact he.isEmbedding.isInducing.exists_isOpen_inter_range_eq_graph
+    χ.toOpenPartialHomeomorph hU (fun y hy => hχsource.symm ▸ hy)
+    (fun y hy => by
+      change e ((χ : E → M) y) = (y, q y)
+      rw [congrFun hχfun y, hβ y hy]
+      exact he.comp_lift hgrange ⟨y, hy⟩)
 
 theorem Manifold.IsSmoothEmbedding.exists_cthickening_inter_range_eq_graph
     {E F P H M : Type*}

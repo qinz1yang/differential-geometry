@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
 import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 import DifferentialGeometry.Topology.ProperlyDiscontinuousAction
+import DifferentialGeometry.Topology.GroupAction.Quotient
 
 set_option autoImplicit false
 
@@ -654,29 +655,14 @@ theorem noncompactSpace_orbitRelQuotient_of_roundThreeCylinderShrinkerPotential_
         roundThreeCylinderShrinkerPotential x) :
     NoncompactSpace (MulAction.orbitRel.Quotient Gamma
       (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)) := by
-  let Fbar : MulAction.orbitRel.Quotient Gamma
-      (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) → Real :=
-    Quotient.lift roundThreeCylinderShrinkerPotential (by
-      intro x y hxy
-      rcases hxy with ⟨gamma, rfl⟩
-      exact hpotential gamma y)
-  have hFbar : Continuous Fbar :=
-    roundThreeCylinderShrinkerPotential.contMDiff.continuous.quotient_lift
-      (by
-        intro x y hxy
-        rcases hxy with ⟨gamma, rfl⟩
-        exact hpotential gamma y)
-  refine not_compactSpace_iff.mp ?_
-  intro hcompact
-  let _ : CompactSpace (MulAction.orbitRel.Quotient Gamma
-      (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)) := hcompact
-  obtain ⟨C, hC⟩ := (isCompact_range hFbar).bddAbove
+  apply DifferentialGeometry.noncompactSpace_orbitQuotient_of_unbounded_invariant
+    (f := roundThreeCylinderShrinkerPotential)
+    roundThreeCylinderShrinkerPotential.contMDiff.continuous hpotential
+  intro C
   let y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 :=
     ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
-  have hle : Fbar (Quotient.mk'' (y, 2 * (|C| + 1))) ≤ C :=
-    hC ⟨_, rfl⟩
-  change roundThreeCylinderShrinkerPotential (y, 2 * (|C| + 1)) ≤ C at hle
-  rw [roundThreeCylinderShrinkerPotential_apply] at hle
+  refine ⟨(y, 2 * (|C| + 1)), ?_⟩
+  rw [roundThreeCylinderShrinkerPotential_apply]
   nlinarith [abs_nonneg C, le_abs_self C]
 
 def roundThreeCylinderSolitonAutomorphism

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Trace
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
+import DifferentialGeometry.Geometry.Connection.HomBundle.Trace
 
 noncomputable section
 
@@ -36,14 +37,6 @@ theorem homBundleCovariantDerivativeGen_id
 
 end Identity
 
-private theorem hilbertSchmidtInner_id {W : Type*} [NormedAddCommGroup W]
-    [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] (A : W →L[ℝ] W) :
-    ContinuousLinearMap.hilbertSchmidtInner A (ContinuousLinearMap.id ℝ W) =
-      LinearMap.trace ℝ W A.toLinearMap := by
-  rw [LinearMap.trace_eq_sum_inner _ (stdOrthonormalBasis ℝ W)]
-  simp only [ContinuousLinearMap.hilbertSchmidtInner, ContinuousLinearMap.id_apply,
-    real_inner_comm, ContinuousLinearMap.coe_coe]
-
 variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
@@ -58,15 +51,7 @@ theorem mvfderiv_trace_of_isMetricCompatible
     mvfderiv I (fun y => LinearMap.trace ℝ (V y) (A y).toLinearMap) x v =
       LinearMap.trace ℝ (V x)
         (homBundleCovariantDerivativeGen I M F V F V cov cov A x v).toLinearMap := by
-  let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-  have hId : MDifferentiableAt I (I.prod 𝓘(ℝ, F →L[ℝ] F))
-      (fun y => (⟨y, ContinuousLinearMap.id ℝ (V y)⟩ : TotalSpace (F →L[ℝ] F)
-        (fun y => V y →L[ℝ] V y))) x := mdifferentiableAt_id.clm_bundle_id
-  have h := mvfderiv_hilbertSchmidtInner cov hcov cov hcov hA hId v
-  dsimp only at h
-  simp only [homBundleCovariantDerivativeGen_id, Pi.zero_apply, zero_apply,
-    hilbertSchmidtInner_id] at h
-  rw [show ContinuousLinearMap.hilbertSchmidtInner (A x) 0 = 0 by simp [ContinuousLinearMap.hilbertSchmidtInner]] at h
-  simpa using h
+  let _ := hcov
+  exact DifferentialGeometry.Geometry.Connection.mvfderiv_trace_eq_trace_covariantDerivative (I := I) cov hA v
 
 end DifferentialGeometry.HomConnectionGen

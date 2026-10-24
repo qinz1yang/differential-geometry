@@ -11,10 +11,10 @@ namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open Bundle Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 

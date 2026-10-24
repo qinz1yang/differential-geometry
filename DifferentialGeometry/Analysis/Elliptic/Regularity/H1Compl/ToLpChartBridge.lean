@@ -253,51 +253,78 @@ private lemma eLpNorm_chartPulledWeighted_le_density_volume_on_kα
   classical
   have hp_ne_zero : p ≠ 0 := ne_of_gt (lt_of_lt_of_le zero_lt_one hp_one)
   have hp_toReal_pos : 0 < p.toReal := ENNReal.toReal_pos hp_ne_zero hp_top
-  set S : Set EuclN := DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-    (I := I) (M := M) α with hS_def
-  have hS_open : IsOpen S := DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+  let S : Set EuclN := DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
     (I := I) (M := M) α
-  have hS_meas : MeasurableSet S := hS_open.measurableSet
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
-    hf_meas.aestronglyMeasurable]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top
-    hf_meas.aestronglyMeasurable]
-  have h_lint_le :
-      ∫⁻ y, ‖f y‖ₑ ^ p.toReal
-          ∂((chartPulledWeightedMeasure (I := I) g α).restrict S) ≤
-        ENNReal.ofReal M_sup *
-          ∫⁻ y, ‖f y‖ₑ ^ p.toReal ∂((volume : Measure EuclN).restrict S) := by
-    rw [show (chartPulledWeightedMeasure (I := I) g α).restrict S =
-        ((volume : Measure EuclN).restrict S).withDensity
-          (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y)) by
-      unfold chartPulledWeightedMeasure
-      exact MeasureTheory.restrict_withDensity hS_meas _]
-    rw [MeasureTheory.lintegral_withDensity_eq_lintegral_mul_non_measurable₀]
-    rotate_left
-    · have hdens_contOn : ContinuousOn (densityOnEuclid (I := I) g α) S :=
-        densityOnEuclid_continuousOn (I := I) g α
-      exact (hdens_contOn.aemeasurable hS_meas).ennreal_ofReal
-    · refine Filter.Eventually.of_forall (fun y => ENNReal.ofReal_lt_top)
-    rw [show ENNReal.ofReal M_sup *
-          ∫⁻ y, ‖f y‖ₑ ^ p.toReal ∂((volume : Measure EuclN).restrict S) =
-        ∫⁻ y, ENNReal.ofReal M_sup * ‖f y‖ₑ ^ p.toReal
-          ∂((volume : Measure EuclN).restrict S) from
-      (MeasureTheory.lintegral_const_mul' (r := ENNReal.ofReal M_sup) _ ENNReal.ofReal_ne_top).symm]
-    refine MeasureTheory.lintegral_mono_ae ?_
-    refine Filter.Eventually.of_forall (fun y => ?_)
-    by_cases hfy : f y = 0
-    · simp only [Pi.mul_apply, hfy, enorm_zero, ENNReal.zero_rpow_of_pos hp_toReal_pos,
-        mul_zero, le_refl]
-    · have hy_in : y ∈ kαCompact (I := I) (M := M) α := hf_support (subset_tsupport _ hfy)
-      have h_dens_le : densityOnEuclid (I := I) g α y ≤ M_sup := hM_sup_bd y hy_in
-      have h_ofReal_le :
-          ENNReal.ofReal (densityOnEuclid (I := I) g α y) ≤ ENNReal.ofReal M_sup :=
-        ENNReal.ofReal_le_ofReal h_dens_le
-      exact mul_le_mul_left h_ofReal_le _
-  have h_exp_nonneg : (0 : ℝ) ≤ 1 / p.toReal := one_div_nonneg.mpr hp_toReal_pos.le
-  refine (ENNReal.rpow_le_rpow h_lint_le h_exp_nonneg).trans ?_
-  rw [ENNReal.mul_rpow_of_nonneg _ _ h_exp_nonneg]
-  rw [← ENNReal.ofReal_rpow_of_pos hM_sup_pos]
+  let K : Set EuclN := kαCompact (I := I) (M := M) α
+  have hS_open : IsOpen S :=
+    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α
+  have hK_compact : IsCompact K := kαCompact_isCompact (I := I) (M := M) α
+  have hK_meas : MeasurableSet K := hK_compact.measurableSet
+  have hK_sub_S : K ⊆ S :=
+    kαCompact_subset_chartTargetEuclid (I := I) (M := M) α
+  have hf_aestrong :
+      AEStronglyMeasurable f (chartPulledWeightedMeasure (I := I) g α) :=
+    hf_meas.aestronglyMeasurable
+  have hf_support_K : Function.support f ⊆ K :=
+    (subset_tsupport f).trans hf_support
+  have h_left :
+      eLpNorm f p
+          ((chartPulledWeightedMeasure (I := I) g α).restrict S) =
+        eLpNorm f p (chartPulledWeightedMeasure (I := I) g α) :=
+    eLpNorm_restrict_eq_of_support_subset hf_aestrong
+      (hf_support_K.trans hK_sub_S)
+  have h_K :
+      eLpNorm f p
+          ((chartPulledWeightedMeasure (I := I) g α).restrict K) =
+        eLpNorm f p (chartPulledWeightedMeasure (I := I) g α) :=
+    eLpNorm_restrict_eq_of_support_subset hf_aestrong hf_support_K
+  have hvolK :
+      eLpNorm f p ((volume : Measure EuclN).restrict K) =
+        eLpNorm f p (volume : Measure EuclN) :=
+    eLpNorm_restrict_eq_of_support_subset hf_meas.aestronglyMeasurable hf_support_K
+  have hvolS :
+      eLpNorm f p ((volume : Measure EuclN).restrict S) =
+        eLpNorm f p (volume : Measure EuclN) := by
+    rw [← eLpNorm_indicator_eq_eLpNorm_restrict hS_open.measurableSet,
+      Set.indicator_eq_self.2 (hf_support_K.trans hK_sub_S)]
+  have hmu :
+      (chartPulledWeightedMeasure (I := I) g α).restrict K =
+        ((volume : Measure EuclN).restrict K).withDensity
+          (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y)) := by
+    unfold chartPulledWeightedMeasure
+    exact MeasureTheory.restrict_withDensity hK_meas _
+  have hdens :
+      (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y)) ≤ᵐ[
+          (volume : Measure EuclN).restrict K]
+        (fun _ => ENNReal.ofReal M_sup) := by
+    refine (MeasureTheory.ae_restrict_iff' hK_meas).mpr
+      (Filter.Eventually.of_forall ?_)
+    intro y hy
+    exact ENNReal.ofReal_le_ofReal (hM_sup_bd y hy)
+  have hmeasure :
+      (chartPulledWeightedMeasure (I := I) g α).restrict K ≤
+        ENNReal.ofReal M_sup • ((volume : Measure EuclN).restrict K) := by
+    rw [hmu, ← MeasureTheory.withDensity_const]
+    exact MeasureTheory.withDensity_mono hdens
+  have hstep := MeasureTheory.eLpNorm_le_of_measure_le_smul
+    (μ := (volume : Measure EuclN).restrict K)
+    (μ' := (chartPulledWeightedMeasure (I := I) g α).restrict K)
+    (c := ENNReal.ofReal M_sup) (f := f) (p := p) hmeasure
+  calc
+    eLpNorm f p
+        ((chartPulledWeightedMeasure (I := I) g α).restrict S) =
+        eLpNorm f p
+          ((chartPulledWeightedMeasure (I := I) g α).restrict K) :=
+      h_left.trans h_K.symm
+    _ ≤ ENNReal.ofReal M_sup ^ (1 / p).toReal •
+          eLpNorm f p ((volume : Measure EuclN).restrict K) := hstep
+    _ = ENNReal.ofReal (M_sup ^ (1 / p.toReal)) *
+          eLpNorm f p ((volume : Measure EuclN).restrict S) := by
+      rw [hvolK, ← hvolS, ENNReal.ofReal_rpow_of_pos hM_sup_pos, smul_eq_mul]
+      congr 1
+      rw [ENNReal.toReal_div]
+      norm_num
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le

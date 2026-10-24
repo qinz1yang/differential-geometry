@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformP6SN
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SupplyRescaleP6HN
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 
 set_option autoImplicit false
 
@@ -20,8 +21,8 @@ universe u
 
 theorem ceilK_eq (q : CutoffParameters) {c : ℝ} (hc : 0 < c) (Tno : ℝ) :
     ((q.rescale c hc).neckRadius (Tno / c) ^ 2)⁻¹ = c * (q.neckRadius Tno ^ 2)⁻¹ := by
-  change ((q.neckRadius (c * (Tno / c)) / Real.sqrt c) ^ 2)⁻¹ = _
-  rw [mul_div_cancel₀ Tno hc.ne', div_pow, Real.sq_sqrt hc.le, inv_div, div_eq_mul_inv]
+  rw [_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.neckRadius_rescale_inv_sq (q := q) (c := c) hc (Tno / c),
+    mul_div_cancel₀ Tno hc.ne']
 
 theorem prefixDt_rescale_seq_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {C : ℝ≥0}
@@ -63,7 +64,10 @@ theorem hpre_of_supply_tower_Tn {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨h1, h2⟩ := prefixDt_rescale_seq_Tn hTD hanti ind hc hjt htj Tn htT
   have heq : ∀ n, ((q.neckRadius (c n * Tn n) / Real.sqrt (c n)) ^ 2)⁻¹ =
       c n * (q.neckRadius (c n * Tn n) ^ 2)⁻¹ := fun n => by
-    rw [div_pow, Real.sq_sqrt (hc n).le, inv_div, div_eq_mul_inv]
+    change ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ =
+      c n * (q.neckRadius (c n * Tn n) ^ 2)⁻¹
+    simpa only [mul_div_cancel_left₀ (Tn n) (hc n).ne'] using
+      ceilK_eq q (hc n) (c n * Tn n)
   have hle : ∀ n, c n * (q.neckRadius (c n * Tn n) ^ 2)⁻¹ ≤
       max ((n : ℝ) + 1) ((q.neckRadius (c n * Tn n) / Real.sqrt (c n)) ^ 2)⁻¹ :=
     fun n => (heq n) ▸ le_max_right _ _

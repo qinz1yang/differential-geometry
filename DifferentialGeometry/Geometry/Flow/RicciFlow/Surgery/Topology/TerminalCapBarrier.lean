@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindr
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapNormalization
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.UniformConvergenceRatio
 
 noncomputable section
 
@@ -28,34 +29,42 @@ theorem TerminalLimitMetric.eventually_scalar_bounds_on_canonical_domains
         metricScalarAt L.metric y < 3 * C2 * metricScalarAt L.metric x / 2 := by
   have hC2 : 1 ≤ C2 := (W 0).one_le_comparison_constant
   have hC2pos : 0 < C2 := zero_lt_one.trans_le hC2
-  have hcenter := hτ.eventually (L.eventually_scalar_close_on_compact
-    (K := {x}) isCompact_singleton (div_pos hx (by norm_num : (0 : ℝ) < 8)))
-  have hclose := hτ.eventually (L.eventually_scalar_close_on_compact hK
-    (div_pos hx (by positivity : 0 < 8 * C2)))
-  filter_upwards [hcapture, hcenter, hclose] with n hn hc he
-  intro y hy
-  obtain ⟨z, hz, hzy⟩ := hn hy
-  have hyK : y ∈ K := (Subtype.ext hzy : z = y) ▸ hz
-  have hxc := abs_lt.mp (hc x (mem_singleton x))
-  have hyc := abs_lt.mp (he y hyK)
-  change -(metricScalarAt L.metric x / 8) < G.flow.scalar (τ n) x.val - metricScalarAt L.metric x ∧
-    G.flow.scalar (τ n) x.val - metricScalarAt L.metric x < metricScalarAt L.metric x / 8 at hxc
-  change -(metricScalarAt L.metric x / (8 * C2)) < G.flow.scalar (τ n) y.val - metricScalarAt L.metric y ∧
-    G.flow.scalar (τ n) y.val - metricScalarAt L.metric y < metricScalarAt L.metric x / (8 * C2) at hyc
-  have hs := (W n).scalar_bounds y.val hy
-  have hslo : G.flow.scalar (τ n) x.val ≤ C2 * G.flow.scalar (τ n) y.val := by
+  let D : ℕ → Set G.terminalRegularOpen := fun n => {y | y.val ∈ (W n).domain.carrier}
+  have hD : ∀ᶠ n in Filter.atTop, D n ⊆ insert x K := by
+    filter_upwards [hcapture] with n hn y hy
+    obtain ⟨z, hz, hzy⟩ := hn hy
+    have hyz : y = z := Subtype.ext hzy.symm
+    exact Or.inr (by simpa [hyz] using hz)
+  have hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in Filter.atTop,
+      ∀ y ∈ (insert x K : Set G.terminalRegularOpen),
+        |G.flow.scalar (τ n) y.val - metricScalarAt L.metric y| < ε := by
+    intro ε hε
+    change ∀ᶠ n in Filter.atTop, ∀ y ∈ (insert x K : Set G.terminalRegularOpen),
+      |metricScalarAt (G.flow.base.metric (τ n)) y - metricScalarAt L.metric y| < ε
+    have hKε := hτ.eventually (L.eventually_scalar_close_on_compact hK hε)
+    have hxε : ∀ᶠ n in Filter.atTop,
+        |metricScalarAt (G.flow.base.metric (τ n)) x - metricScalarAt L.metric x| < ε := by
+      have hlim := (Metric.tendsto_nhds.mp ((L.tendsto_metricScalarAt x).comp hτ)) ε hε
+      filter_upwards [hlim] with n hn
+      simpa only [Function.comp_apply, Real.dist_eq, abs_sub_comm] using hn
+    filter_upwards [hKε, hxε] with n hn hxn y hy
+    rcases hy with rfl | hy
+    · exact hxn
+    · exact hn y hy
+  have hratio : ∀ᶠ n in Filter.atTop, ∀ y ∈ D n,
+      G.flow.scalar (τ n) x.val ≤ C2 * G.flow.scalar (τ n) y.val ∧
+        G.flow.scalar (τ n) y.val ≤ C2 * G.flow.scalar (τ n) x.val := by
+    filter_upwards with n y hy
+    have hs := (W n).scalar_bounds y.val hy
+    refine ⟨?_, hs.2⟩
     have hm := mul_le_mul_of_nonneg_left hs.1 hC2pos.le
     simpa only [← mul_assoc, mul_inv_cancel₀ hC2pos.ne', one_mul] using hm
-  have herr : metricScalarAt L.metric x / (8 * C2) ≤ metricScalarAt L.metric x / 8 :=
-    div_le_div_of_nonneg_left hx.le (by norm_num) (by linarith)
-  constructor
-  · apply (div_lt_iff₀ (by positivity : 0 < 4 * C2)).mpr
-    have hm := mul_lt_mul_of_pos_left hyc.2 hC2pos
-    have heq : C2 * (metricScalarAt L.metric x / (8 * C2)) = metricScalarAt L.metric x / 8 := by field_simp
-    rw [heq] at hm
-    nlinarith [hxc.1]
-  · have hm := mul_lt_mul_of_pos_left hxc.2 hC2pos
-    nlinarith [hs.2, hyc.1, hx, hC2]
+  have hmain := DifferentialGeometry.Analysis.eventually_ratio_bounds_of_tendstoUniformlyOn
+    (K := insert x K) (F := metricScalarAt L.metric)
+    (f := fun n y => G.flow.scalar (τ n) y.val) hconv (by simp) hx hC2 hD hratio
+  filter_upwards [hmain] with n hn y hy
+  exact hn y hy
+
 
 set_option backward.isDefEq.respectTransparency false in
 theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck

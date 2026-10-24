@@ -155,65 +155,6 @@ theorem coprodI_index_eq_of_of_eq {ι : Type v} {M : ι → Type u} [∀ i, Grou
   rw [neWord_fstIdx_toWord, neWord_fstIdx_toWord] at hf
   exact Option.some.inj hf
 
-theorem coprodI_mem_range_of_of_conj_eq {ι : Type v} {M : ι → Type u} [∀ i, Group (M i)]
-    {i j : ι} {a : M i} (ha : a ≠ 1) {b : M j} {m : Monoid.CoprodI M}
-    (h : m⁻¹ * of a * m = of b) : m ∈ (of : M i →* Monoid.CoprodI M).range := by
-  classical
-  by_contra hm
-  let p := Word.equivPair i (Word.equiv m)
-  have ht : p.tail.prod = of p.head⁻¹ * m := by
-    change (Word.equivPair i (Word.equiv m)).tail.prod = _
-    rw [Word.equivPair_tail_eq_inv_smul, Word.prod_smul, map_inv]
-    congr 1
-    exact (Word.equiv (M := M)).symm_apply_apply m
-  have hp : m = of p.head * p.tail.prod := by
-    rw [ht, map_inv, mul_inv_cancel_left]
-  have hne : p.tail ≠ Word.empty := by
-    intro he
-    apply hm
-    refine ⟨p.head, ?_⟩
-    rw [hp, he, Word.prod_empty, mul_one]
-  obtain ⟨k, l, w, hw⟩ := NeWord.of_word p.tail hne
-  have hk : k ≠ i := by
-    intro hki
-    apply p.fstIdx_ne
-    rw [← hw, neWord_fstIdx_toWord, hki]
-  have hwp : w.prod = p.tail.prod := by
-    change w.toWord.prod = _
-    rw [hw]
-  let a' := p.head⁻¹ * a * p.head
-  have ha' : a' ≠ 1 := by
-    intro h1
-    apply ha
-    have h2 : p.head * a' * p.head⁻¹ = a := by simp only [a']; group
-    rw [← h2, h1, mul_one, mul_inv_cancel]
-  let W := NeWord.append (NeWord.append w.inv hk (NeWord.singleton a' ha')) hk.symm w
-  have hW : W.prod = of b := by
-    rw [NeWord.append_prod, NeWord.append_prod, NeWord.inv_prod, NeWord.prod_singleton, ← h,
-      hp, hwp]
-    simp only [a', map_mul, map_inv, mul_inv_rev]
-    group
-  have hlen : 3 ≤ W.toList.length := by
-    have h1 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w.inv)
-    have h2 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w)
-    simp only [W, NeWord.toList, List.length_append, List.length_singleton]
-    omega
-  by_cases hb : b = 1
-  · have hW1 : W.toWord = Word.empty :=
-      (Word.equiv (M := M)).symm.injective (by
-        change W.prod = Word.empty.prod
-        rw [hW, hb, map_one, Word.prod_empty])
-    have hl := congrArg (fun z : Word M => z.toList.length) hW1
-    simp only [Word.empty] at hl
-    change W.toList.length = 0 at hl
-    omega
-  · have hW1 := neWord_toWord_eq_of_prod_eq W (NeWord.singleton b hb)
-      (by rw [hW, NeWord.prod_singleton])
-    have hl := congrArg (fun z : Word M => z.toList.length) hW1
-    change W.toList.length = (NeWord.singleton b hb).toList.length at hl
-    simp only [NeWord.toList, List.length_singleton] at hl
-    omega
-
 theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
     [∀ i, Group (M i)] {i j : ι} {g h x : FreeProduct M} (hx : x ≠ 1)
     (hg : x ∈ conjugateSubgroup (MonoidHom.range (factorInclusion M i)) g)
@@ -231,7 +172,63 @@ theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
   have hm : (g⁻¹ * h)⁻¹ * of a * (g⁻¹ * h) = of b := by
     rw [ha, hb]
     group
-  obtain ⟨c, hc⟩ := coprodI_mem_range_of_of_conj_eq ha1 hm
+  have hmrange : g⁻¹ * h ∈ (of : M i →* Monoid.CoprodI M).range := by
+    classical
+    by_contra hmnot
+    let p := Word.equivPair i (Word.equiv (g⁻¹ * h))
+    have ht : p.tail.prod = of p.head⁻¹ * (g⁻¹ * h) := by
+      change (Word.equivPair i (Word.equiv (g⁻¹ * h))).tail.prod = _
+      rw [Word.equivPair_tail_eq_inv_smul, Word.prod_smul, map_inv]
+      congr 1
+      exact (Word.equiv (M := M)).symm_apply_apply (g⁻¹ * h)
+    have hp : (g⁻¹ * h) = of p.head * p.tail.prod := by
+      rw [ht, map_inv, mul_inv_cancel_left]
+    have hne : p.tail ≠ Word.empty := by
+      intro he
+      apply hmnot
+      refine ⟨p.head, ?_⟩
+      rw [hp, he, Word.prod_empty, mul_one]
+    obtain ⟨k, l, w, hw⟩ := NeWord.of_word p.tail hne
+    have hk : k ≠ i := by
+      intro hki
+      apply p.fstIdx_ne
+      rw [← hw, neWord_fstIdx_toWord, hki]
+    have hwp : w.prod = p.tail.prod := by
+      change w.toWord.prod = _
+      rw [hw]
+    let a' := p.head⁻¹ * a * p.head
+    have ha' : a' ≠ 1 := by
+      intro h1
+      apply ha1
+      have h2 : p.head * a' * p.head⁻¹ = a := by simp only [a']; group
+      rw [← h2, h1, mul_one, mul_inv_cancel]
+    let W := NeWord.append (NeWord.append w.inv hk (NeWord.singleton a' ha')) hk.symm w
+    have hW : W.prod = of b := by
+      rw [NeWord.append_prod, NeWord.append_prod, NeWord.inv_prod, NeWord.prod_singleton, ← hm,
+        hp, hwp]
+      simp only [a', map_mul, map_inv, mul_inv_rev]
+      group
+    have hlen : 3 ≤ W.toList.length := by
+      have h1 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w.inv)
+      have h2 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w)
+      simp only [W, NeWord.toList, List.length_append, List.length_singleton]
+      omega
+    by_cases hb : b = 1
+    · have hW1 : W.toWord = Word.empty :=
+        (Word.equiv (M := M)).symm.injective (by
+          change W.prod = Word.empty.prod
+          rw [hW, hb, map_one, Word.prod_empty])
+      have hl := congrArg (fun z : Word M => z.toList.length) hW1
+      simp only [Word.empty] at hl
+      change W.toList.length = 0 at hl
+      omega
+    · have hW1 := neWord_toWord_eq_of_prod_eq W (NeWord.singleton b hb)
+        (by rw [hW, NeWord.prod_singleton])
+      have hl := congrArg (fun z : Word M => z.toList.length) hW1
+      change W.toList.length = (NeWord.singleton b hb).toList.length at hl
+      simp only [NeWord.toList, List.length_singleton] at hl
+      omega
+  obtain ⟨c, hc⟩ := hmrange
   have hc' : (of (c⁻¹ * a * c) : Monoid.CoprodI M) = of b := by
     rw [map_mul, map_mul, map_inv, hc, ← hm]
   have hca : c⁻¹ * a * c ≠ 1 := by
@@ -240,6 +237,23 @@ theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
     have h2 : a = c * (c⁻¹ * a * c) * c⁻¹ := by group
     rw [h2, h1, mul_one, mul_inv_cancel]
   exact ⟨coprodI_index_eq_of_of_eq hca hc', ⟨c, hc⟩⟩
+
+theorem coprodI_mem_range_of_of_conj_eq {ι : Type v} {M : ι → Type u} [∀ i, Group (M i)]
+    {i j : ι} {a : M i} (ha : a ≠ 1) {b : M j} {m : Monoid.CoprodI M}
+    (h : m⁻¹ * of a * m = of b) : m ∈ (of : M i →* Monoid.CoprodI M).range := by
+  classical
+  have hx : (of a : Monoid.CoprodI M) ≠ 1 := by
+    intro h0
+    exact ha (Monoid.CoprodI.of_injective i (h0.trans (map_one _).symm))
+  have h1 : (of a : Monoid.CoprodI M) ∈
+      conjugateSubgroup (MonoidHom.range (factorInclusion M i)) 1 := by
+    rw [mem_conjugateSubgroup_iff]
+    exact ⟨a, by simp⟩
+  have h2 : (of a : Monoid.CoprodI M) ∈
+      conjugateSubgroup (MonoidHom.range (factorInclusion M j)) m := by
+    rw [mem_conjugateSubgroup_iff, h]
+    exact ⟨b, rfl⟩
+  simpa using (conjugateSubgroup_factor_malnormal hx h1 h2).2
 
 theorem conjugateSubgroup_factor_eq_of_mem {ι : Type v} {M : ι → Type u}
     [∀ i, Group (M i)] {i j : ι} {g h x : FreeProduct M} (hx : x ≠ 1)

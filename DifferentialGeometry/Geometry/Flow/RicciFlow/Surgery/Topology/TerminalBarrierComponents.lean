@@ -51,8 +51,19 @@ theorem TerminalLimitMetric.isCompact_closure_connectedComponentIn_of_finite_bar
     (metricScalarAt L.metric) (metricScalar_smooth L.metric).continuous hAT U
     (fun i => (K i.val).compact.isClosed) (fun i z hz => hhigh i.val i.property z hz) hcover' hx hRx
   rw [hfront'] at hsub
-  refine ⟨(L.isCompact_scalar_sublevel T).of_isClosed_subset isClosed_closure
-    (fun z hz => (hsub hz).2.le), hsub⟩
+  have hcompact : IsCompact {z : G.terminalRegularOpen |
+      z ∈ connectedComponent y ∧ metricScalarAt L.metric z ≤ T} :=
+    (L.isCompact_scalar_sublevel T).of_isClosed_subset
+      (isClosed_connectedComponent.inter
+        (isClosed_le (metricScalar_smooth L.metric).continuous continuous_const))
+      (fun _ hz => hz.2)
+  have hcomp : IsCompact (closure (connectedComponentIn (⋃ i, frontier (U i))ᶜ x)) :=
+    DifferentialGeometry.Topology.isCompact_closure_connectedComponentIn_compl_frontiers
+      (metricScalarAt L.metric) (metricScalar_smooth L.metric).continuous hAT U
+      (fun i => (K i.val).compact.isClosed)
+      (fun i z hz => hhigh i.val i.property z hz) hcover' hx hRx hcompact
+  rw [hfront'] at hcomp
+  exact ⟨hcomp, hsub⟩
 
 theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_with_compact_component_closures_of_canonical
     (L : G.TerminalLimitMetric) {δ C1 C2 q : ℝ}

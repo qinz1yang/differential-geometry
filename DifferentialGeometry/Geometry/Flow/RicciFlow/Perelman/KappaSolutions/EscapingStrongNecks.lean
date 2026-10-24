@@ -48,7 +48,7 @@ theorem ancient_kappa_three_exists_escaping_strong_neck_centers_of_diffeomorph_e
 
 attribute [local instance] PointedFlowData.t2TangentBundle
 
-open scoped Bundle
+open scoped _root_.Bundle
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
@@ -154,7 +154,7 @@ theorem ancient_kappa_three_exists_disjoint_escaping_neckWitnesses_of_diffeomorp
 
 attribute [local instance] PointedFlowData.t2TangentBundle
 
-open scoped Bundle
+open scoped _root_.Bundle
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in

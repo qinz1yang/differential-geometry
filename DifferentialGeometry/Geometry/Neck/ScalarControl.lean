@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
 import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+import DifferentialGeometry.Geometry.Neck.ScaleComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -37,11 +38,23 @@ theorem abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
       ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen O) < ENNReal.ofReal η)
     (x : O) (hx : x ∈ K) :
     |metricScalarAt g (f x) / q - 1| ≤ 4323 * η := by
-  have h := abs_scalar_curvature_restricted_roundCylinder_sub_one_le O
-    (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) f hf hinj) x η hη
-    (fun j hj => (metricDerivNorm_lt_of_sup_lt K k _ _ _ hsmall (hj.trans hk) hx).le)
-  rw [metricScalarAt_pullbackMetricOfInjectiveLocalDiffeomorph_scale] at h
-  exact h
+  let C : cylindricalChart I (M := M) :=
+    { domain := O
+      target := hf.image
+      chart := DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage f hf hinj
+      scale := q
+      scale_pos := hq }
+  have hsmall' := hsmall
+  rw [pullbackMetricOfInjectiveLocalDiffeomorph_scale_eq_chart (g := g) f hf hinj q hq hf.image
+    (DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage f hf hinj)
+    (DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage_apply f hf hinj)] at hsmall'
+  have hclose : C.metricCloseOn g η K := by
+    intro y hy j hj
+    exact (metricDerivNorm_lt_of_sup_lt K k _ _ _ hsmall' (hj.trans hk) hy).le
+  have h := C.scalar_comparison_of_metricCloseOn g η hη hclose (f x)
+    ⟨C.chart x, ⟨x, hx, rfl⟩,
+      DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage_apply f hf hinj x⟩
+  simpa only [C] using h
 
 namespace normalizedDatum
 
@@ -61,11 +74,14 @@ theorem abs_scalar_ratio_sub_one_le (d : normalizedDatum g x₀ δ k)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 2) (x : bufferedCylinder δ)
     (hx : x ∈ controlledCylinder δ) :
     |metricScalarAt g (d.map x) / metricScalarAt g x₀ - 1| ≤ 4323 * δ := by
-  have h := abs_scalar_curvature_restricted_roundCylinder_sub_one_le
-    (bufferedCylinder δ) d.normalizedMetric x δ hδ
-    (fun j hj => (metricDerivNorm_lt_of_sup_lt (controlledCylinder δ) k _ _ _
-      d.normalizedMetric_error_lt (hj.trans hk) hx).le)
-  rw [d.normalizedMetric_scalar] at h
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = Module.finrank ℝ E := by
+    rw [show Module.finrank ℝ E = 3 from Fact.out]
+    simp
+  have h := abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
+    (bufferedCylinder δ) g d.map
+    (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion hdim)
+    d.injective (metricScalarAt g x₀) d.scalar_pos (controlledCylinder δ) k hk δ hδ
+    d.normalizedMetric_error_lt x hx
   exact h
 
 theorem scalar_pos_of_controlled (d : normalizedDatum g x₀ δ k)

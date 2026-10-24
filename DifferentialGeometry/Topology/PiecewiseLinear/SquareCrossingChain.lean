@@ -10,6 +10,7 @@ import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Topology.Connected.SeparatingComponent
+import DifferentialGeometry.Topology.UniformSpace.Chain
 
 open Set Topology
 
@@ -19,51 +20,7 @@ theorem exists_dist_lt_chain_of_isPreconnected {α : Type*} [PseudoMetricSpace �
     (hC : IsPreconnected C) {x y : α} (hx : x ∈ C) (hy : y ∈ C) {ε : ℝ} (hε : 0 < ε) :
     ∃ (m : ℕ) (c : ℕ → α), c 0 = x ∧ c m = y ∧ (∀ i ≤ m, c i ∈ C) ∧
       ∀ i < m, dist (c i) (c (i + 1)) < ε := by
-  classical
-  let A : Set α := {z | z ∈ C ∧ ∃ (m : ℕ) (c : ℕ → α), c 0 = x ∧ c m = z ∧
-    (∀ i ≤ m, c i ∈ C) ∧ ∀ i < m, dist (c i) (c (i + 1)) < ε}
-  have hxA : x ∈ A := ⟨hx, 0, fun _ => x, rfl, rfl, fun _ _ => hx, fun i hi => absurd hi
-    (Nat.not_lt_zero i)⟩
-  have hext : ∀ z ∈ A, ∀ z' ∈ C, dist z z' < ε → z' ∈ A := by
-    rintro z ⟨-, m, c, hc0, hcm, hcC, hcd⟩ z' hz' hzz'
-    refine ⟨hz', m + 1, fun i => if i ≤ m then c i else z', ?_, ?_, ?_, ?_⟩
-    · simp only [Nat.zero_le, ↓reduceIte, hc0]
-    · simp only [Nat.not_succ_le_self, ↓reduceIte]
-    · intro i hi
-      by_cases him : i ≤ m
-      · simp only [him, ↓reduceIte]
-        exact hcC i him
-      · simp only [him, ↓reduceIte]
-        exact hz'
-    · intro i hi
-      by_cases him : i + 1 ≤ m
-      · simp only [him, ↓reduceIte, show i ≤ m by omega]
-        exact hcd i (by omega)
-      · have hieq : i = m := by omega
-        subst hieq
-        simp only [le_refl, ↓reduceIte, Nat.not_succ_le_self]
-        rw [hcm]
-        exact hzz'
-  have hsub : C ⊆ A := by
-    have hcov : C ⊆ Metric.thickening ε A ∪ (closure A)ᶜ := by
-      intro z hz
-      by_cases hzc : z ∈ closure A
-      · obtain ⟨a, ha, hza⟩ := Metric.mem_closure_iff.mp hzc ε hε
-        exact Or.inl (Metric.mem_thickening_iff.mpr ⟨a, ha, hza⟩)
-      · exact Or.inr hzc
-    have hdis : C ∩ (Metric.thickening ε A ∩ (closure A)ᶜ) = ∅ := by
-      apply eq_empty_of_forall_notMem
-      rintro z ⟨hz, hzt, hzc⟩
-      obtain ⟨a, ha, hza⟩ := Metric.mem_thickening_iff.mp hzt
-      exact hzc (subset_closure (hext a ha z hz (by rw [dist_comm]; exact hza)))
-    rcases isPreconnected_iff_subset_of_disjoint.mp hC _ _ Metric.isOpen_thickening
-      isClosed_closure.isOpen_compl hcov hdis with h | h
-    · intro z hz
-      obtain ⟨a, ha, hza⟩ := Metric.mem_thickening_iff.mp (h hz)
-      exact hext a ha z hz (by rw [dist_comm]; exact hza)
-    · exact absurd (subset_closure hxA) (h hx)
-  obtain ⟨-, m, c, hc0, hcm, hcC, hcd⟩ := hsub hy
-  exact ⟨m, c, hc0, hcm, hcC, hcd⟩
+  exact IsPreconnected.exists_chain hC hx hy (Metric.dist_mem_uniformity hε)
 
 theorem finite_connectedComponents_of_iUnion {X : Type*} [TopologicalSpace X] {ι : Type*}
     [Finite ι] {A : ι → Set X} (hA : ∀ i, IsPreconnected (A i)) :

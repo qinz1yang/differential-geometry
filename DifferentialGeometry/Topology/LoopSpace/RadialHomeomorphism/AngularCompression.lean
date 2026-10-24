@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Homeomorph.AffinePeriodicCompression
 import DifferentialGeometry.Topology.LoopSpace.AffineLift
 import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
+import DifferentialGeometry.Topology.Homeomorph.AngularCompression
 
 section
 
@@ -17,23 +18,8 @@ theorem exists_radial_homeomorph_compresses_circle_arc
     ∃ e : ℂ ≃ₜ ℂ, e 0 = 0 ∧ (∀ z, ‖e z‖ = ‖z‖) ∧
       ∀ t ∈ Icc (0 : ℝ) (3 / 4), ∀ r : ℝ, 0 < r →
         e (r • (AddCircle.toCircle (t : loopCircle) : ℂ)) =
-          r • (AddCircle.toCircle ((q * t : ℝ) : loopCircle) : ℂ) := by
-  obtain ⟨F, L, hFp, hF, hFi, hFt⟩ := exists_affinePeriodic_homeomorph_eq_mul_on_Icc hq hq1
-  let κ := affineCircleHomeomorph F hFp
-  obtain ⟨hκ, hκi⟩ := affineCircleHomeomorph_lipschitz F hFp hF hFi
-  obtain ⟨K, hK⟩ := geometricCircleHomeomorph_lipschitz κ hκ
-  obtain ⟨L', hL'⟩ := geometricCircleHomeomorph_lipschitz κ.symm hκi
-  rw [← geometricCircleHomeomorph_symm] at hL'
-  let e := radialHomeomorph (geometricCircleHomeomorph κ) hK hL'
-  refine ⟨e, radialExtension_zero _, radialHomeomorph_norm _ _ _, ?_⟩
-  intro t ht r hr
-  change radialExtension (geometricCircleHomeomorph κ)
-    (r • (AddCircle.toCircle (t : loopCircle) : ℂ)) = _
-  rw [radialExtension, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le,
-    radialDirection_pos_smul hr, geometricCircleHomeomorph_boundary]
-  change r • (AddCircle.toCircle (affineCircleHomeomorph F hFp (t : loopCircle)) : ℂ) = _
-  rw [show affineCircleHomeomorph F hFp (t : loopCircle) = (F t : loopCircle) from rfl,
-    hFt t ht]
+          r • (AddCircle.toCircle ((q * t : ℝ) : loopCircle) : ℂ) :=
+  exists_radial_homeomorph_compressing_circle_arc hq hq1
 
 end DifferentialGeometry.Topology
 
@@ -109,7 +95,7 @@ theorem exists_homeomorph_with_alternating_power_rays {m : ℕ} (hm : 2 ≤ m) :
       ∀ t : ℝ, t ≠ 0 → (e (0, t) ^ m).re < 0 := by
   have hm0 : m ≠ 0 := by omega
   have hmR : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
-  obtain ⟨e, he0, _, he⟩ := exists_radial_homeomorph_compresses_circle_arc
+  obtain ⟨e, he0, _, he⟩ := exists_radial_homeomorph_compressing_circle_arc
     (div_pos (by norm_num : (0 : ℝ) < 2) hmR)
     ((div_le_one hmR).mpr (by exact_mod_cast hm))
   let E := Complex.equivRealProdCLM.symm.toHomeomorph.trans e

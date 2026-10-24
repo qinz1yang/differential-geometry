@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 noncomputable section
 open Set Filter Topology Metric
@@ -11,7 +13,6 @@ namespace DifferentialGeometry.Analysis
 variable {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exists_smoothFlow_family_of_uniform_const_off_compact
     {v : P × E → E} (hv : ContDiff ℝ ∞ v) (c : E)
     {K : Set P} (hK : IsCompact K) {L : Set E} (hL : IsCompact L)
@@ -37,8 +38,17 @@ theorem exists_smoothFlow_family_of_uniform_const_off_compact
     · have hx : q.2 ∉ L := fun hx ↦ hq ⟨hp, hx⟩
       simp [W, hfixed q.1 q.2 hx]
     · simp [W, image_eq_zero_of_notMem_tsupport hp]
+  have hWcomplete : ∀ q : P × E, ∃ γ : ℝ → P × E,
+      γ 0 = q ∧ ∀ t, HasDerivAt γ (W (γ t)) t := by
+    intro q
+    obtain ⟨γ, h0, hγ⟩ :=
+      DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_hasCompactSupport_sub_const
+        W (hW.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)) (0, c) hWcompact q
+    refine ⟨γ, h0, fun t ↦ ?_⟩
+    have hOrd := isMIntegralCurveOn_iff_isIntegralCurveOn.mp (hγ.isMIntegralCurveOn Set.univ)
+    exact (hOrd t (Set.mem_univ t)).hasDerivAt Filter.univ_mem
   obtain ⟨F, hF, hderiv, hzero, hadd, hinv⟩ :=
-    exists_smoothFlow_of_eq_const_off_compact hW (0, c) hWcompact
+    exists_smoothFlow_of_globalIntegralCurves hW hWcomplete
   have hparam (q : P × E) (t : ℝ) : (F t q).1 = q.1 := by
     have hd (r : ℝ) : HasDerivAt (fun r ↦ (F r q).1) (0 : P) r := (hderiv q r).fst
     have he := is_const_of_deriv_eq_zero (fun r ↦ (hd r).differentiableAt)

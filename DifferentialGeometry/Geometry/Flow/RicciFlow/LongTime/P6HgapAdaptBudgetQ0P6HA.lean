@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptBudgetP6HA
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 
 set_option autoImplicit false
 
@@ -15,36 +16,14 @@ universe u
 theorem window_two {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c * Tn)
     (h2c : 2 * c < Tno) (hroom : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R) (hR1 : 1 ≤ R)
     (hτ : c * (σ - L / R) ≤ τ) : Tno ≤ 2 * τ := by
-  have hR0 : 0 < R := by linarith
-  have hq : -(1 / 4 : ℝ) ≤ (L ^ 2 - L) / R := by
-    have h1 : -(1 / 4 : ℝ) ≤ L ^ 2 - L := by nlinarith [sq_nonneg (L - 1 / 2)]
-    rcases le_or_gt 0 (L ^ 2 - L) with h | h
-    · exact le_trans (by norm_num) (div_nonneg h hR0.le)
-    · rw [le_div_iff₀ hR0]
-      nlinarith
-  have hsplit : σ - L / R = (σ - L ^ 2 / R) + (L ^ 2 - L) / R := by ring
-  have hσ : Tn - 3 / 4 ≤ σ - L / R := by
-    rw [hsplit]
-    have : (1 : ℝ) ^ 2 / 2 = 1 / 2 := by norm_num
-    linarith
-  have hTn2 : 2 < Tn := by
-    have : 2 * c < c * Tn := hTn ▸ h2c
-    nlinarith
-  have hcσ : c * (Tn - 3 / 4) ≤ c * (σ - L / R) := mul_le_mul_of_nonneg_left hσ hc.le
-  nlinarith
+  exact DifferentialGeometry.Analysis.mul_le_two_mul_of_parabolic_window hc hTn h2c
+    (by simpa only [one_pow] using hroom) hR1 hτ
 
 theorem deltaRho_le_window_two {p : CutoffParameters} (hpc : SurgeryParamCompat p 2)
     {τ T : ℝ} (hτ0 : 0 ≤ τ) (hT0 : 0 ≤ T) (hw : T ≤ 2 * τ) :
     p.delta τ * p.neckRadius τ ≤ p.neckRadius T := by
-  rcases le_or_gt τ T with h | h
-  · exact hpc.2 τ T hτ0 h hw
-  · have hδ1 := p.delta_lt_one τ hτ0
-    have hρ0 := p.neckRadius_pos τ hτ0
-    have hanti := hpc.1 (show T ∈ Ici (0 : ℝ) from hT0) (show τ ∈ Ici (0 : ℝ) from hτ0) h.le
-    have : p.delta τ * p.neckRadius τ ≤ p.neckRadius τ := by
-      have := mul_le_mul_of_nonneg_right hδ1.le hρ0.le
-      linarith
-    exact this.trans hanti
+  exact DifferentialGeometry.Analysis.delta_mul_le_of_antitone_of_window
+    hpc.1 p.neckRadius_pos p.delta_lt_one hpc.2 hτ0 hT0 hw
 
 theorem hJ7_loc_of_qRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}

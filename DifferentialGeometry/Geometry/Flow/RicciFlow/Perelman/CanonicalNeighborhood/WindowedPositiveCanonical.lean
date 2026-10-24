@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedScalarComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceBallSandwich
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSectionalComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -38,12 +39,15 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
           ∀ K0 : CanonicalWitness W.model.S eta C1 C2 W.model.basepoint 0,
           (∃ whole data sec, K0.alternative = CanonicalAlternative.positive whole data sec) →
           Nonempty (CanonicalWitness S eps (2 * C1) C x t) := by
-  let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (2 * C2)))
-  have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
-  have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
+  let C := max (8 * C2) (max (sourceCurvatureBound 3 C2)
+    (max (4 * C2) (2 * windowedGoodPointConstant (2 * C2))))
+  have hC8 : 8 * C2 ≤ C := le_max_left _ _
+  have hC4 : 4 * C2 ≤ C :=
+    ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
+  have hCcurv : sourceCurvatureBound 3 C2 ≤ C :=
+    (le_max_left _ _).trans (le_max_right _ _)
   have hCgrad : 2 * windowedGoodPointConstant (2 * C2) ≤ C :=
-    (le_max_right _ _).trans (le_max_right _ _)
+    ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hCtime : windowedGoodPointConstant (2 * C2) ≤ C := by
     linarith [windowedGoodPointConstant_pos (2 * C2)]
   have hC2pos : 0 < C2 := by linarith
@@ -102,47 +106,20 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := inv_anti₀ (by positivity) (by linarith)
   have hCinv4 : C⁻¹ ≤ (4 * C2)⁻¹ := inv_anti₀ (by positivity) hC4
   have hsrcsec : SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) U.carrier := by
-    let V : TopologicalSpace.Opens W.model.M := ⊤
-    have hVsource : (V : Set W.model.M) ⊆ W.embedding.source := by
-      rw [show (V : Set W.model.M) = univ from rfl, ← hKuniv]
-      exact W.canonical_domain_subset_source K hbuffer
-    have hVA : (V : Set W.model.M) ⊆ riemannianClosedBallOf
-        (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
-      rw [show (V : Set W.model.M) = univ from rfl, ← hKuniv]
-      exact W.canonical_domain_subset_comparison_ball K hbuffer
-    have hsecmodel : SecLower (W.model.S.base.metric 0) c V := by
-      change SecLower (W.model.S.base.metric 0) C2⁻¹ univ
+    have hsecuniv : SecLower (W.model.S.base.metric 0) C2⁻¹ univ := by
       simpa only [hbase, mul_one, hK0univ] using sec
-    have hrmmodel : ∀ y ∈ (V : Set W.model.M), normSq0S (W.model.S.base.metric 0) y 4
-        (metricRm04At (W.model.S.base.metric 0) y) ≤ C2 ^ 2 := by
-      intro y _
-      have hb := K0.rm_bound y (by rw [hK0univ]; exact mem_univ y)
-      rw [hbase, mul_one] at hb
-      change Real.sqrt (W.model.rmNormSq 0 y) ≤ C2 at hb
-      have heq := Real.sq_sqrt (pointedFlow_rmNormSq_nonneg W.model 0 y)
-      change W.model.rmNormSq 0 y ≤ C2 ^ 2
-      nlinarith [Real.sqrt_nonneg (W.model.rmNormSq 0 y)]
-    have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
-      ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-    have horder : 2 ≤ modelOrder delta := by
-      have hh := five_le_modelOrder W.eps_pos hd4
-      omega
-    have hh := W.comparison.secLower_image V hVsource hVA ht0 (by linarith)
-      horder hc.le hC2pos.le hsecmodel hrmmodel
-    have hbound : C⁻¹ ≤ c - 4 * delta * (c + 360 + C2) := by
-      have hm := (le_div_iff₀ (by positivity : 0 < 8 * B)).mp hdsec
-      have hinv : (2 * C2)⁻¹ = c / 2 := by dsimp only [c]; field_simp
-      rw [hinv] at hCinv2
-      dsimp only [B] at hm
-      linarith
-    have hscaled : SecLower (scaleMetric (S.scalar t x) W.scalar_pos (S.base.metric t))
-        C⁻¹ U.carrier := by
-      have hm := hh.mono hbound
-      simp only [rescaledMetric, parabolicTime_zero] at hm
-      change SecLower (scaleMetric (S.scalar t x) W.scalar_pos (S.base.metric t))
-        C⁻¹ (W.embedding '' univ) at hm
-      simpa only [U, WindowedModelWitness.canonicalDomainImage_carrier, hKuniv] using hm
-    exact (secLower_scaleMetric_iff W.scalar_pos (S.base.metric t) U.carrier).mp hscaled
+    have hsecK : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier := by
+      simpa only [hKuniv] using hsecuniv
+    have hsmall' : 2 * C2 * (25 + C2) * delta ≤ 1 := by
+      have hcoef : 2 * C2 * (25 + C2) ≤ 486 * C2 * (1 + 3 * C2) := by
+        nlinarith [hC2pos.le]
+      exact (mul_le_mul_of_nonneg_right hcoef W.eps_pos.le).trans hsmall
+    have htarget := W.sectional_lower_bound_on_canonical_domain_of_small K hd4 hbuffer
+      hsecK hsmall'
+    have htarget' : SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x) U.carrier := by
+      simpa only [U, WindowedModelWitness.canonicalDomainImage_carrier] using htarget
+    have hCinv8 : C⁻¹ ≤ (8 * C2)⁻¹ := inv_anti₀ (by positivity) hC8
+    exact htarget'.mono (mul_le_mul_of_nonneg_right hCinv8 W.scalar_pos.le)
   have hv0 : K0.alternative.requiresVolume := by rw [hpos]; trivial
   have hv : K.alternative.requiresVolume := by
     simpa only [K, CanonicalWitness.enlarge_constants_requiresVolume] using hv0

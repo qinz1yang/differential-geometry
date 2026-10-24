@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
 import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
+import Mathlib.Analysis.Normed.Module.Connected
 
 set_option autoImplicit false
 
@@ -165,49 +166,19 @@ theorem nonempty_diffeomorph_zeroFibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 
       {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a}) := by
   let _ := c.fibreChartedSpace le_rfl (zeroPoint hΔ)
   let _ := c.fibreChartedSpace le_rfl a
-  have ha : |(a : ℝ)| < 905 * 10 ^ 3 * Δ := mem_lineBallOpens_iff.mp a.2
-  have hR : 0 < (|(a : ℝ)| + 905 * 10 ^ 3 * Δ) / 2 := by
-    have := abs_nonneg (a : ℝ); linarith
-  have hRr : (|(a : ℝ)| + 905 * 10 ^ 3 * Δ) / 2 < 905 * 10 ^ 3 * Δ := by linarith
-  obtain ⟨-, Θ, hΘ1, -⟩ := c.trivial _ hR hRr
-  have haR : a ∈ lineBallInner (905 * 10 ^ 3 * Δ) ((|(a : ℝ)| + 905 * 10 ^ 3 * Δ) / 2) :=
-    mem_lineBallInner_iff.mpr (by linarith)
-  let φ : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} →
-      {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a} :=
-    fun x => ⟨(Θ (x, ⟨a, haR⟩)).1, hΘ1 _⟩
-  let ψ : {x // c.slabMap (905 * 10 ^ 3 * Δ) x = a} →
-      {x // c.slabMap (905 * 10 ^ 3 * Δ) x = zeroPoint hΔ} :=
-    fun y => (Θ.symm ⟨y.1, show c.slabMap _ y.1 ∈ lineBallInner _ _ by
-      rw [y.2]; exact haR⟩).1
-  have hφ : ContMDiff 𝓘F 𝓘F ∞ φ := by
-    refine (contMDiff_regularFiber_iff (c.slabMap (905 * 10 ^ 3 * Δ)) a
-      (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
-      φ).mpr ?_
-    exact contMDiff_subtype_val.comp (Θ.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
-  have hψ : ContMDiff 𝓘F 𝓘F ∞ ψ := by
-    refine contMDiff_fst.comp (Θ.symm.contMDiff.comp ?_)
-    refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
-    exact contMDiff_regularFiberInclusion (c.slabMap (905 * 10 ^ 3 * Δ)) a
-      (c.contMDiff_slabMap _) (fun x _ => c.surjective_mfderiv_slabMap le_rfl x)
-  refine ⟨{ toFun := φ
-            invFun := ψ
-            left_inv := fun x => ?_
-            right_inv := fun y => ?_
-            contMDiff_toFun := hφ
-            contMDiff_invFun := hψ }⟩
-  · change (Θ.symm ⟨(Θ (x, ⟨a, haR⟩)).1, _⟩).1 = x
-    rw [show (⟨(Θ (x, ⟨a, haR⟩)).1, _⟩ : _) = Θ (x, ⟨a, haR⟩) from rfl, Θ.symm_apply_apply]
-  · apply Subtype.ext
-    change (Θ ((Θ.symm ⟨y.1, _⟩).1, ⟨a, haR⟩)).1 = y.1
-    set q := Θ.symm ⟨y.1, show c.slabMap _ y.1 ∈ lineBallInner _ _ by
-      rw [y.2]; exact haR⟩ with hq
-    have hq2 : q.2 = ⟨a, haR⟩ := by
-      apply Subtype.ext
-      have h1 := hΘ1 q
-      rw [hq, Θ.apply_symm_apply] at h1
-      exact h1.symm.trans y.2
-    have : (q.1, (⟨a, haR⟩ : lineBallInner _ _)) = q := by rw [← hq2]
-    rw [this, hq, Θ.apply_symm_apply]
+  let _ : SigmaCompactSpace (realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
+      c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ)) :=
+    c.sigmaCompactSpace_slab _
+  let _ : PreconnectedSpace (lineBallOpens (905 * 10 ^ 3 * Δ)) :=
+    isPreconnected_iff_preconnectedSpace.mp (by
+      change IsPreconnected (ball (0 : ℝ) (905 * 10 ^ 3 * Δ))
+      exact isPreconnected_ball)
+  exact (nonempty_diffeomorph_regularFiber_of_proper_submersion
+    (f := c.slabMap (905 * 10 ^ 3 * Δ)) (hf := c.contMDiff_slabMap _)
+    (hreg := fun x => c.surjective_mfderiv_slabMap le_rfl x)
+    (hproper := c.isProperMap) (y := zeroPoint hΔ) (z := a) (hz := by
+      rw [PreconnectedSpace.connectedComponent_eq_univ]
+      exact Set.mem_univ a)).1
 
 theorem nonempty_diffeomorph_fibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :

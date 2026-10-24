@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
 import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+import DifferentialGeometry.Analysis.Matrix.InverseCongruence
 
 noncomputable section
 
@@ -113,22 +114,46 @@ private def invGramPullback
         (chartTransitionMap (I := I) α β (extChartAt I α p)) j b *
       chartInvGramMatrix (I := I) g β p a b
 
-private theorem chartGramMatrix_mul_invGramPullback [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
+private lemma invGramPullback_eq_mul_chartInvGramMatrix_mul_transpose
+    (g : SmoothRiemannianMetric I M) (α β : M) (p : M) :
+    invGramPullback (I := I) g α β p =
+      (Matrix.of fun i a =>
+        chartTransitionJacobianEntry (I := I) β α
+          (chartTransitionMap (I := I) α β (extChartAt I α p)) i a) *
+      (chartInvGramMatrix (I := I) g β p *
+        (Matrix.of fun i a =>
+          chartTransitionJacobianEntry (I := I) β α
+            (chartTransitionMap (I := I) α β (extChartAt I α p)) i a).transpose) := by
+  ext i j
+  simp only [invGramPullback, Matrix.mul_apply, Matrix.transpose_apply,
+    Matrix.of_apply, Finset.mul_sum]
+  refine Finset.sum_congr rfl ?_
+  intro a _
+  refine Finset.sum_congr rfl ?_
+  intro b _
+  ring
+
+private lemma chartGramMatrix_transition_identities
+    [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p *
-        invGramPullback (I := I) g α β p = 1 := by
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p =
+        (Matrix.of fun a i =>
+          chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a i).transpose *
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p *
+          (Matrix.of fun a i =>
+            chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a i) ∧
+      (Matrix.of fun i a =>
+          chartTransitionJacobianEntry (I := I) β α
+            (chartTransitionMap (I := I) α β (extChartAt I α p)) i a) *
+        (Matrix.of fun a i =>
+          chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a i) = 1 := by
   classical
   set x := extChartAt I α p with hx_def
   set Tx := chartTransitionMap (I := I) α β x with hTx_def
-  have hp_triv_β : p ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
-    change p ∈ (chartAt H β).source; exact hp_β
   set J : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun a i => chartTransitionJacobianEntry (I := I) α β x a i with hJ_def
   set K : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i a => chartTransitionJacobianEntry (I := I) β α Tx i a with hK_def
-  set Gβinv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b => chartInvGramMatrix (I := I) g β p a b with hGβinv_def
   have hx_mem : x ∈ (extChartAt I α) ''
       ((chartAt H α).source ∩ (chartAt H β).source) := by
     refine ⟨p, ⟨hp_α, hp_β⟩, rfl⟩
@@ -169,118 +194,46 @@ private theorem chartGramMatrix_mul_invGramPullback [I.Boundaryless]
     have h := chartTransitionJacobianEntry_mul_sum (I := I) α β hx_source c i
     rw [← hTx_def] at h
     exact h
-  have hGβinvR : ∀ a d : Fin (Module.finrank ℝ E),
-      ∑ b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b * Gβinv b d =
-        (if a = d then (1 : ℝ) else 0) := by
-    intro a d
-    have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g β hp_triv_β
-    have := congrFun (congrFun hmul a) d
-    rw [Matrix.mul_apply] at this
-    rw [hGβinv_def]
-    rw [show (∑ b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b *
-        chartInvGramMatrix (I := I) g β p b d) =
-        (1 : Matrix _ _ ℝ) a d from this]
-    rw [Matrix.one_apply]
-  have hMut' : ∀ b i : Fin (Module.finrank ℝ E),
-      ∑ m, J b m * K m i = (if b = i then (1 : ℝ) else 0) := by
-    intro b i
-    have h := chartTransitionJacobianEntry_reverse_mul_sum (I := I) α β hx_source b i
-    rw [← hTx_def] at h
-    exact h
-  ext k l
-  rw [Matrix.mul_apply, Matrix.one_apply]
-  have hH : ∀ m : Fin (Module.finrank ℝ E),
-      invGramPullback (I := I) g α β p m l =
-        ∑ i, ∑ j, K m i * K l j * Gβinv i j := by
-    intro m
-    rfl
-  set Φ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b i j m =>
-      (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j) *
-        (J b m * K m i) with hΦ_def
-  calc ∑ m, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p k m *
-          invGramPullback (I := I) g α β p m l
-      = ∑ m, (∑ a, ∑ b, J a k * J b m *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) *
-          (∑ i, ∑ j, K m i * K l j * Gβinv i j) := by
-        refine Finset.sum_congr rfl ?_
-        intro m _
-        rw [hGram k m, hH m]
-    _ = ∑ m, ∑ a, ∑ b, ∑ i, ∑ j, Φ a b i j m := by
-        refine Finset.sum_congr rfl ?_
-        intro m _
-        rw [Fintype.sum_mul_sum]
-        rw [Finset.sum_congr rfl (fun a _ =>
-          Finset.sum_congr rfl (fun i _ => by
-            rw [Finset.sum_mul_sum]))]
-        refine Finset.sum_congr rfl ?_; intro a _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro b _
-        refine Finset.sum_congr rfl ?_; intro i _
-        refine Finset.sum_congr rfl ?_; intro j _
-        rw [hΦ_def]; ring
-    _ = ∑ a, ∑ b, ∑ i, ∑ j, ∑ m, Φ a b i j m := by
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro a _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro b _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro i _
-        rw [Finset.sum_comm]
-    _ = ∑ a, ∑ b, ∑ i, ∑ j,
-          (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j) *
-            (if b = i then (1 : ℝ) else 0) := by
-        refine Finset.sum_congr rfl ?_; intro a _
-        refine Finset.sum_congr rfl ?_; intro b _
-        refine Finset.sum_congr rfl ?_; intro i _
-        refine Finset.sum_congr rfl ?_; intro j _
-        rw [hΦ_def, ← Finset.mul_sum, hMut' b i]
-    _ = ∑ a, ∑ b, ∑ j,
-          (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv b j) := by
-        refine Finset.sum_congr rfl ?_; intro a _
-        refine Finset.sum_congr rfl ?_; intro b _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro j _
-        rw [show (∑ i, (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) *
-                (K l j * Gβinv i j) * (if b = i then (1 : ℝ) else 0)) =
-              ∑ i, (if b = i then
-                (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j)
-                else 0) from by
-          refine Finset.sum_congr rfl ?_; intro i _
-          by_cases h : b = i
-          · rw [ite_eq_left h, ite_eq_left h, mul_one]
-          · rw [ite_eq_right h, ite_eq_right h, mul_zero]]
-        rw [Finset.sum_ite_eq Finset.univ b
-          (fun i => (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j))]
-        rw [ite_eq_left (Finset.mem_univ b)]
-    _ = ∑ a, J a k * K l a := by
-        refine Finset.sum_congr rfl ?_; intro a _
-        rw [Finset.sum_comm]
-        have hstep : ∀ j : Fin (Module.finrank ℝ E),
-            (∑ b, (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv b j)) =
-              (if a = j then J a k * K l j else 0) := by
-          intro j
-          have : (∑ b, (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) *
-                (K l j * Gβinv b j)) =
-              J a k * K l j *
-                (∑ b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b * Gβinv b j) := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl ?_; intro b _
-            ring
-          rw [this, hGβinvR a j]
-          by_cases h : a = j
-          · rw [ite_eq_left h, ite_eq_left h, mul_one]
-          · rw [ite_eq_right h, ite_eq_right h, mul_zero]
-        rw [Finset.sum_congr rfl (fun j (_ : j ∈ Finset.univ) => hstep j)]
-        rw [Finset.sum_ite_eq Finset.univ a (fun j => J a k * K l j)]
-        rw [ite_eq_left (Finset.mem_univ a)]
-    _ = (if k = l then (1 : ℝ) else 0) := by
-        rw [hMut l k]
-        by_cases h : k = l
-        · rw [ite_eq_left h, ite_eq_left h.symm]
-        · rw [ite_eq_right h, ite_eq_right (fun hh : l = k => h hh.symm)]
+  constructor
+  · rw [Matrix.mul_assoc]
+    ext k m
+    rw [hGram k m]
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro a _
+    refine Finset.sum_congr rfl ?_
+    intro b _
+    ring
+  · ext c i
+    rw [Matrix.mul_apply, Matrix.one_apply]
+    simp only [Matrix.of_apply]
+    rw [Finset.sum_congr rfl (fun a _ => mul_comm (K c a) (J a i))]
+    exact hMut c i
+
+private theorem chartGramMatrix_mul_invGramPullback [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
+    (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source) :
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p *
+        invGramPullback (I := I) g α β p = 1 := by
+  obtain ⟨hG, hK⟩ :=
+    chartGramMatrix_transition_identities (I := I) g α β hp_α hp_β
+  have hp_triv_α : p ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+    change p ∈ (chartAt H α).source; exact hp_α
+  have hinv : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p)⁻¹ =
+      invGramPullback (I := I) g α β p := by
+    rw [Matrix.inv_eq_mul_inv_mul_transpose_of_eq_transpose_mul_mul hG hK,
+      Matrix.mul_assoc,
+      invGramPullback_eq_mul_chartInvGramMatrix_mul_transpose]
+    simp [chartInvGramMatrix]
+  calc
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p *
+        invGramPullback (I := I) g α β p =
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p *
+          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p)⁻¹ := by
+      rw [← hinv]
+    _ = 1 := by
+      simpa [chartInvGramMatrix] using
+        chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hp_triv_α
 
 theorem chartInvGramMatrix_eq_sum_chartTransition [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
@@ -294,11 +247,15 @@ theorem chartInvGramMatrix_eq_sum_chartTransition [I.Boundaryless]
         chartTransitionJacobianEntry (I := I) β α
           (chartTransitionMap (I := I) α β (extChartAt I α p)) j b *
         chartInvGramMatrix (I := I) g β p a b := by
-  have hright := chartGramMatrix_mul_invGramPullback (I := I) g α β hp_α hp_β
+  obtain ⟨hG, hK⟩ :=
+    chartGramMatrix_transition_identities (I := I) g α β hp_α hp_β
   have hinv : chartInvGramMatrix (I := I) g α p =
       invGramPullback (I := I) g α β p := by
     unfold chartInvGramMatrix
-    exact Matrix.inv_eq_right_inv hright
+    rw [Matrix.inv_eq_mul_inv_mul_transpose_of_eq_transpose_mul_mul hG hK,
+      Matrix.mul_assoc,
+      invGramPullback_eq_mul_chartInvGramMatrix_mul_transpose]
+    simp [chartInvGramMatrix]
   have hentry := congrFun (congrFun hinv i) j
   rw [hentry]
   rfl

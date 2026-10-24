@@ -7,7 +7,7 @@ import Mathlib.Topology.MetricSpace.PartitionOfUnity
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology
 
 universe u
 
@@ -20,7 +20,9 @@ theorem image_frontier_of_continuous_injective_isOpenMap_of_isCompact {X Y : Typ
   rw [← hpre, image_preimage_eq_of_subset]
   exact (hC.image hg).isClosed.frontier_subset.trans (image_subset_range _ _)
 
-private theorem locallyFinite_frontier_exhaustion {X : Type*} [TopologicalSpace X]
+namespace CompactExhaustion
+
+theorem locallyFinite_frontier {X : Type*} [TopologicalSpace X]
     (K : CompactExhaustion X) : LocallyFinite (fun i => frontier (K (i + 1))) := by
   intro x
   obtain ⟨k, hk⟩ := K.exists_mem x
@@ -31,6 +33,8 @@ private theorem locallyFinite_frontier_exhaustion {X : Type*} [TopologicalSpace 
   by_contra hle
   have hki : k + 1 ≤ i + 1 := by omega
   exact hy.2 (interior_mono (K.subset hki) hyk)
+
+end CompactExhaustion
 
 private theorem exists_continuous_pos_ball_subset_component {X : Type*} [MetricSpace X]
     [LocallyConnectedSpace X] :
@@ -94,7 +98,7 @@ theorem exists_continuous_pos_surjective_of_dist_lt {X : Type*} [MetricSpace X]
     exact hx.2 (K.subset_interior_succ i hxi)
   obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := Metric.exists_continuous_real_forall_closedBall_subset
     (fun i => isClosed_frontier (s := K (i + 1)))
-    (fun i => (K.isCompact i).isClosed.isOpen_compl) hdis (locallyFinite_frontier_exhaustion K)
+    (fun i => (K.isCompact i).isClosed.isOpen_compl) hdis (DifferentialGeometry.Topology.CompactExhaustion.locallyFinite_frontier K)
   obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := exists_continuous_pos_ball_subset_component (X := X)
   refine ⟨⟨fun x => min (δ₁ x) (δ₂ x), δ₁.continuous.min δ₂.continuous⟩,
     fun x => lt_min (hδ₁pos x) (hδ₂pos x), ?_⟩
@@ -108,6 +112,12 @@ theorem exists_continuous_pos_surjective_of_dist_lt {X : Type*} [MetricSpace X]
     rw [Set.disjoint_left]
     rintro z ⟨x, hx, rfl⟩ hz
     exact hδ₁ i x hx (Metric.mem_closedBall.mpr ((hclose x).trans_le (min_le_left _ _)).le) hz
+
+end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+export DifferentialGeometry.Topology (image_frontier_of_continuous_injective_isOpenMap_of_isCompact exists_continuous_pos_surjective_of_dist_lt)
 
 private theorem exists_continuous_pos_ball_subset_open {Y : Type*} [MetricSpace Y]
     {V : Set Y} (hV : IsOpen V) :

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Bundle.Restrict
 
 set_option autoImplicit false
 
@@ -18,6 +19,17 @@ variable {W : CompactCarrier.{u}}
 namespace CircleBundle
 
 variable (R : CircleBundle W)
+
+def toSmoothFiberBundle :
+    SmoothFiberBundle W.model (𝓡 2) (𝓡 1) Circle W.Carrier R.Base where
+  domain := R.domain
+  proj := R.proj
+  proj_smooth := R.proj_smooth
+  proj_submersion := R.proj_submersion
+  neighborhood := R.neighborhood
+  mem_neighborhood := R.mem_neighborhood
+  trivialization := R.trivialization
+  projection_trivialization := R.projection_trivialization
 
 def restrictDomain (O : TopologicalSpace.Opens R.Base) : TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ∃ h : x ∈ R.domain, R.proj ⟨x, h⟩ ∈ O}, by
@@ -55,28 +67,19 @@ theorem restrictProj_val (O : TopologicalSpace.Opens R.Base)
 
 theorem contMDiff_restrictProj (O : TopologicalSpace.Opens R.Base) :
     ContMDiff W.model (𝓡 2) ∞ (R.restrictProj O) :=
-  (ContMDiff.subtypeVal_comp_iff O _).mp
-    (R.proj_smooth.comp (contMDiff_inclusion (R.restrictDomain_le O)))
+  (R.toSmoothFiberBundle).contMDiff_restrictProj O
 
 theorem mfderiv_restrictProj (O : TopologicalSpace.Opens R.Base)
     (x : R.restrictDomain O) :
     mfderiv W.model (𝓡 2) (R.restrictProj O) x =
       mfderiv W.model (𝓡 2) R.proj
         (TopologicalSpace.Opens.inclusion (R.restrictDomain_le O) x) := by
-  rw [← DifferentialGeometry.Topology.mfderiv_subtypeVal_comp O (R.restrictProj O) x]
-  change mfderiv W.model (𝓡 2)
-    (R.proj ∘ TopologicalSpace.Opens.inclusion (R.restrictDomain_le O)) x = _
-  rw [mfderiv_comp x (R.proj_smooth.mdifferentiableAt (by simp))
-    ((contMDiff_inclusion (R.restrictDomain_le O)).mdifferentiableAt
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0)),
-    DifferentialGeometry.mfderiv_opens_incl]
-  rfl
+  exact (R.toSmoothFiberBundle).mfderiv_restrictProj O x
 
 theorem restrictProj_submersion (O : TopologicalSpace.Opens R.Base)
     (x : R.restrictDomain O) :
     Surjective (mfderiv W.model (𝓡 2) (R.restrictProj O) x) := by
-  rw [R.mfderiv_restrictProj O x]
-  exact R.proj_submersion _
+  exact (R.toSmoothFiberBundle).restrictProj_submersion O x
 
 def restrictNeighborhood (O : TopologicalSpace.Opens R.Base) (b : O) :
     TopologicalSpace.Opens O :=
@@ -206,29 +209,19 @@ def restrictTrivialization :
 theorem restrictProjection_trivialization
     (x : TopologicalSpace.Opens.comap (R.restrictProj O) (R.restrictNeighborhood O b)) :
     ((R.restrictTrivialization O b x).1).val = R.restrictProj O x.val := by
-  apply Subtype.ext
-  change ((R.trivialization b.val (R.restrictTrivIn O b x)).1).val = _
-  rw [R.trivialization_fst_val]
-  rfl
+  exact (R.toSmoothFiberBundle).restrictProjection_trivialization O b x
 
 end Triv
 
 theorem restrictDomain_eq (O : TopologicalSpace.Opens R.Base) :
     (R.restrictDomain O : Set W.Carrier) =
       Subtype.val '' {x : R.domain | R.proj x ∈ range (Subtype.val : O → R.Base)} := by
-  ext x
-  constructor
-  · rintro ⟨h, hx⟩
-    exact ⟨⟨x, h⟩, ⟨⟨_, hx⟩, rfl⟩, rfl⟩
-  · rintro ⟨y, ⟨c, hc⟩, rfl⟩
-    refine ⟨y.2, ?_⟩
-    rw [← hc]
-    exact c.2
+  exact (R.toSmoothFiberBundle).restrictDomain_eq O
 
 theorem restrictProj_eq (O : TopologicalSpace.Opens R.Base) (x : R.restrictDomain O) :
     ∃ hx : (x : W.Carrier) ∈ R.domain,
       R.proj ⟨x, hx⟩ = ((R.restrictProj O x : O) : R.Base) :=
-  ⟨x.2.fst, rfl⟩
+  (R.toSmoothFiberBundle).restrictProj_eq O x
 
 theorem isOpenEmbedding_val (O : TopologicalSpace.Opens R.Base) :
     Topology.IsOpenEmbedding (Subtype.val : O → R.Base) :=
@@ -246,17 +239,12 @@ theorem mfderiv_val_bijective (O : TopologicalSpace.Opens R.Base) (c : O) :
 theorem tube_restrict (O : TopologicalSpace.Opens R.Base) {A : Set R.Base}
     (hA : A ⊆ O) :
     Subtype.val '' ((R.restrictProj O) ⁻¹' (Subtype.val ⁻¹' A : Set O)) = R.tube A := by
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    exact ⟨⟨y.val, R.restrictDomain_le O y.2⟩, hy, rfl⟩
-  · rintro ⟨y, hy, rfl⟩
-    exact ⟨⟨y.val, y.2, hA hy⟩, hy, rfl⟩
+  exact (R.toSmoothFiberBundle).val_image_restrictProj_preimage O hA
 
 theorem region_restrict (O : TopologicalSpace.Opens R.Base) (hC : R.cbase ⊆ O) :
     Subtype.val '' ((R.restrictProj O) ⁻¹' (Subtype.val ⁻¹' R.cbase : Set O)) =
       R.region :=
-  R.tube_restrict O hC
+  (R.toSmoothFiberBundle).val_image_restrictProj_preimage O hC
 
 end CircleBundle
 

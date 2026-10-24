@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireCeilP6JW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteNoJ10P6JG
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Analysis.Calculus.Asymptotics
 
 set_option autoImplicit false
 
@@ -141,9 +142,21 @@ theorem hscale_ev_of_sep {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
     ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount) (he : T₀X n ≤ (Hs n).time e.succ) b,
       (aSeed n : ℝ) < (Hs n).time e.succ →
       2 * max (3 / r ^ 2) (2 * (Qb * R n)) < ((recordsX n e he).static b).neck.scale := by
-  filter_upwards [hsepX (2 * (3 / r ^ 2) + 4 * Qb), hRlim.eventually_ge_atTop 1] with n hn hR1
+  let ι := fun n : ℕ =>
+    Σ p : { p : { e : Fin (Hs n).eventCount // T₀X n ≤ (Hs n).time e.succ } //
+        (aSeed n : ℝ) < (Hs n).time p.1.succ },
+      ((Hs n).event p.1.1).RetainedBoundaryIndex
+  let scale : ∀ n, ι n → ℝ := fun n i =>
+    ((recordsX n i.1.1.1 i.1.1.2).static i.2).neck.scale
+  have hsep : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ i : ι n, M * R n < scale n i := by
+    intro M
+    filter_upwards [hsepX M] with n hn i
+    exact hn i.1.1.1 i.1.1.2 i.2 i.1.2
+  have hbound := DifferentialGeometry.Analysis.eventually_two_mul_max_lt_of_tendsto_mul_forall
+    (ι := ι) (R := R) (s := scale) hRlim hsep hr hQb
+  filter_upwards [hbound] with n hn
   intro e he b hlt
-  exact (two_max_le_sep hr hQb hR1).trans_lt (hn e he b hlt)
+  exact hn ⟨⟨⟨e, he⟩, hlt⟩, b⟩
 
 theorem forall_scalar_ceil_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : ℝ}
     {s t : ℕ → ℝ} {H : ℕ → RetainedCoreHistory.{u}}

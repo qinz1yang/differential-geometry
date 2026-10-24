@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Matrix.PosSemidefTrace
 
 set_option autoImplicit false
 noncomputable section
@@ -147,27 +148,6 @@ theorem canonicalAlternative_positive_of_scaleInvariant_lower_bound
   ⟨CanonicalAlternative.positive hwhole data
     (secLower_of_scaleInvariant_lower_bound S hQ hc h)⟩
 
-private theorem shifted_form_gram_contraction_nonneg
-    (a b c A B C : ℝ) (hb : 0 ≤ b) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    (hgram : 0 ≤ A * B - C ^ 2)
-    (hquad : ∀ t : ℝ, 0 ≤ a + 2 * t * c + t ^ 2 * b) :
-    0 ≤ a * B + b * A - 2 * c * C := by
-  by_cases hB0 : B = 0
-  · rw [hB0, mul_zero] at hgram
-    have hC0 : C = 0 := by nlinarith only [hgram]
-    simpa only [hB0, hC0, mul_zero, zero_add, sub_zero] using mul_nonneg hb hA
-  · have hBpos : 0 < B := lt_of_le_of_ne hB (Ne.symm hB0)
-    have h := mul_nonneg (hquad (-(C / B))) (sq_nonneg B)
-    have heq : (a + 2 * (-(C / B)) * c + (-(C / B)) ^ 2 * b) * B ^ 2
-        = a * B ^ 2 - 2 * c * C * B + b * C ^ 2 := by
-      field_simp [hB0] <;> ring
-    rw [heq] at h
-    have hsum := add_nonneg h (mul_nonneg hb hgram)
-    have hid : (a * B ^ 2 - 2 * c * C * B + b * C ^ 2) + b * (A * B - C ^ 2)
-        = B * (a * B + b * A - 2 * c * C) := by ring
-    rw [hid] at hsum
-    exact nonneg_of_mul_nonneg_right hsum hBpos
-
 omit [SigmaCompactSpace M] in
 theorem secLower_of_ricci_lower_bound_of_scalar_upper
     (g : SmoothRiemannianMetric I3 M) (hdim : Module.finrank ℝ ThreeSpace = 3)
@@ -203,7 +183,7 @@ theorem secLower_of_ricci_lower_bound_of_scalar_upper
   have hspart : 0 ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w
       + (ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v
       - 2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w :=
-    shifted_form_gram_contraction_nonneg _ _ _ _ _ _ hb hA hB hgram hquad
+    DifferentialGeometry.Analysis.Matrix.trace_mul_nonneg_of_posSemidef hb hA hB hgram hquad
   have hRm := metricRm04StdAt_eq_ricci3 (I := I3) (M := M) g y hdim v w w v
   have hRic (a b : TangentSpace I3 y) : metricRicciAt (I := I3) (M := M) g y (vec2 a b)
       = ricciTensor (I := I3) g y a b := metricRicciAt_apply_eq_ricciTensor (I := I3) g y a b

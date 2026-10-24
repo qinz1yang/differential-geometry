@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialHeightTopology
+import Mathlib.Topology.Maps.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -48,16 +49,22 @@ theorem height_sublevel_no_interior_ge (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
       interior {r : {p : carrier.Carrier | height p ≤ u} | s ≤ height r.val}
     rw [hr]
     exact hint
-  have him : (fun q : negativeSeamBelow u => q.val.val.2) '' U ⊆ Ici s := by
-    rintro t ⟨v, hv, rfl⟩
-    have hm := interior_subset hv
-    change s ≤ height (negativeSeamToCarrier v.val) at hm
+  have hUsub : U ⊆ {r : negativeSeamBelow u | s ≤ r.val.val.2} := by
+    intro r hr
+    have hm := interior_subset hr
+    change s ≤ height (negativeSeamToCarrier r.val) at hm
     rw [height_negativeSeam] at hm
     exact hm
-  have hs : q.val.2 ∈ interior (Ici s) :=
-    interior_maximal him (negativeSeamBelowTime_open u U hU) (mem_image_of_mem _ hrU)
-  rw [interior_Ici, hqt] at hs
-  exact lt_irrefl s hs
+  have hrInt : r ∈ interior {r : negativeSeamBelow u | s ≤ r.val.val.2} :=
+    interior_maximal hUsub hU hrU
+  change r ∈ interior ((fun q : negativeSeamBelow u => q.val.val.2) ⁻¹' Ici s) at hrInt
+  have hcont : Continuous (fun q : negativeSeamBelow u => q.val.val.2) :=
+    continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)
+  rw [← IsOpenMap.preimage_interior_eq_interior_preimage (negativeSeamBelowTime_open u)
+    hcont (Ici s), interior_Ici] at hrInt
+  change s < r.val.val.2 at hrInt
+  rw [hqt] at hrInt
+  exact lt_irrefl s hrInt
 
 theorem height_sublevel_interior_ge (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
     (hsu : s < u) :
@@ -107,16 +114,22 @@ theorem height_sublevel_no_interior_le (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
       interior {r : {p : carrier.Carrier | height p ≤ u} | height r.val ≤ s}
     rw [hr]
     exact hint
-  have him : (fun q : negativeSeamBelow u => q.val.val.2) '' U ⊆ Iic s := by
-    rintro t ⟨v, hv, rfl⟩
-    have hm := interior_subset hv
-    change height (negativeSeamToCarrier v.val) ≤ s at hm
+  have hUsub : U ⊆ {r : negativeSeamBelow u | r.val.val.2 ≤ s} := by
+    intro r hr
+    have hm := interior_subset hr
+    change height (negativeSeamToCarrier r.val) ≤ s at hm
     rw [height_negativeSeam] at hm
     exact hm
-  have hs : q.val.2 ∈ interior (Iic s) :=
-    interior_maximal him (negativeSeamBelowTime_open u U hU) (mem_image_of_mem _ hrU)
-  rw [interior_Iic, hqt] at hs
-  exact lt_irrefl s hs
+  have hrInt : r ∈ interior {r : negativeSeamBelow u | r.val.val.2 ≤ s} :=
+    interior_maximal hUsub hU hrU
+  change r ∈ interior ((fun q : negativeSeamBelow u => q.val.val.2) ⁻¹' Iic s) at hrInt
+  have hcont : Continuous (fun q : negativeSeamBelow u => q.val.val.2) :=
+    continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)
+  rw [← IsOpenMap.preimage_interior_eq_interior_preimage (negativeSeamBelowTime_open u)
+    hcont (Iic s), interior_Iic] at hrInt
+  change r.val.val.2 < s at hrInt
+  rw [hqt] at hrInt
+  exact lt_irrefl s hrInt
 
 theorem height_sublevel_interior_le (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
     (hsu : s < u) :

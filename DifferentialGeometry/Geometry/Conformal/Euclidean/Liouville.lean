@@ -414,30 +414,6 @@ theorem isSimilarity_comp_inversion_on_ball (hm : 3 ≤ m) {F : ES m → ES m}
     exact hFV w hwV
   · exact absurd hcT (hsub (Metric.mem_ball_self hr)).2
 
-theorem mobius_classification_on_ball (hm : 3 ≤ m) {F : ES m → ES m}
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)} (hU : IsOpen U)
-    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : ES m} (hc : c ∈ U) :
-    ∃ r : ℝ, 0 < r ∧ Metric.ball c r ⊆ U ∧
-      ((∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
-          ∀ z ∈ Metric.ball c r, F z = L z + t)
-        ∨ (∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m, ∃ x₀ : ES m,
-          ∀ z ∈ Metric.ball c r, F z = L (inversion x₀ z) + t)) := by
-  obtain ⟨r, hr, A, a₀, Bv, hball, hquad, hdisc, -, -⟩ :=
-    recipConfFactor_quadratic_full hm F hF hconf hU hc
-  refine ⟨r, hr, hball, ?_⟩
-  obtain ⟨-, hρconst⟩ | ⟨-, hperf⟩ :=
-    recipConfFactor_cases hm F hquad hdisc
-  · exact Or.inl
-      (isSimilarity_on_ball_of_recipConfFactor_const hm F hF hconf hU hr hball hρconst)
-  · right
-    have hquad' : ∀ z ∈ Metric.ball c r,
-        recipConfFactor hm F z = (A / 2) * ‖z - (-(1/A) • Bv)‖^2 := by
-      intro z hz
-      rw [hperf z hz, neg_smul, sub_neg_eq_add]
-    obtain ⟨L, hL, t, ht⟩ :=
-      isSimilarity_comp_inversion_on_ball hm hF hconf hr hball hquad'
-    exact ⟨L, hL, t, -(1/A) • Bv, ht⟩
-
 theorem ddρ_const_on_preconnected {F : ES m → ES m} (hm : 3 ≤ m)
     (hF : ContDiff ℝ 3 F) {U : Set (ES m)} (hU : IsOpen U)
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x))
@@ -679,6 +655,20 @@ theorem mobius_classification_on_domain {F : ES m → ES m} (hm : 3 ≤ m)
       obtain ⟨-, V, -, hwV, -, hFV⟩ := hsub hz
       exact hFV z hwV
     · exact absurd hcT (hsub hc₀).2
+
+theorem mobius_classification_on_ball (hm : 3 ≤ m) {F : ES m → ES m}
+    (hF : ContDiff ℝ 3 F) {U : Set (ES m)} (hU : IsOpen U)
+    (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) {c : ES m} (hc : c ∈ U) :
+    ∃ r : ℝ, 0 < r ∧ Metric.ball c r ⊆ U ∧
+      ((∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m,
+          ∀ z ∈ Metric.ball c r, F z = L z + t)
+        ∨ (∃ L : ES m →L[ℝ] ES m, IsConformalMap L ∧ ∃ t : ES m, ∃ x₀ : ES m,
+          ∀ z ∈ Metric.ball c r, F z = L (inversion x₀ z) + t)) := by
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU c hc
+  refine ⟨r, hr, hball, ?_⟩
+  exact mobius_classification_on_domain hm hF Metric.isOpen_ball
+    (fun z hz => hconf z (hball hz)) (convex_ball c r).isPreconnected
+    (Metric.mem_ball_self hr)
 
 end
 

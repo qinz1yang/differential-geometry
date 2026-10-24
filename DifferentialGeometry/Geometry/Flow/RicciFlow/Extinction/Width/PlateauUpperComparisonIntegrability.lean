@@ -19,17 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem derivWithin_Icc_eq_deriv_of_mem_Ico {F : ℝ → ℝ} {a b t₀ : ℝ}
     (ht₀ : t₀ ∈ Ico a b) (hd : DifferentiableAt ℝ F t₀) :
     derivWithin F (Icc a b) t₀ = deriv F t₀ := by
-  have hset : Icc a b = Ici a ∩ Iic b := by
-    ext x
-    exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
-  rw [hset]
-  rw [derivWithin_inter (s := Set.Ici a) (t := Set.Iic b) (Iic_mem_nhds ht₀.2)]
-  by_cases h : a < t₀
-  · exact derivWithin_of_mem_nhds (Ici_mem_nhds h)
-  · have hta : t₀ = a := le_antisymm (not_lt.mp h) ht₀.1
-    have hd' : DifferentiableAt ℝ F a := hta ▸ hd
-    rw [hta]
-    exact hd'.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Ici a)
+  have hab : a < b := lt_of_le_of_lt ht₀.1 ht₀.2
+  exact hd.derivWithin ((uniqueDiffOn_Icc hab) t₀ ⟨ht₀.1, ht₀.2.le⟩)
 
 variable [hT2 : T2Space Q] [hCompact : CompactSpace Q] [hSigma : SigmaCompactSpace Q]
   [hBoundary : I.Boundaryless]

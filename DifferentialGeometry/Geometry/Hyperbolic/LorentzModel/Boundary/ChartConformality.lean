@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DerivativeEccentricity
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
+import DifferentialGeometry.Analysis.Calculus.Conformal.DistanceScaling
 
 noncomputable section
 
@@ -66,62 +67,49 @@ theorem norm_fderiv_sq_mul_denominator (A : LorGrp (m + 1)) {x : Horizontal m}
     ‖fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v‖ ^ 2 * denominator A x ^ 2 =
       ‖v‖ ^ 2 := by
   let g : IsometryGroup m := QuotientGroup.mk' _ A
-  have hf := (differentiableAt_chartAction g hx).hasFDerivAt
-  have hs := (hf.hasLineDerivAt v).tendsto_slope_zero_right.norm
-  have hp : Tendsto (fun t : ℝ => x + t • v) (𝓝[>] 0) (𝓝 x) := by
-    have hc : Continuous (fun t : ℝ => x + t • v) := by fun_prop
-    simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
-  have hd := (contDiff_denominator A 0).continuous.continuousAt.tendsto.comp hp
-  have ht := (hs.pow 2).mul (hd.mul_const (denominator A x))
-  have he : (fun t : ℝ =>
-      ‖t⁻¹ • (chartAction g (x + t • v) - chartAction g x)‖ ^ 2 *
-        (denominator A (x + t • v) * denominator A x)) =ᶠ[𝓝[>] 0] fun _ => ‖v‖ ^ 2 := by
-    filter_upwards [hp ((isOpen_chartDomain g).mem_nhds hx), self_mem_nhdsWithin]
-      with t htx ht
-    have htpos : 0 < t := ht
-    have hb := dist_sq_mul_denominator A htx hx
-    simp only [dist_eq_norm, add_sub_cancel_left, norm_smul,
-      Real.norm_of_nonneg htpos.le, mul_pow] at hb
-    simp only [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr htpos.le), mul_pow]
-    calc
-      _ = t⁻¹ ^ 2 * (‖chartAction g (x + t • v) - chartAction g x‖ ^ 2 *
-          denominator A (x + t • v) * denominator A x) := by ring
-      _ = t⁻¹ ^ 2 * (t ^ 2 * ‖v‖ ^ 2) := by rw [hb]
-      _ = ‖v‖ ^ 2 := by field_simp
-  have heq := tendsto_nhds_unique (ht.congr' he) tendsto_const_nhds
-  simpa only [pow_two] using heq
+  have hD : ContinuousAt (denominator A) x :=
+    (contDiff_denominator A 0).continuous.continuousAt
+  have hdiff : DifferentiableAt ℝ (chartAction g) x :=
+    differentiableAt_chartAction g hx
+  have hev : ∀ᶠ y in 𝓝 x,
+      dist (chartAction g y) (chartAction g x) ^ 2 * denominator A y * denominator A x =
+        dist y x ^ 2 := by
+    filter_upwards [(isOpen_chartDomain g).mem_nhds hx] with y hy
+    exact dist_sq_mul_denominator A hy hx
+  exact Analysis.norm_fderiv_sq_mul_of_dist_sq_mul_eq hD hdiff hev v
 
 theorem norm_fderiv_eq (A : LorGrp (m + 1)) {x : Horizontal m}
     (hx : x ∈ chartDomain (QuotientGroup.mk' _ A)) (v : Horizontal m) :
     ‖fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v‖ =
       |denominator A x|⁻¹ * ‖v‖ := by
-  have hd : |denominator A x| ≠ 0 := abs_ne_zero.mpr ((denominator_ne_zero_iff A x).mpr hx)
-  have hs := norm_fderiv_sq_mul_denominator A hx v
-  have hn : |denominator A x| * ‖fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v‖ = ‖v‖ := by
-    apply (sq_eq_sq₀ (mul_nonneg (abs_nonneg _) (norm_nonneg _)) (norm_nonneg _)).mp
-    rw [mul_pow, sq_abs, mul_comm]
-    exact hs
-  calc
-    _ = |denominator A x|⁻¹ *
-        (|denominator A x| * ‖fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v‖) := by
-      rw [← mul_assoc, inv_mul_cancel₀ hd, one_mul]
-    _ = _ := by rw [hn]
+  let g : IsometryGroup m := QuotientGroup.mk' _ A
+  have hD : ContinuousAt (denominator A) x :=
+    (contDiff_denominator A 0).continuous.continuousAt
+  have hDx : denominator A x ≠ 0 := (denominator_ne_zero_iff A x).mpr hx
+  have hdiff : DifferentiableAt ℝ (chartAction g) x :=
+    differentiableAt_chartAction g hx
+  have hev : ∀ᶠ y in 𝓝 x,
+      dist (chartAction g y) (chartAction g x) ^ 2 * denominator A y * denominator A x =
+        dist y x ^ 2 := by
+    filter_upwards [(isOpen_chartDomain g).mem_nhds hx] with y hy
+    exact dist_sq_mul_denominator A hy hx
+  exact Analysis.norm_fderiv_of_dist_sq_mul_eq hD hDx hdiff hev v
 
 theorem isConformalMap_fderiv_chartAction (g : IsometryGroup m) {x : Horizontal m}
     (hx : x ∈ chartDomain g) : IsConformalMap (fderiv ℝ (chartAction g) x) := by
   obtain ⟨A, rfl⟩ := QuotientGroup.mk'_surjective _ g
-  have hd : |denominator A x| ≠ 0 := abs_ne_zero.mpr ((denominator_ne_zero_iff A x).mpr hx)
-  let L : Horizontal m →ₗᵢ[ℝ] Horizontal m :=
-    { toLinearMap := (|denominator A x| • fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x).toLinearMap
-      norm_map' v := by
-        change ‖|denominator A x| • fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v‖ = ‖v‖
-        rw [norm_smul, Real.norm_eq_abs, abs_abs, norm_fderiv_eq A hx v,
-          ← mul_assoc, mul_inv_cancel₀ hd, one_mul] }
-  refine ⟨|denominator A x|⁻¹, inv_ne_zero hd, L, ?_⟩
-  ext1 v
-  change fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v =
-    |denominator A x|⁻¹ • (|denominator A x| • fderiv ℝ (chartAction (QuotientGroup.mk' _ A)) x v)
-  rw [smul_smul, inv_mul_cancel₀ hd, one_smul]
+  have hD : ContinuousAt (denominator A) x :=
+    (contDiff_denominator A 0).continuous.continuousAt
+  have hDx : denominator A x ≠ 0 := (denominator_ne_zero_iff A x).mpr hx
+  have hdiff : DifferentiableAt ℝ (chartAction (QuotientGroup.mk' _ A)) x :=
+    differentiableAt_chartAction (QuotientGroup.mk' _ A) hx
+  have hev : ∀ᶠ y in 𝓝 x,
+      dist (chartAction (QuotientGroup.mk' _ A) y)
+          (chartAction (QuotientGroup.mk' _ A) x) ^ 2 * denominator A y * denominator A x =
+        dist y x ^ 2 := by
+    filter_upwards [(isOpen_chartDomain (QuotientGroup.mk' _ A)).mem_nhds hx] with y hy
+    exact dist_sq_mul_denominator A hy hx
+  exact Analysis.isConformalMap_fderiv_of_dist_sq_mul_eq hD hDx hdiff hev
 
 variable [Nonempty (Fin m)]
 

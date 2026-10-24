@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Exi
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.QuotientOrientation
 
 set_option autoImplicit false
 
@@ -72,14 +73,11 @@ theorem det_pos_of_orientation (H : FiniteVolumeHyperbolicModel.{u})
     change δ • (a⁻¹ • ofCoords x (Real.exp s) (Real.exp_pos s)) =
       a⁻¹ • ((a * δ * a⁻¹) • ofCoords x (Real.exp s) (Real.exp_pos s))
     simp only [mul_smul, inv_smul_smul]
-  have hqs : ContMDiff 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) ∞ q := hq.contMDiff
   have hbij : ∀ v, Function.Bijective (mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q v) := by
     intro v
     obtain ⟨L, hL⟩ := hq.isInvertible_mfderiv (by simp) v
     rw [← hL, ContinuousLinearEquiv.coe_coe]
     exact L.bijective
-  let LinE : (Horizontal 2 × ℝ) ≃ₗ[ℝ] (Horizontal 2 × ℝ) :=
-    f.linearIsometryEquiv.toLinearEquiv.prodCongr (LinearEquiv.refl ℝ ℝ)
   let Lin : (Horizontal 2 × ℝ) →L[ℝ] (Horizontal 2 × ℝ) :=
     (f.linearIsometryEquiv : Horizontal 2 →L[ℝ] Horizontal 2).prodMap
       (ContinuousLinearMap.id ℝ ℝ)
@@ -92,42 +90,19 @@ theorem det_pos_of_orientation (H : FiniteVolumeHyperbolicModel.{u})
     intro v
     rw [hTeq]
     exact (Lin.hasFDerivAt.add_const _).hasMFDerivAt
-  have hqTfun : q ∘ T = q := funext fun v => hqT v.1 v.2
-  have hD : ∀ v, mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q v =
-      (mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q (T v)).comp Lin := by
-    intro v
-    have hc := ((hq.mdifferentiable (by simp) (T v)).hasMFDerivAt).comp v (hT v)
-    rw [hqTfun] at hc
-    exact hc.mfderiv
+  have hTdiff : MDifferentiable 𝓘(ℝ, Horizontal 2 × ℝ) 𝓘(ℝ, Horizontal 2 × ℝ) T :=
+    fun v => (hT v).hasFDerivAt.differentiableAt.mdifferentiableAt
+  have hTq : ∀ v, q (T v) = q v := fun v => hqT v.1 v.2
   let so := smoothOrientationOfManifoldOrientation (𝓡 3)
     (Topology.ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
       (finCongr H.orientation.dimension_eq.symm) H.orientation)
-  let oq := pullbackSmoothOrientation 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q hqs hbij so
-  have hconst : ∀ v, oq.val v = oq.val 0 :=
-    smoothOrientation_eq_of_eq_at 𝓘(ℝ, Horizontal 2 × ℝ) oq
-      (euclideanSmoothOrientation (Horizontal 2 × ℝ) (oq.val 0)) 0 rfl
-  let D := differentialEquivOfBijective 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q hbij
-  have hDv : ∀ v, tangentOrientationEquiv (D v).toLinearEquiv (oq.val v) = so.val (q v) := by
-    intro v
-    have h := tangentOrientationEquiv_symm (D v).symm.toLinearEquiv (so.val (q v))
-    exact h
-  have hsplit : (D 0).toLinearEquiv = LinE.trans (D (T 0)).toLinearEquiv := by
-    apply LinearEquiv.ext
-    intro w
-    change mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q 0 w =
-      mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q (T 0) (Lin w)
-    rw [hD 0]
-    rfl
-  have hmap : Orientation.map _ LinE (oq.val 0) = oq.val 0 := by
-    have h1 := hDv 0
-    rw [hsplit, tangentOrientationEquiv_trans] at h1
-    have h2 := hDv (T 0)
-    rw [show q (T 0) = q 0 from hqT _ _] at h2
-    have h3 := (tangentOrientationEquiv (D (T 0)).toLinearEquiv).injective (h1.trans h2.symm)
-    rw [tangentOrientationEquiv_self, hconst (T 0)] at h3
-    exact h3
-  have hdet := (Orientation.map_eq_iff_det_pos (oq.val 0) LinE (Fintype.card_fin _)).mp hmap
-  have hLin : (LinE : (Horizontal 2 × ℝ) →ₗ[ℝ] (Horizontal 2 × ℝ)) =
+  have hdet := DifferentialGeometry.Topology.Manifold.det_pos_of_orientation_of_quotient_eq (I := 𝓡 3)
+    hq.contMDiff hbij so hTdiff hTq 0
+  have hF : HasFDerivAt T Lin 0 := hasMFDerivAt_iff_hasFDerivAt.mp (hT 0)
+  have hfderiv : fderiv ℝ T 0 = Lin :=
+    (hF.unique hF.differentiableAt.hasFDerivAt).symm
+  rw [hfderiv] at hdet
+  have hLin : (Lin : (Horizontal 2 × ℝ) →ₗ[ℝ] (Horizontal 2 × ℝ)) =
       LinearMap.prodMap (f.linearIsometryEquiv.toLinearEquiv : Horizontal 2 →ₗ[ℝ] Horizontal 2)
         LinearMap.id := LinearMap.ext fun _ => rfl
   rw [hLin, LinearMap.det_prodMap, LinearMap.det_id, mul_one] at hdet

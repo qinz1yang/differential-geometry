@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConstantMonotonicity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Estimates.ScalarAbsorption
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -11,19 +12,16 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 section ScalarMonotonicity
 
 private theorem sqrt_le_div_of_weighted (m : ℕ) {a N C : Real} (ha : 0 < a)
     (h : Real.sqrt (a ^ m * N) ≤ C) :
-    Real.sqrt N ≤ C / Real.sqrt a ^ m := by
-  have hpow : (0 : Real) < Real.sqrt a ^ m := pow_pos (Real.sqrt_pos.mpr ha) m
-  rw [Real.sqrt_mul (pow_nonneg ha.le m), sqrt_pow_of_nonneg ha.le m] at h
-  rw [le_div_iff₀ hpow, mul_comm]
-  exact h
+    Real.sqrt N ≤ C / Real.sqrt a ^ m :=
+  DifferentialGeometry.Analysis.sqrt_le_div_sqrt_pow_of_sqrt_mul_le m ha h
 
 end ScalarMonotonicity
 

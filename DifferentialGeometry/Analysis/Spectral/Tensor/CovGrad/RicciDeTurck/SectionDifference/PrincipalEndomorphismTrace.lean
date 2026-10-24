@@ -17,6 +17,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Weitzenbock.IntegratedSecondOrder
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameComponentBound
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+import DifferentialGeometry.Geometry.Metric.TensorInner.EndomorphismTrace
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
@@ -162,14 +163,24 @@ theorem trace_eq_cometricLmodel_pairing_sum (g₁ : SmoothRiemannianMetric I M) 
     exact congrArg ((Module.finBasis ℝ E).repr (e ζ) k * ·) hk
   have hdual : Module.DualBases d ε :=
     { eval_same := hev_same, eval_of_ne := hev_ne, total := htot }
-  rw [LinearMap.trace_eq_matrix_trace ℝ hdual.basis, Matrix.trace]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Matrix.diag_apply, LinearMap.toMatrix_apply]
-  rw [Module.DualBases.coe_basis]
-  have hrepr : hdual.basis.repr (G (d k)) k = ε k (G (d k)) := by
-    rw [Module.DualBases.basis_repr_apply, Module.DualBases.coeffs_apply]
-  rw [hrepr, hε]
-  rfl
+  let B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ :=
+    LinearMap.mk₂ ℝ (fun u v => g₁.inner x (e.symm u) (e.symm v))
+      (fun u₁ u₂ v => by simp)
+      (fun c u v => by simp)
+      (fun u v₁ v₂ => by simp)
+      (fun c u v => by simp)
+  have hεB : ε = fun k => B.flip ((Module.finBasis ℝ E) k) := by
+    funext k
+    ext m
+    rw [hε]
+    rfl
+  have hdualB : Module.DualBases d
+      (fun k => B.flip ((Module.finBasis ℝ E) k)) := by
+    rw [← hεB]
+    exact hdual
+  have hmain := linearMap_trace_eq_sum_bilin_dualBasis
+    (Module.finBasis ℝ E) G B d hdualB
+  simpa only [B, LinearMap.mk₂_apply] using hmain.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

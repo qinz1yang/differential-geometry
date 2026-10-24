@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
+import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransitionProfile
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -19,111 +20,59 @@ private def distanceExhaustionProfile (s : Real) : Real :=
 
 private theorem distanceExhaustionProfile_contDiff :
     ContDiff Real ∞ distanceExhaustionProfile := by
-  exact contDiff_id.mul
-    (Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const))
+  change ContDiff Real ∞ smoothTransitionProfile
+  exact smoothTransitionProfile_contDiff
 
 private theorem distanceExhaustionProfile_eq_zero {s : Real} (hs : s ≤ 1) :
     distanceExhaustionProfile s = 0 := by
-  rw [distanceExhaustionProfile,
-    Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr hs), mul_zero]
+  change smoothTransitionProfile s = 0
+  exact smoothTransitionProfile_eq_zero hs
 
 private theorem distanceExhaustionProfile_eq_self {s : Real} (hs : 2 ≤ s) :
     distanceExhaustionProfile s = s := by
-  rw [distanceExhaustionProfile,
-    Real.smoothTransition.one_of_one_le (by linarith), mul_one]
+  change smoothTransitionProfile s = s
+  exact smoothTransitionProfile_eq_self hs
 
-private theorem distanceExhaustionProfile_nonneg {s : Real} (hs : 0 ≤ s) :
-    0 ≤ distanceExhaustionProfile s :=
-  mul_nonneg hs (Real.smoothTransition.nonneg _)
+private theorem distanceExhaustionProfile_nonneg {s : Real} (_hs : 0 ≤ s) :
+    0 ≤ distanceExhaustionProfile s := by
+  change 0 ≤ smoothTransitionProfile s
+  exact smoothTransitionProfile_nonneg s
 
 private theorem distanceExhaustionProfile_monotone :
     Monotone distanceExhaustionProfile := by
-  intro a b hab
-  by_cases hb : b ≤ 1
-  · rw [distanceExhaustionProfile_eq_zero hb,
-      distanceExhaustionProfile_eq_zero (hab.trans hb)]
-  · by_cases ha : a ≤ 1
-    · rw [distanceExhaustionProfile_eq_zero ha]
-      exact distanceExhaustionProfile_nonneg (le_trans (by norm_num) (lt_of_not_ge hb).le)
-    · unfold distanceExhaustionProfile
-      calc
-        a * Real.smoothTransition (a - 1) ≤
-            b * Real.smoothTransition (a - 1) :=
-          mul_le_mul_of_nonneg_right hab (Real.smoothTransition.nonneg _)
-        _ ≤ b * Real.smoothTransition (b - 1) :=
-          mul_le_mul_of_nonneg_left
-            (Real.smoothTransition.monotone (sub_le_sub_right hab 1))
-            (le_trans (by norm_num) (lt_of_not_ge hb).le)
+  change Monotone smoothTransitionProfile
+  exact smoothTransitionProfile_monotone
 
 private theorem distanceExhaustionProfile_deriv_eq_zero {s : Real} (hs : s < 1) :
     deriv distanceExhaustionProfile s = 0 := by
-  have hloc : distanceExhaustionProfile =ᶠ[nhds s] fun _ => (0 : Real) := by
-    filter_upwards [Iio_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_eq_zero hy.le
-  rw [hloc.deriv_eq, deriv_const]
+  change deriv smoothTransitionProfile s = 0
+  exact smoothTransitionProfile_deriv_eq_zero hs
 
 private theorem distanceExhaustionProfile_deriv_eq_one {s : Real} (hs : 2 < s) :
     deriv distanceExhaustionProfile s = 1 := by
-  have hloc : distanceExhaustionProfile =ᶠ[nhds s] id := by
-    filter_upwards [Ioi_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_eq_self hy.le
-  rw [hloc.deriv_eq, deriv_id]
+  change deriv smoothTransitionProfile s = 1
+  exact smoothTransitionProfile_deriv_eq_one hs
 
 private theorem distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one
     {s : Real} (hs : s < 1) :
     deriv (deriv distanceExhaustionProfile) s = 0 := by
-  have hloc : deriv distanceExhaustionProfile =ᶠ[nhds s] fun _ => (0 : Real) := by
-    filter_upwards [Iio_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_deriv_eq_zero hy
-  rw [hloc.deriv_eq, deriv_const]
+  change deriv (deriv smoothTransitionProfile) s = 0
+  exact smoothTransitionProfile_second_deriv_eq_zero_of_lt_one hs
 
 private theorem distanceExhaustionProfile_second_deriv_eq_zero_of_two_lt
     {s : Real} (hs : 2 < s) :
     deriv (deriv distanceExhaustionProfile) s = 0 := by
-  have hloc : deriv distanceExhaustionProfile =ᶠ[nhds s] fun _ => (1 : Real) := by
-    filter_upwards [Ioi_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_deriv_eq_one hy
-  rw [hloc.deriv_eq, deriv_const]
+  change deriv (deriv smoothTransitionProfile) s = 0
+  exact smoothTransitionProfile_second_deriv_eq_zero_of_two_lt hs
 
 private theorem exists_distanceExhaustionProfile_deriv_bounds :
     ∃ C : Real, 1 ≤ C ∧
       (∀ s : Real, |deriv distanceExhaustionProfile s| ≤ C) ∧
       (∀ s : Real, |deriv (deriv distanceExhaustionProfile) s| ≤ C) := by
-  have hderivSmooth : ContDiff Real ∞ (deriv distanceExhaustionProfile) :=
-    (contDiff_infty_iff_deriv.mp distanceExhaustionProfile_contDiff).2
-  have hderivCont : Continuous (deriv distanceExhaustionProfile) :=
-    hderivSmooth.continuous
-  have hsecondCont : Continuous (deriv (deriv distanceExhaustionProfile)) :=
-    ((contDiff_infty_iff_deriv.mp hderivSmooth).2).continuous
-  obtain ⟨s₁, -, hs₁⟩ :=
-    (isCompact_Icc (a := (1 : Real)) (b := 2)).exists_isMaxOn
-      (Set.nonempty_Icc.2 (by norm_num)) hderivCont.norm.continuousOn
-  obtain ⟨s₂, -, hs₂⟩ :=
-    (isCompact_Icc (a := (1 : Real)) (b := 2)).exists_isMaxOn
-      (Set.nonempty_Icc.2 (by norm_num)) hsecondCont.norm.continuousOn
-  let C := max 1 (max |deriv distanceExhaustionProfile s₁|
-    |deriv (deriv distanceExhaustionProfile) s₂|)
-  refine ⟨C, le_max_left _ _, ?_, ?_⟩
-  · intro s
-    by_cases hslo : s < 1
-    · rw [distanceExhaustionProfile_deriv_eq_zero hslo, abs_zero]
-      exact le_trans (by norm_num) (le_max_left _ _)
-    · by_cases hshi : 2 < s
-      · rw [distanceExhaustionProfile_deriv_eq_one hshi, abs_one]
-        exact le_max_left _ _
-      · push Not at hslo hshi
-        have hmax := Filter.eventually_principal.mp hs₁ s (Set.mem_Icc.2 ⟨hslo, hshi⟩)
-        exact hmax.trans (le_trans (le_max_left _ _) (le_max_right _ _))
-  · intro s
-    by_cases hslo : s < 1
-    · rw [distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one hslo, abs_zero]
-      exact le_trans (by norm_num) (le_max_left _ _)
-    · by_cases hshi : 2 < s
-      · rw [distanceExhaustionProfile_second_deriv_eq_zero_of_two_lt hshi, abs_zero]
-        exact le_trans (by norm_num) (le_max_left _ _)
-      · push Not at hslo hshi
-        have hmax := Filter.eventually_principal.mp hs₂ s (Set.mem_Icc.2 ⟨hslo, hshi⟩)
-        exact hmax.trans (le_trans (le_max_right _ _) (le_max_right _ _))
+  change ∃ C : Real, 1 ≤ C ∧
+    (∀ s : Real, |deriv smoothTransitionProfile s| ≤ C) ∧
+    (∀ s : Real, |deriv (deriv smoothTransitionProfile) s| ≤ C)
+  exact exists_smoothTransitionProfile_deriv_bounds
 
 private theorem laplacian_comp_of_eventually_mdiff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -13,6 +13,7 @@ import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
 import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+import DifferentialGeometry.Geometry.Curve.Reparametrization
 
 noncomputable section
 open Set
@@ -29,10 +30,10 @@ theorem smoothOn_time_translate {c : CurveMap M} {J K : Set ℝ}
     (hc : c.SmoothOn (I := I) J) (τ : ℝ)
     (hmap : MapsTo (fun t : ℝ => t + τ) K J) :
     CurveMap.SmoothOn (I := I) (fun z t => c z (t + τ)) K := by
-  have hshift : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
-      (fun p : ℝ × ℝ => (p.1, p.2 + τ)) :=
-    (contDiff_fst.prodMk (contDiff_snd.add contDiff_const)).contMDiff
-  exact hc.comp hshift.contMDiffOn (fun p hp => ⟨hp.1, hmap hp.2⟩)
+  simpa [CurveMap.SmoothOn, CurveMap.lift] using
+    (DifferentialGeometry.Geometry.contMDiffOn_comp_affine_time
+      (f := fun p : ℝ × ℝ => c.lift p.1 p.2) (J := J) (K := K)
+      (c := (1 : ℝ)) (d := τ) (n := ∞) (by simpa using hmap) hc)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem velocity_time_translate {c : CurveMap M} {J K : Set ℝ}
@@ -42,21 +43,17 @@ theorem velocity_time_translate {c : CurveMap M} {J K : Set ℝ}
     (hK : UniqueDiffWithinAt ℝ K t) :
     CurveMap.velocity (I := I) (fun z s => c z (s + τ)) K x t =
       c.velocity (I := I) J x (t + τ) := by
-  have hinner : MDifferentiableWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
-      (fun s : ℝ => s + τ) K t :=
-    ((show ContDiff ℝ ∞ (fun s : ℝ => s + τ) from
-      contDiff_id.add contDiff_const).contMDiff.contMDiffAt.contMDiffWithinAt).mdifferentiableWithinAt
-        (by simp)
-  have huniq : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) K t :=
-    uniqueMDiffWithinAt_iff_uniqueDiffWithinAt.mpr hK
-  have hchain := mfderivWithin_comp t houter hinner hmap huniq
-  have hdiff : mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => s + τ) K t =
-      (1 : ℝ →L[ℝ] ℝ) := by
-    rw [mfderivWithin_eq_fderivWithin]
-    exact ((hasFDerivAt_id t).add_const τ).hasFDerivWithinAt.fderivWithin hK
-  change (mfderivWithin 𝓘(ℝ, ℝ) I (c.lift x ∘ (fun s : ℝ => s + τ)) K t) 1 = _
-  rw [hchain, hdiff]
-  rfl
+  have hlift : CurveMap.lift (fun z s => c z (s + τ)) x = fun s => c.lift x (s + τ) := rfl
+  rw [CurveMap.velocity, CurveMap.velocity, hlift]
+  have h := DifferentialGeometry.Geometry.mfderivWithin_comp_affine_apply_one
+    (γ := c.lift x) (J := J) (K := K) (c := (1 : ℝ)) (d := τ)
+    (by simpa using hmap) hK (by simpa using houter)
+  have hfun : (fun s : ℝ => c.lift x (1 * s + τ)) = fun s => c.lift x (s + τ) := by
+    funext s
+    rw [one_mul]
+  have harg : (1 : ℝ) * t + τ = t + τ := by rw [one_mul]
+  rw [hfun, harg] at h
+  simpa only [one_smul] using h
 
 theorem IsSolutionOn.time_translate {c : CurveMap M}
     {g : ℝ → SmoothRiemannianMetric I M} {J K : Set ℝ}

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 import DifferentialGeometry.Topology.Connected.ComponentCollar
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
 
 set_option autoImplicit false
 noncomputable section
@@ -75,10 +76,9 @@ theorem spatial_neck_component_union_meeting
         (∀ q t, t ∈ Ioo (-r) r → ((neck i).map (q, level i + σ * t) ∈ R ↔ t ≤ 0)) ∧
         (∀ q t, t ∈ Ioo (-r) r →
           ((neck i).map (q, level i + σ * t) ∈ interior R ↔ t < 0)) := by
-  obtain ⟨atlasW, _⟩ := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
-    g point neck level hlevel (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
-    (by simpa only [Diffeomorph.coe_refl, id_eq] using hdisjoint) hWregular (by
-      simpa only [Diffeomorph.coe_refl, id_eq] using hfrontier.subset)
+  obtain ⟨atlasW, _⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
+    (fun i : ι => fun q : Sphere 2 => (neck i).map (q, level i))
+    hWcompact hWregular hfrontier (fun i => (neck i).isSmoothEmbedding_level (hlevel i)) hdisjoint
   let _ := atlasW.toChartedSpace
   let _ := atlasW.isManifold
   let _ : LocallyConnectedSpace W :=
@@ -97,10 +97,29 @@ theorem spatial_neck_component_union_meeting
     (L := L) hWcompact.isClosed F hF hfrontier
   have hanchor := DifferentialGeometry.Topology.component_union_meeting_interior_anchor hL
     (fun y _ => atlasW.isPreconnected_interior_connectedComponentIn y)
-  have hatlas := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
-    g point neck level hlevel (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
-    (by simpa only [Diffeomorph.coe_refl, id_eq] using hdisjoint) hRregular (by
-      simpa only [Diffeomorph.coe_refl, id_eq] using hRfrontsub.trans hfrontier.subset)
+  have hfrontR : frontier R = ⋃ i : {i : ι | (range (fun q : Sphere 2 =>
+      (neck i).map (q, level i)) ∩ R).Nonempty},
+      range (fun q : Sphere 2 => (neck i.val).map (q, level i.val)) := by
+    rw [hRfront]
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
+      exact mem_iUnion.mpr ⟨⟨i, hi⟩, hxi⟩
+    · intro hx
+      obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
+      exact mem_iUnion₂.mpr ⟨i.val, i.property, hxi⟩
+  have hpairR : Pairwise (fun i j : {i : ι | (range (fun q : Sphere 2 =>
+      (neck i).map (q, level i)) ∩ R).Nonempty} =>
+      Disjoint (range (fun q : Sphere 2 => (neck i.val).map (q, level i.val)))
+        (range (fun q : Sphere 2 => (neck j.val).map (q, level j.val)))) := by
+    intro i j hij
+    exact hdisjoint (fun h => hij (Subtype.ext h))
+  have hatlas := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
+    (fun i : {i : ι | (range (fun q : Sphere 2 => (neck i).map (q, level i)) ∩ R).Nonempty} =>
+      fun q : Sphere 2 => (neck i.val).map (q, level i.val))
+    hRcompact hRregular hfrontR
+    (fun i => (neck i.val).isSmoothEmbedding_level (hlevel i.val)) hpairR
   refine ⟨hRcompact, hRW, hLR, hRregular, hRfront, hanchor, hatlas, ?_⟩
   intro i hi r σ hsource hside hinside
   obtain ⟨z, hzF, hzR⟩ := hi

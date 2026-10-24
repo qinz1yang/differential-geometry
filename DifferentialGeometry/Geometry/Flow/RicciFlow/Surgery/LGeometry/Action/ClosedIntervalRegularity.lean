@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAct
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.FiniteProductCompactness
 
 set_option autoImplicit false
 section
@@ -19,14 +20,10 @@ private theorem exists_finite_action_vector_limit
     ∃ (phi : ℕ → ℕ) (values : ι → ℝ), StrictMono phi ∧
       (∀ i, Tendsto (fun n => f (phi n) i) atTop (𝓝 (values i))) ∧
       ∑ i, values i = ell := by
-  have hmem (n : ℕ) : f n ∈ Icc lower upper :=
-    ⟨fun i => (hbound n i).1, fun i => (hbound n i).2⟩
-  obtain ⟨values, _, phi, hphi, hconv⟩ := isCompact_Icc.tendsto_subseq hmem
-  have hpoint (i : ι) : Tendsto (fun n => f (phi n) i) atTop (𝓝 (values i)) :=
-    (continuous_apply i).continuousAt.tendsto.comp hconv
-  have htotal : Tendsto (fun n => ∑ i, f (phi n) i) atTop (𝓝 (∑ i, values i)) :=
-    tendsto_finsetSum _ (fun i _ => hpoint i)
-  exact ⟨phi, values, hphi, hpoint, tendsto_nhds_unique htotal (hsum.comp hphi.tendsto_atTop)⟩
+  obtain ⟨phi, hphi, values, hvalues, hvaluesSum⟩ :=
+    DifferentialGeometry.Analysis.exists_strictMono_subsequence_tendsto_of_bounded_sum
+      f lower upper ell (fun n i => ⟨(hbound n i).1, (hbound n i).2⟩) hsum
+  exact ⟨phi, values, hphi, hvalues, hvaluesSum⟩
 
 private theorem exists_finset_subsequence_limits
     {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]

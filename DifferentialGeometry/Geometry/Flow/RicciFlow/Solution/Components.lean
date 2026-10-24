@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -38,121 +39,6 @@ private def quadraticBy
     (G A : Idx -> Idx -> Real) (i j : Idx) : Real :=
   ∑ k : Idx, oneUpBy G A i k * A k j
 
-private theorem split_raise2By_tail
-    (G B : Idx -> Idx -> Real) (c : Real) (i j : Idx)
-    (P Q : Idx -> Idx -> Real) :
-    c * (∑ a : Idx, ∑ b : Idx,
-        (P a b + Q a b + G i a * G j b * B a b)) =
-      c * (∑ a : Idx, ∑ b : Idx, (P a b + Q a b)) +
-        c * raise2By G B i j := by
-  classical
-  unfold raise2By
-  simp [Finset.sum_add_distrib, Finset.mul_sum, mul_add,
-    add_assoc, mul_left_comm, mul_comm]
-
-private theorem sum_two_sub_cancel_scaled
-    (L C Q R : Idx -> Idx -> Real) :
-    (∑ i : Idx, ∑ j : Idx, (L i j - 2 * C i j - 2 * Q i j) * R i j) +
-        4 * (∑ i : Idx, ∑ j : Idx, Q i j * R i j) +
-        (∑ i : Idx, ∑ j : Idx, (L i j - 2 * C i j - 2 * Q i j) * R i j) =
-      2 * (∑ i : Idx, ∑ j : Idx, L i j * R i j) +
-        4 * (-(∑ i : Idx, ∑ j : Idx, C i j * R i j)) := by
-  classical
-  let LS : Real := ∑ i : Idx, ∑ j : Idx, L i j * R i j
-  let CS : Real := ∑ i : Idx, ∑ j : Idx, C i j * R i j
-  let QS : Real := ∑ i : Idx, ∑ j : Idx, Q i j * R i j
-  have hpoint (i j : Idx) :
-      (L i j - 2 * C i j - 2 * Q i j) * R i j =
-        L i j * R i j - (C i j * R i j) * 2 - (Q i j * R i j) * 2 := by
-    ring
-  have hsum :
-      (∑ i : Idx, ∑ j : Idx, (L i j - 2 * C i j - 2 * Q i j) * R i j) =
-        LS - 2 * CS - 2 * QS := by
-    calc
-      (∑ i : Idx, ∑ j : Idx, (L i j - 2 * C i j - 2 * Q i j) * R i j)
-          =
-        ∑ i : Idx, ∑ j : Idx,
-          (L i j * R i j - (C i j * R i j) * 2 - (Q i j * R i j) * 2) := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          refine Finset.sum_congr rfl fun j _ => ?_
-          exact hpoint i j
-      _ =
-        (∑ i : Idx, ∑ j : Idx, L i j * R i j) -
-          (∑ i : Idx, ∑ j : Idx, (C i j * R i j) * 2) -
-            (∑ i : Idx, ∑ j : Idx, (Q i j * R i j) * 2) := by
-          simp only [Finset.sum_sub_distrib]
-      _ =
-        LS - CS * 2 - QS * 2 := by
-          simp only [LS, CS, QS, Finset.sum_mul]
-      _ =
-        LS - 2 * CS - 2 * QS := by
-          ring
-  rw [hsum]
-  change (LS - 2 * CS - 2 * QS) + 4 * QS + (LS - 2 * CS - 2 * QS) =
-    2 * LS + 4 * (-CS)
-  ring
-
-private theorem sum_mul_raise2By_comm
-    (G A B : Idx -> Idx -> Real)
-    (hG : forall i j, G i j = G j i) :
-    (∑ i : Idx, ∑ j : Idx, A i j * raise2By G B i j) =
-      ∑ i : Idx, ∑ j : Idx, B i j * raise2By G A i j := by
-  classical
-  unfold raise2By
-  calc
-    (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx, G i a * G j b * B a b))
-        =
-      ∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx,
-        A i j * (G i a * G j b * B a b) := by
-          simp [Finset.mul_sum]
-    _ =
-      ∑ a : Idx, ∑ b : Idx, ∑ i : Idx, ∑ j : Idx,
-        A i j * (G i a * G j b * B a b) := by
-          calc
-            (∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx,
-              A i j * (G i a * G j b * B a b))
-                =
-              ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ b : Idx,
-                A i j * (G i a * G j b * B a b) := by
-                  refine Finset.sum_congr rfl fun i _ => ?_
-                  rw [Finset.sum_comm]
-            _ =
-              ∑ a : Idx, ∑ i : Idx, ∑ j : Idx, ∑ b : Idx,
-                A i j * (G i a * G j b * B a b) := by
-                  rw [Finset.sum_comm]
-            _ =
-              ∑ a : Idx, ∑ b : Idx, ∑ i : Idx, ∑ j : Idx,
-                A i j * (G i a * G j b * B a b) := by
-                  refine Finset.sum_congr rfl fun a _ => ?_
-                  calc
-                    (∑ i : Idx, ∑ j : Idx, ∑ b : Idx,
-                      A i j * (G i a * G j b * B a b))
-                        =
-                      ∑ i : Idx, ∑ b : Idx, ∑ j : Idx,
-                        A i j * (G i a * G j b * B a b) := by
-                          refine Finset.sum_congr rfl fun i _ => ?_
-                          rw [Finset.sum_comm]
-                    _ =
-                      ∑ b : Idx, ∑ i : Idx, ∑ j : Idx,
-                        A i j * (G i a * G j b * B a b) := by
-                          rw [Finset.sum_comm]
-    _ =
-      ∑ a : Idx, ∑ b : Idx, ∑ i : Idx, ∑ j : Idx,
-        B a b * (G a i * G b j * A i j) := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun b _ => ?_
-          refine Finset.sum_congr rfl fun i _ => ?_
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [hG i a, hG j b]
-          ring
-    _ =
-      ∑ a : Idx, ∑ b : Idx,
-        B a b * (∑ i : Idx, ∑ j : Idx, G a i * G b j * A i j) := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun b _ => ?_
-          simp [Finset.mul_sum, mul_left_comm, mul_comm]
-
 private theorem sum_contraction_mul_eq_four_sum
     (R4 : Idx -> Idx -> Idx -> Idx -> Real)
     (A : Idx -> Idx -> Real) :
@@ -177,177 +63,34 @@ private theorem sum_contraction_mul_eq_four_sum
         refine Finset.sum_congr rfl fun l _ => ?_
         ring
 
-private theorem quadraticBy_eq_sum_right
-    (G A : Idx -> Idx -> Real)
-    (hG : forall i j, G i j = G j i)
-    (hA : forall i j, A i j = A j i)
-    (i j : Idx) :
+private theorem raise2By_eq_mul
+    (G A : Idx -> Idx -> Real) (hG : forall i j, G i j = G j i) (i j : Idx) :
+    raise2By G A i j =
+      (Matrix.of G * Matrix.of A * Matrix.of G) i j := by
+  unfold raise2By
+  simp only [Matrix.mul_apply, Matrix.of_apply]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro b _
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [hG b j]
+  ring
+
+private theorem quadraticBy_eq_mul
+    (G A : Idx -> Idx -> Real) (hG : forall i j, G i j = G j i) (i j : Idx) :
     quadraticBy G A i j =
-      ∑ a : Idx, ∑ b : Idx, G a b * A i a * A j b := by
-  classical
+      (Matrix.of A * Matrix.of G * Matrix.of A) i j := by
   unfold quadraticBy oneUpBy
-  calc
-    (∑ k : Idx, (∑ a : Idx, G k a * A i a) * A k j)
-        =
-      ∑ k : Idx, ∑ a : Idx, G k a * A i a * A k j := by
-        simp [Finset.sum_mul, mul_assoc]
-    _ =
-      ∑ k : Idx, ∑ a : Idx, G k a * A i a * A j k := by
-        refine Finset.sum_congr rfl fun k _ => ?_
-        refine Finset.sum_congr rfl fun a _ => ?_
-        rw [hA k j]
-    _ =
-      ∑ a : Idx, ∑ k : Idx, G k a * A i a * A j k := by
-        rw [Finset.sum_comm]
-    _ =
-      ∑ a : Idx, ∑ b : Idx, G a b * A i a * A j b := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        refine Finset.sum_congr rfl fun b _ => ?_
-        rw [hG b a]
-
-private theorem quadraticBy_eq_sum_left
-    (G A : Idx -> Idx -> Real)
-    (hG : forall i j, G i j = G j i)
-    (hA : forall i j, A i j = A j i)
-    (i j : Idx) :
-    quadraticBy G A i j =
-      ∑ a : Idx, ∑ b : Idx, G a b * A a i * A b j := by
-  classical
-  calc
-    quadraticBy G A i j =
-      ∑ a : Idx, ∑ b : Idx, G a b * A i a * A j b := by
-        exact quadraticBy_eq_sum_right G A hG hA i j
-    _ =
-      ∑ a : Idx, ∑ b : Idx, G a b * A a i * A b j := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        refine Finset.sum_congr rfl fun b _ => ?_
-        rw [hA i a, hA j b]
-
-private theorem metricDerivativeQuadraticTerms_eq_four
-    (G A : Idx -> Idx -> Real)
-    (hG : forall i j, G i j = G j i)
-    (hA : forall i j, A i j = A j i) :
-    (∑ i : Idx, ∑ j : Idx,
-      A i j *
-        (∑ a : Idx, ∑ b : Idx,
-          (2 * raise2By G A i a * G j b * A a b +
-            G i a * (2 * raise2By G A j b) * A a b))) =
-      4 * (∑ i : Idx, ∑ j : Idx,
-        quadraticBy G A i j * raise2By G A i j) := by
-  classical
-  have hright :
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx,
-          2 * raise2By G A i a * G j b * A a b)) =
-        2 * (∑ i : Idx, ∑ a : Idx,
-          quadraticBy G A i a * raise2By G A i a) := by
-    calc
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx,
-          2 * raise2By G A i a * G j b * A a b))
-          =
-        ∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx,
-          A i j * (2 * raise2By G A i a * G j b * A a b) := by
-            simp [Finset.mul_sum]
-      _ =
-        ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ b : Idx,
-          A i j * (2 * raise2By G A i a * G j b * A a b) := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            rw [Finset.sum_comm]
-      _ =
-        ∑ i : Idx, ∑ a : Idx,
-          2 * raise2By G A i a *
-            (∑ j : Idx, ∑ b : Idx, G j b * A i j * A a b) := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            refine Finset.sum_congr rfl fun a _ => ?_
-            simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
-      _ =
-        ∑ i : Idx, ∑ a : Idx,
-          2 * raise2By G A i a * quadraticBy G A i a := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [← quadraticBy_eq_sum_right G A hG hA i a]
-      _ =
-        2 * (∑ i : Idx, ∑ a : Idx,
-          quadraticBy G A i a * raise2By G A i a) := by
-            simp [Finset.mul_sum, mul_left_comm, mul_comm]
-  have hleft :
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx,
-          G i a * (2 * raise2By G A j b) * A a b)) =
-        2 * (∑ j : Idx, ∑ b : Idx,
-          quadraticBy G A j b * raise2By G A j b) := by
-    calc
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx,
-          G i a * (2 * raise2By G A j b) * A a b))
-          =
-        ∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx,
-          A i j * (G i a * (2 * raise2By G A j b) * A a b) := by
-            simp [Finset.mul_sum]
-      _ =
-        ∑ j : Idx, ∑ b : Idx, ∑ i : Idx, ∑ a : Idx,
-          A i j * (G i a * (2 * raise2By G A j b) * A a b) := by
-            calc
-              (∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx,
-                A i j * (G i a * (2 * raise2By G A j b) * A a b))
-                  =
-                ∑ j : Idx, ∑ i : Idx, ∑ a : Idx, ∑ b : Idx,
-                  A i j * (G i a * (2 * raise2By G A j b) * A a b) := by
-                    rw [Finset.sum_comm]
-              _ =
-                ∑ j : Idx, ∑ i : Idx, ∑ b : Idx, ∑ a : Idx,
-                  A i j * (G i a * (2 * raise2By G A j b) * A a b) := by
-                    refine Finset.sum_congr rfl fun j _ => ?_
-                    refine Finset.sum_congr rfl fun i _ => ?_
-                    rw [Finset.sum_comm]
-              _ =
-                ∑ j : Idx, ∑ b : Idx, ∑ i : Idx, ∑ a : Idx,
-                  A i j * (G i a * (2 * raise2By G A j b) * A a b) := by
-                    refine Finset.sum_congr rfl fun j _ => ?_
-                    rw [Finset.sum_comm]
-      _ =
-        ∑ j : Idx, ∑ b : Idx,
-          2 * raise2By G A j b *
-            (∑ i : Idx, ∑ a : Idx, G i a * A i j * A a b) := by
-            refine Finset.sum_congr rfl fun j _ => ?_
-            refine Finset.sum_congr rfl fun b _ => ?_
-            simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
-      _ =
-        ∑ j : Idx, ∑ b : Idx,
-          2 * raise2By G A j b * quadraticBy G A j b := by
-            refine Finset.sum_congr rfl fun j _ => ?_
-            refine Finset.sum_congr rfl fun b _ => ?_
-            rw [← quadraticBy_eq_sum_left G A hG hA j b]
-      _ =
-        2 * (∑ j : Idx, ∑ b : Idx,
-          quadraticBy G A j b * raise2By G A j b) := by
-            simp [Finset.mul_sum, mul_left_comm, mul_comm]
-  calc
-    (∑ i : Idx, ∑ j : Idx,
-      A i j *
-        (∑ a : Idx, ∑ b : Idx,
-          (2 * raise2By G A i a * G j b * A a b +
-            G i a * (2 * raise2By G A j b) * A a b)))
-        =
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx,
-          2 * raise2By G A i a * G j b * A a b)) +
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * (∑ a : Idx, ∑ b : Idx,
-          G i a * (2 * raise2By G A j b) * A a b)) := by
-          simp [Finset.sum_add_distrib, Finset.mul_sum, mul_add,
-            mul_left_comm, mul_comm]
-    _ =
-      2 * (∑ i : Idx, ∑ j : Idx,
-        quadraticBy G A i j * raise2By G A i j) +
-      2 * (∑ i : Idx, ∑ j : Idx,
-        quadraticBy G A i j * raise2By G A i j) := by
-          rw [hright, hleft]
-    _ =
-      4 * (∑ i : Idx, ∑ j : Idx,
-        quadraticBy G A i j * raise2By G A i j) := by
-          ring
+  simp only [Matrix.mul_apply, Matrix.of_apply]
+  apply Finset.sum_congr rfl
+  intro k _
+  congr 1
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [hG k a]
+  ring
 
 private theorem ricciNormDerivativeSimplifies_pure
     (G A L C : Idx -> Idx -> Real)
@@ -364,78 +107,17 @@ private theorem ricciNormDerivativeSimplifies_pure
                   (L a b - 2 * C a b - 2 * quadraticBy G A a b))))) =
       2 * (∑ i : Idx, ∑ j : Idx, L i j * raise2By G A i j) +
         4 * (-(∑ i : Idx, ∑ j : Idx, C i j * raise2By G A i j)) := by
-  classical
-  let B : Idx -> Idx -> Real :=
-    fun i j => L i j - 2 * C i j - 2 * quadraticBy G A i j
-  have hpair :
-      (∑ i : Idx, ∑ j : Idx, A i j * raise2By G B i j) =
-        ∑ i : Idx, ∑ j : Idx, B i j * raise2By G A i j :=
-    sum_mul_raise2By_comm G A B hG
-  have hmetric := metricDerivativeQuadraticTerms_eq_four G A hG hA
-  calc
-    (∑ i : Idx, ∑ j : Idx,
-      ((L i j - 2 * C i j - 2 * quadraticBy G A i j) *
-          raise2By G A i j +
-        A i j *
-          (∑ a : Idx, ∑ b : Idx,
-            (2 * raise2By G A i a * G j b * A a b +
-              G i a * (2 * raise2By G A j b) * A a b +
-                G i a * G j b *
-                  (L a b - 2 * C a b - 2 * quadraticBy G A a b)))))
-        =
-      ∑ i : Idx, ∑ j : Idx,
-        (B i j * raise2By G A i j +
-          A i j *
-            (∑ a : Idx, ∑ b : Idx,
-              (2 * raise2By G A i a * G j b * A a b +
-                G i a * (2 * raise2By G A j b) * A a b)) +
-          A i j * raise2By G B i j) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          apply Finset.sum_congr rfl
-          intro j _
-          let P : Idx -> Idx -> Real :=
-            fun a b => 2 * raise2By G A i a * G j b * A a b
-          let Q : Idx -> Idx -> Real :=
-            fun a b => G i a * (2 * raise2By G A j b) * A a b
-          change
-            B i j * raise2By G A i j +
-                A i j * (∑ a : Idx, ∑ b : Idx,
-                  (P a b + Q a b + G i a * G j b * B a b)) =
-              B i j * raise2By G A i j +
-                A i j * (∑ a : Idx, ∑ b : Idx, (P a b + Q a b)) +
-                  A i j * raise2By G B i j
-          rw [split_raise2By_tail]
-          ring
-    _ =
-      (∑ i : Idx, ∑ j : Idx,
-        B i j * raise2By G A i j) +
-      (∑ i : Idx, ∑ j : Idx,
-        A i j *
-          (∑ a : Idx, ∑ b : Idx,
-            (2 * raise2By G A i a * G j b * A a b +
-              G i a * (2 * raise2By G A j b) * A a b))) +
-      (∑ i : Idx, ∑ j : Idx,
-        A i j * raise2By G B i j) := by
-          simp [Finset.sum_add_distrib, add_assoc]
-    _ =
-      (∑ i : Idx, ∑ j : Idx,
-        B i j * raise2By G A i j) +
-      4 * (∑ i : Idx, ∑ j : Idx,
-        quadraticBy G A i j * raise2By G A i j) +
-      (∑ i : Idx, ∑ j : Idx,
-        B i j * raise2By G A i j) := by
-          rw [hmetric, hpair]
-    _ =
-      2 * (∑ i : Idx, ∑ j : Idx, L i j * raise2By G A i j) +
-        4 * (-(∑ i : Idx, ∑ j : Idx, C i j * raise2By G A i j)) := by
-          simpa [B, sub_eq_add_neg, mul_assoc, mul_left_comm, mul_comm] using
-            sum_two_sub_cancel_scaled
-              (Idx := Idx)
-              (L := L)
-              (C := C)
-              (Q := quadraticBy G A)
-              (R := raise2By G A)
+  have hGm : (Matrix.of G).IsSymm := Matrix.IsSymm.ext fun i j => hG j i
+  have hAm : (Matrix.of A).IsSymm := Matrix.IsSymm.ext fun i j => hA j i
+  have h := DifferentialGeometry.Analysis.trace_mul_evolution_eq_sum
+    (Matrix.of G) (Matrix.of A) (Matrix.of L) (Matrix.of C) hGm hAm
+  simp only [← Finset.sum_add_distrib] at h
+  norm_num at h
+  rw [show 4 * (-(∑ i : Idx, ∑ j : Idx, C i j * raise2By G A i j)) =
+      -(4 * (∑ i : Idx, ∑ j : Idx, C i j * raise2By G A i j)) by ring]
+  simpa only [raise2By_eq_mul G A hG, quadraticBy_eq_mul G A hG,
+    Matrix.of_apply, Matrix.sub_apply, Matrix.smul_apply, nsmul_eq_mul,
+    sub_eq_add_neg] using h
 
 def ricciTwoTensorField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

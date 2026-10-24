@@ -14,6 +14,7 @@ import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Analysis.Matrix.ContMDiffInverse
 
 noncomputable section
 
@@ -85,25 +86,34 @@ lemma chartGramMatrix_inv_entry_contMDiffOn
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  have hexp :
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j)
-        = (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).det⁻¹ *
-              (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).adjugate i j) := by
-    funext b
-    rw [Matrix.inv_def]
-    simp [Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
-  rw [hexp]
-  intro b hb
-  have hdet := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_contMDiffOn (I := I) g α b hb
-  have hadj := chartGramMatrix_adjugate_entry_contMDiffOn (I := I) g α i j b hb
-  have hpos : 0 < (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).det :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g α hb
-  have hpos_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b).det ≠ 0 := ne_of_gt hpos
-  have hinv : ContMDiffWithinAt I 𝓘(ℝ) ∞
-      (fun b' : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b').det⁻¹)
-      (trivializationAt E (TangentSpace I) α).baseSet b :=
-    ContMDiffWithinAt.inv₀ hdet hpos_ne
-  exact hinv.mul hadj
+  classical
+  let A : M → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun b r c => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b r c
+  have hA : ContMDiffOn I 𝓘(ℝ, Fin (Module.finrank ℝ E) →
+      Fin (Module.finrank ℝ E) → ℝ) ∞ A
+      (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [contMDiffOn_pi_space]
+    intro r
+    rw [contMDiffOn_pi_space]
+    intro c
+    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn
+      (I := I) g α r c
+  have hpos : ∀ b ∈ (trivializationAt E (TangentSpace I) α).baseSet,
+      (Matrix.of (A b)).PosDef := by
+    intro b hb
+    have hmat : Matrix.of (A b) =
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b := by
+      ext r c
+      rw [Matrix.of_apply]
+    rw [hmat]
+    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hb
+  convert ContMDiffOn.matrix_inv_entry A hA hpos i j using 1
+  funext b
+  have hmat : Matrix.of (A b) =
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b := by
+    ext r c
+    rw [Matrix.of_apply]
+  rw [hmat]
 
 noncomputable def chartTensorInnerPointwise0s :
     (s : ℕ) → SmoothRiemannianMetric I M → (α : M) → (b : M) →

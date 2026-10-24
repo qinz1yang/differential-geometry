@@ -37,13 +37,20 @@ theorem isPLSphere_one_sUnion_iff_encard_eq_one {C : Set (Set E)} (hC : C.Finite
     IsPLSphere 1 (⋃₀ C) ↔ C.encard = 1 := by
   constructor
   · intro h
-    apply Set.encard_eq_one.mpr
-    refine ⟨⋃₀ C, ?_⟩
-    have hmem : ⋃₀ C ∈ C :=
-      (setOf_isPLSphere_one_subset_sUnion_eq hC hCsphere hdisjoint).subset ⟨h, Subset.rfl⟩
-    apply Subset.antisymm ?_ (singleton_subset_iff.mpr hmem)
-    intro T hT
-    exact eq_of_subset_of_isPLSphere_one (hCsphere T hT) h (subset_sUnion_of_mem hT)
+    have hconn : IsConnected (⋃₀ C) :=
+      (isPLSphere_one_sUnion_iff_isConnected hC hCsphere hdisjoint).mp h
+    obtain ⟨T, ⟨hTC, hsub⟩, -⟩ := existsUnique_subset_of_isConnected_of_finite_closed_partition
+      hconn hC (fun T hT => (hCsphere T hT).isPolyhedron.isClosed) hdisjoint Subset.rfl
+    have hCT : C = {T} := by
+      apply Subset.antisymm
+      · intro U hU
+        have hUT : U ⊆ T := (subset_sUnion_of_mem hU).trans hsub
+        have hUT' : U = T :=
+          eq_of_subset_of_isPLSphere_one (hCsphere U hU) (hCsphere T hTC) hUT
+        simp [hUT']
+      · exact singleton_subset_iff.mpr hTC
+    rw [hCT]
+    simp
   · intro h
     obtain ⟨T, rfl⟩ := Set.encard_eq_one.mp h
     simpa only [sUnion_singleton] using hCsphere T (mem_singleton T)

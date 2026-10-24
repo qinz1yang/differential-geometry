@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallel
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
 import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.LocalIsometry
 
 set_option autoImplicit false
 
@@ -114,8 +115,9 @@ theorem partialIsometry_pullback_parallel_on_target
     hcurve hWvec
   have hparallel'' := covDerivAlong_congr_of_eventuallyEq (I := I₂) h
     (fun s => Φ (γ s)) hfield
-  exact partialIsometry_reflects_parallel g h Φ hmet γ V hsource hγ hVdiff
-    (hparallel''.trans (hparallel'.trans hparallel))
+  exact (DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_zero_iff_of_is_local_isometry
+    g h Φ hmet γ V hsource hγ hVdiff).mpr
+      (hparallel''.trans (hparallel'.trans hparallel))
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

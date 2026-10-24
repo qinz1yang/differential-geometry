@@ -63,7 +63,8 @@ theorem tendsto_measure_horoball_sub_level
     (μ : MeasureTheory.Measure QΓ) [MeasureTheory.IsFiniteMeasure μ] :
     Filter.Tendsto (fun R : ℝ => μ (πΓ '' horoball ξ.val (D.level ξ - R)))
       Filter.atTop (𝓝 0) := by
-  apply (D.tendsto_measure_horoballCylinderMap_tail hΓ ξ μ).congr'
+  apply ((D.horoballCylinderMap_isClosedEmbedding hΓ ξ).tendsto_measure_image_cylinder_tail μ
+    (MeasureTheory.measure_ne_top _ _)).congr'
   filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with R hR
   rw [D.horoballCylinderMap_image_tail hΓ ξ hR]
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Estimation.Accuracy
 
 set_option autoImplicit false
 noncomputable section
@@ -133,18 +134,8 @@ theorem p6Supply_of_large {P : OrientedThreeStage.{u}} {g : P.Metric}
 theorem accuracy_on_late_half {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     (hacc : LargerBallAccuracySupply δ α) {A t : ℝ} (hA : 0 < A) (ht : A ≤ t) :
     ∀ s ∈ Icc (t / 2) t, δ s < α A s := by
-  obtain ⟨_, hanti_time, hanti_radius, hdiag⟩ := hacc
-  intro s hs
-  have htpos : 0 < t := hA.trans_le ht
-  have hspos : 0 < s := lt_of_lt_of_le (by linarith : 0 < t / 2) hs.1
-  have hAs : A ≤ 2 * s := by linarith [hs.1]
-  have h2s : 0 < 2 * s := by linarith
-  have hrad := hanti_radius (2 * s) h2s.le
-    (show A ∈ Ioi 0 from hA) (show 2 * s ∈ Ioi 0 from h2s) hAs
-  have htime := hanti_time A hA
-    (show s ∈ Ici 0 from hspos.le) (show 2 * s ∈ Ici 0 from h2s.le)
-    (by linarith : s ≤ 2 * s)
-  exact (hdiag s hspos).trans_le (hrad.trans htime)
+  exact DifferentialGeometry.Analysis.accuracy_lt_of_diagonal_smallness
+    hacc.2.1 hacc.2.2.1 hacc.2.2.2 hA ht
 
 theorem largerBallAccuracySupply_of_profile {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :

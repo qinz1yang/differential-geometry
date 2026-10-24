@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
 import DifferentialGeometry.Analysis.Multilinear.Polarization
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BinomialBounds
+import Mathlib.Analysis.Normed.Group.Basic
 
 set_option autoImplicit false
 
@@ -56,59 +58,25 @@ theorem intrinsic_metric_jet_abs_le
     |intrinsicMetricJet (I := I) g hEnorm p u a b n r| ≤
       2 ^ n * B ^ 2 := by
   classical
+  let x := intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 1)
+  have hnorm : ∀ v : TangentSpace I x, ‖v‖ = Real.sqrt (g.inner x v v) := by
+    intro v
+    have hv := hEnorm x v
+    rw [← ofReal_norm] at hv
+    exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg v) (Real.sqrt_nonneg _)).mp hv
+  have hform : ∀ v w : TangentSpace I x, |g.inner x v w| ≤ ‖v‖ * ‖w‖ := by
+    intro v w
+    calc
+      |g.inner x v w| ≤
+          Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
+        SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
+          (I := I) (M := M) g x v w
+      _ = ‖v‖ * ‖w‖ := by rw [← hnorm v, ← hnorm w]
   unfold intrinsicMetricJet
-  calc
-    |∑ i ∈ Finset.range (n + 1),
-        (n.choose i : Real) *
-          g.inner
-            (intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 1))
-            (intrinsicLaunchJet (I := I) g hEnorm p u a b i (r, 1))
-            (intrinsicLaunchJet (I := I) g hEnorm p u a b (n - i) (r, 1))| ≤
-        ∑ i ∈ Finset.range (n + 1),
-          |(n.choose i : Real) *
-            g.inner
-              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 1))
-              (intrinsicLaunchJet (I := I) g hEnorm p u a b i (r, 1))
-              (intrinsicLaunchJet (I := I) g hEnorm p u a b (n - i) (r, 1))| :=
-      Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ i ∈ Finset.range (n + 1), (n.choose i : Real) * B ^ 2 := by
-      refine Finset.sum_le_sum fun i hi => ?_
-      have hin : i ≤ n := by
-        have hi_lt := Finset.mem_range.mp hi
-        omega
-      have hleft := hjet i hin
-      have hright := hjet (n - i) (Nat.sub_le n i)
-      have hinner :=
-        DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-          (I := I) (M := M) g
-          (intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 1))
-          (intrinsicLaunchJet (I := I) g hEnorm p u a b i (r, 1))
-          (intrinsicLaunchJet (I := I) g hEnorm p u a b (n - i) (r, 1))
-      rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg (n.choose i))]
-      apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg (n.choose i))
-      have hprod :
-          Real.sqrt
-                (g.inner
-                  (intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 1))
-                  (intrinsicLaunchJet (I := I) g hEnorm p u a b i (r, 1))
-                  (intrinsicLaunchJet (I := I) g hEnorm p u a b i (r, 1))) *
-              Real.sqrt
-                (g.inner
-                  (intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 1))
-                  (intrinsicLaunchJet (I := I) g hEnorm p u a b (n - i) (r, 1))
-                  (intrinsicLaunchJet (I := I) g hEnorm p u a b (n - i) (r, 1))) ≤
-            B * B :=
-        mul_le_mul hleft hright (Real.sqrt_nonneg _) hB
-      exact hinner.trans (by simpa only [pow_two] using hprod)
-    _ = 2 ^ n * B ^ 2 := by
-      rw [← Finset.sum_mul]
-      have hsum :
-          (∑ i ∈ Finset.range (n + 1), (n.choose i : Real)) =
-            2 ^ n := by
-        rw [← Nat.cast_sum, Nat.sum_range_choose]
-        push_cast
-        ring
-      rw [hsum]
+  exact DifferentialGeometry.Analysis.abs_sum_choose_bilin_le (g.inner x) hform
+    (fun k => intrinsicLaunchJet (I := I) g hEnorm p u a b k (r, 1))
+    (C := B) (hC := hB) (hv := fun k hk => by rw [hnorm]; exact hjet k hk)
+
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

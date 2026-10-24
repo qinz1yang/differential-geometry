@@ -9,6 +9,11 @@ import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
 import DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
 import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.IteratedDeriv
+import DifferentialGeometry.Analysis.ODE.Linear
+import DifferentialGeometry.Analysis.Spectral.HilbertScale.Coefficients
+import DifferentialGeometry.Geometry.Metric.EDistance
+import DifferentialGeometry.Topology.Order.Interval
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -4171,83 +4176,12 @@ private lemma deriv_integral_timeDerivField
       (∫ x : M, φ.toFun x *
         iteratedDeriv (r + 1) (fun u : ℝ => (F u).toFun x) t
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t := by
-  classical
-  let Fv : ℝ → M → ℝ := fun v x => φ.toFun x *
-    iteratedDeriv r (fun u : ℝ => (F u).toFun x) v
-  let F' : ℝ → M → (ℝ →L[ℝ] ℝ) := fun v x =>
-    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ))
-      (φ.toFun x * iteratedDeriv (r + 1) (fun u : ℝ => (F u).toFun x) v)
-  have hjointr : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => iteratedDeriv r (fun s : ℝ => (F s).toFun q.2) q.1)
-      (U ×ˢ Set.univ) :=
-    timeDerivField_jointSmooth (I := I) (M := M) g F hU hF r
-  have hjointr1 : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => iteratedDeriv (r + 1) (fun s : ℝ => (F s).toFun q.2) q.1)
-      (U ×ˢ Set.univ) :=
-    timeDerivField_jointSmooth (I := I) (M := M) g F hU hF (r + 1)
-  have hφcont : Continuous (fun p : ℝ × M => φ.toFun p.2) :=
-    φ.smooth.continuous.comp continuous_snd
-  have hFcont : ContinuousOn (fun p : ℝ × M => Fv p.1 p.2) (U ×ˢ Set.univ) := by
-    rw [show (fun p : ℝ × M ↦ Fv p.1 p.2) =
-      (fun p ↦ φ.toFun p.2) *
-        (fun q ↦ iteratedDeriv r (fun s : ℝ ↦ (F s).toFun q.2) q.1) by rfl]
-    exact (hφcont.continuousOn.mono (by intro p hp; exact Set.mem_univ p)).mul
-      hjointr.continuousOn
-  have hF'cont : ContinuousOn (fun p : ℝ × M => F' p.1 p.2) (U ×ˢ Set.univ) := by
-    have hts : ContinuousOn (fun p : ℝ × M =>
-        (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ))
-          (φ.toFun p.2 * iteratedDeriv (r + 1) (fun u : ℝ => (F u).toFun p.2) p.1))
-        (U ×ˢ Set.univ) :=
-      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp_continuousOn
-        ((hφcont.continuousOn.mono (by intro p hp; exact Set.mem_univ p)).mul hjointr1.continuousOn)
-    exact hts
-  have hdiff : ∀ u : ℝ, u ∈ U → ∀ x : M,
-      HasFDerivAt (fun v : ℝ => Fv v x) (F' u x) u := by
-    intro u hu x
-    have hder := timeDerivField_slice_hasDerivAt (I := I) (M := M) g F hU hF r x (t := u) hu
-    have hderφ : HasDerivAt (fun v : ℝ => φ.toFun x * iteratedDeriv r (fun s : ℝ => (F s).toFun x) v)
-        (φ.toFun x * iteratedDeriv (r + 1) (fun s : ℝ => (F s).toFun x) u) u :=
-      hder.const_mul (φ.toFun x)
-    have hfd := hderφ.hasFDerivAt
-    exact hfd
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have : SecondCountableTopology H := I.secondCountableTopology
-  have : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  have hmain := hasFDerivAt_integral_compactOn
-    (μ := riemannianVolumeMeasure (I := I) (M := M) g) (V := ℝ) (W := ℝ) (U := U) hU Fv F'
-    hFcont hF'cont hdiff t ht
-  have hL : (fderiv ℝ (fun s : ℝ => ∫ x : M, Fv s x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t) 1 =
-      deriv (fun s : ℝ => ∫ x : M, Fv s x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t := by
-    exact fderiv_apply_one_eq_deriv
-  have hR : (∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) 1 =
-      ∫ x : M, F' t x 1 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    have hcont : Continuous (fun x : M => F' t x) :=
-      by
-        rw [← continuousOn_univ]
-        exact hF'cont.comp
-          ((continuous_const : Continuous (fun _ : M => t)).continuousOn.prodMk continuousOn_id)
-          (by intro x hx; exact ⟨ht, Set.mem_univ x⟩)
-    have hint : Integrable (fun x : M => F' t x) (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    have hc := ContinuousLinearMap.integral_comp_comm
-      (E := ℝ →L[ℝ] ℝ) (Fₗ := ℝ) (ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)) hint
-    exact hc.symm
-  have hderiv : HasDerivAt (fun s : ℝ => ∫ x : M, Fv s x ∂(riemannianVolumeMeasure (I := I) (M := M) g))
-      (∫ x : M, F' t x 1 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t := by
-    rw [hasDerivAt_iff_hasFDerivAt]
-    have hconv : (ContinuousLinearMap.toSpanSingleton ℝ
-          ((∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) 1)) =
-        (∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
-      apply ContinuousLinearMap.ext_ring
-      simp [ContinuousLinearMap.toSpanSingleton]
-    have hconv' : (ContinuousLinearMap.toSpanSingleton ℝ
-          (∫ x : M, F' t x 1 ∂(riemannianVolumeMeasure (I := I) (M := M) g))) =
-        (∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
-      rw [← hR]
-      exact hconv
-    simpa [hconv'] using hmain
-  simpa [Fv, F', ContinuousLinearMap.smulRightL] using hderiv
+  exact DifferentialGeometry.Integral.Measure.hasDerivAt_integral_iteratedDeriv_fst
+    (I := I) (M := M)
+    (μ := riemannianVolumeMeasure (I := I) (M := M) g)
+    (hμ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g)
+        (hM := @ChartedSpace.secondCountable_of_sigmaCompact H M _ _ _ I.secondCountableTopology inferInstance)
+    (F := fun s x => (F s).toFun x) hU hF φ.smooth.continuous ht r
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
@@ -4552,41 +4486,8 @@ private def forcingSmoothDomain (U : Set ℝ) : Set ℝ :=
 
 private lemma isOpen_forcingSmoothDomain {U : Set ℝ} (hU : IsOpen U) :
     IsOpen (forcingSmoothDomain U) := by
-  rw [Metric.isOpen_iff]
-  intro t ht
-  have htU : t ∈ U := ht.2 (Set.mem_Icc.mpr ⟨le_of_lt ht.1, le_rfl⟩)
-  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hU t htU
-  let δ' : ℝ := min δ (t / 2)
-  have hδ' : 0 < δ' := lt_min hδ (by exact div_pos ht.1 (by norm_num))
-  have hδ'_le : δ' ≤ t / 2 := min_le_right δ (t / 2)
-  have hball' : Metric.ball t δ' ⊆ U := by
-    intro s hs
-    exact hball (_root_.Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
-  refine ⟨δ', hδ', ?_⟩
-  intro s hs
-  have hs_pos : 0 < s := by
-    have hdist := (Metric.mem_ball.mp hs)
-    have hnorm : |s - t| < δ' := by simpa [dist_eq_norm, Real.norm_eq_abs] using hdist
-    have hlt : -δ' < s - t := (abs_lt.mp hnorm).1
-    linarith
-  refine ⟨hs_pos, ?_⟩
-  intro x hx
-  by_cases hxs : x ≤ t
-  · exact ht.2 (Set.mem_Icc.mpr ⟨(Set.mem_Icc.mp hx).1, hxs⟩)
-  · have htx : t < x := lt_of_not_ge hxs
-    have hxs_le : x ≤ s := (Set.mem_Icc.mp hx).2
-    have hx_ball : x ∈ Metric.ball t δ' := by
-      have hxdist : dist x t < δ' := by
-        have hnorm' : |x - t| < δ' := by
-          have hxabs : |x - t| = x - t := abs_of_nonneg (sub_nonneg.mpr htx.le)
-          rw [hxabs]
-          have hdist := (Metric.mem_ball.mp hs)
-          have hnorm : |s - t| < δ' := by simpa [dist_eq_norm, Real.norm_eq_abs] using hdist
-          have hlt2 : s - t < δ' := (abs_lt.mp hnorm).2
-          linarith
-        simpa [Real.dist_eq] using hnorm'
-      exact Metric.mem_ball.mpr hxdist
-    exact hball' hx_ball
+  simpa [forcingSmoothDomain] using
+    DifferentialGeometry.Topology.isOpen_setOf_pos_Icc_subset hU
 
 private lemma forcingSmoothDomain_subset {U : Set ℝ} :
     forcingSmoothDomain U ⊆ U := by
@@ -5698,65 +5599,14 @@ private lemma summable_abs_mul_hsWeight_of_weighted
     Summable (fun i : TensorEigenIdx00 g =>
       |d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
         (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) / 2)) := by
-  classical
   let N₀ : ℕ := Module.finrank ℝ E / 2 + 1
   let σ : ℝ := (N₀ : ℝ)
-  let Mc : ℕ := Nat.ceil (σ + p)
-  have hM : σ + p ≤ (Mc : ℝ) := by
-    dsimp [Mc]
-    exact (Nat.ceil_le.mp (le_rfl : (Nat.ceil (σ + p) : ℕ) ≤ Nat.ceil (σ + p)))
-  have hM0 : 0 ≤ (Mc : ℝ) := by positivity
-  have htailM : Summable (fun i : TensorEigenIdx00 g =>
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ - (Mc : ℝ))) := by
-    refine Summable.of_nonneg_of_le
-      (fun i => Real.rpow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) _) ?_ htail
-    intro i
-    have hx1 : 1 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-      linarith [tensor_lambda_nonneg (I := I) (M := M) i]
-    have hle : σ - (Mc : ℝ) ≤ -p := by
-      linarith [hM]
-    exact Real.rpow_le_rpow_of_exponent_le hx1 hle
-  have hdM : Summable (fun i : TensorEigenIdx00 g =>
-      tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (d i) ^ 2) := by
-    dsimp [Mc, σ, N₀]
-    exact hd
-  have hAMGM (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
-    nlinarith only [sq_nonneg (a - b)]
-  have hmain (i : TensorEigenIdx00 g) :
-      |d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) ≤
-        (tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (d i) ^ 2 +
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ - (Mc : ℝ))) / 2 := by
-    let x : ℝ := 1 + TensorEigenIdx.lambda (I := I) (M := M) i
-    have hx0 : 0 < x := by
-      dsimp [x]
-      linarith [tensor_lambda_nonneg (I := I) (M := M) i]
-    have hw : tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) = x ^ (Mc : ℝ) := by
-      unfold tensorSobolevWeight
-      rw [Real.rpow_natCast]
-    have hsplit : x ^ (σ / 2) = x ^ ((Mc : ℝ) / 2) * x ^ ((σ - (Mc : ℝ)) / 2) := by
-      rw [← Real.rpow_add hx0]
-      congr 1
-      field_simp
-      ring_nf
-    calc
-      |d i| * x ^ (σ / 2)
-          = (|d i| * x ^ ((Mc : ℝ) / 2)) * (x ^ ((σ - (Mc : ℝ)) / 2)) := by
-            rw [hsplit]
-            ring
-      _ ≤ ((|d i| * x ^ ((Mc : ℝ) / 2)) ^ 2 + (x ^ ((σ - (Mc : ℝ)) / 2)) ^ 2) / 2 := by
-            exact hAMGM (|d i| * x ^ ((Mc : ℝ) / 2)) (x ^ ((σ - (Mc : ℝ)) / 2))
-      _ = (x ^ (Mc : ℝ) * (d i) ^ 2 + x ^ (σ - (Mc : ℝ))) / 2 := by
-            rw [mul_pow, sq_abs]
-            rw [rpow_sq_eq hx0.le ((Mc : ℝ) / 2)]
-            rw [rpow_sq_eq hx0.le ((σ - (Mc : ℝ)) / 2)]
-            ring_nf
-      _ = (tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (d i) ^ 2 +
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ - (Mc : ℝ))) / 2 := by
-            rw [hw]
-  exact Summable.of_nonneg_of_le
-    (fun i => mul_nonneg (abs_nonneg _) (Real.rpow_nonneg
-      (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)))
-    hmain ((hdM.add htailM).div_const 2)
+  refine DifferentialGeometry.Analysis.Spectral.summable_abs_mul_rpow_of_summable_rpow_mul_sq
+    (w := fun i : TensorEigenIdx00 g =>
+      1 + TensorEigenIdx.lambda (I := I) (M := M) i) (d := d) (p := p) (σ := σ) ?_ hp htail ?_
+  · intro i
+    linarith [tensor_lambda_nonneg (I := I) (M := M) i]
+  · simpa [tensorSobolevWeight, σ, N₀] using hd
 
 private lemma scalarSpecCoeff_eq_inner
     (g : SmoothRiemannianMetric I M)
@@ -7878,7 +7728,7 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
       _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarForcedFlow g u₀ f t) x +
             (F t).toFun x := rfl
 
-theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
+private theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_aux
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (F : ℝ → SmoothScalar g)
@@ -7923,7 +7773,7 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
   exact scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
     (I := I) (M := M) g u₀ hU hf F hfF hε hεT hIcc hcf hderiv hspace
 
-theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing
+private theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing_aux
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (F : ℝ → SmoothScalar g)
@@ -7962,6 +7812,71 @@ theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing
     rfl
   · exact scalarForcedSlice_toL2_eq_mildSolution_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv ht
 
+theorem exists_classical_mildSolution_of_jointSmoothForcing
+    (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (F : ℝ → SmoothScalar g)
+    {U : Set ℝ} (hU : IsOpen U)
+    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
+    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ)) :
+    ∃ u : ℝ → M → ℝ,
+      DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
+        (RealTimeInterval.closed ε T hεT.le) g
+        (fun t x => (F t).toFun x) u ∧
+      ∀ t ∈ Set.Icc ε T,
+        u t =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
+          (mildSolution (I := I) (M := M) g u₀
+            (fun s => smoothToLp (I := I) (M := M) g (F s)) t : M → ℝ) := by
+  let u : ℝ → M → ℝ :=
+    scalarForcedFlow g u₀ (fun s => smoothToLp (I := I) (M := M) g (F s))
+  refine ⟨u, ?_, ?_⟩
+  · exact scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_aux
+      (I := I) (M := M) g u₀ F hU hε hεT hIcc hF
+  · intro t ht
+    obtain ⟨slice, hslice, htoLp⟩ :=
+      scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing_aux
+        (I := I) (M := M) g u₀ F hU hε hεT hIcc hF ht
+    have hcoe : (mildSolution (I := I) (M := M) g u₀
+        (fun s => smoothToLp (I := I) (M := M) g (F s)) t : M → ℝ) =ᵐ[
+          riemannianVolumeMeasure (I := I) (M := M) g] slice.toFun := by
+      rw [← htoLp]
+      exact MemLp.coeFn_toLp slice.memLp_two
+    have hfun : u t = slice.toFun := by
+      funext x
+      exact (hslice x).symm
+    exact (Filter.EventuallyEq.of_eq hfun).trans hcoe.symm
+
+theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
+    (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (F : ℝ → SmoothScalar g)
+    {U : Set ℝ} (hU : IsOpen U)
+    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
+    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ)) :
+    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
+      (RealTimeInterval.closed ε T hεT.le) g
+      (fun t x => (F t).toFun x)
+      (scalarForcedFlow g u₀ (fun t => smoothToLp (I := I) (M := M) g (F t))) := by
+  exact scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing_aux (I := I) (M := M) g u₀ F hU hε hεT hIcc hF
+
+theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing
+    (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (F : ℝ → SmoothScalar g)
+    {U : Set ℝ} (hU : IsOpen U)
+    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
+    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
+    {t : ℝ} (ht : t ∈ Set.Icc ε T) :
+    ∃ slice : SmoothScalar g,
+      (∀ x : M, slice.toFun x = scalarForcedFlow g u₀
+        (fun s => smoothToLp (I := I) (M := M) g (F s)) t x) ∧
+      smoothToLp (I := I) (M := M) g slice = mildSolution (I := I) (M := M) g u₀
+        (fun s => smoothToLp (I := I) (M := M) g (F s)) t := by
+  exact scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing_aux (I := I) (M := M) g u₀ F hU hε hεT hIcc hF ht
+
 private lemma summable_tensorSobolevWeight_mul_coeff_sq_of_smooth
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g) (σ : ℝ) :
     Summable (fun i : TensorEigenIdx00 g =>
@@ -7981,7 +7896,7 @@ private lemma summable_tensorSobolevWeight_mul_coeff_sq_of_smooth
   exact Summable.congr V.weighted_summable (fun i => by
     rw [hcoeff i])
 
-theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
+private theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (htail : EigenvalueTailSummable g 0 0)
     {T : ℝ} (hT : 0 < T) :
@@ -8081,6 +7996,65 @@ theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
     (fun i s => scalarHeatCoeff (I := I) (M := M) g
       (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i s)
     (U := Set.univ) isOpen_univ hU hc hmass
+
+theorem exists_contMDiffOn_heatSemigroup_of_smooth
+    (g : SmoothRiemannianMetric I M) {u₀ : SmoothScalar g} {T : ℝ} (hT : 0 < T) :
+    ∃ u : ℝ → M → ℝ,
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+        (fun q : ℝ × M => u q.1 q.2) (Set.Icc 0 T ×ˢ Set.univ) ∧
+      u 0 = u₀.toFun ∧
+      DifferentialGeometry.Analysis.Parabolic.IsHeatOnStationary
+        (RealTimeInterval.closed 0 T hT.le) g u ∧
+      ∀ t ∈ Set.Icc 0 T,
+        u t =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
+          (heatSemigroup (I := I) (M := M) g t
+            (smoothToLp (I := I) (M := M) g u₀) : M → ℝ) := by
+  let u : ℝ → M → ℝ :=
+    scalarHeatFlowTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀))
+  refine ⟨u, ?_, ?_, ?_, ?_⟩
+  · exact scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed_aux
+      (I := I) (M := M) g u₀ (scalar_eigen_tail (I := I) (M := M) g) hT
+  · funext x
+    exact scalarHeatFlowTensor_zero_apply (I := I) (M := M) g u₀ x
+  · exact scalarHeatFlowTensor_isHeatOnStationary_smoothInitial
+      (I := I) (M := M) g u₀ (scalar_eigen_tail (I := I) (M := M) g) hT.le
+  · intro t ht
+    let slice : SmoothScalar g :=
+      scalarHeatFlowTensorSmoothInitialSlice (I := I) (M := M) g u₀
+        (scalar_eigen_tail (I := I) (M := M) g) ht
+    have hslice : smoothToLp (I := I) (M := M) g slice =
+        heatSemigroup (I := I) (M := M) g t
+          (smoothToLp (I := I) (M := M) g u₀) :=
+      scalarHeatFlowTensorSmoothInitialSlice_toL2_eq_heatSemigroup
+        (I := I) (M := M) g u₀ (scalar_eigen_tail (I := I) (M := M) g) ht
+    have hcoe : (heatSemigroup (I := I) (M := M) g t
+          (smoothToLp (I := I) (M := M) g u₀) : M → ℝ) =ᵐ[
+            riemannianVolumeMeasure (I := I) (M := M) g] slice.toFun := by
+      rw [← hslice]
+      exact MemLp.coeFn_toLp slice.memLp_two
+    have hfun : u t = slice.toFun := by
+      funext x
+      rfl
+    exact (Filter.EventuallyEq.of_eq hfun).trans hcoe.symm
+
+theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
+    (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
+    (htail : EigenvalueTailSummable g 0 0)
+    {T : ℝ} (hT : 0 < T) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × M =>
+        scalarHeatFlowTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) q.1 q.2)
+      (Set.Icc 0 T ×ˢ Set.univ) := by
+  obtain ⟨u, hu, hu0, huheat, -⟩ :=
+    exists_contMDiffOn_heatSemigroup_of_smooth
+      (I := I) (M := M) (g := g) (u₀ := u₀) (T := T) hT
+  have hEq := scalarHeatFlowTensor_smoothInitial_unique
+    (I := I) (M := M) g u₀ htail hT.le u huheat
+    (fun x => congrFun hu0 x)
+  refine hu.congr ?_
+  intro p hp
+  exact (hEq p.1 hp.1 p.2).symm
+
 
 theorem scalarHeatFlowTensor_smoothInitial_strict_pos
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
@@ -8558,15 +8532,8 @@ private lemma riemannianEDist_congr_enorm
     (h : ∀ (x : M) (v : TangentSpace I x),
       @enorm (TangentSpace I x) (A x) v = @enorm (TangentSpace I x) (B x) v) :
     @riemannianEDist E _ _ H _ I M _ _ A x y =
-      @riemannianEDist E _ _ H _ I M _ _ B x y := by
-  rw [riemannianEDist_def, riemannianEDist_def]
-  apply iInf_congr
-  intro γ
-  apply iInf_congr
-  intro hγ
-  apply lintegral_congr
-  intro s
-  exact h (γ s) (mfderiv% γ s 1)
+      @riemannianEDist E _ _ H _ I M _ _ B x y :=
+  DifferentialGeometry.riemannianEDist_congr_enorm (A := A) (B := B) (x := x) (y := y) h
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

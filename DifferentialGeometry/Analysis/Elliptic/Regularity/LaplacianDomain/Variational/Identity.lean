@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
 import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.PulledIntegralContinuity
+import DifferentialGeometry.Analysis.Elliptic.GreenIdentity
 
 open DifferentialGeometry.Geometry.Operator
 

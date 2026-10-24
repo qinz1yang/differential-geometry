@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
+import DifferentialGeometry.Analysis.Recurrence.TwoIndex
+import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -157,38 +159,6 @@ theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : 
   exact ⟨inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m, inverse_contraction_affine_recurrence_constant_nonneg C0 (3 / 2) K m,
     connection_difference_component_bound_in_frame hu gRef frame hframe hframeS hchrH C0 K m⟩
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiffOn_finsetSum' {ι : Type*} {u : Set M} (t : Finset ι)
-    (f : ι → M → Real) (hf : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => f i y) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, f i y) u := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using (contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ => (0 : Real)) u)
-  | insert a t ha ih =>
-    rw [show (fun y => ∑ i ∈ insert a t, f i y) = fun y => f a y + ∑ i ∈ t, f i y from by
-      funext y; rw [Finset.sum_insert ha]]
-    exact (hf a (Finset.mem_insert_self a t)).add
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-omit [DecidableEq Idx] in
-private theorem component_l2_finset_sum_le {ι : Type*} {r : ℕ} (t : Finset ι)
-    (f : ι → (Fin r → Idx) → Real) :
-    compL2 (fun n : Fin r → Idx => ∑ i ∈ t, f i n) ≤ ∑ i ∈ t, compL2 (f i) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    have h0 : compL2 (fun _ : Fin r → Idx => (0 : Real)) = 0 := by
-      simp [compL2, compL2Sq]
-    exact le_of_eq h0
-  | insert b t hb ih =>
-    have hrw : (fun n : Fin r → Idx => ∑ i ∈ insert b t, f i n) =
-        fun n => f b n + ∑ i ∈ t, f i n := by
-      funext n; rw [Finset.sum_insert hb]
-    rw [hrw, Finset.sum_insert hb]
-    exact le_trans (compL2_add_le _ _) (by linarith [ih])
-
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
 theorem mixed_oneStep_rev {r : ℕ} {u : Set M} (hu : IsOpen u)
@@ -211,152 +181,8 @@ theorem mixed_oneStep_rev {r : ℕ} {u : Set M} (hu : IsOpen u)
         eps * oneStepConst B k r *
           ∑ j ∈ Finset.range (k + 1),
             compL2 (iterCovComp (I := I) frame chrH X j x) := by
-  classical
-  set D : M → Idx → Idx → Idx → Real := fun z d b p => chrG z d b p - chrH z d b p with hDdef
-  have hDsm : ∀ d b p : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => D y d b p) u :=
-    fun d b p => (hchrG d b p).sub (hchrH d b p)
-  have hsplit : (fun y => iterCovComp (I := I) frame chrG X 1 y) =
-      fun z (n : Fin (r + 1) → Idx) =>
-        iterCovComp (I := I) frame chrH X 1 z n -
-          ∑ s : Fin r, christoffelCorrectionField D X s z n := by
-    funext z n
-    exact iter_cov_one_christoffel_change frame chrG chrH X z n
-  have hHstep_sm : ∀ m : Fin (r + 1) → Idx,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => iterCovComp (I := I) frame chrH X 1 y m) u :=
-    fun m => iterCovComp_contMDiffOn hu frame chrH X hframe hchrH hX 1 m
-  have hcorr_sm : ∀ s : Fin r, ∀ m : Fin (r + 1) → Idx,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => christoffelCorrectionField D X s y m) u :=
-    fun s m => cont_mdiff_on_christoffel_correction_field D hDsm X hX s m
-  have hcorrSum_sm : ∀ m : Fin (r + 1) → Idx,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ s : Fin r, christoffelCorrectionField D X s y m) u :=
-    fun m => contMDiffOn_finsetSum' Finset.univ _ (fun s _ => hcorr_sm s m)
-  have htri : compL2 (iterCovComp (I := I) frame chrH
-      (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) ≤
-      compL2 (iterCovComp (I := I) frame chrH
-        (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-      ∑ s : Fin r, compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x) := by
-    have harr' : iterCovComp (I := I) frame chrH
-        (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x =
-        fun n => iterCovComp (I := I) frame chrH
-            (fun y => iterCovComp (I := I) frame chrG X 1 y) k x n +
-          ∑ s : Fin r, iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x n := by
-      funext n
-      show iterCovComp (I := I) frame chrH
-          (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x n =
-        iterCovComp (I := I) frame chrH
-            (fun y => iterCovComp (I := I) frame chrG X 1 y) k x n +
-          ∑ s : Fin r, iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x n
-      have h : iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x n =
-          iterCovComp (I := I) frame chrH
-            (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x n -
-          ∑ s : Fin r, iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x n := by
-        rw [hsplit,
-          iter_cov_comp_sub hu frame chrH
-            (fun z m => iterCovComp (I := I) frame chrH X 1 z m)
-            (fun z m => ∑ s : Fin r, christoffelCorrectionField D X s z m)
-            hframe hchrH hHstep_sm hcorrSum_sm k x hx n,
-          iter_cov_comp_finset_sum hu frame chrH hframe hchrH Finset.univ
-            (fun s => christoffelCorrectionField D X s) (fun s _ m => hcorr_sm s m) k x hx n]
-      linarith
-    rw [harr']
-    refine le_trans (compL2_add_le _ _) ?_
-    have hsum := component_l2_finset_sum_le (Finset.univ : Finset (Fin r))
-      (fun s => iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x)
-    linarith
-  have hshift : compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) =
-      compL2 (iterCovComp (I := I) frame chrH
-        (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) :=
-    compL2_iterCovComp_shift frame chrH X k x
-  have hXsum0 : (0 : Real) ≤ ∑ j ∈ Finset.range (k + 1),
-      compL2 (iterCovComp (I := I) frame chrH X j x) :=
-    Finset.sum_nonneg fun j _ => compL2_nonneg _
-  have hcorrBound : (∑ s : Fin r,
-      compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x)) ≤
-      eps * oneStepConst B k r *
-        ∑ j ∈ Finset.range (k + 1),
-          compL2 (iterCovComp (I := I) frame chrH X j x) := by
-    cases r with
-    | zero =>
-      rw [show (∑ s : Fin 0,
-          compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x)) = 0 from
-        Finset.sum_of_isEmpty _]
-      have h0 : oneStepConst B k 0 = 0 := by
-        rw [oneStepConst]
-        norm_num
-      rw [h0, mul_zero, zero_mul]
-    | succ r' =>
-      have hslot : ∀ s : Fin (r' + 1),
-          compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x) ≤
-            eps * (∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c) *
-              ∑ j ∈ Finset.range (k + 1),
-                compL2 (iterCovComp (I := I) frame chrH X j x) := by
-        intro s
-        refine le_trans (component_l2_iter_cov_christoffel_correction_le hu frame chrH hframe hchrH D hDsm X hX
-          s k hx) ?_
-        have hterm : ∀ c ∈ Finset.range (k + 1),
-            (k.choose c : Real) *
-              compL2 (iterCovCompU (I := I) frame chrH
-                (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) *
-              compL2 (iterCovComp (I := I) frame chrH X (k - c) x) ≤
-            (k.choose c : Real) * (B c * eps) *
-              ∑ j ∈ Finset.range (k + 1),
-                compL2 (iterCovComp (I := I) frame chrH X j x) := by
-          intro c hc
-          have hc' := Finset.mem_range.mp hc
-          have hDc : compL2 (iterCovCompU (I := I) frame chrH
-              (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) ≤ B c * eps :=
-            hDbound c (by omega) x hx
-          have hXc : compL2 (iterCovComp (I := I) frame chrH X (k - c) x) ≤
-              ∑ j ∈ Finset.range (k + 1),
-                compL2 (iterCovComp (I := I) frame chrH X j x) :=
-            Finset.single_le_sum
-              (f := fun j => compL2 (iterCovComp (I := I) frame chrH X j x))
-              (fun j _ => compL2_nonneg _) (Finset.mem_range.mpr (by omega))
-          calc (k.choose c : Real) *
-                compL2 (iterCovCompU (I := I) frame chrH
-                  (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) *
-                compL2 (iterCovComp (I := I) frame chrH X (k - c) x)
-              ≤ (k.choose c : Real) * (B c * eps) *
-                  compL2 (iterCovComp (I := I) frame chrH X (k - c) x) :=
-                mul_le_mul_of_nonneg_right
-                  (mul_le_mul_of_nonneg_left hDc (Nat.cast_nonneg _)) (compL2_nonneg _)
-            _ ≤ (k.choose c : Real) * (B c * eps) *
-                  ∑ j ∈ Finset.range (k + 1),
-                    compL2 (iterCovComp (I := I) frame chrH X j x) :=
-                mul_le_mul_of_nonneg_left hXc
-                  (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (hB c) heps0))
-        refine le_trans (Finset.sum_le_sum hterm) (le_of_eq ?_)
-        rw [← Finset.sum_mul]
-        congr 1
-        rw [Finset.mul_sum]
-        exact Finset.sum_congr rfl fun c _ => by ring
-      calc (∑ s : Fin (r' + 1),
-            compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x))
-          ≤ ∑ _s : Fin (r' + 1),
-              eps * (∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c) *
-                ∑ j ∈ Finset.range (k + 1),
-                  compL2 (iterCovComp (I := I) frame chrH X j x) :=
-            Finset.sum_le_sum fun s _ => hslot s
-        _ = eps * oneStepConst B k (r' + 1) *
-              ∑ j ∈ Finset.range (k + 1),
-                compL2 (iterCovComp (I := I) frame chrH X j x) := by
-            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, oneStepConst]
-            push_cast
-            ring
-  calc compL2 (iterCovComp (I := I) frame chrH X (k + 1) x)
-      = compL2 (iterCovComp (I := I) frame chrH
-          (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) := hshift
-    _ ≤ compL2 (iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-        ∑ s : Fin r, compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x) :=
-        htri
-    _ ≤ compL2 (iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-        eps * oneStepConst B k r *
-          ∑ j ∈ Finset.range (k + 1),
-            compL2 (iterCovComp (I := I) frame chrH X j x) := by
-        linarith [hcorrBound]
+  exact DifferentialGeometry.Geometry.Connection.iterCov_succ_le_of_connection_change_tower_le
+    hu frame chrG chrH hframe hchrG hchrH X hX B hB eps heps0 k hDbound hx
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
@@ -382,219 +208,36 @@ theorem mixed_oneStep_top {r : ℕ} {u : Set M} (hu : IsOpen u)
       oneStepConst B k r *
         ∑ j ∈ Finset.range (k + 1),
           compL2 (iterCovComp (I := I) frame chrH X j x) := by
-  classical
-  set D : M → Idx → Idx → Idx → Real := fun z d b p => chrG z d b p - chrH z d b p with hDdef
-  have hDsm : ∀ d b p : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => D y d b p) u :=
-    fun d b p => (hchrG d b p).sub (hchrH d b p)
-  have hsplit : (fun y => iterCovComp (I := I) frame chrG X 1 y) =
-      fun z (n : Fin (r + 1) → Idx) =>
-        iterCovComp (I := I) frame chrH X 1 z n -
-          ∑ s : Fin r, christoffelCorrectionField D X s z n := by
-    funext z n
-    exact iter_cov_one_christoffel_change frame chrG chrH X z n
-  have hHstep_sm : ∀ m : Fin (r + 1) → Idx,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => iterCovComp (I := I) frame chrH X 1 y m) u :=
-    fun m => iterCovComp_contMDiffOn hu frame chrH X hframe hchrH hX 1 m
-  have hcorr_sm : ∀ s : Fin r, ∀ m : Fin (r + 1) → Idx,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => christoffelCorrectionField D X s y m) u :=
-    fun s m => cont_mdiff_on_christoffel_correction_field D hDsm X hX s m
-  have hcorrSum_sm : ∀ m : Fin (r + 1) → Idx,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ s : Fin r, christoffelCorrectionField D X s y m) u :=
-    fun m => contMDiffOn_finsetSum' Finset.univ _ (fun s _ => hcorr_sm s m)
-  have htri : compL2 (iterCovComp (I := I) frame chrH
-      (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) ≤
+  have h := DifferentialGeometry.Geometry.Connection.iterCov_succ_le_of_connection_change_tower_lt_top
+    hu frame chrG chrH hframe hchrG hchrH X hX B hB 1 zero_le_one k
+    (fun c hc z hz => by rw [mul_one]; exact hDbound c hc z hz) hx
+  have h' : compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) ≤
       compL2 (iterCovComp (I := I) frame chrH
-        (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-      ∑ s : Fin r, compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x) := by
-    have harr' : iterCovComp (I := I) frame chrH
-        (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x =
-        fun n => iterCovComp (I := I) frame chrH
-            (fun y => iterCovComp (I := I) frame chrG X 1 y) k x n +
-          ∑ s : Fin r, iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x n := by
-      funext n
-      show iterCovComp (I := I) frame chrH
-          (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x n =
-        iterCovComp (I := I) frame chrH
-            (fun y => iterCovComp (I := I) frame chrG X 1 y) k x n +
-          ∑ s : Fin r, iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x n
-      have h : iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x n =
-          iterCovComp (I := I) frame chrH
-            (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x n -
-          ∑ s : Fin r, iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x n := by
-        rw [hsplit,
-          iter_cov_comp_sub hu frame chrH
-            (fun z m => iterCovComp (I := I) frame chrH X 1 z m)
-            (fun z m => ∑ s : Fin r, christoffelCorrectionField D X s z m)
-            hframe hchrH hHstep_sm hcorrSum_sm k x hx n,
-          iter_cov_comp_finset_sum hu frame chrH hframe hchrH Finset.univ
-            (fun s => christoffelCorrectionField D X s) (fun s _ m => hcorr_sm s m) k x hx n]
-      linarith
-    rw [harr']
-    refine le_trans (compL2_add_le _ _) ?_
-    have hsum := component_l2_finset_sum_le (Finset.univ : Finset (Fin r))
-      (fun s => iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x)
-    linarith
-  have hshift : compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) =
-      compL2 (iterCovComp (I := I) frame chrH
-        (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) :=
-    compL2_iterCovComp_shift frame chrH X k x
-  have hXsum0 : (0 : Real) ≤ ∑ j ∈ Finset.range (k + 1),
-      compL2 (iterCovComp (I := I) frame chrH X j x) :=
-    Finset.sum_nonneg fun j _ => compL2_nonneg _
-  have hcorrBound : (∑ s : Fin r,
-      compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x)) ≤
-      (r : Real) * compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) k x) *
-        compL2 (X x) +
+          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
+        (r : Real) * compL2 (iterCovCompU (I := I) frame chrH
+          (christoffelDifferenceField chrG chrH) k x) * compL2 (X x) +
+        (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) *
+          ∑ j ∈ Finset.range (k + 1),
+            compL2 (iterCovComp (I := I) frame chrH X j x) := by
+    simpa only [one_mul] using h
+  have hmono : (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) *
+        ∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH X j x) ≤
       oneStepConst B k r *
         ∑ j ∈ Finset.range (k + 1),
           compL2 (iterCovComp (I := I) frame chrH X j x) := by
-    cases r with
-    | zero =>
-      rw [show (∑ s : Fin 0,
-          compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x)) = 0 from
-        Finset.sum_of_isEmpty _]
-      have h0 : oneStepConst B k 0 = 0 := by
-        rw [oneStepConst]
-        norm_num
-      rw [h0, Nat.cast_zero]
-      norm_num
-    | succ r' =>
-      have htopEq : (k.choose k : Real) *
-          compL2 (iterCovCompU (I := I) frame chrH
-            (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) k x) *
-          compL2 (iterCovComp (I := I) frame chrH X (k - k) x) =
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) k x) *
-            compL2 (X x) := by
-        rw [Nat.choose_self, Nat.sub_self, Nat.cast_one, one_mul]
-        rfl
-      have hslot : ∀ s : Fin (r' + 1),
-          compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x) ≤
-            compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) k x) *
-              compL2 (X x) +
-            (∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c) *
-              ∑ j ∈ Finset.range (k + 1),
-                compL2 (iterCovComp (I := I) frame chrH X j x) := by
-        intro s
-        refine le_trans (component_l2_iter_cov_christoffel_correction_le hu frame chrH hframe hchrH D hDsm X hX
-          s k hx) ?_
-        rw [Finset.sum_range_succ, htopEq]
-        have hblock : (∑ c ∈ Finset.range k, (k.choose c : Real) *
-              compL2 (iterCovCompU (I := I) frame chrH
-                (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) *
-              compL2 (iterCovComp (I := I) frame chrH X (k - c) x)) ≤
-            (∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c) *
-              ∑ j ∈ Finset.range (k + 1),
-                compL2 (iterCovComp (I := I) frame chrH X j x) := by
-          have hterm : ∀ c ∈ Finset.range k,
-              (k.choose c : Real) *
-                compL2 (iterCovCompU (I := I) frame chrH
-                  (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) *
-                compL2 (iterCovComp (I := I) frame chrH X (k - c) x) ≤
-              (k.choose c : Real) * B c *
-                ∑ j ∈ Finset.range (k + 1),
-                  compL2 (iterCovComp (I := I) frame chrH X j x) := by
-            intro c hc
-            have hc' := Finset.mem_range.mp hc
-            have hDc : compL2 (iterCovCompU (I := I) frame chrH
-                (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) ≤ B c :=
-              hDbound c (by omega) x hx
-            have hXc : compL2 (iterCovComp (I := I) frame chrH X (k - c) x) ≤
-                ∑ j ∈ Finset.range (k + 1),
-                  compL2 (iterCovComp (I := I) frame chrH X j x) :=
-              Finset.single_le_sum
-                (f := fun j => compL2 (iterCovComp (I := I) frame chrH X j x))
-                (fun j _ => compL2_nonneg _) (Finset.mem_range.mpr (by omega))
-            calc (k.choose c : Real) *
-                  compL2 (iterCovCompU (I := I) frame chrH
-                    (fun y (v : Fin (2 + 1) → Idx) => D y (v 0) (v 1) (v 2)) c x) *
-                  compL2 (iterCovComp (I := I) frame chrH X (k - c) x)
-                ≤ (k.choose c : Real) * B c *
-                    compL2 (iterCovComp (I := I) frame chrH X (k - c) x) :=
-                  mul_le_mul_of_nonneg_right
-                    (mul_le_mul_of_nonneg_left hDc (Nat.cast_nonneg _)) (compL2_nonneg _)
-              _ ≤ (k.choose c : Real) * B c *
-                    ∑ j ∈ Finset.range (k + 1),
-                      compL2 (iterCovComp (I := I) frame chrH X j x) :=
-                  mul_le_mul_of_nonneg_left hXc
-                    (mul_nonneg (Nat.cast_nonneg _) (hB c))
-          refine le_trans (Finset.sum_le_sum hterm) ?_
-          rw [← Finset.sum_mul]
-          refine mul_le_mul_of_nonneg_right ?_ hXsum0
-          exact Finset.sum_le_sum_of_subset_of_nonneg
-            (Finset.range_subset_range.mpr (Nat.le_succ k))
-            (fun c _ _ => mul_nonneg (Nat.cast_nonneg _) (hB c))
-        linarith
-      have hsumslot := Finset.sum_le_sum fun s (_ : s ∈ (Finset.univ : Finset (Fin (r' + 1)))) =>
-        hslot s
-      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin] at hsumslot
-      refine le_trans hsumslot (le_of_eq ?_)
-      rw [oneStepConst]
-      push_cast
-      ring
-  calc compL2 (iterCovComp (I := I) frame chrH X (k + 1) x)
-      = compL2 (iterCovComp (I := I) frame chrH
-          (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) := hshift
-    _ ≤ compL2 (iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-        ∑ s : Fin r, compL2 (iterCovComp (I := I) frame chrH (christoffelCorrectionField D X s) k x) :=
-        htri
-    _ ≤ compL2 (iterCovComp (I := I) frame chrH
-          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-        (r : Real) * compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) k x) *
-          compL2 (X x) +
-        oneStepConst B k r *
-          ∑ j ∈ Finset.range (k + 1),
-            compL2 (iterCovComp (I := I) frame chrH X j x) := by
-        linarith [hcorrBound]
-
-private theorem exists_uniform_bound_of_two_index_recurrence (L : ℕ) (A : ℕ → Real) (hA : ∀ n : ℕ, 0 ≤ A n)
-    (K : Real) (hK0 : 0 ≤ K) :
-    ∀ k : ℕ, ∃ Ck : Real, 0 ≤ Ck ∧
-      ∀ W : ℕ → ℕ → Real, (∀ i' k', 0 ≤ W i' k') →
-        (∀ i', i' ≤ L → W i' 0 ≤ K) →
-        (∀ i' k', i' + k' + 1 ≤ L →
-          W i' (k' + 1) ≤ W (i' + 1) k' + A k' * ∑ j ∈ Finset.range (k' + 1), W i' j) →
-        ∀ i', i' + k ≤ L → W i' k ≤ Ck := by
-  intro k
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    cases k with
-    | zero =>
-      exact ⟨K, hK0, fun W hW0 hBase hOne i' hi' => hBase i' (by omega)⟩
-    | succ k' =>
-      have hCj : ∀ j : ℕ, ∃ Cj : Real, 0 ≤ Cj ∧ (j < k' + 1 →
-          ∀ W : ℕ → ℕ → Real, (∀ i' k'', 0 ≤ W i' k'') →
-            (∀ i', i' ≤ L → W i' 0 ≤ K) →
-            (∀ i' k'', i' + k'' + 1 ≤ L →
-              W i' (k'' + 1) ≤ W (i' + 1) k'' +
-                A k'' * ∑ j' ∈ Finset.range (k'' + 1), W i' j') →
-            ∀ i', i' + j ≤ L → W i' j ≤ Cj) := by
-        intro j
-        by_cases hj : j < k' + 1
-        · obtain ⟨C, hC0, hCb⟩ := ih j hj
-          exact ⟨C, hC0, fun _ => hCb⟩
-        · exact ⟨0, le_rfl, fun h => absurd h hj⟩
-      choose Cj hCj0 hCjB using hCj
-      have hsum0 : (0 : Real) ≤ ∑ j ∈ Finset.range (k' + 1), Cj j :=
-        Finset.sum_nonneg fun j _ => hCj0 j
-      refine ⟨Cj k' + A k' * ∑ j ∈ Finset.range (k' + 1), Cj j,
-        add_nonneg (hCj0 k') (mul_nonneg (hA k') hsum0), ?_⟩
-      intro W hW0 hBase hOne i' hik
-      have h1 : W i' (k' + 1) ≤ W (i' + 1) k' +
-          A k' * ∑ j ∈ Finset.range (k' + 1), W i' j :=
-        hOne i' k' (by omega)
-      have h2 : W (i' + 1) k' ≤ Cj k' :=
-        hCjB k' (by omega) W hW0 hBase hOne (i' + 1) (by omega)
-      have h3 : (∑ j ∈ Finset.range (k' + 1), W i' j) ≤
-          ∑ j ∈ Finset.range (k' + 1), Cj j := by
-        refine Finset.sum_le_sum fun j hj => ?_
-        have hj' := Finset.mem_range.mp hj
-        exact hCjB j (by omega) W hW0 hBase hOne i' (by omega)
-      have h4 : A k' * (∑ j ∈ Finset.range (k' + 1), W i' j) ≤
-          A k' * ∑ j ∈ Finset.range (k' + 1), Cj j :=
-        mul_le_mul_of_nonneg_left h3 (hA k')
-      linarith
+    rw [oneStepConst]
+    have hsum_le : (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) ≤
+        ∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c :=
+      Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.range_subset_range.mpr (Nat.le_succ k))
+        (fun c _ _ => mul_nonneg (Nat.cast_nonneg _) (hB c))
+    have hfac : (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) ≤
+        (r : Real) * (∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c) :=
+      mul_le_mul_of_nonneg_left hsum_le (Nat.cast_nonneg r)
+    exact mul_le_mul_of_nonneg_right hfac
+      (Finset.sum_nonneg fun j _ => compL2_nonneg _)
+  linarith [h', hmono]
 
 theorem exists_joint_uniform_bound_of_two_index_recurrence (L : ℕ) (A : ℕ → Real) (hA : ∀ n : ℕ, 0 ≤ A n)
     (K : Real) (hK0 : 0 ≤ K) :
@@ -604,15 +247,7 @@ theorem exists_joint_uniform_bound_of_two_index_recurrence (L : ℕ) (A : ℕ �
         (∀ i k, i + k + 1 ≤ L →
           W i (k + 1) ≤ W (i + 1) k + A k * ∑ j ∈ Finset.range (k + 1), W i j) →
         ∀ i k, i + k ≤ L → W i k ≤ C := by
-  choose Ck hCk0 hCkB using exists_uniform_bound_of_two_index_recurrence L A hA K hK0
-  refine ⟨∑ k ∈ Finset.range (L + 1), Ck k,
-    Finset.sum_nonneg fun k _ => hCk0 k, ?_⟩
-  intro W hW0 hBase hOne i k hik
-  have h1 : W i k ≤ Ck k := hCkB k W hW0 hBase hOne i hik
-  have h2 : Ck k ≤ ∑ k' ∈ Finset.range (L + 1), Ck k' :=
-    Finset.single_le_sum (f := fun k' => Ck k') (fun k' _ => hCk0 k')
-      (Finset.mem_range.mpr (by omega))
-  linarith
+  exact DifferentialGeometry.Analysis.exists_uniform_bound_of_two_index_recurrence L A hA K hK0
 
 noncomputable def twoIndexRecurrenceUniformBound (L : ℕ) (A : ℕ → Real) (K : Real) : Real :=
   Classical.choose <|
@@ -696,7 +331,8 @@ theorem mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
           ∑ j ∈ Finset.range (k + 1),
             compL2 (iterCovComp (I := I) frame chrH
               (iterCovComp (I := I) frame chrG T i) j x) :=
-      mixed_oneStep_rev hu frame chrG chrH hframe hchrG hchrH
+      DifferentialGeometry.Geometry.Connection.iterCov_succ_le_of_connection_change_tower_le
+        hu frame chrG chrH hframe hchrG hchrH
         (iterCovComp (I := I) frame chrG T i) (hX_sm i) B hB 1 zero_le_one k
         (fun c hck z hz => by rw [mul_one]; exact hDbound c (by omega) z hz) hx
     have hS0 : (0 : Real) ≤ ∑ a' ∈ Finset.range (k + 1), (k.choose a' : Real) * B a' :=

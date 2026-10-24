@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
 
 set_option autoImplicit false
 
@@ -123,63 +124,19 @@ theorem lRegularizedAction_T_cont
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
     (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
     ContinuousAt (fun R ↦ lRegularizedAction S R alpha a b) T := by
+  obtain ⟨V, hVsub, hVopen, hTV⟩ := mem_nhds_iff.mp
+    (lRegularizedTime_nhds D T a b hreg)
   have hlag := lRegularizedLag_time_cont (I := I) S hS alpha halpha
-  let J₀ : Set Real := (fun s : Real ↦ T - s ^ 2) '' uIcc a b
-  have hJ₀c : IsCompact J₀ :=
-    isCompact_uIcc.image_of_continuousOn
-      (continuous_const.sub (continuous_id.pow 2)).continuousOn
-  have hJ₀regularity : J₀ ⊆ D.regular := by
-    rintro _ ⟨s, hs, rfl⟩
-    exact hreg s hs
-  obtain ⟨delta, hdelta, hthick⟩ :=
-    hJ₀c.exists_thickening_subset_open D.regular_isOpen hJ₀regularity
-  let eta : Real := delta / 2
-  have heta : 0 < eta := half_pos hdelta
-  let KT : Set Real := Icc (T - eta) (T + eta)
-  let K : Set (Real × Real) := KT ×ˢ uIcc a b
-  have hKc : IsCompact K := isCompact_Icc.prod isCompact_uIcc
-  have hKreg : K ⊆ {q : Real × Real | q.1 - q.2 ^ 2 ∈ D.regular} := by
-    intro q hq
-    apply hthick
-    apply Metric.mem_thickening_iff.mpr
-    refine ⟨T - q.2 ^ 2, ⟨q.2, hq.2, rfl⟩, ?_⟩
-    rw [Real.dist_eq]
-    have hdist : |q.1 - T| ≤ eta := by
-      rw [abs_le]
-      exact ⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩
-    simpa only [sub_sub_sub_cancel_right] using hdist.trans_lt (half_lt_self hdelta)
-  have hlagK : ContinuousOn
-      (fun q : Real × Real ↦ lRegularizedLagrangian S q.1 alpha q.2) K :=
-    hlag.mono hKreg
-  obtain ⟨C, hC⟩ := hKc.exists_bound_of_continuousOn hlagK
-  let C₀ : Real := max C 0
-  have hTnh : KT ∈ nhds T := by
-    apply Icc_mem_nhds
-    · change T - eta < T
-      linarith
-    · change T < T + eta
-      linarith
-  apply intervalIntegral.continuousAt_of_dominated_interval
-      (F := fun R s ↦ lRegularizedLagrangian S R alpha s) (bound := fun _ ↦ C₀)
-  · filter_upwards [hTnh] with R hR
-    exact ((hlagK.comp
-      (continuous_const.prodMk continuous_id).continuousOn
-      (fun s hs ↦ ⟨hR, uIoc_subset_uIcc hs⟩))).aestronglyMeasurable
-        measurableSet_uIoc
-  · filter_upwards [hTnh] with R hR
-    exact ae_of_all _ fun s hs ↦ by
-      exact (hC (R, s) ⟨hR, uIoc_subset_uIcc hs⟩).trans
-        (le_max_left C 0)
-  · exact intervalIntegrable_const
-  · exact ae_of_all _ fun s hs ↦ by
-      have hregTs : T - s ^ 2 ∈ D.regular :=
-        hreg s (uIoc_subset_uIcc hs)
-      have hpair : ContinuousAt (fun R : Real ↦ (R, s)) T :=
-        continuousAt_id.prodMk continuousAt_const
-      have hout := (hlag (T, s) hregTs).continuousAt
-        ((D.regular_isOpen.preimage
-          (continuous_fst.sub (continuous_snd.pow 2))).mem_nhds hregTs)
-      exact ContinuousAt.comp' (f := fun R : Real ↦ (R, s)) hout hpair
+  have hlagV : ContinuousOn
+      (fun q : ℝ × ℝ => lRegularizedLagrangian S q.1 alpha q.2)
+      (V ×ˢ [[a, b]]) :=
+    hlag.mono (by
+      intro q hq
+      exact hVsub hq.1 q.2 hq.2)
+  have hcont : ContinuousOn
+      (fun R => ∫ s in a..b, lRegularizedLagrangian S R alpha s) V :=
+    intervalIntegral.continuousOn_integral_of_continuousOn_prod hVopen hlagV
+  simpa only [lRegularizedAction] using hcont.continuousAt (hVopen.mem_nhds hTV)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

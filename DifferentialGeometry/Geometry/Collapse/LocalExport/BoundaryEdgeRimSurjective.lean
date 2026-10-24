@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCono
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
@@ -214,16 +215,11 @@ theorem abs_dclm_sub_germ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 
       (mfderiv (𝓡 3) W.model Subtype.val q u) = ĝ.inner q u u)
     (u : TangentSpace (𝓡 3) q) :
     |mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => ℓ (E z.val)) q u - mvfderiv (𝓡 3) φ q u| ≤
-      M * (Hd * Real.sqrt (ĝ.inner q u u)) := by
-  have e1 := mvfderiv_clm_comp_val ℓ E q hE u
-  have e2 : mvfderiv (𝓡 3) φ q u = ℓ (mvfderiv W.model F q.val
-      (mfderiv (𝓡 3) W.model Subtype.val q u)) := by
-    rw [← mvfderiv_congr_BDFB hev u]
-    exact mvfderiv_clm_comp_val ℓ F q hF u
-  have h4 := hder (mfderiv (𝓡 3) W.model Subtype.val q u)
-  rw [hnorm u] at h4
-  rw [e1, e2, ← map_sub]
-  exact (hM _).trans (mul_le_mul_of_nonneg_left h4 hM0)
+      M * (Hd * Real.sqrt (ĝ.inner q u u)) :=
+  DifferentialGeometry.Analysis.abs_mvfderiv_sub_of_germ_of_deriv_close
+    (I := W.model) (Iint := 𝓡 3) (Hm := W.kind.Space) (Hint := E3)
+    (g := g) (ĝ := ĝ) (val := Subtype.val) (ℓ := ℓ) (Mconst := M) (Hd := Hd)
+    hM0 hM E F q hE hF (mdifferentiableAt_val W q) φ hev hder hnorm u
 
 namespace BoundarySupply
 
@@ -273,9 +269,13 @@ theorem abs_dheight_sub_dsmoothing (hΔ : 0 < Δ) {Hd : ℝ}
       S.edgeSmoothing := by
     filter_upwards [(S.isOpen_edgeRegion j).mem_nhds hq] with z hz
     exact S.heightCoord_boundaryOriginalMap_eq hΔ j hz
-  have h := abs_dclm_sub_germ S.heightFun zero_le_one
-    (fun w => (one_mul ‖w‖).symm ▸ S.abs_heightFun_le w) C.toChain.E S.boundaryOriginalMap q
-    hE hF _ hev (fun v => hder _ v) S.completion.metric (S.inner_dval q hD) u
+  have h := DifferentialGeometry.Analysis.abs_mvfderiv_sub_of_germ_of_deriv_close
+    (I := W.model) (Iint := 𝓡 3) (Hm := W.kind.Space) (Hint := E3)
+    (g := g) (ĝ := S.completion.metric) (val := Subtype.val) (ℓ := S.heightFun)
+    (Mconst := 1) (Hd := Hd) zero_le_one
+    (fun w => (one_mul ‖w‖).symm ▸ S.abs_heightFun_le w) C.toChain.E
+    S.boundaryOriginalMap q hE hF (mdifferentiableAt_val W q) _ hev (fun v => hder _ v)
+    (S.inner_dval q hD) u
   rw [one_mul] at h
   exact h
 
@@ -297,10 +297,13 @@ theorem abs_dedge_sub_deta (hΔ : 0 < Δ) {Hd : ℝ}
       S.edgeRatio j (S.boundaryOriginalMap z.val)) =ᶠ[𝓝 q] S.edgeEta j.1 := by
     filter_upwards [(S.isOpen_edgeRegion j).mem_nhds hq] with z hz
     exact S.edgeRatio_boundaryOriginalMap_eq hΔ j hz
-  exact abs_dclm_sub_germ (S.edgeRatio j) (inv_nonneg.mpr (S.rho_pos j.1).le)
+  exact DifferentialGeometry.Analysis.abs_mvfderiv_sub_of_germ_of_deriv_close
+    (I := W.model) (Iint := 𝓡 3) (Hm := W.kind.Space) (Hint := E3)
+    (g := g) (ĝ := S.completion.metric) (val := Subtype.val) (ℓ := S.edgeRatio j)
+    (Mconst := (S.rho j.1)⁻¹) (Hd := Hd) (inv_nonneg.mpr (S.rho_pos j.1).le)
     (fun w => by rw [← div_eq_inv_mul]; exact S.abs_edgeRatio_le j w) C.toChain.E
-    S.boundaryOriginalMap q hE hF _ hev (fun v => hder _ v) S.completion.metric
-    (S.inner_dval q hD) u
+    S.boundaryOriginalMap q hE hF (mdifferentiableAt_val W q) _
+    hev (fun v => hder _ v) (S.inner_dval q hD) u
 
 include C in
 theorem rim_region (hc : c 2 < 1 / 100000)

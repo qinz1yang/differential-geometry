@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSphericalSpaceFormReduction
+import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Conjugation
 
 set_option autoImplicit false
 noncomputable section
@@ -208,100 +209,13 @@ theorem conjOrbitDiffeomorph_preservesOrientation_opposite
   let oN : ManifoldOrientation (𝓡 3) (conjSphericalSpaceFormGroup G φ).Orbit 3 :=
     (conjSphericalSpaceFormGroup G φ).manifold.orientation
   change (conjOrbitDiffeomorph G φ).preservesOrientation oM.opposite oN
-  intro q
-  obtain ⟨x, rfl⟩ := G.projection_surjective q
-  let L : TangentSpace (𝓡 3) (G.projection x) ≃ₗ[ℝ]
-      TangentSpace (𝓡 3) ((conjOrbitDiffeomorph G φ) (G.projection x)) :=
-    ((conjOrbitDiffeomorph G φ).mfderivToContinuousLinearEquiv (by simp)
-      (G.projection x)).toLinearEquiv
-  let Lπ : TangentSpace (𝓡 3) x ≃ₗ[ℝ] TangentSpace (𝓡 3) (G.projection x) :=
-    (G.projection_isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
-  let Ls : TangentSpace (𝓡 3) x ≃ₗ[ℝ]
-      TangentSpace (𝓡 3) (Geometry.sphereDiffeo (n := 3) φ x) :=
-    ((Geometry.sphereDiffeo (n := 3) φ).mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
-  let Lπ' : TangentSpace (𝓡 3) (Geometry.sphereDiffeo (n := 3) φ x) ≃ₗ[ℝ]
-      TangentSpace (𝓡 3) ((conjOrbitDiffeomorph G φ) (G.projection x)) :=
-    ((conjSphericalSpaceFormGroup G φ).projection_isLocalDiffeomorph.mfderivToContinuousLinearEquiv
-      (by simp) (Geometry.sphereDiffeo (n := 3) φ x)).toLinearEquiv
-  have hL : ⇑L = ⇑(mfderiv (𝓡 3) (𝓡 3)
-      ((conjOrbitDiffeomorph G φ) : G.Orbit → (conjSphericalSpaceFormGroup G φ).Orbit)
-      (G.projection x)) := by
-    change ⇑(((conjOrbitDiffeomorph G φ).mfderivToContinuousLinearEquiv (by simp)
-      (G.projection x)).toLinearEquiv) = _
-    rw [ContinuousLinearEquiv.coe_toLinearEquiv]
-    rfl
-  have hLπ : ⇑Lπ = ⇑(mfderiv (𝓡 3) (𝓡 3) (G.projection : S3 → G.Orbit) x) := by
-    change ⇑((G.projection_isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp)
-      x).toLinearEquiv) = _
-    rw [ContinuousLinearEquiv.coe_toLinearEquiv]
-    rfl
-  have hLs : ⇑Ls = ⇑(mfderiv (𝓡 3) (𝓡 3)
-      ((Geometry.sphereDiffeo (n := 3) φ) : S3 → S3) x) := by
-    change ⇑(((Geometry.sphereDiffeo (n := 3) φ).mfderivToContinuousLinearEquiv (by simp)
-      x).toLinearEquiv) = _
-    rw [ContinuousLinearEquiv.coe_toLinearEquiv]
-    rfl
-  have hπ'loc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (conjSphericalSpaceFormGroup G φ).projection :=
+  exact DifferentialGeometry.Geometry.quotientDiffeomorph_preservesOrientation_opposite
+    (n := 3) G.projection_isLocalDiffeomorph
     (conjSphericalSpaceFormGroup G φ).projection_isLocalDiffeomorph
-  have hLπ' : ⇑Lπ' = ⇑(mfderiv (𝓡 3) (𝓡 3)
-      ((conjSphericalSpaceFormGroup G φ).projection :
-        S3 → (conjSphericalSpaceFormGroup G φ).Orbit)
-      (Geometry.sphereDiffeo (n := 3) φ x)) := by
-    change ⇑((hπ'loc.mfderivToContinuousLinearEquiv (by simp)
-      (Geometry.sphereDiffeo (n := 3) φ x)).toLinearEquiv) = _
-    rw [ContinuousLinearEquiv.coe_toLinearEquiv]
-    rfl
-  have hπ_md : MDifferentiableAt (𝓡 3) (𝓡 3) (G.projection : S3 → G.Orbit) x :=
-    G.projection_isLocalDiffeomorph.mdifferentiable (by simp) x
-  have hf_md : MDifferentiableAt (𝓡 3) (𝓡 3)
-      ((conjOrbitDiffeomorph G φ) : G.Orbit → (conjSphericalSpaceFormGroup G φ).Orbit)
-      (G.projection x) :=
-    (conjOrbitDiffeomorph G φ).mdifferentiable (by simp) (G.projection x)
-  have hLs_md : MDifferentiableAt (𝓡 3) (𝓡 3)
-      ((Geometry.sphereDiffeo (n := 3) φ) : S3 → S3) x :=
-    (Geometry.sphereDiffeo (n := 3) φ).mdifferentiable (by simp) x
-  have hπ'_md : MDifferentiableAt (𝓡 3) (𝓡 3)
-      ((conjSphericalSpaceFormGroup G φ).projection :
-        S3 → (conjSphericalSpaceFormGroup G φ).Orbit)
-      (Geometry.sphereDiffeo (n := 3) φ x) :=
-    hπ'loc.mdifferentiable (by simp) _
-  have hcomp :
-      ((conjOrbitDiffeomorph G φ) : G.Orbit → (conjSphericalSpaceFormGroup G φ).Orbit) ∘
-        (G.projection : S3 → G.Orbit) =
-      ((conjSphericalSpaceFormGroup G φ).projection :
-          S3 → (conjSphericalSpaceFormGroup G φ).Orbit) ∘
-        ((Geometry.sphereDiffeo (n := 3) φ) : S3 → S3) :=
-    funext (fun y => conjOrbitEquiv_projection G φ y)
-  have hlin : Lπ.trans L = Ls.trans Lπ' := by
-    apply LinearEquiv.ext
-    intro v
-    change ⇑L (⇑Lπ v) = ⇑Lπ' (⇑Ls v)
-    rw [hL, hLπ, hLs, hLπ']
-    rw [← mfderiv_comp_apply (x := x) (f := (G.projection : S3 → G.Orbit))
-      (g := ((conjOrbitDiffeomorph G φ) : G.Orbit → (conjSphericalSpaceFormGroup G φ).Orbit))
-      hf_md hπ_md v]
-    rw [hcomp]
-    exact mfderiv_comp_apply (x := x) (f := ((Geometry.sphereDiffeo (n := 3) φ) : S3 → S3))
-      (g := ((conjSphericalSpaceFormGroup G φ).projection :
-        S3 → (conjSphericalSpaceFormGroup G φ).Orbit)) hπ'_md hLs_md v
-  have hpos : Orientation.map (Fin 3) Lπ ((sphereOrientation 3 (by decide)).orientation x)
-      = oM.orientation (G.projection x) :=
-    G.projection_positive x
-  have hpos' : Orientation.map (Fin 3) Lπ'
-      ((sphereOrientation 3 (by decide)).orientation (Geometry.sphereDiffeo (n := 3) φ x))
-      = oN.orientation ((conjOrbitDiffeomorph G φ) (G.projection x)) :=
-    (conjSphericalSpaceFormGroup G φ).projection_positive (Geometry.sphereDiffeo (n := 3) φ x)
-  have hφx : Orientation.map (Fin 3) Ls ((sphereOrientation 3 (by decide)).orientation x)
-      = - (sphereOrientation 3 (by decide)).orientation
-          (Geometry.sphereDiffeo (n := 3) φ x) :=
-    hφ x
-  rw [ManifoldOrientation.opposite_orientation, Orientation.map_neg, ← hpos]
-  rw [← orientation_map_trans Lπ L ((sphereOrientation 3 (by decide)).orientation x)]
-  rw [hlin]
-  rw [orientation_map_trans Ls Lπ' ((sphereOrientation 3 (by decide)).orientation x)]
-  rw [hφx, Orientation.map_neg]
-  exact (neg_neg _).trans hpos'
+    G.projection_surjective φ (sphereOrientation 3 (by decide)) hφ
+    G.manifold.orientation (conjSphericalSpaceFormGroup G φ).manifold.orientation
+    G.projection_positive (conjSphericalSpaceFormGroup G φ).projection_positive
+    (conjOrbitDiffeomorph G φ) (fun x => conjOrbitEquiv_projection G φ x)
 
 theorem sphericalSpaceFormOrientationClosure_holds : sphericalSpaceFormOrientationClosure := by
   intro G

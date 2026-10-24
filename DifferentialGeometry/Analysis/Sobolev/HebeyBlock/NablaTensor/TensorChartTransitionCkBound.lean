@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -143,95 +144,40 @@ theorem tensorChartTransition_Ck_bound_on_compact
             (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q)
             y‖ ≤ C := by
   classical
-  set U : Set EuclN := chartTransitionEuclidOverlap (E := E) (I := I) (M := M) α β
-    with hU_def
-  have hU_open : IsOpen U :=
+  have hU_open : IsOpen (chartTransitionEuclidOverlap (E := E) (I := I) (M := M) α β) :=
     isOpen_chartTransitionEuclidOverlap (E := E) (I := I) (M := M) α β
-  have hU_uniqueDiff : UniqueDiffOn ℝ U := hU_open.uniqueDiffOn
-  have h_pull_contDiffOn : ∀ P₀ Q : TensorCompIdx (E := E) r s,
-      ContDiffOn ℝ ∞
-        (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U :=
-    fun P₀ Q => transitionCoeffOnEuclid_contDiffOn
-      (E := E) (I := I) (M := M) r s α β P₀ Q
-  have h_iteratedFDerivWithin_eq : ∀ (j : ℕ) (P₀ Q : TensorCompIdx (E := E) r s)
-      (y : EuclN), y ∈ U →
-      iteratedFDerivWithin ℝ j
-        (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y =
-      iteratedFDeriv ℝ j
-        (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) y :=
-    fun j P₀ Q y hy => iteratedFDerivWithin_of_isOpen j hU_open hy
-  have h_iter_contOn : ∀ (j : ℕ) (P₀ Q : TensorCompIdx (E := E) r s),
-      ContinuousOn (fun y => iteratedFDerivWithin ℝ j
-        (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y) U :=
-    fun j P₀ Q =>
-      (h_pull_contDiffOn P₀ Q).continuousOn_iteratedFDerivWithin
-        (by exact_mod_cast le_top) hU_uniqueDiff
-  have h_per_triple : ∀ (j : ℕ) (P₀ Q : TensorCompIdx (E := E) r s),
-      ∃ Cj : ℝ, 0 ≤ Cj ∧ ∀ y ∈ K_E,
+  have hbound : ∀ P₀ Q : TensorCompIdx (E := E) r s,
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ j < k, ∀ y ∈ K_E,
         ‖iteratedFDeriv ℝ j
-          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) y‖ ≤ Cj := by
-    intro j P₀ Q
-    by_cases hKne : K_E.Nonempty
-    · have h_iter_K : ContinuousOn (fun y => iteratedFDerivWithin ℝ j
-          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y) K_E :=
-        (h_iter_contOn j P₀ Q).mono hK_sub
-      have h_cont_norm : ContinuousOn (fun y => ‖iteratedFDerivWithin ℝ j
-          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y‖) K_E :=
-        continuous_norm.comp_continuousOn h_iter_K
-      obtain ⟨y₀, _hy₀_K, hy₀_max⟩ :=
-        hK_compact.exists_isMaxOn hKne h_cont_norm
-      refine ⟨‖iteratedFDerivWithin ℝ j
-          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y₀‖,
-        norm_nonneg _, ?_⟩
-      intro y hy
-      have hy_U : y ∈ U := hK_sub hy
-      have h₁ : ‖iteratedFDerivWithin ℝ j
-          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y‖ ≤
-          ‖iteratedFDerivWithin ℝ j
-            (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y₀‖ :=
-        hy₀_max hy
-      have h₂ : iteratedFDerivWithin ℝ j
-          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) U y =
-          iteratedFDeriv ℝ j
-            (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) y :=
-        h_iteratedFDerivWithin_eq j P₀ Q y hy_U
-      rw [h₂] at h₁
-      exact h₁
-    · refine ⟨0, le_refl _, ?_⟩
-      intro y hy
-      exact absurd ⟨y, hy⟩ hKne
-  choose Cj hCj_nn hCj_bd using h_per_triple
+          (transitionCoeffOnEuclid (E := E) (I := I) (M := M) r s α β P₀ Q) y‖ ≤ C :=
+    fun P₀ Q => DifferentialGeometry.Analysis.Calculus.exists_iteratedFDeriv_bound_on_compact
+      hU_open hK_compact hK_sub
+      (transitionCoeffOnEuclid_contDiffOn (E := E) (I := I) (M := M) r s α β P₀ Q) k
+  choose C hC0 hCb using hbound
   by_cases hk : k = 0
-  · refine ⟨0, le_refl _, ?_⟩
+  · refine ⟨0, le_rfl, ?_⟩
     intro j hj _ _ _ _
-    subst hk
-    simp at hj
+    simp [hk] at hj
   · have hk_pos : 0 < k := Nat.pos_of_ne_zero hk
+    let P₀_witness : TensorCompIdx (E := E) r s :=
+      (fun _ : Fin r => ⟨0, NeZero.pos _⟩, fun _ : Fin s => ⟨0, NeZero.pos _⟩)
     let T : Finset (ℕ × TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s) :=
       (Finset.range k) ×ˢ ((Finset.univ : Finset (TensorCompIdx (E := E) r s)) ×ˢ
         (Finset.univ : Finset (TensorCompIdx (E := E) r s)))
     have hT_ne : T.Nonempty := by
-      classical
-      let P₀_witness : TensorCompIdx (E := E) r s :=
-        (fun _ : Fin r => ⟨0, (NeZero.pos _)⟩,
-          fun _ : Fin s => ⟨0, (NeZero.pos _)⟩)
       refine ⟨(0, P₀_witness, P₀_witness), ?_⟩
       simp [T, Finset.mem_product, Finset.mem_range, hk_pos]
-    let C : ℝ := T.sup' hT_ne (fun t => Cj t.1 t.2.1 t.2.2)
-    have hC_ge : ∀ j P₀ Q, (j, P₀, Q) ∈ T → Cj j P₀ Q ≤ C := by
-      intro j P₀ Q ht
-      have := Finset.le_sup' (f := fun t : ℕ × TensorCompIdx (E := E) r s ×
-        TensorCompIdx (E := E) r s => Cj t.1 t.2.1 t.2.2) ht
-      exact this
-    obtain ⟨t₀, ht₀⟩ := hT_ne
-    have hC_nn : 0 ≤ C :=
-      le_trans (hCj_nn t₀.1 t₀.2.1 t₀.2.2) (hC_ge t₀.1 t₀.2.1 t₀.2.2 ht₀)
-    refine ⟨C, hC_nn, ?_⟩
-    intro j hj P₀ Q y hy
-    have hmem : (j, P₀, Q) ∈ T := by
-      refine Finset.mem_product.mpr ⟨hj, ?_⟩
-      exact Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩
-    exact (hCj_bd j P₀ Q y hy).trans (hC_ge j P₀ Q hmem)
+    refine ⟨T.sup' hT_ne (fun t => C t.2.1 t.2.2), ?_, ?_⟩
+    · obtain ⟨t₀, ht₀⟩ := hT_ne
+      exact (hC0 t₀.2.1 t₀.2.2).trans
+        (Finset.le_sup' (f := fun t : ℕ × TensorCompIdx (E := E) r s ×
+          TensorCompIdx (E := E) r s => C t.2.1 t.2.2) ht₀)
+    · intro j hj P₀ Q y hy
+      have hmem : (j, P₀, Q) ∈ T := by
+        simp [T, Finset.mem_product, hj]
+      refine (hCb P₀ Q j (Finset.mem_range.mp hj) y hy).trans ?_
+      exact Finset.le_sup' (s := T) (f := fun t : ℕ × TensorCompIdx (E := E) r s ×
+        TensorCompIdx (E := E) r s => C t.2.1 t.2.2) hmem
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem tensorChartTransition_Ck_bound_on_compact_manifold

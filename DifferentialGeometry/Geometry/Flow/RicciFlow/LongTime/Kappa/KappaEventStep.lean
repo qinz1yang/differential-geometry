@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Clo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagationPort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingStageWeightedRestart
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Real.SquareDensity
 
 set_option autoImplicit false
 
@@ -140,7 +141,6 @@ theorem le_coe_of_untopD_le {M : WithTop ℝ} {u : ℝ} (hM : M ≠ ⊤) (h : M.
 theorem exists_entry_clock (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (i : Fin H.eventCount) {k : ℝ} (hk : 0 < k) (hevent : t.val - k ^ 2 = H.time i.succ) :
     ∃ a : ℝ, 0 < a ∧ a < k ∧ t.val - a ^ 2 < H.stageEndTime i.succ := by
-  have hk2 : 0 < k ^ 2 := by positivity
   have hcases : H.time i.succ < H.stageEndTime i.succ ∨ i.succ = Fin.last H.eventCount := by
     generalize i.succ = j
     cases j using Fin.lastCases with
@@ -149,6 +149,7 @@ theorem exists_entry_clock (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizo
       left
       rw [H.stageEndTime_castSucc]
       exact H.time_strictMono j.castSucc_lt_succ
+  have hk2 : 0 < k ^ 2 := by positivity
   have hend : t.val - k ^ 2 < H.stageEndTime i.succ := by
     rcases hcases with h | h
     · rw [hevent]
@@ -156,15 +157,10 @@ theorem exists_entry_clock (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizo
     · rw [h, H.stageEndTime_last]
       have := t.2.2
       linarith
-  have hmax : max (t.val - H.stageEndTime i.succ) 0 < k ^ 2 := max_lt (by linarith) hk2
-  have hle1 := le_max_left (t.val - H.stageEndTime i.succ) 0
-  have hle2 := le_max_right (t.val - H.stageEndTime i.succ) 0
-  have hs0 : 0 < (max (t.val - H.stageEndTime i.succ) 0 + k ^ 2) / 2 := by linarith
-  refine ⟨Real.sqrt ((max (t.val - H.stageEndTime i.succ) 0 + k ^ 2) / 2),
-    Real.sqrt_pos.mpr hs0, ?_, ?_⟩
-  · exact (Real.sqrt_lt' hk).mpr (by linarith)
-  · rw [Real.sq_sqrt hs0.le]
-    linarith
+  have hclock : t.val - H.stageEndTime i.succ < k ^ 2 := by linarith
+  obtain ⟨a, ha, hak, hlt⟩ :=
+    DifferentialGeometry.Analysis.Real.exists_lt_sq_of_lt_sq hk hclock
+  exact ⟨a, ha, hak, by linarith⟩
 
 theorem tracedMin_le_of_stageStart {P : OrientedThreeStage.{u}} {g : P.Metric}
     (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)

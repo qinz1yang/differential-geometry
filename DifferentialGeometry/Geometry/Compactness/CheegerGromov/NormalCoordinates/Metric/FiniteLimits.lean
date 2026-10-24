@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalUniformBounds
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
+import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
 
 section
 
@@ -71,24 +72,27 @@ theorem exists_finite_normalBallChart_metric_limit_subsequence
     exists_cInf_subseq_on_of_eventually_bdd hU g hsmooth hbounded
   refine ⟨phi, fun i z => G z i, hphi, fun i => ?_⟩
   have hc := mapCInf_apply hU hconv (fun k => hsmooth (phi k)) hG i
-  refine ⟨contDiffOn_pi.mp hG i, hc, ?_, ?_⟩
-  · intro z hz v w
-    have hlim := tendsto_of_cInf hc hz
-    have hvw : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) := by fun_prop
-    have hwv : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A w v) := by fun_prop
-    apply tendsto_nhds_unique ((hvw.tendsto _).comp hlim)
-    convert (hwv.tendsto _).comp hlim using 1
-    ext k
-    dsimp only [g, Function.comp_apply]
-    rw [NormalBallChart.metric_apply, NormalBallChart.metric_apply]
-    exact (X.obj (phi k)).metric.symm _ _ _
-  · intro z hz v
-    have hlim := tendsto_of_cInf hc hz
-    have heval : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v v) := by fun_prop
-    have htend := (heval.tendsto _).comp hlim
-    have he := (hequiv i).filter_mono hphi.tendsto_atTop
-    exact ⟨ge_of_tendsto htend (he.mono fun k hk => (hk z hz v).1),
-      le_of_tendsto htend (he.mono fun k hk => (hk z hz v).2)⟩
+  have he : ∀ᶠ k in atTop, (charts i (phi k)).MetricEquivOn (X.obj (phi k)).metric U :=
+    hphi.tendsto_atTop.eventually (hequiv i)
+  have hpoint : ∀ z ∈ U, (∀ v w : E, G z i v w = G z i w v) ∧
+      ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ G z i v v ∧
+        G z i v v ≤ 2 * ‖v‖ ^ 2 := by
+    intro z hz
+    refine CheegerGromovCompactness.isSymm_and_two_sided_bound_of_tendsto
+      (l := atTop) (B := fun k => g (phi k) z i) (Binf := G z i) ?_ ?_ ?_ ?_
+    · intro v w
+      have hlim := tendsto_of_cInf hc hz
+      have heval : Continuous (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) := by fun_prop
+      exact (heval.tendsto _).comp hlim
+    · exact he.mono fun k hk v w => by
+        change (charts i (phi k)).metric (X.obj (phi k)).metric z v w =
+          (charts i (phi k)).metric (X.obj (phi k)).metric z w v
+        rw [NormalBallChart.metric_apply, NormalBallChart.metric_apply]
+        exact (X.obj (phi k)).metric.symm ((charts i (phi k)).hom z) _ _
+    · exact he.mono fun k hk v => (hk z hz v).1
+    · exact he.mono fun k hk v => (hk z hz v).2
+  exact ⟨contDiffOn_pi.mp hG i, hc,
+    fun z hz => (hpoint z hz).1, fun z hz => (hpoint z hz).2⟩
 
 end DifferentialGeometry.CheegerGromovCompactness
 end

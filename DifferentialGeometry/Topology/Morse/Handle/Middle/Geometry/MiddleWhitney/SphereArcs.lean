@@ -23,6 +23,11 @@ import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+import Mathlib.Analysis.Complex.Circle
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Topology.Instances.AddCircle.Defs
+import DifferentialGeometry.Topology.Homotopy.SphereFilling
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -260,179 +265,180 @@ theorem exists_disc_of_simplyConnected {Y : Set M} (hY : SimplyConnectedSpace �
       MapsTo F (Metric.closedBall 0 1) Y ∧
       ∀ θ : ℝ, F (WithLp.toLp 2 ![Real.cos (2 * Real.pi * θ), Real.sin (2 * Real.pi * θ)]) = γ θ := by
   classical
-  have h1 : γ 1 = γ 0 := by simpa using hper 0
+  have hγbar_wd : ∀ a b : ℝ,
+      QuotientAddGroup.leftRel (AddSubgroup.zmultiples (1 : ℝ)) a b →
+      (fun t : ℝ => (⟨γ t, hγY t⟩ : Y)) a = (fun t : ℝ => (⟨γ t, hγY t⟩ : Y)) b := by
+    intro a b hab
+    rw [QuotientAddGroup.leftRel_apply] at hab
+    obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp hab
+    apply Subtype.ext
+    have hb : b = a + (n : ℝ) := by
+      have hn' : (n : ℝ) = -a + b := by simpa using hn
+      linarith
+    rw [hb]
+    simpa using ((show Function.Periodic γ (1 : ℝ) from hper).int_mul n a).symm
+  let γbar : C(AddCircle (1 : ℝ), Y) :=
+    ⟨Quotient.lift (fun t : ℝ => (⟨γ t, hγY t⟩ : Y)) hγbar_wd,
+      (hγ.subtype_mk hγY).quotient_lift hγbar_wd⟩
+  let eCircle : AddCircle (1 : ℝ) ≃ₜ Circle :=
+    AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero
+  let f : C(Circle, Y) := γbar.comp ⟨eCircle.symm, eCircle.symm.continuous⟩
   let y0 : Y := ⟨γ 0, hγY 0⟩
   let L : Path y0 y0 :=
     { toFun := fun t => ⟨γ t, hγY t⟩
       continuous_toFun := (hγ.comp continuous_subtype_val).subtype_mk _
       source' := by ext; simp [y0]
-      target' := by ext; simp [y0, h1] }
+      target' := by ext; simp [y0, (hper 0).symm] }
   obtain ⟨H⟩ := SimplyConnectedSpace.paths_homotopic L (Path.refl y0)
-  let H' : unitInterval × unitInterval → M := fun p => (H p : M)
-  have hH'c : Continuous H' := continuous_subtype_val.comp H.continuous
-  have hH'Y : ∀ p, H' p ∈ Y := fun p => (H p).2
-  have hH'0 : ∀ t : unitInterval, H' (0, t) = γ t := fun t => by
-    have := H.apply_zero t
-    exact congrArg Subtype.val this
-  have hH'1 : ∀ t : unitInterval, H' (1, t) = γ 0 := fun t => by
-    have := H.apply_one t
-    exact congrArg Subtype.val this
-  have hH'src : ∀ s : unitInterval, H' (s, 0) = γ 0 := fun s => congrArg Subtype.val (H.source s)
-  have hH'tgt : ∀ s : unitInterval, H' (s, 1) = γ 0 := fun s => congrArg Subtype.val (H.target s)
-  let c : ℝ → EuclideanSpace ℝ (Fin 2) := fun t =>
-    WithLp.toLp 2 ![Real.cos (2 * Real.pi * t), Real.sin (2 * Real.pi * t)]
-  have hnorm2 : ∀ x : EuclideanSpace ℝ (Fin 2), ‖x‖ = √(x.ofLp 0 ^ 2 + x.ofLp 1 ^ 2) := by
-    intro x
-    rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs,
-      sq_abs]
-  have hcn : ∀ t, ‖c t‖ = 1 := by
-    intro t
-    rw [hnorm2]
-    simp [c]
-  have hcc : Continuous c := by
-    apply (PiLp.continuous_toLp 2 _).comp
-    refine continuous_pi fun i => ?_
-    fin_cases i
-    · change Continuous fun a : ℝ => Real.cos (2 * Real.pi * a)
-      fun_prop
-    · change Continuous fun a : ℝ => Real.sin (2 * Real.pi * a)
-      fun_prop
-  have hcper : ∀ t, c (Int.fract t) = c t := by
-    intro t
-    have e : 2 * Real.pi * Int.fract t = 2 * Real.pi * t - (⌊t⌋ : ℤ) * (2 * Real.pi) := by
-      rw [Int.fract]; ring
-    simp only [c, e, Real.cos_periodic.sub_int_mul_eq, Real.sin_periodic.sub_int_mul_eq]
-  let P : unitInterval × unitInterval → EuclideanSpace ℝ (Fin 2) := fun p =>
-    (1 - (p.1 : ℝ)) • c p.2
-  have hPn : ∀ p, ‖P p‖ = 1 - (p.1 : ℝ) := by
-    intro p
-    simp only [P, norm_smul, hcn, mul_one, Real.norm_eq_abs]
-    exact abs_of_nonneg (by linarith [unitInterval.le_one p.1])
-  have hPball : ∀ p, P p ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
-    intro p
-    rw [mem_closedBall_zero_iff, hPn]
-    linarith [unitInterval.nonneg p.1]
-  let P' : unitInterval × unitInterval → Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
-    fun p => ⟨P p, hPball p⟩
-  have hPc : Continuous P := by
-    exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-      (hcc.comp (continuous_subtype_val.comp continuous_snd))
-  have hP'c : Continuous P' := hPc.subtype_mk _
-  have hP'surj : Function.Surjective P' := by
-    rintro ⟨z, hz⟩
-    rw [mem_closedBall_zero_iff] at hz
-    by_cases hz0 : z = 0
-    · refine ⟨(1, 0), Subtype.ext ?_⟩
-      simp [P', P, hz0]
-    · let w : ℂ := ⟨z.ofLp 0, z.ofLp 1⟩
-      have hwn : ‖w‖ = ‖z‖ := by
-        rw [Complex.norm_eq_sqrt_sq_add_sq, hnorm2]
-      have hzpos : 0 < ‖z‖ := norm_pos_iff.2 hz0
-      have hw0 : w ≠ 0 := by
-        intro h
-        rw [h, norm_zero] at hwn
-        linarith
-      let t : ℝ := Int.fract (Complex.arg w / (2 * Real.pi))
-      have ht : c t = c (Complex.arg w / (2 * Real.pi)) := hcper _
-      have hcos : Real.cos (2 * Real.pi * t) = z.ofLp 0 / ‖z‖ := by
-        have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v.ofLp 0) ht
-        simp only [c] at this
-        simp only [Matrix.cons_val_zero] at this
-        rw [this, mul_div_cancel₀ _ (by positivity), Complex.cos_arg hw0, hwn]
-      have hsin : Real.sin (2 * Real.pi * t) = z.ofLp 1 / ‖z‖ := by
-        have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v.ofLp 1) ht
-        simp only [c] at this
-        simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at this
-        rw [this, mul_div_cancel₀ _ (by positivity), Complex.sin_arg, hwn]
-      refine ⟨(⟨1 - ‖z‖, by constructor <;> linarith⟩,
-        ⟨t, Int.fract_nonneg _, (Int.fract_lt_one _).le⟩), Subtype.ext ?_⟩
+  let J : Type := Set.Icc (0 : ℝ) (0 + 1)
+  let Hc : C(unitInterval × J, Y) :=
+    ⟨fun p => H (p.1, (⟨p.2.1, ⟨p.2.2.1, by linarith [p.2.2.2]⟩⟩ : unitInterval)),
+      H.continuous.comp (continuous_fst.prodMk
+        ((continuous_subtype_val.comp continuous_snd).subtype_mk _))⟩
+  let Q : J → Quot (AddCircle.EndpointIdent (1 : ℝ) 0) :=
+    Quot.mk (AddCircle.EndpointIdent (1 : ℝ) 0)
+  have hQ : Topology.IsQuotientMap Q := isQuotientMap_quot_mk
+  let g : unitInterval × Quot (AddCircle.EndpointIdent (1 : ℝ) 0) → Y := fun p =>
+    Quot.lift (fun t : J => Hc (p.1, t)) (by
+      intro a b h
+      cases h
+      have hsrc : Hc (p.1, (⟨0, by simp⟩ : J)) = y0 := by
+        change H (p.1, (⟨0, by simp⟩ : unitInterval)) = y0
+        convert H.source p.1 using 2
+      have htgt : Hc (p.1, (⟨0 + 1, by simp⟩ : J)) = y0 := by
+        change H (p.1, (⟨0 + 1, by simp⟩ : unitInterval)) = y0
+        convert H.target p.1 using 2
+        apply Prod.ext
+        · rfl
+        · apply Subtype.ext
+          norm_num
+      rw [hsrc, htgt]) p.2
+  have hg : Continuous g := by
+    apply hQ.continuous_lift_prod_right
+    simpa [g, Q] using Hc.continuous
+  let eQ : AddCircle (1 : ℝ) ≃ₜ Quot (AddCircle.EndpointIdent (1 : ℝ) 0) :=
+    AddCircle.homeoIccQuot (1 : ℝ) 0
+  let K : C(unitInterval × Circle, Y) :=
+    ⟨fun p => g (p.1, eQ (eCircle.symm p.2)),
+      hg.comp (continuous_fst.prodMk
+        ((eQ.continuous.comp eCircle.symm.continuous).comp continuous_snd))⟩
+  have heQ_coe (t : ℝ) (ht : t ∈ Set.Ico (0 : ℝ) 1) :
+      eQ (t : AddCircle (1 : ℝ)) =
+        Quot.mk (AddCircle.EndpointIdent (1 : ℝ) 0)
+          (Set.inclusion Set.Ico_subset_Icc_self
+            (⟨t, ⟨ht.1, by linarith [ht.2]⟩⟩ : Set.Ico (0 : ℝ) (0 + 1))) := by
+    change Quot.mk (AddCircle.EndpointIdent (1 : ℝ) 0)
+      (Set.inclusion Set.Ico_subset_Icc_self
+        (AddCircle.equivIco (1 : ℝ) 0 (t : AddCircle (1 : ℝ)))) = _
+    rw [AddCircle.equivIco_coe_eq (show t ∈ Set.Ico (0 : ℝ) (0 + 1) from
+      ⟨ht.1, by linarith [ht.2]⟩)]
+  have hK0 : ∀ z : Circle, K (0, z) = f z := by
+    intro z
+    obtain ⟨t, ht, htz⟩ := AddCircle.eq_coe_Ico (p := (1 : ℝ)) (eCircle.symm z)
+    have hz : z = eCircle (t : AddCircle (1 : ℝ)) := by
+      simpa using (congrArg eCircle htz).symm
+    rw [hz]
+    dsimp only [K, f]
+    simp only [ContinuousMap.coe_mk, ContinuousMap.comp_apply]
+    rw [eCircle.symm_apply_apply, heQ_coe t ht]
+    change Hc (0, Set.inclusion Set.Ico_subset_Icc_self
+      (⟨t, ⟨ht.1, by linarith [ht.2]⟩⟩ : Set.Ico (0 : ℝ) (0 + 1))) =
+      γbar (t : AddCircle (1 : ℝ))
+    change H (0, (⟨t, ⟨ht.1, ht.2.le⟩⟩ : unitInterval)) =
+      γbar (t : AddCircle (1 : ℝ))
+    rw [H.apply_zero]
+    rfl
+  have hK1 : ∀ z : Circle, K (1, z) = y0 := by
+    intro z
+    obtain ⟨t, ht, htz⟩ := AddCircle.eq_coe_Ico (p := (1 : ℝ)) (eCircle.symm z)
+    have hz : z = eCircle (t : AddCircle (1 : ℝ)) := by
+      simpa using (congrArg eCircle htz).symm
+    rw [hz]
+    dsimp only [K, f]
+    simp only [ContinuousMap.coe_mk]
+    rw [eCircle.symm_apply_apply, heQ_coe t ht]
+    change Hc (1, Set.inclusion Set.Ico_subset_Icc_self
+      (⟨t, ⟨ht.1, by linarith [ht.2]⟩⟩ : Set.Ico (0 : ℝ) (0 + 1))) = y0
+    change H (1, (⟨t, ⟨ht.1, ht.2.le⟩⟩ : unitInterval)) = y0
+    rw [H.apply_one]
+    rfl
+  have hf : f.Nullhomotopic :=
+    ⟨y0, ⟨{ toContinuousMap := K, map_zero_left := hK0, map_one_left := hK1 }⟩⟩
+  obtain ⟨u, hu⟩ := exists_continuous_closedBall_of_nullhomotopic
+    (E := ℂ) (P := ℂ) (c := 0) (r := 1) (X := Y) hf
+  let iso : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+    Complex.isometryOfOrthonormal (EuclideanSpace.basisFun (Fin 2) ℝ)
+  let eBall : C(Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1,
+      Metric.closedBall (0 : ℂ) 1) :=
+    ⟨fun z => ⟨iso.symm (z : EuclideanSpace ℝ (Fin 2)), by
+        rw [mem_closedBall_zero_iff, iso.symm.norm_map]
+        exact mem_closedBall_zero_iff.mp z.property⟩,
+      (iso.symm.continuous.comp continuous_subtype_val).subtype_mk (fun z => by
+        rw [mem_closedBall_zero_iff]
+        change ‖iso.symm (z : EuclideanSpace ℝ (Fin 2))‖ ≤ 1
+        rw [iso.symm.norm_map]
+        exact mem_closedBall_zero_iff.mp z.property)⟩
+  let G : C(Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1, Y) := u.comp eBall
+  let F : EuclideanSpace ℝ (Fin 2) → M := fun z =>
+    if h : z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 then (G ⟨z, h⟩ : M) else γ 0
+  refine ⟨F, ?_, ?_, ?_⟩
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have hEq : (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).domRestrict F =
+        fun z => (G z : M) := by
+      funext z
+      change (if h : (z : EuclideanSpace ℝ (Fin 2)) ∈ Metric.closedBall 0 1 then
+        (G ⟨z, h⟩ : M) else γ 0) = (G z : M)
+      rw [dite_eq_left z.2]
+    rw [hEq]
+    exact continuous_subtype_val.comp G.continuous
+  · intro z hz
+    change (if h : z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 then
+      (G ⟨z, h⟩ : M) else γ 0) ∈ Y
+    rw [dite_eq_left hz]
+    exact (G ⟨z, hz⟩).2
+  · intro θ
+    let w : Circle := Circle.exp (2 * Real.pi * θ)
+    let z : EuclideanSpace ℝ (Fin 2) :=
+      WithLp.toLp 2 ![Real.cos (2 * Real.pi * θ), Real.sin (2 * Real.pi * θ)]
+    have hz_iso : iso w = z := by
       ext i
       fin_cases i
-      · simp only [P', P, c, sub_sub_cancel, PiLp.smul_apply, smul_eq_mul]
-        simp only [Fin.zero_eta, Matrix.cons_val_zero]
-        rw [hcos]; field_simp
-      · simp only [P', P, c, sub_sub_cancel, PiLp.smul_apply, smul_eq_mul]
-        simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
-        rw [hsin]; field_simp
-  have hfib : ∀ p q, P p = P q → H' p = H' q := by
-    rintro ⟨s, t⟩ ⟨s', t'⟩ hpq
-    have hss : s = s' := by
-      have := congrArg norm hpq
-      rw [hPn, hPn] at this
-      exact Subtype.ext (by simpa using this)
-    subst hss
-    by_cases hs1 : (s : ℝ) = 1
-    · have : s = 1 := Subtype.ext hs1
-      subst this
-      rw [hH'1, hH'1]
-    · have hne : (1 - (s : ℝ)) ≠ 0 := sub_ne_zero.2 (Ne.symm hs1)
-      have hct : c t = c t' := smul_right_injective _ hne hpq
-      have hc0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v.ofLp 0) hct
-      have hc1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v.ofLp 1) hct
-      simp only [c, Matrix.cons_val_zero, Matrix.cons_val_one] at hc0 hc1
-      obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (Real.Angle.cos_sin_inj hc0 hc1)
-      have hk' : (t : ℝ) - t' = k := by
-        have hpi : (2 * Real.pi) ≠ 0 := by positivity
-        apply mul_left_cancel₀ hpi
-        linarith
-      have ht0 := unitInterval.nonneg t
-      have ht1 := unitInterval.le_one t
-      have ht0' := unitInterval.nonneg t'
-      have ht1' := unitInterval.le_one t'
-      have hkl : (-1 : ℝ) ≤ k := by linarith
-      have hku : (k : ℝ) ≤ 1 := by linarith
-      have hkl' : (-1 : ℤ) ≤ k := by exact_mod_cast hkl
-      have hku' : k ≤ 1 := by exact_mod_cast hku
-      obtain hk0 | hk0 | hk0 : k = -1 ∨ k = 0 ∨ k = 1 := by omega
-      · subst hk0
-        have e1 : t = 0 := Subtype.ext (by push_cast at hk'; change (t : ℝ) = 0; linarith)
-        have e2 : t' = 1 := Subtype.ext (by push_cast at hk'; change (t' : ℝ) = 1; linarith)
-        subst e1 e2
-        rw [hH'src, hH'tgt]
-      · subst hk0
-        have : t = t' := Subtype.ext (by push_cast at hk'; linarith)
-        rw [this]
-      · subst hk0
-        have e1 : t = 1 := Subtype.ext (by push_cast at hk'; change (t : ℝ) = 1; linarith)
-        have e2 : t' = 0 := Subtype.ext (by push_cast at hk'; change (t' : ℝ) = 0; linarith)
-        subst e1 e2
-        rw [hH'src, hH'tgt]
-  have hq : Topology.IsQuotientMap P' := hP'c.isClosedMap.isQuotientMap hP'c hP'surj
-  let g : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 → M :=
-    fun x => H' (Classical.choose (hP'surj x))
-  have hg : ∀ p, g (P' p) = H' p := fun p =>
-    hfib _ _ (congrArg Subtype.val (Classical.choose_spec (hP'surj (P' p))))
-  have hgc : Continuous g := by
-    rw [hq.continuous_iff]
-    have : g ∘ P' = H' := funext hg
-    rw [this]
-    exact hH'c
-  have hgY : ∀ x, g x ∈ Y := fun x => hH'Y _
-  refine ⟨fun z => if h : z ∈ Metric.closedBall 0 1 then g ⟨z, h⟩ else γ 0, ?_, ?_, ?_⟩
-  · rw [continuousOn_iff_continuous_domRestrict]
-    convert hgc using 1
-    funext x
-    change (if h : (x : EuclideanSpace ℝ (Fin 2)) ∈ Metric.closedBall 0 1 then g ⟨x, h⟩
-      else γ 0) = g x
-    split_ifs with h
-    · rfl
-    · exact absurd x.2 h
-  · intro z hz
-    simp only [hz, dite_true]
-    exact hgY _
-  · intro θ
-    have hmem : c θ ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
-      rw [mem_closedBall_zero_iff, hcn]
-    have hθ : (⟨c θ, hmem⟩ : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) =
-        P' (0, ⟨Int.fract θ, Int.fract_nonneg _, (Int.fract_lt_one _).le⟩) := by
+      · simpa [iso, w, z, Complex.isometryOfOrthonormal_apply, Circle.coe_exp, mul_assoc]
+          using Complex.exp_ofReal_mul_I_re (2 * Real.pi * θ)
+      · simpa [iso, w, z, Complex.isometryOfOrthonormal_apply, Circle.coe_exp, mul_assoc]
+          using Complex.exp_ofReal_mul_I_im (2 * Real.pi * θ)
+    have hz_norm : ‖z‖ = 1 := by
+      rw [← hz_iso, iso.norm_map, Circle.norm_coe]
+    have hz_ball : z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+      rw [mem_closedBall_zero_iff]
+      exact hz_norm.le
+    have heCircle : eCircle (θ : AddCircle (1 : ℝ)) = w := by
+      dsimp only [eCircle]
+      rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
+      congr 1
+      ring
+    have hf_w : f w = γ θ := by
+      change γbar (eCircle.symm w) = γ θ
+      rw [← heCircle, eCircle.symm_apply_apply]
+      rfl
+    have hu_w (v : Circle) :
+        u (ContinuousMap.inclusion Metric.sphere_subset_closedBall v) = f v := by
+      exact congrArg (fun g : C(Metric.sphere (0 : ℂ) 1, Y) => g v) hu
+    have hz_symm : (⟨iso.symm z, by
+        rw [mem_closedBall_zero_iff, iso.symm.norm_map]
+        exact hz_norm.le⟩ : Metric.closedBall (0 : ℂ) 1) =
+        ContinuousMap.inclusion Metric.sphere_subset_closedBall w := by
       apply Subtype.ext
-      simp [P', P, hcper]
-    change (if h : c θ ∈ Metric.closedBall 0 1 then g ⟨c θ, h⟩ else γ 0) = γ θ
-    split_ifs
-    rw [hθ, hg, hH'0]
-    have e : θ = Int.fract θ + (⌊θ⌋ : ℤ) * 1 := by rw [Int.fract]; ring
-    conv_rhs => rw [e]
-    exact ((show Function.Periodic γ 1 from hper).int_mul _ _).symm
+      change iso.symm z = (w : ℂ)
+      rw [← hz_iso, iso.symm_apply_apply]
+    change (if h : z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 then
+      (G ⟨z, h⟩ : M) else γ 0) = γ θ
+    rw [dite_eq_left hz_ball]
+    change (u (eBall ⟨z, hz_ball⟩) : M) = γ θ
+    rw [show eBall ⟨z, hz_ball⟩ = ⟨iso.symm z, by
+        rw [mem_closedBall_zero_iff, iso.symm.norm_map]
+        exact hz_norm.le⟩ from rfl]
+    rw [hz_symm, hu_w w, hf_w]
 
 end DifferentialGeometry.Topology
 end

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
 
 noncomputable section
 
@@ -249,76 +250,6 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
           normSq0S (I := I) (g₁ t) x 5
             (metricNabla0S (I := I) (g₁ t) (forwardUniquenessSfield (I := I) g₁ g₂ t) x)) := by ring
 
-omit [T2Space M] [I.Boundaryless] in
-private theorem trace_time_derivative_eq {x : M} {t : Real}
-    (g : Real → SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (hg : ∀ X Y : TangentSpace I x,
-      HasDerivAt (fun r : Real => (g r).inner x X Y)
-        ((-2 : Real) * Q (fun a : Fin 2 => if a = 0 then X else Y)) t) :
-    traceTimeDerivMetric (I := I) g t x =
-      (-2 : Real) * metricTracePair0SAt (I := I) (g t) Q := by
-  classical
-  have htrace : traceTimeDerivMetric (I := I) g t x =
-      Matrix.trace ((chartGramMatrix (I := I) (g t) x x)⁻¹ *
-        (Matrix.of fun i j : Fin (Module.finrank Real E) =>
-          deriv (fun r : Real => chartGramMatrix (I := I) (g r) x x i j) t)) :=
-    traceTimeDerivMetric_eq (I := I) g t x
-  have hdG : (Matrix.of fun i j : Fin (Module.finrank Real E) =>
-        deriv (fun r : Real => chartGramMatrix (I := I) (g r) x x i j) t) =
-      Matrix.of fun i j : Fin (Module.finrank Real E) =>
-        (-2 : Real) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
-          else chartBasisVecFiber (I := I) x j x) := by
-    ext i j
-    simpa only [Matrix.of_apply, chartGramMatrix_apply] using
-      (hg (chartBasisVecFiber (I := I) x i x) (chartBasisVecFiber (I := I) x j x)).deriv
-  have hInvSymm : ∀ i j : Fin (Module.finrank Real E),
-      ((chartGramMatrix (I := I) (g t) x x)⁻¹) j i =
-        ((chartGramMatrix (I := I) (g t) x x)⁻¹) i j := by
-    intro i j
-    have hHerm := (chartGramMatrix_isHermitian (I := I) (g t) x x).inv
-    simpa only [star_trivial] using hHerm.apply i j
-  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' x
-  have hscalar : metricTracePair0SAt (I := I) (g t) Q =
-      ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-        ((chartGramMatrix (I := I) (g t) x x)⁻¹) i j *
-          Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
-            else chartBasisVecFiber (I := I) x j x) := by
-    rw [metricTracePair0SAt_eq_sum_basis (I := I) (g t) (chartBasisFamily (I := I) x hx) _
-      (chartInvGram_inverse (I := I) (g t) x hx) Q]
-    simp only [chartBasisFamily_apply,
-      DifferentialGeometry.Geometry.Operator.chartInvGramMatrix]
-    rfl
-  rw [htrace, hdG]
-  calc
-    Matrix.trace ((chartGramMatrix (I := I) (g t) x x)⁻¹ *
-        (Matrix.of fun i j : Fin (Module.finrank Real E) =>
-          (-2 : Real) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
-            else chartBasisVecFiber (I := I) x j x))) =
-        Matrix.trace ((Matrix.of fun i j : Fin (Module.finrank Real E) =>
-            (-2 : Real) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
-              else chartBasisVecFiber (I := I) x j x)) *
-          (chartGramMatrix (I := I) (g t) x x)⁻¹) := by
-      rw [Matrix.trace_mul_comm]
-    _ = ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-          ((-2 : Real) * Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
-            else chartBasisVecFiber (I := I) x j x)) *
-            ((chartGramMatrix (I := I) (g t) x x)⁻¹) j i := by
-      simp [Matrix.trace, Matrix.mul_apply]
-    _ = (-2 : Real) * (∑ i : Fin (Module.finrank Real E),
-          ∑ j : Fin (Module.finrank Real E),
-            ((chartGramMatrix (I := I) (g t) x x)⁻¹) i j *
-              Q (fun a : Fin 2 => if a = 0 then chartBasisVecFiber (I := I) x i x
-                else chartBasisVecFiber (I := I) x j x)) := by
-      simp_rw [hInvSymm]
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      ring
-    _ = (-2 : Real) * metricTracePair0SAt (I := I) (g t) Q := by rw [hscalar]
-
 theorem forward_uniqueness_rate_rest_le
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ}
     (h1smooth : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
@@ -379,7 +310,8 @@ theorem forward_uniqueness_rate_rest_le
         Real.sqrt (n * Λric) := by
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hsq
-    rw [trace_time_derivative_eq g₁ (metricRicciAt (I := I) (g₁ t) x) hpde]
+    rw [traceTimeDerivMetric_eq_neg_two_metricTrace (I := I) g₁
+      (metricRicciAt (I := I) (g₁ t) x) hpde]
     have hneg := (neg_le_abs (metricTracePair0SAt (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x))).trans habs
     dsimp only [C_V]

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRowsLink74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkKernel74
+import DifferentialGeometry.Topology.Fiber.Preimage
 
 set_option autoImplicit false
 
@@ -38,20 +39,8 @@ omit [TopologicalSpace X] in
 theorem stageSet {k : ℕ} {ψ : X ≃ W.Carrier} {Q : StageProj74 W k} {q : X → Bs}
     {ι : Q.Base → Bs} (h : StageIdent ψ Q q ι) (S : Set Q.Base) :
     {x | ∃ hx : x ∈ Q.parent, Q.proj ⟨x, hx⟩ ∈ S} = ψ '' (q ⁻¹' (ι '' S)) := by
-  ext x
-  constructor
-  · rintro ⟨hx, hS⟩
-    refine ⟨ψ.symm x, ?_, ψ.apply_symm_apply x⟩
-    rw [mem_preimage, ← h.proj_eq ⟨x, hx⟩]
-    exact ⟨_, hS, rfl⟩
-  · rintro ⟨p, ⟨y, hy, hyp⟩, rfl⟩
-    have hpar : ψ p ∈ Q.parent := h.parent_pre p ⟨y, hyp⟩
-    refine ⟨hpar, ?_⟩
-    have h1 := h.proj_eq ⟨ψ p, hpar⟩
-    rw [ψ.symm_apply_apply] at h1
-    have h2 : Q.proj ⟨ψ p, hpar⟩ = y := h.emb.injective (h1.trans hyp.symm)
-    rw [h2]
-    exact hy
+  exact preimage_subtype_eq_image_preimage_of_isEmbedding (psi := ψ) (P := Q.parent)
+    (proj := Q.proj) (q := q) (iota := ι) h.emb h.proj_eq h.parent_pre S
 
 section Edge
 

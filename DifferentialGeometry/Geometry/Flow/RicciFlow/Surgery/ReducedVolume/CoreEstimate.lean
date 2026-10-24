@@ -6,6 +6,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPara
 import DifferentialGeometry.Geometry.Measure.LocalIsometry
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.DensityBound
 
 set_option autoImplicit false
 
@@ -30,19 +32,7 @@ private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := �
 private theorem setLIntegral_le_mul_of_forall_mem_le {X : Type*} [MeasurableSpace X]
     (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} {c : ℝ≥0∞} (hf : ∀ x ∈ s, f x ≤ c) :
     ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
-  rw [lintegral_def]
-  refine iSup₂_le fun g hg => ?_
-  have hm : MeasurableSet {x | ¬ g x ≤ c} :=
-    (measurableSet_le g.measurable measurable_const).compl
-  have hae : ∀ᵐ x ∂μ.restrict s, g x ≤ c := by
-    rw [ae_iff, Measure.restrict_apply hm]
-    have hempty : {x | ¬ g x ≤ c} ∩ s = ∅ :=
-      eq_empty_of_forall_notMem fun x hx => hx.1 ((hg x).trans (hf x hx.2))
-    rw [hempty, measure_empty]
-  calc g.lintegral (μ.restrict s) = ∫⁻ x, g x ∂μ.restrict s :=
-        (SimpleFunc.lintegral_eq_lintegral g _).symm
-    _ ≤ ∫⁻ _, c ∂μ.restrict s := lintegral_mono_ae hae
-    _ = c * μ s := by rw [lintegral_const, Measure.restrict_apply_univ]
+  exact DifferentialGeometry.Analysis.Measure.setLIntegral_le_mul_measure_of_forall_le μ hf
 
 variable {H : ObservedHistory.{u}}
 
@@ -109,17 +99,12 @@ private theorem regularizedDensity_historyLExp_le_of_scalar_lower
     rw [hv3, WithTop.coe_sum]
     exact Finset.sum_le_sum fun j _ => hpiece j
   unfold regularizedDensity
-  refine iSup₂_le fun A hA => ?_
-  have hcost : H.regularizedCost first last hle T B 0 v p (H.historyLExp hle T v p Z) ≤ A :=
-    H.regularizedCost_le_of_competitor first last hle T B 0 v p _ hA
-  rw [hq, ← hmin] at hcost
-  have hAlow : -(2 * C / 3) * v ^ 3 ≤ A := WithTop.coe_le_coe.mp (hsum.trans hcost)
-  apply ENNReal.ofReal_le_ofReal
-  apply Real.exp_le_exp.mpr
-  have hdiv : -A / (2 * v) ≤ C * v ^ 2 / 3 := by
-    apply (div_le_iff₀ (by positivity : 0 < 2 * v)).mpr
-    nlinarith only [hAlow]
-  linarith only [hdiv]
+  exact DifferentialGeometry.RicciFlow.Perelman.iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
+    (fun A : ℝ => A) hv (fun A hA => by
+      have hcost : H.regularizedCost first last hle T B 0 v p (H.historyLExp hle T v p Z) ≤ A :=
+        H.regularizedCost_le_of_competitor first last hle T B 0 v p _ hA
+      rw [hq, ← hmin] at hcost
+      exact WithTop.coe_le_coe.mp (hsum.trans hcost))
 
 private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {T v : ℝ} (hv : 0 < v)

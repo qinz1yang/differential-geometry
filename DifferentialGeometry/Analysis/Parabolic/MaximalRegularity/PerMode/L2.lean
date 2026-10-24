@@ -320,6 +320,75 @@ theorem perModeConvolutionL2_sq_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
   have h := Real.sqrt_le_sqrt hsq
   rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h
 
+theorem tsum_weighted_perModeConvolution_sq_le {ι : Type*}
+    (lam : ι → ℝ) (hlam : ∀ i, 0 ≤ lam i) (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i)
+    {T : ℝ} (hT : 0 ≤ T) (f : ι → ℝ → ℝ)
+    (hf : ∀ i, MemLp (f i) 2 (volume.restrict (Set.Icc (0 : ℝ) T)))
+    (hsum : Summable fun i => w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) :
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      Summable (fun i => w i * (perModeConvolution (lam i) (f i) t) ^ 2) ∧
+      (∑' i, w i * (perModeConvolution (lam i) (f i) t) ^ 2) ≤
+        T * (∑' i, w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) := by
+  let F : ι → timeL2 ℝ T := fun i => (hf i).toLp (f i)
+  have hFcoe : ∀ i, (F i : ℝ → ℝ) =ᵐ[timeMeasure T] f i := by
+    intro i
+    exact (hf i).coeFn_toLp
+  have hpoint : ∀ i {t : ℝ}, t ∈ Set.Icc (0 : ℝ) T →
+      (perModeConvolution (lam i) (f i) t) ^ 2 ≤
+        T * ∫ s in (0 : ℝ)..T, (f i s) ^ 2 := by
+    intro i t ht
+    have habs := abs_perModeConvolution_timeL2_le (lam i) (hlam i) (F i) ht
+    have hconv_eq : perModeConvolution (lam i) (fun s => F i s) t =
+        perModeConvolution (lam i) (f i) t :=
+      perModeConvolution_timeL2_congr (lam i) (hFcoe i) ht
+    have hsq_abs : (perModeConvolution (lam i) (f i) t) ^ 2 =
+        |perModeConvolution (lam i) (f i) t| ^ 2 := by
+      rw [sq_abs]
+    have hsq : (perModeConvolution (lam i) (f i) t) ^ 2 ≤
+        (Real.sqrt T * ‖F i‖) ^ 2 := by
+      rw [hsq_abs]
+      rw [← hconv_eq]
+      exact pow_le_pow_left₀ (abs_nonneg _) habs 2
+    have hnormint : ‖F i‖ ^ 2 = ∫ t in Set.Icc (0 : ℝ) T, (f i t) ^ 2 := by
+      rw [TimeSobolev.norm_sq_eq_integral]
+      refine integral_congr_ae ?_
+      filter_upwards [hFcoe i] with t htcoe
+      rw [htcoe, Real.norm_eq_abs, sq_abs]
+    have hinter : (∫ s in (0 : ℝ)..T, (f i s) ^ 2) =
+        ∫ s in Set.Icc (0 : ℝ) T, (f i s) ^ 2 :=
+      integral_zero_to_T_eq_Icc hT _
+    calc
+      (perModeConvolution (lam i) (f i) t) ^ 2
+          ≤ (Real.sqrt T * ‖F i‖) ^ 2 := hsq
+      _ = T * ‖F i‖ ^ 2 := by
+          rw [mul_pow, Real.sq_sqrt hT]
+      _ = T * ∫ s in Set.Icc (0 : ℝ) T, (f i s) ^ 2 := by rw [hnormint]
+      _ = T * ∫ s in (0 : ℝ)..T, (f i s) ^ 2 := by rw [hinter]
+  intro t ht
+  have hle : ∀ i, w i * (perModeConvolution (lam i) (f i) t) ^ 2 ≤
+      T * (w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) := by
+    intro i
+    calc
+      w i * (perModeConvolution (lam i) (f i) t) ^ 2
+          ≤ w i * (T * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) :=
+            mul_le_mul_of_nonneg_left (hpoint i ht) (hw i)
+      _ = T * (w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) := by ring
+  have hnn : ∀ i, 0 ≤ w i * (perModeConvolution (lam i) (f i) t) ^ 2 :=
+    fun i => mul_nonneg (hw i) (sq_nonneg _)
+  have hmaj : Summable fun i =>
+      T * (w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) :=
+    hsum.mul_left T
+  have hdom : Summable fun i =>
+      w i * (perModeConvolution (lam i) (f i) t) ^ 2 :=
+    Summable.of_nonneg_of_le hnn hle hmaj
+  refine ⟨hdom, ?_⟩
+  calc
+    (∑' i, w i * (perModeConvolution (lam i) (f i) t) ^ 2)
+        ≤ ∑' i, T * (w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) :=
+          hdom.tsum_le_tsum hle hmaj
+    _ = T * (∑' i, w i * ∫ s in (0 : ℝ)..T, (f i s) ^ 2) := by
+        rw [tsum_mul_left]
+
 def perModeConvolutionDerivL2 (lam : ℝ) (hlam : 0 ≤ lam) {T : ℝ} (hT : 0 ≤ T) :
     timeL2 ℝ T →L[ℝ] timeL2 ℝ T :=
   ContinuousLinearMap.id ℝ (timeL2 ℝ T) - (lam : ℝ) • perModeConvolutionL2 lam hlam hT
@@ -342,40 +411,12 @@ theorem perModeConvolutionDerivL2_coeFn (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 �
 theorem perModeConvolutionDerivL2_sq_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
     (f : timeL2 ℝ T) :
     ‖perModeConvolutionDerivL2 lam hlam hT f‖ ≤ 2 * ‖f‖ := by
-  refine timeL2_le_of_boundedContinuous
-    (φ := fun f => ‖perModeConvolutionDerivL2 lam hlam hT f‖)
-    (ψ := fun f => 2 * ‖f‖) (by fun_prop) (by fun_prop) (fun F => ?_) f
-  set Ffun : timeL2 ℝ T := BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ F
-  have hsq : ‖perModeConvolutionDerivL2 lam hlam hT Ffun‖ ^ 2 ≤ (2 * ‖Ffun‖) ^ 2 := by
-    have hnormsq : ‖perModeConvolutionDerivL2 lam hlam hT Ffun‖ ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T,
-            (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2 := by
-      rw [TimeSobolev.norm_sq_eq_integral]
-      refine integral_congr_ae ?_
-      filter_upwards [perModeConvolutionDerivL2_coeFn lam hlam hT Ffun,
-        BoundedContinuousFunction.coeFn_toLp 2 (timeMeasure T) ℝ F,
-        ae_restrict_mem measurableSet_Icc] with t ht htF htmem
-      rw [ht, Real.norm_eq_abs, sq_abs, htF,
-        perModeConvolution_boundedContinuous_eq lam F htmem]
-    rw [hnormsq]
-    have hbase := perModeConvolution_deriv_sq_integral_le lam hlam F.continuous hT
-    have hlhs : ∫ t in (0 : ℝ)..T, (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T,
-            (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2 :=
-      integral_zero_to_T_eq_Icc hT _
-    have hrhs : (∫ t in (0 : ℝ)..T, F t ^ 2)
-        = ∫ t in Set.Icc (0 : ℝ) T, F t ^ 2 :=
-      integral_zero_to_T_eq_Icc hT _
-    rw [hlhs, hrhs] at hbase
-    calc ∫ t in Set.Icc (0 : ℝ) T,
-          (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2
-        ≤ 4 * ∫ t in Set.Icc (0 : ℝ) T, F t ^ 2 := hbase
-      _ = (2 * ‖Ffun‖) ^ 2 := by
-          rw [show (2 * ‖Ffun‖) ^ 2 = 4 * ‖Ffun‖ ^ 2 from by ring,
-            norm_boundedContinuous_toLp_sq_eq F]
-  have h := Real.sqrt_le_sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _),
-    Real.sqrt_sq (mul_nonneg (by norm_num) (norm_nonneg _))] at h
+  rw [perModeConvolutionDerivL2_apply]
+  calc
+    ‖f - (lam : ℝ) • perModeConvolutionL2 lam hlam hT f‖
+        ≤ ‖f‖ + ‖(lam : ℝ) • perModeConvolutionL2 lam hlam hT f‖ := norm_sub_le _ _
+    _ ≤ ‖f‖ + ‖f‖ := add_le_add le_rfl (perModeConvolutionL2_sq_le lam hlam hT f)
+    _ = 2 * ‖f‖ := by ring
 
 end DensityExtension
 

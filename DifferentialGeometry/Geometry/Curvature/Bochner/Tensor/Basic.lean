@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import DifferentialGeometry.Geometry.Metric.Family.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -972,8 +973,8 @@ theorem freeze02_deriv
             (tensor02FreezeNabla (I := I) (nablaA x) (X x))) := by
   have hregularity1 : IsManifold I 1 M := inferInstance
   have hregularity2 : IsManifold I 2 M := inferInstance
-  letI : IsManifold I 1 M := hregularity1
-  letI : IsManifold I 2 M := hregularity2
+  let : IsManifold I 1 M := hregularity1
+  let : IsManifold I 2 M := hregularity2
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freeze02Field (I := I) nablaA Y
@@ -1255,89 +1256,48 @@ theorem hess_norm02
     Tensor02NormHessianProductInBasis (I := I) basis gInv (A x) (nablaA x)
       (nabla2A x) (normSecond x) := by
   classical
+  have h := DifferentialGeometry.Tensor0SBundle.hess_norm0S (s := 2) cov g hmc basis
+    gInv hinv X hfields A nablaA nabla2A hA h2 du normSecond hdu hHess
   intro i j
-  have hfun :
-      (fun y : M => du y (fun _ : Fin 1 => X j y)) =
-        fun y : M =>
-          2 * inner02 (I := I) g y
-            (tensor02FreezeNabla (I := I) (nablaA y) (X j y)) (A y) := by
-    funext y
-    exact du_norm02 (I := I) cov g hmc A nablaA hA du hdu (X j y)
-  have hnablaDu :
-      nablaDuAt (I := I) cov (X i) du x (fun _ : Fin 1 => basis j) =
-        mvfderiv (I := I) (fun y : M => du y (fun _ : Fin 1 => X j y))
-          x (X i x) -
-        du x (fun _ : Fin 1 => (cov (fun y : M => X j y) x) (X i x)) := by
-    have h := DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots
-      (I := I) cov (X i) (X j) du x
-    simpa [nablaDuAt, hfields j] using h
-  have hder := freeze02_deriv (I := I) cov g hmc A nablaA nabla2A hA h2
-    (X i) (X j) x
-  have hcorr := du_norm02 (I := I) cov g hmc A nablaA hA du hdu
-    ((cov (fun y : M => X j y) x) (X i x))
-  have hraw :
-      normSecond x (vec2 (I := I) (basis i) (basis j)) =
-        2 *
-          (inner02 (I := I) g x
-              (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j))
-              (A x) +
-            inner02 (I := I) g x
-              (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
-              (tensor02FreezeNabla (I := I) (nablaA x) (basis i))) := by
-    calc
-      normSecond x (vec2 (I := I) (basis i) (basis j))
-          = normSecond x (vec2 (I := I) (X i x) (basis j)) := by
-              rw [hfields i]
-      _ = nablaDuAt (I := I) cov (X i) du x (fun _ : Fin 1 => basis j) := by
-              exact hHess (X i) (basis j)
-      _ =
-          mvfderiv (I := I) (fun y : M => du y (fun _ : Fin 1 => X j y))
-            x (X i x) -
-          du x (fun _ : Fin 1 => (cov (fun y : M => X j y) x) (X i x)) := hnablaDu
-      _ =
-          mvfderiv (I := I)
-            (fun y : M =>
-              2 * inner02 (I := I) g y
-                (tensor02FreezeNabla (I := I) (nablaA y) (X j y)) (A y))
-            x (X i x) -
-          du x (fun _ : Fin 1 => (cov (fun y : M => X j y) x) (X i x)) := by
-            rw [hfun]
-      _ =
-          2 *
-            (inner02 (I := I) g x
-                (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j))
-                (A x) +
-              inner02 (I := I) g x
-                (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
-                (tensor02FreezeNabla (I := I) (nablaA x) (basis i))) := by
-            rw [hder, hcorr, hfields i, hfields j]
-            ring
-  calc
-    normSecond x (vec2 (I := I) (basis i) (basis j))
-        =
-      2 *
-        (inner02 (I := I) g x
-            (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j))
-            (A x) +
-          inner02 (I := I) g x
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis i))) := hraw
-    _ =
-      (2 : Real) *
-        (tensor02RoughInnerCoord (I := I) basis gInv (A x)
-            (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j)) +
-          tensor02RoughInnerCoord (I := I) basis gInv
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis i))) := by
-          rw [inner02_rough (I := I) g basis gInv hinv
-            (A x)
-            (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j))]
-          rw [inner02_symm (I := I) g x
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis i))]
-          rw [inner02_rough (I := I) g basis gInv hinv
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
-            (tensor02FreezeNabla (I := I) (nablaA x) (basis i))]
+  have hfreeze2 :
+      tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j) =
+        freezeFirstTwoArgs0S (I := I) (nabla2A x) (basis i) (basis j) := by
+    ext v
+    have hv : v = vec2 (I := I) (v 0) (v 1) := by
+      funext a
+      fin_cases a <;> rfl
+    rw [hv, tensor02FreezeNabla2_apply, freezeFirstTwoArgs0S_apply,
+      metricTraceInput_vec2_eq_vec4]
+  have hterm1 :
+      coordInner0S (I := I) (x := x) 2 gInv
+          (freezeFirstTwoArgs0S (I := I) (nabla2A x) (basis i) (basis j)) (A x) basis =
+        tensor02RoughInnerCoord (I := I) basis gInv (A x)
+          (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j)) := by
+    rw [← hfreeze2]
+    rw [← DifferentialGeometry.Tensor0SBundle.inner0S_eq_coord (I := I) g x 2
+      basis gInv hinv]
+    change inner02 (I := I) g x
+        (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j)) (A x) = _
+    rw [inner02_rough (I := I) g basis gInv hinv (A x)
+      (tensor02FreezeNabla2 (I := I) (nabla2A x) (basis i) (basis j))]
+  have hterm2 :
+      coordInner0S (I := I) (x := x) 2 gInv
+          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis i))
+          (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis j)) basis =
+        tensor02RoughInnerCoord (I := I) basis gInv
+          (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
+          (tensor02FreezeNabla (I := I) (nablaA x) (basis i)) := by
+    rw [← DifferentialGeometry.Tensor0SBundle.inner0S_eq_coord (I := I) g x 2
+      basis gInv hinv]
+    change inner02 (I := I) g x
+        (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis i))
+        (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (basis j)) = _
+    rw [← tensor02FreezeNabla_eq_curry (I := I) (nablaA x) (basis i),
+      ← tensor02FreezeNabla_eq_curry (I := I) (nablaA x) (basis j)]
+    rw [inner02_rough (I := I) g basis gInv hinv
+      (tensor02FreezeNabla (I := I) (nablaA x) (basis j))
+      (tensor02FreezeNabla (I := I) (nablaA x) (basis i))]
+  rw [h i j, hterm1, hterm2]
 
 def Tensor02NormSecondProductInBasis
     {Idx : Type*} [Fintype Idx]

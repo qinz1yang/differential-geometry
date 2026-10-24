@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
+import DifferentialGeometry.Analysis.Sobolev.Tensor.Representative
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -132,63 +133,17 @@ theorem exists_smooth_supercritical_chart_component_representative
     intro k
     exact MemWkp.le_of_le (d := Module.finrank ℝ E)
       (by omega : k ≤ 2 * k) (h_all k)
-  obtain ⟨u₀, hu₀_cdiff, hu_ae_u₀⟩ :=
-    exists_contDiffOn_ae_eq_of_forall_memWkp_two (d := Module.finrank ℝ E) hΩ_open hu_memWkp
-  obtain ⟨δ, η, hδ_pos, _hδ_subset, hη_cdiff, hη_compact, _hη_range,
-      hη_one_cthick, hη_tsupp⟩ :=
-    exists_smooth_cutoff_with_neighborhood (d := Module.finrank ℝ E)
-      hK_compact hΩ_open hK_subset_Ω
-  have hη_one_K : ∀ y ∈ K, η y = 1 := fun y hy =>
-    hη_one_cthick y (Metric.self_subset_cthickening _ hy)
-  set u_smooth : EuclN → ℝ := fun y => η y * u₀ y with hu_smooth_def
-  have hu_smooth_cdiff : ContDiffOn ℝ (∞ : WithTop ℕ∞) u_smooth Ω :=
-    (hη_cdiff.contDiffOn).mul hu₀_cdiff
-  have hu_smooth_compact : HasCompactSupport u_smooth :=
-    HasCompactSupport.mul_right hη_compact
-  have hu_smooth_tsupp : tsupport u_smooth ⊆ Ω :=
-    (tsupport_mul_subset_left).trans hη_tsupp
-  refine ⟨u_smooth, hu_smooth_cdiff, hu_smooth_compact, hu_smooth_tsupp, ?_⟩
   have hu_ae_zero :
       u =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)]
         (fun _ : EuclN => (0 : ℝ)) :=
     superCriticalChartComponent_ae_zero_off_kernel
       (I := I) (M := M) g r s w α P₀
-  have hK_closed : IsClosed K := hK_compact.isClosed
-  have hΩK_subset : Ω \ K ⊆ Ω := Set.sdiff_subset
-  have hu₀_ae_u_ΩK : u₀ =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)] u :=
-    Filter.EventuallyEq.symm
-      (ae_restrict_of_ae_restrict_of_subset hΩK_subset hu_ae_u₀)
-  have hu_smooth_ae_zero_ΩK :
-      u_smooth =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)]
-        (fun _ : EuclN => (0 : ℝ)) := by
-    have hu₀_ae_zero_ΩK :
-        u₀ =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)]
-          (fun _ : EuclN => (0 : ℝ)) := hu₀_ae_u_ΩK.trans hu_ae_zero
-    filter_upwards [hu₀_ae_zero_ΩK] with y hy
-    simp [hu_smooth_def, hy]
-  have hu_ae_u_smooth_ΩK :
-      u =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)] u_smooth :=
-    hu_ae_zero.trans hu_smooth_ae_zero_ΩK.symm
-  have hK_meas : MeasurableSet K := hK_closed.measurableSet
-  have hu₀_ae_u_K : u₀ =ᵐ[(volume : Measure EuclN).restrict K] u :=
-    Filter.EventuallyEq.symm
-      (ae_restrict_of_ae_restrict_of_subset hK_subset_Ω hu_ae_u₀)
-  have hu_smooth_ae_u₀_K :
-      u_smooth =ᵐ[(volume : Measure EuclN).restrict K] u₀ := by
-    refine (ae_restrict_iff' hK_meas).mpr ?_
-    exact Filter.Eventually.of_forall fun y hy => by
-      simp [hu_smooth_def, hη_one_K y hy]
-  have hu_ae_u_smooth_K :
-      u =ᵐ[(volume : Measure EuclN).restrict K] u_smooth :=
-    (hu₀_ae_u_K.symm).trans hu_smooth_ae_u₀_K.symm
-  have hΩ_eq : Ω = K ∪ (Ω \ K) := by
-    rw [Set.union_sdiff_cancel hK_subset_Ω]
-  have hu_ae_u_smooth :
-      u =ᵐ[(volume : Measure EuclN).restrict Ω] u_smooth := by
-    rw [hΩ_eq]
-    exact (MeasureTheory.ae_restrict_union_iff K (Ω \ K)
-      (fun x => u x = u_smooth x)).mpr ⟨hu_ae_u_smooth_K, hu_ae_u_smooth_ΩK⟩
-  exact hu_ae_u_smooth.symm
+  obtain ⟨u_smooth, hu_smooth_cdiff, hu_smooth_compact, hu_smooth_tsupp,
+      hu_ae_u_smooth⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_smoothCcSection_of_forall_memWkp
+      (d := Module.finrank ℝ E)
+      hΩ_open hK_compact hK_subset_Ω hu_memWkp hu_ae_zero
+  exact ⟨u_smooth, hu_smooth_cdiff, hu_smooth_compact, hu_smooth_tsupp, hu_ae_u_smooth⟩
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
 

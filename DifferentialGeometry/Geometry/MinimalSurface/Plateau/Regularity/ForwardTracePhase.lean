@@ -9,6 +9,7 @@ import Mathlib.Topology.Order.MonotoneContinuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+import DifferentialGeometry.Topology.Order.PeriodicHomeomorph
 
 noncomputable section
 
@@ -17,14 +18,6 @@ open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
-
-private theorem exists_homeomorph_eq_of_continuous_strictMono_period
-    {f : ℝ → ℝ} (hc : Continuous f) (hm : StrictMono f)
-    (hp : ∀ t : ℝ, f (t + 1) = f t + 1) :
-    ∃ F : ℝ ≃ₜ ℝ, ∀ t : ℝ, F t = f t := by
-  let fLift : CircleDeg1Lift := ⟨⟨f, hm.monotone⟩, hp⟩
-  have hsurj : Function.Surjective f := fLift.continuous_iff_surjective.mp hc
-  exact ⟨(StrictMono.orderIsoOfSurjective f hm hsurj).toHomeomorph, fun _ => rfl⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M]
@@ -61,7 +54,8 @@ theorem exists_forward_phase_of_smooth_strict_signed_trace
     exact h.trans (congrArg γ (hlift t).symm)
   rcases hsign with ⟨hm, hp⟩ | ⟨hm, hp⟩
   · obtain ⟨φ, hφeq⟩ :=
-      exists_homeomorph_eq_of_continuous_strictMono_period hψ.continuous hm hp
+      exists_homeomorph_eq_of_continuous_strictMono_add_const (c := 1) one_pos
+        hψ.continuous hm (by simpa using hp)
     have hφfun : (φ : ℝ → ℝ) = ψ := funext hφeq
     refine ⟨aOrig, φ, Or.inl ⟨rfl, hφeq⟩, ?_, ?_, ?_, ?_, rfl, rfl, haLip⟩
     · exact hφfun.symm ▸ hψ
@@ -81,7 +75,8 @@ theorem exists_forward_phase_of_smooth_strict_signed_trace
       rw [show -(t + 1) = -t - 1 by ring]
       linarith only [h]
     obtain ⟨φ, hφeq⟩ :=
-      exists_homeomorph_eq_of_continuous_strictMono_period hf.continuous hfm hfp
+      exists_homeomorph_eq_of_continuous_strictMono_add_const (c := 1) one_pos
+        hf.continuous hfm hfp
     have hφfun : (φ : ℝ → ℝ) = f := funext hφeq
     let aForward := aOrig.comp ⟨diskReflection, diskReflection.continuous⟩
     refine ⟨aForward, φ, Or.inr ⟨rfl, hφeq⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

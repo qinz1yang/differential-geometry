@@ -40,6 +40,8 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.Contra
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTracePairing
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderDivergenceForm
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
+import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -638,140 +640,111 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
           Cemb ^ 2 * ∑ i ∈ Finset.range (a + 1 + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 := by
   classical
-  set K : ℕ := Module.finrank ℝ E / 2 + 1 with hK_def
-  have hK_super : 2 * K > Module.finrank ℝ E + 2 * 0 := by rw [hK_def]; omega
-  set L : ℕ := 4 * K + 4 with hL_def
-  have hL_le : L ≤ a + 1 := by rw [hL_def, hK_def]; omega
-  have hperdeg : ∀ q : ℕ, q ≤ 2 → ∃ Dq : ℝ, 0 ≤ Dq ∧
-      ∀ (W : SmoothCcTensor g₀ 0 2) (x : M),
-        (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + q) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + q)
-        ‖(iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x‖) ≤
-          Dq * ∑ j ∈ Finset.range (L + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ := by
+  obtain ⟨C0, hC0_nn, hC0⟩ :=
+    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
+      (I := I) (M := M) g₀ 0 (2 + 0)
+  obtain ⟨C1, hC1_nn, hC1⟩ :=
+    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
+      (I := I) (M := M) g₀ 0 (2 + 1)
+  obtain ⟨C2, hC2_nn, hC2⟩ :=
+    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
+      (I := I) (M := M) g₀ 0 (2 + 2)
+  set J : ℕ := Module.finrank ℝ E / 2 + 2 with hJ_def
+  set D : ℝ := max C0 (max C1 C2) with hD_def
+  have hD_nn : 0 ≤ D := by
+    rw [hD_def]
+    exact le_trans hC0_nn (le_max_left _ _)
+  have hC0D : C0 ≤ D := by
+    rw [hD_def]
+    exact le_max_left _ _
+  have hC1D : C1 ≤ D := by
+    rw [hD_def]
+    exact le_trans (le_max_left _ _) (le_max_right _ _)
+  have hC2D : C2 ≤ D := by
+    rw [hD_def]
+    exact le_trans (le_max_right _ _) (le_max_right _ _)
+  refine ⟨Real.sqrt (3 * D ^ 2), Real.sqrt_nonneg _, fun W x => ?_⟩
+  set F : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hF_def
+  have hF_nn : ∀ i, 0 ≤ F i := fun i => by rw [hF_def]; exact sq_nonneg _
+  set S : ℝ := ∑ i ∈ Finset.range (a + 1 + 1), F i with hS_def
+  have hS_nn : 0 ≤ S := by
+    rw [hS_def]
+    exact Finset.sum_nonneg (fun i _ => hF_nn i)
+  have hcomp_sum : ∀ q : ℕ,
+      (∑ j ∈ Finset.range J,
+        ‖iteratedCovGrad (I := I) g₀ 0 (2 + q) j
+          (iteratedCovGrad (I := I) g₀ 0 2 q W)‖ ^ 2) =
+        ∑ j ∈ Finset.range J, F (q + j) := by
+    intro q
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    rw [hF_def]
+    rw [iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 q j W]
+  have hsub : ∀ q ≤ 2, (∑ j ∈ Finset.range J, F (q + j)) ≤ S := by
     intro q hq
-    obtain ⟨Cemb, hCemb_pos, hCemb⟩ :=
-      tensorPouSobolevHilbert_embedding_Ck_gNorm (I := I) (M := M) g₀ 0 (2 + q) K 0 hK_super
-    obtain ⟨Cit, hCit_nn, hCit⟩ :=
-      iteratedCovGrad_toHs_norm_le (I := I) (M := M) g₀ 0 2 q (2 * K)
-    obtain ⟨Crev, hCrev_nn, hCrev⟩ :=
-      exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum (I := I) (M := M) g₀ 0 2 (2 * K + q)
-    refine ⟨Cemb * Cit * Crev, by positivity, fun W x => ?_⟩
-    have hwin : 2 * (2 * K + q) + 1 ≤ L + 1 := by rw [hL_def]; omega
-    have hrev : ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-      (g := g₀) (r := 0) (s := 2)
-        (2 * K + q) W‖ ≤
-        Crev * ∑ j ∈ Finset.range (L + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ := by
-      refine le_trans (hCrev W) ?_
-      refine mul_le_mul_of_nonneg_left ?_ hCrev_nn
-      have hcongr : (∑ j ∈ Finset.range (2 * (2 * K + q) + 1),
-          tensorL2Norm (I := I) (M := M) g₀ 0 (2 + j)
-            (iteratedCovGrad (I := I) g₀ 0 2 j W).toFun) =
-          ∑ j ∈ Finset.range (2 * (2 * K + q) + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ :=
-        Finset.sum_congr rfl
-          (fun j _ => (SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 2 j W)).symm)
-      rw [hcongr]
-      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hwin)
-        (fun j _ _ => norm_nonneg _)
-    have hit : ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-      (g := g₀) (r := 0) (s := 2 + q)
-        (2 * K) (iteratedCovGrad (I := I) g₀ 0 2 q W)‖ ≤
-        Cit * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-          (g := g₀) (r := 0) (s := 2)
-          (2 * K + q) W‖ := hCit W
-    have hemb := hCemb (iteratedCovGrad (I := I) g₀ 0 2 q W) x
-    calc (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + q) I b) :=
-            Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + q)
-          ‖(iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x‖)
-        ≤ Cemb * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-          (g := g₀) (r := 0) (s := 2 + q)
-            (2 * K) (iteratedCovGrad (I := I) g₀ 0 2 q W)‖ := hemb
-      _ ≤ Cemb * (Cit *
-        ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g₀)
-        (r := 0) (s := 2)
-            (2 * K + q) W‖) := mul_le_mul_of_nonneg_left hit hCemb_pos.le
-      _ ≤ Cemb * (Cit * (Crev * ∑ j ∈ Finset.range (L + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖)) :=
-          mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left hrev hCit_nn) hCemb_pos.le
-      _ = Cemb * Cit * Crev * ∑ j ∈ Finset.range (L + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ := by ring
-  choose Dfun hDfun_nn hDfun using hperdeg
-  set D : ℝ := max (Dfun 0 (by norm_num))
-    (max (Dfun 1 (by norm_num)) (Dfun 2 (by norm_num))) with hD_def
-  have hD_nn : 0 ≤ D := le_trans (hDfun_nn 0 (by norm_num)) (le_max_left _ _)
-  have hD0 : Dfun 0 (by norm_num) ≤ D := le_max_left _ _
-  have hD1 : Dfun 1 (by norm_num) ≤ D := le_trans (le_max_left _ _) (le_max_right _ _)
-  have hD2 : Dfun 2 (by norm_num) ≤ D := le_trans (le_max_right _ _) (le_max_right _ _)
-  refine ⟨Real.sqrt (3 * D ^ 2 * ((L + 1 : ℕ) : ℝ)), Real.sqrt_nonneg _, fun W x => ?_⟩
-  set Ssum : ℝ := ∑ j ∈ Finset.range (L + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖
-    with hSsum_def
-  have hSsum_nn : 0 ≤ Ssum := Finset.sum_nonneg fun j _ => norm_nonneg _
-  let inst0 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + 0) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 0)
-  let inst1 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + 1) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 1)
-  let inst2 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + 2) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 2)
-  have hptdeg : ∀ q : ℕ, q ≤ 2 →
-      (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + q) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + q)
-      ‖(iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x‖) ≤ D * Ssum := by
+    rw [hS_def]
+    have himg : (Finset.range J).image (fun j => q + j) ⊆
+        Finset.range (a + 1 + 1) := by
+      intro i hi
+      rw [Finset.mem_image] at hi
+      obtain ⟨j, hj, rfl⟩ := hi
+      rw [Finset.mem_range] at hj ⊢
+      rw [hJ_def] at hj
+      omega
+    have hinj : ∀ j₁ ∈ Finset.range J, ∀ j₂ ∈ Finset.range J,
+        q + j₁ = q + j₂ → j₁ = j₂ := by
+      intro j₁ _ j₂ _ h
+      omega
+    calc (∑ j ∈ Finset.range J, F (q + j))
+        = ∑ i ∈ (Finset.range J).image (fun j => q + j), F i :=
+          (Finset.sum_image hinj).symm
+      _ ≤ ∑ i ∈ Finset.range (a + 1 + 1), F i :=
+          Finset.sum_le_sum_of_subset_of_nonneg himg (fun i _ _ => hF_nn i)
+  have hterm : ∀ q ≤ 2,
+      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
+          ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x) ≤ D ^ 2 * S := by
     intro q hq
     interval_cases q
-    · exact le_trans (hDfun 0 (by norm_num) W x)
-        (mul_le_mul_of_nonneg_right hD0 hSsum_nn)
-    · exact le_trans (hDfun 1 (by norm_num) W x)
-        (mul_le_mul_of_nonneg_right hD1 hSsum_nn)
-    · exact le_trans (hDfun 2 (by norm_num) W x)
-        (mul_le_mul_of_nonneg_right hD2 hSsum_nn)
-  have hcs : Ssum ^ 2 ≤ ((L + 1 : ℕ) : ℝ) *
-      ∑ j ∈ Finset.range (L + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ^ 2 := by
-    rw [hSsum_def]
-    have := sq_sum_le_card_mul_sum_sq (s := Finset.range (L + 1))
-      (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖)
-    rw [Finset.card_range] at this
-    exact_mod_cast this
-  have hwin2 : (∑ j ∈ Finset.range (L + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ^ 2) ≤
-      ∑ i ∈ Finset.range (a + 1 + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 :=
-    Finset.sum_le_sum_of_subset_of_nonneg
-      (Finset.range_mono (by omega)) (fun i _ _ => sq_nonneg _)
-  have hsqrt_sq : Real.sqrt (3 * D ^ 2 * ((L + 1 : ℕ) : ℝ)) ^ 2 =
-      3 * D ^ 2 * ((L + 1 : ℕ) : ℝ) := Real.sq_sqrt (by positivity)
-  rw [hsqrt_sq]
-  set RHS : ℝ := ∑ i ∈ Finset.range (a + 1 + 1),
-    ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hRHS_def
-  have hRHS_nn : 0 ≤ RHS := Finset.sum_nonneg fun i _ => sq_nonneg _
-  have hpt0 := hptdeg 0 (by norm_num)
-  have hpt1 := hptdeg 1 (by norm_num)
-  have hpt2 := hptdeg 2 (by norm_num)
-  have hcolsq_le : (∑ q ∈ Finset.range 3,
+    · have h := hC0 (iteratedCovGrad (I := I) g₀ 0 2 0 W) x
+      rw [hcomp_sum 0] at h
+      calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
+              ((iteratedCovGrad (I := I) g₀ 0 2 0 W).toSection x)
+          ≤ C0 ^ 2 * ∑ j ∈ Finset.range J, F (0 + j) := h
+        _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (0 + j) :=
+            mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC0_nn hC0D 2)
+              (Finset.sum_nonneg (fun j _ => hF_nn (0 + j)))
+        _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 0 (by norm_num)) (sq_nonneg D)
+    · have h := hC1 (iteratedCovGrad (I := I) g₀ 0 2 1 W) x
+      rw [hcomp_sum 1] at h
+      calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
+              ((iteratedCovGrad (I := I) g₀ 0 2 1 W).toSection x)
+          ≤ C1 ^ 2 * ∑ j ∈ Finset.range J, F (1 + j) := h
+        _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (1 + j) :=
+            mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC1_nn hC1D 2)
+              (Finset.sum_nonneg (fun j _ => hF_nn (1 + j)))
+        _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 1 (by norm_num)) (sq_nonneg D)
+    · have h := hC2 (iteratedCovGrad (I := I) g₀ 0 2 2 W) x
+      rw [hcomp_sum 2] at h
+      calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 2) x
+              ((iteratedCovGrad (I := I) g₀ 0 2 2 W).toSection x)
+          ≤ C2 ^ 2 * ∑ j ∈ Finset.range J, F (2 + j) := h
+        _ ≤ D ^ 2 * ∑ j ∈ Finset.range J, F (2 + j) :=
+            mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC2_nn hC2D 2)
+              (Finset.sum_nonneg (fun j _ => hF_nn (2 + j)))
+        _ ≤ D ^ 2 * S := mul_le_mul_of_nonneg_left (hsub 2 (by norm_num)) (sq_nonneg D)
+  have hcol : (∑ q ∈ Finset.range 3,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x)) ≤
-      3 * (D * Ssum) ^ 2 := by
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_zero, zero_add,
-      riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 (2 + 0) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 0 W).toSection x),
-      riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 (2 + 1) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 1 W).toSection x),
-      riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 (2 + 2) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 2 W).toSection x)]
-    have hDS_nn : 0 ≤ D * Ssum := mul_nonneg hD_nn hSsum_nn
-    nlinarith only [hpt0, hpt1, hpt2,
-      norm_nonneg ((iteratedCovGrad (I := I) g₀ 0 2 0 W).toSection x),
-      norm_nonneg ((iteratedCovGrad (I := I) g₀ 0 2 1 W).toSection x),
-      norm_nonneg ((iteratedCovGrad (I := I) g₀ 0 2 2 W).toSection x), hDS_nn]
-  calc (∑ q ∈ Finset.range 3,
+        ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x)) ≤ 3 * D ^ 2 * S := by
+    have h := Finset.sum_le_sum (fun q hq =>
+      hterm q (Nat.le_of_lt_succ (Finset.mem_range.mp hq)))
+    calc (∑ q ∈ Finset.range 3,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
             ((iteratedCovGrad (I := I) g₀ 0 2 q W).toSection x))
-      ≤ 3 * (D * Ssum) ^ 2 := hcolsq_le
-    _ = 3 * D ^ 2 * Ssum ^ 2 := by ring
-    _ ≤ 3 * D ^ 2 * (((L + 1 : ℕ) : ℝ) * RHS) := by
-        rw [hRHS_def]
-        exact mul_le_mul_of_nonneg_left
-          (le_trans hcs (mul_le_mul_of_nonneg_left hwin2 (by positivity))) (by positivity)
-    _ = (3 * D ^ 2 * ((L + 1 : ℕ) : ℝ)) * RHS := by ring
+        ≤ ∑ q ∈ Finset.range 3, D ^ 2 * S := h
+      _ = 3 * D ^ 2 * S := by
+          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+          ring
+  rw [Real.sq_sqrt (by positivity)]
+  exact hcol
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in

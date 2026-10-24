@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 open Filter Set TopologicalSpace
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

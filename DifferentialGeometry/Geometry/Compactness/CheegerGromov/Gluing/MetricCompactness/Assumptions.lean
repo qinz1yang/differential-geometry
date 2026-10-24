@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
+import DifferentialGeometry.Analysis.Asymptotics.ExponentialDecay
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -72,64 +73,23 @@ theorem exists_admissible_divisor
         1 < D ∧ s.decay.mu 0 ≤ D ∧ c < D := by
   let q : Real :=
     s.decay.a * (min s.decay.baseInj.ρ 1) ^ (Module.finrank Real E)
-  let K : Real := max 4 (50 * Real.exp (s.decay.C * 20))
-  let B : Real := max 1 (max q (max (K * q / s.volume.r0) c))
-  let D : Real := B + 1
-  have hB_lt : B < D := by
-    dsimp only [D]
-    linarith
-  have honeB : (1 : Real) ≤ B := by
-    dsimp only [B]
-    exact le_max_left _ _
-  have hqB : q ≤ B := by
-    dsimp only [B]
-    exact (le_max_left q _).trans (le_max_right 1 _)
-  have hcapB : K * q / s.volume.r0 ≤ B := by
-    dsimp only [B]
-    exact ((le_max_left (K * q / s.volume.r0) _).trans
-      (le_max_right q _)).trans (le_max_right 1 _)
-  have hcB : c ≤ B := by
-    dsimp only [B]
-    exact (le_max_right (K * q / s.volume.r0) c).trans
-      ((le_max_right q _).trans (le_max_right 1 _))
-  have hD_one : (1 : Real) < D := honeB.trans_lt hB_lt
+  have hq : 0 < q := by
+    dsimp only [q]
+    exact mul_pos s.decay.a_pos
+      (pow_pos (lt_min s.decay.baseInj.pos one_pos) _)
+  obtain ⟨D, hD_one, hqD, hcD, hcap⟩ :=
+    DifferentialGeometry.Analysis.exists_large_mul_exp_inv_le
+      (q := q) (r0 := s.volume.r0) (C := s.decay.C)
+      hq s.volume.r0_pos s.decay.C_nonneg c
   have hD : 0 < D := zero_lt_one.trans hD_one
-  have hqD : q ≤ D := hqB.trans hB_lt.le
   have hmuD : s.decay.mu 0 ≤ D := by
     simpa only [InjectivityRadiusDecay.mu, q, mul_zero, Real.exp_zero, mul_one]
       using hqD
-  have hlam_le : s.decay.lambda D 0 ≤ 1 :=
-    s.decay.lambda_le_one_at_zero (by simpa only [q] using hqD)
-  have hlam_nonneg : 0 ≤ s.decay.lambda D 0 :=
-    (s.decay.lambda_pos hD 0).le
-  have harg :
-      s.decay.C * (20 * s.decay.lambda D 0) ≤ s.decay.C * 20 := by
-    have h20 : 20 * s.decay.lambda D 0 ≤ (20 : Real) := by
-      simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left hlam_le (by norm_num : (0 : Real) ≤ 20)
-    exact mul_le_mul_of_nonneg_left h20 s.decay.C_nonneg
-  have hfac :
-      max 4 (50 * Real.exp
-        (s.decay.C * (20 * s.decay.lambda D 0))) ≤ K := by
-    dsimp only [K]
-    exact max_le_max le_rfl (mul_le_mul_of_nonneg_left
-      (Real.exp_le_exp.mpr harg) (by norm_num))
-  have hKq : K * q < D * s.volume.r0 :=
-    (div_lt_iff₀ s.volume.r0_pos).1 (hcapB.trans_lt hB_lt)
-  have hKlam : K * s.decay.lambda D 0 < s.volume.r0 := by
-    calc
-      K * s.decay.lambda D 0 = K * q / D := by
-        dsimp only [InjectivityRadiusDecay.lambda, InjectivityRadiusDecay.mu, q]
-        simp only [mul_zero, Real.exp_zero, mul_one]
-        ring
-      _ < s.volume.r0 := (div_lt_iff₀ hD).2 (by
-        simpa only [mul_comm] using hKq)
-  have hcap :
-      max 4 (50 * Real.exp
-          (s.decay.C * (20 * s.decay.lambda D 0))) *
-        s.decay.lambda D 0 ≤ s.volume.r0 :=
-    (mul_le_mul_of_nonneg_right hfac hlam_nonneg).trans hKlam.le
-  exact ⟨D, hD, hcap, hD_one, hmuD, hcB.trans_lt hB_lt⟩
+  have hlambda : s.decay.lambda D 0 = q / D := by
+    dsimp only [InjectivityRadiusDecay.lambda, InjectivityRadiusDecay.mu, q]
+    simp only [mul_zero, Real.exp_zero, mul_one]
+  refine ⟨D, hD, ?_, hD_one, hmuD, hcD⟩
+  simpa only [hlambda] using hcap
 
 end MetricCompactSeed
 
@@ -196,63 +156,26 @@ theorem exists_large_divisor
         b.decay.lambda D 0 ≤ b.volume.r0 := by
   let q : Real :=
     b.decay.a * (min b.decay.baseInj.ρ 1) ^ (Module.finrank Real E)
-  let K : Real := max 4 (50 * Real.exp (b.decay.C * 20))
-  let B : Real := max 1
-    (max q (max (K * q / b.volume.r0) (c / b.normalRadius.metricCoerciveRatio)))
-  let D : Real := B + 1
-  have hB_lt : B < D := by
-    dsimp only [D]
-    linarith
-  have honeB : (1 : Real) ≤ B := by
-    dsimp only [B]
-    exact le_max_left _ _
-  have hqB : q ≤ B := by
-    dsimp only [B]
-    exact (le_max_left q _).trans (le_max_right 1 _)
-  have hcapB : K * q / b.volume.r0 ≤ B := by
-    dsimp only [B]
-    exact ((le_max_left (K * q / b.volume.r0) _).trans
-      (le_max_right q _)).trans (le_max_right 1 _)
-  have hcB : c / b.normalRadius.metricCoerciveRatio ≤ B := by
-    dsimp only [B]
-    exact ((le_max_right (K * q / b.volume.r0) _).trans
-      (le_max_right q _)).trans (le_max_right 1 _)
-  have hD_one : (1 : Real) < D := honeB.trans_lt hB_lt
-  have hD : 0 < D := zero_lt_one.trans hD_one
-  have hqD : q ≤ D := hqB.trans hB_lt.le
+  have hq : 0 < q := by
+    dsimp only [q]
+    exact mul_pos b.decay.a_pos
+      (pow_pos (lt_min b.decay.baseInj.pos one_pos) _)
+  obtain ⟨D, hD_one, hqD, hcD, hcap⟩ :=
+    DifferentialGeometry.Analysis.exists_large_mul_exp_inv_le
+      (q := q) (r0 := b.volume.r0) (C := b.decay.C)
+      hq b.volume.r0_pos b.decay.C_nonneg
+      (c / b.normalRadius.metricCoerciveRatio)
   have hmuD : b.decay.mu 0 ≤ D := by
     simpa only [InjectivityRadiusDecay.mu, q, mul_zero, Real.exp_zero, mul_one]
       using hqD
-  have hlam_le : b.decay.lambda D 0 ≤ 1 :=
-    b.decay.lambda_le_one_at_zero (by simpa only [q] using hqD)
-  have hlam_nonneg : 0 ≤ b.decay.lambda D 0 :=
-    (b.decay.lambda_pos hD 0).le
-  have harg :
-      b.decay.C * (20 * b.decay.lambda D 0) ≤ b.decay.C * 20 := by
-    have h20 : 20 * b.decay.lambda D 0 ≤ (20 : Real) := by
-      simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left hlam_le (by norm_num : (0 : Real) ≤ 20)
-    exact mul_le_mul_of_nonneg_left h20 b.decay.C_nonneg
-  have hfac :
-      max 4 (50 * Real.exp (b.decay.C * (20 * b.decay.lambda D 0))) ≤ K := by
-    dsimp only [K]
-    exact max_le_max le_rfl (mul_le_mul_of_nonneg_left
-      (Real.exp_le_exp.mpr harg) (by norm_num))
-  have hKq : K * q < D * b.volume.r0 :=
-    (div_lt_iff₀ b.volume.r0_pos).1 (hcapB.trans_lt hB_lt)
-  have hKlam : K * b.decay.lambda D 0 < b.volume.r0 := by
-    calc
-      K * b.decay.lambda D 0 = K * q / D := by
-        dsimp only [InjectivityRadiusDecay.lambda, InjectivityRadiusDecay.mu, q]
-        simp only [mul_zero, Real.exp_zero, mul_one]
-        ring
-      _ < b.volume.r0 := (div_lt_iff₀ hD).2 (by
-        simpa only [mul_comm] using hKq)
   have hc : c < b.normalRadius.metricCoerciveRatio * D := by
     simpa only [mul_comm] using
-      (div_lt_iff₀ b.normalRadius.metricCoerciveRatio_pos).1 (hcB.trans_lt hB_lt)
+      (div_lt_iff₀ b.normalRadius.metricCoerciveRatio_pos).mp hcD
+  have hlambda : b.decay.lambda D 0 = q / D := by
+    dsimp only [InjectivityRadiusDecay.lambda, InjectivityRadiusDecay.mu, q]
+    simp only [mul_zero, Real.exp_zero, mul_one]
   refine ⟨D, hD_one, hmuD, hc, ?_⟩
-  exact (mul_le_mul_of_nonneg_right hfac hlam_nonneg).trans hKlam.le
+  simpa only [hlambda] using hcap
 
 theorem exists_large_divisor_for_exponential_scales
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -266,11 +189,30 @@ theorem exists_large_divisor_for_exponential_scales
       2 * exponentialBallRadiusFactor b.decay D < b.normalRadius.ratio * D ∧
       max 4 (50 * Real.exp (b.decay.C * (20 * b.decay.lambda D 0))) *
         b.decay.lambda D 0 ≤ b.volume.r0 := by
+  let q : Real :=
+    b.decay.a * (min b.decay.baseInj.ρ 1) ^ (Module.finrank Real E)
   let Q : Real := 410 * Real.exp (b.decay.C * 20)
   let c : Real := max c₀ (max 8
     (max Q (Q * b.normalRadius.metricCoerciveRatio)))
-  obtain ⟨D, hD_one, hmuD, hc, hcap⟩ := b.exists_large_divisor c
+  have hq : 0 < q := by
+    dsimp only [q]
+    exact mul_pos b.decay.a_pos
+      (pow_pos (lt_min b.decay.baseInj.pos one_pos) _)
+  obtain ⟨D, hD_one, hqD, hcD, hcap⟩ :=
+    DifferentialGeometry.Analysis.exists_large_mul_exp_inv_le
+      (q := q) (r0 := b.volume.r0) (C := b.decay.C)
+      hq b.volume.r0_pos b.decay.C_nonneg
+      (c / b.normalRadius.metricCoerciveRatio)
   have hD : 0 < D := zero_lt_one.trans hD_one
+  have hmuD : b.decay.mu 0 ≤ D := by
+    simpa only [InjectivityRadiusDecay.mu, q, mul_zero, Real.exp_zero, mul_one]
+      using hqD
+  have hc : c < b.normalRadius.metricCoerciveRatio * D := by
+    simpa only [mul_comm] using
+      (div_lt_iff₀ b.normalRadius.metricCoerciveRatio_pos).mp hcD
+  have hlambda : b.decay.lambda D 0 = q / D := by
+    dsimp only [InjectivityRadiusDecay.lambda, InjectivityRadiusDecay.mu, q]
+    simp only [mul_zero, Real.exp_zero, mul_one]
   have hc₀c : c₀ ≤ c := by
     dsimp only [c]
     exact le_max_left _ _
@@ -306,12 +248,8 @@ theorem exists_large_divisor_for_exponential_scales
         mul_le_mul_of_nonneg_left hexp (by norm_num)
   have h16 : (16 : Real) < b.normalRadius.ratio * D :=
     h16Q.trans_lt hQratio
-  have hqD :
-      b.decay.a * (min b.decay.baseInj.ρ 1) ^ (Module.finrank Real E) ≤ D := by
-    simpa only [InjectivityRadiusDecay.mu, mul_zero, Real.exp_zero, mul_one]
-      using hmuD
   have hlam_le : b.decay.lambda D 0 ≤ 1 :=
-    b.decay.lambda_le_one_at_zero hqD
+    b.decay.lambda_le_one_at_zero (by simpa only [q] using hqD)
   have harg :
       b.decay.C * (20 * b.decay.lambda D 0) ≤ b.decay.C * 20 := by
     have h20 : 20 * b.decay.lambda D 0 ≤ (20 : Real) := by
@@ -325,8 +263,9 @@ theorem exists_large_divisor_for_exponential_scales
           410 * Real.exp (b.decay.C * (20 * b.decay.lambda D 0)) := by ring
       _ ≤ 410 * Real.exp (b.decay.C * 20) :=
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr harg) (by norm_num)
-  exact ⟨D, hD_one, hmuD, hc₀, h8, h16, hfac.trans_lt hQD,
-    hfac.trans_lt hQratio, hcap⟩
+  refine ⟨D, hD_one, hmuD, hc₀, h8, h16, hfac.trans_lt hQD,
+    hfac.trans_lt hQratio, ?_⟩
+  simpa only [hlambda] using hcap
 
 end MetricCompactBase
 

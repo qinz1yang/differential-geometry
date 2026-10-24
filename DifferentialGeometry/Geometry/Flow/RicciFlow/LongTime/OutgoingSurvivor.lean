@@ -25,10 +25,10 @@ theorem old_scalar_eq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     intro w hw
     exact MetricCutCapEvent.RegularCrossing.scalar_eq E
       (p := E.oldTerminal w) ⟨w, hw, (E.oldTerminal_eq w).symm, rfl⟩
-  exact heq.closure
+  exact congrFun (Continuous.ext_on (ModelWithCorners.dense_interior (𝓡∂ 3))
     ((metricScalar_smooth E.terminal.metric).continuous.comp E.oldTerminal_isSmoothEmbedding.contMDiff.continuous)
     ((metricScalar_smooth E.outputMetric).continuous.comp E.oldOutput.continuous)
-    (ModelWithCorners.dense_interior (𝓡∂ 3) z)
+    heq) z
 
 theorem crossing_mem_interior_oldOutput {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) {x : E.incoming.terminalRegularOpen} {y : Q.Carrier}
@@ -78,12 +78,19 @@ theorem outgoing_low_scalar_subset_oldInterior
     {x : (H.event i).incoming.terminalRegularOpen} {y : (H.stage i.succ).Carrier}
     (hy : y ∈ U) (hcross : (H.event i).RegularCrossing x.val y) :
     U ⊆ interior (range (H.event i).oldOutput) := by
-  apply hU.subset_of_closure_inter_subset isOpen_interior
-    ⟨y, hy, crossing_mem_interior_oldOutput (H.event i) hcross⟩
-  intro q hq
   have hclosed := (H.event i).oldOutput_isClosedEmbedding.isClosed_range
-  obtain ⟨z, rfl⟩ := (closure_minimal interior_subset hclosed) hq.1
-  exact low_scalar_oldOutput_mem_interior R hδ hscale z (hscalar _ hq.2)
+  have hUX : U ∩ range (H.event i).oldOutput ⊆
+      interior (range (H.event i).oldOutput) := by
+    intro q hq
+    obtain ⟨z, rfl⟩ := hq.2
+    exact low_scalar_oldOutput_mem_interior R hδ hscale z (hscalar _ hq.1)
+  have hdisj : Disjoint U (frontier (range (H.event i).oldOutput)) := by
+    refine Set.disjoint_left.mpr ?_
+    intro q hq hqf
+    exact hqf.2 (hUX ⟨hq, hclosed.frontier_subset hqf⟩)
+  rcases subset_interior_or_subset_compl_of_disjoint_frontier hclosed hU hdisj with h | h
+  · exact h
+  · exact absurd (interior_subset (crossing_mem_interior_oldOutput (H.event i) hcross)) (h hy)
 
 theorem outgoing_survivor_chart_of_nominal_threshold
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}

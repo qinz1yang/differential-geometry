@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.TangentLift
 import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
 import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -86,106 +87,14 @@ theorem isMIntegralCurveOn_eq_of_isPreconnected
     (hf₂_on : IsMIntegralCurveOn f₂ (geodesicVectorFieldChart (I := I) g p) K)
     (hf₁_source : ∀ s ∈ K, (f₁ s).proj ∈ (chartAt H p).source)
     (h0_eq : f₁ 0 = f₂ 0) :
-    Set.EqOn f₁ f₂ K := by
-  classical
-  set A : Set ℝ := {s ∈ K | f₁ s = f₂ s} with hA_def
-  have h0_A : (0 : ℝ) ∈ A := ⟨h0_K, h0_eq⟩
-  have hf₁_cont : ContinuousOn f₁ K := hf₁_on.continuousOn
-  have hf₂_cont : ContinuousOn f₂ K := hf₂_on.continuousOn
-  have hA_rel_open : ∀ s ∈ A, ∃ U : Set ℝ, IsOpen U ∧ s ∈ U ∧ U ∩ K ⊆ A := by
-    intro s hs_A
-    obtain ⟨hs_K, hs_eq⟩ := hs_A
-    have hK_nhds : K ∈ 𝓝 s := hK_open.mem_nhds hs_K
-    have hf₁_at_s : IsMIntegralCurveAt f₁
-        (geodesicVectorFieldChart (I := I) g p) s :=
-      hf₁_on.isMIntegralCurveAt hK_nhds
-    have hf₂_at_s : IsMIntegralCurveAt f₂
-        (geodesicVectorFieldChart (I := I) g p) s :=
-      hf₂_on.isMIntegralCurveAt hK_nhds
-    have hsrc_s : (f₁ s).proj ∈ (chartAt H p).source := hf₁_source s hs_K
-    have heq_ev :=
-      isMIntegralCurveAt_geodesicVectorFieldChart_eventuallyEq
-        (I := I) (g := g) (α := p) (t₀ := s)
-        (f₁ := f₁) (f₂ := f₂) hsrc_s hf₁_at_s hf₂_at_s hs_eq
-    rw [Filter.eventuallyEq_iff_exists_mem] at heq_ev
-    obtain ⟨U₀, hU₀_nhds, hU₀_eq⟩ := heq_ev
-    obtain ⟨U, hU_sub, hU_open, hs_U⟩ := _root_.mem_nhds_iff.mp hU₀_nhds
-    refine ⟨U, hU_open, hs_U, ?_⟩
-    intro s' hs'
-    refine ⟨hs'.2, ?_⟩
-    exact hU₀_eq (hU_sub hs'.1)
-  have hKnA_rel_open : ∀ s ∈ K \ A, ∃ U : Set ℝ, IsOpen U ∧ s ∈ U ∧ U ∩ K ⊆ K \ A := by
-    intro s hs_KnA
-    obtain ⟨hs_K, hs_nA⟩ := hs_KnA
-    have hs_neq : f₁ s ≠ f₂ s := by
-      intro h
-      exact hs_nA ⟨hs_K, h⟩
-    have hpair_cont : ContinuousAt (fun s : ℝ => (f₁ s, f₂ s)) s := by
-      apply ContinuousAt.prodMk
-      · exact (hf₁_cont.continuousWithinAt hs_K).continuousAt (hK_open.mem_nhds hs_K)
-      · exact (hf₂_cont.continuousWithinAt hs_K).continuousAt (hK_open.mem_nhds hs_K)
-    have hdiag_closed : IsClosed {q : TangentBundle I M × TangentBundle I M | q.1 = q.2} :=
-      isClosed_diagonal
-    have hndiag_open : IsOpen {q : TangentBundle I M × TangentBundle I M | q.1 ≠ q.2} :=
-      hdiag_closed.isOpen_compl
-    have hpreim : (fun s : ℝ => (f₁ s, f₂ s)) ⁻¹'
-        {q : TangentBundle I M × TangentBundle I M | q.1 ≠ q.2} ∈ 𝓝 s :=
-      hpair_cont.preimage_mem_nhds (hndiag_open.mem_nhds hs_neq)
-    obtain ⟨U, hU_sub, hU_open, hs_U⟩ := _root_.mem_nhds_iff.mp hpreim
-    refine ⟨U, hU_open, hs_U, ?_⟩
-    intro s' hs'
-    refine ⟨hs'.2, ?_⟩
-    intro hs'_A
-    obtain ⟨_, hs'_eq⟩ := hs'_A
-    have : f₁ s' ≠ f₂ s' := hU_sub hs'.1
-    exact this hs'_eq
-  intro s hs_K
-  by_contra h_neq
-  have hs_KnA : s ∈ K \ A := ⟨hs_K, fun h => h_neq h.2⟩
-  set U_A : Set ℝ := ⋃ (s : ℝ) (hsA : s ∈ A), Classical.choose (hA_rel_open s hsA) with hU_A_def
-  have hU_A_open : IsOpen U_A := by
-    apply isOpen_iUnion; intro s
-    apply isOpen_iUnion; intro hsA
-    exact (Classical.choose_spec (hA_rel_open s hsA)).1
-  have hA_sub_U_A : A ⊆ U_A := by
-    intro x hx
-    simp only [hU_A_def, Set.mem_iUnion]
-    refine ⟨x, hx, (Classical.choose_spec (hA_rel_open x hx)).2.1⟩
-  have hU_A_inter_K_sub_A : U_A ∩ K ⊆ A := by
-    intro x ⟨hx_U, hx_K⟩
-    simp only [hU_A_def, Set.mem_iUnion] at hx_U
-    obtain ⟨s', hs'_A, hx_s'⟩ := hx_U
-    have hsub := (Classical.choose_spec (hA_rel_open s' hs'_A)).2.2
-    exact hsub ⟨hx_s', hx_K⟩
-  set U_KnA : Set ℝ := ⋃ (s : ℝ) (hsKnA : s ∈ K \ A),
-    Classical.choose (hKnA_rel_open s hsKnA) with hU_KnA_def
-  have hU_KnA_open : IsOpen U_KnA := by
-    apply isOpen_iUnion; intro s
-    apply isOpen_iUnion; intro hsKnA
-    exact (Classical.choose_spec (hKnA_rel_open s hsKnA)).1
-  have hKnA_sub_U_KnA : K \ A ⊆ U_KnA := by
-    intro x hx
-    simp only [hU_KnA_def, Set.mem_iUnion]
-    refine ⟨x, hx, (Classical.choose_spec (hKnA_rel_open x hx)).2.1⟩
-  have hU_KnA_inter_K_sub_KnA : U_KnA ∩ K ⊆ K \ A := by
-    intro x ⟨hx_U, hx_K⟩
-    simp only [hU_KnA_def, Set.mem_iUnion] at hx_U
-    obtain ⟨s', hs'_KnA, hx_s'⟩ := hx_U
-    have hsub := (Classical.choose_spec (hKnA_rel_open s' hs'_KnA)).2.2
-    exact hsub ⟨hx_s', hx_K⟩
-  have hK_cover : K ⊆ U_A ∪ U_KnA := by
-    intro x hx_K
-    by_cases hxA : x ∈ A
-    · left; exact hA_sub_U_A hxA
-    · right; exact hKnA_sub_U_KnA ⟨hx_K, hxA⟩
-  have hcontra : (K ∩ (U_A ∩ U_KnA)).Nonempty :=
-    hK_conn U_A U_KnA hU_A_open hU_KnA_open hK_cover
-      ⟨0, h0_K, hA_sub_U_A h0_A⟩
-      ⟨s, hs_K, hKnA_sub_U_KnA hs_KnA⟩
-  obtain ⟨x, hx_K, hx_UA, hx_UKnA⟩ := hcontra
-  have hxA : x ∈ A := hU_A_inter_K_sub_A ⟨hx_UA, hx_K⟩
-  have hxKnA : x ∈ K \ A := hU_KnA_inter_K_sub_KnA ⟨hx_UKnA, hx_K⟩
-  exact hxKnA.2 hxA
+    Set.EqOn f₁ f₂ K :=
+  DifferentialGeometry.Geometry.Manifold.isMIntegralCurveOn_eqOn_of_isPreconnected
+    (I := I.tangent) (M := TangentBundle I M)
+    (v := geodesicVectorFieldChart (I := I) g p)
+    hK_open hK_conn h0_K
+    (fun t ht => (geodesicVectorFieldChart_contMDiffAt (I := I) g p
+      (hf₁_source t ht)).of_le (by simp))
+    hf₁_on hf₂_on h0_eq
 
 end ClopenPropagation
 

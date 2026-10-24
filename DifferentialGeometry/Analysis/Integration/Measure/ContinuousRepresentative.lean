@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.ContinuousOn
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -65,6 +66,22 @@ theorem exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq
       IsOpen U ∧ x ∈ U ∧ U ⊆ Ω ∧ ContinuousOn f U ∧ f =ᵐ[μ.restrict U] w) :
     ∃ v : X → Y, ContinuousOn v Ω ∧ v =ᵐ[μ.restrict Ω] w :=
   exists_continuousOn_ae_eq_of_isLindelof μ (HereditarilyLindelofSpace.isLindelof Ω) hloc
+
+theorem ContinuousOn.norm_le_of_ae_le_Icc
+    {X : Type*} [SeminormedAddCommGroup X] {w : ℝ → X} {a b C : ℝ}
+    (hab : a ≠ b) (hw : ContinuousOn w (Icc a b))
+    (h : ∀ᵐ t ∂(volume.restrict (Icc a b)), ‖w t‖ ≤ C) :
+    ∀ t ∈ Icc a b, ‖w t‖ ≤ C := by
+  intro t ht
+  have hnorm : ContinuousOn (fun s => ‖w s‖) (Icc a b) :=
+    continuous_norm.comp_continuousOn hw
+  have hmin_cont : ContinuousOn (fun s => min ‖w s‖ C) (Icc a b) :=
+    hnorm.inf continuousOn_const
+  have hmin : (fun s => min ‖w s‖ C) =ᵐ[volume.restrict (Icc a b)] fun s => ‖w s‖ := by
+    filter_upwards [h] with s hs using min_eq_left hs
+  exact min_eq_left_iff.mp
+    (MeasureTheory.Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) hab hmin
+      hmin_cont hnorm ht)
 
 theorem ContinuousOn.mapsTo_of_ae_mem_closed
     {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]

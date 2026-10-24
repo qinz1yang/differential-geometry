@@ -103,4 +103,62 @@ theorem exists_contMDiff_curve_energy_eq_riemannianEDistOf_sq_div
     simp only [sub_zero, smul_eq_mul]
     field_simp [hb.ne']
 
+
+private theorem radius_bound
+    (b r d R Q : ℝ) (hb : 0 < b) (hr : 0 < r) (hd : 0 ≤ d)
+    (hdist : d ≤ r / 4) (hR : 0 ≤ R) (hQ : 0 ≤ Q) (hQtwo : Q ≤ 2)
+    (hsmall : 32 * b ^ 4 * R ≤ r ^ 2) :
+    Real.sqrt b * Real.sqrt (Q * (Q * (d ^ 2 / b) + 8 * b ^ 3 * R)) < r := by
+  have hbudget : 0 ≤ Q * (Q * (d ^ 2 / b) + 8 * b ^ 3 * R) := by positivity
+  have hsquare : (Real.sqrt b *
+      Real.sqrt (Q * (Q * (d ^ 2 / b) + 8 * b ^ 3 * R))) ^ 2 =
+      Q ^ 2 * d ^ 2 + 8 * Q * b ^ 4 * R := by
+    rw [mul_pow, Real.sq_sqrt hb.le, Real.sq_sqrt hbudget]
+    field_simp
+  have hd2 : d ^ 2 ≤ r ^ 2 / 16 := by
+    have hh := (sq_le_sq₀ hd (by positivity : 0 ≤ r / 4)).mpr hdist
+    nlinarith only [hh]
+  have hQ2 : Q ^ 2 ≤ 4 := by nlinarith only [hQ, hQtwo]
+  have hpart : Q ^ 2 * d ^ 2 ≤ r ^ 2 / 4 := by
+    have hh := mul_le_mul hQ2 hd2 (sq_nonneg d) (by norm_num : (0 : ℝ) ≤ 4)
+    nlinarith only [hh]
+  have htail : 8 * Q * b ^ 4 * R ≤ r ^ 2 / 2 := by
+    have hh := mul_le_mul_of_nonneg_right hQtwo (by positivity : 0 ≤ 8 * b ^ 4 * R)
+    nlinarith only [hh, hsmall]
+  have htotal : Q ^ 2 * d ^ 2 + 8 * Q * b ^ 4 * R < r ^ 2 := by
+    linarith only [hpart, htail, sq_pos_of_pos hr]
+  have hnn := mul_nonneg (Real.sqrt_nonneg b)
+    (Real.sqrt_nonneg (Q * (Q * (d ^ 2 / b) + 8 * b ^ 3 * R)))
+  apply (sq_lt_sq₀ hnn hr.le).mp
+  rw [hsquare]
+  exact htotal
+
+theorem exists_contMDiff_curve_energy_eq_and_radius_bound
+    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
+    (C b r : ℝ) (hb : 0 < b) (hr : 0 < r)
+    (x y : M) (hdist : riemannianEDistOf g x y ≤ ENNReal.ofReal (r / 4))
+    (htime : 2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2 ≤ Real.log 2)
+    (hsmall : 32 * b ^ 4 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C ≤ r ^ 2) :
+    ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α 0 = x ∧ α b = y ∧
+      curveEnergy g α 0 b = (riemannianEDistOf g x y).toReal ^ 2 / b ∧
+      Real.sqrt b * Real.sqrt
+        (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
+          (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
+            curveEnergy g α 0 b + 8 * b ^ 3 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C)) < r := by
+  have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hdist
+  obtain ⟨α, hα, h0, h1, henergy⟩ := exists_contMDiff_curve_energy_eq_riemannianEDistOf_sq_div
+    g hg x y hfin b hb
+  refine ⟨α, hα, h0, h1, henergy, ?_⟩
+  rw [henergy]
+  let Q := Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2)
+  let R := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
+  have hQ : Q ≤ 2 := (Real.exp_le_exp.mpr htime).trans_eq (Real.exp_log (by norm_num))
+  have hreal : (riemannianEDistOf g x y).toReal ≤ r / 4 := by
+    have hh := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
+    simpa only [ENNReal.toReal_ofReal (by positivity : 0 ≤ r / 4)] using hh
+  have hsmall' : 32 * b ^ 4 * R ≤ r ^ 2 := by simpa only [R, mul_assoc] using hsmall
+  simpa only [Q, R, mul_assoc] using radius_bound b r
+    (riemannianEDistOf g x y).toReal R Q hb hr ENNReal.toReal_nonneg
+    hreal (by positivity) (Real.exp_pos _).le hQ hsmall'
+
 end DifferentialGeometry.Geometry.Riemannian

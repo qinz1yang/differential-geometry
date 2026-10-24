@@ -15,7 +15,7 @@ noncomputable section
 
 universe u uE uH
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 def witnessLambda (eps : ℝ) : ℝ := (1 - eps)⁻¹

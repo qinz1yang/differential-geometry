@@ -1,13 +1,15 @@
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
+import DifferentialGeometry.Analysis.Spectral.HilbertScale.Continuity
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.DominatedConvergence
 
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry
 
-open Bundle Manifold MeasureTheory Set Filter
-open scoped Manifold Topology ContDiff ENNReal BigOperators
+open _root_.Bundle Manifold MeasureTheory Set Filter
+open scoped Manifold _root_.Topology ContDiff ENNReal BigOperators
 
 namespace Analysis
 namespace Parabolic
@@ -41,69 +43,108 @@ theorem tensorHs_continuousOn_of_coeff_of_higher_mass
       tensorSobolevWeight (I := I) (M := M) i σ' * (φ i t) ^ 2 ≤ Cmaj i) :
     ContinuousOn W s := by
   classical
-  set negWeight : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => tensorSobolevWeight (I := I) (M := M) i (-(σ' - σ)) with hnegWeight
-  have hnegWeight_sum : Summable negWeight :=
-    tensorEigen_summable_negpow (I := I) (M := M) g (σ' - σ) hσσ'
-  set U : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
-    fun i => (negWeight i + Cmaj i) / 2 with hU
-  have hU_sum : Summable U :=
-    ((hnegWeight_sum.add hCmaj).div_const 2)
-  set f : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → TensorHs (I := I) (M := M) g 0 2 σ :=
-    fun i t => φ i t •
-      tensorHsBasisVec (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i with hf
-  have hf_cont : ∀ i, ContinuousOn (f i) s := by
-    intro i
-    exact (hφ_cont i).smul continuousOn_const
-  have hf_bound : ∀ i, ∀ t ∈ s, ‖f i t‖ ≤ U i := by
-    intro i t ht
-    have hnorm : ‖f i t‖ =
-        |φ i t| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
-      rw [hf, norm_smul, Real.norm_eq_abs, norm_tensorHsBasisVec]
-    have hsq : ‖f i t‖ ^ 2 = tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2 := by
-      rw [hnorm, mul_pow, sq_abs, sq_sqrt_tensorSobolevWeight]
-      ring
-    have hsplit : tensorSobolevWeight (I := I) (M := M) i σ =
-        negWeight i * tensorSobolevWeight (I := I) (M := M) i σ' := by
+  by_cases hs : s.Nonempty
+  · obtain ⟨t₀, ht₀⟩ := hs
+    have hCmaj_nn : ∀ i, 0 ≤ Cmaj i := by
+      intro i
+      exact (mul_nonneg
+        (tensorSobolevWeight_nonneg (I := I) (M := M) i σ')
+        (sq_nonneg (φ i t₀))).trans (hmass i t₀ ht₀)
+    let C : ℝ := Real.sqrt (∑' i, Cmaj i)
+    have hC : 0 ≤ C := Real.sqrt_nonneg _
+    have hC2 : C ^ 2 = ∑' i, Cmaj i :=
+      Real.sq_sqrt (tsum_nonneg hCmaj_nn)
+    have hw : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
+        0 < tensorSobolevWeight (I := I) (M := M) i σ :=
+      fun i => tensorSobolevWeight_pos (I := I) (M := M) i σ
+    have hw' : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
+        0 < tensorSobolevWeight (I := I) (M := M) i σ' :=
+      fun i => tensorSobolevWeight_pos (I := I) (M := M) i σ'
+    have hratio_eq : (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
+        tensorSobolevWeight (I := I) (M := M) i σ /
+          tensorSobolevWeight (I := I) (M := M) i σ') =
+        fun i => tensorSobolevWeight (I := I) (M := M) i (-(σ' - σ)) := by
+      funext i
       have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
         lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-      rw [hnegWeight]
       unfold tensorSobolevWeight
-      rw [← Real.rpow_add hbase, show -(σ' - σ) + σ' = σ from by ring]
-    have hsq_le : ‖f i t‖ ^ 2 ≤ negWeight i * Cmaj i := by
-      rw [hsq, hsplit, mul_assoc]
-      exact mul_le_mul_of_nonneg_left (hmass i t ht)
-        (by rw [hnegWeight]; exact tensorSobolevWeight_nonneg (I := I) (M := M) i _)
-    have hnW_nonneg : 0 ≤ negWeight i := by
-      rw [hnegWeight]; exact tensorSobolevWeight_nonneg (I := I) (M := M) i _
-    have hC_nonneg : 0 ≤ Cmaj i :=
-      le_trans (mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ') (sq_nonneg _))
-        (hmass i t ht)
-    have hnorm_nonneg : 0 ≤ ‖f i t‖ := norm_nonneg _
-    have hsqrt : ‖f i t‖ ≤ Real.sqrt (negWeight i * Cmaj i) := by
-      rw [show ‖f i t‖ = Real.sqrt (‖f i t‖ ^ 2) from (Real.sqrt_sq hnorm_nonneg).symm]
-      exact Real.sqrt_le_sqrt hsq_le
-    have hgeom : Real.sqrt (negWeight i * Cmaj i) ≤ U i := by
-      rw [hU, Real.sqrt_mul hnW_nonneg]
-      have h2 : 2 * Real.sqrt (negWeight i) * Real.sqrt (Cmaj i) ≤
-          Real.sqrt (negWeight i) ^ 2 + Real.sqrt (Cmaj i) ^ 2 :=
-        two_mul_le_add_sq _ _
-      rw [Real.sq_sqrt hnW_nonneg, Real.sq_sqrt hC_nonneg] at h2
-      linarith
-    exact hsqrt.trans hgeom
-  have hcont_tsum : ContinuousOn (fun t => ∑' i, f i t) s :=
-    continuousOn_tsum hf_cont hU_sum (fun i t ht => hf_bound i t ht)
-  refine hcont_tsum.congr ?_
-  intro t ht
-  have hsum : HasSum
-      (fun i => (W t).coeff i •
-        tensorHsBasisVec (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i) (W t) :=
-    TensorHs.hasSum_smul_basisVec (W t)
-  have hsum' : HasSum (fun i => f i t) (W t) := by
-    refine hsum.congr_fun ?_
-    intro i
-    rw [hf, hcoeff t ht i]
-  exact (hsum'.tsum_eq).symm
+      rw [← Real.rpow_sub hbase, show σ - σ' = -(σ' - σ) by ring]
+    have hratio : Summable (fun i =>
+        tensorSobolevWeight (I := I) (M := M) i σ /
+          tensorSobolevWeight (I := I) (M := M) i σ') :=
+      hratio_eq ▸ tensorEigen_summable_negpow (I := I) (M := M) g (σ' - σ) hσσ'
+    have hmass_le : ∀ t ∈ s, ∀ i,
+        tensorSobolevWeight (I := I) (M := M) i σ' * (φ i t) ^ 2 ≤ C ^ 2 := by
+      intro t ht i
+      have hsum : Summable (fun j =>
+          tensorSobolevWeight (I := I) (M := M) j σ' * (φ j t) ^ 2) :=
+        Summable.of_nonneg_of_le
+          (fun j => mul_nonneg
+            (tensorSobolevWeight_nonneg (I := I) (M := M) j σ')
+            (sq_nonneg (φ j t)))
+          (fun j => hmass j t ht) hCmaj
+      have hterm_le := Summable.le_tsum hsum i
+        (fun j _ => mul_nonneg
+          (tensorSobolevWeight_nonneg (I := I) (M := M) j σ')
+          (sq_nonneg (φ j t)))
+      have htotal_le : (∑' j,
+          tensorSobolevWeight (I := I) (M := M) j σ' * (φ j t) ^ 2) ≤ C ^ 2 := by
+        rw [hC2]
+        exact hsum.tsum_le_tsum (fun j => hmass j t ht) hCmaj
+      exact hterm_le.trans htotal_le
+    have hbound : ∀ t ∈ s, Summable (fun i =>
+        tensorSobolevWeight (I := I) (M := M) i σ' * (φ i t) ^ 2) ∧
+        (∑' i, tensorSobolevWeight (I := I) (M := M) i σ' * (φ i t) ^ 2) ≤ C ^ 2 := by
+      intro t ht
+      refine ⟨Summable.of_nonneg_of_le
+        (fun i => mul_nonneg
+          (tensorSobolevWeight_nonneg (I := I) (M := M) i σ')
+          (sq_nonneg (φ i t)))
+        (fun i => hmass i t ht) hCmaj, ?_⟩
+      rw [hC2]
+      exact (Summable.of_nonneg_of_le
+        (fun i => mul_nonneg
+          (tensorSobolevWeight_nonneg (I := I) (M := M) i σ')
+          (sq_nonneg (φ i t)))
+        (fun i => hmass i t ht) hCmaj).tsum_le_tsum (fun i => hmass i t ht) hCmaj
+    have hscalar : ContinuousOn (fun t => ∑' i,
+        tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2) s := by
+      exact DifferentialGeometry.Analysis.Spectral.continuousOn_tsum_weighted_sq_of_coeff_of_summable_weight_ratio
+        (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
+        (w' := fun i => tensorSobolevWeight (I := I) (M := M) i σ')
+        hw hw' hratio (x := fun t i => φ i t) hφ_cont
+        (fun t ht => by
+          simpa only [hcoeff t ht] using (W t).weighted_summable)
+        hC hbound
+    let B : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ := fun i =>
+      C ^ 2 * (tensorSobolevWeight (I := I) (M := M) i σ /
+        tensorSobolevWeight (I := I) (M := M) i σ')
+    have hB : Summable B := by
+      exact hratio.mul_left (C ^ 2)
+    refine TensorHs.continuousOn_of_coeff_of_summable_bound ?_ hB ?_
+    · intro i
+      exact (hφ_cont i).congr (fun t ht => hcoeff t ht i)
+    · intro t ht i
+      rw [hcoeff t ht i]
+      have hle := hmass_le t ht i
+      have hratio_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ /
+          tensorSobolevWeight (I := I) (M := M) i σ' :=
+        div_nonneg
+          (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+          (tensorSobolevWeight_nonneg (I := I) (M := M) i σ')
+      calc
+        tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2 =
+            (tensorSobolevWeight (I := I) (M := M) i σ /
+              tensorSobolevWeight (I := I) (M := M) i σ') *
+              (tensorSobolevWeight (I := I) (M := M) i σ' * (φ i t) ^ 2) := by
+          field_simp [ne_of_gt (hw' i)]
+        _ ≤ (tensorSobolevWeight (I := I) (M := M) i σ /
+              tensorSobolevWeight (I := I) (M := M) i σ') * C ^ 2 :=
+          mul_le_mul_of_nonneg_left hle hratio_nonneg
+        _ = B i := by ring
+  · intro t ht
+    exact False.elim (hs ⟨t, ht⟩)
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem mass_le_of_compact
     (g : SmoothRiemannianMetric I M) {r s : ℕ} {σ σ' : ℝ}

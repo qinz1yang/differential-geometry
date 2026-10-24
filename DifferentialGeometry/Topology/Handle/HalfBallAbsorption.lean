@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
 import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
 import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 import DifferentialGeometry.Topology.MetricSpace.SphereNeighborhood
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartTube
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
@@ -113,25 +114,15 @@ private theorem exists_corner_rounding_support_subset
     ∃ δ > 0, ∀ ε ∈ Ioo (0 : ℝ) δ,
       (univ : Set P) ×ˢ closedBall (0 : ℝ × ℝ) ε ⊆ e.target ∧
       e.symm '' ((univ : Set P) ×ˢ closedBall (0 : ℝ × ℝ) ε) ⊆ W := by
-  let N := e.target ∩ e.symm ⁻¹' W
-  have hN : IsOpen N := e.continuousOn_symm.isOpen_inter_preimage e.open_target hW
-  have hzeroN : (univ : Set P) ×ˢ {(0 : ℝ × ℝ)} ⊆ N := by
-    intro p hp
-    exact ⟨hzero hp, hKW (mem_image_of_mem _ hp)⟩
-  obtain ⟨A, B, _, hB, hA, hB0, hAB⟩ := generalized_tube_lemma
-    (isCompact_univ (X := P)) (isCompact_singleton (x := (0 : ℝ × ℝ))) hN hzeroN
-  obtain ⟨δ, hδ, hδB⟩ := Metric.isOpen_iff.mp hB 0 (hB0 (mem_singleton _))
-  have hbox {ε : ℝ} (hε : ε ∈ Ioo 0 δ) :
-      (univ : Set P) ×ˢ closedBall (0 : ℝ × ℝ) ε ⊆ N := by
-    intro p hp
-    apply hAB
-    refine ⟨hA hp.1, hδB ?_⟩
-    exact (closedBall_subset_ball hε.2) hp.2
+  obtain ⟨δ, hδ, htarget, hWimage⟩ :=
+    OpenPartialHomeomorph.exists_pos_closedBall_subset_of_compact_chart e hzero hW hKW
   refine ⟨δ, hδ, ?_⟩
   intro ε hε
-  refine ⟨fun p hp => (hbox hε hp).1, ?_⟩
+  have hsub : closedBall (0 : ℝ × ℝ) ε ⊆ closedBall (0 : ℝ × ℝ) δ :=
+    closedBall_subset_closedBall hε.2.le
+  refine ⟨fun p hp => htarget ⟨hp.1, hsub hp.2⟩, ?_⟩
   rintro x ⟨p, hp, rfl⟩
-  exact (hbox hε hp).2
+  exact hWimage ⟨p, ⟨hp.1, hsub hp.2⟩, rfl⟩
 
 private theorem exists_halfBall_attachment_roof
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]

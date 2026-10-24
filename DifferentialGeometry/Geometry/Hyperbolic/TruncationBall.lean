@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
 import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.CuspVolume
+import DifferentialGeometry.Geometry.Metric.VolumeGrowth
 
 set_option autoImplicit false
 
@@ -226,10 +228,18 @@ theorem volume_riemannianBallOf_cuspMap_le {H : FiniteVolumeHyperbolicModel.{u}}
       Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ *
           ENNReal.ofReal (Real.exp (r - p.2.val 0)) := by
-  have h := MeasureTheory.measure_mono (μ :=
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric)
-      (Tr.riemannianBallOf_cuspMap_subset_tail i p hr hrs)
-  rw [Tr.volume_image_cusp_tail i (sub_nonneg.mpr hrs.le), neg_sub] at h
-  exact h
+  exact DifferentialGeometry.Geometry.Metric.ExponentialCylindricalEnd.volume_ball_le
+    H.metric (hyperbolicCuspEnd Tr i)
+    (fun p {r} hr hrs => Tr.riemannianBallOf_cuspMap_subset_tail i p hr hrs)
+    (fun {a} ha => by
+      change Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+          (Tr.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0}) =
+        Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus
+          (Tr.cusp i).torusMetric (Set.univ : Set Topology.Torus) *
+        ENNReal.ofReal (Real.exp (-(1 : ℝ) * a) / 1)
+      rw [Tr.volume_image_cusp_tail i ha]
+      congr 1
+      norm_num)
+    p hr hrs
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation

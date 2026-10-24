@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
+import DifferentialGeometry.Analysis.Integration.L2.Tensor.SlotPermutation
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent riemannianFiberNormSq
@@ -1309,58 +1310,6 @@ private lemma ricSmooth_basis (g : SmoothRiemannianMetric I M) (x : M) :
   refine ⟨basisOfLinearIndependentOfCardEqFinrank he_li hcard, fun i => ?_⟩
   exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i
 
-omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-  [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-private lemma ricSwap_point (g : SmoothRiemannianMetric I M)
-    (A B : SmoothCcTensor g 0 4) (x : M) :
-    tensorInnerPointwise (I := I) (M := M) g 0 4 x (A.toFun x)
-        ((domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) B).toFun x) =
-      tensorInnerPointwise (I := I) (M := M) g 0 4 x
-        ((domDomCongrSection (I := I) g
-          (Equiv.swap (0 : Fin 4) 1) A).toFun x) (B.toFun x) := by
-  classical
-  let e : Fin (Module.finrank Real E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g x i x
-  obtain ⟨bse, hbse0⟩ := ricSmooth_basis (I := I) (M := M) g x
-  have hbse : ∀ i, bse i = e i := by
-    simpa only [e] using hbse0
-  have horth : ∀ a b, g.inner x (e a) (e b) =
-      if a = b then (1 : Real) else 0 :=
-    fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g x a b
-  rw [ricInner0 (I := I) (M := M) g 4 A
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) B)
-      x e bse hbse horth,
-    ricInner0 (I := I) (M := M) g 4
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) A)
-      B x e bse hbse horth]
-  simp_rw [domDomCongrSection_unitModel,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  let sigma : Equiv.Perm (Fin 4) := Equiv.swap (0 : Fin 4) 1
-  let tau : (Fin 4 → Fin (Module.finrank Real E)) ≃
-      (Fin 4 → Fin (Module.finrank Real E)) :=
-    Equiv.arrowCongr sigma.symm
-      (Equiv.refl (Fin (Module.finrank Real E)))
-  refine Fintype.sum_equiv tau
-    (fun J =>
-      unitModel (I := I) (M := M) g 4 A x
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k))) *
-        unitModel (I := I) (M := M) g 4 B x
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (e (J (sigma k)))))
-    (fun J =>
-      unitModel (I := I) (M := M) g 4 A x
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (e (J (sigma k)))) *
-        unitModel (I := I) (M := M) g 4 B x
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k))))
-    (fun J => ?_)
-  have htau : tau J = fun k => J (sigma k) := by
-    funext k
-    simp [tau, sigma, Equiv.arrowCongr]
-  rw [htau]
-  simp [sigma]
-
 omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem ricSwap_l2 (g : SmoothRiemannianMetric I M)
     (A B : SmoothCcTensor g 0 4) :
@@ -1370,11 +1319,12 @@ theorem ricSwap_l2 (g : SmoothRiemannianMetric I M)
       tensorL2Inner (I := I) (M := M) g 0 4
         (domDomCongrSection (I := I) g
           (Equiv.swap (0 : Fin 4) 1) A).toFun B.toFun := by
-  classical
-  unfold tensorL2Inner
-  refine MeasureTheory.integral_congr_ae
-    (Filter.Eventually.of_forall fun x => ?_)
-  exact ricSwap_point (I := I) (M := M) g A B x
+  have hsymm : (Equiv.swap (0 : Fin 4) 1).symm = Equiv.swap (0 : Fin 4) 1 := by
+    ext i
+    fin_cases i <;> rfl
+  simpa only [hsymm] using
+    tensorL2Inner_domDomCongr (I := I) (M := M) g A B
+      (Equiv.swap (0 : Fin 4) 1)
 
 omit [NeZero (Module.finrank Real E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in

@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import Mathlib.Topology.Instances.Matrix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
+import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Filter Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology Bundle BigOperators Matrix
+open scoped Manifold ContDiff _root_.Topology Bundle BigOperators Matrix
 
 universe u uE uH
 
@@ -313,18 +314,10 @@ theorem mvfderiv_metricPairing_eq_zero_of_metricCompatible {n : ℕ} {x : M} {w 
     (hV : ∀ a, MDiffAt (fun y => (⟨y, V a y⟩ : TotalSpace E (TangentSpace I : M → Type _))) x)
     (hpar : ∀ a, cov (V a) x w = 0) (a b : Fin n) :
     mvfderiv I (fun p => g.inner p (V a p) (V b p)) x w = 0 := by
-  let F : M → ℝ := fun p => g.inner p (V a p) (V b p)
-  have h1 : (mfderiv I 𝓘(ℝ) F x) w = 0 := by
-    have h := hmc (Y := V a) (Z := V b) (x := x) (hV a) (hV b) (Set.mem_univ x) w
-    rw [hpar a, hpar b] at h
-    have hz : (g.inner x) (0 : TangentSpace I x) (V b x) + (g.inner x) (V a x) 0 = 0 := by
-      simp
-    rw [hz] at h
-    exact h
-  have h2 : mvfderiv I F x w = 0 := by
-    rw [mvfderiv_eq_mfderiv_apply]
-    exact h1
-  exact h2
+  have h := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
+    (I := I) hmc (x := x) w (hV a) (hV b)
+  rw [hpar a, hpar b] at h
+  simpa using h
 
 theorem mvfderiv_basisInvMetric_eq_zero_of_parallel_frame {n : ℕ} {x : M} {w : TangentSpace I x}
     (g : SmoothRiemannianMetric I M)

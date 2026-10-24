@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
 import DifferentialGeometry.Geometry.Metric.Defs
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointHessian
+import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 set_option autoImplicit false
 
@@ -520,19 +522,17 @@ theorem hessFun_lRegularizedAction_endpointBranch
         (covDerivAlong (I := I) (S.base.metric (T - b ^ 2))
           (fun s ↦ alpha (A0, s)) J b) Z := by
   dsimp only
-  obtain ⟨U, hUopen, hyU, hsmooth, _hsource, _hparam, _hgrad⟩ :=
+  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let branch : M → Real := fun y ↦
+    lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
+  obtain ⟨U, hUopen, hyU, hsmooth, hsource, hparam, hgrad⟩ :=
     exists_gradient_lRegularizedAction_endpointBranch
       S hS T a b hab hVopen hA0V hKopen hKconn
       haK hbK hstart halpha hreg hEuler hinj
-  have hhess := hessFun_eq_cov_local (I := I)
-    (S.base.metric (T - b ^ 2)) hUopen hsmooth hyU Y Z
-  have hcov := covDerivAlong_gradient_lRegularizedAction_endpointBranch
-    S hS T a b hab hVopen hA0V hKopen
-    hKconn haK hbK hstart halpha hreg hEuler hinj Y
-  simp only [gradient_eq_gradFun] at hcov
-  exact hhess.trans (congrArg
-    (fun Q : TangentSpace I (alpha (A0, b)) ↦
-      (S.base.metric (T - b ^ 2)).inner (alpha (A0, b)) Q Z) hcov)
+  exact hess_endpointAction_eq_covDeriv (I := I) (S.base.metric (T - b ^ 2))
+    hVopen hA0V hKopen hKconn haK hbK hab halpha hloc branch U hUopen hyU hsmooth
+    hsource hparam (fun y hy => by simpa only [lVelocity] using hgrad y hy) Y Z
+
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -973,17 +973,19 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       g.inner y (covDerivAlong (I := I) g beta Jm b) Y at hh
     exact hh.trans (congrArg
       (fun U : TangentSpace I y ↦ g.inner y U Y) hcovEq)
-  calc
-    hessFun (I := I) (S.base.metric (T - b ^ 2))
-        (fun q ↦ lRegularizedAction S T
-          (fun s ↦ alpha
-            ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse q, s))
-          a b) (alpha (A0, b)) Y Y =
-      hessFun (I := I) g branch y Y Y := rfl
-    _ = g.inner y (covDerivAlong (I := I) g beta J b) Y := hbranch
-    _ = 2 * lRegularizedIndex S T beta J J a b := hJJend.symm
-    _ ≤ 2 * lRegularizedIndex S T beta W W a b :=
-      mul_le_mul_of_nonneg_left hJleW (by norm_num)
-    _ = 2 * lRegularizedIndex S T (fun s ↦ alpha (A0, s)) W W a b := rfl
+  have hgreen : g.inner y (covDerivAlong (I := I) g beta J b) (W b) =
+      2 * lRegularizedIndex S T beta J J a b := by
+    rw [hWb]
+    exact hJJend.symm
+  have hbranchW : hessFun (I := I) g branch (beta b) (W b) (W b) =
+      g.inner (beta b) (covDerivAlong (I := I) g beta J b) (W b) := by
+    rw [hWb]
+    exact hbranch
+  have hmain := hess_endpointAction_le_two_index (I := I) g
+    (branch := branch) (gamma := beta) (W := W) (J := J) (Q := Q) (b := b)
+    (fun A B => lRegularizedIndex S T beta A B a b)
+    hbranchW hgreen hdecomp hQQNonneg
+  simpa only [y, g, branch, beta, hWb] using hmain
+
 
 end DifferentialGeometry.RicciFlow.Perelman

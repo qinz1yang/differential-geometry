@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerOrderTerms
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.RicciTerms
+import DifferentialGeometry.Analysis.Estimates.QuadraticSeminorm
 
 noncomputable section
 
@@ -160,42 +161,13 @@ private theorem covariantJetNormSq_weighted_five_term_sum_le
     (hY5 : covariantJetNormSq (I := I) (M := M) g 2 Y5 ≤ Z5 ^ 2) :
     covariantJetNormSq (I := I) (M := M) g 2 (((((-2 : ℝ) • Y1 + Y2) + Y3) + Y4) + Y5) ≤
       (4 * (2 * Z1 + Z2 + Z3 + Z4 + Z5)) ^ 2 := by
-  have hj1 : covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • Y1) ≤ (2 * Z1) ^ 2 := by
-    rw [covariantJetNormSq_smul]
-    have h4 : ((-2 : ℝ)) ^ 2 = 4 := by norm_num
-    have he : (2 * Z1) ^ 2 = 4 * Z1 ^ 2 := by ring
-    rw [h4, he]
-    exact mul_le_mul_of_nonneg_left hY1 (by norm_num)
-  have h12 : covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • Y1 + Y2) ≤
-      2 * ((2 * Z1) ^ 2 + Z2 ^ 2) := by
-    exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 ((-2 : ℝ) • Y1) Y2).trans
-      (mul_le_mul_of_nonneg_left (add_le_add hj1 hY2) (by norm_num))
-  have h123 : covariantJetNormSq (I := I) (M := M) g 2 (((-2 : ℝ) • Y1 + Y2) + Y3) ≤
-      2 * (2 * ((2 * Z1) ^ 2 + Z2 ^ 2) + Z3 ^ 2) := by
-    exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 ((-2 : ℝ) • Y1 + Y2) Y3).trans
-      (mul_le_mul_of_nonneg_left (add_le_add h12 hY3) (by norm_num))
-  have h1234 : covariantJetNormSq (I := I) (M := M) g 2 ((((-2 : ℝ) • Y1 + Y2) + Y3) + Y4) ≤
-      2 * (2 * (2 * ((2 * Z1) ^ 2 + Z2 ^ 2) + Z3 ^ 2) + Z4 ^ 2) := by
-    exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 (((-2 : ℝ) • Y1 + Y2) + Y3) Y4).trans
-      (mul_le_mul_of_nonneg_left (add_le_add h123 hY4) (by norm_num))
-  have hfin : covariantJetNormSq (I := I) (M := M) g 2 (((((-2 : ℝ) • Y1 + Y2) + Y3) + Y4) + Y5) ≤
-      2 * (2 * (2 * (2 * ((2 * Z1) ^ 2 + Z2 ^ 2) + Z3 ^ 2) + Z4 ^ 2) + Z5 ^ 2) := by
-    exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 ((((-2 : ℝ) • Y1 + Y2) + Y3) + Y4) Y5).trans
-      (mul_le_mul_of_nonneg_left (add_le_add h1234 hY5) (by norm_num))
-  have h2g : (0 : ℝ) ≤ 2 * Z1 := mul_nonneg (by norm_num) hZ1
-  have hsq : (2 * Z1) ^ 2 + Z2 ^ 2 + Z3 ^ 2 + Z4 ^ 2 + Z5 ^ 2 ≤
-      (2 * Z1 + Z2 + Z3 + Z4 + Z5) ^ 2 := by
-    have e1 := sq_add_sq_le_sq_add_of_nonneg (a := 2 * Z1) (b := Z2) h2g hZ2
-    have e2 := sq_add_sq_le_sq_add_of_nonneg (a := 2 * Z1 + Z2) (b := Z3) (add_nonneg h2g hZ2) hZ3
-    have e3 := sq_add_sq_le_sq_add_of_nonneg (a := 2 * Z1 + Z2 + Z3) (b := Z4)
-      (add_nonneg (add_nonneg h2g hZ2) hZ3) hZ4
-    have e4 := sq_add_sq_le_sq_add_of_nonneg (a := 2 * Z1 + Z2 + Z3 + Z4) (b := Z5)
-      (add_nonneg (add_nonneg (add_nonneg h2g hZ2) hZ3) hZ4) hZ5
-    linarith only [e1, e2, e3, e4]
-  have hexp : 2 * (2 * (2 * (2 * ((2 * Z1) ^ 2 + Z2 ^ 2) + Z3 ^ 2) + Z4 ^ 2) + Z5 ^ 2) ≤
-      16 * ((2 * Z1) ^ 2 + Z2 ^ 2 + Z3 ^ 2 + Z4 ^ 2 + Z5 ^ 2) := by
-    linarith only [sq_nonneg Z3, sq_nonneg Z4, sq_nonneg Z5]
-  exact hfin.trans (hexp.trans ((mul_le_mul_of_nonneg_left hsq (by norm_num)).trans_eq (by ring)))
+  exact DifferentialGeometry.Analysis.quadratic_seminorm_five_term_weighted_le
+    (fun S => covariantJetNormSq (I := I) (M := M) g 2 S)
+    (fun S => DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_nonneg
+      (I := I) (M := M) g (m := 2) S)
+    (fun S V => covariantJetNormSq_add_le (I := I) (M := M) g 2 S V)
+    (fun c S => covariantJetNormSq_smul (I := I) (M := M) g 2 c S)
+    hZ1 hZ2 hZ3 hZ4 hZ5 hY1 hY2 hY3 hY4 hY5
 
 theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)

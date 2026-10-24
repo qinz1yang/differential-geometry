@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
-open scoped _root_.Manifold ContDiff Bundle
+open scoped _root_.Manifold ContDiff _root_.Bundle
 
 universe u uE uH
 

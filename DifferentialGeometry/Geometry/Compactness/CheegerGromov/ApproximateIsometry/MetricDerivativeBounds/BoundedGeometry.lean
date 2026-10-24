@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Eucl
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 
 set_option autoImplicit false
 
@@ -764,7 +765,14 @@ private theorem chart_local_norm_le
     intro v
     rw [hB z v v]
     exact hequiv v
-  apply metricDerivNorm_le_of_iterCovComp_le V Gv gv a z hbnd hequivV
+  apply metricDerivNorm_pullbackMetric_le V Gv gv Q B a z hbnd
+    (fun w => by
+      ext u v
+      exact hQ w u v)
+    (fun w => by
+      ext u v
+      exact hB w u v)
+    hequivV
   intro slots
   let frame : Fin (Module.finrank Real E) →
       (w : V) → TangentSpace 𝓘(Real, E) w := fun i _ ↦ e i
@@ -873,27 +881,14 @@ private theorem chart_local_norm_le
     rfl
   have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
+  rw [hchrEq]
   calc
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
-        (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
-        (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-          (Geometry.Connection.leviCivitaConnectionOfMetric
-            (I := 𝓘(Real, E)) gv)
-          (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
-          (constantBasis_isLocalFrameOn V
-            (stdOrthonormalBasis Real E).toBasis) w)
-        (frameComp0S (I := 𝓘(Real, E))
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv)
-          (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i))
-        a z slots| =
-      |iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ e i) (fun w ↦ Gamma (w : E))
-        (fun w ↦ base (w : E)) a z slots| := by
-          simp only [e, frame, hchrEq, hbaseEq]
-    _ = |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
+        (fun w ↦ base (w : E)) a z slots| =
+      |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
         Gamma base a (z : E) slots| := congrArg abs hres
-    _ ≤ bnd := by simpa only [e, Gamma, base] using hcomp slots
+    _ ≤ bnd := by simpa only [base] using hcomp slots
 
 theorem BoundedGeometryNormalChartData.fwd_norm_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)

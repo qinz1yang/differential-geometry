@@ -1,5 +1,8 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+import DifferentialGeometry.Topology.FundamentalGroup.Circle
+import DifferentialGeometry.Topology.FundamentalGroup.Product
+import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 set_option autoImplicit false
 
@@ -10,14 +13,11 @@ namespace DifferentialGeometry.Topology
 universe u
 
 theorem not_simplyConnectedSpace_sphereTwoTimesCircle :
-    ¬ SimplyConnectedSpace SphereTwoTimesCircle := by
-  intro h
-  let := h
-  let p : SphereTwoTimesCircle := Classical.choice inferInstance
-  obtain ⟨e⟩ := exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle p
-  have hZ : Subsingleton (Multiplicative ℤ) := e.symm.injective.subsingleton
-  exact Int.zero_ne_one (Multiplicative.ofAdd.injective
-    (hZ.elim (Multiplicative.ofAdd (0 : ℤ)) (Multiplicative.ofAdd (1 : ℤ))))
+    ¬ SimplyConnectedSpace SphereTwoTimesCircle :=
+  not_simplyConnectedSpace_prod_of_not_simplyConnectedSpace
+    (X := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    (Y := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)
+    (not_simplyConnectedSpace_of_homeomorph_circle circleSphereOneHomeomorph.symm)
 
 theorem not_simplyConnectedSpace_sphereTwoTimesCircleLift :
     ¬ SimplyConnectedSpace sphereTwoTimesCircleLift.Carrier := by

@@ -117,6 +117,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Fibration.PuncturedTotalSpace
 
 set_option autoImplicit false
 
@@ -287,7 +288,7 @@ theorem rawFibreSelectedComparison_apply (x : G.rawFibrePreimagePiece K ι hι i
 
 end Selected
 
-include hβ hopen hrange in
+include hβ hsource hUi hopen hrange in
 private theorem selected_fibration :
     Nonempty (CircleFibration K (G.rawFibrePreimagePiece K ι hι i)) ∧
       ConnectedSpace (G.rawFibrePreimagePiece K ι hι i) := by
@@ -299,7 +300,132 @@ private theorem selected_fibration :
     K ι hι hrange B b hb hbij hbrange
   let et := e.trans (topOpensDiffeomorph (I := R.model) R.Carrier).symm
   let H := (F.fibreRestriction B b hb.isEmbedding.injective hb.contMDiff hbij).ofDiffeomorph et
-  exact ⟨⟨H⟩, e.symm.surjective.connectedSpace e.symm.continuous⟩
+  refine ⟨⟨H⟩, ?_⟩
+  let U : Set G.cutCarrier.Carrier := G.components.piece i
+  let Acl : Set G.cutCarrier.Carrier := φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}
+  let Aop : Set G.cutCarrier.Carrier := φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1}
+  have hUopen : IsOpen U := (G.components.piece i).isOpen
+  have hdiscSource : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} ⊆ φ.source := by
+    intro p hp
+    rw [hsource]
+    exact ⟨hβ (by change ‖p.1.down‖ ≤ 3; exact le_trans hp (by norm_num)), mem_univ p.2⟩
+  have hAclU : Acl ⊆ U := by
+    rintro x ⟨p, hp, rfl⟩
+    exact (hUi (φ.map_source (hdiscSource hp))).1
+  have hdiscSet : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
+      ((Homeomorph.ulift.symm : ℂ ≃ₜ PlaneLift.{u}) '' Metric.closedBall (0 : ℂ) 1) ×ˢ
+        (univ : Set Circle) := by
+    ext p
+    rcases p with ⟨⟨z⟩, t⟩
+    simp [Metric.mem_closedBall, dist_zero_right, Homeomorph.ulift]
+  have hdiscCompact : IsCompact {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} := by
+    rw [hdiscSet]
+    exact ((isCompact_closedBall (0 : ℂ) 1).image Homeomorph.ulift.symm.continuous).prod
+      isCompact_univ
+  have hAclClosed : IsClosed Acl :=
+    (hdiscCompact.image_of_continuousOn
+      (φ.contMDiffOn.continuousOn.mono hdiscSource)).isClosed
+  have hdiscInterior : interior {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
+      {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1} := by
+    rw [hdiscSet, interior_prod_eq, interior_univ, ← Homeomorph.image_interior,
+      interior_closedBall (0 : ℂ) one_ne_zero]
+    ext p
+    rcases p with ⟨⟨z⟩, t⟩
+    simp [Metric.mem_ball, dist_zero_right, Homeomorph.ulift]
+  have hAclInt : interior Acl = Aop := by
+    have h := DifferentialGeometry.Geometry.Fibration.image_interior_of_subset_source
+      φ.toOpenPartialHomeomorph hdiscSource
+    change φ '' interior {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} = interior Acl at h
+    rw [hdiscInterior] at h
+    simpa [Acl, Aop] using h.symm
+  have hAclFrontier : frontier Acl =
+      φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} := by
+    rw [frontier, hAclClosed.closure_eq, hAclInt]
+    ext y
+    constructor
+    · rintro ⟨hyT, hyOpen⟩
+      obtain ⟨p, hp, rfl⟩ := hyT
+      refine ⟨p, ?_, rfl⟩
+      exact le_antisymm hp (not_lt.mp fun hlt => hyOpen ⟨p, hlt, rfl⟩)
+    · rintro ⟨p, hp, rfl⟩
+      refine ⟨⟨p, le_of_eq hp, rfl⟩, ?_⟩
+      rintro ⟨q, hq, heq⟩
+      have hq' : ‖q.1.down‖ < 1 := hq
+      have hp' : ‖p.1.down‖ = 1 := hp
+      have hqsrc : q ∈ φ.source := hdiscSource (le_of_lt hq')
+      have hpsrc : p ∈ φ.source := hdiscSource (le_of_eq hp')
+      have hqp : q = p := φ.toPartialEquiv.injOn hqsrc hpsrc heq
+      subst q
+      exact (ne_of_lt hq') hp'
+  have hSphere : IsConnected (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1}) := by
+    have hset : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} =
+        ((Homeomorph.ulift.symm : ℂ ≃ₜ PlaneLift.{u}) '' Metric.sphere (0 : ℂ) 1) ×ˢ
+          (univ : Set Circle) := by
+      ext p
+      rcases p with ⟨⟨z⟩, t⟩
+      simp [Homeomorph.ulift]
+    have hbase : IsConnected
+        (((Homeomorph.ulift.symm : ℂ ≃ₜ PlaneLift.{u}) '' Metric.sphere (0 : ℂ) 1) ×ˢ
+          (univ : Set Circle)) :=
+      ((isConnected_sphere
+        (Module.one_lt_rank_of_one_lt_finrank (by simp)) (0 : ℂ) zero_le_one).image _
+          (Homeomorph.ulift.symm.continuous.continuousOn)).prod
+        (isConnected_univ : IsConnected (univ : Set Circle))
+    have hconnSet : IsConnected {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} := by
+      rw [hset]
+      exact hbase
+    have hsourceSet : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ = 1} ⊆ φ.source := by
+      intro p hp
+      have hp' : ‖p.1.down‖ = 1 := hp
+      exact hdiscSource (le_of_eq hp')
+    exact hconnSet.image φ (φ.contMDiffOn.continuousOn.mono hsourceSet)
+  have hfront : IsConnected (frontier (Subtype.val ⁻¹' Acl : Set U)) := by
+    rw [← hUopen.isOpenMap_subtype_val.preimage_frontier_eq_frontier_preimage
+      continuous_subtype_val Acl, hAclFrontier]
+    refine hSphere.preimage_of_isOpenMap Subtype.val_injective hUopen.isOpenMap_subtype_val ?_
+    rintro x hx
+    obtain ⟨p, hp, rfl⟩ := hx
+    have hp' : ‖p.1.down‖ = 1 := hp
+    exact ⟨⟨φ p, hAclU ⟨p, le_of_eq hp', rfl⟩⟩, rfl⟩
+  have hconnU : IsConnected (interior (Subtype.val ⁻¹' Acl : Set U))ᶜ :=
+    @DifferentialGeometry.Geometry.Fibration.isConnected_compl_openTube U _
+      (G.components.connected i) _ hfront
+  have hinteriorU : interior (Subtype.val ⁻¹' Acl : Set U) = Subtype.val ⁻¹' Aop := by
+    rw [← hUopen.isOpenMap_subtype_val.preimage_interior_eq_interior_preimage
+      continuous_subtype_val Acl, hAclInt]
+  let A : Set G.cutCarrier.Carrier := {x | x ∈ U ∧ x ∉ Aop}
+  have hAeq : A = Subtype.val '' ((interior (Subtype.val ⁻¹' Acl : Set U))ᶜ) := by
+    ext x
+    constructor
+    · rintro ⟨hxU, hxAop⟩
+      refine ⟨⟨x, hxU⟩, ?_, rfl⟩
+      rw [hinteriorU]
+      exact hxAop
+    · rintro ⟨y, hy, rfl⟩
+      refine ⟨y.property, ?_⟩
+      rw [hinteriorU] at hy
+      exact hy
+  have hAconn : IsConnected A := by
+    rw [hAeq]
+    exact hconnU.image Subtype.val continuous_subtype_val.continuousOn
+  have hpre : (ι ⁻¹' A : Set K.Carrier) = (G.rawFibrePreimagePiece K ι hι i : Set K.Carrier) := by
+    ext x
+    constructor
+    · intro hx
+      exact hx.1
+    · intro hx
+      refine ⟨hx, ?_⟩
+      have hxr : ι x ∈ range ι := mem_range_self x
+      rwa [hrange] at hxr
+  have hAsub : A ⊆ range ι := by
+    rintro x ⟨-, hx⟩
+    rw [hrange]
+    exact hx
+  let eι := hι.isEmbedding.homeomorphOfSubsetRange hAsub
+  let eRaw : G.rawFibrePreimagePiece K ι hι i ≃ₜ A :=
+    (Homeomorph.setCongr hpre.symm).trans eι
+  let : ConnectedSpace A := Subtype.connectedSpace hAconn
+  exact eRaw.symm.surjective.connectedSpace eRaw.symm.continuous
 
 private theorem rawFibreInteriorConnected (U : TopologicalSpace.Opens K.Carrier)
     (hc : ConnectedSpace U) : ConnectedSpace (K.pieceInterior U) := by
@@ -324,7 +450,7 @@ theorem exists_rawFibreComponents :
       ∃ hc : D.count = G.components.count,
         ∀ (j : Fin G.components.count) (x : K.Carrier),
           x ∈ D.piece (Fin.cast hc.symm j) ↔ ι x ∈ G.components.piece j := by
-  obtain ⟨⟨Hselected⟩, hselected⟩ := G.selected_fibration i β hβ φ hopen K ι hι hrange
+  obtain ⟨⟨Hselected⟩, hselected⟩ := G.selected_fibration i β hβ φ hsource hUi hopen K ι hι hrange
   have hc (j : Fin G.components.count) :
       ConnectedSpace (G.rawFibrePreimagePiece K ι hι j) := by
     by_cases hji : j = i

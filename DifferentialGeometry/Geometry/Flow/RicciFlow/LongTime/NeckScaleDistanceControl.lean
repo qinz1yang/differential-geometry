@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistCFinalP6DC2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HIPropagationP6HP
+import DifferentialGeometry.Analysis.Calculus.OrderedRingBounds
 
 set_option autoImplicit false
 
@@ -19,20 +20,17 @@ theorem two_max_lt_of_scaleK {n C R Q : ℝ} (hn : max 245 (2 * C) < n + 1) (hR 
   have h245 : (245 : ℝ) < n + 1 := lt_of_le_of_lt (le_max_left _ _) hn
   have h2C : 2 * C < n + 1 := lt_of_le_of_lt (le_max_right _ _) hn
   have hn0 : (0 : ℝ) < n + 1 := by linarith
-  have hM1 : n + 1 ≤ max (n + 1) Q := le_max_left _ _
-  have hMQ : Q ≤ max (n + 1) Q := le_max_right _ _
   have h3 : (3 : ℝ) / ((1 : ℝ) / 100) ^ 2 = 30000 := by norm_num
-  rw [h3]
-  rcases le_total 30000 (C * R) with h | h
-  · rw [max_eq_right h]
-    have h1 : 2 * C * R < (n + 1) * R := mul_lt_mul_of_pos_right h2C hR
-    have h2 : (n + 1) * R ≤ (n + 1) * max (n + 1) Q :=
-      mul_le_mul_of_nonneg_left (hRQ.trans hMQ) hn0.le
-    linarith
-  · rw [max_eq_left h]
-    have h1 : (n + 1) * (n + 1) ≤ (n + 1) * max (n + 1) Q :=
-      mul_le_mul_of_nonneg_left hM1 hn0.le
+  have hA : 2 * (3 / ((1 : ℝ) / 100) ^ 2) < (n + 1) ^ 2 := by
+    rw [h3]
+    have h1 : (245 : ℝ) * 245 < 245 * (n + 1) :=
+      mul_lt_mul_of_pos_left h245 (by norm_num)
+    have h2 : (245 : ℝ) * (n + 1) < (n + 1) * (n + 1) :=
+      mul_lt_mul_of_pos_right h245 hn0
     nlinarith
+  exact DifferentialGeometry.Analysis.two_mul_max_lt_mul_max
+    (A := 3 / ((1 : ℝ) / 100) ^ 2) (C := C) (R := R) (Q := Q) (s := n + 1)
+    hn0 hR hRQ h2C hA
 
 theorem sepWK_of_scaleK {K : ℕ → RetainedCoreHistory.{u}} {T₀ Q R : ℕ → ℝ}
     {σ : ℕ → ℝ} {p : ℕ → CutoffParameters}

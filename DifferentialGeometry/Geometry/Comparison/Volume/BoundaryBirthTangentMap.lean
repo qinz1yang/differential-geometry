@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetr
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
 
 set_option autoImplicit false
 

@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegulari
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -55,80 +56,6 @@ private theorem fiber_contDiffOn_Icc_finiteOrder
   rw [contMDiffOn_iff_contDiffOn] at hcomp
   exact hcomp
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem partialSnd_contMDiffOn_Icc_finiteOrder
-    (f : M → ℝ → ℝ) {T : ℝ} (N : ℕ)
-    (hf : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((N : WithTop ℕ∞) + 1)
-      (fun p : M × ℝ => f p.1 p.2) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (N : WithTop ℕ∞)
-      (fun p : M × ℝ => derivWithin (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2)
-      ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) := by
-  rcases le_or_gt T 0 with hT0 | hT0
-  · have hzero : Set.EqOn
-        (fun p : M × ℝ => derivWithin (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2)
-        (fun _ : M × ℝ => (0 : ℝ)) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) := by
-      intro p hp
-      have hnacc : ¬ AccPt p.2 (Filter.principal (Set.Icc (0 : ℝ) T)) := by
-        rw [accPt_principal_iff_nhdsWithin]
-        have hempty : Set.Icc (0 : ℝ) T \ {p.2} = ∅ := by
-          rw [Set.eq_empty_iff_forall_notMem]
-          intro y hy
-          exact hy.2 (Set.mem_singleton_iff.mpr
-            ((Set.subsingleton_Icc_of_ge hT0) hy.1 hp.2))
-        rw [hempty, nhdsWithin_empty]
-        exact not_neBot.mpr rfl
-      exact derivWithin_zero_of_not_accPt hnacc
-    exact (contMDiffOn_const (c := (0 : ℝ))).congr hzero
-  have hUM : UniqueMDiffOn 𝓘(ℝ, ℝ) (Set.Icc (0 : ℝ) T) :=
-    (uniqueDiffOn_Icc hT0).uniqueMDiffOn
-  have hrw : (fun p : M × ℝ => derivWithin (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2) =
-      fun p : M × ℝ =>
-        (mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2) (1 : ℝ) := by
-    funext p
-    rw [mfderivWithin_eq_fderivWithin]
-    exact (fderivWithin_derivWithin (𝕜 := ℝ) (f := fun s => f p.1 s)
-      (s := Set.Icc (0 : ℝ) T) (x := p.2)).symm
-  rw [hrw]
-  intro p₀ hp₀
-  have hf' : ContMDiffWithinAt ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ)
-      ((N : WithTop ℕ∞) + 1)
-      (Function.uncurry (fun (p : M × ℝ) (s : ℝ) => f p.1 s))
-      (((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ×ˢ Set.Icc (0 : ℝ) T) (p₀, p₀.2) := by
-    have harg : ContMDiffWithinAt ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
-        ((N : WithTop ℕ∞) + 1)
-        (fun q : (M × ℝ) × ℝ => (q.1.1, q.2))
-        (((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ×ˢ Set.Icc (0 : ℝ) T) (p₀, p₀.2) :=
-      (contMDiffWithinAt_fst.fst).prodMk contMDiffWithinAt_snd
-    have hmaps : Set.MapsTo (fun q : (M × ℝ) × ℝ => (q.1.1, q.2))
-        (((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ×ˢ Set.Icc (0 : ℝ) T)
-        ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-      fun q hq => ⟨Set.mem_univ _, hq.2⟩
-    exact (hf (p₀.1, p₀.2) ⟨Set.mem_univ _, hp₀.2⟩).comp (p₀, p₀.2) harg hmaps
-  have h_apply :=
-    ContMDiffWithinAt.mfderivWithin_apply
-      (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
-      (f := fun (p : M × ℝ) (s : ℝ) => f p.1 s)
-      (g := fun p : M × ℝ => p.2) (g₁ := fun p : M × ℝ => p)
-      (g₂ := fun _ : M × ℝ => (1 : ℝ))
-      (t := (Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)
-      (u := Set.Icc (0 : ℝ) T)
-      (v := (Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)
-      (x₀ := p₀) (n := (N : WithTop ℕ∞) + 1) (m := (N : WithTop ℕ∞))
-      hf'
-      contMDiffWithinAt_snd contMDiffWithinAt_id contMDiffWithinAt_const le_rfl
-      (Set.mapsTo_id _) hp₀
-      (fun q hq => hq.2) hUM
-  rw [inTangentCoordinates_model_space
-    (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
-    (f := fun p : M × ℝ => p.2)
-    (g := fun p : M × ℝ => f p.1 p.2)
-    (ϕ := fun p : M × ℝ =>
-      (mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
-        (fun s => f p.1 s) (Set.Icc (0 : ℝ) T) p.2))
-    (x₀ := p₀)] at h_apply
-  exact h_apply
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem hasDerivWithinAt_integral_param_Icc_finiteOrder
     (μ : Measure M) [IsFiniteMeasure μ] (f : M → ℝ → ℝ) {T : ℝ} (hT : 0 < T)
@@ -145,7 +72,8 @@ private theorem hasDerivWithinAt_integral_param_Icc_finiteOrder
       ((Set.univ : Set M) ×ˢ s) := hf.continuousOn
   have hFd_joint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((0 : ℕ) : WithTop ℕ∞)
       (fun p : M × ℝ => Fd p.1 p.2) ((Set.univ : Set M) ×ˢ s) :=
-    partialSnd_contMDiffOn_Icc_finiteOrder f 0
+    partialSnd_contMDiffOn (I := I) (M := M) (s := Set.Icc (0 : ℝ) T)
+      (uniqueDiffOn_Icc hT).uniqueMDiffOn 0 f
       (by rw [Nat.cast_zero, zero_add]; exact hf)
   have hFd_cont : ContinuousOn (fun p : M × ℝ => Fd p.1 p.2)
       ((Set.univ : Set M) ×ˢ s) := hFd_joint.continuousOn
@@ -291,7 +219,8 @@ theorem contDiffOn_integral_of_jointContMDiffOn_Icc_finiteOrder
             μ f hT hf1 ht₀).derivWithin (hUD t₀ ht₀)
         refine ContDiffOn.congr ?_ hderiv_eq
         exact ih (fun x t => derivWithin (fun s => f x s) (Set.Icc (0 : ℝ) T) t)
-          (partialSnd_contMDiffOn_Icc_finiteOrder f n hfsucc)
+          (partialSnd_contMDiffOn (I := I) (M := M) (s := Set.Icc (0 : ℝ) T)
+            (uniqueDiffOn_Icc hT).uniqueMDiffOn n f hfsucc)
 
 theorem clm_comm_iteratedDerivWithin_finiteOrder {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -337,7 +266,8 @@ theorem iteratedDerivWithin_integral_param_Icc_finiteOrder
         with hFd
       have hFd_joint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (n : WithTop ℕ∞)
           (fun p : M × ℝ => Fd p.1 p.2) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-        partialSnd_contMDiffOn_Icc_finiteOrder f n hfsucc
+        partialSnd_contMDiffOn (I := I) (M := M) (s := Set.Icc (0 : ℝ) T)
+          (uniqueDiffOn_Icc hT).uniqueMDiffOn n f hfsucc
       have hderiv_eqOn : Set.EqOn (derivWithin (fun t => ∫ x, f x t ∂μ) (Set.Icc (0 : ℝ) T))
           (fun t => ∫ x, Fd x t ∂μ) (Set.Icc (0 : ℝ) T) := by
         intro t ht

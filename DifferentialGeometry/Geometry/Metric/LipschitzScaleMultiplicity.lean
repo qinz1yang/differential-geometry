@@ -38,9 +38,9 @@ theorem card_le_of_lipschitz_scale_ball_overlap
   change dist y i < (3 * C + 2 * a) * ρ i
   nlinarith
 
-theorem exists_finite_scale_cover_with_multiplicity [CompactSpace X]
-    (μ : Measure X) (E : Set X) {ρ : X → ℝ} {Λ : NNReal} {Δ C b : ℝ}
-    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
+theorem exists_finite_scale_cover_with_multiplicity_of_compact_envelope
+    (μ : Measure X) {K E : Set X} (hK : IsCompact K) (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal}
+    {Δ C b : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
     (hΔ : 0 < Δ) (hC : 0 ≤ C) (hb : 0 ≤ b)
     (hselection : (Λ : ℝ) * Δ ≤ 1 / 100) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
     (hpos : ∀ i ∈ E, 0 < μ.real (ball i (Δ * ρ i / 3)))
@@ -52,7 +52,8 @@ theorem exists_finite_scale_cover_with_multiplicity [CompactSpace X]
       ∀ x : X, ((I ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤ b := by
   classical
   obtain ⟨I, hIE, hfin, hdisj, hcover⟩ :=
-    exists_finite_disjoint_lipschitz_scale_selection E hρ hρpos hΔ hselection
+    Metric.exists_finite_disjoint_lipschitz_scale_selection_of_compact_envelope hK hEK hρ hρpos
+      hΔ hselection
   refine ⟨I, hIE, hfin, hdisj, ?_, ?_⟩
   · intro p hp
     obtain ⟨i, hi, _, _, hc⟩ := hcover p hp
@@ -76,5 +77,21 @@ theorem exists_finite_scale_cover_with_multiplicity [CompactSpace X]
     change (T.ncard : ℝ) ≤ b
     rw [Set.ncard_eq_toFinset_card T hT]
     exact hh
+
+theorem exists_finite_scale_cover_with_multiplicity [CompactSpace X]
+    (μ : Measure X) (E : Set X) {ρ : X → ℝ} {Λ : NNReal} {Δ C b : ℝ}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
+    (hΔ : 0 < Δ) (hC : 0 ≤ C) (hb : 0 ≤ b)
+    (hselection : (Λ : ℝ) * Δ ≤ 1 / 100) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
+    (hpos : ∀ i ∈ E, 0 < μ.real (ball i (Δ * ρ i / 3)))
+    (hfinite : ∀ i ∈ E, μ (ball i ((3 * C + 2 * (Δ / 3)) * ρ i)) ≠ ∞)
+    (hcomparison : ∀ i ∈ E, μ.real (ball i ((3 * C + 2 * (Δ / 3)) * ρ i)) ≤
+      b * μ.real (ball i (Δ * ρ i / 3))) :
+    ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
+      (∀ p ∈ E, ∃ i ∈ I, ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i)) ∧
+      ∀ x : X, ((I ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤ b := by
+  simpa using exists_finite_scale_cover_with_multiplicity_of_compact_envelope μ
+    (K := univ) (E := E) isCompact_univ (subset_univ E) hρ hρpos hΔ hC hb hselection hoverlap
+    hpos hfinite hcomparison
 
 end DifferentialGeometry.MetricGeometry

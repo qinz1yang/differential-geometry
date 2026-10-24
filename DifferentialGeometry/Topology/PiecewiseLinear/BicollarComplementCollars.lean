@@ -17,6 +17,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductInterval
 
 open Set Topology
 
@@ -191,22 +192,16 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_image_prod
     (hρ : IsPLHomeomorphOn ρ (L.space ×ˢ Icc a b) W)
     (A : Geometry.SimplicialComplex ℝ E) [Finite A.faces] (hA : A.space = W) :
     IsCombinatorialManifoldWithBoundary 3 A := by
-  apply isCombinatorialManifoldWithBoundary_of_isPLBall_neighborhoods A
-  intro p hp
-  rw [hA] at hp ⊢
-  obtain ⟨⟨y, t⟩, hz, rfl⟩ := hρ.bijOn.surjOn hp
-  obtain ⟨D, hD, hDL, hDnhds⟩ :=
-    hL.exists_isPLBall_subset_of_mem_nhds hz.1 (U := univ) Filter.univ_mem
-  have hDL' : D ⊆ L.space := hDL.trans inter_subset_left
-  have hprod : IsPLBall 3 (D ×ˢ Icc a b) := isPLBall_three_prod hD (isPLBall_Icc hab)
-  have hsub : D ×ˢ Icc a b ⊆ L.space ×ˢ Icc a b := prod_mono hDL' subset_rfl
-  refine ⟨ρ '' (D ×ˢ Icc a b), hprod.of_isPLHomeomorphOn (hρ.restrict hprod.isPolyhedron hsub),
-    ?_, ?_⟩
-  · rw [← hρ.image_eq]
-    exact image_mono hsub
-  · apply hρ.image_mem_nhdsWithin hz
-    rw [nhdsWithin_prod_eq]
-    exact Filter.prod_mem_prod hDnhds self_mem_nhdsWithin
+  obtain ⟨P, hPfin, hPspace⟩ :=
+    ((isPolyhedron_space L).prod
+      (isHPolytope_Icc (a := a) (b := b)).isPolyhedron).exists_simplicialComplex
+  let _ : Finite P.faces := hPfin.to_subtype
+  have hP : IsCombinatorialManifoldWithBoundary 3 P :=
+    DifferentialGeometry.Topology.Manifold.isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc hL hab P hPspace
+  have hρP : IsPLHomeomorphOn ρ P.space A.space := by
+    rw [hPspace, hA]
+    exact hρ
+  exact hP.of_isPLHomeomorphOn hρP
 
 theorem exists_half_collar_of_eq_image_connectedComponentIn
     {L : Geometry.SimplicialComplex ℝ E} [Finite L.faces] {ρ : E × ℝ → E} {W R B : Set E}

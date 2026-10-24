@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+import DifferentialGeometry.Analysis.Parabolic.Galerkin.Energy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -94,23 +95,20 @@ theorem galerkinEnergy_deriv_identity
       -2 * galerkinEnergy (I := I) (M := M) s u (σ + 1) t +
         2 * galerkinEnergy (I := I) (M := M) s u σ t +
         2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i) := by
-  have hterm : ∀ i ∈ s,
-      tensorSobolevWeight (I := I) (M := M) i σ *
-          (2 * u t i * (-(TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i)) =
-        -2 * (tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
-          2 * (tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
-          2 * (tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i)) := by
-    intro i _
-    have halg := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
-    have hwσ1 : tensorSobolevWeight (I := I) (M := M) i (σ + 1) =
-        TensorEigenIdx.lambda (I := I) (M := M) i *
-          tensorSobolevWeight (I := I) (M := M) i σ +
-          tensorSobolevWeight (I := I) (M := M) i σ := by linarith [halg]
-    rw [hwσ1]; ring
-  rw [Finset.sum_congr rfl hterm]
-  unfold galerkinEnergy
-  rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.sum_add_distrib,
-    Finset.sum_add_distrib]
+  change (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
+      (2 * u t i *
+        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i))) =
+    -2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
+      2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
+      2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i)
+  exact DifferentialGeometry.Analysis.Parabolic.weightedEnergy_deriv_identity (s := s)
+    (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
+    (w' := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
+    (u := u t) (F := F t)
+    (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (fun i _ => by
+      have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
+      linarith)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkinEnergy_hasDerivWithinAt_ode
@@ -126,10 +124,20 @@ theorem galerkinEnergy_hasDerivWithinAt_ode
         2 * galerkinEnergy (I := I) (M := M) s u σ t +
         2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ *
           (u t i * F t i)) (Set.Ici t) t := by
-  have hderiv := galerkinEnergy_hasDerivWithinAt (I := I) (M := M)
-    s u (fun t i => -(TensorEigenIdx.lambda (I := I) (M := M) i) * u t i + F t i) σ hu
-  have hid := galerkinEnergy_deriv_identity (I := I) (M := M) s u F σ t
-  rwa [hid] at hderiv
+  change HasDerivWithinAt (fun r => ∑ i ∈ s,
+      tensorSobolevWeight (I := I) (M := M) i σ * (u r i) ^ 2)
+    (-2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (u t i) ^ 2) +
+      2 * (∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i) ^ 2) +
+      2 * ∑ i ∈ s, tensorSobolevWeight (I := I) (M := M) i σ * (u t i * F t i))
+    (Set.Ici t) t
+  exact DifferentialGeometry.Analysis.Parabolic.weightedEnergy_hasDerivWithinAt (s := s)
+    (w := fun i => tensorSobolevWeight (I := I) (M := M) i σ)
+    (w' := fun i => tensorSobolevWeight (I := I) (M := M) i (σ + 1))
+    (u := u) (F := F) (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (fun i hi => hu i hi)
+    (fun i _ => by
+      have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
+      linarith)
 
 theorem energy_hierarchy_explicit_bound
     {T c C : ℝ} {Mk Mk' : ℕ → ℝ → ℝ} {seed B0 : ℕ → ℝ}
@@ -344,59 +352,14 @@ theorem galerkin_energy_uniform_bound_perScale
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) 0 ≤ B0 k) :
     ∀ k : ℕ, ∃ Bound : ℝ, ∀ N, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t ≤ Bound := by
-  set Mfam : ℕ → ℕ → ℝ → ℝ :=
-    fun N k t => galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t
-    with hMfam
-  have hkey : ∀ N, ∀ k, ∀ t ∈ Set.Icc (0 : ℝ) T,
-      Mfam N k t ≤ gronwallBound (B0 k) ((Cmid k + 2) + 1) ((seed k) ^ 2 / 4) T := by
-    intro N
-    set Mk : ℕ → ℝ → ℝ := fun k t => Mfam N k t with hMk
-    set Mk' : ℕ → ℝ → ℝ :=
-      fun k t =>
-        -2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t +
-          2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t +
-          2 * ∑ i ∈ sseq N,
-            tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
-              (U N t i * Fseq N t i)
-      with hMk'
-    have hMnonneg : ∀ k, ∀ t ∈ Set.Icc (0 : ℝ) T, 0 ≤ Mk k t := by
-      intro k t _
-      exact galerkinEnergy_nonneg (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t
-    have hcontk : ∀ k, ContinuousOn (Mk k) (Set.Icc (0 : ℝ) T) := by
-      intro k
-      exact galerkinEnergy_continuousOn (I := I) (M := M) (sseq N) (U N)
-        (σ₀ + (k : ℝ)) (fun i hi => hcont N i hi)
-    have hderivk : ∀ k, ∀ t ∈ Set.Ico (0 : ℝ) T,
-        HasDerivWithinAt (Mk k) (Mk' k t) (Set.Ici t) t := by
-      intro k t ht
-      exact galerkinEnergy_hasDerivWithinAt_ode (I := I) (M := M) (sseq N) (U N)
-        (Fseq N) (σ₀ + (k : ℝ)) (fun i hi => hderiv N t ht i hi)
-    have hdissk : ∀ k, ∀ t ∈ Set.Ico (0 : ℝ) T,
-        Mk' k t ≤ -(2 - Cδ) * (Mk (k + 1) t) + (Cmid k + 2) * (Mk k t) +
-          seed k * Real.sqrt (Mk k t) := by
-      intro k t ht
-      have hcl := hclosure N k t ht
-      have hMk1 : Mk (k + 1) t =
-          galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t := by
-        have hσ : σ₀ + ((k + 1 : ℕ) : ℝ) = σ₀ + (k : ℝ) + 1 := by push_cast; ring
-        simp only [hMk, hMfam, hσ]
-      have hMkk : Mk k t =
-          galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t := by
-        simp only [hMk, hMfam]
-      rw [hMk', hMk1, hMkk]
-      linarith [hcl]
-    have hinitk : ∀ k, Mk k 0 ≤ B0 k := by
-      intro k
-      exact hinit N k
-    have hc : (0 : ℝ) < 2 - Cδ := by linarith
-    have hC : ∀ k, (0 : ℝ) ≤ Cmid k + 2 := by intro k; linarith [hCmid k]
-    intro k t ht
-    exact energy_hierarchy_explicit_bound_perScale (c := 2 - Cδ) (C := fun k => Cmid k + 2)
-      (Mk := Mk) (Mk' := Mk') (seed := seed) (B0 := B0)
-      hc hC hMnonneg hcontk hderivk hdissk hinitk k t ht
-  refine fun k => ⟨gronwallBound (B0 k) ((Cmid k + 2) + 1) ((seed k) ^ 2 / 4) T,
-    fun N t ht => ?_⟩
-  exact hkey N k t ht
+  refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
+    (sseq := sseq) (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
+    (tensor_lambda_nonneg (I := I) (M := M))
+    (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ hCmid hcont hderiv hclosure hinit
+  intro i σ
+  have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
+  linarith
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem galerkin_energy_uniform_bound
@@ -422,59 +385,16 @@ theorem galerkin_energy_uniform_bound
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) 0 ≤ B0 k) :
     ∀ k : ℕ, ∃ Bound : ℝ, ∀ N, ∀ t ∈ Set.Icc (0 : ℝ) T,
       galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t ≤ Bound := by
-  set Mfam : ℕ → ℕ → ℝ → ℝ :=
-    fun N k t => galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t
-    with hMfam
-  have hkey : ∀ N, ∀ k, ∀ t ∈ Set.Icc (0 : ℝ) T,
-      Mfam N k t ≤ gronwallBound (B0 k) (Cmid + 2 + 1) ((seed k) ^ 2 / 4) T := by
-    intro N
-    set Mk : ℕ → ℝ → ℝ := fun k t => Mfam N k t with hMk
-    set Mk' : ℕ → ℝ → ℝ :=
-      fun k t =>
-        -2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t +
-          2 * galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t +
-          2 * ∑ i ∈ sseq N,
-            tensorSobolevWeight (I := I) (M := M) i (σ₀ + (k : ℝ)) *
-              (U N t i * Fseq N t i)
-      with hMk'
-    have hMnonneg : ∀ k, ∀ t ∈ Set.Icc (0 : ℝ) T, 0 ≤ Mk k t := by
-      intro k t _
-      exact galerkinEnergy_nonneg (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t
-    have hcontk : ∀ k, ContinuousOn (Mk k) (Set.Icc (0 : ℝ) T) := by
-      intro k
-      exact galerkinEnergy_continuousOn (I := I) (M := M) (sseq N) (U N)
-        (σ₀ + (k : ℝ)) (fun i hi => hcont N i hi)
-    have hderivk : ∀ k, ∀ t ∈ Set.Ico (0 : ℝ) T,
-        HasDerivWithinAt (Mk k) (Mk' k t) (Set.Ici t) t := by
-      intro k t ht
-      exact galerkinEnergy_hasDerivWithinAt_ode (I := I) (M := M) (sseq N) (U N)
-        (Fseq N) (σ₀ + (k : ℝ)) (fun i hi => hderiv N t ht i hi)
-    have hdissk : ∀ k, ∀ t ∈ Set.Ico (0 : ℝ) T,
-        Mk' k t ≤ -(2 - Cδ) * (Mk (k + 1) t) + (Cmid + 2) * (Mk k t) +
-          seed k * Real.sqrt (Mk k t) := by
-      intro k t ht
-      have hcl := hclosure N k t ht
-      have hMk1 : Mk (k + 1) t =
-          galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ) + 1) t := by
-        have hσ : σ₀ + ((k + 1 : ℕ) : ℝ) = σ₀ + (k : ℝ) + 1 := by push_cast; ring
-        simp only [hMk, hMfam, hσ]
-      have hMkk : Mk k t =
-          galerkinEnergy (I := I) (M := M) (sseq N) (U N) (σ₀ + (k : ℝ)) t := by
-        simp only [hMk, hMfam]
-      rw [hMk', hMk1, hMkk]
-      linarith [hcl]
-    have hinitk : ∀ k, Mk k 0 ≤ B0 k := by
-      intro k
-      exact hinit N k
-    have hc : (0 : ℝ) < 2 - Cδ := by linarith
-    have hC : (0 : ℝ) ≤ Cmid + 2 := by linarith
-    intro k t ht
-    exact energy_hierarchy_explicit_bound (c := 2 - Cδ) (C := Cmid + 2)
-      (Mk := Mk) (Mk' := Mk') (seed := seed) (B0 := B0)
-      hc hC hMnonneg hcontk hderivk hdissk hinitk k t ht
-  refine fun k => ⟨gronwallBound (B0 k) (Cmid + 2 + 1) ((seed k) ^ 2 / 4) T,
-    fun N t ht => ?_⟩
-  exact hkey N k t ht
+  refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
+    (sseq := sseq) (lambda := fun i => TensorEigenIdx.lambda (I := I) (M := M) i)
+    (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
+    (tensor_lambda_nonneg (I := I) (M := M))
+    (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ
+    (fun _ => hCmid) hcont hderiv hclosure hinit
+  intro i σ
+  have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
+  linarith
+
 
 end Spectral
 end Analysis

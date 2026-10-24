@@ -8,6 +8,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Regularity
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Approximation
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.TensorChartBilinearData
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.FiniteSum
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroExtension
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -268,51 +270,11 @@ lemma wkpNorm_finsetSum_le_const_mul_atomSum
         (fun y => ∑ j ∈ S, F j y) (chartTargetEuclid (I := I) (M := M) α)
       ≤ ENNReal.ofReal (C * S.card)
         * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-            (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_tri := wkpNorm_sum_le (d := Module.finrank ℝ E)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) h_open S F hF
-  have h_step : ∑ j ∈ S, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (F j)
-        (chartTargetEuclid (I := I) (M := M) α)
-      ≤ ∑ _j ∈ S, ENNReal.ofReal C
-        * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-            (chartTargetEuclid (I := I) (M := M) α) := by
-    refine Finset.sum_le_sum (fun j hj => ?_)
-    refine (h_bd j hj).trans ?_
-    refine mul_le_mul_of_nonneg_left ?_ (zero_le)
-    exact Finset.single_le_sum
-      (f := fun p => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-        (chartTargetEuclid (I := I) (M := M) α))
-      (fun p _ => zero_le) (hproj j hj)
-  have h_const : ∑ _j ∈ S, ENNReal.ofReal C
-        * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-            (chartTargetEuclid (I := I) (M := M) α)
-      = (S.card : ℝ≥0∞) * (ENNReal.ofReal C
-        * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-            (chartTargetEuclid (I := I) (M := M) α)) := by
-    rw [Finset.sum_const, nsmul_eq_mul]
-  have h_cast : (S.card : ℝ≥0∞) * ENNReal.ofReal C
-      = ENNReal.ofReal (C * S.card) := by
-    rw [mul_comm C, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_natCast]
-  calc
-    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => ∑ j ∈ S, F j y) (chartTargetEuclid (I := I) (M := M) α)
-        ≤ ∑ j ∈ S, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (F j)
-            (chartTargetEuclid (I := I) (M := M) α) := h_tri
-    _ ≤ ∑ _j ∈ S, ENNReal.ofReal C
-          * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-              (chartTargetEuclid (I := I) (M := M) α) := h_step
-    _ = (S.card : ℝ≥0∞) * (ENNReal.ofReal C
-          * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-              (chartTargetEuclid (I := I) (M := M) α)) := h_const
-    _ = ((S.card : ℝ≥0∞) * ENNReal.ofReal C)
-          * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-              (chartTargetEuclid (I := I) (M := M) α) := by rw [mul_assoc]
-    _ = ENNReal.ofReal (C * S.card)
-          * ∑ p ∈ T, iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (atom p)
-              (chartTargetEuclid (I := I) (M := M) α) := by rw [h_cast]
+            (chartTargetEuclid (I := I) (M := M) α) :=
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm_finset_sum_le
+    (d := Module.finrank ℝ E) (k := K) (p := 2) (by norm_num)
+    (chartTargetEuclid_isOpen (I := I) (M := M) α) S T F atom proj hproj (C := C)
+    hF h_bd
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma memWkp_of_weakPartial_of_memWkp_succ
@@ -359,57 +321,10 @@ lemma hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off
     (hu_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
       y ∉ Kc → u y = 0) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
-      y ∉ Kc → gp y = 0 := by
-  classical
-  set V : Set EuclN := Ω \ Kc with hV_def
-  have hV_open : IsOpen V := hΩ_open.sdiff hKc_closed
-  have hV_sub : V ⊆ Ω := Set.sdiff_subset
-  have hV_meas : MeasurableSet V := hV_open.measurableSet
-  have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-  have hu_zero_V : u =ᵐ[(volume : Measure EuclN).restrict V]
-      (fun _ : EuclN => (0 : ℝ)) := by
-    have h_lift : ∀ᵐ y ∂((volume : Measure EuclN).restrict V),
-        y ∉ Kc → u y = 0 :=
-      (Measure.absolutelyContinuous_of_le
-        (Measure.restrict_mono hV_sub le_rfl)).ae_le hu_zero
-    have h_mem : ∀ᵐ y ∂((volume : Measure EuclN).restrict V), y ∈ V :=
-      ae_restrict_mem hV_meas
-    filter_upwards [h_lift, h_mem] with y hy hy_mem
-    exact hy hy_mem.2
-  have hu_w1p_V : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u V :=
-    MemW1p.mono_set hV_open hV_sub hu_w1p
-  have h_chosen_zero : chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u V
-      =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := Module.finrank ℝ E)
-      (by norm_num) hV_open hu_zero_V k
-  have h_chosen_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u V) u V :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu_w1p_V k
-  have hgp_weak_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      gp u V :=
-    DeGiorgi.HasWeakPartialDeriv.restrict hV_open hV_sub hgp_weak
-  have hgp_local_V : LocallyIntegrable gp
-      ((volume : Measure EuclN).restrict V) :=
-    (hgp_memLp.mono_measure (Measure.restrict_mono hV_sub le_rfl)).locallyIntegrable
-      (by norm_num)
-  have h_chosen_local_V : LocallyIntegrable
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u V)
-      ((volume : Measure EuclN).restrict V) :=
-    (chosenWeakPartialOrZero_memLp_of_mem hu_w1p_V k).locallyIntegrable (by norm_num)
-  have h_gp_eq : gp =ᵐ[(volume : Measure EuclN).restrict V]
-      chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u V :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hV_open hgp_weak_V h_chosen_weak
-      hgp_local_V h_chosen_local_V
-  have hgp_zero_V : gp =ᵐ[(volume : Measure EuclN).restrict V]
-      (fun _ : EuclN => (0 : ℝ)) := h_gp_eq.trans h_chosen_zero
-  have hgp_zero_V' : ∀ᵐ y ∂(volume : Measure EuclN),
-      y ∈ V → gp y = 0 := by
-    have h := (ae_restrict_iff' hV_meas).mp hgp_zero_V
-    filter_upwards [h] with y hy hy_mem
-    exact hy hy_mem
-  refine (ae_restrict_iff' hΩ_meas).mpr ?_
-  filter_upwards [hgp_zero_V'] with y hy hy_mem hy_notKc
-  exact hy ⟨hy_mem, hy_notKc⟩
+      y ∉ Kc → gp y = 0 :=
+  DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_off_of_ae_eq_zero_off
+    (d := Module.finrank ℝ E) (p := 2) (by norm_num) hΩ_open hKc_closed
+    hgp_memLp hgp_weak hu_w1p hu_zero
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

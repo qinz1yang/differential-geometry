@@ -66,11 +66,11 @@ theorem laplacian_eq_sum_abstractHessian_of_contMDiffAt_two
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.sum_eq_single i]
-  · rw [if_pos rfl, one_mul]
+  · rw [ite_eq_left rfl, one_mul]
     exact (abstractHessian_eq_inner_cov_gradientFun_of_contMDiffAt_two
       g hf (basis i) (basis i)).symm
   · intro j _ hji
-    rw [if_neg (fun hij => hji hij.symm), zero_mul]
+    rw [ite_eq_right (fun hij => hji hij.symm), zero_mul]
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 

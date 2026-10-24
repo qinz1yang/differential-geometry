@@ -154,11 +154,17 @@ theorem IsCanonicalSurface.exists_delete_closed_component [d : DecidableEq E3]
     exact Subtype.ext (hp.trans hq.symm)
   have hsep : Separates (((↑) : U → E3) ⁻¹' M₁) (((↑) : U → E3) ⁻¹' {h u})
       (((↑) : U → E3) ⁻¹' {h v}) := by
-    apply (Topology.phragmen_brouwer hZclosed hMclosed
-      (disjoint_left.mpr fun x hx hy => disjoint_left.mp hdis hx hy)
-      (hsing (h u)) (hsing (h v)) ?_).resolve_left hnon
-    rw [← preimage_union, ← hcover]
-    exact hX.separator.2
+    have hAZeq : ((↑) : U → E3) ⁻¹' M₀ \ ((↑) : U → E3) ⁻¹' Z =
+        ((↑) : U → E3) ⁻¹' M₁ := by
+      rw [← preimage_sdiff, ← hdelete]
+    have hAZ : IsClosed (((↑) : U → E3) ⁻¹' M₀ \ ((↑) : U → E3) ⁻¹' Z) :=
+      hAZeq ▸ hMclosed
+    have hsep₀ : Separates (((↑) : U → E3) ⁻¹' M₀) (((↑) : U → E3) ⁻¹' {h u})
+        (((↑) : U → E3) ⁻¹' {h v}) :=
+      hX.separator.2
+    have hsep₁ := Topology.Separates.sdiff_of_not_separates
+      hZclosed (fun x hx => hZM hx) hAZ (hsing (h u)) (hsing (h v)) hsep₀ hnon
+    exact hAZeq ▸ hsep₁
   have hfix : M₁ ∩ F = M₀ ∩ F := by
     rw [hdelete]
     ext x

@@ -16,12 +16,13 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalPositivity
 
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
@@ -47,30 +48,32 @@ private theorem positive_at_terminal_of_upperSupport
       Nonempty (DifferentialGeometry.Analysis.Parabolic.ParabolicUpperSupportAt
         (flowG S) B (fun _ _ => 0) u t y))
     (x : M) (hux : 0 < u 0 x) : 0 < u T x := by
-  have hu0 : Continuous (u 0) := by
-    apply continuousOn_univ.mp
-    exact hu.comp (continuous_const.prodMk continuous_id).continuousOn
-      (fun y _ => ⟨⟨le_rfl, hT.le⟩, mem_univ y⟩)
-  obtain ⟨K, hK, hKU, hxK, f, hf, hfx, hfout, C, ℓ, ρ, -, hℓ, hρ, hcutoff⟩ :=
-    exists_ancient_local_cubic_cutoff (a := 0) S hS hcarrier hregular x
-      (hu0.continuousAt.eventually (Ioi_mem_nhds hux))
-  obtain ⟨ε, hε, hinit⟩ := exists_initial_cubic_barrier K hK ⟨x, hxK⟩
-    hf.continuous.continuousOn hu0.continuousOn (fun y hy => hKU hy)
-    (fun y _ => hunonneg 0 ⟨le_rfl, hT.le⟩ y) hfout
-  have hutime : ContinuousOn (fun s => u s x) (Icc 0 T) :=
-    hu.comp (continuous_id.prodMk continuous_const).continuousOn
-      (fun s hs => ⟨hs, mem_univ x⟩)
-  have huend : ContinuousWithinAt (fun s => u s x) (Iio T) T := by
-    have hend := hutime T ⟨hT.le, le_rfl⟩
-    rw [ContinuousWithinAt, nhdsWithin_Icc_eq_nhdsLE hT] at hend
-    exact hend.mono_left (nhdsWithin_mono T Iio_subset_Iic_self)
-  exact (local_cubic_barrier_positive_at_terminal (flowG S) (fun _ _ => 0)
-    hT hε hℓ hρ hf K hK hfout
-    (hu.mono (prod_mono Ico_subset_Icc_self (subset_univ K)))
-    (fun t ht => hunonneg t ⟨ht.1, ht.2.le⟩) hinit hsupport
-    (fun t ht y hy => (hcutoff t ⟨ht.1.le, ht.2.le⟩ y hy).1)
-    (fun t ht y hy => (hcutoff t ⟨ht.1.le, ht.2.le⟩ y hy).2)
-    hfx huend).2
+  have hcut : ∃ (K : Set M) (f : M → ℝ) (D ℓ ρ : ℝ),
+      IsCompact K ∧ x ∈ K ∧ (∀ y, y ∈ K → y ≠ x → 0 < u 0 y) ∧
+      ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ 0 < f x ∧
+      (∀ y, y ∉ K → f y ≤ 0) ∧ 0 < ℓ ∧ 0 < ρ ∧
+      (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
+        -D ≤ heatOperatorWithDrift (flowG S) t (fun _ => 0) f y) ∧
+      (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
+        4 * ℓ * (ρ ^ 2 - f y) ≤
+          (S.base.metric t).inner y (gradientAt (flowG S) t f y)
+            (gradientAt (flowG S) t f y)) := by
+    have hu0 : Continuous (u 0) := by
+      apply continuousOn_univ.mp
+      exact hu.comp (continuous_const.prodMk continuous_id).continuousOn
+        (fun y _ => ⟨⟨le_rfl, hT.le⟩, mem_univ y⟩)
+    obtain ⟨K, hK, hKU, hxK, f, hf, hfx, hfout, C, ℓ, ρ, hC, hℓ, hρ, hbound⟩ :=
+      exists_ancient_local_cubic_cutoff (a := 0) S hS hcarrier hregular x
+        (hu0.continuousAt.eventually (Ioi_mem_nhds hux))
+    refine ⟨K, f, C, ℓ, ρ, hK, hxK, ?_, hf, hfx, hfout, hℓ, hρ, ?_, ?_⟩
+    · intro y hy hyx
+      exact hKU hy
+    · intro t ht y hfy
+      exact (hbound t ⟨ht.1.le, ht.2.le⟩ y hfy).1
+    · intro t ht y hfy
+      exact (hbound t ⟨ht.1.le, ht.2.le⟩ y hfy).2
+  exact DifferentialGeometry.Analysis.Parabolic.pos_at_right_of_nonneg_of_parabolicUpperSupport
+    (flowG S) hT hu hunonneg hsupport x hux hcut
 
 private theorem least_eigenvalue_pos_at_terminal_inner
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

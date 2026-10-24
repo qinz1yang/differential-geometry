@@ -497,9 +497,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
     chartTensor0SCovariantDerivative_partialEval_parallel_apply
       (I := I) g r s α T X hb α_input hT_pull hPartialEval_at m
   rw [h_chart0S_decomp]
-  first
-  | exact add_sub_right_comm _ _ _
-  | abel
+  exact add_sub_right_comm _ _ _
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -533,12 +531,12 @@ theorem chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun b' : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun x : M => TensorRSSpace r s I x) b' (T.toFun b')) b :=
-    T.contMDiff.contMDiffAt.mdifferentiableAt (by first | decide | simp)
+    T.contMDiff.contMDiffAt.mdifferentiableAt (by decide)
   have hX_at :
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun b' : M => TotalSpace.mk' E
           (E := fun x : M => TangentSpace I x) b' (X.toFun b')) b :=
-    X.contMDiff.contMDiffAt.mdifferentiableAt (by first | decide | simp)
+    X.contMDiff.contMDiffAt.mdifferentiableAt (by decide)
   exact chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
     (I := I) g r s α T.toFun X.toFun hb hT_at hX_at
 

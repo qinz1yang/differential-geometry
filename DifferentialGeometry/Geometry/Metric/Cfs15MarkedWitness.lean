@@ -200,3 +200,28 @@ theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace 
   nlinarith
 
 end DifferentialGeometry.MetricGeometry
+
+namespace GC.MetricGeometry
+
+open DifferentialGeometry.MetricGeometry
+
+theorem Cfs15StageOutput.linearMap_eq_zero_on_ball {H F : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
+    {r : H → ℝ} {P : H → Submodule ℝ H} (O : Cfs15StageOutput k K ε cw S T r P)
+    (J : H →L[ℝ] F) (hST : S ⊆ T)
+    (hmcb : ∀ x ∈ T, ∀ y ∈ T, dist y x ≤ 128 * ε⁻¹ * max (r y) (r x) → r y ≤ 5 / 3 * r x)
+    {τ : ℝ} (hvanish : ∀ i ∈ S, τ < r i → J i = 0 ∧ P i ≤ LinearMap.ker (J : H →ₗ[ℝ] F))
+    {y : H} (hy : y ∈ O.I) (hry : 5 / 3 * τ < r y) {w : H} (hw : w ∈ O.Z)
+    (hwy : w ∈ Metric.ball y (20 * ε⁻¹ * r y)) : J w = 0 := by
+  let v : H →L[ℝ] ℝ := (innerSL ℝ (J w)).comp J
+  have h := DifferentialGeometry.MetricGeometry.marker_eq_zero_on_zeroSet O v hST hmcb (τ := τ)
+    (fun i hi hri => by
+      obtain ⟨h0, hP⟩ := hvanish i hi hri
+      refine ⟨by simp [v, h0], fun z hz => ?_⟩
+      have hJz : J z = 0 := hP hz
+      simp [v, hJz]) hy hry hw hwy
+  simp only [v, ContinuousLinearMap.comp_apply, innerSL_apply_apply] at h
+  exact inner_self_eq_zero.mp h
+
+end GC.MetricGeometry

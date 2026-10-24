@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjectionR7E
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitzR7E
+import DifferentialGeometry.Topology.Connected.FlowLine
 
 set_option autoImplicit false
 noncomputable section
@@ -32,32 +33,14 @@ theorem collarProj_mem_interior {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib
   · rw [collarProj_of_le X hXc h]
     exact hy
   · rw [collarProj_of_ge X hXc h]
-    have hyK : ρ y ≤ hi := hKρ (interior_subset hy)
-    let P : Set N := (fun s => collarFlow X hXc s y) '' Icc 0 (ρ y - c)
-    have hPc : IsPreconnected P :=
-      isPreconnected_Icc.image _ ((continuous_collarFlow_joint X hXc).comp
-        (continuous_id.prodMk continuous_const)).continuousOn
-    have hPsub : P ⊆ interior K ∪ Kᶜ := by
-      rintro _ ⟨s, hs, rfl⟩
-      rcases hs.1.eq_or_lt with hs0 | hs0
-      · left
-        rw [← hs0]
-        change collarFlow X hXc 0 y ∈ interior K
-        rw [collarFlow_zero]
-        exact hy
-      · have hρs : ρ (collarFlow X hXc s y) = ρ y - s :=
-          rho_collarFlow X hXc hρ hdρ hβ0 hβ1 hβeq (by linarith) hs.1 (by linarith [hs.2])
-        by_contra hnot
-        rw [mem_union, not_or, mem_compl_iff, not_not] at hnot
-        have hfront : collarFlow X hXc s y ∈ frontier K := by
-          rw [frontier, hKcl.closure_eq]
-          exact ⟨hnot.2, hnot.1⟩
-        have hfr' : ρ (collarFlow X hXc s y) = hi := hfr hfront
-        linarith
-    have hP := hPc.subset_left_of_subset_union isOpen_interior hKcl.isOpen_compl
-      (disjoint_compl_right.mono_left interior_subset) hPsub
-      ⟨y, ⟨0, ⟨le_rfl, by linarith⟩, collarFlow_zero X hXc y⟩, hy⟩
-    exact hP ⟨ρ y - c, ⟨by linarith, le_rfl⟩, rfl⟩
+    exact flowLine_mem_interior_of_frontier_subset_level
+      (flow := fun s z => collarFlow X hXc s z) (x := y) (T := ρ y - c) (hi := hi)
+      ((continuous_collarFlow_joint X hXc).comp
+        (continuous_id.prodMk continuous_const))
+      (collarFlow_zero X hXc y)
+      (fun s hs => rho_collarFlow X hXc hρ hdρ hβ0 hβ1 hβeq
+        (le_trans (hKρ (interior_subset hy)) hhib) hs.1 (by linarith [hs.2]))
+      (by linarith) hKcl hKρ hfr hy
 
 include hρ hdρ hβ0 hβ1 hβeq in
 theorem collarProj_mem_Ko {K : Set N} (hKcl : IsClosed K) {hi : ℝ} (hhib : hi ≤ b)

@@ -2,6 +2,7 @@ import Mathlib.Tactic.Continuity
 import DifferentialGeometry.Topology.FundamentalGroup.Circle
 import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+import DifferentialGeometry.Topology.FundamentalGroup.Product.Slice
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology
@@ -16,8 +17,7 @@ def torusAt (r : ℝ) : C(DifferentialGeometry.Topology.Torus, TorusCylinder) :=
 
 theorem torusAt_piOne_injective (r : ℝ) (p : DifferentialGeometry.Topology.Torus) :
     Function.Injective (FundamentalGroup.map (torusAt r) p) :=
-  injective_fundamentalGroup_map_of_leftInverse (torusAt r) ContinuousMap.fst
-    (fun _ => rfl) p
+  (bijective_fundamentalGroup_map_prodMk_const p r).1
 
 def torusSlide (r s : ℝ) : (torusAt r).Homotopy (torusAt s) where
   toFun tx := (tx.2, (1 - (tx.1 : ℝ)) * r + (tx.1 : ℝ) * s)

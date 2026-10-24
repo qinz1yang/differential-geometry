@@ -14,7 +14,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-theorem tendsto_integral_heatKernel_smul {f : V → F} {x₀ : V}
+private theorem tendsto_integral_heatKernel_smul_aux {f : V → F} {x₀ : V}
     (hf : Integrable f) (hf0 : ContinuousAt f x₀) :
     Tendsto (fun t : ℝ => ∫ x : V, heatKernel t (x₀ - x) • f x)
       (𝓝[>] 0) (𝓝 (f x₀)) := by
@@ -90,7 +90,7 @@ theorem tendsto_integral_heatKernel_smul_polynomial
     apply tendsto_finsetSum
     intro k hk
     have hkN : k ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-    exact (hzero.pow k).smul (tendsto_integral_heatKernel_smul (ha k hkN) (ha0 k hkN))
+    exact (hzero.pow k).smul (tendsto_integral_heatKernel_smul_aux (ha k hkN) (ha0 k hkN))
   have hsum0 : (∑ k ∈ Finset.range (N + 1), (0 : ℝ) ^ k • a k x₀) = a 0 x₀ := by
     rw [Finset.sum_eq_single 0]
     · simp
@@ -114,6 +114,13 @@ theorem tendsto_integral_heatKernel_smul_polynomial
     convert hi' using 1
     funext x
     exact smul_comm _ _ _
+
+theorem tendsto_integral_heatKernel_smul {f : V → F} {x₀ : V}
+    (hf : Integrable f) (hf0 : ContinuousAt f x₀) :
+    Tendsto (fun t : ℝ => ∫ x : V, heatKernel t (x₀ - x) • f x)
+      (𝓝[>] 0) (𝓝 (f x₀)) := by
+  simpa using tendsto_integral_heatKernel_smul_polynomial 0 (fun _ => f) x₀
+    (fun k hk => by simpa using hf) (fun k hk => by simpa using hf0)
 
 theorem tendsto_integral_heatKernel_smul_cutoff_polynomial
     (N : ℕ) (χ : V → ℝ) (a : ℕ → V → F) (x₀ : V)

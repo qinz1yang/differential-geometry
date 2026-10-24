@@ -133,4 +133,63 @@ theorem exists_strictMono_maximal_depth (E : (ℕ → ℕ) → ℝ → Prop)
     obtain ⟨T'', hT''S, hTT''⟩ := hbdd T
     exact hdown _ _ _ hT hTT''.le hT''S.2
 
+private def nestedTailComp (tau : ℕ → ℕ → ℕ) (q : ℕ) : ℕ → (ℕ → ℕ)
+  | 0 => id
+  | n + 1 => nestedTailComp tau q n ∘ tau (q + 1 + n)
+
+private def nestedTailFactor (tau : ℕ → ℕ → ℕ) (q n : ℕ) : ℕ :=
+  nestedTailComp tau q n (q + n)
+
+theorem exists_strictMono_diagonal_of_nested (sigma tau : ℕ → ℕ → ℕ)
+    (hsigma : ∀ m, StrictMono (sigma m)) (htau : ∀ m, StrictMono (tau m))
+    (_hzero : sigma 0 = id) (hstep : ∀ m, sigma (m + 1) = sigma m ∘ tau m) :
+    ∃ d : ℕ → ℕ, StrictMono d ∧ ∀ q : ℕ, ∃ rho : ℕ → ℕ, StrictMono rho ∧
+      ∀ n : ℕ, d (q + n) = sigma q (tau q (rho n)) := by
+  classical
+  have tailComp_strict : ∀ q n, StrictMono (nestedTailComp tau q n) := by
+    intro q n
+    induction n with
+    | zero => exact strictMono_id
+    | succ n ih => exact ih.comp (htau (q + 1 + n))
+  have tailFactor_strict : ∀ q, StrictMono (nestedTailFactor tau q) := by
+    intro q
+    apply strictMono_nat_of_lt_succ
+    intro n
+    dsimp only [nestedTailFactor]
+    rw [nestedTailComp]
+    simp only [Function.comp_apply]
+    apply tailComp_strict q n
+    have hlt : q + n < q + (n + 1) := by omega
+    have hle := (htau (q + 1 + n)).id_le (q + (n + 1))
+    exact hlt.trans_le hle
+  have sigma_factor : ∀ q n, sigma (q + n + 1) =
+      sigma (q + 1) ∘ nestedTailComp tau q n := by
+    intro q n
+    induction n with
+    | zero =>
+        simp only [Nat.add_zero, nestedTailComp, Function.comp_id]
+    | succ n ih =>
+        rw [show q + (n + 1) + 1 = (q + n + 1) + 1 by omega]
+        rw [hstep (q + n + 1), ih]
+        ext x
+        simp only [nestedTailComp, Function.comp_apply]
+        rw [show q + n + 1 = q + 1 + n by omega]
+  let d : ℕ → ℕ := fun m => sigma (m + 1) m
+  have hd : StrictMono d := by
+    apply strictMono_nat_of_lt_succ
+    intro n
+    change sigma (n + 1) n < sigma (n + 1 + 1) (n + 1)
+    rw [hstep (n + 1)]
+    simp only [Function.comp_apply]
+    apply hsigma (n + 1)
+    have hle := (htau (n + 1)).id_le (n + 1)
+    exact (Nat.lt_succ_self n).trans_le hle
+  refine ⟨d, hd, fun q => ?_⟩
+  let rho : ℕ → ℕ := nestedTailFactor tau q
+  have hrho : StrictMono rho := tailFactor_strict q
+  refine ⟨rho, hrho, fun n => ?_⟩
+  have hfactor := congrFun (sigma_factor q n) (q + n)
+  rw [hstep q] at hfactor
+  simpa only [d, rho, nestedTailFactor, Function.comp_apply] using hfactor
+
 end DifferentialGeometry

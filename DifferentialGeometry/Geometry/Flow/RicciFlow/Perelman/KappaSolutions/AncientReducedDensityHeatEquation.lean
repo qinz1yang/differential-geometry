@@ -5,10 +5,11 @@ import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityFlux
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityHeatDistribution
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Integration.Integral.SubtypeSupport
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open Filter Set _root_.MeasureTheory Bundle
+open Filter Set _root_.MeasureTheory _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Integral.Measure Entropy
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
@@ -132,11 +133,8 @@ private theorem integral_subtype_comap_smul_eq_of_tsupport_subset
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a b : ℝ} (ψ : ℝ → ℝ) (f : ℝ → F) (hs : tsupport ψ ⊆ Icc a b) :
     (∫ t : Icc a b, ψ t • f t ∂volume.comap Subtype.val) =
-      ∫ t, ψ t • f t := by
-  rw [integral_subtype_comap (f := fun t => ψ t • f t) measurableSet_Icc]
-  apply setIntegral_eq_integral_of_forall_compl_eq_zero
-  intro t ht
-  rw [image_eq_zero_of_notMem_tsupport (fun h => ht (hs h)), zero_smul]
+      ∫ t, ψ t • f t :=
+  DifferentialGeometry.Analysis.integral_subtype_comap_smul_eq_of_tsupport_subset ψ f hs
 
 private theorem tendsto_ancient_cutoff_defect
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p o : F.M)

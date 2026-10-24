@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import DifferentialGeometry.Analysis.Calculus.LocalHomeomorph
 
 section
 
@@ -16,18 +17,26 @@ theorem deriv_eq_of_addCircle_coe_eventuallyEq {period : ℝ} {f g : ℝ → ℝ
     (heq : (fun y => (f y : AddCircle period)) =ᶠ[𝓝 x]
       (fun y => (g y : AddCircle period))) :
     deriv f x = deriv g x := by
-  obtain ⟨U, hU, hxU, hinj⟩ :=
-    (AddCircle.isLocalHomeomorph_coe period).isLocallyInjective (f x - g x)
+  let c : ℝ := f x - g x
   have hpoint : (f x : AddCircle period) = (g x : AddCircle period) := heq.self_of_nhds
-  have hzero : ((f x - g x : ℝ) : AddCircle period) = 0 := by
+  have hc : (c : AddCircle period) = 0 := by
+    dsimp only [c]
     rw [AddCircle.coe_sub, hpoint, sub_self]
-  have hfun : f =ᶠ[𝓝 x] (fun y => g y + (f x - g x)) := by
-    filter_upwards [(hf.sub hg).eventually (hU.mem_nhds hxU), heq] with y hy heqy
-    have hyzero : ((f y - g y : ℝ) : AddCircle period) = 0 := by
-      rw [AddCircle.coe_sub, heqy, sub_self]
-    have hconst : f y - g y = f x - g x := hinj hy hxU (hyzero.trans hzero.symm)
-    exact (sub_eq_iff_eq_add.mp hconst).trans (add_comm _ _)
-  rw [hfun.deriv_eq, deriv_add_const]
+  have hshift (y : ℝ) : ((g y + c : ℝ) : AddCircle period) = (g y : AddCircle period) := by
+    rw [AddCircle.coe_add, hc, add_zero]
+  have hfg : f x = g x + c := by
+    dsimp only [c]
+    ring
+  have heq' : (fun y => (f y : AddCircle period)) =ᶠ[𝓝 x]
+      (fun y => ((g y + c : ℝ) : AddCircle period)) := by
+    filter_upwards [heq] with y hy
+    rw [hshift y]
+    exact hy
+  have hderiv := DifferentialGeometry.Analysis.deriv_eq_of_eventuallyEq_comp_localHomeomorph
+    (p := fun y : ℝ => (y : AddCircle period)) (AddCircle.isLocalHomeomorph_coe period)
+    hf (hg.add continuousAt_const) hfg heq'
+  change deriv f x = deriv (fun y => g y + c) x at hderiv
+  rwa [deriv_add_const] at hderiv
 
 end DifferentialGeometry.Topology
 

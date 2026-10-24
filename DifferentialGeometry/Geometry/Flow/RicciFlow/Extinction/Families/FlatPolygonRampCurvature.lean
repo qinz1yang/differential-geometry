@@ -21,6 +21,7 @@ import DifferentialGeometry.Topology.LoopSpace.RegularTopology
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
+import DifferentialGeometry.Analysis.Calculus.Variation.UnimodalArctan
 
 section
 
@@ -82,51 +83,12 @@ theorem FlatteningProfile.intervalIntegral_abs_deriv_arctan_mul_le_pi (P : Flatt
     {c lambda : ℝ} (hc : 0 ≤ c) (hlambda : 0 < lambda) :
     (∫ y in (0 : ℝ)..1, |deriv (fun y : ℝ => Real.arctan (c * P.psi y / lambda)) y|)
       ≤ Real.pi := by
-  set g : ℝ → ℝ := fun y => Real.arctan (c * P.psi y / lambda) with hg
-  have hcoef : 0 ≤ c / lambda := div_nonneg hc hlambda.le
-  have hflat : ∀ y : ℝ, c * P.psi y / lambda = (c / lambda) * P.psi y := fun y => by ring
-  have hpsi0 : P.psi 0 = 0 := by simpa [iteratedDeriv_zero] using P.flat_zero 0
-  have hpsi1 : P.psi 1 = 0 := by simpa [iteratedDeriv_zero] using P.flat_one 0
-  have hg0 : g 0 = 0 := by
-    simp only [hg]
-    rw [hpsi0, mul_zero, zero_div, Real.arctan_zero]
-  have hg1 : g 1 = 0 := by
-    simp only [hg]
-    rw [hpsi1, mul_zero, zero_div, Real.arctan_zero]
-  have hgmono : MonotoneOn g (Icc (0 : ℝ) (1 / 2)) := by
-    intro x hx y hy hxy
-    simp only [hg]
-    rw [hflat x, hflat y, Real.arctan_le_arctan_iff]
-    exact mul_le_mul_of_nonneg_left (P.monotone_first_half hx hy hxy) hcoef
-  have hganti : AntitoneOn g (Icc (1 / 2 : ℝ) 1) := by
-    intro x hx y hy hxy
-    have hx1 : (1 - x) ∈ Icc (0 : ℝ) (1 / 2) := ⟨by linarith [hx.2], by linarith [hx.1]⟩
-    have hy1 : (1 - y) ∈ Icc (0 : ℝ) (1 / 2) := ⟨by linarith [hy.2], by linarith [hy.1]⟩
-    have h1 : P.psi x = P.psi (1 - x) := (P.symmetric x ⟨by linarith [hx.1], hx.2⟩).symm
-    have h2 : P.psi y = P.psi (1 - y) := (P.symmetric y ⟨by linarith [hy.1], hy.2⟩).symm
-    have h3 : P.psi (1 - y) ≤ P.psi (1 - x) := P.monotone_first_half hy1 hx1 (by linarith)
-    simp only [hg]
-    rw [hflat x, hflat y, Real.arctan_le_arctan_iff, h1, h2]
-    exact mul_le_mul_of_nonneg_left h3 hcoef
-  have hleq : g (1 / 2) ≤ Real.pi / 2 := (Real.arctan_lt_pi_div_two _).le
-  have hleft : (∫ x in (0 : ℝ)..(1 / 2), |deriv g x|) ≤ Real.pi / 2 := by
-    have h := intervalIntegral_abs_deriv_le_sub_of_monotoneOn (by norm_num : (0 : ℝ) ≤ 1 / 2) hgmono
-    rw [hg0, sub_zero] at h
-    exact h.trans hleq
-  have hright : (∫ x in (1 / 2 : ℝ)..1, |deriv g x|) ≤ Real.pi / 2 := by
-    have h := intervalIntegral_abs_deriv_le_sub_of_antitoneOn (by norm_num : (1 / 2 : ℝ) ≤ 1) hganti
-    rw [hg1, sub_zero] at h
-    exact h.trans hleq
-  have hgdiff : ContDiff ℝ ∞ g := by
-    rw [hg]
-    exact contDiff_arctan_psi_mul_div P c lambda
-  have hcont : Continuous (fun x : ℝ => |deriv g x|) := (hgdiff.continuous_deriv (by norm_num)).abs
-  have hsplit : (∫ x in (0 : ℝ)..1, |deriv g x|) =
-      (∫ x in (0 : ℝ)..(1 / 2), |deriv g x|) + (∫ x in (1 / 2 : ℝ)..1, |deriv g x|) :=
-    (intervalIntegral.integral_add_adjacent_intervals
-      (hcont.intervalIntegrable _ _) (hcont.intervalIntegrable _ _)).symm
-  rw [hsplit]
-  linarith
+  exact DifferentialGeometry.Analysis.intervalIntegral_abs_deriv_arctan_comp_le_pi
+    (psi := P.psi) (c := c) (lambda := lambda)
+    (P.smooth.of_le (by norm_num))
+    (by simpa only [iteratedDeriv_zero] using P.flat_zero 0)
+    (by simpa only [iteratedDeriv_zero] using P.flat_one 0)
+    P.symmetric P.monotone_first_half hc hlambda
 
 theorem FlatteningProfile.intervalIntegral_abs_deriv_arctan_mul_pos (P : FlatteningProfile)
     {c lambda : ℝ} (hc : 0 < c) (hlambda : 0 < lambda) :

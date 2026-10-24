@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Embedding.LinearEquiv
 import DifferentialGeometry.Topology.Morse.CriticalSet
 import DifferentialGeometry.Topology.Morse.RegularLevel.Family
 import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+import DifferentialGeometry.Topology.Embedding.RegularLevelStraightening
 
 open Set Manifold
 open scoped ContDiff
@@ -60,74 +61,95 @@ theorem exists_height_preserving_regular_slab_diffeomorph_at
       (∀ t ∈ Icc a b,
         D '' (heightLift t '' (range e ∩ {z | z 2 = c})) = range e ∩ {z | z 2 = t}) ∧
       ∃ K : Set EuclideanThree, IsCompact K ∧ K ⊆ {z | z 2 ∈ W} ∧ EqOn D id Kᶜ := by
-  let f : SphereTwo → ℝ := fun x => e x 2
-  have hf : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ f :=
-    (EuclideanSpace.proj 2).contMDiff.comp he.contMDiff
-  have hcompact : IsCompact (f ⁻¹' Icc a b) :=
-    (isClosed_Icc.preimage hf.continuous).isCompact
-  obtain ⟨Φ, hΦ, _, _, htrans⟩ := exists_diffeomorph_family_level_transport hf hcompact hr
-  have hra (x : SphereTwo) (hx : e x 2 = a) := hr x (by rw [hx]; exact ⟨le_rfl, hc.1.trans hc.2⟩)
-  obtain ⟨C, S, hinc, _, _, _⟩ := exists_height_level_manifold he a hra
-  let _ := C
-  let _ := S
-  let L := {x : SphereTwo // f x = a}
-  let : CompactSpace L :=
-    isCompact_iff_compactSpace.mp (isClosed_eq hf.continuous continuous_const).isCompact
-  let A := EuclideanSpace.equivProdLast (𝕜 := ℝ) 2
-  let H : ℝ × L → EuclideanSpace ℝ (Fin 2) × ℝ := fun p => A (e (Φ p.1 p.2.val))
-  have hH : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, MorseModel 1))
-      𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ H :=
-    A.contDiff.contMDiff.comp (he.contMDiff.comp (hΦ.comp (contMDiff_fst.prodMk
-      (hinc.contMDiff.comp contMDiff_snd))))
-  have hHemb (t : ℝ) : IsSmoothEmbedding 𝓘(ℝ, MorseModel 1)
-      𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞ (fun x => H (t, x)) := by
-    have hD :=
-      DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
-      (Φ t).isLocalDiffeomorph (Φ t).injective
-    exact (he.comp (hD.comp hinc (by simp)) (by simp)).continuousLinearEquiv_comp A
-  have hheight (t : ℝ) (ht : t ∈ Icc a b) (x : L) : (H (t, x)).2 = t :=
-    (htrans t ht).1.subset ⟨x.val, x.property, rfl⟩
-  obtain ⟨P, hPheight, hPc, hPe, _, K, hK, hKW, hPfix⟩ :=
-    exists_height_preserving_diffeomorph_of_level_family_at hc hH.contMDiffOn
-      (fun t _ => hHemb t) hheight
-      isOpen_univ (subset_univ _) hW habW
+  let A : EuclideanThree ≃L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+    EuclideanSpace.equivProdLast 2
+  let e' : SphereTwo → EuclideanSpace ℝ (Fin 2) × ℝ := A ∘ e
+  have he' : IsSmoothEmbedding (𝓡 2)
+      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) ∞ e' :=
+    he.continuousLinearEquiv_comp A
+  have hr' : ∀ x, (e' x).2 ∈ Icc a b →
+      mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun y => (e' y).2) x ≠ 0 := by
+    intro x hx
+    exact hr x (by simpa [e', A] using hx)
+  obtain ⟨P, hPheight, hPc, hPlevels, K, hK, hKW, hPfix⟩ :=
+    Manifold.exists_height_preserving_regular_slab_diffeomorphism (n := 1)
+      (E := EuclideanSpace ℝ (Fin 2)) (M := SphereTwo) he' hc hr' hW habW
   let D := A.toDiffeomorph.trans (P.trans A.symm.toDiffeomorph)
-  have hDe (t : ℝ) (ht : t ∈ Icc a b) (x : L) :
-      D (heightLift t (e (Φ c x.val))) = e (Φ t x.val) := by
-    change A.symm (P (A (A.symm ((A (e (Φ c x.val))).1, t)))) = _
-    rw [A.apply_symm_apply]
-    change A.symm (P ((H (c, x)).1, t)) = _
-    rw [hPe t ht x]
-    exact A.symm_apply_apply _
-  refine ⟨D, ?_, ?_, ?_, A.symm '' K, hK.image A.symm.continuous, ?_, ?_⟩
-  · intro z
-    change (A.symm (P (A z))) 2 = z 2
-    exact (EuclideanSpace.equivProdLast_symm_last 2 _).trans (hPheight (A z))
-  · intro z hz
-    change A.symm (P (A z)) = z
-    have hAz : A z = ((A z).1, c) := Prod.ext rfl hz
-    rw [hAz, hPc, ← hAz, A.symm_apply_apply]
-  · intro t ht
+  have hA_range : A '' (range e ∩ {z : EuclideanThree | z 2 = c}) =
+      range e' ∩ {z : EuclideanSpace ℝ (Fin 2) × ℝ | z.2 = c} := by
     ext z
     constructor
-    · rintro ⟨_, ⟨_, ⟨⟨x, rfl⟩, hx⟩, rfl⟩, rfl⟩
-      obtain ⟨y, hy, hyx⟩ := (htrans c hc).1.symm.subset hx
-      rw [← hyx, hDe t ht ⟨y, hy⟩]
-      exact ⟨mem_range_self _, hheight t ht ⟨y, hy⟩⟩
+    · rintro ⟨y, ⟨⟨x, rfl⟩, hx⟩, rfl⟩
+      exact ⟨⟨x, rfl⟩, by simpa [e', A] using hx⟩
     · rintro ⟨⟨x, rfl⟩, hx⟩
-      obtain ⟨y, hy, hyx⟩ := (htrans t ht).1.symm.subset hx
-      refine ⟨heightLift t (e (Φ c y)),
-        ⟨e (Φ c y), ⟨mem_range_self _, hheight c hc ⟨y, hy⟩⟩, rfl⟩, ?_⟩
-      rw [hDe t ht ⟨y, hy⟩, hyx]
-  · rintro z ⟨y, hy, rfl⟩
-    change ((EuclideanSpace.equivProdLast 2).symm y) (Fin.last 2) ∈ W
-    rw [EuclideanSpace.equivProdLast_symm_last]
-    exact (hKW hy).2
-  · intro z hz
-    have hzK : A z ∉ K := fun h => hz ⟨A z, h, A.symm_apply_apply z⟩
+      exact ⟨e x, ⟨mem_range_self x, by simpa [e', A] using hx⟩, rfl⟩
+  have hA_range_t (t : ℝ) : A.symm '' (range e' ∩ {z | z.2 = t}) =
+      range e ∩ {z : EuclideanThree | z 2 = t} := by
+    ext z
+    constructor
+    · rintro ⟨y, ⟨⟨x, rfl⟩, hx⟩, rfl⟩
+      refine ⟨?_, by simpa [e', A] using hx⟩
+      simp [e', A]
+    · rintro ⟨⟨x, rfl⟩, hx⟩
+      refine ⟨e' x, ⟨⟨x, rfl⟩, by simpa [e', A] using hx⟩, ?_⟩
+      simp [e']
+  have hA_lift (t : ℝ) (z : EuclideanThree) :
+      A (heightLift t z) = Manifold.heightLift t (A z) := by
+    ext <;> simp [heightLift, Manifold.heightLift, A]
+  have hset (t : ℝ) :
+      A '' (heightLift t '' (range e ∩ {z : EuclideanThree | z 2 = c})) =
+        Manifold.heightLift t '' (range e' ∩ {z | z.2 = c}) := by
+    calc
+      A '' (heightLift t '' (range e ∩ {z : EuclideanThree | z 2 = c})) =
+          (A ∘ heightLift t) '' (range e ∩ {z : EuclideanThree | z 2 = c}) := by
+        rw [image_comp]
+      _ = (Manifold.heightLift t ∘ A) '' (range e ∩ {z : EuclideanThree | z 2 = c}) := by
+        congr 1
+        funext z
+        exact hA_lift t z
+      _ = Manifold.heightLift t '' (A '' (range e ∩ {z : EuclideanThree | z 2 = c})) := by
+        rw [image_comp]
+      _ = Manifold.heightLift t '' (range e' ∩ {z | z.2 = c}) := by
+        rw [hA_range]
+  have hDheight (z : EuclideanThree) : (D z).ofLp 2 = z.ofLp 2 := by
+    have h1 : (A.symm (P (A z))).ofLp 2 = (P (A z)).2 := by
+      simpa [A] using EuclideanSpace.equivProdLast_symm_last 2 (P (A z))
+    change (A.symm (P (A z))).ofLp 2 = z.ofLp 2
+    rw [h1, hPheight (A z)]
+    exact EuclideanSpace.equivProdLast_snd 2 z
+  have hDc (z : EuclideanThree) (hz : z.ofLp 2 = c) : D z = z := by
     change A.symm (P (A z)) = z
-    rw [hPfix hzK]
-    exact A.symm_apply_apply z
+    have hAz : A z = ((A z).1, c) := Prod.ext rfl (by simpa [A] using hz)
+    have hPz : P (A z) = A z := by
+      rw [hAz]
+      exact hPc ((A z).1, c) rfl
+    rw [hPz, A.symm_apply_apply]
+  refine ⟨D, hDheight, hDc, ?_, A.symm '' K, hK.image A.symm.continuous, ?_, ?_⟩
+  · intro t ht
+    calc
+      D '' (heightLift t '' (range e ∩ {z : EuclideanThree | z 2 = c})) =
+          A.symm '' (P '' (A '' (heightLift t '' (range e ∩ {z : EuclideanThree | z 2 = c})))) := by
+        rw [show D = A.toDiffeomorph.trans (P.trans A.symm.toDiffeomorph) from rfl]
+        change (A.symm ∘ P ∘ A) '' _ = _
+        rw [image_comp, image_comp]
+      _ = A.symm '' (P '' (Manifold.heightLift t '' (range e' ∩ {z | z.2 = c}))) := by
+        rw [hset]
+      _ = A.symm '' (range e' ∩ {z | z.2 = t}) := by
+        rw [hPlevels t ht]
+      _ = range e ∩ {z : EuclideanThree | z 2 = t} := hA_range_t t
+  · rintro z ⟨y, hy, rfl⟩
+    change (A.symm y).ofLp 2 ∈ W
+    have hyW := hKW hy
+    have h1 : (A.symm y).ofLp 2 = y.2 := by
+      simpa [A] using EuclideanSpace.equivProdLast_symm_last 2 y
+    rw [h1]
+    exact hyW
+  · intro z hz
+    change A.symm (P (A z)) = z
+    have hzK : A z ∉ K := fun h => hz ⟨A z, h, A.symm_apply_apply z⟩
+    have hfix := hPfix hzK
+    rw [hfix]
+    simp
 
 theorem exists_height_preserving_regular_slab_diffeomorph
     {e : SphereTwo → EuclideanThree}

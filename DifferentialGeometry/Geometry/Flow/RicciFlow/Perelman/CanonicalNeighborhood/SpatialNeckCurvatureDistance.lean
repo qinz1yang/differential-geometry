@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Neck.SpatialChart
 import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Metric.WeightedDistance
+import DifferentialGeometry.Topology.Connected.Antipodal
 
 set_option autoImplicit false
 noncomputable section
@@ -26,34 +28,17 @@ theorem SpatialNeck.scalar_distance_lower_bound (nk : SpatialNeck g eps x)
     (hnear : dist x y ≤ c / (2 * Real.sqrt (metricScalarAt g x))) :
     (1 - 4323 * eps) * c ^ 2 / 4 ≤
       metricScalarAt g y * dist q (y : UniformSpace.Completion M) ^ 2 := by
-  have hc : 0 ≤ c := by
-    have h := (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 2)
-      (Real.sqrt_pos.mpr nk.Q_pos))).mp (dist_nonneg.trans hnear)
-    simpa only [zero_mul] using h
-  have hroot : c ≤ Real.sqrt (metricScalarAt g x) * dist q (x : UniformSpace.Completion M) := by
-    apply (sq_le_sq₀ hc (mul_nonneg (Real.sqrt_nonneg _) dist_nonneg)).mp
-    rw [mul_pow, Real.sq_sqrt nk.Q_pos.le]
-    exact hquant
-  have hnear' : dist x y ≤ dist q (x : UniformSpace.Completion M) / 2 := by
-    apply hnear.trans
-    apply (div_le_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 2) (Real.sqrt_pos.mpr nk.Q_pos))).mpr
-    linarith only [hroot]
-  have htriangle := dist_triangle q (y : UniformSpace.Completion M) (x : UniformSpace.Completion M)
-  rw [UniformSpace.Completion.dist_eq, dist_comm y x] at htriangle
-  have hdist : dist q (x : UniformSpace.Completion M) / 2 ≤
-      dist q (y : UniformSpace.Completion M) := by linarith only [htriangle, hnear']
   have hfactor : 0 ≤ 1 - 4323 * eps := by linarith only [hsmall]
   have hlow := (nk.scalar_bounds_on_image_window hy).1
-  have hnonneg : 0 ≤ metricScalarAt g y :=
-    (mul_nonneg hfactor nk.Q_pos.le).trans hlow
-  calc
-    (1 - 4323 * eps) * c ^ 2 / 4 ≤
-        ((1 - 4323 * eps) * metricScalarAt g x) *
-          (dist q (x : UniformSpace.Completion M) / 2) ^ 2 := by
-      nlinarith only [mul_le_mul_of_nonneg_left hquant hfactor]
-    _ ≤ metricScalarAt g y * dist q (y : UniformSpace.Completion M) ^ 2 :=
-      mul_le_mul hlow (pow_le_pow_left₀ (div_nonneg dist_nonneg (by norm_num)) hdist 2)
-        (sq_nonneg _) hnonneg
+  have hball : (y : UniformSpace.Completion M) ∈
+      Metric.closedBall (x : UniformSpace.Completion M)
+        (c / (2 * Real.sqrt (metricScalarAt g x))) := by
+    rw [Metric.mem_closedBall, UniformSpace.Completion.dist_eq, dist_comm]
+    exact hnear
+  exact DifferentialGeometry.Analysis.Metric.mul_dist_sq_lower_of_le_on_ball
+    (w := fun _ => metricScalarAt g y) (x := (x : UniformSpace.Completion M))
+    (y := (y : UniformSpace.Completion M)) (q := q) (lam := metricScalarAt g x)
+    (c := c) (δ := 4323 * eps) nk.Q_pos hfactor hlow hquant hball
 
 theorem SpatialNeck.central_sphere_dist_lt_endpoint_sum (nk : SpatialNeck g eps x)
     (hmetric : ∀ y z : M, edist y z = riemannianEDistOf g y z)
@@ -88,40 +73,21 @@ theorem SpatialNeck.exists_distinct_central_sphere_points_same_radius
     ∃ y z : M, y ∈ nk.map '' (univ ×ˢ {(0 : ℝ)}) ∧
       z ∈ nk.map '' (univ ×ˢ {(0 : ℝ)}) ∧ y ≠ z ∧
         dist (y : UniformSpace.Completion M) q = dist (z : UniformSpace.Completion M) q := by
-  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
-      (by norm_num only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] :
-        1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
-      (zero_le_one : (0 : ℝ) ≤ 1))
   have hsource (p : Sphere 2) : (p, (0 : ℝ)) ∈ nk.map.source :=
     nk.domain ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
-  let f : Sphere 2 → ℝ := fun p => dist (nk.map (p, 0) : UniformSpace.Completion M) q
   have hmap : Continuous (fun p : Sphere 2 => nk.map (p, (0 : ℝ))) :=
     nk.map.contMDiffOn_toFun.continuousOn.comp_continuous
       (continuous_id.prodMk continuous_const) hsource
-  have hf : Continuous f := ((UniformSpace.Completion.continuous_coe M).comp hmap).dist continuous_const
-  have hneg : Continuous (fun p : Sphere 2 => -p) := continuous_neg
-  have hex : ∃ p : Sphere 2, f p = f (-p) := by
-    let p : Sphere 2 := Classical.arbitrary _
-    rcases le_total (f p) (f (-p)) with hp | hp
-    · exact intermediate_value_univ₂ (a := p) (b := -p) hf (hf.comp hneg) hp
-        (by simpa only [neg_neg] using hp)
-    · exact intermediate_value_univ₂ (a := -p) (b := p) hf (hf.comp hneg)
-        (by simpa only [neg_neg] using hp) hp
-  obtain ⟨p, hp⟩ := hex
+  have hf : Continuous (fun p : Sphere 2 =>
+      dist (nk.map (p, (0 : ℝ)) : UniformSpace.Completion M) q) :=
+    ((UniformSpace.Completion.continuous_coe M).comp hmap).dist continuous_const
+  obtain ⟨p, hpne, hp⟩ :=
+    DifferentialGeometry.Topology.Continuous.exists_eq_neg (f := fun p : Sphere 2 =>
+      dist (nk.map (p, (0 : ℝ)) : UniformSpace.Completion M) q) hf
   refine ⟨nk.map (p, 0), nk.map (-p, 0), ⟨(p, 0), ⟨mem_univ _, rfl⟩, rfl⟩,
     ⟨(-p, 0), ⟨mem_univ _, rfl⟩, rfl⟩, ?_, hp⟩
   intro heq
-  have hpair := nk.map.toPartialEquiv.injOn (hsource p) (hsource (-p)) heq
-  have hvec : (p : ThreeSpace) = -(p : ThreeSpace) := congrArg (fun z : Cylinder => (z.1 : ThreeSpace)) hpair
-  have hz : (p : ThreeSpace) = 0 := by
-    have hh : (2 : ℝ) • (p : ThreeSpace) = 0 := by
-      rw [two_smul]
-      calc (p : ThreeSpace) + p = -(p : ThreeSpace) + p := congrArg (fun v : ThreeSpace => v + p) hvec
-        _ = 0 := neg_add_cancel _
-    exact (smul_eq_zero.mp hh).resolve_left two_ne_zero
-  have hnorm : ‖(p : ThreeSpace)‖ = 1 := by simpa only [mem_sphere_zero_iff_norm] using p.property
-  rw [hz, norm_zero] at hnorm
-  exact zero_ne_one hnorm
+  exact hpne (congrArg Prod.fst
+    (nk.map.toPartialEquiv.injOn (hsource p) (hsource (-p)) heq))
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

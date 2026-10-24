@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle _root_.MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
@@ -92,7 +92,7 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter _root_.DifferentialGeometry.Manifold Set _root_.MeasureTheory
+open _root_.Bundle Filter _root_.DifferentialGeometry.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure

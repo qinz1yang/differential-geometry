@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralTrace
 import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+import DifferentialGeometry.Topology.Plane.Jordan
 
 open Set
 

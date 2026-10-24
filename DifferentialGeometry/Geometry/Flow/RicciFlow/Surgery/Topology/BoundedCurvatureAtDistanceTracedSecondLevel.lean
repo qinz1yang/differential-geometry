@@ -55,16 +55,23 @@ private theorem exists_ray_chain_times {T ρ : ℝ} (hρ : 0 < ρ) :
 private theorem isCompact_image_Iic_of_ray {X : Type*} [TopologicalSpace X] {rho : ℝ}
     (g : C(Ico 0 rho, X)) (T : Ico 0 rho) :
     IsCompact (g '' {s : Ico 0 rho | (s : ℝ) ≤ T}) := by
-  refine IsCompact.image ?_ g.continuous
-  have hcl : {s : Ico 0 rho | (s : ℝ) ≤ T} =
-      (Subtype.val : Ico 0 rho → ℝ) ⁻¹' Icc 0 (T : ℝ) := by
-    ext s
-    simp only [mem_ofPred_eq, mem_preimage, mem_Icc]
-    exact ⟨fun h => ⟨s.2.1, h⟩, fun h => h.2⟩
-  rw [hcl]
-  apply (Topology.IsInducing.subtypeVal).isCompact_preimage' isCompact_Icc
-  intro r hr
-  exact ⟨⟨r, hr.1, hr.2.trans_lt T.2.2⟩, rfl⟩
+  let f : Icc (0 : ℝ) (T : ℝ) → X := fun u =>
+    g ⟨u.1, ⟨u.2.1, u.2.2.trans_lt T.2.2⟩⟩
+  have hf : Continuous f :=
+    g.continuous.comp (continuous_subtype_val.subtype_mk _)
+  have hc : CompactSpace (Icc (0 : ℝ) (T : ℝ)) :=
+    isCompact_iff_compactSpace.mp
+      (by simpa using (isCompact_Icc : IsCompact (Icc (0 : ℝ) (T : ℝ))))
+  let : CompactSpace (Icc (0 : ℝ) (T : ℝ)) := hc
+  have himage : g '' {s : Ico 0 rho | (s : ℝ) ≤ T} = f '' univ := by
+    ext x
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      exact ⟨⟨s.1, ⟨s.2.1, hs⟩⟩, mem_univ _, rfl⟩
+    · rintro ⟨u, -, rfl⟩
+      exact ⟨⟨u.1, ⟨u.2.1, u.2.2.trans_lt T.2.2⟩⟩, u.2.2, rfl⟩
+  rw [himage]
+  exact (isCompact_univ : IsCompact (univ : Set (Icc (0 : ℝ) (T : ℝ)))).image hf
 
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain
     (H : RetainedCoreHistory.{u}) {T : ℝ}

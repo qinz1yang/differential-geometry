@@ -178,7 +178,45 @@ theorem exists_local_lp_weak_time_deriv_density_of_heat_timeH1
   obtain ⟨R, _, hR⟩ := exists_local_lp_density_time_deriv_of_heat_divergence hG hT hreg q
     hCg hequiv Cv hCv0 hCvtop hvol α hΩ hΩc hΩs hΩ₀ (subset_closure.trans hΩ₀Ω)
     ha hb u f w hwmass hwderiv B hB
-  exact ⟨R, hR⟩
+  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+    { metric := g
+      connection := fun t => leviCivitaConnectionOfMetric (g t)
+      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+  let ν := μ.prod (volume.restrict Ω₀)
+  let S := Ioo a b ×ˢ Ω₀
+  let V := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
+  have hV : IsOpen V := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
+  have hreg : Icc (0 : ℝ) T ⊆ D.regular := hreg
+  have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ V) :=
+    (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+      (Set.prod_mono Subset.rfl (image_mono interior_subset))
+  have hρne (p : ℝ × EuStd) (hp : p.2 ∈ V) : ρ p ≠ 0 :=
+    ne_of_gt (densityOnEuclid_pos (g p.1) α ((image_mono interior_subset) hp))
+  have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
+    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono
+      (subset_closure.trans hΩ₀Ω) le_rfl)
+  have hρ : MemLp ρ ∞ ν := by
+    have hc := hρsmooth.continuousOn
+    have h := (hc.mono (Set.prod_mono hreg hΩs)).memLp_top_of_subset_isCompact
+      (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
+      (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+    rw [← Measure.prod_restrict] at h
+    exact h.mono_measure hmeasure
+  let U' := fun p : ℝ × EuStd => ρ p * U p
+  have hU' : MemLp U' 2 ν := hρ.fun_mul (r := 2) ((Lp.memLp U).mono_measure hmeasure)
+  have hweak : ∀ (φ : ℝ × EuStd → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ S →
+      (∫ p, (1 : ℝ) * U' p * fderiv ℝ φ p (1, 0) ∂ν) =
+        -(∫ p, R p * φ p ∂ν) := by
+    intro φ hφ hφc hφs
+    simpa only [U', one_mul] using hR φ hφ hφc hφs
+  obtain ⟨R₀, _, hR₀⟩ := DifferentialGeometry.Analysis.Sobolev.exists_lp_weak_deriv_of_weighted_identity
+    (μ := ν) (S := S) (isOpen_Ioo.prod hΩ₀) (by norm_num : (1 : ℝ≥0∞) ≤ 2) (1, 0) hU' (Lp.memLp R)
+    contDiffOn_const (fun p hp => one_ne_zero)
+    (memLp_top_of_bound aestronglyMeasurable_const 1
+      (Filter.Eventually.of_forall fun p => by simp))
+    (by simp) hweak
+  exact ⟨R₀, hR₀⟩
 
 theorem exists_local_lp_weak_time_deriv_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
@@ -265,42 +303,8 @@ theorem exists_local_lp_weak_time_deriv_of_heat_timeH1
 
 private theorem inv_mul_density_source_sub_eq {r b t u f : ℝ} (hr : r ≠ 0) :
     r⁻¹ * (b + r * (t * u + f)) - (r⁻¹ * (t * r)) * u = r⁻¹ * b + f := by
-  field_simp [hr] <;> ring
-
-omit [NeZero n] in
-private theorem ae_eq_of_weighted_time_deriv_integral
-    {T a b : ℝ} {Ω : Set EuStd} (hΩ : IsOpen Ω) :
-    let ν := ((timeMeasure T).restrict (Icc a b)).prod (volume.restrict Ω)
-    ∀ (U : ℝ × EuStd → ℝ) (S R : Lp ℝ 2 ν) (ρ Q : ℝ × EuStd → ℝ),
-      MemLp U 2 ν → (hQ : MemLp Q 2 ν) →
-      ContDiffOn ℝ (⊤ : ℕ∞) ρ (Ioo a b ×ˢ Ω) →
-      (∀ p ∈ Ioo a b ×ˢ Ω, ρ p ≠ 0) →
-      (∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-        tsupport φ ⊆ Ioo a b ×ˢ Ω →
-        (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, S p * φ p ∂ν) →
-      ((fun p => (ρ p)⁻¹ * S p - ((ρ p)⁻¹ * fderiv ℝ ρ p (1, 0)) * U p)
-        =ᵐ[ν] Q) →
-      (∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-        tsupport φ ⊆ Ioo a b ×ˢ Ω →
-        (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, R p * φ p ∂ν) →
-      R =ᵐ[ν] Q := by
-  intro ν U S R ρ Q hU hQ hρ hρne hS hQval hR
-  have hQweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, hQ.toLp Q p * φ p ∂ν := by
-    intro φ hφ hφc hφs
-    have he := Sobolev.integral_fderiv_eq_neg_of_weighted_identity
-      (μ := ν) (S := Ioo a b ×ˢ Ω) (isOpen_Ioo.prod hΩ) (1, 0)
-      (hU.locallyIntegrable (by norm_num)) ((Lp.memLp S).locallyIntegrable (by norm_num))
-      hρ hρne hS hφ hφc hφs
-    refine he.trans (congrArg Neg.neg ?_)
-    apply integral_congr_ae
-    filter_upwards [hQval, hQ.coeFn_toLp] with p hp hqp
-    exact congrArg (fun s : ℝ => s * φ p) (hp.trans hqp.symm)
-  have he : R = hQ.toLp Q := lp_eq_of_weak_time_deriv_integral hΩ (by norm_num) hR hQweak
-  exact Filter.EventuallyEq.trans
-    (Filter.Eventually.of_forall fun p => congrArg (fun z : Lp ℝ 2 ν => z p) he)
-    hQ.coeFn_toLp
+  field_simp [hr]
+  ring
 
 theorem weak_time_derivative_eq_source_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
@@ -376,6 +380,15 @@ theorem weak_time_derivative_eq_source_of_heat_timeH1
       (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at h
     exact h.mono_measure hmeasure
+  have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
+  have hDρ : MemLp (fun p => fderiv ℝ ρ p (1, 0)) ∞ ν := by
+    have hc : ContDiffOn ℝ (⊤ : ℕ∞) (fun p => fderiv ℝ ρ p (1, 0)) (D.regular ×ˢ W) :=
+      (hρsmooth.fderiv_of_isOpen (D.regular_isOpen.prod hW) (by simp)).clm_apply contDiffOn_const
+    have h := (hc.continuousOn.mono (prod_mono hreg hΩs)).memLp_top_of_subset_isCompact
+      (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
+      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+    rw [← Measure.prod_restrict] at h
+    exact h.mono_measure hmeasure
   let Q := fun p => (ρ p)⁻¹ * B p + F p
   have hQ : MemLp Q 2 ν :=
     (hρinv.fun_mul (r := 2) (Lp.memLp B)).add ((Lp.memLp F).mono_measure hmeasure)
@@ -389,9 +402,17 @@ theorem weak_time_derivative_eq_source_of_heat_timeH1
       densityOnEuclid_family_fderiv_time_eq (G := G) hG (hreg₀ hpmem.1) α hz
     exact (congrArg₂ (fun s d : ℝ => (ρ p)⁻¹ * s - ((ρ p)⁻¹ * d) * U p) hp hd).trans
       (inv_mul_density_source_sub_eq (hρne p hz))
-  have hRQ : R =ᵐ[ν] Q := ae_eq_of_weighted_time_deriv_integral hΩ₀ U S R ρ Q hU hQ
-    (hρsmooth.mono (prod_mono hreg₀ (hsub.trans (subset_closure.trans hΩs))))
-    (fun p hp => hρne p (hΩs (subset_closure (hsub hp.2)))) hS hQval hR
+  obtain ⟨DU, hDUformula, hDUweak⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_lp_weak_deriv_of_weighted_identity
+      (μ := ν) (S := Ioo a b ×ˢ Ω₀) (isOpen_Ioo.prod hΩ₀)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (1, 0) hU (Lp.memLp S)
+      (hρsmooth.mono (prod_mono hreg₀ (hsub.trans (subset_closure.trans hΩs))))
+      (fun p hp => hρne p (hΩs (subset_closure (hsub hp.2))))
+      hρinv (hρinv.fun_mul (r := ∞) hDρ) hS
+  have hRDU : R = DU := lp_eq_of_weak_time_deriv_integral hΩ₀ (by norm_num) hR hDUweak
+  have hRDUae : R =ᵐ[ν] DU :=
+    Filter.Eventually.of_forall fun p => congrArg (fun z : Lp ℝ 2 ν => z p) hRDU
+  have hRQ : R =ᵐ[ν] Q := (hRDUae.trans hDUformula).trans hQval
   filter_upwards [hRQ, hBval] with p hp hbp
   exact hp.trans (congrArg (fun b : ℝ => (ρ p)⁻¹ * b + F p) hbp)
 
@@ -436,29 +457,20 @@ theorem exists_timeH1_chartInverse_of_heat_timeH1
     rw [← hμ]
     exact Measure.restrict_le_self
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
-  let : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
-  let : SecondCountableTopology (Lp ℝ 2 (volume.restrict Ω₀)) := Lp.SecondCountableTopology
   let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
   have hmeasure : μ.prod (volume.restrict Ω₀) ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono hμle (Measure.restrict_mono hsub le_rfl)
   have hUmem : MemLp U 2 (μ.prod (volume.restrict Ω₀)) := (Lp.memLp U).mono_measure hmeasure
-  let P := Lp.curry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) (hUmem.toLp U)
-  have hUP : (Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) P : ℝ × EuStd → ℝ)
-      =ᵐ[μ.prod (volume.restrict Ω₀)] U := by
-    rw [show Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) P = hUmem.toLp U from
-      Lp.uncurry_curry (𝕜 := ℝ) (by norm_num) _]
-    exact hUmem.coeFn_toLp
-  have hP : ∀ᵐ t ∂μ, (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀] fun z =>
+  let U₀ : Lp ℝ 2 (μ.prod (volume.restrict Ω₀)) := hUmem.toLp U
+  have hP : ∀ᵐ t ∂μ, (fun z => U₀ (t, z)) =ᵐ[volume.restrict Ω₀] fun z =>
       H1ComplDirichletToLp q (u t)
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) := by
-    filter_upwards [Lp.curry_coeFn (𝕜 := ℝ) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) (hUmem.toLp U),
-      Measure.ae_ae_of_ae_prod hUmem.coeFn_toLp,
+    filter_upwards [Measure.ae_ae_eq_curry_of_prod hUmem.coeFn_toLp,
       (dirichletLocalSpacetimeLp_coeFn q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u).filter_mono (ae_mono hμle)]
-      with t ht hc hu
-    exact Filter.EventuallyEq.trans ht (Filter.EventuallyEq.trans hc
-      (hu.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))))
+      with t hc hu
+    exact hc.trans (hu.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)))
   have hsource := exists_local_lp_weak_time_deriv_of_heat_timeH1 hG hT hreg q hCg hequiv
     Cv hCv0 hCvtop hvol α hΩ hΩc hΩs hΩ₀ hΩ₀Ω ha hb u f w hwmass hwderiv
   dsimp only at hsource
@@ -466,21 +478,19 @@ theorem exists_timeH1_chartInverse_of_heat_timeH1
   obtain ⟨R, hR⟩ := hsource
   have hweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
       HasCompactSupport φ → tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
-      (∫ p, (Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) P) p *
-        fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω₀)) =
+      (∫ p, U₀ p * fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω₀)) =
       -(∫ p, R p * φ p ∂μ.prod (volume.restrict Ω₀)) := by
     intro φ hφ hφc hφs
     refine (integral_congr_ae ?_).trans (hR φ hφ hφc hφs)
-    filter_upwards [hUP] with p hp
+    filter_upwards [hUmem.coeFn_toLp] with p hp
     exact congrArg (fun v => v * fderiv ℝ φ p (1, 0)) hp
-  obtain ⟨w, hw, _⟩ := exists_timeH1_of_spacetime_weak_deriv_on hab hΩ₀ P R hweak
+  obtain ⟨v, hv⟩ := exists_timeH1_of_spacetime_weak_deriv hab hΩ₀ U₀ R hweak
   have hshift : MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a)) μ := by
     have h := (measurePreserving_add_right volume a).restrict_image_emb
       (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
     simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
-  refine ⟨w, ?_⟩
-  filter_upwards [hw, hshift.quasiMeasurePreserving.ae hP] with s hs hsP
-  rw [← hs]
-  exact hsP
+  refine ⟨v, ?_⟩
+  filter_upwards [hv, hshift.quasiMeasurePreserving.ae hP] with s hs hUs
+  exact hs.1.trans hUs
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

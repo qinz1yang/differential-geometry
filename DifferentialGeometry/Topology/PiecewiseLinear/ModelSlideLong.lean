@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlide
 
 open Set
+open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -83,20 +84,6 @@ theorem slideAmountLong_le_add {d R : ℝ} {p q : ℝ × ℝ × ℝ} (hyz : p.2 
   refine max_le (by linarith [slideAmountLong_nonneg d R p]) ?_
   linarith
 
-theorem injective_slideMapLong {d R : ℝ} : Function.Injective (slideMapLong d R) := by
-  intro p q hpq
-  have h2 : p.2 = q.2 := by
-    have h := congrArg Prod.snd hpq
-    exact h
-  have h1 : p.1 - slideAmountLong d R p = q.1 - slideAmountLong d R q := congrArg Prod.fst hpq
-  have hx : p.1 = q.1 := by
-    rcases le_total p.1 q.1 with h | h
-    · have hle := slideAmountLong_le_add (d := d) (R := R) h2 h
-      linarith
-    · have hle := slideAmountLong_le_add (d := d) (R := R) h2.symm h
-      linarith
-  exact Prod.ext hx h2
-
 theorem isPiecewiseAffineOn_slideMapLong {d R : ℝ} :
     IsPiecewiseAffineOn (slideMapLong d R) univ := by
   have hid : IsPiecewiseAffineOn (id : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ) univ :=
@@ -136,30 +123,46 @@ theorem continuous_slideMapLong {d R : ℝ} : Continuous (slideMapLong d R) := b
   rw [← continuousOn_univ]
   exact isPiecewiseAffineOn_slideMapLong.continuousOn
 
-theorem surjective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) :
-    Function.Surjective (slideMapLong d R) := by
-  intro w
-  have hcont : Continuous fun x : ℝ => (slideMapLong d R (x, w.2.1, w.2.2)).1 :=
-    continuous_fst.comp (continuous_slideMapLong.comp (by fun_prop))
-  rcases le_or_gt |w.1| R with hle | hgt
-  · have h3 : (slideMapLong d R ((R : ℝ), w.2.1, w.2.2)).1 = R := by
-      rw [slideMapLong_eq_self_of_taper (p := ((R : ℝ), w.2.1, w.2.2))
-        (by simp [abs_of_nonneg hR])]
-    have hm3 : (slideMapLong d R ((-R : ℝ), w.2.1, w.2.2)).1 = -R := by
-      rw [slideMapLong_eq_self_of_taper (p := ((-R : ℝ), w.2.1, w.2.2))
-        (by simp [abs_of_nonneg hR])]
-    have hmem : w.1 ∈ Icc ((slideMapLong d R ((-R : ℝ), w.2.1, w.2.2)).1)
-        ((slideMapLong d R ((R : ℝ), w.2.1, w.2.2)).1) := by
-      rw [h3, hm3]
-      exact abs_le.mp hle
-    obtain ⟨x, -, hgx⟩ :=
-      intermediate_value_Icc (by linarith : (-R : ℝ) ≤ R) hcont.continuousOn hmem
-    exact ⟨(x, w.2.1, w.2.2), Prod.ext hgx rfl⟩
-  · refine ⟨(w.1, w.2.1, w.2.2), ?_⟩
-    rw [slideMapLong_eq_self_of_taper (p := (w.1, w.2.1, w.2.2)) (by simpa using hgt.le)]
+theorem injective_slideMapLong {d R : ℝ} : Function.Injective (slideMapLong d R) := by
+  have ha : Continuous (slideAmountLong d R) := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => p.1 - (slideMapLong d R p).1 :=
+      continuous_fst.sub (continuous_fst.comp continuous_slideMapLong)
+    refine hcont.congr fun p => ?_
+    simp only [slideMapLong]
+    ring
+  have hzero : ∀ x y, |R| ≤ |x| → slideAmountLong d R (x, y) = 0 := by
+    intro x y hx
+    exact slideAmountLong_eq_zero_of_taper (d := d) (R := R) (p := (x, y))
+      (le_trans (le_abs_self R) hx)
+  have hslope : ∀ p q y, p ≤ q →
+      slideAmountLong d R (q, y) ≤ slideAmountLong d R (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    exact slideAmountLong_le_add rfl hpq
+  exact (bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ)
+    (slideAmountLong d R) |R| (abs_nonneg R) ha hzero hslope).1
 
-theorem bijective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) : Function.Bijective (slideMapLong d R) :=
-  ⟨injective_slideMapLong, surjective_slideMapLong hR⟩
+theorem bijective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) : Function.Bijective (slideMapLong d R) := by
+  have ha : Continuous (slideAmountLong d R) := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => p.1 - (slideMapLong d R p).1 :=
+      continuous_fst.sub (continuous_fst.comp continuous_slideMapLong)
+    refine hcont.congr fun p => ?_
+    simp only [slideMapLong]
+    ring
+  have hzero : ∀ x y, R ≤ |x| → slideAmountLong d R (x, y) = 0 := by
+    intro x y hx
+    exact slideAmountLong_eq_zero_of_taper hx
+  have hslope : ∀ p q y, p ≤ q →
+      slideAmountLong d R (q, y) ≤ slideAmountLong d R (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    exact slideAmountLong_le_add rfl hpq
+  have h := bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ)
+    (slideAmountLong d R) R hR ha hzero hslope
+  change Function.Bijective (fun p : ℝ × ℝ × ℝ => (p.1 - slideAmountLong d R p, p.2))
+  exact h
+
+theorem surjective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) :
+    Function.Surjective (slideMapLong d R) :=
+  (bijective_slideMapLong hR).2
 
 theorem slideMapLong_snd (d R : ℝ) (p : ℝ × ℝ × ℝ) : (slideMapLong d R p).2 = p.2 := rfl
 

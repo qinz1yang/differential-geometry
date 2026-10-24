@@ -207,12 +207,36 @@ theorem exists_circle_homeomorph_of_compact_real_cover_isometric_decks
     (hIso : ∀ gamma : coveringDeckGroup p, Isometry (gamma.1 : ℝ → ℝ)) :
     ∃ (c : ℝ) (e : Circle ≃ₜ X) (hc : c ≠ 0),
       ∀ t : ℝ, e (AddCircle.homeomorphCircle hc (t : AddCircle c)) = p t := by
-  obtain ⟨c, e, τ, he, hτ, hcrange⟩ :=
-    exists_addCircle_homeomorph_with_translation_range hp hsurj hIso
+  obtain ⟨c, e, he⟩ :=
+    exists_addCircle_homeomorph_of_real_cover_isometric_decks hp hsurj hIso
+  obtain ⟨τ, hτ⟩ := coveringDeckGroup_zero_hom hp hIso
   have hne : c ≠ 0 := by
     intro hc
-    subst hc
-    exact nonzero_translation_period_of_compact_base hp hsurj τ hτ hcrange
+    subst c
+    have hcircle : Function.Injective (fun t : ℝ => (t : AddCircle (0 : ℝ))) := by
+      intro x y hxy
+      rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.zmultiples_zero_eq_bot] at hxy
+      exact sub_eq_zero.mp hxy
+    have hpinj : Function.Injective p := by
+      intro x y hxy
+      apply hcircle
+      apply e.injective
+      rw [he x, he y]
+      exact hxy
+    have hrange : τ.range = AddSubgroup.zmultiples (0 : ℝ) := by
+      ext a
+      constructor
+      · intro ha
+        have hp_eq : p a = p 0 :=
+          (real_cover_fiber_eq_iff_translation_range hp τ hτ a 0).mpr (by simpa using ha)
+        have ha0 : a = 0 := hpinj hp_eq
+        rw [ha0]
+        exact (AddSubgroup.zmultiples (0 : ℝ)).zero_mem
+      · intro ha
+        have ha0 : a = 0 := by simpa using ha
+        rw [ha0]
+        exact τ.range.zero_mem
+    exact nonzero_translation_period_of_compact_base hp hsurj τ hτ hrange
   let E : Circle ≃ₜ X := (AddCircle.homeomorphCircle hne).symm.trans e
   refine ⟨c, E, hne, ?_⟩
   intro t

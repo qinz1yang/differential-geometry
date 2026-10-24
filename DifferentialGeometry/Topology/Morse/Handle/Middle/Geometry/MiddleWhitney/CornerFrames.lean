@@ -8,6 +8,9 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.TietzeExtension
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
+import DifferentialGeometry.Geometry.Bundle.Kernel.ConstantRank.ContinuousFrame
+import DifferentialGeometry.Geometry.Bundle.TangentMap
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -32,94 +35,8 @@ private theorem exists_continuous_kernel_frame : ∀ {d r' s : ℕ} (K : Set (Fi
     (∀ y ∈ K, Function.Surjective (B y).mulVec) → s + r' = n - 1 →
     ∃ F : (Fin d → ℝ) → Fin s → (Fin (n - 1) → ℝ), ContinuousOn F K ∧
       ∀ y ∈ K, LinearIndependent ℝ (F y) ∧ ∀ i, (B y).mulVec (F y i) = 0 := by
-  classical
   intro d r' s K hK hKc B hB hsurj hsN
-  have hGpd : ∀ y ∈ K, (B y * (B y).transpose).PosDef := by
-    intro y hy
-    have h := Matrix.PosDef.mul_conjTranspose_self (B y) ?_
-    · rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at h
-    · intro x x' hxx'
-      have hsub : Matrix.vecMul (x - x') (B y) = 0 := by
-        rw [Matrix.sub_vecMul]; exact sub_eq_zero.2 hxx'
-      obtain ⟨v, hv⟩ := hsurj y hy (x - x')
-      have h0 : (x - x') ⬝ᵥ (x - x') = 0 := by
-        calc (x - x') ⬝ᵥ (x - x') = (x - x') ⬝ᵥ (B y).mulVec v := by rw [hv]
-          _ = Matrix.vecMul (x - x') (B y) ⬝ᵥ v := Matrix.dotProduct_mulVec _ _ _
-          _ = 0 := by rw [hsub, zero_dotProduct]
-      exact sub_eq_zero.1 (dotProduct_self_eq_zero.1 h0)
-  have hGdet : ∀ y ∈ K, (B y * (B y).transpose).det ≠ 0 := fun y hy => (hGpd y hy).det_pos.ne'
-  let Φ : Matrix (Fin r') (Fin (n - 1)) ℝ → Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ := fun X =>
-    1 - X.transpose * (((X * X.transpose).det)⁻¹ • (X * X.transpose).adjugate) * X
-  have hΦinv : ∀ X : Matrix (Fin r') (Fin (n - 1)) ℝ, (X * X.transpose).det ≠ 0 →
-      Φ X = 1 - X.transpose * (X * X.transpose)⁻¹ * X := by
-    intro X hX
-    simp only [Φ, Matrix.inv_def, Ring.inverse_eq_inv']
-  have hΦc : ContinuousOn Φ {X | (X * X.transpose).det ≠ 0} := by
-    have hΨ : Continuous (fun p : ℝ × Matrix (Fin r') (Fin (n - 1)) ℝ =>
-        1 - p.2.transpose * (p.1 • (p.2 * p.2.transpose).adjugate) * p.2) := by
-      refine continuous_const.sub ?_
-      refine Continuous.matrix_mul (Continuous.matrix_mul continuous_snd.matrix_transpose ?_)
-        continuous_snd
-      exact continuous_fst.smul (Continuous.matrix_adjugate
-        (continuous_snd.matrix_mul continuous_snd.matrix_transpose))
-    have hc : ContinuousOn (fun X : Matrix (Fin r') (Fin (n - 1)) ℝ => ((X * X.transpose).det)⁻¹)
-        {X | (X * X.transpose).det ≠ 0} :=
-      ((continuous_id.matrix_mul continuous_id.matrix_transpose).matrix_det).continuousOn.inv₀
-        fun X hX => hX
-    refine (hΨ.comp_continuousOn (hc.prodMk continuousOn_id)).congr fun X _ => ?_
-    simp only [Φ, Function.comp_apply, id]
-  let P : (Fin d → ℝ) → (Fin (n - 1) → ℝ) →L[ℝ] (Fin (n - 1) → ℝ) := fun y =>
-    LinearMap.toContinuousLinearMap (Matrix.mulVecLin (Φ (B y)))
-  have hPapp : ∀ y v, P y v = (Φ (B y)).mulVec v := fun y v => rfl
-  have hPc : ContinuousOn P K := by
-    rw [continuousOn_clm_apply]
-    intro v
-    simp only [hPapp]
-    have h1 : ContinuousOn (fun y => Φ (B y)) K := hΦc.comp hB fun y hy => hGdet y hy
-    exact (continuous_id.matrix_mulVec continuous_const).comp_continuousOn h1
-  have hQ : ∀ y ∈ K, B y * Φ (B y) = 0 := by
-    intro y hy
-    rw [hΦinv _ (hGdet y hy), Matrix.mul_sub, Matrix.mul_one, ← Matrix.mul_assoc,
-      ← Matrix.mul_assoc, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (hGdet y hy)),
-      Matrix.one_mul, sub_self]
-  have hPidem : ∀ y ∈ K, (P y).comp (P y) = P y := by
-    intro y hy
-    ext1 v
-    rw [ContinuousLinearMap.comp_apply, hPapp, hPapp, Matrix.mulVec_mulVec]
-    congr 1
-    have h := hQ y hy
-    nth_rewrite 1 [hΦinv _ (hGdet y hy)]
-    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc _ (B y), h, Matrix.mul_zero, sub_zero]
-  have hrange : ∀ y ∈ K, LinearMap.range (P y : (Fin (n - 1) → ℝ) →ₗ[ℝ] (Fin (n - 1) → ℝ)) =
-      LinearMap.ker (Matrix.mulVecLin (B y)) := by
-    intro y hy
-    ext v
-    constructor
-    · rintro ⟨u, rfl⟩
-      rw [LinearMap.mem_ker, Matrix.mulVecLin_apply]
-      change (B y).mulVec ((Φ (B y)).mulVec u) = 0
-      rw [Matrix.mulVec_mulVec, hQ y hy, Matrix.zero_mulVec]
-    · intro hv
-      rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hv
-      refine ⟨v, ?_⟩
-      change (Φ (B y)).mulVec v = v
-      rw [hΦinv _ (hGdet y hy), Matrix.sub_mulVec, Matrix.one_mulVec, ← Matrix.mulVec_mulVec, hv,
-        Matrix.mulVec_zero, sub_zero]
-  have hrank : ∀ y ∈ K,
-      Module.finrank ℝ (LinearMap.range (P y : (Fin (n - 1) → ℝ) →ₗ[ℝ] (Fin (n - 1) → ℝ))) = s := by
-    intro y hy
-    rw [hrange y hy]
-    have h := LinearMap.finrank_range_add_finrank_ker (Matrix.mulVecLin (B y))
-    have htop : LinearMap.range (Matrix.mulVecLin (B y)) = ⊤ := by
-      rw [LinearMap.range_eq_top]
-      exact hsurj y hy
-    rw [htop, finrank_top, Module.finrank_fin_fun, Module.finrank_fin_fun] at h
-    omega
-  obtain ⟨F, hFc, hF⟩ := exists_frame_of_projections hK hKc P hPc hPidem hrank
-  refine ⟨F, hFc, fun y hy => ⟨(hF y hy).1, fun i => ?_⟩⟩
-  have h := (hF y hy).2 i
-  rw [hrange y hy, LinearMap.mem_ker, Matrix.mulVecLin_apply] at h
-  exact h
+  exact DifferentialGeometry.Bundle.exists_continuous_kernel_frame hK hKc B hB hsurj hsN
 
 private theorem linearIndependent_finCons_of_kernel_and_orthogonal : ∀ {N m' r : ℕ} (hN : N = m' + 1) (A : Matrix (Fin r) (Fin (n - 1)) ℝ)
     (x h : Fin (n - 1) → ℝ) (F : Fin m' → Fin (n - 1) → ℝ) (S : Fin N → Fin (n - 1) → ℝ),
@@ -209,63 +126,13 @@ private theorem sign_blockMat_mul_kernel_complement {ℓ k : ℕ} (hℓn : ℓ �
     SignType.sign (blockMat SL SR).det * SignType.sign Nmat.det = SignType.sign Qm.det := by
   classical
   intro Nmat Qm
-  let e' : Fin (n - 1) ≃ Fin ℓ ⊕ Fin (n - 1 - ℓ) :=
-    (finCongr (by omega : n - 1 = ℓ + (n - 1 - ℓ))).trans finSumFinEquiv.symm
-  let Gm : Matrix (Fin (n - 1 - ℓ)) (Fin (n - 1 - ℓ)) ℝ := Matrix.of fun a b => SR a ⬝ᵥ SR b
-  let Cm : Matrix (Fin (n - 1 - ℓ)) (Fin ℓ) ℝ := Matrix.of fun a b => SR a ⬝ᵥ SL b
-  have hre : Matrix.reindex e' e' (Nmat * blockMat (SL) (SR)) =
-      Matrix.fromBlocks (Qm) 0 Cm Gm := by
-    have hNr1 : ∀ (i : Fin (n - 1)) (a : Fin ℓ), (i : ℕ) = a →
-        (fun k => Nmat i k) = A (Fin.cast hk.symm a) := by
-      intro i a hia
-      funext k
-      have hi : (i : ℕ) < ℓ := by omega
-      simp only [Nmat, Matrix.of_apply, hi, ↓reduceDIte]
-      congr 2
-      exact Fin.ext hia
-    have hNr2 : ∀ (i : Fin (n - 1)) (a : Fin (n - 1 - ℓ)), (i : ℕ) = ℓ + a →
-        (fun k => Nmat i k) = SR a := by
-      intro i a hia
-      funext k
-      have hi : ¬ (i : ℕ) < ℓ := by omega
-      simp only [Nmat, Matrix.of_apply, hi, ↓reduceDIte]
-      have hb : (⟨(i : ℕ) - ℓ, by omega⟩ : Fin (n - 1 - ℓ)) = a := Fin.ext (by simp only; omega)
-      rw [hb]
-    have hXc1 : ∀ (j : Fin (n - 1)) (b : Fin ℓ), (j : ℕ) = b →
-        (fun k => blockMat (SL) (SR) k j) = SL b := by
-      intro j b hjb
-      funext k
-      have hj : (j : ℕ) < ℓ := by omega
-      simp only [blockMat, Matrix.of_apply, hj, ↓reduceDIte]
-      have hb : (⟨(j : ℕ), hj⟩ : Fin ℓ) = b := Fin.ext hjb
-      rw [hb]
-    have hXc2 : ∀ (j : Fin (n - 1)) (b : Fin (n - 1 - ℓ)), (j : ℕ) = ℓ + b →
-        (fun k => blockMat (SL) (SR) k j) = SR b := by
-      intro j b hjb
-      funext k
-      have hj : ¬ (j : ℕ) < ℓ := by omega
-      simp only [blockMat, Matrix.of_apply, hj, ↓reduceDIte]
-      have hb : (⟨(j : ℕ) - ℓ, by omega⟩ : Fin (n - 1 - ℓ)) = b := Fin.ext (by simp only; omega)
-      rw [hb]
-    have hmul : ∀ i j, (Nmat * blockMat (SL) (SR)) i j =
-        (fun k => Nmat i k) ⬝ᵥ (fun k => blockMat (SL) (SR) k j) := fun i j => rfl
-    have hv1 : ∀ a : Fin ℓ, ((e'.symm (Sum.inl a) : Fin (n - 1)) : ℕ) = a := fun a => by simp [e']
-    have hv2 : ∀ a : Fin (n - 1 - ℓ), ((e'.symm (Sum.inr a) : Fin (n - 1)) : ℕ) = ℓ + a :=
-      fun a => by simp [e']
-    ext i j
-    rcases i with a | a <;> rcases j with b | b
-    · rw [Matrix.reindex_apply, Matrix.submatrix_apply, hmul, hNr1 _ a (hv1 a), hXc1 _ b (hv1 b),
-        Matrix.fromBlocks_apply₁₁]
-      rfl
-    · rw [Matrix.reindex_apply, Matrix.submatrix_apply, hmul, hNr1 _ a (hv1 a), hXc2 _ b (hv2 b),
-        Matrix.fromBlocks_apply₁₂, Matrix.zero_apply]
-      exact congrFun (hASR b) _
-    · rw [Matrix.reindex_apply, Matrix.submatrix_apply, hmul, hNr2 _ a (hv2 a), hXc1 _ b (hv1 b),
-        Matrix.fromBlocks_apply₂₁]
-      rfl
-    · rw [Matrix.reindex_apply, Matrix.submatrix_apply, hmul, hNr2 _ a (hv2 a), hXc2 _ b (hv2 b),
-        Matrix.fromBlocks_apply₂₂]
-      rfl
+  let A' : Matrix (Fin ℓ) (Fin (n - 1)) ℝ := Matrix.of fun i j => A (Fin.cast hk.symm i) j
+  let Gm : Matrix (Fin (n - 1 - ℓ)) (Fin (n - 1 - ℓ)) ℝ := Matrix.of fun i j => SR i ⬝ᵥ SR j
+  have hA'SR : ∀ i, A'.mulVec (SR i) = 0 := by
+    intro i
+    funext a
+    exact congrFun (hASR i) (Fin.cast hk.symm a)
+  have hdet := Matrix.det_columnBlock_mul_det_rowBlock_eq_det_mul_det_gram hℓn A' SL SR hA'SR
   have hGm : 0 < Gm.det := by
     let Sm : Matrix (Fin (n - 1)) (Fin (n - 1 - ℓ)) ℝ := Matrix.of fun k b => SR b k
     have hinj : Function.Injective Sm.mulVec := by
@@ -278,7 +145,7 @@ private theorem sign_blockMat_mul_kernel_complement {ℓ k : ℕ} (hℓn : ℓ �
           Finset.sum_sub_distrib, Pi.zero_apply, mul_comm (c₁ _), mul_comm (c₂ _)]
         rw [this, sub_self]
       funext b
-      exact sub_eq_zero.1 (Fintype.linearIndependent_iff.1 (hSR) _ h' b)
+      exact sub_eq_zero.1 (Fintype.linearIndependent_iff.1 hSR _ h' b)
     have hpd := Matrix.PosDef.conjTranspose_mul_self Sm hinj
     rw [Matrix.conjTranspose_eq_transpose_of_trivial] at hpd
     have hG : Sm.transpose * Sm = Gm := by
@@ -286,9 +153,15 @@ private theorem sign_blockMat_mul_kernel_complement {ℓ k : ℕ} (hℓn : ℓ �
       simp only [Sm, Gm, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, dotProduct]
     rw [← hG]
     exact hpd.det_pos
-  have h1 := congrArg Matrix.det hre
-  rw [Matrix.det_reindex_self, Matrix.det_fromBlocks_zero₁₂, Matrix.det_mul] at h1
-  rw [← sign_mul, mul_comm, h1, sign_mul, sign_pos hGm, mul_one]
+  have hQm : Qm = Matrix.of fun i j => A'.mulVec (SL j) i := by
+    ext i j
+    rfl
+  have hdet' : (blockMat SL SR).det * Nmat.det = Qm.det * Gm.det := by
+    rw [hQm]
+    simpa [blockMat, Nmat, A', Gm] using hdet
+  have hsign := congrArg SignType.sign hdet'
+  rw [sign_mul, sign_mul, sign_pos hGm, mul_one] at hsign
+  exact hsign
 
 private theorem mfderiv_comp_eq_zero_of_constant_path (ψ : (Fin 2 → ℝ) → M) : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (G : M → F) (C : F)
     (y : Fin 2 → ℝ) (γ : ℝ → Fin 2 → ℝ) (u : Fin 2 → ℝ),
@@ -317,24 +190,8 @@ private theorem continuousOn_mfderiv_apply_tangent_family : ∀ {r : ℕ} (G : M
     (φ : (Fin d → ℝ) → M) (v : (Fin d → ℝ) → Fin n → ℝ), MapsTo φ S O →
     ContinuousOn (fun y => (⟨φ y, v y⟩ : TangentBundle I M)) S →
     ContinuousOn (fun y => mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin r)) G (φ y) (v y)) S := by
-  classical
-  intro r G O hO hG d S φ v hφ hv
-  have h1 := hG.continuousOn_tangentMapWithin (by simp) hO.uniqueMDiffOn
-  have h2 : ContinuousOn (fun y => tangentMapWithin I 𝓘(ℝ, EuclideanSpace ℝ (Fin r)) G O
-      (⟨φ y, v y⟩ : TangentBundle I M)) S :=
-    h1.comp hv (fun y hy => hφ hy)
-  have h3 : ContinuousOn (fun y => (tangentBundleModelSpaceHomeomorph
-      𝓘(ℝ, EuclideanSpace ℝ (Fin r)) (tangentMapWithin I 𝓘(ℝ, EuclideanSpace ℝ (Fin r)) G O
-      (⟨φ y, v y⟩ : TangentBundle I M))).2) S :=
-    continuous_snd.comp_continuousOn
-      ((tangentBundleModelSpaceHomeomorph _).continuous.comp_continuousOn h2)
-  refine h3.congr fun y hy => ?_
-  change _ = ((tangentBundleModelSpaceHomeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin r)))
-      (tangentMapWithin I 𝓘(ℝ, EuclideanSpace ℝ (Fin r)) G O
-      (⟨φ y, v y⟩ : TangentBundle I M))).2
-  rw [tangentMapWithin_eq_tangentMap (hO.uniqueMDiffOn _ (hφ hy))
-    ((hG.contMDiffAt (hO.mem_nhds (hφ hy))).mdifferentiableAt (by simp))]
-  rfl
+  intro r G O hO hG d S φ v hφO hv
+  exact ContinuousOn.mfderiv_apply_tangentFamily hO (hG.of_le (by simp)) hφO hv
 
 theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)

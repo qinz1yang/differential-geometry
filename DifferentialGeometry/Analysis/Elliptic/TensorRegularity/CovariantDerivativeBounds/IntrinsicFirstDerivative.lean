@@ -162,14 +162,16 @@ private lemma u_and_fderiv_u_bound
   have hcont_fd_M : ContinuousOn (fun b : M =>
       ‖fderiv ℝ u (extChartAt I α b)‖) K_set :=
     hcont_fd.comp hφ_cont hmaps
-  obtain ⟨Cu, hCu_mem⟩ := hK_compact.bddAbove_image hcont_u_M
-  obtain ⟨Cfd, hCfd_mem⟩ := hK_compact.bddAbove_image hcont_fd_M
+  obtain ⟨Cu, hCu⟩ := hK_compact.exists_bound_of_continuousOn hcont_u_M
+  obtain ⟨Cfd, hCfd⟩ := hK_compact.exists_bound_of_continuousOn hcont_fd_M
   refine ⟨max (max Cu Cfd) 0, le_max_right _ _, ?_⟩
   intro b hb
   refine ⟨?_, ?_⟩
-  · have h1 := hCfd_mem ⟨b, hb, rfl⟩
+  · have h1 : ‖fderiv ℝ u (extChartAt I α b)‖ ≤ Cfd := by
+      simpa only [norm_norm] using hCfd b hb
     exact le_trans (le_trans h1 (le_max_right _ _)) (le_max_left _ _)
-  · have h1 := hCu_mem ⟨b, hb, rfl⟩
+  · have h1 : ‖u (extChartAt I α b)‖ ≤ Cu := by
+      simpa only [norm_norm] using hCu b hb
     exact le_trans (le_trans h1 (le_max_left _ _)) (le_max_left _ _)
 
 omit [NeZero (Module.finrank ℝ E)] in

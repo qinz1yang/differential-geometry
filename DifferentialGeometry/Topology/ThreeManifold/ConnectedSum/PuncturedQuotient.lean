@@ -1,6 +1,7 @@
 import Mathlib.Topology.ContinuousMap.Basic
 import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallImage
+import DifferentialGeometry.Topology.Quotient.Closed
 
 set_option autoImplicit false
 noncomputable section
@@ -22,6 +23,7 @@ private theorem exists_restricted_sum_quotientMap
     (A : Set M.Carrier) (B : Set N.Carrier)
     (hA : IsOpen A) (hB : IsOpen B)
     (U : Set (ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph))
+    (hU : IsOpen U)
     (hL : (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹' U =
       {x : c.Punctured | x.val ∈ A})
     (hR : (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹' U =
@@ -36,34 +38,71 @@ private theorem exists_restricted_sum_quotientMap
   have hrc : IsClosed R := (hB.preimage continuous_subtype_val).isClosed_compl
   let : CompactSpace L := isCompact_iff_compactSpace.mp hlc.isCompact
   let : CompactSpace R := isCompact_iff_compactSpace.mp hrc.isCompact
-  have hl (x : L) : inl c.toBallChart d.toBallChart a.1.toHomeomorph x.val ∈ Uᶜ := by
-    intro hx
-    exact x.property ((Set.ext_iff.mp hL x.val).mp hx)
-  have hr (y : R) : inr c.toBallChart d.toBallChart a.1.toHomeomorph y.val ∈ Uᶜ := by
-    intro hy
-    exact y.property ((Set.ext_iff.mp hR y.val).mp hy)
+  let q : c.Punctured ⊕ d.Punctured →
+      ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph :=
+    ConnectedSumQuotient.mk c.toBallChart d.toBallChart a.1.toHomeomorph
+  have hq : _root_.Topology.IsQuotientMap q :=
+    ConnectedSumQuotient.isQuotientMap_mk c.toBallChart d.toBallChart a.1.toHomeomorph
+  have hc : IsClosedMap q := hq.continuous.isClosedMap
+  let eL : L → ↥(q ⁻¹' U)ᶜ := fun x =>
+    ⟨Sum.inl x.val, by
+      intro hx
+      exact x.2 ((Set.ext_iff.mp hL x.val).mp hx)⟩
+  have heL : Continuous eL :=
+    ((_root_.continuous_inl.comp continuous_subtype_val)).subtype_mk
+      (fun x => by
+        intro hx
+        exact x.2 ((Set.ext_iff.mp hL x.val).mp hx))
+  let eR : R → ↥(q ⁻¹' U)ᶜ := fun y =>
+    ⟨Sum.inr y.val, by
+      intro hy
+      exact y.2 ((Set.ext_iff.mp hR y.val).mp hy)⟩
+  have heR : Continuous eR :=
+    ((_root_.continuous_inr.comp continuous_subtype_val)).subtype_mk
+      (fun y => by
+        intro hy
+        exact y.2 ((Set.ext_iff.mp hR y.val).mp hy))
+  let e : L ⊕ R → ↥(q ⁻¹' U)ᶜ := Sum.elim eL eR
+  have he_cont : Continuous e := Continuous.sumElim heL heR
+  have he_inj : Function.Injective e := by
+    rintro (x | y) (x' | y') h
+    · have hx : x.val = x'.val := by
+        simpa [e, eL] using congrArg Subtype.val h
+      exact congrArg Sum.inl (Subtype.ext hx)
+    · have hx : Sum.inl x.val = Sum.inr y'.val := by
+        simpa [e, eL, eR] using congrArg Subtype.val h
+      exact (Sum.inl_ne_inr hx).elim
+    · have hx : Sum.inr y.val = Sum.inl x'.val := by
+        simpa [e, eL, eR] using congrArg Subtype.val h
+      exact (Sum.inr_ne_inl hx).elim
+    · have hy : y.val = y'.val := by
+        simpa [e, eR] using congrArg Subtype.val h
+      exact congrArg Sum.inr (Subtype.ext hy)
+  have he_surj : Function.Surjective e := by
+    rintro ⟨s, hs⟩
+    cases s with
+    | inl x =>
+      have hxA : x.val ∉ A := by
+        intro hxA
+        exact hs ((Set.ext_iff.mp hL x).mpr hxA)
+      exact ⟨Sum.inl ⟨x, hxA⟩, Subtype.ext rfl⟩
+    | inr y =>
+      have hyB : y.val ∉ B := by
+        intro hyB
+        exact hs ((Set.ext_iff.mp hR y).mpr hyB)
+      exact ⟨Sum.inr ⟨y, hyB⟩, Subtype.ext rfl⟩
+  have he_homeo : IsHomeomorph e := by
+    rw [isHomeomorph_iff_continuous_bijective]
+    exact ⟨he_cont, he_inj, he_surj⟩
+  let q' : ↥(q ⁻¹' U)ᶜ → ↥(Uᶜ) := fun x => ⟨q x.val, x.2⟩
+  have hq' : _root_.Topology.IsQuotientMap q' :=
+    DifferentialGeometry.Topology.IsQuotientMap.restrict_preimage_compl_of_isClosedMap hq hc hU
   let F : C(L ⊕ R, ↥(Uᶜ)) :=
-    { toFun := Sum.elim
-        (fun x => ⟨inl c.toBallChart d.toBallChart a.1.toHomeomorph x.val, hl x⟩)
-        (fun y => ⟨inr c.toBallChart d.toBallChart a.1.toHomeomorph y.val, hr y⟩)
-      continuous_toFun := Continuous.sumElim
-        (((continuous_inl c.toBallChart d.toBallChart a.1.toHomeomorph).comp
-          continuous_subtype_val).subtype_mk hl)
-        (((continuous_inr c.toBallChart d.toBallChart a.1.toHomeomorph).comp
-          continuous_subtype_val).subtype_mk hr) }
-  have hsurj : Function.Surjective F := by
-    intro z
-    rcases jointly_surjective c.toBallChart d.toBallChart a.1.toHomeomorph z.val with
-      ⟨x, hx⟩ | ⟨y, hy⟩
-    · have hxA : x.val ∉ A := by
-        intro hm
-        exact z.property (hx ▸ (Set.ext_iff.mp hL x).mpr hm)
-      exact ⟨Sum.inl ⟨x, hxA⟩, Subtype.ext hx⟩
-    · have hyB : y.val ∉ B := by
-        intro hm
-        exact z.property (hy ▸ (Set.ext_iff.mp hR y).mpr hm)
-      exact ⟨Sum.inr ⟨y, hyB⟩, Subtype.ext hy⟩
-  exact ⟨F, fun _ => rfl, fun _ => rfl, F.continuous.isClosedMap.isQuotientMap F.continuous hsurj⟩
+    { toFun := fun s => q' (e s)
+      continuous_toFun := hq'.continuous.comp he_cont }
+  have hqF : _root_.Topology.IsQuotientMap F :=
+    hq'.comp he_homeo.isQuotientMap
+  exact ⟨F, fun _ => rfl, fun _ => rfl, hqF⟩
 
 private theorem exists_orientedBallChart_sum_family_with_complement_quotient {ι κ : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
@@ -115,7 +154,9 @@ private theorem exists_orientedBallChart_sum_family_with_complement_quotient {ι
     (⋃ i, (e i).chart '' ball (0 : E3) 1) (⋃ i, (f i).chart '' ball (0 : E3) 1)
     (isOpen_iUnion fun i => (e i).toBallChart.isOpen_chart_image_ball)
     (isOpen_iUnion fun i => (f i).toBallChart.isOpen_chart_image_ball)
-    (⋃ i, (b i).chart '' ball (0 : E3) 1) (hL _ hball) (hR _ hball)
+    (⋃ i, (b i).chart '' ball (0 : E3) 1)
+    (isOpen_iUnion fun i => (b i).toBallChart.isOpen_chart_image_ball)
+    (hL _ hball) (hR _ hball)
   refine ⟨b, hbL, hbR, hbdisj, hL, hR, F, hFL, hFR, ?_, ?_, ?_, hquot⟩
   · intro x y
     constructor

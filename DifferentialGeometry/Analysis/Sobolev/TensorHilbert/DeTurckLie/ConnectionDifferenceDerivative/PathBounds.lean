@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.ConnectionDifferenceDerivative.TopOrderBounds
+import DifferentialGeometry.Analysis.Sobolev.FiniteSumAggregation
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -73,26 +74,9 @@ private lemma jetL2_sum_lowShift
         f i ≤ Ktop * w (i + p) + Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) :
     ∑ i ∈ Finset.range (a + 1), f i ≤
       Ktop * (∑ j ∈ Finset.range (a + 1 + p), w j) +
-      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
-  refine le_trans (Finset.sum_le_sum (fun i hi =>
-    hper i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)))) ?_
-  rw [Finset.sum_add_distrib]
-  have hB : (∑ i ∈ Finset.range (a + 1), Ktop * w (i + p)) ≤
-      Ktop * ∑ j ∈ Finset.range (a + 1 + p), w j := by
-    rw [← Finset.mul_sum]
-    exact mul_le_mul_of_nonneg_left (sum_shift_le w hw (a + 1) p) hKtop
-  have hA : (∑ i ∈ Finset.range (a + 1), Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) ≤
-      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    have hi' : i ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    refine mul_le_mul_of_nonneg_left ?_ (hKc i)
-    have hsub : Finset.range (i + q) ⊆ Finset.range (a + q) := by
-      intro y hy; rw [Finset.mem_range] at hy ⊢; omega
-    have hss : ∑ j ∈ Finset.range (i + q), w j ≤ ∑ j ∈ Finset.range (a + q), w j :=
-      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
-    linarith
-  linarith [hA, hB]
+      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) :=
+  DifferentialGeometry.Analysis.Sobolev.sum_range_le_mul_sum_range_add_of_pointwise_le
+    a p q Ktop Kc f w hKtop hKc hw hper
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization (Icc_subset_metricPerturbationPathDomain) in
 theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_perturbation_tame_bound

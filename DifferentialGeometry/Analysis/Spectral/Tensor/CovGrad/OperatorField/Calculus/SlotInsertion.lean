@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
@@ -99,18 +100,7 @@ lemma slotInsertFib_comp (s : ℕ) (x : M)
         (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x B) =
       slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
         (ContinuousLinearMap.comp B A) := by
-  apply ContinuousLinearMap.ext
-  intro D
-  apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x).injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  change Tensor0SSpace.eval
-      ((slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x A)
-        ((slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x B) D)) m =
-    Tensor0SSpace.eval
-      ((slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (B.comp A)) D) m
-  rw [slotInsertEndoFib_apply_natural,
-    slotInsertEndoFib_apply_natural, slotInsertEndoFib_apply_natural,
-    ContinuousLinearMap.comp_apply, Function.update_self, Function.update_idem]
+    exact DifferentialGeometry.Geometry.Connection.slotInsertEndoFib_comp (I := I) (M := M) (s + 1) 0 x A B
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
@@ -119,16 +109,7 @@ lemma slotInsertFib_id (s : ℕ) (x : M) :
     slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
         (ContinuousLinearMap.id ℝ (TangentSpace I x)) =
       ContinuousLinearMap.id ℝ (Tensor0SSpace (s + 1) I x) := by
-  apply ContinuousLinearMap.ext
-  intro A
-  apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x).injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  change Tensor0SSpace.eval
-      ((slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x
-        (ContinuousLinearMap.id ℝ (TangentSpace I x))) A) m =
-    Tensor0SSpace.eval ((ContinuousLinearMap.id ℝ (Tensor0SSpace (s + 1) I x)) A) m
-  rw [slotInsertEndoFib_apply_natural, ContinuousLinearMap.id_apply,
-    ContinuousLinearMap.id_apply, Function.update_eq_self]
+    exact DifferentialGeometry.Geometry.Connection.slotInsertEndoFib_id (I := I) (M := M) (s + 1) 0 x
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in

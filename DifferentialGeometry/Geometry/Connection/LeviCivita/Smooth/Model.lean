@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
+import DifferentialGeometry.Analysis.Calculus.InverseFamily
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -123,20 +124,6 @@ theorem metricFlatModelInChart_apply_of_target
   rw [← hpy, hcenter]
   exact Tensor.Coordinates.flatChart_apply (I := I) g x₀ hp_frame v w
 
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem inverseMetricFlatModelInChart_contDiffWithinAt
-    (g : SmoothRiemannianMetric I M) (x₀ : M) :
-    ContDiffWithinAt Real ∞
-      (fun y : E =>
-        ContinuousLinearMap.inverse
-          (metricFlatModelInChart (I := I) g x₀ y))
-      (Set.range I) (extChartAt I x₀ x₀) := by
-  exact
-    (metricFlatModelInChart_center_isInvertible (I := I) g x₀).contDiffAt_map_inverse
-      |>.comp_contDiffWithinAt
-        (x := extChartAt I x₀ x₀)
-        (metricFlatModelInChart_contDiffWithinAt (I := I) g x₀)
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_contDiffWithinAt_of_mem
     (g : SmoothRiemannianMetric I M) (x₀ : M) {y : E}
@@ -189,6 +176,40 @@ theorem metricFlatModelInChart_contDiffWithinAt_of_mem
             rw [localMetricFlatBasis_eq_inner (I := I) e b g hp'E v w]
   exact hcomp.contDiffWithinAt.congr_of_eventuallyEq heq
     (heq.self_of_nhdsWithin (extChartAt_target_subset_range x₀ hy))
+
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem inverseMetricFlatModelInChart_contDiffWithinAt
+    (g : SmoothRiemannianMetric I M) (x₀ : M) :
+    ContDiffWithinAt Real ∞
+      (fun y : E =>
+        ContinuousLinearMap.inverse
+          (metricFlatModelInChart (I := I) g x₀ y))
+      (Set.range I) (extChartAt I x₀ x₀) := by
+  have hA :
+      ContDiffOn Real ∞ (metricFlatModelInChart (I := I) g x₀)
+        (extChartAt I x₀).target :=
+    fun y hy =>
+      (metricFlatModelInChart_contDiffWithinAt_of_mem (I := I) g x₀ hy).mono
+        (extChartAt_target_subset_range x₀)
+  have hInv :
+      ∀ y ∈ (extChartAt I x₀).target,
+        (metricFlatModelInChart (I := I) g x₀ y).IsInvertible := by
+    intro y hy
+    let p : M := (extChartAt I x₀).symm y
+    have hp_source : p ∈ (extChartAt I x₀).source := by
+      simpa [p] using (extChartAt I x₀).map_target hy
+    have hp_coord : p ∈ coordinateFrameSet (I := I) x₀ := by
+      simpa [p, coordinateFrameSet, coordinateTrivializationAt, extChartAt_source]
+        using hp_source
+    have hpy : extChartAt I x₀ p = y := by
+      simpa [p] using (extChartAt I x₀).right_inv hy
+    rw [← hpy]
+    exact flatChart_inv (I := I) g x₀ hp_coord
+  have hinvOn :=
+    DifferentialGeometry.Analysis.Calculus.contDiffOn_map_inverse
+      (A := metricFlatModelInChart (I := I) g x₀) hA hInv
+  exact (hinvOn (extChartAt I x₀ x₀) (mem_extChartAt_target x₀)).mono_of_mem_nhdsWithin
+    (extChartAt_target_mem_nhdsWithin (I := I) x₀)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem inverseMetricFlatModelInChart_component_contDiffWithinAt

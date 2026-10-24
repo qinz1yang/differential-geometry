@@ -58,6 +58,30 @@ theorem metricRm04StandardAt_eq_of_constant_sectional_numerator
   rw [hAlg.anti_last a b a b, hsec a b, g.symm x b a]
   ring
 
+omit [T2Space M] in
+theorem metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature
+    (g : SmoothRiemannianMetric I M) (x : M) {c : ℝ} (hc : 0 ≤ c)
+    (hcurv : ∀ v w : TangentSpace I x,
+      metricRm04At g x (vec4 v w w v) =
+        c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2))
+    (v w : TangentSpace I x) :
+    0 ≤ metricRm04At g x (vec4 v w w v) := by
+  rw [hcurv v w]
+  refine mul_nonneg hc ?_
+  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x v w
+  have hv : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v
+  have hw : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w
+  have h1 : -(Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) ≤
+      |g.inner x v w| := by
+    have hnn : 0 ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
+      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    linarith [abs_nonneg (g.inner x v w)]
+  have hsq : (g.inner x v w) ^ 2 ≤
+      (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) ^ 2 := by
+    simpa only [sq_abs] using sq_le_sq' h1 hcs
+  rw [mul_pow, Real.sq_sqrt hv, Real.sq_sqrt hw] at hsq
+  linarith
+
 variable [BoundarylessManifold I M]
 
 theorem riemannOp_eq_of_constant_sectional_numerator

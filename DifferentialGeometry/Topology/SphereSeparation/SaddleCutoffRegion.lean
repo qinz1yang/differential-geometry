@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
 import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
 import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
 import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
+import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
 
 open Set Filter Metric Manifold
 open scoped ContDiff Manifold Topology
@@ -1073,15 +1074,13 @@ private theorem saddle_bottom_arm_projection_has_smooth_left_inverse
     exact ((lowerSaddleArm_properties hs ha hξ hσ).2.2 v).2.1
   refine ⟨hα, hR, hleft, ?_⟩
   intro v hv
-  have hd := ((hR.differentiable (by simp)) (α v)).hasFDerivAt.comp_hasDerivAt v
-    ((hα.differentiable (by simp)) v).hasDerivAt
-  have hid : HasDerivAt (fun t => R (α t)) 1 v := by
-    have he : (fun t => R (α t)) = id := funext hleft
-    rw [he]
-    exact hasDerivAt_id v
-  have he := hd.unique hid
-  rw [hv, map_zero] at he
-  exact zero_ne_one he
+  have hinj : Function.Injective (fderiv ℝ α v) :=
+    ((hα.differentiable (by simp)) v).hasFDerivAt.injective_of_leftInverse
+      ((hR.differentiable (by simp)) (α v)).hasFDerivAt
+      (Filter.Eventually.of_forall hleft)
+  have h : (fderiv ℝ α v) 1 = (fderiv ℝ α v) 0 := by
+    rw [fderiv_apply_one_eq_deriv, hv, map_zero]
+  exact one_ne_zero (hinj h)
 
 private theorem saddle_bottom_reference_arc_seam_germ
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)

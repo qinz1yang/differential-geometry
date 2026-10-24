@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedFi
 import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 import DifferentialGeometry.Topology.Compactness.TimeInterval
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.CovariantDerivativeAlong
 
 set_option autoImplicit false
 
@@ -40,6 +41,32 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
+  [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem movingMetric_chartGram_contDiffOn
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S) (T : Real)
+    {Omega : Set Real} (_hOmega : IsOpen Omega)
+    (hreg : ∀ s ∈ Omega, T - s ^ 2 ∈ D.regular) (x₀ : M)
+    (i j : Fin (Module.finrank Real E)) :
+    ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
+      (modelWithCornersSelf Real Real) ∞
+      (fun p : Real × M =>
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          (S.base.metric (T - p.1 ^ 2)) x₀ p.2 i j)
+      (Omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
+  have htau : ContMDiffOn (modelWithCornersSelf Real Real)
+      (modelWithCornersSelf Real Real) ∞ (fun s : Real => T - s ^ 2) Omega :=
+    (contDiff_const.sub (contDiff_id.pow 2)).contMDiff.contMDiffOn
+  have hmap : ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
+      ((modelWithCornersSelf Real Real).prod I) ∞
+      (fun p : Real × M => (T - p.1 ^ 2, p.2))
+      (Omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
+    (htau.comp contMDiffOn_fst (fun p hp => hp.1)).prodMk contMDiffOn_snd
+  exact (DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.chartGramMatrix_contDiffOn
+    (I := I) hS.smoothMetric (J := D.regular) (fun _ hs => hs) x₀ i j).comp hmap
+    (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
+
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem movingCov_smooth
@@ -57,138 +84,12 @@ private theorem movingCov_smooth
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (alpha s)
           (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s) :
-            TangentBundle I M)) Omega := by
-  classical
-  intro t ht
-  have hnhds : Omega ∈ 𝓝 t := hOmega.mem_nhds ht
-  let e := trivializationAt E (TangentSpace I : M → Type _) (alpha t)
-  let u : Real → E := chartCurve (I := I) (alpha t) alpha
-  let rep : Real → E := chartRepAtBase (I := I) (alpha t) alpha Y
-  let tau : Real → Real := fun s ↦ T - s ^ 2
-  have htreg : tau t ∈ D.regular := hreg t ht
-  have halphaAt : ContMDiffAt (modelWithCornersSelf Real Real) I ∞ alpha t :=
-    halpha.contMDiffAt
-  have hYAt : ContMDiffAt (modelWithCornersSelf Real Real) I.tangent ∞
-      (fun s : Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (alpha s) (Y s) : TangentBundle I M)) t :=
-    (hY t ht).contMDiffAt hnhds
-  have huInf : ContDiffAt Real ∞ u t := by
-    have h := (contMDiffAt_extChartAt (I := I) (x := alpha t) (n := ∞)).comp t halphaAt
-    exact contMDiffAt_iff_contDiffAt.mp h
-  have hrepInf : ContDiffAt Real ∞ rep t := by
-    have hcoord := (Bundle.contMDiffAt_totalSpace.mp hYAt).2
-    have hcoord' : ContDiffAt Real ∞
-        (fun s : Real ↦ (e (TotalSpace.mk' E (alpha s) (Y s))).2) t :=
-      contMDiffAt_iff_contDiffAt.mp hcoord
-    have hbase : ∀ᶠ s in 𝓝 t, alpha s ∈ e.baseSet :=
-      halpha.continuous.continuousAt.preimage_mem_nhds
-        (e.open_baseSet.mem_nhds
-          (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (alpha t)))
-    refine hcoord'.congr_of_eventuallyEq ?_
-    filter_upwards [hbase] with s hs
-    dsimp only [rep]
-    rw [chartRepAtBase_apply]
-    change (trivializationAt E (TangentSpace I) (alpha t)).continuousLinearMapAt
-        Real (alpha s) (Y s) = _
-    rw [(trivializationAt E (TangentSpace I) (alpha t)).continuousLinearMapAt_apply
-      (R := Real)]
-    rw [(trivializationAt E (TangentSpace I) (alpha t)).coe_linearMapAt_of_mem hs]
-  have hdu : ContDiffAt Real ∞ (deriv u) t := by
-    have hfd : ContDiffAt Real ∞ (fderiv Real u) t :=
-      huInf.fderiv_right (m := ∞) le_rfl
-    have happ := hfd.clm_apply (contDiffAt_const (c := (1 : Real)))
-    have heq : (fun s ↦ fderiv Real u s (1 : Real)) = deriv u := by
-      funext s
-      exact fderiv_apply_one_eq_deriv
-    rwa [heq] at happ
-  have hdrep : ContDiffAt Real ∞ (deriv rep) t := by
-    have hfd : ContDiffAt Real ∞ (fderiv Real rep) t :=
-      hrepInf.fderiv_right (m := ∞) le_rfl
-    have happ := hfd.clm_apply (contDiffAt_const (c := (1 : Real)))
-    have heq : (fun s ↦ fderiv Real rep s (1 : Real)) = deriv rep := by
-      funext s
-      exact fderiv_apply_one_eq_deriv
-    rwa [heq] at happ
-  have htau : ContDiffAt Real ∞ tau t :=
-    contDiffAt_const.sub (contDiffAt_id.pow 2)
-  have hGamma (i j k : Fin (Module.finrank Real E)) :
-      ContDiffAt Real ∞
-        (fun s ↦ chartChristoffel (I := I) (S.family.metric (tau s))
-          (alpha t) i j k (u s)) t := by
-    have hu_mem : u t ∈ interior (extChartAt I (alpha t)).target :=
-      extChartAt_target_subset_interior_of_boundaryless (I := I) (alpha t)
-        ((extChartAt I (alpha t)).map_source
-          (mem_extChartAt_source (I := I) (alpha t)))
-    have hopen : IsOpen
-        (D.regular ×ˢ interior (extChartAt I (alpha t)).target) :=
-      D.regular_isOpen.prod isOpen_interior
-    have hraw := (MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
-      (I := I) (g_fam := S.family.metric) hS.smoothMetric
-      (J := D.regular) (fun _ hs ↦ hs) D.regular_isOpen.uniqueDiffOn
-      (alpha t) i j k)
-    have hpair : (tau t, u t) ∈
-        D.regular ×ˢ interior (extChartAt I (alpha t)).target :=
-      ⟨htreg, hu_mem⟩
-    have hrawAt := hraw.contDiffAt (hopen.mem_nhds hpair)
-    let base : Real → Real × E := fun s ↦ (tau s, u s)
-    have hbase : ContDiffAt Real ∞ base t := htau.prodMk huInf
-    have hcomp := hrawAt.comp t hbase
-    with_unfolding_all exact hcomp
-  have hchrist : ContDiffAt Real ∞
-      (fun s ↦ chartChristoffelContraction (I := I)
-        (S.family.metric (tau s)) (alpha t) (deriv u s) (rep s) (u s)) t := by
-    unfold chartChristoffelContraction
-    refine ContDiffAt.sum fun k _ ↦ ?_
-    refine (ContDiffAt.sum fun i _ ↦ ContDiffAt.sum fun j _ ↦ ?_).smul contDiffAt_const
-    exact (((hGamma i j k).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.contDiffAt.comp
-        t hdu)).mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.contDiffAt.comp
-        t hrepInf))
-  have hchart : ContDiffAt Real ∞
-      (fun s ↦ chartCovDerivAlong (I := I) (S.base.metric (tau s))
-        (alpha t) alpha rep s) t := by
-    with_unfolding_all exact hdrep.add hchrist
-  apply ContMDiffAt.contMDiffWithinAt
-  rw [Bundle.contMDiffAt_totalSpace]
-  refine ⟨halphaAt, ?_⟩
-  have hsrc : ∀ᶠ s in 𝓝 t, alpha s ∈ (chartAt H (alpha t)).source :=
-    halpha.continuous.continuousAt.preimage_mem_nhds
-      ((chartAt H (alpha t)).open_source.mem_nhds (mem_chart_source H (alpha t)))
-  have heq :
-      (fun s ↦
-        (e (TotalSpace.mk' E (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (tau s)) alpha Y s))).2)
-        =ᶠ[𝓝 t]
-      (fun s ↦ chartCovDerivAlong (I := I) (S.base.metric (tau s))
-        (alpha t) alpha rep s) := by
-    filter_upwards [hsrc, hnhds] with s hs hsOmega
-    have hYsAt : ContMDiffAt (modelWithCornersSelf Real Real) I.tangent 2
-        (fun r : Real ↦
-          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-            (alpha r) (Y r) : TangentBundle I M)) s :=
-      ((hY s hsOmega).contMDiffAt (hOmega.mem_nhds hsOmega)).of_le
-        (by
-          change (↑(2 : ℕ∞) : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-          exact WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-    have hYdiff := differentiableAt_chartRepAt_of_contMDiffAt_two (I := I) hYsAt
-    have hinv := covDerivAlong_chart_foot_invariance
-      (I := I) (n := (∞ : WithTop ℕ∞)) (by simp)
-      (S.base.metric (tau s)) alpha Y s (alpha t) halpha hs hYdiff
-    have hbase : alpha s ∈ e.baseSet := by
-      simpa only [e, trivializationAt_baseSet_eq_chartAt_source] using hs
-    have hcoord :
-        (e (TotalSpace.mk' E (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (tau s)) alpha Y s))).2 =
-          e.continuousLinearMapAt Real (alpha s)
-            (covDerivAlong (I := I) (S.base.metric (tau s)) alpha Y s) := by
-      symm
-      rw [e.continuousLinearMapAt_apply (R := Real)]
-      rw [e.coe_linearMapAt_of_mem hbase]
-    rw [hcoord, ← hinv]
-    exact e.continuousLinearMapAt_symmL (R := Real) hbase _
-  exact contMDiffAt_iff_contDiffAt.mpr (hchart.congr_of_eventuallyEq heq)
+            TangentBundle I M)) Omega :=
+  DifferentialGeometry.Geometry.Metric.Family.contMDiffOn_covDerivAlong_metricFamily
+    (I := I) hOmega
+    (fun x₀ i j =>
+      movingMetric_chartGram_contDiffOn S hS T hOmega hreg x₀ i j)
+    halpha.contMDiffOn hY
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in

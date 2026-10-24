@@ -32,6 +32,7 @@ import DifferentialGeometry.Topology.Embedding.Sphere
 import DifferentialGeometry.Topology.Homeomorph.Ball
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+import DifferentialGeometry.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 noncomputable section
@@ -51,18 +52,22 @@ theorem surjective_of_periodic_lift {g : ℝ → ℝ} (hc : Continuous g)
     simp only [zero_add, mul_one, sub_zero] at h
     linarith
   intro y
-  have h1 : ∃ a, g a ≤ y := by
+  have h1 : ∃ a, g a < y := by
     obtain ⟨n, hn'⟩ := exists_int_gt (g 0 - y)
     exact ⟨-(n : ℝ), by
       have := hn (-n)
-      push_cast at this
+      norm_num at this
       linarith⟩
-  have h2 : ∃ b, y ≤ g b := by
+  have h2 : ∃ b, y < g b := by
     obtain ⟨n, hn'⟩ := exists_int_gt (y - g 0)
     exact ⟨(n : ℝ), by
       have := hn n
       linarith⟩
-  exact mem_range_of_exists_le_of_exists_ge hc h1 h2
+  obtain ⟨a, ha⟩ := h1
+  obtain ⟨b, hb⟩ := h2
+  obtain ⟨z, -, hz⟩ := IsPreconnected.exists_eq_of_mem_closure (U := univ) (f := g) (c := y)
+    isPreconnected_univ hc.continuousOn (by simp) (by simp) ha hb.le
+  exact ⟨z, hz⟩
 
 theorem exists_diskBoundary_eq_of_norm_eq_one {z : ℂ} (hz : ‖z‖ = 1) :
     ∃ s : ℝ, (diskBoundary (s : loopCircle) : ℂ) = z := by

@@ -47,3 +47,22 @@ theorem mfderivWithin_Icc_eq_mfderiv_of_mem_Ioo {f : ℝ → M} {a b t : ℝ} (h
   mfderivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)
 
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Analysis
+
+theorem derivWithin_Icc_eq_derivWithin_Iic {G : Type*} [NormedAddCommGroup G]
+    [NormedSpace ℝ G] {d : ℝ} (hd : 0 < d) (f : ℝ → G) {s : ℝ}
+    (hs : s ∈ Set.Icc (-d) 0)
+    (hleft : s = -d → DifferentiableWithinAt ℝ f (Set.Iic 0) s) :
+    derivWithin f (Set.Icc (-d) 0) s = derivWithin f (Set.Iic 0) s := by
+  rcases eq_or_ne s (-d) with rfl | hne
+  · exact derivWithin_subset (fun x hx => hx.2)
+      ((uniqueDiffOn_Icc (show (-d : ℝ) < 0 by linarith)).uniqueDiffWithinAt
+        ⟨le_rfl, by linarith⟩)
+      (hleft rfl)
+  · have hlt : -d < s := lt_of_le_of_ne hs.1 (Ne.symm hne)
+    refine derivWithin_congr_set ?_
+    filter_upwards [eventually_gt_nhds hlt] with x hx
+    exact propext ⟨fun h => h.2, fun h => ⟨le_of_lt hx, h⟩⟩
+
+end DifferentialGeometry.Analysis

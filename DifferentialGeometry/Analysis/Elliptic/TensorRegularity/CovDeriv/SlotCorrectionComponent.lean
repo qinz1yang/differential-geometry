@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -181,6 +182,35 @@ lemma sum_chartFrame_coord_eq (α : M) {b : M}
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
+private lemma chartBasisFamily_coord_eq_chartFrame (α : M) {b : M}
+    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (p : Fin (Module.finrank ℝ E)) (w : TangentSpace I b) :
+    (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb).coord p w =
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord p)
+        (chartTrivializationLinearMap (I := I) (M := M) α b
+          (tangentSpaceModelContinuousLinearEquiv (I := I) b w)) := by
+  classical
+  dsimp [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily]
+  rw [Module.Basis.coord_apply, Module.Basis.map_repr]
+  rw [LinearEquiv.symm_symm]
+  rw [chartJ_apply, ContinuousLinearEquiv.symm_apply_apply]
+  rw [LinearEquiv.trans_apply, Module.Basis.coord_apply]
+  have hcoe : ((trivializationAt E (TangentSpace I) α).continuousLinearEquivAt ℝ b hb :
+      TangentSpace I b → E) =
+      (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b :=
+    Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ) _ hb
+  change ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (((trivializationAt E (TangentSpace I) α).continuousLinearEquivAt ℝ b hb :
+        TangentSpace I b → E) w)) p =
+    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b w)) p
+  rw [show (((trivializationAt E (TangentSpace I) α).continuousLinearEquivAt ℝ b hb :
+        TangentSpace I b → E) w) =
+      (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b w from
+    congrFun hcoe w]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
 theorem tensor0S_eq_sum_chartFrameBasis (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) (r : ℕ)
     (f : Tensor0SSpace r I b) :
@@ -188,100 +218,33 @@ theorem tensor0S_eq_sum_chartFrameBasis (α : M) {b : M}
           f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) •
             chartFrameBasisModel (I := I) (M := M) α b r Idx := by
   classical
+  let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I b) :=
+    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb
   refine tensor0SSpace_ext r b (fun v => ?_)
-  have hv_eq : v =
-      fun k : Fin r => ∑ p : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord p)
-            (chartTrivializationLinearMap (I := I) (M := M) α b
-              (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b := by
-    funext k
-    exact (sum_chartFrame_coord_eq (I := I) (M := M) α hb (v k)).symm
-  change Tensor0SSpace.eval f v =
-    Tensor0SSpace.eval
-      (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+  calc
+    f v = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+        component0S (I := I) basis f Idx *
+          ∏ k : Fin r, basis.coord (Idx k) (v k) :=
+      DifferentialGeometry.Tensor0SBundle.tensor0S_apply_eq_sum
+        (I := I) basis f v
+    _ = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+        f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) *
+          chartFrameBasisModel (I := I) (M := M) α b r Idx v := by
+      refine Finset.sum_congr rfl (fun Idx _ => ?_)
+      have htuple : (fun k : Fin r => basis (Idx k)) =
+          fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b := by
+        funext k
+        exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hb (Idx k)
+      rw [component0S_apply, htuple, chartFrameBasisModel_apply]
+      congr 1
+      refine Finset.prod_congr rfl (fun k _ => ?_)
+      exact chartBasisFamily_coord_eq_chartFrame (I := I) (M := M) α hb (Idx k) (v k)
+    _ = (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) •
-          chartFrameBasisModel (I := I) (M := M) α b r Idx) v
-  conv_lhs => rw [hv_eq]
-  change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-      (fun k : Fin r => ∑ p : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord p)
-            (chartTrivializationLinearMap (I := I) (M := M) α b
-              (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b) = _
-  rw [ContinuousMultilinearMap.map_sum
-    (f := tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-    (g := fun (k : Fin r) (p : Fin (Module.finrank ℝ E)) =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord p)
-        (chartTrivializationLinearMap (I := I) (M := M) α b
-          (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b)]
-  have h_pull : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-        (fun k : Fin r =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-              (chartTrivializationLinearMap (I := I) (M := M) α b
-                (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) =
-        (∏ k : Fin r, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-            (chartTrivializationLinearMap (I := I) (M := M) α b
-              (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k)))) *
-          (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-            (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) := by
-    intro Idx
-    have hpull := (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f).toMultilinearMap.map_smul_univ
-      (c := fun k : Fin r => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-        (chartTrivializationLinearMap (I := I) (M := M) α b
-          (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))))
-      (m := fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b)
-    have hpull' :
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-          (fun k : Fin r =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-                (chartTrivializationLinearMap (I := I) (M := M) α b
-                  (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) =
-          (∏ k : Fin r, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-              (chartTrivializationLinearMap (I := I) (M := M) α b
-                (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k)))) •
-            (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-              (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) := hpull
-    rw [hpull']
-    rfl
-  rw [show ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-          (fun k : Fin r =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-                (chartTrivializationLinearMap (I := I) (M := M) α b
-                  (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k))) •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) =
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        (∏ k : Fin r, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-            (chartTrivializationLinearMap (I := I) (M := M) α b
-              (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k)))) *
-          (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b f)
-            (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) from
-    Finset.sum_congr rfl (fun Idx _ => h_pull Idx)]
-  change (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-      (∏ k : Fin r, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Idx k))
-          (chartTrivializationLinearMap (I := I) (M := M) α b
-            (tangentSpaceModelContinuousLinearEquiv (I := I) b (v k)))) *
-        f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b)) =
-    Tensor0SSpace.eval
-      (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) •
-          chartFrameBasisModel (I := I) (M := M) α b r Idx) v
-  rw [Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
-  refine Finset.sum_congr rfl (fun Idx _ => ?_)
-  change _ = Tensor0SSpace.eval
-    (f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) •
-      chartFrameBasisModel (I := I) (M := M) α b r Idx) v
-  rw [Tensor0SSpace.eval_smul]
-  have hframe := chartFrameBasisModel_apply (I := I) (M := M) α b r Idx v
-  change Tensor0SSpace.eval
-      (chartFrameBasisModel (I := I) (M := M) α b r Idx) v = _ at hframe
-  rw [hframe, smul_eq_mul]
-  ring
+          chartFrameBasisModel (I := I) (M := M) α b r Idx) v := by
+      rw [Tensor0SSpace.sum_apply]
+      simp [smul_eq_mul]
+
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -343,42 +306,36 @@ theorem tensor0S_apply_slotTransform_chartFrameBasis_eq_sum (α : M) {b : M}
               (Jdx' j) (Jdx j)) *
           σ (fun j : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx' j) b) := by
   classical
-  have hslot_eq : (fun j : Fin s =>
+  let basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I b) :=
+    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb
+  calc
+    σ (fun j : Fin s =>
         Φ j (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx j) b)) =
-      fun j : Fin s => ∑ p : Fin (Module.finrank ℝ E),
-        chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) p (Jdx j) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b := by
-    funext j
-    exact slotCLM_chartFrameVec_eq (I := I) (M := M) α hb (Φ j) (Jdx j)
-  change Tensor0SSpace.eval σ
-      (fun j : Fin s => Φ j (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx j) b)) = _
-  rw [hslot_eq]
-  change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b σ)
-      (fun j : Fin s => ∑ p : Fin (Module.finrank ℝ E),
-        chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) p (Jdx j) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b) = _
-  rw [ContinuousMultilinearMap.map_sum
-    (f := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b σ)
-    (g := fun (j : Fin s) (p : Fin (Module.finrank ℝ E)) =>
-      chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) p (Jdx j) •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b)]
-  refine Finset.sum_congr rfl (fun Jdx' _ => ?_)
-  have hpull := (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b σ).toMultilinearMap.map_smul_univ
-    (c := fun j : Fin s =>
-      chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) (Jdx' j) (Jdx j))
-    (m := fun j : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx' j) b)
-  have hpull' :
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b σ)
-        (fun j : Fin s =>
-          chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) (Jdx' j) (Jdx j) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx' j) b) =
+      ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
+        component0S (I := I) basis σ Jdx' *
+          ∏ j : Fin s,
+            basis.coord (Jdx' j)
+              (Φ j (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx j) b)) :=
+      DifferentialGeometry.Tensor0SBundle.tensor0S_apply_eq_sum (I := I) basis σ _
+    _ = ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
         (∏ j : Fin s,
-            chartFrameMatrixEntry (I := I) (M := M) α b (Φ j)
-              (Jdx' j) (Jdx j)) •
-          (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b σ)
-            (fun j : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx' j) b) := hpull
-  rw [hpull', smul_eq_mul]
-  rfl
+            chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) (Jdx' j) (Jdx j)) *
+          σ (fun j : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx' j) b) := by
+      refine Finset.sum_congr rfl (fun Jdx' _ => ?_)
+      have htuple : (fun j : Fin s => basis (Jdx' j)) =
+          fun j : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx' j) b := by
+        funext j
+        exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hb (Jdx' j)
+      have hprod : (∏ j : Fin s,
+            basis.coord (Jdx' j)
+              (Φ j (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx j) b))) =
+          ∏ j : Fin s,
+            chartFrameMatrixEntry (I := I) (M := M) α b (Φ j) (Jdx' j) (Jdx j) := by
+        refine Finset.prod_congr rfl (fun j _ => ?_)
+        rw [chartBasisFamily_coord_eq_chartFrame (I := I) (M := M) α hb]
+        exact (chartFrameMatrixEntry_def (I := I) (M := M) α b (Φ j) (Jdx' j) (Jdx j)).symm
+      rw [component0S_apply, htuple, hprod, mul_comm]
+
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

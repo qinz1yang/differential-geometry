@@ -28,17 +28,20 @@ theorem connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpa
   have hcover : (⋃ k, U k) = Set.univ := by
     refine Set.eq_univ_of_forall fun x => ?_
     obtain ⟨k₀, hk₀⟩ := hU.subset ({x} : Set M) isCompact_singleton
-    refine Set.mem_iUnion.2 ⟨k₀, ?_⟩
-    exact hk₀ k₀ le_rfl (Set.mem_singleton x)
+    exact Set.mem_iUnion.2 ⟨k₀, hk₀ k₀ le_rfl (Set.mem_singleton x)⟩
+  have hdir : DirectedOn (· ⊆ ·) (Set.range U) := by
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+    exact ⟨U (max i j), ⟨max i j, rfl⟩, hU.subset_of_le (le_max_left i j),
+      hU.subset_of_le (le_max_right i j)⟩
+  have hpre : IsPreconnected (⋃ k, U k) := by
+    rw [← Set.sUnion_range]
+    exact IsPreconnected.sUnion_directed hdir fun s hs => by
+      obtain ⟨k, rfl⟩ := hs
+      exact (hconn k).isPreconnected
   rw [connectedSpace_iff_univ, ← hcover]
-  refine ⟨?_, isPreconnected_of_forall_pair fun x hx y hy => ?_⟩
-  · obtain ⟨x, hx⟩ := (hconn 0).1
-    exact ⟨x, Set.subset_iUnion U 0 hx⟩
-  · obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
-    obtain ⟨j, hj⟩ := Set.mem_iUnion.1 hy
-    exact ⟨U (max i j), Set.subset_iUnion U _,
-      hU.subset_of_le (le_max_left i j) hi, hU.subset_of_le (le_max_right i j) hj,
-      (hconn (max i j)).isPreconnected⟩
+  refine ⟨?_, hpre⟩
+  obtain ⟨x, hx⟩ := (hconn 0).nonempty
+  exact ⟨x, Set.subset_iUnion U 0 hx⟩
 
 theorem not_connectedSpace_bool : ¬ ConnectedSpace Bool := by
   intro hconn

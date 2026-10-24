@@ -130,30 +130,24 @@ theorem sphereSouthPole_ne_northPole (m : ℕ) : sphereSouthPole m ≠ sphereNor
 theorem sphereSuspension_eq_south_iff {m : ℕ}
     (p : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 × SuspensionInterval) :
     sphereSuspension m p = sphereSouthPole m ↔ (p.2 : ℝ) = -1 := by
+  obtain ⟨s, t⟩ := p
+  rw [← sphereSuspension_south (m := m) s, sphereSuspension_eq_iff]
   constructor
-  · intro h
-    have he := congrArg (fun z : sphere (0 : EuclideanSpace ℝ (Fin (m + 2))) 1 =>
-      (z : EuclideanSpace ℝ (Fin (m + 2))) (Fin.last (m + 1))) h
-    simpa only [sphereSuspension_last, sphereSouthPole, euclidSnoc_apply_last] using he
+  · rintro ⟨ht, -⟩
+    exact congrArg Subtype.val ht
   · intro ht
-    obtain ⟨s, t⟩ := p
-    have he : t = ⟨-1, by norm_num⟩ := Subtype.ext ht
-    subst t
-    exact sphereSuspension_south s
+    exact ⟨Subtype.ext ht, Or.inl rfl⟩
 
 theorem sphereSuspension_eq_north_iff {m : ℕ}
     (p : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 × SuspensionInterval) :
     sphereSuspension m p = sphereNorthPole m ↔ (p.2 : ℝ) = 1 := by
+  obtain ⟨s, t⟩ := p
+  rw [← sphereSuspension_north (m := m) s, sphereSuspension_eq_iff]
   constructor
-  · intro h
-    have he := congrArg (fun z : sphere (0 : EuclideanSpace ℝ (Fin (m + 2))) 1 =>
-      (z : EuclideanSpace ℝ (Fin (m + 2))) (Fin.last (m + 1))) h
-    simpa only [sphereSuspension_last, sphereNorthPole, euclidSnoc_apply_last] using he
+  · rintro ⟨ht, -⟩
+    exact congrArg Subtype.val ht
   · intro ht
-    obtain ⟨s, t⟩ := p
-    have he : t = ⟨1, by norm_num⟩ := Subtype.ext ht
-    subst t
-    exact sphereSuspension_north s
+    exact ⟨Subtype.ext ht, Or.inr (Or.inr ht)⟩
 
 theorem sphereSuspension_surjective (m : ℕ) : Function.Surjective (sphereSuspension m) := by
   intro z

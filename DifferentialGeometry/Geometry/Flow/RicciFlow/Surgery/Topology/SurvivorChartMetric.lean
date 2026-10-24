@@ -77,10 +77,9 @@ theorem metric_inner_eq_of_eventually_regularCrossing
   have heq : ψ =ᶠ[𝓝 x] (F : E.incoming.terminalRegularOpen → Q.Carrier) ∘ φ := by
     filter_upwards [hcross, hstay] with y hy hys
     exact E.regularCrossing_right_unique hy (hFcross (φ y) hys)
-  intro v w
-  rw [heq.mfderiv_eq (I := I) (I' := ThreeModel), heq.self_of_nhds, mfderiv_comp x
-    (F.mdifferentiableAt (by simp) hx) hφ]
-  exact hmetric (φ x) hx _ _
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_of_isLocalIsometry
+    (PartialDiffeomorph.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ F hx)
+    (fun v w => hmetric (φ x) hx v w) hφ heq
 
 variable {V XH : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] [TopologicalSpace XH] {I : ModelWithCorners ℝ V XH} [I.Boundaryless]
@@ -143,13 +142,11 @@ theorem regularCrossing_chart_metric_inner
         (mfderiv I ThreeModel φ x w) := by
   obtain ⟨F, hsource, heq, hmetric⟩ :=
     E.exists_survivor_partialDiffeomorph_of_regularCrossing_chart φ ψ hφ hdim hcross x
-  have hmd : MDifferentiableAt ThreeModel ThreeModel
-      (F : E.incoming.terminalRegularOpen → Q.Carrier) (φ x) :=
-    F.mdifferentiableAt (by simp) (by rw [hsource]; exact mem_range_self x)
-  have hd := mfderiv_comp x hmd (hφ.contMDiff.mdifferentiableAt (by simp))
-  rw [heq, hd]
-  exact hmetric (φ x) (by rw [hsource]; exact mem_range_self x)
-    (mfderiv I ThreeModel φ x v) (mfderiv I ThreeModel φ x w)
+  have hx : φ x ∈ F.source := by rw [hsource]; exact mem_range_self x
+  exact DifferentialGeometry.Geometry.Metric.inner_eq_of_isLocalIsometry
+    (PartialDiffeomorph.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ F hx)
+    (fun v w => hmetric (φ x) hx v w)
+    (hφ.contMDiff.mdifferentiableAt (by simp)) (Filter.EventuallyEq.of_eq heq) v w
 
 theorem immersionInducedMetric_eq_of_regularCrossing_chart [IsManifold I ∞ X] [T2Space X]
     (φ : X → E.incoming.terminalRegularOpen) (ψ : X → Q.Carrier)
@@ -159,10 +156,21 @@ theorem immersionInducedMetric_eq_of_regularCrossing_chart [IsManifold I ∞ X] 
     immersionInducedMetric E.terminal.metric hφ.isImmersion =
       immersionInducedMetric E.outputMetric
         (E.isSmoothEmbedding_of_regularCrossing_chart φ ψ hφ hdim hcross).isImmersion := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  simp only [immersionInducedMetric_inner]
-  exact (E.regularCrossing_chart_metric_inner φ ψ hφ hdim hcross x v w).symm
+  by_cases hX : Nonempty X
+  · obtain ⟨F, hsource, heq, hmetric⟩ :=
+      E.exists_survivor_partialDiffeomorph_of_regularCrossing_chart φ ψ hφ hdim hcross hX.some
+    exact DifferentialGeometry.Geometry.Metric.immersionInducedMetric_eq_of_isLocalIsometry
+      (g := E.terminal.metric) (h := E.outputMetric)
+      (f := (F : E.incoming.terminalRegularOpen → Q.Carrier))
+      (fun x => PartialDiffeomorph.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ F
+        (by rw [hsource]; exact mem_range_self x))
+      (fun x v w => hmetric (φ x) (by rw [hsource]; exact mem_range_self x) v w)
+      heq hφ.isImmersion
+      (E.isSmoothEmbedding_of_regularCrossing_chart φ ψ hφ hdim hcross).isImmersion
+  · let _ : IsEmpty X := not_nonempty_iff.mp hX
+    apply SmoothRiemannianMetric.ext_inner
+    intro x
+    exact isEmptyElim x
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 

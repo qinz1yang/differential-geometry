@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Traveling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.Coercivity
 
 set_option autoImplicit false
 noncomputable section
@@ -27,62 +28,8 @@ private theorem traveling_phase_laplacian
       -laplacianAt G s (fun y : E3 => ‖y‖ ^ 2) x +
         (2 * (s / T)) *
           laplacianAt G s (fun y : E3 => ⟪y, x₀⟫_ℝ) x := by
-  let f₀ : E3 → ℝ := fun y => ‖y‖ ^ 2
-  let f₁ : E3 → ℝ := fun y => ⟪y, x₀⟫_ℝ
-  have h₀ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f₀ :=
-    (contDiff_norm_sq ℝ).contMDiff
-  have h₁ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f₁ :=
-    ((contDiff_id (E := E3)).inner ℝ contDiff_const).contMDiff
-  have hn : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ((-1 : ℝ) • f₀) :=
-    show ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y => (-1 : ℝ) * f₀ y) from
-      contMDiff_const.mul h₀
-  have hl : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ((2 * (s / T)) • f₁) :=
-    show ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y => (2 * (s / T)) * f₁ y) from
-      contMDiff_const.mul h₁
-  have hh := hn.add hl
-  have heq :
-      DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s =
-        fun y => (r ^ 2 - ‖(s / T) • x₀‖ ^ 2) +
-          (((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) y) := by
-    funext y
-    dsimp only [DifferentialGeometry.Analysis.travelingBallPhase, f₀, f₁,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    rw [norm_sub_sq_real, real_inner_smul_right]
-    ring
-  rw [heq]
-  have hc := laplacian_add_const (G.connection s) (G.metric s)
-    (r ^ 2 - ‖(s / T) • x₀‖ ^ 2)
-    (Eventually.of_forall fun y => hh.mdifferentiableAt (by simp))
-    (gradientFun_mdiffAt (G.metric s) hh x)
-  change laplacianAt G s
-      (fun y => (r ^ 2 - ‖(s / T) • x₀‖ ^ 2) +
-        (((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) y)) x =
-    laplacianAt G s ((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) x at hc
-  rw [hc]
-  have hadd : laplacianAt G s ((-1 : ℝ) • f₀ + (2 * (s / T)) • f₁) x =
-      laplacianAt G s ((-1 : ℝ) • f₀) x +
-        laplacianAt G s ((2 * (s / T)) • f₁) x :=
-    laplacianAt_add G s
-      (fun y => hn.mdifferentiableAt (by simp))
-      (fun y => hl.mdifferentiableAt (by simp))
-      (gradientFun_mdiffAt (G.metric s) hn x)
-      (gradientFun_mdiffAt (G.metric s) hl x)
-  have hnLap : laplacianAt G s ((-1 : ℝ) • f₀) x =
-      (-1 : ℝ) * laplacianAt G s f₀ x :=
-    laplacianAt_smul G s (-1 : ℝ)
-      (fun y => h₀.mdifferentiableAt (by simp))
-      (gradientFun_mdiffAt (G.metric s) h₀ x)
-  have hlLap : laplacianAt G s ((2 * (s / T)) • f₁) x =
-      (2 * (s / T)) * laplacianAt G s f₁ x :=
-    laplacianAt_smul G s (2 * (s / T))
-      (fun y => h₁.mdifferentiableAt (by simp))
-      (gradientFun_mdiffAt (G.metric s) h₁ x)
-  rw [hadd, hnLap, hlLap]
-  change (-1 : ℝ) * laplacianAt G s f₀ x +
-      (2 * (s / T)) * laplacianAt G s f₁ x =
-    -laplacianAt G s f₀ x +
-      (2 * (s / T)) * laplacianAt G s f₁ x
-  ring
+  exact DifferentialGeometry.Analysis.Parabolic.laplacianAt_travelingBallPhase
+    (n := 3) G T r s x₀ x
 
 private theorem traveling_phase_time_derivative
     (T : ℝ) (x₀ : E3) (r s : ℝ) (x : E3) :
@@ -156,25 +103,10 @@ private theorem traveling_phase_gradient_lower
             congrArg (fun L : E3 →L[ℝ] ℝ => L z) hd.fderiv
           _ = -(2 * ⟪z, z⟫_ℝ) := by simp
           _ = -2 * ‖z‖ ^ 2 := by rw [real_inner_self_eq_norm_sq]; ring
-  by_cases hz : z = 0
-  · change (4 / M) * ‖z‖ ^ 2 ≤ q
-    simpa only [hz, norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero] using hq
-  · have hzsq : 0 < ‖z‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hz)
-    have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x V z
-    rw [hpair] at hcs
-    have hprod : (4 * ‖z‖ ^ 2) * ‖z‖ ^ 2 ≤ (q * M) * ‖z‖ ^ 2 := by
-      calc
-        (4 * ‖z‖ ^ 2) * ‖z‖ ^ 2 = (-2 * ‖z‖ ^ 2) ^ 2 := by ring
-        _ ≤ q * g.inner x z z := hcs
-        _ ≤ q * (M * ‖z‖ ^ 2) :=
-          mul_le_mul_of_nonneg_left (hmetric z) hq
-        _ = (q * M) * ‖z‖ ^ 2 := by ring
-    have hcancel : 4 * ‖z‖ ^ 2 ≤ q * M :=
-      (mul_le_mul_iff_left₀ hzsq).mp hprod
-    change (4 / M) * ‖z‖ ^ 2 ≤ q
-    calc
-      (4 / M) * ‖z‖ ^ 2 = (4 * ‖z‖ ^ 2) / M := by ring
-      _ ≤ q := (div_le_iff₀ hM).mpr hcancel
+  simpa only [z] using
+    DifferentialGeometry.Geometry.Operator.four_div_mul_norm_sq_le_metric_gradient_sq
+      g (DifferentialGeometry.Analysis.travelingBallPhase T x₀ r s) x z
+      (by simpa only [V] using hpair) hM hmetric
 
 theorem PartialStandardSolution.exists_traveling_phase_coefficients
     (S : PartialStandardSolution)

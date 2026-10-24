@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
 import DifferentialGeometry.Geometry.Comparison.Volume.SeedsKL82BallVolume
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
 
 set_option autoImplicit false
 
@@ -61,33 +62,7 @@ theorem ballVolume_recenter_lower (g : SmoothRiemannianMetric ThreeModel M)
     (hsec : ∀ z ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g z (-(r ^ 2)⁻¹))
     (hvol : ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤ ballVolume g p (r / 4)) :
     ENNReal.ofReal ((4 * w / 625) * s ^ 3 / Real.exp (5 / 4)) ≤ ballVolume g x s := by
-  have hsub : riemannianBallOf g p (r / 4) ⊆ riemannianBallOf g x (5 * r / 8) := by
-    intro z hz
-    have hxp : riemannianEDistOf g x p < ENNReal.ofReal (3 * r / 8) := by
-      rw [riemannianEDistOf_comm]
-      exact hx
-    have hh := (riemannianEDistOf_triangle g x p z).trans_lt (ENNReal.add_lt_add hxp hz)
-    rw [← ENNReal.ofReal_add (by positivity) (by positivity)] at hh
-    change riemannianEDistOf g x z < ENNReal.ofReal (5 * r / 8)
-    convert hh using 1
-    congr 1
-    ring
-  have hbig : riemannianBallOf g x (5 * r / 8) ⊆ riemannianBallOf g p r := by
-    intro z hz
-    have hh := (riemannianEDistOf_triangle g p x z).trans_lt (ENNReal.add_lt_add hx hz)
-    rw [← ENNReal.ofReal_add (by positivity) (by positivity)] at hh
-    change riemannianEDistOf g p z < ENNReal.ofReal r
-    convert hh using 1
-    congr 1
-    ring
-  have hv : ENNReal.ofReal ((4 * w / 625) * (5 * r / 8) ^ 3) ≤
-      ballVolume g x (5 * r / 8) := by
-    have he : (4 * w / 625) * (5 * r / 8) ^ 3 = w * (r / 4) ^ 3 / 10 := by ring
-    rw [he]
-    exact hvol.trans (MeasureTheory.measure_mono hsub)
-  have hh := ballVolume_small_of_sec_component g hg x (q := r⁻¹) (inv_nonneg.mpr hr.le)
-    hs hsr (fun z hz => by simpa only [inv_pow] using hsec z (hbig hz)) hv
-  have he : 2 * r⁻¹ * (5 * r / 8) = (5 / 4 : ℝ) := by field_simp; norm_num
-  rwa [he] at hh
+  exact DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_recenter_near_of_sectionalBoundedBelow
+    g hg (by simp [ThreeSpace]) p x hr hs hsr hx hsec hvol
 
 end DifferentialGeometry.RicciFlow.LongTime

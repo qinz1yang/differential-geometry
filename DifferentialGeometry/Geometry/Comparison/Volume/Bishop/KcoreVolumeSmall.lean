@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
+import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 
 set_option autoImplicit false
 
@@ -31,36 +32,8 @@ theorem ballVolume_small_of_centre (g : SmoothRiemannianMetric I M) (x : M) {q h
     ENNReal.ofReal (Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
         (ℓ / (2 * h)) ^ Module.finrank ℝ E *
         (chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1)) * κ₀)) ≤
-      riemannianVolumeMeasure I M g (riemannianBallOf g p ℓ) := by
-  have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-  have hin : ∀ z, riemannianEDistOf g p z ≤ ENNReal.ofReal h →
-      riemannianEDistOf g x z < ENNReal.ofReal ((N + 4) * h) := by
-    intro z hz
-    calc riemannianEDistOf g x z ≤ riemannianEDistOf g x p + riemannianEDistOf g p z :=
-          riemannianEDistOf_triangle _ _ _ _
-      _ < ENNReal.ofReal ((N + 1) * h) + ENNReal.ofReal h :=
-          ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hz) hp hz
-      _ = ENNReal.ofReal ((N + 2) * h) := by
-          rw [← ENNReal.ofReal_add (by positivity) hh.le]; ring_nf
-      _ ≤ ENNReal.ofReal ((N + 4) * h) := ENNReal.ofReal_le_ofReal (by nlinarith)
-  have hr := ballVolume_ratio_of_isCompact g p hq hℓ hℓh
-    (hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf g p h)
-      (fun z hz => (hin z hz).le))
-    (fun z hz v => hRic z (hin z hz.le) v)
-  have ht := ballVolume_through_centre g x hq hh N hcpt hRic hw hp
-  have ha : 0 ≤ Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
-      (ℓ / (2 * h)) ^ Module.finrank ℝ E := by positivity
-  have hc : 0 ≤ chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1)) :=
-    pow_nonneg (chainConst_pos _ q h).le _
-  rw [ENNReal.ofReal_mul ha, ENNReal.ofReal_mul hc]
-  calc _ ≤ ENNReal.ofReal (Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
-          (ℓ / (2 * h)) ^ Module.finrank ℝ E) *
-        (ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1))) *
-          riemannianVolumeMeasure I M g (riemannianBallOf g w h)) :=
-        mul_le_mul' le_rfl (mul_le_mul' le_rfl hκ₀)
-    _ ≤ ENNReal.ofReal (Real.exp (-(q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * h)) *
-          (ℓ / (2 * h)) ^ Module.finrank ℝ E) *
-        riemannianVolumeMeasure I M g (riemannianBallOf g p h) := mul_le_mul' le_rfl ht
-    _ ≤ _ := hr
+      riemannianVolumeMeasure I M g (riemannianBallOf g p ℓ) :=
+  DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume_lower_of_centre_volume
+    g x hq hh N hcpt hRic hw hp hκ₀ hℓ hℓh
 
 end DifferentialGeometry.RicciFlow.LongTime

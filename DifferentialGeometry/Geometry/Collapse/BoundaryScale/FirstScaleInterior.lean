@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+import DifferentialGeometry.Geometry.Metric.BallVolumeTransfer
 
 set_option autoImplicit false
 noncomputable section
@@ -35,52 +36,12 @@ theorem exists_ballVolume_gt_cube_of_isometricOn
     {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
     ∃ a > 0, ∀ r, 0 < r → r ≤ a → w * r ^ 3 < (ballVolume h p r).toReal := by
   let : NeZero (Module.finrank ℝ F) := ⟨by rw [hdim]; norm_num⟩
-  let : IsManifold J 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace J M
-  let : RiemannianBundle (fun x : M => TangentSpace J x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle F (fun x : M => TangentSpace J x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric J M
-  have : CompleteSpace M := hg.complete
-  have : IsRiemannianManifold J M := ⟨fun _ _ => rfl⟩
-  have : T2Space (TangentBundle J M) := inferInstance
-  have hEnorm : IsMetricNorm (I := J) g := isMetricNorm_of_riemannianBundle (I := J) g
-  let c := euclideanUnitBallVolume 3
-  have hc : 0 < c := euclideanUnitBallVolume_pos 3
-  have hwc' : w < c := by simpa only [c, euclideanUnitBallVolume_three_eq] using hwc
-  let b := (c + w) / 2
-  have hb : 0 < b := by dsimp only [b]; linarith
-  have hwb : w < b := by dsimp only [b]; linarith
-  have hbc : b < c := by dsimp only [b]; linarith
-  let ε := 1 - b / c
-  have hε : 0 < ε := sub_pos.mpr ((div_lt_one hc).mpr hbc)
-  have hε1 : ε < 1 := by dsimp only [ε]; linarith [div_pos hb hc]
-  obtain ⟨ρ, hρ, hsmall⟩ := exists_ballVolume_euclidean_ratio (I := J) g hEnorm (Φ p) ε hε hε1
-  refine ⟨min (ρ / 2) R, lt_min (half_pos hρ) hR, ?_⟩
-  intro r hr hra
-  have hrρ : r < ρ := (hra.trans (min_le_left _ _)).trans_lt (half_lt_self hρ)
-  have hrR : r ≤ R := hra.trans (min_le_right _ _)
-  have hballr : riemannianBallOf h p r ⊆ Φ.source :=
-    (riemannianBallOf_mono h p hrR).trans hball
-  have hvol : ballVolume g (Φ p) r = ballVolume h p r :=
-    ballVolume_eq_of_isometricOn h g Φ hmetric hballr
-  have hlow := (hsmall hr hrρ).1
-  have hfin : ballVolume h p r ≠ ⊤ := (ballVolume_lt_top_of_compactSpace h p r).ne
-  change _ ≤ ballVolume g (Φ p) r at hlow
-  rw [hvol] at hlow
-  have hreal := ENNReal.toReal_mono hfin hlow
-  rw [volume_unitBall_eq_ofReal_euclideanUnitBallVolume (E := F), hdim] at hreal
-  simp only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (sub_nonneg.mpr hε1.le),
-    ENNReal.toReal_ofReal (pow_nonneg hr.le 3),
-    ENNReal.toReal_ofReal (euclideanUnitBallVolume_pos 3).le] at hreal
-  have hcoeff : (1 - ε) * c = b := by
-    dsimp only [ε]
-    rw [sub_sub_cancel, div_mul_cancel₀ b hc.ne']
-  have hlower : b * r ^ 3 ≤ (ballVolume h p r).toReal := by
-    calc
-      b * r ^ 3 = (1 - ε) * (r ^ 3 * c) := by rw [← hcoeff]; ring
-      _ ≤ (ballVolume h p r).toReal := hreal
-  exact (mul_lt_mul_of_pos_right hwb (pow_pos hr 3)).trans_le hlower
+  have hwc' : w < euclideanUnitBallVolume (Module.finrank ℝ F) := by
+    rw [hdim, euclideanUnitBallVolume_three_eq]
+    exact hwc
+  have h := DifferentialGeometry.Geometry.Metric.exists_ballVolume_gt_cube_of_isometricOn
+    (I := I) (J := J) h g hg Φ hmetric p hR hball hw hwc'
+  simpa only [hdim, DifferentialGeometry.Geometry.Collapse.ballVolume] using h
 
 end Transfer
 
@@ -144,8 +105,16 @@ theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
     have hyc : y ∈ riemannianClosedBallOf g p R :=
       show riemannianEDistOf g p y ≤ ENNReal.ofReal R from le_of_lt hy
     exact ⟨⟨y, hcloU hyc⟩, hKO hyc, rfl⟩
-  exact exists_ballVolume_gt_cube_of_isometricOn g g' hg' finrank_euclideanSpace_fin Ψ.symm
-    hmetric p hR hball hw hwc
+  have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
+    ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
+  have hwc' : w < euclideanUnitBallVolume
+      (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := by
+    rw [finrank_euclideanSpace_fin, euclideanUnitBallVolume_three_eq]
+    exact hwc
+  have h := DifferentialGeometry.Geometry.Metric.exists_ballVolume_gt_cube_of_isometricOn
+    g g' hg' Ψ.symm hmetric p hR hball hw hwc'
+  simpa only [finrank_euclideanSpace_fin, DifferentialGeometry.Geometry.Collapse.ballVolume]
+    using h
 
 theorem firstVolumeScale_spec_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :

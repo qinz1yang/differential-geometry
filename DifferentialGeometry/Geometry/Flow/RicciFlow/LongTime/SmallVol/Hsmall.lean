@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.CurvatureContactVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.MetricBall
+import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 set_option autoImplicit false
 noncomputable section
@@ -32,35 +34,30 @@ theorem seed_volume_of_containment {Q : OrientedThreeStage.{u}} {g : Q.Metric}
       ballVolume g O (r / 100)) :
     ENNReal.ofReal (A⁻¹ * Real.exp (-57) / 512 / (100 * (A + 1)) ^ 3 * q ^ 3) ≤
       ballVolume g x q := by
-  have hq : 0 ≤ q := le_trans (by positivity) hqlow
-  have hsub : riemannianBallOf g O (r / 100) ⊆ riemannianBallOf g x q := by
-    intro u hu
-    change riemannianEDistOf g x u < ENNReal.ofReal q
-    have hxO : riemannianEDistOf g x O < ENNReal.ofReal (A * r) := by
-      rw [riemannianEDistOf_comm]
-      exact hx
-    calc
-      riemannianEDistOf g x u ≤ riemannianEDistOf g x O + riemannianEDistOf g O u :=
-        riemannianEDistOf_triangle g x O u
-      _ < ENNReal.ofReal (A * r) + ENNReal.ofReal (r / 100) := ENNReal.add_lt_add hxO hu
-      _ = ENNReal.ofReal ((A + 1 / 100) * r) := by
-        rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-        congr 1
-        ring
-      _ ≤ ENNReal.ofReal q := ENNReal.ofReal_le_ofReal hqlow
-  have hcoef : A⁻¹ * Real.exp (-57) / 512 / (100 * (A + 1)) ^ 3 * q ^ 3 ≤
-      A⁻¹ * Real.exp (-57) / 512 * (r / 100) ^ 3 := by
-    have hq' : q / (100 * (A + 1)) ≤ r / 100 := by
-      rw [div_le_iff₀ (by positivity)]
-      nlinarith
-    have hpow := pow_le_pow_left₀ (by positivity) hq' 3
-    have he : A⁻¹ * Real.exp (-57) / 512 / (100 * (A + 1)) ^ 3 * q ^ 3 =
-        A⁻¹ * Real.exp (-57) / 512 * (q / (100 * (A + 1))) ^ 3 := by
-      rw [div_pow]
-      ring
-    rw [he]
-    exact mul_le_mul_of_nonneg_left hpow (by positivity)
-  exact (ENNReal.ofReal_le_ofReal hcoef).trans (hO.trans (measure_mono hsub))
+  let : MeasurableSpace Q.Carrier := borel Q.Carrier
+  let : PseudoEMetricSpace Q.Carrier :=
+    (DifferentialGeometry.inducedEMetricSpace g).toPseudoEMetricSpace
+  have hball (y : Q.Carrier) (s : ℝ) :
+      riemannianBallOf g y s = Metric.eball y (ENNReal.ofReal s) := by
+    ext z
+    rw [Metric.mem_eball]
+    change riemannianEDistOf g y z < ENNReal.ofReal s ↔
+      riemannianEDistOf g z y < ENNReal.ofReal s
+    rw [DifferentialGeometry.riemannianEDistOf_comm g z y]
+  have hx' : edist x O < ENNReal.ofReal (A * r) := by
+    change riemannianEDistOf g O x < ENNReal.ofReal (A * r) at hx
+    change riemannianEDistOf g x O < ENNReal.ofReal (A * r)
+    rw [DifferentialGeometry.riemannianEDistOf_comm g x O]
+    exact hx
+  have hO' : ENNReal.ofReal (A⁻¹ * Real.exp (-57) / 512 * (r / 100) ^ 3) ≤
+      riemannianVolumeMeasure ThreeModel Q.Carrier g
+        (Metric.eball O (ENNReal.ofReal (r / 100))) := by
+    simpa [ballVolume, hball O (r / 100)] using hO
+  have h := DifferentialGeometry.measure_ball_lower_of_mem_ball
+    (μ := riemannianVolumeMeasure ThreeModel Q.Carrier g)
+    (O := O) (x := x) (A := A) (r := r) (q := q)
+    (c := A⁻¹ * Real.exp (-57) / 512) hA hr hx' hqlow hqup hO'
+  simpa [ballVolume, hball x q] using h
 
 theorem window_of_wide_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hA : 0 < A)

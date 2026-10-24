@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 section
 
@@ -36,11 +38,13 @@ theorem exists_pullback_metric_bounds_on_convex_chart
       (L.toDiffeomorph.isLocalDiffeomorph y).comp 𝓘(ℝ, E) M
         (Φ.isLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (hKsource hy))
     exact (hlocal.mfderivToContinuousLinearEquiv (by simp)).injective
-  obtain ⟨lam, _, hlam, _, hbound⟩ := exists_compact_source_metric_ellipticity g hU
-    (hψ.of_le (by simp)) hK hKsource hinj
-  have hB := (contDiffOn_pullback_metric_coefficients g hU hψ).mono hKsource
-  obtain ⟨C, hC⟩ := hB.exists_lipschitzOnWith (by simp) hKconv hK
-  exact ⟨lam, C, hlam, fun y hy ξ => (hbound y hy ξ).1, hC⟩
+  have hB : ContDiffOn ℝ 1 (pullbackMetricCoefficients g ψ) K :=
+    ((contDiffOn_pullback_metric_coefficients g hU hψ).mono hKsource).of_le (by simp)
+  have hpos : ∀ y ∈ K, ∀ ξ, ξ ≠ 0 → 0 < pullbackMetricCoefficients g ψ y ξ ξ := by
+    intro y hy ξ hξ
+    exact pullbackMetricCoefficients_pos g (hinj y hy) hξ
+  exact DifferentialGeometry.Analysis.exists_uniform_ellipticity_lipschitz_on_convex
+    hK hKconv (pullbackMetricCoefficients g ψ) hB hpos
 
 end DifferentialGeometry.Geometry
 

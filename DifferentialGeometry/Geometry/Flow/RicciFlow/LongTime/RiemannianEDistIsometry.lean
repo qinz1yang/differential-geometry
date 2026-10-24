@@ -31,12 +31,12 @@ theorem riemannianEDistOf_isometry (H H' : FiniteVolumeHyperbolicModel.{u})
     have h := congrArg (fun L => L v w) (hiso x)
     simp only [localPullInner_apply] at h
     exact h
+  have hmetric : Diffeomorph.pullbackMetricCross H'.metric Φ = H.metric := by
+    ext x v w
+    exact hinner x v w
   have h1 := riemannianEDistOf_pullbackMetricCross H'.metric Φ p q
-  have h2 : riemannianEDistOf (Diffeomorph.pullbackMetricCross H'.metric Φ) p q =
-      riemannianEDistOf H.metric p q := by
-    rw [edistOf_iInf, edistOf_iInf]
-    simp only [hinner]
-  exact h1.symm.trans h2
+  rw [← hmetric]
+  exact h1.symm
 
 theorem exists_isometric_equivalence_close_on_compact
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
+import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 noncomputable section
 open Set Metric Filter Topology
@@ -50,14 +51,34 @@ theorem exists_compact_isotopy_realizing_flow_germ
       (a := 0) (b := 1) (fun t _ ↦ (hderiv x t).hasDerivWithinAt)
       (fun t ht ↦ (hcurve t ht).hasDerivWithinAt) (by rw [hzero, hΓzero]; rfl)
     exact he (show (1 : ℝ) ∈ Icc 0 1 by simp)
+  have hwtop : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun x : E => (⟨x, w x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr hw
+  have hw1 : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent 1
+      (fun x : E => (⟨x, w x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr (hw.of_le (by simp))
+  have hcomplete : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧
+      IsMIntegralCurve (I := 𝓘(ℝ, E)) (M := E) γ w := by
+    intro x
+    exact ⟨fun q : ℝ => D q x, by change D 0 x = x; rw [hzero]; rfl,
+      fun t => (hderiv x t).hasFDerivAt.hasMFDerivAt⟩
+  have hcurve (p : ℝ) (x : E) :
+      D p x = ODE.curveAt (I := 𝓘(ℝ, E)) (M := E) w hcomplete x p := by
+    have hDint : IsMIntegralCurve (I := 𝓘(ℝ, E)) (M := E) (fun q : ℝ => D q x) w :=
+      fun t => (hderiv x t).hasFDerivAt.hasMFDerivAt
+    have heq : (fun q : ℝ => D q x) =
+        ODE.curveAt (I := 𝓘(ℝ, E)) (M := E) w hcomplete x :=
+      isMIntegralCurve_Ioo_eq_of_contMDiff_boundaryless hw1 hDint
+        (ODE.curveAt_integralCurve w hcomplete x)
+        (by rw [hzero]; exact (ODE.curveAt_zero (I := 𝓘(ℝ, E)) (M := E) w hcomplete x).symm)
+    exact congrFun heq p
   have hs : tsupport w ⊆ closedBall 0 (2 * r) := by
     have hh : tsupport w ⊆ tsupport (β : E → ℝ) := tsupport_smul_subset_left β v
     exact hh.trans_eq β.tsupport_eq
   have hfix (p : ℝ) (x : E) (hx : x ∉ closedBall 0 (2 * r)) : D p x = x := by
-    have hDs := tsupport_integralCurveFamily_sub_subset (hw.of_le (by simp))
-      (Γ := fun x t ↦ D t x) (fun x ↦ by rw [hzero]; rfl) hderiv p
-    exact sub_eq_zero.mp (image_eq_zero_of_notMem_tsupport
-      (f := fun x ↦ D p x - x) (fun h ↦ hx (hs (hDs h))))
+    rw [hcurve p x]
+    exact ODE.curveAt_eq_self_of_not_mem_tsupport w hwtop hcomplete
+      (fun h => hx (hs h)) p
   refine ⟨D, hD, hDi, hzero, hgerm, ?_⟩
   intro p x hx
   refine ⟨hfix p x hx, ?_⟩

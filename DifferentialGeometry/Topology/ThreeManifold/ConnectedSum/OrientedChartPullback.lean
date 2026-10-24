@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
+import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 
 open Set Metric Manifold Filter
 open scoped ContDiff Manifold Topology
@@ -25,6 +26,16 @@ end SeamOrientation
 
 variable {M M' : ClosedOrientedManifold.{u} 3} (c' : OrientedBallChart M')
     (Φ : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M'.Carrier)
+
+private def toGeneralOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
+    (c : OrientedBallChart M) : Geometry.Manifold.OrientedBallChart 3 M where
+  toBallChart := c.toBallChart
+  preserves_orientation := c.preserves_orientation
+
+private def toOldOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
+    (c : Geometry.Manifold.OrientedBallChart 3 M) : OrientedBallChart M where
+  toBallChart := c.toBallChart
+  preserves_orientation := c.preserves_orientation
 
 theorem mem_source_pullback {x : csModel}
     (hx : x ∈ (BallChart.pullback c'.toBallChart Φ).chart.source) :
@@ -119,11 +130,11 @@ theorem exists_orientedBallChart_pullback_of_preservesOrientation
     (hΦ : Φ.preservesOrientation M.orientation M'.orientation) :
     ∃ c : OrientedBallChart M,
       ∀ x ∈ Metric.closedBall (0 : csModel) 2,
-        Φ (c.toBallChart.chart x) = c'.toBallChart.chart x :=
-  ⟨{ toBallChart := BallChart.pullback c'.toBallChart Φ
-     preserves_orientation :=
-       SeamOrientation.ballChart_pullback_preserves_orientation c' Φ hΦ },
-    fun x _ => BallChart.map_pullback c'.toBallChart Φ x⟩
+        Φ (c.toBallChart.chart x) = c'.toBallChart.chart x := by
+  obtain ⟨c, hc⟩ :=
+    Geometry.Manifold.exists_orientedBallChart_pullback_of_preservesOrientation
+      (n := 3) (M := M) (M' := M') (toGeneralOrientedBallChart c') Φ hΦ
+  exact ⟨toOldOrientedBallChart c, fun x hx => hc x hx⟩
 
 theorem orientedBallChartPullback : OrientedBallChartPullback.{u} :=
   fun Φ c' hΦ => exists_orientedBallChart_pullback_of_preservesOrientation c' Φ hΦ

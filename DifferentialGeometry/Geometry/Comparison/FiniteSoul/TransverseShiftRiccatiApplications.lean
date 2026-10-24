@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccati
+import DifferentialGeometry.Analysis.ODE.MatrixJacobiComparison
 
 set_option autoImplicit false
 
@@ -72,8 +73,8 @@ theorem norm_le_of_jacobi_vector {R : ℝ → F →L[ℝ] F} {Λ ρ : ℝ} (hρ 
   have hY' : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt (fun τ => (Z τ).2) (-((R t).comp (Z t).1))
       (Icc 0 ρ) t := fun t ht =>
     (ContinuousLinearMap.snd ℝ (F →L[ℝ] F) (F →L[ℝ] F)).hasFDerivAt.comp_hasDerivWithinAt t (hZd t ht)
-  have hker := norm_apply_le_of_jacobi_operator hρ hΛ hΛρ hY hY' (congrArg Prod.fst hZ0)
-    (congrArg Prod.snd hZ0) hRsa hRpos hRbd
+  have hker := DifferentialGeometry.Analysis.norm_apply_le_of_matrix_jacobi_equation hρ hΛ hΛρ
+    hY hY' (congrArg Prod.fst hZ0) (congrArg Prod.snd hZ0) hRsa hRpos hRbd
   set a := z 0 with ha
   have hw₁ : ∀ t ∈ Icc 0 ρ, HasDerivWithinAt (fun τ => (z τ, z' τ))
       (jacobiSystemVec (R t) (z t, z' t)) (Icc 0 ρ) t := fun t ht => (hz t ht).prodMk (hz' t ht)

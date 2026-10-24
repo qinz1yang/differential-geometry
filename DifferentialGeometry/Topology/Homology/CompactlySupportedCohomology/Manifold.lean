@@ -62,17 +62,18 @@ theorem integralCompactlySupportedCohomology_subsingleton_of_isOpen_of_boundaryl
     (I : ModelWithCorners ℝ E H) [I.Boundaryless]
     (W : Set M) (hW : IsOpen W) (n : ℕ) (hn : Module.finrank ℝ E < n) :
     Subsingleton (integralCompactlySupportedCohomology n W) := by
-  obtain ⟨B, hB, hinter, hchart⟩ := I.exists_isTopologicalBasis_homeomorph_open M
-  exact compact_support_vanishing_of_chart_basis hB hinter hchart W hW n hn
+  let _ : ChartedSpace E H := (I.toHomeomorph.symm).chartedSpace
+  let _ : ChartedSpace E M := ChartedSpace.comp E H M
+  exact integralCompactlySupportedCohomology_subsingleton_of_isOpen_of_chartedSpace
+    (E := E) W hW n hn
 
 theorem integralCompactlySupportedCohomology_subsingleton_of_boundaryless
     (I : ModelWithCorners ℝ E H) [I.Boundaryless]
     (n : ℕ) (hn : Module.finrank ℝ E < n) :
     Subsingleton (integralCompactlySupportedCohomology n M) := by
-  let _ := integralCompactlySupportedCohomology_subsingleton_of_isOpen_of_boundaryless
-    I (univ : Set M) isOpen_univ n hn
-  exact (integralCompactlySupportedCohomologyPushforward_homeomorph_bijective n
-    (Homeomorph.Set.univ M).symm).injective.subsingleton
+  let _ : ChartedSpace E H := (I.toHomeomorph.symm).chartedSpace
+  let _ : ChartedSpace E M := ChartedSpace.comp E H M
+  exact integralCompactlySupportedCohomology_subsingleton_of_chartedSpace n hn
 
 end DifferentialGeometry.Topology
 

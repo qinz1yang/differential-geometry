@@ -6,7 +6,7 @@ section
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
 
 open Filter _root_.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open CheegerGromovCompactness
 
 universe u uE uH

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDiskR3B
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchAreaR5
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetLocalFactorR5
+import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet
 
 set_option autoImplicit false
 noncomputable section
@@ -16,57 +17,78 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
+private instance ballLocallyCompact : LocallyCompactSpace (Metric.ball (0 : ℂ) 1) :=
+  (isOpen_ball (x := 0) (ε := 1)).locallyCompactSpace
+
+private theorem finite_morrey_nonregular_inter_compact [T2Space M]
+    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M} {u : C(closedDisk, M)}
+    (hu : IsMorreyDisk g Γ u) (hΓ : IsSmoothEmbeddedLoop (E := E) Γ)
+    {K : Set (Metric.ball (0 : ℂ) 1)} (hK : IsCompact K) :
+    ({z : Metric.ball (0 : ℂ) 1 | ¬ Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (z : ℂ))} ∩ K).Finite := by
+  have hKc : IsCompact ((Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' K) :=
+    hK.image continuous_subtype_val
+  have hKsub : (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' K ⊆ Metric.ball (0 : ℂ) 1 := by
+    rintro _ ⟨z, -, rfl⟩
+    exact z.2
+  have hfin := hu.finite_not_injective_mfderiv_of_isCompact hΓ hKc hKsub
+  refine Finite.of_injOn (f := (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ)) ?_ ?_ hfin
+  · rintro z ⟨hzbad, hzK⟩
+    exact ⟨mem_image_of_mem Subtype.val hzK, hzbad⟩
+  · exact Subtype.val_injective.injOn
+
 theorem isOpen_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
     IsOpen {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} := by
-  rw [isOpen_iff_mem_nhds]
-  rintro z ⟨hzB, hzi⟩
-  have hz1 : ‖z‖ < 1 := mem_ball_zero_iff.mp hzB
-  set ρ : ℝ := (‖z‖ + 1) / 2 with hρ
-  have hzρ : ‖z‖ < ρ := by rw [hρ]; linarith
-  have hρ1 : ρ < 1 := by rw [hρ]; linarith
-  have hK : closedBall (0 : ℂ) ρ ⊆ ball (0 : ℂ) 1 := closedBall_subset_ball hρ1
-  have hfin := hu.finite_not_injective_mfderiv_of_isCompact hΓ (isCompact_closedBall 0 ρ) hK
-  have hzF : z ∉ {w ∈ closedBall (0 : ℂ) ρ | ¬ Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w)} := fun h => h.2 hzi
-  have hcl : IsClosed {w ∈ closedBall (0 : ℂ) ρ | ¬ Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w)} := hfin.isClosed
-  have h1 : {w ∈ closedBall (0 : ℂ) ρ | ¬ Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w)}ᶜ ∈ 𝓝 z := hcl.isOpen_compl.mem_nhds hzF
-  have h2 : ball (0 : ℂ) ρ ∈ 𝓝 z := isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hzρ)
-  filter_upwards [h1, h2] with w hw1 hw2
-  refine ⟨_root_.Metric.ball_subset_ball hρ1.le hw2, ?_⟩
-  by_contra hni
-  exact hw1 ⟨ball_subset_closedBall hw2, hni⟩
+  let B : Set (Metric.ball (0 : ℂ) 1) := {z | ¬ Injective
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (z : ℂ))}
+  have hB : ∀ K : Set (Metric.ball (0 : ℂ) 1), IsCompact K → (B ∩ K).Finite :=
+    fun K hK => finite_morrey_nonregular_inter_compact hu hΓ hK
+  have hopen : IsOpen Bᶜ :=
+    (isOpen_compl_and_countable_of_finite_inter_compact (X := Metric.ball (0 : ℂ) 1) hB).1
+  have himage : IsOpen ((Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' Bᶜ) :=
+    ((isOpen_ball (x := 0) (ε := 1)).isOpenEmbedding_subtypeVal.isOpen_iff_image_isOpen).mp
+      hopen
+  have hset : (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' Bᶜ =
+      {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
+        Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} := by
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      exact ⟨w.2, by simpa [B] using hw⟩
+    · rintro ⟨hz, hzi⟩
+      exact ⟨⟨z, hz⟩, by simpa [B] using hzi, rfl⟩
+  rwa [hset] at himage
 
 theorem countable_morrey_branch [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)
     (hΓ : IsSmoothEmbeddedLoop (E := E) Γ) :
     (ball (0 : ℂ) 1 \ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
       Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)}).Countable := by
-  have hcover : ball (0 : ℂ) 1 \ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
-      Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} ⊆
-      ⋃ n : ℕ, {w ∈ closedBall (0 : ℂ) (1 - 1 / ((n : ℝ) + 2)) | ¬ Injective
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w)} := by
-    rintro z ⟨hzB, hzR⟩
-    have hz1 : ‖z‖ < 1 := mem_ball_zero_iff.mp hzB
-    obtain ⟨n, hn⟩ := exists_nat_gt (1 / (1 - ‖z‖))
-    refine mem_iUnion.mpr ⟨n, ?_, fun hi => hzR ⟨hzB, hi⟩⟩
-    rw [mem_closedBall_zero_iff]
-    have hpos : 0 < 1 - ‖z‖ := by linarith
-    have h1 : 1 / ((n : ℝ) + 2) ≤ 1 - ‖z‖ := by
-      rw [div_le_iff₀ (by positivity)]
-      rw [div_lt_iff₀ hpos] at hn
-      nlinarith
-    linarith
-  refine Countable.mono hcover (countable_iUnion fun n => ?_)
-  have hρ1 : 1 - 1 / ((n : ℝ) + 2) < 1 := by
-    have : 0 < 1 / ((n : ℝ) + 2) := by positivity
-    linarith
-  exact (hu.finite_not_injective_mfderiv_of_isCompact hΓ (isCompact_closedBall _ _)
-    (closedBall_subset_ball hρ1)).countable
+  let B : Set (Metric.ball (0 : ℂ) 1) := {z | ¬ Injective
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (z : ℂ))}
+  have hB : ∀ K : Set (Metric.ball (0 : ℂ) 1), IsCompact K → (B ∩ K).Finite :=
+    fun K hK => finite_morrey_nonregular_inter_compact hu hΓ hK
+  have hcount : B.Countable :=
+    (isOpen_compl_and_countable_of_finite_inter_compact (X := Metric.ball (0 : ℂ) 1) hB).2
+  have himage : ((Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' B).Countable :=
+    hcount.image Subtype.val
+  have hset : (Subtype.val : Metric.ball (0 : ℂ) 1 → ℂ) '' B =
+      ball (0 : ℂ) 1 \ {z : ℂ | z ∈ ball (0 : ℂ) 1 ∧
+        Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)} := by
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      refine ⟨w.2, ?_⟩
+      intro hmem
+      have hw' : ¬ Injective
+          (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w) := by simpa [B] using hw
+      exact hw' hmem.2
+    · rintro ⟨hz, hznot⟩
+      exact ⟨⟨z, hz⟩, by simpa [B] using (fun hi => hznot ⟨hz, hi⟩), rfl⟩
+  rwa [hset] at himage
 
 theorem isPreconnected_morrey_regular [T2Space M] {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {Γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g Γ u)

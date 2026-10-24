@@ -105,7 +105,7 @@ private theorem diagonalInverseBranch_eventually_branchEnergy_eq_half_dist_sq
     exact Real.sq_sqrt (metric_inner_self_nonneg g yz.1 v)
   exact ⟨htarget, henergy.trans (congrArg (fun a : ℝ => (1 / 2 : ℝ) * a) hsq.symm)⟩
 
-private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete
+private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete_on_nhds
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (x : M) :
     ∃ U : Set (M × M), IsOpen U ∧ (x, x) ∈ U ∧
@@ -197,32 +197,6 @@ theorem exists_riemannianMetricComplete_local_distance_eq
   obtain ⟨V, hV, hpV, hdV⟩ := hlocal
   exact ⟨g', V, hcomplete, hV, hpV, fun x hx => (hdV x hx x hx).1,
     fun x hx y hy => (hdV x hx y hy).2⟩
-
-private theorem exists_open_contMDiff_riemannianEDistOf_sq_of_nonzero_finrank
-    (g : SmoothRiemannianMetric I M) (p : M) :
-    ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
-      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
-        (fun yz : M × M => (riemannianEDistOf g yz.1 yz.2).toReal ^ 2) (U ×ˢ U) := by
-  obtain ⟨g', V, hcomplete, hV, hpV, _heq, hdV⟩ :=
-    exists_riemannianMetricComplete_local_distance_eq g p
-  let : IsManifold I 1 M := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let : T3Space M := inferInstance
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g'.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨⟨g'.inner, g'.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) g' :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
-  obtain ⟨Z, hZ, hpZ, hdZ⟩ := exists_open_contMDiff_riemannianEDist_sq_of_complete g' hEnorm p
-  obtain ⟨A, B, hA, hpA, hB, hpB, hAB⟩ := mem_nhds_prod_iff'.mp (hZ.mem_nhds hpZ)
-  let U : Set M := (A ∩ B) ∩ V
-  have hUZ : U ×ˢ U ⊆ Z := fun yz hyz => hAB ⟨hyz.1.1.1, hyz.2.1.2⟩
-  refine ⟨U, (hA.inter hB).inter hV, ⟨⟨hpA, hpB⟩, hpV⟩, (hdZ.mono hUZ).congr ?_⟩
-  intro yz hyz
-  rw [← riemannianEDistOf_eq_riemannianEDist g' hEnorm, (hdV yz.1 hyz.1.2 yz.2 hyz.2.2).1]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_open_contMDiff_riemannianEDistOf_sq
     (g : SmoothRiemannianMetric I M) (p : M) :
@@ -233,6 +207,57 @@ theorem exists_open_contMDiff_riemannianEDistOf_sq
   · let : DiscreteTopology M := DifferentialGeometry.discrete_topology_of_finrank_eq_zero I hdim
     exact ⟨univ, isOpen_univ, mem_univ p, contMDiff_of_discreteTopology.contMDiffOn⟩
   · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-    exact exists_open_contMDiff_riemannianEDistOf_sq_of_nonzero_finrank g p
+    obtain ⟨g', V, hcomplete, hV, hpV, _heq, hdV⟩ :=
+      exists_riemannianMetricComplete_local_distance_eq g p
+    let : IsManifold I 1 M := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
+    let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+    let : T3Space M := inferInstance
+    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g'.toRiemannianMetric⟩
+    let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+      ⟨⟨g'.inner, g'.contMDiff.continuous, by intro x v w; rfl⟩⟩
+    let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+    let : CompleteSpace M := hcomplete.complete
+    have hEnorm : IsMetricNorm (I := I) g' :=
+      fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g' x v
+    obtain ⟨Z, hZ, hpZ, hdZ⟩ := exists_open_contMDiff_riemannianEDist_sq_of_complete_on_nhds g' hEnorm p
+    obtain ⟨A, B, hA, hpA, hB, hpB, hAB⟩ := mem_nhds_prod_iff'.mp (hZ.mem_nhds hpZ)
+    let U : Set M := (A ∩ B) ∩ V
+    have hUZ : U ×ˢ U ⊆ Z := fun yz hyz => hAB ⟨hyz.1.1.1, hyz.2.1.2⟩
+    refine ⟨U, (hA.inter hB).inter hV, ⟨⟨hpA, hpB⟩, hpV⟩, (hdZ.mono hUZ).congr ?_⟩
+    intro yz hyz
+    rw [← riemannianEDistOf_eq_riemannianEDist g' hEnorm, (hdV yz.1 hyz.1.2 yz.2 hyz.2.2).1]
+
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem exists_open_contMDiff_riemannianEDistOf_sq_of_nonzero_finrank
+    (g : SmoothRiemannianMetric I M) (p : M) :
+    ∃ U : Set M, IsOpen U ∧ p ∈ U ∧
+      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
+        (fun yz : M × M => (riemannianEDistOf g yz.1 yz.2).toReal ^ 2) (U ×ˢ U) :=
+  exists_open_contMDiff_riemannianEDistOf_sq (I := I) g p
+
+section CompleteSpecialization
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [EMetricSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [SigmaCompactSpace M]
+
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+
+omit [NeZero (Module.finrank ℝ E)] [IsRiemannianManifold I M] [CompleteSpace M] in
+private theorem exists_open_contMDiff_riemannianEDist_sq_of_complete
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (x : M) :
+    ∃ U : Set (M × M), IsOpen U ∧ (x, x) ∈ U ∧
+      ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
+        (fun yz : M × M => (riemannianEDist I yz.1 yz.2).toReal ^ 2) U := by
+  obtain ⟨U, hU, hx, hcont⟩ := exists_open_contMDiff_riemannianEDistOf_sq (I := I) g x
+  refine ⟨U ×ˢ U, hU.prod hU, ⟨hx, hx⟩, ?_⟩
+  simpa only [← riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm] using hcont
+
+end CompleteSpecialization
 
 end DifferentialGeometry.Geometry.Riemannian

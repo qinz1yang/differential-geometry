@@ -140,18 +140,9 @@ theorem lChartAction_minimizer_contDiffOn_one
       simp only [F, real_inner_smul_left]
     rw [hMomEq, hForceEq]
     linarith
-  obtain ⟨q, hq, hqae⟩ := exists_continuous_velocity_representative_of_weak_euler hS.smoothMetric p hL τ
-    hτc hτregularity hKchart u huK hA C hC F hF hEuler
-  have hqtime : u.deriv =ᵐ[timeMeasure L] q := by
-    have hae : ae (volume.restrict (Ioo (0 : Real) L)) =
-        ae (timeMeasure L) := by
-      congr 1
-      unfold timeMeasure
-      exact restrict_Ioo_eq_restrict_Icc
-    rw [← hae]
-    exact hqae
-  obtain ⟨hc1, hderiv⟩ := toFun_c1_of_rep hL u q hq hqtime
-  exact ⟨q, hq, hqtime, hc1, hderiv⟩
+  exact exists_contDiffOn_one_of_weak_euler_of_carrier hS.smoothMetric p hL τ hτc
+    (fun r hr => D.regular_subset (hτregularity hr))
+    (fun x hx => interior_subset (hKchart hx)) u huK hA C hC F hF hEuler
 
 end DifferentialGeometry.RicciFlow.Perelman
 

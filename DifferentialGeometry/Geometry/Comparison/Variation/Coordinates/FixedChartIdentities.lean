@@ -360,39 +360,61 @@ lemma partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
   have hch := hG.comp s hincl
   rw [hcomp, hch.fderiv]; simp [ContinuousLinearMap.inl]
 
+private lemma hasDerivAt_fderiv_slice_fst {G : ℝ × ℝ → E} {s t : ℝ}
+    (hG : ContDiffAt ℝ 2 G (s, t)) (w : ℝ × ℝ) :
+    HasDerivAt (fun u : ℝ => fderiv ℝ G (u, t) w)
+      (fderiv ℝ (fderiv ℝ G) (s, t) (1, 0) w) s := by
+  have hg : ContDiffAt ℝ 1 (fderiv ℝ G) (s, t) := hG.fderiv_right (le_refl _)
+  have hgdiff : DifferentiableAt ℝ (fderiv ℝ G) (s, t) := hg.differentiableAt one_ne_zero
+  have hcomp : HasFDerivAt (fun u : ℝ => fderiv ℝ G (u, t))
+      ((fderiv ℝ (fderiv ℝ G) (s, t)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) s :=
+    hgdiff.hasFDerivAt.comp s (hasFDerivAt_prodMk_left s t)
+  let L : (ℝ × ℝ →L[ℝ] E) →L[ℝ] E := ContinuousLinearMap.apply ℝ E w
+  have h := L.hasFDerivAt.comp s hcomp
+  have hd := h.hasDerivAt
+  change HasDerivAt (fun u : ℝ => (fderiv ℝ G (u, t)) w)
+    (((fderiv ℝ (fderiv ℝ G) (s, t)) (1, 0)) w) s at hd
+  exact hd
+
+private lemma hasDerivAt_fderiv_slice_snd {G : ℝ × ℝ → E} {s t : ℝ}
+    (hG : ContDiffAt ℝ 2 G (s, t)) (w : ℝ × ℝ) :
+    HasDerivAt (fun v : ℝ => fderiv ℝ G (s, v) w)
+      (fderiv ℝ (fderiv ℝ G) (s, t) (0, 1) w) t := by
+  have hg : ContDiffAt ℝ 1 (fderiv ℝ G) (s, t) := hG.fderiv_right (le_refl _)
+  have hgdiff : DifferentiableAt ℝ (fderiv ℝ G) (s, t) := hg.differentiableAt one_ne_zero
+  have hcomp : HasFDerivAt (fun v : ℝ => fderiv ℝ G (s, v))
+      ((fderiv ℝ (fderiv ℝ G) (s, t)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) t :=
+    hgdiff.hasFDerivAt.comp t (hasFDerivAt_prodMk_right s t)
+  let L : (ℝ × ℝ →L[ℝ] E) →L[ℝ] E := ContinuousLinearMap.apply ℝ E w
+  have h := L.hasFDerivAt.comp t hcomp
+  have hd := h.hasDerivAt
+  change HasDerivAt (fun v : ℝ => (fderiv ℝ G (s, v)) w)
+    (((fderiv ℝ (fderiv ℝ G) (s, t)) (0, 1)) w) t at hd
+  exact hd
+
 lemma hasDerivAt_partial_snd (F : ℝ → ℝ → E) (s t : ℝ)
     (hF : ContDiffAt ℝ 2 (fun p : ℝ × ℝ => F p.1 p.2) (s, t)) :
     HasDerivAt (fun u : ℝ => fderiv ℝ (fun v : ℝ => F u v) t (1 : ℝ))
       (fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => F p.1 p.2)) (s, t) (1, 0) (0, 1)) s := by
   set G : ℝ × ℝ → E := fun p : ℝ × ℝ => F p.1 p.2 with hG_def
-  have hg : ContDiffAt ℝ 1 (fderiv ℝ G) (s, t) := hF.fderiv_right (le_refl _)
-  have hgdiff : DifferentiableAt ℝ (fderiv ℝ G) (s, t) := hg.differentiableAt one_ne_zero
-  have hincl : HasFDerivAt (fun u : ℝ => (u, t)) (ContinuousLinearMap.inl ℝ ℝ ℝ) s :=
-    hasFDerivAt_prodMk_left s t
-  have hcomp : HasFDerivAt (fun u : ℝ => fderiv ℝ G (u, t))
-      ((fderiv ℝ (fderiv ℝ G) (s, t)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) s :=
-    hgdiff.hasFDerivAt.comp s hincl
-  set L : (ℝ × ℝ →L[ℝ] E) →L[ℝ] E := ContinuousLinearMap.apply ℝ E ((0, 1) : ℝ × ℝ) with hL
-  have hcomp2 : HasFDerivAt (fun u : ℝ => L (fderiv ℝ G (u, t)))
-      (L.comp ((fderiv ℝ (fderiv ℝ G) (s, t)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ))) s :=
-    L.hasFDerivAt.comp s hcomp
   have hbase : HasDerivAt (fun u : ℝ => fderiv ℝ G (u, t) (0, 1))
-      (fderiv ℝ (fderiv ℝ G) (s, t) (1, 0) (0, 1)) s := by
-    have := hcomp2.hasDerivAt
-    simpa [hL, ContinuousLinearMap.inl] using this
+      (fderiv ℝ (fderiv ℝ G) (s, t) (1, 0) (0, 1)) s :=
+    hasDerivAt_fderiv_slice_fst hF (0, 1)
   have hC1 : ContDiffAt ℝ 1 G (s, t) := hF.of_le one_le_two
   have hdiffG : ∀ᶠ p in nhds (s, t), DifferentiableAt ℝ G p :=
     (hC1.eventually (by norm_num)).mono (fun p hp => hp.differentiableAt one_ne_zero)
-  have hcont : Continuous (fun u : ℝ => (u, t)) := by continuity
-  have htend : Filter.Tendsto (fun u : ℝ => (u, t)) (nhds s) (nhds (s, t)) := by
-    change ContinuousAt (fun u : ℝ => (u, t)) s
-    exact hcont.continuousAt
+  have htend : Tendsto (fun u : ℝ => (u, t)) (nhds s) (nhds (s, t)) := by
+    have hincl : HasFDerivAt (fun u : ℝ => (u, t))
+      (ContinuousLinearMap.inl ℝ ℝ ℝ) s := hasFDerivAt_prodMk_left s t
+    exact hincl.continuousAt.tendsto
   have hev : (fun u : ℝ => fderiv ℝ (fun v : ℝ => F u v) t (1 : ℝ))
       =ᶠ[nhds s] (fun u : ℝ => fderiv ℝ G (u, t) (0, 1)) := by
     filter_upwards [htend.eventually hdiffG] with u hu
     have hFv : (fun v : ℝ => F u v) = (fun v : ℝ => G (u, v)) := rfl
-    rw [hFv]; exact partial_snd_apply_one G u t hu
+    rw [hFv]
+    exact partial_snd_apply_one G u t hu
   exact hbase.congr_of_eventuallyEq hev
+
 
 lemma hasDerivAt_slice_fst (F : ℝ → ℝ → E) (s t : ℝ)
     (hF : DifferentiableAt ℝ (fun p : ℝ × ℝ => F p.1 p.2) (s, t)) :
@@ -435,40 +457,24 @@ lemma hasDerivAt_partial_fst (F : ℝ → ℝ → E) (s t : ℝ)
     HasDerivAt (fun v : ℝ => fderiv ℝ (fun u : ℝ => F u v) s (1 : ℝ))
       (fderiv ℝ (fderiv ℝ (fun p : ℝ × ℝ => F p.1 p.2)) (s, t) (0, 1) (1, 0)) t := by
   set G : ℝ × ℝ → E := fun p : ℝ × ℝ => F p.1 p.2 with hG_def
-  have hg : ContDiffAt ℝ 1 (fderiv ℝ G) (s, t) := hF.fderiv_right (le_refl _)
-  have hgdiff : DifferentiableAt ℝ (fderiv ℝ G) (s, t) := hg.differentiableAt one_ne_zero
-  have hincl : HasFDerivAt (fun v : ℝ => (s, v)) (ContinuousLinearMap.inr ℝ ℝ ℝ) t :=
-    hasFDerivAt_prodMk_right s t
-  have hcomp : HasFDerivAt (fun v : ℝ => fderiv ℝ G (s, v))
-      ((fderiv ℝ (fderiv ℝ G) (s, t)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) t :=
-    hgdiff.hasFDerivAt.comp t hincl
-  set L : (ℝ × ℝ →L[ℝ] E) →L[ℝ] E := ContinuousLinearMap.apply ℝ E ((1, 0) : ℝ × ℝ) with hL
-  have hcomp2 : HasFDerivAt (fun v : ℝ => L (fderiv ℝ G (s, v)))
-      (L.comp ((fderiv ℝ (fderiv ℝ G) (s, t)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ))) t :=
-    L.hasFDerivAt.comp t hcomp
   have hbase : HasDerivAt (fun v : ℝ => fderiv ℝ G (s, v) (1, 0))
-      (fderiv ℝ (fderiv ℝ G) (s, t) (0, 1) (1, 0)) t := by
-    have := hcomp2.hasDerivAt
-    simpa [hL, ContinuousLinearMap.inr] using this
+      (fderiv ℝ (fderiv ℝ G) (s, t) (0, 1) (1, 0)) t :=
+    hasDerivAt_fderiv_slice_snd hF (1, 0)
   have hC1 : ContDiffAt ℝ 1 G (s, t) := hF.of_le one_le_two
   have hdiffG : ∀ᶠ p in nhds (s, t), DifferentiableAt ℝ G p :=
     (hC1.eventually (by norm_num)).mono (fun p hp => hp.differentiableAt one_ne_zero)
-  have hcont : Continuous (fun v : ℝ => (s, v)) := by continuity
-  have htend : Filter.Tendsto (fun v : ℝ => (s, v)) (nhds t) (nhds (s, t)) := by
-    change ContinuousAt (fun v : ℝ => (s, v)) t
-    exact hcont.continuousAt
+  have htend : Tendsto (fun v : ℝ => (s, v)) (nhds t) (nhds (s, t)) := by
+    have hincl : HasFDerivAt (fun v : ℝ => (s, v))
+      (ContinuousLinearMap.inr ℝ ℝ ℝ) t := hasFDerivAt_prodMk_right s t
+    exact hincl.continuousAt.tendsto
   have hev : (fun v : ℝ => fderiv ℝ (fun u : ℝ => F u v) s (1 : ℝ))
       =ᶠ[nhds t] (fun v : ℝ => fderiv ℝ G (s, v) (1, 0)) := by
     filter_upwards [htend.eventually hdiffG] with v hv
     have hFu : (fun u : ℝ => F u v) = (fun u : ℝ => G (u, v)) := rfl
     rw [hFu]
-    have hcomp' : (fun u : ℝ => G (u, v)) = G ∘ (fun u : ℝ => (u, v)) := rfl
-    have hincl' : HasFDerivAt (fun u : ℝ => (u, v)) (ContinuousLinearMap.inl ℝ ℝ ℝ) s :=
-      hasFDerivAt_prodMk_left s v
-    have hGd : HasFDerivAt G (fderiv ℝ G (s, v)) (s, v) := hv.hasFDerivAt
-    have hch := hGd.comp s hincl'
-    rw [hcomp', hch.fderiv]; simp [ContinuousLinearMap.inl]
+    exact partial_fst_apply_one G s v hv
   exact hbase.congr_of_eventuallyEq hev
+
 
 end TwoParameterDerivative
 

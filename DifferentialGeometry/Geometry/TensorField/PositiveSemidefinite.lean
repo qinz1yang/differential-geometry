@@ -3,6 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.TensorField.Evaluation
+import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.PositiveSemidefinite
 
 set_option autoImplicit false
 
@@ -194,35 +195,51 @@ theorem psd_null_left
     (hpsd : ∀ u : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A u)
     (hnull : quad02 (I := I) (M := M) A v = 0) :
     ∀ w : TangentSpace I x, eval02 (I := I) (M := M) A v w = 0 := by
+  classical
+  have h_eval_zero : ∀ u w : TangentSpace I x,
+      eval02 (I := I) (M := M) A u w =
+        A (Function.update (fun _ : Fin 2 => w) 0 u) := by
+    intro u w
+    unfold eval02
+    congr 1
+    funext i
+    fin_cases i <;> simp
+  have h_eval_one : ∀ u w : TangentSpace I x,
+      eval02 (I := I) (M := M) A u w =
+        A (Function.update (fun _ : Fin 2 => u) 1 w) := by
+    intro u w
+    unfold eval02
+    congr 1
+    funext i
+    fin_cases i <;> simp
+  let B : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+    LinearMap.mk₂ ℝ (fun u w => eval02 (I := I) (M := M) A u w)
+      (by
+        intro u₁ u₂ w
+        rw [h_eval_zero (u₁ + u₂) w, h_eval_zero u₁ w, h_eval_zero u₂ w]
+        exact A.map_update_add (fun _ : Fin 2 => w) 0 u₁ u₂)
+      (by
+        intro c u w
+        rw [h_eval_zero (c • u) w, h_eval_zero u w]
+        exact A.map_update_smul (fun _ : Fin 2 => w) 0 c u)
+      (by
+        intro u w₁ w₂
+        rw [h_eval_one u (w₁ + w₂), h_eval_one u w₁, h_eval_one u w₂]
+        exact A.map_update_add (fun _ : Fin 2 => u) 1 w₁ w₂)
+      (by
+        intro c u w
+        rw [h_eval_one u (c • w), h_eval_one u w]
+        exact A.map_update_smul (fun _ : Fin 2 => u) 1 c w)
+  have hBquad : ∀ u : TangentSpace I x, B u u = quad02 (I := I) (M := M) A u := by
+    intro u
+    change eval02 (I := I) (M := M) A u u = quad02 (I := I) (M := M) A u
+    rw [self]
+  have hB : B.IsPosSemidef :=
+    { isSymm := ⟨fun u w => hsym u w⟩
+      isNonneg := ⟨fun u => by rw [hBquad u]; exact hpsd u⟩ }
   intro w
-  let c : Real := eval02 (I := I) (M := M) A v w
-  let q : Real := quad02 (I := I) (M := M) A w
-  have hq : 0 ≤ q := hpsd w
-  by_contra hc
-  let a : Real := -c / (q + 1)
-  have hden_pos : 0 < q + 1 := by linarith
-  have hden_ne : q + 1 ≠ 0 := ne_of_gt hden_pos
-  have hpos := hpsd (v + a • w)
-  have hquad :
-      quad02 (I := I) (M := M) A (v + a • w) =
-        2 * a * c + a * a * q := by
-    have h := quad02_add_smul_eq (I := I) (M := M) A
-      (v := v) (w := w) (a := a) (hsym w v)
-    simpa [c, q, hnull, add_assoc, add_comm, add_left_comm] using h
-  have hnonneg : 0 ≤ 2 * a * c + a * a * q := by
-    simpa [hquad] using hpos
-  have hcalc : 2 * a * c + a * a * q =
-      - (c * c) * (q + 2) / ((q + 1) * (q + 1)) := by
-    subst a
-    field_simp [hden_ne]
-    ring
-  have hc_sq_pos : 0 < c * c := mul_self_pos.mpr hc
-  have hq2_pos : 0 < q + 2 := by linarith
-  have hden_sq_pos : 0 < (q + 1) * (q + 1) := mul_pos hden_pos hden_pos
-  have hneg : - (c * c) * (q + 2) / ((q + 1) * (q + 1)) < 0 := by
-    exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (neg_lt_zero.mpr hc_sq_pos) hq2_pos)
-      hden_sq_pos
-  exact not_le_of_gt (by simpa [hcalc] using hneg) hnonneg
+  exact BilinForm.IsPosSemidef.apply_eq_zero_of_apply_self_eq_zero B hB
+    (by rw [hBquad v]; exact hnull) w
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem psd_null_right

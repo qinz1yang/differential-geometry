@@ -116,6 +116,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Fibration.SaturatedTube
 
 set_option autoImplicit false
 
@@ -198,7 +199,7 @@ private theorem openSaturatedTube_targetInterior
     BoundarylessManifold.isInteriorPoint
   rwa [φ.toPartialEquiv.right_inv hy] at hi
 
-private theorem openSaturatedTube_saturated (F : CircleFibration C U)
+theorem openSaturatedTube_saturated (F : CircleFibration C U)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
         PlaneLift.{u} F.base.Carrier ∞)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -209,24 +210,11 @@ private theorem openSaturatedTube_saturated (F : CircleFibration C U)
       F.projection ⟨φ (z, t), hu⟩ = β z)
     (hcover : ∀ xU : U, F.projection xU ∈ β.target →
       ∃ p ∈ φ.source, φ p = xU.val) :
-    φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} := by
-  ext x
-  constructor
-  · intro hx
-    have hp := φ.map_target hx
-    rw [hφ] at hp
-    let y : U := ⟨x, hφU hx⟩
-    have hu := hφU (φ.map_source (hφ.symm ▸ hp))
-    have he := hprojection (φ.symm x).1 (φ.symm x).2 hp.1 hu
-    have hy : (⟨φ (φ.symm x), hu⟩ : U) = y :=
-      Subtype.ext (φ.right_inv hx)
-    rw [hy] at he
-    refine ⟨y, ?_, rfl⟩
-    change F.projection y ∈ β.target
-    exact he.symm ▸ β.map_source hp.1
-  · rintro ⟨xU, hx, rfl⟩
-    obtain ⟨p, hp, he⟩ := hcover xU hx
-    exact he ▸ φ.map_source hp
+    φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} :=
+  DifferentialGeometry.Geometry.Fibration.saturated_target_of_bundleChart
+    (IP := 𝓘(ℝ, ℂ)) (IF := 𝓡 1) (IB := SurfaceModel.model F.base.kind) (IE := C.model)
+    (P := PlaneLift.{u}) (F := Circle) (B := F.base.Carrier) (E := C.Carrier)
+    U F.projection β φ hφ hφU hprojection hcover
 
 private theorem openSaturatedTube_image (F : CircleFibration C U)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
@@ -239,29 +227,11 @@ private theorem openSaturatedTube_image (F : CircleFibration C U)
       F.projection ⟨φ (z, t), hu⟩ = β z)
     (hsaturated : φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target})
     (S : Set PlaneLift.{u}) (hS : S ⊆ β.source) :
-    φ '' (S ×ˢ univ) = Subtype.val '' {x : U | F.projection x ∈ β '' S} := by
-  ext x
-  constructor
-  · rintro ⟨p, hp, rfl⟩
-    have hps : p ∈ φ.source := hφ.symm ▸ ⟨hS hp.1, hp.2⟩
-    let y : U := ⟨φ p, hφU (φ.map_source hps)⟩
-    exact ⟨y, ⟨p.1, hp.1, (hprojection p.1 p.2 (hS hp.1) y.property).symm⟩, rfl⟩
-  · rintro ⟨y, ⟨z, hz, he⟩, rfl⟩
-    have hy : y.val ∈ φ.target := by
-      rw [hsaturated]
-      refine ⟨y, ?_, rfl⟩
-      change F.projection y ∈ β.target
-      rw [← he]
-      exact β.map_source (hS hz)
-    have hp := φ.map_target hy
-    rw [hφ] at hp
-    have hu := hφU (φ.map_source (hφ.symm ▸ hp))
-    have hproj := hprojection (φ.symm y.val).1 (φ.symm y.val).2 hp.1 hu
-    have heq : (⟨φ (φ.symm y.val), hu⟩ : U) = y := Subtype.ext (φ.right_inv hy)
-    rw [heq] at hproj
-    have hz' : (φ.symm y.val).1 = z :=
-      β.injOn hp.1 (hS hz) (hproj.symm.trans he.symm)
-    exact ⟨φ.symm y.val, ⟨hz'.symm ▸ hz, mem_univ _⟩, φ.right_inv hy⟩
+    φ '' (S ×ˢ univ) = Subtype.val '' {x : U | F.projection x ∈ β '' S} :=
+  DifferentialGeometry.Geometry.Fibration.image_of_bundleChart
+    (IP := 𝓘(ℝ, ℂ)) (IF := 𝓡 1) (IB := SurfaceModel.model F.base.kind) (IE := C.model)
+    (P := PlaneLift.{u}) (F := Circle) (B := F.base.Carrier) (E := C.Carrier)
+    U F.projection β φ hφ hφU hprojection hsaturated S hS
 
 theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
     ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
@@ -377,5 +347,24 @@ theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
       exact ⟨fun h => ⟨h, mem_univ _⟩, And.left⟩
     rw [he]
     exact openSaturatedTube_image F β φ hφ hφU hprojection hsaturated _ hS
+
+
+theorem _root_.DifferentialGeometry.Geometry.Fibration.exists_saturated_bundleChart (F : CircleFibration C U) :
+    ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
+        PlaneLift.{u} F.base.Carrier ∞,
+    ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
+        (PlaneLift.{u} × Circle) C.Carrier ∞,
+      {z | ‖z.down‖ ≤ 3} ⊆ β.source ∧
+      φ.source = β.source ×ˢ Set.univ ∧
+      φ.target ⊆ (U ⊓ C.interior : TopologicalSpace.Opens C.Carrier) ∧
+      β.target ⊆ (SurfaceModel.model F.base.kind).interior F.base.Carrier ∧
+      (∀ (z : PlaneLift.{u}) (t : Circle), z ∈ β.source →
+        ∃ hu : φ (z, t) ∈ U, F.projection ⟨φ (z, t), hu⟩ = β z) ∧
+      φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} ∧
+      φ '' {p | ‖p.1.down‖ ≤ 1} =
+        Subtype.val '' {x : U | F.projection x ∈ β '' {z | ‖z.down‖ ≤ 1}} ∧
+      φ '' {p | ‖p.1.down‖ < 1} =
+        Subtype.val '' {x : U | F.projection x ∈ β '' {z | ‖z.down‖ < 1}}  :=
+  F.exists_openSaturatedRegularFibreTube
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

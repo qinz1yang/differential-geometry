@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Integration.Measure.BallLowerBound
 
 set_option autoImplicit false
 
@@ -17,40 +18,35 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
+private local instance instMeasurableCarrier (P : OrientedThreeStage.{u}) :
+    MeasurableSpace P.Carrier := borel P.Carrier
+
+private local instance instBorelCarrier (P : OrientedThreeStage.{u}) :
+    BorelSpace P.Carrier := ⟨rfl⟩
+
 theorem noncollapsedBefore_coarsen (H : RetainedCoreHistory.{u}) {κ ρ ρ' t₀ : ℝ}
     (hκ : 0 ≤ κ) (hρ : 0 < ρ) (hρρ' : ρ ≤ ρ') (h : H.NoncollapsedBefore κ ρ t₀) :
     H.NoncollapsedBefore (κ * (ρ / ρ') ^ 3) ρ' t₀ := by
   intro t p r ht hr hball
-  have hr0 : 0 < r := hball.1
-  have hρ'0 : 0 < ρ' := hρ.trans_le hρρ'
-  have hr₀ : 0 < min r ρ := lt_min hr0 hρ
-  have hb₀ := ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hball hr₀
-    (min_le_left r ρ)
-  have hv := h t p (min r ρ) ht (min_le_right r ρ) hb₀
-  have hsub := riemannianBallOf_mono (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p
-    (min_le_left r ρ)
-  have hq0 : 0 ≤ ρ / ρ' := (div_pos hρ hρ'0).le
-  have hq1 : ρ / ρ' * r ≤ r := by
-    have h1 : ρ / ρ' ≤ 1 := (div_le_one hρ'0).2 hρρ'
-    nlinarith
-  have hq2 : ρ / ρ' * r ≤ ρ := by
-    rw [div_mul_eq_mul_div, div_le_iff₀ hρ'0]
-    nlinarith
-  have hpow : (ρ / ρ' * r) ^ 3 ≤ (min r ρ) ^ 3 :=
-    pow_le_pow_left₀ (mul_nonneg hq0 hr0.le) (le_min hq1 hq2) 3
-  have hreal : κ * (ρ / ρ') ^ 3 * r ^ 3 ≤ κ * (min r ρ) ^ 3 := by
-    have heq : κ * (ρ / ρ') ^ 3 * r ^ 3 = κ * (ρ / ρ' * r) ^ 3 := by ring
-    rw [heq]
-    exact mul_le_mul_of_nonneg_left hpow hκ
-  calc ENNReal.ofReal (κ * (ρ / ρ') ^ 3) * ENNReal.ofReal r ^ 3
-      = ENNReal.ofReal (κ * (ρ / ρ') ^ 3 * r ^ 3) := by
-        rw [← ENNReal.ofReal_pow hr0.le,
-          ← ENNReal.ofReal_mul (mul_nonneg hκ (pow_nonneg hq0 3))]
-    _ ≤ ENNReal.ofReal (κ * (min r ρ) ^ 3) := ENNReal.ofReal_le_ofReal hreal
-    _ = ENNReal.ofReal κ * ENNReal.ofReal (min r ρ) ^ 3 := by
-        rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hr₀.le]
-    _ ≤ _ := hv
-    _ ≤ _ := measure_mono hsub
+  let μ : Measure (H.toHistory.stageAt t).Carrier :=
+    riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+      (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+  let B : (H.toHistory.stageAt t).Carrier → ℝ → Set (H.toHistory.stageAt t).Carrier :=
+    fun q s => riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) q s
+  let P : (H.toHistory.stageAt t).Carrier → ℝ → Prop :=
+    fun q s => H.toHistory.isParabolicallyRmControlledBall t q s
+  have hB : ∀ q {s s' : ℝ}, s ≤ s' → B q s ⊆ B q s' := by
+    intro q s s' hss'
+    exact riemannianBallOf_mono (H.toHistory.stageMetric (H.toHistory.activeStage t) t) q hss'
+  have hP : ∀ q {s s' : ℝ}, 0 < s → s ≤ s' → P q s' → P q s := by
+    intro q s s' hs hss' hPs
+    exact ObservedHistory.isParabolicallyRmControlledBall.mono_radius _ hPs hs hss'
+  have hlower : ∀ q s, 0 < s → s ≤ ρ → P q s →
+      ENNReal.ofReal κ * ENNReal.ofReal s ^ 3 ≤ μ (B q s) := by
+    intro q s hs hsr hPs
+    exact h t q s ht hsr hPs
+  have hmain := MeasureTheory.measure_ball_lower_bound_of_le_radius μ B P hB hP hκ hρ hρρ' hlower
+  exact hmain p r hball.1 hr hball
 
 theorem strongCanonicalSupply_monoEps {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 : ℝ}

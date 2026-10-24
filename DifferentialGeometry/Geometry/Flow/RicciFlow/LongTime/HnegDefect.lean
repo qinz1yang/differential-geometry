@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
 import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Convergence.CkErr
 
 set_option autoImplicit false
 
@@ -23,31 +24,15 @@ theorem ckErr0_eval (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologi
     (V : TangentSpace (𝓡 3) p) :
     |c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p V) (mfderiv (𝓡 3) (𝓡 3) f p V) -
         H.metric.inner p V V| ≤ metricPullbackError H g' c f 0 p * H.metric.inner p V V := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-    (I := 𝓡 3) H.metric p
   let T : Tensor0SBundle.Tensor0SSpace 2 (𝓡 3) p :=
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
-          (c • localPullInner g' f p - H.metric.inner p)).uncurryLeft
-  have hb := Tensor0SBundle.abs_apply_le_sqrt_normSq0S (I := 𝓡 3) (g := H.metric) (x := p) (s := 2) basis hON
-    T (vec2 (I := 𝓡 3) V V)
-  have hval : T (vec2 (I := 𝓡 3) V V) =
-      c * g'.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p V) (mfderiv (𝓡 3) (𝓡 3) f p V) -
-        H.metric.inner p V V := by
-    refine (ContinuousLinearMap.uncurryLeft_apply _ _).trans ?_
-    simp [vec2, localPullInner_apply, continuousMultilinearCurryFin1_symm_apply, Fin.tail]
-  have hck : metricPullbackError H g' c f 0 p = Real.sqrt (normSq0S (I := 𝓡 3) H.metric p 2 T) := by
+      (c • localPullInner g' f p - H.metric.inner p)).uncurryLeft
+  have hck : metricPullbackError H g' c f 0 p = tensor0SFiberNorm H.metric p 2 T := by
     unfold metricPullbackError tensor0SFiberNorm
     rfl
-  have hs : Real.sqrt (H.metric.inner p V V) * Real.sqrt (H.metric.inner p V V) = H.metric.inner p V V :=
-    Real.mul_self_sqrt (metric_inner_self_nonneg H.metric p V)
-  have hprod : ∏ a : Fin 2, Real.sqrt (H.metric.inner p (vec2 (I := 𝓡 3) V V a) (vec2 (I := 𝓡 3) V V a)) =
-      H.metric.inner p V V := by
-    rw [Fin.prod_univ_two]
-    simpa [vec2] using hs
-  rw [hval, hprod] at hb
   rw [hck]
-  exact hb
+  exact DifferentialGeometry.Geometry.Metric.abs_pullback_inner_sub_le_tensor0SFiberNorm_mul
+    (I := 𝓡 3) (I' := 𝓡 3) H.metric g' c f p V
 
 theorem pos_inj_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]

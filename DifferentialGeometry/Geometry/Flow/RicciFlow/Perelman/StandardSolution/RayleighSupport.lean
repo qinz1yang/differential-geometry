@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
 import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
+import DifferentialGeometry.Geometry.Operator.Gradient
 
 set_option autoImplicit false
 noncomputable section
@@ -67,21 +69,8 @@ private theorem metric_section_square_gradient_zero
         (leviCivitaConnectionOfMetric g (fun y => V y) x) (W x) = 0) :
     gradientFun (I := I) g
       (fun y => g.inner y (V y) (V y)) x = 0 := by
-  apply gradientFun_eq_zero_of_mfderiv_eq_zero
-  ext z
-  change mfderiv I 𝓘(ℝ, ℝ)
-    (fun y => g.inner y (V y) (V y)) x z = 0
-  obtain ⟨W, hW, _⟩ :=
-    TensorLieDeriv.exists_cov_zero_at_apply
-      (I := I) (leviCivitaConnectionOfMetric g) x z
-  have hm := IsMetricCompatible.mvfderiv_inner
-    (leviCivitaConnectionOfMetric_isMetricCompatible g) (x := x) (W x)
-    (V.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-    (V.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  rw [hcovV W] at hm
-  apply (NormedSpace.fromTangentSpace (g.inner x (V x) (V x))).injective
-  simpa only [mvfderiv, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.coe_coe, hW, map_zero, zero_apply, add_zero] using hm
+  exact DifferentialGeometry.Geometry.gradientFun_metricInner_self_eq_zero_of_covariantDerivative_eq_zero
+    (I := I) g x V hcovV
 
 omit [CompleteSpace E] [T2Space M] in
 private theorem normalized_local_operator
@@ -124,11 +113,6 @@ private theorem normalized_local_operator
     convert hh using 1; rfl
   have hqAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (q t) x :=
     hbspace.contMDiffAt.div₀ hdspace.contMDiffAt hdne
-  have hqgrad :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (T% (gradientFun (I := I) (G.metric t) (q t))) x :=
-    (gradientFun_contMDiffAt (G.metric t) hqAt).mdifferentiableAt
-      (by simp)
   have hψtime :
       DifferentiableWithinAt ℝ (fun s => ψ s x) (Icc 0 T) t :=
     (differentiableWithinAt_const ell).add hqtime
@@ -142,40 +126,13 @@ private theorem normalized_local_operator
         (T% (gradientFun (I := I) (G.metric t) (ψ t))) x :=
     (gradientFun_contMDiffAt (G.metric t) hψAt).mdifferentiableAt
       (by simp)
-  have hcspace :
-      ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ)
-        (fun _ : M => ell) y :=
-    Eventually.of_forall fun _ => mdifferentiableAt_const
-  have hcgrad :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (T% (gradientFun (I := I) (G.metric t) (fun _ : M => ell))) x := by
-    simp only [gradientFun_const]
-    exact mdifferentiableAt_zeroSection
-      (𝕜 := ℝ) (F := E) (E := TangentSpace I)
-  have hPconst :
-      parabolicOperatorWithDrift G T (fun _ _ => 0)
-        (fun _ _ => ell) t x = 0 := by
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift laplacianAt
-    rw [(hasDerivWithinAt_const t (Icc 0 T) ell).derivWithin huniq,
-      laplacian_const]
-    simp only [driftTerm, gradientAt, gradientFun_const,
-      map_zero, add_zero, sub_zero]
-  have hadd := parabolic_add_local G T (fun _ _ => 0)
-    (fun _ _ => ell) q t x
-    (differentiableWithinAt_const ell) hqtime
-    hcspace hqspace hcgrad hqgrad
-  have hPadd :
-      parabolicOperatorWithDrift G T (fun _ _ => 0) ψ t x =
-        parabolicOperatorWithDrift G T (fun _ _ => 0) q t x := by
-    change parabolicOperatorWithDrift G T (fun _ _ => 0)
-      (fun s y => ell + q s y) t x = _
-    rw [hadd, hPconst, zero_add]
-  have hquot := parabolic_div_at_zero_unit_denominator
-    G T t b d x hbtime hdtime hbspace hdspace hbzero hdone hdgrad
   have hPψ :
       parabolicOperatorWithDrift G T (fun _ _ => 0) ψ t x =
         parabolicOperatorWithDrift G T (fun _ _ => 0) b t x :=
-    hPadd.trans hquot
+    parabolicOperatorWithDrift_add_div_of_eq_zero
+      G T t b d x ell hbzero hdone hdgrad
+      hbtime hdtime (hbspace.contMDiffAt.of_le (by simp))
+      (hdspace.contMDiffAt.of_le (by simp))
   have hneg :
       parabolicOperatorWithDrift G T (fun _ _ => 0)
           (fun s y => -ψ s y) t x =

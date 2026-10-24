@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedClosureC11SC
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.ForwardScalar
 
 set_option autoImplicit false
 
@@ -85,11 +86,30 @@ theorem ObservedHistory.scalar_le_two_mul_forward (H : ObservedHistory.{u})
     (hs1 : H.time j.castSucc ≤ s) (hsv : s ≤ v) (hbud : (Ctime : ℝ) * M * (v - s) ≤ 1 / 2)
     (y : (H.stage j.castSucc).Carrier) (hy : (H.event j).incoming.flow.scalar s y ≤ M) :
     (H.event j).incoming.flow.scalar v y ≤ 2 * M := by
-  have hL := (H.event j).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point
-    hM hqcan hv2 y (fun r hr hR => hder y r ⟨hr.1, hr.2.trans hv2⟩ hR)
-  have hd := hL.dist_le_mul v ⟨hs1.trans hsv, le_rfl⟩ s ⟨hs1, hsv⟩
-  have hvs : |v - s| = v - s := abs_of_nonneg (by linarith)
-  rw [Real.dist_eq, Real.dist_eq, hvs] at hd
-  exact le_two_mul_of_abs_inv_max_sub_le hM hy hd hbud
+  let G := (H.event j).incoming
+  let f : ℝ → ℝ := fun t => G.flow.scalar t y
+  let f' : ℝ → ℝ := fun t => derivWithin f (Iic t) t
+  have hsub : Icc s v ⊆ Ico (H.time j.castSucc) (H.time j.succ) := fun t ht =>
+    ⟨hs1.trans ht.1, lt_of_le_of_lt ht.2 hv2⟩
+  have hcont : ContinuousOn f (Icc s v) := by
+    intro t ht
+    exact (G.equation.scalarTime (K := Ico (H.time j.castSucc) (H.time j.succ))
+      (hsub ht) (fun _ hh => hh) y).continuousWithinAt.mono hsub
+  have hd : ∀ t ∈ Ioo s v, qcan < f t → HasDerivAt f (f' t) t := by
+    intro t ht _
+    have ht' : t ∈ Ioo (H.time j.castSucc) (H.time j.succ) :=
+      ⟨lt_of_le_of_lt hs1 ht.1, lt_trans ht.2 hv2⟩
+    have hG : HasDerivAt f (scalarEvolutionRate (G.flow.base.metric t) y) t :=
+      G.hasDerivAt_scalar_scalarEvolutionRate ht' y
+    change HasDerivAt f (derivWithin f (Iic t) t) t
+    rw [hG.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic t)]
+    exact hG
+  have hb : ∀ t ∈ Ioo s v, qcan < f t → |f' t| ≤ (Ctime : ℝ) * f t ^ 2 := by
+    intro t ht hqt
+    exact hder y t ⟨lt_of_le_of_lt hs1 ht.1, lt_trans ht.2 hv2⟩ hqt
+  have hmain := DifferentialGeometry.Analysis.ODE.le_two_mul_of_initial_bound_of_quadratic_deriv_bound
+    (r := f) (r' := f') (a := s) (b := v) (q := qcan) (A := M) (t := v)
+    hM hqcan hcont hd hb hy ⟨hsv, le_rfl⟩ (by nlinarith)
+  exact hmain
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.L
 import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
 import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 import DifferentialGeometry.Topology.Manifold.IntervalExtension
+import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 
 noncomputable section
 
@@ -22,29 +23,25 @@ theorem contMDiff_uncurry_of_smoothOn_univ
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) univ) :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) I ∞
       (fun p : ℝ × Surgery.Topology.Circle => γ p.1 p.2) := by
-  rw [← contMDiffOn_univ]
-  have hlift : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle)) (univ ×ˢ univ) := hγ
-  have hswap : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) (univ ×ˢ univ) :=
-    hlift.comp (contDiff_snd.prodMk contDiff_fst).contMDiff.contMDiffOn
-      (fun _ _ => ⟨mem_univ _, mem_univ _⟩)
-  have hsource : ContMDiffOn (𝓘(ℝ).prod 𝓘(ℝ)) I ∞
-      (fun p : ℝ × Surgery.Topology.Circle => γ p.1 p.2) (univ ×ˢ univ) := by
-    apply AddCircle.contMDiffOn_of_comp_coe
-    rw [← chartedSpaceSelf_prod, modelWithCornersSelf_prod] at hswap
-    exact hswap
-  simpa only [univ_prod_univ] using hsource
+  have hlift : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞
+      (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle)) := by
+    have h : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
+        (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle)) univ := by
+      simpa only [CurveMap.SmoothOn, CurveMap.lift, curveOfLoopFamily, univ_prod_univ] using hγ
+    exact contMDiffOn_univ.mp h
+  exact (DifferentialGeometry.Topology.contMDiff_prod_circle_iff
+    (J := I) (N := M) (γ := γ)).mpr hlift
 
 theorem smoothOn_curveOfLoopFamily_of_contMDiff
     (γ : ℝ → ContinuousFreeLoop M)
     (hγ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) I ∞
       (fun p : ℝ × Surgery.Topology.Circle => γ p.1 p.2)) (J : Set ℝ) :
     (curveOfLoopFamily γ).SmoothOn (I := I) J := by
-  have hcoe : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod 𝓘(ℝ)) ∞
-      (fun p : ℝ × ℝ => (p.2, (p.1 : Surgery.Topology.Circle))) :=
-    contDiff_snd.contMDiff.prodMk (AddCircle.contMDiff_coe.comp contDiff_fst.contMDiff)
-  exact (hγ.comp hcoe).contMDiffOn
+  have hlift : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞
+      (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle)) :=
+    (DifferentialGeometry.Topology.contMDiff_prod_circle_iff
+      (J := I) (N := M) (γ := γ)).mp hγ
+  exact hlift.contMDiffOn.mono (by intro p hp; exact mem_univ p)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -72,31 +69,18 @@ theorem exists_smooth_loopFamily_extension
     ∃ γext : ℝ → ContinuousFreeLoop M,
       (curveOfLoopFamily γext).SmoothOn (I := I) univ ∧
       ∀ t ∈ Icc a b, γext t = γ t := by
-  have hlift : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.2 (p.1 : Surgery.Topology.Circle)) (univ ×ˢ Icc a b) := hγ
-  have hswap : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) (Icc a b ×ˢ univ) :=
-    hlift.comp (contDiff_snd.prodMk contDiff_fst).contMDiff.contMDiffOn
-      (fun _ hp => ⟨hp.2, hp.1⟩)
-  have hsource : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
-      (fun p : ℝ × Surgery.Topology.Circle => γ p.1 p.2) (Icc a b ×ˢ univ) := by
-    apply AddCircle.contMDiffOn_of_comp_coe
-    rw [← chartedSpaceSelf_prod, modelWithCornersSelf_prod] at hswap
-    exact hswap
-  obtain ⟨G, hG, hGeq⟩ := _root_.Manifold.exists_contMDiff_extension_Icc_of_retraction
-    e.smooth R.retract R.neighborhood R.isOpen_neighborhood R.range_subset R.smoothOn
-    R.leftInverse hsource
-  let γext : ℝ → ContinuousFreeLoop M := fun t =>
-    ⟨fun z => G (t, z), hG.continuous.comp (continuous_const.prodMk continuous_id)⟩
-  refine ⟨γext, ?_, ?_⟩
-  · have hcoe : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-        (fun p : ℝ × ℝ => (p.2, (p.1 : Surgery.Topology.Circle))) :=
-      contDiff_snd.contMDiff.prodMk (AddCircle.contMDiff_coe.comp contDiff_fst.contMDiff)
-    exact (hG.comp hcoe).contMDiffOn
-  · intro t ht
-    apply ContinuousMap.ext
-    intro z
-    exact hGeq ⟨ht, mem_univ z⟩
+  rcases le_or_gt a b with hab | hlt
+  · exact DifferentialGeometry.Geometry.exists_smooth_loopFamily_extension_of_retraction
+      (I := I) (e := e.map) (r := R.retract) (U := R.neighborhood)
+      e.smooth R.isOpen_neighborhood R.range_subset R.smoothOn R.leftInverse hab γ hγ
+  · refine ⟨fun _ => ContinuousMap.const Surgery.Topology.Circle (γ a 0), ?_, ?_⟩
+    · rw [CurveMap.SmoothOn]
+      have hconst : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ (fun _ : ℝ × ℝ => γ a 0) := contMDiff_const
+      simpa only [CurveMap.lift, curveOfLoopFamily, ContinuousMap.const_apply, univ_prod_univ] using
+        hconst.contMDiffOn
+    · intro t ht
+      exact absurd ht (by
+        simp only [Icc_eq_empty_of_lt hlt, mem_empty_iff_false, not_false_eq_true])
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -127,16 +111,9 @@ theorem exists_smooth_immersed_loopFamily_extension
       (curveOfLoopFamily γext).SmoothOn (I := I) univ ∧
       (curveOfLoopFamily γext).ImmersedOn (I := I) (Icc lo hi) ∧
       ∀ t ∈ Icc a b, γext t = γ t := by
-  obtain ⟨γext, hext, heq⟩ := exists_smooth_loopFamily_extension e R γ hγ
-  have hiext : (curveOfLoopFamily γext).ImmersedOn (I := I) (Icc a b) := by
-    intro x t ht
-    change mfderiv 𝓘(ℝ, ℝ) I
-      (fun y : ℝ => γext t (y : Surgery.Topology.Circle)) x 1 ≠ 0
-    rw [heq t ht]
-    exact hi x t ht
-  obtain ⟨lo, hi, hlo, hhi, himm⟩ :=
-    CurveMap.exists_immersedOn_Icc_superset hab (curveOfLoopFamily γext) hext hiext
-  exact ⟨γext, lo, hi, hlo, hhi, hext, himm, heq⟩
+  exact DifferentialGeometry.Geometry.exists_smooth_immersed_loopFamily_extension_of_retraction
+    (I := I) (e := e.map) (r := R.retract) (U := R.neighborhood)
+    e.smooth R.isOpen_neighborhood R.range_subset R.smoothOn R.leftInverse hab γ hγ hi
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 

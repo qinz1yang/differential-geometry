@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.Prod
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
+import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
 
 noncomputable section
 
@@ -24,16 +25,48 @@ theorem baseD2DtHolder_nonneg (alpha : NNReal) (x : V) :
 
 private theorem baseD2DtFirst_int :
     Integrable (fun x : V ↦ ‖x‖ * baseD2DtMaj x) := by
+  have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
   let c : Real := ((Module.finrank Real V : Real) + 2) / 2
-  have h5 := (gaussMoment_int (V := V) 5
-    (by positivity : (0 : Real) < (4 : Real)⁻¹)).const_mul
+  have h5 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : Real)⁻¹) (p := 5) (by positivity) (by norm_num)).const_mul
       ((16 : Real)⁻¹ * (baseHeatMass V)⁻¹)
-  have h3 := (gaussMoment_int (V := V) 3
-    (by positivity : (0 : Real) < (4 : Real)⁻¹)).const_mul
+  have h3 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : Real)⁻¹) (p := 3) (by positivity) (by norm_num)).const_mul
       ((c * (4 : Real)⁻¹ + (3 / 8 : Real)) * (baseHeatMass V)⁻¹)
-  have h1 := (gaussMoment_int (V := V) 1
-    (by positivity : (0 : Real) < (4 : Real)⁻¹)).const_mul
+  have h1 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : Real)⁻¹) (p := 1) (by positivity) (by norm_num)).const_mul
       ((c * (2 : Real)⁻¹) * (baseHeatMass V)⁻¹)
+  have h5' : Integrable (fun x : V =>
+      ((16 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ 5 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))) := by
+    convert h5 using 1
+    funext x
+    change ((16 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ 5 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) =
+      ((16 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ (5 : Real) * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))
+    rw [Real.rpow_ofNat]
+  have h3' : Integrable (fun x : V =>
+      ((c * (4 : Real)⁻¹ + (3 / 8 : Real)) * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ 3 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))) := by
+    convert h3 using 1
+    funext x
+    change ((c * (4 : Real)⁻¹ + (3 / 8 : Real)) * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ 3 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) =
+      ((c * (4 : Real)⁻¹ + (3 / 8 : Real)) * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ (3 : Real) * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))
+    rw [Real.rpow_ofNat]
+  have h1' : Integrable (fun x : V =>
+      ((c * (2 : Real)⁻¹) * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ 1 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))) := by
+    convert h1 using 1
+    funext x
+    change ((c * (2 : Real)⁻¹) * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ 1 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) =
+      ((c * (2 : Real)⁻¹) * (baseHeatMass V)⁻¹) *
+        (‖x‖ ^ (1 : Real) * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))
+    rw [Real.rpow_one]
+    norm_num
   have heq : (fun x : V ↦ ‖x‖ * baseD2DtMaj x) = fun x : V ↦
       ((16 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
           (‖x‖ ^ 5 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) +
@@ -46,7 +79,7 @@ private theorem baseD2DtFirst_int :
     dsimp [c]
     ring
   rw [heq]
-  exact (h5.add h3).add h1
+  exact (h5'.add h3').add h1'
 
 theorem baseD2DtHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
     Integrable (baseD2DtHolder alpha : V → Real) := by

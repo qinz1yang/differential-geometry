@@ -26,11 +26,10 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 namespace ObservedHistory
 
 theorem eventually_le_natSucc (Tf : ℝ) : ∀ᶠ n : ℕ in atTop, Tf ≤ (n : ℝ) + 1 := by
-  obtain ⟨N, hN⟩ := exists_nat_ge Tf
-  apply (eventually_ge_atTop N).mono
-  intro n hn
-  have : (N : ℝ) ≤ n := by exact_mod_cast hn
-  linarith only [hN, this]
+  filter_upwards [Filter.eventually_ge_atTop (Nat.ceil Tf)] with n hn
+  have h1 : Tf ≤ (Nat.ceil Tf : ℝ) := Nat.le_ceil Tf
+  have h2 : (Nat.ceil Tf : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  linarith only [h1, h2]
 
 theorem volume_lower_bound_of_seed_window_footprint {H : ObservedHistory.{u}} {nr : ℝ → ℝ} {A κ Tf : ℝ}
     (hsup : KappaSeedWindowFwd nr (A + 3) κ Tf H) (Tn : Icc (0 : ℝ) H.horizon)
@@ -84,6 +83,189 @@ theorem volume_lower_bound_of_seed_window_footprint {H : ObservedHistory.{u}} {n
     b hb.le hb100 hctrl
   rw [← ENNReal.ofReal_pow hb.le, ← ENNReal.ofReal_mul hκ.le]
   exact key
+
+theorem eventually_kappa_volume_lower_bound_of_fresh_window
+    {K : ℕ → RetainedCoreHistory.{u}} {nr : ℕ → ℝ → ℝ}
+    {Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
+    {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
+    {A : ℝ} {T : ℕ → ℝ} {κ : ℝ}
+    (hsup : ∀ n, KappaSeedWindowFwd (nr n) (A + 3) κ (T n) (K n).toHistory)
+    (hTle : ∀ᶠ n in atTop, T n ≤ (Tn n : ℝ))
+    (hκ : 0 < κ)
+    (h2 : ∀ᶠ n in atTop, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ))
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature
+      (K n).toHistory (Tn n) (pT n) 1)
+    (hvol : ∀ᶠ n in atTop, ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
+      ballVolume ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (Tn n)) (Tn n))
+        (pT n) 1)
+    (hnr : ∀ᶠ n in atTop, ∀ w : ℝ, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) →
+      nr n w ≤ 1)
+    (haT : ∀ n, aSeed n ≤ Tn n)
+    (hck : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2)
+    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
+      ((K n).toHistory.activeStage_mono (haT n)) (pT n)) :
+      ∀ᶠ n in atTop, ∀ (j : Fin (K n).toHistory.eventCount)
+        (c : ((K n).toHistory.stage j.castSucc).Carrier)
+        (U : Set ((K n).toHistory.stage j.castSucc).Carrier) (a t ρU : ℝ),
+        (Tn n : ℝ) - 1 ^ 2 / 2 ≤ a → t ≤ (Tn n : ℝ) →
+        (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (K n).toHistory.time j.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j.succ →
+          ∀ z ∈ U, ∀ zz cc : ((K n).toHistory.stageAt τ).Carrier, HEq zz z → HEq cc c →
+            riemannianEDistOf ((K n).toHistory.stageMetric
+              ((K n).toHistory.activeStage τ) τ) cc zz < ENNReal.ofReal ρU) →
+        (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (K n).toHistory.time j.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j.succ →
+          ∀ (hav : aSeed n ≤ τ) (hvt : τ ≤ Tn n),
+            ∀ cc : ((K n).toHistory.stageAt τ).Carrier, HEq cc c →
+            riemannianEDistOf ((K n).toHistory.stageMetric
+                ((K n).toHistory.activeStage τ) τ)
+                ((seedTrace n).point ((K n).toHistory.activeStage τ)
+                  ((K n).toHistory.activeStage_mono hav)
+                  ((K n).toHistory.activeStage_mono hvt)) cc +
+              ENNReal.ofReal ρU ≤ ENNReal.ofReal ((A + 3) * 1)) →
+        ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (K n).toHistory.time j.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j.succ →
+          ∀ z ∈ U, ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz z →
+          ∀ b : ℝ, 0 < b → b ≤ 1 / 200 →
+            (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
+            ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+              riemannianVolumeMeasure ThreeModel
+                ((K n).toHistory.stageAt τ).Carrier
+                ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
+                (riemannianBallOf ((K n).toHistory.stageMetric
+                  ((K n).toHistory.activeStage τ) τ) zz b) := by
+  filter_upwards [hTle, h2, hvol, hnr] with n hTle h2 hvol hnr
+  · intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
+    exact volume_lower_bound_of_seed_window_footprint (hsup n) (Tn n) (pT n) hTle h2 (hsm n) hvol hnr
+      (aSeed n) (haT n) (hck n) (seedTrace n) c0 U ha ht τ haτ hτt
+      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
+      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+
+theorem eventually_kappa_volume_lower_bound_of_fresh_window_at_last_stage
+    {K : ℕ → RetainedCoreHistory.{u}} {nr : ℕ → ℝ → ℝ}
+    {Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
+    {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
+    {A : ℝ} {T : ℕ → ℝ} {κ : ℝ}
+    (hsup : ∀ n, KappaSeedWindowFwd (nr n) (A + 3) κ (T n) (K n).toHistory)
+    (hTle : ∀ᶠ n in atTop, T n ≤ (Tn n : ℝ))
+    (hκ : 0 < κ)
+    (h2 : ∀ᶠ n in atTop, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ))
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature
+      (K n).toHistory (Tn n) (pT n) 1)
+    (hvol : ∀ᶠ n in atTop, ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
+      ballVolume ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (Tn n)) (Tn n))
+        (pT n) 1)
+    (hnr : ∀ᶠ n in atTop, ∀ w : ℝ, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) →
+      nr n w ≤ 1)
+    (haT : ∀ n, aSeed n ≤ Tn n)
+    (hck : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2)
+    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
+      ((K n).toHistory.activeStage_mono (haT n)) (pT n)) :
+    ∀ᶠ n in atTop, ∀ (c : ((K n).toHistory.stage (Fin.last (K n).toHistory.eventCount)).Carrier)
+      (U : Set ((K n).toHistory.stage (Fin.last (K n).toHistory.eventCount)).Carrier)
+      (a t ρU : ℝ),
+      (Tn n : ℝ) - 1 ^ 2 / 2 ≤ a → t ≤ (Tn n : ℝ) →
+      (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+        (K n).toHistory.time (Fin.last (K n).toHistory.eventCount) < τ →
+        (τ : ℝ) < (K n).toHistory.horizon →
+        ∀ z ∈ U, ∀ zz cc : ((K n).toHistory.stageAt τ).Carrier, HEq zz z → HEq cc c →
+          riemannianEDistOf ((K n).toHistory.stageMetric
+            ((K n).toHistory.activeStage τ) τ) cc zz < ENNReal.ofReal ρU) →
+      (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+        (K n).toHistory.time (Fin.last (K n).toHistory.eventCount) < τ →
+        (τ : ℝ) < (K n).toHistory.horizon →
+        ∀ (hav : aSeed n ≤ τ) (hvt : τ ≤ Tn n),
+          ∀ cc : ((K n).toHistory.stageAt τ).Carrier, HEq cc c →
+          riemannianEDistOf ((K n).toHistory.stageMetric
+              ((K n).toHistory.activeStage τ) τ)
+              ((seedTrace n).point ((K n).toHistory.activeStage τ)
+                ((K n).toHistory.activeStage_mono hav)
+                ((K n).toHistory.activeStage_mono hvt)) cc +
+            ENNReal.ofReal ρU ≤ ENNReal.ofReal ((A + 3) * 1)) →
+      ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+        (K n).toHistory.time (Fin.last (K n).toHistory.eventCount) < τ →
+        (τ : ℝ) < (K n).toHistory.horizon →
+        ∀ z ∈ U, ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz z →
+        ∀ b : ℝ, 0 < b → b ≤ 1 / 200 →
+          (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
+          ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+            riemannianVolumeMeasure ThreeModel
+              ((K n).toHistory.stageAt τ).Carrier
+              ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
+              (riemannianBallOf ((K n).toHistory.stageMetric
+                ((K n).toHistory.activeStage τ) τ) zz b) := by
+  filter_upwards [hTle, h2, hvol, hnr] with n hTle h2 hvol hnr
+  · intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
+    exact volume_lower_bound_of_seed_window_footprint (hsup n) (Tn n) (pT n) hTle h2 (hsm n) hvol hnr
+      (aSeed n) (haT n) (hck n) (seedTrace n) c0 U ha ht τ haτ hτt
+      ((K n).toHistory.activeStage_eq_last_of_time_last_le τ hjτ.le)
+      (hUρ τ haτ hτt hjτ hτj) (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+
+theorem exists_kappa_volume_lower_bound_of_fresh_window
+    {K : ℕ → RetainedCoreHistory.{u}} {nr : ℕ → ℝ → ℝ}
+    {Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
+    {pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier}
+    {R : ℕ → ℝ}
+    (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℕ → ℝ,
+      (∀ᶠ n in atTop, T n ≤ (Tn n : ℝ)) ∧
+      ∀ n, KappaSeedWindowFwd (nr n) A κ (T n) (K n).toHistory)
+    {A : ℝ} (hA : 1 < A)
+    (h2 : ∀ᶠ n in atTop, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ))
+    (hsm : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature
+      (K n).toHistory (Tn n) (pT n) 1)
+    (hvol : ∀ᶠ n in atTop, ENNReal.ofReal ((A + 3)⁻¹ * (1 : ℝ) ^ 3) ≤
+      ballVolume ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (Tn n)) (Tn n))
+        (pT n) 1)
+    (hnr : ∀ᶠ n in atTop, ∀ w : ℝ, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn n : ℝ) →
+      nr n w ≤ 1)
+    (haT : ∀ n, aSeed n ≤ Tn n)
+    (hck : ∀ n, (aSeed n : ℝ) = (Tn n : ℝ) - 1 ^ 2)
+    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory
+      ((K n).toHistory.activeStage (aSeed n)) ((K n).toHistory.activeStage (Tn n))
+      ((K n).toHistory.activeStage_mono (haT n)) (pT n))
+    (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) :
+    ∃ (κ : ℝ) (ρV : ℕ → ℝ), 0 < κ ∧
+      Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop ∧
+      ∀ᶠ n in atTop, ∀ (j : Fin (K n).toHistory.eventCount)
+        (c : ((K n).toHistory.stage j.castSucc).Carrier)
+        (U : Set ((K n).toHistory.stage j.castSucc).Carrier) (a t ρU : ℝ),
+        (Tn n : ℝ) - 1 ^ 2 / 2 ≤ a → t ≤ (Tn n : ℝ) →
+        (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (K n).toHistory.time j.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j.succ →
+          ∀ z ∈ U, ∀ zz cc : ((K n).toHistory.stageAt τ).Carrier, HEq zz z → HEq cc c →
+            riemannianEDistOf ((K n).toHistory.stageMetric
+              ((K n).toHistory.activeStage τ) τ) cc zz < ENNReal.ofReal ρU) →
+        (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (K n).toHistory.time j.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j.succ →
+          ∀ (hav : aSeed n ≤ τ) (hvt : τ ≤ Tn n),
+            ∀ cc : ((K n).toHistory.stageAt τ).Carrier, HEq cc c →
+            riemannianEDistOf ((K n).toHistory.stageMetric
+                ((K n).toHistory.activeStage τ) τ)
+                ((seedTrace n).point ((K n).toHistory.activeStage τ)
+                  ((K n).toHistory.activeStage_mono hav)
+                  ((K n).toHistory.activeStage_mono hvt)) cc +
+              ENNReal.ofReal ρU ≤ ENNReal.ofReal ((A + 3) * 1)) →
+        ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (K n).toHistory.time j.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j.succ →
+          ∀ z ∈ U, ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz z →
+          ∀ b : ℝ, 0 < b → b ≤ ρV n →
+            (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
+            ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+              riemannianVolumeMeasure ThreeModel
+                ((K n).toHistory.stageAt τ).Carrier
+                ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
+                (riemannianBallOf ((K n).toHistory.stageMetric
+                  ((K n).toHistory.activeStage τ) τ) zz b) := by
+  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
+  obtain ⟨κ, hκ, T, hTle, hsup⟩ := hfresh (A + 3) (by linarith)
+  refine ⟨κ, fun _ => 1 / 200, hκ, ?_, ?_⟩
+  · have hRlim : Tendsto R atTop atTop :=
+      tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+    exact (Real.tendsto_sqrt_atTop.comp hRlim).const_mul_atTop (by norm_num)
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window hsup hTle hκ h2 hsm hvol hnr
+      haT hck seedTrace
 
 theorem hJ15_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -202,20 +384,30 @@ theorem hJ15_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _ _ _ _
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
+  have hfres : ∀ A' : ℝ, 0 < A' → ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℕ → ℝ,
+      (∀ᶠ n in atTop, T n ≤ (Tn n : ℝ)) ∧
+      ∀ n, KappaSeedWindowFwd
+        (fun w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n)) A' κ (T n)
+        (K n).toHistory := by
+    intro A' hA'
+    obtain ⟨κ', hκ', Tf', hsup'⟩ := hfresh A' hA'
+    refine ⟨κ', hκ', fun n => Tf' / c n, ?_, ?_⟩
+    · filter_upwards [eventually_le_natSucc Tf'] with n hn
+      have hTf' : Tf' ≤ (Tno n : ℝ) := hn.trans (hk n)
+      change Tf' / c n ≤ ((Tno n : ℝ) / c n)
+      exact div_le_div_of_nonneg_right hTf' (hc n).le
+    · intro n
+      exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup' ind c hc n
   have hprep := (eventually_le_natSucc Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
-  refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_⟩
-  apply hprep.mono
-  intro n hn
-  obtain ⟨hT, h2, hvol, hnr⟩ := hn
-  intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-  exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-    (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-    ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-    (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  exact exists_kappa_volume_lower_bound_of_fresh_window (K := K)
+    (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+    (Tn := Tn) (aSeed := aSeed) (pT := pT) (R := R) hfres hA
+    (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+    (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+    haT hclock seedTrace hRr
 
 theorem hJ15_8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -337,20 +529,30 @@ theorem hJ15_8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _ _ _ _
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
+  have hfres : ∀ A' : ℝ, 0 < A' → ∃ κ : ℝ, 0 < κ ∧ ∃ T : ℕ → ℝ,
+      (∀ᶠ n in atTop, T n ≤ (Tn n : ℝ)) ∧
+      ∀ n, KappaSeedWindowFwd
+        (fun w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n)) A' κ (T n)
+        (K n).toHistory := by
+    intro A' hA'
+    obtain ⟨κ', hκ', Tf', hsup'⟩ := hfresh A' hA'
+    refine ⟨κ', hκ', fun n => Tf' / c n, ?_, ?_⟩
+    · filter_upwards [eventually_le_natSucc Tf'] with n hn
+      have hTf' : Tf' ≤ (Tno n : ℝ) := hn.trans (hk n)
+      change Tf' / c n ≤ ((Tno n : ℝ) / c n)
+      exact div_le_div_of_nonneg_right hTf' (hc n).le
+    · intro n
+      exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup' ind c hc n
   have hprep := (eventually_le_natSucc Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
-  refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_⟩
-  apply hprep.mono
-  intro n hn
-  obtain ⟨hT, h2, hvol, hnr⟩ := hn
-  intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-  exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-    (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-    ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-    (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  exact exists_kappa_volume_lower_bound_of_fresh_window (K := K)
+    (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+    (Tn := Tn) (aSeed := aSeed) (pT := pT) (R := R) hfres hA
+    (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+    (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+    haT hclock seedTrace hRr
 
 theorem exists_volume_lower_bound_terminal_of_fresh_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -490,22 +692,20 @@ theorem exists_volume_lower_bound_terminal_of_fresh_window {P : OrientedThreeSta
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · apply hprep.mono
-    intro n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · apply hprep.mono
-    intro n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window (K := K)
+      (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+      (Tn := Tn) (aSeed := aSeed) (pT := pT) (A := A) (T := fun n => Tf / c n)
+      (κ := κ) hsupK (hprep.mono fun n hn => hn.1) hκ
+      (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+      (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+      haT hclock seedTrace
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window_at_last_stage (K := K)
+      (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+      (Tn := Tn) (aSeed := aSeed) (pT := pT) (A := A) (T := fun n => Tf / c n)
+      (κ := κ) hsupK (hprep.mono fun n hn => hn.1) hκ
+      (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+      (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+      haT hclock seedTrace
 
 theorem exists_volume_lower_bound_terminal_of_fresh_window_of_eight_mul_le_scalar {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -648,22 +848,20 @@ theorem exists_volume_lower_bound_terminal_of_fresh_window_of_eight_mul_le_scala
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · apply hprep.mono
-    intro n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · apply hprep.mono
-    intro n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window (K := K)
+      (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+      (Tn := Tn) (aSeed := aSeed) (pT := pT) (A := A) (T := fun n => Tf / c n)
+      (κ := κ) hsupK (hprep.mono fun n hn => hn.1) hκ
+      (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+      (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+      haT hclock seedTrace
+  · exact eventually_kappa_volume_lower_bound_of_fresh_window_at_last_stage (K := K)
+      (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
+      (Tn := Tn) (aSeed := aSeed) (pT := pT) (A := A) (T := fun n => Tf / c n)
+      (κ := κ) hsupK (hprep.mono fun n hn => hn.1) hκ
+      (hprep.mono fun n hn => hn.2.1) (fun n => hsm n)
+      (hprep.mono fun n hn => hn.2.2.1) (hprep.mono fun n hn => hn.2.2.2)
+      haT hclock seedTrace
 
 end ObservedHistory
 

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutIncidence
 import DifferentialGeometry.Topology.PiecewiseLinear.TargetRecognitionOfTiling
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundary
 
 open Set Function Topology
 
@@ -13,24 +14,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-theorem IsPLCellOn.inter_subset_boundaries_of_dim_lt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
-    {A AB B BB D : Set M} {d : ℕ} (hA : IsPLCellOn 3 A AB) (hB : IsPLCellOn 3 B BB)
-    (hI : IsPLCellOn d (A ∩ B) D) (hd : d < 3) : A ∩ B ⊆ AB ∩ BB := by
-  have hIempty := hI.interior_eq_empty_of_lt hd
-  intro x hx
-  rw [hA.boundary_eq_frontier, hB.boundary_eq_frontier,
-    hA.isCompact.isClosed.frontier_eq, hB.isCompact.isClosed.frontier_eq]
-  refine ⟨⟨hx.1, fun hxi => ?_⟩, hx.2, fun hxi => ?_⟩
-  · obtain ⟨z, hzA, hzB⟩ := mem_closure_iff.mp (hB.subset_closure_interior hx.2)
-      _ isOpen_interior hxi
-    have hz : z ∈ interior (A ∩ B) := by rw [interior_inter]; exact ⟨hzA, hzB⟩
-    simp only [hIempty, mem_empty_iff_false] at hz
-  · obtain ⟨z, hzB, hzA⟩ := mem_closure_iff.mp (hA.subset_closure_interior hx.1)
-      _ isOpen_interior hxi
-    have hz : z ∈ interior (A ∩ B) := by rw [interior_inter]; exact ⟨hzA, hzB⟩
-    simp only [hIempty, mem_empty_iff_false] at hz
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M] {U : Set M}
@@ -50,7 +33,7 @@ theorem exists_section34GraphSplitCell_boundary_endpoints
   refine ⟨w, w', hne, hunion, hinter, ?_⟩
   rw [hinter]
   apply (isPLCellOn_section34GraphVertexCell hsub hmap
-    hK.isCombinatorialManifoldWithBoundary w).inter_subset_boundaries_of_dim_lt
+    hK.isCombinatorialManifoldWithBoundary w).inter_subset_boundaries_of_lt
       (isPLCellOn_section34GraphVertexCell hsub hmap hK.isCombinatorialManifoldWithBoundary w')
       (hinter ▸ isPLCellOn_section34GraphSplitCell hK e) (by omega)
 
@@ -141,7 +124,7 @@ theorem pairwise_disjoint_interior_section34GraphVertexCell
     hwz ⟨x, interior_subset hxw, interior_subset hxz⟩
   have hcell := isPLCellOn_section34GraphVertexCell hsub hmap
     hK.isCombinatorialManifoldWithBoundary
-  have hbd := (hcell w).inter_subset_boundaries_of_dim_lt (hcell z)
+  have hbd := (hcell w).inter_subset_boundaries_of_lt (hcell z)
     (heq ▸ isPLCellOn_section34GraphSplitCell hK e) (by omega)
       ⟨interior_subset hxw, interior_subset hxz⟩
   have hx : x ∈ section34GraphVertexCell 𝒦 𝒦' w \ section34GraphVertexBoundary 𝒦 𝒦' w :=

@@ -8,6 +8,8 @@ import Mathlib.Geometry.Euclidean.Inversion.Basic
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+import DifferentialGeometry.Topology.Embedding
+import DifferentialGeometry.Topology.PiecewiseLinear.InwardPush
 
 open Set Topology
 
@@ -721,31 +723,14 @@ theorem exists_isPLBall_subset_interior_dist_lt {C : Set (EuclideanSpace ℝ (Fi
     ∃ p : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       IsPLHomeomorphOn p C (p '' C) ∧ p '' C ⊆ interior C ∧
         ∀ x ∈ C, dist (h (p x)) (h x) < δ := by
-  classical
-  obtain ⟨K, hKfin, hKC⟩ := hC.isPolyhedron.exists_simplicialComplex
-  subst hKC
-  have _ : Finite K.faces := hKfin.to_subtype
-  have hKman : IsCombinatorialManifoldWithBoundary 3 K :=
-    IsPLBall.isCombinatorialManifoldWithBoundary (n := 2) hC
-  obtain ⟨f, -, hfpl, hfinj, hfmap, hfB, -, -, -, hdist⟩ :=
-    IsCombinatorialManifoldWithBoundary.exists_piecewiseAffineOn_inward_dist_lt K hKman hh
-      (continuousOn_const (c := δ)) (fun _ _ => hδ)
-  have hfr := frontier_space_eq_boundaryComplex_space (n := 2) hKman
-  refine ⟨f, isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hC.isPolyhedron hfpl
-    hfinj.bijOn_image, ?_, hdist⟩
-  rintro _ ⟨x, hx, rfl⟩
-  rw [← self_sdiff_frontier, hfr]
-  exact ⟨hfmap hx, hfB x hx⟩
+  exact exists_isPLHomeomorphOn_image_subset_interior_dist_lt
+    (d := 3) (by norm_num) (by simp) hC hh hδ
 
 theorem isEmbedding_domRestrict_interior_of_continuousOn_injOn
     {C : Set (EuclideanSpace ℝ (Fin 3))} (hC : IsCompact C)
     {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} (hcont : ContinuousOn h C)
     (hinj : InjOn h C) : Topology.IsEmbedding ((interior C).domRestrict h) := by
-  have hCemb : Topology.IsEmbedding (C.domRestrict h) := by
-    let _ : CompactSpace C := isCompact_iff_compactSpace.mp hC
-    exact (hcont.domRestrict.isClosedEmbedding (Set.injOn_iff_injective.mp hinj)).isEmbedding
-  simpa only [Set.domRestrict_eq, Function.comp_def] using
-    hCemb.comp (Topology.IsEmbedding.inclusion (interior_subset : interior C ⊆ C))
+  exact _root_.isEmbedding_domRestrict_interior_of_continuousOn_injOn hC hcont hinj
 
 end Model
 

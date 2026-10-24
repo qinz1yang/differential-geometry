@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.InitialScalarBarrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedComparisonRecord
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.ScalarLowerBound
 
 set_option autoImplicit false
 
@@ -23,21 +24,11 @@ theorem exists_initialScalarBarrier_of_compact
     [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel 1 M] [CompactSpace M] [T2Space M]
     [Nonempty M] (g : SmoothRiemannianMetric ThreeModel M) :
     ∃ c : ℝ, 0 < c ∧ InitialScalarBarrier g c := by
-  obtain ⟨x₀, -, hmin⟩ :=
-    (isCompact_univ : IsCompact (Set.univ : Set M)).exists_isMinOn Set.univ_nonempty
-      (DifferentialGeometry.Geometry.Curvature.metricScalar_smooth g).continuous.continuousOn
-  have hkey : -3 * |DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀| ≤
-      2 * DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀ := by
-    linarith [abs_nonneg (DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀),
-      neg_le_abs (DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀)]
-  refine ⟨1 / (1 + |DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀|),
-    by positivity, fun x => ?_⟩
-  have hx : DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀ ≤
-      DifferentialGeometry.Geometry.Curvature.metricScalarAt g x := hmin (Set.mem_univ x)
-  have hmid : -3 * (1 + |DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀|) / 2 ≤
-      DifferentialGeometry.Geometry.Curvature.metricScalarAt g x₀ := by linarith
-  rw [mul_one_div, div_div_eq_mul_div]
-  linarith
+  obtain ⟨c, hc, hbar⟩ :=
+    DifferentialGeometry.Geometry.Curvature.exists_pos_scalarBarrier_of_compact
+      (fun x => DifferentialGeometry.Geometry.Curvature.metricScalarAt g x)
+      (DifferentialGeometry.Geometry.Curvature.metricScalar_smooth g).continuous
+  exact ⟨c, hc, hbar⟩
 
 theorem exists_initialScalarBarrier_of_connectedClosedOrientedManifold
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)

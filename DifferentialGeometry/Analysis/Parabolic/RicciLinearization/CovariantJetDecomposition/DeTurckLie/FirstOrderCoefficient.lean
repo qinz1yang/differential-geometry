@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.SecondOrderTraceCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
 import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
+import DifferentialGeometry.Tensor.Bundle.ProductSection
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -113,35 +114,10 @@ private theorem tensor0SProd_section_contMDiff {p q : ℕ}
           (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
             (Tensor0SBundle.Tensor0SSpace.toModel (Y x))
             (Tensor0SBundle.Tensor0SSpace.toModel (K x))))) := by
-  classical
-  refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-        (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-          (Tensor0SBundle.Tensor0SSpace.toModel (Y x))
-          (Tensor0SBundle.Tensor0SSpace.toModel (K x))) :
-          Tensor0SBundle.Tensor0SSpace (p + q) I x))).mpr ?_
-  have hYc := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => Y x)).mp hY
-  have hKc := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
-    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-    (fun x => K x)).mp hK
-  intro τ x₀
-  refine (((contMDiffAt_const (I := I) (x := x₀) (n := (∞ : WithTop ℕ∞))
-    (c := ContinuousLinearMap.mul ℝ ℝ)).clm_apply
-      (hYc (τ ∘ Fin.castAdd q) x₀)).clm_apply
-        (hKc (τ ∘ Fin.natAdd p) x₀)).congr_of_eventuallyEq ?_
-  filter_upwards [Filter.univ_mem] with x _
-  rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr,
-    continuousMultilinearMap_basis_repr]
-  set symmL := (trivializationAt E (TangentSpace I) x₀).symmL ℝ x with hsymmL
-  change (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
-      (Tensor0SBundle.Tensor0SSpace.toModel (Y x)) (Tensor0SBundle.Tensor0SSpace.toModel (K x)))
-      (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (symmL ((Module.finBasis ℝ E) (τ j)))) = _
-  rw [Bundle.continuousMultilinearMap.modelProduct_apply]
-  rfl
+  rw [← contMDiffOn_univ]
+  simpa using
+    DifferentialGeometry.Tensor.Bundle.contMDiffOn_tensor0SProduct_section
+      (I := I) (IP := I) (b := id) contMDiff_id Y K hY.contMDiffOn hK.contMDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in

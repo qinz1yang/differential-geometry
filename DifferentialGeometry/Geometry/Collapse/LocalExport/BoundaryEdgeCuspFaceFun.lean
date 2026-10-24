@@ -1,6 +1,10 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSignedFunction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
+import DifferentialGeometry.Topology.Proper.SignedFunction
+import DifferentialGeometry.Topology.Connected.DomainTrichotomy
 
 set_option autoImplicit false
 
@@ -116,34 +120,13 @@ theorem exists_cuspFaceFun {Bs : Bases C.toChain}
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
         (interior (C.toChain.cuspCore i) ∪ C.toChain.cuspFront i)ᶜ := by
     intro y hy
-    by_cases hmeet : ∃ q ∈ Bs.fibre 1 y, q ∈ C.toChain.cuspFront i
-    · obtain ⟨q, hq, hqf⟩ := hmeet
-      refine Or.inr (Or.inl fun q' hq' => ?_)
-      have hq1 : C.toChain.stageMap 1 q' = C.toChain.stageMap 1 q := by
-        rw [show C.toChain.stageMap 1 q' = y from hq'.2, show C.toChain.stageMap 1 q = y from hq.2]
-      exact C.toChain.cuspFront_saturated 1 i hqf hq1
-    · push Not at hmeet
-      have hpre := C.isPreconnected_edgeFibre WF hy
-      have hcov : Bs.fibre 1 y ⊆ interior (C.toChain.cuspCore i) ∪
-          (C.toChain.cuspCore i)ᶜ := by
-        intro q hq
-        by_cases hqi : q ∈ interior (C.toChain.cuspCore i)
-        · exact Or.inl hqi
-        · refine Or.inr fun hqZ => ?_
-          apply hmeet q hq
-          rw [← hF]
-          exact ⟨subset_closure hqZ, hqi⟩
-      have hdj : Disjoint (interior (C.toChain.cuspCore i)) (C.toChain.cuspCore i)ᶜ :=
-        Set.disjoint_left.mpr fun x hx hxc => hxc (interior_subset hx)
-      rcases hpre.subset_or_subset isOpen_interior hCc.isOpen_compl hdj hcov with h | h
-      · exact Or.inl h
-      · refine Or.inr (Or.inr fun q hq hq' => ?_)
-        rcases hq' with h1 | h1
-        · exact h hq (interior_subset h1)
-        · exact hmeet q hq h1
+    exact IsPreconnected.subset_interior_or_frontier_or_compl hCc hF
+      (C.isPreconnected_edgeFibre WF hy)
+      (fun q hq hqf q' hq' =>
+        C.toChain.cuspFront_saturated 1 i hqf (hq'.2.trans hq.2.symm))
   have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
   have hfrontnear : C.toChain.cuspFront i ⊆ near := fun p hp => (hfront' ▸ hp).1
-  obtain ⟨h, hcont, hsign, hsm2⟩ := exists_signed_function (X := Bs.source 1)
+  obtain ⟨h, hcont, hsign, hsm2⟩ := exists_continuous_signed_function_of_proper (X := Bs.source 1)
     (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)
     (R := interior (C.toChain.cuspCore i)) (P := C.toChain.cuspFront i)
     isOpen_interior (by rw [hunion]; exact hCc) hdisj hdich (O := (near : Set W.Carrier))

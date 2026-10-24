@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
+import DifferentialGeometry.Analysis.Calculus.Asymptotics
 
 set_option autoImplicit false
 
@@ -79,12 +80,8 @@ theorem window_center_transport {f s t R : ℕ → ℝ}
     (hclose : ∀ n, s n - t n ≤ 1 / R n)
     (h : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ s n - T / R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, f n ≤ t n - T / R n := by
-  intro T hT
-  filter_upwards [h (T + 1) (by linarith)] with n hn
-  have h1 : (T + 1) / R n = T / R n + 1 / R n := by
-    rw [add_div]
-  have h2 := hclose n
-  linarith
+  exact DifferentialGeometry.Analysis.Calculus.eventually_le_sub_of_sub_le_inv
+    (l := atTop) (Filter.Eventually.of_forall hclose) h
 
 theorem hgood_center_transport_seq {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (H : ℕ → ObservedHistory.{u}) (Tn aSeed s t : ∀ n, Icc (0 : ℝ) (H n).horizon)

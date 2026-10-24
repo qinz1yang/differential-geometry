@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
+import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory
@@ -55,11 +56,12 @@ theorem inner_sub_smul_self_orthogonalProjection_le
     g.inner p (W - (g.inner p W T / g.inner p T T) • T)
         (W - (g.inner p W T / g.inner p T T) • T) ≤
       g.inner p (W - g.inner p W T • T) (W - g.inner p W T • T) := by
-  rw [inner_sub_smul_self_eq_orthogonalProjection_add g p W T hT]
-  have h1 : 0 ≤ (g.inner p W ((Real.sqrt (g.inner p T T))⁻¹ • T)) ^ 2 *
-      (g.inner p T T - 1) ^ 2 :=
-    mul_nonneg (sq_nonneg _) (sq_nonneg _)
-  linarith
+  let cd : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) p) :=
+    g.toRiemannianMetric.toCore p
+  have hinner : ∀ x y, cd.inner x y = g.inner p x y := fun x y => rfl
+  have h := InnerProductSpace.Core.inner_sub_smul_self_projection_le cd W T
+    (by simpa only [hinner] using hT)
+  simpa only [hinner] using h
 
 omit [FiniteDimensional ℝ E] in
 theorem sqrt_inner_sub_smul_self_orthogonalProjection_le
@@ -77,26 +79,12 @@ theorem orthogonalProjection_smul_eq_unitTangentProjection
     W - (g.inner p W (a • T) / g.inner p (a • T) (a • T)) • (a • T) =
       W - g.inner p W ((Real.sqrt (g.inner p T T))⁻¹ • T) •
         ((Real.sqrt (g.inner p T T))⁻¹ • T) := by
-  have hq : 0 ≤ g.inner p T T := metric_inner_self_nonneg g p T
-  have hsqrt : Real.sqrt (g.inner p T T) ^ 2 = g.inner p T T := Real.sq_sqrt hq
-  have hsmul : g.inner p (a • T) (a • T) = a ^ 2 * g.inner p T T :=
-    inner_smul_self_sq g p T a
-  have hinner : g.inner p W (a • T) = a * g.inner p W T := by
-    rw [map_smul, smul_eq_mul]
-  have hinner2 : g.inner p W ((Real.sqrt (g.inner p T T))⁻¹ • T) =
-      (Real.sqrt (g.inner p T T))⁻¹ * g.inner p W T := by
-    rw [map_smul, smul_eq_mul]
-  rw [hsmul, hinner, hinner2]
-  congr 1
-  simp only [smul_smul]
-  congr 1
-  by_cases hT0 : g.inner p T T = 0
-  · simp [hT0]
-  · have hpos : 0 < g.inner p T T := lt_of_le_of_ne hq (Ne.symm hT0)
-    have hsq : Real.sqrt (g.inner p T T) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
-    field_simp
-    ring_nf
-    rw [hsqrt]
+  let cd : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) p) :=
+    g.toRiemannianMetric.toCore p
+  have hinner : ∀ x y, cd.inner x y = g.inner p x y := fun x y => rfl
+  have h := InnerProductSpace.Core.sub_smul_self_div_eq_sub_smul_self_sqrt_inv_smul_of_smul
+    cd W T (a := a) ha
+  simpa only [hinner] using h
 
 omit [FiniteDimensional ℝ E] in
 theorem orthogonalProjection_eq_unitTangentProjection
@@ -105,8 +93,11 @@ theorem orthogonalProjection_eq_unitTangentProjection
     W - (g.inner p W T / g.inner p T T) • T =
       W - g.inner p W ((Real.sqrt (g.inner p T T))⁻¹ • T) •
         ((Real.sqrt (g.inner p T T))⁻¹ • T) := by
-  have h := orthogonalProjection_smul_eq_unitTangentProjection g p W T 1 one_ne_zero
-  simpa only [one_smul] using h
+  let cd : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) p) :=
+    g.toRiemannianMetric.toCore p
+  have hinner : ∀ x y, cd.inner x y = g.inner p x y := fun x y => rfl
+  have h := InnerProductSpace.Core.sub_smul_self_div_eq_sub_smul_self_sqrt_inv_smul cd W T
+  simpa only [hinner] using h
 
 def SmoothDisk.boundaryUnitTangent (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (x : ℝ) :

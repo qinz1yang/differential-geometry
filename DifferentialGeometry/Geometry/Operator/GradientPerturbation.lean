@@ -1,10 +1,12 @@
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import DifferentialGeometry.Geometry.Operator.MetricComparison
+import DifferentialGeometry.Analysis.InnerProductSpace.DualNormComparison
 
 set_option autoImplicit false
 noncomputable section
 open Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
 
@@ -18,40 +20,25 @@ theorem abs_inner_gradFun_sub_le_of_metricDerivNorm
     |h.inner x (gradFun h F x) (gradFun h F x) -
       g.inner x (gradFun g F x) (gradFun g F x)| ≤
       δ / (1 - δ) * g.inner x (gradFun g F x) (gradFun g F x) := by
-  have hd : 0 < 1 - δ := by linarith
+  have hδ0 : 0 ≤ δ := (Real.sqrt_nonneg _).trans hmetric
   have hb (v : TangentSpace I x) :
       |h.inner x v v - g.inner x v v| ≤ δ * g.inner x v v := by
     have hm := metricDifference_abs_le h g g x v v
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg g x v)] at hm
     exact hm.trans (mul_le_mul_of_nonneg_right hmetric (metric_inner_self_nonneg g x v))
-  let p := g.inner x (gradFun g F x) (gradFun g F x)
-  let q := h.inner x (gradFun h F x) (gradFun h F x)
-  have hp : 0 ≤ p := metric_inner_self_nonneg g x _
-  have hq : 0 ≤ q := metric_inner_self_nonneg h x _
-  have hu : q ≤ p / (1 - δ) := by
-    have hh := inner_gradFun_le_of_metric_lower_bound g h F x (1 - δ)⁻¹ (by
+  have hgh (v : TangentSpace I x) :
+      (1 - δ) * g.inner x v v ≤ h.inner x v v ∧
+        h.inner x v v ≤ (1 + δ) * g.inner x v v := by
+    have h := abs_le.mp (hb v)
+    constructor <;> nlinarith
+  have h := abs_dualNormSq_sub_le (metricFlatLinear g x) (metricFlatLinear h x)
+    (fun v w => g.symm x v w) (fun v w => h.symm x v w)
+    (fun v hv => by simpa only [metricFlatLinear_apply] using g.pos x v hv)
+    (fun v hv => by simpa only [metricFlatLinear_apply] using h.pos x v hv)
+    hδ0 hδ (by
       intro v
-      rw [inv_mul_eq_div, le_div_iff₀ hd]
-      have hh := (abs_le.mp (hb v)).1
-      linarith)
-    simpa only [inv_mul_eq_div] using hh
-  have hl : p ≤ (1 + δ) * q :=
-    inner_gradFun_le_of_metric_lower_bound h g F x (1 + δ) (by
-      intro v
-      have hh := (abs_le.mp (hb v)).2
-      linarith)
-  have hl' : (1 - δ) * p ≤ q := by
-    have hh := mul_le_mul_of_nonneg_left hl hd.le
-    nlinarith [mul_nonneg (sq_nonneg δ) hq]
-  have hc : δ * p ≤ δ / (1 - δ) * p := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hd]
-    nlinarith [mul_nonneg (sq_nonneg δ) hp]
-  change |q - p| ≤ δ / (1 - δ) * p
-  rw [abs_le]
-  constructor
-  · linarith
-  · rw [div_mul_eq_mul_div, le_div_iff₀ hd]
-    rw [le_div_iff₀ hd] at hu
-    nlinarith
+      simpa only [metricFlatLinear_apply] using hgh v)
+    (mfderiv I 𝓘(ℝ, ℝ) F x).toLinearMap
+  simpa only [dualNormSq_metricFlatLinear_gradFun] using h
 
 end DifferentialGeometry.Geometry.Operator

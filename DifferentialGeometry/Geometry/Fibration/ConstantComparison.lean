@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.CircleGram
 import DifferentialGeometry.Geometry.Fibration.RawAlignment
 import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
 set_option autoImplicit false
 
@@ -94,32 +95,16 @@ theorem exists_scaled_minimizing_dir (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
   have _ : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
-  have _ : CompleteSpace X := complete_of_compact
   have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) g := isMetricNorm_of_riemannianBundle g
-  have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
-    exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm x y
-    hfin
-  have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  rw [hdlen] at hlen
-  have hdpos : 0 < dist x y := dist_pos.mpr hxy
-  have hvpos : 0 < g.inner x v v := Real.sqrt_pos.mp (hlen ▸ hdpos)
-  have hvv : g.inner x v v = dist x y ^ 2 := by
-    rw [← hlen, Real.sq_sqrt hvpos.le]
-  refine ⟨(dist x y)⁻¹ • v, ?_, fun R hR => ?_⟩
-  · rw [gInner_smul_self, hvv]
-    field_simp
-  · have hgeo : intrinsicGeodesic g hEnorm x ((dist x y)⁻¹ • v) (dist x y) = y := by
-      rw [← intrinsicGeodesic_smul g hEnorm x ((dist x y)⁻¹ • v) (dist x y), smul_smul,
-        mul_inv_cancel₀ hdpos.ne', one_smul]
-      exact hv
-    have hEq := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (R • ((dist x y)⁻¹ • v))
-    simp only at hEq ⊢
-    rw [hEq, intrinsicGeo_smul_apply g hEnorm x _ R, MetricSpace.rescale_dist, ← mul_assoc,
-      mul_inv_cancel₀ hR.ne', one_mul]
-    exact hgeo
+  obtain ⟨w, hw, hgeo⟩ :=
+    exists_unit_speed_geodesic (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
+  change intrinsicGeodesic g hEnorm x w (dist x y) = y at hgeo
+  refine ⟨w, hw, fun R hR => ?_⟩
+  have hEq := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (R • w)
+  simp only at hEq ⊢
+  rw [hEq, intrinsicGeo_smul_apply g hEnorm x _ R, MetricSpace.rescale_dist, ← mul_assoc,
+    mul_inv_cancel₀ hR.ne', one_mul]
+  exact hgeo
 
 omit [CompactSpace X] in
 theorem norm_tangent_radialScaled (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ}

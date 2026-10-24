@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalTrace
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -265,36 +266,57 @@ theorem orthonormal_basis_bilin_trace
         chartInvGramMatrix (I := I) g x x k l *
           Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := by
   classical
-  have h_expand : ∀ i : Fin (Module.finrank ℝ E),
-      Hb (B i) (B i) =
-        ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          coBchange (I := I) (x := x) B i k *
-            coBchange (I := I) (x := x) B i l *
-              Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) :=
-    fun i => bilin_expand_modelBasis (I := I) (x := x) Hb B i i
-  rw [show ∑ i : Fin (Module.finrank ℝ E), Hb (B i) (B i) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          coBchange (I := I) (x := x) B i k *
-            coBchange (I := I) (x := x) B i l *
-              Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) from
-    Finset.sum_congr rfl (fun i _ => h_expand i)]
-  rw [Finset.sum_comm]
+  let b := DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x
+  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
+  have hg : ∀ v w : TangentSpace I x,
+      g.inner x v w = Inner.inner ℝ v w := by
+    intro v w
+    rw [← Tensor0SBundle.TangentMetricData.inner_eq
+      (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
+    change D.inner v w = Inner.inner ℝ v w
+    exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+  have hON : Orthonormal ℝ B := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [← hg]
+    exact hB i j
+  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
+      Module.finrank ℝ (TangentSpace I x) := by
+    rw [Fintype.card_fin]
+    rfl
+  let : FiniteDimensional ℝ (TangentSpace I x) :=
+    inferInstanceAs (FiniteDimensional ℝ E)
+  have hspan : Submodule.span ℝ (Set.range B) = ⊤ :=
+    hON.linearIndependent.span_eq_top_of_card_eq_finrank' hcard
+  let β : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
+    (ContinuousLinearMap.coeLM ℝ).comp Hb.toLinearMap
+  have hmain := DifferentialGeometry.Geometry.Metric.bilinearTrace_eq_invGram_sum
+    (W := ℝ) β B b hON hspan
+  have hGram : Matrix.gram ℝ b =
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x := by
+    ext k l
+    rw [Matrix.gram_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    rw [show b k = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x
+      from (DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x k).symm]
+    rw [show b l = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x l x
+      from (DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x l).symm]
+    exact hg _ _
+  change (∑ i, (β (B i)) (B i)) =
+    ∑ k, ∑ l, chartInvGramMatrix g x x k l * Hb (b k) (b l)
+  rw [hmain]
   refine Finset.sum_congr rfl ?_
   intro k _
-  rw [Finset.sum_comm]
   refine Finset.sum_congr rfl ?_
   intro l _
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-        coBchange (I := I) (x := x) B i k *
-          coBchange (I := I) (x := x) B i l *
-            Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) =
-      (∑ i : Fin (Module.finrank ℝ E),
-        coBchange (I := I) (x := x) B i k *
-          coBchange (I := I) (x := x) B i l) *
-        Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) from by
-    rw [Finset.sum_mul]]
-  rw [sum_coBchange_eq_invGram (I := I) g x B hB k l]
+  rw [hGram, smul_eq_mul]
+  change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ k l *
+      Hb (b k) (b l) = chartInvGramMatrix g x x k l * Hb (b k) (b l)
+  rfl
 
 end OrthonormalFrameTrace
 

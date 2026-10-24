@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentHa
 import DifferentialGeometry.Geometry.HarmonicMap.Closure
 import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 import DifferentialGeometry.Geometry.Metric.UniformCharts
+import DifferentialGeometry.Topology.Connected.Component
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory
@@ -380,79 +381,6 @@ theorem classical_plateau_boundary_regularity
       agrees := F.agrees }
     exact hharm _ hr.2 Fr
 
-namespace ComponentTopology
-
-open Surgery.Topology
-
-private theorem image_in_component {A Q : Type*} [TopologicalSpace A]
-    [ConnectedSpace A] [TopologicalSpace Q] (f : C(A, Q)) (a : A) :
-    ∀ x, f x ∈ connectedComponent (f a) := by
-  intro x
-  exact (isPreconnected_range f.continuous).subset_connectedComponent
-    (mem_range_self a) (mem_range_self x)
-
-private theorem component_topology {Q : Type*} [TopologicalSpace Q]
-    [LocallyConnectedSpace Q] [CompactSpace Q]
-    (gamma : ContinuousFreeLoop Q) (hctr : IsContractibleLoop gamma) :
-    ∃ U : TopologicalSpace.Opens Q,
-      (U : Set Q) = connectedComponent (gamma (0 : Surgery.Topology.Circle)) ∧
-      IsClosed (U : Set Q) ∧ IsCompact (U : Set Q) ∧ IsConnected (U : Set Q) ∧
-      (∀ u : C(Disk, Q),
-        ((∀ theta, u (diskBoundary theta) = gamma theta) ∨
-          IsSignedWeaklyMonotoneTrace u gamma) → ∀ z, u z ∈ U) ∧
-      ∃ gamma0 : C(Surgery.Topology.Circle, U),
-        (∀ theta, (gamma0 theta : Q) = gamma theta) ∧ IsContractibleLoop gamma0 := by
-  let U : TopologicalSpace.Opens Q :=
-    ⟨connectedComponent (gamma (0 : Surgery.Topology.Circle)), isOpen_connectedComponent⟩
-  have hgamma : ∀ theta, gamma theta ∈ U := image_in_component gamma 0
-  refine ⟨U, rfl, isClosed_connectedComponent, isClosed_connectedComponent.isCompact,
-    isConnected_connectedComponent, ?_, ?_⟩
-  · intro u hu
-    let : ConnectedSpace Disk := isConnected_iff_connectedSpace.mp
-      ⟨⟨(0 : ℂ), by norm_num⟩, (convex_closedBall (0 : ℂ) 1).isPreconnected⟩
-    have hboundary : u (diskBoundary (0 : Surgery.Topology.Circle)) ∈ U := by
-      rcases hu with hexact | hsigned
-      · rw [hexact]
-        exact hgamma 0
-      · obtain ⟨phi, _hcont, _hmono, htrace⟩ := hsigned
-        have he := htrace (0 : ℝ)
-        simp only [AddCircle.coe_zero] at he
-        rw [he]
-        exact hgamma (phi 0 : Surgery.Topology.Circle)
-    intro z
-    have hz := image_in_component u (diskBoundary (0 : Surgery.Topology.Circle)) z
-    have heq : connectedComponent (u (diskBoundary (0 : Surgery.Topology.Circle))) =
-        connectedComponent (gamma (0 : Surgery.Topology.Circle)) :=
-      (connectedComponent_eq hboundary).symm
-    rwa [heq] at hz
-  · obtain ⟨q, ⟨F⟩⟩ := hctr
-    have hF : ∀ p, F p ∈ U := by
-      intro p
-      have h := image_in_component F.toContinuousMap (0, (0 : Surgery.Topology.Circle)) p
-      change F p ∈ connectedComponent (F (0, (0 : Surgery.Topology.Circle))) at h
-      rw [F.apply_zero] at h
-      exact h
-    have hq : q ∈ U := by
-      have h := hF (1, (0 : Surgery.Topology.Circle))
-      rw [F.apply_one] at h
-      exact h
-    let gamma0 : C(Surgery.Topology.Circle, U) :=
-      ⟨fun theta => ⟨gamma theta, hgamma theta⟩, gamma.continuous.subtype_mk _⟩
-    refine ⟨gamma0, fun _ => rfl, ⟨⟨q, hq⟩, ?_⟩⟩
-    refine ⟨{
-      toFun := fun p => ⟨F p, hF p⟩
-      continuous_toFun := F.continuous.subtype_mk _
-      map_zero_left := ?_
-      map_one_left := ?_ }⟩
-    · intro theta
-      apply Subtype.ext
-      exact F.apply_zero theta
-    · intro theta
-      apply Subtype.ext
-      exact F.apply_one theta
-
-end ComponentTopology
-
 omit [IsManifold I ∞ Q] [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem plateau_component_topology
     [I.Boundaryless] [CompactSpace Q]
@@ -470,7 +398,25 @@ theorem plateau_component_topology
         Surgery.Topology.IsContractibleLoop gamma0 := by
   let : LocallyConnectedSpace H := I.toHomeomorph.locallyConnectedSpace
   let : LocallyConnectedSpace Q := ChartedSpace.locallyConnectedSpace H Q
-  exact ComponentTopology.component_topology gamma.toContinuousLoop hctr
+  obtain ⟨U, hU, hclosed, hcompact, hconn, hgamma, hdisk, gamma0, hgamma0, hctr0⟩ :=
+    DifferentialGeometry.Topology.exists_component_of_contractibleLoop
+      gamma.toContinuousLoop hctr
+  have hbd (theta : Surgery.Topology.Circle) :
+      Width.diskBoundary theta =
+        DifferentialGeometry.Topology.diskBoundary
+          (theta : DifferentialGeometry.Topology.loopCircle) :=
+    Subtype.ext rfl
+  refine ⟨U, hU, hclosed, hcompact, hconn, ?_, ⟨gamma0, hgamma0, hctr0⟩⟩
+  intro u hu
+  apply hdisk u
+  intro theta
+  rcases hu with hexact | hsigned
+  · rw [← hbd theta, hexact theta]
+    exact hgamma theta
+  · obtain ⟨phi, _hcont, _hmono, htrace⟩ := hsigned
+    obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective theta
+    rw [← hbd t, htrace t]
+    exact hgamma (phi t)
 
 theorem plateau_component_disk_geometry
     [I.Boundaryless] [T2Space Q]

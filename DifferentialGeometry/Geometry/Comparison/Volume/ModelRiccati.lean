@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
+import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 
 noncomputable section
 
@@ -188,16 +189,8 @@ theorem density_le_model_of_ratio_anti
     (hanti : AntitoneOn (fun t => j t / modelDensity K d t) (Ioo (0 : ℝ) b))
     (hlim : Tendsto (fun t => j t / modelDensity K d t)
       (𝓝[>] (0 : ℝ)) (𝓝 1)) :
-    ∀ t ∈ Ioo (0 : ℝ) b, j t ≤ modelDensity K d t := by
-  intro t ht
-  have hpos : 0 < modelDensity K d t := modelDensity_pos (hadm t ht)
-  have hRatioLE : j t / modelDensity K d t ≤ 1 := by
-    have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ),
-        j t / modelDensity K d t ≤ j s / modelDensity K d s := by
-      filter_upwards [Ioo_mem_nhdsGT ht.1] with s hs
-      have hsb : s ∈ Ioo (0 : ℝ) b := ⟨hs.1, hs.2.trans ht.2⟩
-      exact hanti hsb ht hs.2.le
-    exact ge_of_tendsto hlim hev
-  rwa [div_le_one hpos] at hRatioLE
+    ∀ t ∈ Ioo (0 : ℝ) b, j t ≤ modelDensity K d t :=
+  DifferentialGeometry.Analysis.le_of_antitoneOn_div_of_tendsto_one
+    (fun t ht => modelDensity_pos (hadm t ht)) hanti hlim
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

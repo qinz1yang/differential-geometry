@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff Topology BigOperators Matrix
+open scoped Manifold ContDiff _root_.Topology BigOperators Matrix
 
 open CheegerGromovCompactness Geometry.Operator Geometry.Connection Tensor.Coordinates
 open Analysis.Spectral.DeTurckCoefficients
@@ -224,7 +224,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

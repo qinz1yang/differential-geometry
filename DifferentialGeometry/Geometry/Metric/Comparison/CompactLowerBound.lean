@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
 
 set_option autoImplicit false
 
@@ -24,94 +26,15 @@ theorem metric_lower_on
     ∃ c : Real, 0 < c ∧
       ∀ (x : M), x ∈ K → ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ h.inner x v v := by
-  classical
-  set f : MetricUnitTangent (I := I) (M := M) gRef → Real :=
-    fun p => quad02 (I := I) (M := M)
-      (Tensor0SBundle.metricTensorField (I := I) h (MetricUnitTangent.base (I := I) (M := M) p))
-      (MetricUnitTangent.vec (I := I) (M := M) p) with hf_def
-  have hf_cont : Continuous f :=
-    metricUnit_quadCont (I := I) (M := M) gRef (Tensor0SBundle.metricTensorField (I := I) h)
-  have hcompact : IsCompact {p : MetricUnitTangent (I := I) (M := M) gRef |
-      MetricUnitTangent.base (I := I) (M := M) p ∈ K} :=
-    metricUnitOn_compact (I := I) (M := M) gRef hK
-  have : IsManifold I 1 M :=
-    IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-    change IsManifold I ∞ M; infer_instance
-  have hquad_eq : ∀ p : MetricUnitTangent (I := I) (M := M) gRef,
-      f p = h.inner (MetricUnitTangent.base (I := I) (M := M) p)
-        (MetricUnitTangent.vec (I := I) (M := M) p)
-        (MetricUnitTangent.vec (I := I) (M := M) p) := by
-    intro p
-    simp [hf_def, quad02, Tensor0SBundle.metricTensorField_apply]
-  by_cases hne : {p : MetricUnitTangent (I := I) (M := M) gRef |
-      MetricUnitTangent.base (I := I) (M := M) p ∈ K}.Nonempty
-  · obtain ⟨p0, _hp0, hmin⟩ := hcompact.exists_isMinOn hne hf_cont.continuousOn
-    set c : Real := f p0 with hc_def
-    have hc : 0 < c := by
-      rw [hc_def, hquad_eq p0]
-      apply h.pos
-      intro hz
-      have hu := MetricUnitTangent.unit (I := I) (M := M) p0
-      rw [hz] at hu
-      simp at hu
-    refine ⟨c, hc, ?_⟩
-    intro x hx v
-    by_cases hv : v = 0
-    · subst hv
-      have h00 : h.inner x (0 : TangentSpace I x) 0 = 0 := by
-        rw [(h.inner x).map_zero, zero_apply]
-      have hg00 : gRef.inner x (0 : TangentSpace I x) 0 = 0 := by
-        rw [(gRef.inner x).map_zero, zero_apply]
-      rw [h00, hg00, mul_zero]
-    · have hrpos : 0 < gRef.inner x v v := gRef.pos x v hv
-      set s : Real := Real.sqrt (gRef.inner x v v) with hs_def
-      have hspos : 0 < s := Real.sqrt_pos.mpr hrpos
-      have hsne : s ≠ 0 := ne_of_gt hspos
-      have hss : s * s = gRef.inner x v v := by
-        simpa [hs_def, sq] using Real.sq_sqrt hrpos.le
-      set u : TangentSpace I x := s⁻¹ • v with hu_def
-      have hunit : gRef.inner x u u = 1 := by
-        rw [hu_def, metric_smul2]
-        field_simp [hsne]
-        linarith [hss]
-      let p : MetricUnitTangent (I := I) (M := M) gRef :=
-        ⟨(⟨x, u⟩ : TangentBundle I M), hunit⟩
-      have hpK : MetricUnitTangent.base (I := I) (M := M) p ∈ K := by
-        simpa [p, MetricUnitTangent.base] using hx
-      have hfp : c ≤ f p := (isMinOn_iff.mp hmin) p hpK
-      have hfp_eq : f p = s⁻¹ * s⁻¹ * h.inner x v v := by
-        rw [hquad_eq p]
-        change h.inner x u u = _
-        rw [hu_def, metric_smul2]
-      rw [hfp_eq] at hfp
-      have hkey : c * (s * s) ≤ h.inner x v v := by
-        have := mul_le_mul_of_nonneg_right hfp (by positivity : (0 : Real) ≤ s * s)
-        calc c * (s * s) ≤ (s⁻¹ * s⁻¹ * h.inner x v v) * (s * s) := this
-          _ = h.inner x v v := by field_simp
-      rw [hss] at hkey
-      exact hkey
-  · refine ⟨1, one_pos, ?_⟩
-    intro x hx v
-    by_cases hv : v = 0
-    · subst hv
-      have h00 : h.inner x (0 : TangentSpace I x) 0 = 0 := by
-        rw [(h.inner x).map_zero, zero_apply]
-      have hg00 : gRef.inner x (0 : TangentSpace I x) 0 = 0 := by
-        rw [(gRef.inner x).map_zero, zero_apply]
-      rw [h00, hg00, mul_zero]
-    · exfalso
-      have hrpos : 0 < gRef.inner x v v := gRef.pos x v hv
-      set s : Real := Real.sqrt (gRef.inner x v v)
-      have hspos : 0 < s := Real.sqrt_pos.mpr hrpos
-      have hunit : gRef.inner x (s⁻¹ • v) (s⁻¹ • v) = 1 := by
-        rw [metric_smul2]
-        have hss : s * s = gRef.inner x v v := by simpa [sq] using Real.sq_sqrt hrpos.le
-        field_simp [ne_of_gt hspos]
-        linarith [hss]
-      exact hne ⟨⟨(⟨x, s⁻¹ • v⟩ : TangentBundle I M), hunit⟩, by
-        change x ∈ K
-        exact hx⟩
+  obtain ⟨c, hc, hbound⟩ :=
+    tensor02_lower_on_of_positive_definite (I := I) (M := M) hK gRef
+      (Tensor0SBundle.metricTensorField (I := I) h)
+      (fun x _ v hv => by
+        simpa only [quad02, Tensor0SBundle.metricTensorField_apply] using
+          h.pos x v hv)
+  refine ⟨c, hc, ?_⟩
+  intro x hx v
+  simpa only [quad02, Tensor0SBundle.metricTensorField_apply] using hbound x hx v
 
 omit [SigmaCompactSpace M] in
 theorem metric_lower_bound_of_compact [CompactSpace M]
@@ -199,18 +122,14 @@ theorem MetricFamilySmoothOn.exists_chart_inner_bounds_on_compact
     have hleft := e.continuousLinearMapAt_symmL (R := ℝ) (hb p hp) v
     rw [hz, map_zero] at hleft
     exact hv hleft.symm
-  obtain ⟨c, hc, hbound⟩ := exists_pos_mul_norm_sq_le_bilinear_of_isCompact (hJc.prod hKc) A hA hpos
-  obtain ⟨C, hC, hupper⟩ := ((hJc.prod hKc).image_of_continuousOn hA).isBounded.exists_pos_norm_le
-  refine ⟨c, C, hc, hC, ?_⟩
+  obtain ⟨C, hC1, hbound⟩ := hA.exists_uniform_bilin_quadratic_bounds
+    (hJc.prod hKc) hpos
+  have hCpos : 0 < C := zero_lt_one.trans_le hC1
+  refine ⟨C⁻¹, C, inv_pos.mpr hCpos, hCpos, ?_⟩
   intro p hp v
-  refine ⟨by simpa only [hAeval p hp] using hbound p hp v, ?_⟩
-  rw [← hAeval p hp]
-  calc
-    A p v v ≤ ‖A p v v‖ := le_abs_self _
-    _ ≤ ‖A p‖ * ‖v‖ * ‖v‖ := (A p).le_opNorm₂ v v
-    _ ≤ C * ‖v‖ ^ 2 := by
-      nlinarith only [mul_le_mul_of_nonneg_right (hupper (A p) (mem_image_of_mem A hp))
-        (sq_nonneg ‖v‖)]
+  constructor
+  · simpa only [hAeval p hp] using (hbound p hp v).1
+  · simpa only [hAeval p hp] using (hbound p hp v).2
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

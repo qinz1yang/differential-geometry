@@ -227,6 +227,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 
 set_option autoImplicit false
 
@@ -247,9 +248,7 @@ theorem activeStage_lt_last_of_eventInterior (H : ObservedHistory.{u})
     H.activeStage σ < Fin.last H.eventCount ∧ (σ : ℝ) < H.horizon := by
   obtain ⟨j, h1, h2⟩ := hj
   have hact : H.activeStage σ = j.castSucc :=
-    (H.mem_stageDomain_iff σ j.castSucc).mp (by
-      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-        (show (σ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1.le, h2⟩))
+    H.activeStage_eq_of_mem_slab j σ h1.le h2
   refine ⟨hact ▸ Fin.castSucc_lt_last j, h2.trans_le ?_⟩
   exact (H.time_strictMono.monotone (Fin.le_last _)).trans H.time_le_horizon
 

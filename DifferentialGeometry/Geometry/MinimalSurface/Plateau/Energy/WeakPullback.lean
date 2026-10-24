@@ -8,6 +8,9 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.PullbackEnergy
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
@@ -34,101 +37,8 @@ theorem integral_diskMapEnergyDensity_comp_eq_weak_pullback_energy
         (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) R, pullbackMetricCoefficients g r (v x)
           (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
           (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) / 2 := by
-  let e := Complex.orthonormalBasisOneI.repr
-  let A : F → (F →L[ℝ] F →L[ℝ] ℝ) := pullbackMetricCoefficients g r
-  let G (j : Fin 2) (x : V) : F := WithLp.toLp 2 fun i => (hv i).weakGrad x j
-  have hpre : e ⁻¹' Metric.ball (0 : V) R = Metric.ball (0 : ℂ) R := by
-    ext x
-    simp only [mem_preimage, Metric.mem_ball, dist_zero_right, e.norm_map]
-  have hmp : MeasurePreserving e (volume.restrict (Metric.ball (0 : ℂ) R))
-      (volume.restrict (Metric.ball (0 : V) R)) := by
-    have hh := e.measurePreserving.restrict_preimage (s := Metric.ball (0 : V) R)
-      Metric.isOpen_ball.measurableSet
-    rwa [hpre] at hh
-  have hgrad (i : ι) : (hv i).weakGrad =ᵐ[volume.restrict (Metric.ball (0 : V) R)]
-      DeGiorgi.smoothGradField (fun x => v x i) :=
-    (hv i).weakGrad_ae_eq_smoothGradField (by norm_num) Metric.isOpen_ball
-      ((contDiff_piLp_apply (p := 2) (i := i)).comp_contDiffOn hvc)
-  have hcols : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) R), ∀ j,
-      G j x = fderiv ℝ v x (EuclideanSpace.single j 1) := by
-    filter_upwards [ae_all_iff.mpr hgrad, ae_restrict_mem Metric.isOpen_ball.measurableSet]
-      with x hx hxB
-    intro j
-    ext i
-    have hd : DifferentiableAt ℝ v x :=
-      (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds hxB)).differentiableAt one_ne_zero
-    let L : F →L[ℝ] ℝ := PiLp.proj 2 (fun _ : ι => ℝ) i
-    change (hv i).weakGrad x j = (fderiv ℝ v x (EuclideanSpace.single j 1)) i
-    rw [hx i]
-    change fderiv ℝ (L ∘ v) x (EuclideanSpace.single j 1) = _
-    rw [fderiv_comp x L.differentiableAt hd, L.fderiv]
-    rfl
-  have hA : ContinuousOn A K :=
-    (continuousOn_pullback_metric_coefficients_of_contMDiffOn_one g hU hr).mono hKU
-  have hAv : ContinuousOn (fun x => A (v x)) (Metric.ball (0 : V) R) :=
-    hA.comp hvc.continuousOn hvK
-  have hnorm : ContinuousOn (fun y => ‖A y‖) K :=
-    (@continuous_norm (F →L[ℝ] F →L[ℝ] ℝ) inferInstance).comp_continuousOn hA
-  obtain ⟨C, hC⟩ := hK.bddAbove_image hnorm
-  have hbound : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) R), ‖A (v x)‖ ≤ C :=
-    (ae_restrict_mem Metric.isOpen_ball.measurableSet).mono
-      fun x hx => hC (mem_image_of_mem _ (hvK hx))
-  have hG (j : Fin 2) : MemLp (G j) 2 (volume.restrict (Metric.ball (0 : V) R)) :=
-    MemLp.of_eval_piLp fun i => (hv i).weakGrad_component_memLp j
-  let B := F →L[ℝ] F →L[ℝ] ℝ
-  have hPM : TopologicalSpace.PseudoMetrizableSpace B := by
-    infer_instance
-  have hAm : AEStronglyMeasurable (fun x => A (v x))
-      (volume.restrict (Metric.ball (0 : V) R)) :=
-    @ContinuousOn.aestronglyMeasurable V B _ _ inferInstance inferInstance inferInstance hPM
-      (f := fun x : V => A (v x)) (s := Metric.ball (0 : V) R) (μ := volume)
-      hAv Metric.isOpen_ball.measurableSet
-  have hI (j : Fin 2) :
-      IntegrableOn (fun x => A (v x) (G j x) (G j x)) (Metric.ball (0 : V) R) :=
-    integrable_bilinear_of_apply_aestronglyMeasurable (fun x => A (v x))
-      (fun a b => (hAm.apply_continuousLinearMap a).apply_continuousLinearMap b)
-      hbound (hG j) (hG j)
-  let Q (x : V) := (∑ j : Fin 2, A (v x) (G j x) (G j x)) / 2
-  have hQI : Integrable Q (volume.restrict (Metric.ball (0 : V) R)) :=
-    (integrable_finsetSum _ fun j _ => hI j).div_const 2
-  have hQcomp : Integrable (fun z => Q (e z)) (volume.restrict (Metric.ball (0 : ℂ) R)) :=
-    hmp.integrable_comp_of_integrable hQI
-  have heq : diskMapEnergyDensity g (fun z => r (v (e z))) =ᵐ[
-      volume.restrict (Metric.ball (0 : ℂ) R)] (fun z => Q (e z)) := by
-    filter_upwards [hmp.quasiMeasurePreserving.ae hcols,
-      ae_restrict_mem Metric.isOpen_ball.measurableSet] with z hz hzB
-    have hx : e z ∈ Metric.ball (0 : V) R := by
-      simpa only [Metric.mem_ball, dist_zero_right, e.norm_map] using hzB
-    have hdv : DifferentiableAt ℝ v (e z) :=
-      (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds hx)).differentiableAt one_ne_zero
-    have hdr : MDifferentiableAt 𝓘(ℝ, F) 𝓘(ℝ, E) r (v (e z)) :=
-      (hr.contMDiffAt (hU.mem_nhds (hKU (hvK hx)))).mdifferentiableAt (by simp)
-    have hd (j : Fin 2) : diskMapPartial (fun z => r (v (e z))) z (Complex.orthonormalBasisOneI j) =
-        mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) r (v (e z)) (G j (e z)) := by
-      have he : DifferentiableAt ℝ (v ∘ e) z := hdv.comp z e.differentiableAt
-      change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (r ∘ (v ∘ e)) z (Complex.orthonormalBasisOneI j) = _
-      have hchain := mfderiv_comp (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, F)) (I'' := 𝓘(ℝ, E))
-        z hdr he.mdifferentiableAt
-      have hvd : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, F) (v ∘ e) z (Complex.orthonormalBasisOneI j) =
-          G j (e z) := by
-        rw [mfderiv_eq_fderiv, fderiv_comp z hdv e.differentiableAt]
-        change fderiv ℝ v (e z) (fderiv ℝ e z (Complex.orthonormalBasisOneI j)) = _
-        change fderiv ℝ v (e z)
-          (fderiv ℝ e.toContinuousLinearEquiv z (Complex.orthonormalBasisOneI j)) = _
-        rw [e.toContinuousLinearEquiv.fderiv]
-        change fderiv ℝ v (e z) (e (Complex.orthonormalBasisOneI j)) = _
-        rw [Complex.orthonormalBasisOneI.repr_self, hz j]
-      exact (congrArg (fun L : ℂ →L[ℝ] E => L (Complex.orthonormalBasisOneI j)) hchain).trans
-        (congrArg (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) r (v (e z))) hvd)
-    have h0 := hd 0
-    have h1 := hd 1
-    simp only [Complex.coe_orthonormalBasisOneI, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
-    simp only [diskMapEnergyDensity, h0, h1, Q, Fin.sum_univ_two, A,
-      pullbackMetricCoefficients_apply]
-  refine ⟨hQcomp.congr heq.symm, ?_⟩
-  rw [integral_congr_ae heq, hmp.integral_comp e.toMeasurableEquiv.measurableEmbedding Q]
-  rw [show Q = fun x => (∑ j : Fin 2, A (v x) (G j x) (G j x)) / 2 from rfl,
-    integral_div, integral_finsetSum _ (fun j _ => hI j)]
+  exact DifferentialGeometry.Analysis.integral_dirichletEnergy_comp_eq_weak_pullback_of_contDiffOn
+    g hU hr hK hKU hv hvc hvK
 
 end DifferentialGeometry.Geometry
 
@@ -165,28 +75,113 @@ theorem sum_integral_pullback_gradient_eq_two_mul_riemannianDiskEnergy
           x (EuclideanSpace.single j 1))
         (fderiv ℝ (fun y => Φ (diskExtension u (Complex.orthonormalBasisOneI.repr.symm y)))
           x (EuclideanSpace.single j 1))) = 2 * riemannianDiskEnergy g u := by
-  obtain ⟨C, _, hC⟩ := exists_lipschitzWith_comp_and_ae_norm_fderiv_sq_le g hΦ
-  have hf := (hC (diskExtension u) L (diskExtension_riemannian_lipschitz g hu)).1
-  have hA := (continuousOn_pullback_metric_coefficients_of_contMDiffOn_one g hN hr).mono hΦN
-  have h := sum_integral_target_energy_comp_complex_repr_symm hf
-    (isCompact_range hΦ.continuous) (pullbackMetricCoefficients g r) hA
-    (a := 1) (fun z _ => mem_range_self _)
-  change _ = 2 * _ at h
-  rw [restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)] at h
-  apply h.trans
-  congr 1
-  apply integral_congr_ae
-  filter_upwards [ae_restrict_of_ae (s := Metric.closedBall (0 : ℂ) 1)
-    (ae_mdifferentiableAt_of_riemannian_lipschitz g (diskExtension_riemannian_lipschitz g hu))]
-    with z hz
-  have hp (a : ℂ) := pullbackMetricCoefficients_comp_fderiv_of_leftInverse g
-    (hΦ.mdifferentiableAt one_ne_zero)
-    ((hr.contMDiffAt (hN.mem_nhds (hΦN (mem_range_self _)))).mdifferentiableAt one_ne_zero)
-    hleft hz a a
-  change _ = diskMapEnergyDensity g (diskExtension u) z
-  simp only [Function.comp_apply]
-  rw [hp 1, hp Complex.I]
-  rfl
+  let eₗ : V ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
+  let eC : ℂ → V := eₗ.symm
+  let U : ℂ → M := diskExtension u
+  let v : V → F := fun x => Φ (U (eₗ x))
+  obtain ⟨C, hCpos, hC⟩ := exists_lipschitzWith_comp_and_ae_norm_fderiv_sq_le g hΦ
+  have hUlip : ∀ x y, riemannianEDistOf g (U x) (U y) ≤ (L : ℝ≥0∞) * edist x y :=
+    diskExtension_riemannian_lipschitz g hu
+  have hcomp_lip : LipschitzWith (C * L) (Φ ∘ U) := (hC U L hUlip).1
+  have hv_lip : LipschitzWith (C * L) v := by
+    refine LipschitzWith.of_dist_le_mul ?_
+    intro x y
+    calc
+      dist (v x) (v y) = dist ((Φ ∘ U) (eₗ x)) ((Φ ∘ U) (eₗ y)) := rfl
+      _ ≤ ((C * L : ℝ≥0) : ℝ) * dist (eₗ x) (eₗ y) :=
+        hcomp_lip.dist_le_mul (eₗ x) (eₗ y)
+      _ = ((C * L : ℝ≥0) : ℝ) * dist x y := by rw [eₗ.isometry.dist_eq]
+  let D : ℝ := ‖v 0‖ + ((C * L : ℝ≥0) : ℝ)
+  have hD : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) 1), ‖v x‖ ≤ D := by
+    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    have hdist := hv_lip.dist_le_mul x 0
+    have htri : dist (v x) 0 ≤ dist (v x) (v 0) + dist (v 0) 0 :=
+      dist_triangle (v x) (v 0) 0
+    have hzero : dist (v 0) 0 = ‖v 0‖ := by rw [dist_eq_norm, sub_zero]
+    have hdx : dist x 0 = ‖x‖ := by rw [dist_eq_norm, sub_zero]
+    have hx1 : ‖x‖ ≤ 1 := by
+      have hx' : dist x 0 < 1 := hx
+      rw [dist_zero_right] at hx'
+      exact hx'.le
+    calc
+      ‖v x‖ = dist (v x) 0 := by rw [dist_eq_norm, sub_zero]
+      _ ≤ dist (v x) (v 0) + dist (v 0) 0 := htri
+      _ ≤ ((C * L : ℝ≥0) : ℝ) * dist x 0 + ‖v 0‖ := by
+        rw [hzero]
+        gcongr
+      _ = ((C * L : ℝ≥0) : ℝ) * ‖x‖ + ‖v 0‖ := by rw [hdx]
+      _ ≤ ((C * L : ℝ≥0) : ℝ) * 1 + ‖v 0‖ := by
+        gcongr
+      _ = D := by dsimp only [D]; ring
+  let : IsFiniteMeasure (volume.restrict (Metric.ball (0 : V) 1)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_ne_top
+  have hfm : MemLp v 2 (volume.restrict (Metric.ball (0 : V) 1)) :=
+    MemLp.of_bound hv_lip.continuous.aestronglyMeasurable D hD
+  have hdfm : MemLp (fderiv ℝ v) 2 (volume.restrict (Metric.ball (0 : V) 1)) :=
+    MemLp.of_bound (measurable_fderiv ℝ v).aestronglyMeasurable
+      ((C * L : ℝ≥0) : ℝ)
+      (Eventually.of_forall fun x => norm_fderiv_le_of_lipschitz ℝ hv_lip)
+  obtain ⟨hv, hrep, _⟩ :=
+    exists_coordinate_memW1pWitness_fderiv_of_lipschitz hv_lip hfm hdfm
+  have hvdiff : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) 1), DifferentiableAt ℝ v x :=
+    ae_restrict_of_ae hv_lip.ae_differentiableAt
+  have hgrad : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) 1), ∀ j,
+      WithLp.toLp 2 (fun i => (hv i).weakGrad x j) =
+        fderiv ℝ v x (EuclideanSpace.single j 1) := by
+    filter_upwards [hvdiff] with x hx
+    intro j
+    ext i
+    let Li : F →L[ℝ] ℝ := PiLp.proj 2 (fun _ : ι => ℝ) i
+    rw [hrep i x j]
+    change fderiv ℝ (fun y => v y i) x (EuclideanSpace.single j 1) =
+      (fderiv ℝ v x (EuclideanSpace.single j 1)) i
+    rw [show (fun y => v y i) = Li ∘ v from rfl]
+    rw [fderiv_comp x Li.differentiableAt hx, Li.fderiv]
+    rfl
+  have hmain := DifferentialGeometry.Analysis.integral_dirichletEnergy_comp_eq_weak_pullback
+    (g := g) (r := r) (U := N) (K := Set.range Φ) hN hr
+    (isCompact_range hΦ.continuous) hΦN (R := 1) hv hv_lip.continuous.continuousOn hvdiff hgrad
+    (fun x _ => mem_range_self _)
+  have hleft_apply (z : ℂ) : r (v (eC z)) = U z := by
+    have hee : eₗ (eC z) = z := eₗ.apply_symm_apply z
+    change r (Φ (U (eₗ (eC z)))) = U z
+    rw [hee]
+    exact hleft (U z)
+  have hdens : (fun z : ℂ => diskMapEnergyDensity g (fun w => r (v (eC w))) z) =
+      fun z => diskMapEnergyDensity g U z := by
+    have hfun : (fun w : ℂ => r (v (eC w))) = U := funext hleft_apply
+    rw [hfun]
+  have henergy : riemannianDiskEnergy g u = ∫ z in Metric.ball (0 : ℂ) 1,
+      diskMapEnergyDensity g U z := by
+    rw [riemannianDiskEnergy_eq_integral_of_eqOn_openDisk (g := g)
+      (u := u) (U := U) (fun z _ => rfl)]
+    rw [restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
+  change (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
+      pullbackMetricCoefficients g r (Φ (U (eₗ x)))
+        (fderiv ℝ v x (EuclideanSpace.single j 1))
+        (fderiv ℝ v x (EuclideanSpace.single j 1))) = 2 * riemannianDiskEnergy g u
+  have hsum : (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
+      pullbackMetricCoefficients g r (v x)
+        (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
+        (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) =
+      ∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
+        pullbackMetricCoefficients g r (v x)
+          (fderiv ℝ v x (EuclideanSpace.single j 1))
+          (fderiv ℝ v x (EuclideanSpace.single j 1)) := by
+    apply Finset.sum_congr rfl
+    intro j _
+    apply integral_congr_ae
+    filter_upwards [hgrad] with x hx
+    rw [hx j]
+  have hmain' : (∫ z in Metric.ball (0 : ℂ) 1,
+      diskMapEnergyDensity g (fun w => r (v (eC w))) z) =
+      (∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
+        pullbackMetricCoefficients g r (v x)
+          (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
+          (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) / 2 := hmain.2
+  rw [hdens, ← henergy] at hmain'
+  rw [hsum] at hmain'
+  nlinarith
 
 end DifferentialGeometry.Geometry
 

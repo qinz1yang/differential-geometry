@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Differenc
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+import DifferentialGeometry.Geometry.Connection.Convergence.PointwiseBound
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -264,84 +265,30 @@ theorem connectionDifference_gJet_le
   have hL1 : (1 : ℝ) ≤ Λ := hEq.1
   have hL0 : (0 : ℝ) < Λ := lt_of_lt_of_le zero_lt_one hL1
   have hLnn : (0 : ℝ) ≤ Λ := le_of_lt hL0
-  have hJ1 : metricCovDerivNorm (I := I) 1 g₁ g₂ x ≤ Λ' := hJet1 x hx
-  have hL'nn : (0 : ℝ) ≤ Λ' := le_trans (Real.sqrt_nonneg _) hJ1
-  have hs2 : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hLnn
-  have hs3 : Real.sqrt (Λ ^ 3) = Λ * Real.sqrt Λ := by
-    rw [show Λ ^ 3 = Λ ^ 2 * Λ by ring, Real.sqrt_mul (by positivity),
-      Real.sqrt_sq hLnn]
-  have hvec : ∀ z : TangentSpace I x,
-      Real.sqrt (g₁.inner x z z) ≤
-        Real.sqrt Λ * Real.sqrt (g₂.inner x z z) := by
-    intro z
+  have hc : (0 : ℝ) < Λ⁻¹ := inv_pos.mpr hL0
+  have hN : metricCovDerivNorm (I := I) 1 g₁ g₂ x ≤ Λ' := hJet1 x hx
+  have hNnn : (0 : ℝ) ≤ metricCovDerivNorm (I := I) 1 g₁ g₂ x :=
+    Real.sqrt_nonneg _
+  have hL'nn : (0 : ℝ) ≤ Λ' := le_trans hNnn hN
+  have hLip : Λ ≤ Λ ^ 3 := by
+    have hsq : (1 : ℝ) ≤ Λ ^ 2 := by nlinarith only [hEq.1, hL0]
     calc
-      Real.sqrt (g₁.inner x z z) ≤ Real.sqrt (Λ * g₂.inner x z z) :=
-        Real.sqrt_le_sqrt (hEq.2 x hx z).2
-      _ = Real.sqrt Λ * Real.sqrt (g₂.inner x z z) := Real.sqrt_mul hLnn _
-  have hout : ∀ z : TangentSpace I x,
-      Real.sqrt (g₂.inner x z z) ≤
-        Real.sqrt Λ * Real.sqrt (g₁.inner x z z) := by
-    intro z
-    have h := (hEq.2 x hx z).1
-    have h' : g₂.inner x z z ≤ Λ * g₁.inner x z z := by
-      have h2 := mul_le_mul_of_nonneg_left h hLnn
-      rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hL0), one_mul] at h2
-      exact h2
-    calc
-      Real.sqrt (g₂.inner x z z) ≤ Real.sqrt (Λ * g₁.inner x z z) :=
-        Real.sqrt_le_sqrt h'
-      _ = Real.sqrt Λ * Real.sqrt (g₁.inner x z z) := Real.sqrt_mul hLnn _
-  have hNA :
-      Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
-          (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g₁)
-            (leviCivitaConnectionOfMetric (I := I) g₂) x)) ≤
-        3 / 2 * (Λ * Real.sqrt Λ * Λ') := by
-    have h := lcDiff_covOne_le (I := I) g₂ g₁ hEq hx
-    rw [hs3] at h
-    refine le_trans h ?_
-    exact mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left hJ1
-        (mul_nonneg hLnn (Real.sqrt_nonneg _)))
-      (by norm_num : (0 : ℝ) ≤ 3 / 2)
-  let A : TangentSpace I x :=
-    (CovariantDerivative.difference
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) x u) w
-  have hg1 :
-      Real.sqrt (g₁.inner x A A) ≤
-        Real.sqrt (Tensor0SBundle.normSqRS (I := I) (g := g₁) (x := x) 1 2
-            (Tensor0SBundle.connectionDifferenceTensorAt (I := I)
-              (leviCivitaConnectionOfMetric (I := I) g₁)
-              (leviCivitaConnectionOfMetric (I := I) g₂) x)) *
-          Real.sqrt (g₁.inner x w w) * Real.sqrt (g₁.inner x u u) := by
-    dsimp only [A]
-    exact Tensor0SBundle.connectionDifferenceVec_norm_le (I := I) g₁
-      (leviCivitaConnectionOfMetric (I := I) g₁)
-      (leviCivitaConnectionOfMetric (I := I) g₂) w u
-  have hstep :
-      Real.sqrt (g₁.inner x A A) ≤
-        3 / 2 * (Λ * Real.sqrt Λ * Λ') *
-          (Real.sqrt Λ * Real.sqrt (g₂.inner x w w)) *
-          (Real.sqrt Λ * Real.sqrt (g₂.inner x u u)) := by
-    refine le_trans hg1 ?_
-    exact mul_le_mul
-      (mul_le_mul hNA (hvec w) (Real.sqrt_nonneg _) (by positivity))
-      (hvec u) (Real.sqrt_nonneg _) (by positivity)
-  change Real.sqrt (g₂.inner x A A) ≤ _
+      Λ = Λ * 1 := by ring
+      _ ≤ Λ * Λ ^ 2 := mul_le_mul_of_nonneg_left hsq hLnn
+      _ = Λ ^ 3 := by ring
+  have hp := connectionDifference_norm_le_of_metric_lower_bound
+    (I := I) g₁ g₂ x hc (fun z => (hEq.2 x hx z).1) w u
+  rw [show (3 : ℝ) / (2 * Λ⁻¹) = 3 / 2 * Λ by
+    field_simp [hL0.ne']] at hp
   calc
-    Real.sqrt (g₂.inner x A A) ≤
-        Real.sqrt Λ * Real.sqrt (g₁.inner x A A) := hout A
-    _ ≤ Real.sqrt Λ *
-        (3 / 2 * (Λ * Real.sqrt Λ * Λ') *
-          (Real.sqrt Λ * Real.sqrt (g₂.inner x w w)) *
-          (Real.sqrt Λ * Real.sqrt (g₂.inner x u u))) :=
-      mul_le_mul_of_nonneg_left hstep (Real.sqrt_nonneg _)
-    _ = (3 / 2 * Λ ^ 3 * Λ') *
+    _ ≤ (3 / 2 * Λ) * metricCovDerivNorm (I := I) 1 g₁ g₂ x *
+        Real.sqrt (g₂.inner x w w) * Real.sqrt (g₂.inner x u u) := hp
+    _ ≤ (3 / 2 * Λ) * Λ' *
         Real.sqrt (g₂.inner x w w) * Real.sqrt (g₂.inner x u u) := by
-      linear_combination
-        (3 / 2 * Λ' * (Real.sqrt Λ ^ 2 + Λ) *
-          (Real.sqrt (g₂.inner x w w) * Real.sqrt (g₂.inner x u u)) * Λ) * hs2
+      gcongr
+    _ ≤ (3 / 2 * Λ ^ 3) * Λ' *
+        Real.sqrt (g₂.inner x w w) * Real.sqrt (g₂.inner x u u) := by
+      gcongr
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_g1_le

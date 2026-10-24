@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
+import DifferentialGeometry.Topology.Compactness.Tube
 
 open Set Topology
 
@@ -15,7 +16,7 @@ theorem exists_short_collar_disjoint_of_closed
   have hO : Zᶜ ∈ 𝓝ˢ[univ] (u '' S) := by
     simpa only [nhdsSetWithin, Filter.principal_univ, inf_top_eq] using
       hZ.isOpen_compl.mem_nhdsSet.mpr (disjoint_left.mp hdis)
-  obtain ⟨d, hd, hdc, hsmall⟩ := exists_short_product_image_subset_of_compact hS hc
+  obtain ⟨d, hd, hdc, hsmall⟩ := IsCompact.exists_image_prod_Icc_subset hS hc
     (hu.comp hρ hρP) (mapsTo_univ _ _)
     (fun x hx => by
       change u (ρ (x, 0)) ∈ u '' S

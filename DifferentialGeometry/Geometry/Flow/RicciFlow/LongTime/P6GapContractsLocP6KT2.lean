@@ -24,7 +24,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 theorem dbb_min {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s} {C : ℝ≥0}
     {q t₀ : ℝ} (t₁ : ℝ) (h : G.DerivativeBoundBefore C q t₀) :
     G.DerivativeBoundBefore C q (min t₀ t₁) :=
-  fun y t ht hq => h y t ⟨ht.1, ht.2.trans_le (min_le_left _ _)⟩ hq
+  G.derivativeBoundBefore_mono (min_le_left t₀ t₁) h
 
 def hgapJ_loc
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)

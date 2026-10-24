@@ -9,6 +9,7 @@ import Mathlib.Geometry.Manifold.ContMDiff.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -241,46 +242,31 @@ theorem contMDiffOn_into_tensorRSModel_of_eval_basis
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞
           (fun b : M =>
             evalAtBasisCLETensorRSModel (E := E) r s (f b) (Idx, Jdx)) U := by
+  classical
+  let V := ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ →L[ℝ]
+    ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ
+  let Idx := (Fin r → Fin (Module.finrank ℝ E)) ×
+    (Fin s → Fin (Module.finrank ℝ E))
+  let B : Module.Basis Idx ℝ V :=
+    (Pi.basisFun ℝ Idx).map
+      (evalAtBasisCLETensorRSModel (E := E) r s).symm.toLinearEquiv
+  have hB : B.equivFun = (evalAtBasisCLETensorRSModel (E := E) r s).toLinearEquiv := by
+    simp [B, Module.Basis.map_equivFun, Pi.basisFun_equivFun]
+  have hcoord : ∀ i : Idx,
+      (fun b : M => B.coord i (f b)) =
+        fun b : M => evalAtBasisCLETensorRSModel (E := E) r s (f b) i := by
+    intro i
+    funext b
+    rw [Module.Basis.coord_apply, ← Module.Basis.equivFun_apply, hB]
+    rfl
   constructor
   · intro hf Idx Jdx
-    have hCLE :
-        ContMDiff
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ →L[ℝ]
-                ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
-          𝓘(ℝ, (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)) → ℝ) ∞
-          (fun T : ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ →L[ℝ]
-                    ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ =>
-            evalAtBasisCLETensorRSModel (E := E) r s T) :=
-      (evalAtBasisCLETensorRSModel (E := E) r s).toContinuousLinearMap.contMDiff
-    have hcomp :
-        ContMDiffOn I 𝓘(ℝ, (Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E)) → ℝ) ∞
-          (fun b : M => evalAtBasisCLETensorRSModel (E := E) r s (f b)) U :=
-      hCLE.comp_contMDiffOn hf
-    have hpi := (contMDiffOn_pi_space).1 hcomp
-    exact hpi (Idx, Jdx)
+    have h := (ContMDiffOn.iff_components (b := B)).mp hf (Idx, Jdx)
+    simpa only [hcoord] using h
   · intro h
-    have hpi : ContMDiffOn I
-        𝓘(ℝ, (Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E)) → ℝ) ∞
-        (fun b : M => evalAtBasisCLETensorRSModel (E := E) r s (f b)) U := by
-      rw [contMDiffOn_pi_space]
-      intro p
-      exact h p.1 p.2
-    have hsymm_smooth :
-        ContMDiff 𝓘(ℝ, (Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E)) → ℝ)
-          𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ →L[ℝ]
-                ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) ∞
-          (fun g : (Fin r → Fin (Module.finrank ℝ E)) ×
-              (Fin s → Fin (Module.finrank ℝ E)) → ℝ =>
-            (evalAtBasisCLETensorRSModel (E := E) r s).symm g) :=
-      ((evalAtBasisCLETensorRSModel (E := E) r s).symm.toContinuousLinearMap).contMDiff
-    have hcomp := hsymm_smooth.comp_contMDiffOn hpi
-    refine hcomp.congr ?_
-    intro b _
-    exact ((evalAtBasisCLETensorRSModel (E := E) r s).symm_apply_apply (f b)).symm
+    refine (ContMDiffOn.iff_components (b := B)).mpr ?_
+    intro i
+    simpa only [← hcoord] using h i.1 i.2
 
 end Coordinates
 end Tensor

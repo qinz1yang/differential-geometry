@@ -131,4 +131,29 @@ theorem quadratic_side_comparison_of_fourPointComparison
     _ ≤ (dist z a + dist z b) * dist z v ^ 2 := by linarith
     _ = dist v z ^ 2 * dist a b := by rw [hparts, dist_comm z v]; ring
 
+theorem convexOn_sq_sub_sq_dist_of_quadratic_side {X : Type*} [MetricSpace X]
+    {J : Set ℝ} (hJ : Convex ℝ J) {σ : ℝ → X}
+    (hσ : ∀ s ∈ J, ∀ t ∈ J, dist (σ s) (σ t) = |s - t|) (q : X)
+    (hquad : ∀ a ∈ J, ∀ b ∈ J, ∀ z ∈ J, ∀ t ∈ Icc 0 1,
+      dist (σ a) (σ z) = t * dist (σ a) (σ b) →
+      dist (σ z) (σ b) = (1 - t) * dist (σ a) (σ b) →
+      (1 - t) * dist q (σ a) ^ 2 + t * dist q (σ b) ^ 2 -
+        t * (1 - t) * dist (σ a) (σ b) ^ 2 ≤ dist q (σ z) ^ 2) :
+    ConvexOn ℝ J (fun t => t ^ 2 - dist q (σ t) ^ 2) := by
+  refine ⟨hJ, fun x hx y hy a b ha hb hab => ?_⟩
+  have hm : a • x + b • y ∈ J := hJ hx hy ha hb hab
+  simp only [smul_eq_mul] at hm ⊢
+  have ha' : a = 1 - b := by linarith
+  subst ha'
+  have hxm : dist (σ x) (σ ((1 - b) * x + b * y)) = b * dist (σ x) (σ y) := by
+    rw [hσ x hx _ hm, hσ x hx y hy,
+      show x - ((1 - b) * x + b * y) = b * (x - y) by ring, abs_mul, abs_of_nonneg hb]
+  have hmy : dist (σ ((1 - b) * x + b * y)) (σ y) = (1 - b) * dist (σ x) (σ y) := by
+    rw [hσ _ hm y hy, hσ x hx y hy,
+      show (1 - b) * x + b * y - y = (1 - b) * (x - y) by ring, abs_mul,
+      abs_of_nonneg ha]
+  have hk := hquad x hx y hy _ hm b ⟨hb, by linarith⟩ hxm hmy
+  rw [hσ x hx y hy, sq_abs] at hk
+  nlinarith
+
 end DifferentialGeometry.Geometry.Comparison.Toponogov

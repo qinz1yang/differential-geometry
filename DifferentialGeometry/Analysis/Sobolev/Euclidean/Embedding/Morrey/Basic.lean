@@ -2339,9 +2339,9 @@ theorem morrey_holder_representative
         ‖ũ x - ũ y‖ ≤ C * (dist x y) ^ (1 - (d : ℝ) / p) *
           (eLpNorm (fun z => ‖hu.weakGrad z‖) (ENNReal.ofReal p)
             (volume.restrict (Metric.ball x₀ R))).toReal) := by
-  obtain ⟨ũ, CHolder, _, hũ_cont, hC_nn, _, h_ae, h_holder, _⟩ :=
-    morrey_representative_of_W1pWitness (d := d) hp hR hu
-  exact ⟨ũ, CHolder, hũ_cont, hC_nn, h_ae, h_holder⟩
+  obtain ⟨C, hC, h⟩ := morrey_holder_representative_uniform (d := d) hp hR
+  obtain ⟨ũ, hũ, hũae, hholder⟩ := h hu
+  exact ⟨ũ, C, hũ, hC, hũae, hholder⟩
 
 theorem morrey_sup_bound
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)

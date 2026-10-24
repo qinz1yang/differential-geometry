@@ -20,6 +20,7 @@ import Mathlib.Topology.Separation.Connected
 import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+import DifferentialGeometry.Topology.PiecewiseLinear.PLGluing
 
 open Set Topology
 
@@ -33,16 +34,7 @@ theorem preimage_frontier_of_isPLHomeomorphOn_of_subset
     (hP : IsClosed P) (hQ : IsClosed Q) (hQW : Q ⊆ W)
     (hf : IsPLHomeomorphOn f P Q) {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ P) (hxf : f x ∈ frontier W) : x ∈ frontier P := by
-  have hfxQ : f x ∈ Q := hf.bijOn.mapsTo hx
-  have hfxfront : f x ∈ frontier Q := by
-    refine ⟨subset_closure hfxQ, ?_⟩
-    intro hxin
-    exact hxf.2 (interior_mono hQW hxin)
-  rw [← hf.image_frontier (by simp) hP hQ] at hfxfront
-  obtain ⟨y, hy, hxy⟩ := hfxfront
-  have hxy' : x = y := hf.bijOn.injOn hx (hP.frontier_subset hy) hxy.symm
-  rw [hxy']
-  exact hy
+  exact IsPLHomeomorphOn.preimage_frontier_of_subset hf (by simp) hP hQ hQW hx hxf
 
 theorem preimage_boundary_subset_frontier_of_source_two_piece_glue
     {M : Type u} [TopologicalSpace M]
@@ -59,31 +51,9 @@ theorem preimage_boundary_subset_frontier_of_source_two_piece_glue
     (hcutQ : Schoenflies.IsCutPair (frontier Q) a b (P ∩ Q) T)
     (hfront : frontier H.domain = R ∪ T)
     (hH₁ : EqOn H F₁ P) (hH₂ : EqOn H F₂ Q) :
-    H.domain ∩ H ⁻¹' BdM ⊆ frontier H.domain := by
-  rintro x ⟨hx, hxb⟩
-  rw [hHdomain] at hx
-  by_cases hxP : x ∈ P
-  · have hFxb : F₁ x ∈ BdM := by
-      rw [← hH₁ hxP]
-      exact hxb
-    by_cases hxQ : x ∈ Q
-    · rcases hseam x ⟨hxP, hxQ⟩ hFxb with rfl | rfl
-      · rw [hfront]
-        exact Or.inl hcutP.snd.left_mem
-      · rw [hfront]
-        exact Or.inl hcutP.snd.right_mem
-    · have hxfront : x ∈ frontier P := hleft x hxP hFxb
-      rw [← hcutP.union_eq] at hxfront
-      rw [hfront]
-      exact Or.inl (hxfront.resolve_left fun hxPQ => hxQ hxPQ.2)
-  · have hxQ : x ∈ Q := hx.resolve_left hxP
-    have hFxb : F₂ x ∈ BdM := by
-      rw [← hH₂ hxQ]
-      exact hxb
-    have hxfront : x ∈ frontier Q := hright x hxQ hFxb
-    rw [← hcutQ.union_eq] at hxfront
-    rw [hfront]
-    exact Or.inr (hxfront.resolve_left fun hxPQ => hxP hxPQ.1)
+    H.domain ∩ H ⁻¹' BdM ⊆ frontier H.domain :=
+  preimage_boundary_subset_frontier_of_two_piece_glue hHdomain hleft hright hseam hcutP hcutQ
+    hfront hH₁ hH₂
 
 theorem frontier_subset_preimage_boundary_of_source_two_piece_glue
     {M : Type u} [TopologicalSpace M]
@@ -100,27 +70,9 @@ theorem frontier_subset_preimage_boundary_of_source_two_piece_glue
     (hcutQ : Schoenflies.IsCutPair (frontier Q) a b (P ∩ Q) T)
     (hfront : frontier H.domain = R ∪ T)
     (hH₁ : EqOn H F₁ P) (hH₂ : EqOn H F₂ Q) :
-    frontier H.domain ⊆ H.domain ∩ H ⁻¹' BdM := by
-  intro x hx
-  rw [hfront] at hx
-  refine ⟨?_, ?_⟩
-  · rw [hHdomain]
-    rcases hx with hxR | hxT
-    · exact Or.inl (hP.isPolyhedron.isClosed.frontier_subset
-        (hcutP.snd_subset hxR))
-    · exact Or.inr (hQ.isPolyhedron.isClosed.frontier_subset
-        (hcutQ.snd_subset hxT))
-  · rcases hx with hxR | hxT
-    · have hxP : x ∈ P := hP.isPolyhedron.isClosed.frontier_subset
-        (hcutP.snd_subset hxR)
-      change H x ∈ BdM
-      rw [hH₁ hxP]
-      exact hRboundary x hxR
-    · have hxQ : x ∈ Q := hQ.isPolyhedron.isClosed.frontier_subset
-        (hcutQ.snd_subset hxT)
-      change H x ∈ BdM
-      rw [hH₂ hxQ]
-      exact hTboundary x hxT
+    frontier H.domain ⊆ H.domain ∩ H ⁻¹' BdM :=
+  frontier_subset_preimage_boundary_of_two_piece_glue hP hQ hHdomain hRboundary hTboundary
+    hcutP hcutQ hfront hH₁ hH₂
 
 theorem preimage_boundary_eq_frontier_of_source_two_piece_glue
     {M : Type u} [TopologicalSpace M]
@@ -140,52 +92,9 @@ theorem preimage_boundary_eq_frontier_of_source_two_piece_glue
     (hcutQ : Schoenflies.IsCutPair (frontier Q) a b (P ∩ Q) T)
     (hfront : frontier H.domain = R ∪ T)
     (hH₁ : EqOn H F₁ P) (hH₂ : EqOn H F₂ Q) :
-    H.domain ∩ H ⁻¹' BdM = frontier H.domain := by
-  apply Subset.antisymm
-  · rintro x ⟨hx, hxb⟩
-    rw [hHdomain] at hx
-    by_cases hxP : x ∈ P
-    · have hFxb : F₁ x ∈ BdM := by
-        rw [← hH₁ hxP]
-        exact hxb
-      by_cases hxQ : x ∈ Q
-      · rcases hseam x ⟨hxP, hxQ⟩ hFxb with rfl | rfl
-        · rw [hfront]
-          exact Or.inl hcutP.snd.left_mem
-        · rw [hfront]
-          exact Or.inl hcutP.snd.right_mem
-      · have hxfront : x ∈ frontier P := hleft x hxP hFxb
-        rw [← hcutP.union_eq] at hxfront
-        rw [hfront]
-        exact Or.inl (hxfront.resolve_left fun hxPQ => hxQ hxPQ.2)
-    · have hxQ : x ∈ Q := hx.resolve_left hxP
-      have hFxb : F₂ x ∈ BdM := by
-        rw [← hH₂ hxQ]
-        exact hxb
-      have hxfront : x ∈ frontier Q := hright x hxQ hFxb
-      rw [← hcutQ.union_eq] at hxfront
-      rw [hfront]
-      exact Or.inr (hxfront.resolve_left fun hxPQ => hxP hxPQ.1)
-  · intro x hx
-    rw [hfront] at hx
-    refine ⟨?_, ?_⟩
-    · rw [hHdomain]
-      rcases hx with hxR | hxT
-      · exact Or.inl (hP.isPolyhedron.isClosed.frontier_subset
-          (hcutP.snd_subset hxR))
-      · exact Or.inr (hQ.isPolyhedron.isClosed.frontier_subset
-          (hcutQ.snd_subset hxT))
-    · rcases hx with hxR | hxT
-      · have hxP : x ∈ P := hP.isPolyhedron.isClosed.frontier_subset
-          (hcutP.snd_subset hxR)
-        change H x ∈ BdM
-        rw [hH₁ hxP]
-        exact hRboundary x hxR
-      · have hxQ : x ∈ Q := hQ.isPolyhedron.isClosed.frontier_subset
-          (hcutQ.snd_subset hxT)
-        change H x ∈ BdM
-        rw [hH₂ hxQ]
-        exact hTboundary x hxT
+    H.domain ∩ H ⁻¹' BdM = frontier H.domain :=
+  preimage_boundary_eq_frontier_of_two_piece_glue hP hQ hHdomain hleft hright hseam
+    hRboundary hTboundary hcutP hcutQ hfront hH₁ hH₂
 
 theorem preimage_boundary_eq_frontier_of_cross_reglued_source
     {M : Type u} [TopologicalSpace M]
@@ -259,7 +168,7 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
       have ha₁ : a₁ ∈ P ∩ Q := hcutP.fst.right_mem
       exact hf₁.bijOn.injOn hx.1 ha₁.1 (hxq.trans hf₁a₁.symm)
   have hHforward : H.domain ∩ H ⁻¹' BdM ⊆ frontier H.domain :=
-    preimage_boundary_subset_frontier_of_source_two_piece_glue hHdomain
+    preimage_boundary_subset_frontier_of_two_piece_glue hHdomain
       hleft₁ hright₁ hseam₁ hcutP hcutQ hfrontH hH₁ hH₂
   have hleft₂ : ∀ x ∈ P', (H ∘ h) x ∈ BdM → x ∈ frontier P' := by
     intro x hx hxb
@@ -298,7 +207,7 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
     · right
       have hb : b ∈ P' ∩ Q' := hcutP'.fst.right_mem
       exact hf₃.bijOn.injOn hx.2 hb.2 hxb'
-  exact preimage_boundary_eq_frontier_of_source_two_piece_glue hP' hQ'
+  exact preimage_boundary_eq_frontier_of_two_piece_glue hP' hQ'
     hGdomain hleft₂ hright₂ hseam₂ hRboundary hTboundary hcutP' hcutQ'
     hfrontG hGH hG₃
 

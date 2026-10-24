@@ -159,34 +159,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s S =
       (S.toCcTensor : TensorL2 r s g) := rfl
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothCcTensorH1
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    DenseRange
-      (UniformSpace.Completion.toComplL :
-        SmoothCcTensorH1 g r s →L[ℝ] TensorH1Compl g r s) := by
-  rw [show (UniformSpace.Completion.toComplL :
-        SmoothCcTensorH1 g r s → TensorH1Compl g r s) =
-      ((↑) : SmoothCcTensorH1 g r s →
-        UniformSpace.Completion (SmoothCcTensorH1 g r s)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothCcTensorH1
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothCcTensorH1 g r s →L[ℝ] TensorH1Compl g r s) := by
-  rw [show (UniformSpace.Completion.toComplL :
-        SmoothCcTensorH1 g r s → TensorH1Compl g r s) =
-      ((↑) : SmoothCcTensorH1 g r s →
-        UniformSpace.Completion (SmoothCcTensorH1 g r s)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothCcTensorH1 g r s)
-
 noncomputable def TensorH1ComplToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     TensorH1Compl g r s →L[ℝ] TensorL2 r s g :=
@@ -203,11 +175,10 @@ lemma TensorH1ComplToTensorL2_smoothToTensorH1Compl
         (smoothToTensorH1Compl (I := I) (M := M) g r s S) =
       smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s S := by
   unfold TensorH1ComplToTensorL2
-  exact ContinuousLinearMap.extend_eq
-    (smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s)
-    (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothCcTensorH1 (I := I) (M := M) g r s)
-    (isUniformInducing_toComplL_smoothCcTensorH1 (I := I) (M := M) g r s) S
+  rw [ContinuousLinearMap.extend_completionToComplL]
+  simpa only [smoothToTensorH1Compl, UniformSpace.Completion.coe_toComplL] using
+    ContinuousLinearMap.fromCompletion_apply_coe
+      (smoothCcTensorH1ToTensorL2 (I := I) (M := M) g r s) S
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

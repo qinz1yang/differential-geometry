@@ -6,259 +6,6 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Euclidean
-
-variable {d : ℕ} [NeZero d]
-
-local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-theorem integral_smul_weak_partial_eq
-    {Ω : Set E} (hΩ_open : IsOpen Ω)
-    {φ : E → ℝ}
-    (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
-    {v : E → ℝ}
-    {w : Fin d → E → ℝ}
-    (hv_localMemLp : ∀ K : Set E, IsCompact K → K ⊆ Ω →
-      MeasureTheory.MemLp v 2
-        ((MeasureTheory.volume : MeasureTheory.Measure E).restrict K))
-    (hw_localMemLp : ∀ (j : Fin d) (K : Set E), IsCompact K → K ⊆ Ω →
-      MeasureTheory.MemLp (w j) 2
-        ((MeasureTheory.volume : MeasureTheory.Measure E).restrict K))
-    (hw_isWeakPartial : ∀ j : Fin d,
-      DeGiorgi.HasWeakPartialDeriv (d := d) j (w j) v Ω)
-    (j : Fin d)
-    {ψ : E → ℝ}
-    (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ Ω) :
-    (∫ y in Ω, φ y * v y *
-      (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-      ∂(MeasureTheory.volume : MeasureTheory.Measure E))
-    = -((∫ y in Ω, (fderiv ℝ φ y) (EuclideanSpace.single j 1) * v y * ψ y
-        ∂(MeasureTheory.volume : MeasureTheory.Measure E))
-      + (∫ y in Ω, φ y * w j y * ψ y
-        ∂(MeasureTheory.volume : MeasureTheory.Measure E))) := by
-  classical
-  let _ := hΩ_open
-  set K : Set E := tsupport ψ with hK_def
-  have hK_compact : IsCompact K := hψ_cs
-  have hK_meas : MeasurableSet K := (isClosed_tsupport ψ).measurableSet
-  have hK_sub : K ⊆ Ω := hψ_support
-  set ξ : E → ℝ := fun y => φ y * ψ y with hξ_def
-  have hξ_smooth : ContDiff ℝ (⊤ : ℕ∞) ξ := hφ_smooth.mul hψ_smooth
-  have hξ_cs : HasCompactSupport ξ := hψ_cs.mul_left
-  have hξ_tsupport : tsupport ξ ⊆ K := by
-    have h_sub_support : Function.support ξ ⊆ Function.support ψ := by
-      intro y hy
-      have : φ y * ψ y ≠ 0 := hy
-      have : ψ y ≠ 0 := fun hψy => this (by simp [hψy])
-      exact this
-    have h_sub_tsupport : tsupport ξ ⊆ tsupport ψ :=
-      closure_mono h_sub_support
-    exact h_sub_tsupport
-  have hξ_support : tsupport ξ ⊆ Ω := hξ_tsupport.trans hK_sub
-  have hφ_diff : Differentiable ℝ φ := hφ_smooth.differentiable (by simp)
-  have hψ_diff : Differentiable ℝ ψ := hψ_smooth.differentiable (by simp)
-  let ej : E := EuclideanSpace.single j (1 : ℝ)
-  have hφ_cont : Continuous φ := hφ_smooth.continuous
-  have hψ_cont : Continuous ψ := hψ_smooth.continuous
-  have hφ_deriv_cont : Continuous (fun y : E => (fderiv ℝ φ y) ej) :=
-    (hφ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-  have hψ_deriv_cont : Continuous (fun y : E => (fderiv ℝ ψ y) ej) :=
-    (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-  have fderiv_prod : ∀ y : E, (fderiv ℝ ξ y) ej =
-      (fderiv ℝ φ y) ej * ψ y + φ y * (fderiv ℝ ψ y) ej := by
-    intro y
-    have hfd :
-        fderiv ℝ (fun z => φ z * ψ z) y =
-          φ y • fderiv ℝ ψ y + ψ y • fderiv ℝ φ y :=
-      fderiv_fun_mul hφ_diff.differentiableAt hψ_diff.differentiableAt
-    have hξ_eq : (fderiv ℝ ξ y) ej = (fderiv ℝ (fun z => φ z * ψ z) y) ej := rfl
-    rw [hξ_eq, hfd]
-    simp [add_apply, smul_apply,
-      smul_eq_mul]
-    ring
-  have key :
-      ∫ y in Ω, v y * (fderiv ℝ ξ y) ej
-        ∂(MeasureTheory.volume : MeasureTheory.Measure E) =
-      -∫ y in Ω, w j y * ξ y
-        ∂(MeasureTheory.volume : MeasureTheory.Measure E) := by
-    simpa [ej] using hw_isWeakPartial j ξ hξ_smooth hξ_cs hξ_support
-  have hvK_memLp : MemLp v 2 ((volume : Measure E).restrict K) :=
-    hv_localMemLp K hK_compact hK_sub
-  have hwK_memLp : MemLp (w j) 2 ((volume : Measure E).restrict K) :=
-    hw_localMemLp j K hK_compact hK_sub
-  have hvolK_finite : (volume : Measure E) K < ∞ := hK_compact.measure_lt_top
-  have hvolK_finite' : (volume.restrict K : Measure E) Set.univ < ∞ := by
-    rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
-    exact hvolK_finite
-  have : IsFiniteMeasure ((volume : Measure E).restrict K) := ⟨hvolK_finite'⟩
-  have hv_int_K : IntegrableOn v K (volume : Measure E) :=
-    hvK_memLp.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have hw_int_K : IntegrableOn (w j) K (volume : Measure E) :=
-    hwK_memLp.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have integrable_mul_compact :
-      ∀ {h : E → ℝ}, Continuous h → tsupport h ⊆ K →
-        Integrable (fun y => v y * h y) (volume.restrict Ω) := by
-    intro h hh_cont hh_support
-    have hh_contOn : ContinuousOn h K := hh_cont.continuousOn
-    have step_K : IntegrableOn (fun y => v y * h y) K (volume : Measure E) :=
-      hv_int_K.mul_continuousOn hh_contOn hK_compact
-    have h_vanish : ∀ y, y ∉ K → v y * h y = 0 := by
-      intro y hy
-      have : h y = 0 := image_eq_zero_of_notMem_tsupport
-        (fun hy_support => hy (hh_support hy_support))
-      simp [this]
-    have h_eq_ind :
-        (fun y => v y * h y) = K.indicator (fun y => v y * h y) := by
-      funext y
-      by_cases hy : y ∈ K
-      · simp [Set.indicator_of_mem hy]
-      · simp [Set.indicator_of_notMem hy, h_vanish y hy]
-    have ind_int : Integrable (K.indicator (fun y => v y * h y))
-        (volume : Measure E) :=
-      (integrable_indicator_iff hK_meas).mpr step_K
-    have full_int : Integrable (fun y => v y * h y) (volume : Measure E) := by
-      rw [h_eq_ind]; exact ind_int
-    exact full_int.restrict
-  have integrable_mul_compact_w :
-      ∀ {h : E → ℝ}, Continuous h → tsupport h ⊆ K →
-        Integrable (fun y => w j y * h y) (volume.restrict Ω) := by
-    intro h hh_cont hh_support
-    have hh_contOn : ContinuousOn h K := hh_cont.continuousOn
-    have step_K : IntegrableOn (fun y => w j y * h y) K (volume : Measure E) :=
-      hw_int_K.mul_continuousOn hh_contOn hK_compact
-    have h_vanish : ∀ y, y ∉ K → w j y * h y = 0 := by
-      intro y hy
-      have : h y = 0 := image_eq_zero_of_notMem_tsupport
-        (fun hy_support => hy (hh_support hy_support))
-      simp [this]
-    have h_eq_ind :
-        (fun y => w j y * h y) = K.indicator (fun y => w j y * h y) := by
-      funext y
-      by_cases hy : y ∈ K
-      · simp [Set.indicator_of_mem hy]
-      · simp [Set.indicator_of_notMem hy, h_vanish y hy]
-    have ind_int : Integrable (K.indicator (fun y => w j y * h y))
-        (volume : Measure E) :=
-      (integrable_indicator_iff hK_meas).mpr step_K
-    have full_int : Integrable (fun y => w j y * h y) (volume : Measure E) := by
-      rw [h_eq_ind]; exact ind_int
-    exact full_int.restrict
-  have h_dφ_ψ_cont : Continuous (fun y : E => (fderiv ℝ φ y) ej * ψ y) :=
-    hφ_deriv_cont.mul hψ_cont
-  have h_dφ_ψ_support : tsupport (fun y : E => (fderiv ℝ φ y) ej * ψ y) ⊆ K := by
-    have h_sub : Function.support (fun y : E => (fderiv ℝ φ y) ej * ψ y) ⊆
-        Function.support ψ := by
-      intro y hy
-      have : (fderiv ℝ φ y) ej * ψ y ≠ 0 := hy
-      have : ψ y ≠ 0 := fun hψy => this (by simp [hψy])
-      exact this
-    exact closure_mono h_sub
-  have h_φ_dψ_cont : Continuous (fun y : E => φ y * (fderiv ℝ ψ y) ej) :=
-    hφ_cont.mul hψ_deriv_cont
-  have h_φ_dψ_support : tsupport (fun y : E => φ y * (fderiv ℝ ψ y) ej) ⊆ K := by
-    have h1 : Function.support (fun y : E => (fderiv ℝ ψ y) ej) ⊆
-        tsupport ψ := by
-      intro y hy
-      by_contra hy'
-      have hψeq : ψ =ᶠ[𝓝 y] 0 :=
-        (isClosed_tsupport (f := ψ)).isOpen_compl.eventually_mem hy' |>.mono
-          (fun z hz => image_eq_zero_of_notMem_tsupport hz)
-      have hfderiv_eq : fderiv ℝ ψ y = fderiv ℝ (fun _ : E => (0 : ℝ)) y :=
-        Filter.EventuallyEq.fderiv_eq hψeq
-      have hψfderiv_zero : fderiv ℝ ψ y = 0 := by
-        rw [hfderiv_eq]
-        exact fderiv_const_apply (0 : ℝ)
-      have : (fderiv ℝ ψ y) ej = 0 := by simp [hψfderiv_zero]
-      exact hy this
-    have h2 : Function.support (fun y : E => φ y * (fderiv ℝ ψ y) ej) ⊆
-        Function.support (fun y : E => (fderiv ℝ ψ y) ej) := by
-      intro y hy
-      have : φ y * (fderiv ℝ ψ y) ej ≠ 0 := hy
-      have : (fderiv ℝ ψ y) ej ≠ 0 := fun h0 => this (by simp [h0])
-      exact this
-    have : tsupport (fun y : E => φ y * (fderiv ℝ ψ y) ej) ⊆
-        tsupport (fun y : E => (fderiv ℝ ψ y) ej) := closure_mono h2
-    have : tsupport (fun y : E => φ y * (fderiv ℝ ψ y) ej) ⊆ tsupport ψ :=
-      this.trans (by
-        exact (closure_mono h1).trans (by
-          rw [closure_eq_iff_isClosed.mpr (isClosed_tsupport ψ)]))
-    exact this
-  have h_ψ_cont : Continuous ψ := hψ_cont
-  have h_ψ_support : tsupport ψ ⊆ K := by rw [hK_def]
-  have int_v_dφ_ψ :
-      Integrable (fun y => v y * ((fderiv ℝ φ y) ej * ψ y))
-        (volume.restrict Ω) :=
-    integrable_mul_compact h_dφ_ψ_cont h_dφ_ψ_support
-  have int_v_φ_dψ :
-      Integrable (fun y => v y * (φ y * (fderiv ℝ ψ y) ej))
-        (volume.restrict Ω) :=
-    integrable_mul_compact h_φ_dψ_cont h_φ_dψ_support
-  have int_w_ξ :
-      Integrable (fun y => w j y * ξ y) (volume.restrict Ω) := by
-    have h_ξ_cont : Continuous ξ := hφ_cont.mul hψ_cont
-    exact integrable_mul_compact_w h_ξ_cont hξ_tsupport
-  have key' :
-      ∫ y in Ω, v y * ((fderiv ℝ φ y) ej * ψ y) +
-        v y * (φ y * (fderiv ℝ ψ y) ej)
-        ∂(volume : Measure E) =
-      -∫ y in Ω, w j y * ξ y ∂(volume : Measure E) := by
-    have eq1 :
-        ∫ y in Ω, v y * (fderiv ℝ ξ y) ej ∂(volume : Measure E) =
-        ∫ y in Ω, v y * ((fderiv ℝ φ y) ej * ψ y) +
-          v y * (φ y * (fderiv ℝ ψ y) ej) ∂(volume : Measure E) := by
-      refine integral_congr_ae ?_
-      refine Filter.Eventually.of_forall (fun y => ?_)
-      have := fderiv_prod y
-      calc
-        v y * (fderiv ℝ ξ y) ej
-            = v y * ((fderiv ℝ φ y) ej * ψ y + φ y * (fderiv ℝ ψ y) ej) := by
-              rw [this]
-        _ = v y * ((fderiv ℝ φ y) ej * ψ y) + v y * (φ y * (fderiv ℝ ψ y) ej) := by
-              ring
-    rw [eq1] at key
-    exact key
-  rw [integral_add int_v_dφ_ψ int_v_φ_dψ] at key'
-  have congr_lhs :
-      (fun y => φ y * v y * (fderiv ℝ ψ y) ej) =
-      (fun y => v y * (φ y * (fderiv ℝ ψ y) ej)) := by
-    funext y; ring
-  have congr_dφ_v_ψ :
-      (fun y => (fderiv ℝ φ y) ej * v y * ψ y) =
-      (fun y => v y * ((fderiv ℝ φ y) ej * ψ y)) := by
-    funext y; ring
-  have congr_φ_w_ψ :
-      (fun y => φ y * w j y * ψ y) = (fun y => w j y * ξ y) := by
-    funext y; simp [ξ]; ring
-  change ∫ y in Ω, φ y * v y * (fderiv ℝ ψ y) ej ∂(volume : Measure E) =
-    -((∫ y in Ω, (fderiv ℝ φ y) ej * v y * ψ y ∂(volume : Measure E))
-      + (∫ y in Ω, φ y * w j y * ψ y ∂(volume : Measure E)))
-  rw [show
-      (fun y => φ y * v y * (fderiv ℝ ψ y) ej) =
-      (fun y => v y * (φ y * (fderiv ℝ ψ y) ej)) from congr_lhs,
-    show
-      (fun y => (fderiv ℝ φ y) ej * v y * ψ y) =
-      (fun y => v y * ((fderiv ℝ φ y) ej * ψ y)) from congr_dφ_v_ψ,
-    show (fun y => φ y * w j y * ψ y) = (fun y => w j y * ξ y) from
-      congr_φ_w_ψ]
-  have h_extract :
-      ∫ y in Ω, v y * (φ y * (fderiv ℝ ψ y) ej) ∂(volume : Measure E) =
-      -(∫ y in Ω, w j y * ξ y ∂(volume : Measure E)) -
-        ∫ y in Ω, v y * ((fderiv ℝ φ y) ej * ψ y) ∂(volume : Measure E) := by
-    linarith
-  rw [h_extract]
-  ring
-
-end Euclidean
-end Sobolev
-end Analysis
-end DifferentialGeometry
-
 namespace DeGiorgi
 
 open Metric
@@ -315,3 +62,298 @@ theorem HasWeakPartialDeriv.mul_contDiffOn {Ω : Set E} (hΩ : IsOpen Ω)
   exact hl.symm.trans (htest.trans (congrArg Neg.neg hr))
 
 end DeGiorgi
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Sobolev
+namespace Euclidean
+
+variable {d : ℕ} [NeZero d]
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+omit [NeZero d] in
+theorem integral_smul_weak_partial_eq
+    {Ω : Set E} (hΩ_open : IsOpen Ω)
+    {φ : E → ℝ}
+    (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
+    {v : E → ℝ}
+    {w : Fin d → E → ℝ}
+    (hv_localMemLp : ∀ K : Set E, IsCompact K → K ⊆ Ω →
+      MeasureTheory.MemLp v 2
+        ((MeasureTheory.volume : MeasureTheory.Measure E).restrict K))
+    (hw_localMemLp : ∀ (j : Fin d) (K : Set E), IsCompact K → K ⊆ Ω →
+      MeasureTheory.MemLp (w j) 2
+        ((MeasureTheory.volume : MeasureTheory.Measure E).restrict K))
+    (hw_isWeakPartial : ∀ j : Fin d,
+      DeGiorgi.HasWeakPartialDeriv (d := d) j (w j) v Ω)
+    (j : Fin d)
+    {ψ : E → ℝ}
+    (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
+    (hψ_cs : HasCompactSupport ψ)
+    (hψ_support : tsupport ψ ⊆ Ω) :
+    (∫ y in Ω, φ y * v y *
+      (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
+      ∂(MeasureTheory.volume : MeasureTheory.Measure E))
+    = -((∫ y in Ω, (fderiv ℝ φ y) (EuclideanSpace.single j 1) * v y * ψ y
+        ∂(MeasureTheory.volume : MeasureTheory.Measure E))
+      + (∫ y in Ω, φ y * w j y * ψ y
+        ∂(MeasureTheory.volume : MeasureTheory.Measure E))) := by
+  classical
+  set K : Set E := tsupport ψ with hK_def
+  have hK_compact : IsCompact K := hψ_cs
+  have hKΩ : K ⊆ Ω := hψ_support
+  obtain ⟨δ, hδ_pos, hδ_subset⟩ :=
+    hK_compact.exists_cthickening_subset_open hΩ_open hKΩ
+  set V : Set E := Metric.thickening δ K with hV_def
+  have hV_open : IsOpen V := Metric.isOpen_thickening
+  have hKV : K ⊆ V := Metric.self_subset_thickening hδ_pos K
+  have hVΩ : V ⊆ Ω := (Metric.thickening_subset_cthickening δ K).trans hδ_subset
+  have hclVΩ : closure V ⊆ Ω :=
+    (Metric.closure_thickening_subset_cthickening δ K).trans hδ_subset
+  have hclV_compact : IsCompact (closure V) :=
+    (hK_compact.cthickening).of_isClosed_subset isClosed_closure
+      (Metric.closure_thickening_subset_cthickening δ K)
+  have hV_closure : V ⊆ closure V := subset_closure
+  have hV_finite : IsFiniteMeasure (volume.restrict V) := by
+    constructor
+    rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
+    exact lt_of_le_of_lt (measure_mono hV_closure) hclV_compact.measure_lt_top
+  have hv_loc : LocallyIntegrable v (volume.restrict V) :=
+    letI : IsFiniteMeasure (volume.restrict V) := hV_finite
+    fun _ => ⟨univ, univ_mem, by
+      have hmem : MemLp v 2 ((volume : Measure E).restrict V) :=
+        (hv_localMemLp (closure V) hclV_compact hclVΩ).mono_measure
+          (Measure.restrict_mono hV_closure le_rfl)
+      simpa [IntegrableOn] using hmem.integrable (by norm_num)⟩
+  have hw_loc : LocallyIntegrable (w j) (volume.restrict V) :=
+    letI : IsFiniteMeasure (volume.restrict V) := hV_finite
+    fun _ => ⟨univ, univ_mem, by
+      have hmem : MemLp (w j) 2 ((volume : Measure E).restrict V) :=
+        (hw_localMemLp j (closure V) hclV_compact hclVΩ).mono_measure
+          (Measure.restrict_mono hV_closure le_rfl)
+      simpa [IntegrableOn] using hmem.integrable (by norm_num)⟩
+  have hfV : DeGiorgi.HasWeakPartialDeriv j (w j) v V :=
+    (hw_isWeakPartial j).restrict hV_open hVΩ
+  have hmul := (hfV.mul_contDiffOn hV_open hφ_smooth.contDiffOn hv_loc hw_loc)
+  have htestV := hmul ψ hψ_smooth hψ_cs hKV
+  let ej : E := EuclideanSpace.single j 1
+  have hψ_zero : ∀ x, x ∉ K → ψ x = 0 :=
+    fun x hx => image_eq_zero_of_notMem_tsupport hx
+  have hψ_deriv_zero : ∀ x, x ∉ K → (fderiv ℝ ψ x) ej = 0 := by
+    intro x hx
+    have hcompl : IsOpen (Kᶜ) := (isClosed_tsupport _).isOpen_compl
+    have hzero : ∀ᶠ y in 𝓝 x, ψ y = 0 := by
+      filter_upwards [hcompl.mem_nhds hx] with y hy
+      exact hψ_zero y hy
+    have hfd : fderiv ℝ ψ x = fderiv ℝ (fun _ : E => (0 : ℝ)) x :=
+      Filter.EventuallyEq.fderiv_eq hzero
+    rw [hfd]
+    simp
+  have hφ_deriv_cont : Continuous (fun y : E => (fderiv ℝ φ y) ej) :=
+    (hφ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hφψ_cs : HasCompactSupport (fun y : E => (fderiv ℝ φ y) ej * ψ y) :=
+    hψ_cs.mul_left
+  have hw_mul : Integrable (fun y : E => φ y * w j y * ψ y)
+      (volume.restrict V) := by
+    convert hw_loc.integrable_smul_right_of_hasCompactSupport
+      (hφ_smooth.continuous.mul hψ_smooth.continuous) hψ_cs.mul_left using 1
+    funext y
+    simp only [Pi.mul_apply]
+    ring
+  have hv_mul : Integrable (fun y : E => (fderiv ℝ φ y) ej * v y * ψ y)
+      (volume.restrict V) := by
+    convert hv_loc.integrable_smul_right_of_hasCompactSupport
+      (hφ_deriv_cont.mul hψ_smooth.continuous) hφψ_cs using 1
+    funext y
+    simp only [Pi.mul_apply]
+    ring
+  have htestV' :
+      (∫ y in V, φ y * v y * (fderiv ℝ ψ y) ej ∂(volume : Measure E))
+        = -((∫ y in V, (fderiv ℝ φ y) ej * v y * ψ y
+              ∂(volume : Measure E))
+            + (∫ y in V, φ y * w j y * ψ y ∂(volume : Measure E))) := by
+    calc
+      (∫ y in V, φ y * v y * (fderiv ℝ ψ y) ej ∂(volume : Measure E))
+          = -∫ y in V,
+              (φ y * w j y + (fderiv ℝ φ y) ej * v y) * ψ y
+                ∂(volume : Measure E) := htestV
+      _ = -((∫ y in V, (fderiv ℝ φ y) ej * v y * ψ y
+              ∂(volume : Measure E))
+            + (∫ y in V, φ y * w j y * ψ y ∂(volume : Measure E))) := by
+          congr 1
+          rw [show (fun y : E => (φ y * w j y + (fderiv ℝ φ y) ej * v y) * ψ y)
+              = (fun y : E => (fderiv ℝ φ y) ej * v y * ψ y)
+                + (fun y : E => φ y * w j y * ψ y) by
+            funext y
+            simp only [Pi.add_apply]
+            ring]
+          exact integral_add hv_mul hw_mul
+  have integral_eq : ∀ F : E → ℝ, (∀ x, x ∉ K → F x = 0) →
+      ∫ y in Ω, F y ∂(volume : Measure E) = ∫ y in V, F y ∂(volume : Measure E) := by
+    intro F hF
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero
+        (fun y hy => hF y (fun hyK => hy (hKΩ hyK))),
+      setIntegral_eq_integral_of_forall_compl_eq_zero
+        (fun y hy => hF y (fun hyK => hy (hKV hyK)))]
+  have hL := integral_eq (fun y => φ y * v y * (fderiv ℝ ψ y) ej) (fun x hx => by
+    rw [hψ_deriv_zero x hx]
+    ring)
+  have h1 := integral_eq (fun y => (fderiv ℝ φ y) ej * v y * ψ y) (fun x hx => by
+    rw [hψ_zero x hx]
+    ring)
+  have h2 := integral_eq (fun y => φ y * w j y * ψ y) (fun x hx => by
+    rw [hψ_zero x hx]
+    ring)
+  rw [hL, h1, h2]
+  exact htestV'
+
+omit [NeZero d] in
+private lemma exists_smooth_global_extension_on_open
+    {Ω : Set E} (hΩ : IsOpen Ω) {φ : E → ℝ}
+    (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ Ω)
+    {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
+    ∃ δ φExt, 0 < δ ∧ Metric.cthickening δ K ⊆ Ω ∧
+      ContDiff ℝ (⊤ : ℕ∞) φExt ∧
+      ∀ y ∈ Metric.cthickening δ K, φExt y = φ y := by
+  classical
+  obtain ⟨δ, η, hδ_pos, hδ_subset, hη_smooth, _hη_cs, _hη_range, hη_one,
+      hη_tsupp⟩ :=
+    exists_smooth_cutoff_with_neighborhood (d := d) hK hΩ hKΩ
+  refine ⟨δ, fun y => η y * φ y, hδ_pos, hδ_subset, ?_, ?_⟩
+  · rw [contDiff_iff_contDiffAt]
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · have hyΩ : y ∈ Ω := hη_tsupp hy
+      exact hη_smooth.contDiffAt.mul
+        ((hφ y hyΩ).contDiffAt (hΩ.mem_nhds hyΩ))
+    · have hcomp : IsOpen ((tsupport η)ᶜ) := (isClosed_tsupport _).isOpen_compl
+      have heq : (fun z => η z * φ z) =ᶠ[𝓝 y] fun _ => (0 : ℝ) := by
+        filter_upwards [hcomp.mem_nhds hy] with z hz
+        rw [image_eq_zero_of_notMem_tsupport hz, zero_mul]
+      exact contDiffAt_const.congr_of_eventuallyEq heq
+  · intro y hy
+    change η y * φ y = φ y
+    rw [hη_one y hy, one_mul]
+
+omit [NeZero d] in
+theorem integral_mul_fderiv_eq_neg_add_weakPartial_of_contDiffOn
+    {Ω : Set E} (hΩ : IsOpen Ω)
+    {φ : E → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ Ω)
+    {v : E → ℝ} (hv : DeGiorgi.MemW1p (d := d) 2 v Ω)
+    (l : Fin d) {ψ : E → ℝ}
+    (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
+    (hψ_cs : HasCompactSupport ψ)
+    (hψ_support : tsupport ψ ⊆ Ω) :
+    (∫ y in Ω, φ y * v y * (fderiv ℝ ψ y) (EuclideanSpace.single l 1)
+      ∂(MeasureTheory.volume : MeasureTheory.Measure E))
+    = -((∫ y in Ω, (fderiv ℝ φ y) (EuclideanSpace.single l 1) * v y * ψ y
+        ∂(MeasureTheory.volume : MeasureTheory.Measure E))
+      + (∫ y in Ω, φ y * chosenWeakPartialOrZero (d := d) 2 l v Ω y * ψ y
+        ∂(MeasureTheory.volume : MeasureTheory.Measure E))) := by
+  classical
+  set w : Fin d → E → ℝ := fun j => chosenWeakPartialOrZero (d := d) 2 j v Ω with hw_def
+  have hv_mem : MemLp v 2 ((volume : Measure E).restrict Ω) := hv.1
+  have hw_mem (j : Fin d) : MemLp (w j) 2 ((volume : Measure E).restrict Ω) :=
+    chosenWeakPartialOrZero_memLp_of_mem hv j
+  have hv_local : ∀ K : Set E, IsCompact K → K ⊆ Ω →
+      MemLp v 2 ((volume : Measure E).restrict K) := by
+    intro K hK hKΩ
+    have hK_meas : MeasurableSet K := hK.isClosed.measurableSet
+    have h_eq : ((volume : Measure E).restrict Ω).restrict K = volume.restrict K := by
+      rw [Measure.restrict_restrict hK_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hKΩ
+    rw [← h_eq]
+    exact hv_mem.restrict K
+  have hw_local (j : Fin d) : ∀ K : Set E, IsCompact K → K ⊆ Ω →
+      MemLp (w j) 2 ((volume : Measure E).restrict K) := by
+    intro K hK hKΩ
+    have hK_meas : MeasurableSet K := hK.isClosed.measurableSet
+    have h_eq : ((volume : Measure E).restrict Ω).restrict K = volume.restrict K := by
+      rw [Measure.restrict_restrict hK_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hKΩ
+    rw [← h_eq]
+    exact (hw_mem j).restrict K
+  have hw_isWeak (j : Fin d) : DeGiorgi.HasWeakPartialDeriv j (w j) v Ω :=
+    chosenWeakPartialOrZero_isWeakPartial_of_mem hv j
+  set K : Set E := tsupport ψ with hK_def
+  have hK_compact : IsCompact K := hψ_cs
+  have hK_in : K ⊆ Ω := hψ_support
+  obtain ⟨δ, φExt, hδ_pos, hδ_subset, hφExt_smooth, hφExt_eq⟩ :=
+    exists_smooth_global_extension_on_open hΩ hφ hK_compact hK_in
+  have h_ibp_ext :=
+    integral_smul_weak_partial_eq (d := d) (Ω := Ω) hΩ
+      (φ := φExt) hφExt_smooth (v := v) (w := w)
+      (hv_localMemLp := hv_local) (hw_localMemLp := hw_local)
+      (hw_isWeakPartial := hw_isWeak) l
+      (ψ := ψ) hψ_smooth hψ_cs hψ_support
+  have hK_in_thick : K ⊆ Metric.cthickening δ K :=
+    Metric.self_subset_cthickening _
+  have h_fderiv_zero : ∀ x ∉ K, fderiv ℝ ψ x = 0 := by
+    intro x hx
+    have h_compl_open : IsOpen (Kᶜ) := (isClosed_tsupport _).isOpen_compl
+    have hψ_zero_neighborhood : ∀ᶠ y in 𝓝 x, ψ y = 0 := by
+      filter_upwards [h_compl_open.mem_nhds hx] with y hy
+      exact image_eq_zero_of_notMem_tsupport hy
+    have hψ_const_zero : fderiv ℝ ψ x = fderiv ℝ (fun _ : E => (0 : ℝ)) x := by
+      apply Filter.EventuallyEq.fderiv_eq
+      filter_upwards [hψ_zero_neighborhood] with y hy
+      rw [hy]
+    rw [hψ_const_zero]
+    simp
+  have h_ψ_zero : ∀ x ∉ K, ψ x = 0 :=
+    fun x hx => image_eq_zero_of_notMem_tsupport hx
+  have hLHS_eq :
+      ∫ y in Ω, φExt y * v y *
+          (fderiv ℝ ψ y) (EuclideanSpace.single l 1) ∂(volume : Measure E) =
+      ∫ y in Ω, φ y * v y *
+          (fderiv ℝ ψ y) (EuclideanSpace.single l 1) ∂(volume : Measure E) := by
+    refine setIntegral_congr_fun hΩ.measurableSet (fun y _ => ?_)
+    by_cases hy_K : y ∈ K
+    · rw [hφExt_eq y (hK_in_thick hy_K)]
+    · rw [h_fderiv_zero y hy_K]
+      simp
+  have h_fderiv_φExt_eq_φ : ∀ y ∈ K,
+      (fderiv ℝ φExt y) (EuclideanSpace.single l 1) =
+      (fderiv ℝ φ y) (EuclideanSpace.single l 1) := by
+    intro y hy_K
+    have hy_thick_open : y ∈ Metric.thickening δ K := by
+      rw [Metric.mem_thickening_iff]
+      exact ⟨y, hy_K, by simp [hδ_pos]⟩
+    have h_neighborhood : Metric.thickening δ K ∈ 𝓝 y :=
+      Metric.isOpen_thickening.mem_nhds hy_thick_open
+    have h_thick_sub : Metric.thickening δ K ⊆ Metric.cthickening δ K :=
+      Metric.thickening_subset_cthickening _ _
+    have h_eq_neighborhood : φExt =ᶠ[𝓝 y] φ := by
+      filter_upwards [h_neighborhood] with z hz
+      exact hφExt_eq z (h_thick_sub hz)
+    rw [Filter.EventuallyEq.fderiv_eq h_eq_neighborhood]
+  have hLeib1_eq :
+      ∫ y in Ω, (fderiv ℝ φExt y) (EuclideanSpace.single l 1) * v y * ψ y
+        ∂(volume : Measure E) =
+      ∫ y in Ω, (fderiv ℝ φ y) (EuclideanSpace.single l 1) * v y * ψ y
+        ∂(volume : Measure E) := by
+    refine setIntegral_congr_fun hΩ.measurableSet (fun y _ => ?_)
+    by_cases hy_K : y ∈ K
+    · rw [h_fderiv_φExt_eq_φ y hy_K]
+    · rw [h_ψ_zero y hy_K]
+      ring
+  have hLeib2_eq :
+      ∫ y in Ω, φExt y * w l y * ψ y ∂(volume : Measure E) =
+      ∫ y in Ω, φ y * w l y * ψ y ∂(volume : Measure E) := by
+    refine setIntegral_congr_fun hΩ.measurableSet (fun y _ => ?_)
+    by_cases hy_K : y ∈ K
+    · rw [hφExt_eq y (hK_in_thick hy_K)]
+    · rw [h_ψ_zero y hy_K]
+      ring
+  rw [← hLHS_eq, ← hLeib1_eq, ← hLeib2_eq]
+  exact h_ibp_ext
+
+
+end Euclidean
+end Sobolev
+end Analysis
+end DifferentialGeometry
+

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.LpPower
+import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
 
 noncomputable section
 

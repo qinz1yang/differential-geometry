@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
 import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsSummandContinuityIntegrability
+import DifferentialGeometry.Analysis.Integration.WeightedL2
 
 noncomputable section
 
@@ -38,151 +39,146 @@ private theorem diffQuot_coeff_cutoff_gradient_pointwise_bound_nonsmooth
         (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
         (diffQuot k h u x)^2 := by
   classical
-  by_cases hx : x ∈ tsupport η
-  · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M := by
-      have hCD : ContDiff ℝ 1 (fun y : E => B.a y i j) :=
-        (B.contDiff_a i j).of_le (by norm_cast)
-      exact abs_diffQuot_a_le_of_bound_on_set (d := d) hCD k h
-        (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
-          subset_closure)
-    have h_dη_bound : |(fderiv ℝ η x) (EuclideanSpace.single j 1)| ≤ N := by
-      have hsing_norm :
-          ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ = 1 := by simp
-      have h_apply :
-          ‖(fderiv ℝ η x) (EuclideanSpace.single j 1)‖ ≤
-            ‖fderiv ℝ η x‖ * ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ :=
-        (fderiv ℝ η x).le_opNorm _
-      rw [hsing_norm, mul_one] at h_apply
-      have h2 := h_apply.trans (h_fderiv_eta x)
-      rw [Real.norm_eq_abs] at h2
-      exact h2
-    have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
-    have h_η_nn : 0 ≤ η x := h_η_in.1
-    have h_η_le : η x ≤ 1 := h_η_in.2
-    have hN_nn : 0 ≤ N := le_trans (norm_nonneg _) (h_fderiv_eta x)
-    have h_lhs_eq :
-        |2 * diffQuot k h (fun y => B.a y i j) x * (η x) *
-            ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-            ((g i) x) *
-            diffQuot k h u x| =
-          2 * |diffQuot k h (fun y => B.a y i j) x| * (η x) *
-            |(fderiv ℝ η x) (EuclideanSpace.single j 1)| *
-            |(g i) x| *
-            |diffQuot k h u x| := by
-      rw [show (2 * diffQuot k h (fun y => B.a y i j) x * (η x) *
-            ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-            ((g i) x) *
-            diffQuot k h u x) =
-          2 * (diffQuot k h (fun y => B.a y i j) x *
-            ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-            ((g i) x) *
-            diffQuot k h u x * η x) from by ring]
-      rw [abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)]
-      rw [abs_mul, abs_mul, abs_mul, abs_mul]
-      rw [abs_of_nonneg h_η_nn]
+  let w : E → ℝ := Set.indicator (tsupport η) (fun _ : E => (1 : ℝ))
+  let A : E → ℝ := fun y => w y *
+    (diffQuot k h (fun z => B.a z i j) y *
+      ((fderiv ℝ η y) (EuclideanSpace.single j 1)))
+  let P : E → ℝ := fun y => η y * (g i) y
+  let Q : E → ℝ := diffQuot k h u
+  have hw : ∀ y, 0 ≤ w y := by
+    intro y
+    dsimp only [w]
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy]; norm_num
+    · rw [Set.indicator_of_notMem hy]
+  have hN_nn : 0 ≤ N := le_trans (norm_nonneg _) (h_fderiv_eta x)
+  have hMN_nn : 0 ≤ M * N := mul_nonneg hM_nn hN_nn
+  have hη_sq_le_indicator : ∀ y, (η y) ^ 2 ≤
+      Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy]
+      have hy_range : η y ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨y, rfl⟩
+      nlinarith [hy_range.1, hy_range.2, sq_nonneg (η y - 1)]
+    · rw [Set.indicator_of_notMem hy, image_eq_zero_of_notMem_tsupport hy]
+      norm_num
+  have hη_sq_indicator_eq : ∀ y,
+      Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y * (η y) ^ 2 = (η y) ^ 2 := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy, one_mul]
+    · rw [Set.indicator_of_notMem hy, image_eq_zero_of_notMem_tsupport hy]
       ring
-    rw [h_lhs_eq]
-    have h_step1 :
-        2 * |diffQuot k h (fun y => B.a y i j) x| * (η x) *
-            |(fderiv ℝ η x) (EuclideanSpace.single j 1)| *
-            |(g i) x| *
-            |diffQuot k h u x| ≤
-          2 * M * (η x) * N *
-            |(g i) x| *
-            |diffQuot k h u x| := by
-      have h_step1a :
-          2 * |diffQuot k h (fun y => B.a y i j) x| ≤ 2 * M := by
-        linarith
-      have h_step1b :
-          2 * |diffQuot k h (fun y => B.a y i j) x| * (η x) ≤ 2 * M * (η x) :=
-        mul_le_mul_of_nonneg_right h_step1a h_η_nn
-      have h_step1c :
-          2 * |diffQuot k h (fun y => B.a y i j) x| * (η x) *
-              |(fderiv ℝ η x) (EuclideanSpace.single j 1)| ≤
-            2 * M * (η x) * N := by
-        have h_step1c1 : 0 ≤ 2 * M * (η x) :=
-          mul_nonneg (mul_nonneg (by linarith) hM_nn) h_η_nn
-        calc 2 * |diffQuot k h (fun y => B.a y i j) x| * (η x) *
-              |(fderiv ℝ η x) (EuclideanSpace.single j 1)| ≤
-            2 * M * (η x) *
-              |(fderiv ℝ η x) (EuclideanSpace.single j 1)| := by
-              exact mul_le_mul_of_nonneg_right h_step1b (abs_nonneg _)
-          _ ≤ 2 * M * (η x) * N :=
-              mul_le_mul_of_nonneg_left h_dη_bound h_step1c1
-      have h_step1c1 : 0 ≤ 2 * M * (η x) * N :=
-        mul_nonneg (mul_nonneg (mul_nonneg (by linarith) hM_nn) h_η_nn) hN_nn
-      have h_intermediate : 2 * |diffQuot k h (fun y => B.a y i j) x| * (η x) *
-              |(fderiv ℝ η x) (EuclideanSpace.single j 1)| *
-              |(g i) x| ≤
-            2 * M * (η x) * N *
-              |(g i) x| :=
-        mul_le_mul_of_nonneg_right h_step1c (abs_nonneg _)
-      exact mul_le_mul_of_nonneg_right h_intermediate (abs_nonneg _)
-    refine h_step1.trans ?_
-    have h_young2 : 2 *
-        |(g i) x| *
-        |diffQuot k h u x| ≤
-        ((g i) x)^2 + (diffQuot k h u x)^2 := by
-      have h_sq_diff : 0 ≤ (|(g i) x| - |diffQuot k h u x|)^2 := sq_nonneg _
-      have h_g_sq : |(g i) x|^2 = ((g i) x)^2 := sq_abs _
-      have h_dq_sq : |diffQuot k h u x|^2 = (diffQuot k h u x)^2 := sq_abs _
-      nlinarith [h_sq_diff, h_g_sq, h_dq_sq]
-    have h_MN_η_nn : 0 ≤ M * (η x) * N :=
-      mul_nonneg (mul_nonneg hM_nn h_η_nn) hN_nn
-    have h_step2 :
-        2 * M * (η x) * N *
-          |(g i) x| *
-          |diffQuot k h u x| ≤
-        M * (η x) * N *
-          (((g i) x)^2 + (diffQuot k h u x)^2) := by
-      have h_eq : 2 * M * (η x) * N *
-          |(g i) x| *
-          |diffQuot k h u x| =
-          M * (η x) * N *
-          (2 * |(g i) x| *
-            |diffQuot k h u x|) := by ring
-      rw [h_eq]
-      exact mul_le_mul_of_nonneg_left h_young2 h_MN_η_nn
-    refine h_step2.trans ?_
-    have h_step3 :
-        M * (η x) * N *
-          (((g i) x)^2 + (diffQuot k h u x)^2) ≤
-        M * N *
-          (((g i) x)^2 + (diffQuot k h u x)^2) := by
-      have h_M_η_N_le : M * (η x) * N ≤ M * 1 * N := by
-        refine mul_le_mul_of_nonneg_right ?_ hN_nn
-        exact mul_le_mul_of_nonneg_left h_η_le hM_nn
-      have h_M_N_eq : M * 1 * N = M * N := by ring
-      have h_fact_nn : 0 ≤ ((g i) x)^2 +
-          (diffQuot k h u x)^2 := by
-        exact add_nonneg (sq_nonneg _) (sq_nonneg _)
-      calc M * (η x) * N *
-              (((g i) x)^2 + (diffQuot k h u x)^2) ≤
-          M * 1 * N *
-            (((g i) x)^2 + (diffQuot k h u x)^2) :=
-            mul_le_mul_of_nonneg_right h_M_η_N_le h_fact_nn
-        _ = M * N *
-            (((g i) x)^2 + (diffQuot k h u x)^2) := by
-            rw [h_M_N_eq]
-    refine h_step3.trans ?_
-    have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 := by
-      rw [Set.indicator_of_mem hx]
-    rw [h_indicator]
-    ring_nf
-    rfl
-  · have h_η_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-    have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 0 :=
-      Set.indicator_of_notMem hx _
-    have h_lhs_zero : 2 * diffQuot k h (fun y => B.a y i j) x * (η x) *
+  have hA : ∀ y, |A y| ≤ M * N := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · have h_dq : |diffQuot k h (fun z => B.a z i j) y| ≤ M :=
+        abs_diffQuot_a_le_of_bound_on_set (d := d)
+          (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+          (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hy).trans
+            subset_closure)
+      have hDη : |(fderiv ℝ η y) (EuclideanSpace.single j 1)| ≤ N := by
+        have hsing_norm : ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ = 1 := by simp
+        have h_apply : ‖(fderiv ℝ η y) (EuclideanSpace.single j 1)‖ ≤
+            ‖fderiv ℝ η y‖ * ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ :=
+          (fderiv ℝ η y).le_opNorm _
+        rw [hsing_norm, mul_one] at h_apply
+        have h2 := h_apply.trans (h_fderiv_eta y)
+        rwa [Real.norm_eq_abs] at h2
+      dsimp only [A]
+      rw [show w y = 1 by
+        dsimp only [w]
+        rw [Set.indicator_of_mem hy]]
+      rw [one_mul, abs_mul]
+      exact mul_le_mul h_dq hDη (abs_nonneg _) hM_nn
+    · dsimp only [A]
+      rw [show w y = 0 by
+        dsimp only [w]
+        rw [Set.indicator_of_notMem hy]]
+      rw [zero_mul, abs_zero]
+      exact hMN_nn
+  have hLHS_eq :
+      |2 * diffQuot k h (fun y => B.a y i j) x * (η x) *
+          ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+          ((g i) x) * diffQuot k h u x| =
+        |2 * A x * w x * P x * Q x| := by
+    by_cases hx : x ∈ tsupport η
+    · have hw1 : w x = 1 := by
+        dsimp only [w]
+        rw [Set.indicator_of_mem hx]
+      have hind1 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 :=
+        Set.indicator_of_mem hx _
+      dsimp only [A, P, Q]
+      rw [hw1]
+      ring_nf
+    · have hη0 : η x = 0 := image_eq_zero_of_notMem_tsupport hx
+      have hw0 : w x = 0 := by
+        dsimp only [w]
+        rw [Set.indicator_of_notMem hx]
+      dsimp only [A, P, Q]
+      rw [hw0, hη0]
+      simp
+  by_cases hMN : M * N = 0
+  · have hA_zero : ∀ y, A y = 0 := by
+      intro y
+      have hy := hA y
+      rw [hMN] at hy
+      exact abs_eq_zero.mp (le_antisymm hy (abs_nonneg _))
+    have hmain_zero : |2 * A x * w x * P x * Q x| = 0 := by
+      rw [hA_zero x]
+      simp
+    have hLHS_zero : |2 * diffQuot k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
-        ((g i) x) *
-        diffQuot k h u x = 0 := by
-      rw [h_η_zero]; ring
-    rw [h_lhs_zero, abs_zero, h_indicator]
-    have h_t1 : M * N * 0 *
-        ((g i) x)^2 = 0 := by ring
-    have h_t2 : M * N * 0 * (diffQuot k h u x)^2 = 0 := by ring
-    linarith
+        ((g i) x) * diffQuot k h u x| = 0 := hLHS_eq.trans hmain_zero
+    rw [hLHS_zero]
+    have hRHS_zero : M * N *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * ((g i) x) ^ 2 +
+        M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          (diffQuot k h u x) ^ 2 = 0 := by
+      rw [hMN]
+      ring
+    rw [hRHS_zero]
+  · have hMN_pos : 0 < M * N := lt_of_le_of_ne hMN_nn (Ne.symm hMN)
+    have hmain := DifferentialGeometry.Analysis.Integration.abs_mul_weight_sq_le
+      (A := A) (w := w) (P := P) (Q := Q) hMN_nn hMN_pos hw hA x
+    have hRHS_le : M * N * w x * (P x) ^ 2 +
+        (M * N) ^ 2 / (M * N) * w x * (Q x) ^ 2 ≤
+        M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * ((g i) x) ^ 2 +
+          M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            (diffQuot k h u x) ^ 2 := by
+      have hη_sq_mul : (η x) ^ 2 * ((g i) x) ^ 2 ≤
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * ((g i) x) ^ 2 :=
+        mul_le_mul_of_nonneg_right (hη_sq_le_indicator x) (sq_nonneg _)
+      have hfirst : M * N * w x * (P x) ^ 2 ≤
+          M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * ((g i) x) ^ 2 := by
+        dsimp only [P]
+        rw [show w x = Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x from rfl]
+        calc
+          M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              (η x * (g i) x) ^ 2 =
+            M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              ((η x) ^ 2 * ((g i) x) ^ 2) := by ring
+          _ = M * N * ((η x) ^ 2 * ((g i) x) ^ 2) := by
+            calc
+              M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+                  ((η x) ^ 2 * ((g i) x) ^ 2) =
+                M * N * ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+                  (η x) ^ 2) * ((g i) x) ^ 2 := by ring
+              _ = M * N * ((η x) ^ 2 * ((g i) x) ^ 2) := by
+                rw [hη_sq_indicator_eq x]
+                ring
+          _ ≤ M * N * ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              ((g i) x) ^ 2) := mul_le_mul_of_nonneg_left hη_sq_mul hMN_nn
+          _ = M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              ((g i) x) ^ 2 := by ring
+      have hsecond : (M * N) ^ 2 / (M * N) * w x * (Q x) ^ 2 =
+          M * N * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            (diffQuot k h u x) ^ 2 := by
+        have hcoef : (M * N) ^ 2 / (M * N) = M * N := by
+          field_simp [hMN]
+        rw [show w x = Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x from rfl, hcoef]
+      linarith [hfirst]
+    exact (hLHS_eq.trans_le hmain).trans hRHS_le
 
 private lemma diffQuot_a_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

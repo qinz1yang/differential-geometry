@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCentralTrace
+import DifferentialGeometry.Topology.Cell.Jordan
 
 open Set Topology
 
@@ -14,21 +15,9 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem IsTopologicalCellWithInterior.mem_inside_image_boundary
     {D I : Set E3} (hD : IsTopologicalCellWithInterior 2 D I)
     {Ψ : E3 → Schoenflies.Plane} (hΨc : ContinuousOn Ψ D) (hΨi : InjOn Ψ D)
-    {P : E3} (hP : P ∈ I) : Ψ P ∈ Schoenflies.inside (Ψ '' (D \ I)) := by
-  have hID : I ⊆ D := by
-    obtain ⟨φ, rfl⟩ := hD
-    rintro _ ⟨w, -, rfl⟩
-    exact w.2
-  have himg := hD.image_of_injOn hΨc hΨi
-  obtain ⟨θ⟩ := himg.isTopologicalCell
-  have hcpt := isCompact_of_homeomorphClosedBall θ
-  have hJ := PlanarJordan.isJordanCurve_frontier_of_homeomorphClosedBall θ
-  have hi := PlanarJordan.interior_eq_inside_frontier_of_isCompact hcpt hJ
-    (interior_nonempty_of_homeomorphClosedBall θ)
-  have hfr : frontier (Ψ '' D) = Ψ '' (D \ I) := by
-    rw [frontier, hcpt.isClosed.closure_eq, himg.interior_eq, ← hΨi.image_sdiff_subset hID]
-  rw [← hfr, ← hi, himg.interior_eq]
-  exact ⟨P, hP, rfl⟩
+    {P : E3} (hP : P ∈ I) : Ψ P ∈ Schoenflies.inside (Ψ '' (D \ I)) :=
+  DifferentialGeometry.Topology.IsTopologicalCellWithInterior.mem_inside_image_boundary
+    hD hΨc hΨi hP
 
 theorem IsPseudoCell.exists_innermost_disk_of_noncentral_trace
     {Ec Eint Ebd Dc Dcint Δ : Set E3} {P : E3} (hE : IsPseudoCell Ec Eint Ebd P)
@@ -143,8 +132,8 @@ theorem IsPseudoCell.exists_innermost_disk_of_noncentral_trace
       obtain ⟨x, hx, rfl⟩ := hy
       exact hr.bijOn.mapsTo hx.1
   · rintro ⟨DJ, DJint, hDJ, hDJD, hrim', hPDJ⟩
-    have h := hDJ.mem_inside_image_boundary (hΨc.mono (hDJD.trans hDcE))
-      (hΨi.mono (hDJD.trans hDcE)) hPDJ
+    have h := DifferentialGeometry.Topology.IsTopologicalCellWithInterior.mem_inside_image_boundary
+      hDJ (hΨc.mono (hDJD.trans hDcE)) (hΨi.mono (hDJD.trans hDcE)) hPDJ
     rw [hrim'] at h
     exact hgood h
 

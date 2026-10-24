@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
+import DifferentialGeometry.Topology.VanKampen.SeamGluing
 
 set_option autoImplicit false
 
@@ -1419,26 +1420,8 @@ theorem exists_hom_glue_solid {Z : Type*} [TopologicalSpace Z] (U V : Set Z) (hU
     ∃ F : FundamentalGroup Z (τ torusBase).1 →* G,
       F.comp (FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.subsetToAmbient V)
         (DifferentialGeometry.Topology.VanKampen.interToRight U V (τ torusBase))) = fR := by
-  open DifferentialGeometry.Topology.VanKampen in
-  let fL : FundamentalGroup U (interToLeft U V (τ torusBase)) →* G :=
-    (zpowersHom G y).comp (circleHom φ _)
-  open DifferentialGeometry.Topology.VanKampen in
-  have hcompat : fL.comp (FundamentalGroup.map (interToLeft U V) (τ torusBase)) =
-      fR.comp (FundamentalGroup.map (interToRight U V) (τ torusBase)) := by
-    refine MonoidHom.ext fun c => ?_
-    obtain ⟨g, rfl⟩ := hτ c
-    have h1 := DFunLike.congr_fun
-      (DifferentialGeometry.Topology.fundamentalGroup_map_comp τ (interToLeft U V) torusBase) g
-    have h2 := DFunLike.congr_fun
-      (DifferentialGeometry.Topology.fundamentalGroup_map_comp τ (interToRight U V) torusBase) g
-    simp only [MonoidHom.comp_apply] at h1 h2 ⊢
-    rw [← h1, ← h2, hfR]
-    simp only [fL, MonoidHom.comp_apply, zpowersHom_apply]
-    have key := circleHom_map φ ((interToLeft U V).comp τ) torusBase g
-    rw [hφ, circleHom_snd] at key
-    exact congrArg (fun z => y ^ toAdd z) key
-  obtain ⟨F, -, hF⟩ := exists_hom_of_openCover U V hU hV hcover (τ torusBase) fL fR hcompat
-  exact ⟨F, hF⟩
+  exact DifferentialGeometry.Topology.VanKampen.exists_hom_of_openCover_of_seam_surjective
+    U V hU hV hcover τ hτ φ hφ fR y hfR
 
 namespace ProductFibredPiece
 

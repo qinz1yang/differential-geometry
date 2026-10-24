@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbeddingHCOL
+import DifferentialGeometry.Topology.Collar
 
 set_option autoImplicit false
 
@@ -17,22 +18,7 @@ theorem closure_halfCollar_disjoint {X : Type*} [TopologicalSpace X] [T2Space X]
     (Φ : Torus × Icc (0 : ℝ) 1 → X) (hc : Continuous Φ) (hinj : Injective Φ) :
     Disjoint (closure (Φ '' {p | (p.2 : ℝ) < 1 / 2}))
       (range fun t : Torus => Φ (t, iccEnd true)) := by
-  have hK : IsCompact (Φ '' {p : Torus × Icc (0 : ℝ) 1 | (p.2 : ℝ) ≤ 1 / 2}) :=
-    ((isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const).isCompact).image
-      hc
-  have hcl : closure (Φ '' {p | (p.2 : ℝ) < 1 / 2}) ⊆
-      Φ '' {p : Torus × Icc (0 : ℝ) 1 | (p.2 : ℝ) ≤ 1 / 2} :=
-    closure_minimal (image_mono fun p (hp : ((p.2 : Icc (0 : ℝ) 1) : ℝ) < 1 / 2) =>
-      show ((p.2 : Icc (0 : ℝ) 1) : ℝ) ≤ 1 / 2 from hp.le) hK.isClosed
-  refine Disjoint.mono_left hcl ?_
-  rw [Set.disjoint_left]
-  rintro _ ⟨p, hp, rfl⟩ ⟨t, ht⟩
-  have hpt : p = (t, iccEnd true) := hinj ht.symm
-  have h1 : ((p.2 : Icc (0 : ℝ) 1) : ℝ) ≤ 1 / 2 := hp
-  rw [hpt] at h1
-  have h2 : ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) = 1 := by simp [iccEnd]
-  change ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) ≤ 1 / 2 at h1
-  linarith
+  exact DifferentialGeometry.Topology.closure_image_prod_Iio_disjoint_farEnd Φ hc hinj
 
 theorem boundaryTori_of_embeddings (W : CompactCarrier.{u}) {n : ℕ}
     (Φ : Fin n → Torus × Icc (0 : ℝ) 1 → W.Carrier)

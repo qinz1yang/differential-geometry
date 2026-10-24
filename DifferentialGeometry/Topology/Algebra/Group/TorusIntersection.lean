@@ -35,17 +35,6 @@ private def slopeIntersectionEquiv (v w : Fin 2 → ℤ) (hv : IsCoprime (v 0) (
     · rintro ⟨p, ⟨z, rfl⟩, hp⟩
       exact ⟨⟨z, (slopeMap_mem_range_iff v w hw z).mp hp⟩, rfl⟩)
 
-theorem finite_slopeMap_intersection (v w : Fin 2 → ℤ)
-    (hv : IsCoprime (v 0) (v 1)) (hw : IsCoprime (w 0) (w 1))
-    (hd : v 0 * w 1 - v 1 * w 0 ≠ 0) :
-    (Set.range (slopeMap v) ∩ Set.range (slopeMap w)).Finite := by
-  let n := v 0 * w 1 - v 1 * w 0
-  have : NeZero n.natAbs := ⟨Int.natAbs_ne_zero.mpr hd⟩
-  let : Finite ↥(Set.range (slopeMap v) ∩ Set.range (slopeMap w)) :=
-    Finite.of_equiv (rootsOfUnity n.natAbs Circle)
-      ((rootsOfUnityEquivZPow n).trans (slopeIntersectionEquiv v w hv hw))
-  exact Set.toFinite _
-
 theorem card_slopeMap_intersection (v w : Fin 2 → ℤ)
     (hv : IsCoprime (v 0) (v 1)) (hw : IsCoprime (w 0) (w 1))
     (hd : v 0 * w 1 - v 1 * w 0 ≠ 0) :
@@ -57,6 +46,14 @@ theorem card_slopeMap_intersection (v w : Fin 2 → ℤ)
     _ = Nat.card (rootsOfUnity n.natAbs Circle) :=
       Nat.card_congr ((rootsOfUnityEquivZPow n).trans (slopeIntersectionEquiv v w hv hw)).symm
     _ = _ := HasEnoughRootsOfUnity.natCard_rootsOfUnity Circle n.natAbs
+
+theorem finite_slopeMap_intersection (v w : Fin 2 → ℤ)
+    (hv : IsCoprime (v 0) (v 1)) (hw : IsCoprime (w 0) (w 1))
+    (hd : v 0 * w 1 - v 1 * w 0 ≠ 0) :
+    (Set.range (slopeMap v) ∩ Set.range (slopeMap w)).Finite := by
+  apply Nat.finite_of_card_ne_zero
+  rw [card_slopeMap_intersection v w hv hw hd]
+  exact Int.natAbs_ne_zero.mpr hd
 
 theorem finite_slopeSet_intersection {s t : Int.PrimitiveSlope} (h : s ≠ t) :
     (slopeSet s ∩ slopeSet t).Finite := by
